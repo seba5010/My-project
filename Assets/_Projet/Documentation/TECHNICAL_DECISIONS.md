@@ -556,6 +556,27 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
   1. Rediseñar la UI directamente dentro de cada script de gameplay sin desacoplar presentación ni estandarizar tokens (genera inconsistencia y deuda técnica).
   2. Usar coordenadas aleatorias libres para personajes en el menú (alto riesgo visual de glitches y personajes flotando sobre elementos inadecuados).
   3. Crear un sistema de diseño estandarizado con separación modular de presentación, rutas predefinidas, pooling ambiental, Safe Area y persistencia aislada.
-- **Elegida**: 3 (Living Main Menu desacoplado, sistema de diseño estandarizado y ambientación por rutas).
 - **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI).
+
+---
+
+### DECISIÓN 035
+- **Título**: Rediseño Visual del Prólogo (`03_Prologue.unity`), Continuidad Visual de la Villa, Overlay Atmosférico y Desacoplamiento de Presentación (`PrologueVisualController.cs`).
+- **Problema**:
+  1. La escena del prólogo (`03_Prologue.unity`) empleaba paneles rectangulares azulados y un fondo plano que desconectaba al jugador de la experiencia inmersiva iniciada en el Living Main Menu.
+  2. Al pasar de `01_MainMenu` a `03_Prologue`, se perdía la continuidad escénica con la plaza y entorno de la Villa.
+  3. Los cambios de paso no disponían de animaciones suaves de revelación visual, y las transiciones hacia el restaurante carecían de un fundido gradual que previniera saltos abruptos.
+- **Decisión**:
+  1. **Continuidad Visual Persistente**: Utilizar la misma ilustración oficial de la Villa (`villa_del_chef_main_menu_background.png`) como fondo inmersivo en `03_Prologue.unity` mediante `AspectRatioFitter` configurado en `AspectMode.EnvelopeParent` (estrategia Cover).
+  2. **Overlay Atmosférico Equilibrado**: Incorporar un `AtmosphericOverlay` con `ColorOverlayDark` (`#120904`, alpha 0.42) que oscurece sutilmente la escena para permitir la lectura impecable de los paneles y tipografías sin ocultar la Villa de fondo.
+  3. **Desacoplamiento Estricto de Lógica y Presentación**: `PrologueController.cs` se mantiene como la única fuente de verdad funcional (nombre, selección de personaje, validación estricta de vestuario, `ResolveResumeStep` y `CanEnterRestaurant`), mientras que `PrologueVisualController.cs` gestiona exclusivamente el fondo, el overlay atmosférico, las microanimaciones de apertura (`AnimatePanelOpen`: alpha 0->1, scale 0.96->1 en 0.20s) y el fundido suave de salida (`TransitionToScene`).
+  4. **Comunicación por Eventos Minimal**: `PrologueController` expone el evento estático `OnStepChanged(int step)`, permitiendo que `PrologueVisualController` reaccione animando el panel activo sin acoplamientos rígidos ni interferencia con tests unitarios.
+  5. **Estética Coherente con UIDesignTheme**: Todos los paneles adoptan fondos de pergamino cálido (`ColorParchment`), títulos en madera oscura (`ColorTextDark`), botones con alturas táctiles mínimas de 48 px y colores semánticos (`ColorAccentWarm` para avanzar, `ColorSuccess` para confirmar y entrar, `ColorDanger` para volver).
+- **Alternativas consideradas**:
+  1. Modificar directamente `PrologueController.cs` para inyectar lógica de corrutinas de animación y colores (acoplamiento nocivo que pondría en riesgo las 9 pruebas de integración).
+  2. Dejar el prólogo con fondo negro genérico (ruptura visual inaceptable tras el Living Main Menu).
+  3. Crear un controlador visual dedicado (`PrologueVisualController`), con fondo persistente de la Villa, overlay atmosférico y evento desacoplado.
+- **Elegida**: 3 (Controlador visual dedicado con fondo continuo de la Villa y desacoplamiento por eventos).
+- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.D).
+
 

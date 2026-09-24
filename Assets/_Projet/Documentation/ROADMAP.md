@@ -156,31 +156,36 @@ Leyenda:
   * Documentación en `Documento Maestro Word`, `GDD Word`, `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md`, `KNOWN_ISSUES.md` y `AI_SESSION_LOG.md`.
   * Centralización de design tokens y estilo visual reutilizable para Fases 7.1, 8, 9 y 10.
 - [x] **7.UI.B — Living Main Menu**:
-  * Integración de la ilustración oficial de la Villa (`villa_del_chef_main_menu_background.png`) como fondo inmersivo persistente sin deformación mediante `AspectRatioFitter` (Cover strategy / EnvelopeParent).
-  * Pantalla de bienvenida "✦ TOCA PARA COMENZAR ✦" con pulso suave de alpha (0.70 a 1.00) y escala (1.00 a 1.03).
+  * Integración de la ilustración oficial de la Villa (`villa_del_chef_main_menu_background.png`) a resolución completa (1670x941 px) como fondo inmersivo persistente sin deformación mediante `AspectRatioFitter` (Cover strategy / EnvelopeParent).
+  * Pantalla de bienvenida limpia: el fondo incluye su indicador visual "Toca para comenzar", eliminando texto duplicado y utilizando un botón transparente de pantalla completa compatible con touch y mouse.
+  * Remoción segura de la copia ambigua y no referenciada `villa_del_chef_background.png`.
   * Menú principal integrado tipo cartel de madera/pergamino con botones Nueva Partida, Continuar, Opciones, Créditos, Salir (PC).
   * `MainMenuVisualController.cs` desacoplando presentación, animaciones de entrada y transiciones de la lógica de `MainMenuController.cs`.
 - [x] **7.UI.C — Ambient Character System**:
   * Spawner configurable de Friends ambientales (`AmbientCharacterSpawner.cs`, `AmbientCharacterActor.cs`) usando trajes casuales (`rnormal` + `movimientos_rnormal`).
   * 4 personajes iniciales generados inmediatamente al frame 1 distribuidos a lo largo de las rutas peatonales para vitalidad instantánea desde el segundo cero.
-  * Rutas predefinidas con waypoints (`AmbientPath.cs`, `AmbientWaypoint.cs`) trazadas sobre los adoquines reales de la ilustración oficial (Plaza Boulevard, Restaurant Front, Market Street, Garden to Fountain).
-  * Microhistorias visuales sin diálogos (Walk -> Idle -> Think -> Celebrate) orientadas por vector de movimiento (`MoveX`, `MoveY`, `Speed`, `IsThinking`, `Celebrate`).
+  * Rutas predefinidas con waypoints (`AmbientPath.cs`, `AmbientWaypoint.cs`) trazadas sobre los adoquines reales de la ilustración oficial (Plaza Boulevard, Cocina Chilena Walk, Fountain Promenade, Market to Plaza).
+  * Microhistorias visuales sin diálogos (Walk -> Idle -> Think -> Celebrate) orientadas por vector de movimiento con verificación defensiva de parámetros del Animator (`SafeSetFloat`, `SafeSetBool`, `SafeSetTrigger`).
   * Object pooling liviano (8 actores precalentados) sin allocations en runtime y exclusión mutua de Friends (0 duplicación simultánea de characterID).
   * Aislamiento total de gameplay (0 afectación a SaveData, CustomerManager, WorkerManager o roles activos).
   * Profundidad visual mediante escala basada en Y (0.70 - 1.00) y sorting coherente por coordenada vertical.
-- [ ] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`)**:
-  * Fondo persistente de la Villa con overlay oscuro/semitransparente (alpha ~0.35-0.50) para continuidad visual con el menú.
-  * Rediseño de paneles: Entrada de nombre, Selector de personaje, Confirmación de personaje, Selección de atuendo y Narrativa de bienvenida en formato pergamino/madera.
-  * Preservación estricta de lógica existente: `ResolveResumeStep`, `CanEnterRestaurant`, validación de trajes completos y exclusión de Andrés Arica `ChefWhite` incompleto.
+- [x] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`) [CIERRE TÉCNICO COMPLETO]**:
+  * Continuidad visual absoluta: Mismo fondo oficial de la Villa (`villa_del_chef_main_menu_background.png`) persistente en `03_Prologue.unity` con `AspectRatioFitter` (Cover).
+  * `AtmosphericOverlay` semitransparente con `ColorOverlayDark` (#120904, alpha 0.42) para contraste y legibilidad impecable sin ocultar la Villa.
+  * `TransitionOverlay` para transiciones suaves fade-in y fade-out entre menús y entrada al restaurante.
+  * Rediseño temático cálido en los 5 paneles (Step1 Nombre, Step2 Selector de Personaje, Step3 Confirmación, Step4 Uniformes, Step5 Narrativa de bienvenida) con tarjetas de madera y pergamino (`UIDesignTheme`).
+  * `PrologueVisualController.cs` gestionando transiciones suaves entre pasos (`AnimatePanelOpen`: alpha 0->1, scale 0.96->1 en 0.20s) suscrito a `PrologueController.OnStepChanged`.
+  * Preservación estricta de lógica existente: 100% de éxito en las 9 pruebas de `PrologueIntegrationTest.cs` (`ResolveResumeStep`, `CanEnterRestaurant`, validación de trajes completos y exclusión de Andrés Arica `ChefWhite` incompleto).
 - [~] **7.UI.E — Responsive & Mobile Safe Area**:
-  * Controlador `SafeAreaController.cs` protegiendo elementos interactivos contra notches, barras de navegación y esquinas curvas.
+  * Controlador `SafeAreaController.cs` / `SafeAreaFitter.cs` protegiendo elementos interactivos contra notches, barras de navegación y esquinas curvas.
   * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
 - [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
   * 34/34 tests automatizados ejecutados en Batchmode pasando al 100%:
-    * `SocialCastIntegrationTest`: 20/20 PASS.
-    * `PrologueIntegrationTest`: 9/9 PASS.
-    * `AmbientCharacterSystemTest`: 5/5 PASS.
+    - `AmbientCharacterSystemTest`: 5/5 PASSED.
+    - `SocialCastIntegrationTest`: 20/20 PASSED.
+    - `PrologueIntegrationTest`: 9/9 PASSED.
+  * QA visual interactivo en Game View pendiente de validación visual final por el propietario.
 
 ---
 

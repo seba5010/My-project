@@ -138,3 +138,44 @@
 * NO permitir que dos actores ambientales tengan el mismo personaje simultáneamente.
 * NO modificar los PNG originales de los personajes de Friends.
 * NO romper la lógica matemática ni los validadores de datos del juego para adaptar la UI.
+
+---
+
+## 11. Estándares Visuales del Prólogo (Fase 7.UI.D)
+
+* **Continuidad Escénica**:
+  * Emplear la misma ilustración oficial (`villa_del_chef_main_menu_background.png`) como fondo inmersivo continuo entre MainMenu y Prólogo.
+* **Atmospheric Overlay**:
+  * Color base: `UIDesignTheme.ColorOverlayDark` (`#120904`).
+  * Alpha calibrado: `0.38 – 0.46` (valor óptimo por defecto: `0.42`).
+  * `raycastTarget = false` para no interferir con clicks/toques.
+  * Permite oscurecer lo suficiente para garantizar legibilidad óptima de tipografías sin ocultar la Villa.
+* **Geometría y Dimensiones de Paneles**:
+  * Los paneles no cubren el 100% de la pantalla: se presentan como carteles/pergaminos flotantes centrados.
+  * Ancho estándar de paneles:
+    - `Step1_NameInputPanel`: 540–580 px × 360–390 px.
+    - `Step2_CharacterSelectPanel`: 760–800 px × 560–600 px.
+    - `Step3_ConfirmPanel`: 560–600 px × 400–440 px.
+    - `Step4_OutfitPanel`: 820–860 px × 560–600 px.
+    - `Step5_WelcomeStoryPanel`: 680–720 px × 460–500 px.
+  * Ancho máximo responsivo: 85% del ancho de pantalla.
+* **Previsualización de Personaje (Preview Size)**:
+  * Personaje protagonista destacado: área de 200×200 px a 240×240 px con `preserveAspect = true`.
+  * En atuendo casual de calle (`rnormal`).
+* **Tarjetas de Uniforme (Outfit Cards)**:
+  * Dos tarjetas abiertas lado a lado (`Card_ChefBlack` y `Card_ChefWhite`) con separación horizontal de 24–32 px.
+  * Cada tarjeta contiene preview de uniforme, nombre y botón de selección.
+* **Jerarquía Tipográfica**:
+  * Título de panel / H1: 24–28 px bold, `ColorTextDark` sobre pergamino o `ColorTextLight` sobre madera.
+  * Subtítulos / H2: 18–20 px, `ColorAccentWarm` o `ColorWoodDark`.
+  * Texto narrativo / Cuerpo: 16–18 px, `ColorTextDark` (alto contraste).
+  * Etiquetas de botones: 16–18 px bold, `ColorTextLight`.
+* **Tiempos de Transición**:
+  * Apertura de panel (`AnimatePanelOpen`): Alpha `0 → 1`, Escala `0.96 → 1.00`, duración `0.20s`.
+  * Cierre / Desvanecimiento: Alpha `1 → 0`, duración `0.15s`.
+  * Transición de escena (`TransitionOverlay`): Fundido a negro en `0.25s`.
+* **Comportamiento Responsivo**:
+  * `CanvasScaler`: 1920×1080 con `Match Width Or Height = 0.5`.
+  * `SafeAreaController` protegiendo los controles interactivos contra notches e islas dinámicas.
+  * Background y Overlay en modo pantalla completa sin distorsión (`AspectRatioFitter` en `EnvelopeParent`).
+

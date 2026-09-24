@@ -583,9 +583,21 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Descripción**:
   1. Fase 7.UI.D (Rediseño visual de `03_Prologue.unity` con fondo persistente y paneles temáticos) permanece expresamente reservada para la siguiente sesión según instrucciones del propietario.
   2. Fase 7.UI.E / 7.UI.F: Validación física en dispositivo real Android (APK) / iOS y GameView PlayMode interactivo.
-- **Solución Propuesta**: Ejecutar Fase 7.UI.D en la próxima iteración tras revisión y confirmación del propietario.
-- **Estado**: PENDIENTE (Fase 7.UI.D).
-- **Fecha**: 2026-09-24 (Fase 7.UI).
+- **Solución Propuesta**: Ejecutar Fase 7.UI.D con fondo persistente de la Villa (`villa_del_chef_main_menu_background.png`), overlay atmosférico semitransparente (alpha 0.42), paneles madera/pergamino, y transiciones suaves desacopladas.
+- **Estado**: RESUELTO (Fase 7.UI.D).
+- **Solución Aplicada**: Se implementó la estructura completa en `03_Prologue.unity` con `VillaBackground` (AspectRatioFitter Cover), `AtmosphericOverlay` (#120904 alpha 0.42), `TransitionOverlay`, `SafeAreaContainer` y `PrologueVisualController.cs`. Se rediseñaron los 5 paneles bajo `UIDesignTheme` (pergamino cálido, tipografías oscuras de alto contraste, botones con altura táctil mínima de 48 px) y se preservó al 100% la lógica operativa sin romper ninguna de las 9 pruebas de integración.
+- **Fecha**: 2026-09-24 (Fase 7.UI.D).
+
+---
+
+### ISSUE #051
+- **Título**: Validación final de Game View interactivo en dispositivo móvil / PlayMode interactivo.
+- **Severidad**: BAJA (Validación / QA final).
+- **Sistema**: Visual QA (`Fase 7.UI.F`).
+- **Descripción**: Las implementaciones técnicas de Fases 7.UI.A, 7.UI.B, 7.UI.C y 7.UI.D cuentan con 34/34 pruebas automatizadas verificadas con éxito en Unity Batchmode. La validación visual interactiva directa (Game View y build físico APK en Android / iOS) permanece marcada como NOT RUN / [~] para revisión manual del propietario.
+- **Solución Propuesta**: Ejecutar inspección visual interactiva en Unity Editor o generar APK para validación en dispositivo físico antes del despliegue final.
+- **Estado**: EN SEGUIMIENTO (Fase 7.UI.F).
+- **Fecha**: 2026-09-24.
 
 
 

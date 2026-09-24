@@ -907,9 +907,62 @@ Trabajo realizado:
      * `PrologueIntegrationTest`: 9/9 PASS.
      * Total: 34/34 PASS (100%).
 
-Estado de la sesión:
-COMPLETADA CON ÉXITO. Fondo oficial reemplazado y ambientación perfectamente calibrada.
 ============================================================
+AI SESSION 011
+
+Fecha:
+2026-09-24
+
+Objetivo solicitado:
+1. Corrección visual y de calidad del Main Menu:
+   - Preservación íntegra de la resolución nativa de la ilustración de fondo (1670x941 px) sin reescalado destructivo.
+   - Eliminación del texto de prompt duplicado sobre el fondo ("✦ TOCA PARA COMENZAR ✦"), dejando que la propia ilustración muestre su texto integrado con un botón transparente de pantalla completa.
+   - Auditoría y eliminación segura de la copia ambigua y no referenciada `villa_del_chef_background.png`.
+   - Verificación defensiva de parámetros del Animator (`SafeSetFloat`, `SafeSetBool`, `SafeSetTrigger`) en `AmbientCharacterActor.cs`.
+2. Implementación completa de FASE 7.UI.D — Rediseño Visual del Prólogo:
+   - Continuidad escénica con el Living Main Menu utilizando el mismo fondo oficial de la Villa (`villa_del_chef_main_menu_background.png`) con `AspectRatioFitter` (Cover mode).
+   - Incorporación de `AtmosphericOverlay` (#120904, alpha 0.42) para contraste y legibilidad óptima sin tapar la Villa.
+   - Incorporación de `TransitionOverlay` para transiciones suaves de entrada y salida a negro.
+   - Rediseño de los 5 paneles bajo `UIDesignTheme` (tarjetas cálidas de pergamino y madera, tipografía oscura de alto contraste, botones táctiles de mínimo 48 px).
+   - Desacoplamiento de lógica y presentación mediante `PrologueVisualController.cs` suscrito a `PrologueController.OnStepChanged`.
+   - Preservación estricta de toda la lógica de gameplay y 100% de éxito en tests de integración.
+
+Contexto leído:
+- Reglas de Fase 7.UI.B, 7.UI.C y 7.UI.D.
+- Escenas `01_MainMenu.unity` y `03_Prologue.unity`.
+- `PrologueController.cs`, `PrologueVisualController.cs`, `AmbientCharacterActor.cs`, `UIDesignTheme.cs`.
+
+Trabajo realizado:
+1. Bloque 1 — Corrección Main Menu:
+   - Fondo oficial `villa_del_chef_main_menu_background.png` establecido a su resolución física oficial completa de 1670x941 px (LANCZOS de alta calidad).
+   - Metadatos `.meta` configurados con FilterMode Bilinear (1) y MaxTextureSize 2048 para evitar bordes dentados.
+   - Eliminados GameObjects `PromptTextContainer` y `PromptText` en `01_MainMenu.unity`. `StartPrompt` opera como botón transparente de pantalla completa con `raycastTarget = 1` y CanvasGroup.
+   - Eliminado `villa_del_chef_background.png` tras auditar que tenía 0 referencias reales en escenas, prefabs, código y materiales.
+   - `AmbientCharacterActor.cs` actualizó sus llamadas a animadores con caché dinámico de parámetros y setters seguros (`SafeSetFloat`, `SafeSetBool`, `SafeSetTrigger`).
+2. Bloque 2 — Fase 7.UI.D Rediseño Visual del Prólogo:
+   - `03_Prologue.unity` adaptado con la jerarquía oficial: `Canvas_Prologue` -> `VillaBackground` (Cover), `AtmosphericOverlay` (alpha 0.42), `SafeAreaContainer` (con `SafeAreaFitter` y los 5 paneles temáticos) y `TransitionOverlay`.
+   - `PrologueVisualController.cs` implementado y conectado a `SafeAreaContainer`: gestiona fondo, overlay, animaciones de apertura de panel (`AnimatePanelOpen`: alpha 0->1, scale 0.96->1 en 0.20s), fundido de entrada y transición a negro al entrar al restaurante (`TransitionToScene`).
+   - `PrologueController.cs` enriquecido con el evento estático `OnStepChanged(int step)` y transición visual defensiva en `OnEnterRestaurant()`, manteniendo intactos todos los métodos y firmas previas.
+   - Estilizado de los 5 paneles a pergamino cálido (`ColorParchment`), textos en madera oscura (`ColorTextDark`) y botones con colores semánticos (`ColorAccentWarm`, `ColorSuccess`, `ColorDanger`).
+3. Compilación y Validación de Tests:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 0 advertencias.
+   - Tests en Unity Batchmode:
+     * `AmbientCharacterSystemTest`: 5/5 PASSED.
+     * `SocialCastIntegrationTest`: 20/20 PASSED.
+     * `PrologueIntegrationTest`: 9/9 PASSED.
+     * Total: 34/34 PASSED (100%).
+
+Estado de la sesión:
+COMPLETADA CON ÉXITO.
+Fase 7.UI.B: [x]
+Fase 7.UI.C: [x]
+Fase 7.UI.D: [x] (Cierre Técnico Completo)
+Fase 7.UI.E: [~]
+Fase 7.UI.F: [~]
+Fase 7.1: NO INICIADA.
+============================================================
+
 
 
 
