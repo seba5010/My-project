@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.ScriptableObjects;
@@ -38,6 +39,42 @@ namespace VillaDelChef.UI.MainMenu
         public bool IsMoving => isMoving;
         public int CurrentWaypointIndex => currentWaypointIndex;
 
+        private readonly HashSet<string> availableParams = new HashSet<string>();
+
+        private void CacheAnimatorParameters()
+        {
+            availableParams.Clear();
+            if (animator == null || animator.runtimeAnimatorController == null) return;
+            foreach (var p in animator.parameters)
+            {
+                availableParams.Add(p.name);
+            }
+        }
+
+        private void SafeSetFloat(string paramName, float value)
+        {
+            if (animator != null && animator.enabled && availableParams.Contains(paramName))
+            {
+                animator.SetFloat(paramName, value);
+            }
+        }
+
+        private void SafeSetBool(string paramName, bool value)
+        {
+            if (animator != null && animator.enabled && availableParams.Contains(paramName))
+            {
+                animator.SetBool(paramName, value);
+            }
+        }
+
+        private void SafeSetTrigger(string paramName)
+        {
+            if (animator != null && animator.enabled && availableParams.Contains(paramName))
+            {
+                animator.SetTrigger(paramName);
+            }
+        }
+
         private void Awake()
         {
             rectTransform = GetComponent<RectTransform>();
@@ -70,10 +107,12 @@ namespace VillaDelChef.UI.MainMenu
             {
                 animator.runtimeAnimatorController = characterSO.normalAnimator;
                 animator.enabled = true;
+                CacheAnimatorParameters();
             }
             else if (animator != null)
             {
                 animator.enabled = false;
+                availableParams.Clear();
             }
 
             if (currentPath != null && currentPath.Count > 0)
@@ -134,12 +173,9 @@ namespace VillaDelChef.UI.MainMenu
                     characterImage.rectTransform.localScale = scale;
                 }
 
-                if (animator != null && animator.enabled)
-                {
-                    animator.SetFloat("MoveX", moveX);
-                    animator.SetFloat("MoveY", moveY);
-                    animator.SetFloat("Speed", 1.0f);
-                }
+                SafeSetFloat("MoveX", moveX);
+                SafeSetFloat("MoveY", moveY);
+                SafeSetFloat("Speed", 1.0f);
 
                 // Desplazamiento suave entre waypoints
                 float elapsed = 0f;
@@ -158,25 +194,19 @@ namespace VillaDelChef.UI.MainMenu
                 // Pausa y microhistoria en el waypoint
                 if (targetWp.pauseDuration > 0f)
                 {
-                    if (animator != null && animator.enabled)
+                    SafeSetFloat("Speed", 0f);
+                    if (targetWp.actionOnArrival == AmbientAction.Think)
                     {
-                        animator.SetFloat("Speed", 0f);
-                        if (targetWp.actionOnArrival == AmbientAction.Think)
-                        {
-                            animator.SetBool("IsThinking", true);
-                        }
-                        else if (targetWp.actionOnArrival == AmbientAction.Celebrate)
-                        {
-                            animator.SetTrigger("Celebrate");
-                        }
+                        SafeSetBool("IsThinking", true);
+                    }
+                    else if (targetWp.actionOnArrival == AmbientAction.Celebrate)
+                    {
+                        SafeSetTrigger("Celebrate");
                     }
 
                     yield return new WaitForSeconds(targetWp.pauseDuration);
 
-                    if (animator != null && animator.enabled)
-                    {
-                        animator.SetBool("IsThinking", false);
-                    }
+                    SafeSetBool("IsThinking", false);
                 }
             }
 
@@ -220,6 +250,7 @@ namespace VillaDelChef.UI.MainMenu
             characterSO = null;
             currentPath = null;
             onRouteFinishedCallback = null;
+            availableParams.Clear();
             gameObject.SetActive(false);
         }
 
