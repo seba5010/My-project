@@ -872,10 +872,45 @@ Trabajo realizado:
    - `villa_del_chef_background.png` intacto (no modificado).
 
 Estado de la sesión:
-COMPLETADA CON ÉXITO (FASE 7.UI.B [x], FASE 7.UI.C [x]).
-Fase 7.UI: [~] (en desarrollo, Prólogo visual 7.UI.D pendiente para siguiente sesión).
-Fase 7.1: NO INICIADA.
 ============================================================
+AI SESSION 010
+
+Fecha:
+2026-09-24
+
+Objetivo solicitado:
+Reemplazo de la imagen de fondo oficial del Main Menu por la ilustración corregida provista por el propietario (`media_1790289136547.jpg`), y calibración precisa de la posición del Start Prompt y los waypoints del Sistema de Personajes Ambientales para alinearse con la nueva composición artística (kioscos Cocina Chilena y Mote con Huesillos, estatua central, fuente de piedra con escultura y adoquines de la plaza).
+
+Contexto leído:
+- Ilustración provista: 1024x576 (formato exacto 16:9), con logo integrado "Villa del Chef - Buena Comida Historias Chilenas", kiosco de Cocina Chilena a la izquierda, estatua central, kiosco de Mote con Huesillos a la derecha, fuente circular con escultura de rostro en primer plano y texto original "Toca para comenzar".
+- Escena `01_MainMenu.unity`, `AmbientCharacterSpawner.cs`, `villa_del_chef_main_menu_background.png`.
+
+Trabajo realizado:
+1. Reemplazo del asset de fondo:
+   - Se reemplazó `Assets/_Projet/Art/UI/MainMenu/villa_del_chef_main_menu_background.png` por la imagen oficial provista, convertida y optimizada a PNG sin pérdida.
+   - Preservados íntegros su `.meta` y GUID (`51ce029f247aeec4d8b842276e176d88`), garantizando cero desconexión en la escena `01_MainMenu.unity`.
+2. Calibración del Start Prompt:
+   - Se alineó `PromptTextContainer` a `AnchoredPosition: {x: 0, y: -455}` en el Canvas (1920x1080), haciéndolo coincidir con la ubicación del indicador inferior de la ilustración.
+3. Recalibración del Sistema de Personajes Ambientales (`AmbientCharacterSpawner.cs`):
+   - Mapeo de waypoints adaptado a la perspectiva y elementos de la nueva ilustración:
+     * Ruta 1 (`Plaza_Boulevard`): Cruce peatonal amplio frente a la estatua central y entre la estatua y la fuente hacia la calle de la torre roja.
+     * Ruta 2 (`Cocina_Chilena_Walk`): Paseo frente al kiosco gastronómico chileno (observando las empanadas y pasteles de choclo) hacia la plaza central.
+     * Ruta 3 (`Fountain_Promenade`): Paseo frontal en primer plano sobre los adoquines frente a la fuente de agua esculpida.
+     * Ruta 4 (`Market_To_Plaza`): Descenso desde el puesto de Mote con Huesillos bordeando la parte trasera de la fuente hacia la plaza.
+   - Ningún waypoint transita sobre el agua de la fuente, kioscos, techos ni el logo superior.
+4. Compilación y Suite de Pruebas:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 0 advertencias.
+   - Pruebas Unity:
+     * `AmbientCharacterSystemTest`: 5/5 PASS.
+     * `SocialCastIntegrationTest`: 20/20 PASS.
+     * `PrologueIntegrationTest`: 9/9 PASS.
+     * Total: 34/34 PASS (100%).
+
+Estado de la sesión:
+COMPLETADA CON ÉXITO. Fondo oficial reemplazado y ambientación perfectamente calibrada.
+============================================================
+
 
 
 

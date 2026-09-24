@@ -80,41 +80,41 @@ namespace VillaDelChef.UI.MainMenu
         {
             if (predefinedPaths != null && predefinedPaths.Count > 0) return;
 
-            // Ruta 1: Plaza Principal (Cruza adoquines inferiores frente al cartel de bienvenida)
+            // Ruta 1: Plaza Boulevard (Paseo Central frente a la estatua y entre la estatua y la fuente)
             var p1 = new AmbientPath { pathName = "Plaza_Boulevard", defaultSpeed = 50f };
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -340f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-300f, -350f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(0f, -360f), 1.5f, AmbientAction.Think));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(350f, -350f), 1.0f, AmbientAction.Celebrate));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(750f, -340f)));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-620f, -265f)));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-320f, -275f)));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-40f, -285f), 1.5f, AmbientAction.Think));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(200f, -255f)));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -155f), 1.0f, AmbientAction.Celebrate));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(670f, -135f)));
             predefinedPaths.Add(p1);
 
-            // Ruta 2: Frente al Restaurante y Cocina Abierta
-            var p2 = new AmbientPath { pathName = "Restaurant_Front", defaultSpeed = 55f };
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(700f, -220f)));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(200f, -225f), 2.0f, AmbientAction.Idle));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-120f, -220f), 1.8f, AmbientAction.Think));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-450f, -230f)));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-720f, -250f)));
+            // Ruta 2: Frente al Kiosco de Cocina Chilena hacia la plaza
+            var p2 = new AmbientPath { pathName = "Cocina_Chilena_Walk", defaultSpeed = 52f };
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-640f, -135f)));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-545f, -210f), 2.0f, AmbientAction.Think));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-395f, -285f)));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -320f), 1.5f, AmbientAction.Idle));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(15f, -375f)));
             predefinedPaths.Add(p2);
 
-            // Ruta 3: Puestos del Mercado (Panadería / Carnicería / Verdulería)
-            var p3 = new AmbientPath { pathName = "Market_Street", defaultSpeed = 48f };
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(680f, -60f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(440f, -110f), 2.2f, AmbientAction.Idle));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(280f, -180f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(80f, -270f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-500f, -360f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -370f)));
+            // Ruta 3: Paseo Frontal por los adoquines frente a la Fuente
+            var p3 = new AmbientPath { pathName = "Fountain_Promenade", defaultSpeed = 48f };
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-510f, -415f)));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -435f)));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(125f, -450f), 1.8f, AmbientAction.Celebrate));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(425f, -450f)));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(670f, -435f)));
             predefinedPaths.Add(p3);
 
-            // Ruta 4: Sendero lateral del Huerto hacia la Fuente
-            var p4 = new AmbientPath { pathName = "Garden_To_Fountain", defaultSpeed = 52f };
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-680f, -270f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-250f, -300f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(120f, -340f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(380f, -370f), 2.0f, AmbientAction.Celebrate));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(720f, -360f)));
+            // Ruta 4: Puesto Mote con Huesillos hacia la Plaza Central (rodeando la fuente por detrás)
+            var p4 = new AmbientPath { pathName = "Market_To_Plaza", defaultSpeed = 50f };
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(630f, -135f)));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -165f)));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(220f, -230f), 1.5f, AmbientAction.Think));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-95f, -265f)));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-470f, -340f)));
             predefinedPaths.Add(p4);
         }
 
