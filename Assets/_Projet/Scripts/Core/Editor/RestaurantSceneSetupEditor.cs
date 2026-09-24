@@ -14,6 +14,7 @@ using VillaDelChef.PlayerInput;
 using VillaDelChef.Progression;
 using VillaDelChef.Save;
 using VillaDelChef.UI;
+using VillaDelChef.UI.MainMenu;
 
 namespace VillaDelChef.EditorTools
 {
@@ -626,24 +627,21 @@ namespace VillaDelChef.EditorTools
             string scenePath = "Assets/_Projet/Scenes/01_MainMenu.unity";
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            // Camera
+            // 1. Camera
             GameObject camGO = new GameObject("Main Camera");
             Camera cam = camGO.AddComponent<Camera>();
             cam.orthographic = true;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.14f, 0.18f, 0.20f);
+            cam.backgroundColor = new Color(0.12f, 0.08f, 0.05f); // tono cálido acogedor
             camGO.AddComponent<AudioListener>();
 
-            // Scenery Background
-            SetupWorldBackground();
-
-            // Event System
+            // 2. Event System
             GameObject eventSystemGO = new GameObject("EventSystem");
             eventSystemGO.AddComponent<EventSystem>();
             eventSystemGO.AddComponent<StandaloneInputModule>();
 
-            // Canvas
-            GameObject canvasGO = new GameObject("Canvas");
+            // 3. Canvas_MainMenu (Scale With Screen Size 1920x1080 match 0.5)
+            GameObject canvasGO = new GameObject("Canvas_MainMenu");
             Canvas canvas = canvasGO.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
@@ -652,104 +650,193 @@ namespace VillaDelChef.EditorTools
             scaler.matchWidthOrHeight = 0.5f;
             canvasGO.AddComponent<GraphicRaycaster>();
 
-            // Safe Area Container
-            GameObject safeAreaGO = new GameObject("SafeAreaContainer");
-            safeAreaGO.transform.SetParent(canvasGO.transform, false);
-            RectTransform safeAreaRT = safeAreaGO.AddComponent<RectTransform>();
-            safeAreaRT.anchorMin = Vector2.zero;
-            safeAreaRT.anchorMax = Vector2.one;
-            safeAreaRT.offsetMin = Vector2.zero;
-            safeAreaRT.offsetMax = Vector2.zero;
-            safeAreaGO.AddComponent<SafeAreaFitter>();
+            // 4. Background (Cover strategy con AspectRatioFitter)
+            GameObject bgRootGO = new GameObject("Background");
+            bgRootGO.transform.SetParent(canvasGO.transform, false);
+            RectTransform bgRootRT = bgRootGO.AddComponent<RectTransform>();
+            bgRootRT.anchorMin = Vector2.zero;
+            bgRootRT.anchorMax = Vector2.one;
+            bgRootRT.offsetMin = Vector2.zero;
+            bgRootRT.offsetMax = Vector2.zero;
 
-            MainMenuController menu = safeAreaGO.AddComponent<MainMenuController>();
+            GameObject villaBgGO = new GameObject("VillaBackground");
+            villaBgGO.transform.SetParent(bgRootGO.transform, false);
+            RectTransform villaBgRT = villaBgGO.AddComponent<RectTransform>();
+            villaBgRT.anchorMin = Vector2.zero;
+            villaBgRT.anchorMax = Vector2.one;
+            villaBgRT.offsetMin = Vector2.zero;
+            villaBgRT.offsetMax = Vector2.zero;
 
-            // Optional Background Graphic container
-            GameObject bgGO = new GameObject("BackgroundImage");
-            bgGO.transform.SetParent(safeAreaGO.transform, false);
-            bgGO.transform.SetAsFirstSibling();
-            RectTransform bgRT = bgGO.AddComponent<RectTransform>();
-            bgRT.anchorMin = Vector2.zero;
-            bgRT.anchorMax = Vector2.one;
-            bgRT.sizeDelta = Vector2.zero;
-            Image bgImg = bgGO.AddComponent<Image>();
-            bgImg.color = new Color(0f, 0f, 0f, 0f); // transparent if no background image yet
-            Sprite mainmenuBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/MainMenu/mainmenu_background.png");
-            if (mainmenuBg != null)
+            Image villaBgImg = villaBgGO.AddComponent<Image>();
+            Sprite officialBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/MainMenu/villa_del_chef_main_menu_background.png");
+            if (officialBg != null)
             {
-                bgImg.sprite = mainmenuBg;
-                bgImg.color = Color.white;
+                villaBgImg.sprite = officialBg;
+                villaBgImg.color = Color.white;
             }
-            menu.backgroundImage = bgImg;
+            villaBgImg.raycastTarget = false;
 
-            // Exotic Title Banner with layered shadow, tropical subtitle, and badge (Centered)
-            CreateTextElement(safeAreaGO, "TitleShadow", "VILLA DEL CHEF", 76, new Vector2(0f, 258f), new Vector2(950, 110), new Color(0.18f, 0.08f, 0.02f, 0.85f));
-            CreateTextElement(safeAreaGO, "Title", "VILLA DEL CHEF", 76, new Vector2(0f, 260f), new Vector2(950, 110), new Color(1f, 0.88f, 0.25f));
+            AspectRatioFitter fitter = villaBgGO.AddComponent<AspectRatioFitter>();
+            fitter.aspectRatio = 1672f / 941f;
+            fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
 
-            CreateTextElement(safeAreaGO, "Badge", "★ OASIS CULINARIO & RESTAURANTE GOURMET ★", 20, new Vector2(0f, 195f), new Vector2(900, 35), new Color(1f, 0.65f, 0.25f));
-            CreateTextElement(safeAreaGO, "Subtitle", "🌴 ¡Cocina, Cultiva, Decora y Atiende a tus Clientes! 🍽️", 26, new Vector2(0f, 140f), new Vector2(900, 45), new Color(0.95f, 0.95f, 1f));
+            // 5. AmbientWorld
+            GameObject ambientWorldGO = new GameObject("AmbientWorld");
+            ambientWorldGO.transform.SetParent(canvasGO.transform, false);
+            RectTransform ambientWorldRT = ambientWorldGO.AddComponent<RectTransform>();
+            ambientWorldRT.anchorMin = Vector2.zero;
+            ambientWorldRT.anchorMax = Vector2.one;
+            ambientWorldRT.offsetMin = Vector2.zero;
+            ambientWorldRT.offsetMax = Vector2.zero;
 
-            // Center Menu Buttons
-            menu.continueButton = CreateButton(safeAreaGO, "ContinueBtn", "▶️ CONTINUAR", new Vector2(0f, 15f), new Vector2(320, 65), new Color(0.2f, 0.75f, 0.4f));
-            menu.playButton = CreateButton(safeAreaGO, "PlayBtn", "🍽️ NUEVA PARTIDA", new Vector2(0f, -60f), new Vector2(320, 60), new Color(0.85f, 0.55f, 0.2f));
-            menu.optionsButton = CreateButton(safeAreaGO, "OptionsBtn", "⚙️ OPCIONES", new Vector2(0f, -130f), new Vector2(320, 55), new Color(0.25f, 0.5f, 0.85f));
-            menu.creditsButton = CreateButton(safeAreaGO, "CreditsBtn", "📜 CRÉDITOS", new Vector2(0f, -195f), new Vector2(320, 55), new Color(0.45f, 0.35f, 0.75f));
-            menu.quitButton = CreateButton(safeAreaGO, "QuitBtn", "SALIR", new Vector2(0f, -260f), new Vector2(320, 50), new Color(0.75f, 0.25f, 0.25f));
+            GameObject backCharGO = new GameObject("BackCharacters");
+            backCharGO.transform.SetParent(ambientWorldGO.transform, false);
+            backCharGO.AddComponent<RectTransform>();
 
-            // New Game Confirmation Panel
-            GameObject cnfPanelGO = new GameObject("ConfirmNewGamePanel");
-            cnfPanelGO.transform.SetParent(safeAreaGO.transform, false);
-            RectTransform cnfRT = cnfPanelGO.AddComponent<RectTransform>();
-            cnfRT.anchorMin = new Vector2(0.5f, 0.5f);
-            cnfRT.anchorMax = new Vector2(0.5f, 0.5f);
-            cnfRT.sizeDelta = new Vector2(640, 320);
-            cnfRT.anchoredPosition = Vector2.zero;
-            Image cnfBg = cnfPanelGO.AddComponent<Image>();
-            cnfBg.color = new Color(0.1f, 0.12f, 0.16f, 0.98f);
+            GameObject midCharGO = new GameObject("MidCharacters");
+            midCharGO.transform.SetParent(ambientWorldGO.transform, false);
+            midCharGO.AddComponent<RectTransform>();
 
-            CreateTextElement(cnfPanelGO, "CnfText", "¿Comenzar una nueva partida?\nSe perderá el progreso guardado actual.", 24, new Vector2(0f, 40f), new Vector2(580, 120), Color.white);
-            menu.confirmNewGameBtn = CreateButton(cnfPanelGO, "ConfirmBtn", "CONFIRMAR", new Vector2(130f, -80f), new Vector2(180, 55), new Color(0.8f, 0.25f, 0.25f));
-            menu.cancelNewGameBtn = CreateButton(cnfPanelGO, "CancelBtn", "CANCELAR", new Vector2(-130f, -80f), new Vector2(180, 55), new Color(0.3f, 0.5f, 0.8f));
-            menu.confirmNewGamePanel = cnfPanelGO;
-            cnfPanelGO.SetActive(false);
+            GameObject frontCharGO = new GameObject("FrontCharacters");
+            frontCharGO.transform.SetParent(ambientWorldGO.transform, false);
+            frontCharGO.AddComponent<RectTransform>();
 
-            // Options Panel
-            GameObject optPanelGO = new GameObject("OptionsPanel");
-            optPanelGO.transform.SetParent(safeAreaGO.transform, false);
-            RectTransform optRT = optPanelGO.AddComponent<RectTransform>();
-            optRT.anchorMin = new Vector2(0.5f, 0.5f);
-            optRT.anchorMax = new Vector2(0.5f, 0.5f);
-            optRT.sizeDelta = new Vector2(650, 480);
-            optRT.anchoredPosition = Vector2.zero;
-            Image optBg = optPanelGO.AddComponent<Image>();
-            optBg.color = new Color(0.12f, 0.14f, 0.18f, 0.97f);
+            // 6. UI Root (Safe Area para no tapar controles en móviles)
+            GameObject uiRootGO = new GameObject("UI");
+            uiRootGO.transform.SetParent(canvasGO.transform, false);
+            RectTransform uiRootRT = uiRootGO.AddComponent<RectTransform>();
+            uiRootRT.anchorMin = Vector2.zero;
+            uiRootRT.anchorMax = Vector2.one;
+            uiRootRT.offsetMin = Vector2.zero;
+            uiRootRT.offsetMax = Vector2.zero;
+            uiRootGO.AddComponent<SafeAreaController>();
 
-            CreateTextElement(optPanelGO, "OptTitle", "OPCIONES", 36, new Vector2(0f, 170f), new Vector2(400, 50), Color.white);
-            CreateTextElement(optPanelGO, "MusicLabel", "Música de Fondo", 24, new Vector2(0f, 80f), new Vector2(400, 40), Color.white);
-            CreateTextElement(optPanelGO, "SFXLabel", "Efectos de Sonido", 24, new Vector2(0f, -10f), new Vector2(400, 40), Color.white);
+            // 7. StartPrompt (Toca para comenzar)
+            GameObject startPromptGO = new GameObject("StartPrompt");
+            startPromptGO.transform.SetParent(uiRootGO.transform, false);
+            RectTransform spRT = startPromptGO.AddComponent<RectTransform>();
+            spRT.anchorMin = Vector2.zero;
+            spRT.anchorMax = Vector2.one;
+            spRT.offsetMin = Vector2.zero;
+            spRT.offsetMax = Vector2.zero;
 
-            menu.closeOptionsButton = CreateButton(optPanelGO, "CloseOptBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(200, 60), new Color(0.3f, 0.5f, 0.8f));
-            menu.optionsPanel = optPanelGO;
+            Button spBtn = startPromptGO.AddComponent<Button>();
+            Image spClickImg = startPromptGO.AddComponent<Image>();
+            spClickImg.color = new Color(0, 0, 0, 0); // invisible click target
+
+            CanvasGroup spCG = startPromptGO.AddComponent<CanvasGroup>();
+
+            GameObject spTextHolder = new GameObject("PromptTextContainer");
+            spTextHolder.transform.SetParent(startPromptGO.transform, false);
+            RectTransform spthRT = spTextHolder.AddComponent<RectTransform>();
+            spthRT.anchorMin = new Vector2(0.5f, 0.5f);
+            spthRT.anchorMax = new Vector2(0.5f, 0.5f);
+            spthRT.anchoredPosition = new Vector2(0f, -380f);
+            spthRT.sizeDelta = new Vector2(500f, 60f);
+
+            Text spText = CreateTextElement(spTextHolder, "PromptText", "✦ TOCA PARA COMENZAR ✦", 28, Vector2.zero, new Vector2(480, 50), UIDesignTheme.ColorTextLight);
+            spText.fontStyle = FontStyle.Bold;
+
+            // 8. MainMenuPanel (Diseño integrado con Design System cálido, no panel tosco gigante)
+            GameObject menuPanelGO = new GameObject("MainMenuPanel");
+            menuPanelGO.transform.SetParent(uiRootGO.transform, false);
+            RectTransform mpRT = menuPanelGO.AddComponent<RectTransform>();
+            mpRT.anchorMin = new Vector2(0.5f, 0.5f);
+            mpRT.anchorMax = new Vector2(0.5f, 0.5f);
+            mpRT.sizeDelta = new Vector2(380f, 440f);
+            mpRT.anchoredPosition = new Vector2(0f, -140f);
+
+            Image mpFrameImg = menuPanelGO.AddComponent<Image>();
+            mpFrameImg.color = UIDesignTheme.ColorWoodDark;
+
+            GameObject mpInnerGO = new GameObject("InnerParchment");
+            mpInnerGO.transform.SetParent(menuPanelGO.transform, false);
+            RectTransform mpiRT = mpInnerGO.AddComponent<RectTransform>();
+            mpiRT.anchorMin = Vector2.zero;
+            mpiRT.anchorMax = Vector2.one;
+            mpiRT.offsetMin = new Vector2(6, 6);
+            mpiRT.offsetMax = new Vector2(-6, -6);
+            Image mpiImg = mpInnerGO.AddComponent<Image>();
+            mpiImg.color = new Color(UIDesignTheme.ColorParchment.r, UIDesignTheme.ColorParchment.g, UIDesignTheme.ColorParchment.b, 0.94f);
+
+            Button continueBtn = CreateThemeButton(mpInnerGO, "ContinueBtn", "▶  CONTINUAR", new Vector2(0f, 130f), new Vector2(310f, 54f), UIDesignTheme.ColorSuccess, UIDesignTheme.ColorTextLight);
+            Button playBtn = CreateThemeButton(mpInnerGO, "PlayBtn", "🍽️  NUEVA PARTIDA", new Vector2(0f, 65f), new Vector2(310f, 54f), UIDesignTheme.ColorAccentWarm, UIDesignTheme.ColorTextLight);
+            Button optionsBtn = CreateThemeButton(mpInnerGO, "OptionsBtn", "⚙️  OPCIONES", new Vector2(0f, 0f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
+            Button creditsBtn = CreateThemeButton(mpInnerGO, "CreditsBtn", "📜  CRÉDITOS", new Vector2(0f, -60f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
+            Button quitBtn = CreateThemeButton(mpInnerGO, "QuitBtn", "SALIR", new Vector2(0f, -120f), new Vector2(310f, 48f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight);
+
+            // 9. OptionsPanel
+            GameObject optPanelGO = CreateModalPanel(uiRootGO, "OptionsPanel", new Vector2(660f, 480f));
+            CreateTextElement(optPanelGO, "OptTitle", "OPCIONES", 32, new Vector2(0f, 170f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
+            CreateTextElement(optPanelGO, "MusicLabel", "Música de Fondo", 22, new Vector2(0f, 80f), new Vector2(400f, 35f), UIDesignTheme.ColorTextDark);
+            CreateTextElement(optPanelGO, "SFXLabel", "Efectos de Sonido", 22, new Vector2(0f, -10f), new Vector2(400f, 35f), UIDesignTheme.ColorTextDark);
+            Button closeOptBtn = CreateThemeButton(optPanelGO, "CloseOptBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
             optPanelGO.SetActive(false);
 
-            // Credits Panel
-            GameObject credPanelGO = new GameObject("CreditsPanel");
-            credPanelGO.transform.SetParent(safeAreaGO.transform, false);
-            RectTransform credRT = credPanelGO.AddComponent<RectTransform>();
-            credRT.anchorMin = new Vector2(0.5f, 0.5f);
-            credRT.anchorMax = new Vector2(0.5f, 0.5f);
-            credRT.sizeDelta = new Vector2(650, 480);
-            credRT.anchoredPosition = Vector2.zero;
-            Image credBg = credPanelGO.AddComponent<Image>();
-            credBg.color = new Color(0.12f, 0.14f, 0.18f, 0.97f);
-
-            CreateTextElement(credPanelGO, "CredTitle", "CRÉDITOS", 36, new Vector2(0f, 170f), new Vector2(400, 50), Color.white);
-            CreateTextElement(credPanelGO, "CredBody", "VILLA DEL CHEF\n\nDesarrollo, Diseño y Arte Pixel Art\nEquipo de Villa del Chef\n\nHecho con pasión en Unity 6", 22, new Vector2(0f, 30f), new Vector2(520, 200), new Color(0.9f, 0.9f, 0.95f));
-            menu.closeCreditsButton = CreateButton(credPanelGO, "CloseCredBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(200, 60), new Color(0.3f, 0.5f, 0.8f));
-            menu.creditsPanel = credPanelGO;
+            // 10. CreditsPanel
+            GameObject credPanelGO = CreateModalPanel(uiRootGO, "CreditsPanel", new Vector2(660f, 480f));
+            CreateTextElement(credPanelGO, "CredTitle", "CRÉDITOS", 32, new Vector2(0f, 170f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
+            CreateTextElement(credPanelGO, "CredBody", "VILLA DEL CHEF\n\nDesarrollo, Diseño y Arte Pixel Art\nEquipo de Villa del Chef\n\nHecho con pasión en Unity 6", 20, new Vector2(0f, 25f), new Vector2(520f, 200f), UIDesignTheme.ColorTextDark);
+            Button closeCredBtn = CreateThemeButton(credPanelGO, "CloseCredBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
             credPanelGO.SetActive(false);
 
-            // Audio Manager in Main Menu
+            // 11. ConfirmNewGamePanel
+            GameObject cnfPanelGO = CreateModalPanel(uiRootGO, "ConfirmNewGamePanel", new Vector2(640f, 320f));
+            CreateTextElement(cnfPanelGO, "CnfText", "¿Comenzar una nueva partida?\nSe perderá el progreso guardado actual.", 22, new Vector2(0f, 40f), new Vector2(560f, 110f), UIDesignTheme.ColorTextDark);
+            Button confirmNewGameBtn = CreateThemeButton(cnfPanelGO, "ConfirmBtn", "CONFIRMAR", new Vector2(130f, -80f), new Vector2(180f, 52f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight);
+            Button cancelNewGameBtn = CreateThemeButton(cnfPanelGO, "CancelBtn", "CANCELAR", new Vector2(-130f, -80f), new Vector2(180f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
+            cnfPanelGO.SetActive(false);
+
+            // 12. TransitionOverlay
+            GameObject transOverlayGO = new GameObject("TransitionOverlay");
+            transOverlayGO.transform.SetParent(canvasGO.transform, false);
+            RectTransform toRT = transOverlayGO.AddComponent<RectTransform>();
+            toRT.anchorMin = Vector2.zero;
+            toRT.anchorMax = Vector2.one;
+            toRT.offsetMin = Vector2.zero;
+            toRT.offsetMax = Vector2.zero;
+            Image toImg = transOverlayGO.AddComponent<Image>();
+            toImg.color = new Color(0.071f, 0.035f, 0.016f, 1f); // #120904
+            toImg.raycastTarget = false;
+
+            // 13. MainMenuSystems
+            GameObject systemsGO = new GameObject("MainMenuSystems");
+            MainMenuController menuController = systemsGO.AddComponent<MainMenuController>();
+            MainMenuVisualController visualController = systemsGO.AddComponent<MainMenuVisualController>();
+            AmbientCharacterSpawner spawner = systemsGO.AddComponent<AmbientCharacterSpawner>();
+
+            // Cableado MainMenuController
+            menuController.playButton = playBtn;
+            menuController.continueButton = continueBtn;
+            menuController.optionsButton = optionsBtn;
+            menuController.creditsButton = creditsBtn;
+            menuController.quitButton = quitBtn;
+            menuController.confirmNewGamePanel = cnfPanelGO;
+            menuController.confirmNewGameBtn = confirmNewGameBtn;
+            menuController.cancelNewGameBtn = cancelNewGameBtn;
+            menuController.optionsPanel = optPanelGO;
+            menuController.closeOptionsButton = closeOptBtn;
+            menuController.creditsPanel = credPanelGO;
+            menuController.closeCreditsButton = closeCredBtn;
+            menuController.visualController = visualController;
+
+            // Cableado MainMenuVisualController
+            visualController.villaBackgroundImage = villaBgImg;
+            visualController.backgroundAspectFitter = fitter;
+            visualController.startPromptRoot = startPromptGO;
+            visualController.startPromptCanvasGroup = spCG;
+            visualController.startPromptButton = spBtn;
+            visualController.menuButtonsPanel = mpRT;
+            visualController.transitionOverlay = toImg;
+
+            // Cableado AmbientCharacterSpawner
+            spawner.ambientContainer = midCharGO.GetComponent<RectTransform>();
+            spawner.initialAmbientCharacters = 4;
+            spawner.maxAmbientCharacters = 6;
+            spawner.spawnIntervalMin = 5.0f;
+            spawner.spawnIntervalMax = 10.0f;
+
+            // 14. Audio Manager
             GameObject audioGO = new GameObject("AudioManager");
             AudioManager audioMgr = audioGO.AddComponent<AudioManager>();
             audioMgr.musicSource = audioGO.AddComponent<AudioSource>();
@@ -758,7 +845,68 @@ namespace VillaDelChef.EditorTools
             audioMgr.buttonClickSFX = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/button_click.wav");
 
             EditorSceneManager.SaveScene(scene, scenePath);
-            Debug.Log($"[RestaurantSceneSetupEditor] 01_MainMenu scene created at {scenePath}!");
+            Debug.Log($"[RestaurantSceneSetupEditor] 01_MainMenu Living Menu scene created successfully at {scenePath}!");
+        }
+
+        private static Button CreateThemeButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color btnColor, Color textColor)
+        {
+            GameObject btnGO = new GameObject(name);
+            btnGO.transform.SetParent(parent.transform, false);
+            RectTransform rt = btnGO.AddComponent<RectTransform>();
+            rt.sizeDelta = size;
+            rt.anchoredPosition = anchoredPos;
+
+            Image img = btnGO.AddComponent<Image>();
+            img.color = btnColor;
+
+            Button btn = btnGO.AddComponent<Button>();
+
+            GameObject textGO = new GameObject("Text");
+            textGO.transform.SetParent(btnGO.transform, false);
+            RectTransform textRT = textGO.AddComponent<RectTransform>();
+            textRT.anchorMin = Vector2.zero;
+            textRT.anchorMax = Vector2.one;
+            textRT.offsetMin = new Vector2(4, 4);
+            textRT.offsetMax = new Vector2(-4, -4);
+
+            Text t = textGO.AddComponent<Text>();
+            t.text = label;
+            t.fontSize = 18;
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = textColor;
+            t.fontStyle = FontStyle.Bold;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 12;
+            t.resizeTextMaxSize = 20;
+
+            return btn;
+        }
+
+        private static GameObject CreateModalPanel(GameObject parent, string name, Vector2 size)
+        {
+            GameObject modalGO = new GameObject(name);
+            modalGO.transform.SetParent(parent.transform, false);
+            RectTransform rt = modalGO.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = size;
+            rt.anchoredPosition = Vector2.zero;
+
+            Image frameImg = modalGO.AddComponent<Image>();
+            frameImg.color = UIDesignTheme.ColorWoodDark;
+
+            GameObject innerGO = new GameObject("InnerParchment");
+            innerGO.transform.SetParent(modalGO.transform, false);
+            RectTransform innerRT = innerGO.AddComponent<RectTransform>();
+            innerRT.anchorMin = Vector2.zero;
+            innerRT.anchorMax = Vector2.one;
+            innerRT.offsetMin = new Vector2(6, 6);
+            innerRT.offsetMax = new Vector2(-6, -6);
+            Image innerImg = innerGO.AddComponent<Image>();
+            innerImg.color = UIDesignTheme.ColorParchment;
+
+            return modalGO;
         }
 
         private static void SetupWorldBackground()

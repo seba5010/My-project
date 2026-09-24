@@ -151,32 +151,36 @@ Leyenda:
 ---
 
 ## FASE 7.UI — Identidad Visual, Living Main Menu y Sistema de Diseño [~] (EN DESARROLLO)
-- [~] **7.UI.A — Diseño y Documentación**:
+- [x] **7.UI.A — Diseño y Documentación**:
   * Definición oficial del UI Design System (`UI_DESIGN_SYSTEM.md`), paleta de colores cálida/cozy (Madera, Crema, Pergamino, Verde natural, Naranja cálido).
   * Documentación en `Documento Maestro Word`, `GDD Word`, `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md`, `KNOWN_ISSUES.md` y `AI_SESSION_LOG.md`.
   * Centralización de design tokens y estilo visual reutilizable para Fases 7.1, 8, 9 y 10.
-- [ ] **7.UI.B — Living Main Menu**:
-  * Integración de la ilustración oficial de la Villa como fondo inmersivo persistente sin deformación mediante `AspectRatioFitter`.
-  * Pantalla de bienvenida "Toca para comenzar" con pulso suave de alpha y escala.
+- [x] **7.UI.B — Living Main Menu**:
+  * Integración de la ilustración oficial de la Villa (`villa_del_chef_main_menu_background.png`) como fondo inmersivo persistente sin deformación mediante `AspectRatioFitter` (Cover strategy / EnvelopeParent).
+  * Pantalla de bienvenida "✦ TOCA PARA COMENZAR ✦" con pulso suave de alpha (0.70 a 1.00) y escala (1.00 a 1.03).
   * Menú principal integrado tipo cartel de madera/pergamino con botones Nueva Partida, Continuar, Opciones, Créditos, Salir (PC).
-  * `MainMenuVisualController.cs` desacoplando presentación y animaciones de la lógica de `MainMenuController.cs`.
-- [ ] **7.UI.C — Ambient Character System**:
+  * `MainMenuVisualController.cs` desacoplando presentación, animaciones de entrada y transiciones de la lógica de `MainMenuController.cs`.
+- [x] **7.UI.C — Ambient Character System**:
   * Spawner configurable de Friends ambientales (`AmbientCharacterSpawner.cs`, `AmbientCharacterActor.cs`) usando trajes casuales (`rnormal` + `movimientos_rnormal`).
-  * Rutas predefinidas con waypoints (`AmbientPath.cs`, `AmbientWaypoint.cs`) evitando áreas inválidas (agua, techos, botones).
-  * Microhistorias visuales sin diálogos (Walk -> Idle -> Think -> Celebrate).
-  * Object pooling liviano sin allocations en runtime y exclusión mutua de Friends (0 duplicación simultánea de characterID).
+  * 4 personajes iniciales generados inmediatamente al frame 1 distribuidos a lo largo de las rutas peatonales para vitalidad instantánea desde el segundo cero.
+  * Rutas predefinidas con waypoints (`AmbientPath.cs`, `AmbientWaypoint.cs`) trazadas sobre los adoquines reales de la ilustración oficial (Plaza Boulevard, Restaurant Front, Market Street, Garden to Fountain).
+  * Microhistorias visuales sin diálogos (Walk -> Idle -> Think -> Celebrate) orientadas por vector de movimiento (`MoveX`, `MoveY`, `Speed`, `IsThinking`, `Celebrate`).
+  * Object pooling liviano (8 actores precalentados) sin allocations en runtime y exclusión mutua de Friends (0 duplicación simultánea de characterID).
   * Aislamiento total de gameplay (0 afectación a SaveData, CustomerManager, WorkerManager o roles activos).
-  * Profundidad visual mediante escala basada en Y (0.75 - 1.0) y sorting coherente.
+  * Profundidad visual mediante escala basada en Y (0.70 - 1.00) y sorting coherente por coordenada vertical.
 - [ ] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`)**:
   * Fondo persistente de la Villa con overlay oscuro/semitransparente (alpha ~0.35-0.50) para continuidad visual con el menú.
   * Rediseño de paneles: Entrada de nombre, Selector de personaje, Confirmación de personaje, Selección de atuendo y Narrativa de bienvenida en formato pergamino/madera.
   * Preservación estricta de lógica existente: `ResolveResumeStep`, `CanEnterRestaurant`, validación de trajes completos y exclusión de Andrés Arica `ChefWhite` incompleto.
-- [ ] **7.UI.E — Responsive & Mobile Safe Area**:
+- [~] **7.UI.E — Responsive & Mobile Safe Area**:
   * Controlador `SafeAreaController.cs` protegiendo elementos interactivos contra notches, barras de navegación y esquinas curvas.
-  * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC.
-- [ ] **7.UI.F — Visual QA & Criterios de Aceptación**:
+  * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
+- [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
-  * 29/29 tests automatizados existentes pasando al 100% (`SocialCastIntegrationTest` 20/20, `PrologueIntegrationTest` 9/9).
+  * 34/34 tests automatizados ejecutados en Batchmode pasando al 100%:
+    * `SocialCastIntegrationTest`: 20/20 PASS.
+    * `PrologueIntegrationTest`: 9/9 PASS.
+    * `AmbientCharacterSystemTest`: 5/5 PASS.
 
 ---
 

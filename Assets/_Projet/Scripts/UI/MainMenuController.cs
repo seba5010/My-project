@@ -38,8 +38,17 @@ namespace VillaDelChef.UI
         [Header("Scene Navigation")]
         public string restaurantSceneName = "02_Restaurant";
 
+        [Header("Visual Controller Integration")]
+        public VillaDelChef.UI.MainMenu.MainMenuVisualController visualController;
+
         private void Start()
         {
+#if UNITY_2023_1_OR_NEWER
+            if (visualController == null) visualController = FindAnyObjectByType<VillaDelChef.UI.MainMenu.MainMenuVisualController>();
+#else
+            if (visualController == null) visualController = FindObjectOfType<VillaDelChef.UI.MainMenu.MainMenuVisualController>();
+#endif
+
             if (playButton != null) playButton.onClick.AddListener(OnPlayClicked);
 
             if (continueButton != null)
@@ -114,7 +123,15 @@ namespace VillaDelChef.UI
             string targetScene = VillaDelChef.Save.SaveManager.Instance != null 
                 ? VillaDelChef.Save.SaveManager.Instance.GetTargetGameplayScene() 
                 : restaurantSceneName;
-            SceneManager.LoadScene(targetScene);
+            
+            if (visualController != null)
+            {
+                StartCoroutine(TransitionAndLoad(targetScene));
+            }
+            else
+            {
+                SceneManager.LoadScene(targetScene);
+            }
         }
 
         public void ConfirmNewGame()
@@ -132,7 +149,23 @@ namespace VillaDelChef.UI
         private void StartNewGameAndLoad()
         {
             VillaDelChef.Save.SaveManager.Instance?.StartNewGame();
-            SceneManager.LoadScene("03_Prologue");
+            if (visualController != null)
+            {
+                StartCoroutine(TransitionAndLoad("03_Prologue"));
+            }
+            else
+            {
+                SceneManager.LoadScene("03_Prologue");
+            }
+        }
+
+        private System.Collections.IEnumerator TransitionAndLoad(string targetScene)
+        {
+            if (visualController != null)
+            {
+                yield return visualController.FadeToBlackRoutine();
+            }
+            SceneManager.LoadScene(targetScene);
         }
 
         private void ShowFallbackConfirmationModal()

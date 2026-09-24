@@ -35,6 +35,8 @@ namespace VillaDelChef.UI.MainMenu
 
         public CharacterSO AssignedCharacter => characterSO;
         public bool IsActive => gameObject.activeSelf;
+        public bool IsMoving => isMoving;
+        public int CurrentWaypointIndex => currentWaypointIndex;
 
         private void Awake()
         {
@@ -43,25 +45,22 @@ namespace VillaDelChef.UI.MainMenu
             if (animator == null) animator = GetComponentInChildren<Animator>();
         }
 
-        public void Initialize(CharacterSO character, AmbientPath path, Action<AmbientCharacterActor> onFinished)
+        public void Initialize(CharacterSO character, AmbientPath path, Action<AmbientCharacterActor> onFinished, int startWaypointIndex = 0)
         {
             characterSO = character;
             currentPath = path;
             onRouteFinishedCallback = onFinished;
-            currentWaypointIndex = 0;
+            currentWaypointIndex = Mathf.Clamp(startWaypointIndex, 0, Mathf.Max(0, path != null ? path.Count - 1 : 0));
 
             if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
 
             // Configurar sprite inicial con ropa casual normal (rnormal)
             if (characterImage != null && characterSO != null)
             {
-                if (characterSO.normalPreview != null)
+                var spr = characterSO.GetPreviewSprite(CharacterOutfit.Normal, false);
+                if (spr != null)
                 {
-                    characterImage.sprite = characterSO.normalPreview;
-                }
-                else if (characterSO.normalWalkSprites != null && characterSO.normalWalkSprites.Length > 0)
-                {
-                    characterImage.sprite = characterSO.normalWalkSprites[0];
+                    characterImage.sprite = spr;
                 }
                 characterImage.preserveAspect = true;
             }
@@ -79,12 +78,15 @@ namespace VillaDelChef.UI.MainMenu
 
             if (currentPath != null && currentPath.Count > 0)
             {
-                var startWp = currentPath.GetWaypoint(0);
-                rectTransform.anchoredPosition = startWp.position;
+                var startWp = currentPath.GetWaypoint(currentWaypointIndex);
+                if (startWp != null)
+                {
+                    rectTransform.anchoredPosition = startWp.position;
+                }
                 UpdateDepthScaleAndSorting();
 
                 if (moveCoroutine != null) StopCoroutine(moveCoroutine);
-                moveCoroutine = StartCoroutine(FollowPathRoutine());
+                moveCoroutine = StartCoroutine(FollowPathRoutine(currentWaypointIndex));
             }
             else
             {
@@ -92,13 +94,14 @@ namespace VillaDelChef.UI.MainMenu
             }
         }
 
-        private IEnumerator FollowPathRoutine()
+        private IEnumerator FollowPathRoutine(int startIndex)
         {
             isMoving = true;
             moveSpeed = currentPath.defaultSpeed;
 
-            for (int i = 0; i < currentPath.Count - 1; i++)
+            for (int i = startIndex; i < currentPath.Count - 1; i++)
             {
+                currentWaypointIndex = i;
                 var targetWp = currentPath.GetWaypoint(i + 1);
                 if (targetWp == null) break;
 
@@ -107,25 +110,38 @@ namespace VillaDelChef.UI.MainMenu
                 float distance = Vector2.Distance(startPos, endPos);
                 float duration = distance / Mathf.Max(moveSpeed, 10f);
 
-                // Orientar sprite según dirección horizontal
-                float dirX = endPos.x - startPos.x;
-                float dirY = endPos.y - startPos.y;
+                // Sección 23: Determinar orientación según vector de movimiento
+                float dx = endPos.x - startPos.x;
+                float dy = endPos.y - startPos.y;
+                float moveX = 0f;
+                float moveY = 0f;
 
-                if (characterImage != null && Mathf.Abs(dirX) > 2f)
+                if (Mathf.Abs(dx) > Mathf.Abs(dy))
+                {
+                    moveX = Mathf.Sign(dx);
+                    moveY = 0f;
+                }
+                else
+                {
+                    moveX = 0f;
+                    moveY = Mathf.Sign(dy);
+                }
+
+                if (characterImage != null && Mathf.Abs(dx) > 1f)
                 {
                     Vector3 scale = characterImage.rectTransform.localScale;
-                    scale.x = (dirX < 0) ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
+                    scale.x = (dx < 0) ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
                     characterImage.rectTransform.localScale = scale;
                 }
 
                 if (animator != null && animator.enabled)
                 {
-                    animator.SetFloat("MoveX", Mathf.Sign(dirX));
-                    animator.SetFloat("MoveY", Mathf.Sign(dirY));
+                    animator.SetFloat("MoveX", moveX);
+                    animator.SetFloat("MoveY", moveY);
                     animator.SetFloat("Speed", 1.0f);
                 }
 
-                // Desplazamiento suave
+                // Desplazamiento suave entre waypoints
                 float elapsed = 0f;
                 while (elapsed < duration)
                 {
@@ -139,7 +155,7 @@ namespace VillaDelChef.UI.MainMenu
                 rectTransform.anchoredPosition = endPos;
                 UpdateDepthScaleAndSorting();
 
-                // Pausa y microhistoria en el waypoint si tiene pauseDuration
+                // Pausa y microhistoria en el waypoint
                 if (targetWp.pauseDuration > 0f)
                 {
                     if (animator != null && animator.enabled)
@@ -147,7 +163,7 @@ namespace VillaDelChef.UI.MainMenu
                         animator.SetFloat("Speed", 0f);
                         if (targetWp.actionOnArrival == AmbientAction.Think)
                         {
-                            animator.SetTrigger("Think");
+                            animator.SetBool("IsThinking", true);
                         }
                         else if (targetWp.actionOnArrival == AmbientAction.Celebrate)
                         {
@@ -156,6 +172,11 @@ namespace VillaDelChef.UI.MainMenu
                     }
 
                     yield return new WaitForSeconds(targetWp.pauseDuration);
+
+                    if (animator != null && animator.enabled)
+                    {
+                        animator.SetBool("IsThinking", false);
+                    }
                 }
             }
 

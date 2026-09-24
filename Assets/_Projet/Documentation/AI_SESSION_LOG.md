@@ -814,6 +814,68 @@ Trabajo planificado y en ejecución:
 5. Verificación y QA:
    - Compilación C# limpia (0 errores).
    - 29/29 tests de integración automáticos pasando (100% PASS).
+============================================================
+
+============================================================
+AI SESSION 009
+
+Fecha:
+2026-09-24
+
+Objetivo solicitado:
+Implementar estrictamente:
+FASE 7.UI.B — LIVING MAIN MENU
++
+FASE 7.UI.C — AMBIENT CHARACTER SYSTEM
+(NO implementar aún el rediseño del prólogo 7.UI.D ni comenzar Fases 7.1, 8, 9 o 10).
+
+HEAD Inicial:
+07e5164caecbffd1f08acb20e8ffe9ee5a9d6a7a
+
+Contexto y archivos auditados:
+- Verificación del background oficial: `Assets/_Projet/Art/UI/MainMenu/villa_del_chef_main_menu_background.png`.
+- Detección de artefacto de doble extensión de Windows (`villa_del_chef_main_menu_background.png.png`), normalizado a `villa_del_chef_main_menu_background.png` preservando su GUID (`51ce029f247aeec4d8b842276e176d88`) en `.meta` sin mutación destructiva ni recompresión.
+- Escena `01_MainMenu.unity`, `MainMenuController.cs`, `MainMenuVisualController.cs`, `AmbientCharacterSpawner.cs`, `AmbientCharacterActor.cs`, `SafeAreaController.cs`, `UIDesignTheme.cs`.
+
+Trabajo realizado:
+1. Verificación e Importación del Fondo Oficial:
+   - Identificada la ilustración oficial en alta resolución (1672x941).
+   - Configurado `AspectRatioFitter` en modo Cover (`EnvelopeParent`) manteniendo el aspect ratio original sin estiramiento ni deformación.
+2. Living Main Menu (Fase 7.UI.B):
+   - Jerarquía oficial establecida según especificación:
+     `01_MainMenu` -> `Main Camera`, `EventSystem`, `MainMenuSystems`, `Canvas_MainMenu` (`Background`, `AmbientWorld`, `UI`, `TransitionOverlay`).
+   - Pantalla de bienvenida `StartPrompt` ("✦ TOCA PARA COMENZAR ✦") con pulso armónico de alpha (0.70 a 1.00) y escala (1.00 a 1.03).
+   - Botón transparente de pantalla completa que captura tanto toque móvil como clic de ratón.
+   - Revelación suave mediante fade/scale del menú principal `MainMenuPanel`, estilizado con la paleta de `UIDesignTheme` (marcos de madera cálida, fondo pergamino y botones temáticos: Continuar, Nueva Partida, Opciones, Créditos, Salir en PC).
+   - Desacoplamiento total entre `MainMenuController.cs` (lógica) y `MainMenuVisualController.cs` (presentación y transiciones).
+3. Sistema de Personajes Ambientales (Fase 7.UI.C):
+   - Generación inmediata de 4 personajes desde el frame 1 (`initialAmbientCharacters = 4`) distribuidos en 4 rutas peatonales para vitalidad desde el segundo cero.
+   - 4 rutas trazadas sobre los adoquines reales de la ilustración: Plaza Boulevard, Restaurant Front, Market Street y Garden to Fountain.
+   - Exclusividad de trajes casuales (`rnormal` y `movimientos_rnormal`). 0 prendas de chef en el menú.
+   - Microhistorias visuales (Walk, Idle, Think, Celebrate) y cálculo direccional por vector de movimiento (`MoveX`, `MoveY`, `Speed`, `IsThinking`, `Celebrate`).
+   - Prevención estricta de duplicados mediante `HashSet<string> ActiveFriendIDs`.
+   - Object pooling liviano con 8 actores precalentados sin `Instantiate`/`Destroy` continuo.
+   - Aislamiento absoluto de gameplay: 0 alteración a `SaveData`, `CustomerManager`, `WorkerManager`, `selectedPlayerCharacterID` o `EconomyManager`.
+4. Mobile Safe Area:
+   - `SafeAreaController.cs` integrado en el contenedor `UI` para resguardar botones y modales contra notches, barras de sistema y esquinas curvas, mientras el fondo y la ambientación cubren la pantalla completa.
+5. Nueva Suite de Pruebas:
+   - Creado `AmbientCharacterSystemTest.cs` (5/5 pruebas PASSED).
+   - Verificados 34/34 tests automatizados en Unity Batchmode:
+     * `SocialCastIntegrationTest`: 20/20 PASS.
+     * `PrologueIntegrationTest`: 9/9 PASS.
+     * `AmbientCharacterSystemTest`: 5/5 PASS.
+6. C# Build:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 0 advertencias.
+7. Preservación de Assets:
+   - 0 modificaciones a PNGs fuente de Friends (`Assets/_Projet/Art/Characters/Friends/**/*.png`).
+   - `villa_del_chef_background.png` intacto (no modificado).
+
+Estado de la sesión:
+COMPLETADA CON ÉXITO (FASE 7.UI.B [x], FASE 7.UI.C [x]).
+Fase 7.UI: [~] (en desarrollo, Prólogo visual 7.UI.D pendiente para siguiente sesión).
+Fase 7.1: NO INICIADA.
+============================================================
 
 
 

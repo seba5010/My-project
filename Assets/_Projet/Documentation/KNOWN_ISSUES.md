@@ -564,16 +564,29 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 ---
 
 ### ISSUE #049
-- **Título**: Tareas pendientes de integración visual física y artefactos de arte definitivos para Living Main Menu.
-- **Severidad**: BAJA (Informativa / Diseño en progreso).
-- **Sistema**: Presentación Visual / Living Main Menu / Safe Area (`Fase 7.UI`).
+- **Título**: Integración oficial del Living Main Menu y Sistema Ambiental de Friends completada.
+- **Severidad**: BAJA (Informativa / Diseño completado).
+- **Sistema**: Presentación Visual / Living Main Menu / Ambient Characters (`Fase 7.UI.B + 7.UI.C`).
 - **Descripción**:
-  1. La ilustración oficial de la Villa del Chef debe ubicarse en `Assets/_Projet/Art/UI/MainMenu/villa_del_chef_background.png` (actualmente preparado con soporte fallback a `Assets/esenario/esenario.png` y serializado).
-  2. Sprites definitivos para paneles 9-sliced de pergamino/madera permanecen en desarrollo (la UI implementa un fallback procedural estilizado con la paleta oficial cálida sin romper la ejecución).
-  3. Validación de Safe Area en dispositivos físicos reales (Android APK / iPhone) pendiente de ejecución tras la sesión interactiva con el propietario.
-- **Solución Propuesta**: Registrar placeholders técnicos y fallback procedurales robustos en los controladores de presentación visual (`MainMenuVisualController.cs`, `SafeAreaController.cs`), manteniendo 0 errores de compilación y 100% de tests pasando.
-- **Estado**: EN PROGRESO (Fase 7.UI).
+  1. La ilustración oficial `villa_del_chef_main_menu_background.png` fue verificada, normalizada (corrigiendo doble extensión accidental de Windows `.png.png` preservando su GUID intacto) y configurada con `AspectRatioFitter` en modo Cover (`EnvelopeParent`) en `01_MainMenu.unity`.
+  2. Implementado `MainMenuVisualController.cs` con pantalla de bienvenida "✦ TOCA PARA COMENZAR ✦" (pulso suave alpha 0.70..1.00, escala 1.00..1.03), transición suave a menú integrado en madera/pergamino, y overlay de transición a negro.
+  3. Implementado `AmbientCharacterSpawner.cs` con 4 Friends iniciales generados en frame 1 sobre 4 rutas predefinidas con waypoints (Plaza, Restaurante, Mercado, Huerto a Fuente), pooling liviano (8 actores), 0 duplicados y vestuario casual exclusivo (`rnormal`).
+- **Estado**: RESUELTO (Fases 7.UI.B y 7.UI.C).
 - **Fecha**: 2026-09-24 (Fase 7.UI).
+
+---
+
+### ISSUE #050
+- **Título**: Tareas pendientes para el cierre definitivo de Fase 7.UI (Prólogo visual y validación física móvil).
+- **Severidad**: BAJA (Planificación / En espera de fase siguiente).
+- **Sistema**: Prólogo Visual / QA Responsive (`Fase 7.UI.D + 7.UI.E + 7.UI.F`).
+- **Descripción**:
+  1. Fase 7.UI.D (Rediseño visual de `03_Prologue.unity` con fondo persistente y paneles temáticos) permanece expresamente reservada para la siguiente sesión según instrucciones del propietario.
+  2. Fase 7.UI.E / 7.UI.F: Validación física en dispositivo real Android (APK) / iOS y GameView PlayMode interactivo.
+- **Solución Propuesta**: Ejecutar Fase 7.UI.D en la próxima iteración tras revisión y confirmación del propietario.
+- **Estado**: PENDIENTE (Fase 7.UI.D).
+- **Fecha**: 2026-09-24 (Fase 7.UI).
+
 
 
 

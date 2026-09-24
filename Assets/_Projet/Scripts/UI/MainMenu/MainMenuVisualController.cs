@@ -108,15 +108,27 @@ namespace VillaDelChef.UI.MainMenu
         private IEnumerator StartPromptPulseRoutine()
         {
             float period = UIDesignTheme.StartPromptPulsePeriod;
+            Transform rootTransform = startPromptRoot != null ? startPromptRoot.transform : null;
+
             while (!isMenuRevealed)
             {
+                float t = (Mathf.Sin(Time.time * (Mathf.PI * 2f / period)) + 1f) * 0.5f;
+
                 if (startPromptCanvasGroup != null)
                 {
-                    float t = (Mathf.Sin(Time.time * (Mathf.PI * 2f / period)) + 1f) * 0.5f;
-                    startPromptCanvasGroup.alpha = Mathf.Lerp(0.40f, 1.0f, t);
+                    startPromptCanvasGroup.alpha = Mathf.Lerp(0.70f, 1.0f, t);
                 }
+
+                if (rootTransform != null)
+                {
+                    float s = Mathf.Lerp(1.00f, 1.03f, t);
+                    rootTransform.localScale = new Vector3(s, s, 1.0f);
+                }
+
                 yield return null;
             }
+
+            if (rootTransform != null) rootTransform.localScale = Vector3.one;
         }
 
         public void OnStartPromptPressed()
