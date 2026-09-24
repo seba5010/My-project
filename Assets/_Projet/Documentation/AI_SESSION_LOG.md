@@ -777,6 +777,44 @@ FASE 7.0.4 CERRADA EXITOSAMENTE (98–99% técnico real / 100% batchmode automat
 Detenido formalmente sin avanzar a Fase 7.1. Esperando auditoría externa.
 ============================================================
 
+============================================================
+AI SESSION 008
+
+Fecha:
+2026-09-24
+
+Objetivo solicitado:
+FASE 7.UI — Identidad Visual, Living Main Menu y Sistema de Diseño (UI Design System). Creación oficial de la fase visual intermedia entre Fase 7 y Fase 7.1 para transformar la presentación técnica de Unity en una experiencia cozy inmersiva con una villa viva, ambientación por personajes, Safe Area móvil y rediseño de prólogo sin romper la lógica existente.
+
+HEAD Inicial:
+8bf7544bce7663670260b56c6d82e6b99e6788a4
+
+Contexto leído:
+- Código fuente de `MainMenuController.cs`, `PrologueController.cs`, `CharacterCardUI.cs`.
+- Suite de pruebas de integración (`SocialCastIntegrationTest.cs`, `PrologueIntegrationTest.cs`).
+- Convención de personajes en `CHARACTERS.md` y estructura de escenas `01_MainMenu` y `03_Prologue`.
+- Documentos Word del proyecto (`Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx`, `Villa_del_Chef_GDD.docx`).
+
+Trabajo planificado y en ejecución:
+1. Documentación integral de Fase 7.UI:
+   - Actualización de `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md`, `KNOWN_ISSUES.md`, `AI_SESSION_LOG.md`.
+   - Modificación formal de documentos Word `Documento Maestro` y `GDD` mediante `python-docx` con validación de estructura ZIP/XML.
+   - Creación del documento canónico `UI_DESIGN_SYSTEM.md` con tokens de diseño, paleta cálida (Madera, Crema, Pergamino, Verde, Naranja tostado) y directrices DO/DON'T.
+2. Arquitectura de Living Main Menu:
+   - Desacoplamiento de presentación en `MainMenuVisualController.cs` con pantalla de inicio "Toca para comenzar".
+   - Soporte para fondo inmersivo de la Villa (`AspectRatioFitter` multi-ratio).
+   - Sistema de personajes ambientales `AmbientCharacterSpawner.cs`, `AmbientCharacterActor.cs`, `AmbientPath.cs`, `AmbientWaypoint.cs`.
+   - Exclusión de uniformes de chef en el menú (solo `rnormal`).
+   - Object pooling liviano y profundidad visual por escala Y (0.75 a 1.0).
+3. Rediseño visual del Prólogo:
+   - Fondo persistente de la Villa con overlay atmosférico semitransparente (alpha 0.35–0.50).
+   - Presentación estética en pergamino y madera preservando la lógica estricta de `ResolveResumeStep` y `CanEnterRestaurant`.
+4. Mobile Safe Area:
+   - Controlador `SafeAreaController.cs` para aislamiento de elementos interactivos ante notches e islas dinámicas.
+5. Verificación y QA:
+   - Compilación C# limpia (0 errores).
+   - 29/29 tests de integración automáticos pasando (100% PASS).
+
 
 
 

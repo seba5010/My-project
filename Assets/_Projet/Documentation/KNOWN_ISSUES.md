@@ -561,6 +561,20 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Solución Aplicada**: Implementadas `ResolveResumeStep()`, `CanEnterRestaurant()`, `outfitConfirmedThisSession` y eliminación definitiva del fallback a "alex" en `PrologueController.cs`. Verificado de manera exhaustiva en la nueva suite `PrologueIntegrationTest.cs` (9/9 pruebas PASSED) y en `SocialCastIntegrationTest.cs` Suite 20.
 - **Fecha**: 2026-09-24 (Fase 7.0.4).
 
+---
+
+### ISSUE #049
+- **Título**: Tareas pendientes de integración visual física y artefactos de arte definitivos para Living Main Menu.
+- **Severidad**: BAJA (Informativa / Diseño en progreso).
+- **Sistema**: Presentación Visual / Living Main Menu / Safe Area (`Fase 7.UI`).
+- **Descripción**:
+  1. La ilustración oficial de la Villa del Chef debe ubicarse en `Assets/_Projet/Art/UI/MainMenu/villa_del_chef_background.png` (actualmente preparado con soporte fallback a `Assets/esenario/esenario.png` y serializado).
+  2. Sprites definitivos para paneles 9-sliced de pergamino/madera permanecen en desarrollo (la UI implementa un fallback procedural estilizado con la paleta oficial cálida sin romper la ejecución).
+  3. Validación de Safe Area en dispositivos físicos reales (Android APK / iPhone) pendiente de ejecución tras la sesión interactiva con el propietario.
+- **Solución Propuesta**: Registrar placeholders técnicos y fallback procedurales robustos en los controladores de presentación visual (`MainMenuVisualController.cs`, `SafeAreaController.cs`), manteniendo 0 errores de compilación y 100% de tests pasando.
+- **Estado**: EN PROGRESO (Fase 7.UI).
+- **Fecha**: 2026-09-24 (Fase 7.UI).
+
 
 
 

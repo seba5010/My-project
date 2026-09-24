@@ -148,7 +148,7 @@ namespace VillaDelChef.UI
             rt.anchoredPosition = Vector2.zero;
 
             Image bg = modalGO.AddComponent<Image>();
-            bg.color = new Color(0.1f, 0.12f, 0.16f, 0.98f);
+            bg.color = UIDesignTheme.ColorParchment;
 
             GameObject textGO = new GameObject("Text");
             textGO.transform.SetParent(modalGO.transform, false);
@@ -157,7 +157,7 @@ namespace VillaDelChef.UI
             t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             t.fontSize = 24;
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = Color.white;
+            t.color = UIDesignTheme.ColorTextDark;
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.anchoredPosition = new Vector2(0f, 40f);
             trt.sizeDelta = new Vector2(560, 120);
@@ -166,7 +166,7 @@ namespace VillaDelChef.UI
             GameObject cfmGO = new GameObject("ConfirmBtn");
             cfmGO.transform.SetParent(modalGO.transform, false);
             Image cfmBg = cfmGO.AddComponent<Image>();
-            cfmBg.color = new Color(0.8f, 0.25f, 0.25f);
+            cfmBg.color = UIDesignTheme.ColorDanger;
             Button cfmBtn = cfmGO.AddComponent<Button>();
             RectTransform cfmRT = cfmGO.GetComponent<RectTransform>();
             cfmRT.anchoredPosition = new Vector2(130f, -80f);
@@ -177,7 +177,7 @@ namespace VillaDelChef.UI
             cfmT.text = "CONFIRMAR";
             cfmT.font = t.font;
             cfmT.alignment = TextAnchor.MiddleCenter;
-            cfmT.color = Color.white;
+            cfmT.color = UIDesignTheme.ColorTextLight;
             cfmBtn.onClick.AddListener(() =>
             {
                 Destroy(modalGO);
@@ -188,7 +188,7 @@ namespace VillaDelChef.UI
             GameObject cclGO = new GameObject("CancelBtn");
             cclGO.transform.SetParent(modalGO.transform, false);
             Image cclBg = cclGO.AddComponent<Image>();
-            cclBg.color = new Color(0.3f, 0.5f, 0.8f);
+            cclBg.color = UIDesignTheme.ColorWoodBase;
             Button cclBtn = cclGO.AddComponent<Button>();
             RectTransform cclRT = cclGO.GetComponent<RectTransform>();
             cclRT.anchoredPosition = new Vector2(-130f, -80f);
@@ -199,7 +199,7 @@ namespace VillaDelChef.UI
             cclT.text = "CANCELAR";
             cclT.font = t.font;
             cclT.alignment = TextAnchor.MiddleCenter;
-            cclT.color = Color.white;
+            cclT.color = UIDesignTheme.ColorTextLight;
             cclBtn.onClick.AddListener(() => Destroy(modalGO));
         }
 

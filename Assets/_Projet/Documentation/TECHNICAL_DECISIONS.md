@@ -535,3 +535,27 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
 - **Elegida**: 3 (Resolución determinista, selección explícita y validación estricta de entrada sin fallback a Alex).
 - **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.4).
 
+---
+
+### DECISIÓN 034
+- **Título**: Identidad Visual, Living Main Menu, Ambient Character System y UI Design System Reutilizable (Fase 7.UI).
+- **Problema**:
+  1. La interfaz gráfica previa de Main Menu y Prólogo resultaba excesivamente técnica, rectangular y plana, sin transmitir la identidad acogedora ("cozy") de una villa campestre.
+  2. El menú de inicio carecía de vida ambiental previa a la interacción.
+  3. No existía un sistema estandarizado de tokens de diseño, Safe Area para pantallas con notch/islas dinámicas ni reglas de componentes para garantizar que las Fases 7.1, 8, 9 y 10 compartan la misma identidad visual.
+- **Decisión**:
+  1. **Separación de Lógica y Presentación**: Crear `MainMenuVisualController.cs` para gestionar animaciones, transiciones de paneles, fondo inmersivo y el prompt "Toca para comenzar", manteniendo intacta la lógica operativa de `MainMenuController.cs`.
+  2. **Aislamiento Total de Gameplay para Actores Ambientales**: El sistema `AmbientCharacterSpawner` y sus componentes `AmbientCharacterActor` son estrictamente decorativos. No acceden ni mutan `SaveData`, `CustomerManager`, `WorkerManager` ni roles de personajes.
+  3. **Rutas Peatonales y Waypoints vs Coordenadas Aleatorias**: Prohibir `Random.Range` para posicionar personajes en pantalla. Emplear `AmbientPath` y `AmbientWaypoint` sobre calzadas y plazas de la ilustración para evitar que aparezcan sobre tejados, agua o botones interactivos.
+  4. **Vestuario Casual Exclusivo (`rnormal`)**: Los actores ambientales usan exclusivamente ropa normal casual (`rnormal` y `movimientos_rnormal`). Quedan vetados los uniformes de chef (`rnchef`, `rbchef`) en la ambientación del menú.
+  5. **Object Pooling Liviano**: Reutilizar instancias de `AmbientCharacterActor` mediante un pool dedicado para garantizar 60 FPS estables sin recolección de basura (GC) en dispositivos móviles.
+  6. **Protección Safe Area Obligatoria**: Implementar `SafeAreaController.cs` para aislar los paneles interactivos de bordes curvos, notches y barras de navegación en iOS y Android, permitiendo que el fondo de la Villa cubra la pantalla completa (`AspectRatioFitter`).
+  7. **Design System Reutilizable**: Documentar en `UI_DESIGN_SYSTEM.md` la paleta cálida (Madera, Crema, Pergamino, Verde, Naranja tostado), métricas táctiles (mínimo 48 px), tiempos de microanimación (0.15–0.25s) y directrices DO/DON'T como estándar obligatorio para Fases 7.1 a 10.
+  8. **Cero Generación de Arte por IA en Runtime o Código**: Preservar estrictamente los assets originales y la ilustración oficial sin generación artificial ni sobrescritura de PNGs de Friends.
+- **Alternativas consideradas**:
+  1. Rediseñar la UI directamente dentro de cada script de gameplay sin desacoplar presentación ni estandarizar tokens (genera inconsistencia y deuda técnica).
+  2. Usar coordenadas aleatorias libres para personajes en el menú (alto riesgo visual de glitches y personajes flotando sobre elementos inadecuados).
+  3. Crear un sistema de diseño estandarizado con separación modular de presentación, rutas predefinidas, pooling ambiental, Safe Area y persistencia aislada.
+- **Elegida**: 3 (Living Main Menu desacoplado, sistema de diseño estandarizado y ambientación por rutas).
+- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI).
+
