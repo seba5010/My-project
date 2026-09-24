@@ -20,6 +20,8 @@ namespace VillaDelChef.UI
     {
         public static PrologueController Instance { get; private set; }
 
+        public static event System.Action<int> OnStepChanged;
+
         [Header("Screens / Steps")]
         public GameObject nameInputPanel;
         public GameObject characterSelectPanel;
@@ -253,6 +255,8 @@ namespace VillaDelChef.UI
             {
                 UpdateWelcomeStoryDisplay();
             }
+
+            OnStepChanged?.Invoke(step);
         }
 
         // ==========================================
@@ -445,7 +449,15 @@ namespace VillaDelChef.UI
             saveData.restaurantOpen = false; // REGLA OFICIAL: El restaurante inicia CERRADO tras el prólogo
             SaveManager.Instance.SaveGame();
 
-            SceneManager.LoadScene(restaurantSceneName);
+            var visual = GetComponent<PrologueVisualController>();
+            if (visual != null)
+            {
+                visual.TransitionToScene(restaurantSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(restaurantSceneName);
+            }
         }
     }
 }

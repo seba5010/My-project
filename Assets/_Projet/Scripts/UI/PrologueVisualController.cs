@@ -5,11 +5,13 @@ using UnityEngine.UI;
 namespace VillaDelChef.UI
 {
     /// <summary>
-    /// Controlador de presentación visual para el Prólogo (Fase 7.UI).
+    /// Controlador de presentación visual para el Prólogo (Fase 7.UI.D).
     /// Garantiza la continuidad visual con el Living Main Menu:
-    /// - Fondo inmersivo de la Villa con AspectRatioFitter.
-    /// - Overlay atmosférico semitransparente (alpha 0.35-0.45) para legibilidad.
-    /// - Estilo visual cálido (UIDesignTheme) y microanimaciones suaves al cambiar de paso.
+    /// - Fondo inmersivo de la Villa con AspectRatioFitter (EnvelopeParent / Cover).
+    /// - Overlay atmosférico semitransparente (alpha 0.38-0.46) para legibilidad sin tapar la Villa.
+    /// - Transición suave fade-in/fade-out con TransitionOverlay.
+    /// - Estilo visual cálido (UIDesignTheme: madera, pergamino, acentos cálidos).
+    /// - Microanimaciones suaves al cambiar de paso (Scale 0.96->1.00, Alpha 0->1 en 0.20s).
     /// No altera la lógica ni los métodos de validación de PrologueController.
     /// </summary>
     public class PrologueVisualController : MonoBehaviour
@@ -20,6 +22,10 @@ namespace VillaDelChef.UI
         public Image atmosphericOverlayImage;
         [Range(0.2f, 0.7f)] public float overlayAlpha = 0.42f;
 
+        [Header("Transition Overlay")]
+        public Image transitionOverlay;
+        public float fadeDuration = 0.25f;
+
         [Header("Panels Styling")]
         public PrologueController prologueController;
 
@@ -27,6 +33,17 @@ namespace VillaDelChef.UI
         {
             SetupBackgroundAspectFitter();
             SetupAtmosphericOverlay();
+            SetupTransitionOverlay();
+        }
+
+        private void OnEnable()
+        {
+            PrologueController.OnStepChanged += HandleStepChanged;
+        }
+
+        private void OnDisable()
+        {
+            PrologueController.OnStepChanged -= HandleStepChanged;
         }
 
         private void Start()
@@ -68,16 +85,98 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void SetupTransitionOverlay()
+        {
+            if (transitionOverlay != null)
+            {
+                transitionOverlay.color = new Color(0.071f, 0.035f, 0.016f, 1.0f); // #120904
+                StartCoroutine(FadeFromBlackRoutine());
+            }
+        }
+
+        private IEnumerator FadeFromBlackRoutine()
+        {
+            if (transitionOverlay == null) yield break;
+
+            float elapsed = 0f;
+            Color c = transitionOverlay.color;
+            while (elapsed < fadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                c.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
+                transitionOverlay.color = c;
+                yield return null;
+            }
+            c.a = 0f;
+            transitionOverlay.color = c;
+            transitionOverlay.gameObject.SetActive(false);
+        }
+
+        public void TransitionToScene(string sceneName)
+        {
+            StartCoroutine(FadeToBlackAndLoadRoutine(sceneName));
+        }
+
+        private IEnumerator FadeToBlackAndLoadRoutine(string sceneName)
+        {
+            if (transitionOverlay != null)
+            {
+                transitionOverlay.gameObject.SetActive(true);
+                float elapsed = 0f;
+                Color c = transitionOverlay.color;
+                while (elapsed < fadeDuration)
+                {
+                    elapsed += Time.deltaTime;
+                    c.a = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
+                    transitionOverlay.color = c;
+                    yield return null;
+                }
+                c.a = 1f;
+                transitionOverlay.color = c;
+            }
+
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+        }
+
+        private void HandleStepChanged(int step)
+        {
+            if (prologueController == null) return;
+            GameObject activeGO = null;
+            switch (step)
+            {
+                case 1: activeGO = prologueController.nameInputPanel; break;
+                case 2: activeGO = prologueController.characterSelectPanel; break;
+                case 3: activeGO = prologueController.confirmCharacterPanel; break;
+                case 4: activeGO = prologueController.outfitSelectPanel; break;
+                case 5: activeGO = prologueController.welcomeStoryPanel; break;
+            }
+
+            if (activeGO != null)
+            {
+                AnimatePanelOpen(activeGO.GetComponent<RectTransform>());
+            }
+        }
+
         public void ApplyVisualThemeToPanels()
         {
             if (prologueController == null) return;
 
-            // Estilizar paneles si tienen componentes Image
             StylePanel(prologueController.nameInputPanel);
             StylePanel(prologueController.characterSelectPanel);
             StylePanel(prologueController.confirmCharacterPanel);
             StylePanel(prologueController.outfitSelectPanel);
             StylePanel(prologueController.welcomeStoryPanel);
+
+            // Estilizar botones individuales de acción
+            StyleButton(prologueController.submitNameBtn, UIDesignTheme.ColorAccentWarm);
+            StyleButton(prologueController.selectCharacterBtn, UIDesignTheme.ColorAccentWarm);
+            StyleButton(prologueController.confirmCharacterBtn, UIDesignTheme.ColorSuccess);
+            StyleButton(prologueController.backToSelectionBtn, UIDesignTheme.ColorDanger);
+            StyleButton(prologueController.chooseBlackOutfitBtn, UIDesignTheme.ColorWoodBase);
+            StyleButton(prologueController.chooseWhiteOutfitBtn, UIDesignTheme.ColorWoodBase);
+            StyleButton(prologueController.enterRestaurantBtn, UIDesignTheme.ColorSuccess);
+            StyleButton(prologueController.prevCharacterBtn, UIDesignTheme.ColorWoodDark);
+            StyleButton(prologueController.nextCharacterBtn, UIDesignTheme.ColorWoodDark);
         }
 
         private void StylePanel(GameObject panel)
@@ -87,16 +186,58 @@ namespace VillaDelChef.UI
             var img = panel.GetComponent<Image>();
             if (img != null)
             {
-                // Si el fondo del panel es blanco o gris provisional, aplicar pergamino suave
-                if (img.color.a > 0.8f && (img.color.r > 0.7f || img.color.b > 0.7f))
+                // Reemplazar fondos azulados/grises rígidos por pergamino cálido o madera elegante
+                if (img.color.b > img.color.r || (img.color.r < 0.3f && img.color.g < 0.3f))
                 {
-                    img.color = new Color(UIDesignTheme.ColorParchment.r, UIDesignTheme.ColorParchment.g, UIDesignTheme.ColorParchment.b, 0.95f);
+                    img.color = new Color(UIDesignTheme.ColorParchment.r, UIDesignTheme.ColorParchment.g, UIDesignTheme.ColorParchment.b, 0.96f);
+                }
+            }
+
+            // Asegurar que los textos sobre pergamino tengan buen contraste
+            var texts = panel.GetComponentsInChildren<Text>(true);
+            foreach (var t in texts)
+            {
+                if (t == null) continue;
+                // Si el texto es blanco sobre panel pergamino, adaptarlo a ColorTextDark
+                if (t.color.r > 0.8f && t.color.g > 0.8f && t.color.b > 0.8f)
+                {
+                    // No cambiar textos de botones (que son oscuros)
+                    var parentBtn = t.GetComponentInParent<Button>();
+                    if (parentBtn == null)
+                    {
+                        t.color = UIDesignTheme.ColorTextDark;
+                    }
                 }
             }
         }
 
+        private void StyleButton(Button btn, Color baseColor)
+        {
+            if (btn == null) return;
+
+            var img = btn.GetComponent<Image>();
+            if (img != null)
+            {
+                img.color = baseColor;
+            }
+
+            var btnText = btn.GetComponentInChildren<Text>();
+            if (btnText != null)
+            {
+                btnText.color = UIDesignTheme.ColorTextLight;
+            }
+
+            var rt = btn.GetComponent<RectTransform>();
+            if (rt != null && rt.sizeDelta.y < UIDesignTheme.MinButtonHeight)
+            {
+                Vector2 s = rt.sizeDelta;
+                s.y = UIDesignTheme.MinButtonHeight;
+                rt.sizeDelta = s;
+            }
+        }
+
         /// <summary>
-        /// Aplica una animación suave de apertura sobre el panel indicado.
+        /// Aplica una animación suave de apertura sobre el panel indicado (Fase 7.UI.D — Sección 31).
         /// </summary>
         public void AnimatePanelOpen(RectTransform panelRT)
         {
