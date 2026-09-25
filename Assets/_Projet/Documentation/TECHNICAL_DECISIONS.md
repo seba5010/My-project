@@ -579,4 +579,52 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
 - **Elegida**: 3 (Controlador visual dedicado con fondo continuo de la Villa y desacoplamiento por eventos).
 - **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.D).
 
+---
+
+### DECISIÓN 036
+- **Título**: Pipeline Canónico de Spritesheets 4x16, Normalización Geométrica de Orden Visual y Animación por Software en UI Image (`AmbientSpriteAnimator.cs`).
+- **Problema**:
+  1. Los actores del Living Main Menu (`AmbientCharacterActor`) mostraban el preview estático frontal (`normalPreview`) en lugar de reproducir la animación real de caminata y microacciones de sus spritesheets `movimientos_rnormal.png`.
+  2. Las spritesheets de personajes fueron concebidas bajo la especificación canónica: 1 PNG, 4 columnas x 16 filas = 64 frames (4 frames por fila), fondo transparente, orden visual descendente de arriba hacia abajo (Fila 0 = Idle Down, Fila 1 = Walk Down ... Fila 15 = Celebrate). Sin embargo, las coordenadas internas de textura en Unity sitúan el origen (0,0) en la esquina inferior izquierda. Por tanto, leer los frames sin normalización explícita invierte verticalmente la totalidad de las animaciones.
+  3. Ni `AssetDatabase.LoadAllAssetsAtPath()` ni el orden interno de nombres numéricos garantizan el ordenamiento visual exacto.
+  4. Los componentes `Animator` nativos de Unity están diseñados para animar `SpriteRenderer.sprite`, mientras que los actores del Living Main Menu habitan dentro de un `Canvas` y renderizan sobre `UnityEngine.UI.Image.sprite`.
+- **Decisión**:
+  1. **Normalización Geométrica de Orden Canónico (`CharacterAnimationUtility.GetCanonicalSprites`)**:
+     Se implementa una función pura que ordena cualquier conjunto de sub-sprites importados basándose estrictamente en su geometría real:
+     - 1º: Y DESCENDENTE (la primera fila visual está arriba en la imagen).
+     - 2º: X ASCENDENTE (de izquierda a derecha en cada fila).
+     - Resultado garantizado: `canonical[0]` es la celda superior izquierda (IdleDown frame 0) y `canonical[63]` es la celda inferior derecha (Celebrate frame 3).
+  2. **Validación Dimensional Estricta en Pipeline**:
+     - Antes de procesar un spritesheet, se valida `textureWidth % 4 == 0` y `textureHeight % 16 == 0`.
+     - Si no se cumple, se prohíbe el corte aproximado o fraccionario, emitiendo warning descriptivo y manteniendo el asset sin mutaciones.
+     - Si el asset ya cuenta con 64 sub-sprites y geometría correcta, se preserva el archivo `.meta` sin regeneración innecesaria.
+  3. **Mapeo Canónico de Estados y Filas Oficiales**:
+     - Row 0 (frames 0..3): Idle Down (frente/rostro).
+     - Row 1 (frames 4..7): Walk Down.
+     - Row 2 (frames 8..11): Idle Up (espalda).
+     - Row 3 (frames 12..15): Walk Up.
+     - Row 4 (frames 16..19): Idle Left (perfil izquierdo).
+     - Row 5 (frames 20..23): Walk Left.
+     - Row 6 (frames 24..27): Idle Right (perfil derecho).
+     - Row 7 (frames 28..31): Walk Right.
+     - Rows 8..11 (frames 32..47): Cook Down, Cook Up, Cook Left, Cook Right.
+     - Row 12 (frames 48..51): Think.
+     - Row 13 (frames 52..55): Pickup.
+     - Row 14 (frames 56..59): Carry / Serve.
+     - Row 15 (frames 60..63): Celebrate.
+  4. **Persistencia en CharacterSO**:
+     - Campo serializado `Sprite[] normalMovementSprites = new Sprite[64]` y método `GetMovementFrames(AmbientAnimationState)` que entrega los 4 sprites correspondientes al estado.
+  5. **Animador Liviano por Software (`AmbientSpriteAnimator.cs`)**:
+     - Componente desacoplado que actualiza directamente `Image.sprite` utilizando `Time.deltaTime` sin allocations por frame.
+     - Frecuencias de cuadro estandarizadas: Idle (4 FPS), Walk (8 FPS), Think (5 FPS), Celebrate (8 FPS).
+  6. **Memoria Direccional y Desplazamiento Sincronizado**:
+     - Al caminar, `delta = endPos - startPos` determina la orientación cardinal (mostrando perfil derecho para WalkRight, perfil izquierdo para WalkLeft, espalda para WalkUp y frente para WalkDown).
+     - Se elimina cualquier inversión artificial de escala (`localScale.x = -1`) dado que la spritesheet posee filas independientes para Left y Right.
+     - Al frenar en waypoints o pausas, el personaje retiene su última orientación (WalkLeft -> IdleLeft; WalkRight -> IdleRight), evitando revertir siempre a IdleDown.
+  7. **Tratamiento Canónico de Casos Ambiguos**:
+     - `juan` (`movimientos.png`) se preserva como AMBIGUOUS sin asignación forzada a normalMovementSprites, recurriendo defensivamente al fallback de `normalPreview` con emisión de warning único.
+- **Elegida**: Especificación canónica 4x16 completa, normalización geométrica Y desc / X asc, animador liviano en Image y memoria direccional.
+- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1).
+
+
 

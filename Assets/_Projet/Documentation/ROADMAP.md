@@ -169,6 +169,18 @@ Leyenda:
   * Object pooling liviano (8 actores precalentados) sin allocations en runtime y exclusión mutua de Friends (0 duplicación simultánea de characterID).
   * Aislamiento total de gameplay (0 afectación a SaveData, CustomerManager, WorkerManager o roles activos).
   * Profundidad visual mediante escala basada en Y (0.70 - 1.00) y sorting coherente por coordenada vertical.
+- [x] **7.UI.C.1 — Canonical 4x16 Spritesheet Pipeline & Real Ambient Animation [CIERRE TÉCNICO COMPLETO]**:
+  * Especificación canónica oficial: 1 PNG, 4 columnas x 16 filas = 64 frames (4 frames por fila), fondo transparente, orden visual descendente (top-to-bottom).
+  * Normalización geométrica de orden (`CharacterAnimationUtility.cs`): 1º Y descendente (corrección de coordenadas invertidas de textura Unity), 2º X ascendente (izquierda a derecha).
+  * Validación dimensional estricta en pipeline (`textureWidth % 4 == 0` y `textureHeight % 16 == 0`); sin cortes aproximados ni celdas fraccionarias.
+  * Preservación de arte original: 0 modificaciones a PNG fuente, 0 reemplazos destructivos de `.meta`, GUIDs 100% preservados.
+  * Manejo canónico de casos ambiguos: `juan` (`movimientos.png`) preservado como AMBIGUOUS con fallback a `normalPreview` y advertencia única; `andres_arica` no ChefWhite.
+  * `CharacterSO.cs` serializa `Sprite[] normalMovementSprites` (64 frames) y provee `GetMovementFrames(AmbientAnimationState)` con acceso a los 4 frames exactos por estado.
+  * Animador por software en UI Image (`AmbientSpriteAnimator.cs`): renderiza directamente en `UnityEngine.UI.Image.sprite` a 4 FPS (Idle), 8 FPS (Walk), 5 FPS (Think), 8 FPS (Celebrate) sin allocations en runtime.
+  * Memoria direccional en `AmbientCharacterActor.cs`: detención mantiene la última orientación (`WalkLeft` -> `IdleLeft`, `WalkRight` -> `IdleRight`, `WalkUp` -> `IdleUp`, `WalkDown` -> `IdleDown`).
+  * Microhistorias Think (fila visual 13 / frames 48-51) y Celebrate (fila visual 16 / frames 60-63) con retorno fluido al Idle de orientación previa.
+  * Reciclaje en Object Pool: `DeactivateAndReset()` limpia frames, sprites, animadores y estados residuales.
+  * Suite ampliada a 12 pruebas automatizadas en `AmbientCharacterSystemTest.cs` (12/12 PASS).
 - [x] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`) [CIERRE TÉCNICO COMPLETO]**:
   * Continuidad visual absoluta: Mismo fondo oficial de la Villa (`villa_del_chef_main_menu_background.png`) persistente en `03_Prologue.unity` con `AspectRatioFitter` (Cover).
   * `AtmosphericOverlay` semitransparente con `ColorOverlayDark` (#120904, alpha 0.42) para contraste y legibilidad impecable sin ocultar la Villa.

@@ -179,3 +179,46 @@
   * `SafeAreaController` protegiendo los controles interactivos contra notches e islas dinámicas.
   * Background y Overlay en modo pantalla completa sin distorsión (`AspectRatioFitter` en `EnvelopeParent`).
 
+---
+
+## 12. Estándares del Pipeline Canónico de Spritesheets 4x16 y Animación Ambiental (Fase 7.UI.C.1)
+
+* **Especificación Canónica Oficial**:
+  * 1 sola imagen PNG por spritesheet de movimiento.
+  * Cuadrícula canónica: 4 columnas × 16 filas = 64 frames (4 frames por fila).
+  * Fondo estrictamente transparente.
+  * Orden visual descendente (arriba hacia abajo).
+* **Mapeo de Filas y Estados**:
+  * Fila 0 (Frames 0..3): Idle Down (frente/rostro visible).
+  * Fila 1 (Frames 4..7): Walk Down.
+  * Fila 2 (Frames 8..11): Idle Up (espalda visible).
+  * Fila 3 (Frames 12..15): Walk Up.
+  * Fila 4 (Frames 16..19): Idle Left (perfil izquierdo).
+  * Fila 5 (Frames 20..23): Walk Left.
+  * Fila 6 (Frames 24..27): Idle Right (perfil derecho).
+  * Fila 7 (Frames 28..31): Walk Right.
+  * Filas 8..11 (Frames 32..47): Cook Down, Cook Up, Cook Left, Cook Right.
+  * Fila 12 (Frames 48..51): Think (pausas y microhistorias reflexivas).
+  * Fila 13 (Frames 52..55): Pickup.
+  * Fila 14 (Frames 56..59): Carry / Serve.
+  * Fila 15 (Frames 60..63): Celebrate (microhistorias de alegría).
+* **Normalización Geométrica de Orden (`CharacterAnimationUtility.cs`)**:
+  * Origen en Unity: inferior-izquierdo.
+  * Algoritmo de orden canónico: 1º Y Descendente (filas superiores primero), 2º X Ascendente (izquierda a derecha).
+* **Pivots**:
+  * Bottom Center (`x = 0.5, y = 0.0`) idéntico en las 64 celdas para evitar saltos en los pies.
+* **Frecuencias de Cuadro (FPS)**:
+  * Idle: 4 FPS (bucle continuo).
+  * Walk: 8 FPS (bucle continuo).
+  * Think: 5 FPS (bucle durante pausa).
+  * Celebrate: 8 FPS (1 ciclo completo, retorno a Idle).
+* **Animación en UI Image (`AmbientSpriteAnimator.cs`)**:
+  * Renderizado directo sobre `UnityEngine.UI.Image.sprite` utilizando `Time.deltaTime`.
+  * Sin dependencias de componentes Animator de SpriteRenderer.
+  * 0 allocations en Update.
+* **Memoria Direccional y Orientación**:
+  * Detección por vector de desplazamiento: derecha (`delta.x > 0`), izquierda (`delta.x < 0`), arriba (`delta.y > 0`), abajo (`delta.y < 0`).
+  * Sin flip horizontal artificial (`localScale.x = -1`), preservando las filas nativas independientes de Left y Right.
+  * Al frenar, retiene la última orientación cardinal (`WalkRight` -> `IdleRight`, `WalkLeft` -> `IdleLeft`, `WalkUp` -> `IdleUp`, `WalkDown` -> `IdleDown`).
+
+

@@ -963,6 +963,83 @@ Fase 7.UI.F: [~]
 Fase 7.1: NO INICIADA.
 ============================================================
 
+============================================================
+FECHA: 2026-09-24
+SESIÓN: FASE 7.UI.C.1 — PIPELINE CANÓNICO DE SPRITESHEETS 4x16 + ANIMACIÓN AMBIENTAL REAL
+RAMA: main
+ESTADO: COMPLETADA CON ÉXITO (CIERRE TÉCNICO COMPLETO)
+============================================================
+
+Contexto leído:
+- Especificación canónica oficial de spritesheets: 1 solo PNG, 4 columnas x 16 filas = 64 frames (4 frames por fila), fondo transparente, orden visual superior->inferior.
+- Problema crítico de origen de textura Unity (0,0 abajo-izquierda vs 0,0 visual arriba-izquierda).
+- Desacople de renderizado: actores ambientales en Canvas requieren animar UnityEngine.UI.Image.sprite, no Animator de SpriteRenderer.
+- Regla de no mutación destructiva de PNG fuente (0 archivos modificados) ni .meta existentes.
+- Gestión canónica de casos ambiguos: Juan (movimientos.png) y Andrés Arica (andres_rbnormal no es ChefWhite).
+
+Trabajo realizado:
+1. Auditoría Completa de Friends:
+   - 19 carpetas de Friends auditadas físicamente.
+   - Dimensiones físicas y metadatos de slicing verificados: 0 PNG modificados, 0 archivos .meta reemplazados destructivamente.
+   - Clasificación: PASS (18 Friends con 64 rects y orden 4x16 normalizable), AMBIGUOUS (Juan, únicamente movimientos.png sin sufijo de vestuario), INCOMPLETE (0 en ejecución de datos), MISSING (0).
+2. Núcleo Canónico de Normalización y Geometría (`CharacterAnimationUtility.cs`):
+   - Creado en `VillaDelChef.Core`.
+   - Implementada función estática pura `GetCanonicalSprites(IList<Sprite> importedSprites)` con ordenamiento 1º Y Descendente (filas visuales superiores primero) y 2º X Ascendente (columnas izquierda a derecha).
+   - Mapeo canónico exacto: Row 0..15 mapeado a IdleDown, WalkDown, IdleUp, WalkUp, IdleLeft, WalkLeft, IdleRight, WalkRight, CookDown, CookUp, CookLeft, CookRight, Think, Pickup, CarryServe, Celebrate.
+   - Funciones auxiliares de dirección (`GetDirectionFromDelta`), cálculo cardinal y validación de geometría (`ValidateCanonicalGeometry`).
+3. Animador por Software para UI Image (`AmbientSpriteAnimator.cs`):
+   - Creado en `VillaDelChef.UI.MainMenu`.
+   - Controla `targetImage.sprite` directamente con `Time.deltaTime` y cero allocations por frame en Update.
+   - Frecuencias canónicas: Idle (4 FPS), Walk (8 FPS), Think (5 FPS), Celebrate (8 FPS).
+   - Manejo de bucles (Idle/Walk), ciclos únicos no-looping con callback (Celebrate) y avance determinista (`UpdateAnimation(dt)`).
+4. Persistencia en `CharacterSO.cs`:
+   - Serializado `Sprite[] normalMovementSprites` (64 frames canónicos).
+   - Métodos `HasCanonicalMovementSprites` y `GetMovementFrames(AmbientAnimationState)` retornando los 4 frames específicos del estado.
+   - Serializados los 64 frames en los 18 CharacterSOs de Friends en `Resources/Characters/`.
+   - `juan.asset` configurado con `normalMovementSprites: []` como caso ambiguo con advertencia única en consola.
+5. Control y Comportamiento en `AmbientCharacterActor.cs`:
+   - Integrado `AmbientSpriteAnimator` sobre `characterImage`.
+   - `Initialize()` prioriza 64 frames de movimiento canónico; fallback defensivo a `normalPreview` con emisión única de advertencia por ID de personaje.
+   - Eliminado flip artificial en `localScale.x = -1` (las spritesheets poseen filas nativas independientes para Left y Right).
+   - Desplazamiento simultáneo: traslación suave de RectTransform y animación de frames en paralelo.
+   - Memoria direccional: al detenerse en waypoints, el personaje mantiene su orientación previa (`WalkRight` -> `IdleRight`, `WalkLeft` -> `IdleLeft`, `WalkUp` -> `IdleUp`, `WalkDown` -> `IdleDown`).
+   - Microhistorias: Think (fila 13 / frames 48-51) y Celebrate (fila 16 / frames 60-63) ejecutan sus ciclos y retornan limpiamente al Idle de su última dirección.
+   - Reciclaje en Object Pool: `DeactivateAndReset()` limpia frames, sprites, animadores, rutas y estados residuales.
+6. Spawner Ambiental (`AmbientCharacterSpawner.cs`):
+   - Procedural actor fallback incluye automáticamente `AmbientSpriteAnimator`.
+   - `GetAvailableCandidates()` prioriza personajes con 64 frames canónicos de movimiento.
+7. Pipeline de Editor (`CharacterPipelineEditor.cs`):
+   - `ConfigureMovementSpritesheet()` valida estrictamente `textureWidth % 4 == 0` y `textureHeight % 16 == 0`, prohibiendo celdas fraccionarias.
+   - Si el asset ya cuenta con 64 sub-sprites y geometría correcta, no regenera .meta innecesariamente.
+   - `BuildOutfitAnimator()` y base de datos ordenan AnimationClips mediante `CharacterAnimationUtility.GetCanonicalSprites()`.
+8. Suite de Pruebas Automatizadas (`AmbientCharacterSystemTest.cs`):
+   - Ampliada de 5 a 12 pruebas completas:
+     * Test 1: CharacterSOs válidos en Resources (PASS).
+     * Test 2: Previews casuales rnormal exclusivos (PASS).
+     * Test 3: No duplicación en spawner (PASS).
+     * Test 4: Límite máximo de actores respetado (PASS).
+     * Test 5: Aislamiento absoluto de SaveData (PASS).
+     * Test 6: Normalización canónica de orden de rects Y desc / X asc (PASS).
+     * Test 7: Mapeo de estados y filas oficiales 4x16 (PASS).
+     * Test 8: Animación frame-a-frame y bucle a 8 FPS (PASS).
+     * Test 9: Retención direccional Idle sin reinicio a IdleDown (PASS).
+     * Test 10: Microacción Think (48-51) y retorno a Idle (PASS).
+     * Test 11: Microacción Celebrate (60-63) ciclo único y callback (PASS).
+     * Test 12: Limpieza profunda de pooling en actor (PASS).
+9. Documentación y Documentos Word:
+   - Actualizados `Villa_del_Chef_GDD.docx` y `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx`.
+   - Actualizados `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md`, `KNOWN_ISSUES.md`, `UI_DESIGN_SYSTEM.md`.
+10. Compilación y Calidad:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 0 advertencias.
+
+Estado de la fase:
+Fase 7.UI.C.1: [x] CIERRE TÉCNICO COMPLETO
+Fase 7.UI.F: [~] (PlayMode interactivo pendiente de visualización por el propietario)
+Fase 7.1: NO INICIADA (STOP estricto).
+============================================================
+
+
 
 
 

@@ -599,6 +599,27 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Estado**: EN SEGUIMIENTO (Fase 7.UI.F).
 - **Fecha**: 2026-09-24.
 
+---
+
+### ISSUE #052
+- **Título**: Actores ambientales del Living Main Menu utilizaban sprite frontal estático `normalPreview` en lugar de spritesheets canónicas animadas `movimientos_rnormal.png`.
+- **Severidad**: ALTA (Regresión visual de vitalidad en menú principal).
+- **Sistema**: Living Main Menu / Animación UI / Spritesheets (`AmbientCharacterActor.cs`, `AmbientSpriteAnimator.cs`, `CharacterAnimationUtility.cs`, `CharacterSO.cs`).
+- **Descripción**:
+  1. `AmbientCharacterActor` inicializaba y mantenía el sprite preview frontal estático (`normalPreview`), y sus componentes `Animator` intentaban controlar `SpriteRenderer.sprite` sin afectar a `UnityEngine.UI.Image.sprite` dentro del Canvas.
+  2. Las spritesheets 4x16 fueron diseñadas con orden visual de arriba a abajo (Row 0 = Idle Down, Row 1 = Walk Down ... Row 15 = Celebrate). Al tener Unity el origen de texturas en la esquina inferior izquierda, cualquier lectura sin normalización explícita invertía verticalmente las filas de animación.
+  3. No existía un campo serializado en `CharacterSO` para acceder a los 64 frames canónicos de movimiento, ni un animador liviano en software para UI Image.
+- **Solución Propuesta**:
+  Implementar el pipeline canónico 4x16 (`Fase 7.UI.C.1`):
+  1. `CharacterAnimationUtility.GetCanonicalSprites()` ordenando por Y descendente y X ascendente.
+  2. `AmbientSpriteAnimator.cs` controlando `Image.sprite` a 4 FPS (Idle), 8 FPS (Walk), 5 FPS (Think), 8 FPS (Celebrate) sin allocations en Update.
+  3. `CharacterSO.normalMovementSprites` serializando los 64 frames y `GetMovementFrames(state)` proveyendo los 4 frames por estado.
+  4. Retención direccional Idle en `AmbientCharacterActor.cs` (WalkLeft -> IdleLeft, WalkRight -> IdleRight).
+  5. Fallback a `normalPreview` con advertencia única si no cuenta con 64 frames (ej. Juan por asset ambiguo).
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Creados `CharacterAnimationUtility.cs` y `AmbientSpriteAnimator.cs`. Actualizados `CharacterSO.cs`, `AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs` y `CharacterPipelineEditor.cs`. Serializados los 64 frames canónicos en los 18 CharacterSO de Friends y preservado Juan como ambiguo. Ampliada la suite de tests a 12 pruebas en `AmbientCharacterSystemTest.cs` (12/12 PASSED).
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1).
+
 
 
 
