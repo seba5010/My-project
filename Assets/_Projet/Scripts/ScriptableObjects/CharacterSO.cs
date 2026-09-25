@@ -145,6 +145,7 @@ namespace VillaDelChef.ScriptableObjects
                 return true;
             }
 
+            // Para personajes canónicos: se verifica que los 16 frames de Walk e Idle estén completos
             if (normalMovementSprites.Length < 32)
             {
                 errorReason = $"Cantidad insuficiente de frames ({normalMovementSprites.Length} < 32).";
@@ -164,9 +165,34 @@ namespace VillaDelChef.ScriptableObjects
         }
 
         /// <summary>
-        /// Comprueba si el personaje posee una colección válida de frames de movimiento para ambientación y gameplay.
+        /// Contrato canónico oficial (Fase 7.UI.C.1F / Sección 52):
+        /// Requiere estrictamente que normalMovementSprites contenga exactamente 64 sprites y ninguno sea nulo.
+        /// No se consideran 32 frames ni hojas reducidas como canónicas completas.
         /// </summary>
-        public bool HasCanonicalMovementSprites => HasValidWalkAndIdle(out _);
+        public bool HasCanonicalMovementSprites
+        {
+            get
+            {
+                if (normalMovementSprites == null || normalMovementSprites.Length != 64)
+                    return false;
+                for (int i = 0; i < 64; i++)
+                {
+                    if (normalMovementSprites[i] == null) return false;
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Comprueba si el personaje posee un set válido y utilizable de movimiento
+        /// (canónico de 64 frames o personalizado con Walk e Idle verificados).
+        /// </summary>
+        public bool HasValidMovementSprites => HasCanonicalMovementSprites || (HasCustomLayout && HasValidWalkAndIdle());
+
+        /// <summary>
+        /// Determina si el personaje es elegible para participar como transeúnte ambiental en el Main Menu.
+        /// </summary>
+        public bool IsAmbientEligible => HasValidMovementSprites && (extractionProfile == null || extractionProfile.ambientEligible);
 
         public bool TryGetCustomSequence(CharacterAction action, CharacterDirection direction, out int[] indices)
         {
@@ -201,6 +227,22 @@ namespace VillaDelChef.ScriptableObjects
                     if (idx < 0 || idx >= normalMovementSprites.Length || normalMovementSprites[idx] == null) return false;
                 }
                 return true;
+            }
+
+            // Comprobar si el perfil de extracción define un override para la secuencia de caminata
+            if (action == CharacterAction.Walk && extractionProfile != null)
+            {
+                int[] profSeq = extractionProfile.GetWalkSequence(direction);
+                if (profSeq != null && profSeq.Length > 0)
+                {
+                    if (normalMovementSprites == null) return false;
+                    for (int i = 0; i < profSeq.Length; i++)
+                    {
+                        int idx = profSeq[i];
+                        if (idx < 0 || idx >= normalMovementSprites.Length || normalMovementSprites[idx] == null) return false;
+                    }
+                    return true;
+                }
             }
 
             int start = CharacterAnimationResolver.GetStartFrame(action, direction);
@@ -277,6 +319,30 @@ namespace VillaDelChef.ScriptableObjects
                     return frames;
                 }
                 return null;
+            }
+
+            // Comprobar si el perfil de extracción define un override de secuencia para caminata
+            if (action == CharacterAction.Walk && extractionProfile != null)
+            {
+                int[] profSeq = extractionProfile.GetWalkSequence(direction);
+                if (profSeq != null && profSeq.Length > 0)
+                {
+                    if (normalMovementSprites == null) return null;
+                    for (int i = 0; i < profSeq.Length; i++)
+                    {
+                        int idx = profSeq[i];
+                        if (idx < 0 || idx >= normalMovementSprites.Length || normalMovementSprites[idx] == null)
+                        {
+                            return null;
+                        }
+                    }
+                    Sprite[] customFrames = new Sprite[profSeq.Length];
+                    for (int i = 0; i < profSeq.Length; i++)
+                    {
+                        customFrames[i] = normalMovementSprites[profSeq[i]];
+                    }
+                    return customFrames;
+                }
             }
 
             int start = CharacterAnimationResolver.GetStartFrame(action, direction);

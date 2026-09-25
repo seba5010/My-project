@@ -65,6 +65,33 @@ namespace VillaDelChef.ScriptableObjects
         public ProfileValidationStatus validationStatus = ProfileValidationStatus.Valid;
         public bool ambientEligible = true;
 
+        [Header("Walk Sequence Overrides (Fase 7.UI.C.1F)")]
+        [Tooltip("Secuencia opcional de frames para Walk Down (por defecto: 4, 5, 6, 7). Si está vacía, usa el orden canónico.")]
+        public int[] walkDownSequence;
+        [Tooltip("Secuencia opcional de frames para Walk Up (por defecto: 12, 13, 14, 15).")]
+        public int[] walkUpSequence;
+        [Tooltip("Secuencia opcional de frames para Walk Left (por defecto: 20, 21, 22, 23).")]
+        public int[] walkLeftSequence;
+        [Tooltip("Secuencia opcional de frames para Walk Right (por defecto: 28, 29, 30, 31).")]
+        public int[] walkRightSequence;
+
+        public int[] GetWalkSequence(VillaDelChef.Core.CharacterDirection direction)
+        {
+            switch (direction)
+            {
+                case VillaDelChef.Core.CharacterDirection.Down:
+                    return (walkDownSequence != null && walkDownSequence.Length > 0) ? walkDownSequence : null;
+                case VillaDelChef.Core.CharacterDirection.Up:
+                    return (walkUpSequence != null && walkUpSequence.Length > 0) ? walkUpSequence : null;
+                case VillaDelChef.Core.CharacterDirection.Left:
+                    return (walkLeftSequence != null && walkLeftSequence.Length > 0) ? walkLeftSequence : null;
+                case VillaDelChef.Core.CharacterDirection.Right:
+                    return (walkRightSequence != null && walkRightSequence.Length > 0) ? walkRightSequence : null;
+                default:
+                    return null;
+            }
+        }
+
         [Header("Manual Overrides")]
         public List<FrameOverride> manualOverrides = new List<FrameOverride>();
 
