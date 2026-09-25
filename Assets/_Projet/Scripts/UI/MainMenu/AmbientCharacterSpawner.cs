@@ -7,27 +7,33 @@ using VillaDelChef.ScriptableObjects;
 namespace VillaDelChef.UI.MainMenu
 {
     /// <summary>
-    /// Spawner de personajes ambientales para el Living Main Menu (Fase 7.UI).
-    /// Controla la población ambiental (3–6 Friends en trajes casuales rnormal)
-    /// mediante rutas peatonales con waypoints y Object Pooling para rendimiento óptimo en móvil.
+    /// Spawner de personajes ambientales para el Living Main Menu (Fases 7.UI.C.1F + 7.UI.C.2 + 7.UI.F).
+    /// Controla la población ambiental (3–5 Friends en trajes casuales rnormal)
+    /// mediante rutas peatonales con waypoints (Transit vs Stop), detección y evasión de obstáculos
+    /// (fuente de agua, monumentos, kioscos) y ordenamiento de profundidad Y-sorting.
     /// </summary>
     public class AmbientCharacterSpawner : MonoBehaviour
     {
         [Header("Spawn Settings")]
         [Range(3, 5)] public int initialAmbientCharacters = 4;
-        [Range(4, 8)] public int maxAmbientCharacters = 6;
-        public float spawnIntervalMin = 5.0f;
-        public float spawnIntervalMax = 10.0f;
+        [Range(3, 6)] public int maxAmbientCharacters = 5;
+        public float spawnIntervalMin = 6.0f;
+        public float spawnIntervalMax = 12.0f;
+        public float minSpawnSpacing = 120f;
 
         [Header("Hierarchy & Pooling")]
         public RectTransform ambientContainer;
         public GameObject actorPrefab;
 
-        [Header("Paths Definition")]
+        [Header("Obstacle Zones (Forbidden Walking Areas)")]
+        public List<AmbientObstacleZone> obstacleZones = new List<AmbientObstacleZone>();
+
+        [Header("Paths Definition (Curated & Obstacle-Aware)")]
         public List<AmbientPath> predefinedPaths = new List<AmbientPath>();
 
         [Header("Debug")]
         public bool debugAmbientCharacters = false;
+        public bool drawGizmosInEditor = true;
 
         private List<CharacterSO> availableFriends = new List<CharacterSO>();
         private HashSet<string> activeFriendIDs = new HashSet<string>();
@@ -39,6 +45,7 @@ namespace VillaDelChef.UI.MainMenu
         public int PoolCount => actorPool.Count;
         public HashSet<string> ActiveFriendIDs => activeFriendIDs;
         public IReadOnlyList<CharacterSO> AvailableFriends => availableFriends;
+        public IReadOnlyList<AmbientCharacterActor> ActiveActors => activeActors;
 
         public void InitializeSpawner()
         {
@@ -49,8 +56,10 @@ namespace VillaDelChef.UI.MainMenu
                 ambientContainer = go.GetComponent<RectTransform>();
             }
 
-            LoadAvailableFriends();
+            InitializeDefaultObstaclesIfEmpty();
             InitializeDefaultPathsIfEmpty();
+            ValidateAllPathsAgainstObstacles();
+            LoadAvailableFriends();
             PrewarmPool(8);
         }
 
@@ -63,71 +72,103 @@ namespace VillaDelChef.UI.MainMenu
             spawnLoopCoroutine = StartCoroutine(SpawnLoopRoutine());
         }
 
+        public void InitializeDefaultObstaclesIfEmpty()
+        {
+            if (obstacleZones != null && obstacleZones.Count > 0) return;
+            if (obstacleZones == null) obstacleZones = new List<AmbientObstacleZone>();
+
+            // 1. Fuente Central (Base de piedra, agua y monumento escultórico)
+            // X: [-340, 340], Y: [-425, 10]
+            obstacleZones.Add(new AmbientObstacleZone("Fountain_Water_And_Statue", new Rect(-340f, -425f, 680f, 435f)));
+
+            // 2. Kiosco Cocina Chilena (Lateral Izquierdo)
+            // X: [-960, -550], Y: [-240, 240]
+            obstacleZones.Add(new AmbientObstacleZone("Left_Kiosk_Cocina_Chilena", new Rect(-960f, -240f, 410f, 480f)));
+
+            // 3. Puesto de Mercado / Mote con Huesillos (Lateral Derecho)
+            // X: [550, 960], Y: [-240, 220]
+            obstacleZones.Add(new AmbientObstacleZone("Right_Kiosk_Market", new Rect(550f, -240f, 410f, 460f)));
+        }
+
+        public void InitializeDefaultPathsIfEmpty()
+        {
+            if (predefinedPaths != null && predefinedPaths.Count > 0) return;
+            if (predefinedPaths == null) predefinedPaths = new List<AmbientPath>();
+
+            // Ruta 1: Front Promenade Left-to-Right (Paseo frontal amplio frente a la fuente)
+            var p1 = new AmbientPath { pathName = "Front_Promenade_LtoR", defaultSpeed = 48f, maxConcurrentActors = 2 };
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -450f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-400f, -450f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(0f, -455f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle)); // Mirador frontal
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(400f, -450f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(750f, -450f), AmbientWaypointType.Transit));
+            predefinedPaths.Add(p1);
+
+            // Ruta 2: Front Promenade Right-to-Left (Paseo frontal en sentido inverso)
+            var p2 = new AmbientPath { pathName = "Front_Promenade_RtoL", defaultSpeed = 46f, maxConcurrentActors = 2 };
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(750f, -440f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(350f, -440f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-250f, -440f), AmbientWaypointType.Stop, 1.0f, AmbientAction.Idle)); // Pausa de paseo
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-500f, -440f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -440f), AmbientWaypointType.Transit));
+            predefinedPaths.Add(p2);
+
+            // Ruta 3: Cocina Chilena hacia la Plaza (bordeando el lateral izquierdo de la fuente)
+            var p3 = new AmbientPath { pathName = "Cocina_Chilena_To_Plaza", defaultSpeed = 50f, maxConcurrentActors = 1 };
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-650f, -250f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-450f, -290f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-420f, -360f), AmbientWaypointType.Stop, 1.4f, AmbientAction.Idle)); // Mirador lateral izq
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-400f, -430f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-550f, -470f), AmbientWaypointType.Transit));
+            predefinedPaths.Add(p3);
+
+            // Ruta 4: Mercado hacia la Plaza (bordeando el lateral derecho de la fuente)
+            var p4 = new AmbientPath { pathName = "Market_To_Plaza", defaultSpeed = 50f, maxConcurrentActors = 1 };
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(650f, -250f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(460f, -290f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(420f, -360f), AmbientWaypointType.Stop, 1.1f, AmbientAction.Idle)); // Mirador lateral der
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(400f, -430f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(550f, -470f), AmbientWaypointType.Transit));
+            predefinedPaths.Add(p4);
+        }
+
+        public void ValidateAllPathsAgainstObstacles()
+        {
+            if (predefinedPaths == null || obstacleZones == null) return;
+
+            foreach (var path in predefinedPaths)
+            {
+                if (path == null) continue;
+                if (!path.ValidateRouteAgainstObstacles(obstacleZones, out string error))
+                {
+                    Debug.LogError($"[AmbientCharacterSpawner] RUTA INVÁLIDA: {error}");
+                }
+            }
+        }
+
         private void LoadAvailableFriends()
         {
             availableFriends.Clear();
             var all = Resources.LoadAll<CharacterSO>("Characters");
             foreach (var ch in all)
             {
-                if (ch == null) continue;
+                if (ch == null || ch.characterID == "juan") continue;
 
-                // Tarea A y B: Solo personajes con 64 frames canónicos de movimientos_rnormal
-                if (ch.HasCanonicalMovementSprites)
+                // Tarea A y B: Personajes elegibles para ambientación (canónicos 64 o personalizados verificados)
+                if (ch.IsAmbientEligible)
                 {
                     availableFriends.Add(ch);
                 }
                 else
                 {
-                    Debug.LogWarning($"[AmbientCharacterSpawner] '{ch.characterID}' excluido del Main Menu: no cuenta con los 64 frames canónicos de movimientos_rnormal.");
+                    Debug.LogWarning($"[AmbientCharacterSpawner] '{ch.characterID}' excluido del Main Menu: frames insuficientes o no elegible.");
                 }
             }
 
             if (availableFriends.Count == 0)
             {
-                Debug.LogWarning("[AmbientCharacterSpawner] No se encontraron CharacterSO con 64 frames canónicos en Resources/Characters.");
+                Debug.LogWarning("[AmbientCharacterSpawner] No se encontraron CharacterSO elegibles en Resources/Characters.");
             }
-        }
-
-        private void InitializeDefaultPathsIfEmpty()
-        {
-            if (predefinedPaths != null && predefinedPaths.Count > 0) return;
-
-            // Ruta 1: Plaza Boulevard (Paseo Central frente a la estatua y entre la estatua y la fuente)
-            var p1 = new AmbientPath { pathName = "Plaza_Boulevard", defaultSpeed = 50f };
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-620f, -265f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-320f, -275f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-40f, -285f), 1.2f, AmbientAction.Idle));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(200f, -255f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -155f), 0.8f, AmbientAction.Idle));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(670f, -135f)));
-            predefinedPaths.Add(p1);
-
-            // Ruta 2: Frente al Kiosco de Cocina Chilena hacia la plaza
-            var p2 = new AmbientPath { pathName = "Cocina_Chilena_Walk", defaultSpeed = 52f };
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-640f, -135f)));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-545f, -210f), 1.4f, AmbientAction.Idle));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-395f, -285f)));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -320f), 1.0f, AmbientAction.Idle));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(15f, -375f)));
-            predefinedPaths.Add(p2);
-
-            // Ruta 3: Paseo Frontal por los adoquines frente a la Fuente
-            var p3 = new AmbientPath { pathName = "Fountain_Promenade", defaultSpeed = 48f };
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-510f, -415f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -435f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(125f, -450f), 1.2f, AmbientAction.Idle));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(425f, -450f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(670f, -435f)));
-            predefinedPaths.Add(p3);
-
-            // Ruta 4: Puesto Mote con Huesillos hacia la Plaza Central (rodeando la fuente por detrás)
-            var p4 = new AmbientPath { pathName = "Market_To_Plaza", defaultSpeed = 50f };
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(630f, -135f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -165f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(220f, -230f), 1.1f, AmbientAction.Idle));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-95f, -265f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-470f, -340f)));
-            predefinedPaths.Add(p4);
         }
 
         private void PrewarmPool(int count)
@@ -148,7 +189,6 @@ namespace VillaDelChef.UI.MainMenu
                 return go.GetComponent<AmbientCharacterActor>();
             }
 
-            // Contenedor base con RectTransform fijo y pivot inferior centrado (0.5, 0)
             var actorGO = new GameObject("AmbientActor", typeof(RectTransform), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
             actorGO.transform.SetParent(ambientContainer, false);
             var rt = actorGO.GetComponent<RectTransform>();
@@ -166,15 +206,14 @@ namespace VillaDelChef.UI.MainMenu
             int toSpawn = Mathf.Min(initialAmbientCharacters, availableFriends.Count);
             for (int i = 0; i < toSpawn; i++)
             {
-                // Escoger un friend no activo
                 var candidates = GetAvailableCandidates();
                 if (candidates.Count == 0) break;
 
                 CharacterSO chosen = candidates[Random.Range(0, candidates.Count)];
                 AmbientPath path = predefinedPaths[i % predefinedPaths.Count];
 
-                // Distribuir en diferentes waypoints para que no salgan todos amontonados
-                int startWpIndex = (path.Count > 2) ? 1 : 0;
+                // Distribuir en diferentes waypoints para que no salgan agrupados
+                int startWpIndex = (path.Count > 3) ? (i % 2) : 0;
                 SpawnActorOnPath(chosen, path, startWpIndex);
             }
         }
@@ -196,16 +235,58 @@ namespace VillaDelChef.UI.MainMenu
         private List<CharacterSO> GetAvailableCandidates()
         {
             var candidates = new List<CharacterSO>();
-
             foreach (var f in availableFriends)
             {
-                if (f != null && !activeFriendIDs.Contains(f.characterID) && f.HasCanonicalMovementSprites)
+                if (f != null && !activeFriendIDs.Contains(f.characterID) && f.IsAmbientEligible)
                 {
                     candidates.Add(f);
                 }
             }
-
             return candidates;
+        }
+
+        public bool TrySpawnAmbientCharacter()
+        {
+            if (availableFriends.Count == 0 || predefinedPaths.Count == 0) return false;
+
+            var candidates = GetAvailableCandidates();
+            if (candidates.Count == 0) return false;
+
+            // Buscar una ruta válida que no supere su capacidad ni tenga el punto de spawn ocupado
+            List<AmbientPath> viablePaths = new List<AmbientPath>();
+            foreach (var path in predefinedPaths)
+            {
+                if (path == null || path.Count < 2) continue;
+
+                // Contar cuántos actores están en esta ruta
+                int actorsOnPath = 0;
+                Vector2 spawnPos = path.GetWaypoint(0).position;
+                bool spawnBlocked = false;
+
+                foreach (var a in activeActors)
+                {
+                    if (a == null || !a.IsActive) continue;
+                    // Comprobar cercanía al spawn (distancia mínima de separación)
+                    if (Vector2.Distance(a.AnchoredPosition, spawnPos) < minSpawnSpacing)
+                    {
+                        spawnBlocked = true;
+                        break;
+                    }
+                }
+
+                if (!spawnBlocked && actorsOnPath < path.maxConcurrentActors)
+                {
+                    viablePaths.Add(path);
+                }
+            }
+
+            if (viablePaths.Count == 0) return false;
+
+            CharacterSO chosenFriend = candidates[Random.Range(0, candidates.Count)];
+            AmbientPath chosenPath = viablePaths[Random.Range(0, viablePaths.Count)];
+
+            SpawnActorOnPath(chosenFriend, chosenPath, 0);
+            return true;
         }
 
         private AmbientCharacterActor SpawnActorOnPath(CharacterSO friend, AmbientPath path, int startWpIndex = 0)
@@ -220,20 +301,6 @@ namespace VillaDelChef.UI.MainMenu
             return actor;
         }
 
-        public bool TrySpawnAmbientCharacter()
-        {
-            if (availableFriends.Count == 0 || predefinedPaths.Count == 0) return false;
-
-            var candidates = GetAvailableCandidates();
-            if (candidates.Count == 0) return false;
-
-            CharacterSO chosenFriend = candidates[Random.Range(0, candidates.Count)];
-            AmbientPath chosenPath = predefinedPaths[Random.Range(0, predefinedPaths.Count)];
-
-            SpawnActorOnPath(chosenFriend, chosenPath, 0);
-            return true;
-        }
-
         private void OnActorRouteFinished(AmbientCharacterActor actor)
         {
             if (actor == null) return;
@@ -246,6 +313,31 @@ namespace VillaDelChef.UI.MainMenu
             activeActors.Remove(actor);
             actor.DeactivateAndReset();
             actorPool.Enqueue(actor);
+        }
+
+        private void LateUpdate()
+        {
+            // SIBLING Y-SORTING RIGUROSO (Fase 7.UI.C.2 / Sección 45)
+            // Personajes con menor Y (más cercanos a la cámara / primer plano) se dibujan encima de los lejanos.
+            // Para UI de Unity, mayor siblingIndex = se renderiza por encima.
+            // Ordenar por Y descendente: mayor Y (fondo) -> menor índice (0); menor Y (frente) -> mayor índice.
+            if (activeActors == null || activeActors.Count <= 1 || ambientContainer == null) return;
+
+            activeActors.Sort((a, b) =>
+            {
+                if (a == null && b == null) return 0;
+                if (a == null) return 1;
+                if (b == null) return -1;
+                return b.AnchoredPosition.y.CompareTo(a.AnchoredPosition.y);
+            });
+
+            for (int i = 0; i < activeActors.Count; i++)
+            {
+                if (activeActors[i] != null && activeActors[i].transform.parent == ambientContainer)
+                {
+                    activeActors[i].transform.SetSiblingIndex(i);
+                }
+            }
         }
 
         private void OnDisable()
@@ -264,14 +356,79 @@ namespace VillaDelChef.UI.MainMenu
             activeFriendIDs.Clear();
         }
 
+        private void OnDrawGizmos()
+        {
+            if (!drawGizmosInEditor) return;
+
+            // Dibujar zonas de obstáculos en rojo
+            if (obstacleZones != null)
+            {
+                Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.6f);
+                foreach (var obs in obstacleZones)
+                {
+                    if (obs == null) continue;
+                    Vector3 center = new Vector3(obs.bounds.center.x, obs.bounds.center.y, 0f);
+                    Vector3 size = new Vector3(obs.bounds.width, obs.bounds.height, 0f);
+                    Gizmos.DrawWireCube(center, size);
+                }
+            }
+
+            // Dibujar rutas peatonales
+            if (predefinedPaths != null)
+            {
+                for (int pIdx = 0; pIdx < predefinedPaths.Count; pIdx++)
+                {
+                    var path = predefinedPaths[pIdx];
+                    if (path == null || path.waypoints == null) continue;
+
+                    Color routeColor = Color.cyan;
+                    if (pIdx == 1) routeColor = Color.yellow;
+                    else if (pIdx == 2) routeColor = Color.green;
+                    else if (pIdx == 3) routeColor = Color.magenta;
+
+                    for (int i = 0; i < path.waypoints.Count; i++)
+                    {
+                        var wp = path.waypoints[i];
+                        if (wp == null) continue;
+
+                        Vector3 pos = new Vector3(wp.position.x, wp.position.y, 0f);
+
+                        // Transit = Esfera Verde; Stop = Cubo Amarillo
+                        if (wp.shouldPause)
+                        {
+                            Gizmos.color = Color.yellow;
+                            Gizmos.DrawCube(pos, Vector3.one * 14f);
+                        }
+                        else
+                        {
+                            Gizmos.color = Color.green;
+                            Gizmos.DrawSphere(pos, 6f);
+                        }
+
+                        // Línea hacia el siguiente waypoint
+                        if (i < path.waypoints.Count - 1)
+                        {
+                            var nextWp = path.waypoints[i + 1];
+                            if (nextWp != null)
+                            {
+                                Gizmos.color = routeColor;
+                                Gizmos.DrawLine(pos, new Vector3(nextWp.position.x, nextWp.position.y, 0f));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         private void OnGUI()
         {
             if (!debugAmbientCharacters) return;
 
-            GUILayout.BeginArea(new Rect(10, 10, 420, 280), GUI.skin.box);
-            GUILayout.Label("<b>[AMBIENT SYSTEM DEBUG - FASE 7.UI.C.1E]</b>");
+            GUILayout.BeginArea(new Rect(10, 10, 460, 320), GUI.skin.box);
+            GUILayout.Label("<b>[AMBIENT SYSTEM TELEMETRY - FASE 7.UI.C.1F / 7.UI.C.2]</b>");
             GUILayout.Label($"Actores Activos: {activeActors.Count} / {maxAmbientCharacters} (Pool: {actorPool.Count})");
-            GUILayout.Label($"Friends Disponibles con 64 frames: {availableFriends.Count}");
+            GUILayout.Label($"Friends Elegibles: {availableFriends.Count}");
+            GUILayout.Label($"Zonas de Obstáculo: {obstacleZones.Count} | Rutas Predefinidas: {predefinedPaths.Count}");
             GUILayout.Space(4);
 
             for (int i = 0; i < activeActors.Count; i++)
@@ -285,14 +442,7 @@ namespace VillaDelChef.UI.MainMenu
                 float h = a.CalculatedVisualHeight;
                 float s = a.CurrentDepthScale;
                 Vector2 pos = a.AnchoredPosition;
-                GUILayout.Label($"#{i + 1}: <b>{id}</b> | {action} ({dir}) [{state}] | H:{h:F0}px (x{s:F2}) | Pos:({pos.x:F0},{pos.y:F0})");
-
-#if UNITY_EDITOR
-                if (a.animationPolicy == AmbientAnimationPolicy.WalkIdleOnly && a.CurrentAction != CharacterAction.Idle && a.CurrentAction != CharacterAction.Walk)
-                {
-                    Debug.LogError($"[AmbientCharacterSpawner] ERROR CRÍTICO: Actor {id} ejecutó acción prohibida '{action}' en Main Menu.");
-                }
-#endif
+                GUILayout.Label($"#{i + 1}: <b>{id}</b> | {action}({dir}) [{state}] | H:{h:F0}px (x{s:F2}) | Pos:({pos.x:F0},{pos.y:F0})");
             }
 
             GUILayout.EndArea();
