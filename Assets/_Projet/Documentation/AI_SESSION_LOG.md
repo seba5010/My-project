@@ -31,7 +31,42 @@ Trabajo ejecutado:
 10. Generación de tiras de validación QA en `Temp/QA_V2/alex/` y `Temp/QA_V2/andres_arica/`.
 11. Compilación verificada: `Assembly-CSharp.dll` y `Assembly-CSharp-Editor.dll` con 0 errores y 0 advertencias.
 
+============================================================
+AI SESSION 024
+
+Fecha:
+2026-09-25
+
+Objetivo solicitado:
+Continuación de la corrección del sistema de personajes de Villa del Chef tras los hallazgos de la auditoría externa en commit 2e3a9448571c51b095a1bbbe964ebe63ac121c48:
+1. Corrección del mapeo de Andrés Arica (desacoplar cocina/recogida asignadas a Walk, validar Cook/Think/Pickup/CarryServe/Celebrate y reposos de 1 frame).
+2. Aislamiento de vestuarios en CharacterPipelineEditor (evitar mezcla de normal con ChefBlack y ChefWhite).
+3. Eliminación de fallbacks silenciosos en CharacterSO (modo layout personalizado estricto sin volver al contrato canónico).
+4. Corrección de acciones de Alex (eliminar platos servidos asignados a Cook, mapear CarryServe [40-43], Pickup [24-27], Think [28-31], Celebrate [48-51], corregir Walk Left).
+5. Protección del pipeline de slice (eliminar división ciega height / 16f, exigir perfil verificado o NeedsReview).
+6. Sustitución de pruebas superficiales 44-46 en AmbientCharacterSystemTest por 4 tests profundos (Playback UI, One-Shot single callback, Contrato custom layout, Regresiones de datos Alex/Andrés/Chef).
+7. Mantenimiento estricto del Main Menu (sólo Walk e Idle) y generación de evidencias QA versionables en Assets/_Projet/Documentation/QA/.
+
+Contexto leído:
+- AGENTS.md
+- Commit auditado 2e3a9448571c51b095a1bbbe964ebe63ac121c48
+- Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md
+- Assets/_Projet/Documentation/KNOWN_ISSUES.md
+- Archivos YAML, C# y assets de animación
+
+Trabajo ejecutado:
+1. CharacterSO.cs: incorporado campo booleano serializado `usesCustomLayout` y propiedad `HasCustomLayout`. Cuando está activo, las consultas de acciones y locomoción resuelven exclusivamente mediante secuencias declaradas válidas, sin fallback a cortes canónicos por fila. Índices inválidos o deshabilitados devuelven null controlado. `HasValidWalkAndIdle` valida la presencia e integridad de las 4 direcciones.
+2. AmbientSpriteAnimator.cs: añadida propiedad `LastPlaySucceeded`. Ante secuencia inválida o ausente, detiene la animación (`isPlaying = false`), limpia el callback sin ejecutarlo, emite advertencia controlada y preserva la pose actual o recurre a reposo válido. En `UpdateAnimation`, `onCompleteCallback` se nulifica antes de su invocación garantizando una sola ejecución.
+3. CharacterPipelineEditor.cs: en `ConfigureMovementSpritesheet`, se eliminó la división ciega `height / 16f` y se exige un perfil verificado de extracción; si falta calibración, se reporta `NeedsReview` sin alterar el asset. En `BuildCharacterDatabaseAndAnimators`, se procesan primero los sprites y metadatos del CharacterSO, y se implementó `GetOutfitActionFrames` asegurando que Normal utilice sprites normales, y ChefBlack y ChefWhite utilicen exclusivamente sus respectivas hojas de uniforme sin mezcla ni fallbacks cruzados.
+4. andres_arica.asset: corregida la serialización YAML (`usesCustomLayout: 1`, `isValid: 1`). Walk reasignado rigurosamente: Down [0-3], Up [4-7], Left [8-11], Right [12-15]. Idles definidos con 1 frame de reposo estático: Down [0], Up [5], Left [8], Right [12]. Acciones verificadas e incorporadas: Cook Down [16-19] y Cook Up [20-23] (Left/Right ausentes); Think [24-27], Pickup de caja [28-31], CarryServe [32-35], Celebrate [36-39].
+5. alex.asset: corregida la serialización YAML (`usesCustomLayout: 1`). Eliminadas las secuencias erróneas de Cook (que contenían platos servidos 40-43 repetidos 4 veces). Asignadas poses estáticas y orientaciones cardinales por columna: Walk Down [0,4,8,12], Up [2,6,10,14], Left [9,13,17,21], Right [3,7,11,15]. Idle de 1 frame: Down [0], Up [2], Left [9], Right [3]. Pickup [24-27], Think [28-31], CarryServe [40-43], Celebrate [48-51].
+6. Regeneración de Clips .anim: reconstruidos los 16 clips de Alex Normal y los 16 clips de Andrés Normal con curvas directas a los sprites validados, sin residuos ni contaminación cruzada.
+7. CharacterNormalizationTool.cs: creada herramienta reproducible de menú (`Tools > Villa del Chef > Characters > 3. Rebuild Verified Character Clips & Assets`).
+8. AmbientCharacterSystemTest.cs: ampliado a 47 pruebas con 4 tests profundos (44: Playback y avance de frames en UI.Image; 45: Finalización y callback único de acciones puntuales Pickup/Celebrate; 46: Contrato estricto de secuencias personalizadas sin degradación canónica; 47: Detección de regresiones de datos en Alex, Andrés y aislamiento de ChefBlack/ChefWhite).
+9. Evidencias visuales generadas en `Assets/_Projet/Documentation/QA/`: láminas de contacto (`alex_actions_contact_sheet.png`, `andres_actions_contact_sheet.png`), poses de reposo (`alex_idle_poses.png`, `andres_idle_poses.png`) y animaciones GIF (`alex_walk_cycle.gif`, `andres_walk_cycle.gif`, `andres_cook_cycle.gif`).
+10. Compilación C# verificada: 0 errores, 0 advertencias en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+
 Restricciones verificadas:
-- PNGs y `.meta` originales de `Friends/` 100% intactos.
-- Cero commits, cero push a Git.
-- Fase 7.UI.F mantenida en estado pendiente de aprobación visual del propietario.
+- PNGs y .meta originales en Assets/_Projet/Art/Characters/Friends/ 100% intactos.
+- Cero commits, cero push, cero merges.
+- Fase 7.UI.F permanece en estado PENDIENTE de revisión visual del usuario.

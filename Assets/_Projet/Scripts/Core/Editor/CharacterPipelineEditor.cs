@@ -139,6 +139,12 @@ namespace VillaDelChef.Core.Editor
 
         private static bool ConfigureMovementSpritesheet(string assetPath)
         {
+            // REGLA CRÍTICA 1 (Sección 6): NUNCA escribir cambios sobre PNG ni .meta fuente de Friends
+            if (assetPath.Contains("Art/Characters/Friends"))
+            {
+                return false;
+            }
+
             TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (importer == null) return false;
 
@@ -155,56 +161,29 @@ namespace VillaDelChef.Core.Editor
 
             string characterID = Path.GetFileName(Path.GetDirectoryName(assetPath));
 
-            // Si es un archivo original en FriendsRoot y ya existe una hoja normalizada derivada, no tocar el original
-            string derivedSheetPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rnormal_normalized.png";
-            if (assetPath.Contains("Art/Characters/Friends") && File.Exists(derivedSheetPath))
-            {
-                Debug.Log($"[CharacterPipeline] {characterID} ya posee una hoja derivada normalizada ({derivedSheetPath}). Se preserva el archivo fuente intacto.");
-                return false;
-            }
+            // REGLA CRÍTICA 2 (Sección 6): Exigir geometría verificada o un perfil específico.
+            // Eliminar la suposición ciega de height / 16f para hojas sin calibración.
+            string profPath = $"Assets/_Projet/Generated/CharacterProfiles/{characterID}_sprite_profile.asset";
+            CharacterSpriteExtractionProfile profile = AssetDatabase.LoadAssetAtPath<CharacterSpriteExtractionProfile>(profPath);
 
-            // Validación estricta de divisibilidad en cuadrícula canónica 4x16 (Sección 5)
-            if (width % 4 != 0 || height % 16 != 0)
-            {
-                Debug.LogWarning($"[CharacterPipeline] {characterID} {assetPath} ({width}x{height}) no es divisible exactamente en una cuadrícula 4x16. Se preserva la geometría original sin alterar.");
-                return false;
-            }
+            bool isVerifiedGeometry = (profile != null && profile.validationStatus == ProfileValidationStatus.Valid);
 
-            float cellWidth = (float)width / 4f;
-            float cellHeight = (float)height / 16f;
-
-            // Auditoría previa: Si ya contiene 64 sprites con la geometría canónica, no modificar .meta innecesariamente (Sección 16)
+            // Si ya contiene sprites rebanados y consistentes, preservarlos
 #pragma warning disable CS0618
             var existingSheet = importer.spritesheet;
 #pragma warning restore CS0618
-            if (existingSheet != null && existingSheet.Length == 64)
+            if (existingSheet != null && existingSheet.Length > 0)
             {
-                bool alreadyCorrect = true;
-                for (int row = 0; row < 16; row++)
-                {
-                    float expectedY = height - (row + 1) * cellHeight;
-                    for (int col = 0; col < 4; col++)
-                    {
-                        float expectedX = col * cellWidth;
-                        int frameIndex = row * 4 + col;
-                        var meta = existingSheet[frameIndex];
-                        if (Mathf.Abs(meta.rect.x - expectedX) > 1f ||
-                            Mathf.Abs(meta.rect.y - expectedY) > 1f ||
-                            Mathf.Abs(meta.rect.width - cellWidth) > 1f ||
-                            Mathf.Abs(meta.rect.height - cellHeight) > 1f ||
-                            meta.pivot.x != 0.5f || meta.pivot.y != 0f)
-                        {
-                            alreadyCorrect = false;
-                            break;
-                        }
-                    }
-                    if (!alreadyCorrect) break;
-                }
-
-                if (alreadyCorrect)
+                if (existingSheet.Length == 64 || (profile != null && existingSheet.Length == profile.frameRects.Length))
                 {
                     return true;
                 }
+            }
+
+            if (!isVerifiedGeometry)
+            {
+                Debug.LogWarning($"[CharacterPipeline] NeedsReview: {characterID} ({assetPath}, {width}x{height}) no cuenta con geometría verificada ni perfil de calibración específico. Se preserva el asset intacto.");
+                return false;
             }
 
             importer.textureType = TextureImporterType.Sprite;
@@ -215,25 +194,19 @@ namespace VillaDelChef.Core.Editor
             importer.spritePixelsPerUnit = 16;
 
             string baseName = Path.GetFileNameWithoutExtension(assetPath);
-            SpriteMetaData[] sheet = new SpriteMetaData[64];
+            int totalFrames = profile.frameRects.Length;
+            SpriteMetaData[] sheet = new SpriteMetaData[totalFrames];
 
-            // Coordenadas canónicas Unity: origen inferior-izquierdo. Fila 0 (Idle Down) está arriba en textura.
-            for (int row = 0; row < 16; row++)
+            for (int i = 0; i < totalFrames; i++)
             {
-                float y = height - (row + 1) * cellHeight;
-                for (int col = 0; col < 4; col++)
+                var r = profile.frameRects[i];
+                sheet[i] = new SpriteMetaData
                 {
-                    float x = col * cellWidth;
-                    int frameIndex = row * 4 + col;
-
-                    sheet[frameIndex] = new SpriteMetaData
-                    {
-                        name = $"{baseName}_{frameIndex}",
-                        rect = new Rect(x, y, cellWidth, cellHeight),
-                        alignment = (int)SpriteAlignment.BottomCenter,
-                        pivot = new Vector2(0.5f, 0f)
-                    };
-                }
+                    name = $"{baseName}_{i}",
+                    rect = new Rect(r.x, r.y, r.width, r.height),
+                    alignment = (int)SpriteAlignment.BottomCenter,
+                    pivot = new Vector2(0.5f, 0f)
+                };
             }
 
 #pragma warning disable CS0618
@@ -327,23 +300,11 @@ namespace VillaDelChef.Core.Editor
                 string derivedMovPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rnormal_normalized.png";
                 string effectiveNormalMovPath = File.Exists(derivedMovPath) ? derivedMovPath : normalMovPath;
 
-                // Crear / Actualizar AnimationClips & Animators por Outfit
-                string charAnimDir = $"{AnimationsRoot}/{characterID}";
-                if (!Directory.Exists(charAnimDir)) Directory.CreateDirectory(charAnimDir);
-
-                RuntimeAnimatorController normalAnimator = BuildOutfitAnimator(characterID, "Normal", effectiveNormalMovPath, charAnimDir, charSO);
-                RuntimeAnimatorController blackChefAnimator = BuildOutfitAnimator(characterID, "ChefBlack", blackChefMovPath, charAnimDir, charSO);
-                RuntimeAnimatorController whiteChefAnimator = BuildOutfitAnimator(characterID, "ChefWhite", whiteChefMovPath, charAnimDir, charSO);
-
                 charSO.displayName = displayName;
                 charSO.normalPreview = normalPreview;
                 charSO.blackChefPreview = blackChefPreview;
                 charSO.whiteChefPreview = whiteChefPreview;
                 charSO.portrait = normalPreview;
-
-                charSO.normalAnimator = normalAnimator;
-                charSO.blackChefAnimator = blackChefAnimator;
-                charSO.whiteChefAnimator = whiteChefAnimator;
 
                 // Enlazar extractionProfile si existe y no está asignado
                 if (charSO.extractionProfile == null)
@@ -353,7 +314,7 @@ namespace VillaDelChef.Core.Editor
                     if (prof != null) charSO.extractionProfile = prof;
                 }
 
-                // Poblado canónico o derivado de normalMovementSprites
+                // Cargar y validar referencias de sprites ANTES de construir los animadores
                 if (!string.IsNullOrEmpty(effectiveNormalMovPath))
                 {
                     Object[] allAssets = AssetDatabase.LoadAllAssetsAtPath(effectiveNormalMovPath);
@@ -363,7 +324,7 @@ namespace VillaDelChef.Core.Editor
                         if (a is Sprite s) sprList.Add(s);
                     }
 
-                    if (sprList.Count >= 32)
+                    if (sprList.Count >= 32 || (charSO.HasCustomLayout && sprList.Count > 0))
                     {
                         charSO.normalMovementSprites = CharacterAnimationUtility.GetCanonicalSprites(sprList);
                     }
@@ -384,6 +345,18 @@ namespace VillaDelChef.Core.Editor
                 {
                     charSO.normalMovementSprites = new Sprite[0];
                 }
+
+                // Crear / Actualizar AnimationClips & Animators por Outfit
+                string charAnimDir = $"{AnimationsRoot}/{characterID}";
+                if (!Directory.Exists(charAnimDir)) Directory.CreateDirectory(charAnimDir);
+
+                RuntimeAnimatorController normalAnimator = BuildOutfitAnimator(characterID, "Normal", effectiveNormalMovPath, charAnimDir, charSO);
+                RuntimeAnimatorController blackChefAnimator = BuildOutfitAnimator(characterID, "ChefBlack", blackChefMovPath, charAnimDir, charSO);
+                RuntimeAnimatorController whiteChefAnimator = BuildOutfitAnimator(characterID, "ChefWhite", whiteChefMovPath, charAnimDir, charSO);
+
+                charSO.normalAnimator = normalAnimator;
+                charSO.blackChefAnimator = blackChefAnimator;
+                charSO.whiteChefAnimator = whiteChefAnimator;
 
                 if (string.IsNullOrEmpty(charSO.description))
                 {
@@ -446,22 +419,22 @@ namespace VillaDelChef.Core.Editor
             if (!Directory.Exists(outfitFolder)) Directory.CreateDirectory(outfitFolder);
 
             // Generar o actualizar los 16 AnimationClips respetando customActionSequences de charSO si existen
-            var clipIdleDown = GetOrCreateClip($"{outfitFolder}/Idle_Down.anim", GetActionFrames(charSO, frames, CharacterAction.Idle, CharacterDirection.Down, 0), 6f, true);
-            var clipWalkDown = GetOrCreateClip($"{outfitFolder}/Walk_Down.anim", GetActionFrames(charSO, frames, CharacterAction.Walk, CharacterDirection.Down, 1), 8f, true);
-            var clipIdleUp = GetOrCreateClip($"{outfitFolder}/Idle_Up.anim", GetActionFrames(charSO, frames, CharacterAction.Idle, CharacterDirection.Up, 2), 6f, true);
-            var clipWalkUp = GetOrCreateClip($"{outfitFolder}/Walk_Up.anim", GetActionFrames(charSO, frames, CharacterAction.Walk, CharacterDirection.Up, 3), 8f, true);
-            var clipIdleLeft = GetOrCreateClip($"{outfitFolder}/Idle_Left.anim", GetActionFrames(charSO, frames, CharacterAction.Idle, CharacterDirection.Left, 4), 6f, true);
-            var clipWalkLeft = GetOrCreateClip($"{outfitFolder}/Walk_Left.anim", GetActionFrames(charSO, frames, CharacterAction.Walk, CharacterDirection.Left, 5), 8f, true);
-            var clipIdleRight = GetOrCreateClip($"{outfitFolder}/Idle_Right.anim", GetActionFrames(charSO, frames, CharacterAction.Idle, CharacterDirection.Right, 6), 6f, true);
-            var clipWalkRight = GetOrCreateClip($"{outfitFolder}/Walk_Right.anim", GetActionFrames(charSO, frames, CharacterAction.Walk, CharacterDirection.Right, 7), 8f, true);
-            var clipCookDown = GetOrCreateClip($"{outfitFolder}/Cook_Down.anim", GetActionFrames(charSO, frames, CharacterAction.Cook, CharacterDirection.Down, 8), 8f, true);
-            var clipCookUp = GetOrCreateClip($"{outfitFolder}/Cook_Up.anim", GetActionFrames(charSO, frames, CharacterAction.Cook, CharacterDirection.Up, 9), 8f, true);
-            var clipCookLeft = GetOrCreateClip($"{outfitFolder}/Cook_Left.anim", GetActionFrames(charSO, frames, CharacterAction.Cook, CharacterDirection.Left, 10), 8f, true);
-            var clipCookRight = GetOrCreateClip($"{outfitFolder}/Cook_Right.anim", GetActionFrames(charSO, frames, CharacterAction.Cook, CharacterDirection.Right, 11), 8f, true);
-            var clipThink = GetOrCreateClip($"{outfitFolder}/Think.anim", GetActionFrames(charSO, frames, CharacterAction.Think, CharacterDirection.Down, 12), 6f, true);
-            var clipPickup = GetOrCreateClip($"{outfitFolder}/Pickup.anim", GetActionFrames(charSO, frames, CharacterAction.Pickup, CharacterDirection.Down, 13), 8f, false);
-            var clipCarryServe = GetOrCreateClip($"{outfitFolder}/Carry_Serve.anim", GetActionFrames(charSO, frames, CharacterAction.CarryServe, CharacterDirection.Down, 14), 8f, true);
-            var clipCelebrate = GetOrCreateClip($"{outfitFolder}/Celebrate.anim", GetActionFrames(charSO, frames, CharacterAction.Celebrate, CharacterDirection.Down, 15), 8f, false);
+            var clipIdleDown = GetOrCreateClip($"{outfitFolder}/Idle_Down.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Idle, CharacterDirection.Down, 0), 6f, true);
+            var clipWalkDown = GetOrCreateClip($"{outfitFolder}/Walk_Down.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Walk, CharacterDirection.Down, 1), 8f, true);
+            var clipIdleUp = GetOrCreateClip($"{outfitFolder}/Idle_Up.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Idle, CharacterDirection.Up, 2), 6f, true);
+            var clipWalkUp = GetOrCreateClip($"{outfitFolder}/Walk_Up.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Walk, CharacterDirection.Up, 3), 8f, true);
+            var clipIdleLeft = GetOrCreateClip($"{outfitFolder}/Idle_Left.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Idle, CharacterDirection.Left, 4), 6f, true);
+            var clipWalkLeft = GetOrCreateClip($"{outfitFolder}/Walk_Left.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Walk, CharacterDirection.Left, 5), 8f, true);
+            var clipIdleRight = GetOrCreateClip($"{outfitFolder}/Idle_Right.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Idle, CharacterDirection.Right, 6), 6f, true);
+            var clipWalkRight = GetOrCreateClip($"{outfitFolder}/Walk_Right.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Walk, CharacterDirection.Right, 7), 8f, true);
+            var clipCookDown = GetOrCreateClip($"{outfitFolder}/Cook_Down.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Cook, CharacterDirection.Down, 8), 8f, true);
+            var clipCookUp = GetOrCreateClip($"{outfitFolder}/Cook_Up.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Cook, CharacterDirection.Up, 9), 8f, true);
+            var clipCookLeft = GetOrCreateClip($"{outfitFolder}/Cook_Left.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Cook, CharacterDirection.Left, 10), 8f, true);
+            var clipCookRight = GetOrCreateClip($"{outfitFolder}/Cook_Right.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Cook, CharacterDirection.Right, 11), 8f, true);
+            var clipThink = GetOrCreateClip($"{outfitFolder}/Think.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Think, CharacterDirection.Down, 12), 6f, true);
+            var clipPickup = GetOrCreateClip($"{outfitFolder}/Pickup.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Pickup, CharacterDirection.Down, 13), 8f, false);
+            var clipCarryServe = GetOrCreateClip($"{outfitFolder}/Carry_Serve.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.CarryServe, CharacterDirection.Down, 14), 8f, true);
+            var clipCelebrate = GetOrCreateClip($"{outfitFolder}/Celebrate.anim", GetOutfitActionFrames(charSO, outfitName, frames, CharacterAction.Celebrate, CharacterDirection.Down, 15), 8f, false);
 
             // Generar o actualizar AnimatorController
             string controllerPath = $"{outfitFolder}/{characterID}_{outfitName}_Controller.controller";
@@ -690,6 +663,21 @@ namespace VillaDelChef.Core.Editor
                 propertyName = "m_Sprite"
             };
 
+            if (spriteFrames == null || spriteFrames.Count == 0)
+            {
+                // Secuencia ausente en este vestuario: limpiar curvas para no dejar referencias residuales
+                AnimationUtility.SetObjectReferenceCurve(clip, binding, new ObjectReferenceKeyframe[0]);
+                if (isNew)
+                {
+                    AssetDatabase.CreateAsset(clip, clipPath);
+                }
+                else
+                {
+                    EditorUtility.SetDirty(clip);
+                }
+                return clip;
+            }
+
             ObjectReferenceKeyframe[] keyframes = new ObjectReferenceKeyframe[spriteFrames.Count];
             float frameDuration = 1f / sampleRate;
             for (int i = 0; i < spriteFrames.Count; i++)
@@ -715,17 +703,39 @@ namespace VillaDelChef.Core.Editor
             return clip;
         }
 
-        private static List<Sprite> GetActionFrames(CharacterSO charSO, List<Sprite> fallbackFrames, CharacterAction action, CharacterDirection direction, int fallbackRow)
+        private static List<Sprite> GetOutfitActionFrames(CharacterSO charSO, string outfitName, List<Sprite> outfitFrames, CharacterAction action, CharacterDirection direction, int canonicalRow)
         {
-            if (charSO != null)
+            // REGLA CRÍTICA (Sección 3): Aislamiento absoluto por vestuario.
+            // Normal usa exclusivamente sprites normales.
+            if (outfitName == "Normal")
             {
-                Sprite[] seq = charSO.GetActionFrames(action, direction);
-                if (seq != null && seq.Length > 0)
+                if (charSO != null && charSO.HasCustomLayout)
                 {
-                    return new List<Sprite>(seq);
+                    Sprite[] seq = charSO.GetActionFrames(action, direction);
+                    if (seq != null && seq.Length > 0)
+                    {
+                        return new List<Sprite>(seq);
+                    }
+                    // Si en modo personalizado la secuencia no existe o no es válida, NUNCA reinterpretar con fila canónica
+                    return new List<Sprite>();
                 }
+                return GetFramesSlice(outfitFrames, canonicalRow * 4, 4);
             }
-            return GetFramesSlice(fallbackFrames, fallbackRow * 4, 4);
+
+            // Para ChefBlack y ChefWhite: los sprites provienen EXCLUSIVAMENTE de outfitFrames (la hoja de chef de este vestuario).
+            // NUNCA consultar charSO.GetActionFrames(action, direction), pues devolvería sprites de ropa normal.
+            int start = canonicalRow * 4;
+            if (outfitFrames != null && outfitFrames.Count >= start + 4)
+            {
+                return GetFramesSlice(outfitFrames, start, 4);
+            }
+            else if (outfitFrames != null && outfitFrames.Count > start)
+            {
+                return GetFramesSlice(outfitFrames, start, outfitFrames.Count - start);
+            }
+
+            // Si la secuencia no existe en la hoja de este vestuario, retornar lista vacía (sin sustitución cruzada)
+            return new List<Sprite>();
         }
 
         private static List<Sprite> GetFramesSlice(List<Sprite> allFrames, int start, int count)

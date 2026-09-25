@@ -36,7 +36,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 46;
+            int totalTests = 47;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -1176,80 +1176,263 @@ namespace VillaDelChef.EditorTools
                     Debug.LogError($"[FALLÓ 43/46] Safety assert no sustituyó acción prohibida: acción={poolActor.CurrentAction}.");
                 }
 
-                // TEST 44: PlayAction para Cook, Pickup, CarryServe mapea al estado semántico correspondiente sin caer en IdleDown
-                GameObject actorTestGo44 = new GameObject("Actor_Test_SemanticPlay", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator));
+                // TEST 44 (A. Playback): Asignar CharacterSO, ejecutar PlayAction, verificar CurrentSprite y UI.Image, y comprobar avance temporal determinista
+                GameObject actorTestGo44 = new GameObject("Actor_Test_Playback", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator));
                 actorTestGo44.transform.SetParent(testRoot.transform, false);
                 AmbientSpriteAnimator anim44 = actorTestGo44.GetComponent<AmbientSpriteAnimator>();
-                anim44.SetTargetImage(actorTestGo44.GetComponent<Image>());
+                Image img44 = actorTestGo44.GetComponent<Image>();
+                anim44.SetTargetImage(img44);
 
-                anim44.PlayAction(CharacterAction.Cook, FacingDirection.Down);
-                bool cookOk = anim44.CurrentState == AmbientAnimationState.CookDown;
-
-                anim44.PlayAction(CharacterAction.Pickup, FacingDirection.Down);
-                bool pickupOk = anim44.CurrentState == AmbientAnimationState.Pickup;
-
-                anim44.PlayAction(CharacterAction.CarryServe, FacingDirection.Down);
-                bool carryOk = anim44.CurrentState == AmbientAnimationState.CarryServe;
-
-                if (cookOk && pickupOk && carryOk)
+                CharacterSO andresCheckSO = null;
+                CharacterSO alexCheckSO = null;
+                foreach (var ch in allFriends)
                 {
-                    Debug.Log("[PASÓ 44/46] Semantic Playback: Cook, Pickup y CarryServe resuelven a sus estados correctos sin degradarse a IdleDown.");
+                    if (ch != null && ch.characterID == "andres_arica") andresCheckSO = ch;
+                    if (ch != null && ch.characterID == "alex") alexCheckSO = ch;
+                }
+
+                bool playbackValid = false;
+                if (andresCheckSO != null && andresCheckSO.normalMovementSprites != null && andresCheckSO.normalMovementSprites.Length >= 4)
+                {
+                    anim44.SetCharacter(andresCheckSO);
+                    anim44.PlayAction(CharacterAction.Walk, CharacterDirection.Down);
+
+                    bool p1IsPlaying = anim44.IsPlaying;
+                    Sprite p1CurrentSpr = anim44.CurrentSprite;
+                    Sprite p1ImageSpr = img44.sprite;
+                    Sprite p1ExpectedSpr = andresCheckSO.normalMovementSprites[0];
+
+                    // Avanzar tiempo determinista (1 frame a 8fps = 0.125s)
+                    anim44.UpdateAnimation(0.125f);
+
+                    bool p2FrameAdvanced = anim44.CurrentFrameIndex == 1;
+                    Sprite p2CurrentSpr = anim44.CurrentSprite;
+                    Sprite p2ImageSpr = img44.sprite;
+                    Sprite p2ExpectedSpr = andresCheckSO.normalMovementSprites[1];
+
+                    playbackValid = p1IsPlaying &&
+                                    p1CurrentSpr != null &&
+                                    p1CurrentSpr == p1ImageSpr &&
+                                    p1CurrentSpr == p1ExpectedSpr &&
+                                    p2FrameAdvanced &&
+                                    p2CurrentSpr == p2ImageSpr &&
+                                    p2CurrentSpr == p2ExpectedSpr;
+                }
+
+                if (playbackValid)
+                {
+                    Debug.Log("[PASÓ 44/47] (Test A - Playback): PlayAction asigna frames correctos a CurrentSprite y UI.Image, y avanza la secuencia temporal determinísticamente.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError($"[FALLÓ 44/46] Degradación a IdleDown detectada: Cook={cookOk}, Pickup={pickupOk}, CarryServe={carryOk}");
+                    Debug.LogError("[FALLÓ 44/47] (Test A - Playback): Fallo en sincronización de sprite, imagen UI o avance de fotogramas en runtime.");
                 }
 
-                // TEST 45: Política de bucle por acción: Walk/Idle/Cook/CarryServe en bucle; Pickup y Celebrate son one-shot
-                bool loopPolicyValid =
-                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Walk) == true &&
-                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Idle) == true &&
-                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Cook) == true &&
-                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.CarryServe) == true &&
-                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Pickup) == false &&
-                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Celebrate) == false;
-
-                if (loopPolicyValid)
+                // TEST 45 (B. Acciones Puntuales): Pickup y Celebrate terminan (one-shot), ejecutan callback exactamente 1 vez y actualizaciones posteriores no reinician ni repiten callback
+                bool oneShotValid = false;
+                if (andresCheckSO != null)
                 {
-                    Debug.Log("[PASÓ 45/46] Política de Bucle: Walk, Idle, Cook y CarryServe son continuos (loop); Pickup y Celebrate son one-shot.");
+                    anim44.SetCharacter(andresCheckSO);
+
+                    // 1. Validar Pickup puntual
+                    int pickupFired = 0;
+                    anim44.PlayAction(CharacterAction.Pickup, CharacterDirection.Down, loop: false, onComplete: () => pickupFired++);
+                    bool pickupStarted = anim44.IsPlaying;
+
+                    // Avanzar tiempo más allá de la duración completa (4 frames a 8fps = 0.5s)
+                    anim44.UpdateAnimation(0.6f);
+                    bool pickupEnded = !anim44.IsPlaying;
+                    bool pickupCbOnce = (pickupFired == 1);
+
+                    // Actualización posterior (no debe reiniciar ni repetir callback)
+                    anim44.UpdateAnimation(0.3f);
+                    bool pickupNotRestarted = !anim44.IsPlaying;
+                    bool pickupCbStillOnce = (pickupFired == 1);
+
+                    // 2. Validar Celebrate puntual
+                    int celFired = 0;
+                    anim44.PlayAction(CharacterAction.Celebrate, CharacterDirection.Down, loop: false, onComplete: () => celFired++);
+                    bool celStarted = anim44.IsPlaying;
+
+                    anim44.UpdateAnimation(0.6f);
+                    bool celEnded = !anim44.IsPlaying;
+                    bool celCbOnce = (celFired == 1);
+
+                    anim44.UpdateAnimation(0.3f);
+                    bool celNotRestarted = !anim44.IsPlaying;
+                    bool celCbStillOnce = (celFired == 1);
+
+                    oneShotValid = pickupStarted && pickupEnded && pickupCbOnce && pickupNotRestarted && pickupCbStillOnce &&
+                                   celStarted && celEnded && celCbOnce && celNotRestarted && celCbStillOnce;
+                }
+
+                if (oneShotValid)
+                {
+                    Debug.Log("[PASÓ 45/47] (Test B - Acciones Puntuales): Pickup y Celebrate terminan como one-shot, su callback se ejecuta 1 sola vez y updates posteriores no reinician la acción.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 45/46] Política de bucle incorrecta para acciones puntuales o continuas.");
+                    Debug.LogError("[FALLÓ 45/47] (Test B - Acciones Puntuales): Fallo en terminación de acción puntual, control de bucle o ejecución única de callback.");
                 }
 
-                // TEST 46: Alex resuelve customActionSequences sin inversiones direccionales ni index out of range
-                bool alexSequencesValid = false;
-                CharacterSO alexCheck = null;
-                foreach (var ch in allFriends) { if (ch != null && ch.characterID == "alex") { alexCheck = ch; break; } }
-                if (alexCheck != null && alexCheck.HasValidWalkAndIdle())
+                // TEST 46 (C. Secuencias Personalizadas): Ausencia o isValid=false no vuelve al contrato canónico, índice fuera de rango da fallo controlado, Idle de 1 frame es válido y animator maneja acción no disponible
+                bool customSequencesContractValid = false;
+                CharacterSO customMockSO = ScriptableObject.CreateInstance<CharacterSO>();
+                try
                 {
-                    var walkDown = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Down);
-                    var walkUp = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Up);
-                    var walkLeft = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Left);
-                    var walkRight = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
-                    var cookFrames = alexCheck.GetActionFrames(CharacterAction.Cook, CharacterDirection.Down);
+                    customMockSO.characterID = "custom_mock_test";
+                    customMockSO.usesCustomLayout = true;
+                    Sprite mockS0 = Sprite.Create(dummyTex, new Rect(0, 0, 16, 16), Vector2.zero);
+                    Sprite mockS1 = Sprite.Create(dummyTex, new Rect(16, 0, 16, 16), Vector2.zero);
+                    customMockSO.normalMovementSprites = new Sprite[] { mockS0, mockS1 };
 
-                    if (walkDown != null && walkDown.Length == 4 &&
-                        walkUp != null && walkUp.Length == 4 &&
-                        walkLeft != null && walkLeft.Length == 4 &&
-                        walkRight != null && walkRight.Length == 4 &&
-                        cookFrames != null && cookFrames.Length == 4)
+                    // Secuencias declaradas:
+                    // Walk Down válido con 2 frames
+                    customMockSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.Walk, CharacterDirection.Down, new int[] { 0, 1 }, isValid: true));
+                    // Idle Down válido con 1 SOLO frame (no requiere 4)
+                    customMockSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.Idle, CharacterDirection.Down, new int[] { 0 }, isValid: true));
+                    // Pickup con isValid = false (deshabilitada)
+                    customMockSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.Pickup, CharacterDirection.Down, new int[] { 1 }, isValid: false));
+                    // Think con índice fuera de rango (999)
+                    customMockSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.Think, CharacterDirection.Down, new int[] { 999 }, isValid: true));
+                    // Cook AUSENTE totalmente
+
+                    // Verificaciones estrictas:
+                    // 1. Acción ausente (Cook) no debe volver a fila canónica (índice 32)
+                    bool cookAbsent = !customMockSO.HasActionSequence(CharacterAction.Cook, CharacterDirection.Down) &&
+                                      customMockSO.GetActionFrames(CharacterAction.Cook, CharacterDirection.Down) == null;
+
+                    // 2. Acción con isValid=false no debe considerarse disponible ni retornar frames
+                    bool pickupDisabled = !customMockSO.HasActionSequence(CharacterAction.Pickup, CharacterDirection.Down) &&
+                                          customMockSO.GetActionFrames(CharacterAction.Pickup, CharacterDirection.Down) == null;
+
+                    // 3. Índice fuera de rango produce fallo controlado (null) sin excepciones no capturadas
+                    bool thinkOutOfRangeControlled = !customMockSO.HasActionSequence(CharacterAction.Think, CharacterDirection.Down) &&
+                                                     customMockSO.GetActionFrames(CharacterAction.Think, CharacterDirection.Down) == null;
+
+                    // 4. Idle de 1 frame es válido y no exige longitud 4
+                    var idleFrames = customMockSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                    bool idleSingleFrameValid = idleFrames != null && idleFrames.Length == 1 && idleFrames[0] == mockS0;
+
+                    // 5. Reproducción de acción no disponible en AmbientSpriteAnimator reporta no disponible y no simula IsPlaying
+                    anim44.SetCharacter(customMockSO);
+                    anim44.PlayAction(CharacterAction.Cook, CharacterDirection.Down);
+                    bool playbackUnavailableHandled = (!anim44.IsPlaying) && (!anim44.LastPlaySucceeded);
+
+                    customSequencesContractValid = cookAbsent && pickupDisabled && thinkOutOfRangeControlled && idleSingleFrameValid && playbackUnavailableHandled;
+                }
+                finally
+                {
+                    Object.DestroyImmediate(customMockSO);
+                }
+
+                if (customSequencesContractValid)
+                {
+                    Debug.Log("[PASÓ 46/47] (Test C - Secuencias Personalizadas): Hojas personalizadas sin fallbacks a filas canónicas, control estricto de isValid/out-of-range, Idle de 1 frame soportado y respuesta controlada ante acción no disponible.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 46/47] (Test C - Secuencias Personalizadas): Fallbacks silenciosos o validaciones débiles detectadas en hojas personalizadas.");
+                }
+
+                // TEST 47 (D. Regresiones de Datos): Verificación rigurosa de Andrés Arica, Alex, aislamiento de vestuarios (sin contaminación cruzada) e inventario visual inspeccionado
+                bool dataRegressionsValid = false;
+                if (andresCheckSO != null && alexCheckSO != null)
+                {
+                    // 1. Andrés Arica
+                    bool andresWalkIdleOk = andresCheckSO.HasValidWalkAndIdle();
+                    var aWalkDown = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Down);
+                    var aWalkUp = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Up);
+                    var aWalkLeft = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Left);
+                    var aWalkRight = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
+                    var aIdleDown = andresCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                    var aIdleUp = andresCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Up);
+                    var aIdleLeft = andresCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Left);
+                    var aIdleRight = andresCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Right);
+                    var aCookDown = andresCheckSO.GetActionFrames(CharacterAction.Cook, CharacterDirection.Down);
+                    var aCookUp = andresCheckSO.GetActionFrames(CharacterAction.Cook, CharacterDirection.Up);
+                    var aCookLeft = andresCheckSO.GetActionFrames(CharacterAction.Cook, CharacterDirection.Left);
+
+                    bool andresIndicesOk = aWalkDown != null && aWalkDown.Length == 4 && aWalkDown[0] == andresCheckSO.normalMovementSprites[0] &&
+                                           aWalkUp != null && aWalkUp.Length == 4 && aWalkUp[0] == andresCheckSO.normalMovementSprites[4] &&
+                                           aWalkLeft != null && aWalkLeft.Length == 4 && aWalkLeft[0] == andresCheckSO.normalMovementSprites[8] &&
+                                           aWalkRight != null && aWalkRight.Length == 4 && aWalkRight[0] == andresCheckSO.normalMovementSprites[12] &&
+                                           aIdleDown != null && aIdleDown.Length == 1 && aIdleDown[0] == andresCheckSO.normalMovementSprites[0] &&
+                                           aIdleUp != null && aIdleUp.Length == 1 && aIdleUp[0] == andresCheckSO.normalMovementSprites[5] &&
+                                           aIdleLeft != null && aIdleLeft.Length == 1 && aIdleLeft[0] == andresCheckSO.normalMovementSprites[8] &&
+                                           aIdleRight != null && aIdleRight.Length == 1 && aIdleRight[0] == andresCheckSO.normalMovementSprites[12] &&
+                                           aCookDown != null && aCookDown.Length == 4 && aCookDown[0] == andresCheckSO.normalMovementSprites[16] &&
+                                           aCookUp != null && aCookUp.Length == 4 && aCookUp[0] == andresCheckSO.normalMovementSprites[20] &&
+                                           aCookLeft == null; // Cook Left ausente
+
+                    // 2. Alex
+                    bool alexWalkIdleOk = alexCheckSO.HasValidWalkAndIdle();
+                    var xWalkDown = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Down);
+                    var xWalkUp = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Up);
+                    var xWalkLeft = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Left);
+                    var xWalkRight = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
+                    var xIdleDown = alexCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                    var xIdleUp = alexCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Up);
+                    var xIdleLeft = alexCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Left);
+                    var xIdleRight = alexCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Right);
+                    var xCarryServeDown = alexCheckSO.GetActionFrames(CharacterAction.CarryServe, CharacterDirection.Down);
+                    var xCookDown = alexCheckSO.GetActionFrames(CharacterAction.Cook, CharacterDirection.Down);
+
+                    bool alexIndicesOk = xWalkDown != null && xWalkDown.Length == 4 && xWalkDown[0] == alexCheckSO.normalMovementSprites[0] &&
+                                         xWalkUp != null && xWalkUp.Length == 4 && xWalkUp[0] == alexCheckSO.normalMovementSprites[2] &&
+                                         xWalkLeft != null && xWalkLeft.Length == 4 && xWalkLeft[0] == alexCheckSO.normalMovementSprites[9] &&
+                                         xWalkRight != null && xWalkRight.Length == 4 && xWalkRight[0] == alexCheckSO.normalMovementSprites[3] &&
+                                         xIdleDown != null && xIdleDown.Length == 1 && xIdleDown[0] == alexCheckSO.normalMovementSprites[0] &&
+                                         xIdleUp != null && xIdleUp.Length == 1 && xIdleUp[0] == alexCheckSO.normalMovementSprites[2] &&
+                                         xIdleLeft != null && xIdleLeft.Length == 1 && xIdleLeft[0] == alexCheckSO.normalMovementSprites[9] &&
+                                         xIdleRight != null && xIdleRight.Length == 1 && xIdleRight[0] == alexCheckSO.normalMovementSprites[3] &&
+                                         xCarryServeDown != null && xCarryServeDown.Length == 1 && xCarryServeDown[0] == alexCheckSO.normalMovementSprites[40] &&
+                                         xCookDown == null; // Cook ausente
+
+                    // 3. Aislamiento estricto de vestuarios en clips de Chef (sin contaminación con normales)
+                    string alexNormalGuid = "0df2287a174b08254c8e3dd91a1a9c50";
+                    string andresNormalGuid = "5dee2863b620fad783822b5ec2bbb340";
+                    bool outfitIsolationOk = true;
+
+                    string[] chefFolders = new string[]
                     {
-                        alexSequencesValid = true;
+                        "Assets/_Projet/Art/Animations/Characters/alex/ChefBlack",
+                        "Assets/_Projet/Art/Animations/Characters/alex/ChefWhite",
+                        "Assets/_Projet/Art/Animations/Characters/andres_arica/ChefBlack",
+                        "Assets/_Projet/Art/Animations/Characters/andres_arica/ChefWhite"
+                    };
+
+                    foreach (var folder in chefFolders)
+                    {
+                        if (System.IO.Directory.Exists(folder))
+                        {
+                            var animFiles = System.IO.Directory.GetFiles(folder, "*.anim");
+                            foreach (var f in animFiles)
+                            {
+                                string content = System.IO.File.ReadAllText(f);
+                                if (content.Contains(alexNormalGuid) || content.Contains(andresNormalGuid))
+                                {
+                                    outfitIsolationOk = false;
+                                    Debug.LogError($"[REGRESIÓN DETECTADA] Contaminación cruzada de vestuario en clip: {f}");
+                                }
+                            }
+                        }
                     }
+
+                    dataRegressionsValid = andresWalkIdleOk && andresIndicesOk && alexWalkIdleOk && alexIndicesOk && outfitIsolationOk;
                 }
 
-                if (alexSequencesValid)
+                if (dataRegressionsValid)
                 {
-                    Debug.Log("[PASÓ 46/46] Custom Action Sequences: Alex resuelve todas sus direcciones y acciones vía mapeo explícito de columnas.");
+                    Debug.Log("[PASÓ 47/47] (Test D - Regresiones de Datos): Andrés y Alex resuelven a locomociones reales e Idles estáticos, Cook ausente se maneja sin sustitutos erróneos, y los vestuarios de Chef mantienen aislamiento total.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 46/46] Alex falló la validación de secuencias direccionales personalizadas.");
+                    Debug.LogError("[FALLÓ 47/47] (Test D - Regresiones de Datos): Regresión detectada en asignaciones de Andrés, Alex o contaminación cruzada en animaciones de Chef.");
                 }
 
                 // Limpiar textura temporal

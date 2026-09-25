@@ -75,6 +75,7 @@ MonoBehaviour:
   - {fileID: 6262842570932008019, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
   - {fileID: -4216882918160045101, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
   - {fileID: 8492642048976975694, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
+  usesCustomLayout: 1
   customActionSequences:
   - action: 1
     direction: 0
@@ -95,10 +96,10 @@ MonoBehaviour:
   - action: 1
     direction: 2
     frameIndices:
-    - 5
     - 9
     - 13
     - 17
+    - 21
     isValid: 1
   - action: 1
     direction: 3
@@ -112,96 +113,100 @@ MonoBehaviour:
     direction: 0
     frameIndices:
     - 0
-    - 1
-    - 0
-    - 1
     isValid: 1
   - action: 0
     direction: 1
     frameIndices:
     - 2
-    - 2
-    - 2
-    - 2
     isValid: 1
   - action: 0
     direction: 2
     frameIndices:
-    - 5
-    - 5
-    - 5
-    - 5
+    - 9
     isValid: 1
   - action: 0
     direction: 3
     frameIndices:
     - 3
-    - 3
-    - 3
-    - 3
-    isValid: 1
-  - action: 2
-    direction: 0
-    frameIndices:
-    - 40
-    - 40
-    - 40
-    - 40
-    isValid: 1
-  - action: 2
-    direction: 1
-    frameIndices:
-    - 42
-    - 42
-    - 42
-    - 42
-    isValid: 1
-  - action: 2
-    direction: 2
-    frameIndices:
-    - 41
-    - 41
-    - 41
-    - 41
-    isValid: 1
-  - action: 2
-    direction: 3
-    frameIndices:
-    - 43
-    - 43
-    - 43
-    - 43
     isValid: 1
   - action: 3
     direction: 0
     frameIndices:
     - 28
-    - 29
+    isValid: 1
+  - action: 3
+    direction: 1
+    frameIndices:
     - 30
+    isValid: 1
+  - action: 3
+    direction: 2
+    frameIndices:
+    - 29
+    isValid: 1
+  - action: 3
+    direction: 3
+    frameIndices:
     - 31
     isValid: 1
   - action: 4
     direction: 0
     frameIndices:
     - 24
-    - 25
+    isValid: 1
+  - action: 4
+    direction: 1
+    frameIndices:
     - 26
+    isValid: 1
+  - action: 4
+    direction: 2
+    frameIndices:
+    - 25
+    isValid: 1
+  - action: 4
+    direction: 3
+    frameIndices:
     - 27
     isValid: 1
   - action: 5
     direction: 0
     frameIndices:
-    - 44
-    - 45
-    - 46
-    - 47
+    - 40
+    isValid: 1
+  - action: 5
+    direction: 1
+    frameIndices:
+    - 42
+    isValid: 1
+  - action: 5
+    direction: 2
+    frameIndices:
+    - 41
+    isValid: 1
+  - action: 5
+    direction: 3
+    frameIndices:
+    - 43
     isValid: 1
   - action: 6
     direction: 0
     frameIndices:
     - 48
-    - 49
+    isValid: 1
+  - action: 6
+    direction: 1
+    frameIndices:
     - 50
+    isValid: 1
+  - action: 6
+    direction: 2
+    frameIndices:
+    - 49
+    isValid: 1
+  - action: 6
+    direction: 3
+    frameIndices:
     - 51
     isValid: 1
   normalAnimator: {fileID: 9100000, guid: b7e887c575898e54d94d48eb78ba494c, type: 2}

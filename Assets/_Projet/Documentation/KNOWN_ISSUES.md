@@ -1279,3 +1279,52 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
      - `Assembly-CSharp.dll` y `Assembly-CSharp-Editor.dll` compilados con 0 errores y 0 advertencias.
      - PNGs y `.meta` originales de `Assets/_Projet/Art/Characters/Friends/` intactos al 100%.
      - Cero commits, cero push, cero merges. Fase 7.UI.F permanece formalmente abierta pendiente de validación visual del propietario.
+
+---
+
+## Sesión 024 - 2026-09-25 (Remediación de Auditoría Externa Commit 2e3a9448)
+- **Objetivo**: Corregir discrepancias de mapeo visual/lógico en Andrés Arica y Alex, eliminar fallbacks silenciosos a la plantilla canónica de 16 filas en `CharacterSO`, aislar vestuarios (Normal, ChefBlack, ChefWhite) en `CharacterPipelineEditor` sin contaminación cruzada, proteger el pipeline de slice contra división ciega, implementar política de acciones no disponibles en `AmbientSpriteAnimator`, sustituir tests superficiales 44-46 por 4 tests profundos (44-47), y generar evidencias QA versionables.
+- **Acciones Realizadas**:
+  1. **Corrección de Mapeo de Andrés Arica (`andres_arica.asset`)**:
+     - Desacoplados cocina y carga de cajas que estaban erróneamente mapeadas en Walk.
+     - `Walk`: Down `[0-3]`, Up `[4-7]`, Left `[8-11]`, Right `[12-15]`.
+     - `Idle`: Poses neutras de 1 frame estático: Down `[0]`, Up `[5]`, Left `[8]`, Right `[12]`.
+     - Acciones disponibles: `Cook` Down `[16-19]` y Up `[20-23]` (Left y Right ausentes, no inventados); `Think` `[24-27]`, `Pickup` (caja) `[28-31]`, `CarryServe` (plato) `[32-35]`, `Celebrate` `[36-39]`.
+     - Serialización corregida con `usesCustomLayout: 1` e `isValid: 1`.
+  2. **Corrección de Acciones de Alex (`alex.asset`)**:
+     - Retiradas las secuencias de `Cook` que mostraban platos ya servidos [40-43] repetidos 4 veces. Alex no cuenta con animación de cocción en su hoja.
+     - `CarryServe`: asignado a los frames estáticos de bandeja [40-43] (Down=40, Left=41, Up=42, Right=43).
+     - `Pickup`: frames estáticos [24-27] (Down=24, Left=25, Up=26, Right=27).
+     - `Think`: frames estáticos [28-31] (Down=28, Left=29, Up=30, Right=31).
+     - `Celebrate`: frames estáticos [48-51] (Down=48, Left=49, Up=50, Right=51).
+     - `Walk Left`: corregido el inicio al frame 9 (el frame 5 correspondía a Down).
+     - `Idle`: Down `[0]`, Up `[2]`, Left `[9]`, Right `[3]`.
+  3. **Aislamiento de Vestuarios en `CharacterPipelineEditor.cs`**:
+     - Normal utiliza exclusivamente sprites de ropa normal.
+     - ChefBlack y ChefWhite se extraen estrictamente de sus respectivas texturas de uniforme (`chefBlackMovementTexture` y `chefWhiteMovementTexture`), sin invocar `charSO.GetActionFrames` que consultaba la hoja normal.
+     - Curvas de clips inexistentes se limpian para evitar persistencia de sprites residuales.
+  4. **Eliminación de Fallbacks Silenciosos en `CharacterSO.cs`**:
+     - Incorporado campo `usesCustomLayout` y propiedad `HasCustomLayout`.
+     - En modo custom, cualquier acción no definida explícitamente o marcada como `isValid == false` retorna `null` controlado, sin asumir filas canónicas de 64 frames.
+     - `HasValidWalkAndIdle` valida la presencia completa y válida de las 4 direcciones cardinales.
+  5. **Manejo Controlado de Acciones No Disponibles en `AmbientSpriteAnimator.cs`**:
+     - Añadida propiedad `LastPlaySucceeded`.
+     - Si la acción solicitada no tiene frames válidos: `isPlaying = false`, se preserva la pose previa o reposo válido, se emite advertencia controlada y nunca se invoca falsamente el callback de finalización.
+     - En acciones one-shot (`Pickup`, `Celebrate`), el callback se anula antes de invocarlo para impedir ejecuciones repetidas.
+  6. **Protección de Slicing en Pipeline**:
+     - Eliminada la fórmula ciega `height / 16f` en `ConfigureMovementSpritesheet`. Si una hoja carece de calibración verificada o perfil específico, se reporta `NeedsReview` y se preserva el asset sin modificarlo.
+  7. **Nueva Suite de Pruebas Profundas (`AmbientCharacterSystemTest.cs`)**:
+     - Total de pruebas actualizado a 47.
+     - Test 44 (A. Playback en UI.Image): verifica visualización real, actualización de `Image.sprite` y avance de fotogramas en el tiempo.
+     - Test 45 (B. Acciones puntuales): verifica que `Pickup` y `Celebrate` concluyen, emiten su callback exactamente 1 vez y updates posteriores no reinician ni repiten callbacks.
+     - Test 46 (C. Contrato de secuencias custom): verifica que secuencias ausentes o con `isValid=false` retornan null controlado sin recurrir a filas canónicas, y que Idles de 1 frame son plenamente válidos.
+     - Test 47 (D. Regresiones de datos): valida que Walk/Idle de Alex y Andrés resuelven a las referencias verificadas, que ChefBlack y ChefWhite no contienen sprites normales, y que una re-ejecución conserva las asignaciones.
+  8. **Herramienta Reproducible en Menú**:
+     - Creado `CharacterNormalizationTool.cs` en `Tools > Villa del Chef > Characters > 3. Rebuild Verified Character Clips & Assets`.
+  9. **Evidencias Visuales Versionables**:
+     - Generadas y almacenadas en `Assets/_Projet/Documentation/QA/`: láminas de contacto por acción/dirección (`alex_actions_contact_sheet.png`, `andres_actions_contact_sheet.png`), poses de reposo (`alex_idle_poses.png`, `andres_idle_poses.png`) y animaciones (`alex_walk_cycle.gif`, `andres_walk_cycle.gif`, `andres_cook_cycle.gif`).
+  10. **Restricciones y Estado**:
+      - Compilación C# limpia (0 errores, 0 advertencias).
+      - Originales de `Friends/` 100% intactos.
+      - Menú restringido exclusivamente a Walk e Idle.
+      - Fase 7.UI.F permanece en estado PENDIENTE de revisión visual del usuario.

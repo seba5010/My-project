@@ -35,9 +35,12 @@ namespace VillaDelChef.UI.MainMenu
         private bool isPlaying = false;
         private Action onCompleteCallback;
 
+        private bool lastPlaySucceeded = false;
+
         public AmbientAnimationState CurrentState => currentState;
         public int CurrentFrameIndex => currentFrameIndex;
         public bool IsPlaying => isPlaying;
+        public bool LastPlaySucceeded => lastPlaySucceeded;
         public float CurrentFps => currentFps;
         public Sprite CurrentSprite => (currentFrames != null && currentFrames.Length > currentFrameIndex) ? currentFrames[currentFrameIndex] : null;
 
@@ -61,34 +64,72 @@ namespace VillaDelChef.UI.MainMenu
             currentFrameIndex = 0;
             frameTimer = 0f;
             isPlaying = false;
+            lastPlaySucceeded = false;
         }
 
         /// <summary>
         /// Reproduce una animación del personaje según el estado especificado.
         /// Preserva la continuidad de ciclo si el estado solicitado es idéntico al actual (Fase 7.UI.C.1E).
+        /// Si la acción no está disponible para este personaje, aplica una política controlada:
+        /// 1. isPlaying = false (no simula estar reproduciendo una secuencia inexistente).
+        /// 2. onCompleteCallback no se invoca (no declara completada una acción no realizada).
+        /// 3. Preserva la pose visual anterior para evitar parpadeos, o usa Idle de la misma dirección.
         /// </summary>
         public void Play(AmbientAnimationState state, bool loop = true, Action onComplete = null)
         {
+            if (targetImage == null)
+            {
+                targetImage = GetComponent<Image>();
+            }
+
             if (isPlaying && currentState == state && currentFrames != null && currentFrames.Length > 0)
             {
                 // Continuidad de ciclo: no reiniciar el índice de frame si el estado y dirección son idénticos
                 isLooping = loop;
                 onCompleteCallback = onComplete;
+                lastPlaySucceeded = true;
+                return;
+            }
+
+            Sprite[] requestedFrames = null;
+            if (currentCharacter != null)
+            {
+                requestedFrames = currentCharacter.GetMovementFrames(state);
+            }
+
+            // POLÍTICA CONTROLADA: Secuencia ausente o inválida
+            if (requestedFrames == null || requestedFrames.Length == 0)
+            {
+                isPlaying = false;
+                lastPlaySucceeded = false;
+                onCompleteCallback = null;
+                Debug.LogWarning($"[AmbientSpriteAnimator] Acción '{state}' no disponible para '{currentCharacter?.characterID ?? "unknown"}'. Se preserva la pose visual previa y no se ejecuta la acción.");
+
+                // Si no hay sprite visual previo, intentar asignar el Idle neutral de la misma dirección
+                if (targetImage != null && targetImage.sprite == null && currentCharacter != null)
+                {
+                    if (CharacterAnimationResolver.TryGetActionAndDirection(state, out _, out CharacterDirection dir))
+                    {
+                        var idleFrames = currentCharacter.GetActionFrames(CharacterAction.Idle, dir);
+                        if (idleFrames != null && idleFrames.Length > 0 && idleFrames[0] != null)
+                        {
+                            targetImage.sprite = idleFrames[0];
+                            targetImage.enabled = true;
+                        }
+                    }
+                }
                 return;
             }
 
             currentState = state;
+            currentFrames = requestedFrames;
             isLooping = loop;
             onCompleteCallback = onComplete;
             currentFps = GetFpsForState(state);
             currentFrameIndex = 0;
             frameTimer = 0f;
             isPlaying = true;
-
-            if (currentCharacter != null)
-            {
-                currentFrames = currentCharacter.GetMovementFrames(state);
-            }
+            lastPlaySucceeded = true;
 
             ApplyCurrentFrame();
         }
@@ -220,7 +261,9 @@ namespace VillaDelChef.UI.MainMenu
                         currentFrameIndex = currentFrames.Length - 1;
                         isPlaying = false;
                         ApplyCurrentFrame();
-                        onCompleteCallback?.Invoke();
+                        var cb = onCompleteCallback;
+                        onCompleteCallback = null;
+                        cb?.Invoke();
                         return;
                     }
                 }
