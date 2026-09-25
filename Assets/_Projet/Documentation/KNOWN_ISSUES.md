@@ -1236,3 +1236,46 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   11. Verificación de compilación: `dotnet build Assembly-CSharp.csproj` y `dotnet build Assembly-CSharp-Editor.csproj` finalizados con 0 errores y 0 advertencias.
   12. Actualización de documentos técnicos (`ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md`, `KNOWN_ISSUES.md`, `UI_DESIGN_SYSTEM.md`, documentos Word).
 - **Resultado**: Fase 7.UI.C.1E concluida con cierre técnico completo. Main Menu configurado como una plaza serena donde los Friends exclusivamente caminan y se detienen. Cero modificaciones a PNGs de arte.
+
+---
+
+## Sesión 023 - 2026-09-25
+- **Objetivo**: Corrección integral del sistema de sprites, animaciones y recortes anatómicos comenzando por Alex y auditando individualmente los 18 Friends.
+- **Acciones Realizadas**:
+  1. **Confirmación y Reproducción de Diagnósticos Previos**:
+     - Hallazgo A & B: Alex posee 13 filas físicas (52 frames), pero su hoja normalizada estaba dividida ciegamente en 16 filas de 96px cercenando torsos. Sus 52 PNGs existían en `CharacterFramesV2/alex/` pero no estaban vinculados en `alex.asset`.
+     - Hallazgo C: `CharacterPipelineEditor.cs` contenía división forzada 4x16 y destruía `normalMovementSprites` al ejecutar el generador.
+     - Hallazgo D: Alex presenta columnas como orientaciones cardinales (Col 0=Down, Col 1=Left, Col 2=Up, Col 3=Right) y filas como acciones (Filas 0-3 locomoción, 6 Pickup, 7 Think, 10 Cook, 11 CarryServe, 12 Celebrate). El orden secuencial por fila provocaba giros circulares erróneos.
+     - Hallazgo E: Perfiles serializaban `validationStatus: PASS` (enum inválido) y rectángulos superpuestos.
+     - Hallazgo F: `AmbientSpriteAnimator.PlayAction` degradaba silenciosamente Cook, Pickup y CarryServe a `IdleDown`.
+     - Hallazgo G: `HasCanonicalMovementSprites` validaba únicamente longitud `>= 32` sin asegurar integridad o secuencias válidas.
+  2. **Reparación de Alex**:
+     - Ensamblado de `Assets/_Projet/Generated/CharacterSprites/alex/movimientos_rnormal_normalized.png` (464×1820 px, 4 columnas × 13 filas, celdas de 116×140 px con apoyo de pies estable a $Y=9$ px).
+     - Actualización de `.meta` con 52 sprites preservando IDs internos.
+     - Configuración de `alex_sprite_profile.asset` con métricas anatómicas reales y enum `0` (Valid).
+     - Actualización de `alex.asset` con 52 sprites y 16 asignaciones explícitas en `customActionSequences` (Walk Down=[0,4,8,12], Up=[2,6,10,14], Left=[5,9,13,17], Right=[3,7,11,15], etc.).
+     - Actualización de los 16 `.anim` de Alex Normal referenciando la hoja derivada normalizada con sus secuencias correctas.
+  3. **Reparación de Andrés Arica**:
+     - Andrés Arica presentaba el mismo defecto de corte a 96 px en hoja 1264×1536 a pesar de tener 10 filas reales (40 frames de 152×192 px en V2).
+     - Ensamblado de `movimientos_rnormal_normalized.png` (608×1920 px, 10 filas × 4 columnas, celdas 152×192 px con pies en $Y=8$ px).
+     - Actualización de `.meta` con 40 sprites e IDs preservados.
+     - Actualización de `andres_arica.asset` con 40 sprites y secuencias explícitas (acciones faltantes Cook/Pickup/CarryServe documentadas formalmente).
+     - Actualización de sus 16 `.anim` hacia la hoja derivada normalizada.
+  4. **Auditoría Individual de los 18 Friends**:
+     - 16 de los 18 perfiles corregidos del enum textual `PASS` a entero `0` (`Valid`).
+     - Identificado que Carlos posee 60 frames (15 filas × 4 cols), Alex 52 frames (13 filas), Andrés Arica 40 frames (10 filas), y los 15 restantes cuentan con 64 frames (16 filas).
+  5. **Refactorización de Herramientas y Core C#**:
+     - `CharacterAnimationUtility.cs`: Ampliado `AmbientAnimationState` con `CookDown, CookUp, CookLeft, CookRight, Pickup, CarryServe`. Implementados `TryGetActionAndDirection()` y offsets canónicos de inicio de frame.
+     - `AmbientSpriteAnimator.cs`: Definida política de bucle (`GetDefaultLoopForAction`: Walk/Idle/Cook/CarryServe en bucle; Pickup y Celebrate como one-shot). Añadidos framerates dedicados (`cookFps=6`, `pickupFps=8`, `carryServeFps=8`).
+     - `CharacterSO.cs`: Implementada estructura `ActionSequenceMapping` y lista `customActionSequences`. Métodos `TryGetCustomSequence`, `HasActionSequence`, `HasValidWalkAndIdle` polimórficos.
+     - `CharacterPipelineEditor.cs`: Protegidos los PNGs y .metas de `Friends/`, soporte para hojas derivadas de dimensiones arbitrarias, uso de secuencias personalizadas al generar clips e idempotencia total.
+     - `CharacterFrameAuditWindow.cs`: Slider de frames dinámico según cantidad real del personaje, validación anatómica por ratio de altura corporal ($> 45\%$ de `bodyReferenceHeight`) y protecciones contra desbordamiento de índice.
+  6. **Generación de Evidencias QA**:
+     - Generadas tiras con línea guía roja en el suelo: `Temp/QA_V2/alex/qa_strip_alex.png` y `Temp/QA_V2/andres_arica/qa_strip_andres_arica.png`.
+     - Generada comparativa visual antes/después: `Temp/QA_V2/alex/qa_before_after_alex.png`.
+  7. **Ampliación de Pruebas Automatizadas**:
+     - `AmbientCharacterSystemTest.cs` ampliado a 46 pruebas (Tests 17, 18, 19, 25 adaptados a conjuntos variables; Tests 44, 45, 46 añadidos para PlayAction semántico, política de bucle y mapeo de Alex).
+  8. **Compilación Limpia y Restricciones**:
+     - `Assembly-CSharp.dll` y `Assembly-CSharp-Editor.dll` compilados con 0 errores y 0 advertencias.
+     - PNGs y `.meta` originales de `Assets/_Projet/Art/Characters/Friends/` intactos al 100%.
+     - Cero commits, cero push, cero merges. Fase 7.UI.F permanece formalmente abierta pendiente de validación visual del propietario.

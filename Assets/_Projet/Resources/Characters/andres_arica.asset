@@ -63,33 +63,41 @@ MonoBehaviour:
   - {fileID: 5704255964731842015, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: 5779905285446233343, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: -7067035996683246039, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 5251726689732725044, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -3359376887516109773, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 6644856914928784333, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 852791192614847778, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -7007822390618236935, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -1155229129763591026, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -3268599059461190807, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 5846563057891091755, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 4629780221965404038, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 6262842570932008019, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -4216882918160045101, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 8492642048976975694, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -3438280483729655109, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 4171750554203976919, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 7149240633199999298, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -6170293617555832311, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -8956143397726602257, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 2027291497702759062, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 8560199899325149570, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 7149816726969279504, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: -6103296301600955041, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 7329642792738391282, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 3457066146395446159, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  - {fileID: 1303965845604494659, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   normalAnimator: {fileID: 9100000, guid: d1d07535e301f7e4b9c277f634e3b1eb, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: eec54dffbfb283d48927fe5715772fce, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: b2bbcf9dea2308a40be88fe5a0b4601b, type: 2}
   description: 'Chef y amigo de la villa: Andres Arica.'
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
+
+  customActionSequences:
+  - action: 0
+    direction: 0
+    frameIndices: 00000000010000000200000003000000
+  - action: 0
+    direction: 1
+    frameIndices: 08000000090000000a0000000b000000
+  - action: 0
+    direction: 2
+    frameIndices: 10000000110000001200000013000000
+  - action: 0
+    direction: 3
+    frameIndices: 18000000190000001a0000001b000000
+  - action: 1
+    direction: 0
+    frameIndices: 04000000050000000600000007000000
+  - action: 1
+    direction: 1
+    frameIndices: 0c0000000d0000000e0000000f000000
+  - action: 1
+    direction: 2
+    frameIndices: 14000000150000001600000017000000
+  - action: 1
+    direction: 3
+    frameIndices: 1c0000001d0000001e0000001f000000
+  - action: 3
+    direction: 0
+    frameIndices: 20000000210000002200000023000000
+  - action: 6
+    direction: 0
+    frameIndices: 24000000250000002600000027000000

@@ -21,6 +21,9 @@ namespace VillaDelChef.UI.MainMenu
         public float walkFps = 8f;
         public float thinkFps = 5f;
         public float celebrateFps = 8f;
+        public float cookFps = 6f;
+        public float pickupFps = 8f;
+        public float carryServeFps = 8f;
 
         private CharacterSO currentCharacter;
         private AmbientAnimationState currentState = AmbientAnimationState.IdleDown;
@@ -91,17 +94,50 @@ namespace VillaDelChef.UI.MainMenu
         }
 
         /// <summary>
+        /// Determina la política de bucle por defecto según la semántica de la acción:
+        /// Idle, Walk, Cook, CarryServe (transporte continuo) -> Looping (true)
+        /// Pickup (recogida puntual) y Celebrate (celebración) -> One-shot no-looping (false)
+        /// </summary>
+        public static bool GetDefaultLoopForAction(CharacterAction action)
+        {
+            switch (action)
+            {
+                case CharacterAction.Idle:
+                case CharacterAction.Walk:
+                case CharacterAction.Cook:
+                case CharacterAction.CarryServe:
+                case CharacterAction.Think:
+                    return true;
+                case CharacterAction.Pickup:
+                case CharacterAction.Celebrate:
+                    return false;
+                default:
+                    return true;
+            }
+        }
+
+        /// <summary>
         /// Reproduce una animación semántica por Acción y Dirección (Fase 7.UI.C.1E).
         /// </summary>
-        public void PlayAction(CharacterAction action, CharacterDirection direction, bool loop = true, Action onComplete = null)
+        public void PlayAction(CharacterAction action, CharacterDirection direction, bool loop, Action onComplete = null)
         {
             AmbientAnimationState state = CharacterAnimationResolver.ResolveState(action, direction);
             Play(state, loop, onComplete);
         }
 
-        public void PlayAction(CharacterAction action, FacingDirection direction, bool loop = true, Action onComplete = null)
+        public void PlayAction(CharacterAction action, CharacterDirection direction)
+        {
+            PlayAction(action, direction, GetDefaultLoopForAction(action), null);
+        }
+
+        public void PlayAction(CharacterAction action, FacingDirection direction, bool loop, Action onComplete = null)
         {
             PlayAction(action, (CharacterDirection)direction, loop, onComplete);
+        }
+
+        public void PlayAction(CharacterAction action, FacingDirection direction)
+        {
+            PlayAction(action, (CharacterDirection)direction, GetDefaultLoopForAction(action), null);
         }
 
         /// <summary>
@@ -133,6 +169,15 @@ namespace VillaDelChef.UI.MainMenu
                     return thinkFps;
                 case AmbientAnimationState.Celebrate:
                     return celebrateFps;
+                case AmbientAnimationState.CookDown:
+                case AmbientAnimationState.CookUp:
+                case AmbientAnimationState.CookLeft:
+                case AmbientAnimationState.CookRight:
+                    return cookFps;
+                case AmbientAnimationState.Pickup:
+                    return pickupFps;
+                case AmbientAnimationState.CarryServe:
+                    return carryServeFps;
                 case AmbientAnimationState.IdleDown:
                 case AmbientAnimationState.IdleUp:
                 case AmbientAnimationState.IdleLeft:

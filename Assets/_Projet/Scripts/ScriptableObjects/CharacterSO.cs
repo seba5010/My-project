@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
 
@@ -14,6 +16,27 @@ namespace VillaDelChef.ScriptableObjects
         Normal,
         ChefBlack,
         ChefWhite
+    }
+
+    /// <summary>
+    /// Mapeo explícito de una secuencia de animación a índices de normalMovementSprites.
+    /// Permite asignar secuencias arbitrarias a personajes cuyas hojas no siguen la cuadrícula 4x16 uniforme.
+    /// </summary>
+    [Serializable]
+    public struct ActionSequenceMapping
+    {
+        public CharacterAction action;
+        public CharacterDirection direction;
+        public int[] frameIndices;
+        public bool isValid;
+
+        public ActionSequenceMapping(CharacterAction action, CharacterDirection direction, int[] frameIndices, bool isValid = true)
+        {
+            this.action = action;
+            this.direction = direction;
+            this.frameIndices = frameIndices;
+            this.isValid = isValid;
+        }
     }
 
     [CreateAssetMenu(fileName = "NewCharacter", menuName = "VillaDelChef/Character Definition")]
@@ -47,6 +70,10 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("64 frames canónicos de movimientos_rnormal (orden Y descendente, X ascendente: 16 filas x 4 columnas)")]
         public Sprite[] normalMovementSprites = new Sprite[0];
 
+        [Header("Explicit Action Sequences (Hojas con layout no homogéneo)")]
+        [Tooltip("Mapeo explícito de secuencias por acción y dirección. Si está vacío, se aplica el contrato 4x16.")]
+        public List<ActionSequenceMapping> customActionSequences = new List<ActionSequenceMapping>();
+
         [Header("Extraction Profile (Fase 7.UI.C.1D)")]
         [Tooltip("Perfil de extracción y calibración geométrica específico de este personaje")]
         public CharacterSpriteExtractionProfile extractionProfile;
@@ -77,16 +104,117 @@ namespace VillaDelChef.ScriptableObjects
         public AudioClip selectionVoiceClip;
         public AudioClip celebrateVoiceClip;
 
-        /// <summary>
-        /// Comprueba si el personaje posee una colección válida de frames de movimiento (mínimo 32 frames para las 4 direcciones).
-        /// </summary>
-        public bool HasCanonicalMovementSprites => normalMovementSprites != null && normalMovementSprites.Length >= 32;
+        public bool HasValidWalkAndIdle() => HasValidWalkAndIdle(out _);
 
         /// <summary>
-        /// Obtiene los 4 sprites correspondientes al estado de animación solicitado según el contrato canónico 4x16.
+        /// Comprueba si el personaje posee un set válido y completo de caminata y reposo (Fase 7.UI.C.1E).
+        /// Verifica integridad de referencias y existencia de frames para las 4 direcciones.
+        /// </summary>
+        public bool HasValidWalkAndIdle(out string errorReason)
+        {
+            errorReason = null;
+            if (normalMovementSprites == null || normalMovementSprites.Length == 0)
+            {
+                errorReason = "normalMovementSprites está vacío o nulo.";
+                return false;
+            }
+
+            if (customActionSequences != null && customActionSequences.Count > 0)
+            {
+                CharacterDirection[] dirs = new CharacterDirection[] { CharacterDirection.Down, CharacterDirection.Up, CharacterDirection.Left, CharacterDirection.Right };
+                foreach (var dir in dirs)
+                {
+                    if (!HasActionSequence(CharacterAction.Walk, dir))
+                    {
+                        errorReason = $"Falta secuencia válida de Walk hacia {dir}.";
+                        return false;
+                    }
+                    if (!HasActionSequence(CharacterAction.Idle, dir))
+                    {
+                        errorReason = $"Falta secuencia válida de Idle hacia {dir}.";
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            if (normalMovementSprites.Length < 32)
+            {
+                errorReason = $"Cantidad insuficiente de frames ({normalMovementSprites.Length} < 32).";
+                return false;
+            }
+
+            for (int i = 0; i < 32; i++)
+            {
+                if (normalMovementSprites[i] == null)
+                {
+                    errorReason = $"Frame nulo detectado en índice canónico {i}.";
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Comprueba si el personaje posee una colección válida de frames de movimiento para ambientación y gameplay.
+        /// </summary>
+        public bool HasCanonicalMovementSprites => HasValidWalkAndIdle(out _);
+
+        public bool TryGetCustomSequence(CharacterAction action, CharacterDirection direction, out int[] indices)
+        {
+            if (customActionSequences != null && customActionSequences.Count > 0)
+            {
+                for (int i = 0; i < customActionSequences.Count; i++)
+                {
+                    var seq = customActionSequences[i];
+                    if (seq.action == action && seq.direction == direction && seq.isValid && seq.frameIndices != null && seq.frameIndices.Length > 0)
+                    {
+                        indices = seq.frameIndices;
+                        return true;
+                    }
+                }
+            }
+            indices = null;
+            return false;
+        }
+
+        public bool HasActionSequence(CharacterAction action, CharacterDirection direction)
+        {
+            if (TryGetCustomSequence(action, direction, out int[] indices))
+            {
+                if (normalMovementSprites == null || indices == null || indices.Length == 0) return false;
+                for (int i = 0; i < indices.Length; i++)
+                {
+                    int idx = indices[i];
+                    if (idx < 0 || idx >= normalMovementSprites.Length || normalMovementSprites[idx] == null) return false;
+                }
+                return true;
+            }
+
+            int start = CharacterAnimationResolver.GetStartFrame(action, direction);
+            if (normalMovementSprites == null || normalMovementSprites.Length < start + 4) return false;
+            for (int i = 0; i < 4; i++)
+            {
+                if (normalMovementSprites[start + i] == null) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Obtiene los frames correspondientes al estado de animación solicitado.
         /// </summary>
         public Sprite[] GetMovementFrames(AmbientAnimationState state)
         {
+            if (CharacterAnimationResolver.TryGetActionAndDirection(state, out CharacterAction action, out CharacterDirection direction))
+            {
+                Sprite[] actionFrames = GetActionFrames(action, direction);
+                if (actionFrames != null && actionFrames.Length > 0)
+                {
+                    return actionFrames;
+                }
+            }
+
             int start = CharacterAnimationUtility.GetStateStartFrame(state);
             if (normalMovementSprites == null || normalMovementSprites.Length < start + 4)
             {
@@ -101,22 +229,37 @@ namespace VillaDelChef.ScriptableObjects
         }
 
         /// <summary>
-        /// Obtiene los 4 sprites correspondientes a la acción semántica y dirección solicitada (Fase 7.UI.C.1E).
+        /// Obtiene los frames correspondientes a la acción semántica y dirección solicitada (Fase 7.UI.C.1E).
         /// Elimina la necesidad de usar índices numéricos en código de gameplay o controladores.
         /// </summary>
         public Sprite[] GetActionFrames(CharacterAction action, CharacterDirection direction = CharacterDirection.Down)
         {
+            if (TryGetCustomSequence(action, direction, out int[] customIndices))
+            {
+                if (normalMovementSprites == null) return null;
+                Sprite[] frames = new Sprite[customIndices.Length];
+                for (int i = 0; i < customIndices.Length; i++)
+                {
+                    int idx = customIndices[i];
+                    if (idx >= 0 && idx < normalMovementSprites.Length)
+                    {
+                        frames[i] = normalMovementSprites[idx];
+                    }
+                }
+                return frames;
+            }
+
             int start = CharacterAnimationResolver.GetStartFrame(action, direction);
             if (normalMovementSprites == null || normalMovementSprites.Length < start + 4)
             {
                 return null;
             }
-            Sprite[] frames = new Sprite[4];
+            Sprite[] canonicalFrames = new Sprite[4];
             for (int i = 0; i < 4; i++)
             {
-                frames[i] = normalMovementSprites[start + i];
+                canonicalFrames[i] = normalMovementSprites[start + i];
             }
-            return frames;
+            return canonicalFrames;
         }
 
         public Sprite[] GetActionFrames(CharacterAction action, FacingDirection direction)

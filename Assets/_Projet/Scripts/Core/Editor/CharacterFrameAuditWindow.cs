@@ -141,10 +141,22 @@ namespace VillaDelChef.Core.Editor
         private void DrawSingleFrameMode(CharacterSpriteExtractionProfile profile)
         {
             EditorGUILayout.LabelField("MODO: INSPECCIÓN FRAME A FRAME & MANUAL OVERRIDE", EditorStyles.boldLabel);
+            int maxFrames = 64;
+            if (profile != null && profile.frameRects != null && profile.frameRects.Length > 0)
+            {
+                maxFrames = profile.frameRects.Length;
+            }
+            else if (selectedCharacter != null && selectedCharacter.normalMovementSprites != null && selectedCharacter.normalMovementSprites.Length > 0)
+            {
+                maxFrames = selectedCharacter.normalMovementSprites.Length;
+            }
+            int maxIndex = Mathf.Max(0, maxFrames - 1);
+            currentFrameIndex = Mathf.Clamp(currentFrameIndex, 0, maxIndex);
+
             EditorGUILayout.BeginHorizontal();
-            currentFrameIndex = EditorGUILayout.IntSlider("Frame (0-63):", currentFrameIndex, 0, 63);
+            currentFrameIndex = EditorGUILayout.IntSlider($"Frame (0-{maxIndex}):", currentFrameIndex, 0, maxIndex);
             if (GUILayout.Button("< Ant", GUILayout.Width(50)) && currentFrameIndex > 0) currentFrameIndex--;
-            if (GUILayout.Button("Sig >", GUILayout.Width(50)) && currentFrameIndex < 63) currentFrameIndex++;
+            if (GUILayout.Button("Sig >", GUILayout.Width(50)) && currentFrameIndex < maxIndex) currentFrameIndex++;
             EditorGUILayout.EndHorizontal();
 
             int row = currentFrameIndex / 4;
@@ -158,13 +170,17 @@ namespace VillaDelChef.Core.Editor
             FrameOverride fo = default;
             bool hasOverride = profile != null && profile.TryGetManualOverride(currentFrameIndex, out fo);
 
+            float refH = profile != null && profile.bodyReferenceHeight > 0 ? profile.bodyReferenceHeight : 100f;
+            bool isAnatomicallyComplete = bodyBbox.width > 0 && bodyBbox.height >= (refH * 0.45f);
+            string statusLabel = isAnatomicallyComplete ? "[PASS] Cuerpo Completo Detectado" : (bodyBbox.height > 0 ? "[WARN] Posible Cuerpo Parcial / Incompleto" : "[FAIL] Frame Vacío");
+
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.LabelField($"AUTO RECT:  x={autoRect.x}, y={autoRect.y}, w={autoRect.width}, h={autoRect.height}");
             EditorGUILayout.LabelField($"BODY BBOX:  x={bodyBbox.x}, y={bodyBbox.y}, w={bodyBbox.width}, h={bodyBbox.height}");
             EditorGUILayout.LabelField($"FEET Y:     {bodyBbox.y + bodyBbox.height} px");
             EditorGUILayout.LabelField($"BODY CTR X: {bodyBbox.x + bodyBbox.width / 2f:F1} px");
             EditorGUILayout.LabelField($"VISUAL OFFSET: {(profile != null ? profile.globalVisualOffset.ToString() : "Vector2.zero")}");
-            EditorGUILayout.LabelField($"ESTADO:     {(bodyBbox.width > 0 && bodyBbox.height > 0 ? "[PASS] Cuerpo Completo Detectado" : "[FAIL] Cuerpo Incompleto")}");
+            EditorGUILayout.LabelField($"ESTADO:     {statusLabel}");
             EditorGUILayout.EndVertical();
 
             EditorGUILayout.Space(6);
@@ -205,7 +221,7 @@ namespace VillaDelChef.Core.Editor
                 }
             }
 
-            if (GUILayout.Button("NEXT FRAME") && currentFrameIndex < 63)
+            if (GUILayout.Button("NEXT FRAME") && currentFrameIndex < maxIndex)
             {
                 currentFrameIndex++;
                 isEditingManual = false;
@@ -267,6 +283,14 @@ namespace VillaDelChef.Core.Editor
                         // Línea roja de suelo / baseline
                         EditorGUI.DrawRect(new Rect(r.x, r.yMax - 8, r.width, 2), new Color(1f, 0.2f, 0.2f, 0.8f));
                     }
+                    else
+                    {
+                        EditorGUILayout.LabelField("[Sprite Nulo]", EditorStyles.miniLabel);
+                    }
+                }
+                else
+                {
+                    EditorGUILayout.LabelField("[No Disponible]", EditorStyles.miniLabel);
                 }
 
                 if (profile != null && profile.frameContentBounds != null && fIdx < profile.frameContentBounds.Length)
@@ -283,14 +307,18 @@ namespace VillaDelChef.Core.Editor
 
         private void DrawAll64FramesMode()
         {
-            EditorGUILayout.LabelField("MODO: CATÁLOGO COMPLETO DE 64 FRAMES", EditorStyles.boldLabel);
-            if (!selectedCharacter.HasCanonicalMovementSprites)
+            int totalAvailable = selectedCharacter.normalMovementSprites != null ? selectedCharacter.normalMovementSprites.Length : 0;
+            int totalRows = Mathf.CeilToInt(totalAvailable / 4f);
+            if (totalRows == 0) totalRows = 16;
+
+            EditorGUILayout.LabelField($"MODO: CATÁLOGO COMPLETO ({totalAvailable} Frames / {totalRows} Filas)", EditorStyles.boldLabel);
+            if (totalAvailable < 32)
             {
-                EditorGUILayout.HelpBox("Este personaje no posee 64 frames canónicos.", MessageType.Warning);
+                EditorGUILayout.HelpBox($"Este personaje posee un set incompleto ({totalAvailable} frames).", MessageType.Warning);
                 return;
             }
 
-            for (int row = 0; row < 16; row++)
+            for (int row = 0; row < totalRows; row++)
             {
                 string title = row < StateNames.Length ? StateNames[row] : $"Fila {row}";
                 EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
@@ -299,12 +327,15 @@ namespace VillaDelChef.Core.Editor
                 for (int col = 0; col < 4; col++)
                 {
                     int idx = row * 4 + col;
-                    Sprite s = selectedCharacter.normalMovementSprites[idx];
-                    if (s != null)
+                    if (selectedCharacter.normalMovementSprites != null && idx < selectedCharacter.normalMovementSprites.Length)
                     {
-                        Rect r = GUILayoutUtility.GetRect(64, 74, GUILayout.Width(64), GUILayout.Height(74));
-                        EditorGUI.DrawRect(r, new Color(0.15f, 0.13f, 0.10f));
-                        DrawSpritePreview(r, s);
+                        Sprite s = selectedCharacter.normalMovementSprites[idx];
+                        if (s != null)
+                        {
+                            Rect r = GUILayoutUtility.GetRect(64, 74, GUILayout.Width(64), GUILayout.Height(74));
+                            EditorGUI.DrawRect(r, new Color(0.15f, 0.13f, 0.10f));
+                            DrawSpritePreview(r, s);
+                        }
                     }
                 }
 

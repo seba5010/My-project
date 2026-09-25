@@ -792,5 +792,5 @@ MonoBehaviour:
   bodyReferenceWidth: 116
   baselineY: 8
   visualScaleCorrection: 1
-  validationStatus: PASS
+  validationStatus: 0
   manualOverrides: []

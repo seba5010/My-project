@@ -18,7 +18,13 @@ namespace VillaDelChef.Core
         WalkLeft = 5,
         IdleRight = 6,
         WalkRight = 7,
+        CookDown = 8,
+        CookUp = 9,
+        CookLeft = 10,
+        CookRight = 11,
         Think = 12,
+        Pickup = 13,
+        CarryServe = 14,
         Celebrate = 15
     }
 
@@ -205,8 +211,24 @@ namespace VillaDelChef.Core
                     }
                     return AmbientAnimationState.WalkDown;
 
+                case CharacterAction.Cook:
+                    switch (direction)
+                    {
+                        case CharacterDirection.Down: return AmbientAnimationState.CookDown;
+                        case CharacterDirection.Up: return AmbientAnimationState.CookUp;
+                        case CharacterDirection.Left: return AmbientAnimationState.CookLeft;
+                        case CharacterDirection.Right: return AmbientAnimationState.CookRight;
+                    }
+                    return AmbientAnimationState.CookDown;
+
                 case CharacterAction.Think:
                     return AmbientAnimationState.Think;
+
+                case CharacterAction.Pickup:
+                    return AmbientAnimationState.Pickup;
+
+                case CharacterAction.CarryServe:
+                    return AmbientAnimationState.CarryServe;
 
                 case CharacterAction.Celebrate:
                     return AmbientAnimationState.Celebrate;
@@ -219,6 +241,50 @@ namespace VillaDelChef.Core
         public static AmbientAnimationState ResolveState(CharacterAction action, FacingDirection direction)
         {
             return ResolveState(action, (CharacterDirection)direction);
+        }
+
+        /// <summary>
+        /// Resuelve de forma inversa un AmbientAnimationState hacia su acción semántica y orientación cardinal.
+        /// </summary>
+        public static bool TryGetActionAndDirection(AmbientAnimationState state, out CharacterAction action, out CharacterDirection direction)
+        {
+            switch (state)
+            {
+                case AmbientAnimationState.IdleDown:
+                    action = CharacterAction.Idle; direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.IdleUp:
+                    action = CharacterAction.Idle; direction = CharacterDirection.Up; return true;
+                case AmbientAnimationState.IdleLeft:
+                    action = CharacterAction.Idle; direction = CharacterDirection.Left; return true;
+                case AmbientAnimationState.IdleRight:
+                    action = CharacterAction.Idle; direction = CharacterDirection.Right; return true;
+                case AmbientAnimationState.WalkDown:
+                    action = CharacterAction.Walk; direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.WalkUp:
+                    action = CharacterAction.Walk; direction = CharacterDirection.Up; return true;
+                case AmbientAnimationState.WalkLeft:
+                    action = CharacterAction.Walk; direction = CharacterDirection.Left; return true;
+                case AmbientAnimationState.WalkRight:
+                    action = CharacterAction.Walk; direction = CharacterDirection.Right; return true;
+                case AmbientAnimationState.CookDown:
+                    action = CharacterAction.Cook; direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.CookUp:
+                    action = CharacterAction.Cook; direction = CharacterDirection.Up; return true;
+                case AmbientAnimationState.CookLeft:
+                    action = CharacterAction.Cook; direction = CharacterDirection.Left; return true;
+                case AmbientAnimationState.CookRight:
+                    action = CharacterAction.Cook; direction = CharacterDirection.Right; return true;
+                case AmbientAnimationState.Think:
+                    action = CharacterAction.Think; direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.Pickup:
+                    action = CharacterAction.Pickup; direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.CarryServe:
+                    action = CharacterAction.CarryServe; direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.Celebrate:
+                    action = CharacterAction.Celebrate; direction = CharacterDirection.Down; return true;
+                default:
+                    action = CharacterAction.Idle; direction = CharacterDirection.Down; return false;
+            }
         }
     }
 
@@ -295,7 +361,13 @@ namespace VillaDelChef.Core
                 case AmbientAnimationState.WalkLeft: return 20;
                 case AmbientAnimationState.IdleRight: return 24;
                 case AmbientAnimationState.WalkRight: return 28;
+                case AmbientAnimationState.CookDown: return 32;
+                case AmbientAnimationState.CookUp: return 36;
+                case AmbientAnimationState.CookLeft: return 40;
+                case AmbientAnimationState.CookRight: return 44;
                 case AmbientAnimationState.Think: return 48; // Fila 13 visual (rowIndex 12 * 4 = 48)
+                case AmbientAnimationState.Pickup: return 52; // Fila 14 visual (rowIndex 13 * 4 = 52)
+                case AmbientAnimationState.CarryServe: return 56; // Fila 15 visual (rowIndex 14 * 4 = 56)
                 case AmbientAnimationState.Celebrate: return 60; // Fila 16 visual (rowIndex 15 * 4 = 60)
                 default: return 0;
             }

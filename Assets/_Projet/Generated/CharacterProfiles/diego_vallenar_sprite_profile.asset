@@ -792,7 +792,7 @@ MonoBehaviour:
   bodyReferenceWidth: 63
   baselineY: 8
   visualScaleCorrection: 1
-  validationStatus: PASS
+  validationStatus: 0
   manualOverrides: []
   normalizedCanvasWidth: 112
   normalizedCanvasHeight: 158

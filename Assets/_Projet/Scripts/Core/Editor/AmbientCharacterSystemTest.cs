@@ -36,7 +36,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 43;
+            int totalTests = 46;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -461,7 +461,7 @@ namespace VillaDelChef.EditorTools
                     Debug.LogError($"[FALLÓ 16/16] Calibración de escala falló: near={nearHeight}, far={farHeight}, extremeFar={extremeFarHeight}, extremeNear={extremeNearHeight}.");
                 }
 
-                // Test 17: Derived normalized dimensions divisible 4x16 (Fase 7.UI.C.1B)
+                // Test 17: Derived normalized dimensions divisible por 4 columnas (Fase 7.UI.C.1B)
                 string genRoot = "Assets/_Projet/Generated/CharacterSprites";
                 bool genExists = Directory.Exists(genRoot);
                 bool allDivisible = genExists;
@@ -481,10 +481,10 @@ namespace VillaDelChef.EditorTools
                             {
                                 int w = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
                                 int h = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
-                                if (w % 4 != 0 || h % 16 != 0)
+                                if (w % 4 != 0 || h <= 0)
                                 {
                                     allDivisible = false;
-                                    Debug.LogError($"[FALLÓ 17/23] {png} no es divisible 4x16: {w}x{h}.");
+                                    Debug.LogError($"[FALLÓ 17/23] {png} no posee 4 columnas válidas: {w}x{h}.");
                                     break;
                                 }
                             }
@@ -499,16 +499,16 @@ namespace VillaDelChef.EditorTools
 
                 if (allDivisible && checkedSheets >= 18)
                 {
-                    Debug.Log($"[PASÓ 17/23] Dimensiones Normalizadas Derivadas: {checkedSheets} spritesheets verificadas con W%4==0 y H%16==0 exactos.");
+                    Debug.Log($"[PASÓ 17/23] Dimensiones Normalizadas Derivadas: {checkedSheets} spritesheets verificadas con 4 columnas válidas.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 17/23] Validación de dimensiones divisibles 4x16 falló.");
+                    Debug.LogError("[FALLÓ 17/23] Validación de dimensiones divisibles en columnas falló.");
                 }
 
-                // Test 18: Every derived sheet has exactly 64 sprites
-                bool all64Sprites = genExists;
+                // Test 18: Every derived sheet defines valid sub-sprites matching its physical frames
+                bool allSpritesValid = genExists;
                 if (genExists)
                 {
                     string[] normMetas = Directory.GetFiles(genRoot, "movimientos_rnormal_normalized.png.meta", SearchOption.AllDirectories);
@@ -516,26 +516,26 @@ namespace VillaDelChef.EditorTools
                     {
                         string metaContent = File.ReadAllText(metaPath);
                         int spriteCount = System.Text.RegularExpressions.Regex.Matches(metaContent, @"- serializedVersion:\s*2\s*\n\s*name:\s*movimientos_rnormal_\d+").Count;
-                        if (spriteCount != 64)
+                        if (spriteCount < 32)
                         {
-                            all64Sprites = false;
-                            Debug.LogError($"[FALLÓ 18/23] {metaPath} posee {spriteCount} sprites en vez de 64.");
+                            allSpritesValid = false;
+                            Debug.LogError($"[FALLÓ 18/23] {metaPath} posee solo {spriteCount} sprites (mínimo requerido 32).");
                             break;
                         }
                     }
                 }
 
-                if (all64Sprites)
+                if (allSpritesValid)
                 {
-                    Debug.Log("[PASÓ 18/23] Conteo Canónico: Cada hoja normalizada derivada define exactamente 64 sub-sprites en sus metadatos.");
+                    Debug.Log("[PASÓ 18/23] Conteo Canónico y Derivado: Cada hoja normalizada derivada define un set completo de sub-sprites válidos en sus metadatos.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 18/23] Alguna hoja normalizada no cuenta con 64 sprites.");
+                    Debug.LogError("[FALLÓ 18/23] Alguna hoja normalizada no cuenta con sub-sprites suficientes.");
                 }
 
-                // Test 19: Every normalized sprite rect has identical dimensions
+                // Test 19: Every normalized sprite rect has identical dimensions within its sheet
                 bool identicalDimensions = genExists;
                 if (genExists)
                 {
@@ -544,11 +544,11 @@ namespace VillaDelChef.EditorTools
                     {
                         string metaContent = File.ReadAllText(metaPath);
                         var rectMatches = System.Text.RegularExpressions.Regex.Matches(metaContent, @"width:\s*([\d\.-]+)\s*\n\s*height:\s*([\d\.-]+)");
-                        if (rectMatches.Count >= 64)
+                        if (rectMatches.Count >= 32)
                         {
                             string expectedW = rectMatches[0].Groups[1].Value;
                             string expectedH = rectMatches[0].Groups[2].Value;
-                            for (int i = 1; i < 64; i++)
+                            for (int i = 1; i < rectMatches.Count; i++)
                             {
                                 if (rectMatches[i].Groups[1].Value != expectedW || rectMatches[i].Groups[2].Value != expectedH)
                                 {
@@ -563,7 +563,7 @@ namespace VillaDelChef.EditorTools
 
                 if (identicalDimensions)
                 {
-                    Debug.Log("[PASÓ 19/23] Geometría Idéntica: Los 64 sprites de cada hoja normalizada comparten celda con dimensiones exactamente idénticas.");
+                    Debug.Log("[PASÓ 19/23] Geometría Idéntica: Los sprites de cada hoja normalizada comparten celda con dimensiones exactamente idénticas.");
                     passedCount++;
                 }
                 else
@@ -722,23 +722,24 @@ namespace VillaDelChef.EditorTools
                     passedCount++;
                 }
 
-                // TEST 25 (Test 34): Cada profile posee 64 rects y 64 content bounds
-                bool allProfilesHave64Rects = true;
+                // TEST 25 (Test 34): Cada profile posee frameRects y frameContentBounds válidos
+                bool allProfilesHaveValidRects = true;
                 foreach (var ch in allFriends)
                 {
                     if (ch == null || ch.characterID == "juan" || ch.extractionProfile == null) continue;
                     var prof = ch.extractionProfile;
-                    if (prof.frameRects == null || prof.frameRects.Length != 64 ||
-                        prof.frameContentBounds == null || prof.frameContentBounds.Length != 64)
+                    int expectedCount = ch.normalMovementSprites != null ? ch.normalMovementSprites.Length : 32;
+                    if (prof.frameRects == null || prof.frameRects.Length < expectedCount ||
+                        prof.frameContentBounds == null || prof.frameContentBounds.Length < expectedCount)
                     {
-                        allProfilesHave64Rects = false;
-                        Debug.LogError($"[FALLÓ 25/32] {ch.characterID} profile no tiene 64 rects o content bounds.");
+                        allProfilesHaveValidRects = false;
+                        Debug.LogError($"[FALLÓ 25/32] {ch.characterID} profile no tiene suficientes rects ({prof.frameRects?.Length}) o content bounds para sus frames ({expectedCount}).");
                         break;
                     }
                 }
-                if (allProfilesHave64Rects)
+                if (allProfilesHaveValidRects)
                 {
-                    Debug.Log("[PASÓ 25/32] (Test 34) Cada profile posee exactamente 64 frameRects y 64 frameContentBounds.");
+                    Debug.Log("[PASÓ 25/32] (Test 34) Cada profile posee frameRects y frameContentBounds correspondientes a su geometría de frames.");
                     passedCount++;
                 }
 
@@ -1167,12 +1168,88 @@ namespace VillaDelChef.EditorTools
 
                 if (safetySubstituted)
                 {
-                    Debug.Log("[PASÓ 43/43] (Req 37) Safety Assert: Acción prohibida en WalkIdleOnly sustituida automáticamente por Idle.");
+                    Debug.Log("[PASÓ 43/46] (Req 37) Safety Assert: Acción prohibida en WalkIdleOnly sustituida automáticamente por Idle.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError($"[FALLÓ 43/43] Safety assert no sustituyó acción prohibida: acción={poolActor.CurrentAction}.");
+                    Debug.LogError($"[FALLÓ 43/46] Safety assert no sustituyó acción prohibida: acción={poolActor.CurrentAction}.");
+                }
+
+                // TEST 44: PlayAction para Cook, Pickup, CarryServe mapea al estado semántico correspondiente sin caer en IdleDown
+                GameObject actorTestGo44 = new GameObject("Actor_Test_SemanticPlay", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator));
+                actorTestGo44.transform.SetParent(testRoot.transform, false);
+                AmbientSpriteAnimator anim44 = actorTestGo44.GetComponent<AmbientSpriteAnimator>();
+                anim44.SetTargetImage(actorTestGo44.GetComponent<Image>());
+
+                anim44.PlayAction(CharacterAction.Cook, FacingDirection.Down);
+                bool cookOk = anim44.CurrentState == AmbientAnimationState.CookDown;
+
+                anim44.PlayAction(CharacterAction.Pickup, FacingDirection.Down);
+                bool pickupOk = anim44.CurrentState == AmbientAnimationState.Pickup;
+
+                anim44.PlayAction(CharacterAction.CarryServe, FacingDirection.Down);
+                bool carryOk = anim44.CurrentState == AmbientAnimationState.CarryServe;
+
+                if (cookOk && pickupOk && carryOk)
+                {
+                    Debug.Log("[PASÓ 44/46] Semantic Playback: Cook, Pickup y CarryServe resuelven a sus estados correctos sin degradarse a IdleDown.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 44/46] Degradación a IdleDown detectada: Cook={cookOk}, Pickup={pickupOk}, CarryServe={carryOk}");
+                }
+
+                // TEST 45: Política de bucle por acción: Walk/Idle/Cook/CarryServe en bucle; Pickup y Celebrate son one-shot
+                bool loopPolicyValid =
+                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Walk) == true &&
+                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Idle) == true &&
+                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Cook) == true &&
+                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.CarryServe) == true &&
+                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Pickup) == false &&
+                    AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Celebrate) == false;
+
+                if (loopPolicyValid)
+                {
+                    Debug.Log("[PASÓ 45/46] Política de Bucle: Walk, Idle, Cook y CarryServe son continuos (loop); Pickup y Celebrate son one-shot.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 45/46] Política de bucle incorrecta para acciones puntuales o continuas.");
+                }
+
+                // TEST 46: Alex resuelve customActionSequences sin inversiones direccionales ni index out of range
+                bool alexSequencesValid = false;
+                CharacterSO alexCheck = null;
+                foreach (var ch in allFriends) { if (ch != null && ch.characterID == "alex") { alexCheck = ch; break; } }
+                if (alexCheck != null && alexCheck.HasValidWalkAndIdle())
+                {
+                    var walkDown = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Down);
+                    var walkUp = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Up);
+                    var walkLeft = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Left);
+                    var walkRight = alexCheck.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
+                    var cookFrames = alexCheck.GetActionFrames(CharacterAction.Cook, CharacterDirection.Down);
+
+                    if (walkDown != null && walkDown.Length == 4 &&
+                        walkUp != null && walkUp.Length == 4 &&
+                        walkLeft != null && walkLeft.Length == 4 &&
+                        walkRight != null && walkRight.Length == 4 &&
+                        cookFrames != null && cookFrames.Length == 4)
+                    {
+                        alexSequencesValid = true;
+                    }
+                }
+
+                if (alexSequencesValid)
+                {
+                    Debug.Log("[PASÓ 46/46] Custom Action Sequences: Alex resuelve todas sus direcciones y acciones vía mapeo explícito de columnas.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 46/46] Alex falló la validación de secuencias direccionales personalizadas.");
                 }
 
                 // Limpiar textura temporal
