@@ -25,6 +25,9 @@ namespace VillaDelChef.UI.MainMenu
         [Header("Paths Definition")]
         public List<AmbientPath> predefinedPaths = new List<AmbientPath>();
 
+        [Header("Debug")]
+        public bool debugAmbientCharacters = false;
+
         private List<CharacterSO> availableFriends = new List<CharacterSO>();
         private HashSet<string> activeFriendIDs = new HashSet<string>();
         private List<AmbientCharacterActor> activeActors = new List<AmbientCharacterActor>();
@@ -34,6 +37,7 @@ namespace VillaDelChef.UI.MainMenu
         public int ActiveCount => activeActors.Count;
         public int PoolCount => actorPool.Count;
         public HashSet<string> ActiveFriendIDs => activeFriendIDs;
+        public IReadOnlyList<CharacterSO> AvailableFriends => availableFriends;
 
         public void InitializeSpawner()
         {
@@ -64,15 +68,22 @@ namespace VillaDelChef.UI.MainMenu
             var all = Resources.LoadAll<CharacterSO>("Characters");
             foreach (var ch in all)
             {
-                if (ch != null && (ch.normalPreview != null || ch.GetPreviewSprite(CharacterOutfit.Normal, false) != null))
+                if (ch == null) continue;
+
+                // Tarea A y B: Solo personajes con 64 frames canónicos de movimientos_rnormal
+                if (ch.HasCanonicalMovementSprites)
                 {
                     availableFriends.Add(ch);
+                }
+                else
+                {
+                    Debug.LogWarning($"[AmbientCharacterSpawner] '{ch.characterID}' excluido del Main Menu: no cuenta con los 64 frames canónicos de movimientos_rnormal.");
                 }
             }
 
             if (availableFriends.Count == 0)
             {
-                Debug.LogWarning("[AmbientCharacterSpawner] No se encontraron CharacterSO con rnormal en Resources/Characters.");
+                Debug.LogWarning("[AmbientCharacterSpawner] No se encontraron CharacterSO con 64 frames canónicos en Resources/Characters.");
             }
         }
 
@@ -136,12 +147,25 @@ namespace VillaDelChef.UI.MainMenu
                 return go.GetComponent<AmbientCharacterActor>();
             }
 
-            // Fallback procedural garantizado si no hay prefab
-            var actorGO = new GameObject("AmbientActor", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
+            // Tarea D: Contenedor base con RectTransform fijo y pivot inferior centrado (0.5, 0)
+            var actorGO = new GameObject("AmbientActor", typeof(RectTransform), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
             actorGO.transform.SetParent(ambientContainer, false);
             var rt = actorGO.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(72f, 72f);
-            var img = actorGO.GetComponent<UnityEngine.UI.Image>();
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(166f, 125f);
+
+            var imgGO = new GameObject("CharacterImage", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            imgGO.transform.SetParent(actorGO.transform, false);
+            var imgRt = imgGO.GetComponent<RectTransform>();
+            imgRt.pivot = new Vector2(0.5f, 0f);
+            imgRt.anchorMin = new Vector2(0.5f, 0f);
+            imgRt.anchorMax = new Vector2(0.5f, 0f);
+            imgRt.anchoredPosition = Vector2.zero;
+            imgRt.sizeDelta = new Vector2(166f, 125f);
+
+            var img = imgGO.GetComponent<UnityEngine.UI.Image>();
             img.raycastTarget = false;
 
             var spriteAnim = actorGO.GetComponent<AmbientSpriteAnimator>();
@@ -188,22 +212,16 @@ namespace VillaDelChef.UI.MainMenu
         private List<CharacterSO> GetAvailableCandidates()
         {
             var candidates = new List<CharacterSO>();
-            var canonicalCandidates = new List<CharacterSO>();
 
             foreach (var f in availableFriends)
             {
-                if (f != null && !activeFriendIDs.Contains(f.characterID))
+                if (f != null && !activeFriendIDs.Contains(f.characterID) && f.HasCanonicalMovementSprites)
                 {
                     candidates.Add(f);
-                    if (f.HasCanonicalMovementSprites)
-                    {
-                        canonicalCandidates.Add(f);
-                    }
                 }
             }
 
-            // Prioridad canónica: utilizar personajes con 64 frames de movimiento canónico si están disponibles
-            return canonicalCandidates.Count > 0 ? canonicalCandidates : candidates;
+            return candidates;
         }
 
         private AmbientCharacterActor SpawnActorOnPath(CharacterSO friend, AmbientPath path, int startWpIndex = 0)
@@ -260,6 +278,32 @@ namespace VillaDelChef.UI.MainMenu
             }
             activeActors.Clear();
             activeFriendIDs.Clear();
+        }
+
+        private void OnGUI()
+        {
+            if (!debugAmbientCharacters) return;
+
+            GUILayout.BeginArea(new Rect(10, 10, 380, 260), GUI.skin.box);
+            GUILayout.Label("<b>[AMBIENT SYSTEM DEBUG]</b>");
+            GUILayout.Label($"Actores Activos: {activeActors.Count} / {maxAmbientCharacters} (Pool: {actorPool.Count})");
+            GUILayout.Label($"Friends Disponibles con 64 frames: {availableFriends.Count}");
+            GUILayout.Space(4);
+
+            for (int i = 0; i < activeActors.Count; i++)
+            {
+                var a = activeActors[i];
+                if (a == null || a.AssignedCharacter == null) continue;
+                string id = a.AssignedCharacter.characterID;
+                string state = a.CurrentAnimationState.ToString();
+                string dir = a.LastFacingDirection.ToString();
+                float h = a.CalculatedVisualHeight;
+                float s = a.CurrentDepthScale;
+                Vector2 pos = a.AnchoredPosition;
+                GUILayout.Label($"#{i + 1}: <b>{id}</b> | {state} ({dir}) | H:{h:F0}px (x{s:F2}) | Pos:({pos.x:F0},{pos.y:F0})");
+            }
+
+            GUILayout.EndArea();
         }
     }
 }

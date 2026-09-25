@@ -626,5 +626,35 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
 - **Elegida**: Especificación canónica 4x16 completa, normalización geométrica Y desc / X asc, animador liviano en Image y memoria direccional.
 - **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1).
 
+---
+
+### DECISIÓN 037
+- **Título**: Calibración Visual Crítica, Bounding Box Estable y Exclusión Estricta de Fallback Estático en Actores Ambientales del Main Menu.
+- **Problema**:
+  1. En el Living Main Menu, los personajes ambientales aparecían visualmente como miniaturas o puntos imperceptibles (~19-27 px de altura en pantallas 1080p), rompiendo la presentación estética y haciendo ininteligible la animación frame a frame.
+  2. La causa raíz fue la conjunción de un contenedor genérico arbitrario (`72x72 px`) con `preserveAspect = true` aplicado sobre celdas de aspecto ancho (ej. 256x96 px o 181x136 px), lo que colapsaba la altura efectiva a una fracción mínima, sumado a un factor de profundidad excesivo.
+  3. Existía el riesgo de vibración, cambio de altura y saltos de pivote si el `RectTransform` cambiaba de tamaño entre frames o llamaba a `SetNativeSize()` durante la reproducción.
+  4. Los personajes ambiguos o sin 64 frames (como `juan`) recurrían a un fallback de `normalPreview` estático mientras se desplazaban, lo cual contradecía el objetivo visual de un pueblo con personajes vivientes animados.
+- **Decisión**:
+  1. **Altura Lógica Calibrada en Canvas (`nearVisualHeight` y `farVisualHeight`)**:
+     - Se define una altura visual objetivo en píxeles: `nearVisualHeight = 125 px` (~110–140 px) para el primer plano y `farVisualHeight = 85 px` (~75–95 px) para el fondo de la plaza.
+     - Clamps duros de seguridad: `minVisualHeight = 75 px`, `maxVisualHeight = 140 px`. Ningún actor puede convertirse en un punto microscópico bajo ninguna circunstancia.
+  2. **Bounding Box Estable y Sin Vibración**:
+     - Al inicializar el actor, se lee la relación de aspecto del primer frame canónico (`aspect = cellW / cellH`).
+     - El tamaño del contenedor (`rectTransform.sizeDelta`) y del `Image` hijo se calcula una única vez: `baseHeight = nearVisualHeight` y `baseWidth = baseHeight * aspect`.
+     - El pivot se ancla permanentemente en la base inferior centrada `(0.5, 0)` para que los pies no salten.
+     - Prohibición absoluta de llamar a `SetNativeSize()` durante la animación o en Update.
+  3. **Escala por Profundidad Y Proporcional**:
+     - Las rutas transitan entre `nearY = -450f` (primer plano) y `farY = -120f` (fondo de la plaza).
+     - La escala uniforme `rectTransform.localScale = (depthScale, depthScale, 1f)` varía suavemente entre 1.0f (125 px) y 0.68f (85 px), garantizando legibilidad total.
+  4. **Eliminación Total del Fallback a Preview en Main Menu**:
+     - En `AmbientCharacterSpawner`, `LoadAvailableFriends()` y `GetAvailableCandidates()` solo admiten `CharacterSO` con `HasCanonicalMovementSprites == true` (18 Friends verificados).
+     - Personajes ambiguos o incompletos (`juan`) son formalmente excluidos del pool ambiental del Main Menu con registro de advertencia única.
+     - En `AmbientCharacterActor.Initialize()`, cualquier intento de inicializar con un personaje no canónico aborta y devuelve el actor al pool, prohibiendo la exhibición de imágenes estáticas en rutas de caminata.
+  5. **Telemetría de Depuración en Pantalla**:
+     - Opción `debugAmbientCharacters` en `AmbientCharacterSpawner.cs` que despliega un panel GUI con IDs activos, estado de animación, dirección cardinal, altura visual calculada y factor de escala.
+- **Elegida**: Altura lógica controlada (125 px / 85 px), Bounding Box fijo con pivot inferior (0.5, 0), exclusión estricta de preview en menú y suite de 16 pruebas automatizadas.
+- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1 - Calibración Visual).
+
 
 

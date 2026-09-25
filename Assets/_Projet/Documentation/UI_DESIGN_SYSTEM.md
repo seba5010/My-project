@@ -221,4 +221,23 @@
   * Sin flip horizontal artificial (`localScale.x = -1`), preservando las filas nativas independientes de Left y Right.
   * Al frenar, retiene la última orientación cardinal (`WalkRight` -> `IdleRight`, `WalkLeft` -> `IdleLeft`, `WalkUp` -> `IdleUp`, `WalkDown` -> `IdleDown`).
 
+---
+
+## 13. Calibración de Escala Visual y Bounding Box de Actores UI (Fase 7.UI.C.1)
+
+* **Altura Lógica Calibrada en Canvas**:
+  * Primer Plano (`nearVisualHeight`): 125 px (rango objetivo: 110–140 px).
+  * Fondo de Plaza (`farVisualHeight`): 85 px (rango objetivo: 75–95 px).
+  * Clamps Duros de Seguridad: `minVisualHeight = 75 px`, `maxVisualHeight = 140 px`. Garantiza que ningún personaje se convierta en punto o mancha imperceptible.
+* **Bounding Box Estable y Sin Vibración**:
+  * Contenedor con `RectTransform` fijo con pivot inferior centrado `(0.5, 0)` para que los pies permanezcan firmes en los adoquines.
+  * Ancho calculado una sola vez según la relación de aspecto de la celda canónica (`baseWidth = baseHeight * aspect`).
+  * Prohibición absoluta de llamar a `SetNativeSize()` durante la reproducción de animaciones; previene saltos verticales y fluctuaciones de tamaño.
+* **Escala por Profundidad Y**:
+  * Interpolación suave entre `nearY = -450f` y `farY = -120f` con factor de escala `depthScale = targetHeight / nearVisualHeight` (variación uniforme entre 0.68f y 1.00f).
+* **Exclusión Estricta de Fallback Estático**:
+  * Únicamente personajes con los 64 frames canónicos de `movimientos_rnormal` (`HasCanonicalMovementSprites == true`) pueden spawnearse en el Living Main Menu.
+  * Personajes ambiguos (como `juan`) son omitidos del pool ambiental con advertencia única en consola; prohibido mostrar previews estáticos simulando caminar.
+
+
 

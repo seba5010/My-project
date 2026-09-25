@@ -35,7 +35,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 12;
+            int totalTests = 16;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -331,12 +331,133 @@ namespace VillaDelChef.EditorTools
 
                 if (actorClean)
                 {
-                    Debug.Log("[PASÓ 12/12] Limpieza de Pooling: DeactivateAndReset limpia completamente frames, sprite, animador, ruta y estado activo.");
+                    Debug.Log("[PASÓ 12/16] Limpieza de Pooling: DeactivateAndReset limpia completamente frames, sprite, animador, ruta y estado activo.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 12/12] Limpieza de pooling retuvo referencias o estado anterior.");
+                    Debug.LogError("[FALLÓ 12/16] Limpieza de pooling retuvo referencias o estado anterior.");
+                }
+
+                // Test 13: No Preview Fallback in Main Menu Ambient (Tarea B)
+                // Personajes sin 64 frames canónicos (ej. juan) no deben figurar en AvailableFriends ni spawnearse
+                bool juanExcluded = true;
+                foreach (var f in spawner.AvailableFriends)
+                {
+                    if (f != null && f.characterID == "juan")
+                    {
+                        juanExcluded = false;
+                        break;
+                    }
+                }
+
+                // Intentar inicializar actor con un CharacterSO sin 64 frames
+                CharacterSO incompleteSO = ScriptableObject.CreateInstance<CharacterSO>();
+                incompleteSO.characterID = "test_incomplete";
+                incompleteSO.normalMovementSprites = new Sprite[4]; // Incompleto (4 en vez de 64)
+                testActor.Initialize(incompleteSO, null, null);
+                bool rejectedIncomplete = !testActor.IsActive && testActor.AssignedCharacter == null;
+                Object.DestroyImmediate(incompleteSO);
+
+                if (juanExcluded && rejectedIncomplete)
+                {
+                    Debug.Log("[PASÓ 13/16] No Preview Fallback: Personajes sin 64 frames canónicos son estrictamente excluidos del pool y del actor.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 13/16] No preview fallback falló: juanExcluded={juanExcluded}, rejectedIncomplete={rejectedIncomplete}.");
+                }
+
+                // Test 14: Ambient Actor Uses Movement Frames (Tarea C & E)
+                // Confirmar que el actor recibe y renderiza activamente los sprites de normalMovementSprites y no normalPreview
+                if (alexSO != null && alexSO.HasCanonicalMovementSprites)
+                {
+                    AmbientPath testPath = new AmbientPath();
+                    testPath.waypoints.Add(new AmbientWaypoint(Vector2.zero));
+                    testActor.gameObject.SetActive(true);
+                    testActor.Initialize(alexSO, testPath, null);
+
+                    Sprite expectedIdleFrame0 = alexSO.normalMovementSprites[0];
+                    bool usesCanonicalFrame = testActor.characterImage.sprite == expectedIdleFrame0 &&
+                                              testActor.characterImage.sprite != alexSO.normalPreview;
+
+                    if (usesCanonicalFrame)
+                    {
+                        Debug.Log("[PASÓ 14/16] Actor Usa Frames Canónicos: Renderizado activo sobre Image.sprite proveniente de normalMovementSprites[0], nunca preview estático.");
+                        passedCount++;
+                    }
+                    else
+                    {
+                        Debug.LogError("[FALLÓ 14/16] El actor no inicializó con normalMovementSprites[0].");
+                    }
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 14/16] AlexSO no disponible para prueba de frames de movimiento.");
+                }
+
+                // Test 15: Fixed Visual Container & Stable Bounding Box (Tarea D)
+                // El contenedor y el image mantienen sizeDelta constante y pivot inferior centrado (0.5, 0)
+                RectTransform actorRT = testActor.GetComponent<RectTransform>();
+                Vector2 initialSize = actorRT.sizeDelta;
+                Vector2 initialPivot = actorRT.pivot;
+                Vector2 imgPivot = testActor.characterImage.rectTransform.pivot;
+
+                // Avanzar animación 4 frames completos
+                testActor.spriteAnimator.UpdateAnimation(0.5f);
+                Vector2 postAnimSize = actorRT.sizeDelta;
+                Vector2 postImgSize = testActor.characterImage.rectTransform.sizeDelta;
+
+                bool containerStable = initialSize == postAnimSize &&
+                                       initialSize == postImgSize &&
+                                       initialPivot == new Vector2(0.5f, 0f) &&
+                                       imgPivot == new Vector2(0.5f, 0f) &&
+                                       initialSize.y >= 75f;
+
+                if (containerStable)
+                {
+                    Debug.Log($"[PASÓ 15/16] Bounding Box Estable: sizeDelta fijo ({initialSize.x:F0}x{initialSize.y:F0} px), 0 variación por frame, pivot (0.5, 0) centrado.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 15/16] Contenedor inestable o pivot incorrecto: initialSize={initialSize}, postAnimSize={postAnimSize}.");
+                }
+
+                // Test 16: Scale Range Safety & Depth Clamp (Tarea C & H)
+                // La altura visual calculada nunca puede caer bajo minVisualHeight (75 px) ni exceder maxVisualHeight (140 px)
+                actorRT.anchoredPosition = new Vector2(0f, -450f); // Near
+                // Invocar actualización de profundidad mediante reflexión o método
+                var depthMethod = typeof(AmbientCharacterActor).GetMethod("UpdateDepthScaleAndSorting", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                depthMethod?.Invoke(testActor, null);
+                float nearHeight = testActor.CalculatedVisualHeight;
+
+                actorRT.anchoredPosition = new Vector2(0f, -120f); // Far
+                depthMethod?.Invoke(testActor, null);
+                float farHeight = testActor.CalculatedVisualHeight;
+
+                actorRT.anchoredPosition = new Vector2(0f, 1000f); // Extreme Far
+                depthMethod?.Invoke(testActor, null);
+                float extremeFarHeight = testActor.CalculatedVisualHeight;
+
+                actorRT.anchoredPosition = new Vector2(0f, -1000f); // Extreme Near
+                depthMethod?.Invoke(testActor, null);
+                float extremeNearHeight = testActor.CalculatedVisualHeight;
+
+                bool depthSafetyPass = nearHeight >= 110f && nearHeight <= 140f &&
+                                       farHeight >= 75f && farHeight <= 95f &&
+                                       extremeFarHeight >= 75f &&
+                                       extremeNearHeight <= 140f;
+
+                if (depthSafetyPass)
+                {
+                    Debug.Log($"[PASÓ 16/16] Seguridad de Escala y Profundidad: Near={nearHeight:F1}px, Far={farHeight:F1}px, Clamped Bounds [{testActor.minVisualHeight}..{testActor.maxVisualHeight}] px.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 16/16] Calibración de escala falló: near={nearHeight}, far={farHeight}, extremeFar={extremeFarHeight}, extremeNear={extremeNearHeight}.");
                 }
 
                 // Limpiar textura temporal

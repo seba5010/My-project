@@ -620,6 +620,26 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Solución Aplicada**: Creados `CharacterAnimationUtility.cs` y `AmbientSpriteAnimator.cs`. Actualizados `CharacterSO.cs`, `AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs` y `CharacterPipelineEditor.cs`. Serializados los 64 frames canónicos en los 18 CharacterSO de Friends y preservado Juan como ambiguo. Ampliada la suite de tests a 12 pruebas en `AmbientCharacterSystemTest.cs` (12/12 PASSED).
 - **Fecha**: 2026-09-24 (Fase 7.UI.C.1).
 
+---
+
+### ISSUE #053
+- **Título**: Actores ambientales del Living Main Menu aparecían diminutos (miniaturas/puntos de 19-27 px) y requerían calibración de tamaño visual, bounding box fijo y exclusión estricta de previews estáticos.
+- **Severidad**: CRÍTICA (Bug de presentación estética en menú principal).
+- **Sistema**: Living Main Menu / Escala de UI (`AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs`).
+- **Descripción**:
+  1. Los personajes en el Main Menu se renderizaban como puntos o manchas ininteligibles debido a un contenedor de `sizeDelta = (72, 72)` con `preserveAspect = true` que colapsaba la altura en sprites anchos (ej. 256x96) hasta 27 px, reduciéndose aún más por un factor de profundidad hasta ~19 px en pantallas 1080p.
+  2. La animación por fotogramas no era legible a esa escala, rompiendo la presentación del juego.
+  3. Los personajes sin 64 frames (como `juan`) mostraban preview estático mientras se desplazaban por las rutas peatonales.
+- **Solución Aplicada**:
+  1. Altura visual controlada en `AmbientCharacterActor`: `nearVisualHeight = 125 px` (~110–140 px), `farVisualHeight = 85 px` (~75–95 px) y clamps duros de seguridad `[75 px .. 140 px]`.
+  2. Bounding Box Estable: Contenedor con `RectTransform` fijo calculado al inicio según el aspect ratio de la celda canónica (`baseWidth = baseHeight * aspect`); pivot inferior centrado `(0.5, 0)`; 0 llamadas a `SetNativeSize()` durante la animación (0 vibración o saltos).
+  3. Eliminación total del fallback a preview en Main Menu: `AmbientCharacterSpawner` y `AmbientCharacterActor` excluyen de forma estricta a cualquier personaje sin 64 frames (como `juan`), emitiendo advertencia única y garantizando que solo personajes 100% animados caminen en el menú.
+  4. Telemetría de depuración visual en pantalla mediante `debugAmbientCharacters` en `AmbientCharacterSpawner.cs`.
+  5. Ampliada la suite de pruebas a 16 pruebas automatizadas en `AmbientCharacterSystemTest.cs` (16/16 PASSED).
+- **Estado**: RESUELTO.
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1 - Calibración Visual).
+
+
 
 
 

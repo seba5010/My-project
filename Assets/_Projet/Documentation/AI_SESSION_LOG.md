@@ -1039,6 +1039,57 @@ Fase 7.UI.F: [~] (PlayMode interactivo pendiente de visualización por el propie
 Fase 7.1: NO INICIADA (STOP estricto).
 ============================================================
 
+============================================================
+SESIÓN: REPARACIÓN CRÍTICA DEL SISTEMA DE PERSONAJES AMBIENTALES DEL MAIN MENU (FASE 7.UI.C.1 - CALIBRACIÓN VISUAL)
+Fecha: 2026-09-24
+Objetivo: Corregir de forma prioritaria y quirúrgica el bug visual de los personajes ambientales del Living Main Menu (aparecían diminutos como miniaturas o puntos, no se apreciaba la animación, y personajes sin 64 frames usaban previews estáticos mientras caminaban).
+
+Diagnóstico y Causa Raíz:
+1. Contenedor de Actor con `sizeDelta = (72, 72)` y `preserveAspect = true`:
+   - Al aplicar celdas de aspecto ancho (ej. Alex 256x96 o Amaro 181x136), `preserveAspect` reducía la altura efectiva a entre 27 y 53 px.
+   - La escala de profundidad posterior reducía la altura hasta ~19 px en pantallas 1080p, convirtiendo a los personajes en puntos diminutos o manchas imperceptibles.
+2. Contenedor Dinámico Inestable:
+   - Riesgo de fluctuaciones de tamaño si se llamaba a `SetNativeSize()` por frame.
+3. Fallback Incorrecto en Main Menu:
+   - Se permitía que personajes sin 64 frames canónicos (como `juan`) se spawnearan mostrando `normalPreview` estático mientras se desplazaban, rompiendo la inmersión de un pueblo vivo.
+
+Acciones Realizadas:
+1. Auditoría de Characters (Tarea A):
+   - 18 Friends elegibles con 64 frames canónicos verificados (`HasCanonicalMovementSprites == true`).
+   - 1 Friend excluido (`juan`, `movimientos.png` ambiguo con 0 frames de movimiento).
+2. Eliminación Estricta de Fallback Estático (Tarea B):
+   - `AmbientCharacterSpawner.cs`: `LoadAvailableFriends()` y `GetAvailableCandidates()` filtran estrictamente por `HasCanonicalMovementSprites`.
+   - `AmbientCharacterActor.cs`: Si se intenta inicializar con un personaje no canónico, aborta, emite warning y devuelve el actor al pool. Prohibido mostrar previews estáticos simulando caminar.
+3. Calibración de Escala Visual Controlada (Tarea C):
+   - Primer Plano (`nearVisualHeight`): 125 px (rango objetivo: 110–140 px).
+   - Fondo de Plaza (`farVisualHeight`): 85 px (rango objetivo: 75–95 px).
+   - Clamps Duros de Seguridad: `minVisualHeight = 75 px`, `maxVisualHeight = 140 px`. Imposible que un personaje se convierta en punto.
+4. Bounding Box Estable y Pivot Inferior (Tarea D):
+   - Pivot anclado permanentemente en `(0.5, 0)` en contenedor e Image (pies firmes sin saltos).
+   - `sizeDelta` del contenedor e Image fijado al inicio: `baseWidth = baseHeight * aspect`.
+   - 0 llamadas a `SetNativeSize()` durante la animación (0 vibración).
+5. Dirección y Animación por Estados (Tareas E & F):
+   - Vector de movimiento determina orientación (WalkRight fila 8, WalkLeft fila 6, WalkUp fila 4, WalkDown fila 2).
+   - Retención Idle en waypoint según última orientación. Think (fila 13 / 48-51) y Celebrate (fila 16 / 60-63) verificados.
+6. Telemetría de Depuración en Pantalla (Tarea I):
+   - Campo `debugAmbientCharacters` en `AmbientCharacterSpawner.cs` con panel OnGUI mostrando IDs activos, estados, direcciones, altura calculada y escalas.
+7. Suite de Pruebas Automatizadas Ampliada a 16 Tests (Tarea J):
+   - Test 13: No preview fallback en ambient pool (PASS).
+   - Test 14: Actor usa frames canónicos de normalMovementSprites y no normalPreview (PASS).
+   - Test 15: Bounding box estable con pivot inferior (0.5, 0) y sizeDelta constante (PASS).
+   - Test 16: Seguridad de escala y bounds de profundidad [75 px .. 140 px] (PASS).
+8. Actualización Documental Integral (Tarea L):
+   - Actualizados `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md` (DECISIÓN 037), `KNOWN_ISSUES.md` (ISSUE #053), `UI_DESIGN_SYSTEM.md` (Sección 13), `AI_SESSION_LOG.md` y documentos Word.
+9. Compilación:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 0 advertencias.
+
+Estado de la fase:
+Fase 7.UI.C.1: [x] CIERRE TÉCNICO Y VISUAL COMPLETO
+Fase 7.UI.F: [~] (PlayMode interactivo en espera de revisión visual del propietario)
+Fase 7.1: NO INICIADA (STOP estricto).
+============================================================
+
 
 
 
