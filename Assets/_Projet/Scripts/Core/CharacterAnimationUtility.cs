@@ -46,14 +46,180 @@ namespace VillaDelChef.Core
     }
 
     /// <summary>
-    /// Orientación cardinal de locomoción para personajes 2D.
+    /// Acciones semánticas oficiales del contrato de 64 fotogramas (Fase 7.UI.C.1E).
+    /// </summary>
+    public enum CharacterAction
+    {
+        Idle,
+        Walk,
+        Cook,
+        Think,
+        Pickup,
+        CarryServe,
+        Celebrate
+    }
+
+    /// <summary>
+    /// Orientación cardinal semántica para personajes 2D.
+    /// Compatible numéricamente con FacingDirection.
+    /// </summary>
+    public enum CharacterDirection
+    {
+        Down = 0,
+        Up = 1,
+        Left = 2,
+        Right = 3
+    }
+
+    /// <summary>
+    /// Orientación cardinal de locomoción para personajes 2D (preservada para compatibilidad total).
     /// </summary>
     public enum FacingDirection
     {
-        Down,
-        Up,
-        Left,
-        Right
+        Down = 0,
+        Up = 1,
+        Left = 2,
+        Right = 3
+    }
+
+    /// <summary>
+    /// Política de animación permitida para entornos específicos (Main Menu vs Gameplay).
+    /// </summary>
+    public enum AmbientAnimationPolicy
+    {
+        WalkIdleOnly,
+        Full
+    }
+
+    /// <summary>
+    /// Fuente única de verdad para la resolución semántica de animaciones (Action + Direction -> Frames).
+    /// Prohíbe el uso de índices numéricos directos en la lógica de gameplay y Main Menu.
+    /// </summary>
+    public static class CharacterAnimationResolver
+    {
+        /// <summary>
+        /// Comprueba si una acción semántica está permitida bajo la política actual.
+        /// En WalkIdleOnly (Main Menu), solo se autorizan Idle y Walk.
+        /// </summary>
+        public static bool IsActionAllowed(CharacterAction action, AmbientAnimationPolicy policy)
+        {
+            if (policy == AmbientAnimationPolicy.WalkIdleOnly)
+            {
+                return action == CharacterAction.Idle || action == CharacterAction.Walk;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Resuelve la acción y dirección hacia el fotograma canónico inicial (0..60).
+        /// Contrato 64 frames:
+        /// 0-3: Idle Down, 4-7: Walk Down, 8-11: Idle Up, 12-15: Walk Up
+        /// 16-19: Idle Left, 20-23: Walk Left, 24-27: Idle Right, 28-31: Walk Right
+        /// 32-35: Cook Down, 36-39: Cook Up, 40-43: Cook Left, 44-47: Cook Right
+        /// 48-51: Think, 52-55: Pickup, 56-59: CarryServe, 60-63: Celebrate
+        /// </summary>
+        public static int GetStartFrame(CharacterAction action, CharacterDirection direction = CharacterDirection.Down)
+        {
+            switch (action)
+            {
+                case CharacterAction.Idle:
+                    switch (direction)
+                    {
+                        case CharacterDirection.Down: return 0;
+                        case CharacterDirection.Up: return 8;
+                        case CharacterDirection.Left: return 16;
+                        case CharacterDirection.Right: return 24;
+                    }
+                    return 0;
+
+                case CharacterAction.Walk:
+                    switch (direction)
+                    {
+                        case CharacterDirection.Down: return 4;
+                        case CharacterDirection.Up: return 12;
+                        case CharacterDirection.Left: return 20;
+                        case CharacterDirection.Right: return 28;
+                    }
+                    return 4;
+
+                case CharacterAction.Cook:
+                    switch (direction)
+                    {
+                        case CharacterDirection.Down: return 32;
+                        case CharacterDirection.Up: return 36;
+                        case CharacterDirection.Left: return 40;
+                        case CharacterDirection.Right: return 44;
+                    }
+                    return 32;
+
+                case CharacterAction.Think:
+                    return 48; // Frames 48, 49, 50, 51
+
+                case CharacterAction.Pickup:
+                    return 52; // Frames 52, 53, 54, 55
+
+                case CharacterAction.CarryServe:
+                    return 56; // Frames 56, 57, 58, 59
+
+                case CharacterAction.Celebrate:
+                    return 60; // Frames 60, 61, 62, 63
+
+                default:
+                    return 0;
+            }
+        }
+
+        /// <summary>
+        /// Retorna el arreglo de 4 índices de fotogramas correspondientes a la acción y dirección.
+        /// </summary>
+        public static int[] GetFrameIndices(CharacterAction action, CharacterDirection direction = CharacterDirection.Down)
+        {
+            int start = GetStartFrame(action, direction);
+            return new int[] { start, start + 1, start + 2, start + 3 };
+        }
+
+        /// <summary>
+        /// Resuelve la acción semántica hacia el AmbientAnimationState correspondiente.
+        /// </summary>
+        public static AmbientAnimationState ResolveState(CharacterAction action, CharacterDirection direction)
+        {
+            switch (action)
+            {
+                case CharacterAction.Idle:
+                    switch (direction)
+                    {
+                        case CharacterDirection.Down: return AmbientAnimationState.IdleDown;
+                        case CharacterDirection.Up: return AmbientAnimationState.IdleUp;
+                        case CharacterDirection.Left: return AmbientAnimationState.IdleLeft;
+                        case CharacterDirection.Right: return AmbientAnimationState.IdleRight;
+                    }
+                    return AmbientAnimationState.IdleDown;
+
+                case CharacterAction.Walk:
+                    switch (direction)
+                    {
+                        case CharacterDirection.Down: return AmbientAnimationState.WalkDown;
+                        case CharacterDirection.Up: return AmbientAnimationState.WalkUp;
+                        case CharacterDirection.Left: return AmbientAnimationState.WalkLeft;
+                        case CharacterDirection.Right: return AmbientAnimationState.WalkRight;
+                    }
+                    return AmbientAnimationState.WalkDown;
+
+                case CharacterAction.Think:
+                    return AmbientAnimationState.Think;
+
+                case CharacterAction.Celebrate:
+                    return AmbientAnimationState.Celebrate;
+
+                default:
+                    return AmbientAnimationState.IdleDown;
+            }
+        }
+
+        public static AmbientAnimationState ResolveState(CharacterAction action, FacingDirection direction)
+        {
+            return ResolveState(action, (CharacterDirection)direction);
+        }
     }
 
     /// <summary>

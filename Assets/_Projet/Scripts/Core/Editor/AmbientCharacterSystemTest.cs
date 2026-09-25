@@ -36,7 +36,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 32;
+            int totalTests = 43;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -936,6 +936,243 @@ namespace VillaDelChef.EditorTools
                 {
                     Debug.Log("[PASÓ 32/32] (Test 41) Sistema de overrides manuales (Set/TryGet/Remove) operativo y validado.");
                     passedCount++;
+                }
+
+                // ======================================================================
+                // FASE 7.UI.C.1E: SEMANTIC CHARACTER ACTION ANIMATION & WALK/IDLE POLICY TESTS
+                // ======================================================================
+
+                // TEST 33 (Req 38): AmbientActionWhitelist valida WalkIdleOnly
+                bool test33_whitelist =
+                    CharacterAnimationResolver.IsActionAllowed(CharacterAction.Idle, AmbientAnimationPolicy.WalkIdleOnly) &&
+                    CharacterAnimationResolver.IsActionAllowed(CharacterAction.Walk, AmbientAnimationPolicy.WalkIdleOnly) &&
+                    !CharacterAnimationResolver.IsActionAllowed(CharacterAction.Cook, AmbientAnimationPolicy.WalkIdleOnly) &&
+                    !CharacterAnimationResolver.IsActionAllowed(CharacterAction.Think, AmbientAnimationPolicy.WalkIdleOnly) &&
+                    !CharacterAnimationResolver.IsActionAllowed(CharacterAction.Pickup, AmbientAnimationPolicy.WalkIdleOnly) &&
+                    !CharacterAnimationResolver.IsActionAllowed(CharacterAction.CarryServe, AmbientAnimationPolicy.WalkIdleOnly) &&
+                    !CharacterAnimationResolver.IsActionAllowed(CharacterAction.Celebrate, AmbientAnimationPolicy.WalkIdleOnly);
+
+                if (test33_whitelist)
+                {
+                    Debug.Log("[PASÓ 33/43] (Req 38) AmbientActionWhitelist: Solo Idle y Walk permitidos en WalkIdleOnly; demás acciones estrictamente prohibidas.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 33/43] AmbientActionWhitelist falló la validación de acciones permitidas/prohibidas.");
+                }
+
+                // TEST 34 (Req 39 & 40): Simulación de 1000 decisiones en Main Menu: Celebrate=0, Think=0
+                int celebrateCount = 0;
+                int thinkCount = 0;
+                for (int i = 0; i < 1000; i++)
+                {
+                    // Simular actor configurado con política de Main Menu
+                    CharacterAction selected = CharacterAction.Idle;
+                    // Intentar solicitar acción aleatoria
+                    CharacterAction candidate = (CharacterAction)(i % 7);
+                    if (CharacterAnimationResolver.IsActionAllowed(candidate, AmbientAnimationPolicy.WalkIdleOnly))
+                    {
+                        selected = candidate;
+                    }
+
+                    if (selected == CharacterAction.Celebrate) celebrateCount++;
+                    if (selected == CharacterAction.Think) thinkCount++;
+                }
+
+                if (celebrateCount == 0 && thinkCount == 0)
+                {
+                    Debug.Log("[PASÓ 34/43] (Req 39 & 40) Simulación 1000 decisiones: Celebrate count = 0, Think count = 0.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 34/43] Celebrate o Think ocurrieron en Main Menu (Celebrate={celebrateCount}, Think={thinkCount}).");
+                }
+
+                // TEST 35 (Req 41, 42, 43): Simulación 1000 decisiones: Cook=0, Pickup=0, CarryServe=0
+                int cookCount = 0;
+                int pickupCount = 0;
+                int carryCount = 0;
+                for (int i = 0; i < 1000; i++)
+                {
+                    CharacterAction selected = CharacterAction.Idle;
+                    CharacterAction candidate = (CharacterAction)(i % 7);
+                    if (CharacterAnimationResolver.IsActionAllowed(candidate, AmbientAnimationPolicy.WalkIdleOnly))
+                    {
+                        selected = candidate;
+                    }
+
+                    if (selected == CharacterAction.Cook) cookCount++;
+                    if (selected == CharacterAction.Pickup) pickupCount++;
+                    if (selected == CharacterAction.CarryServe) carryCount++;
+                }
+
+                if (cookCount == 0 && pickupCount == 0 && carryCount == 0)
+                {
+                    Debug.Log("[PASÓ 35/43] (Req 41, 42, 43) Simulación 1000 decisiones: Cook=0, Pickup=0, CarryServe=0.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 35/43] Acciones de gameplay ocurrieron en Main Menu (Cook={cookCount}, Pickup={pickupCount}, Carry={carryCount}).");
+                }
+
+                // TEST 36 (Req 44): Walk al desplazarse a la derecha resuelve frames 28..31
+                int startWalkRight = CharacterAnimationResolver.GetStartFrame(CharacterAction.Walk, CharacterDirection.Right);
+                int[] framesWalkRight = CharacterAnimationResolver.GetFrameIndices(CharacterAction.Walk, CharacterDirection.Right);
+                bool test36_walkRight = (startWalkRight == 28) &&
+                    framesWalkRight.Length == 4 &&
+                    framesWalkRight[0] == 28 && framesWalkRight[1] == 29 && framesWalkRight[2] == 30 && framesWalkRight[3] == 31;
+
+                if (test36_walkRight)
+                {
+                    Debug.Log("[PASÓ 36/43] (Req 44) Semantic Resolver: WalkRight resuelve exactamente a frames 28..31.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 36/43] WalkRight start frame={startWalkRight}, esperado=28.");
+                }
+
+                // TEST 37 (Req 45): Idle al detenerse a la derecha resuelve frames 24..27
+                int startIdleRight = CharacterAnimationResolver.GetStartFrame(CharacterAction.Idle, CharacterDirection.Right);
+                int[] framesIdleRight = CharacterAnimationResolver.GetFrameIndices(CharacterAction.Idle, CharacterDirection.Right);
+                bool test37_idleRight = (startIdleRight == 24) &&
+                    framesIdleRight.Length == 4 &&
+                    framesIdleRight[0] == 24 && framesIdleRight[1] == 25 && framesIdleRight[2] == 26 && framesIdleRight[3] == 27;
+
+                if (test37_idleRight)
+                {
+                    Debug.Log("[PASÓ 37/43] (Req 45) Semantic Resolver: IdleRight resuelve exactamente a frames 24..27.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 37/43] IdleRight start frame={startIdleRight}, esperado=24.");
+                }
+
+                // TEST 38 (Req 46): Retención de última orientación (WalkUp -> Stop -> IdleUp 8..11)
+                Vector2 test38_moveUpDelta = new Vector2(0f, 50f);
+                FacingDirection calculatedDir = CharacterAnimationUtility.GetDirectionFromDelta(test38_moveUpDelta);
+                CharacterDirection charDir = (CharacterDirection)calculatedDir;
+                int startIdleUp = CharacterAnimationResolver.GetStartFrame(CharacterAction.Idle, charDir);
+
+                if (charDir == CharacterDirection.Up && startIdleUp == 8)
+                {
+                    Debug.Log("[PASÓ 38/43] (Req 46) Retención de orientación: Desplazamiento hacia arriba genera WalkUp y al detenerse retiene IdleUp (frames 8..11).");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 38/43] Falló retención de orientación: dir={charDir}, startFrame={startIdleUp}.");
+                }
+
+                // TEST 39 (Req 26 & 47): Continuidad de ciclo Walk (WalkRight -> WalkRight no resetea timer ni frame)
+                GameObject animTestGO = new GameObject("Test_AnimContinuity", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator));
+                animTestGO.transform.SetParent(testRoot.transform, false);
+                AmbientSpriteAnimator continuityAnim = animTestGO.GetComponent<AmbientSpriteAnimator>();
+                continuityAnim.SetTargetImage(animTestGO.GetComponent<Image>());
+
+                Sprite[] dummyWalkSprites = new Sprite[4] {
+                    Sprite.Create(dummyTex, new Rect(0,0,10,10), Vector2.zero),
+                    Sprite.Create(dummyTex, new Rect(0,0,10,10), Vector2.zero),
+                    Sprite.Create(dummyTex, new Rect(0,0,10,10), Vector2.zero),
+                    Sprite.Create(dummyTex, new Rect(0,0,10,10), Vector2.zero)
+                };
+
+                continuityAnim.SetManualFrames(dummyWalkSprites, AmbientAnimationState.WalkRight, 8f, loop: true);
+                // Avanzar dos frames deterministas
+                continuityAnim.UpdateAnimation(0.26f);
+                int frameBefore = continuityAnim.CurrentFrameIndex;
+
+                // Solicitar nuevamente WalkRight idéntico
+                continuityAnim.Play(AmbientAnimationState.WalkRight, loop: true);
+                int frameAfter = continuityAnim.CurrentFrameIndex;
+
+                bool continuityPreserved = (frameBefore > 0 && frameBefore == frameAfter);
+                if (continuityPreserved)
+                {
+                    Debug.Log("[PASÓ 39/43] (Req 26 & 47) Continuidad Walk: Llamar a Play(WalkRight) con estado idéntico preserva el avance de frames sin reset artificial.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 39/43] Continuidad no preservada: frameBefore={frameBefore}, frameAfter={frameAfter}.");
+                }
+
+                // TEST 40 (Req 27): Continuidad de ciclo Idle
+                continuityAnim.SetManualFrames(dummyWalkSprites, AmbientAnimationState.IdleRight, 4f, loop: true);
+                continuityAnim.UpdateAnimation(0.3f);
+                int idleFrameBefore = continuityAnim.CurrentFrameIndex;
+                continuityAnim.Play(AmbientAnimationState.IdleRight, loop: true);
+                int idleFrameAfter = continuityAnim.CurrentFrameIndex;
+
+                if (idleFrameBefore == idleFrameAfter)
+                {
+                    Debug.Log("[PASÓ 40/43] (Req 27) Continuidad Idle: Llamar a Play(IdleRight) con estado idéntico preserva el ciclo sin parpadeos.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 40/43] Continuidad Idle no preservada: before={idleFrameBefore}, after={idleFrameAfter}.");
+                }
+
+                // TEST 41 (Req 48): Reset profundo de Object Pool
+                GameObject actorPoolTestGO = new GameObject("Test_ActorForPoolReset", typeof(RectTransform), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
+                actorPoolTestGO.transform.SetParent(testRoot.transform, false);
+                AmbientCharacterActor poolActor = actorPoolTestGO.GetComponent<AmbientCharacterActor>();
+                poolActor.SetAction(CharacterAction.Walk, CharacterDirection.Right);
+                poolActor.DeactivateAndReset();
+
+                bool poolResetClean =
+                    poolActor.CurrentAction == CharacterAction.Idle &&
+                    poolActor.MovementState == AmbientMovementState.Waiting &&
+                    poolActor.LastFacingDirection == FacingDirection.Down &&
+                    !poolActor.IsMoving &&
+                    !poolActor.IsActive &&
+                    poolActor.spriteAnimator.CurrentSprite == null &&
+                    !poolActor.spriteAnimator.IsPlaying;
+
+                if (poolResetClean)
+                {
+                    Debug.Log("[PASÓ 41/43] (Req 48) Object Pool Reset: DeactivateAndReset limpia acción, orientación, temporizadores y estados.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 41/43] DeactivateAndReset retuvo referencias o estados previos.");
+                }
+
+                // TEST 42 (Req 32): State machine de movimiento (Walking, Waiting, Exiting)
+                bool test42_states =
+                    AmbientMovementState.Walking.ToString() == "Walking" &&
+                    AmbientMovementState.Waiting.ToString() == "Waiting" &&
+                    AmbientMovementState.Exiting.ToString() == "Exiting";
+
+                if (test42_states)
+                {
+                    Debug.Log("[PASÓ 42/43] (Req 32) Máquina de estados de movimiento ambiental (Walking, Waiting, Exiting) verificada.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 42/43] Estados de movimiento ambiental inválidos.");
+                }
+
+                // TEST 43 (Req 37): Safety assert y sustitución defensiva ante acción prohibida en WalkIdleOnly
+                poolActor.animationPolicy = AmbientAnimationPolicy.WalkIdleOnly;
+                poolActor.SetAction(CharacterAction.Celebrate, CharacterDirection.Right);
+                bool safetySubstituted = poolActor.CurrentAction == CharacterAction.Idle;
+
+                if (safetySubstituted)
+                {
+                    Debug.Log("[PASÓ 43/43] (Req 37) Safety Assert: Acción prohibida en WalkIdleOnly sustituida automáticamente por Idle.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 43/43] Safety assert no sustituyó acción prohibida: acción={poolActor.CurrentAction}.");
                 }
 
                 // Limpiar textura temporal

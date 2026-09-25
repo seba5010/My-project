@@ -9,6 +9,16 @@ using VillaDelChef.ScriptableObjects;
 namespace VillaDelChef.UI.MainMenu
 {
     /// <summary>
+    /// Estados de alto nivel del ciclo de vida de movimiento ambiental (Fase 7.UI.C.1E).
+    /// </summary>
+    public enum AmbientMovementState
+    {
+        Walking,
+        Waiting,
+        Exiting
+    }
+
+    /// <summary>
     /// Actor ambiental individual para el Living Main Menu (Fase 7.UI.C.1 - Calibración Visual).
     /// Camina a través de un AmbientPath, ejecuta microhistorias y anima en tiempo real
     /// mediante el pipeline canónico 4x16 sobre UnityEngine.UI.Image.
@@ -32,6 +42,11 @@ namespace VillaDelChef.UI.MainMenu
         public float minVisualHeight = 75f;   // Límite inferior duro de legibilidad
         public float maxVisualHeight = 140f;  // Límite superior duro
 
+        [Header("Animation Policy & Timing (Fase 7.UI.C.1E)")]
+        public AmbientAnimationPolicy animationPolicy = AmbientAnimationPolicy.WalkIdleOnly;
+        public float idlePauseMin = 0.5f;
+        public float idlePauseMax = 1.5f;
+
         private RectTransform rectTransform;
         private CharacterSO characterSO;
         private AmbientPath currentPath;
@@ -39,6 +54,8 @@ namespace VillaDelChef.UI.MainMenu
         private float moveSpeed = 65f;
         private bool isMoving = false;
         private FacingDirection lastFacingDirection = FacingDirection.Down;
+        private CharacterAction currentAction = CharacterAction.Idle;
+        private AmbientMovementState movementState = AmbientMovementState.Waiting;
         private Action<AmbientCharacterActor> onRouteFinishedCallback;
         private Coroutine moveCoroutine;
 
@@ -47,6 +64,9 @@ namespace VillaDelChef.UI.MainMenu
         public bool IsMoving => isMoving;
         public int CurrentWaypointIndex => currentWaypointIndex;
         public FacingDirection LastFacingDirection => lastFacingDirection;
+        public CharacterAction CurrentAction => currentAction;
+        public CharacterDirection CurrentDirection => (CharacterDirection)lastFacingDirection;
+        public AmbientMovementState MovementState => movementState;
 
         // Propiedades de arquitectura separada (Fase 7.UI.C.1D: ActorRoot vs VisualRoot)
         public RectTransform ActorRoot => rectTransform != null ? rectTransform : (rectTransform = GetComponent<RectTransform>());
@@ -60,6 +80,37 @@ namespace VillaDelChef.UI.MainMenu
         public Vector2 AnchoredPosition => rectTransform != null ? rectTransform.anchoredPosition : Vector2.zero;
 
         private readonly HashSet<string> availableParams = new HashSet<string>();
+
+        /// <summary>
+        /// Aplica una acción semántica y orientación al actor respetando la política de animación (Fase 7.UI.C.1E).
+        /// En WalkIdleOnly (Main Menu), cualquier solicitud que no sea Walk o Idle es bloqueada y sustituida por Idle.
+        /// </summary>
+        public void SetAction(CharacterAction action, CharacterDirection direction)
+        {
+#if UNITY_EDITOR
+            if (animationPolicy == AmbientAnimationPolicy.WalkIdleOnly && !CharacterAnimationResolver.IsActionAllowed(action, animationPolicy))
+            {
+                Debug.LogError($"[AmbientCharacterActor] '{characterSO?.characterID ?? "unknown"}' intentó ejecutar acción prohibida '{action}' bajo política WalkIdleOnly en Main Menu. Forzando Idle defensivamente.");
+            }
+#endif
+            if (!CharacterAnimationResolver.IsActionAllowed(action, animationPolicy))
+            {
+                action = CharacterAction.Idle;
+            }
+
+            currentAction = action;
+            lastFacingDirection = (FacingDirection)direction;
+
+            if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
+            {
+                spriteAnimator.PlayAction(action, direction, loop: true);
+            }
+        }
+
+        public void SetAction(CharacterAction action, FacingDirection direction)
+        {
+            SetAction(action, (CharacterDirection)direction);
+        }
 
         private void Awake()
         {
@@ -205,7 +256,7 @@ namespace VillaDelChef.UI.MainMenu
 
             // Iniciar animación canónica con Idle inicial correspondiente
             spriteAnimator.SetCharacter(characterSO);
-            spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
+            SetAction(CharacterAction.Idle, (CharacterDirection)lastFacingDirection);
 
             // Deshabilitar Animator nativo si se renderiza por Image.sprite para evitar conflictos
             if (animator != null)
@@ -248,15 +299,12 @@ namespace VillaDelChef.UI.MainMenu
                 float distance = Vector2.Distance(startPos, endPos);
                 float duration = distance / Mathf.Max(moveSpeed, 10f);
 
-                // Determinar orientación canónica según vector de desplazamiento
+                // Determinar orientación canónica según vector de desplazamiento real (sin aleatoriedad)
                 Vector2 delta = endPos - startPos;
-                lastFacingDirection = CharacterAnimationUtility.GetDirectionFromDelta(delta);
+                CharacterDirection moveDir = (CharacterDirection)CharacterAnimationUtility.GetDirectionFromDelta(delta);
 
-                if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
-                {
-                    AmbientAnimationState walkState = CharacterAnimationUtility.GetWalkStateForDirection(lastFacingDirection);
-                    spriteAnimator.Play(walkState, loop: true);
-                }
+                movementState = AmbientMovementState.Walking;
+                SetAction(CharacterAction.Walk, moveDir);
 
                 // Desplazamiento simultáneo: RectTransform y animación de frames en paralelo
                 float elapsed = 0f;
@@ -272,38 +320,18 @@ namespace VillaDelChef.UI.MainMenu
                 rectTransform.anchoredPosition = endPos;
                 UpdateDepthScaleAndSorting();
 
-                // Pausa y microhistoria en el waypoint
-                if (targetWp.pauseDuration > 0f)
+                // Pausa en el waypoint: Regla estricta Main Menu (Walk + Idle ONLY)
+                // Se prohíben categóricamente Think, Celebrate, Cook o cualquier gesto fuera de contexto
+                movementState = AmbientMovementState.Waiting;
+                SetAction(CharacterAction.Idle, moveDir);
+
+                float pause = targetWp.pauseDuration > 0f
+                    ? (animationPolicy == AmbientAnimationPolicy.WalkIdleOnly ? Mathf.Clamp(targetWp.pauseDuration, idlePauseMin, idlePauseMax) : targetWp.pauseDuration)
+                    : UnityEngine.Random.Range(idlePauseMin, idlePauseMax);
+
+                if (pause > 0f)
                 {
-                    if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
-                    {
-                        if (targetWp.actionOnArrival == AmbientAction.Think)
-                        {
-                            spriteAnimator.Play(AmbientAnimationState.Think, loop: true);
-                        }
-                        else if (targetWp.actionOnArrival == AmbientAction.Celebrate)
-                        {
-                            spriteAnimator.Play(AmbientAnimationState.Celebrate, loop: false, onComplete: () =>
-                            {
-                                if (spriteAnimator != null)
-                                {
-                                    spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
-                                }
-                            });
-                        }
-                        else
-                        {
-                            spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
-                        }
-                    }
-
-                    yield return new WaitForSeconds(targetWp.pauseDuration);
-
-                    // Retornar a Idle de última orientación al concluir la microacción
-                    if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
-                    {
-                        spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
-                    }
+                    yield return new WaitForSeconds(pause);
                 }
             }
 
@@ -331,10 +359,8 @@ namespace VillaDelChef.UI.MainMenu
         private void FinishRoute()
         {
             isMoving = false;
-            if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
-            {
-                spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
-            }
+            movementState = AmbientMovementState.Exiting;
+            SetAction(CharacterAction.Idle, CurrentDirection);
             onRouteFinishedCallback?.Invoke(this);
         }
 
@@ -350,6 +376,8 @@ namespace VillaDelChef.UI.MainMenu
                 moveCoroutine = null;
             }
             isMoving = false;
+            movementState = AmbientMovementState.Waiting;
+            currentAction = CharacterAction.Idle;
             characterSO = null;
             currentPath = null;
             currentWaypointIndex = 0;

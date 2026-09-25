@@ -101,6 +101,30 @@ namespace VillaDelChef.ScriptableObjects
         }
 
         /// <summary>
+        /// Obtiene los 4 sprites correspondientes a la acción semántica y dirección solicitada (Fase 7.UI.C.1E).
+        /// Elimina la necesidad de usar índices numéricos en código de gameplay o controladores.
+        /// </summary>
+        public Sprite[] GetActionFrames(CharacterAction action, CharacterDirection direction = CharacterDirection.Down)
+        {
+            int start = CharacterAnimationResolver.GetStartFrame(action, direction);
+            if (normalMovementSprites == null || normalMovementSprites.Length < start + 4)
+            {
+                return null;
+            }
+            Sprite[] frames = new Sprite[4];
+            for (int i = 0; i < 4; i++)
+            {
+                frames[i] = normalMovementSprites[start + i];
+            }
+            return frames;
+        }
+
+        public Sprite[] GetActionFrames(CharacterAction action, FacingDirection direction)
+        {
+            return GetActionFrames(action, (CharacterDirection)direction);
+        }
+
+        /// <summary>
         /// Retorna el sprite de preview correspondiente al vestuario solicitado.
         /// Si allowCrossOutfitFallback es false (obligatorio para Customers), nunca se mezclan prendas de chef con ropa normal.
         /// </summary>

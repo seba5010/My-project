@@ -62,9 +62,18 @@ namespace VillaDelChef.UI.MainMenu
 
         /// <summary>
         /// Reproduce una animación del personaje según el estado especificado.
+        /// Preserva la continuidad de ciclo si el estado solicitado es idéntico al actual (Fase 7.UI.C.1E).
         /// </summary>
         public void Play(AmbientAnimationState state, bool loop = true, Action onComplete = null)
         {
+            if (isPlaying && currentState == state && currentFrames != null && currentFrames.Length > 0)
+            {
+                // Continuidad de ciclo: no reiniciar el índice de frame si el estado y dirección son idénticos
+                isLooping = loop;
+                onCompleteCallback = onComplete;
+                return;
+            }
+
             currentState = state;
             isLooping = loop;
             onCompleteCallback = onComplete;
@@ -79,6 +88,20 @@ namespace VillaDelChef.UI.MainMenu
             }
 
             ApplyCurrentFrame();
+        }
+
+        /// <summary>
+        /// Reproduce una animación semántica por Acción y Dirección (Fase 7.UI.C.1E).
+        /// </summary>
+        public void PlayAction(CharacterAction action, CharacterDirection direction, bool loop = true, Action onComplete = null)
+        {
+            AmbientAnimationState state = CharacterAnimationResolver.ResolveState(action, direction);
+            Play(state, loop, onComplete);
+        }
+
+        public void PlayAction(CharacterAction action, FacingDirection direction, bool loop = true, Action onComplete = null)
+        {
+            PlayAction(action, (CharacterDirection)direction, loop, onComplete);
         }
 
         /// <summary>

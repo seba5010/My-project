@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Core;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.UI.MainMenu
@@ -95,18 +96,18 @@ namespace VillaDelChef.UI.MainMenu
             var p1 = new AmbientPath { pathName = "Plaza_Boulevard", defaultSpeed = 50f };
             p1.waypoints.Add(new AmbientWaypoint(new Vector2(-620f, -265f)));
             p1.waypoints.Add(new AmbientWaypoint(new Vector2(-320f, -275f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-40f, -285f), 1.5f, AmbientAction.Think));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-40f, -285f), 1.2f, AmbientAction.Idle));
             p1.waypoints.Add(new AmbientWaypoint(new Vector2(200f, -255f)));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -155f), 1.0f, AmbientAction.Celebrate));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -155f), 0.8f, AmbientAction.Idle));
             p1.waypoints.Add(new AmbientWaypoint(new Vector2(670f, -135f)));
             predefinedPaths.Add(p1);
 
             // Ruta 2: Frente al Kiosco de Cocina Chilena hacia la plaza
             var p2 = new AmbientPath { pathName = "Cocina_Chilena_Walk", defaultSpeed = 52f };
             p2.waypoints.Add(new AmbientWaypoint(new Vector2(-640f, -135f)));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-545f, -210f), 2.0f, AmbientAction.Think));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-545f, -210f), 1.4f, AmbientAction.Idle));
             p2.waypoints.Add(new AmbientWaypoint(new Vector2(-395f, -285f)));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -320f), 1.5f, AmbientAction.Idle));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -320f), 1.0f, AmbientAction.Idle));
             p2.waypoints.Add(new AmbientWaypoint(new Vector2(15f, -375f)));
             predefinedPaths.Add(p2);
 
@@ -114,7 +115,7 @@ namespace VillaDelChef.UI.MainMenu
             var p3 = new AmbientPath { pathName = "Fountain_Promenade", defaultSpeed = 48f };
             p3.waypoints.Add(new AmbientWaypoint(new Vector2(-510f, -415f)));
             p3.waypoints.Add(new AmbientWaypoint(new Vector2(-170f, -435f)));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(125f, -450f), 1.8f, AmbientAction.Celebrate));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(125f, -450f), 1.2f, AmbientAction.Idle));
             p3.waypoints.Add(new AmbientWaypoint(new Vector2(425f, -450f)));
             p3.waypoints.Add(new AmbientWaypoint(new Vector2(670f, -435f)));
             predefinedPaths.Add(p3);
@@ -123,7 +124,7 @@ namespace VillaDelChef.UI.MainMenu
             var p4 = new AmbientPath { pathName = "Market_To_Plaza", defaultSpeed = 50f };
             p4.waypoints.Add(new AmbientWaypoint(new Vector2(630f, -135f)));
             p4.waypoints.Add(new AmbientWaypoint(new Vector2(500f, -165f)));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(220f, -230f), 1.5f, AmbientAction.Think));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(220f, -230f), 1.1f, AmbientAction.Idle));
             p4.waypoints.Add(new AmbientWaypoint(new Vector2(-95f, -265f)));
             p4.waypoints.Add(new AmbientWaypoint(new Vector2(-470f, -340f)));
             predefinedPaths.Add(p4);
@@ -267,8 +268,8 @@ namespace VillaDelChef.UI.MainMenu
         {
             if (!debugAmbientCharacters) return;
 
-            GUILayout.BeginArea(new Rect(10, 10, 380, 260), GUI.skin.box);
-            GUILayout.Label("<b>[AMBIENT SYSTEM DEBUG]</b>");
+            GUILayout.BeginArea(new Rect(10, 10, 420, 280), GUI.skin.box);
+            GUILayout.Label("<b>[AMBIENT SYSTEM DEBUG - FASE 7.UI.C.1E]</b>");
             GUILayout.Label($"Actores Activos: {activeActors.Count} / {maxAmbientCharacters} (Pool: {actorPool.Count})");
             GUILayout.Label($"Friends Disponibles con 64 frames: {availableFriends.Count}");
             GUILayout.Space(4);
@@ -278,12 +279,20 @@ namespace VillaDelChef.UI.MainMenu
                 var a = activeActors[i];
                 if (a == null || a.AssignedCharacter == null) continue;
                 string id = a.AssignedCharacter.characterID;
+                string action = a.CurrentAction.ToString();
+                string dir = a.CurrentDirection.ToString();
                 string state = a.CurrentAnimationState.ToString();
-                string dir = a.LastFacingDirection.ToString();
                 float h = a.CalculatedVisualHeight;
                 float s = a.CurrentDepthScale;
                 Vector2 pos = a.AnchoredPosition;
-                GUILayout.Label($"#{i + 1}: <b>{id}</b> | {state} ({dir}) | H:{h:F0}px (x{s:F2}) | Pos:({pos.x:F0},{pos.y:F0})");
+                GUILayout.Label($"#{i + 1}: <b>{id}</b> | {action} ({dir}) [{state}] | H:{h:F0}px (x{s:F2}) | Pos:({pos.x:F0},{pos.y:F0})");
+
+#if UNITY_EDITOR
+                if (a.animationPolicy == AmbientAnimationPolicy.WalkIdleOnly && a.CurrentAction != CharacterAction.Idle && a.CurrentAction != CharacterAction.Walk)
+                {
+                    Debug.LogError($"[AmbientCharacterSpawner] ERROR CRÍTICO: Actor {id} ejecutó acción prohibida '{action}' en Main Menu.");
+                }
+#endif
             }
 
             GUILayout.EndArea();
