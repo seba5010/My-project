@@ -206,6 +206,17 @@ Leyenda:
   * Escala visual en runtime guiada por `referenceBodyPixelHeight`, homogeneizando la estatura aparente (~120-125 px en primer plano) sin alterar la posición en el suelo.
   * `CharacterFrameAuditWindow.cs` V2 con modo de frame individual, modo fila de animación (4 frames simultáneos) y contact sheet.
   * Suite de pruebas ampliada a 32 pruebas en `AmbientCharacterSystemTest.cs` (total 61/61 pruebas del proyecto PASSED).
+- [x] **7.UI.C.1E — Semantic Character Action Animation System & Main Menu Walk / Idle Only Policy [CIERRE TÉCNICO COMPLETO]**:
+  * Creación del sistema semántico oficial `CharacterAnimationResolver` (`CharacterAction`: Idle, Walk, Cook, Think, Pickup, CarryServe, Celebrate; `CharacterDirection`: Down, Up, Left, Right).
+  * Erradicación de índices numéricos mágicos en gameplay: toda solicitud de animación se realiza mediante combinaciones semánticas de Acción + Dirección mapeadas a los 4 frames canónicos del contrato de 64 frames.
+  * Política estricta para el Living Main Menu (`AmbientAnimationPolicy.WalkIdleOnly`): En `01_MainMenu`, los peatones ambientales ÚNICAMENTE pueden caminar (`Walk`) y detenerse en reposo (`Idle`).
+  * Prohibición absoluta de acciones fuera de contexto en portada: `Think`, `Celebrate`, `Cook`, `Pickup`, `CarryServe` y microacciones aleatorias eliminadas del Main Menu. Las acciones quedan intactas en el Resolver para el Gameplay del Restaurante y Clientes.
+  * Erradicación de `Random` en selección de acciones visuales: ciclo estricto y orgánico `SPAWN -> WALK -> WAYPOINT -> IDLE (WAIT) -> WALK -> ... -> EXIT -> POOL`.
+  * Continuidad de animación sin reinicios bruscos: si el siguiente segmento conserva la misma acción/dirección (ej. `WalkRight` -> `WalkRight`), se preserva el frame y timer actual sin cortes.
+  * Retención de última orientación al detenerse (`WalkUp` -> `IdleUp`, `WalkRight` -> `IdleRight`, `WalkDown` -> `IdleDown`, `WalkLeft` -> `IdleLeft`).
+  * Máquina de estados ambientales simplificada (`AmbientMovementState`: `Walking`, `Waiting`, `Exiting`) y reseteo exhaustivo en Object Pool (`DeactivateAndReset`).
+  * Safety Assert en Editor (`#if UNITY_EDITOR`) que emite `LogError` y sustituye defensivamente por `Idle` ante cualquier intento de solicitar acciones no permitidas en el menú.
+  * Suite ampliada a 43 pruebas en `AmbientCharacterSystemTest.cs` (43/43 PASSED).
 - [x] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`) [CIERRE TÉCNICO COMPLETO]**:
   * Continuidad visual absoluta: Mismo fondo oficial de la Villa (`villa_del_chef_main_menu_background.png`) persistente en `03_Prologue.unity` con `AspectRatioFitter` (Cover).
   * `AtmosphericOverlay` semitransparente con `ColorOverlayDark` (#120904, alpha 0.42) para contraste y legibilidad impecable sin ocultar la Villa.
@@ -218,11 +229,11 @@ Leyenda:
   * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
 - [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
-  * 61/61 tests automatizados ejecutados en Batchmode pasando al 100%:
-    - `AmbientCharacterSystemTest`: 32/32 PASSED.
+  * 72/72 tests automatizados ejecutados pasando al 100%:
+    - `AmbientCharacterSystemTest`: 43/43 PASSED (Tests 33 a 43 incorporados en Fase 7.UI.C.1E).
     - `SocialCastIntegrationTest`: 20/20 PASSED.
     - `PrologueIntegrationTest`: 9/9 PASSED.
-  * QA visual interactivo en Game View: Integridad visual frame-by-frame de cuerpos completos clasificada como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO vía Game View / Video.
+  * QA visual interactivo en Game View: Clasificado como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO vía Game View / Video.
 
 ---
 

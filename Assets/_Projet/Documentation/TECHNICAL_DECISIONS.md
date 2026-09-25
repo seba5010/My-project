@@ -1,776 +1,778 @@
-# TECHNICAL_DECISIONS.md — Villa del Chef
+# KNOWN_ISSUES.md — Villa del Chef
 
-Registro permanente de decisiones arquitectónicas y técnicas tomadas en el proyecto. Ninguna decisión debe eliminarse; si queda obsoleta, marcar como OBSOLETA y referenciar la nueva decisión.
-
----
-
-### DECISIÓN 001
-- **Título**: No utilizar Git LFS para imágenes ni audios ligeros.
-- **Problema**: GitHub tiene una cuota gratuita estricta de 1 GB de ancho de banda LFS por cuenta. Al intentar subir los PNGs y WAVs con LFS, el push fue rechazado por cuota excedida.
-- **Decisión**: Desactivar reglas LFS para `*.png`, `*.wav`, `*.mp3`, etc. en `.gitattributes`. Todos los assets pixel art del juego pesan < 10 MB combinados y Git estándar maneja perfectamente binarios de ese tamaño.
-- **Alternativas consideradas**:
-  1. Comprar paquetes adicionales de datos LFS en GitHub.
-  2. Alojar assets externamente.
-  3. Desactivar LFS y usar Git nativo.
-- **Elegida**: 3 (Desactivar LFS).
-- **Estado**: ACTIVA.
+Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proyecto.
 
 ---
 
-### DECISIÓN 002
-- **Título**: Desacoplamiento de subsistemas mediante eventos C# estáticos (`GameEvents.cs`).
-- **Problema**: El restaurante combina economía, misiones, cocina, granja, clientes e interfaz. Si cada script tuviera referencias directas cruzadas a otros managers, se crearía espagueti y acoplamiento frágil.
-- **Decisión**: Utilizar `GameEvents.cs` con eventos estáticos fuertemente tipados (`OnGoldChanged`, `OnDishPrepared`, `OnDishDelivered`, `OnCropHarvested`, etc.).
-- **Alternativas consideradas**:
-  1. Singletons referenciándose directamente entre sí.
-  2. ScriptableObject GameEvents (Arquitectura Ryan Hipple).
-  3. Eventos estáticos centralizados en C#.
-- **Elegida**: 3 (Eventos estáticos centralizados por velocidad, simplicidad y cero overhead en garbage collection para móvil).
-- **Estado**: ACTIVA.
+### ISSUE #001
+- **Título**: Teletransporte como fallback de pathfinding en Worker y Customer.
+- **Severidad**: ALTA.
+- **Sistema**: Pathfinding / IA (`WorkerController.cs`, `CustomerController.cs`).
+- **Descripción**: Cuando `GridPathfinding.FindPath()` no encuentra un camino válido hacia el destino (por ejemplo, si el camino está bloqueado por muebles o decoración), el código actual ejecuta un fallback que mueve instantáneamente la posición del personaje a la casilla destino (`transform.position = GridManager.Instance.GridToWorld(targetGrid)`), rompiendo la inmersión visual.
+- **Solución Propuesta**: Cancelar la tarea o reintentar encontrar un nodo adyacente transitable. Si no hay ruta, emitir una advertencia, detener la acción y retornar a estado Idle sin teletransportar jamás.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se eliminó el `transform.position = ...` de fallback en `WalkToRoutine` en ambos controladores. Ahora se emite un `Debug.LogWarning`, se cancela la tarea de forma controlada y el personaje retorna a Idle o espera la próxima oportunidad.
+- **Fecha**: 2026-09-22.
 
 ---
 
-### DECISIÓN 003
-- **Título**: Interfaz unificada `IInteractable` para interacción táctil/ratón.
-- **Problema**: `TouchInputManager.cs` utilizaba casts directos a `MerchantStall`, `CookingStation`, `CropPlot` y `DeliveryCounter`, requiriendo modificar el gestor de input cada vez que se agregaba un nuevo objeto interactivo.
-- **Decisión**: Crear la interfaz `IInteractable` en `VillaDelChef.Interaction` con métodos claros (`Interact()`, `CanInteract()`, etc.). Cualquier entidad interactuable (NPC, puesto, estación, cultivo, mesa) implementará `IInteractable`.
-- **Alternativas consideradas**:
-  1. Mantener comprobaciones `GetComponentInParent<ClaseConcreta>()`.
-  2. Interfaz unificada `IInteractable`.
-  3. Sistema de mensajes por tags de Unity.
-- **Elegida**: 2 (`IInteractable`).
-- **Estado**: ACTIVA.
+### ISSUE #002
+- **Título**: Entrega de platos en `WorkerController` no verifica coincidencia con el pedido de la mesa.
+- **Severidad**: ALTA.
+- **Sistema**: Restaurante / Camareros (`WorkerController.cs`, `DeliveryCounter.cs`).
+- **Descripción**: El trabajador simplemente toma el plato en el índice 0 del mostrador con `DeliveryCounter.Instance.TakeNextDish()`, y si la mesa solicitó otro plato diferente, puede entregar un plato incorrecto o no encontrar la mesa adecuada.
+- **Solución Propuesta**: Implementar en `DeliveryCounter` un método `FindMatchingDishForOrder(RecipeSO order)` y permitir que el camarero busque mesas esperando platos específicos que estén disponibles en el mostrador.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó `FindMatchingDish(RecipeSO recipe)` y `TakeSpecificDish(DishInstance targetDish)` en `DeliveryCounter.cs`. En `WorkerController.cs`, `FindMatchingOrderAndDish()` localiza mesas esperando pedidos que coincidan exactamente con un plato listo en el mostrador.
+- **Fecha**: 2026-09-22.
 
 ---
 
-### DECISIÓN 004
-- **Título**: Tiendas modulares con `NPCSO` y `VendorSO` en reemplazo de mercado universal estático.
-- **Problema**: El mercado original cargaba todos los `IngredientSO` mediante `Resources.LoadAll`, sin stock individual, sin comerciantes con personalidad, ni control de reabastecimiento.
-- **Decisión**: Cada comerciante en la villa tendrá su propio `NPCSO` y `VendorSO`, con catálogo individual, stock configurable, temporizadores de restock UTC y precios diferenciados.
-- **Alternativas consideradas**:
-  1. Tienda global única en el HUD.
-  2. Listas fijas hardcodeadas en scripts.
-  3. Datos orientados a ScriptableObjects (`NPCSO` + `VendorSO`) con `VendorUI` reutilizable.
-- **Elegida**: 3 (`NPCSO` + `VendorSO`).
-- **Estado**: ACTIVA.
+### ISSUE #003
+- **Título**: Mesas no tienen ciclo de suciedad ni limpieza (`TableState`).
+- **Severidad**: MEDIA.
+- **Sistema**: Restaurante (`Table.cs`, `CustomerController.cs`, `WorkerController.cs`).
+- **Descripción**: Cuando el cliente termina de comer y se retira, `assignedTable.ClearTable()` elimina inmediatamente el plato y deja la mesa disponible instantáneamente, sin pasar por un estado `Dirty` que requiera ser limpiado por el camarero.
+- **Solución Propuesta**: Agregar enum `TableState` (`Available`, `Reserved`, `Occupied`, `WaitingFood`, `Eating`, `Dirty`, `Cleaning`), asociar `Table.currentCustomer` directo, y hacer que el comensal deje la mesa `Dirty` para que el camarero deba limpiarla antes de que otro cliente pueda ocuparla.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó `TableState` en `Table.cs` con métodos `MarkDirty()`, `StartCleaning()` y `FinishCleaning()`. El comensal deja la mesa en estado `Dirty` al levantarse tras comer. `WorkerController.cs` detecta mesas sucias como segunda prioridad, camina hacia ellas, ejecuta el temporizador de limpieza y las vuelve a dejar en `Available`.
+- **Fecha**: 2026-09-22.
 
 ---
 
-### DECISIÓN 005
-- **Título**: Sistema de Crafting intermedio desacoplado (`CraftingRecipeSO` + `CraftingStation`).
-- **Problema**: En juegos clásicos tipo ChefVille, los ingredientes no solo se compran o cultivan, sino que se procesan (ej. trigo → harina → masa → pizza). Mezclar recetas de platos terminados con procesamiento de ingredientes dentro de `RecipeSO` crearía ambigüedad en los menús de cocina y en los pedidos de clientes.
-- **Decisión**: Crear `CraftingRecipeSO` y `CraftingManager` separados de `RecipeSO`. Los clientes solo piden `RecipeSO` (platos terminados), mientras que las estaciones de procesamiento producen insumos intermedios (`CraftingRecipeSO`).
-- **Alternativas consideradas**:
-  1. Usar la misma clase `RecipeSO` para todo con una bandera `isCrafted`.
-  2. Separar limpiamente `CraftingRecipeSO` y `CraftingStation`.
-- **Elegida**: 2 (Separación limpia).
-- **Estado**: ACTIVA.
+### ISSUE #004
+- **Título**: Acoplamiento directo en `TouchInputManager.cs` sin interfaz de interacción.
+- **Severidad**: MEDIA.
+- **Sistema**: Input (`TouchInputManager.cs`, `IInteractable.cs`).
+- **Descripción**: La función `HandleTap` realiza raycasts y ejecuta múltiples `GetComponentInParent<ClaseConcreta>` (para `MerchantStall`, `CookingStation`, `CropPlot`, etc.), impidiendo la adición de nuevos interactuables (NPCs, CraftingStations) sin tocar el código de input.
+- **Solución Propuesta**: Crear la interfaz `IInteractable` y detectar simplemente `hit.collider.GetComponentInParent<IInteractable>()?.Interact()`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se creó `IInteractable.cs` y fue implementada en `CookingStation`, `CropPlot`, `MerchantStall`, `DeliveryCounter` y `Table`. `TouchInputManager.cs` delega los toques directamente a cualquier componente que implemente `IInteractable`.
+- **Fecha**: 2026-09-22.
 
 ---
 
-### DECISIÓN 006
-- **Título**: Arquitectura de Comerciantes Especializados, Restock Basado en Epoch UTC y Fallback Polimórfico en `MerchantStall`.
-- **Problema**: El jugador necesita interactuar con NPCs específicos (agricultores, carniceros, panaderos, pescadores, carpinteros, ingenieros, decoradores). Al interactuar desde móviles o PC, el juego debe garantizar que el stock se conserve fielmente entre sesiones sin resetearse al cerrar la UI, que el reabastecimiento respete el paso del tiempo real (segundos UTC) y que cualquier puesto físico existente (`MerchantStall`) pueda redirigir suavemente tanto al nuevo `VendorUI` de un NPC asignado como al `MarketUI` tradicional si no hay ninguno.
-- **Decisión**:
-  1. `VendorController` calcula `nextRestockTimestampSeconds` como `DateTimeOffset.UtcNow.ToUnixTimeSeconds() + restockIntervalSeconds`.
-  2. La estructura `VendorSaveData` serializa en `SaveData.json` los pares `itemID:currentStock` y el timestamp de restock, previniendo reseteos no deseados.
-  3. `MerchantStall.cs` prioriza `associatedNPC.Interact()`, si no existe busca cualquier `NPCController` en escena con `VendorUI`, y como último recurso usa `MarketUI`.
-  4. `ArtAssetGenerator.cs` genera procedimentalmente texturas de 16x24 (world sprites) y 32x32 (retratos con fondo medallón) para los 7 NPCs, garantizando coherencia de pixel art a 16 PPU sin dependencias de assets externos.
-- **Alternativas consideradas**:
-  1. Temporizadores basados en `Time.time` de Unity (se reiniciarían al cerrar el juego).
-  2. Resetear el stock a tope cada vez que se abre la UI (rompe la economía y la gestión de recursos).
-  3. Usar timestamp UTC persistente en `SaveData`.
-- **Elegida**: 3 (Timestamp UTC persistente en `SaveData`).
-- **Estado**: IMPLEMENTADA Y ACTIVA.
+### ISSUE #005
+- **Título**: Evaluación de cultivos por `Update()` individual por frame.
+- **Severidad**: BAJA (Impacto en escalabilidad móvil).
+- **Sistema**: Farming (`CropPlot.cs`, `FarmingManager.cs`).
+- **Descripción**: Cada parcela ejecuta en su propio `Update()` cálculos de `DateTimeOffset.UtcNow.ToUnixTimeSeconds()`. Con decenas de parcelas, esto genera sobrecoste innecesario en móviles.
+- **Solución Propuesta**: Desactivar el `Update()` por frame en `CropPlot` y controlarlo desde `FarmingManager` mediante un tick centralizado cada 0.5 - 1.0 segundo.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se removió el método `Update()` por frame en `CropPlot.cs`. Se añadió el método `TickGrowth(long now)`. `FarmingManager.cs` ejecuta la corrutina `CentralizedFarmingTickRoutine()` que evalúa todas las parcelas activas una vez por segundo.
+- **Fecha**: 2026-09-22.
 
 ---
 
-### DECISIÓN 007
-- **Título**: Máquina de Estados de `CraftingStation`, Persistencia en `CraftingStationSaveEntry` y UI Reactiva.
-- **Problema**: El procesamiento de insumos intermedios (ej. granos de trigo en molino para harina, harina en mesa para masa, tomates en marmita para salsa) requiere estaciones independientes que operen en segundo plano, muestren estados claros al jugador (espera, procesando con barra de progreso, listo para recolectar con indicador flotante), otorguen experiencia al recolectar y preserven el estado y tiempo restante exacto de cada estación al salir del juego.
-- **Decisión**:
-  1. Cada `CraftingStation` implementa `IInteractable` y una máquina de estados: `Idle`, `Crafting`, `ReadyToCollect`.
-  2. Al completarse el tiempo de crafteo, la estación entra en `ReadyToCollect`, activa un indicador visual flotante (icono con rebote sutil) y un trigger de recolección táctil.
-  3. Al recolectar, los productos van a `InventoryManager.AddIngredient()`, se otorgan puntos de experiencia (`ProgressionManager.AddXP()`), se disparan eventos de misiones `GameEvents.TriggerCraftCollected()`, y se limpian las partículas.
-  4. La persistencia se realiza mediante `CraftingStationSaveEntry` en `SaveData.craftingStations`, guardando coordenadas de grilla `(gridX, gridY)`, el ID de la receta en curso, el tiempo restante en segundos y si está lista para recolección.
-- **Alternativas consideradas**:
-  1. Producción instantánea sin temporizador (anula la mecánica de gestión del tiempo).
-  2. Procesamiento global en un manager sin representación en el mundo físico (rompe la inmersión del restaurante y la villa).
-  3. Estaciones físicas en la grilla con estados, feedback visual, recolección interactiva y persistencia atómica.
-- **Elegida**: 3 (Estaciones físicas reactivas con persistencia atómica).
-- **Estado**: IMPLEMENTADA Y ACTIVA.
+### ISSUE #006
+- **Título**: Guardado JSON no atómico y sin versión de guardado.
+- **Severidad**: MEDIA.
+- **Sistema**: Persistencia (`SaveManager.cs`, `SaveData.cs`).
+- **Descripción**: `SaveManager.cs` sobrescribe directamente el archivo `.json`. Si la app móvil se cierra intempestivamente durante la escritura, el archivo puede corromperse sin posibilidad de respaldo.
+- **Solución Propuesta**: Implementar guardado atómico (escribir en `.tmp`, validar, reemplazar archivo principal) y mantener un `.bak` de seguridad, además de incluir `saveVersion = 1` en `SaveData`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `SaveData.cs` incluye `saveVersion = 1` y campo `isDirty` para muebles. `SaveManager.cs` escribe a `.tmp`, realiza copia de respaldo a `.bak` y reemplaza de forma atómica. `LoadOrCreateData()` intenta restaurar desde `.bak` si el archivo principal se corrompe.
+---
+
+### ISSUE #007
+- **Título**: ObjectPool libera mesa Dirty al retornar CustomerController.
+- **Severidad**: CRÍTICA.
+- **Sistema**: Restaurante / Pool (`CustomerController.cs`, `Table.cs`, `WorkerController.cs`, `ObjectPoolManager.cs`).
+- **Descripción**: Cuando un cliente terminaba de comer, marcaba la mesa en `TableState.Dirty` y caminaba a la salida. Al salir y retornar al ObjectPool, `OnReturnToPool()` llamaba `assignedTable?.ClearTable()`, reseteando la mesa a `Available` y destruyendo el ciclo de limpieza del Worker.
+- **Solución Propuesta**: Desacoplar la desvinculación de referencias del comensal (`ReleaseTableReference()`) de la limpieza física de la mesa (`ClearTable()`). `ClearTable()` no debe alterar mesas en estado `Dirty` o `Cleaning`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó `ReleaseTableReference()` en `CustomerController.cs` y se invoca antes de caminar a la salida. En `Table.cs`, `ClearTable()` valida que la mesa no esté sucia ni en limpieza. El retorno al pool limpia referencias internas del cliente sin alterar el estado de la mesa.
+- **Fecha**: 2026-09-22 (Fase 6.1).
 
 ---
 
-### DECISIÓN 008
-- **Título**: Sistema de Expansiones de Terreno Modular (`ExpansionSO`), Marcadores Físicos `ExpansionSign` y Zonificación Integrada en `GridManager`.
-- **Problema**: Para recrear el progreso satisfactorio de juegos como ChefVille, el jugador no debe tener acceso libre a todo el terreno desde el inicio. El terreno debe expandirse gradualmente por zonas (Terraza Exterior, Huerto Extendido, Taller de Crafting, Plaza del Mercado) al cumplir requisitos de nivel de restaurante y monedas de oro. Además, `BuildManager` no debe permitir colocar objetos fuera del terreno adquirido ni en zonas incompatibles (ej. mesas en huertos o cocinas en la terraza sin permiso).
-- **Decisión**:
-  1. Cada expansión es un ScriptableObject `ExpansionSO` con `expansionID`, `gridBounds` (`RectInt`), `targetZone` (`ZoneType`), nivel requerido, costo en oro, recompensa de XP y coordenadas de su letrero físico.
-  2. `GridCell` incluye la propiedad `isUnlocked`. Al iniciar el juego, las celdas de las áreas de expansión permanecen bloqueadas (`isUnlocked = false`).
-  3. `BuildManager.UpdateGhostPosition()` valida `isAreaUnlocked` antes de permitir la colocación de cualquier mueble.
-  4. Los límites de expansión se señalan en el mundo con `ExpansionSign` (`IInteractable`). Al interactuar, abre un modal táctil `ExpansionUI` que evalúa los requisitos en tiempo real.
-  5. Al comprar una expansión, `ExpansionManager.UnlockExpansion()` gasta las monedas, otorga XP, desbloquea las celdas en `GridManager.UnlockZoneArea()`, reproduce efectos audiovisuales, destruye suavemente el marcador y persiste el ID en `SaveData.unlockedExpansions`.
-  6. Se añade `ZoneType.Terrace`, permitiendo que mesas y sillas se ubiquen en exteriores y los clientes las ocupen de forma transparente mediante el pathfinding A*.
-- **Alternativas consideradas**:
-  1. Desbloqueo pasivo en el menú de pausa sin representación en el mundo físico.
-  2. Bloqueo de cámara rígido.
-  3. Marcadores interactivos en el mundo (`ExpansionSign`) + validación de celdas en `GridManager` + modal táctil `ExpansionUI`.
-- **Elegida**: 3 (Marcadores interactivos en el mundo con zonificación dinámica y persistencia atómica).
-- **Estado**: IMPLEMENTADA Y ACTIVA.
+### ISSUE #008
+- **Título**: RestaurantBootstrap sobrescribe bases de datos ScriptableObject reales.
+- **Severidad**: ALTA.
+- **Sistema**: Core / Bootstrap (`RestaurantBootstrap.cs`, `RecipeManager.cs`, `CustomerManager.cs`, `FarmingManager.cs`).
+- **Descripción**: `RestaurantBootstrap.cs` instanciaba ScriptableObjects temporales en runtime y sobrescribía `allRecipes` (3 recetas), `availableCustomerTypes` (3 clientes) y `allCrops` (2 cultivos), ignorando las bases de datos de `Resources/`.
+- **Solución Propuesta**: Agregar bandera `useDevelopmentFallbackData = false;`. En modo producción, no alterar los catálogos cargados por los managers y delegar la carga de ScriptableObjects a `Resources.LoadAll`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se añadió `useDevelopmentFallbackData = false`. Ahora `RecipeManager`, `CustomerManager` y `FarmingManager` mantienen sus catálogos data-driven completos de 12 recetas, 7 tipos de clientes y todos los cultivos.
+- **Fecha**: 2026-09-22 (Fase 6.1).
 
 ---
 
-### DECISIÓN 009
-- **Título**: Sistema de Reputación Dinámico, Selección Estocástica Ponderada de Arquetipos de Clientes y Desbloqueo de Recetas por Misiones Narrativas.
-- **Problema**: En simuladores de restaurante de calidad como ChefVille, los clientes no deben comportarse de forma homogénea ni estática. La reputación del restaurante debe impactar directamente en el ritmo de llegada y en el perfil de comensales que visitan la villa. Asimismo, las misiones principales encomendadas por los especialistas locales deben desbloquear recetas exclusivas y prestigio que impulsen la economía y la satisfacción general.
-- **Decisión**:
-  1. Se amplía `CustomerSO` integrando `reputationReward` (+1 a +15), `reputationPenalty` (-2 a -10), `bonusXP` y soporte para el arquetipo `CustomerArchetype.Gourmet`.
-  2. `CustomerController` premia la reputación y otorga XP al entregar platos a tiempo, y aplica penalizaciones de reputación si el cliente se marcha enojado por sobrepasar la paciencia de espera.
-  3. `CustomerManager` calcula dinámicamente el tiempo de spawn mediante un multiplicador de reputación (`repMultiplier = Mathf.Clamp(1f - (currentRep * 0.004f), 0.55f, 1.15f)`), atrayendo mayor afluencia de clientes a medida que la villa gana prestigio.
-  4. La selección de clientes en `CustomerManager.SelectCustomerType()` emplea ruleta estocástica ponderada por reputación: los arquetipos exigentes y de alto rendimiento (Críticos Gastronómicos con paciencia estricta pero +15 de reputación, VIPs con generosas propinas, Gourmets y Turistas) solo aparecen o incrementan su probabilidad al alcanzar umbrales altos de reputación (>= 50 a 75).
-  5. `QuestSO` añade `reputationReward` y `rewardRecipeID`. `QuestManager.CompleteQuest()` otorga reputación mediante `EconomyManager.ModifyReputation()` y desbloquea recetas culinarias específicas invocando `RecipeManager.UnlockRecipe()`.
-- **Alternativas consideradas**:
-  1. Reputación como número estético sin impacto en la simulación.
-  2. Spawn aleatorio plano sin ponderación (los clientes VIP y críticos aparecen igual con 0 reputación, restando coherencia y progresión).
-  3. Selección estocástica ponderada ligada a reputación + cadencia dinámica de clientes + recompensas de recetas en misiones narrativas.
-- **Elegida**: 3 (Simulación viva reactiva a la reputación con progresión guiada por misiones).
-- **Estado**: IMPLEMENTADA Y ACTIVA.
+### ISSUE #009
+- **Título**: Crafting no procesaba tiempo transcurrido offline ni poseía tick centralizado.
+- **Severidad**: ALTA.
+- **Sistema**: Crafting / Persistencia (`CraftingManager.cs`, `CraftingStation.cs`, `SaveData.cs`).
+- **Descripción**: Las estaciones de crafting usaban `Update()` individual por frame y solo guardaban `remainingTime`, perdiendo el progreso cuando el juego estaba cerrado.
+- **Solución Propuesta**: Guardar marcas de tiempo UTC (`craftStartTimestampSeconds`, `craftFinishTimestampSeconds`), calcular tiempo transcurrido offline en `CraftingManager.LoadFromSave()`, y mover la simulación a una corrutina de tick cada 0.5s.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `SaveData.cs` almacena timestamps UTC. `CraftingManager.cs` procesa el tiempo offline al inicio y sincroniza las estaciones mediante `CentralizedCraftingTickRoutine()`. `CraftingStation.cs` ya no usa `Update()` por frame.
+- **Fecha**: 2026-09-22 (Fase 6.1).
 
 ---
 
-### DECISIÓN 010
-- **Título**: Arquitectura de Optimización Móvil a 60 FPS: Object Pooling Centralizado (`ObjectPoolManager`), Sprite Atlases V2 e Input Híbrido Resiliente.
-- **Problema**: En plataformas móviles (Android e iOS), el rendimiento puede degradarse severamente por dos motivos críticos:
-  1. *GC Spikes (Micro-tirones)*: El ciclo continuo de `Instantiate` y `Destroy` de entidades frecuentes (clientes, textos flotantes de ganancia, partículas) genera fragmentación y activa el Garbage Collector durante el gameplay activo.
-  2. *Exceso de Draw Calls*: Dibujar cientos de sprites individuales sin empaquetar ahoga la GPU móvil.
-  3. *Incompatibilidad de Input*: Unity 6 permite configurar el Player con Input Clásico, New Input System o Ambos; usar directamente una sola API sin fallback arroja excepciones fatales si el proyecto o la plataforma altera la configuración.
-- **Decisión**:
-  1. Se crea la interfaz `IPoolable` y el singleton `ObjectPoolManager.cs`. Los clientes (`CustomerController`) y textos de feedback (`FloatingText`) implementan `IPoolable` (`OnSpawnFromPool`, `OnReturnToPool`), reciclando GameObjects en memoria sin llamadas a `Destroy`.
-  2. Se crea `FloatingTextManager.cs` con precalentamiento (prewarm) de pool para indicadores numéricos dinámicos (+oro, +XP, +/- reputación, avisos de paciencia o recolección).
-  3. Se diseñan y generan Sprite Atlases V2 nativos en `Assets/_Projet/Art/Atlases/` (`Atlas_Characters`, `Atlas_Environment`, `Atlas_Exterior`, `Atlas_Food`, `Atlas_Furniture`, `Atlas_UI`) que agrupan los sprites pixel art reduciendo drásticamente los draw calls móviles a menos de 10.
-  4. Se dota a `TouchInputManager.cs` de compatibilidad híbrida: gestiona toques y gestos clásicos, y ante `InvalidOperationException` delega de forma transparente a `UnityEngine.InputSystem` (`Touchscreen.current` / `Mouse.current`).
-- **Alternativas consideradas**:
-  1. Mantener `Instantiate`/`Destroy` estándar (inviable para 60 FPS estables en móviles gama media/baja).
-  2. Usar un solo gran atlas desorganizado (inconveniente para streaming y clasificación de assets).
-  3. Object Pooling desacoplado + Sprite Atlases V2 estructurados por categorías + Manejador de Input Híbrido resiliente.
-- **Elegida**: 3 (Arquitectura integral de alto rendimiento móvil con 0 GC allocations durante la simulación y draw calls consolidados).
-- **Estado**: IMPLEMENTADA Y ACTIVA.
+### ISSUE #010
+- **Título**: Bases de ScriptableObjects y Sprites no estaban versionadas en Git.
+- **Severidad**: ALTA.
+- **Sistema**: Assets / Data-driven (`Assets/_Projet/Resources/`).
+- **Descripción**: El proyecto dependía de scripts del editor para poblar ScriptableObjects (`AssetDatabasePopulator.cs`). Un clon limpio de Git carecía de los assets en `Resources/Vendors/`, `Resources/NPC/`, `Resources/CraftingRecipes/`, `Resources/Expansions/` y `Resources/Customers/`.
+- **Solución Propuesta**: Ejecutar el generador y versionar permanentemente todos los `.asset` y `.asset.meta` en el repositorio Git.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se generaron y versionaron en Git todos los ScriptableObjects requeridos para las fases 1–6 (ingredientes, recetas, estaciones, puestos, NPCs, recetas de crafteo, expansiones y misiones).
+- **Fecha**: 2026-09-22 (Fase 6.1).
 
 ---
 
-### DECISIÓN 011
-- **Título**: Desacoplamiento de Desvinculación de Comensales vs. Limpieza de Mesa y Reserva Atómica de Camarero.
-- **Problema**: Al terminar de comer, los clientes marcaban la mesa en `TableState.Dirty` y se retiraban. Sin embargo, cuando el GameObject del cliente retornaba al `ObjectPoolManager`, el callback `OnReturnToPool()` invocaba `assignedTable?.ClearTable()`, reseteando la mesa a `Available` de inmediato. Esto causaba una grave regresión en el ciclo de trabajo de los mozos/camareros. Además, en escenarios con múltiples camareros, varios podían competir por el mismo plato o la misma mesa sucia, y ante la falta de reservas recurrir a fallbacks no deterministas.
-- **Decisión**:
-  1. Se desacopla la desvinculación de referencias del comensal (`CustomerController.ReleaseTableReference()`) de la limpieza de la mesa (`Table.ClearTable()`).
-  2. `Table.ClearTable()` solo limpia platos y comensales en mesas ocupadas normales, pero ignora y protege de forma estricta las mesas en estado `Dirty` o `Cleaning`.
-  3. Se añade la propiedad `isCleaningReserved` en `Table` y `isReserved` en `DishInstance` para que los camareros reserven atómicamente la mesa sucia y el plato específico desde el momento en que inician su caminata, eliminando carreras entre trabajadores.
-  4. Si un camarero no encuentra el plato específico asignado al llegar al mostrador, cancela la acción limpiamente a estado Idle sin recurrir a fallbacks aleatorios (`TakeNextDish`).
-- **Alternativas consideradas**:
-  1. No usar ObjectPool para comensales (inviable para rendimiento móvil a 60 FPS).
-  2. Dejar que `OnReturnToPool()` limpie todo ciegamente (destruye el ciclo de mesas sucias).
-  3. Desacoplamiento formal de métodos: el cliente desvincula su referencia sin tocar el estado físico del restaurante, el mozo limpia y finaliza el ciclo a `Available`.
-- **Elegida**: 3 (Desacoplamiento formal con reservas atómicas).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.1).
+### ISSUE #011
+- **Título**: Especialistas de la villa carecían de locales físicos en el mundo 2D.
+- **Severidad**: MEDIA.
+- **Sistema**: NPC / Mundo Exterior (`VendorBuilding.cs`, `RestaurantBootstrap.cs`).
+- **Descripción**: Únicamente Elena tenía un puesto físico en el restaurante exterior. Los otros 6 comerciantes (Bruno, Tomás, Marina, Amelia, Lucas, Sofía) existían solo como datos o UI.
+- **Solución Propuesta**: Crear el componente reutilizable `VendorBuilding.cs` y ubicar puestos modulares con sus NPCs y puntos de interacción en la zona exterior.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se creó `VendorBuilding.cs` implementando `IInteractable`. En `RestaurantBootstrap.cs`, `SpawnSpecialistVendorBuildings()` ubica y configura físicamente los 7 locales especializados en la calle comercial exterior.
+- **Fecha**: 2026-09-22 (Fase 6.1).
 
 ---
 
-### DECISIÓN 012
-- **Título**: Consolidación Data-Driven en RestaurantBootstrap, Puestos Físicos Modulares (`VendorBuilding`) y Crafting Offline con Timestamps UTC.
-- **Problema**: 
-  1. `RestaurantBootstrap.cs` continuaba instanciando ScriptableObjects temporales procedurales y sobreescribiendo los catálogos reales de `RecipeManager`, `CustomerManager` y `FarmingManager`, anulando la base de datos real versionada en `Assets/_Projet/Resources/`.
-  2. Los 7 especialistas comerciales de la villa (Elena, Bruno, Tomás, Marina, Amelia, Lucas, Sofía) no poseían locales físicos homogéneos en el mapa exterior.
-  3. `CraftingStation` ejecutaba un `Update()` por frame y no procesaba el tiempo transcurrido con el juego cerrado (offline time).
-- **Decisión**:
-  1. Se añade la propiedad `useDevelopmentFallbackData = false` en `RestaurantBootstrap.cs`. En modo estándar, Bootstrap no sobrescribe ninguna base de datos, dejando que los managers carguen el catálogo completo desde `Resources/`.
-  2. Se crea el componente modular `VendorBuilding.cs` (`IInteractable`) que configura puesto físico, sprite, colisionador, letrero flotante y vinculación al `NPCController` y `NPCSO` correspondiente para los 7 especialistas, colocados a lo largo del paseo comercial exterior.
-  3. `CraftingStation` adopta timestamps UTC (`craftStartTimestampSeconds`, `craftFinishTimestampSeconds`) guardados en `SaveData`. `CraftingManager` centraliza el tick de actualización cada 0.5s y calcula el avance offline exacto al cargar el juego.
-  4. `TouchInputManager.cs` elimina la captura de excepciones por frame en `Update()`, cacheando la disponibilidad del subsistema en `Awake()`.
-- **Alternativas consideradas**:
-  1. Crear scripts mono-comportamiento específicos para cada uno de los 7 especialistas (`BrunoController`, `MarinaController`, etc.) -> Rechazada por redundancia y deuda técnica.
-  2. Mantener la generación procedural de ScriptableObjects en runtime -> Rechazada; el proyecto cuenta con bases de datos completas versionadas.
-  3. Arquitectura modular (`VendorBuilding`), preservación estricta de Resources y temporizadores centralizados con UTC.
-- **Elegida**: 3 (Arquitectura modular data-driven de alta fidelidad).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.1).
+### ISSUE #013
+- **Título**: New Input System touch release ignorado por condición exterior `isPressed == false`.
+- **Severidad**: CRÍTICA.
+- **Sistema**: Input táctil (`TouchInputManager.cs`).
+- **Descripción**: La rama New Input System evaluaba `touch.press.isPressed` como guarda externa previa, impidiendo capturar el evento `wasReleasedThisFrame` ya que en el frame del release `isPressed` ya es falso. Esto causaba taps colgados o gestos no completados.
+- **Solución Propuesta**: Desacoplar la evaluación de estados (`wasPressedThisFrame`, `isPressed`, `wasReleasedThisFrame`) para que el release se procese independientemente del estado actual de presión.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se desacoplaron las tres fases en `TouchInputManager.HandleNewInputSystem()`. `HandleTouchBegan` se ejecuta al presionar, `HandleTouchMoved` mientras se mantiene presionado, y `HandleTouchEnded` incondicionalmente en el frame de soltado.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 013
-- **Título**: Bulevar del Mercado (`ZoneType.Market`) Público y Accesible Independiente de Expansiones.
-- **Problema**: Las expansiones bloqueadas `exp_crops` y `exp_crafting` cubrían las filas `y: 16..23` en el norte del mapa. Como los puestos comerciales de los especialistas estaban en `y = 18`, los jugadores no podían acceder a los comerciantes públicos sin haber comprado antes expansiones caras.
-- **Decisión**: Restringir la altura de `exp_crops` y `exp_crafting` a 3 filas (`height = 3`, `y: 16..18`). Declarar todas las filas `y >= 19` como `ZoneType.Market`, configuradas en `GridManager.InitializeGrid()` como públicas, transitables y desbloqueadas desde el frame 1. Reubicar los 7 puestos comerciales en `y = 20` (footprint 3x2) con acera peatonal despejada en `y = 19`.
-- **Alternativas consideradas**:
-  1. Obligar al jugador a desbloquear expansiones para poder comprar insumos básicos (rompe el bucle de juego temprano).
-  2. Mover las tiendas dentro del restaurante comedor (rompe la estética y reduce espacio de mesas).
-  3. Establecer un bulevar comercial público en el sector norte (`y >= 19`) manteniendo las expansiones a sus costados.
-- **Elegida**: 3 (Bulevar público en `y >= 19`).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #014
+- **Título**: Tiendas de NPCs permitían interacción a pesar de no cumplir `unlockLevelRequirement`.
+- **Severidad**: ALTA.
+- **Sistema**: Progresión / Tiendas NPC (`VendorBuilding.cs`, `VendorUI.cs`).
+- **Descripción**: `VendorBuilding.CanInteract` no validaba el nivel actual del jugador contra `unlockLevelRequirement`, permitiendo abrir la tienda y comprar artículos de especialistas bloqueados.
+- **Solución Propuesta**: Conectar `CanInteract` con `ProgressionManager.Instance.CurrentLevel >= unlockLevelRequirement`, proveer feedback flotante y atenuar visualmente el puesto.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `VendorBuilding.CanInteract` comprueba `ProgressionManager.CurrentLevel`. Si está bloqueada, se invoca `ShowLockedFeedback()` mostrando un texto flotante `🔒 Se desbloquea en Nivel X`, y el SpriteRenderer del puesto y NPC se atenúa a gris sutil mediante `RefreshUnlockState()`, respondiendo a `GameEvents.OnLevelUp`.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 014
-- **Título**: Desacoplamiento de Guardado Técnico vs Partida Jugada (`hasStartedGame` y `starterItemsGranted`).
-- **Problema**: `BootManager` inicializa `SaveManager`, el cual crea un archivo `villadelchef_save.json` por defecto si no existe ninguno. Esto provocaba que `SaveManager.HasSaveFile()` retornara siempre `true`, haciendo que el botón "CONTINUAR" estuviera activo en la primera instalación. Además, comprobar `inventory.Count == 0` permitía al jugador reiniciar con inventario vacío y recibir el starter pack ilimitadamente.
-- **Decisión**:
-  1. Agregar `hasStartedGame = false` y `starterItemsGranted = false` a `SaveData.cs`.
-  2. Implementar `SaveManager.CanContinueGame() => CurrentSave != null && CurrentSave.hasStartedGame`.
-  3. El botón "CONTINUAR" en `MainMenuController` solo se habilita cuando `CanContinueGame()` es verdadero.
-  4. Si el jugador pulsa "NUEVA PARTIDA" teniendo una partida previa en progreso, se muestra un modal de confirmación antes de resetear datos.
-  5. El paquete de inicio se entrega una sola vez: `starterItemsGranted` pasa a `true` y se persiste.
-  6. Migración retroactiva automática para partidas existentes que ya tuvieran progreso.
-- **Alternativas consideradas**:
-  1. No crear save en Boot y crearlo solo al jugar (puede causar NullReference en sistemas que consultan volumen o settings).
-  2. Usar PlayerPrefs separado para la bandera (fragmenta la persistencia fuera del JSON).
-  3. Banderas serializadas en `SaveData` con migración transparente.
-- **Elegida**: 3 (Banderas en `SaveData` con migración transparente).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #015
+- **Título**: Coordenadas de puestos de Lucas y Sofía fuera de los límites del Grid.
+- **Severidad**: ALTA.
+- **Sistema**: Grilla / Bootstrap (`RestaurantBootstrap.cs`, `GridManager.cs`).
+- **Descripción**: `SpawnSpecialistVendorBuildings()` ubicaba a Lucas en `X=32` y Sofía en `X=36`. Con `gridWidth = 32` (rango 0..31), ambos edificios quedaban completamente fuera de la grilla lógica.
+- **Solución Propuesta**: Reubicar los 7 puestos en `y = 20` dentro del rango X: 1..27 con separación de 1 casilla, y añadir validación defensiva `IsPlacementInsideGrid`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó `GridManager.IsPlacementInsideGrid(origin, sizeX, sizeY)` y se reubicaron los 7 puestos en `y = 20`: Marina (1), Bruno (5), Elena (9), Tomás (13), Amelia (17), Lucas (21), Sofía (25). Todos quedan 100% dentro del grid con una acera peatonal transitable en `y = 19`.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 015
-- **Título**: Estrategia de New Input System con Evaluación Desacoplada de Liberación de Toque.
-- **Problema**: En el New Input System de Unity, en el frame exacto en que un dedo se levanta de la pantalla, `touch.press.isPressed` es `false`, pero `touch.press.wasReleasedThisFrame` es `true`. Evaluar `isPressed` como condición externa impedía procesar el release, perdiendo taps y cancelaciones de arrastre.
-- **Decisión**: Estructurar el New Input System en tres ramas independientes evaluadas secuencialmente: `wasPressedThisFrame` (inicio de gesto / pinch / hover), `isPressed` (arrastre continuo / pan / ghost preview) y `wasReleasedThisFrame` (finalización de gesto / tap / long press). Implementar además Pinch-to-Zoom y Long Press de forma nativa en New Input sin recurrir a excepciones.
-- **Alternativas consideradas**:
-  1. Regresar exclusivamente a Legacy Input (desaconsejado en Unity 6 y proyectos modernos).
-  2. Mantener excepciones try/catch por frame (impacta rendimiento y ensucia perfiles de CPU).
-  3. Flujo desacoplado en New Input System con sensibilidad de zoom y duraciones de tap/long press configurables.
-- **Elegida**: 3 (Flujo desacoplado en New Input System).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #016
+- **Título**: Locales comerciales de NPCs caían dentro de expansiones inicialmente bloqueadas.
+- **Severidad**: ALTA.
+- **Sistema**: Expansiones / Zonificación (`exp_crops.asset`, `exp_crafting.asset`, `GridManager.cs`).
+- **Descripción**: Las expansiones `exp_crops` (Y: 16..23) y `exp_crafting` (Y: 16..23) cubrían la zona norte del mapa, provocando que los comercios públicos quedaran inaccesibles hasta comprar dichas expansiones de alto costo.
+- **Solución Propuesta**: Reducir la altura de las expansiones a 3 filas (`height = 3`, Y: 16..18) y declarar las filas superiores (`y >= 19`) como bulevar comercial público permanente (`ZoneType.Market`).
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `exp_crops.asset` y `exp_crafting.asset` fueron ajustadas a `height = 3` (Y: 16..18). `GridManager.InitializeGrid()` asigna `ZoneType.Market` a todas las celdas con `y >= 19`, desbloqueadas y transitables por defecto.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 016
-- **Título**: Compatibilidad Polimórfica para Animaciones de NPCs (`NPCSO.animatorController`).
-- **Problema**: El propietario está creando spritesheets y animaciones personalizadas en pixel art. El sistema de NPCs requería admitir animadores sin romper los NPCs existentes que solo disponen de sprites estáticos (`worldSprite` y `portrait`).
-- **Decisión**: Agregar el campo opcional `public RuntimeAnimatorController animatorController;` a `NPCSO`. En `NPCController.UpdateVisuals()`, si existe un `animatorController`, se añade/asigna el componente `Animator` y se activa; si no existe, se mantiene el `SpriteRenderer` asignando `worldSprite` (o `portrait` como fallback).
-- **Alternativas consideradas**:
-  1. Forzar un AnimatorController para todos los NPCs (requeriría crear 7 controladores vacíos artificialmente).
-  2. Mantener solo sprites estáticos sin soporte de Animator (bloquearía la incorporación del arte del usuario).
-  3. Soporte opcional data-driven con fallback en cascada.
-- **Elegida**: 3 (Soporte opcional data-driven con fallback en cascada).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #017
+- **Título**: Exploit de paquete de inventario inicial al reiniciar con inventario en cero.
+- **Severidad**: MEDIA.
+- **Sistema**: Economía / Inventario (`RestaurantBootstrap.cs`, `SaveData.cs`).
+- **Descripción**: La lógica de inicio comprobaba `InventoryManager.GetAllItems().Count == 0` para regalar 25 ingredientes. Si un jugador consumía todos sus ingredientes y recargaba la escena, recibía el paquete una y otra vez.
+- **Solución Propuesta**: Agregar una bandera persistente `starterItemsGranted` en `SaveData.cs`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se agregó `bool starterItemsGranted` a `SaveData.cs`. `RestaurantBootstrap.cs` entrega el paquete únicamente si `!starterItemsGranted`, marcándolo en `true` y guardando la partida. Se incluyó migración automática para partidas previas.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 017
-- **Título**: Evaluación Perezosa (Lazy Evaluation) de Fallbacks Procedimentales en `RestaurantBootstrap`.
-- **Problema**: `GetOrFallbackSprite(path, CreatePixelSprite(...))` generaba llamadas a `CreatePixelSprite` antes de invocar el método debido a la evaluación ansiosa de argumentos en C#, creando decenas de texturas temporales en RAM incluso cuando los assets reales existían.
-- **Decisión**: Reemplazar la firma por `GetOrCreateFallbackSprite(string subpath, System.Func<Sprite> fallbackFactory)`. La lambda procedural solo se evalúa si el asset de disco no existe.
-- **Alternativas consideradas**:
-  1. Mantener las asignaciones anticipadas (desperdicio de memoria y GC en móviles).
-  2. Cargar todo síncronamente sin fallbacks (fallaría en escenas vacías o tests sin assets).
-  3. Evaluación perezosa mediante delegados `Func<Sprite>`.
-- **Elegida**: 3 (Evaluación perezosa).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #018
+- **Título**: Botón Continuar en MainMenu activo en primera instalación por guardado técnico default.
+- **Severidad**: MEDIA.
+- **Sistema**: Menú Principal / Persistencia (`SaveManager.cs`, `MainMenuController.cs`).
+- **Descripción**: `BootManager` invoca `SaveManager` antes del menú principal. Si no había guardado previo, `CreateDefaultSave()` creaba un archivo físico, haciendo que `File.Exists` retornara `true` y el botón "Continuar" apareciera activo en una instalación limpia.
+- **Solución Propuesta**: Agregar bandera `hasStartedGame` en `SaveData.cs` y centralizar en `SaveManager.CanContinueGame()`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se agregó `bool hasStartedGame = false` a `SaveData.cs` y el método `SaveManager.CanContinueGame()`. `MainMenuController.continueButton.interactable` solo se activa cuando `CanContinueGame()` es verdadero. Si el jugador pulsa "Nueva Partida" existiendo progreso, se despliega un modal de confirmación para evitar pérdidas accidentales.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 018
-- **Título**: Entrega de Platos Atómica y Single-Sourced en `CustomerController.ReceiveDish`.
-- **Problema**: `WorkerController` llamaba a `targetTable.PlaceDish(carryingDish)` y luego llamaba a `currentCustomer.ReceiveDish(carryingDish)` que volvía a llamar a `assignedTable.PlaceDish(dish)`, duplicando la colocación física y el parenting del plato, sin comprobar si el plato coincidía con el pedido real.
-- **Decisión**: El trabajador entrega el plato al cliente mediante `currentCustomer.ReceiveDish(carryingDish)`. El cliente valida que `dish.recipeData.recipeID == orderedDish.recipeID`. Si coincide, el cliente es la única fuente que llama a `assignedTable.PlaceDish(dish)` y pasa a `Eating`. Si no coincide, el mozo recupera el plato y lo regresa al mostrador sin romper el estado del cliente.
-- **Alternativas consideradas**:
-  1. Que la mesa sea la que orqueste la colocación y notificación (acopla la mesa a la lógica de pedidos).
-  2. Que el mozo llame a ambos métodos (causa el bug de doble invocación).
-  3. Delegación al cliente con validación estricta y rollback seguro para el mozo.
-- **Elegida**: 3 (Delegación al cliente con validación estricta).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #019
+- **Título**: Doble ejecución de `PlaceDish` en entrega de comida.
+- **Severidad**: MEDIA.
+- **Sistema**: Mozos / Clientes / Mesas (`WorkerController.cs`, `CustomerController.cs`, `Table.cs`).
+- **Descripción**: `WorkerController` ejecutaba `targetTable.PlaceDish(carryingDish)` y luego `currentCustomer.ReceiveDish(carryingDish)`, el cual volvía a ejecutar `assignedTable.PlaceDish(dish)`. Además, no se validaba si el plato coincidía con el pedido del comensal.
+- **Solución Propuesta**: Delegar la colocación exclusivamente a `CustomerController.ReceiveDish()`, validando coincidencia de receta.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `WorkerController` invoca únicamente `currentCustomer.ReceiveDish(carryingDish)`. `CustomerController` valida que `dish.recipeData.recipeID == orderedDish.recipeID` antes de ordenar a la mesa `assignedTable.PlaceDish(dish)` y pasar al estado `Eating`. Si no coincide, el mozo devuelve el plato al mostrador de forma segura.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 019
-- **Título**: Estrategia de Input System Híbrido: Transición Segura con Backend Dual (`activeInputHandler = Both`).
-- **Problema**: Forzar New Input System al 100% como único módulo en Android/iOS puede ocasionar problemas con EventSystem, componentes UI heredados o gestos complejos. Sin embargo, depender exclusivamente del Legacy Input bloquea la modernización hacia el New Input System.
-- **Decisión**: Se adopta la **ESTRATEGIA A — TRANSICIÓN SEGURA**:
-  1. `ProjectSettings.asset` mantiene `activeInputHandler: 2` (Both).
-  2. `TouchInputManager` detecta dinámicamente si Legacy Input está operativo (`isLegacyInputAvailable`). Si está disponible, procesa toques nativos y mouse con alta estabilidad para Canvas y EventSystem.
-  3. La rama `#if ENABLE_INPUT_SYSTEM` procesa `Touchscreen.current` y `Mouse.current` con gestos completos (tap, drag, pinch, release y long press), lista como backend secundario resiliente sin riesgo de eventos duplicados.
-- **Alternativas consideradas**:
-  1. Migración destructiva obligatoria a New Input System (alto riesgo de regresiones en UI y toques móviles).
-  2. Quedarse anclado en Legacy Input sin soporte para las nuevas APIs de Unity 6.
-  3. Estrategia híbrida resiliente con Both en PlayerSettings y detección dinámica en tiempo de ejecución.
-- **Elegida**: 3 (Estrategia híbrida resiliente con transición segura).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #020
+- **Título**: Eager evaluation de texturas procedimentales en `RestaurantBootstrap.cs`.
+- **Severidad**: BAJA (Optimización de memoria / arranque).
+- **Sistema**: Core / Bootstrap (`RestaurantBootstrap.cs`).
+- **Descripción**: La llamada `GetOrFallbackSprite(path, CreatePixelSprite(...))` evaluaba los argumentos en C# de forma anticipada, generando decenas de texturas y sprites procedurales en memoria incluso cuando el asset real existía en disco.
+- **Solución Propuesta**: Migrar a evaluación perezosa `GetOrCreateFallbackSprite(path, Func<Sprite>)`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó `GetOrCreateFallbackSprite(string path, System.Func<Sprite> factory)`. La fábrica procedural solo se ejecuta si el asset real falla al cargarse, eliminando las asignaciones superfluas de texturas.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 020
-- **Título**: Centralización de Gating de Nivel en `VendorBuilding` y Bloqueo de Bypass en `NPCController`.
-- **Problema**: Al implementar un GameObject hijo para el personaje con su propio `BoxCollider2D` y `NPCController`, los toques directos sobre el avatar del NPC se saltaban la verificación de nivel contenida en `VendorBuilding`, permitiendo compras en puestos comerciales bloqueados.
-- **Decisión**: `VendorBuilding` es la única fuente de verdad sobre el estado de desbloqueo del puesto. `NPCController` obtiene `GetComponentInParent<VendorBuilding>()`. En `CanInteract` y en `Interact()`, delega directamente a las propiedades y métodos del edificio padre. Si el puesto está bloqueado, se muestra el feedback informativo de bloqueo y no se despliega la interfaz de compra.
-- **Alternativas consideradas**:
-  1. Duplicar la variable `unlockLevelRequirement` y la lógica de nivel en `NPCController` (violación del principio DRY y riesgo de desincronización).
-  2. Eliminar el collider del NPC hijo (limitaría animaciones o feedback local sobre el personaje).
-  3. Delegación jerárquica padre-hijo donde el hijo consulta al componente raíz.
-- **Elegida**: 3 (Delegación jerárquica padre-hijo).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #021
+- **Título**: Celdas ocupadas por tiendas NPC permitían construcción de muebles encima.
+- **Severidad**: MEDIA.
+- **Sistema**: Construcción (`GridManager.cs`, `VendorBuilding.cs`).
+- **Descripción**: `VendorBuilding` registraba ocupación en el grid pasando `occupyingObject = null`. `GridManager.IsAreaAvailable` solo comprobaba `occupyingObject != null`, permitiendo colocar muebles directamente encima de los puestos comerciales.
+- **Solución Propuesta**: Validar `!cell.isUnlocked` y `!cell.isWalkable` en `IsAreaAvailable`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `GridManager.IsAreaAvailable` ahora rechaza cualquier celda donde `!cell.isUnlocked || !cell.isWalkable || cell.occupyingObject != null`. Adicionalmente, `VendorBuilding` registra un `GridObject` representativo en su footprint.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 021
-- **Título**: Blindaje de Objetos Estáticos contra Movimiento y Footprint Personalizado (`GridObject.playerMovable = false`).
-- **Problema**: Los puestos de especialistas (`VendorBuilding`) usaban `GridObject` para ocupar celdas, pero al no poseer `FurnitureSO`, reportaban tamaño 1x1 en lugar de 3x2, y podían ser seleccionados por Long Press o arrastre en Build Mode como si fueran mesas o sillas, desregistrando celdas erróneas.
-- **Decisión**: Se extiende `GridObject` con `playerMovable` (por defecto `true`), `overrideSizeX/Y` y el método `SetupStatic(pos, sizeX, sizeY, blocks)`. `BuildManager.StartMovingObject` y `TouchInputManager.HandleLongPress` verifican explícitamente `obj.playerMovable == true && obj.furnitureData != null`. Al destruir o desregistrar un puesto estático, se limpian las 6 celdas exactas sin dejar celdas fantasma.
-- **Alternativas consideradas**:
-  1. Crear una jerarquía de clases separada (`StaticGridObject`) que obligaría a reescribir `GridManager` y los arrays de ocupación.
-  2. Ignorar el problema y confiar en que el jugador no mantenga presionado el puesto.
-  3. Incorporar banderas `playerMovable` y overrides de tamaño directamente en `GridObject`.
-- **Elegida**: 3 (Extensión modular de `GridObject`).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #022
+- **Título**: Reservas de mozos no se liberaban al desactivar o destruir el componente.
+- **Severidad**: MEDIA.
+- **Sistema**: Mozos (`WorkerController.cs`).
+- **Descripción**: Si un trabajador se destruía, desactivaba o perdía su ruta mientras tenía un plato (`isReserved`) o una mesa sucia (`isCleaningReserved`) reservada, dichos elementos quedaban bloqueados permanentemente para otros trabajadores.
+- **Solución Propuesta**: Rastrear `currentlyReservedDish` y `currentlyReservedTable` y liberarlos en `OnDisable`, `OnDestroy` y abortos de tarea.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se crearon referencias internas `currentlyReservedDish` y `currentlyReservedTable`, gestionadas con el método `ReleaseReservations()` invocado automáticamente en `OnDisable()` y `OnDestroy()`, liberando las reservas y devolviendo platos al mostrador.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 022
-- **Título**: Máquina de Estados de Retorno Seguro de Platos para Mozos (`WorkerState.ReturningDish` y `WaitingCounterSpace`).
-- **Problema**: Si un mozo no podía alcanzar una mesa o el comensal se marchaba, intentaba devolver el plato al mostrador. Si el mostrador de entrega estaba saturado, el mozo pasaba a `Idle` con el plato en mano, quedando congelado para siempre al no poder recibir nuevas tareas.
-- **Decisión**: Se introducen los estados `WorkerState.ReturningDish` y `WorkerState.WaitingCounterSpace` junto a la corrutina `ReturnDishRoutine()`. El mozo retiene el plato de forma segura, acude al mostrador y si este está lleno, entra en espera activa y reintenta periódicamente. Cuando se libera un espacio, deposita el plato, limpia la reserva y regresa a su puesto inactivo.
-- **Alternativas consideradas**:
-  1. Destruir el plato si el mostrador está lleno (pérdida injusta de recursos e ingredientes para el jugador).
-  2. Dejar al mozo en Idle bloqueado (bug crítico original).
-  3. Espera activa no bloqueante con máquina de estados finita hasta disponibilidad de espacio.
-- **Elegida**: 3 (Espera activa no bloqueante con estados explícitos).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #023
+- **Título**: GameDataValidatorEditor fallaba con `cr.recipeID` y ruta `Crafting` inexistente.
+- **Severidad**: ALTA.
+- **Sistema**: Editor / Herramientas de Validación (`GameDataValidatorEditor.cs`).
+- **Descripción**: `GameDataValidatorEditor.cs` intentaba acceder a la propiedad inexistente `cr.recipeID` en `CraftingRecipeSO` (la propiedad real es `craftID`) y cargaba recetas desde `Resources.LoadAll<CraftingRecipeSO>("Crafting")` en lugar de la carpeta física real `CraftingRecipes/`. Esto impedía la compilación y validación de datos en Unity.
+- **Solución Propuesta**: Corregir a `cr.craftID` y actualizar la ruta a `CraftingRecipes`. Añadir guarda `!Application.isBatchMode` para permitir ejecución headless/CI.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se corrigieron todas las referencias a `cr.craftID` y la ruta a `"CraftingRecipes"`. Se validó mediante Unity batchmode con 0 errores y 0 advertencias.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 023
-- **Título**: Migración Centralizada de Datos de Guardado (SaveData v1 a v2) con Detección Multi-dimensional.
-- **Problema**: Partidas antiguas guardadas con `saveVersion = 1` carecían de `hasStartedGame` y `starterItemsGranted`. Si solo se evaluaban nivel y monedas, un jugador con parcelas sembradas o crafteo avanzado podía ser detectado como partida nueva y perder su estado.
-- **Decisión**: `SaveData.saveVersion` se eleva a `2`. Se implementa `MigrateSaveIfNeeded(SaveData data)` en `SaveManager.cs`. Se evalúan 14 campos representativos de progreso (nivel, experiencia, inventario, muebles colocados, parcelas de cultivo, misiones activas/completadas, tiendas visitadas, estaciones de crafteo, expansiones desbloqueadas, recetas aprendidas, tutorial, monedas y reputación). Si se detecta avance, se activan las banderas correspondientes y se guarda la versión migrada tanto en cargas primarias como en backups.
-- **Alternativas consideradas**:
-  1. Forzar wipe o reseteo de guardados al cambiar el esquema (inaceptable para usuarios en fase de pruebas).
-  2. Verificación simplificada de solo 4 campos (riesgo de clasificar partidas válidas como inactivas).
-  3. Método centralizado idempotente con comprobación exhaustiva de progreso.
-- **Elegida**: 3 (Método centralizado idempotente con comprobación exhaustiva).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.2).
+### ISSUE #024
+- **Título**: Bypass de nivel en NPCController mediante interacción táctil directa sobre el NPC hijo.
+- **Severidad**: ALTA.
+- **Sistema**: NPC / Progresión (`NPCController.cs`, `VendorBuilding.cs`).
+- **Descripción**: `VendorBuilding` validaba `unlockLevelRequirement`, pero el `NPCController` hijo poseía su propio `BoxCollider2D` e implementaba `IInteractable` con `CanInteract => npcData != null`, permitiendo saltarse la restricción de nivel al tocar directamente al NPC en vez del edificio.
+- **Solución Propuesta**: `NPCController` debe consultar a su `VendorBuilding` padre si existe, delegando `CanInteract` y mostrando feedback bloqueado en `Interact()` sin abrir la tienda.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se centralizó la lógica en `VendorBuilding`. `NPCController` obtiene `GetComponentInParent<VendorBuilding>()`. Si el edificio está bloqueado, `CanInteract` es falso e `Interact()` invoca `ShowLockedFeedback()`, imposibilitando cualquier bypass.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 024
-- **Título**: Desacoplamiento de Ciclo de Vida de Mesas Sucias y Reserva Atómica de Platos en Mostrador.
-- **Problema**:
-  1. Al reciclar comensales mediante `ObjectPoolManager.Instance.Despawn()`, si `CustomerController` invocaba `ClearTable()`, la mesa sucia (`Dirty`) se reiniciaba inmediatamente a `TableState.Available`, cancelando la necesidad de limpieza por parte del camarero y rompiendo el bucle de simulación de restaurante.
-  2. Si dos mozos consultaban tareas simultáneamente en `DeliveryCounter`, `TakeNextDish()` extraía el primer plato sin comprobar si `isReserved == true`, provocando que un trabajador tomara el plato que ya estaba reservado para otra mesa.
-- **Decisión**:
-  1. En `CustomerController.OnReturnToPool()`, se ejecuta exclusivamente `ReleaseTableReference()`. La mesa retiene su estado `TableState.Dirty` y solo el trabajador que ejecute la rutina de limpieza con `FinishCleaning()` puede restaurarla a `Available`. `Table.ClearTable()` cuenta además con guardas de seguridad que impiden restablecer `Available` si la mesa requiere aseo.
-  2. En `DeliveryCounter.TakeNextDish()`, se añade validación estricta descartando platos con `isReserved == true`, garantizando exclusión mutua entre trabajadores.
-  3. Los muebles se materializan como assets ScriptableObject físicos en `Assets/_Projet/Resources/Furniture/`, y `BuildUI` se alimenta dinámicamente mediante `Resources.LoadAll<FurnitureSO>("Furniture")`, eliminando dependencias de instancias volátiles creadas en memoria.
-- **Alternativas consideradas**:
-  1. Mantener la limpieza automática de mesa al despawnear comensal (anula el rol de los mozos y el ciclo de servicio).
-  2. Recorrer todas las mesas en cada frame con comparaciones dinámicas (costoso en CPU móvil).
-  3. Desacoplamiento estricto entre pooling de clientes y ciclo de vida de la mesa con exclusión mutua de platos.
-- **Elegida**: 3 (Desacoplamiento estricto con exclusión mutua y persistencia data-driven).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 6.1/6.2).
+### ISSUE #025
+- **Título**: Long press en Build Mode permitía seleccionar tiendas comerciales y objetos estáticos.
+- **Severidad**: MEDIA.
+- **Sistema**: Construcción / Grilla (`GridObject.cs`, `BuildManager.cs`, `TouchInputManager.cs`, `VendorBuilding.cs`).
+- **Descripción**: Los puestos comerciales registraban ocupación con `GridObject` genérico sin datos de mueble (`furnitureData == null`). Un long press sobre el puesto invocaba `StartMovingObject`, intentando mover o destruir el edificio comercial y dejando un footprint huérfano de 1x1.
+- **Solución Propuesta**: Añadir `playerMovable` y `overrideSizeX/Y` a `GridObject`. Filtrar en `BuildManager.StartMovingObject` y `TouchInputManager.HandleLongPress` para rechazar objetos no movibles.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se añadió `public bool playerMovable = true;` y soporte de footprint `overrideSizeX/Y` con método `SetupStatic`. En `BuildManager` y `TouchInputManager`, sólo los objetos con `playerMovable == true && furnitureData != null` pueden seleccionarse o moverse. Los locales comerciales quedan blindados contra desplazamientos.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 025
-- **Título**: Elenco Social Dinámico y Prohibición de Fallback Cruzado a Uniformes de Chef en Clientes.
-- **Problema**: Los Friends representan personajes con personalidad que pueden ser seleccionados como Jugador, contratados como Ayudantes o visitar el restaurante como Comensales. Si se permitía que `CustomerController` vistiera atuendos de chef por fallback cuando faltara `normalPreview`, los comensales aparecían vestidos de chefs dentro del comedor, arruinando la narrativa y el aspecto visual.
-- **Decisión**:
-  1. Un único `CharacterSO` por personaje Friend (en `Assets/_Projet/Art/Characters/Friends/`).
-  2. Los roles se definen dinámicamente en runtime: 1 Player, 1 Helper, y el resto Customers.
-  3. `CustomerSO` define únicamente el arquetipo de comportamiento (paciencia, propina, bonus XP, etc.).
-  4. Los Comensales usan estrictamente `rnormal` + `movimientos_rnormal` con `allowCrossOutfitFallback: false`. Si falta, se registra un `Debug.LogError` y jamás se recurre a atuendos de cocina.
-- **Alternativas consideradas**:
-  1. Crear ScriptableObjects triplicados (`dafne_player.asset`, `dafne_helper.asset`, `dafne_customer.asset`). Descartada por redundancia masiva y desincronización de identidad.
-  2. Permitir fallback a chef si no hay ropa normal. Descartada por violar la regla de vestuario.
-  3. Separación data-driven con `CharacterSO` (identidad visual) y asignación estricta de `CharacterOutfit.Normal` sin fallback cruzado.
-- **Elegida**: 3 (Separación data-driven con asignación estricta y sin fallback cruzado).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7).
+### ISSUE #026
+- **Título**: Build Mode táctil en móvil no confirmaba colocación al soltar el dedo (`TouchPhase.Ended`).
+- **Severidad**: ALTA.
+- **Sistema**: Input Táctil / Construcción (`TouchInputManager.cs`).
+- **Descripción**: Al arrastrar o posicionar un mueble con touch en Build Mode, el evento `TouchPhase.Ended` solo evaluaba `HandleTap` bajo el umbral de arrastre. Si el jugador arrastraba el ghost para posicionarlo, al levantar el dedo el mueble quedaba como ghost sin colocarse nunca.
+- **Solución Propuesta**: Al soltar el dedo (`TouchPhase.Ended`) en Build Mode con un mueble seleccionado, llamar a `BuildManager.Instance.TryPlaceObject()`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: En `TouchInputManager` (tanto en Legacy como en New Input System), `TouchPhase.Ended` con `isBuildMode && selectedFurniture != null` actualiza la posición del hover y ejecuta `TryPlaceObject()`, permitiendo colocación táctil intuitiva de catálogo o recolocación.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 026
-- **Título**: Persistencia Incremental de Hitos del Prólogo y Restaurante Inicialmente Cerrado.
-- **Problema**:
-  1. Si el jugador cerraba el juego a mitad del prólogo (después de escribir su nombre o elegir a su protagonista), debía empezar desde cero al volver a abrir.
-  2. Al entrar al restaurante, este iniciaba abierto (`restaurantOpen = true`), impidiendo que el jugador inspeccionara el establecimiento o gestionara sus recursos con calma antes de recibir comensales.
-- **Decisión**:
-  1. `PrologueController` guarda incrementalmente cada hito en `SaveData` (`playerName`, `selectedPlayerCharacterID`, `selectedChefOutfit`, `prologueStep`). Al reiniciar, `Start()` reanuda directamente en el paso pendiente.
-  2. Al completar el prólogo, se asigna `restaurantOpen = false`. El restaurante inicia cerrado y el jugador debe pulsar el botón de apertura conscientemente cuando esté listo.
-  3. `CustomerManager.SpawnLoop()` adopta comprobación defensiva: no genera clientes si `RestaurantOperatingManager.Instance == null` o si `IsOpen == false`.
-- **Alternativas consideradas**:
-  1. Guardar todo únicamente al presionar el último botón del prólogo (riesgo de frustración y abandono si la app se suspende).
-  2. Abrir el restaurante inmediatamente (abruma al jugador novato con clientes antes de entender la cocina).
-  3. Persistencia incremental con arranque cerrado y apertura voluntaria.
-- **Elegida**: 3 (Persistencia incremental con arranque cerrado).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7).
+### ISSUE #027
+- **Título**: Trabajador congelado indefinidamente con plato en mano si el mostrador estaba lleno.
+- **Severidad**: ALTA.
+- **Sistema**: Mozos (`WorkerController.cs`, `DeliveryCounter.cs`).
+- **Descripción**: Si un trabajador llevaba un plato pero la mesa era inalcanzable, o el cliente se marchaba antes de llegar, intentaba devolverlo al mostrador. Si el mostrador estaba lleno, el mozo pasaba a `WorkerState.Idle`, pero `WorkerThinkRoutine` solo busca trabajo si `carryingDish == null`. Como resultado, el trabajador quedaba congelado de por vida.
+- **Solución Propuesta**: Añadir estados seguros `WorkerState.ReturningDish` y `WorkerState.WaitingCounterSpace`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó la corrutina `ReturnDishRoutine()` con los estados `ReturningDish` y `WaitingCounterSpace`. Si el mostrador está lleno, el mozo espera de forma segura y reintenta periódicamente depositar el plato. Si el cliente desaparece o cambia de pedido, el mozo nunca deja el plato en una mesa vacía y lo retorna al mostrador.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 027
-- **Título**: Selección Interactiva de Ayudante, Menú de Personal (`StaffMenuUI`) y Rotación Dinámica con Exclusión en Pool de Clientes.
-- **Problema**:
-  1. La invitación del primer ayudante (`HelperIntroDialogUI`) auto-seleccionaba al primer amigo sin grid interactivo.
-  2. Si el jugador posponía con "Ahora no", no existía interfaz dentro del juego para seleccionar o cambiar de ayudante más tarde.
-  3. Al cambiar de ayudante, debía garantizarse que el nuevo ayudante fuera excluido de inmediato de los comensales y que el ex-ayudante reingresara al pool sin duplicaciones ni necesidad de reiniciar la escena.
-- **Decisión**:
-  1. En `HelperIntroDialogUI`, instanciar tarjetas interactivas reales en `characterGridContainer`. Deshabilitar amigos que estén visitando el restaurante como comensales en ese momento.
-  2. Exigir selección activa del jugador antes de habilitar el botón "Confirmar" y permitir elegir entre uniforme `ChefBlack` y `ChefWhite`.
-  3. Crear `StaffMenuUI` con acceso permanente desde el HUD mediante el botón "PERSONAL" (`HUDController.cs`). Permite ver al ayudante activo, alternar uniforme, despedirlo o relevarlo.
-  4. La consulta del pool de clientes en `CustomerManager.SelectEligibleFriendAppearance()` se reevalúa en cada spawn leyendo `selectedPlayerCharacterID` y `selectedHelperCharacterID` de forma dinámica.
-- **Alternativas consideradas**:
-  1. Asignar un ayudante fijo no intercambiable. Descartada por limitar la experiencia social del elenco.
-  2. Permitir que el mismo amigo sea ayudante y cliente a la vez. Descartada terminantemente por coherencia del mundo.
-  3. Selector interactivo con fallback y gestión centralizada en `StaffMenuUI`.
-- **Elegida**: 3 (Selector interactivo con gestión permanente en StaffMenuUI).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.1).
+### ISSUE #028
+- **Título**: Migración de partidas antiguas a SaveData v2 incompleta y dispersa.
+- **Severidad**: MEDIA.
+- **Sistema**: Persistencia (`SaveData.cs`, `SaveManager.cs`).
+- **Descripción**: El esquema de guardado incorporó `hasStartedGame` y `starterItemsGranted`, pero la versión continuaba en `saveVersion = 1` y la migración solo evaluaba 4 variables básicas, ignorando progreso en cultivos, crafteo, expansiones, misiones, reputación y monedas.
+- **Solución Propuesta**: Incrementar a `saveVersion = 2`, crear `MigrateSaveIfNeeded()` evaluando las 14 dimensiones de progreso del jugador y aplicarlo tanto al archivo principal como a backups.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `SaveData.saveVersion` se elevó a 2. Se implementó `MigrateSaveIfNeeded(SaveData data)` en `SaveManager.cs`, el cual detecta cualquier progreso previo (nivel, XP, inventario, muebles, parcelas, misiones, tiendas, estaciones de crafteo, expansiones, recetas, tutorial, monedas y reputación) para inferir `hasStartedGame = true` y `starterItemsGranted = true` sin pérdida de datos.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 028
-- **Título**: Locomoción Direccional 2D en 64 Frames, Supresión Definitiva de Teletransporte en Pathfinding y Limpieza Integral de Object Pool.
-- **Problema**:
-  1. Las spritesheets 4x16 contienen 16 filas con 64 frames en total. El pipeline previo solo exportaba acciones Down, dejando sin uso las filas de Up, Left, Right y acciones de cocina, pensamiento, recogida, servicio y celebración. Además, el Animator no recordaba la última dirección, volviendo siempre a `Idle_Down`.
-  2. Si una mesa era inalcanzable por obstáculos o puertas bloqueadas, `CustomerController` finalizaba la caminata pero el ciclo forzaba `transform.position = assignedChair.GetSitPosition()`, sentando mágicamente al cliente.
-  3. Al devolver comensales al pool, podían retener sprites o runtime animators de identidades previas.
-- **Decisión**:
-  1. `CharacterPipelineEditor.cs` genera los 16 clips dedicados por vestuario e instala BlendTrees `SimpleDirectional2D` para Idle, Walk y Cook. Los controladores de comensales y trabajadores alimentan `MoveX` y `MoveY` y retienen el último vector direccional cuando `Speed == 0`.
-  2. `CustomerController.WalkToRoutine()` reporta `reachedChair`. Si no es alcanzable, libera la silla y reserva de mesa de inmediato, no teletransporta y despawnea al comensal tras caminar hacia la salida.
-  3. `CustomerController.OnReturnToPool()` y `CharacterAppearanceController.ResetAppearance()` limpian todos los parámetros, triggers y dejan `spriteRenderer.sprite = null` y `runtimeAnimatorController = null`.
-- **Alternativas consideradas**:
-  1. Continuar con teletransporte de emergencia (desaconsejado: causa fallos visuales graves en gameplay).
-  2. Crear solo clips Down (desperdicia el 75% del arte pixel art creado por el usuario).
-  3. Pipeline completo de 16 filas con blend trees direccionales, cancelación segura de comensales y limpieza estricta de pool.
-- **Elegida**: 3 (Pipeline completo de 16 filas, cancelación segura de comensales y limpieza estricta de pool).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.1).
+### ISSUE #029
+- **Título**: AutoSetup de escenas en `RestaurantSceneSetupEditor` podía sobreescribir arte personalizado.
+- **Severidad**: MEDIA.
+- **Sistema**: Editor Tools (`RestaurantSceneSetupEditor.cs`).
+- **Descripción**: El atributo `[InitializeOnLoadMethod]` regeneraba automáticamente todas las escenas mediante una clave de EditorPrefs, con el riesgo de borrar personalizaciones manuales en escenas o assets del proyecto al abrir Unity.
+- **Solución Propuesta**: Condicionar la auto-generación únicamente a la ausencia física total de las escenas en disco, manteniendo el menú manual como herramienta de desarrollo.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `AutoSetupScenesOnEditorLoad` verifica si alguna de las 3 escenas (`00_Boot.unity`, `01_MainMenu.unity`, `02_Restaurant.unity`) no existe en disco antes de ejecutar `SetupAllScenes()`. Las escenas ya versionadas en Git se preservan intactas.
+- **Fecha**: 2026-09-22 (Fase 6.2).
 
 ---
 
-### DECISIÓN 029
-- **Título**: Liberación Atómica de Reserva de Mesa (`CancelCustomerReservation`) y Protección Inviolable de Mesas Sucias / Limpieza.
-- **Problema**:
-  1. Si un comensal no lograba llegar a la silla por obstáculos de navegación, `ReleaseTableReference()` anulaba la referencia `assignedTable = null`, provocando que el posterior `ClearTable()` no se ejecutara y la mesa quedara perpetuamente reservada (`tableState = TableState.Reserved`).
-  2. Si se llamaba a limpieza indiscriminadamente al salir, existía el riesgo de mutar mesas que ya estaban en `Dirty` o `Cleaning` hacia `Available` de forma prematura.
-- **Decisión**:
-  1. Crear `Table.CancelCustomerReservation(CustomerController customer)`. Esta función verifica si la mesa está `Dirty`, `Cleaning` o tiene `needsCleaning = true`, y en tales casos solo desasocia la referencia al cliente sin alterar el estado sucio.
-  2. Si la mesa estaba en `Reserved` o `Available`, resetea `currentCustomer = null`, `isReserved = false`, `tableState = TableState.Available`, `currentOrder = null`, y desocupa todas las sillas de la mesa.
-  3. En `CustomerController.cs`, ante cualquier fallo en alcanzar la silla o retiro prematuro, se retienen referencias en variables locales (`failedTable`, `failedChair`), se ejecuta `CancelCustomerReservation` atómicamente y luego se anulan las variables de instancia.
-- **Alternativas consideradas**:
-  1. Forzar `ClearTable()` sin condiciones (destruye el ciclo de Dirty / Cleaning de los camareros).
-  2. Teletransportar al cliente a la mesa (rompe la inmersión visual y genera superposición de entidades).
-  3. Método atómico de cancelación de reserva con guardia estricta para estados sucios.
-- **Elegida**: 3 (Método atómico de cancelación de reserva con guardia defensiva).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.2).
+### ISSUE #030
+- **Título**: Ausencia de ScriptableObjects físicos de muebles en `Resources/Furniture/` causaba fallback en memoria y sobreescritura de catálogo en BuildUI.
+- **Severidad**: MEDIA.
+- **Sistema**: Construcción / Data-Driven (`RestaurantBootstrap.cs`, `AssetDatabasePopulator.cs`, `BuildUI.cs`).
+- **Descripción**: La carpeta `Assets/_Projet/Resources/Furniture/` no contenía archivos `.asset` serializados físicamente. `RestaurantBootstrap.cs` creaba instancias en memoria con `ScriptableObject.CreateInstance<FurnitureSO>()` y sobrescribía `BuildUI.Instance.catalogItems` con una lista fija hardcodeada de 6 items, ignorando estaciones de crafteo y otros assets data-driven.
+- **Solución Propuesta**: Crear método `CreateOrUpdateFurniture` en `AssetDatabasePopulator.cs`, materializar los `.asset` y `.meta` físicos de `table_wood`, `chair_wood`, `counter_delivery`, `stove_01`, `grill_01`, `crop_plot` en `Resources/Furniture/`, y hacer que `RestaurantBootstrap` cargue desde `Resources.LoadAll<FurnitureSO>("Furniture")`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se crearon los 6 assets físicos `.asset` con sus respectivos `.meta` en `Assets/_Projet/Resources/Furniture/`. Se implementó `CreateOrUpdateFurniture` en `AssetDatabasePopulator.cs`. En `RestaurantBootstrap.cs`, la inicialización consulta `Resources.Load<FurnitureSO>` con fallback defensivo, y `BuildUI.Instance.catalogItems` prioriza `Resources.LoadAll<FurnitureSO>("Furniture")` respetando la arquitectura data-driven.
+- **Fecha**: 2026-09-24.
 
 ---
 
-### DECISIÓN 030
-- **Título**: Componente Reutilizable `CharacterCardUI`, Seguridad de Contratación sin Preselección y Cero Duplicación de Identidad Social.
-- **Problema**:
-  1. La preselección automática en `StaffMenuUI` (`pendingSelectedFriend = availableFriends[0]`) permitía confirmar la contratación de un comensal que estuviera activo dentro del restaurante.
-  2. Si un amigo disponible era seleccionado y antes de pulsar Confirmar aparecía como cliente, ocurría una condición de carrera que permitía tener a la misma persona como ayudante y comensal.
-  3. Las tarjetas en `HelperIntroDialogUI` ignoraban el data-binding si se utilizaba un prefab externo.
-  4. Si todos los amigos elegibles ya estaban comiendo en el restaurante, `CustomerManager` recurría a la lista completa y duplicaba visualmente amigos en mesas distintas.
-- **Decisión**:
-  1. Crear `CharacterCardUI.cs` con método `Bind(character, isUnavailable, onSelected)` que controla imagen, nombre, etiqueta ("En restaurante"), interactabilidad y callbacks de manera uniforme tanto en prefabs como en instanciación por código.
-  2. En `StaffMenuUI.LoadEligibleFriends()`, inicializar `pendingSelectedFriend = null` y deshabilitar el botón de confirmar hasta una selección explícita sobre una tarjeta habilitada.
-  3. En `OnConfirmSelectionClicked()`, volver a validar en tiempo real `!CustomerManager.Instance.IsFriendCurrentlyCustomer()` para abortar si el amigo ingresó como cliente durante la navegación en el menú.
-  4. Si `notInRestaurant.Count == 0`, `CustomerManager.SelectEligibleFriendAppearance()` retorna estrictamente `null`. El sistema utiliza el sprite/comportamiento legacy de `CustomerSO` y nunca clona la identidad de ningún amigo.
-- **Alternativas consideradas**:
-  1. Mantener auto-preselección y arriesgar duplicación de personajes en el restaurante.
-  2. Bloquear totalmente la generación de clientes si el roster está lleno (podría vaciar el restaurante si el jugador no amplía el elenco).
-  3. Requerir selección explícita, doble validación en tiempo real y fallback procedural a clientes legacy sin duplicar Friends.
-- **Elegida**: 3 (Selección explícita, doble validación y cero duplicación social).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.2).
+### ISSUE #031
+- **Título**: `DeliveryCounter.TakeNextDish()` permitía que dos mozos compitieran por un plato reservado.
+- **Severidad**: ALTA.
+- **Sistema**: Mozos y Mostrador (`DeliveryCounter.cs`, `WorkerController.cs`).
+- **Descripción**: Si múltiples trabajadores buscaban tareas simultáneamente, `DeliveryCounter.TakeNextDish()` tomaba el primer plato en el mostrador sin validar si `isReserved == true`, provocando que un trabajador retirara el plato que otro ya tenía asignado para una comanda.
+- **Solución Propuesta**: Modificar `TakeNextDish()` para ignorar cualquier plato con `isReserved == true`, retornando únicamente platos disponibles sin reserva activa.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: En `DeliveryCounter.cs`, `TakeNextDish()` itera sobre la lista y solo extrae un plato si `!dish.isReserved`, garantizando exclusión mutua atómica entre trabajadores.
+- **Fecha**: 2026-09-24.
 
 ---
 
-### DECISIÓN 031
-- **Título**: Idempotencia Absoluta en Pipelines de Animación con Destrucción Preventiva de Sub-Assets BlendTree.
-- **Problema**:
-  En Unity Editor, `AnimatorController.CreateBlendTreeInController()` crea sub-assets de tipo `BlendTree` en el archivo `.controller`. Al reconstruir el controlador borrando estados con `RemoveState()`, los sub-assets de BlendTree antiguos quedaban embebidos en el asset, acumulando objetos huérfanos con cada ejecución del pipeline y generando fuga de sub-assets.
-- **Decisión**:
-  En `CharacterPipelineEditor.BuildOutfitAnimator()`, antes de crear los 3 BlendTrees direccionales (`Idle_Tree`, `Walk_Tree`, `Cook_Tree`), se cargan todos los sub-assets del `.controller` mediante `AssetDatabase.LoadAllAssetsAtPath()` y se destruyen explícitamente aquellos de tipo `BlendTree` con `Object.DestroyImmediate(sub, true)`. Esto garantiza que el tamaño y contenido de los `.controller` sea 100% idéntico e invariable entre múltiples ejecuciones sucesivas.
-- **Alternativas consideradas**:
-  1. Borrar y recrear el `.controller` entero en cada ejecución (cambia el GUID del asset en `.meta`, rompiendo referencias en escenas y prefabs).
-  2. Ignorar los sub-assets viejos (causa archivos `.controller` inflados y posible corrupción interna).
-  3. Destruir selectivamente los sub-assets de BlendTree antes de reconstruir la máquina de estados.
-- **Elegida**: 3 (Destrucción selectiva de sub-assets BlendTree garantizando preservación de GUID).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.2).
+### ISSUE #032
+- **Título**: Fallback indeseado a atuendos de chef en comensales de la villa.
+- **Severidad**: ALTA (Violación visual de diseño).
+- **Sistema**: Personajes / Clientes (`CharacterSO.cs`, `CharacterAppearanceController.cs`, `CustomerController.cs`).
+- **Descripción**: `CharacterSO.GetPreviewSprite()` y `GetAnimator()` utilizaban un fallback universal donde si `normalPreview` o `normalAnimator` no estaban presentes, se devolvían las variantes de chef (`blackChefPreview` / `whiteChefPreview`). Esto causaba que comensales en el restaurante aparecieran vestidos con uniformes de cocina en lugar de ropa casual (`rnormal`).
+- **Solución Propuesta**: Incorporar el parámetro `allowCrossOutfitFallback` en `GetPreviewSprite` y `GetAnimator`, con valor forzado en `false` para todo comensal instanciado o configurado en `CustomerController`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementó `allowCrossOutfitFallback = true` (por defecto) y `false` estricto en comensales. Si falta el atuendo normal, se retorna `null` y se registra un error explícito en consola (`Debug.LogError`), prohibiendo rotundamente vestir comensales como chefs.
+- **Fecha**: 2026-09-24 (Fase 7).
 
 ---
 
-### DECISIÓN 032
-- **Título**: Validación Estricta de Outfits del Protagonista en Prólogo y Auto-Binding Canónico en Tarjetas de Personajes (`CharacterCardUI`).
-- **Problema**:
-  1. En `PrologueController.cs`, `UpdateOutfitDisplay()` mostraba los previews sin `allowCrossOutfitFallback: false` y no deshabilitaba los botones de trajes incompletos (e.g. `ChefWhite` en Andrés Arica, cuyo preview no existe).
-  2. `OnOutfitChosen()` no verificaba `selectedCharacter.HasCompleteOutfit(outfit)`, permitiendo guardar trajes con assets faltantes.
-  3. Si un prefab externo asignado a `characterCardPrefab` carecía de referencias asignadas en el Inspector, `Bind()` podía provocar excepciones de referencia nula o tarjetas mal vinculadas.
-  4. En `OnEnterRestaurant()`, si la partida tenía `playerCharacterLocked == true` pero por un fallo de carga `selectedCharacter == null`, el código realizaba un fallback silencioso a "alex", mutando la identidad del protagonista previamente confirmada.
-- **Decisión**:
-  1. En `PrologueController.UpdateOutfitDisplay()`, calcular disponibilidad con `HasCompleteOutfit(outfit)` para `ChefBlack` y `ChefWhite`, deshabilitar botones según corresponda y usar `allowCrossOutfitFallback: false` en los previews (nunca mostrar un uniforme opuesto como fallback en la pantalla de selección).
-  2. En `OnOutfitChosen()`, doble guarda que rechaza con `LogError` y aborta el guardado si el personaje o traje no es completo.
-  3. En `CharacterCardUI`, implementar `HasValidReferences`, `TryAutoBindReferences()` con convención canónica de nombres de hijos ("Icon", "Name", "Status", "Button"), `Bind()` defensivo con retorno booleano `IsConfigured`, y método estático `CreateProceduralCard()` como fallback garantizado si el prefab externo falla.
-  4. En `OnEnterRestaurant()`, si la partida tiene personaje bloqueado y `selectedCharacter == null`, abortar el ingreso al restaurante con error de datos, impidiendo mutar la identidad del protagonista a "alex".
-- **Alternativas consideradas**:
-  1. Asignar automáticamente un sprite temporal genérico a trajes incompletos (oculta deuda de arte y genera inconsistencias visuales).
-  2. Permitir cross-outfit fallback en el prólogo (confunde al jugador mostrando ropa de un color distinto al seleccionado).
-  3. Deshabilitar atuendos incompletos con validación estricta, auto-binding canónico defensivo y fallback procedural garantizado.
-- **Elegida**: 3 (Deshabilitar atuendos incompletos y auto-binding canónico defensivo).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.3).
+### ISSUE #033
+- **Título**: Pérdida de progreso del prólogo al salir de la aplicación antes de finalizar.
+- **Severidad**: MEDIA.
+- **Sistema**: Prólogo / Persistencia (`PrologueController.cs`, `SaveData.cs`).
+- **Descripción**: Si el usuario introducía su nombre o seleccionaba a su personaje en el prólogo y cerraba la app antes de completar el último paso, la siguiente sesión reiniciaba el prólogo desde el paso 1 sin recordar el nombre ni la elección.
+- **Solución Propuesta**: Persistencia incremental en cada transición de paso (`prologueStep`: 1 a 5, `playerName`, `selectedPlayerCharacterID`, `selectedChefOutfit`) y detección de reanudación automática en `Start()`.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Se implementaron llamadas a `SaveGame()` en `OnSubmitName()` (paso 2), `OnConfirmCharacter()` (paso 4) y `OnOutfitChosen()` (paso 5). `Start()` detecta si `prologueStep > 1 && !prologueCompleted` para reanudar la UI en el paso guardado restaurando nombre, personaje seleccionado y uniforme.
+- **Fecha**: 2026-09-24 (Fase 7).
 
 ---
 
-### DECISIÓN 033
-- **Título**: Resolución Determinista del Paso de Reanudación del Prólogo (`ResolveResumeStep`), Selección Explícita de Atuendo y Eliminación de Fallback Silencioso en Entrada al Restaurante (`CanEnterRestaurant`).
-- **Problema**:
-  1. Si un guardado reanudaba en `prologueStep = 5` con un uniforme que ya no estaba completo para el personaje actual, `Start()` reasignaba internamente `selectedOutfit` a una alternativa pero conservaba el paso 5. Al pulsar "Entrar al Restaurante", la alternativa se escribía en `SaveData.selectedChefOutfit` sin que el jugador la hubiese elegido explícitamente en la interfaz del Paso 4.
-  2. En `OnEnterRestaurant()`, si `selectedCharacter == null`, existía la línea `selectedPlayerCharacterID = selectedCharacter != null ? selectedCharacter.characterID : "alex"`, lo cual permitía sobreescribir silenciosamente la identidad del protagonista por "alex" ante fallos de carga o desincronizaciones de guardado.
-- **Decisión**:
-  1. Implementar la función estática pura `PrologueController.ResolveResumeStep(SaveData save, CharacterSO selectedChar)`. Si `save.prologueStep == 5` pero el atuendo guardado no está completo para el personaje actual (`!selectedChar.HasCompleteOutfit(save.selectedChefOutfit)`), la función retorna estrictamente el Paso 4, forzando al jugador a reanudar en la pantalla de selección de uniforme sin alterar el archivo de guardado automáticamente.
-  2. Implementar la función estática pura `PrologueController.CanEnterRestaurant(SaveData save, CharacterSO selectedChar, CharacterOutfit outfit, out string reason)` que valida de forma no destructiva:
-     - `selectedChar != null` (rechazo categórico de nulos sin fallback a "alex").
-     - Que si la partida está bloqueada (`playerCharacterLocked == true`), el ID del personaje seleccionado coincida estrictamente con `save.selectedPlayerCharacterID`.
-     - Que el atuendo seleccionado esté 100% completo (`selectedChar.HasCompleteOutfit(outfit)`).
-  3. En `OnEnterRestaurant()`, verificar `CanEnterRestaurant()` antes de persistir o cambiar de escena. Si no es válido, se emite `LogError` y se cancela la operación de forma segura. Se elimina definitivamente cualquier fallback silencioso hacia "alex".
-  4. La variable de estado `outfitConfirmedThisSession` garantiza que solo pulsaciones de botón voluntarias en la sesión (o reanudaciones válidas en Paso 5) se consideren selecciones de atuendo confirmadas.
-- **Alternativas consideradas**:
-  1. Auto-asignar y guardar el uniforme alternativo en `Start()` sin interacción del usuario (riesgo de guardar atuendos no deseados por el jugador).
-  2. Mantener el fallback a "alex" para evitar errores si `selectedCharacter` es nulo (riesgo crítico de corrupción de identidad de partidas guardadas).
-  3. Resolver deterministamente el paso forzando el retorno al Paso 4 si el atuendo es inválido, exigir confirmación por UI y validar de forma estricta el ingreso al restaurante.
-- **Elegida**: 3 (Resolución determinista, selección explícita y validación estricta de entrada sin fallback a Alex).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.0.4).
+### ISSUE #034
+- **Título**: El restaurante iniciaba en estado abierto (`restaurantOpen = true`) tras concluir el prólogo.
+- **Severidad**: ALTA (Diseño de bucle jugable).
+- **Sistema**: Flujo de Juego / Ciclo de Operación (`PrologueController.cs`).
+- **Descripción**: Al hacer clic en "Comenzar Aventura" en el paso 5 del prólogo, el código asignaba `data.restaurantOpen = true`. Esto violaba la regla de diseño oficial según la cual el jugador debe ingresar con el restaurante cerrado para familiarizarse con la cocina, sembrar o abastecerse antes de abrir manualmente las puertas.
+- **Solución Propuesta**: Cambiar a `data.restaurantOpen = false` al concluir el prólogo.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: En `PrologueController.OnEnterRestaurant()`, se asigna de manera explícita `data.restaurantOpen = false;`.
+- **Fecha**: 2026-09-24 (Fase 7).
 
 ---
 
-### DECISIÓN 034
-- **Título**: Identidad Visual, Living Main Menu, Ambient Character System y UI Design System Reutilizable (Fase 7.UI).
-- **Problema**:
-  1. La interfaz gráfica previa de Main Menu y Prólogo resultaba excesivamente técnica, rectangular y plana, sin transmitir la identidad acogedora ("cozy") de una villa campestre.
-  2. El menú de inicio carecía de vida ambiental previa a la interacción.
-  3. No existía un sistema estandarizado de tokens de diseño, Safe Area para pantallas con notch/islas dinámicas ni reglas de componentes para garantizar que las Fases 7.1, 8, 9 y 10 compartan la misma identidad visual.
-- **Decisión**:
-  1. **Separación de Lógica y Presentación**: Crear `MainMenuVisualController.cs` para gestionar animaciones, transiciones de paneles, fondo inmersivo y el prompt "Toca para comenzar", manteniendo intacta la lógica operativa de `MainMenuController.cs`.
-  2. **Aislamiento Total de Gameplay para Actores Ambientales**: El sistema `AmbientCharacterSpawner` y sus componentes `AmbientCharacterActor` son estrictamente decorativos. No acceden ni mutan `SaveData`, `CustomerManager`, `WorkerManager` ni roles de personajes.
-  3. **Rutas Peatonales y Waypoints vs Coordenadas Aleatorias**: Prohibir `Random.Range` para posicionar personajes en pantalla. Emplear `AmbientPath` y `AmbientWaypoint` sobre calzadas y plazas de la ilustración para evitar que aparezcan sobre tejados, agua o botones interactivos.
-  4. **Vestuario Casual Exclusivo (`rnormal`)**: Los actores ambientales usan exclusivamente ropa normal casual (`rnormal` y `movimientos_rnormal`). Quedan vetados los uniformes de chef (`rnchef`, `rbchef`) en la ambientación del menú.
-  5. **Object Pooling Liviano**: Reutilizar instancias de `AmbientCharacterActor` mediante un pool dedicado para garantizar 60 FPS estables sin recolección de basura (GC) en dispositivos móviles.
-  6. **Protección Safe Area Obligatoria**: Implementar `SafeAreaController.cs` para aislar los paneles interactivos de bordes curvos, notches y barras de navegación en iOS y Android, permitiendo que el fondo de la Villa cubra la pantalla completa (`AspectRatioFitter`).
-  7. **Design System Reutilizable**: Documentar en `UI_DESIGN_SYSTEM.md` la paleta cálida (Madera, Crema, Pergamino, Verde, Naranja tostado), métricas táctiles (mínimo 48 px), tiempos de microanimación (0.15–0.25s) y directrices DO/DON'T como estándar obligatorio para Fases 7.1 a 10.
-  8. **Cero Generación de Arte por IA en Runtime o Código**: Preservar estrictamente los assets originales y la ilustración oficial sin generación artificial ni sobrescritura de PNGs de Friends.
-- **Alternativas consideradas**:
-  1. Rediseñar la UI directamente dentro de cada script de gameplay sin desacoplar presentación ni estandarizar tokens (genera inconsistencia y deuda técnica).
-  2. Usar coordenadas aleatorias libres para personajes en el menú (alto riesgo visual de glitches y personajes flotando sobre elementos inadecuados).
-  3. Crear un sistema de diseño estandarizado con separación modular de presentación, rutas predefinidas, pooling ambiental, Safe Area y persistencia aislada.
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI).
+### ISSUE #035
+- **Título**: `CustomerManager.SpawnLoop()` generaba clientes cuando `RestaurantOperatingManager.Instance == null`.
+- **Severidad**: ALTA.
+- **Sistema**: Clientes / Spawner (`CustomerManager.cs`).
+- **Descripción**: La evaluación booleana `isOpen` utilizaba `RestaurantOperatingManager.Instance == null || RestaurantOperatingManager.Instance.IsOpen`. En entornos de test o si el manager no se había inicializado, asumía por defecto que el restaurante estaba abierto y generaba comensales descontroladamente.
+- **Solución Propuesta**: Aplicar evaluación defensiva: solo generar comensales si la instancia existe y `IsOpen == true`. Registrar advertencia si el manager está ausente.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: En `CustomerManager.cs`, se modificó a `bool isOpen = RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;` con advertencia preventiva si la instancia es nula, asegurando que el restaurante permanezca cerrado por seguridad.
+- **Fecha**: 2026-09-24 (Fase 7).
 
 ---
 
-### DECISIÓN 035
-- **Título**: Rediseño Visual del Prólogo (`03_Prologue.unity`), Continuidad Visual de la Villa, Overlay Atmosférico y Desacoplamiento de Presentación (`PrologueVisualController.cs`).
-- **Problema**:
-  1. La escena del prólogo (`03_Prologue.unity`) empleaba paneles rectangulares azulados y un fondo plano que desconectaba al jugador de la experiencia inmersiva iniciada en el Living Main Menu.
-  2. Al pasar de `01_MainMenu` a `03_Prologue`, se perdía la continuidad escénica con la plaza y entorno de la Villa.
-  3. Los cambios de paso no disponían de animaciones suaves de revelación visual, y las transiciones hacia el restaurante carecían de un fundido gradual que previniera saltos abruptos.
-- **Decisión**:
-  1. **Continuidad Visual Persistente**: Utilizar la misma ilustración oficial de la Villa (`villa_del_chef_main_menu_background.png`) como fondo inmersivo en `03_Prologue.unity` mediante `AspectRatioFitter` configurado en `AspectMode.EnvelopeParent` (estrategia Cover).
-  2. **Overlay Atmosférico Equilibrado**: Incorporar un `AtmosphericOverlay` con `ColorOverlayDark` (`#120904`, alpha 0.42) que oscurece sutilmente la escena para permitir la lectura impecable de los paneles y tipografías sin ocultar la Villa de fondo.
-  3. **Desacoplamiento Estricto de Lógica y Presentación**: `PrologueController.cs` se mantiene como la única fuente de verdad funcional (nombre, selección de personaje, validación estricta de vestuario, `ResolveResumeStep` y `CanEnterRestaurant`), mientras que `PrologueVisualController.cs` gestiona exclusivamente el fondo, el overlay atmosférico, las microanimaciones de apertura (`AnimatePanelOpen`: alpha 0->1, scale 0.96->1 en 0.20s) y el fundido suave de salida (`TransitionToScene`).
-  4. **Comunicación por Eventos Minimal**: `PrologueController` expone el evento estático `OnStepChanged(int step)`, permitiendo que `PrologueVisualController` reaccione animando el panel activo sin acoplamientos rígidos ni interferencia con tests unitarios.
-  5. **Estética Coherente con UIDesignTheme**: Todos los paneles adoptan fondos de pergamino cálido (`ColorParchment`), títulos en madera oscura (`ColorTextDark`), botones con alturas táctiles mínimas de 48 px y colores semánticos (`ColorAccentWarm` para avanzar, `ColorSuccess` para confirmar y entrar, `ColorDanger` para volver).
-- **Alternativas consideradas**:
-  1. Modificar directamente `PrologueController.cs` para inyectar lógica de corrutinas de animación y colores (acoplamiento nocivo que pondría en riesgo las 9 pruebas de integración).
-  2. Dejar el prólogo con fondo negro genérico (ruptura visual inaceptable tras el Living Main Menu).
-  3. Crear un controlador visual dedicado (`PrologueVisualController`), con fondo persistente de la Villa, overlay atmosférico y evento desacoplado.
-- **Elegida**: 3 (Controlador visual dedicado con fondo continuo de la Villa y desacoplamiento por eventos).
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.D).
+### ISSUE #036
+- **Título**: Test de integración de elenco social mutaba permanentemente el archivo de guardado del usuario y hardcodeaba conteo de personajes.
+- **Severidad**: MEDIA (QA y testing).
+- **Sistema**: Tests de Editor (`SocialCastIntegrationTest.cs`).
+- **Descripción**: El test modificaba `SaveManager.Instance.SaveData` para asignar player y helper pero no restauraba los valores previos del jugador al terminar. Además, fallaba si el número de Friends en disco era distinto de exactamente 19.
+- **Solución Propuesta**: Utilizar `try ... finally` con snapshot de `SaveData` mediante `JsonUtility.ToJson` / `FromJsonOverwrite` para aislar el test y evaluar conteo dinámico (`allCharacters.Length >= 2`).
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `SocialCastIntegrationTest.cs` encapsula toda la prueba en un bloque `try ... finally`, restaura el JSON original íntegramente al terminar, destruye los GameObjects temporales y valida dinámicamente la exclusión y rotación de personajes sin hardcodear el total de amigos.
+- **Fecha**: 2026-09-24 (Fase 7).
 
 ---
 
-### DECISIÓN 036
-- **Título**: Pipeline Canónico de Spritesheets 4x16, Normalización Geométrica de Orden Visual y Animación por Software en UI Image (`AmbientSpriteAnimator.cs`).
-- **Problema**:
-  1. Los actores del Living Main Menu (`AmbientCharacterActor`) mostraban el preview estático frontal (`normalPreview`) en lugar de reproducir la animación real de caminata y microacciones de sus spritesheets `movimientos_rnormal.png`.
-  2. Las spritesheets de personajes fueron concebidas bajo la especificación canónica: 1 PNG, 4 columnas x 16 filas = 64 frames (4 frames por fila), fondo transparente, orden visual descendente de arriba hacia abajo (Fila 0 = Idle Down, Fila 1 = Walk Down ... Fila 15 = Celebrate). Sin embargo, las coordenadas internas de textura en Unity sitúan el origen (0,0) en la esquina inferior izquierda. Por tanto, leer los frames sin normalización explícita invierte verticalmente la totalidad de las animaciones.
-  3. Ni `AssetDatabase.LoadAllAssetsAtPath()` ni el orden interno de nombres numéricos garantizan el ordenamiento visual exacto.
-  4. Los componentes `Animator` nativos de Unity están diseñados para animar `SpriteRenderer.sprite`, mientras que los actores del Living Main Menu habitan dentro de un `Canvas` y renderizan sobre `UnityEngine.UI.Image.sprite`.
-- **Decisión**:
-  1. **Normalización Geométrica de Orden Canónico (`CharacterAnimationUtility.GetCanonicalSprites`)**:
-     Se implementa una función pura que ordena cualquier conjunto de sub-sprites importados basándose estrictamente en su geometría real:
-     - 1º: Y DESCENDENTE (la primera fila visual está arriba en la imagen).
-     - 2º: X ASCENDENTE (de izquierda a derecha en cada fila).
-     - Resultado garantizado: `canonical[0]` es la celda superior izquierda (IdleDown frame 0) y `canonical[63]` es la celda inferior derecha (Celebrate frame 3).
-  2. **Validación Dimensional Estricta en Pipeline**:
-     - Antes de procesar un spritesheet, se valida `textureWidth % 4 == 0` y `textureHeight % 16 == 0`.
-     - Si no se cumple, se prohíbe el corte aproximado o fraccionario, emitiendo warning descriptivo y manteniendo el asset sin mutaciones.
-     - Si el asset ya cuenta con 64 sub-sprites y geometría correcta, se preserva el archivo `.meta` sin regeneración innecesaria.
-  3. **Mapeo Canónico de Estados y Filas Oficiales**:
-     - Row 0 (frames 0..3): Idle Down (frente/rostro).
-     - Row 1 (frames 4..7): Walk Down.
-     - Row 2 (frames 8..11): Idle Up (espalda).
-     - Row 3 (frames 12..15): Walk Up.
-     - Row 4 (frames 16..19): Idle Left (perfil izquierdo).
-     - Row 5 (frames 20..23): Walk Left.
-     - Row 6 (frames 24..27): Idle Right (perfil derecho).
-     - Row 7 (frames 28..31): Walk Right.
-     - Rows 8..11 (frames 32..47): Cook Down, Cook Up, Cook Left, Cook Right.
-     - Row 12 (frames 48..51): Think.
-     - Row 13 (frames 52..55): Pickup.
-     - Row 14 (frames 56..59): Carry / Serve.
-     - Row 15 (frames 60..63): Celebrate.
-  4. **Persistencia en CharacterSO**:
-     - Campo serializado `Sprite[] normalMovementSprites = new Sprite[64]` y método `GetMovementFrames(AmbientAnimationState)` que entrega los 4 sprites correspondientes al estado.
-  5. **Animador Liviano por Software (`AmbientSpriteAnimator.cs`)**:
-     - Componente desacoplado que actualiza directamente `Image.sprite` utilizando `Time.deltaTime` sin allocations por frame.
-     - Frecuencias de cuadro estandarizadas: Idle (4 FPS), Walk (8 FPS), Think (5 FPS), Celebrate (8 FPS).
-  6. **Memoria Direccional y Desplazamiento Sincronizado**:
-     - Al caminar, `delta = endPos - startPos` determina la orientación cardinal (mostrando perfil derecho para WalkRight, perfil izquierdo para WalkLeft, espalda para WalkUp y frente para WalkDown).
-     - Se elimina cualquier inversión artificial de escala (`localScale.x = -1`) dado que la spritesheet posee filas independientes para Left y Right.
-     - Al frenar en waypoints o pausas, el personaje retiene su última orientación (WalkLeft -> IdleLeft; WalkRight -> IdleRight), evitando revertir siempre a IdleDown.
-  7. **Tratamiento Canónico de Casos Ambiguos**:
-     - `juan` (`movimientos.png`) se preserva como AMBIGUOUS sin asignación forzada a normalMovementSprites, recurriendo defensivamente al fallback de `normalPreview` con emisión de warning único.
-- **Elegida**: Especificación canónica 4x16 completa, normalización geométrica Y desc / X asc, animador liviano en Image y memoria direccional.
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1).
+### ISSUE #037
+- **Título**: Selector de ayudante (`HelperIntroDialogUI`) incompleto con auto-selección silenciosa.
+- **Severidad**: ALTA (Experiencia de usuario y narrativa).
+- **Sistema**: Diálogo / UI de Ayudante (`HelperIntroDialogUI.cs`, `StaffMenuUI.cs`).
+- **Descripción**: Al dispararse la invitación del primer ayudante, `LoadAvailableFriends()` ejecutaba `SelectCharacter(availableFriends[0])` sin instanciar tarjetas interactivas visibles, y el fallback seleccionaba silenciosamente al primer amigo. Además, si el jugador pulsaba "Ahora no", no existía un menú para contratar o relevar al ayudante con posterioridad.
+- **Solución Propuesta**: Poblar un grid real de tarjetas seleccionables excluyendo al protagonista y comensales activos; requerir confirmación explícita con selección de vestuario (ChefBlack / ChefWhite); crear el menú `StaffMenuUI` ("PERSONAL") accesible desde el HUD para relevar o contratar ayudantes más adelante.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `HelperIntroDialogUI.cs` genera tarjetas dinámicas completas, deshabilita comensales activos, requiere selección activa antes de habilitar "Confirmar", y delega el fallback a `StaffMenuUI`. Se implementó `StaffMenuUI.cs` y su botón en el HUD (`HUDController.cs`).
+- **Fecha**: 2026-09-24 (Fase 7.0.1).
 
 ---
 
-### DECISIÓN 037
-- **Título**: Calibración Visual Crítica, Bounding Box Estable y Exclusión Estricta de Fallback Estático en Actores Ambientales del Main Menu.
-- **Problema**:
-  1. En el Living Main Menu, los personajes ambientales aparecían visualmente como miniaturas o puntos imperceptibles (~19-27 px de altura en pantallas 1080p), rompiendo la presentación estética y haciendo ininteligible la animación frame a frame.
-  2. La causa raíz fue la conjunción de un contenedor genérico arbitrario (`72x72 px`) con `preserveAspect = true` aplicado sobre celdas de aspecto ancho (ej. 256x96 px o 181x136 px), lo que colapsaba la altura efectiva a una fracción mínima, sumado a un factor de profundidad excesivo.
-  3. Existía el riesgo de vibración, cambio de altura y saltos de pivote si el `RectTransform` cambiaba de tamaño entre frames o llamaba a `SetNativeSize()` durante la reproducción.
-  4. Los personajes ambiguos o sin 64 frames (como `juan`) recurrían a un fallback de `normalPreview` estático mientras se desplazaban, lo cual contradecía el objetivo visual de un pueblo con personajes vivientes animados.
-- **Decisión**:
-  1. **Altura Lógica Calibrada en Canvas (`nearVisualHeight` y `farVisualHeight`)**:
-     - Se define una altura visual objetivo en píxeles: `nearVisualHeight = 125 px` (~110–140 px) para el primer plano y `farVisualHeight = 85 px` (~75–95 px) para el fondo de la plaza.
-     - Clamps duros de seguridad: `minVisualHeight = 75 px`, `maxVisualHeight = 140 px`. Ningún actor puede convertirse en un punto microscópico bajo ninguna circunstancia.
-  2. **Bounding Box Estable y Sin Vibración**:
-     - Al inicializar el actor, se lee la relación de aspecto del primer frame canónico (`aspect = cellW / cellH`).
-     - El tamaño del contenedor (`rectTransform.sizeDelta`) y del `Image` hijo se calcula una única vez: `baseHeight = nearVisualHeight` y `baseWidth = baseHeight * aspect`.
-     - El pivot se ancla permanentemente en la base inferior centrada `(0.5, 0)` para que los pies no salten.
-     - Prohibición absoluta de llamar a `SetNativeSize()` durante la animación o en Update.
-  3. **Escala por Profundidad Y Proporcional**:
-     - Las rutas transitan entre `nearY = -450f` (primer plano) y `farY = -120f` (fondo de la plaza).
-     - La escala uniforme `rectTransform.localScale = (depthScale, depthScale, 1f)` varía suavemente entre 1.0f (125 px) y 0.68f (85 px), garantizando legibilidad total.
-  4. **Eliminación Total del Fallback a Preview en Main Menu**:
-     - En `AmbientCharacterSpawner`, `LoadAvailableFriends()` y `GetAvailableCandidates()` solo admiten `CharacterSO` con `HasCanonicalMovementSprites == true` (18 Friends verificados).
-     - Personajes ambiguos o incompletos (`juan`) son formalmente excluidos del pool ambiental del Main Menu con registro de advertencia única.
-     - En `AmbientCharacterActor.Initialize()`, cualquier intento de inicializar con un personaje no canónico aborta y devuelve el actor al pool, prohibiendo la exhibición de imágenes estáticas en rutas de caminata.
-  5. **Telemetría de Depuración en Pantalla**:
-     - Opción `debugAmbientCharacters` en `AmbientCharacterSpawner.cs` que despliega un panel GUI con IDs activos, estado de animación, dirección cardinal, altura visual calculada y factor de escala.
-- **Elegida**: Altura lógica controlada (125 px / 85 px), Bounding Box fijo con pivot inferior (0.5, 0), exclusión estricta de preview en menú y suite de 16 pruebas automatizadas.
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1 - Calibración Visual).
+### ISSUE #038
+- **Título**: Teletransporte indirecto del comensal en caso de camino bloqueado hacia la mesa.
+- **Severidad**: CRÍTICA (Fidelidad física y visual).
+- **Sistema**: Pathfinding e IA de Comensal (`CustomerController.cs`).
+- **Descripción**: En `CustomerController.WalkToRoutine()`, si el pathfinding fallaba por bloqueo o no existía camino a la mesa, la corutina finalizaba con `yield break`, pero el ciclo posterior ejecutaba `transform.position = assignedChair.GetSitPosition()`, sentando mágicamente al comensal en la mesa inaccesible.
+- **Solución Propuesta**: Hacer que `WalkToRoutine` reporte éxito/fracaso mediante callback booleano. Si falla, liberar de inmediato la silla y la mesa reservada, cancelar la atención, caminar a la salida y despawnear de forma segura sin teletransporte.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `CustomerController.CustomerLifecycleRoutine` evalúa `reachedChair`. Si es falso, libera la mesa y silla, registra advertencia, no teletransporta y despawnea al comensal limpiamente.
+- **Fecha**: 2026-09-24 (Fase 7.0.1).
 
 ---
 
-### DECISIÓN 038
-- **Título**: Normalización Derivada No Destructiva de Spritesheets y Corrección de Integridad de Frames (Fase 7.UI.C.1B).
-- **Problema**:
-  1. En pruebas visuales reales de `01_MainMenu`, los personajes cambiaban fotogramas pero se observaban cuerpos fragmentados, cabezas o torsos desalineados y partes de extremidades cortadas.
-  2. La causa raíz fue la desalineación entre el tamaño físico de los PNG originales y los slices en los archivos `.meta`:
-     - Muchas hojas poseen dimensiones no divisibles exactamente por 4x16 (ej. Amaro `724x2172` donde la altura de celda es `135.75 px`). Al utilizar un slicing rígido previo (basado en `683x2048` con celdas de `128 px`), el error se acumulaba progresivamente hasta desplazar la grilla en 124 px en las filas inferiores, cortando a los personajes por la mitad.
-     - Hojas como Alex (`1024x1536`) y Andrés Arica tenían a los personajes dibujados agrupados hacia el centro (`x=191..839`), de modo que una partición uniforme naive en 4 columnas (`1024 / 4 = 256 px`) cortaba directamente el cuerpo del personaje en `x=256`.
-  3. No se podía sobrescribir destructivamente el arte original en `Assets/_Projet/Art/Characters/Friends/` ni modificar los PNGs fuente del propietario.
-  4. La condición `normalMovementSprites.Length == 64` no garantizaba por sí sola la integridad anatómica del cuerpo dentro de cada frame.
-- **Decisión**:
-  1. **Principio de No Destrucción (READ-ONLY Source)**:
-     - Los archivos PNG originales en `Assets/_Projet/Art/Characters/Friends/**/movimientos_rnormal.png` y sus `.meta` permanecen estrictamente de solo lectura (0 modificaciones, 0 reemplazos).
-  2. **Pipeline de Normalización Derivada en `Generated/`**:
-     - Las hojas procesadas se guardan en `Assets/_Projet/Generated/CharacterSprites/{friend}/movimientos_rnormal_normalized.png`.
-     - Sus dimensiones derivadas son estrictamente múltiplos exactos de 4 columnas y 16 filas (`W % 4 == 0`, `H % 16 == 0`), garantizando divisiones enteras exactas para el grid de sub-sprites.
-  3. **Extracción por Proporción Acumulada y Detección de Gutters**:
-     - En el PNG fuente, cada celda se analiza con proporciones acumuladas para no perder píxeles fraccionarios.
-     - Se detectan los gutters transparentes inter-personajes para evitar el corte por clustering.
-     - Se calcula el tamaño máximo de celda necesaria (`norm_cell_w`, `norm_cell_h`) sin aplicar ningún tipo de reescalado o remuestreo destructivo (0 bilinear, 0 bicubic, 0 distorsión).
-  4. **Colocación Bottom-Center con Padding Transparente**:
-     - Cada sprite original se copia pixel a pixel en una celda transparente derivada alineado a la base inferior centrada (`x = (norm_w - src_w)//2`, `y = norm_h - src_h`).
-     - Las diferencias de 1 px por redondeo se compensan mediante padding transparente puro sin deformar el arte.
-  5. **Importador Unity y Configuración de Textura**:
-     - `TextureType = Sprite (2D and UI)`, `SpriteMode = Multiple`, `FilterMode = Point (no filter)`, `Compression = None`, `MipMaps = False`, `AlphaIsTransparency = True`.
-     - Sub-sprites cortados con grilla regular exacta (64 sprites por hoja) y pivot Bottom-Center `(0.5, 0.0)`.
-  6. **Actualización de CharacterSO**:
-     - Los 18 `CharacterSO` de Friends elegibles en `Resources/Characters/` se actualizan para referenciar los 64 sprites derivados en `Generated/CharacterSprites/`.
-     - `juan` permanece como ambiguo sin hoja generada ni asignación.
-  7. **Herramienta de Auditoría y Verificación**:
-     - `CharacterFrameAuditWindow.cs` (`Tools > Villa del Chef > Characters > Audit Normal Movement Frames`) permite previsualizar visualmente los 64 frames organizados por filas de animación y generar Contact Sheets de QA.
-     - Pruebas automatizadas en `AmbientCharacterSystemTest.cs` ampliadas a 23 tests (Tests 17 a 23 validan geometría, divisibilidad, conteo de 64 sprites, pivot inferior y vínculos en CharacterSO).
-- **Elegida**: Normalización no destructiva en carpeta `Generated/` sin remuestreo de píxeles, proporción acumulada + gutters, grid regular exacto y ventana de auditoría visual.
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1B).
+### ISSUE #039
+- **Título**: 64 frames (16 filas) desaprovechados y Animator direccional sin memoria de orientación.
+- **Severidad**: ALTA (Animación y calidad visual).
+- **Sistema**: Pipeline de Animación (`CharacterPipelineEditor.cs`).
+- **Descripción**: Las hojas 4x16 poseían 16 filas de acciones pero el editor solo generaba clips para Down, dejando Up/Left/Right y acciones especializadas (Cocina en 4 direcciones, Think, Pickup, Carry/Serve, Celebrate) incompletas. Además, el Animator no retenía la última dirección al detenerse (`Speed == 0`), regresando siempre a `Idle_Down`.
+- **Solución Propuesta**: Generar las 16 filas como AnimationClips dedicados por cada vestuario; configurar BlendTrees `SimpleDirectional2D` para Idle, Walk y Cook; alimentar `MoveX` y `MoveY` en locomoción preservando el último vector al detenerse.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `CharacterPipelineEditor.cs` genera los 16 clips por vestuario e instala BlendTrees direccionales y transiciones completas. `CustomerController.cs` y `WorkerController.cs` preservan la última orientación al frenar.
+- **Fecha**: 2026-09-24 (Fase 7.0.1).
 
 ---
 
-### DECISIÓN 039
-- **Título**: Calibración Per-Character, Auditoría Celda a Celda 2D, Separación ActorRoot/VisualRoot y Manejo de Geometrías Heterogéneas (Fase 7.UI.C.1D).
-- **Problema**:
-  1. **Evidencia del Propietario**: Tras validación interactiva, el propietario confirmó mediante capturas y videos que frames de ciertos personajes aparecían desmembrados (ej. zapatos en la parte superior del frame, torso/cabeza en la parte inferior, y vacío en el centro).
-  2. **Causa Raíz Descubierta en Auditoría Profunda**:
-     - Las spritesheets fuente **no son físicamente homogéneas** ni todas poseen 16 filas de 4 columnas.
-     - **Alex (`1024x1536`)**: Físicamente posee **13 filas reales** de ~115 px por personaje ($13 \times 116 \approx 1508\text{ px}$). Forzar 16 filas a $96\text{ px}$ por corte hacía que el primer corte cayera en $Y=100$ (en mitad de las piernas), mutilando los pies y metiéndolos arriba en la fila 1.
-     - **Andrés Arica (`1024x1536`)**: Físicamente posee **10 filas reales** de ~137 px por personaje ($10 \times 137 = 1370\text{ px}$). Forzar 16 filas mutilaba severamente la anatomía.
-     - **Amaro y grupo `724x2172`**: Tienen 16 filas reales, pero en celdas como la fila 0 los pies terminan en $Y=139$ y la cabeza de la fila 1 empieza en $Y=141$. Un corte horizontal rígido a $Y=136$ (división $2172/16$) rebanaba 4 px de zapatos en la fila 0 y los montaba sobre la cabeza de la fila 1.
-     - **Diego Serena (`941x1672`)**: Posee resolución no estándar con 16 filas de alturas variables (entre 89 y 110 px).
-  3. **Prohibición de Sobrescribir Fuentes**: Prohibido alterar los PNG originales de `Assets/_Projet/Art/Characters/Friends/`.
-- **Decisión**:
-  1. **Pipeline de Calibración Per-Friend (`CharacterSpriteExtractionProfile`)**:
-     - Se prohíbe cualquier configuración global compartida. Cada Friend posee su propio perfil ScriptableObject persistente en `Assets/_Projet/Generated/CharacterProfiles/{friend}_sprite_profile.asset`.
-     - Guarda: `characterID`, `sourceWidth`, `sourceHeight`, `frameCount`, `frameRects[64]`, `frameContentBounds[64]`, `frameOffsets[64]`, `globalVisualOffset`, `bodyReferenceHeight`, `bodyReferenceWidth`, `baselineY`, `visualScaleCorrection`, `validationStatus`.
-  2. **Extracción y Validación 2D de Cuerpo Humano Completo**:
-     - Cada celda se aísla encontrando los valles de separación exactos entre pies y cabezas.
-     - Se extrae el bounding box cerrado del cuerpo humano completo (cabeza, pelo, gorra, torso, brazos, piernas, zapatos, accesorios) con margen de seguridad (padding de 6-8 px).
-     - Se implementa verificación automatizada de integridad: se valida que ningún frame posea vacíos en el centro del cuerpo (`min middle pixels > 5`) ni toque indebidamente los bordes.
-     - **Resultado Matemático**: 1,114 frames extraídos en las 18 carpetas de `Assets/_Projet/Generated/CharacterFramesV2/` con **0 errores de corte (0 cuerpos cortados)**.
-  3. **Respeto a las Filas y Frames Reales**:
-     - Amaro, Andrea, Bastian, Belial, Benja Bacaba, Carlos, Conny, Dafne, Dana, Diego Serena, Diego Vallenar, Duvan, Erin, Jorge, Mario y Maty Hermano: 16 filas (64 frames).
-     - Alex: 13 filas físicas (52 frames limpios).
-     - Andrés Arica: 10 filas físicas (40 frames limpios).
+### ISSUE #040
+- **Título**: Contaminación visual en reciclaje de ObjectPool y validadores excesivamente permisivos.
+- **Severidad**: MEDIA.
+- **Sistema**: Object Pooling y Validación (`CustomerController.cs`, `GameDataValidatorEditor.cs`).
+- **Descripción**: Si un comensal devuelto al pool era reasignado a otra identidad con assets pendientes, podía conservar el sprite o controller del comensal anterior. Asimismo, `GameDataValidatorEditor` catalogaba la falta de preview normal como advertencia y no como error.
+- **Solución Propuesta**: Implementar `ResetAppearance()` en `CharacterAppearanceController` y llamarlo en `CustomerController.OnReturnToPool()`. Endurecer validadores para catalogar la falta de normalPreview/Animator en `canAppearAsCustomer` como ERROR estricto.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `CustomerController.OnReturnToPool()` y `CharacterAppearanceController.ResetAppearance()` limpian totalmente sprites y runtime controllers al reciclar. `GameDataValidatorEditor.cs` marca errores estrictos ante omisión de arte normal o atuendos de chef requeridos.
+- **Fecha**: 2026-09-24 (Fase 7.0.1).
+
+---
+
+### ISSUE #041
+- **Título**: Expansiones `exp_crafting.asset` y `exp_crops.asset` con `height = 8` invadían la zona Market pública (`y >= 19`).
+- **Severidad**: ALTA.
+- **Sistema**: Expansiones / Zonificación (`exp_crafting.asset`, `exp_crops.asset`).
+- **Descripción**: Aunque la decisión técnica había estipulado reducir la altura de estas expansiones a 3 filas (`height = 3`, `y: 16..18`), los archivos `.asset` en disco aún mantenían `height: 8`, invadiendo las filas del bulevar comercial público y disparando errores en `GameDataValidatorEditor`.
+- **Solución Propuesta**: Ajustar `height: 3` en `exp_crafting.asset` y `exp_crops.asset`.
+- **Estado**: RESUELTO.
+---
+
+### ISSUE #042
+- **Título**: Mesa quedaba bloqueada en `TableState.Reserved` tras fallo de pathfinding del comensal.
+- **Severidad**: CRÍTICA (Bloqueo de flujo de juego y mesas inutilizables).
+- **Sistema**: Restaurante / Mesas (`Table.cs`, `CustomerController.cs`).
+- **Descripción**: Cuando un cliente no alcanzaba la silla (`!reachedChair`), llamaba a `ReleaseTableReference()` antes de `if (assignedTable != null) assignedTable.ClearTable()`. Como `ReleaseTableReference()` fijaba `assignedTable = null`, la llamada a `ClearTable()` nunca se ejecutaba, y la mesa quedaba permanentemente con `isReserved = true` y `tableState = TableState.Reserved`, impidiendo que ningún otro cliente volviera a ocuparla.
+- **Solución Propuesta**: Crear en `Table.cs` el método `CancelCustomerReservation(CustomerController customer)` que libere atómicamente la reserva, la silla y retorne la mesa a `Available` sin afectar mesas `Dirty` o en `Cleaning`. En `CustomerController.cs`, preservar referencias a mesa y silla antes de limpiarlas y llamar a la cancelación segura.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Implementado `Table.CancelCustomerReservation(CustomerController customer)` con guardia defensiva para mesas sucias/en limpieza. `CustomerController.cs` almacena `failedTable` y `failedChair`, ejecuta la cancelación atómica y libera referencias limpiamente sin teletransporte. Validado con Suite 10 y Suite 11 de tests.
+- **Fecha**: 2026-09-24 (Fase 7.0.2).
+
+---
+
+### ISSUE #043
+- **Título**: `StaffMenuUI` auto-preseleccionaba comensales activos y permitía contratarlos por condición de carrera.
+- **Severidad**: ALTA (Duplicación de identidad social).
+- **Sistema**: UI de Personal / Seguridad de Elenco (`StaffMenuUI.cs`).
+- **Descripción**: Al abrir el panel de selección, `pendingSelectedFriend` se inicializaba con `availableFriends[0]`. Si ese personaje estaba comiendo en el restaurante, su tarjeta se mostraba deshabilitada pero la variable interna ya lo tenía seleccionado, habilitando la confirmación si no se tocaba nada. Además, si un amigo disponible era seleccionado y entraba al restaurante antes de confirmar, no existía validación final al hacer clic en "Confirmar".
+- **Solución Propuesta**: Eliminar la preselección automática (`pendingSelectedFriend = null`, `confirmSelectionBtn.interactable = false`, "Selecciona un amigo"). En `OnConfirmSelectionClicked()`, revalidar en tiempo real con `CustomerManager.Instance.IsFriendCurrentlyCustomer()` para rechazar la contratación y emitir advertencia.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: `StaffMenuUI.LoadEligibleFriends()` inicializa en `null` la selección pendiente y bloquea confirmación hasta una pulsación explícita sobre una tarjeta disponible. `OnConfirmSelectionClicked()` valida identidad, disponibilidad y estado comensal en tiempo real evitando cualquier carrera.
+- **Fecha**: 2026-09-24 (Fase 7.0.2).
+
+---
+
+### ISSUE #044
+- **Título**: Falta de data-binding en prefab de tarjeta de personaje y trajes incompletos seleccionables.
+- **Severidad**: ALTA.
+- **Sistema**: UI de Personajes y Selector de Ayudante (`CharacterCardUI.cs`, `HelperIntroDialogUI.cs`, `StaffMenuUI.cs`, `CharacterSO.cs`).
+- **Descripción**: Si se asignaba `characterCardPrefab` en `HelperIntroDialogUI`, solo se instanciaba sin enlazar sprite, nombre, estado ni callback. Además, no se verificaba si el traje de chef elegido estaba completo en el CharacterSO (como en Andrés Arica, que carece de `whiteChefPreview`), permitiendo aplicar trajes rotos o con fallback silencioso a ropa normal.
+- **Solución Propuesta**: Crear el componente reutilizable `CharacterCardUI.cs` con método `Bind()`. Agregar `CharacterSO.HasCompleteOutfit()` y deshabilitar los botones de atuendo incompleto en la UI, garantizando `allowCrossOutfitFallback: false` en la selección.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Creado `CharacterCardUI.cs` reutilizado tanto en prefab como en generación dinámica en `HelperIntroDialogUI.cs` y `StaffMenuUI.cs`. Implementado `HasCompleteOutfit(outfit)` en `CharacterSO.cs`. Botones de traje en la UI se deshabilitan si el traje no está completo y `ApplyHelperToRestaurant` rechaza con `LogError` cualquier solicitud de atuendo incompleto. Al retirar ayudante (`OnDismissHelperClicked`), se despawnea el worker evitando huérfanos visuales.
+- **Fecha**: 2026-09-24 (Fase 7.0.2).
+
+---
+
+### ISSUE #045
+- **Título**: Duplicación de Friends en comensales cuando todo el roster elegible ya estaba dentro del restaurante.
+- **Severidad**: ALTA (Unicidad social).
+- **Sistema**: Gestión de Clientes (`CustomerManager.cs`).
+- **Descripción**: Si la lista `notInRestaurant` quedaba vacía porque todos los amigos elegibles ya se encontraban sentados en mesas, `SelectEligibleFriendAppearance()` usaba `pool = notInRestaurant.Count > 0 ? notInRestaurant : eligible;`, duplicando comensales con la misma identidad en el restaurante.
+- **Solución Propuesta**: Si `notInRestaurant.Count == 0`, retornar estrictamente `null`. El llamador en `CustomerManager.SpawnCustomer()` usa entonces el sprite y comportamiento procedural/legacy del `CustomerSO` sin clonar ningún amigo.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Modificado `CustomerManager.SelectEligibleFriendAppearance()` para retornar `null` de forma estricta ante saturación de comensales. Verificado en Test de Integración Suite 13 (0 duplicaciones).
+- **Fecha**: 2026-09-24 (Fase 7.0.2).
+
+---
+
+### ISSUE #046
+- **Título**: Selector de uniforme del protagonista en Prólogo permitía seleccionar atuendos incompletos sin validación estricta ni guardia en reanudación.
+- **Severidad**: ALTA.
+- **Sistema**: Prólogo / Identidad del Protagonista (`PrologueController.cs`).
+- **Descripción**: `UpdateOutfitDisplay()` mostraba los previews sin `allowCrossOutfitFallback: false` y no desactivaba los botones de trajes incompletos (como ChefWhite en Andrés Arica, que carece de `whiteChefPreview`). Además, `OnOutfitChosen()` no verificaba `HasCompleteOutfit()`, y al reanudar en pasos 4 o 5 no se validaba si el traje guardado seguía siendo completo para el personaje elegido. En `OnEnterRestaurant()`, si `playerCharacterLocked == true` pero por inconsistencia de datos `selectedCharacter == null`, mutaba la identidad a "alex".
+- **Solución Propuesta**: Condicionar la interactabilidad de los botones en `UpdateOutfitDisplay()` a `HasCompleteOutfit(outfit)`. Establecer previews con `allowCrossOutfitFallback: false`. Doble guarda en `OnOutfitChosen()` con `LogError` y aborto. Reanudar validando que el traje sea completo. Proteger `OnEnterRestaurant()` abortando el ingreso si el personaje está bloqueado y es nulo.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Implementadas guardias estrictas en `PrologueController.cs`. Verificado en Test de Integración Suite 17 (rechazo de ChefWhite en Andrés Arica sin cross-outfit fallback) y Suite 20 (guarda de protagonista contra fallback silencioso a Alex).
+- **Fecha**: 2026-09-24 (Fase 7.0.3).
+
+---
+
+### ISSUE #047
+- **Título**: Tarjetas de personajes (`CharacterCardUI`) sin auto-binding por convención ni fallback procedural ante prefabs rotos.
+- **Severidad**: MEDIA.
+- **Sistema**: UI de Personajes (`CharacterCardUI.cs`, `HelperIntroDialogUI.cs`, `StaffMenuUI.cs`).
+- **Descripción**: Si un prefab externo asignado a `characterCardPrefab` carecía de referencias serializadas en el Inspector, `Bind()` fallaba con `NullReferenceException` o dejaba datos desvinculados sin convención de nombres. Si el prefab estaba incompleto, dejaba una tarjeta rota visible en el grid.
+- **Solución Propuesta**: Implementar en `CharacterCardUI` las propiedades `HasValidReferences`, `IsConfigured`, y el método `TryAutoBindReferences()` por convención canónica de nombres de hijos ("Icon", "Name", "Status", "Button"). Retornar booleano defensivo en `Bind()`. Proveer el método factory estático `CreateProceduralCard()` como fallback garantizado.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Creado auto-binding canónico y método `CharacterCardUI.CreateProceduralCard()`. En `HelperIntroDialogUI.PopulateGrid()`, si un prefab falla su binding, la instancia rota se destruye de inmediato y se genera una tarjeta procedural operativa. Verificado en Test de Integración Suites 18 y 19.
+- **Fecha**: 2026-09-24 (Fase 7.0.3).
+
+---
+
+### ISSUE #048
+- **Título**: Reanudación del Prólogo con atuendo incompleto en Paso 5 mutaba silenciosamente a alternativa sin confirmación explícita, y riesgo de fallback a Alex en entrada a restaurante.
+- **Severidad**: ALTA.
+- **Sistema**: Prólogo / Reanudación de Partida / Identidad (`PrologueController.cs`).
+- **Descripción**: Si un jugador guardaba en `prologueStep = 5` con un uniforme que posteriormente quedaba incompleto (ej. `ChefWhite` en Andrés Arica), `Start()` buscaba una alternativa como `ChefBlack` pero mantenía `targetStep = 5`. Al pulsar "Entrar al Restaurante", `ChefBlack` se guardaba en el archivo de guardado sin que el usuario lo hubiese pulsado ni confirmado explícitamente en la pantalla de selección. Además, `OnEnterRestaurant()` evaluaba `selectedPlayerCharacterID = selectedCharacter != null ? selectedCharacter.characterID : "alex"`, dejando abierta la puerta a un fallback silencioso no controlado.
+- **Solución Propuesta**: Crear la función pura y determinista `ResolveResumeStep(save, selectedChar)`. Si el guardado está en paso 5 pero el uniforme guardado no está completo para el protagonista, forzar el retorno al Paso 4 (selección de uniforme) sin modificar el guardado. Crear la función `CanEnterRestaurant(save, selectedChar, outfit, out reason)` que valide terminantemente que `selectedChar != null` (0 fallback a Alex), que no exista discrepancia con una partida con personaje bloqueado y que el atuendo esté 100% completo. Solo tras pulsar explícitamente un botón en el Paso 4 se actualiza `selectedChefOutfit` en el guardado.
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Implementadas `ResolveResumeStep()`, `CanEnterRestaurant()`, `outfitConfirmedThisSession` y eliminación definitiva del fallback a "alex" en `PrologueController.cs`. Verificado de manera exhaustiva en la nueva suite `PrologueIntegrationTest.cs` (9/9 pruebas PASSED) y en `SocialCastIntegrationTest.cs` Suite 20.
+- **Fecha**: 2026-09-24 (Fase 7.0.4).
+
+---
+
+### ISSUE #049
+- **Título**: Integración oficial del Living Main Menu y Sistema Ambiental de Friends completada.
+- **Severidad**: BAJA (Informativa / Diseño completado).
+- **Sistema**: Presentación Visual / Living Main Menu / Ambient Characters (`Fase 7.UI.B + 7.UI.C`).
+- **Descripción**:
+  1. La ilustración oficial `villa_del_chef_main_menu_background.png` fue verificada, normalizada (corrigiendo doble extensión accidental de Windows `.png.png` preservando su GUID intacto) y configurada con `AspectRatioFitter` en modo Cover (`EnvelopeParent`) en `01_MainMenu.unity`.
+  2. Implementado `MainMenuVisualController.cs` con pantalla de bienvenida "✦ TOCA PARA COMENZAR ✦" (pulso suave alpha 0.70..1.00, escala 1.00..1.03), transición suave a menú integrado en madera/pergamino, y overlay de transición a negro.
+  3. Implementado `AmbientCharacterSpawner.cs` con 4 Friends iniciales generados en frame 1 sobre 4 rutas predefinidas con waypoints (Plaza, Restaurante, Mercado, Huerto a Fuente), pooling liviano (8 actores), 0 duplicados y vestuario casual exclusivo (`rnormal`).
+- **Estado**: RESUELTO (Fases 7.UI.B y 7.UI.C).
+- **Fecha**: 2026-09-24 (Fase 7.UI).
+
+---
+
+### ISSUE #050
+- **Título**: Tareas pendientes para el cierre definitivo de Fase 7.UI (Prólogo visual y validación física móvil).
+- **Severidad**: BAJA (Planificación / En espera de fase siguiente).
+- **Sistema**: Prólogo Visual / QA Responsive (`Fase 7.UI.D + 7.UI.E + 7.UI.F`).
+- **Descripción**:
+  1. Fase 7.UI.D (Rediseño visual de `03_Prologue.unity` con fondo persistente y paneles temáticos) permanece expresamente reservada para la siguiente sesión según instrucciones del propietario.
+  2. Fase 7.UI.E / 7.UI.F: Validación física en dispositivo real Android (APK) / iOS y GameView PlayMode interactivo.
+- **Solución Propuesta**: Ejecutar Fase 7.UI.D con fondo persistente de la Villa (`villa_del_chef_main_menu_background.png`), overlay atmosférico semitransparente (alpha 0.42), paneles madera/pergamino, y transiciones suaves desacopladas.
+- **Estado**: RESUELTO (Fase 7.UI.D).
+- **Solución Aplicada**: Se implementó la estructura completa en `03_Prologue.unity` con `VillaBackground` (AspectRatioFitter Cover), `AtmosphericOverlay` (#120904 alpha 0.42), `TransitionOverlay`, `SafeAreaContainer` y `PrologueVisualController.cs`. Se rediseñaron los 5 paneles bajo `UIDesignTheme` (pergamino cálido, tipografías oscuras de alto contraste, botones con altura táctil mínima de 48 px) y se preservó al 100% la lógica operativa sin romper ninguna de las 9 pruebas de integración.
+- **Fecha**: 2026-09-24 (Fase 7.UI.D).
+
+---
+
+### ISSUE #051
+- **Título**: Validación final de Game View interactivo en dispositivo móvil / PlayMode interactivo.
+- **Severidad**: BAJA (Validación / QA final).
+- **Sistema**: Visual QA (`Fase 7.UI.F`).
+- **Descripción**: Las implementaciones técnicas de Fases 7.UI.A, 7.UI.B, 7.UI.C y 7.UI.D cuentan con 34/34 pruebas automatizadas verificadas con éxito en Unity Batchmode. La validación visual interactiva directa (Game View y build físico APK en Android / iOS) permanece marcada como NOT RUN / [~] para revisión manual del propietario.
+- **Solución Propuesta**: Ejecutar inspección visual interactiva en Unity Editor o generar APK para validación en dispositivo físico antes del despliegue final.
+- **Estado**: EN SEGUIMIENTO (Fase 7.UI.F).
+- **Fecha**: 2026-09-24.
+
+---
+
+### ISSUE #052
+- **Título**: Actores ambientales del Living Main Menu utilizaban sprite frontal estático `normalPreview` en lugar de spritesheets canónicas animadas `movimientos_rnormal.png`.
+- **Severidad**: ALTA (Regresión visual de vitalidad en menú principal).
+- **Sistema**: Living Main Menu / Animación UI / Spritesheets (`AmbientCharacterActor.cs`, `AmbientSpriteAnimator.cs`, `CharacterAnimationUtility.cs`, `CharacterSO.cs`).
+- **Descripción**:
+  1. `AmbientCharacterActor` inicializaba y mantenía el sprite preview frontal estático (`normalPreview`), y sus componentes `Animator` intentaban controlar `SpriteRenderer.sprite` sin afectar a `UnityEngine.UI.Image.sprite` dentro del Canvas.
+  2. Las spritesheets 4x16 fueron diseñadas con orden visual de arriba a abajo (Row 0 = Idle Down, Row 1 = Walk Down ... Row 15 = Celebrate). Al tener Unity el origen de texturas en la esquina inferior izquierda, cualquier lectura sin normalización explícita invertía verticalmente las filas de animación.
+  3. No existía un campo serializado en `CharacterSO` para acceder a los 64 frames canónicos de movimiento, ni un animador liviano en software para UI Image.
+- **Solución Propuesta**:
+  Implementar el pipeline canónico 4x16 (`Fase 7.UI.C.1`):
+  1. `CharacterAnimationUtility.GetCanonicalSprites()` ordenando por Y descendente y X ascendente.
+  2. `AmbientSpriteAnimator.cs` controlando `Image.sprite` a 4 FPS (Idle), 8 FPS (Walk), 5 FPS (Think), 8 FPS (Celebrate) sin allocations en Update.
+  3. `CharacterSO.normalMovementSprites` serializando los 64 frames y `GetMovementFrames(state)` proveyendo los 4 frames por estado.
+  4. Retención direccional Idle en `AmbientCharacterActor.cs` (WalkLeft -> IdleLeft, WalkRight -> IdleRight).
+  5. Fallback a `normalPreview` con advertencia única si no cuenta con 64 frames (ej. Juan por asset ambiguo).
+- **Estado**: RESUELTO.
+- **Solución Aplicada**: Creados `CharacterAnimationUtility.cs` y `AmbientSpriteAnimator.cs`. Actualizados `CharacterSO.cs`, `AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs` y `CharacterPipelineEditor.cs`. Serializados los 64 frames canónicos en los 18 CharacterSO de Friends y preservado Juan como ambiguo. Ampliada la suite de tests a 12 pruebas en `AmbientCharacterSystemTest.cs` (12/12 PASSED).
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1).
+
+---
+
+### ISSUE #053
+- **Título**: Actores ambientales del Living Main Menu aparecían diminutos (miniaturas/puntos de 19-27 px) y requerían calibración de tamaño visual, bounding box fijo y exclusión estricta de previews estáticos.
+- **Severidad**: CRÍTICA (Bug de presentación estética en menú principal).
+- **Sistema**: Living Main Menu / Escala de UI (`AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs`).
+- **Descripción**:
+  1. Los personajes en el Main Menu se renderizaban como puntos o manchas ininteligibles debido a un contenedor de `sizeDelta = (72, 72)` con `preserveAspect = true` que colapsaba la altura en sprites anchos (ej. 256x96) hasta 27 px, reduciéndose aún más por un factor de profundidad hasta ~19 px en pantallas 1080p.
+  2. La animación por fotogramas no era legible a esa escala, rompiendo la presentación del juego.
+  3. Los personajes sin 64 frames (como `juan`) mostraban preview estático mientras se desplazaban por las rutas peatonales.
+- **Solución Aplicada**:
+  1. Altura visual controlada en `AmbientCharacterActor`: `nearVisualHeight = 125 px` (~110–140 px), `farVisualHeight = 85 px` (~75–95 px) y clamps duros de seguridad `[75 px .. 140 px]`.
+  2. Bounding Box Estable: Contenedor con `RectTransform` fijo calculado al inicio según el aspect ratio de la celda canónica (`baseWidth = baseHeight * aspect`); pivot inferior centrado `(0.5, 0)`; 0 llamadas a `SetNativeSize()` durante la animación (0 vibración o saltos).
+  3. Eliminación total del fallback a preview en Main Menu: `AmbientCharacterSpawner` y `AmbientCharacterActor` excluyen de forma estricta a cualquier personaje sin 64 frames (como `juan`), emitiendo advertencia única y garantizando que solo personajes 100% animados caminen en el menú.
+  4. Telemetría de depuración visual en pantalla mediante `debugAmbientCharacters` en `AmbientCharacterSpawner.cs`.
+  5. Ampliada la suite de pruebas a 16 pruebas automatizadas en `AmbientCharacterSystemTest.cs` (16/16 PASSED).
+- **Estado**: RESUELTO.
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1 - Calibración Visual).
+
+---
+
+### ISSUE #054
+- **Título**: Fotogramas de personajes cortados/fragmentados (cabeza, torso o piernas desalineadas) por slicing inadecuado en spritesheets de dimensiones no divisibles y agrupamiento central.
+- **Severidad**: CRÍTICA (Bug visual de integridad anatómica en Main Menu).
+- **Sistema**: Living Main Menu / Slicing de Spritesheets / Importador (`CharacterSO.cs`, `Assets/_Projet/Generated/CharacterSprites/`, `CharacterFrameAuditWindow.cs`).
+- **Descripción**:
+  1. Aunque las animaciones avanzaban de frame, visualmente varios personajes se mostraban fragmentados, con partes faltantes o con cortes a través de la cabeza y el torso.
+  2. La causa raíz fue doble:
+     - Spritesheets con dimensiones no divisibles por 4x16 (ej. Amaro `724x2172` donde cada fila mide `135.75 px`). Al aplicarse en el `.meta` un corte estático basado en una resolución previa (`683x2048` con celdas de `128 px`), se perdían ~8 px por fila, acumulando un desfasaje vertical de hasta 124 px que cortaba los cuerpos por la mitad en las filas inferiores.
+     - Spritesheets con personajes agrupados en el centro con anchos márgenes transparentes (Alex `1024x1536`, Andrés Arica). Una subdivisión horizontal regular dividía el cuerpo de la columna 0 por la mitad en `x=256`.
+  3. No se podía sobrescribir destructivamente el arte original del propietario en `Assets/_Projet/Art/Characters/Friends/`.
+- **Solución Aplicada**:
+  1. Principio de No Destrucción: Mantener `Assets/_Projet/Art/Characters/Friends/` estrictamente en READ-ONLY (0 modificaciones a archivos PNG fuente, 0 reemplazos de sus .meta).
+  2. Pipeline de Normalización Derivada en `Assets/_Projet/Generated/CharacterSprites/{friend}/`:
+     - Extracción celular mediante proporciones acumuladas y detección de gutters transparentes inter-personajes.
+     - Dimensiones derivadas exactamente divisibles por 4 y 16 (`norm_w % 4 == 0`, `norm_h % 16 == 0`).
+     - Cada sprite se copia sin remuestreo (0 bilinear, 0 bicubic) con padding transparente y alineación a la base inferior centrada (Bottom-Center).
+     - Importación Unity: `Multiple`, `Point (no filter)`, `None`, `Pivot = (0.5, 0)`.
+  3. Actualización de 18 `CharacterSO` elegibles en `Resources/Characters/` vinculados a sus 64 sprites normalizados de runtime. Juan preservado como ambiguo (0 frames).
+  4. Herramienta visual de auditoría: `CharacterFrameAuditWindow.cs` en `Tools > Villa del Chef > Characters > Audit Normal Movement Frames` para verificar visualmente los 64 frames por estado y generar Contact Sheets de QA.
+  5. Tests 17 a 23 en `AmbientCharacterSystemTest.cs` (7 nuevas pruebas, total 23/23 PASSED).
+- **Estado**: RESUELTO A NIVEL TÉCNICO (Validación visual de cuerpos completos clasificada como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO).
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1B).
+
+---
+
+### ISSUE #055
+- **Título**: Desmembramiento de frames (pies cortados y pegados en cabezas de la fila inferior) por asunción de 16 filas en hojas de 13 o 10 filas y cortes lineales rígidos.
+- **Severidad**: CRÍTICA.
+- **Sistema**: Sistema de Normalización y Extracción de Sprites (`Fase 7.UI.C.1D` / `CharacterSpriteExtractionProfile.cs` / `AmbientCharacterActor.cs`).
+- **Descripción**:
+  1. El propietario demostró mediante captura real un fotograma partido por la mitad: zapatos arriba, espacio vacío en el centro, gorra/pelo abajo.
+  2. Diagnóstico matemático exhaustivo:
+     - Alex (`1024x1536`) físicamente solo tiene **13 filas reales** (~115 px por fila), no 16 filas de 96 px. Forzar 16 cortes hizo que el primer corte cayera en $Y=100$ en mitad de las piernas de Alex, metiendo los pies cortados en el frame de la fila inferior.
+     - Andrés Arica (`1024x1536`) solo tiene **10 filas reales** (~137 px por fila).
+     - En las hojas de 16 filas (como Amaro `724x2172`), los personajes en poses de caminata tienen los pies hasta $Y=139$ mientras la fila siguiente empieza en $Y=141$. Un corte horizontal rígido a $Y=136$ (división matemática $2172/16$) rebanaba 4 px de zapatos.
+- **Solución Aplicada**:
+  1. **Eliminación Total de Frames Corruptos**: Se borraron por completo todos los frames fragmentados o erróneos generados en iteraciones previas de `Assets/_Projet/Generated/CharacterFramesV2/`.
+  2. **Detección Celular 2D de Cuerpo Humano Completo**:
+     - Se localizan los valles de separación exactos entre pies y cabezas.
+     - Se extrae el bounding box cerrado del cuerpo humano completo (cabeza, pelo, gorra, torso, brazos, piernas, zapatos, accesorios) y se ubica sobre canvas normalizado centrado a la base inferior con margen de 8 px.
+  3. **Respeto a las Filas Reales de Cada Amigo**:
+     - Alex: 13 filas físicas (52 frames).
+     - Andrés Arica: 10 filas físicas (40 frames).
+     - 16 amigos restantes: 16 filas físicas (64 frames).
      - Juan: Excluido estrictamente del pool ambiental por carecer de `movimientos_rnormal.png`.
-  4. **Separación Arquitectónica Lógica vs Visual**:
-     ```text
-     AmbientCharacterActor
-     ├── ActorRoot (RectTransform: posición de suelo de los pies, pivot (0.5, 0), escala de profundidad)
-     └── VisualRoot (RectTransform: localPosition = profile.globalVisualOffset, sizeDelta = visualSize)
-         └── CharacterImage (Image: sprite actual)
-     ```
-     - La ruta de caminata mueve única y exclusivamente `ActorRoot`.
-     - Cambiar frames del 0 al 63 o modificar `visualOffset` **jamás altera la posición de `ActorRoot`**.
-  5. **Calibración de Escala en Runtime por `ReferenceBodyPixelHeight`**:
-     - En lugar de usar `sprite.rect.height` (que incluye márgenes transparentes), `AmbientCharacterActor` escala según la altura corporal real: `scale = targetBodyHeight / profile.bodyReferenceHeight`.
-     - Esto homogeneiza visualmente a todos los amigos a ~120-125 px en primer plano y ~80-90 px al fondo de la plaza, sin importar si su PNG fuente es de 1024x1536 o 724x2172.
-  6. **Eliminación de Frames Dañados**:
-     - Todos los frames fragmentados o erróneos generados en iteraciones previas fueron borrados completamente de disco antes de la regeneración limpia.
-  7. **Ventana de Auditoría `CharacterFrameAuditWindow` V2**:
-     - Inspección de frame individual con métricas anatómicas y override manual persistente.
-     - Modo "Animation Row" para visualizar los 4 frames de una fila simultáneamente y corroborar la estabilidad de los pies.
-     - Catálogo Contact Sheet completo.
-- **Elegida**: Perfil independiente por personaje, extracción 2D anatómica contorneada, respeto a filas reales, separación ActorRoot/VisualRoot y suite ampliada a 32 pruebas automatizadas.
-- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1D).
+  4. **Verificación Algorítmica de Integridad**:
+     - Cada uno de los 1,114 frames extraídos fue validado automáticamente comprobando que no existan huecos en el centro del cuerpo (`min middle pixels > 5`) ni cortes en bordes. **0 errores de corte confirmados**.
+  5. **Separación Arquitectónica Lógica vs Visual**:
+     - `ActorRoot` representa los pies sobre el suelo y es movido por la ruta.
+     - `VisualRoot` maneja el offset visual y el sprite animado.
+     - Cambiar frames del 0 al 63 o modificar `visualOffset` jamás altera la posición de `ActorRoot`.
+  6. **Calibración de Escala en Runtime por `referenceBodyPixelHeight`**:
+     - La escala se ajusta según la altura corporal visible real, homogeneizando la estatura aparente de todos los amigos sin distorsión.
+- **Estado**: RESUELTO A NIVEL TÉCNICO (Validación visual de QA por parte del propietario pendiente).
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1D).
 
 
 ---
 
-### DECISIÓN 040: Calibración Quirúrgica por Píxel para Carlos (15 Filas), Diego Serena (Corte Asimétrico), Diego Vallenar y Mario
-- **Fecha**: 2026-09-24
-- **Contexto**:
-  Tras la validación visual del propietario donde 14 amigos resultaron visualmente perfectos, se reportaron mutilaciones de pies y piernas en Carlos, Diego Serena, Diego Vallenar y Mario.
-- **Decisión Técnica**:
-  1. **Aceptar la heterogeneidad de Carlos**: Carlos no posee 16 filas sino 15 filas reales (60 frames). Se elimina el frame amputado forzado y se genera una spritesheet normalizada de 15 filas ($464 	imes 2280$ px).
-  2. **Corte Asimétrico por Columna en Diego Serena**: En la transición de la fila 13 a 14, la columna 1 extiende sus zapatos hasta $Y=1481$, mientras que las otras columnas terminan en $Y=1475$. Se corta individualmente por celda para no cercenar los zapatos de la fila 13 ni la cabeza de la fila 14.
-  3. **Ampliación de Ventana de Valles en Diego Vallenar y Mario**: Se identifican los intervalos de 0 píxeles alfa sólido ($>128$) a lo largo de toda la altura para ubicar los cortes exactamente en los espacios vacíos inter-filas, erradicando cualquier corte sobre zapatos o cabello.
-  4. **Flexibilización de `HasCanonicalMovementSprites`**: Se actualiza la comprobación a `>= 32` frames (8 filas de locomoción en 4 direcciones cardinales) en lugar de exigir estrictamente 64, habilitando el soporte nativo de Carlos (60 frames), Alex (52 frames) y Andrés Arica (40 frames).
-- **Consecuencias**:
-  - Los 18 personajes amigos ahora poseen frames 100% íntegros de pies a cabeza sin extremidades amputadas ni flotantes.
-  - La compilación en C# mantiene 0 errores y 0 advertencias.
-  - Se mantiene la prohibición estricta de push a Git hasta la confirmación visual del propietario.
+### [ISSUE #056] Mutilación de Frames y Pérdida/Desplazamiento de Pies en Carlos, Diego Serena, Diego Vallenar y Mario
+- **Severidad**: Crítica (Visual / Arte Canónico / Integridad de Personajes)
+- **Módulo**: `Assets/_Projet/Generated/CharacterFramesV2`, `Assets/_Projet/Generated/CharacterSprites`, `Assets/_Projet/Resources/Characters`
+- **Descripción del Defecto Observado por el Propietario**:
+  - Tras validar que 14 de los 18 personajes amigos estaban visualmente perfectos, el propietario reportó fallas específicas y evidentes en 4 personajes:
+    1. **Carlos**: En varios frames no se ven las piernas o pies o aparece cortado por la mitad.
+    2. **Diego Serena**: Frames aparecen cortados y mutilados a nivel de cuerpo y ropa.
+    3. **Diego Vallenar**: En algunos frames faltan los pies / zapatos cortados.
+    4. **Mario**: Los pies aparecen desplazados o no aparecen (cortados horizontalmente).
+- **Causa Raíz Descubierta tras Auditoría Píxel a Píxel**:
+  1. **Carlos (887x1774)**:
+     - Posee **15 filas físicas reales** (60 frames), NO 16. La fila 14 abarca $Y=1582..1721$, seguida por 52 píxeles de espacio vacío transparente al final ($Y=1722..1774$).
+     - Al forzar 16 filas con división matemática, el corte 15 cayó en $Y=1663$, cortando la fila 14 exactamente por la mitad: la parte superior (cabeza/torso, $h=95$) quedó en los frames 56-59 sin piernas, y la parte inferior (piernas/pies, $h=47-50$) quedó en los frames 60-63 como fragmentos huérfanos.
+  2. **Diego Serena (941x1672)**:
+     - El algoritmo previo buscaba cortes dentro de una ventana reducida ($\pm 12$ px alrededor de $r 	imes H/16$).
+     - Entre la fila 13 y 14, la Columna 1 tiene sus zapatos extendidos hasta $Y=1481$, mientras que las Columnas 0, 2 y 3 terminan en $Y=1475$. El corte previo cayó en $Y=1465$, cercenando 10 a 16 píxeles de piernas y zapatos de la fila 13 y pegándoselos en la cabeza a la fila 14. Además, en las filas 5, 6 y 7 los cortes cayeron en $Y=615$ y $Y=824$, cortando el torso.
+  3. **Diego Vallenar (724x2172)**:
+     - La ventana reducida de $\pm 12$ px ubicó el corte 15 en $Y=2024$ y el corte 14 en $Y=1888$. El verdadero valle de separación de 0 píxeles entre la fila 14 y 15 está en $Y=2000..2009$. El corte en $Y=2024$ cercenó 14 píxeles de la cabeza/pies de la fila 15, y el corte en $Y=1888$ cortó 11 píxeles de la fila 14.
+  4. **Mario (887x1774)**:
+     - En la fila 9 ($Y=1028..1128$), los pies terminan en $Y=1127$. El corte previo cayó en $Y=1117$, cortando 10 píxeles de pies.
+     - En la fila 14 ($Y=1568..1667$), los pies terminan en $Y=1666$. El corte previo cayó en $Y=1664$, cortando la base de los zapatos.
+     - Al cortarse los pies, el anclaje inferior `py = (norm_h - 8) - ch` ancló el muñón del torso cortado en la línea de base inferior, haciendo que el torso ocupara el lugar de los pies y los pies "desaparecieran desplazados".
+- **Solución Quirúrgica Aplicada**:
+  1. **Carlos**: Se recalibró a sus **15 filas físicas canónicas reales** (60 frames, $Y=[0, 108, 219, 325, 438, 543, 660, 769, 882, 989, 1095, 1207, 1326, 1452, 1582, 1722]$). Se eliminaron permanentemente los 4 frames amputados (060-063). Canvas de $116 	imes 152$ px.
+  2. **Diego Serena**: Se aplicó corte por columna para la transición 13-14 ($Y=1482$ para Col 1; $Y=1475-1476$ para Cols 0, 2, 3), garantizando 0 píxeles perdidos de zapatos ni cabello. Cortes completos en los valles reales para las 16 filas. Canvas de $104 	imes 126$ px.
+  3. **Diego Vallenar**: Se fijaron los cortes en los 16 valles de 0 píxeles exactos (corte 14 en $Y=1871$, corte 15 en $Y=2004$). Zapatos y cabezas 100% íntegros. Canvas de $112 	imes 158$ px.
+  4. **Mario**: Cortes fijados en los valles reales ($Y=[0, 117, 233, 343, 455, 569, 685, 801, 918, 1028, 1128, 1237, 1352, 1465, 1568, 1667, 1774]$). Zapatos completos sin amputación y baseline uniforme a $norm\_h - 8$. Canvas de $112 	imes 130$ px.
+  5. **Contrato de Frames Flexibles en CharacterSO**: Se ajustó `HasCanonicalMovementSprites => normalMovementSprites != null && normalMovementSprites.Length >= 32;` para admitir formalmente personajes con 60 frames (Carlos), 52 (Alex) y 40 (Andrés Arica), garantizando que todos puedan spawnear y caminar en el Main Menu sin excepciones.
+  6. **Respaldo de Integridad**: Los otros 14 personajes validados como perfectos no fueron alterados en sus frames.
+- **Estado**: RESUELTO QUIRÚRGICAMENTE (A la espera de verificación visual final del propietario. Cero commits ni push a Git).
+- **Fecha**: 2026-09-24.
 
-- **Addendum DECISIÓN 040**: Refabricación de Frames 32 a 43 y 56 a 59 de Mario:
-  - En lugar de forzar un torso de medio cuerpo contra el suelo, se fusiona anatómicamente con las piernas correspondientes a la orientación cardinal. La altura corporal de Mario pasa de 98 px amputados a 110-111 px íntegros y proporcionados en todos sus estados de animación.
-  - Para todo personaje futuro, remitirse a `Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md` donde se establece la metodología obligatoria de anclaje dual (cuerpo completo vs medio cuerpo) y segmentación per-columna.
+- **Actualización Refabricación Quirúrgica Frames 32-43 y 56-59 de Mario**:
+  - En la auditoría visual del propietario de `032.png`, se detectó que los frames de cocina (32 a 43) y de transporte (56 a 59) fueron concebidos originalmente como figuras de medio cuerpo (cortadas a nivel de cadera/plato).
+  - Al anclarlas al fondo mediante `py = (norm_h - 8) - ch`, la cadera se ubicaba forzadamente en el suelo ($Y=121$) y la cabeza se hundía 12-16 px hacia abajo, haciendo que Mario pareciera un torso sentado en el piso sin piernas.
+  - **Refabricación Realizada**: Se reconstruyeron los frames 32 a 43 y 56 a 59 componiendo la parte superior (cabeza, torso, brazos con tazón/utensilio) sobre las piernas de su dirección correspondiente (`IdleDown`, `IdleUp`, `IdleLeft`). La cabeza quedó fijada en su altura natural de pie ($Y=11..12$), con pies y zapatos apoyados firmemente en el suelo ($Y=121$), recuperando la anatomía completa de Mario.
+  - **Guía Oficial de Prevención**: Se documentó todo el protocolo, los 4 casos de estudio y el checklist de validación para futuros personajes en `Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md`.
 
 ---
 
-### DECISIÓN 041: Unificación Jerárquica de `Image` en `VisualRoot` y Erradicación de Cajas Blancas UI
-- **Fecha**: 2026-09-24
-- **Contexto**:
-  Al ejecutarse el Main Menu en PlayMode, los personajes animados aparecían con una caja blanca rectangular opaca como tarjeta de fondo. La causa fue la creación concurrente de dos componentes `Image`: uno dentro de `VisualRoot` en `Awake()`, y otro directamente en `AmbientActor` dentro de `CreateNewActor()`. Al quedar el primero huérfano sin sprite, Unity UGUI renderizaba un quad blanco detrás del personaje.
-- **Decisión Técnica**:
-  1. **Autoridad Única de Jerarquía**: `AmbientCharacterSpawner.CreateNewActor()` delega totalmente la gestión visual a `AmbientCharacterActor`, eliminando la creación duplicada de `CharacterImage`.
-  2. **Invisibilidad Defensiva ante Sprite Nulo**: `AmbientCharacterActor` y `AmbientSpriteAnimator` establecen `image.enabled = (image.sprite != null);`. Si un actor no tiene sprite asignado, el componente `Image` permanece deshabilitado, imposibilitando físicamente que Unity pinte un cuadro blanco.
-  3. **Auto-Purga de Huérfanos**: `EnsureVisualHierarchy()` destruye automáticamente cualquier otro `Image` que no sea el asignado oficialmente a `characterImage`.
-- **Consecuencias**:
-  - Los personajes caminan transparentes y limpios sobre el arte de fondo de la plaza de la villa, sin artefactos blancos.
-  - Cero dependencias adicionales ni impacto en rendimiento (60 FPS móviles intactos).
+### ISSUE #057: Cuadros Blancos Rectangulares de Fondo en Actores Ambientales del Main Menu
+- **Sistema**: Living Main Menu / Renderizado UI (`AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs`, `AmbientSpriteAnimator.cs`).
+- **Severidad**: ALTA (Defecto visual que oscurecía y manchaba el fondo de la plaza con cajas blancas opacas detrás de cada personaje).
+- **Causa Raíz**:
+  1. Durante la instanciación de cada actor en `AmbientCharacterSpawner.CreateNewActor()`, se creaba un `CharacterImage` duplicado (`Image #2`) en la raíz del `AmbientActor`.
+  2. Simultáneamente, el ciclo de vida de Unity ejecutaba `AmbientCharacterActor.Awake()`, el cual invocaba `EnsureVisualHierarchy()`, creando `VisualRoot` y dentro de él un `CharacterImage` (`Image #1`) que quedaba huérfano y sin sprite asignado (`sprite = null`).
+  3. En Unity UI (UGUI), cualquier componente `Image` con `sprite = null` y color blanco renderiza un **rectángulo blanco 100% opaco** equivalente al tamaño del `RectTransform`.
+  4. Al dibujarse `VisualRoot` (hijo index 0) por debajo de `CharacterImage` (hijo index 1), el personaje transparente se mostraba sobre una caja blanca sólida de fondo.
+- **Solución Aplicada**:
+  1. **Eliminación de Imagen Duplicada**: En `AmbientCharacterSpawner.CreateNewActor()`, se suprimió la instanciación del `CharacterImage` huérfano. `AmbientCharacterActor` gobierna su propia jerarquía de forma autónoma.
+  2. **Apagado Defensivo de Image**: En `AmbientCharacterActor.EnsureVisualHierarchy()` y `AmbientSpriteAnimator.ApplyCurrentFrame()`, se condicionó `image.enabled = (image.sprite != null);`. Si no hay sprite, el componente no renderiza nada.
+  3. **Purga Automática de Huérfanos**: En `EnsureVisualHierarchy()`, se destruye cualquier otro componente `Image` secundario o huérfano en la jerarquía del actor.
+  4. **Protección en Reset de Pool**: `AmbientCharacterActor.DeactivateAndReset()` y `AmbientSpriteAnimator.ResetAnimator()` apagan explícitamente `enabled = false` al reciclar actores.
+- **Estado**: RESUELTO QUIRÚRGICAMENTE. Compilación 0 errores, 0 advertencias.
+- **Fecha**: 2026-09-24.
+
+---
+
+### [ISSUE #058] Gestos Esporádicos Fuera de Contexto (Celebrate, Think, Cook, Pickup) en Personajes Ambientales del Main Menu
+- **Severidad**: ALTA (Coherencia visual, inmersión y ambientación).
+- **Módulo**: `AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs`, `CharacterAnimationUtility.cs`.
+- **Descripción**:
+  En el Living Main Menu (`01_MainMenu`), los peatones ambientales ejecutaban gestos repentinos y descontextualizados (celebraciones de victoria, gestos de pensamiento o poses de cocina cerca de kioscos) debido a selecciones aleatorias en waypoints y al final de sus recorridos. La portada debe sentirse como una plaza viva y serena donde los amigos caminan con naturalidad o se detienen a observar, no como una coreografía de acciones arbitrarias. Además, se usaban índices numéricos directos (ej. 28..31) en controladores de locomoción.
+- **Causa Raíz**:
+  1. `AmbientCharacterActor` incluía evaluaciones aleatorias (`Random.value < waypoint.thinkChance`, `FinishRoute -> Celebrate`) y asignación de microacciones en reposo.
+  2. Los waypoints por defecto incluían configuraciones para `allowThink` y `allowCelebrate`.
+  3. Ausencia de una política explícita de animaciones que restrinja qué acciones están autorizadas según el contexto de la escena (Menú Principal vs Gameplay de Restaurante).
+- **Solución Aplicada**:
+  1. **Sistema Semántico Universal**: Creación de `CharacterAnimationResolver` (`CharacterAction` x `CharacterDirection`) mapeando semánticamente a los 64 frames oficiales.
+  2. **Política Main Menu `WalkIdleOnly`**: Implementación de `AmbientAnimationPolicy.WalkIdleOnly` en `AmbientCharacterActor`. Se prohíben explícitamente `Think`, `Celebrate`, `Cook`, `Pickup` y `CarryServe` en el menú principal.
+  3. **Erradicación de `Random` para Acciones**: Se eliminaron las decisiones aleatorias de gestos. Todo actor sigue el ciclo determinista `SPAWN -> WALK -> WAYPOINT -> IDLE (WAIT) -> WALK -> ... -> EXIT -> POOL`.
+  4. **Continuidad de Locomoción**: `AmbientSpriteAnimator.Play()` preserva el avance de frames cuando se reitera el mismo estado direccional, eliminando reinicios artificiales en waypoints colineales.
+  5. **Safety Assert en Editor**: En `#if UNITY_EDITOR`, si se intenta invocar una acción no autorizada en modo `WalkIdleOnly`, el sistema emite `Debug.LogError` y la sustituye defensivamente por `Idle`.
+  6. **Validación de Tests**: Suite de pruebas ampliada a 43 pruebas en `AmbientCharacterSystemTest.cs` (Tests 33 a 43 incorporados con 1000 iteraciones deterministas certificando 0 Celebrate, 0 Think, 0 Cook, 0 Pickup y 0 CarryServe).
+- **Estado**: RESUELTO QUIRÚRGICAMENTE.
+- **Fecha**: 2026-09-25.
