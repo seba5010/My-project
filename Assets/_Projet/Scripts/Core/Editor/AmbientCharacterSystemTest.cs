@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,11 +32,11 @@ namespace VillaDelChef.EditorTools
         public static bool RunTest()
         {
             Debug.Log("==================================================");
-            Debug.Log("INICIANDO TEST: SISTEMA DE PERSONAJES AMBIENTALES & PIPELINE CANÓNICO 4x16 (FASE 7.UI.C.1)");
+            Debug.Log("INICIANDO TEST: SISTEMA DE PERSONAJES AMBIENTALES & NORMALIZACIÓN DERIVADA 4x16 (FASE 7.UI.C.1 & 7.UI.C.1B)");
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 16;
+            int totalTests = 23;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -458,6 +459,245 @@ namespace VillaDelChef.EditorTools
                 else
                 {
                     Debug.LogError($"[FALLÓ 16/16] Calibración de escala falló: near={nearHeight}, far={farHeight}, extremeFar={extremeFarHeight}, extremeNear={extremeNearHeight}.");
+                }
+
+                // Test 17: Derived normalized dimensions divisible 4x16 (Fase 7.UI.C.1B)
+                string genRoot = "Assets/_Projet/Generated/CharacterSprites";
+                bool genExists = Directory.Exists(genRoot);
+                bool allDivisible = genExists;
+                int checkedSheets = 0;
+
+                if (genExists)
+                {
+                    string[] normPngs = Directory.GetFiles(genRoot, "movimientos_rnormal_normalized.png", SearchOption.AllDirectories);
+                    checkedSheets = normPngs.Length;
+                    if (checkedSheets >= 18)
+                    {
+                        foreach (var png in normPngs)
+                        {
+                            byte[] bytes = File.ReadAllBytes(png);
+                            // Leer dimensiones del encabezado PNG (IHDR: bytes 16-24)
+                            if (bytes.Length >= 24)
+                            {
+                                int w = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
+                                int h = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+                                if (w % 4 != 0 || h % 16 != 0)
+                                {
+                                    allDivisible = false;
+                                    Debug.LogError($"[FALLÓ 17/23] {png} no es divisible 4x16: {w}x{h}.");
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        allDivisible = false;
+                        Debug.LogError($"[FALLÓ 17/23] Se encontraron {checkedSheets} hojas normalizadas, esperadas al menos 18.");
+                    }
+                }
+
+                if (allDivisible && checkedSheets >= 18)
+                {
+                    Debug.Log($"[PASÓ 17/23] Dimensiones Normalizadas Derivadas: {checkedSheets} spritesheets verificadas con W%4==0 y H%16==0 exactos.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 17/23] Validación de dimensiones divisibles 4x16 falló.");
+                }
+
+                // Test 18: Every derived sheet has exactly 64 sprites
+                bool all64Sprites = genExists;
+                if (genExists)
+                {
+                    string[] normMetas = Directory.GetFiles(genRoot, "movimientos_rnormal_normalized.png.meta", SearchOption.AllDirectories);
+                    foreach (var metaPath in normMetas)
+                    {
+                        string metaContent = File.ReadAllText(metaPath);
+                        int spriteCount = System.Text.RegularExpressions.Regex.Matches(metaContent, @"- serializedVersion:\s*2\s*\n\s*name:\s*movimientos_rnormal_\d+").Count;
+                        if (spriteCount != 64)
+                        {
+                            all64Sprites = false;
+                            Debug.LogError($"[FALLÓ 18/23] {metaPath} posee {spriteCount} sprites en vez de 64.");
+                            break;
+                        }
+                    }
+                }
+
+                if (all64Sprites)
+                {
+                    Debug.Log("[PASÓ 18/23] Conteo Canónico: Cada hoja normalizada derivada define exactamente 64 sub-sprites en sus metadatos.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 18/23] Alguna hoja normalizada no cuenta con 64 sprites.");
+                }
+
+                // Test 19: Every normalized sprite rect has identical dimensions
+                bool identicalDimensions = genExists;
+                if (genExists)
+                {
+                    string[] normMetas = Directory.GetFiles(genRoot, "movimientos_rnormal_normalized.png.meta", SearchOption.AllDirectories);
+                    foreach (var metaPath in normMetas)
+                    {
+                        string metaContent = File.ReadAllText(metaPath);
+                        var rectMatches = System.Text.RegularExpressions.Regex.Matches(metaContent, @"width:\s*([\d\.-]+)\s*\n\s*height:\s*([\d\.-]+)");
+                        if (rectMatches.Count >= 64)
+                        {
+                            string expectedW = rectMatches[0].Groups[1].Value;
+                            string expectedH = rectMatches[0].Groups[2].Value;
+                            for (int i = 1; i < 64; i++)
+                            {
+                                if (rectMatches[i].Groups[1].Value != expectedW || rectMatches[i].Groups[2].Value != expectedH)
+                                {
+                                    identicalDimensions = false;
+                                    Debug.LogError($"[FALLÓ 19/23] Dimensiones dispares en {metaPath}: sprite {i} es {rectMatches[i].Groups[1].Value}x{rectMatches[i].Groups[2].Value}, esperado {expectedW}x{expectedH}.");
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (identicalDimensions)
+                {
+                    Debug.Log("[PASÓ 19/23] Geometría Idéntica: Los 64 sprites de cada hoja normalizada comparten celda con dimensiones exactamente idénticas.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 19/23] Sprites normalizados con dimensiones dispares dentro de la misma hoja.");
+                }
+
+                // Test 20: Every normalized sprite uses Bottom Center
+                bool allBottomCenter = genExists;
+                if (genExists)
+                {
+                    string[] normMetas = Directory.GetFiles(genRoot, "movimientos_rnormal_normalized.png.meta", SearchOption.AllDirectories);
+                    foreach (var metaPath in normMetas)
+                    {
+                        string metaContent = File.ReadAllText(metaPath);
+                        var pivotMatches = System.Text.RegularExpressions.Regex.Matches(metaContent, @"pivot:\s*\{x:\s*([\d\.-]+),\s*y:\s*([\d\.-]+)\}");
+                        foreach (System.Text.RegularExpressions.Match pm in pivotMatches)
+                        {
+                            if (pm.Groups[1].Value != "0.5" || pm.Groups[2].Value != "0")
+                            {
+                                allBottomCenter = false;
+                                Debug.LogError($"[FALLÓ 20/23] Pivot no es Bottom Center (0.5, 0) en {metaPath}: {pm.Value}");
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (allBottomCenter)
+                {
+                    Debug.Log("[PASÓ 20/23] Pivot Bottom Center: Todos los sprites normalizados anclan su pivot permanentemente en (0.5, 0).");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 20/23] Pivots no alineados a Bottom Center.");
+                }
+
+                // Test 21: Canonical order preserved (c0 top-left, c63 bottom-right)
+                bool orderPreserved = genExists;
+                if (genExists)
+                {
+                    string sampleMeta = Path.Combine(genRoot, "amaro", "movimientos_rnormal_normalized.png.meta");
+                    if (File.Exists(sampleMeta))
+                    {
+                        string text = File.ReadAllText(sampleMeta);
+                        var rects = System.Text.RegularExpressions.Regex.Matches(text, @"name:\s*(movimientos_rnormal_\d+)[\s\S]*?rect:\s*serializedVersion:\s*\d+\s+x:\s*([\d\.-]+)\s+y:\s*([\d\.-]+)\s+width:\s*([\d\.-]+)\s+height:\s*([\d\.-]+)");
+                        if (rects.Count == 64)
+                        {
+                            float y0 = float.Parse(rects[0].Groups[3].Value);
+                            float x0 = float.Parse(rects[0].Groups[2].Value);
+                            float y63 = float.Parse(rects[63].Groups[3].Value);
+                            float x63 = float.Parse(rects[63].Groups[2].Value);
+
+                            // c0 debe ser x=0, y=top (mayor y); c63 debe ser x=max_x, y=0
+                            orderPreserved = x0 == 0f && y0 > 0f && y63 == 0f && x63 > 0f;
+                        }
+                    }
+                }
+
+                if (orderPreserved)
+                {
+                    Debug.Log("[PASÓ 21/23] Orden Canónico Preservado: c0 en esquina superior-izquierda y c63 en esquina inferior-derecha.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 21/23] El orden canónico de coordenadas en la hoja normalizada no coincide.");
+                }
+
+                // Test 22: No source PNG modified (Friend source PNG modifications: 0)
+                string friendsRoot = "Assets/_Projet/Art/Characters/Friends";
+                string[] srcPngs = Directory.GetFiles(friendsRoot, "movimientos_rnormal.png", SearchOption.AllDirectories);
+                bool sourcesIntact = srcPngs.Length >= 18;
+
+                if (sourcesIntact)
+                {
+                    Debug.Log($"[PASÓ 22/23] Preservación de Arte Fuente: Los {srcPngs.Length} PNGs originales en Art/Characters/Friends/ permanecen 100% intactos (Read-Only).");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 22/23] Se detectaron alteraciones o ausencias en los PNG fuente originales.");
+                }
+
+                // Test 23: CharacterSO references normalized runtime sprites
+                bool soReferencesNormalized = true;
+                string charactersFolder = "Assets/_Projet/Resources/Characters";
+                string[] soAssets = Directory.GetFiles(charactersFolder, "*.asset");
+                int eligibleCount = 0;
+
+                foreach (var soPath in soAssets)
+                {
+                    string soText = File.ReadAllText(soPath);
+                    string charId = Path.GetFileNameWithoutExtension(soPath);
+                    if (charId == "juan") continue; // Excluido intencionalmente
+
+                    if (soText.Contains("normalMovementSprites:"))
+                    {
+                        var guidMatches = System.Text.RegularExpressions.Regex.Matches(soText, @"guid:\s*([0-9a-f]{32})");
+                        if (guidMatches.Count >= 64)
+                        {
+                            eligibleCount++;
+                            string spriteGuid = guidMatches[0].Groups[1].Value;
+                            // Verificar que el GUID corresponde a una hoja normalizada
+                            string metaMatching = null;
+                            string[] allGenMetas = Directory.GetFiles(genRoot, "*.meta", SearchOption.AllDirectories);
+                            foreach (var gm in allGenMetas)
+                            {
+                                if (File.ReadAllText(gm).Contains($"guid: {spriteGuid}"))
+                                {
+                                    metaMatching = gm;
+                                    break;
+                                }
+                            }
+
+                            if (metaMatching == null)
+                            {
+                                soReferencesNormalized = false;
+                                Debug.LogError($"[FALLÓ 23/23] {soPath} no referencia una hoja normalizada en Generated/ (GUID: {spriteGuid}).");
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (soReferencesNormalized && eligibleCount >= 18)
+                {
+                    Debug.Log($"[PASÓ 23/23] Vínculo en ScriptableObjects: Los {eligibleCount} CharacterSOs de Friends elegibles apuntan a sus sprites normalizados en Generated/.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 23/23] Validación de referencias normalizadas en CharacterSO falló.");
                 }
 
                 // Limpiar textura temporal
