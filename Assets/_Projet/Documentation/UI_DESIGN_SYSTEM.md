@@ -267,6 +267,36 @@
 * **Auditoría Visual de Frames**:
   * Ventana en Editor: `Tools > Villa del Chef > Characters > Audit Normal Movement Frames`. Permite previsualizar visualmente los 64 frames organizados por filas de animación y generar Contact Sheets de QA.
 
+---
 
+## 15. Calibración Per-Character & Separación Lógica/Visual (Fase 7.UI.C.1D)
 
+* **Principio de Geometría Heterogénea**:
+  * Se prohíbe imponer una configuración de corte global uniforme a todos los personajes. Cada Friend tiene proporciones, resoluciones y conteo de filas físicas propios.
+* **Perfil Persistente por Personaje (`CharacterSpriteExtractionProfile`)**:
+  * Ubicación: `Assets/_Projet/Generated/CharacterProfiles/{friend}_sprite_profile.asset`.
+  * Define de manera soberana cómo extraer, alinear, normalizar y visualizar los frames de ese amigo.
+* **Separación Obligatoria entre Posición Lógica y Posición Visual**:
+  ```text
+  AmbientCharacterActor
+  │
+  ├── ActorRoot (RectTransform)
+  │     Posición lógica del NPC sobre el suelo (anchoredPosition = path position)
+  │     pivot = (0.5, 0.0) [Bottom Center / Pies]
+  │     localScale = Factor de profundidad según coordenada Y
+  │
+  └── VisualRoot (RectTransform)
+        localPosition = profile.globalVisualOffset (ajuste visual individual)
+        sizeDelta = visualSize
+        └── CharacterImage (Image)
+              sprite = frame animado actual
+  ```
+  * **Regla de Oro**: La ruta de navegación mueve exclusivamente `ActorRoot`. Cambiar frames del 0 al 63 o modificar `visualOffset` **jamás altera la posición de `ActorRoot`**.
+* **Escala Corporal Basada en `ReferenceBodyPixelHeight`**:
+  * `AmbientCharacterActor` escala según la estatura anatómica real del personaje (`targetBodyHeight / profile.bodyReferenceHeight`), no ciegamente por la altura del canvas del sprite.
+  * Homogeneiza la altura aparente a ~120-125 px en primer plano y ~80-90 px al fondo de la plaza entre todos los personajes.
+* **Extracción Celular 2D Contorneada**:
+  * Detección de valles de corte exactos entre pies y cabezas contiguas.
+  * Extracción del cuerpo humano completo (cabeza, torso, extremidades, accesorios) con margen transparente de 8 px.
+  * Respeto estricto a las filas reales: Alex (13 filas, 52 frames), Andrés Arica (10 filas, 40 frames), restantes 16 amigos (16 filas, 64 frames).
 

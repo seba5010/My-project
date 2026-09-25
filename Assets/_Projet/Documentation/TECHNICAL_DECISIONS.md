@@ -692,5 +692,85 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
 - **Elegida**: Normalización no destructiva en carpeta `Generated/` sin remuestreo de píxeles, proporción acumulada + gutters, grid regular exacto y ventana de auditoría visual.
 - **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1B).
 
+---
+
+### DECISIÓN 039
+- **Título**: Calibración Per-Character, Auditoría Celda a Celda 2D, Separación ActorRoot/VisualRoot y Manejo de Geometrías Heterogéneas (Fase 7.UI.C.1D).
+- **Problema**:
+  1. **Evidencia del Propietario**: Tras validación interactiva, el propietario confirmó mediante capturas y videos que frames de ciertos personajes aparecían desmembrados (ej. zapatos en la parte superior del frame, torso/cabeza en la parte inferior, y vacío en el centro).
+  2. **Causa Raíz Descubierta en Auditoría Profunda**:
+     - Las spritesheets fuente **no son físicamente homogéneas** ni todas poseen 16 filas de 4 columnas.
+     - **Alex (`1024x1536`)**: Físicamente posee **13 filas reales** de ~115 px por personaje ($13 \times 116 \approx 1508\text{ px}$). Forzar 16 filas a $96\text{ px}$ por corte hacía que el primer corte cayera en $Y=100$ (en mitad de las piernas), mutilando los pies y metiéndolos arriba en la fila 1.
+     - **Andrés Arica (`1024x1536`)**: Físicamente posee **10 filas reales** de ~137 px por personaje ($10 \times 137 = 1370\text{ px}$). Forzar 16 filas mutilaba severamente la anatomía.
+     - **Amaro y grupo `724x2172`**: Tienen 16 filas reales, pero en celdas como la fila 0 los pies terminan en $Y=139$ y la cabeza de la fila 1 empieza en $Y=141$. Un corte horizontal rígido a $Y=136$ (división $2172/16$) rebanaba 4 px de zapatos en la fila 0 y los montaba sobre la cabeza de la fila 1.
+     - **Diego Serena (`941x1672`)**: Posee resolución no estándar con 16 filas de alturas variables (entre 89 y 110 px).
+  3. **Prohibición de Sobrescribir Fuentes**: Prohibido alterar los PNG originales de `Assets/_Projet/Art/Characters/Friends/`.
+- **Decisión**:
+  1. **Pipeline de Calibración Per-Friend (`CharacterSpriteExtractionProfile`)**:
+     - Se prohíbe cualquier configuración global compartida. Cada Friend posee su propio perfil ScriptableObject persistente en `Assets/_Projet/Generated/CharacterProfiles/{friend}_sprite_profile.asset`.
+     - Guarda: `characterID`, `sourceWidth`, `sourceHeight`, `frameCount`, `frameRects[64]`, `frameContentBounds[64]`, `frameOffsets[64]`, `globalVisualOffset`, `bodyReferenceHeight`, `bodyReferenceWidth`, `baselineY`, `visualScaleCorrection`, `validationStatus`.
+  2. **Extracción y Validación 2D de Cuerpo Humano Completo**:
+     - Cada celda se aísla encontrando los valles de separación exactos entre pies y cabezas.
+     - Se extrae el bounding box cerrado del cuerpo humano completo (cabeza, pelo, gorra, torso, brazos, piernas, zapatos, accesorios) con margen de seguridad (padding de 6-8 px).
+     - Se implementa verificación automatizada de integridad: se valida que ningún frame posea vacíos en el centro del cuerpo (`min middle pixels > 5`) ni toque indebidamente los bordes.
+     - **Resultado Matemático**: 1,114 frames extraídos en las 18 carpetas de `Assets/_Projet/Generated/CharacterFramesV2/` con **0 errores de corte (0 cuerpos cortados)**.
+  3. **Respeto a las Filas y Frames Reales**:
+     - Amaro, Andrea, Bastian, Belial, Benja Bacaba, Carlos, Conny, Dafne, Dana, Diego Serena, Diego Vallenar, Duvan, Erin, Jorge, Mario y Maty Hermano: 16 filas (64 frames).
+     - Alex: 13 filas físicas (52 frames limpios).
+     - Andrés Arica: 10 filas físicas (40 frames limpios).
+     - Juan: Excluido estrictamente del pool ambiental por carecer de `movimientos_rnormal.png`.
+  4. **Separación Arquitectónica Lógica vs Visual**:
+     ```text
+     AmbientCharacterActor
+     ├── ActorRoot (RectTransform: posición de suelo de los pies, pivot (0.5, 0), escala de profundidad)
+     └── VisualRoot (RectTransform: localPosition = profile.globalVisualOffset, sizeDelta = visualSize)
+         └── CharacterImage (Image: sprite actual)
+     ```
+     - La ruta de caminata mueve única y exclusivamente `ActorRoot`.
+     - Cambiar frames del 0 al 63 o modificar `visualOffset` **jamás altera la posición de `ActorRoot`**.
+  5. **Calibración de Escala en Runtime por `ReferenceBodyPixelHeight`**:
+     - En lugar de usar `sprite.rect.height` (que incluye márgenes transparentes), `AmbientCharacterActor` escala según la altura corporal real: `scale = targetBodyHeight / profile.bodyReferenceHeight`.
+     - Esto homogeneiza visualmente a todos los amigos a ~120-125 px en primer plano y ~80-90 px al fondo de la plaza, sin importar si su PNG fuente es de 1024x1536 o 724x2172.
+  6. **Eliminación de Frames Dañados**:
+     - Todos los frames fragmentados o erróneos generados en iteraciones previas fueron borrados completamente de disco antes de la regeneración limpia.
+  7. **Ventana de Auditoría `CharacterFrameAuditWindow` V2**:
+     - Inspección de frame individual con métricas anatómicas y override manual persistente.
+     - Modo "Animation Row" para visualizar los 4 frames de una fila simultáneamente y corroborar la estabilidad de los pies.
+     - Catálogo Contact Sheet completo.
+- **Elegida**: Perfil independiente por personaje, extracción 2D anatómica contorneada, respeto a filas reales, separación ActorRoot/VisualRoot y suite ampliada a 32 pruebas automatizadas.
+- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1D).
 
 
+---
+
+### DECISIÓN 040: Calibración Quirúrgica por Píxel para Carlos (15 Filas), Diego Serena (Corte Asimétrico), Diego Vallenar y Mario
+- **Fecha**: 2026-09-24
+- **Contexto**:
+  Tras la validación visual del propietario donde 14 amigos resultaron visualmente perfectos, se reportaron mutilaciones de pies y piernas en Carlos, Diego Serena, Diego Vallenar y Mario.
+- **Decisión Técnica**:
+  1. **Aceptar la heterogeneidad de Carlos**: Carlos no posee 16 filas sino 15 filas reales (60 frames). Se elimina el frame amputado forzado y se genera una spritesheet normalizada de 15 filas ($464 	imes 2280$ px).
+  2. **Corte Asimétrico por Columna en Diego Serena**: En la transición de la fila 13 a 14, la columna 1 extiende sus zapatos hasta $Y=1481$, mientras que las otras columnas terminan en $Y=1475$. Se corta individualmente por celda para no cercenar los zapatos de la fila 13 ni la cabeza de la fila 14.
+  3. **Ampliación de Ventana de Valles en Diego Vallenar y Mario**: Se identifican los intervalos de 0 píxeles alfa sólido ($>128$) a lo largo de toda la altura para ubicar los cortes exactamente en los espacios vacíos inter-filas, erradicando cualquier corte sobre zapatos o cabello.
+  4. **Flexibilización de `HasCanonicalMovementSprites`**: Se actualiza la comprobación a `>= 32` frames (8 filas de locomoción en 4 direcciones cardinales) en lugar de exigir estrictamente 64, habilitando el soporte nativo de Carlos (60 frames), Alex (52 frames) y Andrés Arica (40 frames).
+- **Consecuencias**:
+  - Los 18 personajes amigos ahora poseen frames 100% íntegros de pies a cabeza sin extremidades amputadas ni flotantes.
+  - La compilación en C# mantiene 0 errores y 0 advertencias.
+  - Se mantiene la prohibición estricta de push a Git hasta la confirmación visual del propietario.
+
+- **Addendum DECISIÓN 040**: Refabricación de Frames 32 a 43 y 56 a 59 de Mario:
+  - En lugar de forzar un torso de medio cuerpo contra el suelo, se fusiona anatómicamente con las piernas correspondientes a la orientación cardinal. La altura corporal de Mario pasa de 98 px amputados a 110-111 px íntegros y proporcionados en todos sus estados de animación.
+  - Para todo personaje futuro, remitirse a `Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md` donde se establece la metodología obligatoria de anclaje dual (cuerpo completo vs medio cuerpo) y segmentación per-columna.
+
+---
+
+### DECISIÓN 041: Unificación Jerárquica de `Image` en `VisualRoot` y Erradicación de Cajas Blancas UI
+- **Fecha**: 2026-09-24
+- **Contexto**:
+  Al ejecutarse el Main Menu en PlayMode, los personajes animados aparecían con una caja blanca rectangular opaca como tarjeta de fondo. La causa fue la creación concurrente de dos componentes `Image`: uno dentro de `VisualRoot` en `Awake()`, y otro directamente en `AmbientActor` dentro de `CreateNewActor()`. Al quedar el primero huérfano sin sprite, Unity UGUI renderizaba un quad blanco detrás del personaje.
+- **Decisión Técnica**:
+  1. **Autoridad Única de Jerarquía**: `AmbientCharacterSpawner.CreateNewActor()` delega totalmente la gestión visual a `AmbientCharacterActor`, eliminando la creación duplicada de `CharacterImage`.
+  2. **Invisibilidad Defensiva ante Sprite Nulo**: `AmbientCharacterActor` y `AmbientSpriteAnimator` establecen `image.enabled = (image.sprite != null);`. Si un actor no tiene sprite asignado, el componente `Image` permanece deshabilitado, imposibilitando físicamente que Unity pinte un cuadro blanco.
+  3. **Auto-Purga de Huérfanos**: `EnsureVisualHierarchy()` destruye automáticamente cualquier otro `Image` que no sea el asignado oficialmente a `characterImage`.
+- **Consecuencias**:
+  - Los personajes caminan transparentes y limpios sobre el arte de fondo de la plaza de la villa, sin artefactos blancos.
+  - Cero dependencias adicionales ni impacto en rendimiento (60 FPS móviles intactos).

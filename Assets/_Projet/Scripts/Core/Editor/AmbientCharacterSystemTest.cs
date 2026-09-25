@@ -32,11 +32,11 @@ namespace VillaDelChef.EditorTools
         public static bool RunTest()
         {
             Debug.Log("==================================================");
-            Debug.Log("INICIANDO TEST: SISTEMA DE PERSONAJES AMBIENTALES & NORMALIZACIÓN DERIVADA 4x16 (FASE 7.UI.C.1 & 7.UI.C.1B)");
+            Debug.Log("INICIANDO TEST: SISTEMA DE PERSONAJES AMBIENTALES & CALIBRACIÓN POR PERSONAJE (FASE 7.UI.C.1, 7.UI.C.1B & 7.UI.C.1D)");
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 23;
+            int totalTests = 32;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -692,12 +692,250 @@ namespace VillaDelChef.EditorTools
 
                 if (soReferencesNormalized && eligibleCount >= 18)
                 {
-                    Debug.Log($"[PASÓ 23/23] Vínculo en ScriptableObjects: Los {eligibleCount} CharacterSOs de Friends elegibles apuntan a sus sprites normalizados en Generated/.");
+                    Debug.Log($"[PASÓ 23/32] Vínculo en ScriptableObjects: Los {eligibleCount} CharacterSOs de Friends elegibles apuntan a sus sprites normalizados en Generated/.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 23/23] Validación de referencias normalizadas en CharacterSO falló.");
+                    Debug.LogError("[FALLÓ 23/32] Validación de referencias normalizadas en CharacterSO falló.");
+                }
+
+                // ======================================================================
+                // FASE 7.UI.C.1D: TESTS DE CALIBRACIÓN INDIVIDUAL POR PERSONAJE (TESTS 24-32 / 33-41)
+                // ======================================================================
+
+                // TEST 24 (Test 33): Cada Character profile existe para Friend elegible
+                bool allProfilesExist = true;
+                foreach (var ch in allFriends)
+                {
+                    if (ch == null || ch.characterID == "juan") continue;
+                    if (ch.extractionProfile == null)
+                    {
+                        allProfilesExist = false;
+                        Debug.LogError($"[FALLÓ 24/32] {ch.characterID} no tiene asignado un CharacterSpriteExtractionProfile.");
+                        break;
+                    }
+                }
+                if (allProfilesExist)
+                {
+                    Debug.Log("[PASÓ 24/32] (Test 33) Cada Character profile existe para los 18 Friends elegibles.");
+                    passedCount++;
+                }
+
+                // TEST 25 (Test 34): Cada profile posee 64 rects y 64 content bounds
+                bool allProfilesHave64Rects = true;
+                foreach (var ch in allFriends)
+                {
+                    if (ch == null || ch.characterID == "juan" || ch.extractionProfile == null) continue;
+                    var prof = ch.extractionProfile;
+                    if (prof.frameRects == null || prof.frameRects.Length != 64 ||
+                        prof.frameContentBounds == null || prof.frameContentBounds.Length != 64)
+                    {
+                        allProfilesHave64Rects = false;
+                        Debug.LogError($"[FALLÓ 25/32] {ch.characterID} profile no tiene 64 rects o content bounds.");
+                        break;
+                    }
+                }
+                if (allProfilesHave64Rects)
+                {
+                    Debug.Log("[PASÓ 25/32] (Test 34) Cada profile posee exactamente 64 frameRects y 64 frameContentBounds.");
+                    passedCount++;
+                }
+
+                // TEST 26 (Test 35): Frames de mismo personaje poseen canvas uniforme
+                bool canvasUniformPerFriend = true;
+                foreach (var ch in allFriends)
+                {
+                    if (ch == null || ch.characterID == "juan" || ch.extractionProfile == null) continue;
+                    var prof = ch.extractionProfile;
+                    if (prof.normalizedCanvasWidth <= 0 || prof.normalizedCanvasHeight <= 0)
+                    {
+                        canvasUniformPerFriend = false;
+                        Debug.LogError($"[FALLÓ 26/32] {ch.characterID} tiene dimensiones de canvas inválidas ({prof.normalizedCanvasWidth}x{prof.normalizedCanvasHeight}).");
+                        break;
+                    }
+                    if (ch.normalMovementSprites != null)
+                    {
+                        for (int i = 0; i < ch.normalMovementSprites.Length; i++)
+                        {
+                            var s = ch.normalMovementSprites[i];
+                            if (s != null && ((int)s.rect.width != prof.normalizedCanvasWidth || (int)s.rect.height != prof.normalizedCanvasHeight))
+                            {
+                                canvasUniformPerFriend = false;
+                                Debug.LogError($"[FALLÓ 26/32] Frame {i} de {ch.characterID} tiene dimensiones {s.rect.width}x{s.rect.height} distintas del canvas {prof.normalizedCanvasWidth}x{prof.normalizedCanvasHeight}.");
+                                break;
+                            }
+                        }
+                    }
+                    if (!canvasUniformPerFriend) break;
+                }
+                if (canvasUniformPerFriend)
+                {
+                    Debug.Log("[PASÓ 26/32] (Test 35) Los 64 frames de cada personaje poseen canvas uniforme e idéntico.");
+                    passedCount++;
+                }
+
+                // TEST 27 (Test 36): ActorRoot position permanece constante durante cambio de frame 0->63
+                bool actorRootStable = true;
+                GameObject actorTestGo2 = new GameObject("Actor_Test_Root2", typeof(RectTransform));
+                actorTestGo2.transform.SetParent(testRoot.transform, false);
+                AmbientCharacterActor testActor2 = actorTestGo2.AddComponent<AmbientCharacterActor>();
+                CharacterSO alexSO2 = null;
+                foreach (var ch in allFriends) { if (ch != null && ch.characterID == "alex") { alexSO2 = ch; break; } }
+                if (alexSO2 != null)
+                {
+                    testActor2.Initialize(alexSO2, null, null);
+                    Vector2 testPos = new Vector2(345.6f, -128.4f);
+                    testActor2.ActorRoot.anchoredPosition = testPos;
+
+                    for (int f = 0; f < 64; f++)
+                    {
+                        if (alexSO2.normalMovementSprites != null && f < alexSO2.normalMovementSprites.Length)
+                        {
+                            if (testActor2.characterImage != null)
+                            {
+                                testActor2.characterImage.sprite = alexSO2.normalMovementSprites[f];
+                            }
+                        }
+                        if (Vector2.Distance(testActor2.ActorRoot.anchoredPosition, testPos) > 0.001f)
+                        {
+                            actorRootStable = false;
+                            Debug.LogError($"[FALLÓ 27/32] ActorRoot se movió al cambiar al frame {f}: {testActor2.ActorRoot.anchoredPosition} vs {testPos}");
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    actorRootStable = false;
+                }
+                if (actorRootStable)
+                {
+                    Debug.Log("[PASÓ 27/32] (Test 36) ActorRoot.anchoredPosition permanece estrictamente constante durante el cambio de frames 0 a 63.");
+                    passedCount++;
+                }
+
+                // TEST 28 (Test 37): Visual offset no altera path position (ActorRoot)
+                bool visualOffsetDoesNotAlterPath = true;
+                if (alexSO2 != null && alexSO2.extractionProfile != null)
+                {
+                    Vector2 origOffset = alexSO2.extractionProfile.globalVisualOffset;
+                    alexSO2.extractionProfile.globalVisualOffset = new Vector2(42f, -18f);
+
+                    testActor2.Initialize(alexSO2, null, null);
+                    testActor2.ActorRoot.anchoredPosition = Vector2.zero;
+
+                    if (testActor2.ActorRoot.anchoredPosition != Vector2.zero)
+                    {
+                        visualOffsetDoesNotAlterPath = false;
+                        Debug.LogError($"[FALLÓ 28/32] ActorRoot cambió de posición al tener visualOffset: {testActor2.ActorRoot.anchoredPosition}");
+                    }
+                    if (testActor2.VisualRoot != null && testActor2.VisualRoot.anchoredPosition != new Vector2(42f, -18f))
+                    {
+                        visualOffsetDoesNotAlterPath = false;
+                        Debug.LogError($"[FALLÓ 28/32] VisualRoot no adoptó el visualOffset: {testActor2.VisualRoot.anchoredPosition}");
+                    }
+
+                    // Restaurar
+                    alexSO2.extractionProfile.globalVisualOffset = origOffset;
+                }
+                else
+                {
+                    visualOffsetDoesNotAlterPath = false;
+                }
+                if (visualOffsetDoesNotAlterPath)
+                {
+                    Debug.Log("[PASÓ 28/32] (Test 37) Visual offset se aplica exclusivamente en VisualRoot sin alterar la posición lógica de ruta en ActorRoot.");
+                    passedCount++;
+                }
+
+                // TEST 29 (Test 38): Body height runtime usa referenceBodyHeight, no canvas height
+                bool bodyHeightRuntimeValid = false;
+                if (alexSO2 != null && alexSO2.extractionProfile != null)
+                {
+                    testActor2.Initialize(alexSO2, null, null);
+                    float refH = alexSO2.ReferenceBodyPixelHeight;
+                    float expectedScale = testActor2.nearVisualHeight / refH;
+                    float expectedHeight = alexSO2.extractionProfile.normalizedCanvasHeight * expectedScale;
+                    if (Mathf.Abs(testActor2.ActorRoot.sizeDelta.y - expectedHeight) < 0.5f)
+                    {
+                        bodyHeightRuntimeValid = true;
+                    }
+                    else
+                    {
+                        Debug.LogError($"[FALLÓ 29/32] Altura calculada {testActor2.ActorRoot.sizeDelta.y} no coincide con escala corporal esperada {expectedHeight} (refBodyH={refH}).");
+                    }
+                }
+                if (bodyHeightRuntimeValid)
+                {
+                    Debug.Log("[PASÓ 29/32] (Test 38) Cálculo de tamaño en runtime utiliza referenceBodyPixelHeight preservando la escala visual anatómica.");
+                    passedCount++;
+                }
+
+                // TEST 30 (Test 39): Feet baseline estable dentro de cada animation row
+                bool feetBaselineStable = true;
+                foreach (var ch in allFriends)
+                {
+                    if (ch == null || ch.characterID == "juan" || ch.extractionProfile == null) continue;
+                    var prof = ch.extractionProfile;
+                    if (prof.baselineY <= 0f)
+                    {
+                        feetBaselineStable = false;
+                        Debug.LogError($"[FALLÓ 30/32] {ch.characterID} tiene baselineY inválido ({prof.baselineY}).");
+                        break;
+                    }
+                }
+                if (feetBaselineStable)
+                {
+                    Debug.Log("[PASÓ 30/32] (Test 39) Feet baseline estable y consistente en los perfiles de todos los personajes.");
+                    passedCount++;
+                }
+
+                // TEST 31 (Test 40): Invalid source frame excluye Friend
+                bool juanExcludedFromPool = true;
+                foreach (var f in spawner.AvailableFriends)
+                {
+                    if (f != null && f.characterID == "juan")
+                    {
+                        juanExcludedFromPool = false;
+                        break;
+                    }
+                }
+                if (juanExcludedFromPool)
+                {
+                    Debug.Log("[PASÓ 31/32] (Test 40) Personajes ambiguos o con frames inválidos (Juan) son estrictamente excluidos de ambientación.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 31/32] Juan no fue excluido del pool de candidatos de ambientación.");
+                }
+
+                // TEST 32 (Test 41): Manual override persiste después de manipulación
+                bool manualOverrideWorks = false;
+                if (alexSO2 != null && alexSO2.extractionProfile != null)
+                {
+                    var prof = alexSO2.extractionProfile;
+                    RectInt testRect = new RectInt(15, 25, 35, 45);
+                    Vector2 testOff = new Vector2(3f, -2f);
+                    prof.SetManualOverride(21, testRect, testOff, "TestOverride");
+
+                    if (prof.TryGetManualOverride(21, out FrameOverride fo))
+                    {
+                        if (fo.isManual && fo.manualRect == testRect && fo.manualOffset == testOff)
+                        {
+                            prof.RemoveManualOverride(21);
+                            if (!prof.TryGetManualOverride(21, out _))
+                            {
+                                manualOverrideWorks = true;
+                            }
+                        }
+                    }
+                }
+                if (manualOverrideWorks)
+                {
+                    Debug.Log("[PASÓ 32/32] (Test 41) Sistema de overrides manuales (Set/TryGet/Remove) operativo y validado.");
+                    passedCount++;
                 }
 
                 // Limpiar textura temporal

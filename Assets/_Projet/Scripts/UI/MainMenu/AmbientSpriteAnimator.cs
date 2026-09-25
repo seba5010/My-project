@@ -162,12 +162,17 @@ namespace VillaDelChef.UI.MainMenu
 
         private void ApplyCurrentFrame()
         {
-            if (targetImage != null && currentFrames != null && currentFrames.Length > 0 && currentFrameIndex >= 0 && currentFrameIndex < currentFrames.Length)
+            if (targetImage != null)
             {
-                Sprite s = currentFrames[currentFrameIndex];
-                if (s != null)
+                if (currentFrames != null && currentFrames.Length > 0 && currentFrameIndex >= 0 && currentFrameIndex < currentFrames.Length)
                 {
+                    Sprite s = currentFrames[currentFrameIndex];
                     targetImage.sprite = s;
+                    targetImage.enabled = (s != null);
+                }
+                else
+                {
+                    targetImage.enabled = false;
                 }
             }
         }
@@ -192,6 +197,7 @@ namespace VillaDelChef.UI.MainMenu
             if (targetImage != null)
             {
                 targetImage.sprite = null;
+                targetImage.enabled = false;
             }
         }
     }

@@ -21,6 +21,7 @@ MonoBehaviour:
   blackChefPreview: {fileID: 21300000, guid: a297429a6d158b34a917c4f4b994d984, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: 534ed28173cee404bb4684919fb8f961, type: 3}
   portrait: {fileID: 21300000, guid: abb1377dbc19f7241bd57e1f16e2991f, type: 3}
+  extractionProfile: {fileID: 11400000, guid: 61e1f7090c8c35576c4980cd885e38e9, type: 2}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
   - {fileID: 2536337171482009168, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
@@ -28,7 +29,7 @@ MonoBehaviour:
   - {fileID: -6898353574901670361, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
   - {fileID: -7819990299459115273, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
   - {fileID: -8817101459667475407, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
-  - {fileID: 4728367602406547543, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
+  - {fileID: 472836760240654743, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
   - {fileID: -356273595889482311, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
   - {fileID: -7064603823503570281, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}
   - {fileID: 9126230546945581991, guid: 5612ae7c36dcbdc9218c22123a276a41, type: 3}

@@ -8,23 +8,49 @@ using VillaDelChef.ScriptableObjects;
 namespace VillaDelChef.Core.Editor
 {
     /// <summary>
-    /// Herramienta de Auditoría e Inspección Visual de Frames 4x16 (Fase 7.UI.C.1B).
-    /// Permite inspeccionar en Editor los 64 fotogramas de cualquier Friend,
-    /// verificando visualmente que cada celda contenga un cuerpo humano completo sin cortes.
+    /// Herramienta de Auditoría e Inspección Visual de Frames V2 (Fase 7.UI.C.1D).
+    /// Permite inspeccionar frame a frame y por filas de animación (4 frames simultáneos),
+    /// visualizar métricas de cuerpo (Body BBox, Feet Y, Center X, Visual Offset),
+    /// y aplicar o persistir overrides manuales por personaje sin alterar los PNGs fuente.
     /// </summary>
     public class CharacterFrameAuditWindow : EditorWindow
     {
+        private enum AuditMode
+        {
+            SingleFrame,
+            AnimationRow,
+            All64Frames
+        }
+
+        private AuditMode currentMode = AuditMode.SingleFrame;
         private CharacterSO selectedCharacter;
-        private Vector2 scrollPos;
         private int selectedIndex = 0;
         private string[] characterNames = new string[0];
         private CharacterSO[] allCharacters = new CharacterSO[0];
+        private Vector2 scrollPos;
+
+        // Single Frame Inspection state
+        private int currentFrameIndex = 0;
+        private bool isEditingManual = false;
+        private RectInt manualRectEdit;
+        private Vector2 manualOffsetEdit;
+
+        // Animation Row state
+        private int selectedRow = 0;
+
+        private static readonly string[] StateNames = new string[]
+        {
+            "IdleDown (0-3)", "WalkDown (4-7)", "IdleUp (8-11)", "WalkUp (12-15)",
+            "IdleLeft (16-19)", "WalkLeft (20-23)", "IdleRight (24-27)", "WalkRight (28-31)",
+            "CookDown (32-35)", "CookUp (36-39)", "CookLeft (40-43)", "CookRight (44-47)",
+            "Think (48-51)", "Pickup (52-55)", "Carry_Serve (56-59)", "Celebrate (60-63)"
+        };
 
         [MenuItem("Tools/Villa del Chef/Characters/Audit Normal Movement Frames", priority = 30)]
         public static void OpenWindow()
         {
-            var win = GetWindow<CharacterFrameAuditWindow>("Frame Integrity Audit (4x16)");
-            win.minSize = new Vector2(500, 600);
+            var win = GetWindow<CharacterFrameAuditWindow>("Frame Audit V2");
+            win.minSize = new Vector2(620, 680);
             win.LoadCharacters();
             win.Show();
         }
@@ -53,8 +79,8 @@ namespace VillaDelChef.Core.Editor
 
         private void OnGUI()
         {
-            EditorGUILayout.LabelField("Auditoría de Integridad Visual de Fotogramas (4x16)", EditorStyles.boldLabel);
-            EditorGUILayout.HelpBox("Verifica que cada uno de los 64 fotogramas contenga un cuerpo completo sin cortes en cabeza, torso ni piernas.", MessageType.Info);
+            EditorGUILayout.LabelField("Auditoría y Normalización de Frames V2 (Fase 7.UI.C.1D)", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Calibración individual por personaje: separa ActorRoot (posición lógica) de VisualRoot (offset/escala) y valida cuerpo completo.", MessageType.Info);
 
             if (allCharacters == null || allCharacters.Length == 0)
             {
@@ -63,111 +89,240 @@ namespace VillaDelChef.Core.Editor
                 return;
             }
 
-            int newIndex = EditorGUILayout.Popup("Seleccionar Personaje:", selectedIndex, characterNames);
+            EditorGUILayout.BeginHorizontal();
+            int newIndex = EditorGUILayout.Popup("Personaje:", selectedIndex, characterNames);
             if (newIndex != selectedIndex || selectedCharacter == null)
             {
                 selectedIndex = newIndex;
                 selectedCharacter = allCharacters[selectedIndex];
+                isEditingManual = false;
             }
+            if (GUILayout.Button("Recargar", GUILayout.Width(70))) LoadCharacters();
+            EditorGUILayout.EndHorizontal();
 
             if (selectedCharacter == null) return;
 
-            EditorGUILayout.Space(6);
-            bool has64 = selectedCharacter.HasCanonicalMovementSprites;
-            EditorGUILayout.LabelField($"Character ID: {selectedCharacter.characterID} | Frames Canónicos: {(has64 ? "64 [OK]" : $"{selectedCharacter.normalMovementSprites?.Length ?? 0} [INCOMPLETO]")}");
-
-            if (has64 && selectedCharacter.normalMovementSprites[0] != null)
+            var profile = selectedCharacter.extractionProfile;
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField($"Character ID: {selectedCharacter.characterID} | Ambient Eligible: {(profile != null && profile.ambientEligible ? "YES [PASS]" : "NO/REVIEW")}");
+            if (profile != null)
             {
-                var s0 = selectedCharacter.normalMovementSprites[0];
-                EditorGUILayout.LabelField($"Dimensiones de Celda: {s0.rect.width} x {s0.rect.height} px | Textura: {s0.texture?.width} x {s0.texture?.height} px");
+                EditorGUILayout.LabelField($"Source: {profile.sourceWidth} x {profile.sourceHeight} px | Canvas Normalizado: {profile.normalizedCanvasWidth} x {profile.normalizedCanvasHeight} px");
+                EditorGUILayout.LabelField($"Reference Body: {profile.bodyReferenceHeight:F1}h x {profile.bodyReferenceWidth:F1}w px | Feet Baseline: y={profile.baselineY:F1}");
             }
+            else
+            {
+                EditorGUILayout.HelpBox("Este personaje no cuenta con un CharacterSpriteExtractionProfile asignado.", MessageType.Warning);
+            }
+            EditorGUILayout.EndVertical();
 
+            EditorGUILayout.Space(4);
+            currentMode = (AuditMode)GUILayout.Toolbar((int)currentMode, new string[] { "Frame Individual (Override)", "Fila de Animación (4 Frames)", "Catálogo 64 Frames" });
             EditorGUILayout.Space(6);
+
             scrollPos = EditorGUILayout.BeginScrollView(scrollPos);
 
-            string[] rowTitles = new string[]
+            switch (currentMode)
             {
-                "Fila 0: Idle Down (Rostro/Frente)",
-                "Fila 1: Walk Down (Caminata Frente)",
-                "Fila 2: Idle Up (Espalda)",
-                "Fila 3: Walk Up (Caminata Espalda)",
-                "Fila 4: Idle Left (Perfil Izquierdo)",
-                "Fila 5: Walk Left (Caminata Izquierda)",
-                "Fila 6: Idle Right (Perfil Derecho)",
-                "Fila 7: Walk Right (Caminata Derecha)",
-                "Fila 8: Cook Down",
-                "Fila 9: Cook Up",
-                "Fila 10: Cook Left",
-                "Fila 11: Cook Right",
-                "Fila 12: Think (Reflexión/Pausa)",
-                "Fila 13: Pickup",
-                "Fila 14: Carry / Serve",
-                "Fila 15: Celebrate (Festejo)"
-            };
-
-            for (int r = 0; r < 16; r++)
-            {
-                EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField(rowTitles[r], EditorStyles.boldLabel);
-
-                EditorGUILayout.BeginHorizontal();
-                for (int c = 0; c < 4; c++)
-                {
-                    int frameIndex = r * 4 + c;
-                    Sprite s = (selectedCharacter.normalMovementSprites != null && selectedCharacter.normalMovementSprites.Length > frameIndex)
-                        ? selectedCharacter.normalMovementSprites[frameIndex]
-                        : null;
-
-                    EditorGUILayout.BeginVertical(GUILayout.Width(100));
-                    EditorGUILayout.LabelField($"Frame {frameIndex} (Col {c})", EditorStyles.miniLabel);
-
-                    if (s != null && s.texture != null)
-                    {
-                        Rect previewRect = GUILayoutUtility.GetRect(80, 80, GUILayout.ExpandWidth(false));
-                        DrawSpritePreview(previewRect, s);
-                        EditorGUILayout.LabelField($"{s.rect.width:F0}x{s.rect.height:F0}", EditorStyles.centeredGreyMiniLabel);
-                    }
-                    else
-                    {
-                        GUILayout.Box("NULL", GUILayout.Width(80), GUILayout.Height(80));
-                    }
-                    EditorGUILayout.EndVertical();
-                }
-                EditorGUILayout.EndHorizontal();
-                EditorGUILayout.EndVertical();
-                EditorGUILayout.Space(2);
+                case AuditMode.SingleFrame:
+                    DrawSingleFrameMode(profile);
+                    break;
+                case AuditMode.AnimationRow:
+                    DrawAnimationRowMode(profile);
+                    break;
+                case AuditMode.All64Frames:
+                    DrawAll64FramesMode();
+                    break;
             }
 
             EditorGUILayout.EndScrollView();
         }
 
-        private static void DrawSpritePreview(Rect position, Sprite sprite)
+        private void DrawSingleFrameMode(CharacterSpriteExtractionProfile profile)
+        {
+            EditorGUILayout.LabelField("MODO: INSPECCIÓN FRAME A FRAME & MANUAL OVERRIDE", EditorStyles.boldLabel);
+            EditorGUILayout.BeginHorizontal();
+            currentFrameIndex = EditorGUILayout.IntSlider("Frame (0-63):", currentFrameIndex, 0, 63);
+            if (GUILayout.Button("< Ant", GUILayout.Width(50)) && currentFrameIndex > 0) currentFrameIndex--;
+            if (GUILayout.Button("Sig >", GUILayout.Width(50)) && currentFrameIndex < 63) currentFrameIndex++;
+            EditorGUILayout.EndHorizontal();
+
+            int row = currentFrameIndex / 4;
+            int col = currentFrameIndex % 4;
+            string stateName = row < StateNames.Length ? StateNames[row] : $"Row {row}";
+            EditorGUILayout.LabelField($"Estado: {stateName} | Columna: {col}");
+
+            RectInt autoRect = (profile != null && profile.frameRects != null && currentFrameIndex < profile.frameRects.Length) ? profile.frameRects[currentFrameIndex] : default;
+            RectInt bodyBbox = (profile != null && profile.frameContentBounds != null && currentFrameIndex < profile.frameContentBounds.Length) ? profile.frameContentBounds[currentFrameIndex] : default;
+
+            FrameOverride fo = default;
+            bool hasOverride = profile != null && profile.TryGetManualOverride(currentFrameIndex, out fo);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField($"AUTO RECT:  x={autoRect.x}, y={autoRect.y}, w={autoRect.width}, h={autoRect.height}");
+            EditorGUILayout.LabelField($"BODY BBOX:  x={bodyBbox.x}, y={bodyBbox.y}, w={bodyBbox.width}, h={bodyBbox.height}");
+            EditorGUILayout.LabelField($"FEET Y:     {bodyBbox.y + bodyBbox.height} px");
+            EditorGUILayout.LabelField($"BODY CTR X: {bodyBbox.x + bodyBbox.width / 2f:F1} px");
+            EditorGUILayout.LabelField($"VISUAL OFFSET: {(profile != null ? profile.globalVisualOffset.ToString() : "Vector2.zero")}");
+            EditorGUILayout.LabelField($"ESTADO:     {(bodyBbox.width > 0 && bodyBbox.height > 0 ? "[PASS] Cuerpo Completo Detectado" : "[FAIL] Cuerpo Incompleto")}");
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+            if (hasOverride)
+            {
+                EditorGUILayout.HelpBox($"Frame con Override Manual Activo: x={fo.manualRect.x}, y={fo.manualRect.y}, w={fo.manualRect.width}, h={fo.manualRect.height}", MessageType.Info);
+            }
+
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("USE AUTO"))
+            {
+                if (profile != null)
+                {
+                    profile.RemoveManualOverride(currentFrameIndex);
+                    EditorUtility.SetDirty(profile);
+                    isEditingManual = false;
+                }
+            }
+
+            if (GUILayout.Button(isEditingManual ? "CANCEL EDIT" : "EDIT MANUAL"))
+            {
+                isEditingManual = !isEditingManual;
+                if (isEditingManual)
+                {
+                    manualRectEdit = hasOverride ? fo.manualRect : autoRect;
+                    manualOffsetEdit = hasOverride ? fo.manualOffset : Vector2.zero;
+                }
+            }
+
+            if (isEditingManual && GUILayout.Button("SAVE OVERRIDE"))
+            {
+                if (profile != null)
+                {
+                    profile.SetManualOverride(currentFrameIndex, manualRectEdit, manualOffsetEdit, "Manual adjustment in AuditWindow");
+                    EditorUtility.SetDirty(profile);
+                    AssetDatabase.SaveAssets();
+                    isEditingManual = false;
+                }
+            }
+
+            if (GUILayout.Button("NEXT FRAME") && currentFrameIndex < 63)
+            {
+                currentFrameIndex++;
+                isEditingManual = false;
+            }
+            EditorGUILayout.EndHorizontal();
+
+            if (isEditingManual)
+            {
+                EditorGUILayout.Space(4);
+                EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+                EditorGUILayout.LabelField("Edición Manual de Rect del Frame:", EditorStyles.boldLabel);
+                int rx = EditorGUILayout.IntField("X:", manualRectEdit.x);
+                int ry = EditorGUILayout.IntField("Y:", manualRectEdit.y);
+                int rw = EditorGUILayout.IntField("Width:", manualRectEdit.width);
+                int rh = EditorGUILayout.IntField("Height:", manualRectEdit.height);
+                manualRectEdit = new RectInt(rx, ry, rw, rh);
+                manualOffsetEdit = EditorGUILayout.Vector2Field("Offset Local:", manualOffsetEdit);
+                EditorGUILayout.EndVertical();
+            }
+
+            EditorGUILayout.Space(8);
+            // Mostrar preview del sprite normalizado
+            if (selectedCharacter.normalMovementSprites != null && currentFrameIndex < selectedCharacter.normalMovementSprites.Length)
+            {
+                Sprite s = selectedCharacter.normalMovementSprites[currentFrameIndex];
+                if (s != null && s.texture != null)
+                {
+                    EditorGUILayout.LabelField("Previsualización del Frame Normalizado (con Baseline y Pivot Inferior):", EditorStyles.boldLabel);
+                    Rect r = GUILayoutUtility.GetRect(160, 160, GUILayout.ExpandWidth(false));
+                    EditorGUI.DrawRect(r, new Color(0.15f, 0.13f, 0.10f));
+                    DrawSpritePreview(r, s);
+                }
+            }
+        }
+
+        private void DrawAnimationRowMode(CharacterSpriteExtractionProfile profile)
+        {
+            EditorGUILayout.LabelField("MODO: FILA DE ANIMACIÓN (4 FRAMES SIMULTÁNEOS)", EditorStyles.boldLabel);
+            selectedRow = EditorGUILayout.Popup("Fila / Estado:", selectedRow, StateNames);
+            EditorGUILayout.Space(6);
+
+            int startFrame = selectedRow * 4;
+            EditorGUILayout.BeginHorizontal();
+
+            for (int col = 0; col < 4; col++)
+            {
+                int fIdx = startFrame + col;
+                EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.Width(135));
+                EditorGUILayout.LabelField($"Frame [{fIdx}] (Col {col})", EditorStyles.boldLabel);
+
+                if (selectedCharacter.normalMovementSprites != null && fIdx < selectedCharacter.normalMovementSprites.Length)
+                {
+                    Sprite s = selectedCharacter.normalMovementSprites[fIdx];
+                    if (s != null && s.texture != null)
+                    {
+                        Rect r = GUILayoutUtility.GetRect(120, 140);
+                        EditorGUI.DrawRect(r, new Color(0.14f, 0.12f, 0.10f));
+                        DrawSpritePreview(r, s);
+                        // Línea roja de suelo / baseline
+                        EditorGUI.DrawRect(new Rect(r.x, r.yMax - 8, r.width, 2), new Color(1f, 0.2f, 0.2f, 0.8f));
+                    }
+                }
+
+                if (profile != null && profile.frameContentBounds != null && fIdx < profile.frameContentBounds.Length)
+                {
+                    var bbox = profile.frameContentBounds[fIdx];
+                    EditorGUILayout.LabelField($"BBox: {bbox.width}x{bbox.height} px", EditorStyles.miniLabel);
+                }
+
+                EditorGUILayout.EndVertical();
+            }
+
+            EditorGUILayout.EndHorizontal();
+        }
+
+        private void DrawAll64FramesMode()
+        {
+            EditorGUILayout.LabelField("MODO: CATÁLOGO COMPLETO DE 64 FRAMES", EditorStyles.boldLabel);
+            if (!selectedCharacter.HasCanonicalMovementSprites)
+            {
+                EditorGUILayout.HelpBox("Este personaje no posee 64 frames canónicos.", MessageType.Warning);
+                return;
+            }
+
+            for (int row = 0; row < 16; row++)
+            {
+                string title = row < StateNames.Length ? StateNames[row] : $"Fila {row}";
+                EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
+                EditorGUILayout.BeginHorizontal();
+
+                for (int col = 0; col < 4; col++)
+                {
+                    int idx = row * 4 + col;
+                    Sprite s = selectedCharacter.normalMovementSprites[idx];
+                    if (s != null)
+                    {
+                        Rect r = GUILayoutUtility.GetRect(64, 74, GUILayout.Width(64), GUILayout.Height(74));
+                        EditorGUI.DrawRect(r, new Color(0.15f, 0.13f, 0.10f));
+                        DrawSpritePreview(r, s);
+                    }
+                }
+
+                EditorGUILayout.EndHorizontal();
+                EditorGUILayout.Space(2);
+            }
+        }
+
+        private void DrawSpritePreview(Rect rect, Sprite sprite)
         {
             if (sprite == null || sprite.texture == null) return;
-
-            Texture2D tex = sprite.texture;
-            Rect spriteRect = sprite.rect;
             Rect texCoords = new Rect(
-                spriteRect.x / tex.width,
-                spriteRect.y / tex.height,
-                spriteRect.width / tex.width,
-                spriteRect.height / tex.height
+                sprite.rect.x / sprite.texture.width,
+                sprite.rect.y / sprite.texture.height,
+                sprite.rect.width / sprite.texture.width,
+                sprite.rect.height / sprite.texture.height
             );
-
-            float aspect = spriteRect.width / Mathf.Max(1f, spriteRect.height);
-            Rect targetRect = position;
-            if (aspect > 1f)
-            {
-                targetRect.height = position.width / aspect;
-                targetRect.y += (position.height - targetRect.height) * 0.5f;
-            }
-            else
-            {
-                targetRect.width = position.height * aspect;
-                targetRect.x += (position.width - targetRect.width) * 0.5f;
-            }
-
-            GUI.DrawTextureWithTexCoords(targetRect, tex, texCoords);
+            GUI.DrawTextureWithTexCoords(rect, sprite.texture, texCoords);
         }
     }
 }

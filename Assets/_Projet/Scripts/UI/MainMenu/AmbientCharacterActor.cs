@@ -19,6 +19,7 @@ namespace VillaDelChef.UI.MainMenu
     public class AmbientCharacterActor : MonoBehaviour
     {
         [Header("Components")]
+        public RectTransform visualRoot;
         public Image characterImage;
         public Animator animator;
         public AmbientSpriteAnimator spriteAnimator;
@@ -26,8 +27,8 @@ namespace VillaDelChef.UI.MainMenu
         [Header("Visual Height & Depth Settings")]
         public float nearY = -450f;
         public float farY = -120f;
-        public float nearVisualHeight = 125f; // Altura objetivo en primer plano (~110–140 px)
-        public float farVisualHeight = 85f;   // Altura objetivo al fondo (~75–95 px)
+        public float nearVisualHeight = 125f; // Altura objetivo corporal en primer plano (~110–140 px)
+        public float farVisualHeight = 85f;   // Altura objetivo corporal al fondo (~75–95 px)
         public float minVisualHeight = 75f;   // Límite inferior duro de legibilidad
         public float maxVisualHeight = 140f;  // Límite superior duro
 
@@ -47,7 +48,12 @@ namespace VillaDelChef.UI.MainMenu
         public int CurrentWaypointIndex => currentWaypointIndex;
         public FacingDirection LastFacingDirection => lastFacingDirection;
 
-        // Propiedades de depuración y telemetría visual (Tarea I)
+        // Propiedades de arquitectura separada (Fase 7.UI.C.1D: ActorRoot vs VisualRoot)
+        public RectTransform ActorRoot => rectTransform != null ? rectTransform : (rectTransform = GetComponent<RectTransform>());
+        public RectTransform VisualRoot => visualRoot;
+        public Vector2 LogicalPosition => ActorRoot != null ? ActorRoot.anchoredPosition : Vector2.zero;
+
+        // Propiedades de depuración y telemetría visual
         public AmbientAnimationState CurrentAnimationState => spriteAnimator != null ? spriteAnimator.CurrentState : AmbientAnimationState.IdleDown;
         public float CurrentDepthScale => rectTransform != null ? rectTransform.localScale.y : 1f;
         public float CalculatedVisualHeight => (rectTransform != null ? rectTransform.sizeDelta.y : nearVisualHeight) * CurrentDepthScale;
@@ -58,9 +64,67 @@ namespace VillaDelChef.UI.MainMenu
         private void Awake()
         {
             rectTransform = GetComponent<RectTransform>();
-            if (characterImage == null) characterImage = GetComponentInChildren<Image>();
-            if (animator == null) animator = GetComponentInChildren<Animator>();
+            EnsureVisualHierarchy();
             EnsureSpriteAnimator();
+        }
+
+        private void EnsureVisualHierarchy()
+        {
+            if (visualRoot == null)
+            {
+                Transform existingVr = transform.Find("VisualRoot");
+                if (existingVr != null)
+                {
+                    visualRoot = existingVr.GetComponent<RectTransform>();
+                }
+                else
+                {
+                    GameObject vrGo = new GameObject("VisualRoot", typeof(RectTransform));
+                    vrGo.transform.SetParent(transform, false);
+                    visualRoot = vrGo.GetComponent<RectTransform>();
+                }
+            }
+
+            if (characterImage == null)
+            {
+                characterImage = visualRoot.GetComponentInChildren<Image>();
+                if (characterImage == null)
+                {
+                    characterImage = GetComponentInChildren<Image>();
+                    if (characterImage != null && characterImage.transform != visualRoot)
+                    {
+                        characterImage.transform.SetParent(visualRoot, false);
+                    }
+                    else if (characterImage == null)
+                    {
+                        GameObject imgGo = new GameObject("CharacterImage", typeof(RectTransform), typeof(Image));
+                        imgGo.transform.SetParent(visualRoot, false);
+                        characterImage = imgGo.GetComponent<Image>();
+                    }
+                }
+            }
+
+            if (characterImage != null)
+            {
+                characterImage.raycastTarget = false;
+                // Prevenir cuadro blanco si el sprite aún no ha sido asignado por el animador
+                characterImage.enabled = (characterImage.sprite != null);
+            }
+
+            // Destruir cualquier Image huérfano secundario para que jamás exista un cuadro blanco de fondo
+            Image[] allImages = GetComponentsInChildren<Image>(true);
+            for (int i = 0; i < allImages.Length; i++)
+            {
+                if (allImages[i] != characterImage)
+                {
+                    if (Application.isPlaying)
+                        Destroy(allImages[i].gameObject);
+                    else
+                        DestroyImmediate(allImages[i].gameObject);
+                }
+            }
+
+            if (animator == null) animator = GetComponentInChildren<Animator>();
         }
 
         private void EnsureSpriteAnimator()
@@ -84,7 +148,7 @@ namespace VillaDelChef.UI.MainMenu
             // Tarea B: Regla estricta: si un personaje no cuenta con los 64 frames canónicos, no puede spawnearse en el Main Menu
             if (character == null || !character.HasCanonicalMovementSprites)
             {
-                Debug.LogWarning($"[AmbientCharacterActor] '{character?.characterID ?? "null"}' no posee los 64 frames canónicos de movimientos_rnormal. Rehusando spawn ambiental.");
+                Debug.LogWarning($"[AmbientCharacterActor] '{character?.characterID ?? "null"}' no posee frames válidos de movimientos_rnormal (mínimo 32). Rehusando spawn ambiental.");
                 DeactivateAndReset();
                 return;
             }
@@ -96,19 +160,36 @@ namespace VillaDelChef.UI.MainMenu
             lastFacingDirection = FacingDirection.Down;
 
             if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
+            EnsureVisualHierarchy();
             EnsureSpriteAnimator();
 
-            // Tarea C y D: Bounding box estable basado en proporción real de la celda canónica y altura visual controlada
+            // Calibración visual por personaje (Fase 7.UI.C.1D):
+            // La escala visual utiliza la altura de referencia del cuerpo (referenceBodyPixelHeight)
+            // de modo que todos los personajes tengan un tamaño corporal coherente en pantalla
             Sprite initialSprite = characterSO.normalMovementSprites[0];
             float cellW = initialSprite != null ? initialSprite.rect.width : 180f;
             float cellH = initialSprite != null ? initialSprite.rect.height : 135f;
-            float aspect = cellW / Mathf.Max(1f, cellH);
 
-            float baseHeight = nearVisualHeight;
-            float baseWidth = baseHeight * aspect;
+            float refBodyH = characterSO.ReferenceBodyPixelHeight;
+            float bodyScale = nearVisualHeight / Mathf.Max(1f, refBodyH);
 
-            rectTransform.pivot = new Vector2(0.5f, 0f); // Pivot inferior centrado (los pies no saltan)
+            float baseWidth = cellW * bodyScale;
+            float baseHeight = cellH * bodyScale;
+
+            // ActorRoot: Posición lógica de los pies sobre el suelo (pivot inferior centrado)
+            rectTransform.pivot = new Vector2(0.5f, 0f);
             rectTransform.sizeDelta = new Vector2(baseWidth, baseHeight);
+
+            // VisualRoot: Ajuste visual local (offset específico sin alterar la ruta lógica)
+            if (visualRoot != null)
+            {
+                visualRoot.pivot = new Vector2(0.5f, 0f);
+                visualRoot.anchorMin = new Vector2(0.5f, 0f);
+                visualRoot.anchorMax = new Vector2(0.5f, 0f);
+                visualRoot.anchoredPosition = characterSO.VisualOffset;
+                visualRoot.sizeDelta = new Vector2(baseWidth, baseHeight);
+                visualRoot.localScale = Vector3.one;
+            }
 
             if (characterImage != null)
             {
@@ -118,8 +199,8 @@ namespace VillaDelChef.UI.MainMenu
                 imgRt.anchorMax = new Vector2(0.5f, 0f);
                 imgRt.anchoredPosition = Vector2.zero;
                 imgRt.sizeDelta = new Vector2(baseWidth, baseHeight);
-                imgRt.localScale = Vector3.one; // Preservar orientación nativa (las filas ya contienen left y right)
-                characterImage.preserveAspect = false; // sizeDelta ya respeta el aspect ratio exacto
+                imgRt.localScale = Vector3.one;
+                characterImage.preserveAspect = false;
             }
 
             // Iniciar animación canónica con Idle inicial correspondiente
@@ -283,7 +364,12 @@ namespace VillaDelChef.UI.MainMenu
             if (characterImage != null)
             {
                 characterImage.sprite = null;
+                characterImage.enabled = false;
                 characterImage.rectTransform.localScale = Vector3.one;
+            }
+            if (visualRoot != null)
+            {
+                visualRoot.anchoredPosition = Vector2.zero;
             }
             if (rectTransform != null)
             {

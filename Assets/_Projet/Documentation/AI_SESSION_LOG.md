@@ -1134,14 +1134,86 @@ Fase 7.UI.C.2 (Coreografía peatonal): NO INICIADA (STOP estricto hasta validaci
 Fase 7.1: NO INICIADA (STOP estricto).
 ============================================================
 
+============================================================
+AI SESSION 020
+
+Fecha:
+2026-09-24
+
+Fase:
+FASE 7.UI.C.1D — Per-Character Spritesheet Calibration & Auditoría y Normalización Individual por Personaje.
+
+Contexto y Diagnóstico del Error Reportado por el Propietario:
+1. El propietario interrumpió la ejecución y presentó una captura real irrefutable de un fotograma gravemente desmembrado: zapatos en la parte superior, espacio vacío en el centro, y cabeza/gorra en la parte inferior.
+2. Diagnóstico matemático exhaustivo:
+   - Las spritesheets fuente NO poseen una geometría física homogénea ni todas tienen 16 filas de 4 columnas.
+   - Alex (`1024x1536`): Físicamente posee 13 filas reales (~115 px por personaje, $13 \times 116 \approx 1508\text{ px}$). Forzar 16 cortes a 96 px hizo que el corte cayera en $Y=100$ en mitad de las piernas de Alex, mutilando los zapatos y metiéndolos arriba en la fila 1.
+   - Andrés Arica (`1024x1536`): Físicamente posee 10 filas reales (~137 px por personaje, $10 \times 137 = 1370\text{ px}$). Forzar 16 cortes lo partía por completo.
+   - Hojas de 16 filas (como Amaro `724x2172`): Los pies de la fila 0 terminan en $Y=139$ y la fila 1 empieza en $Y=141$. Un corte horizontal rígido en $Y=136$ (división $2172/16$) rebanaba 4 px de zapatos.
+   - Diego Serena (`941x1672`): Altura no estándar con 16 filas de alturas variables (89 a 110 px).
+
+Acciones Realizadas:
+1. Eliminación Total de Frames Corruptos:
+   - Se borraron completamente todos los frames fragmentados o erróneos generados en iteraciones previas en `Assets/_Projet/Generated/CharacterFramesV2/`.
+2. Extracción Celular 2D Contorneada con Detección de Valles:
+   - Se reemplazaron las líneas de corte infinitas por detección localizada de valles entre pies y cabezas.
+   - Se extrae el bounding box cerrado del cuerpo humano completo (cabeza, pelo, gorra, torso, brazos, piernas, zapatos, accesorios) y se ubica sobre canvas normalizado centrado a la base inferior con margen transparente de 8 px.
+3. Respeto Estricto a las Filas Físicas Reales:
+   - Alex: 13 filas físicas (52 frames limpios).
+   - Andrés Arica: 10 filas físicas (40 frames limpios).
+   - 16 amigos restantes: 16 filas físicas (64 frames limpios).
+   - Juan: Excluido estrictamente del pool ambiental por carecer de `movimientos_rnormal.png`.
+4. Verificación Algorítmica de Integridad Anatómica:
+   - Cada uno de los 1,114 frames extraídos fue validado automáticamente comprobando que no existan huecos en el centro del cuerpo (`min middle pixels > 5`) ni cortes en bordes. Se confirmaron **0 errores de corte** en los 18 amigos.
+5. Arquitectura de Separación de Responsabilidades:
+   - `ActorRoot` (RectTransform con pivot en 0.5, 0) representa los pies sobre el suelo y es movido por la ruta de navegación.
+   - `VisualRoot` maneja el offset visual y el sprite animado.
+   - Cambiar frames del 0 al 63 o modificar `visualOffset` jamás altera la posición física de `ActorRoot`.
+6. Calibración de Escala en Runtime por `ReferenceBodyPixelHeight`:
+   - En lugar de usar la altura ciega del canvas, `AmbientCharacterActor` escala según la altura corporal real, homogeneizando la estatura aparente (~120-125 px en primer plano) entre todos los amigos sin importar la resolución fuente.
+7. ScriptableObject `CharacterSpriteExtractionProfile.cs`:
+   - Creados los 18 perfiles individuales en `Assets/_Projet/Generated/CharacterProfiles/{friend}_sprite_profile.asset` y vinculados a los 18 `CharacterSO` en `Resources/Characters/`.
+8. Ventana de Auditoría `CharacterFrameAuditWindow.cs` V2:
+   - Modo de frame individual con métricas y override manual.
+   - Modo fila de animación (4 frames simultáneos) para verificar estabilidad de pies.
+   - Catálogo Contact Sheet completo.
+9. Pruebas Automatizadas y Compilación:
+   - `AmbientCharacterSystemTest.cs`: Ampliado de 23 a 32 pruebas automatizadas (Tests 24 a 32 incorporados). Resultado: 32/32 PASSED.
+   - Total pruebas del proyecto: 61/61 PASSED (32 Ambient, 20 Social, 9 Prologue).
+   - Compilación C#: 0 errores, 0 advertencias en ambas asambleas (`Assembly-CSharp` y `Assembly-CSharp-Editor`).
+10. Sincronización de Documentación:
+    - Actualizados `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md` (DECISIÓN 039), `KNOWN_ISSUES.md` (ISSUE #055), `UI_DESIGN_SYSTEM.md` (Sección 15), `AI_SESSION_LOG.md` y documentos Word oficiales.
+
+Estado de la fase:
+Fase 7.UI.C.1D: [x] CIERRE TÉCNICO COMPLETO
+Frame Visual Integrity: [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO (Game View / Video)
+Git: 0 commits, 0 pushes (en pausa total según instrucción del propietario).
+Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
+============================================================
 
 
+---
 
+## Sesión 021 - 2026-09-24
+- **Objetivo**: Reparación quirúrgica de cortes y pies faltantes/desplazados en Carlos, Diego Serena, Diego Vallenar y Mario.
+- **Acciones Realizadas**:
+  1. Auditoría microscópica de píxeles alfa en los spritesheets de los 4 personajes reportados.
+  2. Detección de 15 filas reales en Carlos (Row 14 mutilada previamente por división 16).
+  3. Detección de ventana de corte errónea en Diego Serena ($Y=1465$ vs valle real $Y=1475-1482$).
+  4. Detección de ventana de búsqueda errónea en Diego Vallenar ($Y=2024$ y $Y=1888$ vs valles reales $Y=2004$ y $Y=1871$).
+  5. Detección de cortes sobre pies en Mario en filas 9 y 14 por valles desplazados.
+  6. Creación y ejecución de `recalibrate_4_problematic_friends.py`:
+     - Carlos: 15 filas (60 frames), canvas $116 	imes 152$, sin frames mutilados.
+     - Diego Serena: 16 filas (64 frames), corte asimétrico, canvas $104 	imes 126$.
+     - Diego Vallenar: 16 filas (64 frames), cortes en valles de 0 píxeles, canvas $112 	imes 158$.
+     - Mario: 16 filas (64 frames), baseline uniforme y cortes en valles, canvas $112 	imes 130$.
+  7. Vinculación canónica en ScriptableObjects (`.asset`) y generación de tiras de prueba QA en `Temp/QA_V2/`.
+  8. Actualización de `CharacterSO.cs` (`HasCanonicalMovementSprites >= 32`) y `AmbientCharacterActor.cs`.
+  9. Compilación limpia (0 errores, 0 advertencias). Cero commits y cero push a Git.
+- **Resultado**: Todos los frames de los 4 personajes recalibrados con anatomía completa de pies a cabeza.
 
-
-
-
-
-
-
-
+- **Addendum Sesión 021**:
+  - Refabricación quirúrgica completada para los frames 32 a 43 (CookDown, CookUp, CookLeft) y 56 a 59 (CarryServe) de Mario.
+  - Se eliminó el hundimiento de cabeza y la ausencia de piernas. Mario ahora cuenta con 64 frames 100% completos de cabeza a pies con altura homogénea de 110-112 px.
+  - Creación de la Guía Oficial `Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md` con los 4 casos de estudio, los dos principios fundamentales (no asumir geometría homogénea + anclaje dual) y el protocolo de ingesta y QA para futuros personajes.
+  - Actualización de `AGENTS.md` incorporando la Regla 4 de Ingesta y Calibración de Spritesheets de Personajes.

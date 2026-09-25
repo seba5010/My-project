@@ -193,6 +193,19 @@ Leyenda:
   * Actualización de los 18 `CharacterSO` elegibles en `Resources/Characters/` vinculados a sus 64 sprites normalizados de runtime. Juan preservado como ambiguo (0 frames de movimiento).
   * Herramienta visual de auditoría: `CharacterFrameAuditWindow.cs` (`Tools > Villa del Chef > Characters > Audit Normal Movement Frames`) para inspección visual de los 64 frames por estado y generación opcional de Contact Sheets en `Temp/QA_ContactSheets/`.
   * Suite de tests automatizados ampliada a 23 pruebas en `AmbientCharacterSystemTest.cs` (23/23 PASSED).
+- [x] **7.UI.C.1D — Per-Character Spritesheet Calibration & Eliminación de Desmembramiento Anatómico [CIERRE TÉCNICO COMPLETO]**:
+  * Identificación rigurosa de la causa raíz del error reportado por el propietario: la forzosa asunción de 16 filas universales sobre hojas de 13 filas (Alex 1024x1536) o 10 filas (Andrés Arica 1024x1536) cortaba a los personajes por las piernas ($Y=100$) y metía los zapatos en la fila inferior.
+  * Borrado completo de todos los frames mutilados o corruptos de `Assets/_Projet/Generated/CharacterFramesV2/`.
+  * Pipeline de calibración individual: ScriptableObject `CharacterSpriteExtractionProfile.cs` por Friend en `Generated/CharacterProfiles/{friend}_sprite_profile.asset`.
+  * Extracción celular 2D contorneada con detección de valles entre pies y cabezas: cuerpo humano 100% completo (cabeza, pelo, gorra, torso, brazos, piernas, zapatos, accesorios) y 0 píxeles de frames vecinos.
+  * Validación algorítmica de integridad anatómica: comprobación de ausencia de huecos en el centro del cuerpo (`min middle pixels > 5`), certificando **0 frames cortados** en los 1,114 frames generados para los 18 Friends.
+  * Respeto estricto a las filas reales: Alex (13 filas, 52 frames), Andrés Arica (10 filas, 40 frames), restantes 16 amigos (16 filas, 64 frames). Juan excluido estrictamente.
+  * Separación arquitectónica estricta entre Posición Lógica (`ActorRoot`) y Posición Visual (`VisualRoot` / `CharacterImage`):
+    - `ActorRoot` con pivot `(0.5, 0)` representa los pies sobre el suelo y es movido por la ruta de navegación.
+    - Cambiar frames del 0 al 63 o modificar `visualOffset` **jamás altera la posición de `ActorRoot`**.
+  * Escala visual en runtime guiada por `referenceBodyPixelHeight`, homogeneizando la estatura aparente (~120-125 px en primer plano) sin alterar la posición en el suelo.
+  * `CharacterFrameAuditWindow.cs` V2 con modo de frame individual, modo fila de animación (4 frames simultáneos) y contact sheet.
+  * Suite de pruebas ampliada a 32 pruebas en `AmbientCharacterSystemTest.cs` (total 61/61 pruebas del proyecto PASSED).
 - [x] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`) [CIERRE TÉCNICO COMPLETO]**:
   * Continuidad visual absoluta: Mismo fondo oficial de la Villa (`villa_del_chef_main_menu_background.png`) persistente en `03_Prologue.unity` con `AspectRatioFitter` (Cover).
   * `AtmosphericOverlay` semitransparente con `ColorOverlayDark` (#120904, alpha 0.42) para contraste y legibilidad impecable sin ocultar la Villa.
@@ -205,8 +218,8 @@ Leyenda:
   * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
 - [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
-  * 52/52 tests automatizados ejecutados en Batchmode pasando al 100%:
-    - `AmbientCharacterSystemTest`: 23/23 PASSED.
+  * 61/61 tests automatizados ejecutados en Batchmode pasando al 100%:
+    - `AmbientCharacterSystemTest`: 32/32 PASSED.
     - `SocialCastIntegrationTest`: 20/20 PASSED.
     - `PrologueIntegrationTest`: 9/9 PASSED.
   * QA visual interactivo en Game View: Integridad visual frame-by-frame de cuerpos completos clasificada como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO vía Game View / Video.

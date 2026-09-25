@@ -147,7 +147,7 @@ namespace VillaDelChef.UI.MainMenu
                 return go.GetComponent<AmbientCharacterActor>();
             }
 
-            // Tarea D: Contenedor base con RectTransform fijo y pivot inferior centrado (0.5, 0)
+            // Contenedor base con RectTransform fijo y pivot inferior centrado (0.5, 0)
             var actorGO = new GameObject("AmbientActor", typeof(RectTransform), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
             actorGO.transform.SetParent(ambientContainer, false);
             var rt = actorGO.GetComponent<RectTransform>();
@@ -156,24 +156,7 @@ namespace VillaDelChef.UI.MainMenu
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(166f, 125f);
 
-            var imgGO = new GameObject("CharacterImage", typeof(RectTransform), typeof(UnityEngine.UI.Image));
-            imgGO.transform.SetParent(actorGO.transform, false);
-            var imgRt = imgGO.GetComponent<RectTransform>();
-            imgRt.pivot = new Vector2(0.5f, 0f);
-            imgRt.anchorMin = new Vector2(0.5f, 0f);
-            imgRt.anchorMax = new Vector2(0.5f, 0f);
-            imgRt.anchoredPosition = Vector2.zero;
-            imgRt.sizeDelta = new Vector2(166f, 125f);
-
-            var img = imgGO.GetComponent<UnityEngine.UI.Image>();
-            img.raycastTarget = false;
-
-            var spriteAnim = actorGO.GetComponent<AmbientSpriteAnimator>();
-            spriteAnim.SetTargetImage(img);
-
             var actor = actorGO.GetComponent<AmbientCharacterActor>();
-            actor.characterImage = img;
-            actor.spriteAnimator = spriteAnim;
             return actor;
         }
 

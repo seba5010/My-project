@@ -21,6 +21,7 @@ MonoBehaviour:
   blackChefPreview: {fileID: 21300000, guid: 24c7b07fe1371a7449f8fd5f65893305, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: 6d1ad59f89096244b956b33e66b46947, type: 3}
   portrait: {fileID: 21300000, guid: 017327858468d7c4fbce738a807d4dfd, type: 3}
+  extractionProfile: {fileID: 11400000, guid: fc8edfecb1cdc82e6a7a9b0157bf8e81, type: 2}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: 470f261debd3a4640e180e7b946c7ec7, type: 3}
   - {fileID: 2536337171482009168, guid: 470f261debd3a4640e180e7b946c7ec7, type: 3}

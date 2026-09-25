@@ -28,6 +28,12 @@
 3. **Manejo de Pixel Art**:
    - Todo Sprite importado debe tener: `TextureType = Sprite (2D and UI)`, `SpriteMode = Single` o `Multiple`, `Pixels Per Unit = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
    - La herramienta automatizada `PixelArtAssetPostprocessor.cs` aplica esto automáticamente al importar.
+4. **Ingesta y Calibración de Spritesheets de Personajes**:
+   - **NUNCA** asumir geometría homogénea ni 64 frames fijos para todos los personajes. Consultar siempre `Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md`.
+   - Para animaciones de medio cuerpo (cocina, bandejas), **NUNCA** anclar la cintura al suelo; se debe realizar recomposición anatómica con las piernas de reposo manteniendo la altura erguida de la cabeza.
+   - En hojas con columnas desalineadas (ej. Diego Serena), usar segmentación per-columna.
+   - Generar e inspeccionar siempre la tira de QA visual (`Temp/QA_V2/{nombre}/qa_strip_{nombre}.png`) con línea guía roja en el piso antes de autorizar cualquier cambio.
+   - **PROHIBIDO** hacer commit o push a Git sin revisión visual y autorización expresa del usuario.
 
 ---
 

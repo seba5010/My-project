@@ -47,6 +47,20 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("64 frames canónicos de movimientos_rnormal (orden Y descendente, X ascendente: 16 filas x 4 columnas)")]
         public Sprite[] normalMovementSprites = new Sprite[0];
 
+        [Header("Extraction Profile (Fase 7.UI.C.1D)")]
+        [Tooltip("Perfil de extracción y calibración geométrica específico de este personaje")]
+        public CharacterSpriteExtractionProfile extractionProfile;
+
+        /// <summary>
+        /// Retorna la altura de referencia corporal en píxeles para cálculo de escala en runtime (por defecto 100f).
+        /// </summary>
+        public float ReferenceBodyPixelHeight => extractionProfile != null && extractionProfile.bodyReferenceHeight > 0f ? extractionProfile.bodyReferenceHeight : 100f;
+
+        /// <summary>
+        /// Retorna el offset visual local (X, Y) específico del personaje.
+        /// </summary>
+        public Vector2 VisualOffset => extractionProfile != null ? extractionProfile.globalVisualOffset : Vector2.zero;
+
         [Header("Movement Animators (Emparejados exactamente por Outfit)")]
         [Tooltip("Animator Controller con ropa normal (movimientos_rnormal.png)")]
         public RuntimeAnimatorController normalAnimator;
@@ -64,9 +78,9 @@ namespace VillaDelChef.ScriptableObjects
         public AudioClip celebrateVoiceClip;
 
         /// <summary>
-        /// Comprueba si el personaje posee la colección completa y válida de 64 frames canónicos de movimiento.
+        /// Comprueba si el personaje posee una colección válida de frames de movimiento (mínimo 32 frames para las 4 direcciones).
         /// </summary>
-        public bool HasCanonicalMovementSprites => normalMovementSprites != null && normalMovementSprites.Length == CharacterAnimationUtility.TotalFrames;
+        public bool HasCanonicalMovementSprites => normalMovementSprites != null && normalMovementSprites.Length >= 32;
 
         /// <summary>
         /// Obtiene los 4 sprites correspondientes al estado de animación solicitado según el contrato canónico 4x16.

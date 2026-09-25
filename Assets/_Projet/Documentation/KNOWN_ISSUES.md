@@ -664,12 +664,94 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Estado**: RESUELTO A NIVEL TÉCNICO (Validación visual de cuerpos completos clasificada como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO).
 - **Fecha**: 2026-09-24 (Fase 7.UI.C.1B).
 
+---
+
+### ISSUE #055
+- **Título**: Desmembramiento de frames (pies cortados y pegados en cabezas de la fila inferior) por asunción de 16 filas en hojas de 13 o 10 filas y cortes lineales rígidos.
+- **Severidad**: CRÍTICA.
+- **Sistema**: Sistema de Normalización y Extracción de Sprites (`Fase 7.UI.C.1D` / `CharacterSpriteExtractionProfile.cs` / `AmbientCharacterActor.cs`).
+- **Descripción**:
+  1. El propietario demostró mediante captura real un fotograma partido por la mitad: zapatos arriba, espacio vacío en el centro, gorra/pelo abajo.
+  2. Diagnóstico matemático exhaustivo:
+     - Alex (`1024x1536`) físicamente solo tiene **13 filas reales** (~115 px por fila), no 16 filas de 96 px. Forzar 16 cortes hizo que el primer corte cayera en $Y=100$ en mitad de las piernas de Alex, metiendo los pies cortados en el frame de la fila inferior.
+     - Andrés Arica (`1024x1536`) solo tiene **10 filas reales** (~137 px por fila).
+     - En las hojas de 16 filas (como Amaro `724x2172`), los personajes en poses de caminata tienen los pies hasta $Y=139$ mientras la fila siguiente empieza en $Y=141$. Un corte horizontal rígido a $Y=136$ (división matemática $2172/16$) rebanaba 4 px de zapatos.
+- **Solución Aplicada**:
+  1. **Eliminación Total de Frames Corruptos**: Se borraron por completo todos los frames fragmentados o erróneos generados en iteraciones previas de `Assets/_Projet/Generated/CharacterFramesV2/`.
+  2. **Detección Celular 2D de Cuerpo Humano Completo**:
+     - Se localizan los valles de separación exactos entre pies y cabezas.
+     - Se extrae el bounding box cerrado del cuerpo humano completo (cabeza, pelo, gorra, torso, brazos, piernas, zapatos, accesorios) y se ubica sobre canvas normalizado centrado a la base inferior con margen de 8 px.
+  3. **Respeto a las Filas Reales de Cada Amigo**:
+     - Alex: 13 filas físicas (52 frames).
+     - Andrés Arica: 10 filas físicas (40 frames).
+     - 16 amigos restantes: 16 filas físicas (64 frames).
+     - Juan: Excluido estrictamente del pool ambiental por carecer de `movimientos_rnormal.png`.
+  4. **Verificación Algorítmica de Integridad**:
+     - Cada uno de los 1,114 frames extraídos fue validado automáticamente comprobando que no existan huecos en el centro del cuerpo (`min middle pixels > 5`) ni cortes en bordes. **0 errores de corte confirmados**.
+  5. **Separación Arquitectónica Lógica vs Visual**:
+     - `ActorRoot` representa los pies sobre el suelo y es movido por la ruta.
+     - `VisualRoot` maneja el offset visual y el sprite animado.
+     - Cambiar frames del 0 al 63 o modificar `visualOffset` jamás altera la posición de `ActorRoot`.
+  6. **Calibración de Escala en Runtime por `referenceBodyPixelHeight`**:
+     - La escala se ajusta según la altura corporal visible real, homogeneizando la estatura aparente de todos los amigos sin distorsión.
+- **Estado**: RESUELTO A NIVEL TÉCNICO (Validación visual de QA por parte del propietario pendiente).
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1D).
 
 
+---
 
+### [ISSUE #056] Mutilación de Frames y Pérdida/Desplazamiento de Pies en Carlos, Diego Serena, Diego Vallenar y Mario
+- **Severidad**: Crítica (Visual / Arte Canónico / Integridad de Personajes)
+- **Módulo**: `Assets/_Projet/Generated/CharacterFramesV2`, `Assets/_Projet/Generated/CharacterSprites`, `Assets/_Projet/Resources/Characters`
+- **Descripción del Defecto Observado por el Propietario**:
+  - Tras validar que 14 de los 18 personajes amigos estaban visualmente perfectos, el propietario reportó fallas específicas y evidentes en 4 personajes:
+    1. **Carlos**: En varios frames no se ven las piernas o pies o aparece cortado por la mitad.
+    2. **Diego Serena**: Frames aparecen cortados y mutilados a nivel de cuerpo y ropa.
+    3. **Diego Vallenar**: En algunos frames faltan los pies / zapatos cortados.
+    4. **Mario**: Los pies aparecen desplazados o no aparecen (cortados horizontalmente).
+- **Causa Raíz Descubierta tras Auditoría Píxel a Píxel**:
+  1. **Carlos (887x1774)**:
+     - Posee **15 filas físicas reales** (60 frames), NO 16. La fila 14 abarca $Y=1582..1721$, seguida por 52 píxeles de espacio vacío transparente al final ($Y=1722..1774$).
+     - Al forzar 16 filas con división matemática, el corte 15 cayó en $Y=1663$, cortando la fila 14 exactamente por la mitad: la parte superior (cabeza/torso, $h=95$) quedó en los frames 56-59 sin piernas, y la parte inferior (piernas/pies, $h=47-50$) quedó en los frames 60-63 como fragmentos huérfanos.
+  2. **Diego Serena (941x1672)**:
+     - El algoritmo previo buscaba cortes dentro de una ventana reducida ($\pm 12$ px alrededor de $r 	imes H/16$).
+     - Entre la fila 13 y 14, la Columna 1 tiene sus zapatos extendidos hasta $Y=1481$, mientras que las Columnas 0, 2 y 3 terminan en $Y=1475$. El corte previo cayó en $Y=1465$, cercenando 10 a 16 píxeles de piernas y zapatos de la fila 13 y pegándoselos en la cabeza a la fila 14. Además, en las filas 5, 6 y 7 los cortes cayeron en $Y=615$ y $Y=824$, cortando el torso.
+  3. **Diego Vallenar (724x2172)**:
+     - La ventana reducida de $\pm 12$ px ubicó el corte 15 en $Y=2024$ y el corte 14 en $Y=1888$. El verdadero valle de separación de 0 píxeles entre la fila 14 y 15 está en $Y=2000..2009$. El corte en $Y=2024$ cercenó 14 píxeles de la cabeza/pies de la fila 15, y el corte en $Y=1888$ cortó 11 píxeles de la fila 14.
+  4. **Mario (887x1774)**:
+     - En la fila 9 ($Y=1028..1128$), los pies terminan en $Y=1127$. El corte previo cayó en $Y=1117$, cortando 10 píxeles de pies.
+     - En la fila 14 ($Y=1568..1667$), los pies terminan en $Y=1666$. El corte previo cayó en $Y=1664$, cortando la base de los zapatos.
+     - Al cortarse los pies, el anclaje inferior `py = (norm_h - 8) - ch` ancló el muñón del torso cortado en la línea de base inferior, haciendo que el torso ocupara el lugar de los pies y los pies "desaparecieran desplazados".
+- **Solución Quirúrgica Aplicada**:
+  1. **Carlos**: Se recalibró a sus **15 filas físicas canónicas reales** (60 frames, $Y=[0, 108, 219, 325, 438, 543, 660, 769, 882, 989, 1095, 1207, 1326, 1452, 1582, 1722]$). Se eliminaron permanentemente los 4 frames amputados (060-063). Canvas de $116 	imes 152$ px.
+  2. **Diego Serena**: Se aplicó corte por columna para la transición 13-14 ($Y=1482$ para Col 1; $Y=1475-1476$ para Cols 0, 2, 3), garantizando 0 píxeles perdidos de zapatos ni cabello. Cortes completos en los valles reales para las 16 filas. Canvas de $104 	imes 126$ px.
+  3. **Diego Vallenar**: Se fijaron los cortes en los 16 valles de 0 píxeles exactos (corte 14 en $Y=1871$, corte 15 en $Y=2004$). Zapatos y cabezas 100% íntegros. Canvas de $112 	imes 158$ px.
+  4. **Mario**: Cortes fijados en los valles reales ($Y=[0, 117, 233, 343, 455, 569, 685, 801, 918, 1028, 1128, 1237, 1352, 1465, 1568, 1667, 1774]$). Zapatos completos sin amputación y baseline uniforme a $norm\_h - 8$. Canvas de $112 	imes 130$ px.
+  5. **Contrato de Frames Flexibles en CharacterSO**: Se ajustó `HasCanonicalMovementSprites => normalMovementSprites != null && normalMovementSprites.Length >= 32;` para admitir formalmente personajes con 60 frames (Carlos), 52 (Alex) y 40 (Andrés Arica), garantizando que todos puedan spawnear y caminar en el Main Menu sin excepciones.
+  6. **Respaldo de Integridad**: Los otros 14 personajes validados como perfectos no fueron alterados en sus frames.
+- **Estado**: RESUELTO QUIRÚRGICAMENTE (A la espera de verificación visual final del propietario. Cero commits ni push a Git).
+- **Fecha**: 2026-09-24.
 
+- **Actualización Refabricación Quirúrgica Frames 32-43 y 56-59 de Mario**:
+  - En la auditoría visual del propietario de `032.png`, se detectó que los frames de cocina (32 a 43) y de transporte (56 a 59) fueron concebidos originalmente como figuras de medio cuerpo (cortadas a nivel de cadera/plato).
+  - Al anclarlas al fondo mediante `py = (norm_h - 8) - ch`, la cadera se ubicaba forzadamente en el suelo ($Y=121$) y la cabeza se hundía 12-16 px hacia abajo, haciendo que Mario pareciera un torso sentado en el piso sin piernas.
+  - **Refabricación Realizada**: Se reconstruyeron los frames 32 a 43 y 56 a 59 componiendo la parte superior (cabeza, torso, brazos con tazón/utensilio) sobre las piernas de su dirección correspondiente (`IdleDown`, `IdleUp`, `IdleLeft`). La cabeza quedó fijada en su altura natural de pie ($Y=11..12$), con pies y zapatos apoyados firmemente en el suelo ($Y=121$), recuperando la anatomía completa de Mario.
+  - **Guía Oficial de Prevención**: Se documentó todo el protocolo, los 4 casos de estudio y el checklist de validación para futuros personajes en `Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md`.
 
+---
 
-
-
-
+### ISSUE #057: Cuadros Blancos Rectangulares de Fondo en Actores Ambientales del Main Menu
+- **Sistema**: Living Main Menu / Renderizado UI (`AmbientCharacterActor.cs`, `AmbientCharacterSpawner.cs`, `AmbientSpriteAnimator.cs`).
+- **Severidad**: ALTA (Defecto visual que oscurecía y manchaba el fondo de la plaza con cajas blancas opacas detrás de cada personaje).
+- **Causa Raíz**:
+  1. Durante la instanciación de cada actor en `AmbientCharacterSpawner.CreateNewActor()`, se creaba un `CharacterImage` duplicado (`Image #2`) en la raíz del `AmbientActor`.
+  2. Simultáneamente, el ciclo de vida de Unity ejecutaba `AmbientCharacterActor.Awake()`, el cual invocaba `EnsureVisualHierarchy()`, creando `VisualRoot` y dentro de él un `CharacterImage` (`Image #1`) que quedaba huérfano y sin sprite asignado (`sprite = null`).
+  3. En Unity UI (UGUI), cualquier componente `Image` con `sprite = null` y color blanco renderiza un **rectángulo blanco 100% opaco** equivalente al tamaño del `RectTransform`.
+  4. Al dibujarse `VisualRoot` (hijo index 0) por debajo de `CharacterImage` (hijo index 1), el personaje transparente se mostraba sobre una caja blanca sólida de fondo.
+- **Solución Aplicada**:
+  1. **Eliminación de Imagen Duplicada**: En `AmbientCharacterSpawner.CreateNewActor()`, se suprimió la instanciación del `CharacterImage` huérfano. `AmbientCharacterActor` gobierna su propia jerarquía de forma autónoma.
+  2. **Apagado Defensivo de Image**: En `AmbientCharacterActor.EnsureVisualHierarchy()` y `AmbientSpriteAnimator.ApplyCurrentFrame()`, se condicionó `image.enabled = (image.sprite != null);`. Si no hay sprite, el componente no renderiza nada.
+  3. **Purga Automática de Huérfanos**: En `EnsureVisualHierarchy()`, se destruye cualquier otro componente `Image` secundario o huérfano en la jerarquía del actor.
+  4. **Protección en Reset de Pool**: `AmbientCharacterActor.DeactivateAndReset()` y `AmbientSpriteAnimator.ResetAnimator()` apagan explícitamente `enabled = false` al reciclar actores.
+- **Estado**: RESUELTO QUIRÚRGICAMENTE. Compilación 0 errores, 0 advertencias.
+- **Fecha**: 2026-09-24.
