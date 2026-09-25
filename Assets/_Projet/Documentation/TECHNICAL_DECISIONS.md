@@ -776,3 +776,63 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
   6. **Validación de Tests**: Suite de pruebas ampliada a 43 pruebas en `AmbientCharacterSystemTest.cs` (Tests 33 a 43 incorporados con 1000 iteraciones deterministas certificando 0 Celebrate, 0 Think, 0 Cook, 0 Pickup y 0 CarryServe).
 - **Estado**: RESUELTO QUIRÚRGICAMENTE.
 - **Fecha**: 2026-09-25.
+
+---
+
+### [ISSUE #059] Caminata "a Impulsos" y Deslizamiento Visual en Peatones del Living Main Menu (Fase 7.UI.C.1F)
+- **Severidad**: CRÍTICA (Inmersión visual, locomoción de personajes y fidelidad de marcha).
+- **Módulo**: `AmbientWaypoint.cs`, `AmbientCharacterActor.cs`, `AmbientSpriteAnimator.cs`, `CharacterSO.cs`.
+- **Descripción**:
+  Tras revisión de video real del propietario en `01_MainMenu`, se detectó que los personajes avanzaban "a impulsos", deteniéndose en seco en cada punto de giro o curvatura, alternando constantemente `Walk -> Idle -> Walk`, y reseteando la zancada de la marcha al frame inicial (frame 0), produciendo un efecto visual de paso entrecortado o deslizamiento.
+- **Causa Raíz**:
+  1. En `AmbientCharacterActor.FollowPathRoutine()`, cuando `pauseDuration <= 0`, se ejecutaba `Random.Range(idlePauseMin, idlePauseMax)` (0.5s–1.5s), forzando a que **todos los waypoints técnicos de una ruta se convirtieran en puntos de parada**.
+  2. Al llegar a cualquier waypoint, el actor cambiaba a `Idle` y al reanudar invocaba `SetAction(CharacterAction.Walk)` reiniciando el frame al inicio del ciclo (frame 0 / frame 28).
+  3. Variaciones aleatorias de velocidad por segmento provocaban aceleraciones erráticas.
+- **Solución Aplicada**:
+  1. **Tipología Explícita de Waypoints (`AmbientWaypointType`)**:
+     - `AmbientWaypointType.Transit`: solo modifica la curvatura/dirección de la ruta. **NO** cambia a Idle, **NO** pausa, **NO** reinicia frame de animación, **NO** altera la velocidad.
+     - `AmbientWaypointType.Stop`: punto de parada intencional con `shouldPause = true`. Detiene al actor, pasa a `Idle`, espera el tiempo configurado (`pauseDuration`) y reanuda la marcha fluidamente.
+  2. **Continuidad de Zancada (`AmbientSpriteAnimator.cs`)**:
+     - Al doblar en un Transit Waypoint (ej. `WalkRight -> WalkDown`), el animador conserva la fase del ciclo (`currentFrameIndex % 4`) y el temporizador fraccionario, logrando un ciclo de marcha continuo: Abre -> Cierra -> Abre (paso contrario) -> Cierra -> Repite.
+  3. **Auditoría de Ciclos Walk para 18 Friends**:
+     - Se auditó que ninguno de los 18 Friends elegibles presente ciclos estáticos duplicados (`STATIC_WALK_CYCLE` A-A-A-A). Todos cuentan con 4 sprites válidos y distintos en las 4 orientaciones cardinales.
+  4. **Contrato Canónico Oficial Estricto de 64 Frames (Sección 52)**:
+     - `CharacterSO.HasCanonicalMovementSprites` exige 64 frames no nulos. Hojas de 32 frames ya no son aceptadas como canónicas. Personajes de layout celular especial (Alex y Andrés Arica) son validados por `IsAmbientEligible`.
+  5. **Velocidad Uniforme por Actor**:
+     - Se asigna un factor de velocidad individual una sola vez al spawnear (0.95x–1.05x sobre base 46–50 Canvas units/s), manteniéndolo idéntico en todos los segmentos de la ruta.
+- **Estado**: RESUELTO QUIRÚRGICAMENTE.
+- **Fecha**: 2026-09-25.
+
+---
+
+### [ISSUE #060] Peatones Atravesando la Fuente Central y Sólidos del Fondo / Falta de Perspectiva (Fase 7.UI.C.2)
+- **Severidad**: CRÍTICA (Física espacial del escenario, respeto del entorno y perspectiva de profundidad).
+- **Módulo**: `AmbientObstacleZone.cs`, `AmbientPath.cs`, `AmbientCharacterSpawner.cs`, `AmbientRouteAuditTool.cs`.
+- **Descripción**:
+  En `01_MainMenu`, varias trayectorias predefinidas cruzaban directamente a través del pilón de agua y el monumento de la fuente central (`Y = -285` a `-375`), además de solaparse sobre kioscos laterales. Asimismo, los personajes no variaban su tamaño de forma suave y proporcional al alejarse hacia el fondo o acercarse al primer plano.
+- **Causa Raíz**:
+  1. Las coordenadas originales de las rutas fueron trazadas como líneas rectas sin zonas de exclusión geométrica, pasando por el centro de la plaza `(0, -320)`.
+  2. Al ser una ilustración 2D aplanada en el fondo, no existe un NavMesh ni colisionadores 3D nativos que impidan el paso.
+  3. Ausencia de ordenamiento dinámico de capas (Y-sorting), lo que permitía que personajes al fondo se dibujaran por encima de personajes al frente.
+- **Solución Aplicada**:
+  1. **Zonas Prohibidas (`AmbientObstacleZone`)**:
+     - Implementación matemática de detección de intersección segmento-rectángulo y contención de puntos.
+     - Definidas 3 zonas prohibidas fundamentales:
+       - Fuente Central y Escultura: `Rect(-340, -425, 680, 435)`.
+       - Kiosco Cocina Chilena (Izquierda): `Rect(-960, -240, 410, 480)`.
+       - Puesto de Mercado (Derecha): `Rect(550, -240, 410, 460)`.
+  2. **4 Rutas Curadas Deterministas**:
+     - `Front_Promenade_LtoR` (Paseo frontal inferior, bordeando por delante de la fuente).
+     - `Front_Promenade_RtoL` (Paseo frontal en sentido opuesto).
+     - `Cocina_Chilena_To_Plaza` (Entrada lateral izquierda rodeando la fuente).
+     - `Market_To_Plaza` (Entrada lateral derecha rodeando la fuente).
+     - Certificadas con **0 intersecciones** contra todos los obstáculos.
+  3. **Perspectiva y Escala Continua Monotónica**:
+     - Escala Y continua evaluada en cada frame: `nearVisualHeight = 125 px` en `nearY = -450`; `farVisualHeight = 85 px` en `farY = -120` (Near/Far ratio = 0.68).
+     - Escalamiento estrictamente monotónico sin pops ni cambios abruptos por frame.
+  4. **Y-Sorting en Tiempo Real**:
+     - `AmbientCharacterSpawner.LateUpdate()` reordena los `transform.SetSiblingIndex()` de los actores activos según `AnchoredPosition.y` descendente: los personajes en primer plano quedan siempre al frente de los del fondo.
+  5. **Herramienta del Editor de Auditoría de Rutas**:
+     - `AmbientRouteAuditTool.cs` (`Tools > Villa del Chef > Main Menu > Audit Ambient Routes`) que audita y valida matemáticamente segmentos, spawns, exits y aforos.
+- **Estado**: RESUELTO QUIRÚRGICAMENTE.
+- **Fecha**: 2026-09-25.

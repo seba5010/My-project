@@ -808,3 +808,50 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
   - El Main Menu proyecta una atmósfera serena, orgánica y pulida de plaza pública.
   - El gameplay posterior del restaurante queda completamente desacoplado y listo para aprovechar el catálogo semántico de animaciones.
   - Suite de pruebas de ambientación ampliada de 32 a 43 pruebas automatizadas (43/43 PASSED).
+
+
+---
+
+### DECISIÓN 043: Integridad de Locomoción Continua y Tipología Transit vs Stop Waypoints (Fase 7.UI.C.1F)
+- **Fecha**: 2026-09-25
+- **Contexto**:
+  La revisión de video del propietario evidenció que los peatones del Main Menu caminaban "a impulsos", deteniéndose en seco en cada giro o punto técnico, alternando espuriamente entre Walk e Idle, y reiniciando la zancada de las piernas al frame inicial en cada segmento, creando una sensación de deslizamiento o paso entrecortado.
+- **Decisión Técnica**:
+  1. **Tipología Explícita de Waypoint (`AmbientWaypointType`)**:
+     - `Transit`: Modifica la dirección o curvatura del camino sin detener al actor, sin cambiar a Idle, sin reiniciar frame ni timer de animación y sin alterar velocidad.
+     - `Stop`: Detención intencional (`shouldPause = true`). El actor pasa a reposo (`Idle`), espera la duración configurada (`pauseDuration`) y reanuda la marcha.
+  2. **Continuidad de Cadencia de Zancada (`AmbientSpriteAnimator.cs`)**:
+     - Al doblar en un Transit Waypoint, el animador preserva la fase de las piernas (`currentFrameIndex % 4`) y el temporizador fraccionario, produciendo el ciclo humano natural: Abre -> Cierra -> Abre (paso contrario) -> Cierra -> Repite.
+  3. **Auditoría de 18 Friends**:
+     - Se certificó que los 18 Friends poseen 4 sprites válidos y distintos en las 4 direcciones cardinales (0 ciclos estáticos A-A-A-A).
+  4. **Contrato Canónico Estricto de 64 Frames (Sección 52)**:
+     - `CharacterSO.HasCanonicalMovementSprites` exige exactamente 64 frames no nulos. Hojas de 32 frames son formalmente rechazadas como canónicas. Diseños celulares heterogéneos (Alex y Andrés Arica) son validados por `IsAmbientEligible`.
+  5. **Cinemática Uniforme**:
+     - La velocidad de marcha (46–50 unidades de Canvas/s con factor 0.95x–1.05x) se asigna una sola vez al spawn y permanece constante en todos los segmentos de la ruta.
+
+---
+
+### DECISIÓN 044: Coreografía Peatonal, Rutas Curadas, Zonas de Exclusión y Perspectiva de Profundidad (Fase 7.UI.C.2)
+- **Fecha**: 2026-09-25
+- **Contexto**:
+  En `01_MainMenu`, los peatones atravesaban visualmente el pilón de agua y monumento de la fuente central de la plaza, así como kioscos laterales de fondo. Asimismo, no se apreciaba variación continua de escala al caminar entre planos de profundidad.
+- **Decisión Técnica**:
+  1. **Zonas Prohibidas (`AmbientObstacleZone`)**:
+     - Estructura geométrica con pruebas de intersección segmento-rectángulo y contención de puntos.
+     - Zonas delimitadas:
+       - Fuente Central y Escultura: `Rect(-340, -425, 680, 435)`.
+       - Kiosco Cocina Chilena: `Rect(-960, -240, 410, 480)`.
+       - Puesto de Mercado: `Rect(550, -240, 410, 460)`.
+  2. **4 Rutas Curadas Deterministas**:
+     - `Front_Promenade_LtoR`, `Front_Promenade_RtoL`, `Cocina_Chilena_To_Plaza`, `Market_To_Plaza`.
+     - Todas las rutas bordean los obstáculos sólidos con 0 intersecciones matemáticas certificadas.
+  3. **Escala Continua y Monotónica de Profundidad**:
+     - Escala calculada en cada frame en función de la coordenada Y:
+       - `nearVisualHeight = 125 px` en `nearY = -450`
+       - `farVisualHeight = 85 px` en `farY = -120`
+       - Near/Far ratio = 0.68.
+     - Garantía estricta de monotonía: ningún personaje crece al alejarse hacia el fondo.
+  4. **Y-Sorting en Tiempo Real**:
+     - `AmbientCharacterSpawner.LateUpdate()` actualiza la jerarquía de hermanos (`SetSiblingIndex`) según coordenada Y descendente: los personajes más cercanos en primer plano siempre se dibujan delante de los del fondo.
+  5. **Herramienta del Editor de Auditoría de Rutas**:
+     - Menú `Tools > Villa del Chef > Main Menu > Audit Ambient Routes` para verificación automatizada en cualquier momento del desarrollo.

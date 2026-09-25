@@ -70,3 +70,31 @@ Restricciones verificadas:
 - PNGs y .meta originales en Assets/_Projet/Art/Characters/Friends/ 100% intactos.
 - Cero commits, cero push, cero merges.
 - Fase 7.UI.F permanece en estado PENDIENTE de revisión visual del usuario.
+
+
+---
+
+## Sesion 2026-09-25 - Cierre de Fases 7.UI.C.1F (Locomotion Integrity) + 7.UI.C.2 (Pedestrian Choreography) + 7.UI.F Hardening
+
+Objetivo solicitado:
+Resolver los diagnosticos del propietario tras pruebas con video real en 01_MainMenu:
+1. Erradicar la marcha "a impulsos" (paradas indeseadas en cada waypoint) y el deslizamiento estatico.
+2. Lograr ciclos de marcha continuos de 4 fases (Abre -> Cierra -> Abre contrario -> Cierra) con preservacion de zancada en giros.
+3. Prohibir que los peatones atraviesen la fuente central o kioscos; rodear obstaculos de forma determinista.
+4. Escalamiento de profundidad progresivo y continuo con perspectiva (mas pequeno al fondo, mas grande al frente).
+5. Mantener politica estricta de Main Menu: solo Walk e Idle.
+6. Auditar ciclos Walk de los 18 Friends elegibles y actualizar contrato estricto de 64 frames (Seccion 52).
+7. Actualizar suite de tests a 55 pruebas (Tests 48 a 55 anadidos), compilar con 0 errores, documentar en Markdown y Word, committear y pushear a main.
+
+Trabajo ejecutado:
+1. AmbientWaypoint.cs: Incorporada tipologia semantica explicita AmbientWaypointType { Transit, Stop } y propiedad booleana shouldPause. Los waypoints de transito nunca pausan ni inducen estado Idle.
+2. AmbientCharacterActor.cs: FollowPathRoutine actualizado para pausar y pasar a Idle unicamente cuando targetWp.shouldPause es verdadero. Se asigna velocidad continua y constante por actor (0.95x-1.05x). Filtro IsAmbientEligible activo.
+3. AmbientSpriteAnimator.cs: Continuidad de zancada entre transiciones de Walk para conservar el avance del paso (currentFrameIndex % 4) sin reinicios a frame 0 al doblar esquinas.
+4. AmbientObstacleZone.cs: Nueva clase con deteccion geometrica matematica de interseccion segmento-rectangulo y contencion de puntos. Definidas 3 zonas: Fountain_Water_And_Statue, Left_Kiosk_Cocina_Chilena, Right_Kiosk_Market.
+5. AmbientPath.cs: Capacidad de validacion determinista contra obstaculos (ValidateRouteAgainstObstacles) y control de aforo por ruta (maxConcurrentActors).
+6. AmbientCharacterSpawner.cs: Trazadas 4 rutas peatonales curadas (Front_Promenade_LtoR, Front_Promenade_RtoL, Cocina_Chilena_To_Plaza, Market_To_Plaza) con 0 intersecciones de obstaculos. Incorporado Y-sorting en LateUpdate para renderizado correcto en profundidad. Visualizacion de gizmos en escena.
+7. CharacterSO.cs: Contrato oficial estricto de 64 frames en HasCanonicalMovementSprites (normalMovementSprites.Length == 64 y sin nulos). Incorporada propiedad IsAmbientEligible. Soporte para extraccion de secuencias desde CharacterSpriteExtractionProfile.
+8. AmbientRouteAuditTool.cs: Herramienta del Editor en Tools > Villa del Chef > Main Menu > Audit Ambient Routes para certificar la no-colision de rutas y limites espaciales.
+9. AmbientCharacterSystemTest.cs: Ampliada la suite a 55 pruebas automatizadas (Tests 48 a 55 anadidos, cubriendo locomocion de transito, continuidad de frame, ciclos de los 18 friends, contrato estricto de 64 frames, playback semantico con loops/FPS/callbacks, rutas libres de obstaculos, monotonia de profundidad y estabilidad de ActorRoot).
+10. Compilacion C# verificada: 0 errores, 0 advertencias en Assembly-CSharp y Assembly-CSharp-Editor.
+11. Documentacion tecnica actualizada en ROADMAP.md, PROJECT_ALIGNMENT.md, TECHNICAL_DECISIONS.md, KNOWN_ISSUES.md, UI_DESIGN_SYSTEM.md y archivos Word (.docx).

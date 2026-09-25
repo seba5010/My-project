@@ -224,13 +224,28 @@ Leyenda:
   * Rediseño temático cálido en los 5 paneles (Step1 Nombre, Step2 Selector de Personaje, Step3 Confirmación, Step4 Uniformes, Step5 Narrativa de bienvenida) con tarjetas de madera y pergamino (`UIDesignTheme`).
   * `PrologueVisualController.cs` gestionando transiciones suaves entre pasos (`AnimatePanelOpen`: alpha 0->1, scale 0.96->1 en 0.20s) suscrito a `PrologueController.OnStepChanged`.
   * Preservación estricta de lógica existente: 100% de éxito en las 9 pruebas de `PrologueIntegrationTest.cs` (`ResolveResumeStep`, `CanEnterRestaurant`, validación de trajes completos y exclusión de Andrés Arica `ChefWhite` incompleto).
+- [x] **7.UI.C.1F — Locomotion Cycle Integrity & Continuous Transit Locomotion [CIERRE TÉCNICO COMPLETO]**:
+  * Identificación y erradicación de la causa raíz de la marcha "a impulsos": el bucle `FollowPathRoutine` pausaba aleatoriamente e insertaba un estado `Idle` en cada waypoint técnico, reseteando la animación al frame 0.
+  * Nueva distinción semántica: `AmbientWaypointType.Transit` (modifica trayectoria sin detenerse, sin cambiar a Idle, sin reiniciar frame ni velocidad) vs `AmbientWaypointType.Stop` (detención intencional, cambio a Idle, espera de duración configurada y reanudación fluida de marcha).
+  * Continuidad de zancada (`AmbientSpriteAnimator.cs`): preservación del índice de frame `currentFrameIndex % 4` y timer fraccionario al transitar giros de misma o distinta orientación sin cortes bruscos.
+  * Auditoría rigurosa de ciclos Walk de los 18 Friends elegibles: 0 frames estáticos repetidos (`STATIC_WALK_CYCLE` A-A-A-A), 4 direcciones cardinales completas con 4 sprites válidos cada una.
+  * Endurecimiento del contrato canónico oficial (Sección 52): `CharacterSO.HasCanonicalMovementSprites` exige estrictamente 64 frames no nulos. Hojas con 32 frames ya no son canónicas. Personajes con layouts celulares personalizados (Alex con 52 frames, Andrés con 40 frames) mantienen su elegibilidad mediante `IsAmbientEligible`.
+  * Homogeneidad cinemática: velocidad humana natural asignada una sola vez al iniciar la ruta (45–55 Canvas units/s con variación individual 0.95x–1.05x), sin saltos de velocidad entre segmentos.
+- [x] **7.UI.C.2 — Pedestrian Choreography, Curated Paths & Visual Perspective Hardening [CIERRE TÉCNICO COMPLETO]**:
+  * Erradicación total de peatones atravesando la fuente: creación de `AmbientObstacleZone` con comprobación geométrica determinista (`IntersectsSegment` y `ContainsPoint`).
+  * Zonas de exclusión formalizadas: Fuente Central (`Rect(-340, -425, 680, 435)`), Kiosco Cocina Chilena (`Rect(-960, -240, 410, 480)`) y Puesto de Mercado (`Rect(550, -240, 410, 460)`).
+  * 4 rutas peatonales curadas deterministas (`Front_Promenade_LtoR`, `Front_Promenade_RtoL`, `Cocina_Chilena_To_Plaza`, `Market_To_Plaza`) con 0 intersecciones contra obstáculos sólidos.
+  * Control de aforo y espaciado: `maxConcurrentActors` por ruta (1–2) y verificación de distancia mínima de spawn (120 unidades de Canvas) para evitar solapamientos.
+  * Perspectiva y escalado de profundidad continuo: actualización frame a frame según coordenada Y (`nearVisualHeight = 125 px` en `Y = -450`, `farVisualHeight = 85 px` en `Y = -120`, Near/Far ratio = 0.68) garantizando estricta monotonía visual sin saltos por cambio de frame.
+  * Ordenamiento de capas (Y-Sorting) en tiempo real en `AmbientCharacterSpawner.LateUpdate`: los peatones más cercanos en primer plano renderizan siempre sobre los más lejanos.
+  * Herramienta del editor `AmbientRouteAuditTool.cs` (`Tools > Villa del Chef > Main Menu > Audit Ambient Routes`) y visualización de gizmos en escena (rutas en cian, tránsitos en verde, paradas en amarillo y obstáculos en rojo).
 - [~] **7.UI.E — Responsive & Mobile Safe Area**:
   * Controlador `SafeAreaController.cs` / `SafeAreaFitter.cs` protegiendo elementos interactivos contra notches, barras de navegación y esquinas curvas.
   * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
 - [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
-  * 72/72 tests automatizados ejecutados pasando al 100%:
-    - `AmbientCharacterSystemTest`: 43/43 PASSED (Tests 33 a 43 incorporados en Fase 7.UI.C.1E).
+  * 84/84 tests automatizados ejecutados pasando al 100%:
+    - `AmbientCharacterSystemTest`: 55/55 PASSED (Tests 48 a 55 añadidos en Fases 7.UI.C.1F y 7.UI.C.2).
     - `SocialCastIntegrationTest`: 20/20 PASSED.
     - `PrologueIntegrationTest`: 9/9 PASSED.
   * QA visual interactivo en Game View: Clasificado como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO vía Game View / Video.

@@ -1328,3 +1328,43 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
       - Originales de `Friends/` 100% intactos.
       - Menú restringido exclusivamente a Walk e Idle.
       - Fase 7.UI.F permanece en estado PENDIENTE de revisión visual del usuario.
+
+---
+
+### [RESOLVED] Caminata a Impulsos y Pausas Involuntarias en Waypoints Técnicos (Fase 7.UI.C.1F)
+- **Causa**: FollowPathRoutine en AmbientCharacterActor.cs ejecutaba pausas aleatorias de 0.5 a 1.5 s cuando pauseDuration <= 0, convirtiendo cada waypoint de curvatura en una parada completa que alternaba a Idle y reiniciaba el ciclo Walk desde el frame 0.
+- **Solución**:
+  - Implementado AmbientWaypointType.Transit (marcha continua, sin cambio a Idle, sin pausa, sin reseteo de zancada) y AmbientWaypointType.Stop (detención intencional, cambio a Idle y espera temporizada).
+  - Preservación de cadencia de zancada (currentFrameIndex % 4) en AmbientSpriteAnimator.cs al transitar esquinas o cambios de orientación.
+  - Velocidad humana constante (46–50 Canvas units/s con factor 0.95x–1.05x asignado una sola vez al spawn).
+- **Estado**: CERRADO TÉCNICAMENTE (Test 48 y Test 49 en AmbientCharacterSystemTest.cs).
+
+---
+
+### [RESOLVED] Deslizamiento / Ciclos Estáticos de Caminata en Friends (Fase 7.UI.C.1F)
+- **Causa**: Temor a que existieran filas de Walk con 4 sprites idénticos (A-A-A-A) que produjeran sensación de patinaje.
+- **Solución**:
+  - Auditoría exhaustiva de los 18 Friends elegibles (excluyendo a Juan por ambiguo).
+  - Los 18 personajes cuentan con 4 sprites válidos y distintos en las 4 direcciones cardinales (Down, Up, Left, Right). 0 ciclos estáticos detectados.
+  - Secuencia de zancada natural: Abre -> Cierra -> Abre (paso contrario) -> Cierra.
+- **Estado**: CERRADO TÉCNICAMENTE (Test 50 en AmbientCharacterSystemTest.cs).
+
+---
+
+### [RESOLVED] Peatones Atravesando la Fuente Central y Mobiliario Sólido (Fase 7.UI.C.2)
+- **Causa**: Rutas trazadas sobre coordenadas de la fuente (Y = -285 a -375) y kioscos sin volúmenes de exclusión geométrica.
+- **Solución**:
+  - Creada clase matemática AmbientObstacleZone con pruebas de intersección segmento-rectángulo y contención de puntos.
+  - Delimitadas 3 zonas de exclusión: Fuente Central (Rect(-340, -425, 680, 435)), Kiosco Cocina Chilena (Rect(-960, -240, 410, 480)) y Puesto de Mercado (Rect(550, -240, 410, 460)).
+  - Trazadas 4 rutas peatonales curadas (Front_Promenade_LtoR, Front_Promenade_RtoL, Cocina_Chilena_To_Plaza, Market_To_Plaza) que rodean la fuente sin tocar ninguna zona sólida (0 intersecciones certificadas).
+  - Herramienta de auditoría AmbientRouteAuditTool.cs y visualización de gizmos en Editor.
+- **Estado**: CERRADO TÉCNICAMENTE (Test 53 en AmbientCharacterSystemTest.cs).
+
+---
+
+### [RESOLVED] Falta de Profundidad Visual y Perspectiva en el Escenario (Fase 7.UI.C.2)
+- **Causa**: Los personajes no escalaban progresiva y monotónicamente con la coordenada vertical Y, y faltaba ordenamiento dinámico de capas (Y-Sorting).
+- **Solución**:
+  - Escala continua Y en cada frame: nearVisualHeight = 125 px en Y = -450, farVisualHeight = 85 px en Y = -120 (ratio 0.68). Monotonía estricta verificada.
+  - Ordenamiento en tiempo real de jerarquía visual (SetSiblingIndex) en AmbientCharacterSpawner.LateUpdate: los personajes con menor Y (primer plano) se renderizan siempre al frente de los de mayor Y (fondo).
+- **Estado**: CERRADO TÉCNICAMENTE (Test 54 y Test 55 en AmbientCharacterSystemTest.cs).
