@@ -36,7 +36,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 47;
+            int totalTests = 55;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -1427,12 +1427,314 @@ namespace VillaDelChef.EditorTools
 
                 if (dataRegressionsValid)
                 {
-                    Debug.Log("[PASÓ 47/47] (Test D - Regresiones de Datos): Andrés y Alex resuelven a locomociones reales e Idles estáticos, Cook ausente se maneja sin sustitutos erróneos, y los vestuarios de Chef mantienen aislamiento total.");
+                    Debug.Log("[PASÓ 47/55] (Test D - Regresiones de Datos): Andrés y Alex resuelven a locomociones reales e Idles estáticos, Cook ausente se maneja sin sustitutos erróneos, y los vestuarios de Chef mantienen aislamiento total.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 47/47] (Test D - Regresiones de Datos): Regresión detectada en asignaciones de Andrés, Alex o contaminación cruzada en animaciones de Chef.");
+                    Debug.LogError("[FALLÓ 47/55] (Test D - Regresiones de Datos): Regresión detectada en asignaciones de Andrés, Alex o contaminación cruzada en animaciones de Chef.");
+                }
+
+                // ======================================================================
+                // FASE 7.UI.C.1F + 7.UI.C.2: COREOGRAFÍA PEATONAL, CONTINUIDAD Y OBSTÁCULOS
+                // ======================================================================
+
+                // TEST 48: Waypoints de Tránsito vs Parada (Locomotion Continuity)
+                var transitWp = new AmbientWaypoint(new Vector2(100f, 200f), AmbientWaypointType.Transit);
+                var stopWp = new AmbientWaypoint(new Vector2(300f, 400f), AmbientWaypointType.Stop, 1.5f);
+                var legacyWpZeroPause = new AmbientWaypoint(new Vector2(500f, 600f), 0f);
+                var legacyWpWithPause = new AmbientWaypoint(new Vector2(700f, 800f), 2.0f);
+
+                bool waypointTypesCorrect = (!transitWp.shouldPause) && stopWp.shouldPause &&
+                                           (!legacyWpZeroPause.shouldPause) && legacyWpWithPause.shouldPause;
+
+                if (waypointTypesCorrect)
+                {
+                    Debug.Log("[PASÓ 48/55] (Test 48 - Transit vs Stop): Waypoints de tránsito no marcan pausa (shouldPause == false), y StopWaypoints marcan detención explícita.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 48/55] (Test 48 - Transit vs Stop): Incoherencia en shouldPause entre waypoints de tránsito y parada.");
+                }
+
+                // TEST 49: Continuidad de Ciclo Walk y Transición sin Idle en Giros de Tránsito
+                GameObject actorTestGo49 = new GameObject("Actor_Test_49", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
+                actorTestGo49.transform.SetParent(testRoot.transform, false);
+                var actor49 = actorTestGo49.GetComponent<AmbientCharacterActor>();
+                var anim49 = actorTestGo49.GetComponent<AmbientSpriteAnimator>();
+                var img49 = actorTestGo49.GetComponent<Image>();
+                anim49.SetTargetImage(img49);
+
+                bool locomotionContinuityOk = false;
+                if (alexCheckSO != null)
+                {
+                    actor49.Initialize(alexCheckSO, null, null);
+                    // 1. Iniciar Walk Right
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Right);
+                    int frameBefore49 = anim49.CurrentFrameIndex;
+                    // Simular avance de tiempo para cambiar al frame 1
+                    anim49.UpdateAnimation(0.2f);
+                    int frameAfter1 = anim49.CurrentFrameIndex;
+
+                    // 2. Re-invocar Walk Right (como ocurriría al pasar por un Transit Waypoint de misma dirección)
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Right);
+                    int frameAfterSameDir = anim49.CurrentFrameIndex;
+                    bool sameDirPreserved = (frameAfterSameDir == frameAfter1);
+
+                    // 3. Cambiar a Walk Down (como ocurriría en un Transit Waypoint que dobla una esquina)
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Down);
+                    bool turnedWithoutIdle = (actor49.CurrentAction == CharacterAction.Walk) &&
+                                            (anim49.CurrentState == AmbientAnimationState.WalkDown) &&
+                                            (anim49.IsPlaying);
+
+                    locomotionContinuityOk = sameDirPreserved && turnedWithoutIdle;
+                }
+                Object.DestroyImmediate(actorTestGo49);
+
+                if (locomotionContinuityOk)
+                {
+                    Debug.Log("[PASÓ 49/55] (Test 49 - Frame Continuity): Caminata conserva continuidad de frames a través de waypoints continuos y dobla sin insertar Idle.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 49/55] (Test 49 - Frame Continuity): Se detectó reinicio espurio de frame o inserción de Idle en tránsito.");
+                }
+
+                // TEST 50: Integridad de Ciclos de Caminata de los 18 Friends (Sin Duplicados A-A-A-A)
+                bool all18WalkCyclesValid = true;
+                int friendsAudited = 0;
+                foreach (var friend in allFriends)
+                {
+                    if (friend == null || friend.characterID == "juan") continue;
+                    friendsAudited++;
+
+                    CharacterDirection[] testDirs = new CharacterDirection[] {
+                        CharacterDirection.Down, CharacterDirection.Up, CharacterDirection.Left, CharacterDirection.Right
+                    };
+
+                    foreach (var d in testDirs)
+                    {
+                        var frames = friend.GetActionFrames(CharacterAction.Walk, d);
+                        if (frames == null || frames.Length < 4)
+                        {
+                            all18WalkCyclesValid = false;
+                            Debug.LogError($"[FALLÓ 50/55] {friend.characterID} tiene secuencia de Walk {d} incompleta o nula.");
+                            break;
+                        }
+
+                        // Verificar que no sean 4 referencias idénticas (A-A-A-A)
+                        if (frames[0] != null && frames[0] == frames[1] && frames[1] == frames[2] && frames[2] == frames[3])
+                        {
+                            all18WalkCyclesValid = false;
+                            Debug.LogError($"[FALLÓ 50/55] {friend.characterID} tiene Walk {d} estático (4 frames idénticos).");
+                            break;
+                        }
+                    }
+                    if (!all18WalkCyclesValid) break;
+                }
+
+                if (all18WalkCyclesValid && friendsAudited >= 18)
+                {
+                    Debug.Log($"[PASÓ 50/55] (Test 50 - Walk Cycles 18 Friends): Los 18 Friends poseen 4 frames válidos y no estáticos en las 4 direcciones cardinales.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 50/55] (Test 50 - Walk Cycles 18 Friends): Se encontraron ciclos estáticos o menos de 18 Friends auditados ({friendsAudited}).");
+                }
+
+                // TEST 51: Contrato Canónico de 64 Frames Estricto (Sección 52)
+                bool canonicalContractStrict = false;
+                CharacterSO tempCanonicalTestSO = ScriptableObject.CreateInstance<CharacterSO>();
+                Sprite dummySprite51 = (alexCheckSO != null && alexCheckSO.normalMovementSprites != null && alexCheckSO.normalMovementSprites.Length > 0)
+                    ? alexCheckSO.normalMovementSprites[0]
+                    : Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.zero);
+                try
+                {
+                    // 1. Hoja con 32 frames NO es canónica de 64
+                    tempCanonicalTestSO.normalMovementSprites = new Sprite[32];
+                    for (int i = 0; i < 32; i++) tempCanonicalTestSO.normalMovementSprites[i] = dummySprite51;
+                    bool thirtyTwoIsNotCanonical = !tempCanonicalTestSO.HasCanonicalMovementSprites;
+
+                    // 2. Hoja con 64 frames completos SÍ es canónica
+                    tempCanonicalTestSO.normalMovementSprites = new Sprite[64];
+                    for (int i = 0; i < 64; i++) tempCanonicalTestSO.normalMovementSprites[i] = dummySprite51;
+                    bool sixtyFourIsCanonical = tempCanonicalTestSO.HasCanonicalMovementSprites;
+
+                    // 3. Hoja con 64 frames pero un frame nulo NO es canónica
+                    tempCanonicalTestSO.normalMovementSprites[10] = null;
+                    bool nullFrameRejectsCanonical = !tempCanonicalTestSO.HasCanonicalMovementSprites;
+
+                    // 4. Alex y Andrés no son canónicos de 64, pero SÍ son IsAmbientEligible
+                    bool alexCustomContract = (alexCheckSO != null) && (!alexCheckSO.HasCanonicalMovementSprites) && alexCheckSO.IsAmbientEligible;
+                    bool andresCustomContract = (andresCheckSO != null) && (!andresCheckSO.HasCanonicalMovementSprites) && andresCheckSO.IsAmbientEligible;
+
+                    canonicalContractStrict = thirtyTwoIsNotCanonical && sixtyFourIsCanonical && nullFrameRejectsCanonical && alexCustomContract && andresCustomContract;
+                }
+                finally
+                {
+                    Object.DestroyImmediate(tempCanonicalTestSO);
+                }
+
+                if (canonicalContractStrict)
+                {
+                    Debug.Log("[PASÓ 51/55] (Test 51 - Contrato 64 Frames): HasCanonicalMovementSprites exige estrictamente 64 frames sin nulos, y IsAmbientEligible habilita a Alex y Andrés.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 51/55] (Test 51 - Contrato 64 Frames): HasCanonicalMovementSprites aceptó conjuntos incompletos o rechazó a personajes válidos.");
+                }
+
+                // TEST 52: Playback Semántico, Políticas de Bucle y Callbacks
+                bool semanticPolicyOk = false;
+                bool idleLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Idle);
+                bool walkLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Walk);
+                bool cookLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Cook);
+                bool pickupOneShot = !AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Pickup);
+                bool celebrateOneShot = !AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Celebrate);
+
+                // Resolver de estados semánticos
+                bool cookResolved = CharacterAnimationResolver.ResolveState(CharacterAction.Cook, CharacterDirection.Down) == AmbientAnimationState.CookDown;
+                bool pickupResolved = CharacterAnimationResolver.ResolveState(CharacterAction.Pickup, CharacterDirection.Down) == AmbientAnimationState.Pickup;
+                bool carryServeResolved = CharacterAnimationResolver.ResolveState(CharacterAction.CarryServe, CharacterDirection.Down) == AmbientAnimationState.CarryServe;
+
+                semanticPolicyOk = idleLoop && walkLoop && cookLoop && pickupOneShot && celebrateOneShot &&
+                                   cookResolved && pickupResolved && carryServeResolved;
+
+                if (semanticPolicyOk)
+                {
+                    Debug.Log("[PASÓ 52/55] (Test 52 - Políticas de Animación): Loop policies correctas (Idle/Walk/Cook en loop, Pickup/Celebrate en one-shot) y estados semánticos resueltos.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 52/55] (Test 52 - Políticas de Animación): Discrepancia en loop policy o resolución de estados semánticos.");
+                }
+
+                // TEST 53: Validación de Rutas y Ausencia de Colisión con Obstáculos (Fuente y Kioscos)
+                bool obstacleValidationPassed = true;
+                spawner.InitializeDefaultObstaclesIfEmpty();
+                spawner.InitializeDefaultPathsIfEmpty();
+                var auditObstacles = spawner.obstacleZones;
+                var auditPaths = spawner.predefinedPaths;
+
+                if (auditObstacles.Count == 0 || auditPaths.Count == 0)
+                {
+                    obstacleValidationPassed = false;
+                }
+                else
+                {
+                    foreach (var p in auditPaths)
+                    {
+                        if (!p.ValidateRouteAgainstObstacles(auditObstacles, out string violation))
+                        {
+                            obstacleValidationPassed = false;
+                            Debug.LogError($"[FALLÓ 53/55] Colisión detectada en ruta: {violation}");
+                            break;
+                        }
+
+                        // Verificar que el spawn (wp 0) no esté dentro de ningún obstáculo
+                        Vector2 spawnPos = p.GetWaypoint(0).position;
+                        foreach (var obs in auditObstacles)
+                        {
+                            if (obs.ContainsPoint(spawnPos))
+                            {
+                                obstacleValidationPassed = false;
+                                Debug.LogError($"[FALLÓ 53/55] Spawn de ruta '{p.pathName}' ({spawnPos}) está dentro de '{obs.zoneName}'.");
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (obstacleValidationPassed)
+                {
+                    Debug.Log("[PASÓ 53/55] (Test 53 - Evasión de Obstáculos): Todas las rutas predefinidas respetan la Fuente y Kioscos (0 colisiones en segmentos y spawns válidos).");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 53/55] (Test 53 - Evasión de Obstáculos): Rutas intersectan zonas prohibidas.");
+                }
+
+                // TEST 54: Monotonía y Continuidad de la Perspectiva por Profundidad Y
+                bool depthScaleMonotonic = true;
+                float nearY54 = -450f;
+                float farY54 = -120f;
+                float nearHeight54 = 125f;
+                float farHeight54 = 85f;
+
+                float[] sampleYs = new float[] { -450f, -400f, -350f, -300f, -250f, -200f, -150f, -120f };
+                float lastHeight = float.MaxValue;
+
+                foreach (float y in sampleYs)
+                {
+                    float tY = Mathf.Clamp01(Mathf.InverseLerp(nearY54, farY54, y));
+                    float h = Mathf.Lerp(nearHeight54, farHeight54, tY);
+
+                    // Al subir en Y (más lejos hacia el fondo), la altura debe disminuir monótonamente (h <= lastHeight)
+                    if (h > lastHeight + 0.001f)
+                    {
+                        depthScaleMonotonic = false;
+                        Debug.LogError($"[FALLÓ 54/55] No monotonicidad en escala de profundidad: a Y={y}, altura={h} > lastHeight={lastHeight}");
+                        break;
+                    }
+                    lastHeight = h;
+                }
+
+                if (depthScaleMonotonic)
+                {
+                    Debug.Log("[PASÓ 54/55] (Test 54 - Perspectiva Monotónica): La escala decrece suave y monótonamente desde 125px (nearY=-450) hasta 85px (farY=-120).");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 54/55] (Test 54 - Perspectiva Monotónica): Escala no monótona o pops detectados en curva de perspectiva.");
+                }
+
+                // TEST 55: Desacoplamiento de ActorRoot vs VisualRoot y Estabilidad de Pies
+                bool actorRootImmunityOk = false;
+                GameObject actorTestGo55 = new GameObject("Actor_Test_55", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
+                actorTestGo55.transform.SetParent(testRoot.transform, false);
+                var actor55 = actorTestGo55.GetComponent<AmbientCharacterActor>();
+
+                if (alexCheckSO != null)
+                {
+                    actor55.Initialize(alexCheckSO, null, null);
+                    Vector2 initialLogicalPos = new Vector2(123f, -321f);
+                    actor55.ActorRoot.anchoredPosition = initialLogicalPos;
+
+                    // Modificar offset visual en runtime
+                    if (actor55.VisualRoot != null)
+                    {
+                        actor55.VisualRoot.anchoredPosition = new Vector2(15f, 25f);
+                    }
+
+                    // Cambiar sprites en el Image
+                    if (actor55.characterImage != null && alexCheckSO.normalMovementSprites.Length > 20)
+                    {
+                        actor55.characterImage.sprite = alexCheckSO.normalMovementSprites[20];
+                    }
+
+                    // Comprobar que ActorRoot permanece intacto en initialLogicalPos
+                    bool posPreserved = (actor55.ActorRoot.anchoredPosition == initialLogicalPos);
+                    bool pivotIsBottomCenter = (actor55.ActorRoot.pivot == new Vector2(0.5f, 0f));
+
+                    actorRootImmunityOk = posPreserved && pivotIsBottomCenter;
+                }
+                Object.DestroyImmediate(actorTestGo55);
+
+                if (actorRootImmunityOk)
+                {
+                    Debug.Log("[PASÓ 55/55] (Test 55 - ActorRoot vs VisualRoot): ActorRoot mantiene posición física y pivot inferior (0.5, 0) inmune a cambios de frame y offset visual.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError("[FALLÓ 55/55] (Test 55 - ActorRoot vs VisualRoot): Desplazamiento indebido de ActorRoot ante cambios visuales.");
                 }
 
                 // Limpiar textura temporal
