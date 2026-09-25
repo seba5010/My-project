@@ -1,4 +1,5 @@
 using UnityEngine;
+using VillaDelChef.Core;
 
 namespace VillaDelChef.ScriptableObjects
 {
@@ -42,6 +43,10 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Retrato para diálogos y medallón (opcional)")]
         public Sprite portrait;
 
+        [Header("Canonical Movement Sprites (64 frames: 4x16 orden canónico)")]
+        [Tooltip("64 frames canónicos de movimientos_rnormal (orden Y descendente, X ascendente: 16 filas x 4 columnas)")]
+        public Sprite[] normalMovementSprites = new Sprite[0];
+
         [Header("Movement Animators (Emparejados exactamente por Outfit)")]
         [Tooltip("Animator Controller con ropa normal (movimientos_rnormal.png)")]
         public RuntimeAnimatorController normalAnimator;
@@ -57,6 +62,29 @@ namespace VillaDelChef.ScriptableObjects
         [Header("Audio (Opcional - Sonidos neutrales o clips específicos)")]
         public AudioClip selectionVoiceClip;
         public AudioClip celebrateVoiceClip;
+
+        /// <summary>
+        /// Comprueba si el personaje posee la colección completa y válida de 64 frames canónicos de movimiento.
+        /// </summary>
+        public bool HasCanonicalMovementSprites => normalMovementSprites != null && normalMovementSprites.Length == CharacterAnimationUtility.TotalFrames;
+
+        /// <summary>
+        /// Obtiene los 4 sprites correspondientes al estado de animación solicitado según el contrato canónico 4x16.
+        /// </summary>
+        public Sprite[] GetMovementFrames(AmbientAnimationState state)
+        {
+            int start = CharacterAnimationUtility.GetStateStartFrame(state);
+            if (normalMovementSprites == null || normalMovementSprites.Length < start + 4)
+            {
+                return null;
+            }
+            Sprite[] frames = new Sprite[4];
+            for (int i = 0; i < 4; i++)
+            {
+                frames[i] = normalMovementSprites[start + i];
+            }
+            return frames;
+        }
 
         /// <summary>
         /// Retorna el sprite de preview correspondiente al vestuario solicitado.

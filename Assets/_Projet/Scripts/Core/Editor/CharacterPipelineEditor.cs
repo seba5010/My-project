@@ -113,26 +113,91 @@ namespace VillaDelChef.Core.Editor
             return true;
         }
 
+        private static bool GetPngDimensions(string physicalPath, out int width, out int height)
+        {
+            width = 0;
+            height = 0;
+            try
+            {
+                using (var fs = new FileStream(physicalPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                {
+                    byte[] header = new byte[24];
+                    if (fs.Read(header, 0, 24) == 24)
+                    {
+                        if (header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47)
+                        {
+                            width = (header[16] << 24) | (header[17] << 16) | (header[18] << 8) | header[19];
+                            height = (header[20] << 24) | (header[21] << 16) | (header[22] << 8) | header[23];
+                            return true;
+                        }
+                    }
+                }
+            }
+            catch { }
+            return false;
+        }
+
         private static bool ConfigureMovementSpritesheet(string assetPath)
         {
             TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (importer == null) return false;
 
-            // Cargar textura para inspeccionar dimensiones reales
-            Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
-            int width = tex != null ? tex.width : 1024;
-            int height = tex != null ? tex.height : 1536;
+            string physicalPath = Path.Combine(Directory.GetCurrentDirectory(), assetPath.Replace('/', Path.DirectorySeparatorChar));
+            int width = 0;
+            int height = 0;
 
-            bool div4 = (width % 4 == 0);
-            bool div16 = (height % 16 == 0);
-
-            if (!div4 || !div16)
+            if (!GetPngDimensions(physicalPath, out width, out height) || width <= 0 || height <= 0)
             {
-                Debug.LogWarning($"[CharacterPipeline] Spritesheet '{assetPath}' dimensiones no estándar ({width}x{height}). W%4={width % 4}, H%16={height % 16}. Se calculará corte proporcional.");
+                Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
+                width = tex != null ? tex.width : 1024;
+                height = tex != null ? tex.height : 1536;
+            }
+
+            string characterID = Path.GetFileName(Path.GetDirectoryName(assetPath));
+
+            // Validación estricta de divisibilidad en cuadrícula canónica 4x16 (Sección 5)
+            if (width % 4 != 0 || height % 16 != 0)
+            {
+                Debug.LogWarning($"[CharacterPipeline] {characterID} movimientos_rnormal no es divisible exactamente en una cuadrícula 4x16. No se modificó el asset.");
+                return false;
             }
 
             float cellWidth = (float)width / 4f;
             float cellHeight = (float)height / 16f;
+
+            // Auditoría previa: Si ya contiene 64 sprites con la geometría canónica, no modificar .meta innecesariamente (Sección 16)
+#pragma warning disable CS0618
+            var existingSheet = importer.spritesheet;
+#pragma warning restore CS0618
+            if (existingSheet != null && existingSheet.Length == 64)
+            {
+                bool alreadyCorrect = true;
+                for (int row = 0; row < 16; row++)
+                {
+                    float expectedY = height - (row + 1) * cellHeight;
+                    for (int col = 0; col < 4; col++)
+                    {
+                        float expectedX = col * cellWidth;
+                        int frameIndex = row * 4 + col;
+                        var meta = existingSheet[frameIndex];
+                        if (Mathf.Abs(meta.rect.x - expectedX) > 1f ||
+                            Mathf.Abs(meta.rect.y - expectedY) > 1f ||
+                            Mathf.Abs(meta.rect.width - cellWidth) > 1f ||
+                            Mathf.Abs(meta.rect.height - cellHeight) > 1f ||
+                            meta.pivot.x != 0.5f || meta.pivot.y != 0f)
+                        {
+                            alreadyCorrect = false;
+                            break;
+                        }
+                    }
+                    if (!alreadyCorrect) break;
+                }
+
+                if (alreadyCorrect)
+                {
+                    return true;
+                }
+            }
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
@@ -144,7 +209,7 @@ namespace VillaDelChef.Core.Editor
             string baseName = Path.GetFileNameWithoutExtension(assetPath);
             SpriteMetaData[] sheet = new SpriteMetaData[64];
 
-            // Unity texture Y=0 está abajo. Fila 1 (Idle Down) está arriba: y = height - (row + 1) * cellHeight
+            // Coordenadas canónicas Unity: origen inferior-izquierdo. Fila 0 (Idle Down) está arriba en textura.
             for (int row = 0; row < 16; row++)
             {
                 float y = height - (row + 1) * cellHeight;
@@ -219,8 +284,7 @@ namespace VillaDelChef.Core.Editor
                         else if (fName == "movimientos.png")
                         {
                             warnings.Add("movimientos.png sin sufijo de vestuario (ambiguo)");
-                            // Si no hay normalMovPath, podemos sugerirlo como fallback sin renombrar el archivo físico
-                            if (normalMovPath == null) normalMovPath = uPath;
+                            // REGLA CRÍTICA JUAN (Sección 4): NO asumir silenciosamente que es movimientos_rnormal
                         }
                     }
                     else
@@ -230,12 +294,12 @@ namespace VillaDelChef.Core.Editor
                         else if (fName.EndsWith("_rbchef.png")) whiteChefPreviewPath = uPath;
                         else if (fName.Contains("rbnormal"))
                         {
-                            warnings.Add($"{fName}: Clave 'rbnormal' no oficial");
+                            warnings.Add($"{fName}: Clave 'rbnormal' no oficial (no es ChefWhite)");
                         }
                     }
                 }
 
-                // Cargar Sprites
+                // Cargar Sprites estáticos
                 Sprite normalPreview = !string.IsNullOrEmpty(normalPreviewPath) ? AssetDatabase.LoadAssetAtPath<Sprite>(normalPreviewPath) : null;
                 Sprite blackChefPreview = !string.IsNullOrEmpty(blackChefPreviewPath) ? AssetDatabase.LoadAssetAtPath<Sprite>(blackChefPreviewPath) : null;
                 Sprite whiteChefPreview = !string.IsNullOrEmpty(whiteChefPreviewPath) ? AssetDatabase.LoadAssetAtPath<Sprite>(whiteChefPreviewPath) : null;
@@ -269,6 +333,31 @@ namespace VillaDelChef.Core.Editor
                 charSO.blackChefAnimator = blackChefAnimator;
                 charSO.whiteChefAnimator = whiteChefAnimator;
 
+                // Poblado canónico de normalMovementSprites (64 frames)
+                if (!string.IsNullOrEmpty(normalMovPath))
+                {
+                    Object[] allAssets = AssetDatabase.LoadAllAssetsAtPath(normalMovPath);
+                    List<Sprite> sprList = new List<Sprite>();
+                    foreach (var a in allAssets)
+                    {
+                        if (a is Sprite s) sprList.Add(s);
+                    }
+
+                    if (sprList.Count == 64)
+                    {
+                        charSO.normalMovementSprites = CharacterAnimationUtility.GetCanonicalSprites(sprList);
+                    }
+                    else
+                    {
+                        warnings.Add($"movimientos_rnormal tiene {sprList.Count} sprites en lugar de 64");
+                        charSO.normalMovementSprites = new Sprite[0];
+                    }
+                }
+                else
+                {
+                    charSO.normalMovementSprites = new Sprite[0];
+                }
+
                 if (string.IsNullOrEmpty(charSO.description))
                 {
                     charSO.description = $"Chef y amigo de la villa: {displayName}.";
@@ -297,8 +386,9 @@ namespace VillaDelChef.Core.Editor
                 string normMovOk = normalAnimator != null ? "OK" : "FALTA";
                 string blackMovOk = blackChefAnimator != null ? "OK" : "FALTA";
                 string whiteMovOk = whiteChefAnimator != null ? "OK" : "FALTA";
+                string canonicalSprOk = (charSO.normalMovementSprites != null && charSO.normalMovementSprites.Length == 64) ? "64 FRAMES (PASS)" : "NO (INCOMPLETE/AMBIGUOUS)";
 
-                Debug.Log($"<b>[{characterID}]</b> {displayName} | Preview: Normal={normPrevOk}, Black={blackPrevOk}, White={whitePrevOk} | Mov: Normal={normMovOk}, Black={blackMovOk}, White={whiteMovOk} | Warn: {warnStr}");
+                Debug.Log($"<b>[{characterID}]</b> {displayName} | Canonical 64: {canonicalSprOk} | Preview: Normal={normPrevOk}, Black={blackPrevOk}, White={whitePrevOk} | Mov: Normal={normMovOk}, Black={blackMovOk}, White={whiteMovOk} | Warn: {warnStr}");
             }
 
             AssetDatabase.SaveAssets();
@@ -313,21 +403,17 @@ namespace VillaDelChef.Core.Editor
 
             // Cargar los 64 sprites rebanados
             Object[] allAssets = AssetDatabase.LoadAllAssetsAtPath(spritesheetPath);
-            List<Sprite> frames = new List<Sprite>();
+            List<Sprite> rawFrames = new List<Sprite>();
             foreach (var a in allAssets)
             {
-                if (a is Sprite s) frames.Add(s);
+                if (a is Sprite s) rawFrames.Add(s);
             }
 
-            if (frames.Count == 0) return null;
+            if (rawFrames.Count == 0) return null;
 
-            // Ordenar por índice de nombre frame
-            frames.Sort((a, b) =>
-            {
-                int idxA = ExtractIndex(a.name);
-                int idxB = ExtractIndex(b.name);
-                return idxA.CompareTo(idxB);
-            });
+            // Ordenar por orden canónico visual geométrico (Y descendente, X ascendente)
+            Sprite[] canonicalArray = CharacterAnimationUtility.GetCanonicalSprites(rawFrames);
+            List<Sprite> frames = new List<Sprite>(canonicalArray);
 
             string outfitFolder = $"{animDir}/{outfitName}";
             if (!Directory.Exists(outfitFolder)) Directory.CreateDirectory(outfitFolder);
