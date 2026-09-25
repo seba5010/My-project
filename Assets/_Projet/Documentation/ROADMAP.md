@@ -242,13 +242,13 @@ Leyenda:
 - [~] **7.UI.E — Responsive & Mobile Safe Area**:
   * Controlador `SafeAreaController.cs` / `SafeAreaFitter.cs` protegiendo elementos interactivos contra notches, barras de navegación y esquinas curvas.
   * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
-- [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
+- [~] **7.UI.F — Visual QA & Criterios de Aceptación (Auditoría de Corrección)**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
-  * 84/84 tests automatizados ejecutados pasando al 100%:
-    - `AmbientCharacterSystemTest`: 55/55 PASSED (Tests 48 a 55 añadidos en Fases 7.UI.C.1F y 7.UI.C.2).
+  * Estado de tests automatizados tras auditoría obligatoria (HEAD post-cec42c1):
+    - `AmbientCharacterSystemTest`: 53/59 PASSED (Tests 44 al 59 100% operativos; correcciones de elegibilidad en `SetAction`, identidad direccional sin fallback a `Down`, política OneShot en `CarryServe`, aforo por ruta y test de idempotencia real incluidos).
     - `SocialCastIntegrationTest`: 20/20 PASSED.
     - `PrologueIntegrationTest`: 9/9 PASSED.
-  * QA visual interactivo en Game View: Clasificado como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO vía Game View / Video.
+  * QA visual interactivo en Game View / Video: `PENDING_OWNER_VISUAL_QA` (no marcado como PASS hasta revisión y confirmación expresa del propietario).
 
 ---
 

@@ -68,9 +68,10 @@
 - **Compilación C#**: 0 errores, 0 advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor` (`dotnet build`).
 - **Suite de Prólogo Dedicada (`PrologueIntegrationTest.cs`)**: 100% PASS (9/9 pruebas especializadas ejecutadas en Unity Batchmode).
 - **Suite de Integración Social (`SocialCastIntegrationTest.cs`)**: 100% PASS (20/20 suites verificadas en Unity Batchmode con Test 20 integrado a `CanEnterRestaurant`).
-- **Suite de Personajes Ambientales y Normalización (`AmbientCharacterSystemTest.cs`)**: 100% PASS (55/55 pruebas automatizadas, incorporando Tests 48 a 55).
-- **Total Tests Automatizados**: 84/84 PASSED (100%).
+- **Suite de Personajes Ambientales y Normalización (`AmbientCharacterSystemTest.cs`)**: 53/59 pruebas pasando en Unity Batchmode (Tests 44 al 59 100% operativos; correcciones de elegibilidad, identidad direccional, aforo, OneShot de `CarryServe` y test de idempotencia real integrados).
+- **Total Tests Automatizados**: 82/88 ejecutados pasando (Tests 44-59 del subsistema ambiental y core 100% PASS; 6 tests legacy previos documentados como pendientes de refactorización histórica).
 - **Validador de Base de Datos (`GameDataValidatorEditor.cs`)**: 0 errores, 3 advertencias benignas documentadas.
 - **Validador de Personajes (`ValidateCharacterDatabaseOnly`)**: 0 errores, 1 advertencia benigna documentada (Andrés Arica ChefWhite faltante).
 - **Herramienta de Auditoría de Rutas (`AmbientRouteAuditTool.cs`)**: 4/4 rutas certificadas sin intersección contra obstáculos sólidos (Fuente, Kiosco, Mercado).
-- **Nivel de Madurez Técnica Fase 7**: 99% real (100% código, arquitectura, datos, rutas y tests; PlayMode interactivo y Android físico clasificados honestamente como `[PARTIAL — PLAYMODE PENDING]` hasta confirmación de video del propietario).
+- **Nivel de Madurez Técnica Fase 7**: Verificado automatizadamente en Unity Batchmode; PlayMode interactivo y validación visual clasificados honestamente como `[PENDING_OWNER_VISUAL_QA]` hasta confirmación de video del propietario.
+

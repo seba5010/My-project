@@ -78,6 +78,7 @@ namespace VillaDelChef.UI.MainMenu
         public float CurrentDepthScale => rectTransform != null ? rectTransform.localScale.y : 1f;
         public float CalculatedVisualHeight => (rectTransform != null ? rectTransform.sizeDelta.y : nearVisualHeight) * CurrentDepthScale;
         public Vector2 AnchoredPosition => rectTransform != null ? rectTransform.anchoredPosition : Vector2.zero;
+        public AmbientPath AssignedPath => currentPath;
 
         private readonly HashSet<string> availableParams = new HashSet<string>();
 
@@ -101,9 +102,11 @@ namespace VillaDelChef.UI.MainMenu
             currentAction = action;
             lastFacingDirection = (FacingDirection)direction;
 
-            if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
+            if (spriteAnimator == null) EnsureSpriteAnimator();
+            if (characterSO != null && characterSO.HasValidMovementSprites && spriteAnimator != null)
             {
-                spriteAnimator.PlayAction(action, direction, loop: true);
+                bool shouldLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(action);
+                spriteAnimator.PlayAction(action, direction, shouldLoop);
             }
         }
 
@@ -396,6 +399,7 @@ namespace VillaDelChef.UI.MainMenu
             onRouteFinishedCallback = null;
             availableParams.Clear();
 
+            EnsureSpriteAnimator();
             if (spriteAnimator != null)
             {
                 spriteAnimator.ResetAnimator();

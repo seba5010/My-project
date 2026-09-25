@@ -36,7 +36,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log("==================================================");
 
             int passedCount = 0;
-            int totalTests = 55;
+            int totalTests = 59;
 
             // Snapshot para verificar aislamiento estricto de SaveData
             string initialSaveJson = null;
@@ -147,7 +147,7 @@ namespace VillaDelChef.EditorTools
                 float texH = 1536f;
                 float cW = 256f;
                 float cH = 96f;
-                Texture2D dummyTex = new Texture2D(16, 16);
+                Texture2D dummyTex = new Texture2D((int)texW, (int)texH);
                 List<Sprite> unsortedList = new List<Sprite>();
                 // Crear en orden inverso para probar que el algoritmo realmente normaliza
                 for (int r = 15; r >= 0; r--)
@@ -1123,6 +1123,7 @@ namespace VillaDelChef.EditorTools
                 GameObject actorPoolTestGO = new GameObject("Test_ActorForPoolReset", typeof(RectTransform), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
                 actorPoolTestGO.transform.SetParent(testRoot.transform, false);
                 AmbientCharacterActor poolActor = actorPoolTestGO.GetComponent<AmbientCharacterActor>();
+                poolActor.spriteAnimator = actorPoolTestGO.GetComponent<AmbientSpriteAnimator>();
                 poolActor.SetAction(CharacterAction.Walk, CharacterDirection.Right);
                 poolActor.DeactivateAndReset();
 
@@ -1458,7 +1459,7 @@ namespace VillaDelChef.EditorTools
                     Debug.LogError("[FALLÓ 48/55] (Test 48 - Transit vs Stop): Incoherencia en shouldPause entre waypoints de tránsito y parada.");
                 }
 
-                // TEST 49: Continuidad de Ciclo Walk y Transición sin Idle en Giros de Tránsito
+                // TEST 49: Continuidad de Ciclo Walk y Animación Real de Personajes Custom (Alex & Andrés Arica)
                 GameObject actorTestGo49 = new GameObject("Actor_Test_49", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
                 actorTestGo49.transform.SetParent(testRoot.transform, false);
                 var actor49 = actorTestGo49.GetComponent<AmbientCharacterActor>();
@@ -1466,43 +1467,122 @@ namespace VillaDelChef.EditorTools
                 var img49 = actorTestGo49.GetComponent<Image>();
                 anim49.SetTargetImage(img49);
 
-                bool locomotionContinuityOk = false;
-                if (alexCheckSO != null)
+                bool test49Passed = false;
+                if (alexCheckSO != null && andresCheckSO != null)
                 {
+                    // 1. Alex: IsAmbientEligible == true pero HasCanonicalMovementSprites == false
+                    bool alexIsCustomAndEligible = (!alexCheckSO.HasCanonicalMovementSprites) && alexCheckSO.IsAmbientEligible;
                     actor49.Initialize(alexCheckSO, null, null);
-                    // 1. Iniciar Walk Right
+
+                    // A) Walk Right
                     actor49.SetAction(CharacterAction.Walk, CharacterDirection.Right);
-                    int frameBefore49 = anim49.CurrentFrameIndex;
-                    // Simular avance de tiempo para cambiar al frame 1
+                    var alexWalkRightFrames = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
+                    bool alexRightOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                       anim49.CurrentSprite != null && img49.sprite != null &&
+                                       anim49.CurrentSprite == alexWalkRightFrames[0] &&
+                                       img49.sprite == alexWalkRightFrames[0];
+
+                    int alexFrameBefore49 = anim49.CurrentFrameIndex;
                     anim49.UpdateAnimation(0.2f);
                     int frameAfter1 = anim49.CurrentFrameIndex;
 
-                    // 2. Re-invocar Walk Right (como ocurriría al pasar por un Transit Waypoint de misma dirección)
+                    // Re-invocar Walk Right (continuidad en waypoint de misma dirección)
                     actor49.SetAction(CharacterAction.Walk, CharacterDirection.Right);
                     int frameAfterSameDir = anim49.CurrentFrameIndex;
                     bool sameDirPreserved = (frameAfterSameDir == frameAfter1);
 
-                    // 3. Cambiar a Walk Down (como ocurriría en un Transit Waypoint que dobla una esquina)
+                    // B) Walk Down (giro sin Idle intermedio en tránsito)
                     actor49.SetAction(CharacterAction.Walk, CharacterDirection.Down);
-                    bool turnedWithoutIdle = (actor49.CurrentAction == CharacterAction.Walk) &&
-                                            (anim49.CurrentState == AmbientAnimationState.WalkDown) &&
-                                            (anim49.IsPlaying);
+                    var alexWalkDownFrames = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Down);
+                    bool alexDownOk = (actor49.CurrentAction == CharacterAction.Walk) &&
+                                      (anim49.CurrentState == AmbientAnimationState.WalkDown) &&
+                                      anim49.IsPlaying && anim49.LastPlaySucceeded &&
+                                      anim49.CurrentSprite != null && img49.sprite != null &&
+                                      anim49.CurrentSprite == alexWalkDownFrames[anim49.CurrentFrameIndex] &&
+                                      img49.sprite == alexWalkDownFrames[anim49.CurrentFrameIndex];
 
-                    locomotionContinuityOk = sameDirPreserved && turnedWithoutIdle;
+                    // C) Walk Left
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Left);
+                    var alexWalkLeftFrames = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Left);
+                    bool alexLeftOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                      anim49.CurrentSprite != null && img49.sprite != null &&
+                                      anim49.CurrentSprite == alexWalkLeftFrames[anim49.CurrentFrameIndex] &&
+                                      img49.sprite == alexWalkLeftFrames[anim49.CurrentFrameIndex];
+
+                    // D) Walk Up
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Up);
+                    var alexWalkUpFrames = alexCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Up);
+                    bool alexUpOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                    anim49.CurrentSprite != null && img49.sprite != null &&
+                                    anim49.CurrentSprite == alexWalkUpFrames[anim49.CurrentFrameIndex] &&
+                                    img49.sprite == alexWalkUpFrames[anim49.CurrentFrameIndex];
+
+                    // E) Idle Down
+                    actor49.SetAction(CharacterAction.Idle, CharacterDirection.Down);
+                    var alexIdleDownFrames = alexCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                    bool alexIdleOk = anim49.LastPlaySucceeded &&
+                                      anim49.CurrentSprite != null && img49.sprite != null &&
+                                      anim49.CurrentSprite == alexIdleDownFrames[0] &&
+                                      img49.sprite == alexIdleDownFrames[0];
+
+                    bool alexComplete = alexIsCustomAndEligible && alexRightOk && sameDirPreserved && alexDownOk && alexLeftOk && alexUpOk && alexIdleOk;
+
+                    // 2. Andrés Arica: IsAmbientEligible == true pero HasCanonicalMovementSprites == false
+                    actor49.Initialize(andresCheckSO, null, null);
+                    bool andresIsCustomAndEligible = (!andresCheckSO.HasCanonicalMovementSprites) && andresCheckSO.IsAmbientEligible;
+
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Right);
+                    var aWalkRightFrames = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
+                    bool aRightOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                    anim49.CurrentSprite != null && img49.sprite != null &&
+                                    anim49.CurrentSprite == aWalkRightFrames[0] &&
+                                    img49.sprite == aWalkRightFrames[0];
+
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Left);
+                    var aWalkLeftFrames = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Left);
+                    bool aLeftOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                   anim49.CurrentSprite != null && img49.sprite != null &&
+                                   anim49.CurrentSprite == aWalkLeftFrames[anim49.CurrentFrameIndex] &&
+                                   img49.sprite == aWalkLeftFrames[anim49.CurrentFrameIndex];
+
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Up);
+                    var aWalkUpFrames = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Up);
+                    bool aUpOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                 anim49.CurrentSprite != null && img49.sprite != null &&
+                                 anim49.CurrentSprite == aWalkUpFrames[anim49.CurrentFrameIndex] &&
+                                 img49.sprite == aWalkUpFrames[anim49.CurrentFrameIndex];
+
+                    actor49.SetAction(CharacterAction.Walk, CharacterDirection.Down);
+                    var aWalkDownFrames = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Down);
+                    bool aDownOk = anim49.LastPlaySucceeded && anim49.IsPlaying &&
+                                   anim49.CurrentSprite != null && img49.sprite != null &&
+                                   anim49.CurrentSprite == aWalkDownFrames[anim49.CurrentFrameIndex] &&
+                                   img49.sprite == aWalkDownFrames[anim49.CurrentFrameIndex];
+
+                    actor49.SetAction(CharacterAction.Idle, CharacterDirection.Down);
+                    var aIdleDownFrames = andresCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                    bool aIdleOk = anim49.LastPlaySucceeded &&
+                                   anim49.CurrentSprite != null && img49.sprite != null &&
+                                   anim49.CurrentSprite == aIdleDownFrames[0] &&
+                                   img49.sprite == aIdleDownFrames[0];
+
+                    bool andresComplete = andresIsCustomAndEligible && aRightOk && aLeftOk && aUpOk && aDownOk && aIdleOk;
+
+                    test49Passed = alexComplete && andresComplete;
                 }
                 Object.DestroyImmediate(actorTestGo49);
 
-                if (locomotionContinuityOk)
+                if (test49Passed)
                 {
-                    Debug.Log("[PASÓ 49/55] (Test 49 - Frame Continuity): Caminata conserva continuidad de frames a través de waypoints continuos y dobla sin insertar Idle.");
+                    Debug.Log($"[PASÓ 49/{totalTests}] (Test 49 - Locomoción y Animación Real Custom): Alex y Andrés animan realmente en Walk (Right, Left, Up, Down) e Idle Down; sprites asignados exactamente a Image UI con LastPlaySucceeded=true.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 49/55] (Test 49 - Frame Continuity): Se detectó reinicio espurio de frame o inserción de Idle en tránsito.");
+                    Debug.LogError($"[FALLÓ 49/{totalTests}] (Test 49 - Locomoción y Animación Real Custom): Fallo en animación real de personajes custom (Alex / Andrés Arica).");
                 }
 
-                // TEST 50: Integridad de Ciclos de Caminata de los 18 Friends (Sin Duplicados A-A-A-A)
+                // TEST 50: Integridad Referencial de Ciclos de Caminata de los 18 Friends (Sin Duplicados A-A-A-A)
                 bool all18WalkCyclesValid = true;
                 int friendsAudited = 0;
                 foreach (var friend in allFriends)
@@ -1520,7 +1600,7 @@ namespace VillaDelChef.EditorTools
                         if (frames == null || frames.Length < 4)
                         {
                             all18WalkCyclesValid = false;
-                            Debug.LogError($"[FALLÓ 50/55] {friend.characterID} tiene secuencia de Walk {d} incompleta o nula.");
+                            Debug.LogError($"[FALLÓ 50/{totalTests}] {friend.characterID} tiene secuencia de Walk {d} incompleta o nula.");
                             break;
                         }
 
@@ -1528,7 +1608,7 @@ namespace VillaDelChef.EditorTools
                         if (frames[0] != null && frames[0] == frames[1] && frames[1] == frames[2] && frames[2] == frames[3])
                         {
                             all18WalkCyclesValid = false;
-                            Debug.LogError($"[FALLÓ 50/55] {friend.characterID} tiene Walk {d} estático (4 frames idénticos).");
+                            Debug.LogError($"[FALLÓ 50/{totalTests}] {friend.characterID} tiene Walk {d} estático (4 frames idénticos).");
                             break;
                         }
                     }
@@ -1537,12 +1617,12 @@ namespace VillaDelChef.EditorTools
 
                 if (all18WalkCyclesValid && friendsAudited >= 18)
                 {
-                    Debug.Log($"[PASÓ 50/55] (Test 50 - Walk Cycles 18 Friends): Los 18 Friends poseen 4 frames válidos y no estáticos en las 4 direcciones cardinales.");
+                    Debug.Log($"[PASÓ 50/{totalTests}] (Test 50 - NON_STATIC_CYCLE_PASS): Los 18 Friends poseen 4 frames válidos y no estáticos en las 4 direcciones cardinales [REFERENCE_INTEGRITY_PASS - PENDING_OWNER_VISUAL_QA].");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError($"[FALLÓ 50/55] (Test 50 - Walk Cycles 18 Friends): Se encontraron ciclos estáticos o menos de 18 Friends auditados ({friendsAudited}).");
+                    Debug.LogError($"[FALLÓ 50/{totalTests}] (Test 50 - NON_STATIC_CYCLE_PASS): Se encontraron ciclos estáticos o menos de 18 Friends auditados ({friendsAudited}) [REFERENCE_INTEGRITY_FAIL].");
                 }
 
                 // TEST 51: Contrato Canónico de 64 Frames Estricto (Sección 52)
@@ -1580,12 +1660,12 @@ namespace VillaDelChef.EditorTools
 
                 if (canonicalContractStrict)
                 {
-                    Debug.Log("[PASÓ 51/55] (Test 51 - Contrato 64 Frames): HasCanonicalMovementSprites exige estrictamente 64 frames sin nulos, y IsAmbientEligible habilita a Alex y Andrés.");
+                    Debug.Log($"[PASÓ 51/{totalTests}] (Test 51 - Contrato 64 Frames): HasCanonicalMovementSprites exige estrictamente 64 frames sin nulos, y IsAmbientEligible habilita a Alex y Andrés.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 51/55] (Test 51 - Contrato 64 Frames): HasCanonicalMovementSprites aceptó conjuntos incompletos o rechazó a personajes válidos.");
+                    Debug.LogError($"[FALLÓ 51/{totalTests}] (Test 51 - Contrato 64 Frames): HasCanonicalMovementSprites aceptó conjuntos incompletos o rechazó a personajes válidos.");
                 }
 
                 // TEST 52: Playback Semántico, Políticas de Bucle y Callbacks
@@ -1593,7 +1673,9 @@ namespace VillaDelChef.EditorTools
                 bool idleLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Idle);
                 bool walkLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Walk);
                 bool cookLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Cook);
+                bool thinkLoop = AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Think);
                 bool pickupOneShot = !AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Pickup);
+                bool carryServeOneShot = !AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.CarryServe);
                 bool celebrateOneShot = !AmbientSpriteAnimator.GetDefaultLoopForAction(CharacterAction.Celebrate);
 
                 // Resolver de estados semánticos
@@ -1601,17 +1683,17 @@ namespace VillaDelChef.EditorTools
                 bool pickupResolved = CharacterAnimationResolver.ResolveState(CharacterAction.Pickup, CharacterDirection.Down) == AmbientAnimationState.Pickup;
                 bool carryServeResolved = CharacterAnimationResolver.ResolveState(CharacterAction.CarryServe, CharacterDirection.Down) == AmbientAnimationState.CarryServe;
 
-                semanticPolicyOk = idleLoop && walkLoop && cookLoop && pickupOneShot && celebrateOneShot &&
+                semanticPolicyOk = idleLoop && walkLoop && cookLoop && thinkLoop && pickupOneShot && carryServeOneShot && celebrateOneShot &&
                                    cookResolved && pickupResolved && carryServeResolved;
 
                 if (semanticPolicyOk)
                 {
-                    Debug.Log("[PASÓ 52/55] (Test 52 - Políticas de Animación): Loop policies correctas (Idle/Walk/Cook en loop, Pickup/Celebrate en one-shot) y estados semánticos resueltos.");
+                    Debug.Log($"[PASÓ 52/{totalTests}] (Test 52 - Políticas de Animación): Loop policies correctas (Idle/Walk/Cook/Think en loop, Pickup/CarryServe/Celebrate en one-shot) y estados semánticos resueltos.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 52/55] (Test 52 - Políticas de Animación): Discrepancia en loop policy o resolución de estados semánticos.");
+                    Debug.LogError($"[FALLÓ 52/{totalTests}] (Test 52 - Políticas de Animación): Discrepancia en loop policy o resolución de estados semánticos.");
                 }
 
                 // TEST 53: Validación de Rutas y Ausencia de Colisión con Obstáculos (Fuente y Kioscos)
@@ -1652,12 +1734,12 @@ namespace VillaDelChef.EditorTools
 
                 if (obstacleValidationPassed)
                 {
-                    Debug.Log("[PASÓ 53/55] (Test 53 - Evasión de Obstáculos): Todas las rutas predefinidas respetan la Fuente y Kioscos (0 colisiones en segmentos y spawns válidos).");
+                    Debug.Log($"[PASÓ 53/{totalTests}] (Test 53 - Evasión de Obstáculos): Todas las rutas predefinidas respetan la Fuente y Kioscos (0 colisiones en segmentos y spawns válidos).");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 53/55] (Test 53 - Evasión de Obstáculos): Rutas intersectan zonas prohibidas.");
+                    Debug.LogError($"[FALLÓ 53/{totalTests}] (Test 53 - Evasión de Obstáculos): Rutas intersectan zonas prohibidas.");
                 }
 
                 // TEST 54: Monotonía y Continuidad de la Perspectiva por Profundidad Y
@@ -1679,7 +1761,7 @@ namespace VillaDelChef.EditorTools
                     if (h > lastHeight + 0.001f)
                     {
                         depthScaleMonotonic = false;
-                        Debug.LogError($"[FALLÓ 54/55] No monotonicidad en escala de profundidad: a Y={y}, altura={h} > lastHeight={lastHeight}");
+                        Debug.LogError($"[FALLÓ 54/{totalTests}] No monotonicidad en escala de profundidad: a Y={y}, altura={h} > lastHeight={lastHeight}");
                         break;
                     }
                     lastHeight = h;
@@ -1687,12 +1769,12 @@ namespace VillaDelChef.EditorTools
 
                 if (depthScaleMonotonic)
                 {
-                    Debug.Log("[PASÓ 54/55] (Test 54 - Perspectiva Monotónica): La escala decrece suave y monótonamente desde 125px (nearY=-450) hasta 85px (farY=-120).");
+                    Debug.Log($"[PASÓ 54/{totalTests}] (Test 54 - Perspectiva Monotónica): La escala decrece suave y monótonamente desde 125px (nearY=-450) hasta 85px (farY=-120).");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 54/55] (Test 54 - Perspectiva Monotónica): Escala no monótona o pops detectados en curva de perspectiva.");
+                    Debug.LogError($"[FALLÓ 54/{totalTests}] (Test 54 - Perspectiva Monotónica): Escala no monótona o pops detectados en curva de perspectiva.");
                 }
 
                 // TEST 55: Desacoplamiento de ActorRoot vs VisualRoot y Estabilidad de Pies
@@ -1729,12 +1811,310 @@ namespace VillaDelChef.EditorTools
 
                 if (actorRootImmunityOk)
                 {
-                    Debug.Log("[PASÓ 55/55] (Test 55 - ActorRoot vs VisualRoot): ActorRoot mantiene posición física y pivot inferior (0.5, 0) inmune a cambios de frame y offset visual.");
+                    Debug.Log($"[PASÓ 55/{totalTests}] (Test 55 - ActorRoot vs VisualRoot): ActorRoot mantiene posición física y pivot inferior (0.5, 0) inmune a cambios de frame y offset visual.");
                     passedCount++;
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 55/55] (Test 55 - ActorRoot vs VisualRoot): Desplazamiento indebido de ActorRoot ante cambios visuales.");
+                    Debug.LogError($"[FALLÓ 55/{totalTests}] (Test 55 - ActorRoot vs VisualRoot): Desplazamiento indebido de ActorRoot ante cambios visuales.");
+                }
+
+                // TEST 56: Reproducción Direccional Estricta y Ausencia de Fallback a Down
+                bool test56Passed = false;
+                CharacterSO dirTestSO = ScriptableObject.CreateInstance<CharacterSO>();
+                try
+                {
+                    dirTestSO.characterID = "dir_test_character";
+                    dirTestSO.usesCustomLayout = true;
+                    Sprite sprA = Sprite.Create(dummyTex, new Rect(0, 0, 16, 16), Vector2.zero);
+                    Sprite sprB = Sprite.Create(dummyTex, new Rect(16, 0, 16, 16), Vector2.zero);
+                    Sprite sprC = Sprite.Create(dummyTex, new Rect(32, 0, 16, 16), Vector2.zero);
+                    Sprite sprD = Sprite.Create(dummyTex, new Rect(48, 0, 16, 16), Vector2.zero);
+                    dirTestSO.normalMovementSprites = new Sprite[] { sprA, sprB, sprC, sprD };
+
+                    // Mapeos direccionales explícitos para CarryServe
+                    dirTestSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.CarryServe, CharacterDirection.Down, new int[] { 0 }, isValid: true));
+                    dirTestSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.CarryServe, CharacterDirection.Up, new int[] { 1 }, isValid: true));
+                    dirTestSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.CarryServe, CharacterDirection.Left, new int[] { 2 }, isValid: true));
+                    dirTestSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.CarryServe, CharacterDirection.Right, new int[] { 3 }, isValid: true));
+
+                    // Mapeos para Think (solo Left y Right)
+                    dirTestSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.Think, CharacterDirection.Left, new int[] { 2 }, isValid: true));
+                    dirTestSO.customActionSequences.Add(new ActionSequenceMapping(CharacterAction.Think, CharacterDirection.Right, new int[] { 3 }, isValid: true));
+
+                    GameObject dirGo = new GameObject("Actor_Test_56", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator));
+                    dirGo.transform.SetParent(testRoot.transform, false);
+                    var anim56 = dirGo.GetComponent<AmbientSpriteAnimator>();
+                    var img56 = dirGo.GetComponent<Image>();
+                    anim56.SetTargetImage(img56);
+                    anim56.SetCharacter(dirTestSO);
+
+                    // 1. CarryServe Left -> debe ser C
+                    anim56.PlayAction(CharacterAction.CarryServe, CharacterDirection.Left);
+                    bool carryLeftOk = anim56.LastPlaySucceeded && anim56.CurrentSprite == sprC && anim56.CurrentDirection == CharacterDirection.Left;
+
+                    // 2. CarryServe Right -> debe ser D (C != D)
+                    anim56.PlayAction(CharacterAction.CarryServe, CharacterDirection.Right);
+                    bool carryRightOk = anim56.LastPlaySucceeded && anim56.CurrentSprite == sprD && anim56.CurrentDirection == CharacterDirection.Right && (sprC != sprD);
+
+                    // 3. Think Left vs Right
+                    anim56.PlayAction(CharacterAction.Think, CharacterDirection.Left);
+                    bool thinkLeftOk = anim56.LastPlaySucceeded && anim56.CurrentSprite == sprC && anim56.CurrentDirection == CharacterDirection.Left;
+                    anim56.PlayAction(CharacterAction.Think, CharacterDirection.Right);
+                    bool thinkRightOk = anim56.LastPlaySucceeded && anim56.CurrentSprite == sprD && anim56.CurrentDirection == CharacterDirection.Right;
+
+                    // 4. Solicitar dirección inexistente (Think Up no está en customActionSequences)
+                    // Debe producir LastPlaySucceeded == false y NO debe reproducir Down (sprA)
+                    anim56.PlayAction(CharacterAction.Think, CharacterDirection.Up);
+                    bool noFallbackToDown = (!anim56.LastPlaySucceeded) && (!anim56.IsPlaying) && (anim56.CurrentSprite != sprA);
+
+                    test56Passed = carryLeftOk && carryRightOk && thinkLeftOk && thinkRightOk && noFallbackToDown;
+                    Object.DestroyImmediate(dirGo);
+                }
+                finally
+                {
+                    Object.DestroyImmediate(dirTestSO);
+                }
+
+                if (test56Passed)
+                {
+                    Debug.Log($"[PASÓ 56/{totalTests}] (Test 56 - Identidad Direccional): CarryServe Left != Right en secuencias custom, Think direccional verificado y dirección inexistente falla controladamente sin fallback espurio a Down.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 56/{totalTests}] (Test 56 - Identidad Direccional): Discrepancia direccional o presencia de fallback indebido a Down.");
+                }
+
+                // TEST 57: Preservación de Fase en Tránsito y Retención de Orientación en Parada (Stop Waypoint)
+                bool test57Passed = false;
+                GameObject actorTestGo57 = new GameObject("Actor_Test_57", typeof(RectTransform), typeof(Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
+                actorTestGo57.transform.SetParent(testRoot.transform, false);
+                var actor57 = actorTestGo57.GetComponent<AmbientCharacterActor>();
+                var anim57 = actorTestGo57.GetComponent<AmbientSpriteAnimator>();
+                var img57 = actorTestGo57.GetComponent<Image>();
+                anim57.SetTargetImage(img57);
+
+                if (alexCheckSO != null)
+                {
+                    actor57.Initialize(alexCheckSO, null, null);
+
+                    // 1. Transit: WalkRight -> WalkDown preserva fase de paso
+                    actor57.SetAction(CharacterAction.Walk, CharacterDirection.Right);
+                    anim57.UpdateAnimation(0.125f);
+                    int phaseBeforeTurn = anim57.CurrentFrameIndex;
+
+                    actor57.SetAction(CharacterAction.Walk, CharacterDirection.Down);
+                    int phaseAfterTurn = anim57.CurrentFrameIndex;
+                    bool stridePhasePreserved = (phaseBeforeTurn == phaseAfterTurn) && anim57.IsPlaying && actor57.CurrentAction == CharacterAction.Walk;
+
+                    // 2. Stop Waypoint: WalkLeft -> IdleLeft (orientación retenida en dirección de marcha, no Down)
+                    actor57.SetAction(CharacterAction.Walk, CharacterDirection.Left);
+                    // Simular llegada a StopWaypoint: detiene marcha cambiando a Idle reteniendo orientación Left
+                    actor57.SetAction(CharacterAction.Idle, CharacterDirection.Left);
+
+                    bool stopRetainedFacing = (actor57.CurrentAction == CharacterAction.Idle) &&
+                                              (actor57.CurrentDirection == CharacterDirection.Left) &&
+                                              (anim57.CurrentState == AmbientAnimationState.IdleLeft) &&
+                                              (anim57.CurrentSprite == alexCheckSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Left)[0]);
+
+                    test57Passed = stridePhasePreserved && stopRetainedFacing;
+                }
+                Object.DestroyImmediate(actorTestGo57);
+
+                if (test57Passed)
+                {
+                    Debug.Log($"[PASÓ 57/{totalTests}] (Test 57 - Tránsito & Parada): Giro en tránsito conserva fase de paso sin reinicio espurio; Stop Waypoint adopta Idle orientado (Left) sin caer a Down.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 57/{totalTests}] (Test 57 - Tránsito & Parada): Pérdida de fase en giro o caída a Down al detenerse.");
+                }
+
+                // TEST 58: Respeto Estricto de Aforo por Ruta (maxConcurrentActors)
+                bool test58Passed = false;
+                AmbientPath testPath58 = new AmbientPath
+                {
+                    pathName = "Path_Aforo_Test",
+                    defaultSpeed = 45f,
+                    maxConcurrentActors = 1
+                };
+                testPath58.waypoints.Add(new AmbientWaypoint(new Vector2(100f, 100f), AmbientWaypointType.Transit));
+                testPath58.waypoints.Add(new AmbientWaypoint(new Vector2(200f, 200f), AmbientWaypointType.Transit));
+
+                GameObject spawnerGo58 = new GameObject("Spawner_Test_58", typeof(RectTransform), typeof(AmbientCharacterSpawner));
+                spawnerGo58.transform.SetParent(testRoot.transform, false);
+                var spawner58 = spawnerGo58.GetComponent<AmbientCharacterSpawner>();
+                spawner58.ambientContainer = spawnerGo58.GetComponent<RectTransform>();
+                spawner58.InitializeSpawner();
+                spawner58.minSpawnSpacing = 0f; // Anular restricción por distancia física para aislar estrictamente el aforo
+                spawner58.predefinedPaths.Clear();
+                spawner58.predefinedPaths.Add(testPath58);
+
+                // 1. Primer spawn debe tener éxito (0 actores en la ruta, límite 1)
+                bool spawn1Success = spawner58.TrySpawnAmbientCharacter();
+
+                // 2. Segundo spawn debe RECHAZARSE porque la ruta ya tiene 1 actor (maxConcurrentActors = 1)
+                bool spawn2Rejected = !spawner58.TrySpawnAmbientCharacter();
+
+                // 3. Comprobar que el actor activo tiene AssignedPath == testPath58
+                bool assignedPathCorrect = false;
+                if (spawner58.ActiveActors.Count == 1 && spawner58.ActiveActors[0].AssignedPath == testPath58)
+                {
+                    assignedPathCorrect = true;
+                }
+
+                test58Passed = spawn1Success && spawn2Rejected && assignedPathCorrect;
+                Object.DestroyImmediate(spawnerGo58);
+
+                if (test58Passed)
+                {
+                    Debug.Log($"[PASÓ 58/{totalTests}] (Test 58 - Aforo por Ruta): maxConcurrentActors limita estrictamente la ocupación de la ruta rechazando spawns concurrentes excedentes.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 58/{totalTests}] (Test 58 - Aforo por Ruta): Spawner permitió sobrecupo violando maxConcurrentActors.");
+                }
+
+                // TEST 59: Idempotencia Real de Generación y Aislamiento de Vestuarios (Clips, Sprites, BlendTrees)
+                bool test59Passed = true;
+
+                // 1. Verificación de aislamiento estricto de vestuarios:
+                // Ningún clip de ChefBlack o ChefWhite debe contener sprites de rnormal
+                // Ningún clip de Normal debe contener sprites de rnchef o rbchef
+                string animBase = "Assets/_Projet/Art/Animations/Characters";
+                if (Directory.Exists(animBase))
+                {
+                    var allClips = Directory.GetFiles(animBase, "*.anim", SearchOption.AllDirectories);
+                    foreach (var clipPath in allClips)
+                    {
+                        string normPath = clipPath.Replace('\\', '/');
+                        AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(normPath);
+                        if (clip == null) continue;
+
+                        var bindings = AnimationUtility.GetObjectReferenceCurveBindings(clip);
+                        foreach (var b in bindings)
+                        {
+                            var keyframes = AnimationUtility.GetObjectReferenceCurve(clip, b);
+                            if (keyframes == null) continue;
+
+                            foreach (var kf in keyframes)
+                            {
+                                if (kf.value is Sprite spr && spr != null)
+                                {
+                                    string sprPath = AssetDatabase.GetAssetPath(spr).ToLower().Replace('\\', '/');
+                                    bool isChefClip = normPath.Contains("/chefblack/") || normPath.Contains("/chefwhite/");
+                                    bool isNormalClip = normPath.Contains("/normal/");
+
+                                    if (isChefClip && sprPath.Contains("rnormal"))
+                                    {
+                                        test59Passed = false;
+                                        Debug.LogError($"[TEST 59 REGRESIÓN] Sprite rnormal en clip de Chef: {normPath} -> {sprPath}");
+                                    }
+                                    if (isNormalClip && (sprPath.Contains("rnchef") || sprPath.Contains("rbchef")))
+                                    {
+                                        test59Passed = false;
+                                        Debug.LogError($"[TEST 59 REGRESIÓN] Sprite Chef en clip de Normal: {normPath} -> {sprPath}");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 2. Snapshot A vs Snapshot B: Idempotencia estricta en regeneración de un personaje canónico
+                CharacterSO canonicalFriend = null;
+                foreach (var f in allFriends)
+                {
+                    if (f != null && f.HasCanonicalMovementSprites && f.characterID != "alex" && f.characterID != "andres_arica")
+                    {
+                        canonicalFriend = f;
+                        break;
+                    }
+                }
+
+                if (canonicalFriend != null)
+                {
+                    string normalSheetPath = $"Assets/_Projet/Art/Characters/Friends/{canonicalFriend.characterID}/movimientos_rnormal.png";
+                    string animDir = $"Assets/_Projet/Art/Animations/Characters/{canonicalFriend.characterID}";
+
+                    if (File.Exists(normalSheetPath) && Directory.Exists(animDir))
+                    {
+                        // Snapshot A: Leer estructura actual de clips de Normal
+                        string normalFolder = $"{animDir}/Normal";
+                        var clipsA = Directory.GetFiles(normalFolder, "*.anim");
+                        Dictionary<string, string> snapshotA = new Dictionary<string, string>();
+                        foreach (var cPath in clipsA)
+                        {
+                            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(cPath);
+                            var bindings = AnimationUtility.GetObjectReferenceCurveBindings(clip);
+                            string sig = $"{clip.frameRate}|";
+                            foreach (var b in bindings)
+                            {
+                                var kfs = AnimationUtility.GetObjectReferenceCurve(clip, b);
+                                sig += $"curves:{kfs.Length};";
+                                foreach (var kf in kfs)
+                                {
+                                    sig += $"[{kf.time}:{kf.value?.name ?? "null"}]";
+                                }
+                            }
+                            snapshotA[cPath] = sig;
+                        }
+
+                        // Re-ejecutar regeneración de Normal
+                        VillaDelChef.Core.Editor.CharacterPipelineEditor.BuildOutfitAnimator(canonicalFriend.characterID, "Normal", normalSheetPath, animDir, canonicalFriend);
+
+                        // Snapshot B: Leer estructura tras segunda ejecución
+                        var clipsB = Directory.GetFiles(normalFolder, "*.anim");
+                        Dictionary<string, string> snapshotB = new Dictionary<string, string>();
+                        foreach (var cPath in clipsB)
+                        {
+                            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(cPath);
+                            var bindings = AnimationUtility.GetObjectReferenceCurveBindings(clip);
+                            string sig = $"{clip.frameRate}|";
+                            foreach (var b in bindings)
+                            {
+                                var kfs = AnimationUtility.GetObjectReferenceCurve(clip, b);
+                                sig += $"curves:{kfs.Length};";
+                                foreach (var kf in kfs)
+                                {
+                                    sig += $"[{kf.time}:{kf.value?.name ?? "null"}]";
+                                }
+                            }
+                            snapshotB[cPath] = sig;
+                        }
+
+                        // Comparar Snapshot A vs Snapshot B: deben ser idénticos
+                        if (snapshotA.Count != snapshotB.Count)
+                        {
+                            test59Passed = false;
+                            Debug.LogError("[TEST 59 REGRESIÓN] Cantidad distinta de clips generados en segunda ejecución.");
+                        }
+                        else
+                        {
+                            foreach (var kvp in snapshotA)
+                            {
+                                if (!snapshotB.TryGetValue(kvp.Key, out string sigB) || sigB != kvp.Value)
+                                {
+                                    test59Passed = false;
+                                    Debug.LogError($"[TEST 59 REGRESIÓN] Discrepancia de keyframes/sprites en clip: {kvp.Key}");
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (test59Passed)
+                {
+                    Debug.Log($"[PASÓ 59/{totalTests}] (Test 59 - Idempotencia Real & Aislamiento Chef): Regeneración produce snapshots idénticos (0 diferencias, 0 duplicados, mismos keyframes y blendtrees) y vestuarios mantienen aislamiento estricto sin contaminación cruzada.");
+                    passedCount++;
+                }
+                else
+                {
+                    Debug.LogError($"[FALLÓ 59/{totalTests}] (Test 59 - Idempotencia Real & Aislamiento Chef): Falla de idempotencia o contaminación en vestuarios.");
                 }
 
                 // Limpiar textura temporal

@@ -26,6 +26,8 @@ namespace VillaDelChef.UI.MainMenu
         public float carryServeFps = 8f;
 
         private CharacterSO currentCharacter;
+        private CharacterAction currentAction = CharacterAction.Idle;
+        private CharacterDirection currentDirection = CharacterDirection.Down;
         private AmbientAnimationState currentState = AmbientAnimationState.IdleDown;
         private Sprite[] currentFrames;
         private int currentFrameIndex = 0;
@@ -37,6 +39,8 @@ namespace VillaDelChef.UI.MainMenu
 
         private bool lastPlaySucceeded = false;
 
+        public CharacterAction CurrentAction => currentAction;
+        public CharacterDirection CurrentDirection => currentDirection;
         public AmbientAnimationState CurrentState => currentState;
         public int CurrentFrameIndex => currentFrameIndex;
         public bool IsPlaying => isPlaying;
@@ -75,85 +79,29 @@ namespace VillaDelChef.UI.MainMenu
         /// 2. onCompleteCallback no se invoca (no declara completada una acción no realizada).
         /// 3. Preserva la pose visual anterior para evitar parpadeos, o usa Idle de la misma dirección.
         /// </summary>
+        /// <summary>
+        /// Reproduce una animación del personaje según el estado especificado (Método legacy de compatibilidad).
+        /// Resuelve la acción y preserva la orientación cardinal activa para estados que no la codifican.
+        /// </summary>
         public void Play(AmbientAnimationState state, bool loop = true, Action onComplete = null)
         {
-            if (targetImage == null)
+            if (CharacterAnimationResolver.TryGetAction(state, out CharacterAction action))
             {
-                targetImage = GetComponent<Image>();
+                CharacterDirection direction = CharacterAnimationResolver.TryGetDirection(state, out CharacterDirection dir) ? dir : currentDirection;
+                PlayAction(action, direction, loop, onComplete);
             }
-
-            if (isPlaying && currentState == state && currentFrames != null && currentFrames.Length > 0)
-            {
-                // Continuidad de ciclo: no reiniciar el índice de frame si el estado y dirección son idénticos
-                isLooping = loop;
-                onCompleteCallback = onComplete;
-                lastPlaySucceeded = true;
-                return;
-            }
-
-            Sprite[] requestedFrames = null;
-            if (currentCharacter != null)
-            {
-                requestedFrames = currentCharacter.GetMovementFrames(state);
-            }
-
-            // POLÍTICA CONTROLADA: Secuencia ausente o inválida
-            if (requestedFrames == null || requestedFrames.Length == 0)
+            else
             {
                 isPlaying = false;
                 lastPlaySucceeded = false;
                 onCompleteCallback = null;
-                Debug.LogWarning($"[AmbientSpriteAnimator] Acción '{state}' no disponible para '{currentCharacter?.characterID ?? "unknown"}'. Se preserva la pose visual previa y no se ejecuta la acción.");
-
-                // Si no hay sprite visual previo, intentar asignar el Idle neutral de la misma dirección
-                if (targetImage != null && targetImage.sprite == null && currentCharacter != null)
-                {
-                    if (CharacterAnimationResolver.TryGetActionAndDirection(state, out _, out CharacterDirection dir))
-                    {
-                        var idleFrames = currentCharacter.GetActionFrames(CharacterAction.Idle, dir);
-                        if (idleFrames != null && idleFrames.Length > 0 && idleFrames[0] != null)
-                        {
-                            targetImage.sprite = idleFrames[0];
-                            targetImage.enabled = true;
-                        }
-                    }
-                }
-                return;
             }
-
-            // Comprobar si es una transición entre dos estados de caminata (ej. giro en esquina entre segmentos)
-            bool isWalkToWalk = isPlaying &&
-                CharacterAnimationResolver.TryGetActionAndDirection(currentState, out var oldAction, out _) &&
-                CharacterAnimationResolver.TryGetActionAndDirection(state, out var newAction, out _) &&
-                oldAction == CharacterAction.Walk && newAction == CharacterAction.Walk;
-
-            int nextFrameIndex = 0;
-            if (isWalkToWalk && currentFrames != null && currentFrames.Length > 0 && requestedFrames.Length > 0)
-            {
-                // Preservar la fase del ciclo de zancada (apertura / cruce de piernas) para evitar tirones
-                nextFrameIndex = currentFrameIndex % requestedFrames.Length;
-            }
-
-            currentState = state;
-            currentFrames = requestedFrames;
-            isLooping = loop;
-            onCompleteCallback = onComplete;
-            currentFps = GetFpsForState(state);
-            currentFrameIndex = nextFrameIndex;
-            if (!isWalkToWalk)
-            {
-                frameTimer = 0f;
-            }
-            isPlaying = true;
-            lastPlaySucceeded = true;
-
-            ApplyCurrentFrame();
         }
 
         /// <summary>
         /// Determina la política de bucle por defecto según la semántica de la acción:
-        /// Idle, Walk, Cook, CarryServe (transporte continuo) -> Looping (true)
-        /// Pickup (recogida puntual) y Celebrate (celebración) -> One-shot no-looping (false)
+        /// Idle, Walk, Cook, Think -> Looping (true)
+        /// CarryServe, Pickup (recogida puntual) y Celebrate (celebración) -> One-shot no-looping (false)
         /// </summary>
         public static bool GetDefaultLoopForAction(CharacterAction action)
         {
@@ -162,9 +110,9 @@ namespace VillaDelChef.UI.MainMenu
                 case CharacterAction.Idle:
                 case CharacterAction.Walk:
                 case CharacterAction.Cook:
-                case CharacterAction.CarryServe:
                 case CharacterAction.Think:
                     return true;
+                case CharacterAction.CarryServe:
                 case CharacterAction.Pickup:
                 case CharacterAction.Celebrate:
                     return false;
@@ -174,12 +122,67 @@ namespace VillaDelChef.UI.MainMenu
         }
 
         /// <summary>
-        /// Reproduce una animación semántica por Acción y Dirección (Fase 7.UI.C.1E).
+        /// Reproduce una animación semántica por Acción y Dirección (Fuente Primaria de Reproducción).
+        /// Resuelve directamente contra CharacterSO sin perder la orientación cardinal y sin round-trips incompletos.
         /// </summary>
         public void PlayAction(CharacterAction action, CharacterDirection direction, bool loop, Action onComplete = null)
         {
-            AmbientAnimationState state = CharacterAnimationResolver.ResolveState(action, direction);
-            Play(state, loop, onComplete);
+            if (targetImage == null)
+            {
+                targetImage = GetComponent<Image>();
+            }
+
+            if (isPlaying && currentAction == action && currentDirection == direction && currentFrames != null && currentFrames.Length > 0)
+            {
+                // Continuidad de ciclo: no reiniciar el índice de frame si la acción y dirección son idénticas
+                isLooping = loop;
+                onCompleteCallback = onComplete;
+                lastPlaySucceeded = true;
+                return;
+            }
+
+            Sprite[] requestedFrames = null;
+            if (currentCharacter != null)
+            {
+                requestedFrames = currentCharacter.GetActionFrames(action, direction);
+            }
+
+            // POLÍTICA CONTROLADA: Secuencia ausente o inválida
+            if (requestedFrames == null || requestedFrames.Length == 0)
+            {
+                isPlaying = false;
+                lastPlaySucceeded = false;
+                onCompleteCallback = null;
+                Debug.LogWarning($"[AmbientSpriteAnimator] Acción '{action}' hacia '{direction}' no disponible para '{currentCharacter?.characterID ?? "unknown"}'. Se preserva la pose visual previa y no se ejecuta la acción.");
+                return;
+            }
+
+            // Comprobar si es una transición entre dos estados de caminata (ej. giro en esquina entre segmentos)
+            bool isWalkToWalk = isPlaying && currentAction == CharacterAction.Walk && action == CharacterAction.Walk;
+
+            int nextFrameIndex = 0;
+            if (isWalkToWalk && currentFrames != null && currentFrames.Length > 0 && requestedFrames.Length > 0)
+            {
+                // Preservar la fase del ciclo de zancada (apertura / cruce de piernas) para evitar tirones
+                nextFrameIndex = currentFrameIndex % requestedFrames.Length;
+            }
+
+            currentAction = action;
+            currentDirection = direction;
+            currentState = CharacterAnimationResolver.ResolveState(action, direction);
+            currentFrames = requestedFrames;
+            isLooping = loop;
+            onCompleteCallback = onComplete;
+            currentFps = GetFpsForState(currentState);
+            currentFrameIndex = nextFrameIndex;
+            if (!isWalkToWalk)
+            {
+                frameTimer = 0f;
+            }
+            isPlaying = true;
+            lastPlaySucceeded = true;
+
+            ApplyCurrentFrame();
         }
 
         public void PlayAction(CharacterAction action, CharacterDirection direction)
@@ -317,6 +320,9 @@ namespace VillaDelChef.UI.MainMenu
         {
             isPlaying = false;
             currentCharacter = null;
+            currentAction = CharacterAction.Idle;
+            currentDirection = CharacterDirection.Down;
+            currentState = AmbientAnimationState.IdleDown;
             currentFrames = null;
             currentFrameIndex = 0;
             frameTimer = 0f;

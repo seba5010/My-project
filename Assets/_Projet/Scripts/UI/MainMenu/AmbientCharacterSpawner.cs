@@ -258,7 +258,7 @@ namespace VillaDelChef.UI.MainMenu
             {
                 if (path == null || path.Count < 2) continue;
 
-                // Contar cuántos actores están en esta ruta
+                // Contar cuántos actores están en esta ruta y verificar si el spawn está libre
                 int actorsOnPath = 0;
                 Vector2 spawnPos = path.GetWaypoint(0).position;
                 bool spawnBlocked = false;
@@ -266,11 +266,16 @@ namespace VillaDelChef.UI.MainMenu
                 foreach (var a in activeActors)
                 {
                     if (a == null || !a.IsActive) continue;
+
+                    if (a.AssignedPath == path)
+                    {
+                        actorsOnPath++;
+                    }
+
                     // Comprobar cercanía al spawn (distancia mínima de separación)
                     if (Vector2.Distance(a.AnchoredPosition, spawnPos) < minSpawnSpacing)
                     {
                         spawnBlocked = true;
-                        break;
                     }
                 }
 

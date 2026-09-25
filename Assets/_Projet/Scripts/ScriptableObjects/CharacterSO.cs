@@ -19,6 +19,16 @@ namespace VillaDelChef.ScriptableObjects
     }
 
     /// <summary>
+    /// Estado de validación semántica de una secuencia de animación.
+    /// </summary>
+    public enum ActionValidationStatus
+    {
+        Verified = 0,
+        NeedsReview = 1,
+        Missing = 2
+    }
+
+    /// <summary>
     /// Mapeo explícito de una secuencia de animación a índices de normalMovementSprites.
     /// Permite asignar secuencias arbitrarias a personajes cuyas hojas no siguen la cuadrícula 4x16 uniforme.
     /// </summary>
@@ -194,8 +204,14 @@ namespace VillaDelChef.ScriptableObjects
         /// </summary>
         public bool IsAmbientEligible => HasValidMovementSprites && (extractionProfile == null || extractionProfile.ambientEligible);
 
-        public bool TryGetCustomSequence(CharacterAction action, CharacterDirection direction, out int[] indices)
+        public bool TryGetCustomSequence(CharacterAction action, CharacterDirection direction, out int[] indices, CharacterOutfit outfit = CharacterOutfit.Normal)
         {
+            if (outfit != CharacterOutfit.Normal)
+            {
+                indices = null;
+                return false;
+            }
+
             if (customActionSequences != null && customActionSequences.Count > 0)
             {
                 for (int i = 0; i < customActionSequences.Count; i++)
@@ -260,8 +276,9 @@ namespace VillaDelChef.ScriptableObjects
         /// </summary>
         public Sprite[] GetMovementFrames(AmbientAnimationState state)
         {
-            if (CharacterAnimationResolver.TryGetActionAndDirection(state, out CharacterAction action, out CharacterDirection direction))
+            if (CharacterAnimationResolver.TryGetAction(state, out CharacterAction action))
             {
+                CharacterDirection direction = CharacterAnimationResolver.TryGetDirection(state, out CharacterDirection dir) ? dir : CharacterDirection.Down;
                 Sprite[] actionFrames = GetActionFrames(action, direction);
                 if (actionFrames != null && actionFrames.Length > 0)
                 {
@@ -296,11 +313,11 @@ namespace VillaDelChef.ScriptableObjects
         /// En modo personalizado: secuencias ausentes, deshabilitadas, vacías o con índices fuera de rango retornan null
         /// sin reinterpretarse jamás como filas canónicas.
         /// </summary>
-        public Sprite[] GetActionFrames(CharacterAction action, CharacterDirection direction = CharacterDirection.Down)
+        public Sprite[] GetActionFrames(CharacterAction action, CharacterDirection direction = CharacterDirection.Down, CharacterOutfit outfit = CharacterOutfit.Normal)
         {
             if (HasCustomLayout)
             {
-                if (TryGetCustomSequence(action, direction, out int[] customIndices))
+                if (TryGetCustomSequence(action, direction, out int[] customIndices, outfit))
                 {
                     if (normalMovementSprites == null || customIndices == null || customIndices.Length == 0) return null;
                     for (int i = 0; i < customIndices.Length; i++)

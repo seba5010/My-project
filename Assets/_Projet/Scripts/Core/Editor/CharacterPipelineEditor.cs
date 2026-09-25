@@ -397,7 +397,7 @@ namespace VillaDelChef.Core.Editor
             Debug.Log($"<color=green><b>[CharacterPipeline] Base de datos completada: {createdOrUpdatedCount} CharacterSO sincronizados con éxito.</b></color>");
         }
 
-        private static RuntimeAnimatorController BuildOutfitAnimator(string characterID, string outfitName, string spritesheetPath, string animDir, CharacterSO charSO = null)
+        public static RuntimeAnimatorController BuildOutfitAnimator(string characterID, string outfitName, string spritesheetPath, string animDir, CharacterSO charSO = null)
         {
             if (string.IsNullOrEmpty(spritesheetPath)) return null;
 
@@ -705,9 +705,14 @@ namespace VillaDelChef.Core.Editor
 
         private static List<Sprite> GetOutfitActionFrames(CharacterSO charSO, string outfitName, List<Sprite> outfitFrames, CharacterAction action, CharacterDirection direction, int canonicalRow)
         {
-            // REGLA CRÍTICA (Sección 3): Aislamiento absoluto por vestuario.
-            // Normal usa exclusivamente sprites normales.
-            if (outfitName == "Normal")
+            // REGLA CRÍTICA (Sección 3 & 10): Aislamiento absoluto por vestuario.
+            // Normal = rnormal, ChefBlack = rnchef, ChefWhite = rbchef.
+            // NO asumir que las hojas Chef tienen el mismo orden semántico solo porque poseen 64 frames.
+            CharacterOutfit outfit = CharacterOutfit.Normal;
+            if (outfitName == "ChefBlack") outfit = CharacterOutfit.ChefBlack;
+            else if (outfitName == "ChefWhite") outfit = CharacterOutfit.ChefWhite;
+
+            if (outfit == CharacterOutfit.Normal)
             {
                 if (charSO != null && charSO.HasCustomLayout)
                 {
@@ -719,22 +724,48 @@ namespace VillaDelChef.Core.Editor
                     // Si en modo personalizado la secuencia no existe o no es válida, NUNCA reinterpretar con fila canónica
                     return new List<Sprite>();
                 }
-                return GetFramesSlice(outfitFrames, canonicalRow * 4, 4);
+
+                if (outfitFrames != null && outfitFrames.Count == 64)
+                {
+                    return GetFramesSlice(outfitFrames, canonicalRow * 4, 4);
+                }
+                return new List<Sprite>();
             }
 
-            // Para ChefBlack y ChefWhite: los sprites provienen EXCLUSIVAMENTE de outfitFrames (la hoja de chef de este vestuario).
-            // NUNCA consultar charSO.GetActionFrames(action, direction), pues devolvería sprites de ropa normal.
-            int start = canonicalRow * 4;
-            if (outfitFrames != null && outfitFrames.Count >= start + 4)
+            // Para ChefBlack y ChefWhite:
+            // 1. Si el personaje declara mapeo explícito verificado para este outfit:
+            if (charSO != null && charSO.TryGetCustomSequence(action, direction, out int[] chefIndices, outfit))
             {
+                List<Sprite> res = new List<Sprite>();
+                for (int i = 0; i < chefIndices.Length; i++)
+                {
+                    int idx = chefIndices[i];
+                    if (outfitFrames != null && idx >= 0 && idx < outfitFrames.Count && outfitFrames[idx] != null)
+                    {
+                        res.Add(outfitFrames[idx]);
+                    }
+                }
+                if (res.Count > 0) return res;
+            }
+
+            // 2. Si el personaje tiene layout heterogéneo/personalizado (ej. Alex, Andrés Arica)
+            //    o no posee perfil verificado de vestuario Chef:
+            //    NO generar una animación semánticamente falsa usando canonicalRow * 4.
+            //    Marcar como NeedsReview y retornar vacío para mantener clips limpios.
+            if (charSO != null && charSO.HasCustomLayout)
+            {
+                // Personajes custom aún no tienen perfil verificado para ChefBlack/ChefWhite
+                return new List<Sprite>();
+            }
+
+            // 3. Para personajes canónicos estándar: solo admitir si la hoja tiene exactamente 64 frames verificados
+            if (outfitFrames != null && outfitFrames.Count == 64 && (charSO == null || charSO.HasCanonicalMovementSprites))
+            {
+                int start = canonicalRow * 4;
                 return GetFramesSlice(outfitFrames, start, 4);
             }
-            else if (outfitFrames != null && outfitFrames.Count > start)
-            {
-                return GetFramesSlice(outfitFrames, start, outfitFrames.Count - start);
-            }
 
-            // Si la secuencia no existe en la hoja de este vestuario, retornar lista vacía (sin sustitución cruzada)
+            // Si la hoja no tiene 64 frames o el personaje no es canónico verificado: NeedsReview -> sin animación falsa
             return new List<Sprite>();
         }
 

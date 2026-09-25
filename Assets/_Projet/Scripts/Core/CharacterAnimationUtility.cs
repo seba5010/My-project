@@ -244,47 +244,79 @@ namespace VillaDelChef.Core
         }
 
         /// <summary>
-        /// Resuelve de forma inversa un AmbientAnimationState hacia su acción semántica y orientación cardinal.
+        /// Resuelve de forma inversa la acción semántica de un AmbientAnimationState.
         /// </summary>
-        public static bool TryGetActionAndDirection(AmbientAnimationState state, out CharacterAction action, out CharacterDirection direction)
+        public static bool TryGetAction(AmbientAnimationState state, out CharacterAction action)
         {
             switch (state)
             {
                 case AmbientAnimationState.IdleDown:
-                    action = CharacterAction.Idle; direction = CharacterDirection.Down; return true;
                 case AmbientAnimationState.IdleUp:
-                    action = CharacterAction.Idle; direction = CharacterDirection.Up; return true;
                 case AmbientAnimationState.IdleLeft:
-                    action = CharacterAction.Idle; direction = CharacterDirection.Left; return true;
                 case AmbientAnimationState.IdleRight:
-                    action = CharacterAction.Idle; direction = CharacterDirection.Right; return true;
+                    action = CharacterAction.Idle; return true;
                 case AmbientAnimationState.WalkDown:
-                    action = CharacterAction.Walk; direction = CharacterDirection.Down; return true;
                 case AmbientAnimationState.WalkUp:
-                    action = CharacterAction.Walk; direction = CharacterDirection.Up; return true;
                 case AmbientAnimationState.WalkLeft:
-                    action = CharacterAction.Walk; direction = CharacterDirection.Left; return true;
                 case AmbientAnimationState.WalkRight:
-                    action = CharacterAction.Walk; direction = CharacterDirection.Right; return true;
+                    action = CharacterAction.Walk; return true;
                 case AmbientAnimationState.CookDown:
-                    action = CharacterAction.Cook; direction = CharacterDirection.Down; return true;
                 case AmbientAnimationState.CookUp:
-                    action = CharacterAction.Cook; direction = CharacterDirection.Up; return true;
                 case AmbientAnimationState.CookLeft:
-                    action = CharacterAction.Cook; direction = CharacterDirection.Left; return true;
                 case AmbientAnimationState.CookRight:
-                    action = CharacterAction.Cook; direction = CharacterDirection.Right; return true;
+                    action = CharacterAction.Cook; return true;
                 case AmbientAnimationState.Think:
-                    action = CharacterAction.Think; direction = CharacterDirection.Down; return true;
+                    action = CharacterAction.Think; return true;
                 case AmbientAnimationState.Pickup:
-                    action = CharacterAction.Pickup; direction = CharacterDirection.Down; return true;
+                    action = CharacterAction.Pickup; return true;
                 case AmbientAnimationState.CarryServe:
-                    action = CharacterAction.CarryServe; direction = CharacterDirection.Down; return true;
+                    action = CharacterAction.CarryServe; return true;
                 case AmbientAnimationState.Celebrate:
-                    action = CharacterAction.Celebrate; direction = CharacterDirection.Down; return true;
+                    action = CharacterAction.Celebrate; return true;
                 default:
-                    action = CharacterAction.Idle; direction = CharacterDirection.Down; return false;
+                    action = CharacterAction.Idle; return false;
             }
+        }
+
+        /// <summary>
+        /// Resuelve la orientación cardinal si y solo si el AmbientAnimationState la codifica explícitamente.
+        /// Para estados que no codifican dirección (Think, Pickup, CarryServe, Celebrate), devuelve false
+        /// y no inventa una orientación artificial.
+        /// </summary>
+        public static bool TryGetDirection(AmbientAnimationState state, out CharacterDirection direction)
+        {
+            switch (state)
+            {
+                case AmbientAnimationState.IdleDown:
+                case AmbientAnimationState.WalkDown:
+                case AmbientAnimationState.CookDown:
+                    direction = CharacterDirection.Down; return true;
+                case AmbientAnimationState.IdleUp:
+                case AmbientAnimationState.WalkUp:
+                case AmbientAnimationState.CookUp:
+                    direction = CharacterDirection.Up; return true;
+                case AmbientAnimationState.IdleLeft:
+                case AmbientAnimationState.WalkLeft:
+                case AmbientAnimationState.CookLeft:
+                    direction = CharacterDirection.Left; return true;
+                case AmbientAnimationState.IdleRight:
+                case AmbientAnimationState.WalkRight:
+                case AmbientAnimationState.CookRight:
+                    direction = CharacterDirection.Right; return true;
+                default:
+                    direction = CharacterDirection.Down; return false;
+            }
+        }
+
+        /// <summary>
+        /// Resuelve de forma inversa un AmbientAnimationState hacia su acción semántica y orientación cardinal.
+        /// Retorna true únicamente cuando el estado codifica inequívocamente tanto la acción como la dirección.
+        /// </summary>
+        public static bool TryGetActionAndDirection(AmbientAnimationState state, out CharacterAction action, out CharacterDirection direction)
+        {
+            bool hasAction = TryGetAction(state, out action);
+            bool hasDirection = TryGetDirection(state, out direction);
+            return hasAction && hasDirection;
         }
     }
 

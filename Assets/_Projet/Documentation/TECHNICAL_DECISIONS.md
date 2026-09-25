@@ -836,3 +836,30 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
      - `AmbientRouteAuditTool.cs` (`Tools > Villa del Chef > Main Menu > Audit Ambient Routes`) que audita y valida matemáticamente segmentos, spawns, exits y aforos.
 - **Estado**: RESUELTO QUIRÚRGICAMENTE.
 - **Fecha**: 2026-09-25.
+
+---
+
+### Decisión: Correcciones Críticas de Locomoción, Aforo e Integridad de Pipeline (Auditoría Post-cec42c1)
+- **Módulo**: `AmbientCharacterActor.cs`, `AmbientSpriteAnimator.cs`, `CharacterAnimationUtility.cs`, `AmbientCharacterSpawner.cs`, `CharacterPipelineEditor.cs`, `CharacterSO.cs`.
+- **Descripción**:
+  Tras la auditoría del HEAD `cec42c1`, se detectaron inconsistencias en la reproducción de personajes personalizados (Alex y Andrés Arica), round-trip con pérdida de dirección en `PlayAction`, loops forzados a nivel de actor, desincronización en el conteo de aforo por ruta, interpolación canónica espuria en trajes de chef y contradicciones de estado en los tests.
+- **Decisiones de Diseño y Solución**:
+  1. **Contrato de Movimiento Desacoplado**:
+     - `AmbientCharacterActor.SetAction` ya no condiciona la animación a `HasCanonicalMovementSprites` (que exige estrictamente 64 frames). En su lugar evalúa `HasValidMovementSprites`, permitiendo la locomoción de personajes custom con layouts 4-direccionales verificados (`alex`, `andres_arica`).
+  2. **Preservación Estricta de Identidad Direccional**:
+     - `AmbientSpriteAnimator` almacena internamente `currentAction` y `currentDirection`. `PlayAction(action, direction)` consulta directamente `currentCharacter.GetActionFrames(action, direction)` sin pasar por estados unidireccionales de `AmbientAnimationState` ni inventar orientaciones espurias a `Down`.
+     - En acciones sin dirección codificada en enum (`Think`, `Pickup`, `CarryServe`, `Celebrate`), `CharacterAnimationResolver.TryGetDirection` no fuerza `Down`; si una secuencia carece de dirección, la llamada falla de manera controlada (`LastPlaySucceeded = false`).
+  3. **Loop Policies Semánticas**:
+     - `AmbientSpriteAnimator.GetDefaultLoopForAction(CarryServe)` se fija en `false` (OneShot de entrega).
+     - `AmbientCharacterActor.SetAction` consulta la política semántica por defecto en lugar de forzar `loop: true` para todas las acciones.
+  4. **Control de Aforo Concurrente por Ruta**:
+     - `AmbientCharacterActor` expone `public AmbientPath AssignedPath { get; }`.
+     - `AmbientCharacterSpawner.TrySpawnAmbientCharacter()` computa cuántos actores activos tienen `AssignedPath == path` y lo compara contra `path.maxConcurrentActors`, bloqueando spawns concurrentes que superen la capacidad configurada.
+  5. **Aislamiento de Trajes Chef en Personajes No Canónicos**:
+     - `CharacterPipelineEditor.GetOutfitActionFrames` no asume `canonicalRow * 4` para `ChefBlack` o `ChefWhite` en personajes con layouts personalizados a menos que exista un mapeo explícito verificado. En ausencia de dicho mapeo, se retorna lista vacía marcando la necesidad de revisión.
+  6. **Idempotencia Real Comprobada**:
+     - Añadido Test 59 que ejecuta la generación de animadores y clips dos veces consecutivas, comparando snapshots completos (GUIDs, clips, número de curvas, keyframes de sprites, BlendTrees) y comprobando 0 modificaciones y 0 duplicaciones en la segunda pasada.
+  7. **Honestidad en Reportes de QA**:
+     - Test 50 renombrado a `NON_STATIC_CYCLE_PASS [REFERENCE_INTEGRITY_PASS - PENDING_OWNER_VISUAL_QA]`, dejando claro que la validación semántica visual solo se considerará aprobada cuando el usuario la certifique en Game View / video real.
+- **Estado**: IMPLEMENTADO Y VERIFICADO EN BATCHMODE.
+- **Fecha**: 2026-09-25.

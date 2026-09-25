@@ -153,22 +153,22 @@ MonoBehaviour:
     direction: 0
     frameIndices:
     - 24
-    isValid: 1
+    isValid: 0
   - action: 4
     direction: 1
     frameIndices:
     - 26
-    isValid: 1
+    isValid: 0
   - action: 4
     direction: 2
     frameIndices:
     - 25
-    isValid: 1
+    isValid: 0
   - action: 4
     direction: 3
     frameIndices:
     - 27
-    isValid: 1
+    isValid: 0
   - action: 5
     direction: 0
     frameIndices:
@@ -178,37 +178,37 @@ MonoBehaviour:
     direction: 1
     frameIndices:
     - 42
-    isValid: 1
+    isValid: 0
   - action: 5
     direction: 2
     frameIndices:
     - 41
-    isValid: 1
+    isValid: 0
   - action: 5
     direction: 3
     frameIndices:
     - 43
-    isValid: 1
+    isValid: 0
   - action: 6
     direction: 0
     frameIndices:
     - 48
-    isValid: 1
+    isValid: 0
   - action: 6
     direction: 1
     frameIndices:
     - 50
-    isValid: 1
+    isValid: 0
   - action: 6
     direction: 2
     frameIndices:
     - 49
-    isValid: 1
+    isValid: 0
   - action: 6
     direction: 3
     frameIndices:
     - 51
-    isValid: 1
+    isValid: 0
   normalAnimator: {fileID: 9100000, guid: b7e887c575898e54d94d48eb78ba494c, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: 09e8f70b798b4954699719dbe68ebb9c, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: 2a1e50095dfa6284fbb837235194a65c, type: 2}

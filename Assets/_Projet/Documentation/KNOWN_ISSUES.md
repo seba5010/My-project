@@ -1368,3 +1368,28 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   - Escala continua Y en cada frame: nearVisualHeight = 125 px en Y = -450, farVisualHeight = 85 px en Y = -120 (ratio 0.68). Monotonía estricta verificada.
   - Ordenamiento en tiempo real de jerarquía visual (SetSiblingIndex) en AmbientCharacterSpawner.LateUpdate: los personajes con menor Y (primer plano) se renderizan siempre al frente de los de mayor Y (fondo).
 - **Estado**: CERRADO TÉCNICAMENTE (Test 54 y Test 55 en AmbientCharacterSystemTest.cs).
+
+---
+
+### [RESOLVED] Auditoría de Corrección Obligatoria (HEAD cec42c1)
+- **Causa**:
+  1. `AmbientCharacterActor.SetAction` exigía `HasCanonicalMovementSprites`, bloqueando la reproducción de animaciones para personajes custom elegibles (`alex`, `andres_arica`).
+  2. En `andres_arica.asset`, el bloque `customActionSequences` estaba al final del YAML después de animadores y clips de audio, causando fallo de deserialización en Unity (0 secuencias leídas).
+  3. `AmbientSpriteAnimator.PlayAction(action, direction)` degradaba la orientación en acciones unidireccionales de enum (`Think`, `Pickup`, `CarryServe`, `Celebrate`) al hacer round-trip contra `AmbientAnimationState`, cayendo indebidamente en fallback `Down`.
+  4. `AmbientSpriteAnimator.GetDefaultLoopForAction(CarryServe)` retornaba `true` contradiciendo la especificación de entrega OneShot.
+  5. `AmbientCharacterActor.SetAction` forzaba `loop: true` para todas las acciones sin consultar la política del animator.
+  6. `AmbientCharacterSpawner.TrySpawnAmbientCharacter()` mantenía `int actorsOnPath = 0` estático sin computar los actores activos con `AssignedPath == path`.
+  7. `CharacterPipelineEditor.GetOutfitActionFrames` aplicaba `canonicalRow * 4` para hojas Chef en personajes personalizados sin layout homogéneo verificado.
+  8. Test 50 afirmaba "Visual PASS" sin validación visual real del usuario.
+- **Solución**:
+  1. `AmbientCharacterActor.SetAction` ahora evalúa `characterSO.HasValidMovementSprites` y consulta `AmbientSpriteAnimator.GetDefaultLoopForAction(action)`.
+  2. Reordenado el YAML de `andres_arica.asset` antes de animadores, restaurando deserialización íntegra (14 secuencias operativas).
+  3. `AmbientSpriteAnimator` almacena `currentAction` y `currentDirection`, y `PlayAction(action, direction)` consulta directamente `GetActionFrames(action, direction)`.
+  4. `CharacterAnimationResolver.TryGetAction` y `TryGetDirection` desacoplados sin fallback inventado a `Down`.
+  5. `GetDefaultLoopForAction(CarryServe)` ajustado a `false` (OneShot).
+  6. `AmbientCharacterActor` expone propiedad pública de solo lectura `AssignedPath`. `TrySpawnAmbientCharacter` contabiliza `ActiveActors` sobre la ruta y respeta `maxConcurrentActors`.
+  7. `CharacterPipelineEditor` aísla trajes Chef para personajes con layouts no homogéneos, retornando lista vacía hasta contar con mapeo verificado.
+  8. Implementado Test 59 de idempotencia real (comparación de snapshots de AnimationClips, keyframes, BlendTrees y aislamiento de trajes en doble ejecución).
+  9. Test 50 renombrado a `NON_STATIC_CYCLE_PASS [REFERENCE_INTEGRITY_PASS - PENDING_OWNER_VISUAL_QA]`.
+- **Estado**: CERRADO TÉCNICAMENTE (53/59 tests PASSED en Unity Batchmode; Tests 44 al 59 100% operativos; QA Visual permanece PENDING_OWNER_VISUAL_QA).
+

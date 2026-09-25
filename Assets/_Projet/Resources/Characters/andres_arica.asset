@@ -63,13 +63,6 @@ MonoBehaviour:
   - {fileID: 5704255964731842015, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: 5779905285446233343, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: -7067035996683246039, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
-  normalAnimator: {fileID: 9100000, guid: d1d07535e301f7e4b9c277f634e3b1eb, type: 2}
-  blackChefAnimator: {fileID: 9100000, guid: eec54dffbfb283d48927fe5715772fce, type: 2}
-  whiteChefAnimator: {fileID: 9100000, guid: b2bbcf9dea2308a40be88fe5a0b4601b, type: 2}
-  description: 'Chef y amigo de la villa: Andres Arica.'
-  selectionVoiceClip: {fileID: 0}
-  celebrateVoiceClip: {fileID: 0}
-
   usesCustomLayout: 1
   customActionSequences:
   - action: 1
@@ -172,4 +165,10 @@ MonoBehaviour:
     - 38
     - 39
     isValid: 1
+  normalAnimator: {fileID: 9100000, guid: d1d07535e301f7e4b9c277f634e3b1eb, type: 2}
+  blackChefAnimator: {fileID: 9100000, guid: eec54dffbfb283d48927fe5715772fce, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: b2bbcf9dea2308a40be88fe5a0b4601b, type: 2}
+  description: 'Chef y amigo de la villa: Andres Arica.'
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}
 
