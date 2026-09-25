@@ -196,10 +196,10 @@ namespace VillaDelChef.UI.MainMenu
 
         public void Initialize(CharacterSO character, AmbientPath path, Action<AmbientCharacterActor> onFinished, int startWaypointIndex = 0)
         {
-            // Tarea B: Regla estricta: si un personaje no cuenta con los 64 frames canónicos, no puede spawnearse en el Main Menu
-            if (character == null || !character.HasCanonicalMovementSprites)
+            // Tarea B: Regla estricta: solo personajes válidos para ambientación (canónicos de 64 o personalizados verificados)
+            if (character == null || !character.IsAmbientEligible)
             {
-                Debug.LogWarning($"[AmbientCharacterActor] '{character?.characterID ?? "null"}' no posee frames válidos de movimientos_rnormal (mínimo 32). Rehusando spawn ambiental.");
+                Debug.LogWarning($"[AmbientCharacterActor] '{character?.characterID ?? "null"}' no es elegible para ambientación. Rehusando spawn ambiental.");
                 DeactivateAndReset();
                 return;
             }
@@ -217,7 +217,9 @@ namespace VillaDelChef.UI.MainMenu
             // Calibración visual por personaje (Fase 7.UI.C.1D):
             // La escala visual utiliza la altura de referencia del cuerpo (referenceBodyPixelHeight)
             // de modo que todos los personajes tengan un tamaño corporal coherente en pantalla
-            Sprite initialSprite = characterSO.normalMovementSprites[0];
+            Sprite initialSprite = (characterSO.normalMovementSprites != null && characterSO.normalMovementSprites.Length > 0)
+                ? characterSO.normalMovementSprites[0]
+                : null;
             float cellW = initialSprite != null ? initialSprite.rect.width : 180f;
             float cellH = initialSprite != null ? initialSprite.rect.height : 135f;
 
@@ -265,6 +267,10 @@ namespace VillaDelChef.UI.MainMenu
                 availableParams.Clear();
             }
 
+            // Asignar velocidad humana constante para este actor a lo largo de toda la ruta (0.95x - 1.05x)
+            float baseSpeed = (currentPath != null && currentPath.defaultSpeed > 0f) ? currentPath.defaultSpeed : 50f;
+            moveSpeed = baseSpeed * UnityEngine.Random.Range(0.95f, 1.05f);
+
             if (currentPath != null && currentPath.Count > 0)
             {
                 var startWp = currentPath.GetWaypoint(currentWaypointIndex);
@@ -286,7 +292,6 @@ namespace VillaDelChef.UI.MainMenu
         private IEnumerator FollowPathRoutine(int startIndex)
         {
             isMoving = true;
-            moveSpeed = currentPath.defaultSpeed;
 
             for (int i = startIndex; i < currentPath.Count - 1; i++)
             {
@@ -299,14 +304,16 @@ namespace VillaDelChef.UI.MainMenu
                 float distance = Vector2.Distance(startPos, endPos);
                 float duration = distance / Mathf.Max(moveSpeed, 10f);
 
-                // Determinar orientación canónica según vector de desplazamiento real (sin aleatoriedad)
+                // Determinar orientación según vector de desplazamiento
                 Vector2 delta = endPos - startPos;
                 CharacterDirection moveDir = (CharacterDirection)CharacterAnimationUtility.GetDirectionFromDelta(delta);
 
                 movementState = AmbientMovementState.Walking;
+                // Transición a Walk: si continúa en la misma dirección o gira en Transit Waypoint,
+                // no se inserta Idle intermedio ni se detiene la velocidad
                 SetAction(CharacterAction.Walk, moveDir);
 
-                // Desplazamiento simultáneo: RectTransform y animación de frames en paralelo
+                // Desplazamiento simultáneo: RectTransform y animación de frames en paralelo continuo
                 float elapsed = 0f;
                 while (elapsed < duration)
                 {
@@ -320,18 +327,22 @@ namespace VillaDelChef.UI.MainMenu
                 rectTransform.anchoredPosition = endPos;
                 UpdateDepthScaleAndSorting();
 
-                // Pausa en el waypoint: Regla estricta Main Menu (Walk + Idle ONLY)
-                // Se prohíben categóricamente Think, Celebrate, Cook o cualquier gesto fuera de contexto
-                movementState = AmbientMovementState.Waiting;
-                SetAction(CharacterAction.Idle, moveDir);
-
-                float pause = targetWp.pauseDuration > 0f
-                    ? (animationPolicy == AmbientAnimationPolicy.WalkIdleOnly ? Mathf.Clamp(targetWp.pauseDuration, idlePauseMin, idlePauseMax) : targetWp.pauseDuration)
-                    : UnityEngine.Random.Range(idlePauseMin, idlePauseMax);
-
-                if (pause > 0f)
+                // LÓGICA DE WAYPOINT: Transit vs Stop (Fase 7.UI.C.1F / Sección 6-10)
+                // - Transit Waypoint: NO cambia a Idle, NO pausa, NO reinicia ciclo de marcha, continúa de inmediato.
+                // - Stop Waypoint: detiene movimiento, cambia a Idle en la dirección actual, espera pauseDuration, luego reanuda marcha.
+                if (targetWp.shouldPause)
                 {
-                    yield return new WaitForSeconds(pause);
+                    movementState = AmbientMovementState.Waiting;
+                    SetAction(CharacterAction.Idle, moveDir);
+
+                    float pause = targetWp.pauseDuration > 0f
+                        ? (animationPolicy == AmbientAnimationPolicy.WalkIdleOnly ? Mathf.Clamp(targetWp.pauseDuration, idlePauseMin, idlePauseMax) : targetWp.pauseDuration)
+                        : UnityEngine.Random.Range(idlePauseMin, idlePauseMax);
+
+                    if (pause > 0f)
+                    {
+                        yield return new WaitForSeconds(pause);
+                    }
                 }
             }
 

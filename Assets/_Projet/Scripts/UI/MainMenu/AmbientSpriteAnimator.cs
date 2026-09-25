@@ -121,13 +121,29 @@ namespace VillaDelChef.UI.MainMenu
                 return;
             }
 
+            // Comprobar si es una transición entre dos estados de caminata (ej. giro en esquina entre segmentos)
+            bool isWalkToWalk = isPlaying &&
+                CharacterAnimationResolver.TryGetActionAndDirection(currentState, out var oldAction, out _) &&
+                CharacterAnimationResolver.TryGetActionAndDirection(state, out var newAction, out _) &&
+                oldAction == CharacterAction.Walk && newAction == CharacterAction.Walk;
+
+            int nextFrameIndex = 0;
+            if (isWalkToWalk && currentFrames != null && currentFrames.Length > 0 && requestedFrames.Length > 0)
+            {
+                // Preservar la fase del ciclo de zancada (apertura / cruce de piernas) para evitar tirones
+                nextFrameIndex = currentFrameIndex % requestedFrames.Length;
+            }
+
             currentState = state;
             currentFrames = requestedFrames;
             isLooping = loop;
             onCompleteCallback = onComplete;
             currentFps = GetFpsForState(state);
-            currentFrameIndex = 0;
-            frameTimer = 0f;
+            currentFrameIndex = nextFrameIndex;
+            if (!isWalkToWalk)
+            {
+                frameTimer = 0f;
+            }
             isPlaying = true;
             lastPlaySucceeded = true;
 
