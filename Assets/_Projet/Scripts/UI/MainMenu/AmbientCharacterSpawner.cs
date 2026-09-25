@@ -137,15 +137,19 @@ namespace VillaDelChef.UI.MainMenu
             }
 
             // Fallback procedural garantizado si no hay prefab
-            var actorGO = new GameObject("AmbientActor", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(AmbientCharacterActor));
+            var actorGO = new GameObject("AmbientActor", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(AmbientSpriteAnimator), typeof(AmbientCharacterActor));
             actorGO.transform.SetParent(ambientContainer, false);
             var rt = actorGO.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(72f, 72f);
             var img = actorGO.GetComponent<UnityEngine.UI.Image>();
             img.raycastTarget = false;
 
+            var spriteAnim = actorGO.GetComponent<AmbientSpriteAnimator>();
+            spriteAnim.SetTargetImage(img);
+
             var actor = actorGO.GetComponent<AmbientCharacterActor>();
             actor.characterImage = img;
+            actor.spriteAnimator = spriteAnim;
             return actor;
         }
 
@@ -184,14 +188,22 @@ namespace VillaDelChef.UI.MainMenu
         private List<CharacterSO> GetAvailableCandidates()
         {
             var candidates = new List<CharacterSO>();
+            var canonicalCandidates = new List<CharacterSO>();
+
             foreach (var f in availableFriends)
             {
                 if (f != null && !activeFriendIDs.Contains(f.characterID))
                 {
                     candidates.Add(f);
+                    if (f.HasCanonicalMovementSprites)
+                    {
+                        canonicalCandidates.Add(f);
+                    }
                 }
             }
-            return candidates;
+
+            // Prioridad canónica: utilizar personajes con 64 frames de movimiento canónico si están disponibles
+            return canonicalCandidates.Count > 0 ? canonicalCandidates : candidates;
         }
 
         private AmbientCharacterActor SpawnActorOnPath(CharacterSO friend, AmbientPath path, int startWpIndex = 0)

@@ -3,13 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Core;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.UI.MainMenu
 {
     /// <summary>
-    /// Actor ambiental individual para el Living Main Menu (Fase 7.UI).
-    /// Camina a través de un AmbientPath, ejecuta microhistorias y ajusta su escala/sorting según la profundidad Y.
+    /// Actor ambiental individual para el Living Main Menu (Fase 7.UI.C.1).
+    /// Camina a través de un AmbientPath, ejecuta microhistorias y anima en tiempo real
+    /// mediante el pipeline canónico 4x16 sobre UnityEngine.UI.Image.
     /// Completamente aislado de la lógica de gameplay y guardado (0 mutación de SaveData o CustomerManager).
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
@@ -18,6 +20,7 @@ namespace VillaDelChef.UI.MainMenu
         [Header("Components")]
         public Image characterImage;
         public Animator animator;
+        public AmbientSpriteAnimator spriteAnimator;
 
         [Header("Depth & Scale Settings")]
         public float farY = 250f;
@@ -31,13 +34,17 @@ namespace VillaDelChef.UI.MainMenu
         private int currentWaypointIndex = 0;
         private float moveSpeed = 65f;
         private bool isMoving = false;
+        private FacingDirection lastFacingDirection = FacingDirection.Down;
         private Action<AmbientCharacterActor> onRouteFinishedCallback;
         private Coroutine moveCoroutine;
+
+        private static readonly HashSet<string> loggedFallbackWarnings = new HashSet<string>();
 
         public CharacterSO AssignedCharacter => characterSO;
         public bool IsActive => gameObject.activeSelf;
         public bool IsMoving => isMoving;
         public int CurrentWaypointIndex => currentWaypointIndex;
+        public FacingDirection LastFacingDirection => lastFacingDirection;
 
         private readonly HashSet<string> availableParams = new HashSet<string>();
 
@@ -80,6 +87,23 @@ namespace VillaDelChef.UI.MainMenu
             rectTransform = GetComponent<RectTransform>();
             if (characterImage == null) characterImage = GetComponentInChildren<Image>();
             if (animator == null) animator = GetComponentInChildren<Animator>();
+            EnsureSpriteAnimator();
+        }
+
+        private void EnsureSpriteAnimator()
+        {
+            if (spriteAnimator == null)
+            {
+                spriteAnimator = GetComponent<AmbientSpriteAnimator>();
+                if (spriteAnimator == null)
+                {
+                    spriteAnimator = gameObject.AddComponent<AmbientSpriteAnimator>();
+                }
+            }
+            if (characterImage != null && spriteAnimator != null)
+            {
+                spriteAnimator.SetTargetImage(characterImage);
+            }
         }
 
         public void Initialize(CharacterSO character, AmbientPath path, Action<AmbientCharacterActor> onFinished, int startWaypointIndex = 0)
@@ -88,28 +112,43 @@ namespace VillaDelChef.UI.MainMenu
             currentPath = path;
             onRouteFinishedCallback = onFinished;
             currentWaypointIndex = Mathf.Clamp(startWaypointIndex, 0, Mathf.Max(0, path != null ? path.Count - 1 : 0));
+            lastFacingDirection = FacingDirection.Down;
 
             if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
+            EnsureSpriteAnimator();
 
-            // Configurar sprite inicial con ropa casual normal (rnormal)
-            if (characterImage != null && characterSO != null)
+            // Configurar sprite inicial con prioridad canónica 4x16
+            if (characterImage != null)
             {
-                var spr = characterSO.GetPreviewSprite(CharacterOutfit.Normal, false);
-                if (spr != null)
-                {
-                    characterImage.sprite = spr;
-                }
                 characterImage.preserveAspect = true;
+                characterImage.rectTransform.localScale = Vector3.one; // Preservar orientación nativa (evitar doble flip)
             }
 
-            // Asignar animator si está configurado para normal
-            if (animator != null && characterSO != null && characterSO.normalAnimator != null)
+            if (characterSO != null)
             {
-                animator.runtimeAnimatorController = characterSO.normalAnimator;
-                animator.enabled = true;
-                CacheAnimatorParameters();
+                if (characterSO.HasCanonicalMovementSprites)
+                {
+                    spriteAnimator.SetCharacter(characterSO);
+                    spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
+                }
+                else
+                {
+                    // Fallback a preview estático con emisión única de advertencia por personaje
+                    if (!loggedFallbackWarnings.Contains(characterSO.characterID))
+                    {
+                        loggedFallbackWarnings.Add(characterSO.characterID);
+                        Debug.LogWarning($"[AmbientCharacter] {characterSO.characterID} no posee movimientos_rnormal canónico 4x16 completo; usando normalPreview estático.");
+                    }
+                    if (characterImage != null)
+                    {
+                        characterImage.sprite = characterSO.GetPreviewSprite(CharacterOutfit.Normal, false);
+                    }
+                    spriteAnimator.Stop();
+                }
             }
-            else if (animator != null)
+
+            // Deshabilitar Animator nativo si se renderiza por Image.sprite para evitar conflictos
+            if (animator != null)
             {
                 animator.enabled = false;
                 availableParams.Clear();
@@ -149,35 +188,17 @@ namespace VillaDelChef.UI.MainMenu
                 float distance = Vector2.Distance(startPos, endPos);
                 float duration = distance / Mathf.Max(moveSpeed, 10f);
 
-                // Sección 23: Determinar orientación según vector de movimiento
-                float dx = endPos.x - startPos.x;
-                float dy = endPos.y - startPos.y;
-                float moveX = 0f;
-                float moveY = 0f;
+                // Determinar orientación canónica según vector de desplazamiento
+                Vector2 delta = endPos - startPos;
+                lastFacingDirection = CharacterAnimationUtility.GetDirectionFromDelta(delta);
 
-                if (Mathf.Abs(dx) > Mathf.Abs(dy))
+                if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
                 {
-                    moveX = Mathf.Sign(dx);
-                    moveY = 0f;
-                }
-                else
-                {
-                    moveX = 0f;
-                    moveY = Mathf.Sign(dy);
+                    AmbientAnimationState walkState = CharacterAnimationUtility.GetWalkStateForDirection(lastFacingDirection);
+                    spriteAnimator.Play(walkState, loop: true);
                 }
 
-                if (characterImage != null && Mathf.Abs(dx) > 1f)
-                {
-                    Vector3 scale = characterImage.rectTransform.localScale;
-                    scale.x = (dx < 0) ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
-                    characterImage.rectTransform.localScale = scale;
-                }
-
-                SafeSetFloat("MoveX", moveX);
-                SafeSetFloat("MoveY", moveY);
-                SafeSetFloat("Speed", 1.0f);
-
-                // Desplazamiento suave entre waypoints
+                // Desplazamiento simultáneo: RectTransform y animación de frames en paralelo
                 float elapsed = 0f;
                 while (elapsed < duration)
                 {
@@ -194,19 +215,35 @@ namespace VillaDelChef.UI.MainMenu
                 // Pausa y microhistoria en el waypoint
                 if (targetWp.pauseDuration > 0f)
                 {
-                    SafeSetFloat("Speed", 0f);
-                    if (targetWp.actionOnArrival == AmbientAction.Think)
+                    if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
                     {
-                        SafeSetBool("IsThinking", true);
-                    }
-                    else if (targetWp.actionOnArrival == AmbientAction.Celebrate)
-                    {
-                        SafeSetTrigger("Celebrate");
+                        if (targetWp.actionOnArrival == AmbientAction.Think)
+                        {
+                            spriteAnimator.Play(AmbientAnimationState.Think, loop: true);
+                        }
+                        else if (targetWp.actionOnArrival == AmbientAction.Celebrate)
+                        {
+                            spriteAnimator.Play(AmbientAnimationState.Celebrate, loop: false, onComplete: () =>
+                            {
+                                if (spriteAnimator != null)
+                                {
+                                    spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
+                                }
+                            });
+                        }
+                        else
+                        {
+                            spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
+                        }
                     }
 
                     yield return new WaitForSeconds(targetWp.pauseDuration);
 
-                    SafeSetBool("IsThinking", false);
+                    // Retornar a Idle de última orientación al concluir la microacción
+                    if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
+                    {
+                        spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
+                    }
                 }
             }
 
@@ -223,7 +260,6 @@ namespace VillaDelChef.UI.MainMenu
             rectTransform.localScale = new Vector3(currentScale, currentScale, 1f);
 
             // Sorting: personajes con menor Y (más adelante) se sitúan al final de la jerarquía de hermanos
-            // para dibujarse encima de los que están más arriba
             int siblingCount = transform.parent != null ? transform.parent.childCount : 1;
             int targetSibling = Mathf.Clamp(Mathf.RoundToInt((1f - tY) * (siblingCount - 1)), 0, siblingCount - 1);
             transform.SetSiblingIndex(targetSibling);
@@ -232,13 +268,17 @@ namespace VillaDelChef.UI.MainMenu
         private void FinishRoute()
         {
             isMoving = false;
-            if (animator != null && animator.enabled)
+            if (characterSO != null && characterSO.HasCanonicalMovementSprites && spriteAnimator != null)
             {
-                animator.SetFloat("Speed", 0f);
+                spriteAnimator.Play(CharacterAnimationUtility.GetIdleStateForDirection(lastFacingDirection), loop: true);
             }
             onRouteFinishedCallback?.Invoke(this);
         }
 
+        /// <summary>
+        /// Limpieza rigurosa al reciclar el actor en el Object Pool.
+        /// Garantiza 0 retención de sprites, estados previos o referencias cruzadas.
+        /// </summary>
         public void DeactivateAndReset()
         {
             if (moveCoroutine != null)
@@ -249,8 +289,21 @@ namespace VillaDelChef.UI.MainMenu
             isMoving = false;
             characterSO = null;
             currentPath = null;
+            currentWaypointIndex = 0;
+            lastFacingDirection = FacingDirection.Down;
             onRouteFinishedCallback = null;
             availableParams.Clear();
+
+            if (spriteAnimator != null)
+            {
+                spriteAnimator.ResetAnimator();
+            }
+            if (characterImage != null)
+            {
+                characterImage.sprite = null;
+                characterImage.rectTransform.localScale = Vector3.one;
+            }
+
             gameObject.SetActive(false);
         }
 
