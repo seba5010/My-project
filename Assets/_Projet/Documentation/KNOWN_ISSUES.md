@@ -639,6 +639,31 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Estado**: RESUELTO.
 - **Fecha**: 2026-09-24 (Fase 7.UI.C.1 - Calibración Visual).
 
+---
+
+### ISSUE #054
+- **Título**: Fotogramas de personajes cortados/fragmentados (cabeza, torso o piernas desalineadas) por slicing inadecuado en spritesheets de dimensiones no divisibles y agrupamiento central.
+- **Severidad**: CRÍTICA (Bug visual de integridad anatómica en Main Menu).
+- **Sistema**: Living Main Menu / Slicing de Spritesheets / Importador (`CharacterSO.cs`, `Assets/_Projet/Generated/CharacterSprites/`, `CharacterFrameAuditWindow.cs`).
+- **Descripción**:
+  1. Aunque las animaciones avanzaban de frame, visualmente varios personajes se mostraban fragmentados, con partes faltantes o con cortes a través de la cabeza y el torso.
+  2. La causa raíz fue doble:
+     - Spritesheets con dimensiones no divisibles por 4x16 (ej. Amaro `724x2172` donde cada fila mide `135.75 px`). Al aplicarse en el `.meta` un corte estático basado en una resolución previa (`683x2048` con celdas de `128 px`), se perdían ~8 px por fila, acumulando un desfasaje vertical de hasta 124 px que cortaba los cuerpos por la mitad en las filas inferiores.
+     - Spritesheets con personajes agrupados en el centro con anchos márgenes transparentes (Alex `1024x1536`, Andrés Arica). Una subdivisión horizontal regular dividía el cuerpo de la columna 0 por la mitad en `x=256`.
+  3. No se podía sobrescribir destructivamente el arte original del propietario en `Assets/_Projet/Art/Characters/Friends/`.
+- **Solución Aplicada**:
+  1. Principio de No Destrucción: Mantener `Assets/_Projet/Art/Characters/Friends/` estrictamente en READ-ONLY (0 modificaciones a archivos PNG fuente, 0 reemplazos de sus .meta).
+  2. Pipeline de Normalización Derivada en `Assets/_Projet/Generated/CharacterSprites/{friend}/`:
+     - Extracción celular mediante proporciones acumuladas y detección de gutters transparentes inter-personajes.
+     - Dimensiones derivadas exactamente divisibles por 4 y 16 (`norm_w % 4 == 0`, `norm_h % 16 == 0`).
+     - Cada sprite se copia sin remuestreo (0 bilinear, 0 bicubic) con padding transparente y alineación a la base inferior centrada (Bottom-Center).
+     - Importación Unity: `Multiple`, `Point (no filter)`, `None`, `Pivot = (0.5, 0)`.
+  3. Actualización de 18 `CharacterSO` elegibles en `Resources/Characters/` vinculados a sus 64 sprites normalizados de runtime. Juan preservado como ambiguo (0 frames).
+  4. Herramienta visual de auditoría: `CharacterFrameAuditWindow.cs` en `Tools > Villa del Chef > Characters > Audit Normal Movement Frames` para verificar visualmente los 64 frames por estado y generar Contact Sheets de QA.
+  5. Tests 17 a 23 en `AmbientCharacterSystemTest.cs` (7 nuevas pruebas, total 23/23 PASSED).
+- **Estado**: RESUELTO A NIVEL TÉCNICO (Validación visual de cuerpos completos clasificada como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO).
+- **Fecha**: 2026-09-24 (Fase 7.UI.C.1B).
+
 
 
 

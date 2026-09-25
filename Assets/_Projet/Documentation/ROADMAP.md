@@ -183,7 +183,16 @@ Leyenda:
   * Microhistorias Think (fila visual 13 / frames 48-51) y Celebrate (fila visual 16 / frames 60-63) con retorno fluido al Idle de orientación previa.
   * Telemetría visual en pantalla para depuración mediante `debugAmbientCharacters` en `AmbientCharacterSpawner.cs`.
   * Reciclaje en Object Pool: `DeactivateAndReset()` limpia frames, sprites, animadores y estados residuales.
-  * Suite ampliada a 16 pruebas automatizadas en `AmbientCharacterSystemTest.cs` (16/16 PASS).
+  * Suite ampliada a 23 pruebas automatizadas en `AmbientCharacterSystemTest.cs` (23/23 PASS).
+- [x] **7.UI.C.1B — Frame Integrity & Non-Destructive Spritesheet Normalization [CIERRE TÉCNICO COMPLETO]**:
+  * Detección y erradicación del bug crítico de cuerpos fragmentados/cortados por desalineación física en spritesheets no divisibles (ej. Amaro 724x2172 = 135.75 px/fila) y márgenes agrupados en el centro (Alex, Andrés Arica).
+  * Arquitectura no destructiva: Fuente original en `Assets/_Projet/Art/Characters/Friends/` mantenida como **READ ONLY** (0 modificaciones a PNGs originales, 0 reemplazos de sus .meta).
+  * Generación de hojas normalizadas derivadas en `Assets/_Projet/Generated/CharacterSprites/{friend}/movimientos_rnormal_normalized.png` con divisibilidad exacta de enteros (`W % 4 == 0`, `H % 16 == 0`), grid exacto de 4x16 y 64 sprites.
+  * Algoritmo de normalización sin reescalado: Proporción acumulada con detección de gutters transparentes para evitar cortes horizontales; colocación de cada sprite en alineación Bottom-Center con padding transparente sin interpolación (0 bilinear, 0 bicubic, 0 distorsión).
+  * Importador de textura normalizada: `SpriteMode = Multiple`, `FilterMode = Point`, `Compression = None`, `MipMaps = False`, `AlphaIsTransparency = True`, `Pivot = (0.5, 0)` (Bottom-Center).
+  * Actualización de los 18 `CharacterSO` elegibles en `Resources/Characters/` vinculados a sus 64 sprites normalizados de runtime. Juan preservado como ambiguo (0 frames de movimiento).
+  * Herramienta visual de auditoría: `CharacterFrameAuditWindow.cs` (`Tools > Villa del Chef > Characters > Audit Normal Movement Frames`) para inspección visual de los 64 frames por estado y generación opcional de Contact Sheets en `Temp/QA_ContactSheets/`.
+  * Suite de tests automatizados ampliada a 23 pruebas en `AmbientCharacterSystemTest.cs` (23/23 PASSED).
 - [x] **7.UI.D — Rediseño Visual del Prólogo (`03_Prologue`) [CIERRE TÉCNICO COMPLETO]**:
   * Continuidad visual absoluta: Mismo fondo oficial de la Villa (`villa_del_chef_main_menu_background.png`) persistente en `03_Prologue.unity` con `AspectRatioFitter` (Cover).
   * `AtmosphericOverlay` semitransparente con `ColorOverlayDark` (#120904, alpha 0.42) para contraste y legibilidad impecable sin ocultar la Villa.
@@ -196,11 +205,11 @@ Leyenda:
   * Adaptabilidad fluida a resoluciones 16:9, 18:9, 19.5:9, 20:9 y ventana PC (CanvasScaler 1920x1080 match 0.5, Cover mode en background).
 - [~] **7.UI.F — Visual QA & Criterios de Aceptación**:
   * Validación C# (0 errores, 0 warnings en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
-  * 34/34 tests automatizados ejecutados en Batchmode pasando al 100%:
-    - `AmbientCharacterSystemTest`: 5/5 PASSED.
+  * 52/52 tests automatizados ejecutados en Batchmode pasando al 100%:
+    - `AmbientCharacterSystemTest`: 23/23 PASSED.
     - `SocialCastIntegrationTest`: 20/20 PASSED.
     - `PrologueIntegrationTest`: 9/9 PASSED.
-  * QA visual interactivo en Game View pendiente de validación visual final por el propietario.
+  * QA visual interactivo en Game View: Integridad visual frame-by-frame de cuerpos completos clasificada como [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO vía Game View / Video.
 
 ---
 

@@ -239,5 +239,34 @@
   * Únicamente personajes con los 64 frames canónicos de `movimientos_rnormal` (`HasCanonicalMovementSprites == true`) pueden spawnearse en el Living Main Menu.
   * Personajes ambiguos (como `juan`) son omitidos del pool ambiental con advertencia única en consola; prohibido mostrar previews estáticos simulando caminar.
 
+---
+
+## 14. Pipeline de Normalización Derivada No Destructiva (Fase 7.UI.C.1B)
+
+* **Principio de No Destrucción (READ-ONLY Source)**:
+  * Las spritesheets fuente del propietario en `Assets/_Projet/Art/Characters/Friends/**/*.png` y sus `.meta` son estrictamente intocables (0 modificaciones).
+* **Directorio de Assets Generados de Runtime**:
+  * Ruta: `Assets/_Projet/Generated/CharacterSprites/{friend}/movimientos_rnormal_normalized.png`.
+* **Divisibilidad Geométrica Entera**:
+  * Dimensiones derivadas siempre exactamente divisibles por 4 columnas y 16 filas (`normalizedWidth % 4 == 0`, `normalizedHeight % 16 == 0`).
+  * Evita acumulación de desfasajes fraccionarios que cortaban cuerpos en PNGs no divisibles (ej. 724x2172 = 135.75 px/fila).
+* **Extracción Inteligente por Proporción Acumulada y Gutters**:
+  * Se analizan límites celulares con proporción acumulada `RoundToInt(k * Size / N)`.
+  * Se detectan gutters transparentes para evitar cortes por agrupamiento central (clustering).
+  * 0 remuestreo o interpolación de píxeles (0 bilinear, 0 bicubic).
+* **Alineación Bottom-Center con Padding Transparente**:
+  * Cada sub-sprite se sitúa en la base inferior centrada de la celda normalizada (`pivot = 0.5, 0.0`), con padding transparente rellenando las diferencias de 1 px.
+* **Importador de Textura Unity**:
+  * Texture Type: `Sprite (2D and UI)`.
+  * Sprite Mode: `Multiple`.
+  * Filter Mode: `Point (no filter)`.
+  * Compression: `None`.
+  * MipMaps: `Off`.
+  * Alpha is Transparency: `True`.
+  * Pivot: `Bottom Center (0.5, 0.0)`.
+* **Auditoría Visual de Frames**:
+  * Ventana en Editor: `Tools > Villa del Chef > Characters > Audit Normal Movement Frames`. Permite previsualizar visualmente los 64 frames organizados por filas de animación y generar Contact Sheets de QA.
+
+
 
 

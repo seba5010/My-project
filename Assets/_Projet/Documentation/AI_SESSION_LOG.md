@@ -1090,6 +1090,51 @@ Fase 7.UI.F: [~] (PlayMode interactivo en espera de revisión visual del propiet
 Fase 7.1: NO INICIADA (STOP estricto).
 ============================================================
 
+============================================================
+SESIÓN: FASE 7.UI.C.1B — FRAME INTEGRITY & NON-DESTRUCTIVE SPRITESHEET NORMALIZATION (REPARACIÓN CRÍTICA DE PERSONAJES CORTADOS)
+Fecha: 2026-09-24
+Objetivo: Reparar la fragmentación y corte anatómico de personajes en el Living Main Menu mediante una arquitectura no destructiva de normalización derivada sin alterar el arte original del propietario.
+
+Diagnóstico y Causa Raíz:
+1. Desalineación física de dimensiones no divisibles por 4x16:
+   - Archivos como Amaro `724x2172` (altura por fila = 135.75 px) poseían un `.meta` estático con celdas de 128 px (basado en una resolución previa de `683x2048`), perdiendo ~8 px acumulativos por fila. Al llegar a las filas inferiores, el desfasaje era de 124 px, cortando los cuerpos por la mitad.
+2. Agrupamiento de personajes (Clustering) con márgenes transparentes:
+   - Archivos como Alex `1024x1536` y Andrés Arica tenían los personajes agrupados en el centro (`x=191..839`). Una partición naive uniforme en 4 columnas (`1024/4 = 256 px`) cortaba el personaje de la columna 0 en `x=256`.
+3. Integridad visual vs conteo numérico:
+   - `normalMovementSprites.Length == 64` no garantizaba cuerpos completos ni slices anatómicos correctos.
+
+Acciones Realizadas:
+1. Arquitectura de Normalización No Destructiva:
+   - Arte original en `Assets/_Projet/Art/Characters/Friends/` mantenido como READ-ONLY (0 modificaciones a archivos PNG fuente, 0 modificaciones destructivas a sus .meta).
+   - Creación de hojas normalizadas derivadas en `Assets/_Projet/Generated/CharacterSprites/{friend}/movimientos_rnormal_normalized.png`.
+   - Dimensiones derivadas estrictamente divisibles por 4 y 16 (`norm_w % 4 == 0`, `norm_h % 16 == 0`), con grid regular exacto sin fracciones.
+2. Algoritmo de Normalización sin Reescalado:
+   - Extracción por límites proporcionales acumulados `RoundToInt(k * Size / N)`.
+   - Detección de gutters transparentes inter-personajes para eliminar clustering horizontal.
+   - Copia pixel-a-pixel con padding transparente hacia la base inferior centrada (`Bottom-Center`, `pivot = 0.5, 0.0`), sin remuestreo ni interpolación (0 bilinear, 0 bicubic, 0 distorsión).
+3. Procesamiento y Vínculo de los 18 Friends Elegibles:
+   - 18 hojas normalizadas generadas con sus `.meta` (Texture Type: Sprite, Point filter, No compression, Pivot Bottom Center).
+   - 18 `CharacterSO` actualizados en `Resources/Characters/` vinculados a los sprites normalizados.
+   - `juan` preservado como ambiguo (0 frames de movimiento, excluido del Main Menu).
+4. Herramienta de Auditoría Visual en Editor:
+   - `CharacterFrameAuditWindow.cs` (`Tools > Villa del Chef > Characters > Audit Normal Movement Frames`) para previsualizar interactivamente los 64 frames organizados por filas y estados de animación.
+   - Generados Contact Sheets de QA para Alex, Amaro y Dafne en `Temp/QA_ContactSheets/`.
+5. Ampliación de Tests Automatizados a 23 Pruebas:
+   - `AmbientCharacterSystemTest.cs`: Tests 17 a 23 implementados (divisibilidad 4x16, conteo de 64 sprites, dimensiones idénticas, pivot inferior, preservación de orden canónico, preservación de PNGs fuente y referencias en CharacterSO).
+   - Resultado: 23/23 PASSED (100%).
+6. Compilación y Documentación:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 0 advertencias.
+   - Sincronizados `ROADMAP.md`, `PROJECT_ALIGNMENT.md`, `TECHNICAL_DECISIONS.md` (DECISIÓN 038), `KNOWN_ISSUES.md` (ISSUE #054), `UI_DESIGN_SYSTEM.md` (Sección 14), `AI_SESSION_LOG.md` y documentos Word oficiales.
+
+Estado de la fase:
+Fase 7.UI.C.1B: [x] CIERRE TÉCNICO COMPLETO
+Frame Visual Integrity: [~] / PENDIENTE DE REVISIÓN VISUAL DEL PROPIETARIO (Game View / Video)
+Fase 7.UI.C.2 (Coreografía peatonal): NO INICIADA (STOP estricto hasta validación visual de cuerpos completos).
+Fase 7.1: NO INICIADA (STOP estricto).
+============================================================
+
+
 
 
 

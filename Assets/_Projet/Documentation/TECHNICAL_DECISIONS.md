@@ -656,5 +656,41 @@ Registro permanente de decisiones arquitectónicas y técnicas tomadas en el pro
 - **Elegida**: Altura lógica controlada (125 px / 85 px), Bounding Box fijo con pivot inferior (0.5, 0), exclusión estricta de preview en menú y suite de 16 pruebas automatizadas.
 - **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1 - Calibración Visual).
 
+---
+
+### DECISIÓN 038
+- **Título**: Normalización Derivada No Destructiva de Spritesheets y Corrección de Integridad de Frames (Fase 7.UI.C.1B).
+- **Problema**:
+  1. En pruebas visuales reales de `01_MainMenu`, los personajes cambiaban fotogramas pero se observaban cuerpos fragmentados, cabezas o torsos desalineados y partes de extremidades cortadas.
+  2. La causa raíz fue la desalineación entre el tamaño físico de los PNG originales y los slices en los archivos `.meta`:
+     - Muchas hojas poseen dimensiones no divisibles exactamente por 4x16 (ej. Amaro `724x2172` donde la altura de celda es `135.75 px`). Al utilizar un slicing rígido previo (basado en `683x2048` con celdas de `128 px`), el error se acumulaba progresivamente hasta desplazar la grilla en 124 px en las filas inferiores, cortando a los personajes por la mitad.
+     - Hojas como Alex (`1024x1536`) y Andrés Arica tenían a los personajes dibujados agrupados hacia el centro (`x=191..839`), de modo que una partición uniforme naive en 4 columnas (`1024 / 4 = 256 px`) cortaba directamente el cuerpo del personaje en `x=256`.
+  3. No se podía sobrescribir destructivamente el arte original en `Assets/_Projet/Art/Characters/Friends/` ni modificar los PNGs fuente del propietario.
+  4. La condición `normalMovementSprites.Length == 64` no garantizaba por sí sola la integridad anatómica del cuerpo dentro de cada frame.
+- **Decisión**:
+  1. **Principio de No Destrucción (READ-ONLY Source)**:
+     - Los archivos PNG originales en `Assets/_Projet/Art/Characters/Friends/**/movimientos_rnormal.png` y sus `.meta` permanecen estrictamente de solo lectura (0 modificaciones, 0 reemplazos).
+  2. **Pipeline de Normalización Derivada en `Generated/`**:
+     - Las hojas procesadas se guardan en `Assets/_Projet/Generated/CharacterSprites/{friend}/movimientos_rnormal_normalized.png`.
+     - Sus dimensiones derivadas son estrictamente múltiplos exactos de 4 columnas y 16 filas (`W % 4 == 0`, `H % 16 == 0`), garantizando divisiones enteras exactas para el grid de sub-sprites.
+  3. **Extracción por Proporción Acumulada y Detección de Gutters**:
+     - En el PNG fuente, cada celda se analiza con proporciones acumuladas para no perder píxeles fraccionarios.
+     - Se detectan los gutters transparentes inter-personajes para evitar el corte por clustering.
+     - Se calcula el tamaño máximo de celda necesaria (`norm_cell_w`, `norm_cell_h`) sin aplicar ningún tipo de reescalado o remuestreo destructivo (0 bilinear, 0 bicubic, 0 distorsión).
+  4. **Colocación Bottom-Center con Padding Transparente**:
+     - Cada sprite original se copia pixel a pixel en una celda transparente derivada alineado a la base inferior centrada (`x = (norm_w - src_w)//2`, `y = norm_h - src_h`).
+     - Las diferencias de 1 px por redondeo se compensan mediante padding transparente puro sin deformar el arte.
+  5. **Importador Unity y Configuración de Textura**:
+     - `TextureType = Sprite (2D and UI)`, `SpriteMode = Multiple`, `FilterMode = Point (no filter)`, `Compression = None`, `MipMaps = False`, `AlphaIsTransparency = True`.
+     - Sub-sprites cortados con grilla regular exacta (64 sprites por hoja) y pivot Bottom-Center `(0.5, 0.0)`.
+  6. **Actualización de CharacterSO**:
+     - Los 18 `CharacterSO` de Friends elegibles en `Resources/Characters/` se actualizan para referenciar los 64 sprites derivados en `Generated/CharacterSprites/`.
+     - `juan` permanece como ambiguo sin hoja generada ni asignación.
+  7. **Herramienta de Auditoría y Verificación**:
+     - `CharacterFrameAuditWindow.cs` (`Tools > Villa del Chef > Characters > Audit Normal Movement Frames`) permite previsualizar visualmente los 64 frames organizados por filas de animación y generar Contact Sheets de QA.
+     - Pruebas automatizadas en `AmbientCharacterSystemTest.cs` ampliadas a 23 tests (Tests 17 a 23 validan geometría, divisibilidad, conteo de 64 sprites, pivot inferior y vínculos en CharacterSO).
+- **Elegida**: Normalización no destructiva en carpeta `Generated/` sin remuestreo de píxeles, proporción acumulada + gutters, grid regular exacto y ventana de auditoría visual.
+- **Estado**: IMPLEMENTADA Y ACTIVA (Fase 7.UI.C.1B).
+
 
 
