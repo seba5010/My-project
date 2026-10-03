@@ -150,3 +150,43 @@ Antes de aprobar cualquier personaje o autorizar un commit:
 - [ ] **3. Sin Mutilaciones**: ¿No hay ninguna franja horizontal cortada en rodillas, muslos o cintura?
 - [ ] **4. Conteo de Frames**: ¿El número de frames asignado en `CharacterSO` coincide exactamente con los fotogramas físicamente generados?
 - [ ] **5. Regla Git**: Nunca realizar `git commit` ni `git push` sin autorización explícita del usuario tras su revisión visual directa.
+
+---
+
+## 6. Guía Específica para Spritesheets Generadas por IA (Sesgos Conocidos y Corrección)
+
+Al generar spritesheets de 64 frames (4 columnas × 16 filas) mediante modelos de difusión de IA (DALL-E, Midjourney, Stable Diffusion, FLUX), se han identificado dos sesgos recurrentes que el equipo debe auditar:
+
+### Sesgo 1: Fusión de Filas de Acciones Especiales (15 Filas en vez de 16)
+- **Manifestación**: La IA tiende a fusionar la Fila 13 (`Think`, pensar) con la Fila 14 (`Pickup`, agacharse y levantar caja), entregando 1 frame pensativo y 3 frames de recogida en la misma fila.
+- **Consecuencia**: La imagen resultante contiene 60 frames (15 filas) en vez del estándar canónico de 64 frames (16 filas).
+- **Corrección**: Especificar en el prompt que la Fila 13 debe contener 4 frames completos de pie pensando sin cajas, y la Fila 14 debe contener la secuencia completa de recogida de caja de 4 frames.
+
+### Sesgo 2: Sesgo de Perfil Izquierdo (Falta de Orientación Derecha)
+- **Manifestación**: En las vistas laterales (Filas 7 y 8 de locomoción, y Fila 12 de cocina), la IA suele repetir la pose mirando hacia la izquierda en lugar de voltear la cabeza, torso y calzado hacia la derecha.
+- **Frames Afectados**:
+  - **Frames 24 al 27 (Fila 7)**: `Idle Right` dibujado mirando a la izquierda en lugar de mirar hacia el este/derecha.
+  - **Frames 28 al 31 (Fila 8)**: `Walk Right` dibujado caminando a la izquierda en lugar de avanzar a la derecha.
+  - **Frames 44 al 47 (Fila 12)**: `Cook Right` dibujado cocinando hacia la izquierda.
+- **Alternativas de Solución**:
+  1. *Regeneración por Prompt*: Exigir que las filas 7, 8 y 12 miren estrictamente hacia el borde derecho de la pantalla ("perfil derecho / mirando al este").
+  2. *Reflejo de Píxeles en Pipeline (Flip X)*: Si el diseño del personaje es simétrico, el importador de Unity puede duplicar e invertir horizontalmente los píxeles de las filas 5, 6 y 11 para poblar las filas 7, 8 y 12 con perfecta fidelidad pixel art.
+
+---
+
+## 7. Plantilla Universal de Movimientos (Maniquí Base 16x4 / "Mono Gris")
+
+Para resolver de manera definitiva las inconsistencias de escala, saltos de altura y desalineación entre personajes diseñados por diferentes fuentes o IAs, se ha estandarizado la **Plantilla Universal de Movimientos**:
+
+- **Ubicación en el Proyecto**:
+  - Transparente para Unity/Edición: `Assets/_Projet/Art/Characters/Plantilla/plantilla_movimientos_16x4.png`
+  - Fuente Original: `Assets/_Projet/Art/Characters/Plantilla/plantilla_movimientos_16x4_raw.png`
+  - Guía de Uso: `Assets/_Projet/Art/Characters/Plantilla/README.md`
+- **Estructura Técnica**:
+  - **16 filas verticales exactas** x **4 columnas horizontales** = **64 fotogramas**.
+  - Relación de aspecto alargada (1:4), 4 columnas perfectamente alineadas en el eje X ($X \approx 48, 118, 188, 261$).
+- **Propósito de Diseño**:
+  - Actúa como "mono gris" (dummy neutro) sin ropa, cabello ni accesorios que desvíen la atención del modelo de difusión o del animador.
+  - Permite a herramientas como ControlNet, Pixellover, img2img o dibujantes calcar la ropa, cabello y expresiones directamente sobre la silueta base, garantizando que el nuevo personaje conserve el 100% de la anatomía, paso de caminata, altura de cabeza y posición de las manos para interactuar con sillas, mostradores y hornos del restaurante.
+
+

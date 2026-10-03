@@ -862,4 +862,41 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
   7. **Honestidad en Reportes de QA**:
      - Test 50 renombrado a `NON_STATIC_CYCLE_PASS [REFERENCE_INTEGRITY_PASS - PENDING_OWNER_VISUAL_QA]`, dejando claro que la validación semántica visual solo se considerará aprobada cuando el usuario la certifique en Game View / video real.
 - **Estado**: IMPLEMENTADO Y VERIFICADO EN BATCHMODE.
-- **Fecha**: 2026-09-25.
+- **Fecha**: 2026-09-25.
+
+---
+
+### Decisión: Estandarización de Prompts y Normalización de Spritesheets Generadas por IA
+- **Módulo**: `SPRITESHEET_INGESTION_GUIDE.md`, Pipeline de Ingesta, Generación de Spritesheets.
+- **Descripción**:
+  Pruebas de generación con IAs modernas confirmaron que los modelos de difusión tienden a generar 15 filas (fusionando `Think` y `Pickup`) y sesgan las vistas laterales hacia la izquierda en las filas 7, 8 y 12.
+- **Decisiones de Diseño y Solución**:
+  1. **Prompt Canónico Blindado**:
+     - Estructura de 512×2048 px (celdas de 128×128 px), línea de suelo fija en $Y=120$ px y prohibición explícita de medio cuerpo en cocina y servicio.
+     - Separación forzada de Fila 13 (`Think`, 4 frames de pie) y Fila 14 (`Pickup`, 4 frames agacharse/caja).
+  2. **Tolerancia y Tratamiento en Pipeline de Unity**:
+     - Si la IA dibuja el perfil izquierdo en lugar del derecho (Frames 24–31 y 44–47), el motor admite dos vías de resolución: regeneración puntual de los 12 frames afectados con directiva de perfil derecho, o espejado horizontal de píxeles (`Flip X`) en el importador de Unity para personajes con simetría bilateral.
+- **Estado**: DOCUMENTADO Y ADOPTADO COMO ESTÁNDAR OFICIAL.
+- **Fecha**: 2026-09-25.
+
+---
+
+### Decisión: Plantilla Maestra Universal de Movimientos (Maniquí Base 16x4 / "Mono Gris")
+- **Módulo**: `Assets/_Projet/Art/Characters/Plantilla/`, `SPRITESHEET_INGESTION_GUIDE.md`, Pipeline de Personajes.
+- **Descripción**:
+  Para eliminar la dispersión geométrica de proporciones, alturas de ojos y saltos de escala producidos por generadores de IA generativa y artistas externos, se consolidó la Plantilla Universal de Movimientos basada en un maniquí gris neutro de 64 fotogramas (16 filas verticales × 4 columnas).
+- **Decisiones de Diseño y Solución**:
+  1. **Assets Canónicos Guardados**:
+     - `Assets/_Projet/Art/Characters/Plantilla/plantilla_movimientos_16x4.png`: Versión con canal alfa transparente lista para Unity, Pixellover, img2img o software de edición 2D.
+     - `Assets/_Projet/Art/Characters/Plantilla/plantilla_movimientos_16x4_raw.png`: Master original en fondo blanco.
+     - `Assets/_Projet/Art/Characters/Plantilla/README.md`: Especificación técnica completa de los 64 frames y mapeo de acciones.
+  2. **Estandarización de 16 Filas Canónicas**:
+     - Fila 01–04: Locomoción en 4 direcciones (`Walk Down`, `Walk Up`, `Walk Left`, `Walk Right`).
+     - Fila 05–08: Reposo en 4 direcciones (`Idle Down`, `Idle Up`, `Idle Left`, `Idle Right`).
+     - Fila 09–12: Cocina e interacción en 4 direcciones (`Cook Down`, `Cook Up`, `Cook Left`, `Cook Right`).
+     - Fila 13–16: Acciones especiales de restaurante (`CarryServe`, `Sit`, `Think`, `Pickup`).
+  3. **Alineación Vertical Perfecta**:
+     - Verificado por script de análisis de píxeles: las 4 columnas caen en una línea vertical continua ($X \approx 48, 118, 188, 261$) con $\approx 36$ px de separación uniforme, sin curvaturas.
+- **Estado**: GUARDADO, OPERATIVO Y DOCUMENTADO.
+- **Fecha**: 2026-09-25.
+
