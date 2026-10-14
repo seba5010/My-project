@@ -53,6 +53,10 @@ namespace VillaDelChef.Customers
         public Characters.CharacterAppearanceController appearanceController;
         private Animator animator;
 
+        [Header("Party Membership")]
+        public bool isPartyMember = false;
+        public CustomerPartyController partyController;
+
         private List<Vector2Int> currentPath;
         private int currentPathIndex = 0;
         private float moveSpeed = 2.5f;
@@ -161,7 +165,10 @@ namespace VillaDelChef.Customers
 
             transform.position = GridManager.Instance != null ? GridManager.Instance.GridToWorld(spawnGrid) : (Vector3)(Vector2)spawnGrid;
             currentState = CustomerState.Entering;
-            StartCoroutine(CustomerLifecycleRoutine());
+            if (!isPartyMember)
+            {
+                StartCoroutine(CustomerLifecycleRoutine());
+            }
         }
 
         public void Setup(CustomerSO data, Vector2Int spawnGrid, Vector2Int exitGrid)
@@ -229,6 +236,40 @@ namespace VillaDelChef.Customers
             }
             assignedTable.CustomerSeated(this);
 
+            yield return StartCoroutine(OrderAndEatRoutine(isParty: false));
+        }
+
+        public void AssignPartySeat(Table table, Chair chair)
+        {
+            isPartyMember = true;
+            assignedTable = table;
+            assignedChair = chair;
+            currentState = CustomerState.WalkingToTable;
+            StartCoroutine(PartySeatRoutine(chair));
+        }
+
+        private IEnumerator PartySeatRoutine(Chair chair)
+        {
+            Vector2Int chairGrid = chair != null ? chair.gridPosition : assignedTable.gridPosition;
+            bool reached = false;
+            yield return StartCoroutine(WalkToRoutine(chairGrid, success => reached = success));
+
+            if (!reached)
+            {
+                if (partyController != null) partyController.DisbandPartyAndLeave();
+                yield break;
+            }
+
+            if (assignedChair != null)
+            {
+                transform.position = assignedChair.GetSitPosition();
+            }
+
+            yield return StartCoroutine(OrderAndEatRoutine(isParty: true));
+        }
+
+        private IEnumerator OrderAndEatRoutine(bool isParty)
+        {
             // 3. Deciding Order
             currentState = CustomerState.DecidingOrder;
             yield return new WaitForSeconds(2.5f);
@@ -245,8 +286,10 @@ namespace VillaDelChef.Customers
                 yield break;
             }
 
-            assignedTable.SetWaitingOrder(orderedDish);
-
+            if (assignedTable != null)
+            {
+                assignedTable.SetWaitingOrder(orderedDish);
+            }
 
             // 4. Waiting for Food
             currentState = CustomerState.WaitingForFood;
@@ -264,7 +307,6 @@ namespace VillaDelChef.Customers
                 currentPatience -= Time.deltaTime;
                 if (currentPatience <= 0f)
                 {
-                    // Ran out of patience - anger penalty
                     if (orderBubble != null) orderBubble.SetActive(false);
                     if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
                     int repPenalty = (customerData != null) ? customerData.reputationPenalty : 2;
@@ -276,7 +318,8 @@ namespace VillaDelChef.Customers
                     FloatingTextManager.Instance?.ShowWarning("¡Paciencia agotada!", transform.position + Vector3.up * 0.7f);
 
                     GameEvents.TriggerCustomerServed(this, false);
-                    yield return StartCoroutine(LeaveRestaurantRoutine());
+                    if (isParty && partyController != null) partyController.DisbandPartyAndLeave();
+                    else yield return StartCoroutine(LeaveRestaurantRoutine());
                     yield break;
                 }
                 yield return null;
@@ -286,6 +329,8 @@ namespace VillaDelChef.Customers
             currentState = CustomerState.Eating;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
             if (orderBubble != null) orderBubble.SetActive(false);
+            if (isParty && partyController != null) partyController.NotifyMemberServed();
+
             yield return new WaitForSeconds(eatingDuration);
 
             // 6. Paying
@@ -299,12 +344,22 @@ namespace VillaDelChef.Customers
                 tip = Mathf.RoundToInt(payAmount * 0.25f * (customerData != null ? customerData.tipMultiplier : 1f));
             }
 
+            if (isParty)
+            {
+                tip += Mathf.RoundToInt(payAmount * 0.25f); // +25% propina por mesa completa
+            }
+
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
             {
                 animator.SetTrigger("Celebrate");
             }
 
             int totalGold = payAmount + tip;
+            if (VillaDelChef.Managers.FrenzyManager.IsFrenzyActive)
+            {
+                totalGold *= VillaDelChef.Managers.FrenzyManager.GoldMultiplier;
+            }
+
             int repReward = (customerData != null) ? customerData.reputationReward : 1;
 
             if (EconomyManager.Instance != null)
@@ -330,6 +385,10 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
             // 7. Leaving
+            if (isParty && partyController != null)
+            {
+                partyController.NotifyMemberFinishedEating();
+            }
             yield return StartCoroutine(LeaveRestaurantRoutine());
         }
 
@@ -368,6 +427,12 @@ namespace VillaDelChef.Customers
             }
             currentState = CustomerState.Eating;
             return true;
+        }
+
+        public void LeaveRestaurant()
+        {
+            StopAllCoroutines();
+            StartCoroutine(LeaveRestaurantRoutine());
         }
 
         private IEnumerator LeaveRestaurantRoutine()

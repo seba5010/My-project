@@ -96,7 +96,7 @@ namespace VillaDelChef.UI
             if (costText != null)
             {
                 string statusColor = coinsMet ? "#FFDD44" : "#FF5555";
-                costText.text = $"Costo: <color={statusColor}>${currentExpansion.costGold} Monedas</color>";
+                costText.text = $"Costo: <color={statusColor}>{Economy.ChileanCurrency.Format(currentExpansion.costGold)}</color>";
             }
 
             if (xpRewardText != null)

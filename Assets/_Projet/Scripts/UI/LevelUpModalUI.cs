@@ -49,7 +49,7 @@ namespace VillaDelChef.UI
             AudioManager.Instance?.PlayLevelUp();
 
             if (levelNumberText != null) levelNumberText.text = $"¡NIVEL {newLevel}!";
-            if (rewardText != null) rewardText.text = $"+${rewardCoins} Monedas de Bonificación";
+            if (rewardText != null) rewardText.text = $"+{Economy.ChileanCurrency.Format(rewardCoins)} de Bonificación";
             if (descriptionText != null) descriptionText.text = "¡Tu restaurante es cada vez más popular! Sigue cocinando para desbloquear nuevas recetas e ingredientes.";
 
             if (panelRoot != null) panelRoot.SetActive(true);

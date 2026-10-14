@@ -162,7 +162,8 @@ namespace VillaDelChef.Utilities
         {
             List<Vector2Int> path = new List<Vector2Int>();
             PathNode curr = end;
-            while (curr != null && (curr.x != start.x || curr.y != start.y))
+            int maxSteps = 1000;
+            while (curr != null && (curr.x != start.x || curr.y != start.y) && --maxSteps > 0)
             {
                 path.Add(new Vector2Int(curr.x, curr.y));
                 curr = curr.parent;

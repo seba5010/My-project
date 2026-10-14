@@ -229,7 +229,7 @@ namespace VillaDelChef.UI
 
         private void UpdateCoins(int coins)
         {
-            if (coinsText != null) coinsText.text = coins.ToString("N0");
+            if (coinsText != null) coinsText.text = Economy.ChileanCurrency.Format(coins);
         }
 
         private void UpdateReputation(int rep)

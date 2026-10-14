@@ -121,7 +121,7 @@ namespace VillaDelChef.UI
 
         public void ShowGold(int amount, Vector3 position)
         {
-            Show($"+{amount} 🪙", position, new Color(1f, 0.84f, 0.15f));
+            Show(Economy.ChileanCurrency.FormatGain(amount), position, new Color(1f, 0.84f, 0.15f));
         }
 
         public void ShowReputation(int amount, Vector3 position)

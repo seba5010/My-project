@@ -264,8 +264,14 @@ namespace VillaDelChef.UI.MainMenu
             frameTimer += dt;
             float frameDuration = currentFps > 0f ? (1f / currentFps) : 0.25f;
 
+            int safetySteps = 0;
             while (frameTimer >= frameDuration && frameDuration > 0f)
             {
+                if (++safetySteps > 20)
+                {
+                    frameTimer = 0f;
+                    break;
+                }
                 frameTimer -= frameDuration;
                 currentFrameIndex++;
 

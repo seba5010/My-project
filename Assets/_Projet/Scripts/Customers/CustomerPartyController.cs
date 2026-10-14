@@ -1,0 +1,170 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using VillaDelChef.Building;
+using VillaDelChef.Core;
+using VillaDelChef.Economy;
+using VillaDelChef.Restaurant;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.Customers
+{
+    public enum PartyType
+    {
+        Pareja = 2,
+        Familia = 3,
+        GrupoAmigos = 4
+    }
+
+    /// <summary>
+    /// Controlador de Grupo de Clientes / Reservas por Mesas Completas (Customer Parties).
+    /// Cumple los requisitos del GDD (Capítulo 21 y 52):
+    /// - Los clientes llegan en grupos de 2 a 4 comensales.
+    /// - Buscan y reservan mesas completas con suficientes sillas contiguas.
+    /// - Comen y disfrutan juntos, pagando la cuenta consolidada con bonificación de propina grupal (+25%).
+    /// </summary>
+    public class CustomerPartyController : MonoBehaviour
+    {
+        [Header("Party Settings")]
+        public string partyName = "Mesa Familiar";
+        public PartyType partyType = PartyType.Pareja;
+        public List<CustomerController> members = new List<CustomerController>();
+
+        [Header("Table Reservation")]
+        public Table targetTable;
+        public List<Chair> assignedChairs = new List<Chair>();
+
+        [Header("Party State")]
+        public bool isSeated = false;
+        public int dishesServedCount = 0;
+        public bool hasFinishedEating = false;
+
+        public int PartySize => members.Count;
+
+        public void Setup(PartyType type, List<CustomerController> partyMembers)
+        {
+            partyType = type;
+            members = partyMembers;
+            partyName = $"{type} ({members.Count} comensales)";
+
+            foreach (var m in members)
+            {
+                if (m != null)
+                {
+                    m.transform.SetParent(transform, true);
+                    m.isPartyMember = true;
+                    m.partyController = this;
+                }
+            }
+
+            StartCoroutine(PartyLifecycleRoutine());
+        }
+
+        private IEnumerator PartyLifecycleRoutine()
+        {
+            yield return new WaitForSeconds(0.2f);
+
+            // 1. Buscar mesa completa para todo el grupo
+            Table eligibleTable = FindTableForParty();
+            if (eligibleTable == null)
+            {
+                Debug.Log($"[CustomerParty] No hay mesa con {PartySize} sillas disponibles para {partyName}. Esperando...");
+                yield return new WaitForSeconds(4f);
+                eligibleTable = FindTableForParty();
+            }
+
+            if (eligibleTable == null)
+            {
+                Debug.Log($"[CustomerParty] {partyName} no encontró mesa completa y se retira.");
+                DisbandPartyAndLeave();
+                yield break;
+            }
+
+            // 2. Reservar la mesa y asignar sillas individuales
+            targetTable = eligibleTable;
+            assignedChairs = targetTable.ReserveForParty(this, PartySize);
+
+            if (assignedChairs.Count < PartySize)
+            {
+                targetTable.CancelPartyReservation(this);
+                DisbandPartyAndLeave();
+                yield break;
+            }
+
+            // 3. Dirigir a cada miembro a su silla asignada
+            for (int i = 0; i < members.Count; i++)
+            {
+                if (members[i] != null && i < assignedChairs.Count)
+                {
+                    members[i].AssignPartySeat(targetTable, assignedChairs[i]);
+                }
+            }
+        }
+
+        public Table FindTableForParty()
+        {
+            if (BuildManager.Instance == null) return null;
+
+            foreach (var obj in BuildManager.Instance.activeFurniture)
+            {
+                Table t = obj as Table;
+                if (t != null && t.CanAccommodateParty(PartySize))
+                {
+                    return t;
+                }
+            }
+            return null;
+        }
+
+        public void NotifyMemberServed()
+        {
+            dishesServedCount++;
+            if (dishesServedCount >= PartySize)
+            {
+                // Todos los miembros del grupo recibieron su comida
+                if (targetTable != null)
+                {
+                    targetTable.tableState = TableState.Eating;
+                }
+            }
+        }
+
+        public void NotifyMemberFinishedEating()
+        {
+            bool allLeaving = true;
+            foreach (var m in members)
+            {
+                if (m != null && m.currentState != CustomerState.Leaving)
+                {
+                    allLeaving = false;
+                    break;
+                }
+            }
+
+            if (allLeaving && targetTable != null)
+            {
+                targetTable.CancelPartyReservation(this);
+                targetTable.MarkDirty();
+            }
+        }
+
+        public void DisbandPartyAndLeave()
+        {
+            foreach (var m in members)
+            {
+                if (m != null && m.currentState != CustomerState.Leaving)
+                {
+                    m.LeaveRestaurant();
+                }
+            }
+
+            if (targetTable != null)
+            {
+                targetTable.CancelPartyReservation(this);
+                targetTable = null;
+            }
+
+            Destroy(gameObject, 5f);
+        }
+    }
+}

@@ -119,7 +119,8 @@ namespace VillaDelChef.Managers
             {
                 int currentRep = (EconomyManager.Instance != null) ? EconomyManager.Instance.Reputation : 10;
                 float repMultiplier = Mathf.Clamp(1f - (currentRep * 0.004f), 0.55f, 1.15f);
-                float waitTime = Random.Range(minSpawnInterval, maxSpawnInterval) * repMultiplier;
+                float frenzyMult = FrenzyManager.CustomerSpawnIntervalMultiplier;
+                float waitTime = Random.Range(minSpawnInterval, maxSpawnInterval) * repMultiplier * frenzyMult;
                 yield return new WaitForSeconds(waitTime);
 
                 bool isOpen = RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;
@@ -129,7 +130,17 @@ namespace VillaDelChef.Managers
                 }
                 if (isOpen && activeCustomers.Count < maxSimultaneousCustomers && HasAvailableTables())
                 {
-                    SpawnCustomer();
+                    // Probabilidad de grupo (Customer Party)
+                    float partyChance = FrenzyManager.IsFrenzyActive ? 0.60f : 0.35f;
+                    if (Random.value < partyChance && HasAvailableTableForParty(2))
+                    {
+                        int pSize = Random.value < 0.65f ? 2 : (Random.value < 0.70f ? 3 : 4);
+                        SpawnCustomerParty(pSize);
+                    }
+                    else
+                    {
+                        SpawnCustomer();
+                    }
                 }
             }
         }
@@ -141,6 +152,17 @@ namespace VillaDelChef.Managers
             {
                 Table t = obj as Table;
                 if (t != null && t.HasAvailableChair()) return true;
+            }
+            return false;
+        }
+
+        public bool HasAvailableTableForParty(int minSize)
+        {
+            if (BuildManager.Instance == null) return false;
+            foreach (var obj in BuildManager.Instance.activeFurniture)
+            {
+                Table t = obj as Table;
+                if (t != null && t.CanAccommodateParty(minSize)) return true;
             }
             return false;
         }
@@ -188,8 +210,6 @@ namespace VillaDelChef.Managers
                 if (!isInside) notInRestaurant.Add(c);
             }
 
-            // REGLA CRÍTICA FASE 7.0.2: Si todos los amigos elegibles ya están dentro del restaurante,
-            // NUNCA duplicar la identidad de un amigo. Retornar null para usar fallback procedural legacy.
             if (notInRestaurant.Count == 0)
             {
                 return null;
@@ -198,16 +218,16 @@ namespace VillaDelChef.Managers
             return notInRestaurant[Random.Range(0, notInRestaurant.Count)];
         }
 
-        public void SpawnCustomer()
+        public CustomerController CreateSingleCustomerInstance()
         {
             if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
             {
                 availableCustomerTypes = new List<CustomerSO>(Resources.LoadAll<CustomerSO>("Customers"));
-                if (availableCustomerTypes.Count == 0) return;
+                if (availableCustomerTypes.Count == 0) return null;
             }
 
             CustomerSO selectedType = SelectCustomerType();
-            if (selectedType == null) return;
+            if (selectedType == null) return null;
 
             CharacterSO selectedFriend = SelectEligibleFriendAppearance();
 
@@ -240,6 +260,38 @@ namespace VillaDelChef.Managers
             activeCustomers.Add(controller);
             controller.Setup(selectedType, selectedFriend, entranceGridPos, exitGridPos);
             GameEvents.TriggerCustomerArrived(controller);
+            return controller;
+        }
+
+        public void SpawnCustomer()
+        {
+            CreateSingleCustomerInstance();
+        }
+
+        public void SpawnCustomerParty(int partySize)
+        {
+            GameObject partyObj = new GameObject($"CustomerParty_Size{partySize}");
+            var partyCtrl = partyObj.AddComponent<Customers.CustomerPartyController>();
+
+            List<CustomerController> partyMembers = new List<CustomerController>();
+            for (int i = 0; i < partySize; i++)
+            {
+                CustomerController c = CreateSingleCustomerInstance();
+                if (c != null)
+                {
+                    partyMembers.Add(c);
+                }
+            }
+
+            if (partyMembers.Count > 0)
+            {
+                Customers.PartyType pType = partySize == 2 ? Customers.PartyType.Pareja : (partySize == 3 ? Customers.PartyType.Familia : Customers.PartyType.GrupoAmigos);
+                partyCtrl.Setup(pType, partyMembers);
+            }
+            else
+            {
+                Destroy(partyObj);
+            }
         }
 
         private void HandleCustomerLeft(object customerObj)

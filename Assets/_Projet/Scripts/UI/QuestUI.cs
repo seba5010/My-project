@@ -148,7 +148,7 @@ namespace VillaDelChef.UI
             descRT.sizeDelta = new Vector2(360, 45);
             descRT.anchoredPosition = new Vector2(-40f, -12f);
             Text descText = descGO.AddComponent<Text>();
-            descText.text = $"{aq.questData.description}\n<color=#FFD700>Recompensa: +${aq.questData.rewardCoins}  +{aq.questData.rewardXP} XP</color>";
+            descText.text = $"{aq.questData.description}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
             descText.fontSize = 13;
             descText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             descText.alignment = TextAnchor.MiddleLeft;

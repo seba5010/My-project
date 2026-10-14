@@ -83,5 +83,9 @@ namespace VillaDelChef.Core
         // Expansions
         public static event Action<ExpansionSO> OnExpansionUnlocked;
         public static void TriggerExpansionUnlocked(ExpansionSO expansion) => OnExpansionUnlocked?.Invoke(expansion);
+
+        // Frenzy Mode (Idea 2)
+        public static event Action<bool, float> OnFrenzyModeChanged; // (isActive, duration)
+        public static void TriggerFrenzyModeChanged(bool isActive, float duration) => OnFrenzyModeChanged?.Invoke(isActive, duration);
     }
 }

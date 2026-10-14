@@ -88,7 +88,7 @@ namespace VillaDelChef.UI
                 if (nameText != null) nameText.text = item.furnitureName;
 
                 Text priceText = card.transform.Find("PriceText")?.GetComponent<Text>();
-                if (priceText != null) priceText.text = $"${item.cost}";
+                if (priceText != null) priceText.text = Economy.ChileanCurrency.FormatCompact(item.cost);
 
                 Image iconImg = card.transform.Find("Icon")?.GetComponent<Image>();
                 if (iconImg != null && item.shopIcon != null) iconImg.sprite = item.shopIcon;

@@ -15,6 +15,9 @@ namespace VillaDelChef.Economy
         public int Coins => coins;
         public int Reputation => reputation;
 
+        public string FormattedCoins => ChileanCurrency.Format(coins);
+        public string FormattedCoinsCompact => ChileanCurrency.FormatCompact(coins);
+
         private void Awake()
         {
             if (Instance == null)

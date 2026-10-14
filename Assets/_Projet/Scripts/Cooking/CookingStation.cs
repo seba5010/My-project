@@ -43,7 +43,8 @@ namespace VillaDelChef.Cooking
         {
             if (currentState == StationState.Cooking)
             {
-                currentCookTimer += Time.deltaTime;
+                float speedMult = VillaDelChef.Managers.FrenzyManager.CookingSpeedMultiplier;
+                currentCookTimer += Time.deltaTime * speedMult;
                 if (currentCookTimer >= totalCookTime)
                 {
                     OnCookingFinished();

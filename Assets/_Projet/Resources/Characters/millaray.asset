@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: millaray
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: millaray
+  displayName: Millaray
+  selectableAsPlayer: 0
+  selectableAsHelper: 1
+  canAppearAsCustomer: 0
+  normalPreview: {fileID: 21300000, guid: 3e79c50d55a1defbd6764e5ab44b481d, type: 3}
+  blackChefPreview: {fileID: 21300000, guid: b55fc1421a380ede6ab1112ac124c012, type: 3}
+  whiteChefPreview: {fileID: 21300000, guid: 0a78851eca5c3aac24ddb78ebdd373d4, type: 3}
+  portrait: {fileID: 21300000, guid: 3e79c50d55a1defbd6764e5ab44b481d, type: 3}
+  normalMovementSprites: []
+  normalAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 0}
+  whiteChefAnimator: {fileID: 0}
+  description: 'Amiga alegre y catadora de delicias criollas.'
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}

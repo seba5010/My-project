@@ -118,6 +118,16 @@ namespace VillaDelChef.Core
                 var tmObj = new GameObject("TutorialManager");
                 tmObj.AddComponent<TutorialManager>();
             }
+            if (FindAnyObjectByType<VillaDelChef.Managers.FrenzyManager>() == null)
+            {
+                var fzObj = new GameObject("FrenzyManager");
+                fzObj.AddComponent<VillaDelChef.Managers.FrenzyManager>();
+            }
+            if (FindAnyObjectByType<VillaDelChef.UI.FrenzyUI>() == null)
+            {
+                var fzUIObj = new GameObject("FrenzyUI");
+                fzUIObj.AddComponent<VillaDelChef.UI.FrenzyUI>();
+            }
 
             // Ensure camera has CameraController2D
             Camera mainCam = Camera.main;

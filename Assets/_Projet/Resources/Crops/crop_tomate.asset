@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5cfe70cd3b65af4e8957425a03db271, type: 3}
+  m_Name: crop_tomate
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CropSO
+  cropID: crop_tomate
+  cropName: Tomateras de Campo
+  seedIcon: {fileID: 0}
+  harvestIngredient: {fileID: 11400000, guid: 554602509858f4f06ddba581f7747792, type: 2}
+  harvestAmount: 5
+  seedCost: 14
+  unlockLevel: 1
+  totalGrowthTimeSeconds: 75
+  seedStageSprite: {fileID: 0}
+  stage01Sprite: {fileID: 0}
+  stage02Sprite: {fileID: 0}
+  stage03Sprite: {fileID: 0}
+  readyStageSprite: {fileID: 0}
+  harvestedStageSprite: {fileID: 0}

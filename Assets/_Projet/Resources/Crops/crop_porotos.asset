@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5cfe70cd3b65af4e8957425a03db271, type: 3}
+  m_Name: crop_porotos
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CropSO
+  cropID: crop_porotos
+  cropName: Sembradero de Porotos
+  seedIcon: {fileID: 0}
+  harvestIngredient: {fileID: 11400000, guid: 2a0afed200959870a95e1d138c3961a5, type: 2}
+  harvestAmount: 4
+  seedCost: 16
+  unlockLevel: 1
+  totalGrowthTimeSeconds: 95
+  seedStageSprite: {fileID: 0}
+  stage01Sprite: {fileID: 0}
+  stage02Sprite: {fileID: 0}
+  stage03Sprite: {fileID: 0}
+  readyStageSprite: {fileID: 0}
+  harvestedStageSprite: {fileID: 0}

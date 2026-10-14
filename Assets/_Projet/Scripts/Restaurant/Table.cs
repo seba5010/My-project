@@ -69,6 +69,51 @@ namespace VillaDelChef.Restaurant
             return null;
         }
 
+        [Header("Party Reservation")]
+        public CustomerPartyController currentParty;
+
+        public bool CanAccommodateParty(int partySize)
+        {
+            if (isReserved || needsCleaning || isCleaningReserved || tableState != TableState.Available) return false;
+            int availableChairs = 0;
+            foreach (var chair in chairs)
+            {
+                if (chair != null && !chair.isOccupied) availableChairs++;
+            }
+            return availableChairs >= partySize;
+        }
+
+        public List<Chair> ReserveForParty(CustomerPartyController party, int partySize)
+        {
+            currentParty = party;
+            isReserved = true;
+            tableState = TableState.Reserved;
+            List<Chair> reserved = new List<Chair>();
+            foreach (var chair in chairs)
+            {
+                if (chair != null && !chair.isOccupied && reserved.Count < partySize)
+                {
+                    chair.SetOccupied(true);
+                    reserved.Add(chair);
+                }
+            }
+            return reserved;
+        }
+
+        public void CancelPartyReservation(CustomerPartyController party)
+        {
+            if (currentParty == party)
+            {
+                currentParty = null;
+                isReserved = false;
+                tableState = TableState.Available;
+                foreach (var chair in chairs)
+                {
+                    if (chair != null) chair.SetOccupied(false);
+                }
+            }
+        }
+
         public void ReserveForCustomer(CustomerController customer)
         {
             currentCustomer = customer;

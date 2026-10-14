@@ -42,14 +42,30 @@ namespace VillaDelChef.Managers
                 SetSFXVolume(SaveManager.Instance.CurrentSave.sfxVolume);
             }
 
+            EnsureMusicPlaying();
+            RegisterEvents();
+        }
+
+        public void EnsureMusicPlaying()
+        {
             if (musicSource != null && backgroundMusic != null && !musicSource.isPlaying)
             {
                 musicSource.clip = backgroundMusic;
                 musicSource.loop = true;
                 musicSource.Play();
             }
+        }
 
-            RegisterEvents();
+        public void PlayMusic(AudioClip clip)
+        {
+            if (musicSource == null) return;
+            if (clip != null)
+            {
+                if (musicSource.clip == clip && musicSource.isPlaying) return;
+                musicSource.clip = clip;
+                musicSource.loop = true;
+                musicSource.Play();
+            }
         }
 
         private void RegisterEvents()

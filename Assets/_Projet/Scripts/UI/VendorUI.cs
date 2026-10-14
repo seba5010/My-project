@@ -190,7 +190,7 @@ namespace VillaDelChef.UI
 
             if (iconImg != null && item.icon != null) iconImg.sprite = item.icon;
             if (nameTxt != null) nameTxt.text = item.displayName;
-            if (priceTxt != null) priceTxt.text = $"{item.buyPrice} Oro";
+            if (priceTxt != null) priceTxt.text = ChileanCurrency.Format(item.buyPrice);
 
             int stock = currentVendor.GetStock(item.itemID);
             if (stockTxt != null) stockTxt.text = $"Stock: {stock}/{item.maxStock}";

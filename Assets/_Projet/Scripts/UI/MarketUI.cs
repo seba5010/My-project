@@ -171,7 +171,7 @@ namespace VillaDelChef.UI
             btRT.offsetMin = Vector2.zero;
             btRT.offsetMax = Vector2.zero;
             Text btnText = btnTextGO.AddComponent<Text>();
-            btnText.text = $"Comprar ${price}";
+            btnText.text = $"Comprar {ChileanCurrency.FormatCompact(price)}";
             btnText.fontSize = 14;
             btnText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             btnText.alignment = TextAnchor.MiddleCenter;

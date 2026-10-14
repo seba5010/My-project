@@ -38,6 +38,16 @@ namespace VillaDelChef.EditorTools
             var ingBacon = CreateOrUpdateIngredient("ing_bacon", "Tocino Crujiente", IngredientCategory.Comprable, FindSpriteByName("13_bacon"), 12, 6);
             var ingChocolate = CreateOrUpdateIngredient("ing_chocolate", "Chocolate Dulce", IngredientCategory.Comprable, FindSpriteByName("26_chocolate"), 10, 5);
 
+            // INGREDIENTES GASTRONOMÍA CHILENA
+            var ingChoclo = CreateOrUpdateIngredient("ing_choclo", "Choclo Tierno", IngredientCategory.Cultivable, FindSpriteByName("ing_choclo") ?? FindSpriteByName("crop_corn") ?? ingPotato.icon, 8, 4);
+            var ingZapallo = CreateOrUpdateIngredient("ing_zapallo", "Zapallo Camote", IngredientCategory.Cultivable, FindSpriteByName("ing_zapallo") ?? FindSpriteByName("watermelon") ?? ingPotato.icon, 7, 3);
+            var ingCebolla = CreateOrUpdateIngredient("ing_cebolla", "Cebolla Criolla", IngredientCategory.Comprable, FindSpriteByName("ing_cebolla") ?? FindSpriteByName("mandarin") ?? ingPotato.icon, 5, 2);
+            var ingPorotos = CreateOrUpdateIngredient("ing_porotos", "Porotos Granados", IngredientCategory.Cultivable, FindSpriteByName("ing_porotos") ?? FindSpriteByName("walnut") ?? ingPotato.icon, 7, 3);
+            var ingPalta = CreateOrUpdateIngredient("ing_palta", "Palta Hass", IngredientCategory.Cultivable, FindSpriteByName("ing_palta") ?? FindSpriteByName("lemon") ?? ingPotato.icon, 10, 5);
+            var ingTomate = CreateOrUpdateIngredient("ing_tomate", "Tomate Limachino", IngredientCategory.Cultivable, FindSpriteByName("ing_tomate") ?? FindSpriteByName("apple_red") ?? ingPotato.icon, 6, 3);
+            var ingMote = CreateOrUpdateIngredient("ing_mote", "Mote de Trigo", IngredientCategory.Comprable, FindSpriteByName("ing_mote") ?? FindSpriteByName("walnut") ?? ingBread.icon, 6, 3);
+            var ingHuesillo = CreateOrUpdateIngredient("ing_huesillo", "Huesillos Secos", IngredientCategory.Cultivable, FindSpriteByName("ing_huesillo") ?? FindSpriteByName("peach") ?? ingApple.icon, 8, 4);
+
             // 2. ESTACIONES DE COCINA (con los nuevos sprites de professional_kitchen)
             CreateOrUpdateStation("station_cocina", "Cocina a Gas Profesional", StationType.Cocina, FindSpriteByName("station_stove_pro") ?? FindSpriteByName("tools"));
             CreateOrUpdateStation("station_parrilla", "Parrilla de Carbón Industrial", StationType.Parrilla, FindSpriteByName("station_grill_iron") ?? FindSpriteByName("10_beef"));
@@ -118,6 +128,55 @@ namespace VillaDelChef.EditorTools
                 FindSpriteByName("102_waffle_dish"),
                 new[] { (ingBread, 1), (ingStrawberry, 1), (ingBanana, 1) });
 
+            // --- GASTRONOMÍA CHILENA TRADICIONAL ---
+            // Cazuela de Campo
+            CreateOrUpdateRecipe("rec_cazuela", "Cazuela de Campo Tradicional", StationType.Cocina, 18f, 240, 48,
+                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingMeat, 1), (ingPotato, 1), (ingChoclo, 1), (ingZapallo, 1) });
+
+            // Pastel de Choclo
+            CreateOrUpdateRecipe("rec_pastel_choclo", "Pastel de Choclo en Greda", StationType.Horno, 20f, 280, 55,
+                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("42_eggtart"),
+                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("43_eggtart_dish"),
+                new[] { (ingChoclo, 2), (ingMeat, 1), (ingEgg, 1), (ingCebolla, 1) });
+
+            // Empanadas de Pino
+            CreateOrUpdateRecipe("rec_empanada_pino", "Empanada de Pino al Horno", StationType.Horno, 15f, 190, 36,
+                FindSpriteByName("rec_empanada_pino") ?? FindSpriteByName("18_burrito"),
+                FindSpriteByName("rec_empanada_pino") ?? FindSpriteByName("19_burrito_dish"),
+                new[] { (ingBread, 1), (ingMeat, 1), (ingCebolla, 1), (ingEgg, 1) });
+
+            // Charquicán con Huevo Frito
+            CreateOrUpdateRecipe("rec_charquican", "Charquicán con Huevo Frito", StationType.Cocina, 16f, 220, 42,
+                FindSpriteByName("rec_charquican") ?? FindSpriteByName("73_omlet"),
+                FindSpriteByName("rec_charquican") ?? FindSpriteByName("74_omlet_dish"),
+                new[] { (ingMeat, 1), (ingPotato, 1), (ingZapallo, 1), (ingEgg, 1) });
+
+            // Porotos Granados con Mazamorra
+            CreateOrUpdateRecipe("rec_porotos_granados", "Porotos Granados", StationType.Cocina, 19f, 250, 50,
+                FindSpriteByName("rec_porotos_granados") ?? FindSpriteByName("40_eggsalad"),
+                FindSpriteByName("rec_porotos_granados") ?? FindSpriteByName("41_eggsalad_bowl"),
+                new[] { (ingPorotos, 2), (ingChoclo, 1), (ingZapallo, 1) });
+
+            // Completo Italiano
+            CreateOrUpdateRecipe("rec_completo_italiano", "Completo Italiano", StationType.Parrilla, 10f, 140, 28,
+                FindSpriteByName("rec_completo_italiano") ?? FindSpriteByName("54_hotdog"),
+                FindSpriteByName("rec_completo_italiano") ?? FindSpriteByName("56_hotdog_dish"),
+                new[] { (ingBread, 1), (ingMeat, 1), (ingPalta, 1), (ingTomate, 1) });
+
+            // Asado Parrillero Criollo
+            CreateOrUpdateRecipe("rec_asado_parrillero", "Asado Criollo a la Parrilla", StationType.Parrilla, 17f, 270, 52,
+                FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("95_steak"),
+                FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("96_steak_dish"),
+                new[] { (ingMeat, 2), (ingBacon, 1), (ingPotato, 1) });
+
+            // Mote con Huesillos
+            CreateOrUpdateRecipe("rec_mote_huesillos", "Mote con Huesillos Helado", StationType.Cocina, 11f, 160, 30,
+                FindSpriteByName("rec_mote_huesillos") ?? FindSpriteByName("59_jelly"),
+                FindSpriteByName("rec_mote_huesillos") ?? FindSpriteByName("60_jelly_dish"),
+                new[] { (ingMote, 1), (ingHuesillo, 1) });
+
             // 4. CULTIVOS EXTERIORES
             CreateOrUpdateCrop("crop_strawberry", "Sembradero de Frutillas", 60f, ingStrawberry, 4, 15,
                 FindSpriteByName("strawberry"),
@@ -142,6 +201,16 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateCrop("crop_pineapple", "Sembradero de Piña", 140f, ingPineapple, 2, 18,
                 FindSpriteByName("pineapple"),
                 FindSpriteByName("pineapple"));
+
+            // Cultivos Chilenos
+            CreateOrUpdateCrop("crop_choclo", "Maizal de Choclo Dulce", 100f, ingChoclo, 4, 18,
+                ingChoclo.icon, ingChoclo.icon);
+            CreateOrUpdateCrop("crop_zapallo", "Huerto de Zapallo Camote", 110f, ingZapallo, 3, 20,
+                ingZapallo.icon, ingZapallo.icon);
+            CreateOrUpdateCrop("crop_porotos", "Sembradero de Porotos", 95f, ingPorotos, 4, 16,
+                ingPorotos.icon, ingPorotos.icon);
+            CreateOrUpdateCrop("crop_tomate", "Tomateras de Campo", 75f, ingTomate, 5, 14,
+                ingTomate.icon, ingTomate.icon);
 
             // 5. MISIONES
             CreateOrUpdateQuest("quest_serve_burgers", "¡Especialidad de la Casa!", "Sirve 5 hamburguesas a los clientes para complacer al público.",

@@ -43,6 +43,11 @@ namespace VillaDelChef.UI.MainMenu
 
         private void Start()
         {
+            if (GetComponent<MainMenuJuiceController>() == null)
+            {
+                gameObject.AddComponent<MainMenuJuiceController>();
+            }
+
             if (startPromptButton != null)
             {
                 startPromptButton.onClick.AddListener(OnStartPromptPressed);
@@ -156,7 +161,7 @@ namespace VillaDelChef.UI.MainMenu
             {
                 while (elapsed < duration * 0.5f)
                 {
-                    elapsed += Time.deltaTime;
+                    elapsed += Time.unscaledDeltaTime;
                     startPromptCanvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsed / (duration * 0.5f));
                     yield return null;
                 }
@@ -182,7 +187,7 @@ namespace VillaDelChef.UI.MainMenu
                 elapsed = 0f;
                 while (elapsed < duration)
                 {
-                    elapsed += Time.deltaTime;
+                    elapsed += Time.unscaledDeltaTime;
                     float progress = Mathf.Clamp01(elapsed / duration);
                     menuButtonsCanvasGroup.alpha = Mathf.Lerp(0f, 1f, progress);
                     float scale = Mathf.Lerp(0.96f, 1.0f, progress);
@@ -217,7 +222,7 @@ namespace VillaDelChef.UI.MainMenu
 
             while (elapsed < fadeDuration)
             {
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 c.a = Mathf.Clamp01(elapsed / fadeDuration);
                 transitionOverlay.color = c;
                 yield return null;
@@ -238,7 +243,7 @@ namespace VillaDelChef.UI.MainMenu
 
             while (elapsed < fadeDuration)
             {
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 c.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
                 transitionOverlay.color = c;
                 yield return null;

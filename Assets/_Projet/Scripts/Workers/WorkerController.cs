@@ -412,7 +412,8 @@ namespace VillaDelChef.Workers
                 while (Vector3.Distance(transform.position, targetWorld) > 0.05f)
                 {
                     Vector3 moveDir = (targetWorld - transform.position).normalized;
-                    transform.position = Vector3.MoveTowards(transform.position, targetWorld, moveSpeed * Time.deltaTime);
+                    float actualSpeed = moveSpeed * VillaDelChef.Managers.FrenzyManager.WorkerSpeedMultiplier;
+                    transform.position = Vector3.MoveTowards(transform.position, targetWorld, actualSpeed * Time.deltaTime);
 
                     if (animator != null && animator.enabled)
                     {

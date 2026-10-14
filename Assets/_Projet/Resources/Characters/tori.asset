@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: tori
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: tori
+  displayName: Tori
+  selectableAsPlayer: 0
+  selectableAsHelper: 1
+  canAppearAsCustomer: 0
+  normalPreview: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
+  blackChefPreview: {fileID: 0}
+  whiteChefPreview: {fileID: 21300000, guid: 54c6e3a95dc7cdfc807245754aae4384, type: 3}
+  portrait: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
+  normalMovementSprites: []
+  normalAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 0}
+  whiteChefAnimator: {fileID: 0}
+  description: 'Amiga querida de la villa y comensal habitual.'
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}

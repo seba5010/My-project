@@ -102,7 +102,7 @@ namespace VillaDelChef.UI
             Color c = transitionOverlay.color;
             while (elapsed < fadeDuration)
             {
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 c.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
                 transitionOverlay.color = c;
                 yield return null;
@@ -126,7 +126,7 @@ namespace VillaDelChef.UI
                 Color c = transitionOverlay.color;
                 while (elapsed < fadeDuration)
                 {
-                    elapsed += Time.deltaTime;
+                    elapsed += Time.unscaledDeltaTime;
                     c.a = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
                     transitionOverlay.color = c;
                     yield return null;
