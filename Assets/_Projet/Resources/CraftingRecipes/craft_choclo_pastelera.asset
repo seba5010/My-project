@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_choclo_pastelera
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
+  craftID: craft_choclo_pastelera
+  recipeName: "Pastelera de Choclo con Albahaca"
+  description: "Desgrana y procesa choclo dulce con hojas de albahaca fresca en paila tradicional para pastel de choclo y porotos."
+  requiredStation: 2
+  icon: {fileID: 21300000, guid: 6d23783a4f23081097063f38154bb621, type: 3}
+  craftTimeSeconds: 8
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: e4742864b2eba34c117cc0be78a60ce8, type: 2}
+    amount: 2
+  resultIngredient: {fileID: 11400000, guid: 5e6064f6029558738bba49711f8bcb69, type: 2}
+  resultAmount: 2
+  experienceReward: 18
+  requiredPlayerLevel: 1

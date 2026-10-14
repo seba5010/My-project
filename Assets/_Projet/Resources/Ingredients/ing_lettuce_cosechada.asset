@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_lettuce_cosechada
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_lettuce_cosechada
+  ingredientName: "Lechuga Costina Cosechada"
+  description: "Lechuga verde fresca recién recolectada de la huerta, con tierra fértil."
+  category: 0
+  icon: {fileID: 21300000, guid: 35ef8c6fe68e425097f5a3e97b4dd7bc, type: 3}
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 11400000, guid: 538b7a53a9864a35a7b22fb1600342a3, type: 2}
+  frozenVariant: {fileID: 11400000, guid: 0e0933277c804f9caccaf29652c4d29d, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 6
+  sellPrice: 3
+  unlockLevel: 1

@@ -16,6 +16,11 @@ MonoBehaviour:
   ingredientName: Choclo Tierno
   description: Ingrediente tradicional chileno para recetas criollas.
   category: 0
+  icon: {fileID: 21300000, guid: c1eb1f6914ca1aa1435d286797a3cc54, type: 3}
+  preparationStage: 0
+  nextStage: {fileID: 11400000, guid: 5e6064f6029558738bba49711f8bcb69, type: 2}
+  previousStage: {fileID: 0}
+  stageSprites: []
   icon: {fileID: 21300000, guid: b38e474c197965a64d2eb00d4705c0e9, type: 3}
   buyPrice: 8
   sellPrice: 4

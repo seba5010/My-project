@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_papa_congelada
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_papa_congelada
+  ingredientName: "Papa Congelada"
+  description: "Papas en rodajas conservadas en frío para freír o guisar."
+  category: 5
+  icon: {fileID: 21300000, guid: 199d8c81433248699d25d58defe78c02, type: 3}
+  meatType: 0
+  preservationState: 3
+  isPerishable: 0
+  shelfLifeSeconds: 999999
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 11400000, guid: 2aa53b6d88e44b708e5006c4aad9942b, type: 2}
+  hygieneBonus: 0
+  preparationStage: 5
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 6
+  sellPrice: 2
+  unlockLevel: 1

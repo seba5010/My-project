@@ -103,21 +103,66 @@ namespace VillaDelChef.UI
             Image bg = card.AddComponent<Image>();
             bg.color = new Color(0.16f, 0.18f, 0.24f, 0.95f);
 
-            // Icon
+            // Visual Culinary Phases: Prep ➔ Finished Dish
             GameObject iconGO = new GameObject("Icon");
             iconGO.transform.SetParent(card.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
-            iconRT.sizeDelta = new Vector2(64, 64);
-            iconRT.anchoredPosition = new Vector2(-280f, 0f);
             Image iconImg = iconGO.AddComponent<Image>();
             if (recipe.icon != null) iconImg.sprite = recipe.icon;
+
+            if (recipe.cookingPhaseSprite != null && recipe.cookingPhaseSprite != recipe.icon)
+            {
+                // Prep phase miniature
+                GameObject prepGO = new GameObject("PrepPhaseIcon");
+                prepGO.transform.SetParent(card.transform, false);
+                RectTransform prepRT = prepGO.AddComponent<RectTransform>();
+                prepRT.sizeDelta = new Vector2(38, 38);
+                prepRT.anchoredPosition = new Vector2(-295f, 6f);
+                Image prepImg = prepGO.AddComponent<Image>();
+                prepImg.sprite = recipe.cookingPhaseSprite;
+
+                // Flow arrow
+                GameObject arrowGO = new GameObject("PhaseArrow");
+                arrowGO.transform.SetParent(card.transform, false);
+                RectTransform arrowRT = arrowGO.AddComponent<RectTransform>();
+                arrowRT.sizeDelta = new Vector2(20, 20);
+                arrowRT.anchoredPosition = new Vector2(-262f, 6f);
+                Text arrowText = arrowGO.AddComponent<Text>();
+                arrowText.text = "➔";
+                arrowText.fontSize = 16;
+                arrowText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                arrowText.alignment = TextAnchor.MiddleCenter;
+                arrowText.color = new Color(1f, 0.85f, 0.4f);
+
+                // Finished Dish icon
+                iconRT.sizeDelta = new Vector2(46, 46);
+                iconRT.anchoredPosition = new Vector2(-225f, 6f);
+
+                // Subtitle: "Fases Culinarias"
+                GameObject phaseLabelGO = new GameObject("PhaseLabel");
+                phaseLabelGO.transform.SetParent(card.transform, false);
+                RectTransform plRT = phaseLabelGO.AddComponent<RectTransform>();
+                plRT.sizeDelta = new Vector2(130, 18);
+                plRT.anchoredPosition = new Vector2(-260f, -32f);
+                Text plText = phaseLabelGO.AddComponent<Text>();
+                plText.text = "<color=#FFD700>Prep ➔ Servido</color>";
+                plText.fontSize = 11;
+                plText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                plText.alignment = TextAnchor.MiddleCenter;
+                plText.supportRichText = true;
+            }
+            else
+            {
+                iconRT.sizeDelta = new Vector2(60, 60);
+                iconRT.anchoredPosition = new Vector2(-260f, 0f);
+            }
 
             // Name & Time
             GameObject nameGO = new GameObject("NameText");
             nameGO.transform.SetParent(card.transform, false);
             RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(340, 26);
-            nameRT.anchoredPosition = new Vector2(-60f, 32f);
+            nameRT.sizeDelta = new Vector2(330, 26);
+            nameRT.anchoredPosition = new Vector2(-25f, 32f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = $"{recipe.recipeName}  <color=#88CCFF>({recipe.cookTimeSeconds}s)</color>";
             nameText.fontSize = 18;
@@ -145,15 +190,22 @@ namespace VillaDelChef.UI
                     }
 
                     string colorHex = ok ? "#55FF55" : "#FF6666";
-                    sb.Append($"<color={colorHex}>{req.ingredient.ingredientName}: {count}/{req.amount}</color>  ");
+                    string stageTag = "";
+                    switch (req.ingredient.preparationStage)
+                    {
+                        case PreparationStage.PeladoCortado: stageTag = " <color=#FFCC00>[Picado]</color>"; break;
+                        case PreparationStage.MolidoProcesado: stageTag = " <color=#FF9933>[Molido]</color>"; break;
+                        case PreparationStage.CozinadoFinal: stageTag = " <color=#FF6666>[Mise en Place]</color>"; break;
+                    }
+                    sb.Append($"<color={colorHex}>{req.ingredient.ingredientName}{stageTag}: {count}/{req.amount}</color>  ");
                 }
             }
 
             GameObject reqGO = new GameObject("ReqText");
             reqGO.transform.SetParent(card.transform, false);
             RectTransform reqRT = reqGO.AddComponent<RectTransform>();
-            reqRT.sizeDelta = new Vector2(340, 45);
-            reqRT.anchoredPosition = new Vector2(-60f, -8f);
+            reqRT.sizeDelta = new Vector2(330, 45);
+            reqRT.anchoredPosition = new Vector2(-25f, -8f);
             Text reqText = reqGO.AddComponent<Text>();
             reqText.text = sb.ToString();
             reqText.fontSize = 13;

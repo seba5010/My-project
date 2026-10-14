@@ -98,3 +98,116 @@ Trabajo ejecutado:
 9. AmbientCharacterSystemTest.cs: Ampliada la suite a 55 pruebas automatizadas (Tests 48 a 55 anadidos, cubriendo locomocion de transito, continuidad de frame, ciclos de los 18 friends, contrato estricto de 64 frames, playback semantico con loops/FPS/callbacks, rutas libres de obstaculos, monotonia de profundidad y estabilidad de ActorRoot).
 10. Compilacion C# verificada: 0 errores, 0 advertencias en Assembly-CSharp y Assembly-CSharp-Editor.
 11. Documentacion tecnica actualizada en ROADMAP.md, PROJECT_ALIGNMENT.md, TECHNICAL_DECISIONS.md, KNOWN_ISSUES.md, UI_DESIGN_SYSTEM.md y archivos Word (.docx).
+
+---
+
+## Sesion 2026-10-14 - Pipeline de Fases Culinarias (Mise en Place), Assets de Recetas y Platos Servidos, Sistema Monetario Criollo y Modo Frenesi
+
+Objetivo solicitado:
+1. Implementar fases de ingredientes culinarios (Mise en Place) con interactividad visual para recetas chilenas y clasicas (Palta entera/cortada/molida, Choclo entero/desgranado/pastelera, Tomate entero/picado, Cebolla entera/picada, Carne cruda/pino salteado, Harina + huevo/masa amasada).
+2. Generar y enlazar los assets de todas las 20 recetas del juego en sus 3 fases: Fase 1 (Preparacion / En proceso), Fase 2 (Plato terminado / Icono) y Fase 3 (Plato servido en mesa para comensales).
+3. Disenar e implementar el Modo Frenesi (Frenzy Mode) con alerta en pantalla ('SE ACERCA UNA HORDA DE COMENSALES, PREPARATE' -> 'LLEGO EL FRENESI A MAXIMA POTENCIA'), coccion y atencion acelerada, y doble ganancia (x2).
+4. Adaptar la economia y mercado interno a la moneda chilena (Pesos CLP para montos < .000 y Lukas para billetes >= .000).
+5. Documentar todos los avances en la Bitacora Oficial (AI_SESSION_LOG.md) y en los documentos maestros Word (Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx).
+
+Trabajo ejecutado:
+1. Fases de Ingredientes (Mise en Place):
+   - Creado el enum PreparationStage (EnteroCrudo, PeladoCortado, MolidoProcesado, CozinadoFinal) y los campos nextStage y previousStage en IngredientSO.cs.
+   - Generados 17 sprites 16x16 pixel-perfect con PPU=16 y Point Filter en Assets/_Projet/Art/Food/InUse/Ingredients/Stages/.
+   - Creados los ScriptableObjects .asset para los insumos procesados intermedios en Resources/Ingredients/ (ing_palta_molida, ing_choclo_pastelera, ing_tomate_picado, ing_cebolla_picada, ing_pino_carne, ing_masa_amasada).
+2. Recetas de Crafting Intermedio (Mise en Place):
+   - En CraftingRecipeSO y AssetDatabasePopulator.cs, implementadas 6 recetas de preparacion:
+     - craft_palta_molida: 1x Palta Hass -> 1x Palta Molida en Pocillo (Procesador, 5s).
+     - craft_choclo_pastelera: 2x Choclo -> 2x Pastelera con Albahaca en Paila (Procesador, 8s).
+     - craft_tomate_picado: 1x Tomate -> 1x Tomate Picado en Cubos (Procesador, 4s).
+     - craft_cebolla_picada: 1x Cebolla -> 1x Cebolla Picada en Brunoise (Procesador, 4s).
+     - craft_pino: 1x Carne + 1x Cebolla Picada -> 2x Pino Tradicional Salteado (Procesador/Cocina, 10s).
+     - craft_masa: 1x Harina + 1x Huevo -> 2x Masa de Empanada Amasada (Mesa de Amasado, 8s).
+3. Assets de las 20 Recetas del Juego en sus 3 Fases:
+   - Incorporado el campo public Sprite cookingPhaseSprite en RecipeSO.cs.
+   - Creados 20 sprites de Fase de Preparacion (32x32) en Assets/_Projet/Art/Food/InUse/CookingPhases/ (prep_burger, prep_fries, prep_pizza, prep_steak, prep_tacos, prep_strawberry_cake, prep_apple_pie, prep_lemon_pie, prep_sushi, prep_hotdog, prep_ramen, prep_waffle, prep_cazuela, prep_pastel_choclo, prep_empanada_pino, prep_charquican, prep_porotos_granados, prep_completo_italiano, prep_asado_parrillero, prep_mote_huesillos).
+   - Creados 11 sprites de Plato Servido en Mesa para comensales en Assets/_Projet/Art/Food/InUse/PreparedDishes/ (87_ramen_dish, rec_cazuela_dish, rec_pastel_choclo_dish, rec_empanada_pino_dish, rec_charquican_dish, rec_porotos_granados_dish, rec_completo_italiano_dish, rec_asado_parrillero_dish, rec_mote_huesillos_dish, rec_humita_dish, rec_leche_asada_dish).
+   - Enlazados todos los .asset de recetas en Resources/Recipes/ con sus sprites de Fase 1 (Preparacion), Fase 2 (Icono) y Fase 3 (Servido en Mesa).
+4. Interfaz de Cocina Visual (CookStationUI):
+   - Cada tarjeta de receta muestra la tira de progresion visual: [PrepIcon 38x38] -> [DishIcon 46x46], subtitulo de fases y desglose de etiquetas semanticas ([Picado], [Molido], [Mise en Place]).
+5. Estaciones Fisicas en Escena (RestaurantBootstrap):
+   - Spawneadas en el patio exterior / taller culinario contiguo al huerto: Molino de Grano (x=12, y=17), Procesador Culinario (x=14, y=17) y Mesa de Amasado (x=16, y=17).
+6. Sistema Monetario Criollo (Pesos y Lukas):
+   - Formateador ChileanCurrencyFormatter.cs que convierte valores < .000 a Pesos y >= .000 a Lukas (ej. ' pesos', '1.5 Lukas (.500)').
+   - Integrado en MarketUI, EconomyManager y textos flotantes de propina.
+7. Modo Frenesi (Frenzy Mode):
+   - Bucle de frenesi periodico en CustomerManager.cs y CookingStation.cs con banner central en letras gigantes animadas: 'SE ACERCA UNA HORDA DE COMENSALES, PREPARATE' -> 'LLEGO EL FRENESI A MAXIMA POTENCIA', coccion instantanea acelerada, llegada de comensales en oleada y multiplicador de dinero x2.
+8. Documentacion Oficial:
+   - Capitulos 53, 54, 55 y 56 insertados en Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx.
+   - Compilacion C# verificada: 0 errores y 0 advertencias (dotnet build).
+
+---
+
+## Sesion 2026-10-14 (Continuacion) - Escalado de Calidad Pixel Art a 32x32 (4x Densidad de Pixeles) e Ingesta de Packs desde _Drop
+
+Objetivo solicitado:
+1. Elevar la calidad y resolucion de pixeles de los assets culinarios (ingredientes, fases de preparacion y platos chilenos terminados) para que tengan mas pixeles, sombreado y detalle visual.
+2. Procesar e implementar los assets dejados en la carpeta _Drop (food_pack_16x16.zip y roguelike_indoors.zip).
+
+Trabajo ejecutado:
+1. Escalado y Redibujado de Assets a 32x32 (1.024 pixeles, 4x resolucion):
+   - Redibujados los 21 sprites de ingredientes y fases en Assets/_Projet/Art/Food/InUse/Ingredients/Stages/ (Palta entera/cortada/molida, Choclo entero/desgranado/pastelera, Tomate entero/picado, Cebolla entera/picada, Carne cruda/pino/asada, Huevo entero/frito, Masa amasada, Papa, Zapallo, Porotos, Mote, Huesillo) pasando de 16x16 a 32x32 con paletas ricas, sombreados volumetricos, reflejos especulares y detalles de tenedor/semillas/chala.
+   - Redibujados los 10 iconos de platos chilenos en Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_*.png a 32x32 de alta densidad (Cazuela, Pastel de Choclo, Empanada de Pino, Charquican, Porotos Granados, Completo Italiano, Asado Parrillero, Mote con Huesillos, Humita y Leche Asada).
+   - Verificados los 11 platos servidos en mesa (*_dish.png) y los 20 sprites de preparacion (prep_*.png) en 32x32.
+2. Ingesta e Integracion de Packs desde Assets/_Drop/:
+   - Descomprimido e integrado food_pack_16x16.zip con 188 nuevos sprites de alimentos organizados en Assets/_Projet/Art/Food/Library_FoodPack/food/ con sus respectivos archivos .meta (Point Filter, PPU 16, Sin Compresion).
+   - Descomprimido e integrado roguelike_indoors.zip en Assets/_Projet/Art/Furniture/Library_RoguelikeIndoors/ con spritesheets de mobiliario y paredes interiores.
+3. Compilacion y Estabilidad:
+   - Verificada compilacion con 0 errores y 0 advertencias en Assembly-CSharp.csproj (dotnet build).
+
+---
+
+## Sesión 2026-10-14 (Continuación 2) - Sistema Integral de Conservación de Alimentos, Diferenciación de Carnes (Vacuno, Cerdo, Pollo), Verduras Lavadas y Congeladas, Estaciones de Frío e Higiene, y Ciclo de Compostaje Orgánico
+
+Objetivo solicitado:
+1. Diferenciar claramente los tipos de carnes del juego: Vacuno (Beef), Cerdo (Pork) y Pollo (Chicken), con sus respectivas fases crudas, trozadas/picadas, cocinadas/asadas y congeladas.
+2. Implementar estados de verduras lavadas (higienizadas para cocina con gotitas de agua y brillo de frescura) y congeladas (con escarcha gélida para preservación indefinida).
+3. Diseñar e implementar una lógica profunda de conservación de comida (Food Preservation System) que evite la descomposición de alimentos perecederos mediante frío (Refrigerador y Congelador) y premie la higiene (Fregadero / Lavado).
+4. Implementar las estaciones interactivas de Fregadero (`station_fregadero`) y Refrigerador Industrial (`station_refrigerador`), junto con la interfaz interactiva `PreservationUI`.
+5. Cerrar el ciclo orgánico con la transformación de comida descompuesta a temperatura ambiente en Fertilizante Orgánico para la huerta exterior.
+
+Trabajo ejecutado:
+1. 29 Nuevos Sprites 32x32 de Alta Densidad Pixel Art:
+   - Carnes Domiciliadas:
+     - Vacuno: `ing_carne_vacuno.png` (corte grueso veteado marmolado), `ing_vacuno_picado.png` (molida en pocillo), `ing_vacuno_asado.png` (marcas de parrilla y jugo), `ing_vacuno_congelado.png` (bloque con escarcha).
+     - Cerdo: `ing_carne_cerdo.png` (chuleta rosa tierno con grasa blanca), `ing_cerdo_trozado.png` (dados para guiso), `ing_cerdo_asado.png` (costillar con cuero crujiente dorado), `ing_cerdo_congelado.png` (cerdo congelado).
+     - Pollo: `ing_carne_pollo.png` (trutro crudo de campo con hueso limpio), `ing_pollo_desmenuzado.png` (hebras suaves en cuenco), `ing_pollo_dorado.png` (presa dorada crujiente al horno), `ing_pollo_congelado.png` (presa congelada con hielo).
+   - Verduras Lavadas e Higienizadas (Brillo, destellos y gotas de agua cristalinas):
+     - `ing_tomate_lavado.png`, `ing_choclo_lavado.png`, `ing_palta_lavada.png`, `ing_cebolla_lavada.png`, `ing_lettuce_lavada.png`, `ing_papa_lavada.png`, `ing_zapallo_lavado.png`.
+   - Verduras Congeladas (Escarcha y cristales gélidos criogénicos):
+     - `ing_tomate_congelado.png`, `ing_choclo_congelado.png`, `ing_palta_congelada.png`, `ing_cebolla_congelada.png`, `ing_lettuce_congelada.png`, `ing_papa_congelada.png`, `ing_zapallo_congelado.png`.
+   - Ciclo Orgánico:
+     - `ing_comida_descompuesta.png` (plato con descomposición verdosa mohosa).
+     - `ing_fertilizante_organico.png` (saco de arpillera con abono y brote verde).
+2. Arquitectura de C# y Extensiones de Datos:
+   - `IngredientSO.cs`: Incorporados enums `MeatType` (None, Vacuno, Cerdo, Pollo, Pescado), `PreservationState` (Ambiente, Lavado, Refrigerado, Congelado, Descompuesto), y nuevos estados en `PreparationStage` (LavadoHigienico, CongeladoPreservado) e `IngredientCategory` (Carnico, Conserva).
+   - Añadidos campos `isPerishable`, `shelfLifeSeconds` (12 min base), `washedVariant`, `frozenVariant`, `thawedVariant` y `hygieneBonus`.
+   - `StationSO.cs` y `CraftingRecipeSO.cs`: Añadidos `Fregadero` y `Congelador` a `StationType` y `CraftingStationType`.
+   - `SaveData.cs`: Añadidas listas serializables `ColdStorageItemEntry` y `PerishableTrackerEntry` con migración v4 automática.
+   - `GameEvents.cs`: Añadidos eventos `OnFoodWashed`, `OnFoodFrozen`, `OnFoodThawed`, `OnFoodSpoiled` y `OnColdStorageUpdated`.
+3. Gestor de Preservación (`PreservationManager.cs`):
+   - Monitoreo ambiental en tiempo real con temporizadores de caducidad.
+   - Si no se lavan ni congelan, los perecederos caducan y se transforman en `ing_comida_descompuesta`.
+   - Protección offline: cálculo amortiguado al cargar partida para no castigar al jugador.
+   - Operaciones de lavado en fregadero (+50% duración y bono de higiene en recetas).
+   - Operaciones de ultracongelación (0% deterioro mientras esté congelado).
+   - Descongelación instantánea para cocinar.
+   - Almacenamiento en despensa fría / refrigerador.
+   - Reciclaje de compost: 3x comidas descompuestas -> 1x Fertilizante Orgánico para huerto.
+4. Muebles y Estaciones Interactivas en Escena:
+   - `WashStation.cs`: Fregadero interactivo colocado en cocina (`station_sink_double`).
+   - `ColdStorageStation.cs`: Refrigerador industrial interactivo colocado en cocina (`station_refrigerator_tall`).
+   - `PreservationUI.cs`: Interfaz modal con 3 pestañas dinámicas (Fregadero/Lavado, Congelador/Frío, Compostera/Abono).
+   - Auto-instanciados en `RestaurantBootstrap.cs` y registrados en `Assembly-CSharp.csproj`.
+5. Población de Catálogos y Comerciantes (`AssetDatabasePopulator.cs`):
+   - Bruno vende ahora: Carne de Vacuno, Pulpa de Cerdo, Pollo de Granja, Carne Fresca, Tocino Ahumado, Huevos.
+   - Amelia vende ahora: Refrigerador Industrial ($160) y Fregadero Doble ($120).
+   - Enlazados los ScriptableObjects .asset de todos los insumos, estaciones y muebles en `Assets/_Projet/Resources/`.
+6. Compilación Verificada:
+   - `dotnet build .\Assembly-CSharp.csproj`: 0 advertencias, 0 errores.
+

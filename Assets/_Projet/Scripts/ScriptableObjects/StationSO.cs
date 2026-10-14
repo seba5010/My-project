@@ -4,14 +4,16 @@ namespace VillaDelChef.ScriptableObjects
 {
     public enum StationType
     {
-        Cocina,
-        Parrilla,
-        Horno,
-        Freidora,
-        Cafetera,
-        MesaPreparacion,
-        Refrigerador,
-        MesaEntrega
+        Cocina = 0,
+        Parrilla = 1,
+        Horno = 2,
+        Freidora = 3,
+        Cafetera = 4,
+        MesaPreparacion = 5,
+        Refrigerador = 6,
+        MesaEntrega = 7,
+        Fregadero = 8,
+        Congelador = 9
     }
 
     [CreateAssetMenu(fileName = "NewStation", menuName = "VillaDelChef/Station")]

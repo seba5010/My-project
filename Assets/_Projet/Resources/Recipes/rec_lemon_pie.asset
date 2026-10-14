@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_lemon_pie
   recipeName: "Pie de Lim\xF3n Merengado"
   icon: {fileID: 21300000, guid: 72da4b53351223c40a5189a0f225cfca, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 3ba1aa549ec65e9580e3fc437386522b, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: e32f67b1794781b44afaa89c9f088cf7, type: 3}
   category: 0
   rarity: 0

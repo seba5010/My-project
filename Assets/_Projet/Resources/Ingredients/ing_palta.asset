@@ -16,6 +16,11 @@ MonoBehaviour:
   ingredientName: Palta Hass
   description: Ingrediente tradicional chileno para recetas criollas.
   category: 0
+  icon: {fileID: 21300000, guid: 71968746d24290f70967b95fe5ad46da, type: 3}
+  preparationStage: 0
+  nextStage: {fileID: 11400000, guid: 270a4cb49dd4503e883552d9ad79cb03, type: 2}
+  previousStage: {fileID: 0}
+  stageSprites: []
   icon: {fileID: 21300000, guid: 35eb25f9c282244fa6a4dddd60f0df32, type: 3}
   buyPrice: 10
   sellPrice: 5

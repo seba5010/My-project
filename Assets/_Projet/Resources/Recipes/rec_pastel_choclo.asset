@@ -15,18 +15,17 @@ MonoBehaviour:
   recipeID: rec_pastel_choclo
   recipeName: "Pastel de Choclo en Greda"
   icon: {fileID: 21300000, guid: f9188a7b43a17680c2c2eceaf6b0bf5f, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: f9188a7b43a17680c2c2eceaf6b0bf5f, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 7b76bb7e7d1853b59fb4c04e30b8385f, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: cc9348c2a87552bcb66e466394e6e16f, type: 3}
   category: 0
   rarity: 1
   requiredStation: 2
   requiredIngredients:
-  - ingredient: {fileID: 11400000, guid: e4742864b2eba34c117cc0be78a60ce8, type: 2}
+  - ingredient: {fileID: 11400000, guid: 5e6064f6029558738bba49711f8bcb69, type: 2}
     amount: 2
-  - ingredient: {fileID: 11400000, guid: 078b5dcd7363ed94ba632a53701d1b86, type: 2}
+  - ingredient: {fileID: 11400000, guid: 7df035fe2dd857ccafeb2884d9b9b999, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: 010a2bfdade38194bb55ff1f9c7fb26d, type: 2}
-    amount: 1
-  - ingredient: {fileID: 11400000, guid: 85ae1362544451e42dd0e4c18acbcd7b, type: 2}
     amount: 1
   cookTimeSeconds: 20
   sellPrice: 280

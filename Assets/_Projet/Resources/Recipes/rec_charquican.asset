@@ -15,7 +15,8 @@ MonoBehaviour:
   recipeID: rec_charquican
   recipeName: "Charquicán con Huevo Frito"
   icon: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: fc5cf2509a695ef7b0847c5c1f70681c, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 21b50dba1732530c981b1210a9dd354a, type: 3}
   category: 0
   rarity: 1
   requiredStation: 0
@@ -27,6 +28,8 @@ MonoBehaviour:
   - ingredient: {fileID: 11400000, guid: e6282eccd45469111dddbede72ee8590, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: 010a2bfdade38194bb55ff1f9c7fb26d, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
     amount: 1
   cookTimeSeconds: 16
   sellPrice: 220

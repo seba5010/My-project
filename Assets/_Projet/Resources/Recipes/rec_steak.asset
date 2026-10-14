@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_steak
   recipeName: Bife de Lomo Jugoso
   icon: {fileID: 21300000, guid: 202d3f8a6e2414f43a6ecf6e4a3e763f, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 2e757bda04d656f9956ccf4f356c9d18, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 8df569c3fe435c04fa452c1395f7cb4e, type: 3}
   category: 0
   rarity: 0

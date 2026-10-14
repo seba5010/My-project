@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_pino_carne
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_pino_carne
+  ingredientName: "Pino Tradicional Chileno"
+  description: "Pino jugoso salteado de carne picada y cebolla con comino y orégano de campo."
+  category: 2
+  icon: {fileID: 21300000, guid: 70c39b8ed4cf476c74b080e2a1bc1900, type: 3}
+  preparationStage: 3
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 28
+  sellPrice: 14
+  unlockLevel: 1

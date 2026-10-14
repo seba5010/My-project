@@ -15,14 +15,15 @@ MonoBehaviour:
   recipeID: rec_porotos_granados
   recipeName: "Porotos Granados con Mazamorra"
   icon: {fileID: 21300000, guid: 300b122b9de694ba6df7a680cebb96e1, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 300b122b9de694ba6df7a680cebb96e1, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: a96e143cdd4756f69afce2c81b760e1e, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 18acd95bd77f5b7ba46d43030f6a3eb4, type: 3}
   category: 0
   rarity: 1
   requiredStation: 0
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 2a0afed200959870a95e1d138c3961a5, type: 2}
     amount: 2
-  - ingredient: {fileID: 11400000, guid: e4742864b2eba34c117cc0be78a60ce8, type: 2}
+  - ingredient: {fileID: 11400000, guid: 5e6064f6029558738bba49711f8bcb69, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: e6282eccd45469111dddbede72ee8590, type: 2}
     amount: 1

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_palta_lavada
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_palta_lavada
+  ingredientName: "Palta Hass Lavada"
+  description: "Palta limpia con piel higienizada para un corte seguro en tabla."
+  category: 0
+  icon: {fileID: 21300000, guid: e14772a9ed5d48c9a85972d86dfcbbae, type: 3}
+  meatType: 0
+  preservationState: 1
+  isPerishable: 1
+  shelfLifeSeconds: 1080
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 11400000, guid: 2a72891a63f647498e9840e2874f5ff7, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 15
+  preparationStage: 4
+  nextStage: {fileID: 11400000, guid: 270a4cb49dd4503e883552d9ad79cb03, type: 2}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 12
+  sellPrice: 6
+  unlockLevel: 1

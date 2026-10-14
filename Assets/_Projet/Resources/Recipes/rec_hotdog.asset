@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_hotdog
   recipeName: Hot Dog Americano
   icon: {fileID: 21300000, guid: 66189e681261a9744a7adec38e2069bf, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: b117c35262545f8cbecf468186240a0c, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 13085de29b53d9e44a304aa8130d0c7b, type: 3}
   category: 0
   rarity: 0

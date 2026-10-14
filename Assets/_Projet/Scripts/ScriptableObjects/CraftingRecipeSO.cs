@@ -5,11 +5,13 @@ namespace VillaDelChef.ScriptableObjects
 {
     public enum CraftingStationType
     {
-        Molino,             // Molienda de granos/trigo a harina
-        MesaAmasado,        // Amasado de pan, pizza, pastas
-        Procesador,         // Triturado de salsas, purés, dips
-        PrensaLactea,       // Maduración de quesos, mantequillas
-        MarmitaDulce        // Mermeladas, jaleas, jarabes dulces
+        Molino = 0,             // Molienda de granos/trigo a harina
+        MesaAmasado = 1,        // Amasado de pan, pizza, pastas
+        Procesador = 2,         // Triturado de salsas, purés, dips
+        PrensaLactea = 3,       // Maduración de quesos, mantequillas
+        MarmitaDulce = 4,       // Mermeladas, jaleas, jarabes dulces
+        FregaderoLavado = 5,    // Lavado e higienización de verduras de huerta
+        CongeladorPreservacion = 6 // Congelación y conservación criogénica
     }
 
     [CreateAssetMenu(fileName = "NewCraftRecipe", menuName = "VillaDelChef/Crafting Recipe")]

@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_waffle
   recipeName: Waffles con Frutas
   icon: {fileID: 21300000, guid: 03193a36ca762094198cf0bbe5bd4f68, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 784f5deff0445a7bac1778b6ac51a89e, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: ebc6e527f7f105b41aa0113b3caa62ba, type: 3}
   category: 0
   rarity: 0

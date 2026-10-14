@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_burger
   recipeName: "Hamburguesa Cl\xE1sica"
   icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: f54a3c3b0614582dbdb838e13cbf0f7e, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 8acffe6a2794d7749a1dcb0df0650dc8, type: 3}
   category: 0
   rarity: 0

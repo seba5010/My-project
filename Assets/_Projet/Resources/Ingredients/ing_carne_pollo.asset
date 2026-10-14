@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_carne_pollo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_carne_pollo
+  ingredientName: "Carne de Pollo de Granja"
+  description: "Presa y trutro de pollo fresco criado en el campo de la villa."
+  category: 4
+  icon: {fileID: 21300000, guid: a91811ff240a42d0bec8c2e51114d97c, type: 3}
+  meatType: 3
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 11400000, guid: 7825c451896d46f884f61d3947cb21e7, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  preparationStage: 0
+  nextStage: {fileID: 11400000, guid: 3b6722fb08eb433a9b3e9351ee3b91b8, type: 2}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 14
+  sellPrice: 7
+  unlockLevel: 1

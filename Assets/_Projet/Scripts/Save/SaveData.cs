@@ -67,9 +67,26 @@ namespace VillaDelChef.Save
     }
 
     [Serializable]
+    public class ColdStorageItemEntry
+    {
+        public string itemID;
+        public int amount;
+        public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
+        public long storedTimestampSeconds;
+    }
+
+    [Serializable]
+    public class PerishableTrackerEntry
+    {
+        public string itemID;
+        public float freshnessTimerSeconds;
+        public long lastUpdateTimestampSeconds;
+    }
+
+    [Serializable]
     public class SaveData
     {
-        public int saveVersion = 3;
+        public int saveVersion = 4;
 
         // Player stats
         public int coins = 250;
@@ -97,6 +114,10 @@ namespace VillaDelChef.Save
 
         // Inventory
         public List<InventoryItemEntry> inventory = new List<InventoryItemEntry>();
+
+        // Food Preservation & Cold Storage
+        public List<ColdStorageItemEntry> coldStorageInventory = new List<ColdStorageItemEntry>();
+        public List<PerishableTrackerEntry> perishableTrackers = new List<PerishableTrackerEntry>();
 
         // Recipes unlocked
         public List<string> unlockedRecipes = new List<string>();

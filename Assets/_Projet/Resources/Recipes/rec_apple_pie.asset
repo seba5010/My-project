@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_apple_pie
   recipeName: Pie de Manzana Horneado
   icon: {fileID: 21300000, guid: 5bdefd35ed6f63246988b935d6ecb439, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 90db89d31ef65913a4d8f21760d990dc, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: d0915367fc1958f42bac7ebd147cbe0e, type: 3}
   category: 0
   rarity: 0

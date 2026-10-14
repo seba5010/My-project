@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_vacuno_congelado
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_vacuno_congelado
+  ingredientName: "Vacuno Congelado"
+  description: "Bloque de vacuno ultracongelado en frío criogénico. No caduca mientras se mantenga congelado."
+  category: 5
+  icon: {fileID: 21300000, guid: 55b5226289274b838feb649134b51528, type: 3}
+  meatType: 1
+  preservationState: 3
+  isPerishable: 0
+  shelfLifeSeconds: 999999
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 11400000, guid: d3de91af91cf4032814e492172fe085b, type: 2}
+  hygieneBonus: 0
+  preparationStage: 5
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 18
+  sellPrice: 8
+  unlockLevel: 1

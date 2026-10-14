@@ -87,5 +87,21 @@ namespace VillaDelChef.Core
         // Frenzy Mode (Idea 2)
         public static event Action<bool, float> OnFrenzyModeChanged; // (isActive, duration)
         public static void TriggerFrenzyModeChanged(bool isActive, float duration) => OnFrenzyModeChanged?.Invoke(isActive, duration);
+
+        // Food Preservation & Hygiene System
+        public static event Action<string, string, int> OnFoodWashed;
+        public static void TriggerFoodWashed(string rawItemID, string washedItemID, int amount) => OnFoodWashed?.Invoke(rawItemID, washedItemID, amount);
+
+        public static event Action<string, string, int> OnFoodFrozen;
+        public static void TriggerFoodFrozen(string itemID, string frozenItemID, int amount) => OnFoodFrozen?.Invoke(itemID, frozenItemID, amount);
+
+        public static event Action<string, string, int> OnFoodThawed;
+        public static void TriggerFoodThawed(string frozenItemID, string thawedItemID, int amount) => OnFoodThawed?.Invoke(frozenItemID, thawedItemID, amount);
+
+        public static event Action<string, int> OnFoodSpoiled;
+        public static void TriggerFoodSpoiled(string itemID, int amount) => OnFoodSpoiled?.Invoke(itemID, amount);
+
+        public static event Action OnColdStorageUpdated;
+        public static void TriggerColdStorageUpdated() => OnColdStorageUpdated?.Invoke();
     }
 }

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_choclo_congelado
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_choclo_congelado
+  ingredientName: "Choclo Congelado"
+  description: "Choclo dulce conservado en frío para mantener su dulzura natural."
+  category: 5
+  icon: {fileID: 21300000, guid: 92648969d20046ea8d72bee18954aec4, type: 3}
+  meatType: 0
+  preservationState: 3
+  isPerishable: 0
+  shelfLifeSeconds: 999999
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 11400000, guid: 50b133f8b51649f98ebd6d99635ea1d4, type: 2}
+  hygieneBonus: 0
+  preparationStage: 5
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 9
+  sellPrice: 4
+  unlockLevel: 1

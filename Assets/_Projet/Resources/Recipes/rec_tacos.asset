@@ -15,6 +15,7 @@ MonoBehaviour:
   recipeID: rec_tacos
   recipeName: Tacos con Carne y Queso
   icon: {fileID: 21300000, guid: f0641148e6c23994cba0399745dd10b9, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 37d9520551a65d188eb8d8ae1da8c985, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: ac476d5a19dd50547a615bc1572989d2, type: 3}
   category: 0
   rarity: 0

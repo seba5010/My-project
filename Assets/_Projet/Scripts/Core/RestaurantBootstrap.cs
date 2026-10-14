@@ -128,6 +128,16 @@ namespace VillaDelChef.Core
                 var fzUIObj = new GameObject("FrenzyUI");
                 fzUIObj.AddComponent<VillaDelChef.UI.FrenzyUI>();
             }
+            if (FindAnyObjectByType<VillaDelChef.Managers.PreservationManager>() == null)
+            {
+                var pmObj = new GameObject("PreservationManager");
+                pmObj.AddComponent<VillaDelChef.Managers.PreservationManager>();
+            }
+            if (FindAnyObjectByType<VillaDelChef.UI.PreservationUI>() == null)
+            {
+                var pUIObj = new GameObject("PreservationUI");
+                pUIObj.AddComponent<VillaDelChef.UI.PreservationUI>();
+            }
 
             // Ensure camera has CameraController2D
             Camera mainCam = Camera.main;
@@ -225,6 +235,8 @@ namespace VillaDelChef.Core
             Sprite wallBorderSprite = GetOrCreateFallbackSprite("Construction/border_restaurant_wall.png", () => CreatePixelSprite(16, 16, new Color(0.40f, 0.25f, 0.15f), true));
             Sprite shopStallSprite = GetOrCreateFallbackSprite("Exterior/shop_market_stall.png", () => CreatePixelSprite(48, 48, new Color(0.85f, 0.25f, 0.25f), true));
             Sprite millSprite = GetOrCreateFallbackSprite("Kitchen/station_mill.png", () => CreatePixelSprite(32, 32, new Color(0.55f, 0.55f, 0.58f), true));
+            Sprite processorSprite = GetOrCreateFallbackSprite("Furniture/Kitchen/Stations/station_prep_table_wood.png", "Furniture/Kitchen/Stations/station_stove_dual.png", () => CreatePixelSprite(32, 32, new Color(0.65f, 0.45f, 0.30f), true));
+            Sprite doughTableSprite = GetOrCreateFallbackSprite("Furniture/Kitchen/Stations/station_prep_table_steel.png", "Furniture/Tables/table_wood.png", () => CreatePixelSprite(32, 32, new Color(0.75f, 0.75f, 0.78f), true));
 
             Sprite tableSprite = GetOrCreateFallbackSprite("Furniture/Tables/table_wood.png", () => CreatePixelSprite(32, 32, new Color(0.58f, 0.35f, 0.20f), true));
             Sprite chairSprite = GetOrCreateFallbackSprite("Furniture/Chairs/chair_wood.png", () => CreatePixelSprite(16, 16, new Color(0.70f, 0.45f, 0.25f), true));
@@ -565,8 +577,10 @@ namespace VillaDelChef.Core
             // Physical Specialist Vendor Buildings in garden exterior / market boulevard (y = 20)
             SpawnSpecialistVendorBuildings(shopStallSprite);
 
-            // Crafting Station: Molino de Grano next to the garden
+            // Crafting Stations: Molino, Procesador de Alimentos y Mesa de Amasado en el área de preparación exterior
             SpawnCraftingStation(CraftingStationType.Molino, "Molino de Grano", new Vector2Int(12, 17), millSprite);
+            SpawnCraftingStation(CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(14, 17), processorSprite);
+            SpawnCraftingStation(CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(16, 17), doughTableSprite);
 
             // Helper Worker inside the kitchen
             if (WorkerManager.Instance != null)

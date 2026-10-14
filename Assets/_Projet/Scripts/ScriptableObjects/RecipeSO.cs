@@ -34,6 +34,7 @@ namespace VillaDelChef.ScriptableObjects
         public string recipeID;
         public string recipeName;
         public Sprite icon;
+        public Sprite cookingPhaseSprite;
         public Sprite finishedDishSprite;
         public RecipeCategory category = RecipeCategory.PlatoPrincipal;
         public RecipeRarity rarity = RecipeRarity.Comun;

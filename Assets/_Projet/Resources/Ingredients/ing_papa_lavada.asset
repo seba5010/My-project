@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_papa_lavada
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_papa_lavada
+  ingredientName: "Papa de Campo Lavada"
+  description: "Papas lavadas de piel limpia y dorada, listas para pelar y hervir."
+  category: 0
+  icon: {fileID: 21300000, guid: f5404875071846bd86b631def85229c9, type: 3}
+  meatType: 0
+  preservationState: 1
+  isPerishable: 1
+  shelfLifeSeconds: 1200
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 11400000, guid: 030ebc2007954cf4844dcf82f3bcf1a6, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 10
+  preparationStage: 4
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 7
+  sellPrice: 3
+  unlockLevel: 1
