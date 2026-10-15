@@ -228,12 +228,13 @@ namespace VillaDelChef.Crafting
             }
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
             if (CraftingManager.Instance != null)
             {
                 CraftingManager.Instance.UnregisterStation(this);
             }
+            base.OnDestroy();
         }
     }
 }

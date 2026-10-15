@@ -20,8 +20,9 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
+  maxDinersCapacity: 2
   cost: 60
   sellPrice: 30
   unlockLevel: 2
   comfortRating: 5
-  description: "Mesa compacta de 1x1 con pedestal de hierro forjado y tablero de mármol."
+  description: "Mesa bistr\xF3 compacta de 1x1 para 1 a 2 comensales, con pedestal de hierro forjado y tablero de m\xE1rmol pulido."

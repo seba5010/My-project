@@ -20,8 +20,9 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 2
   sizeY: 2
+  maxDinersCapacity: 4
   cost: 85
   sellPrice: 42
   unlockLevel: 1
   comfortRating: 5
-  description: "Mesa de café para terraza con borde de ratán tejido y listones de teca natural."
+  description: "Mesa de terraza de 2x2 para hasta 4 comensales, con borde de rat\xE1n tejido y listones de teca natural."

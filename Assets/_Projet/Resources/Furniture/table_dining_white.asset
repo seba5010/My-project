@@ -20,8 +20,9 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 2
   sizeY: 2
+  maxDinersCapacity: 4
   cost: 130
   sellPrice: 65
   unlockLevel: 3
   comfortRating: 8
-  description: "Mesa de alta cocina con mantel blanco impecable y elegante corredor burdeo."
+  description: "Mesa de gran gala de 2x2 para hasta 4 comensales, con mantel blanco impecable y elegante corredor burdeo."

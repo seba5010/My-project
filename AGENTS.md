@@ -134,6 +134,13 @@ Si una escena de gameplay se ejecuta sola en el editor sin pasar por `00_Boot`:
 - **Regla de Exclusión Dinámica**: El Player y el Helper activo están excluidos del pool de clientes. Si el helper cambia, el helper anterior vuelve a ser cliente elegible y el nuevo pasa a ser helper.
 - **Separación de Responsabilidades**: `CharacterSO` define la apariencia e identidad visual. `CustomerSO` define el comportamiento de juego (arquetipo, paciencia, propina, reputación, XP).
 
+### 4.6. Capacidad de Mesas y Comensales (Mecánica de Dimensiones y Sillas)
+El tamaño físico de una mesa en la cuadrícula (`GridManager`) dicta estrictamente la **capacidad máxima de comensales** (`Capacity` / `maxDinersCapacity`) y la cantidad de sillas adyacentes vinculables:
+- **Mesa Bistró Pequeña (1x1)**: Capacidad para **1 a 2 comensales**. Diseñada para clientes individuales o parejas en citas rápidas. Admite hasta 2 sillas en lados opuestos o adyacentes.
+- **Mesa Estándar de Comedor / Redonda / Terraza (2x2)**: Capacidad para **hasta 4 comensales**. Superficie de 64x64 px (2x2 casillas de grilla). Permite colocar y enlazar automáticamente hasta 4 sillas alrededor de su perímetro (Norte, Sur, Este, Oeste).
+- **Mesa Larga / Banquete Familiar (3x2 o 4x2)**: Capacidad para **6 a 8 comensales**. Diseñada para grupos comensales numerosos (`CustomerPartyController`) que asisten juntos al restaurante.
+- **Lógica de Vinculación Automática (`AutoDetectAdjacentChairs` / `AutoDetectAdjacentTable`)**: Al colocar o mover una mesa o silla en el modo construcción (`BuildManager`) o al inicializar la escena (`Table.Start`), el sistema escanea el perímetro exterior contiguo en la grilla y asocia las sillas automáticamente a la mesa más cercana hasta agotar su capacidad física. Si la mesa se retira o destruye, las sillas se desvinculan limpiamente.
+
 ---
 
 ## 5. Herramientas del Editor (Menú Superior en Unity)

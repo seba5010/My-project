@@ -25,8 +25,101 @@ namespace VillaDelChef.Restaurant
         public bool CanInteract => true;
         public void Interact() { }
 
-        [Header("Chairs")]
+        [Header("Chairs & Capacity")]
         public List<Chair> chairs = new List<Chair>();
+
+        /// <summary>
+        /// Capacidad máxima de comensales que puede admitir esta mesa según su tamaño y configuración.
+        /// El tamaño de la mesa en la grilla define la cantidad máxima de personas / sillas asociables:
+        /// - 1x1 (Mesa Bistró pequeña): 1 a 2 comensales.
+        /// - 2x2 (Mesa estándar de comedor / redonda / terraza): hasta 4 comensales.
+        /// - 3x2 / 4x2 (Mesas largas de banquete): 6 a 8 comensales.
+        /// </summary>
+        public int Capacity
+        {
+            get
+            {
+                if (furnitureData != null && furnitureData.maxDinersCapacity > 0)
+                {
+                    return furnitureData.maxDinersCapacity;
+                }
+                // Fallback automático derivado de dimensiones físicas en la grilla
+                int w = CurrentSizeX;
+                int h = CurrentSizeY;
+                if (w <= 1 && h <= 1) return 2;
+                return Mathf.Max(2, (w + h) * 2 - 4 + 2); // 2x2 -> 4; 3x2 -> 6; 4x2 -> 8
+            }
+        }
+
+        private void Start()
+        {
+            AutoDetectAdjacentChairs();
+        }
+
+        public override void Setup(FurnitureSO data, Vector2Int pos, int rotation = 0)
+        {
+            base.Setup(data, pos, rotation);
+            AutoDetectAdjacentChairs();
+        }
+
+        public bool RegisterChair(Chair chair)
+        {
+            if (chair == null) return false;
+            if (chairs.Contains(chair)) return true;
+            if (chairs.Count >= Capacity) return false;
+
+            chairs.Add(chair);
+            chair.attachedTable = this;
+            return true;
+        }
+
+        public void UnregisterChair(Chair chair)
+        {
+            if (chair == null) return;
+            if (chairs.Contains(chair))
+            {
+                chairs.Remove(chair);
+                if (chair.attachedTable == this) chair.attachedTable = null;
+            }
+        }
+
+        /// <summary>
+        /// Escanea el perímetro contiguo a la mesa en el GridManager para vincular sillas adyacentes
+        /// automáticamente hasta alcanzar la capacidad máxima (Capacity) de la mesa.
+        /// </summary>
+        public void AutoDetectAdjacentChairs()
+        {
+            if (GridManager.Instance == null) return;
+
+            chairs.RemoveAll(c => c == null);
+
+            int startX = gridPosition.x;
+            int startY = gridPosition.y;
+            int width = CurrentSizeX;
+            int height = CurrentSizeY;
+
+            // Revisar todo el perímetro exterior (1 casilla de distancia alrededor de la mesa)
+            for (int x = startX - 1; x <= startX + width; x++)
+            {
+                for (int y = startY - 1; y <= startY + height; y++)
+                {
+                    // Saltar celdas interiores ocupadas por la propia mesa
+                    if (x >= startX && x < startX + width && y >= startY && y < startY + height)
+                        continue;
+
+                    if (chairs.Count >= Capacity) return;
+
+                    var cell = GridManager.Instance.GetCell(x, y);
+                    if (cell != null && cell.occupyingObject is Chair chair)
+                    {
+                        if (chair.attachedTable == null || chair.attachedTable == this)
+                        {
+                            RegisterChair(chair);
+                        }
+                    }
+                }
+            }
+        }
 
         [Header("Plates Spot")]
         public Transform dishSpot;
@@ -75,6 +168,8 @@ namespace VillaDelChef.Restaurant
         public bool CanAccommodateParty(int partySize)
         {
             if (isReserved || needsCleaning || isCleaningReserved || tableState != TableState.Available) return false;
+            if (partySize > Capacity) return false;
+
             int availableChairs = 0;
             foreach (var chair in chairs)
             {
@@ -271,6 +366,19 @@ namespace VillaDelChef.Restaurant
                 sr.sprite = Sprite.Create(tex, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 16);
             }
             dirtyIndicator.SetActive(true);
+        }
+
+        protected override void OnDestroy()
+        {
+            foreach (var chair in chairs)
+            {
+                if (chair != null && chair.attachedTable == this)
+                {
+                    chair.attachedTable = null;
+                }
+            }
+            chairs.Clear();
+            base.OnDestroy();
         }
     }
 }

@@ -20,8 +20,9 @@ MonoBehaviour:
   allowedZones: 0100000006000000i
   sizeX: 2
   sizeY: 2
+  maxDinersCapacity: 4
   cost: 110
   sellPrice: 55
   unlockLevel: 2
   comfortRating: 7
-  description: "Mesa circular de caoba oscura con veteado concéntrico pulido y patas de garra."
+  description: "Mesa circular de caoba noble de 2x2 para hasta 4 comensales, con fino veteado conc\xE9ntrico y patas talladas."
