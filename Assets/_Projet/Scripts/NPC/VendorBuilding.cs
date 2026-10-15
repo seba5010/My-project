@@ -79,13 +79,35 @@ namespace VillaDelChef.NPC
             }
             if (floatingSign != null)
             {
-                var tm = floatingSign.GetComponent<TextMesh>();
+                var tm = floatingSign.GetComponentInChildren<TextMesh>();
                 if (tm != null)
                 {
-                    tm.text = unlocked ? $"🛒 {shopName}\n[Tocar]" : $"🔒 {shopName}\n[Nivel {unlockLevelRequirement}]";
-                    tm.color = unlocked ? new Color(1f, 0.92f, 0.35f) : new Color(0.85f, 0.85f, 0.85f, 0.7f);
+                    string shortTitle = GetShortCategoryTitle();
+                    string specialist = (npcData != null) ? npcData.npcName : "";
+                    if (unlocked)
+                    {
+                        tm.text = $"{shortTitle}\n{specialist}";
+                        tm.color = new Color(1f, 0.93f, 0.55f);
+                    }
+                    else
+                    {
+                        tm.text = $"🔒 {shortTitle}\n[Nivel {unlockLevelRequirement}]";
+                        tm.color = new Color(0.85f, 0.85f, 0.85f, 0.85f);
+                    }
                 }
             }
+        }
+
+        private string GetShortCategoryTitle()
+        {
+            if (shopID.Contains("marina")) return "🐟 Pescadería";
+            if (shopID.Contains("bruno")) return "🥩 Carnicería";
+            if (shopID.Contains("elena")) return "🌱 Huerto";
+            if (shopID.Contains("tomas")) return "🥖 Panadería";
+            if (shopID.Contains("amelia")) return "🍳 Cocina Pro";
+            if (shopID.Contains("lucas")) return "🪑 Carpintería";
+            if (shopID.Contains("sofia")) return "🌸 Botánica";
+            return "🏪 Puesto";
         }
 
         public void Interact()
@@ -181,19 +203,42 @@ namespace VillaDelChef.NPC
 
             floatingSign = new GameObject("Sign_Indicator");
             floatingSign.transform.SetParent(transform, false);
-            floatingSign.transform.localPosition = new Vector3(0f, 1.8f, 0f);
+            floatingSign.transform.localPosition = new Vector3(0f, 1.85f, 0f);
 
-            TextMesh tm = floatingSign.AddComponent<TextMesh>();
-            tm.text = $"🛒 {shopName}\n[Tocar]";
-            tm.characterSize = 0.11f;
-            tm.fontSize = 24;
+            // Wooden sign board graphic
+            Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")
+                ?? Resources.Load<Sprite>("sign_stall_wood");
+#if UNITY_EDITOR
+            if (signBoardSprite == null)
+            {
+                signBoardSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/sign_stall_wood.png");
+            }
+#endif
+            if (signBoardSprite != null)
+            {
+                SpriteRenderer signSR = floatingSign.AddComponent<SpriteRenderer>();
+                signSR.sprite = signBoardSprite;
+                signSR.sortingOrder = 24;
+                floatingSign.transform.localScale = new Vector3(1.4f, 1.25f, 1f);
+            }
+
+            // Text on top of the wooden board
+            GameObject textChild = new GameObject("SignText");
+            textChild.transform.SetParent(floatingSign.transform, false);
+            textChild.transform.localPosition = new Vector3(0f, -0.05f, 0f);
+
+            TextMesh tm = textChild.AddComponent<TextMesh>();
+            tm.characterSize = 0.052f;
+            tm.fontSize = 22;
+            tm.fontStyle = FontStyle.Bold;
             tm.alignment = TextAlignment.Center;
             tm.anchor = TextAnchor.MiddleCenter;
-            tm.color = new Color(1f, 0.92f, 0.35f);
+            tm.color = new Color(1f, 0.93f, 0.55f);
 
-            MeshRenderer mr = floatingSign.GetComponent<MeshRenderer>();
+            MeshRenderer mr = textChild.GetComponent<MeshRenderer>();
             mr.sortingOrder = 25;
         }
+
 
         private void OnMouseDown()
         {

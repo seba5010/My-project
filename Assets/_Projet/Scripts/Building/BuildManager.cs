@@ -88,7 +88,7 @@ namespace VillaDelChef.Building
             currentRotation = (currentRotation + 90) % 360;
             if (ghostPreviewInstance != null)
             {
-                ghostPreviewInstance.transform.rotation = Quaternion.Euler(0f, 0f, currentRotation);
+                UpdateGhostVisuals();
                 UpdateGhostPosition(currentHoverGrid);
             }
         }
@@ -134,8 +134,8 @@ namespace VillaDelChef.Building
             int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.sizeX : selectedFurniture.sizeY;
             int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.sizeY : selectedFurniture.sizeX;
 
-            // Verify navigation safety: do not block critical restaurant pathways
-            if (!ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
+            // Verify navigation safety: do not block critical restaurant pathways (floors never block)
+            if (selectedFurniture.category != FurnitureCategory.Piso && !ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
             {
                 Debug.LogWarning("[BuildManager] Este objeto bloquearía el paso.");
                 if (GridManager.Instance != null)
@@ -145,6 +145,7 @@ namespace VillaDelChef.Building
                 }
                 return false;
             }
+
 
             // If buying new object, check economy
             if (movingObject == null)
@@ -245,9 +246,30 @@ namespace VillaDelChef.Building
 
             ghostPreviewInstance = new GameObject("GhostPreview");
             SpriteRenderer sr = ghostPreviewInstance.AddComponent<SpriteRenderer>();
-            sr.sprite = selectedFurniture.shopIcon;
             sr.sortingOrder = 100;
-            ghostPreviewInstance.transform.rotation = Quaternion.Euler(0f, 0f, currentRotation);
+            UpdateGhostVisuals();
+        }
+
+        private void UpdateGhostVisuals()
+        {
+            if (ghostPreviewInstance == null || selectedFurniture == null) return;
+            SpriteRenderer sr = ghostPreviewInstance.GetComponentInChildren<SpriteRenderer>();
+            if (sr == null) return;
+
+            bool flipX;
+            Sprite dirSprite = selectedFurniture.GetDirectionalSprite(currentRotation, out flipX);
+            if (dirSprite != null)
+            {
+                sr.sprite = dirSprite;
+                sr.flipX = flipX;
+                ghostPreviewInstance.transform.rotation = Quaternion.identity;
+            }
+            else
+            {
+                sr.sprite = selectedFurniture.shopIcon;
+                sr.flipX = false;
+                ghostPreviewInstance.transform.rotation = Quaternion.Euler(0f, 0f, currentRotation);
+            }
         }
 
         private bool ValidateNavigationSafety(int startX, int startY, int sizeX, int sizeY)

@@ -143,6 +143,20 @@ El tamaño físico de una mesa en la cuadrícula (`GridManager`) dicta estrictam
 
 ---
 
+### 4.7. Mobiliario y Estaciones de Cocina Multidireccionales
+- **Desacoplamiento Estricto de Rotación 2D**:
+  - **NUNCA** rotar GameObjects de mobiliario o estaciones en el eje Z (`Quaternion.Euler(0, 0, Z)`) para orientarlos en el restaurante. En perspectiva top-down / isométrica 3/4, una rotación de 180° pone los muebles de cabeza (patas arriba) y hace flotar las sombras de suelo.
+  - La rotación lógica en grilla (`GridObject.rotation = 0, 90, 180, 270`) debe comunicarse mediante `GridObject.ApplyRotationVisuals(rotation)`, manteniendo siempre `transform.rotation = Quaternion.identity` e intercambiando el sprite activo en el `SpriteRenderer` (`spriteFront`, `spriteBack`, `spriteSideRight`) con `sr.flipX = true` para orientaciones hacia el oeste (270°).
+- **Convención Canónica de Nombres y Estándar de Sprites**:
+  - Todo mueble o estación debe contar con 3 variantes de sprite:
+    - `[nombre].png` (Frente / 0° / Sur)
+    - `[nombre]_back.png` (Espalda / 180° / Norte)
+    - `[nombre]_side.png` (Perfil Lateral / 90° Este y 270° Oeste con flipX)
+  - PPU Estricto: Sillas y Mesas `PPU = 32`. Estaciones de Cocina y Mostradores `PPU = 16`. NPCs `PPU = 100`.
+- **Auto-Facing Inteligente de Sillas (`Chair.UpdateChairFacing`)**:
+  - Las sillas adyacentes a una mesa detectan automáticamente la posición del centro de la mesa y adoptan la orientación cardinal correspondiente (la silla al sur se orienta de espaldas a la cámara mirando hacia la mesa; las sillas laterales se orientan de perfil; la silla al norte mira de frente hacia el sur).
+- **Extensión de Nuevos Muebles**: Al crear cualquier nuevo ScriptableObject derivado de `FurnitureSO` o `StationSO`, es obligatorio enlazar sus sprites frontales, traseros y laterales en el Inspector o vía código antes de instanciarlos en escena.
+
 ## 5. Herramientas del Editor (Menú Superior en Unity)
 
 Dentro de la barra de menú de Unity, bajo **`Tools > Villa del Chef/`**:

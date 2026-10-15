@@ -28,6 +28,10 @@ namespace VillaDelChef.EditorTools
                 {
                     importer.spritePixelsPerUnit = 32;
                 }
+                else if (assetPath.Contains("Characters/NPC") && !assetPath.Contains("portrait_"))
+                {
+                    importer.spritePixelsPerUnit = 100;
+                }
                 else
                 {
                     importer.spritePixelsPerUnit = 16;
@@ -58,6 +62,10 @@ namespace VillaDelChef.EditorTools
                         if (path.Contains("PreparedDishes") || path.Contains("PreparedFood") || path.Contains("UI") || path.Contains("Furniture/Chairs") || path.Contains("Furniture/Tables"))
                         {
                             importer.spritePixelsPerUnit = 32;
+                        }
+                        else if (path.Contains("Characters/NPC") && !path.Contains("portrait_"))
+                        {
+                            importer.spritePixelsPerUnit = 100;
                         }
                         else
                         {

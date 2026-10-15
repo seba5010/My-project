@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Silla Acolchada Zafiro
   category: 1
   shopIcon: {fileID: 21300000, guid: 01452ee22673e4680afd43ef3d13c538, type: 3}
+  spriteFront: {fileID: 21300000, guid: 01452ee22673e4680afd43ef3d13c538, type: 3}
+  spriteBack: {fileID: 21300000, guid: 51d1c06ce6d75d6bb1330d7b27102c11, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: c0114896cbb6e7409092dfb49d0934d9, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1

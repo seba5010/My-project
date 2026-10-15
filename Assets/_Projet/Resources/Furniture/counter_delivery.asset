@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Mesa de Entrega
   category: 3
   shopIcon: {fileID: 21300000, guid: 3df561d32378dc54487a0d043f4ceead, type: 3}
+  spriteFront: {fileID: 21300000, guid: 3df561d32378dc54487a0d043f4ceead, type: 3}
+  spriteBack: {fileID: 21300000, guid: c444921586ba6176e18d285a408a47d1, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 6cbdd427541561d170c4438e1d8a349e, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0000000001000000i
   sizeX: 3

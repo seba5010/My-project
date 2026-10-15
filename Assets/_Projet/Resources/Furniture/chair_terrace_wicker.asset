@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Silla de Mimbre de Terraza
   category: 1
   shopIcon: {fileID: 21300000, guid: a9471a8a0d50cc894d5bc36e05a7a330, type: 3}
+  spriteFront: {fileID: 21300000, guid: a9471a8a0d50cc894d5bc36e05a7a330, type: 3}
+  spriteBack: {fileID: 21300000, guid: c94da2dfd1b31c58a96619b15704e150, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 576b633ebd1f8caa0cf5b6bfb6dcb0bc, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1

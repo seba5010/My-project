@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Silla Acolchada Esmeralda
   category: 1
   shopIcon: {fileID: 21300000, guid: d5bcc7e089b28f23b7d39fb0a94bdd0b, type: 3}
+  spriteFront: {fileID: 21300000, guid: d5bcc7e089b28f23b7d39fb0a94bdd0b, type: 3}
+  spriteBack: {fileID: 21300000, guid: f15ef07c80c6b0b77123c453eb9add33, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 184332922879f484975c7bc1eb0ef7cb, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1

@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Mesa Rústica de Roble
   category: 0
   shopIcon: {fileID: 21300000, guid: fd4172b579b757649b503b12744a7ce5, type: 3}
+  spriteFront: {fileID: 21300000, guid: fd4172b579b757649b503b12744a7ce5, type: 3}
+  spriteBack: {fileID: 21300000, guid: 2526c0249690ef315bc3ed7543bcaa83, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 87410a8c812de9a6642cd636ef7eb311, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 2

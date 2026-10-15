@@ -900,3 +900,79 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Estado**: GUARDADO, OPERATIVO Y DOCUMENTADO.
 - **Fecha**: 2026-09-25.
 
+---
+
+### Decisión 42: Arquitectura de Mobiliario y Estaciones Multidireccionales con Desacoplamiento de Rotación 2D y Auto-Facing
+- **Módulo**: `FurnitureSO.cs`, `StationSO.cs`, `GridObject.cs`, `Chair.cs`, `Table.cs`, `CookingStation.cs`, `BuildManager.cs`.
+- **Severidad**: ALTA (Fidelidad visual, inmersión y ergonomía de restaurante 2D).
+- **Descripción del Problema**:
+  Al rotar entidades 2D en Unity mediante rotación Z en el Transform (`Quaternion.Euler(0, 0, Z)`), el sprite gira rígidamente en el plano de la pantalla. En perspectiva top-down / isométrica 3/4:
+  1. Rotar 180° (Norte / hacia atrás) deja el mueble de cabeza: patas de mesas y sillas apuntando al techo, quemadores de cocina al revés y sombras proyectadas flotando en el aire.
+  2. Rotar 90° o 270° (Este / Oeste) tumba el mueble de costado en lugar de mostrar su perfil volumétrico ergonómico.
+  3. Las sillas alrededor de una mesa quedaban todas mirando en la misma dirección arbitraria sin enfrentar el centro de la mesa.
+- **Decisiones Técnicas y Solución Aplicada**:
+  1. **Contrato de Datos Multidireccional (`FurnitureSO` y `StationSO`)**:
+     - Se crearon los campos serializados `spriteFront`, `spriteBack`, `spriteSideRight` y `spriteSideLeft`.
+     - Método `GetDirectionalSprite(int rotationDegrees, out bool flipX)`:
+       - 0° (Sur): Retorna `spriteFront`, `flipX = false`.
+       - 180° (Norte): Retorna `spriteBack`, `flipX = false`.
+       - 90° (Este): Retorna `spriteSideRight`, `flipX = false`.
+       - 270° (Oeste): Retorna `spriteSideLeft != null ? spriteSideLeft : spriteSideRight` con `flipX = (spriteSideLeft == null)`. Esto optimiza la memoria de texturas evitando duplicar sprites laterales cuando existe simetría bilateral.
+  2. **Desacoplamiento de Rotación en Grilla (`GridObject.ApplyRotationVisuals`)**:
+     - El transform físico del GameObject se mantiene estrictamente en `Quaternion.identity` (`transform.rotation = Quaternion.identity`).
+     - La orientación se refleja exclusivamente mediante la sustitución del sprite en el `SpriteRenderer` (`sr.sprite = directionalSprite`) y el control del flag `sr.flipX = flipX`.
+     - Garantiza que las líneas de piso, puntos de contacto y sombras elípticas de suelo permanezcan siempre correctamente ancladas en la parte inferior.
+  3. **Auto-Facing Dinámico de Sillas (`Chair.UpdateChairFacing`)**:
+     - Al vincularse una silla a una mesa (`Table.RegisterChair` o detección perimetral), la silla calcula el vector relativo `delta = (tablePos - chairPos)`:
+       - Si `delta.y > 0.5f`: La silla está al sur de la mesa $ightarrow$ mira al Norte (rotación visual 180° / espalda).
+       - Si `delta.y < -0.5f`: La silla está al norte de la mesa $ightarrow$ mira al Sur (rotación visual 0° / frente).
+       - Si `delta.x > 0.5f`: La silla está al oeste de la mesa $ightarrow$ mira al Este (rotación visual 90° / perfil derecho).
+       - Si `delta.x < -0.5f`: La silla está al este de la mesa $ightarrow$ mira al Oeste (rotación visual 270° / perfil izquierdo con flipX).
+  4. **Previsualización Reactiva en Modo Construcción (`BuildManager`)**:
+     - El cursor fantasma (`ghostPreviewInstance`) invoca `UpdateGhostVisuals()` cada vez que el usuario presiona la tecla de rotar, mostrando inmediatamente el sprite frontal, trasero o lateral correspondiente.
+  5. **Creación de 54 Sprites Artesanales**:
+     - 6 sillas (32x32, PPU 32), 6 mesas (64x64, PPU 32) y 15 estaciones de cocina y mostradores (PPU 16) con variantes completas `_back.png` y `_side.png`.
+- **Estado**: IMPLEMENTADO, VERIFICADO Y OPERATIVO EN RUNTIME Y BUILD.
+- **Fecha**: 2026-10-15.
+
+---
+
+### Decisión 43: Catálogo Integral de Suelos y Paredes ("A su pinta"), Arquitectura de Entrada al Restaurante, Armonización de Entorno y Modernización del HUD In-Game
+- **Módulo**: `TutorialManager.cs`, `TutorialUI.cs`, `VendorBuilding.cs`, `GridObject.cs`, `BuildManager.cs`, `BuildUI.cs`, `RestaurantSceneSetupEditor.cs`, Catálogo de Assets.
+- **Severidad**: ALTA (Usabilidad, ergonomía del tutorial, UX/UI y libertad creativa de construcción).
+- **Descripción del Problema**:
+  1. El tutorial dependía de disparadores específicos y carecía de controles de avance manual o salto, dejando al jugador expuesto a bloqueos.
+  2. Los letreros de texto flotante de los 7 puestos de mercado tenían un tamaño excesivo y se solapaban horizontalmente en la parte superior del escenario.
+  3. El fondo exterior mostraba una costura vertical visible por diferencias de brillo y color entre los dos sprites de césped.
+  4. La entrada del restaurante estaba accidentalmente bloqueada por mesas industriales de acero de crafteo que simulaban puertas feas.
+  5. El HUD dentro del restaurante usaba rectángulos planos cian/grises sin armonizar con el tema premium de madera, pergamino y bronce de la portada.
+  6. No existía variedad de suelos ni paredes en la tienda de construcción para que el jugador personalizara el restaurante a su gusto.
+- **Decisiones Técnicas y Solución Aplicada**:
+  1. **Tutorial Desbloqueado y Resiliente (`TutorialManager` & `TutorialUI`)**:
+     - `NextStepFromButton()` permite avanzar el tutorial en cualquier paso independientemente del progreso físico.
+     - `SkipTutorial()` permite omitir el tutorial por completo.
+     - `nextButton` visible y operativo desde el paso 0; añadido botón `skipButton` ("Saltar ✕").
+  2. **Puestos de Mercado con Cero Solapamiento (`VendorBuilding`)**:
+     - Creado asset `sign_stall_wood.png` (letrero de madera rústica tallada de 64x24 px).
+     - Textos condensados a 2 líneas cortas con emoji temático (`🐟 Pescadería`, `🥩 Carnicería`, `🌱 Huerto`, `🥖 Panadería`, `🍳 Cocina Pro`, `🪑 Carpintería`, `🌸 Botánica`).
+     - Ancho delimitado a 2.8 unidades (espaciado entre puestos: 4.0 unidades), eliminando 100% de las colisiones visuales.
+  3. **Corrección de Costura en Fondo Panorámico**:
+     - Calibración de color entre ambas mitades y fusión en `esenario_panorama_seamless.png` (2864×1086 px).
+  4. **Entrada y Puertas Auténticas de Restaurante**:
+     - Reubicadas las estaciones de crafteo a la zona exterior de taller (`x = 4`), despejando el umbral de entrada (`x = 14..18, y = 16`).
+     - Creación de `door_restaurant_double.png` (64x48 px, PPU 32) con roble, cristales biselados y pomos dorados.
+     - Creación de `arch_restaurant_entrance.png` (96x32 px, PPU 32) con farolillos de luz ámbar.
+     - Creación de sendero adoquinado exterior (`floor_cobblestone.png`, `y = 16..19`).
+  5. **Modernización del HUD In-Game**:
+     - Creados `hud_topbar_plaque.png`, `hud_badge_parchment.png` y `hud_btn_wood.png`.
+     - Actualizadas las barras de interfaz en `RestaurantSceneSetupEditor.cs` adoptando `UIDesignTheme`.
+  6. **Catálogo de Suelos y Paredes ("A su pinta")**:
+     - 7 suelos tileables (Roble, Nogal, Terracota, Damero Retro, Mármol Carrara, Pino, Adoquín).
+     - 6 paredes tileables (Madera Rústica, Ladrillo Rojo, Estuco Blanco, Salvia Botánico, Azul Marino, Terracota Cálida).
+     - 13 ScriptableObjects creados en `Resources/Furniture/`.
+     - En `GridObject.cs`: Suelos exentos de bloqueo de navegación (`blocksWalkability = false`, `sortingOrder = -50`).
+     - En `BuildManager.cs`: Suelos no bloquean colocación de muebles encima.
+     - En `BuildUI.cs`: Pestañas de filtrado añadidas (`✦ TODOS`, `🪑 COMEDOR`, `🍳 COCINA`, `🪵 PISOS`, `🧱 MUROS`, `🌱 EXTERIOR`).
+- **Estado**: IMPLEMENTADO, COMPILADO (0 ERRORES) Y BAKEADO EN ESCENA OFICIAL.
+- **Fecha**: 2026-10-15.
+

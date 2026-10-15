@@ -39,6 +39,16 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Capacidad máxima de comensales / sillas asociadas a esta mesa según su tamaño (ej. 1x1: 2 personas, 2x2: 4 personas, 3x2/4x2: 6 a 8 personas).")]
         public int maxDinersCapacity = 4;
 
+        [Header("Directional Sprites (0° Front/South, 90° East, 180° Back/North, 270° West)")]
+        [Tooltip("Vista frontal principal (Frente / Sur / 0°)")]
+        public Sprite spriteFront;
+        [Tooltip("Vista posterior (Al revés / Espalda / Norte / 180°)")]
+        public Sprite spriteBack;
+        [Tooltip("Vista lateral derecha (De lado / Este / 90°)")]
+        public Sprite spriteSideRight;
+        [Tooltip("Vista lateral izquierda (De lado / Oeste / 270°). Si es nulo, se reutiliza spriteSideRight con flip X.")]
+        public Sprite spriteSideLeft;
+
         [Header("Economy & Unlocks")]
         public int cost = 100;
         public int sellPrice = 50;
@@ -47,5 +57,37 @@ namespace VillaDelChef.ScriptableObjects
 
         [TextArea(2, 3)]
         public string description;
+
+        /// <summary>
+        /// Obtiene el sprite correspondiente según el ángulo cardinal de rotación (0, 90, 180, 270),
+        /// indicando si se requiere invertir horizontalmente el renderizador (flipX).
+        /// </summary>
+        public Sprite GetDirectionalSprite(int rotationDegrees, out bool flipX)
+        {
+            flipX = false;
+            int rot = ((rotationDegrees % 360) + 360) % 360;
+
+            switch (rot)
+            {
+                case 90:
+                    if (spriteSideRight != null) return spriteSideRight;
+                    if (spriteSideLeft != null) { flipX = true; return spriteSideLeft; }
+                    break;
+                case 180:
+                    if (spriteBack != null) return spriteBack;
+                    break;
+                case 270:
+                    if (spriteSideLeft != null) return spriteSideLeft;
+                    if (spriteSideRight != null) { flipX = true; return spriteSideRight; }
+                    break;
+                case 0:
+                default:
+                    if (spriteFront != null) return spriteFront;
+                    break;
+            }
+
+            // Fallback elegante a frente o shopIcon
+            return spriteFront != null ? spriteFront : shopIcon;
+        }
     }
 }

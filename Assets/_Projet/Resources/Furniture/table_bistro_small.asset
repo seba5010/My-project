@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Mesa Bistró de Mármol 1x1
   category: 0
   shopIcon: {fileID: 21300000, guid: 2cee86f6ca7b3ce49e9c3ae7fe66e73b, type: 3}
+  spriteFront: {fileID: 21300000, guid: 2cee86f6ca7b3ce49e9c3ae7fe66e73b, type: 3}
+  spriteBack: {fileID: 21300000, guid: 3a28db68f967e9fb2ec45cfdd33fe30e, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 55ecc0deaaf0aca2cf2a0cd045a57880, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1

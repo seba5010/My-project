@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Mesa Redonda a Cuadros
   category: 0
   shopIcon: {fileID: 21300000, guid: f0061211cbf57cd46a7c4881b0e457cb, type: 3}
+  spriteFront: {fileID: 21300000, guid: f0061211cbf57cd46a7c4881b0e457cb, type: 3}
+  spriteBack: {fileID: 21300000, guid: a255e099ae11217fe7491633a6af13b6, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: b822766e72364f74eb12c33c3277ac5e, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 2

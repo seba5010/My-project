@@ -100,14 +100,15 @@ namespace VillaDelChef.Managers
 
         public void NextStepFromButton()
         {
-            if (currentStep == TutorialStep.ExplainMarketAndFarming)
+            if (currentStep < TutorialStep.Completed)
             {
-                AdvanceStep(TutorialStep.ExplainQuestsAndFinish);
+                AdvanceStep(currentStep + 1);
             }
-            else if (currentStep == TutorialStep.ExplainQuestsAndFinish)
-            {
-                AdvanceStep(TutorialStep.Completed);
-            }
+        }
+
+        public void SkipTutorial()
+        {
+            AdvanceStep(TutorialStep.Completed);
         }
 
         public void TriggerCurrentStepMessage()

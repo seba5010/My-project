@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Silla Acolchada Rubí
   category: 1
   shopIcon: {fileID: 21300000, guid: d037049b76ac39447989c8b07bf56c84, type: 3}
+  spriteFront: {fileID: 21300000, guid: d037049b76ac39447989c8b07bf56c84, type: 3}
+  spriteBack: {fileID: 21300000, guid: 85591bfeb2a5da438648325720543d6c, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: a07df9785d5fa043a79c42cb621a370c, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1

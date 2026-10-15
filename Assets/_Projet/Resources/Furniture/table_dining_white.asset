@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Mesa de Gran Gala Mantel Blanco
   category: 0
   shopIcon: {fileID: 21300000, guid: 42a05751e44dde5b4e289b56bf5ec84e, type: 3}
+  spriteFront: {fileID: 21300000, guid: 42a05751e44dde5b4e289b56bf5ec84e, type: 3}
+  spriteBack: {fileID: 21300000, guid: abe2feb029bf72ca753978bff7b2577d, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 26cff4a916cee05b5ba8d9bda4e4094f, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 2

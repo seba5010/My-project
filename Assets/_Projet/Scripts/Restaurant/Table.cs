@@ -70,6 +70,7 @@ namespace VillaDelChef.Restaurant
 
             chairs.Add(chair);
             chair.attachedTable = this;
+            chair.UpdateChairFacing(this);
             return true;
         }
 

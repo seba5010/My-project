@@ -81,6 +81,27 @@ namespace VillaDelChef.Cooking
             }
         }
 
+        public override void ApplyRotationVisuals(int rotation)
+        {
+            this.rotationDegrees = rotation;
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+
+            if (stationData != null)
+            {
+                bool flipX;
+                Sprite dirSprite = stationData.GetDirectionalSprite(rotation, out flipX);
+                if (dirSprite != null && sr != null)
+                {
+                    sr.sprite = dirSprite;
+                    sr.flipX = flipX;
+                    transform.rotation = Quaternion.identity;
+                    return;
+                }
+            }
+
+            base.ApplyRotationVisuals(rotation);
+        }
+
         public bool StartCooking(RecipeSO recipe)
         {
             if (currentState != StationState.Idle || recipe == null) return false;

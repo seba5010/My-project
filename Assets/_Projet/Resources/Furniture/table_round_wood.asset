@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Mesa Redonda de Caoba Noble
   category: 0
   shopIcon: {fileID: 21300000, guid: abee839658977e4f29ed68d2e4b4b536, type: 3}
+  spriteFront: {fileID: 21300000, guid: abee839658977e4f29ed68d2e4b4b536, type: 3}
+  spriteBack: {fileID: 21300000, guid: e6bf3a41ee39c9972d85677383706f5a, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: f5a268182aecf639000550f144324ffc, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 2

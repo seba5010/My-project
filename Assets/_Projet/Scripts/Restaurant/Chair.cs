@@ -36,6 +36,36 @@ namespace VillaDelChef.Restaurant
         }
 
         /// <summary>
+        /// Orienta la silla de forma automática hacia la mesa asociada.
+        /// Si la mesa está arriba de la silla, la silla mira al norte (180° / espalda).
+        /// Si la mesa está abajo de la silla, la silla mira al sur (0° / frente).
+        /// Si la mesa está a la derecha, la silla mira al este (90° / perfil derecho).
+        /// Si la mesa está a la izquierda, la silla mira al oeste (270° / perfil izquierdo).
+        /// </summary>
+        public void UpdateChairFacing(Table table)
+        {
+            if (table == null) return;
+
+            float tableCenterX = table.gridPosition.x + (table.CurrentSizeX - 1) * 0.5f;
+            float tableCenterY = table.gridPosition.y + (table.CurrentSizeY - 1) * 0.5f;
+
+            float diffX = tableCenterX - gridPosition.x;
+            float diffY = tableCenterY - gridPosition.y;
+
+            int targetRotation = 0;
+            if (Mathf.Abs(diffY) >= Mathf.Abs(diffX))
+            {
+                targetRotation = (diffY > 0) ? 180 : 0;
+            }
+            else
+            {
+                targetRotation = (diffX > 0) ? 90 : 270;
+            }
+
+            ApplyRotationVisuals(targetRotation);
+        }
+
+        /// <summary>
         /// Busca mesas adyacentes en las celdas vecinas (cardinales y diagonales) en la grilla
         /// y se vincula automáticamente si la mesa aún tiene capacidad disponible.
         /// </summary>

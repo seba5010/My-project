@@ -736,3 +736,201 @@ Por solicitud explícita del usuario (*"continua con la opcion b porfavor"*), se
 3. **Ejecución y Verificación**:
    - Horneado batchmode completado exitosamente con código de salida 0 (`[RestaurantSceneSetupEditor] Restaurant MVP Scene successfully created at Assets/_Projet/Scenes/02_Restaurant.unity!`). Total de objetos en escena: 363.
    - Compilación C#: `Assembly-CSharp.dll` y `Assembly-CSharp-Editor.dll` verificados con **0 Advertencias, 0 Errores**.
+
+---
+
+## Sesión 2026-10-15 (Capítulo 72) - Calibración y Corrección de Geometría de Estaciones de Cocina (station_prep_table_steel, shelf_kitchen_spices, rack_pots_pans)
+
+### 1. Origen y Necesidad del Cambio
+El usuario remitió capturas de pantalla señalando defectos de corte y solapamientos en elementos de la cocina ("mira esto tambien quedo mal cortado en si osea se ve la mesa de estacion pero aparece como una entera y una parte cortada de otra"). 
+En la mesa de preparación de acero (`station_prep_table_steel`), aparecía un trozo adyacente de otra mesa acoplado en el costado derecho. De manera análoga, el estante de especias (`shelf_kitchen_spices`) y el colgador de ollas (`rack_pots_pans`) presentaban márgenes desalineados que introducían bordes residuales de spritesheets vecinas.
+
+### 2. Causa Raíz
+En los assets originales procedentes de paquetes modulares de tilesets, varios muebles estaban dibujados contiguos sin márgenes transparentes (gutters) de seguridad. Al realizar el corte inicial con subdivisiones estándar de grilla, se capturaron los primeros 6 a 8 píxeles del objeto vecino en el borde este, proyectando una "segunda mesa cortada" al instanciar el prefab en Unity.
+
+### 3. Solución Quirúrgica y Rediseño Individual
+Se re-renderizaron y aislaron los 3 assets en sus dimensiones canónicas con canales alfa 100% limpios y sin solapamiento:
+1. **`station_prep_table_steel.png` (48x40 px, PPU = 16)**:
+   - Mesa de acero inoxidable quirúrgico individual de un solo cuerpo.
+   - Encimera pulida con biseles reflectantes y pestaña higiénica antisalpicaduras.
+   - Patas tubulares cilíndricas con regatones niveladores de goma y balda inferior para fuentes, erradicando cualquier residuo del tile colindante.
+2. **`shelf_kitchen_spices.png` (32x40 px, PPU = 16)**:
+   - Estante mural de dos niveles en madera de roble barnizada.
+   - Botes de especias, frascos de vidrio con condimentos coloridos y escuadras metálicas de anclaje a pared en ángulo simétrico.
+3. **`rack_pots_pans.png` (32x40 px, PPU = 16)**:
+   - Riel aéreo de hierro forjado con tres ganchos de suspensión.
+   - Cazuelas y sartenes de cobre y hierro colgadas con separación armónica y brillo metálico.
+
+---
+
+## Sesión 2026-10-15 (Capítulo 73) - Rediseño y Densidad Visual HD (64x64 px) en Mesas de Restaurante y Terrazas
+
+### 1. Origen y Necesidad del Cambio
+El usuario solicitó expresamente aumentar la resolución y fidelidad del mobiliario de comedor: *"las mesas estan bien pero le falta mas pixeles en si a los que creaste puedes hacerlo porfavor"*. Las mesas anteriores contaban con resoluciones comprimidas (32x32) o texturas planas que desentonaban frente a la calidad artística de los personajes Chibi y las nuevas estaciones de cocina.
+
+### 2. Especificación Técnica y Catálogo de Mesas 64x64 HD (PPU = 32)
+Se reconstruyeron las 6 mesas oficiales a una resolución de 64x64 px con sombreado volumétrico, vetas orgánicas, caída de manteles realistas y oclusión ambiental de suelo:
+1. **`table_wood` (Mesa Rústica de Roble)**: Tablero de roble macizo con vetas de madera cálidas, bisel perimetral 3D, patas de madera tallada y un elegante camino de mesa de lino blanco drapeado con pliegues suaves.
+2. **`table_round` (Mesa Redonda a Cuadros Trattoria)**: Tablero circular cubierto con clásico mantel a cuadros vichy rojos y blancos con caída ondulada de tela, base de pedestal de hierro forjado negro.
+3. **`table_dining_white` (Mesa de Gran Gala con Mantel Blanco)**: Mesa señorial de mantel blanco almidonado que cae hasta el suelo con pliegues verticales sombreados, camino central burdeo con filigranas y borlas doradas en las puntas.
+4. **`table_round_wood` (Mesa Redonda de Caoba Noble)**: Mesa redonda con tablero pulido a espejo, marquetería concéntrica de caoba y patas torneadas estilo Reina Ana con garras de león y casquillos de bronce.
+5. **`table_terrace_wicker` (Mesa de Terraza Teca y Ratán)**: Mesa de exterior con tablero circular de madera de teca curada para intemperie sobre un pedestal acampanado en reloj de arena de mimbre y ratán trenzado.
+6. **`table_bistro_small` (Mesa Bistró de Mármol 1x1)**: Tablero circular de mármol Carrara blanco con vetas grises translúcidas, aro de latón dorado perimetral y pie central de fundición negra estriada.
+
+---
+
+## Sesión 2026-10-15 (Capítulo 74) - Recreación de los 7 NPCs Especialistas al Estilo Auténtico Chibi Anime HD (World Sprites 116x140 y Retratos 72x72)
+
+### 1. Origen y Necesidad del Cambio
+El usuario solicitó unificar el estilo de los personajes secundarios del bulevar comercial: *"si esque es posible los npc los puedes recrear como mis diseños de pixel art que cree usando referencia el mono que hiciste porfavor"*. Los NPCs que atendían los puestos exteriores presentaban estilos dispares. Era necesario recrearlos siguiendo fielmente las proporciones de la Plantilla Universal de Movimientos (Mono Gris 16x4) y la estética Chibi Anime de los 29 personajes Friends del elenco social.
+
+### 2. Filosofía de Diseño y Proporciones Canónicas
+- **Estructura Anatómica**: Cabeza expresiva (ojos grandes anime con iris degradado y punto de luz especular blanca), torso compacto (18-20 px), piernas y pies estilizados de 24-26 px con zapatos detallados apoyados en línea de suelo canónica.
+- **Formato Dual**:
+  - **World Sprites (`116x140 px`, PPU = 100)**: Para su visualización física de pie atendiendo sus respectivos puestos del mercado.
+  - **Retratos de Diálogo (`72x72 px`, PPU = 100)**: Primer plano con marco biselado de pergamino/madera para las interfaces de compra y venta (`VendorShopUI`).
+
+### 3. Elenco de Especialistas Recreados
+1. **Bruno (`vendor_bruno`) - Carnicero Criollo**: Camisa remangada, delantal de carnicero de cuero con hebillas de bronce, pañuelo rojo al cuello, barba recortada y cuchillo de desposte al cinto.
+2. **Marina (`vendor_marina`) - Pescadora de Bahía**: Gorro marinero azul marino, jersey a rayas marineras, botas de agua amarillas, mechones castaños al viento y delantal impermeable.
+3. **Elena (`vendor_elena`) - Agricultora Orgánica**: Sombrero de paja campesino con cinta verde esmeralda, overol de mezclilla con bolsillos de semillas, guantes de jardinería y sonrisa jovial.
+4. **Tomás (`vendor_tomas`) - Maestro Panadero y Harinero**: Toque blanche tradicional, delantal blanco con ligera pátina de harina, camisa campesina y expresión cálida.
+5. **Lucas (`vendor_lucas`) - Carpintero y Ebanista**: Camisa de leñador a cuadros, delantal de loneta pesada con bolsillo porta-metro y lápiz de carpintero en la oreja.
+6. **Amelia (`vendor_amelia`) - Ingeniera Culinaria**: Bata técnica moderna con ribetes dorados, gafas metálicas de montura fina, cabello recogido elegante y tableta técnica de calibración.
+7. **Sofía (`vendor_sofia`) - Florista y Paisajista**: Vestido campesino con delantal floreado, corona de hojas y margaritas en el cabello, tijeras de podar de latón y actitud alegre.
+
+---
+
+## Sesión 2026-10-15 (Capítulo 75) - Sistema de Mobiliario y Estaciones Multidireccionales: Frente, Espalda y Perfil Lateral (54 Sprites, Arquitectura C#, Auto-Facing y Preview de Construcción)
+
+### 1. Origen y Necesidad del Cambio
+El usuario solicitó explícitamente desarrollar variantes multidireccionales para todos los muebles y estaciones:
+*"los assets de objetos como mesas y sillas de los que ya estan y la de la cocina e indumentaria ahi que desarrollarla de lado tamvien y al revez puedes hacerlo porfavor con todos los muebles en si porfa"*.
+En los videojuegos 2D con perspectiva top-down / isométrica 3/4, rotar un objeto aplicando `transform.rotation = Quaternion.Euler(0, 0, 180)` voltea el sprite de cabeza en la pantalla: las patas de la mesa quedan apuntando hacia el techo y las sombras flotan en el aire. De igual manera, rotar 90° o 270° tumba el mueble de costado. Para una simulación de restaurante inmersiva y profesional, se requería una solución multidireccional auténtica donde cada objeto posea sprites específicos de Frente (0° / Sur), Espalda (180° / Norte) y Perfil Lateral (90° Este / 270° Oeste con FlipX).
+
+### 2. Catálogo Oficial de 54 Nuevos Sprites Creados
+Se generaron artesanalmente 54 sprites en Pixel Art con sus correspondientes archivos `.meta` (Point Filter, No Compression, PPU exacto):
+- **6 Sillas (PPU = 32, 32x32 px)**:
+  - `chair_wood_back`, `chair_wood_side`
+  - `chair_cushion_back`, `chair_cushion_side` (Rubí)
+  - `chair_cushion_emerald_back`, `chair_cushion_emerald_side` (Esmeralda)
+  - `chair_cushion_sapphire_back`, `chair_cushion_sapphire_side` (Zafiro)
+  - `chair_terrace_wicker_back`, `chair_terrace_wicker_side` (Mimbre)
+  - `chair_bar_stool_back`, `chair_bar_stool_side` (Taburete de Cuero)
+- **6 Mesas (PPU = 32, 64x64 px)**:
+  - `table_wood_back`, `table_wood_side`
+  - `table_round_back`, `table_round_side`
+  - `table_dining_white_back`, `table_dining_white_side`
+  - `table_round_wood_back`, `table_round_wood_side`
+  - `table_terrace_wicker_back`, `table_terrace_wicker_side`
+  - `table_bistro_small_back`, `table_bistro_small_side`
+- **15 Estaciones y Equipamiento de Cocina (PPU = 16, 48x40, 48x48 y 64x64 px)**:
+  - `counter_delivery_back`, `counter_delivery_side` (Mostrador de Entrega)
+  - `counter_service_steel_back`, `counter_service_steel_side` (Mostrador de Servicio)
+  - `station_prep_table_steel_back`, `station_prep_table_steel_side` (Mesa de Preparación)
+  - `shelf_kitchen_spices_back`, `shelf_kitchen_spices_side` (Estante de Especias)
+  - `rack_pots_pans_back`, `rack_pots_pans_side` (Colgador de Ollas)
+  - `station_stove_pro_back`, `station_stove_pro_side` (Cocina a Gas Pro)
+  - `station_stove_dual_back`, `station_stove_dual_side` (Cocina Doble Compacta)
+  - `station_oven_stone_back`, `station_oven_stone_side` (Horno de Piedra)
+  - `station_oven_industrial_back`, `station_oven_industrial_side` (Horno Industrial)
+  - `station_grill_iron_back`, `station_grill_iron_side` (Parrilla de Hierro)
+  - `station_fryer_basket_back`, `station_fryer_basket_side` (Freidora de Cesta)
+  - `station_sink_double_back`, `station_sink_double_side` (Fregadero Doble)
+  - `station_refrigerator_tall_back`, `station_refrigerator_tall_side` (Refrigerador Vertical)
+  - `station_freezer_back`, `station_freezer_side` (Arcón Congelador)
+  - `station_microwave_back`, `station_microwave_side` (Microondas Rápido)
+
+### 3. Arquitectura C# y Desacoplamiento de Rotación
+1. **`FurnitureSO.cs` & `StationSO.cs`**:
+   - Incorporan campos serializados `spriteFront`, `spriteBack`, `spriteSideRight`, `spriteSideLeft`.
+   - Método `GetDirectionalSprite(int rot, out bool flipX)` que resuelve los 4 ángulos cardinales reutilizando el sprite lateral mediante `flipX = true` para orientaciones hacia el oeste (270°).
+2. **`GridObject.cs`**:
+   - Incorpora el método virtual `ApplyRotationVisuals(int rotation)`.
+   - Fija terminantemente `transform.rotation = Quaternion.identity` y delega la apariencia al sprite direccional y `SpriteRenderer.flipX`, preservando la verticalidad anatómica de patas, tiradores, mandos y sombras de suelo.
+3. **`CookingStation.cs`**:
+   - Sobrescribe `ApplyRotationVisuals` para consultar dinámicamente `stationData` (`StationSO`).
+4. **`Chair.cs` y Auto-Facing Inteligente de Sillas (`UpdateChairFacing`)**:
+   - Al vincularse a una mesa (`Table.RegisterChair`), la silla calcula el vector delta hacia el centro de la mesa:
+     - Silla al sur de la mesa (Y menor) $ightarrow$ Se orienta al Norte (180° / espalda hacia la cámara), mostrando su respaldo esculpido en primer plano.
+     - Silla al norte de la mesa (Y mayor) $ightarrow$ Se orienta al Sur (0° / frente hacia la cámara).
+     - Silla al este/oeste $ightarrow$ Se orienta al perfil lateral (90° / 270°) mirando hacia la mesa.
+5. **`BuildManager.cs`**:
+   - El cursor fantasma (`ghostPreviewInstance`) ejecuta `UpdateGhostVisuals()` en tiempo real al rotar con la tecla R o botón táctil, reflejando el sprite direccional y flipX de inmediato.
+
+### 4. Sincronización de ScriptableObjects y Verificación de Compilación
+- Todos los assets `.asset` en `Resources/Furniture/` y `Resources/Stations/` vinculados con los GUIDs correspondientes de sus sprites frontales, traseros y laterales.
+- Lámina técnica maestra de QA generada en `scratch/qa_all_directional_showcase.png`.
+- Compilación final: `dotnet build .\Assembly-CSharp.csproj`: **0 Advertencias, 0 Errores**.
+
+---
+
+## Sesión 2026-10-15 (Capítulo 76) - Catálogo de Suelos y Paredes ("A su pinta"), Entrada Principal con Puertas Dobles, Armonización de Entorno y Modernización del HUD In-Game
+
+### 1. Origen y Alcance de las Peticiones del Usuario
+El usuario solicitó las siguientes mejoras críticas para la experiencia jugable, estética e inmersión:
+1. **Tutorial con botón "Siguiente" y "Saltar"**: Evitar bloqueos si el usuario no interactúa en un orden rígido, permitiendo avanzar o saltar libremente.
+2. **Organización de Textos Flotantes de los Puestos del Mercado**: Corregir el solapamiento horizontal masivo de los 7 letreros sobre los puestos de los aldeanos.
+3. **Corrección de la Costura del Fondo (Esenario)**: Eliminar la línea de división vertical en el centro del césped entre las dos mitades del fondo.
+4. **Modernización del HUD In-Game**: Elevar la interfaz del juego (barra superior y lateral) para que coincida con la elegancia de madera noble, pergamino y bronce de la pantalla de inicio (`UIDesignTheme`).
+5. **Reparación de la Entrada y Puertas del Restaurante**: Eliminar las mesas de acero que bloqueaban el umbral simulando puertas feas, e instalar puertas dobles auténticas con arco de bienvenida y sendero adoquinado.
+6. **Catálogo de Suelos y Paredes ("A su pinta")**: Ofrecer una amplia variedad de pisos y colores de muros para que el jugador pueda diseñar y personalizar libremente su restaurante.
+7. **Ruta del Proyecto en Disco**: Se memorizó y estableció la ruta definitiva `D:\escritorio\My project`, vinculada con un Junction NTFS a `C:\Users\seba5\My project`.
+
+### 2. Acciones Técnicas y Nuevos Assets Creados
+
+#### A. Entrada al Restaurante y Puertas Auténticas
+- **Diagnóstico**: Las estaciones de crafteo (`Molino de Grano`, `Procesador Culinario` y `Mesa de Amasado`) se generaban en `x = 12, 14, 16; y = 17`, justo frente a la entrada. Al usar temporalmente el sprite de `station_prep_table_steel.png` (mesa gris industrial), formaban una barrera opaca que parecía una puerta metálica deforme.
+- **Solución**:
+  - Reubicación de las 3 estaciones al taller exterior a la izquierda (`x = 4, y = 16`, `x = 4, y = 13`, `x = 4, y = 10`).
+  - Creación de `door_restaurant_double.png` (64x48 px, PPU 32): Puertas dobles de vaivén en roble tallado, vidrieras biseladas con reflejos celestes y pomos de latón dorado.
+  - Creación de `arch_restaurant_entrance.png` (96x32 px, PPU 32): Arco superior de bienvenida con faroles de hierro forjado y cálida luz ámbar.
+  - Creación de sendero adoquinado (`floor_cobblestone.png`) conectando el bulevar con el umbral (`y = 16..19`).
+  - Creación de ScriptableObject `door_restaurant_double.asset` en `Resources/Furniture/`.
+
+#### B. Tutorial Interactivo con Botón "Siguiente" y "Saltar"
+- `TutorialManager.cs`: `NextStepFromButton()` ahora avanza directamente al siguiente paso sin importar el paso actual. Se implementó `SkipTutorial()` que finaliza el tutorial de inmediato.
+- `TutorialUI.cs`: Botón `nextButton` siempre activo desde el paso 0. Se agregó botón `skipButton` ("Saltar ✕") con estilo pergamino secundario y contador `[Paso X de Y]`.
+
+#### C. Puestos del Mercado: Cero Solapamiento y Letreros de Madera
+- Creación de `sign_stall_wood.png` (64x24 px, PPU 32): Letrero colgante de madera noble.
+- `VendorBuilding.cs`: Rediseñado el cartel flotante para usar el sprite de letrero de madera y dos líneas de texto condensadas con iconos emoji (`🐟 Pescadería \n Marina`, `🥩 Carnicería \n Bruno`, `🌱 Huerto \n Elena`, etc.) con ancho máximo de 2.8 unidades (frente a 4.0 unidades de separación). **Cero solapamiento horizontal**.
+
+#### D. Fondo Panorámico Sin Costuras
+- Calibración de color entre `esenario.png` y `ecenario lado derecho.png`, corrigiendo la ganancia verde/azul desigual.
+- Fusión en `esenario_panorama_seamless.png` (2864×1086 px) eliminando la costura central. Actualizado `RestaurantSceneSetupEditor.cs` para su proyección continua.
+
+#### E. Modernización del HUD In-Game
+- Creación de assets dedicados:
+  - `hud_topbar_plaque.png` (128x32 px): Placa de madera de nogal pulido con molduras doradas.
+  - `hud_badge_parchment.png` (96x28 px): Insignia de pergamino para monedas, gemas, estrellas y aforo.
+  - `hud_btn_wood.png` (40x40 px): Botón táctil de madera noble con marco de bronce y feedback visual.
+- Actualización de `HUD_TopBar` y `HUD_SideBar` en `RestaurantSceneSetupEditor.cs`.
+
+#### F. Variedad de Suelos y Paredes ("A su pinta")
+- **7 Suelos Tileables (32x32 px, PPU 32)**:
+  - `floor_wood_oak`: Roble claro nórdico.
+  - `floor_wood_walnut`: Nogal oscuro señorial.
+  - `floor_terracotta`: Baldosa toscana cocida.
+  - `floor_checker_retro`: Damero retro blanco y negro.
+  - `floor_marble_carrara`: Mármol Carrara pulido.
+  - `floor_planks_pine`: Duelas rústicas de pino miel.
+  - `floor_cobblestone`: Adoquines de piedra exterior.
+- **6 Paredes Tileables (32x32 px, PPU 32)**:
+  - `wall_wood_rustic`: Madera rústica de cabaña.
+  - `wall_brick_red`: Ladrillo visto industrial.
+  - `wall_plaster_white`: Estuco blanco mediterráneo.
+  - `wall_sage_green`: Pintura verde salvia botánico.
+  - `wall_navy_blue`: Azul marino colonial con zócalo.
+  - `wall_warm_terracotta`: Arcilla cálida toscana.
+- **ScriptableObjects**: 13 assets creados en `Resources/Furniture/` con categorías `Piso` (8) y `Pared` (7).
+- **Lógica de Construcción**:
+  - `GridObject.cs`: Los suelos (`FurnitureCategory.Piso`) tienen `blocksWalkability = false` y `sortingOrder = -50`.
+  - `BuildManager.cs`: Los suelos no bloquean ni entran en conflicto de superposición con muebles superiores.
+  - `BuildUI.cs`: Pestañas de filtrado agregadas (`✦ TODOS`, `🪑 COMEDOR`, `🍳 COCINA`, `🪵 PISOS`, `🧱 MUROS`, `🌱 EXTERIOR`).
+
+### 3. Verificación de Compilación y Generación de Escena
+- `dotnet build .\Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
+- `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
+- Ejecución de Unity en Batchmode: `SetupRestaurantScene()` ejecutado con éxito, `02_Restaurant.unity` guardada en disco sin advertencias.
+

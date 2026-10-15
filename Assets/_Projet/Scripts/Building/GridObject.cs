@@ -45,9 +45,43 @@ namespace VillaDelChef.Building
             this.gridPosition = pos;
             this.rotationDegrees = rotation;
 
-            transform.rotation = Quaternion.Euler(0f, 0f, rotation);
+            if (data != null && data.category == FurnitureCategory.Piso)
+            {
+                this.blocksWalkability = false;
+                SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+                if (sr != null) sr.sortingOrder = -50;
+            }
+
+            ApplyRotationVisuals(rotation);
             UpdateWorldPosition();
             RegisterWithGrid();
+        }
+
+
+        /// <summary>
+        /// Aplica la rotación visualmente sin invertir la perspectiva 2D,
+        /// cambiando al sprite direccional adecuado (frente, espalda, lado) o usando flipX.
+        /// </summary>
+        public virtual void ApplyRotationVisuals(int rotation)
+        {
+            this.rotationDegrees = rotation;
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+
+            if (furnitureData != null)
+            {
+                bool flipX;
+                Sprite dirSprite = furnitureData.GetDirectionalSprite(rotation, out flipX);
+                if (dirSprite != null && sr != null)
+                {
+                    sr.sprite = dirSprite;
+                    sr.flipX = flipX;
+                    transform.rotation = Quaternion.identity;
+                    return;
+                }
+            }
+
+            // Fallback para objetos sin sprites direccionales
+            transform.rotation = Quaternion.Euler(0f, 0f, rotation);
         }
 
         public virtual void SetupStatic(Vector2Int pos, int sizeX, int sizeY, bool blocks = true)

@@ -32,6 +32,19 @@ namespace VillaDelChef.UI
         public Button rotateButton;
         public Button closeButton;
 
+        public enum BuildFilter
+        {
+            Todos,
+            Comedor,
+            Cocina,
+            Pisos,
+            Muros,
+            Exterior
+        }
+
+        public BuildFilter currentFilter = BuildFilter.Todos;
+        public Transform tabsContainer;
+
         private void Awake()
         {
             if (_instance == null)
@@ -52,7 +65,88 @@ namespace VillaDelChef.UI
             }
             if (rotateButton != null) rotateButton.onClick.AddListener(OnRotateClicked);
             if (closeButton != null) closeButton.onClick.AddListener(OnCloseClicked);
+            
+            SetupCategoryTabs();
             PopulateCatalog();
+        }
+
+        private void SetupCategoryTabs()
+        {
+            if (panelRoot == null) return;
+            if (tabsContainer != null && tabsContainer.childCount > 0) return;
+
+            GameObject tabsGO = new GameObject("CategoryTabs");
+            tabsGO.transform.SetParent(panelRoot.transform, false);
+            tabsContainer = tabsGO.transform;
+
+            RectTransform rt = tabsGO.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.12f, 0.88f);
+            rt.anchorMax = new Vector2(0.85f, 1.12f);
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+
+            HorizontalLayoutGroup hlg = tabsGO.AddComponent<HorizontalLayoutGroup>();
+            hlg.spacing = 8;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
+
+            string[] tabNames = new[] { "✦ TODOS", "🪑 COMEDOR", "🍳 COCINA", "🪵 PISOS", "🧱 MUROS", "🌱 EXTERIOR" };
+            BuildFilter[] filters = new[] { BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
+
+            for (int i = 0; i < tabNames.Length; i++)
+            {
+                BuildFilter f = filters[i];
+                GameObject tabBtnGO = new GameObject($"Tab_{f}");
+                tabBtnGO.transform.SetParent(tabsGO.transform, false);
+
+                Image img = tabBtnGO.AddComponent<Image>();
+                img.color = (f == currentFilter) ? new Color(0.85f, 0.65f, 0.25f, 0.95f) : new Color(0.25f, 0.18f, 0.12f, 0.90f);
+
+                Button btn = tabBtnGO.AddComponent<Button>();
+                btn.targetGraphic = img;
+
+                GameObject textGO = new GameObject("Label");
+                textGO.transform.SetParent(tabBtnGO.transform, false);
+                Text t = textGO.AddComponent<Text>();
+                t.text = tabNames[i];
+                t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                t.fontSize = 15;
+                t.fontStyle = FontStyle.Bold;
+                t.alignment = TextAnchor.MiddleCenter;
+                t.color = (f == currentFilter) ? new Color(0.15f, 0.10f, 0.05f) : Color.white;
+
+                RectTransform trt = textGO.GetComponent<RectTransform>();
+                trt.anchorMin = Vector2.zero;
+                trt.anchorMax = Vector2.one;
+                trt.offsetMin = Vector2.zero;
+                trt.offsetMax = Vector2.zero;
+
+                btn.onClick.AddListener(() =>
+                {
+                    currentFilter = f;
+                    RefreshTabsVisuals();
+                    PopulateCatalog();
+                });
+            }
+        }
+
+        private void RefreshTabsVisuals()
+        {
+            if (tabsContainer == null) return;
+            BuildFilter[] filters = new[] { BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
+
+            for (int i = 0; i < tabsContainer.childCount && i < filters.Length; i++)
+            {
+                Transform child = tabsContainer.GetChild(i);
+                Image img = child.GetComponent<Image>();
+                Text txt = child.GetComponentInChildren<Text>();
+                bool active = (filters[i] == currentFilter);
+
+                if (img != null) img.color = active ? new Color(0.85f, 0.65f, 0.25f, 0.95f) : new Color(0.25f, 0.18f, 0.12f, 0.90f);
+                if (txt != null) txt.color = active ? new Color(0.15f, 0.10f, 0.05f) : Color.white;
+            }
         }
 
         private void OnRotateClicked()
@@ -77,31 +171,89 @@ namespace VillaDelChef.UI
             foreach (var item in catalogItems)
             {
                 if (item == null) continue;
+                if (!MatchesFilter(item, currentFilter)) continue;
 
                 GameObject card = furnitureCardPrefab != null ? Instantiate(furnitureCardPrefab, itemsContainer) : new GameObject(item.furnitureName);
                 if (furnitureCardPrefab == null)
                 {
                     card.transform.SetParent(itemsContainer, false);
+                    RectTransform crt = card.AddComponent<RectTransform>();
+                    crt.sizeDelta = new Vector2(130, 130);
+                    Image cBg = card.AddComponent<Image>();
+                    cBg.color = new Color(0.20f, 0.16f, 0.12f, 0.92f);
+
+                    // Icon
+                    GameObject iconGO = new GameObject("Icon");
+                    iconGO.transform.SetParent(card.transform, false);
+                    RectTransform irt = iconGO.AddComponent<RectTransform>();
+                    irt.anchorMin = new Vector2(0.5f, 0.62f);
+                    irt.anchorMax = new Vector2(0.5f, 0.62f);
+                    irt.sizeDelta = new Vector2(64, 64);
+                    Image iconImg = iconGO.AddComponent<Image>();
+                    iconImg.sprite = item.shopIcon;
+                    iconImg.preserveAspect = true;
+
+                    // Name
+                    GameObject nameGO = new GameObject("NameText");
+                    nameGO.transform.SetParent(card.transform, false);
+                    RectTransform nrt = nameGO.AddComponent<RectTransform>();
+                    nrt.anchorMin = new Vector2(0f, 0.22f);
+                    nrt.anchorMax = new Vector2(1f, 0.38f);
+                    nrt.offsetMin = Vector2.zero;
+                    nrt.offsetMax = Vector2.zero;
+                    Text nt = nameGO.AddComponent<Text>();
+                    nt.text = item.furnitureName;
+                    nt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                    nt.fontSize = 11;
+                    nt.fontStyle = FontStyle.Bold;
+                    nt.alignment = TextAnchor.MiddleCenter;
+                    nt.color = new Color(0.95f, 0.90f, 0.80f);
+
+                    // Price
+                    GameObject priceGO = new GameObject("PriceText");
+                    priceGO.transform.SetParent(card.transform, false);
+                    RectTransform prt = priceGO.AddComponent<RectTransform>();
+                    prt.anchorMin = new Vector2(0f, 0.04f);
+                    prt.anchorMax = new Vector2(1f, 0.20f);
+                    prt.offsetMin = Vector2.zero;
+                    prt.offsetMax = Vector2.zero;
+                    Text pt = priceGO.AddComponent<Text>();
+                    pt.text = Economy.ChileanCurrency.FormatCompact(item.cost);
+                    pt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                    pt.fontSize = 12;
+                    pt.fontStyle = FontStyle.Bold;
+                    pt.alignment = TextAnchor.MiddleCenter;
+                    pt.color = new Color(1f, 0.85f, 0.35f);
                 }
 
-                Text nameText = card.transform.Find("NameText")?.GetComponent<Text>();
-                if (nameText != null) nameText.text = item.furnitureName;
-
-                Text priceText = card.transform.Find("PriceText")?.GetComponent<Text>();
-                if (priceText != null) priceText.text = Economy.ChileanCurrency.FormatCompact(item.cost);
-
-                Image iconImg = card.transform.Find("Icon")?.GetComponent<Image>();
-                if (iconImg != null && item.shopIcon != null) iconImg.sprite = item.shopIcon;
-
-                Button selectBtn = card.GetComponent<Button>() ?? card.transform.Find("SelectButton")?.GetComponent<Button>();
-                if (selectBtn != null)
+                Button selectBtn = card.GetComponent<Button>() ?? card.AddComponent<Button>();
+                selectBtn.onClick.AddListener(() =>
                 {
-                    selectBtn.onClick.AddListener(() =>
-                    {
-                        BuildManager.Instance?.SelectFurnitureToBuild(item);
-                    });
-                }
+                    BuildManager.Instance?.SelectFurnitureToBuild(item);
+                });
+            }
+        }
+
+        private bool MatchesFilter(FurnitureSO item, BuildFilter filter)
+        {
+            switch (filter)
+            {
+                case BuildFilter.Todos:
+                    return true;
+                case BuildFilter.Comedor:
+                    return item.category == FurnitureCategory.Mesa || item.category == FurnitureCategory.Silla;
+                case BuildFilter.Cocina:
+                    return item.category == FurnitureCategory.Cocina || item.category == FurnitureCategory.MesaEntrega || item.category == FurnitureCategory.EstacionCrafting;
+                case BuildFilter.Pisos:
+                    return item.category == FurnitureCategory.Piso;
+                case BuildFilter.Muros:
+                    return item.category == FurnitureCategory.Pared;
+                case BuildFilter.Exterior:
+                    return item.category == FurnitureCategory.Decoracion || item.category == FurnitureCategory.Sembradero;
+                default:
+                    return true;
             }
         }
     }
 }
+

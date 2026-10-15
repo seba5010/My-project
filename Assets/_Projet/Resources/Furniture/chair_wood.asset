@@ -16,6 +16,10 @@ MonoBehaviour:
   furnitureName: Silla de Madera Rústica
   category: 1
   shopIcon: {fileID: 21300000, guid: 1c9aeeb331f79cf4baa639c6b8573973, type: 3}
+  spriteFront: {fileID: 21300000, guid: 1c9aeeb331f79cf4baa639c6b8573973, type: 3}
+  spriteBack: {fileID: 21300000, guid: 1d0fe9d63cf063e7406bf1c4cf51ba61, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: e14d11c9c0549f030c325d8e024a9762, type: 3}
+  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1

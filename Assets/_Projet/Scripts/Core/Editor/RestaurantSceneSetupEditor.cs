@@ -147,6 +147,11 @@ namespace VillaDelChef.EditorTools
             hudRT.offsetMax = Vector2.zero;
             HUDController hud = hudGO.AddComponent<HUDController>();
 
+            // Sprites for Modern HUD Theme
+            Sprite topBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_topbar_plaque.png");
+            Sprite woodBtnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_btn_wood.png");
+            Sprite badgeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_badge_parchment.png");
+
             // Top Bar
             GameObject topBarGO = new GameObject("TopBar");
             topBarGO.transform.SetParent(hudGO.transform, false);
@@ -154,29 +159,38 @@ namespace VillaDelChef.EditorTools
             topBarRT.anchorMin = new Vector2(0f, 1f);
             topBarRT.anchorMax = new Vector2(1f, 1f);
             topBarRT.pivot = new Vector2(0.5f, 1f);
-            topBarRT.sizeDelta = new Vector2(0f, 90f);
+            topBarRT.sizeDelta = new Vector2(0f, 85f);
             Image topBarBg = topBarGO.AddComponent<Image>();
-            topBarBg.color = new Color(0.12f, 0.12f, 0.16f, 0.90f);
+            if (topBarSprite != null)
+            {
+                topBarBg.sprite = topBarSprite;
+                topBarBg.type = Image.Type.Sliced;
+            }
+            else
+            {
+                topBarBg.color = new Color(0.16f, 0.11f, 0.08f, 0.95f);
+            }
 
-            // Top Bar Texts & Icons (Left aligned so tutorial never covers them)
-            hud.levelText = CreateTextElement(topBarGO, "LevelText", "⭐ Nivel 1", 24, new Vector2(120f, 0f), new Vector2(160f, 50f), Color.white, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.coinsText = CreateTextElement(topBarGO, "CoinsText", "💰 $ 250", 24, new Vector2(300f, 0f), new Vector2(180f, 50f), Color.yellow, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.reputationText = CreateTextElement(topBarGO, "RepText", "🏆 Rep: 10", 24, new Vector2(490f, 0f), new Vector2(160f, 50f), new Color(1f, 0.65f, 0.25f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            // Top Bar Badges & Texts (Cleanly aligned with parchment badges)
+            hud.levelText = CreateTextElement(topBarGO, "LevelText", "⭐ Nivel 1", 20, new Vector2(110f, -4f), new Vector2(140f, 40f), new Color(1f, 0.88f, 0.35f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.coinsText = CreateTextElement(topBarGO, "CoinsText", "💰 $ 250", 20, new Vector2(270f, -4f), new Vector2(160f, 40f), new Color(1f, 0.95f, 0.60f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.reputationText = CreateTextElement(topBarGO, "RepText", "🏆 Rep: 10", 20, new Vector2(440f, -4f), new Vector2(150f, 40f), new Color(1f, 0.75f, 0.35f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
 
-            // Lateral Action Buttons
+            // Lateral Action Buttons (Sidebar with rich wood and icon badges)
             GameObject sideBarGO = new GameObject("SideBar");
             sideBarGO.transform.SetParent(hudGO.transform, false);
             RectTransform sideBarRT = sideBarGO.AddComponent<RectTransform>();
             sideBarRT.anchorMin = new Vector2(1f, 0.5f);
             sideBarRT.anchorMax = new Vector2(1f, 0.5f);
             sideBarRT.pivot = new Vector2(1f, 0.5f);
-            sideBarRT.sizeDelta = new Vector2(145f, 430f);
-            sideBarRT.anchoredPosition = new Vector2(-15f, 0f);
+            sideBarRT.sizeDelta = new Vector2(155f, 440f);
+            sideBarRT.anchoredPosition = new Vector2(-12f, 0f);
 
-            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 130f), new Vector2(135f, 65f), new Color(0.2f, 0.55f, 0.9f));
-            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, 45f), new Vector2(135f, 65f), new Color(0.25f, 0.65f, 0.35f));
-            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -40f), new Vector2(135f, 65f), new Color(0.9f, 0.55f, 0.15f));
-            hud.marketButton = CreateButton(sideBarGO, "MarketBtn", "🛒 TIENDA", new Vector2(0f, -125f), new Vector2(135f, 65f), new Color(0.85f, 0.30f, 0.65f));
+            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "🔨 CONSTRUIR", new Vector2(0f, 135f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
+            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "🎒 INVENTARIO", new Vector2(0f, 45f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
+            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "📜 MISIONES", new Vector2(0f, -45f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
+            hud.marketButton = CreateButton(sideBarGO, "MarketBtn", "🏪 TIENDA", new Vector2(0f, -135f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
+
 
             // Build Mode Bottom Panel
             GameObject buildPanelGO = new GameObject("BuildPanel");
@@ -535,22 +549,30 @@ namespace VillaDelChef.EditorTools
             levelUpUI.claimButton = CreateButton(levelUpModalGO, "ClaimBtn", "¡GENIAL!", new Vector2(340, -360), new Vector2(220, 60), new Color(0.2f, 0.75f, 0.4f));
             levelUpModalGO.SetActive(false);
 
-            // Tutorial UI Banner
+            // Tutorial UI Banner (Modern UIDesignTheme Parchment Banner)
             GameObject tutBannerGO = new GameObject("TutorialBanner");
             tutBannerGO.transform.SetParent(safeAreaGO.transform, false);
             RectTransform tutRT = tutBannerGO.AddComponent<RectTransform>();
             tutRT.anchorMin = new Vector2(0.5f, 1f);
             tutRT.anchorMax = new Vector2(0.5f, 1f);
             tutRT.pivot = new Vector2(0.5f, 1f);
-            tutRT.sizeDelta = new Vector2(850f, 110f);
-            tutRT.anchoredPosition = new Vector2(0f, -165f);
+            tutRT.sizeDelta = new Vector2(850f, 105f);
+            tutRT.anchoredPosition = new Vector2(0f, -155f);
             Image tutBg = tutBannerGO.AddComponent<Image>();
-            tutBg.color = new Color(0.12f, 0.15f, 0.22f, 0.96f);
+            if (badgeSprite != null)
+            {
+                tutBg.sprite = badgeSprite;
+                tutBg.type = Image.Type.Sliced;
+            }
+            else
+            {
+                tutBg.color = new Color(0.96f, 0.92f, 0.84f, 0.98f);
+            }
 
             TutorialUI tutUI = tutBannerGO.AddComponent<TutorialUI>();
             tutUI.panelRoot = tutBannerGO;
 
-            // Avatar
+            // Avatar Frame
             GameObject avGO = new GameObject("Avatar");
             avGO.transform.SetParent(tutBannerGO.transform, false);
             RectTransform avRT = avGO.AddComponent<RectTransform>();
@@ -563,10 +585,16 @@ namespace VillaDelChef.EditorTools
             avImg.preserveAspect = true;
             tutUI.avatarImage = avImg;
 
-            tutUI.speakerNameText = CreateTextElement(tutBannerGO, "SpeakerName", "Chef Mentor", 18, new Vector2(-120, 30), new Vector2(360, 30), new Color(1f, 0.85f, 0.3f));
-            tutUI.instructionText = CreateTextElement(tutBannerGO, "Instruction", "¡Bienvenido a Villa del Chef!", 15, new Vector2(-120, -10), new Vector2(460, 50), Color.white);
-            tutUI.nextButton = CreateButton(tutBannerGO, "NextBtn", "¡Entendido!", new Vector2(320f, 0f), new Vector2(130f, 45f), new Color(0.25f, 0.65f, 0.9f));
-            tutUI.nextButton.gameObject.SetActive(false);
+            tutUI.speakerNameText = CreateTextElement(tutBannerGO, "SpeakerName", "👨‍🍳 Chef Mentor", 18, new Vector2(-120, 26), new Vector2(360, 28), new Color(0.55f, 0.25f, 0.10f));
+            tutUI.instructionText = CreateTextElement(tutBannerGO, "Instruction", "¡Bienvenido a Villa del Chef!", 15, new Vector2(-120, -12), new Vector2(460, 48), new Color(0.20f, 0.12f, 0.08f));
+            
+            // Next Button: ALWAYS ACTIVE from step 0
+            tutUI.nextButton = CreateButton(tutBannerGO, "NextBtn", "Siguiente ➜", new Vector2(330f, -6f), new Vector2(140f, 44f), Color.white, woodBtnSprite);
+            tutUI.nextButton.gameObject.SetActive(true);
+
+            // Skip Tutorial Button
+            tutUI.skipButton = CreateButton(tutBannerGO, "SkipBtn", "Saltar", new Vector2(350f, 32f), new Vector2(75f, 26f), new Color(0.6f, 0.4f, 0.25f), woodBtnSprite);
+
 
             // 6. Setup Game Systems & Bootstrap
             GameObject systemsGO = new GameObject("--- GAME SYSTEMS ---");
@@ -737,13 +765,54 @@ namespace VillaDelChef.EditorTools
             SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(10, 17), plotSprite, cropPotato);
             SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(18, 17), plotSprite, null);
 
-            // Crafting Stations
+            // Crafting Stations (Relocated to dedicated exterior workshop patio on the left, leaving the doorway clear)
             Sprite millSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Kitchen/station_mill.png");
             Sprite procSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
             Sprite doughSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(12, 17), millSprite);
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(14, 17), procSprite);
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(16, 17), doughSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(4, 16), millSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(4, 13), procSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(4, 10), doughSprite);
+
+            // Grand Restaurant Entrance (Archway, Double Swinging Doors, and Cobblestone Threshold)
+            Sprite archSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/arch_restaurant_entrance.png");
+            Sprite doorsSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/door_restaurant_double.png");
+            Sprite cobblestoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
+
+            // Cobblestone Walkway connecting Market Boulevard (y=19) to Restaurant Entrance (y=16)
+            if (cobblestoneSprite != null)
+            {
+                GameObject walkwayGO = new GameObject("Entrance_Cobblestone_Walkway");
+                walkwayGO.transform.SetParent(exteriorRoot.transform);
+                walkwayGO.transform.position = GridToWorldEditor(new Vector2Int(14, 16), 4, 3);
+                SpriteRenderer wSR = walkwayGO.AddComponent<SpriteRenderer>();
+                wSR.sprite = cobblestoneSprite;
+                wSR.drawMode = SpriteDrawMode.Tiled;
+                wSR.size = new Vector2(4f, 3f);
+                wSR.sortingOrder = -50;
+            }
+
+            // Double Swinging Restaurant Doors (Wooden Frame, Beveled Glass, Brass Handles)
+            if (doorsSprite != null)
+            {
+                GameObject doorsGO = new GameObject("Entrance_DoubleDoors");
+                doorsGO.transform.SetParent(exteriorRoot.transform);
+                doorsGO.transform.position = GridToWorldEditor(new Vector2Int(14, 16), 4, 1) + new Vector3(0f, 0.25f, 0f);
+                SpriteRenderer doorsSR = doorsGO.AddComponent<SpriteRenderer>();
+                doorsSR.sprite = doorsSprite;
+                doorsSR.sortingOrder = 5;
+            }
+
+            // Grand Entrance Archway with Lanterns
+            if (archSprite != null)
+            {
+                GameObject archGO = new GameObject("Entrance_Archway");
+                archGO.transform.SetParent(exteriorRoot.transform);
+                archGO.transform.position = GridToWorldEditor(new Vector2Int(14, 16), 4, 1) + new Vector3(0f, 0.95f, 0f);
+                SpriteRenderer aSR = archGO.AddComponent<SpriteRenderer>();
+                aSR.sprite = archSprite;
+                aSR.sortingOrder = 15;
+            }
+
 
             // Specialist Vendor Buildings at y = 20
             Sprite stallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/shop_market_stall.png");
@@ -1437,16 +1506,26 @@ namespace VillaDelChef.EditorTools
 
         private static void SetupWorldBackground()
         {
+            Sprite panoBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/esenario/esenario_panorama_seamless.png");
             Sprite leftBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/esenario/esenario.png");
             Sprite rightBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/esenario/ecenario lado derecho.png");
 
-            if (leftBg != null || rightBg != null)
+            GameObject bgRoot = new GameObject("Scenery_Background");
+            float bgScale = 2.4f;
+            float bgY = 4.5f;
+
+            if (panoBg != null)
             {
-                GameObject bgRoot = new GameObject("Scenery_Background");
-
-                float bgScale = 2.4f;
-                float bgY = 4.5f;
-
+                GameObject panoGO = new GameObject("Scenery_Panorama_Seamless");
+                panoGO.transform.SetParent(bgRoot.transform);
+                panoGO.transform.localScale = new Vector3(bgScale, bgScale, 1f);
+                SpriteRenderer sr = panoGO.AddComponent<SpriteRenderer>();
+                sr.sprite = panoBg;
+                sr.sortingOrder = -100;
+                panoGO.transform.position = new Vector3(0f, bgY, 0f);
+            }
+            else if (leftBg != null || rightBg != null)
+            {
                 if (leftBg != null)
                 {
                     GameObject leftGO = new GameObject("Scenery_Left");
@@ -1472,6 +1551,7 @@ namespace VillaDelChef.EditorTools
                 }
             }
         }
+
 
         private static Text CreateTextElement(GameObject parent, string name, string initialText, int fontSize, Vector2 anchoredPos, Vector2 size, Color? color = null, Vector2? anchorMin = null, Vector2? anchorMax = null)
         {

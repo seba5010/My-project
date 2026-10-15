@@ -14,6 +14,7 @@ namespace VillaDelChef.UI
         public Text speakerNameText;
         public Text instructionText;
         public Button nextButton;
+        public Button skipButton;
 
         private void Awake()
         {
@@ -51,6 +52,14 @@ namespace VillaDelChef.UI
                     TutorialManager.Instance?.NextStepFromButton();
                 });
             }
+
+            if (skipButton != null)
+            {
+                skipButton.onClick.AddListener(() =>
+                {
+                    TutorialManager.Instance?.SkipTutorial();
+                });
+            }
         }
 
         private void HandleStepChanged(TutorialStep step, string message)
@@ -58,11 +67,20 @@ namespace VillaDelChef.UI
             if (panelRoot != null) panelRoot.SetActive(true);
             if (instructionText != null) instructionText.text = message;
 
-            // Show "Entendido" button on explanatory steps
+            // Next button is always available to advance or acknowledge the step
             if (nextButton != null)
             {
-                bool isActionStep = (step == TutorialStep.ExplainMarketAndFarming || step == TutorialStep.ExplainQuestsAndFinish);
-                nextButton.gameObject.SetActive(isActionStep);
+                nextButton.gameObject.SetActive(true);
+                Text btnText = nextButton.GetComponentInChildren<Text>();
+                if (btnText != null)
+                {
+                    btnText.text = (step == TutorialStep.ExplainQuestsAndFinish) ? "¡A Cocinar! ➜" : "Siguiente ➜";
+                }
+            }
+
+            if (skipButton != null)
+            {
+                skipButton.gameObject.SetActive(step != TutorialStep.Completed);
             }
         }
 
@@ -72,3 +90,4 @@ namespace VillaDelChef.UI
         }
     }
 }
+
