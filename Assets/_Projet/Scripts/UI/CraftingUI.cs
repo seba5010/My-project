@@ -62,8 +62,11 @@ namespace VillaDelChef.UI
 
         private void Start()
         {
+            EnsureLayoutIntegrity();
+
             if (closeButton != null)
             {
+                closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
             }
 
@@ -128,9 +131,105 @@ namespace VillaDelChef.UI
             return (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
         }
 
+        public void EnsureLayoutIntegrity()
+        {
+            Transform root = panelRoot != null ? panelRoot.transform : transform;
+
+            // 1. Close Button top-right anchor
+            if (closeButton == null)
+            {
+                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+            }
+
+            if (closeButton == null)
+            {
+                GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+                closeBtnObj.transform.SetParent(root, false);
+                closeButton = closeBtnObj.GetComponent<Button>();
+                closeButton.onClick.AddListener(Close);
+            }
+
+            if (closeButton != null)
+            {
+                RectTransform closeRt = closeButton.GetComponent<RectTransform>();
+                if (closeRt != null)
+                {
+                    closeRt.anchorMin = new Vector2(1f, 1f);
+                    closeRt.anchorMax = new Vector2(1f, 1f);
+                    closeRt.pivot = new Vector2(1f, 1f);
+                    closeRt.sizeDelta = new Vector2(46f, 46f);
+                    closeRt.anchoredPosition = new Vector2(-14f, -14f);
+                }
+
+                Image img = closeButton.GetComponent<Image>();
+                if (img != null)
+                {
+                    if (img.sprite == null)
+                    {
+                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
+                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                    }
+                    if (img.sprite != null) img.type = Image.Type.Sliced;
+                    img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
+                }
+
+                Text txt = closeButton.GetComponentInChildren<Text>();
+                if (txt == null)
+                {
+                    GameObject tObj = new GameObject("Text", typeof(RectTransform), typeof(Text), typeof(Shadow));
+                    tObj.transform.SetParent(closeButton.transform, false);
+                    RectTransform trt = tObj.GetComponent<RectTransform>();
+                    trt.anchorMin = Vector2.zero;
+                    trt.anchorMax = Vector2.one;
+                    trt.offsetMin = Vector2.zero;
+                    trt.offsetMax = Vector2.zero;
+                    txt = tObj.GetComponent<Text>();
+                    Shadow sh = tObj.GetComponent<Shadow>();
+                    sh.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+                    sh.effectDistance = new Vector2(1.5f, -1.5f);
+                }
+
+                if (txt != null)
+                {
+                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    txt.text = "X";
+                    txt.fontSize = 22;
+                    txt.fontStyle = FontStyle.Bold;
+                    txt.color = Color.white;
+                    txt.alignment = TextAnchor.MiddleCenter;
+                    txt.raycastTarget = false;
+                }
+            }
+
+            // 2. Title top-center
+            if (titleText != null)
+            {
+                RectTransform tRt = titleText.rectTransform;
+                tRt.anchorMin = new Vector2(0.5f, 1f);
+                tRt.anchorMax = new Vector2(0.5f, 1f);
+                tRt.pivot = new Vector2(0.5f, 1f);
+                tRt.sizeDelta = new Vector2(600f, 36f);
+                tRt.anchoredPosition = new Vector2(0f, -28f);
+                titleText.alignment = TextAnchor.MiddleCenter;
+            }
+
+            if (subtitleText != null)
+            {
+                RectTransform stRt = subtitleText.rectTransform;
+                stRt.anchorMin = new Vector2(0.5f, 1f);
+                stRt.anchorMax = new Vector2(0.5f, 1f);
+                stRt.pivot = new Vector2(0.5f, 1f);
+                stRt.sizeDelta = new Vector2(600f, 26f);
+                stRt.anchoredPosition = new Vector2(0f, -60f);
+                subtitleText.alignment = TextAnchor.MiddleCenter;
+            }
+        }
+
         public void OpenForStation(CraftingStation station)
         {
             if (station == null) return;
+
+            EnsureLayoutIntegrity();
 
             currentStation = station;
             gameObject.SetActive(true);

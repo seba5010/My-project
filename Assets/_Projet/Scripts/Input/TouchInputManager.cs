@@ -2,8 +2,11 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using VillaDelChef.Building;
 using VillaDelChef.Cooking;
+using VillaDelChef.Core;
 using VillaDelChef.Farming;
 using VillaDelChef.Interaction;
+using VillaDelChef.Managers;
+using VillaDelChef.Restaurant;
 
 namespace VillaDelChef.PlayerInput
 {
@@ -13,7 +16,7 @@ namespace VillaDelChef.PlayerInput
 
         [Header("Interaction Settings")]
         public float tapThreshold = 0.25f;
-        public float dragThreshold = 10f; // pixels
+        public float dragThreshold = 12f; // pixels
         public float longPressDuration = 0.6f;
         [Header("Pinch Zoom Settings")]
         public float pinchZoomSensitivity = 0.05f;
@@ -24,6 +27,10 @@ namespace VillaDelChef.PlayerInput
         private bool isLongPressTriggered = false;
         private bool wasPinching = false;
         private float prevNewInputPinchDistance = -1f;
+
+        // PC Right/Middle mouse pan state
+        private Vector2 mousePanStartPos;
+        private bool isMousePanDragging = false;
 
         private Camera mainCamera;
         private bool isLegacyInputAvailable = true;
@@ -180,10 +187,39 @@ namespace VillaDelChef.PlayerInput
                 Vector2 scroll = mouse.scroll.ReadValue();
                 if (Mathf.Abs(scroll.y) > 0.01f)
                 {
-                    CameraController2D.Instance?.Zoom(scroll.y * 0.05f);
+                    float delta = Mathf.Abs(scroll.y) > 5f ? Mathf.Sign(scroll.y) * 1.2f : scroll.y * 12f;
+                    CameraController2D.Instance?.Zoom(delta);
                 }
 
                 Vector2 mousePos = mouse.position.ReadValue();
+
+                // Manejo de arrastre de cámara con botón derecho o botón central (rueda)
+                bool isRightPan = mouse.rightButton.isPressed && (BuildManager.Instance == null || !BuildManager.Instance.isBuildMode);
+                bool isMiddlePan = mouse.middleButton.isPressed;
+
+                if (mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame)
+                {
+                    if (!isRightPan && mouse.rightButton.wasPressedThisFrame && BuildManager.Instance != null && BuildManager.Instance.isBuildMode)
+                    {
+                        BuildManager.Instance.RotateSelection();
+                    }
+                    else
+                    {
+                        mousePanStartPos = mousePos;
+                        isMousePanDragging = true;
+                    }
+                }
+                else if (isMousePanDragging && (isRightPan || isMiddlePan))
+                {
+                    Vector3 delta = mainCamera.ScreenToViewportPoint(mousePos - mousePanStartPos);
+                    Vector3 move = new Vector3(delta.x * 14f, delta.y * 14f, 0f);
+                    CameraController2D.Instance?.Pan(move);
+                    mousePanStartPos = mousePos;
+                }
+                else if (mouse.rightButton.wasReleasedThisFrame || mouse.middleButton.wasReleasedThisFrame)
+                {
+                    isMousePanDragging = false;
+                }
 
                 if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
                 {
@@ -229,10 +265,12 @@ namespace VillaDelChef.PlayerInput
                 }
                 else if (mouse.leftButton.wasReleasedThisFrame)
                 {
-                    if (!isDragging && (Time.time - touchStartTime <= tapThreshold))
+                    // En PC con ratón, un clic izquierdo sin arrastrar debe registrar siempre la interacción
+                    if (!isDragging)
                     {
                         HandleTap(mousePos);
                     }
+                    isDragging = false;
                 }
             }
         }
@@ -338,11 +376,39 @@ namespace VillaDelChef.PlayerInput
 
         private void HandleMouseInput()
         {
-            // Zoom with mouse scroll wheel
+            // Zoom con la rueda del ratón
             float scroll = Input.GetAxis("Mouse ScrollWheel");
             if (Mathf.Abs(scroll) > 0.01f)
             {
-                CameraController2D.Instance?.Zoom(scroll * 40f);
+                CameraController2D.Instance?.Zoom(scroll * 15f);
+            }
+
+            // Manejo de paneo de cámara con botón derecho o botón central (rueda)
+            bool isRightPan = Input.GetMouseButton(1) && (BuildManager.Instance == null || !BuildManager.Instance.isBuildMode);
+            bool isMiddlePan = Input.GetMouseButton(2);
+
+            if (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
+            {
+                if (!isRightPan && Input.GetMouseButtonDown(1) && BuildManager.Instance != null && BuildManager.Instance.isBuildMode)
+                {
+                    BuildManager.Instance.RotateSelection();
+                }
+                else
+                {
+                    mousePanStartPos = Input.mousePosition;
+                    isMousePanDragging = true;
+                }
+            }
+            else if (isMousePanDragging && (isRightPan || isMiddlePan))
+            {
+                Vector3 delta = mainCamera.ScreenToViewportPoint((Vector2)Input.mousePosition - mousePanStartPos);
+                Vector3 move = new Vector3(delta.x * 14f, delta.y * 14f, 0f);
+                CameraController2D.Instance?.Pan(move);
+                mousePanStartPos = Input.mousePosition;
+            }
+            else if (Input.GetMouseButtonUp(1) || Input.GetMouseButtonUp(2))
+            {
+                isMousePanDragging = false;
             }
 
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
@@ -350,7 +416,7 @@ namespace VillaDelChef.PlayerInput
                 return;
             }
 
-            // Update build hover
+            // Actualizar hover en modo construcción
             if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode && BuildManager.Instance.selectedFurniture != null)
             {
                 Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(Input.mousePosition);
@@ -369,6 +435,7 @@ namespace VillaDelChef.PlayerInput
                 }
             }
 
+            // Clic izquierdo / arrastre normal
             if (Input.GetMouseButtonDown(0))
             {
                 touchStartPos = Input.mousePosition;
@@ -395,10 +462,12 @@ namespace VillaDelChef.PlayerInput
             }
             else if (Input.GetMouseButtonUp(0))
             {
-                if (!isDragging && !isLongPressTriggered && (Time.time - touchStartTime <= tapThreshold))
+                // En PC con ratón, un clic izquierdo sin arrastrar debe registrar siempre la interacción
+                if (!isDragging)
                 {
                     HandleTap(Input.mousePosition);
                 }
+                isDragging = false;
             }
         }
 
@@ -407,10 +476,9 @@ namespace VillaDelChef.PlayerInput
             Vector3 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
             Vector2 worldPos2D = new Vector2(worldPos.x, worldPos.y);
 
-            // 1. If in build mode
+            // 1. Si está en modo construcción
             if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode)
             {
-                // If a furniture item is currently selected, tap confirms placement
                 if (BuildManager.Instance.selectedFurniture != null)
                 {
                     BuildManager.Instance.UpdateHoverPosition(worldPos);
@@ -418,11 +486,11 @@ namespace VillaDelChef.PlayerInput
                     return;
                 }
 
-                // If nothing is selected, tap on movable furniture selects it to move
                 RaycastHit2D buildHit = Physics2D.Raycast(worldPos2D, Vector2.zero);
-                if (buildHit.collider != null)
+                Collider2D targetCol = buildHit.collider ?? Physics2D.OverlapCircle(worldPos2D, 0.4f);
+                if (targetCol != null)
                 {
-                    GridObject gridObj = buildHit.collider.GetComponentInParent<GridObject>();
+                    GridObject gridObj = targetCol.GetComponentInParent<GridObject>();
                     if (gridObj != null && gridObj.playerMovable && gridObj.furnitureData != null)
                     {
                         BuildManager.Instance.StartMovingObject(gridObj);
@@ -432,11 +500,14 @@ namespace VillaDelChef.PlayerInput
                 return;
             }
 
+            // 2. Detección de objetos interactivos con raycast directo y fallback de círculo de asistencia
             RaycastHit2D hit = Physics2D.Raycast(worldPos2D, Vector2.zero);
-            if (hit.collider != null)
+            Collider2D col = hit.collider ?? Physics2D.OverlapCircle(worldPos2D, 0.45f);
+
+            if (col != null)
             {
-                // 2. Polymorphic IInteractable detection (Station, CropPlot, MerchantStall, DeliveryCounter, etc.)
-                IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+                // Detección polimórfica de IInteractable (Estaciones, Parcelas, Puestos comerciales, Mostrador, etc.)
+                IInteractable interactable = col.GetComponentInParent<IInteractable>();
                 if (interactable != null)
                 {
                     if (interactable.CanInteract)
@@ -445,12 +516,22 @@ namespace VillaDelChef.PlayerInput
                     }
                     else
                     {
-                        var building = hit.collider.GetComponentInParent<VillaDelChef.NPC.VendorBuilding>();
+                        var building = col.GetComponentInParent<VillaDelChef.NPC.VendorBuilding>();
                         if (building != null)
                         {
                             building.ShowLockedFeedback();
                         }
                     }
+                    return;
+                }
+
+                // Detección especial de mesas sucias para limpieza rápida con el ratón
+                var table = col.GetComponentInParent<Table>();
+                if (table != null && table.tableState == TableState.Dirty)
+                {
+                    table.FinishCleaning();
+                    VillaDelChef.UI.FloatingTextManager.Instance?.Show("✨ ¡Mesa limpia!", table.transform.position + Vector3.up * 0.5f, Color.green);
+                    AudioManager.Instance?.PlayCoin();
                     return;
                 }
             }
@@ -467,9 +548,10 @@ namespace VillaDelChef.PlayerInput
             Vector2 worldPos2D = new Vector2(worldPos.x, worldPos.y);
 
             RaycastHit2D hit = Physics2D.Raycast(worldPos2D, Vector2.zero);
-            if (hit.collider != null)
+            Collider2D col = hit.collider ?? Physics2D.OverlapCircle(worldPos2D, 0.4f);
+            if (col != null)
             {
-                GridObject gridObj = hit.collider.GetComponentInParent<GridObject>();
+                GridObject gridObj = col.GetComponentInParent<GridObject>();
                 if (gridObj != null && gridObj.playerMovable && gridObj.furnitureData != null)
                 {
                     if (BuildManager.Instance != null)

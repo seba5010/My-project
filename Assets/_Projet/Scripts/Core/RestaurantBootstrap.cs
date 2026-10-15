@@ -173,12 +173,13 @@ namespace VillaDelChef.Core
             EnsureVendorUI();
             EnsureCraftingUI();
             EnsureExpansionUI();
+            EnsurePlayerAvatarAndHelper();
         }
 
         private void EnsurePlayerAvatarAndHelper()
         {
             // 1. Protagonista (Player Avatar)
-            string playerCharID = "alex";
+            string playerCharID = "belial";
             CharacterOutfit playerOutfit = CharacterOutfit.ChefBlack;
 
             if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
@@ -191,12 +192,22 @@ namespace VillaDelChef.Core
                 playerOutfit = save.selectedChefOutfit;
             }
 
-            GameObject playerObj = GameObject.Find("PlayerAvatar");
+            GameObject playerObj = GameObject.Find("PlayerAvatar") ?? GameObject.Find("PlayerAvatar_Chef");
             if (playerObj == null)
             {
-                playerObj = new GameObject("PlayerAvatar");
-                playerObj.transform.position = new Vector3(-2f, 4.5f, 0f);
+                playerObj = new GameObject("PlayerAvatar_Chef");
             }
+            playerObj.name = "PlayerAvatar_Chef";
+
+            // Posicionar en el área de cocina/mostrador visible
+            if (playerObj.transform.position.y < -7.0f || playerObj.transform.position.y > 2.0f)
+            {
+                playerObj.transform.position = new Vector3(-0.5f, -6.2f, 0f);
+            }
+
+            var sr = playerObj.GetComponent<SpriteRenderer>();
+            if (sr == null) sr = playerObj.AddComponent<SpriteRenderer>();
+            sr.sortingOrder = 6;
 
             var appearance = playerObj.GetComponent<Characters.CharacterAppearanceController>();
             if (appearance == null)
@@ -207,14 +218,30 @@ namespace VillaDelChef.Core
             CharacterSO charSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
             if (charSO == null)
             {
-                var allChars = Resources.LoadAll<CharacterSO>("Characters");
-                if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+                charSO = Resources.Load<CharacterSO>("Characters/belial")
+                      ?? Resources.Load<CharacterSO>("Characters/alex");
+                if (charSO == null)
+                {
+                    var allChars = Resources.LoadAll<CharacterSO>("Characters");
+                    if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+                }
             }
 
             if (charSO != null)
             {
                 appearance.ApplyCharacter(charSO, playerOutfit);
-                Debug.Log($"[RestaurantBootstrap] Protagonista {charSO.displayName} configurado con uniforme {playerOutfit}.");
+                Debug.Log($"[RestaurantBootstrap] Protagonista {charSO.displayName} configurado con uniforme {playerOutfit} en {playerObj.transform.position}.");
+            }
+
+            var playerController = playerObj.GetComponent<Characters.PlayerController>();
+            if (playerController == null)
+            {
+                playerController = playerObj.AddComponent<Characters.PlayerController>();
+            }
+
+            if (CameraController2D.Instance != null)
+            {
+                CameraController2D.Instance.SetTarget(playerObj.transform);
             }
 
             // 2. Ayudante / Helper si ya fue desbloqueado
@@ -1132,15 +1159,7 @@ namespace VillaDelChef.Core
                     vUI.npcNameText = titleT;
 
                     // Close Button
-                    GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-                    closeBtnObj.transform.SetParent(vModal.transform, false);
-                    RectTransform closeRt = closeBtnObj.GetComponent<RectTransform>();
-                    closeRt.anchorMin = new Vector2(1f, 1f);
-                    closeRt.anchorMax = new Vector2(1f, 1f);
-                    closeRt.anchoredPosition = new Vector2(-30, -30);
-                    closeRt.sizeDelta = new Vector2(40, 40);
-                    closeBtnObj.GetComponent<Image>().color = new Color(0.85f, 0.25f, 0.25f);
-                    vUI.closeButton = closeBtnObj.GetComponent<Button>();
+                    vUI.closeButton = CreateBootstrapCloseButton(vModal);
 
                     // Items Container
                     GameObject contentObj = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup));
@@ -1237,15 +1256,7 @@ namespace VillaDelChef.Core
                     cUI.titleText = titleT;
 
                     // Close Button
-                    GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-                    closeBtnObj.transform.SetParent(cModal.transform, false);
-                    RectTransform closeRt = closeBtnObj.GetComponent<RectTransform>();
-                    closeRt.anchorMin = new Vector2(1f, 1f);
-                    closeRt.anchorMax = new Vector2(1f, 1f);
-                    closeRt.anchoredPosition = new Vector2(-30, -30);
-                    closeRt.sizeDelta = new Vector2(40, 40);
-                    closeBtnObj.GetComponent<Image>().color = new Color(0.85f, 0.25f, 0.25f);
-                    cUI.closeButton = closeBtnObj.GetComponent<Button>();
+                    cUI.closeButton = CreateBootstrapCloseButton(cModal);
 
                     // Items Container
                     GameObject contentObj = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup));
@@ -1359,15 +1370,7 @@ namespace VillaDelChef.Core
                     expUI.titleText = titleT;
 
                     // Close Button
-                    GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-                    closeBtnObj.transform.SetParent(expModal.transform, false);
-                    RectTransform closeRt = closeBtnObj.GetComponent<RectTransform>();
-                    closeRt.anchorMin = new Vector2(1f, 1f);
-                    closeRt.anchorMax = new Vector2(1f, 1f);
-                    closeRt.anchoredPosition = new Vector2(-28, -28);
-                    closeRt.sizeDelta = new Vector2(40, 40);
-                    closeBtnObj.GetComponent<Image>().color = new Color(0.85f, 0.25f, 0.25f);
-                    expUI.closeButton = closeBtnObj.GetComponent<Button>();
+                    expUI.closeButton = CreateBootstrapCloseButton(expModal);
 
                     // Description
                     GameObject descObj = new GameObject("Desc", typeof(RectTransform), typeof(Text));
@@ -1443,6 +1446,40 @@ namespace VillaDelChef.Core
                     expModal.SetActive(false);
                 }
             }
+        }
+
+        private Button CreateBootstrapCloseButton(GameObject parentModal)
+        {
+            GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+            closeBtnObj.transform.SetParent(parentModal.transform, false);
+            RectTransform closeRt = closeBtnObj.GetComponent<RectTransform>();
+            closeRt.anchorMin = new Vector2(1f, 1f);
+            closeRt.anchorMax = new Vector2(1f, 1f);
+            closeRt.pivot = new Vector2(1f, 1f);
+            closeRt.anchoredPosition = new Vector2(-14f, -14f);
+            closeRt.sizeDelta = new Vector2(46f, 46f);
+            closeBtnObj.GetComponent<Image>().color = new Color(0.90f, 0.22f, 0.22f, 1f);
+
+            GameObject textObj = new GameObject("Text", typeof(RectTransform), typeof(Text), typeof(Shadow));
+            textObj.transform.SetParent(closeBtnObj.transform, false);
+            RectTransform textRt = textObj.GetComponent<RectTransform>();
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
+            textRt.offsetMin = Vector2.zero;
+            textRt.offsetMax = Vector2.zero;
+            Text textT = textObj.GetComponent<Text>();
+            textT.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            textT.fontSize = 22;
+            textT.fontStyle = FontStyle.Bold;
+            textT.color = Color.white;
+            textT.alignment = TextAnchor.MiddleCenter;
+            textT.text = "X";
+
+            Shadow shadow = textObj.GetComponent<Shadow>();
+            shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+
+            return closeBtnObj.GetComponent<Button>();
         }
     }
 }

@@ -57,8 +57,11 @@ namespace VillaDelChef.UI
 
         private void Start()
         {
+            EnsureLayoutIntegrity();
+
             if (closeButton != null)
             {
+                closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
             }
 
@@ -69,6 +72,148 @@ namespace VillaDelChef.UI
                     UpdateCatalogInteractability();
                 }
             };
+        }
+
+        public void EnsureLayoutIntegrity()
+        {
+            Transform root = panelRoot != null ? panelRoot.transform : transform;
+
+            // 1. Close Button top-right anchor
+            if (closeButton == null)
+            {
+                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+            }
+
+            if (closeButton == null)
+            {
+                GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+                closeBtnObj.transform.SetParent(root, false);
+                closeButton = closeBtnObj.GetComponent<Button>();
+                closeButton.onClick.AddListener(Close);
+            }
+
+            if (closeButton != null)
+            {
+                RectTransform closeRt = closeButton.GetComponent<RectTransform>();
+                if (closeRt != null)
+                {
+                    closeRt.anchorMin = new Vector2(1f, 1f);
+                    closeRt.anchorMax = new Vector2(1f, 1f);
+                    closeRt.pivot = new Vector2(1f, 1f);
+                    closeRt.sizeDelta = new Vector2(46f, 46f);
+                    closeRt.anchoredPosition = new Vector2(-14f, -14f);
+                }
+
+                Image img = closeButton.GetComponent<Image>();
+                if (img != null)
+                {
+                    if (img.sprite == null)
+                    {
+                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
+                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+                    }
+                    if (img.sprite != null) img.type = Image.Type.Sliced;
+                    img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
+                }
+
+                Text txt = closeButton.GetComponentInChildren<Text>();
+                if (txt == null)
+                {
+                    GameObject tObj = new GameObject("Text", typeof(RectTransform), typeof(Text), typeof(Shadow));
+                    tObj.transform.SetParent(closeButton.transform, false);
+                    RectTransform trt = tObj.GetComponent<RectTransform>();
+                    trt.anchorMin = Vector2.zero;
+                    trt.anchorMax = Vector2.one;
+                    trt.offsetMin = Vector2.zero;
+                    trt.offsetMax = Vector2.zero;
+                    txt = tObj.GetComponent<Text>();
+                    Shadow sh = tObj.GetComponent<Shadow>();
+                    sh.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+                    sh.effectDistance = new Vector2(1.5f, -1.5f);
+                }
+
+                if (txt != null)
+                {
+                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    txt.text = "X";
+                    txt.fontSize = 22;
+                    txt.fontStyle = FontStyle.Bold;
+                    txt.color = Color.white;
+                    txt.alignment = TextAnchor.MiddleCenter;
+                    txt.raycastTarget = false;
+                }
+            }
+
+            // 2. Portrait top-left
+            if (npcPortraitImage != null)
+            {
+                RectTransform vpRT = npcPortraitImage.rectTransform;
+                vpRT.anchorMin = new Vector2(0f, 1f);
+                vpRT.anchorMax = new Vector2(0f, 1f);
+                vpRT.pivot = new Vector2(0f, 1f);
+                vpRT.sizeDelta = new Vector2(68f, 68f);
+                vpRT.anchoredPosition = new Vector2(24f, -14f);
+            }
+
+            // 3. Name & Role (beside portrait)
+            if (npcNameText != null)
+            {
+                RectTransform nRT = npcNameText.rectTransform;
+                nRT.anchorMin = new Vector2(0f, 1f);
+                nRT.anchorMax = new Vector2(0f, 1f);
+                nRT.pivot = new Vector2(0f, 1f);
+                nRT.anchoredPosition = new Vector2(105f, -20f);
+                nRT.sizeDelta = new Vector2(260f, 32f);
+                npcNameText.alignment = TextAnchor.MiddleLeft;
+            }
+
+            if (npcRoleText != null)
+            {
+                RectTransform rRT = npcRoleText.rectTransform;
+                rRT.anchorMin = new Vector2(0f, 1f);
+                rRT.anchorMax = new Vector2(0f, 1f);
+                rRT.pivot = new Vector2(0f, 1f);
+                rRT.anchoredPosition = new Vector2(105f, -52f);
+                rRT.sizeDelta = new Vector2(260f, 24f);
+                npcRoleText.alignment = TextAnchor.MiddleLeft;
+            }
+
+            // 4. Dialogue & Timer (middle header)
+            if (dialogueText != null)
+            {
+                RectTransform dRT = dialogueText.rectTransform;
+                dRT.anchorMin = new Vector2(0f, 1f);
+                dRT.anchorMax = new Vector2(0f, 1f);
+                dRT.pivot = new Vector2(0f, 1f);
+                dRT.anchoredPosition = new Vector2(380f, -20f);
+                dRT.sizeDelta = new Vector2(390f, 32f);
+                dialogueText.alignment = TextAnchor.MiddleLeft;
+            }
+
+            if (restockTimerText != null)
+            {
+                RectTransform tRT = restockTimerText.rectTransform;
+                tRT.anchorMin = new Vector2(0f, 1f);
+                tRT.anchorMax = new Vector2(0f, 1f);
+                tRT.pivot = new Vector2(0f, 1f);
+                tRT.anchoredPosition = new Vector2(380f, -52f);
+                tRT.sizeDelta = new Vector2(390f, 24f);
+                restockTimerText.alignment = TextAnchor.MiddleLeft;
+            }
+
+            // 5. Scroll View below header
+            Transform scrollTr = root.Find("VendorScroll");
+            if (scrollTr != null)
+            {
+                RectTransform sRT = scrollTr.GetComponent<RectTransform>();
+                if (sRT != null)
+                {
+                    sRT.anchorMin = new Vector2(0.04f, 0.04f);
+                    sRT.anchorMax = new Vector2(0.96f, 0.82f);
+                    sRT.offsetMin = Vector2.zero;
+                    sRT.offsetMax = Vector2.zero;
+                }
+            }
         }
 
         private void Update()
@@ -95,6 +240,8 @@ namespace VillaDelChef.UI
         public void OpenForNPC(NPCController npc)
         {
             if (npc == null || npc.npcData == null) return;
+
+            EnsureLayoutIntegrity();
 
             currentNPC = npc;
             currentVendor = npc.vendorController;

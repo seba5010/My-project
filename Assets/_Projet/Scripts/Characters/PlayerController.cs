@@ -1,0 +1,241 @@
+using UnityEngine;
+using VillaDelChef.Interaction;
+using VillaDelChef.PlayerInput;
+using VillaDelChef.Restaurant;
+
+namespace VillaDelChef.Characters
+{
+    /// <summary>
+    /// Control del protagonista en PC (WASD/Flechas) y móvil.
+    /// Maneja físicas 2D (Rigidbody2D + Collider en los pies), límites del restaurante,
+    /// sincronización con BlendTrees del Animator (MoveX, MoveY, Speed) y cámara de seguimiento.
+    /// </summary>
+    [RequireComponent(typeof(SpriteRenderer))]
+    public class PlayerController : MonoBehaviour
+    {
+        public static PlayerController Instance { get; private set; }
+
+        [Header("Movement Settings")]
+        public float moveSpeed = 4.2f;
+        public Vector2 walkBoundsMin = new Vector2(-22f, -16f);
+        public Vector2 walkBoundsMax = new Vector2(22f, 16f);
+
+        [Header("Components")]
+        [SerializeField] private Rigidbody2D rb;
+        [SerializeField] private CircleCollider2D feetCollider;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private Animator animator;
+        [SerializeField] private CharacterAppearanceController appearanceController;
+
+        private Vector2 moveInput;
+        private Vector2 lastFacingDir = Vector2.down;
+        private bool isMoving;
+
+        public bool IsMoving => isMoving;
+        public Vector2 FacingDirection => lastFacingDir;
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else if (Instance != this)
+            {
+                Destroy(this);
+                return;
+            }
+
+            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (animator == null) animator = GetComponent<Animator>();
+            if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
+
+            // Configurar Rigidbody2D para movimiento top-down suave sin rotación física
+            if (rb == null) rb = GetComponent<Rigidbody2D>();
+            if (rb == null) rb = gameObject.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.gravityScale = 0f;
+            rb.freezeRotation = true;
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+
+            // Collider elíptico en los pies para deslizarse contra muebles y paredes
+            if (feetCollider == null) feetCollider = GetComponent<CircleCollider2D>();
+            if (feetCollider == null) feetCollider = gameObject.AddComponent<CircleCollider2D>();
+            feetCollider.radius = 0.22f;
+            feetCollider.offset = new Vector2(0f, -0.32f);
+        }
+
+        private void Start()
+        {
+            // Registrar como objetivo primario para la cámara
+            if (CameraController2D.Instance != null)
+            {
+                CameraController2D.Instance.SetTarget(transform);
+            }
+        }
+
+        private void Update()
+        {
+            ReadMovementInput();
+            UpdateAnimation(moveInput);
+
+            // Teclas de atajo de interacción rápida en PC (E o Enter)
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return))
+            {
+                TryInteractWithNearby();
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            MoveCharacter();
+        }
+
+        private void LateUpdate()
+        {
+            // Sorting dinámico basado en la posición vertical para respetar profundidad frente a mesas y estaciones
+            if (spriteRenderer != null)
+            {
+                int depthOrder = Mathf.RoundToInt(-transform.position.y * 10f) + 10;
+                spriteRenderer.sortingOrder = Mathf.Max(6, depthOrder);
+            }
+        }
+
+        private void ReadMovementInput()
+        {
+            float h = 0f;
+            float v = 0f;
+
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Keyboard.current != null)
+            {
+                var kb = UnityEngine.InputSystem.Keyboard.current;
+                if (kb.wKey.isPressed || kb.upArrowKey.isPressed) v += 1f;
+                if (kb.sKey.isPressed || kb.downArrowKey.isPressed) v -= 1f;
+                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) h -= 1f;
+                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) h += 1f;
+            }
+#endif
+
+            try
+            {
+                h += Input.GetAxisRaw("Horizontal");
+                v += Input.GetAxisRaw("Vertical");
+            }
+            catch { }
+
+            h = Mathf.Clamp(h, -1f, 1f);
+            v = Mathf.Clamp(v, -1f, 1f);
+
+            moveInput = new Vector2(h, v);
+            if (moveInput.sqrMagnitude > 1f)
+            {
+                moveInput.Normalize();
+            }
+
+            isMoving = moveInput.sqrMagnitude > 0.01f;
+
+            // Si el jugador pulsa teclas para moverse, la cámara reanuda el seguimiento suave automáticamente
+            if (isMoving && CameraController2D.Instance != null && !CameraController2D.Instance.isFollowing)
+            {
+                CameraController2D.Instance.ResumeFollowing();
+            }
+        }
+
+        private void MoveCharacter()
+        {
+            if (rb != null)
+            {
+                Vector2 targetPos = rb.position + moveInput * (moveSpeed * Time.fixedDeltaTime);
+                targetPos.x = Mathf.Clamp(targetPos.x, walkBoundsMin.x, walkBoundsMax.x);
+                targetPos.y = Mathf.Clamp(targetPos.y, walkBoundsMin.y, walkBoundsMax.y);
+                rb.MovePosition(targetPos);
+            }
+            else
+            {
+                Vector3 targetPos = transform.position + (Vector3)(moveInput * (moveSpeed * Time.fixedDeltaTime));
+                targetPos.x = Mathf.Clamp(targetPos.x, walkBoundsMin.x, walkBoundsMax.x);
+                targetPos.y = Mathf.Clamp(targetPos.y, walkBoundsMin.y, walkBoundsMax.y);
+                transform.position = targetPos;
+            }
+        }
+
+        private void UpdateAnimation(Vector2 dir)
+        {
+            if (animator == null) animator = GetComponent<Animator>();
+
+            if (isMoving)
+            {
+                // Determinar eje cardinal preponderante (Up, Down, Left, Right)
+                float ax = Mathf.Abs(dir.x);
+                float ay = Mathf.Abs(dir.y);
+                float dirX = (ax >= ay) ? (dir.x > 0 ? 1f : -1f) : 0f;
+                float dirY = (ax < ay) ? (dir.y > 0 ? 1f : -1f) : 0f;
+                lastFacingDir = new Vector2(dirX, dirY);
+
+                if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+                {
+                    animator.SetFloat("MoveX", dirX);
+                    animator.SetFloat("MoveY", dirY);
+                    animator.SetFloat("Speed", 1f);
+                }
+                else if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.05f)
+                {
+                    spriteRenderer.flipX = dir.x < 0;
+                }
+            }
+            else
+            {
+                if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+                {
+                    animator.SetFloat("Speed", 0f);
+                    animator.SetFloat("MoveX", lastFacingDir.x);
+                    animator.SetFloat("MoveY", lastFacingDir.y);
+                }
+            }
+        }
+
+        public void TryInteractWithNearby()
+        {
+            // Radio de interacción de 1.2 unidades alrededor de los pies del personaje
+            Vector2 checkPos = (Vector2)transform.position + new Vector2(0f, -0.2f);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(checkPos, 1.2f);
+
+            IInteractable bestInteractable = null;
+            float closestDist = float.MaxValue;
+
+            foreach (var hit in hits)
+            {
+                if (hit.gameObject == gameObject) continue;
+
+                var interactable = hit.GetComponentInParent<IInteractable>();
+                if (interactable != null && interactable.CanInteract)
+                {
+                    float dist = Vector2.Distance(checkPos, hit.transform.position);
+                    if (dist < closestDist)
+                    {
+                        closestDist = dist;
+                        bestInteractable = interactable;
+                    }
+                }
+            }
+
+            if (bestInteractable != null)
+            {
+                bestInteractable.Interact();
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(transform.position + new Vector3(0f, -0.2f, 0f), 1.2f);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(
+                (walkBoundsMin + walkBoundsMax) * 0.5f,
+                new Vector3(walkBoundsMax.x - walkBoundsMin.x, walkBoundsMax.y - walkBoundsMin.y, 0f)
+            );
+        }
+    }
+}

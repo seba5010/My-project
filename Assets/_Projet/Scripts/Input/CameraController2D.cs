@@ -9,15 +9,20 @@ namespace VillaDelChef.PlayerInput
         [Header("Target Camera")]
         public Camera targetCamera;
 
+        [Header("Target Tracking")]
+        public Transform targetToFollow;
+        public bool isFollowing = true;
+        public Vector2 followOffset = Vector2.zero;
+
         [Header("Zoom Bounds")]
-        public float minZoom = 4f;
+        public float minZoom = 3.5f;
         public float maxZoom = 12f;
-        public float defaultZoom = 7f;
-        public float zoomSpeed = 0.05f;
+        public float defaultZoom = 7.5f;
+        public float zoomSpeed = 0.08f;
 
         [Header("Pan Settings")]
         public float panSpeed = 1f;
-        public float panDamping = 10f;
+        public float panDamping = 8f;
 
         [Header("World Limits")]
         public Vector2 minBounds = new Vector2(-22f, -18f);
@@ -35,6 +40,7 @@ namespace VillaDelChef.PlayerInput
             else
             {
                 Destroy(gameObject);
+                return;
             }
 
             if (targetCamera == null)
@@ -47,19 +53,119 @@ namespace VillaDelChef.PlayerInput
             targetZoom = targetCamera != null ? targetCamera.orthographicSize : defaultZoom;
         }
 
+        private void Start()
+        {
+            // Si no se asignó manualmente un target, buscar al protagonista
+            if (targetToFollow == null)
+            {
+                FindAndFollowPlayer();
+            }
+        }
+
+        private void Update()
+        {
+            // Si el target se perdió o aún no se encontraba, intentar enlazarlo
+            if (targetToFollow == null)
+            {
+                FindAndFollowPlayer();
+            }
+
+            // Zoom directo con la rueda del ratón en PC
+            HandleMouseWheelZoom();
+
+            // Tecla de acceso rápido para re-centrar la cámara en el personaje (Espacio o C)
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.C))
+            {
+                ResumeFollowing();
+                if (targetToFollow != null)
+                {
+                    FocusOn(targetToFollow.position);
+                }
+            }
+        }
+
         private void LateUpdate()
         {
             if (targetCamera == null) return;
 
-            // Smooth pan
+            // Seguimiento suave del personaje objetivo cuando el modo follow está activo
+            if (isFollowing && targetToFollow != null)
+            {
+                targetPosition = new Vector3(
+                    targetToFollow.position.x + followOffset.x,
+                    targetToFollow.position.y + followOffset.y,
+                    transform.position.z
+                );
+                ClampPosition();
+            }
+
+            // Interpolación de posición (pan suave)
             transform.position = Vector3.Lerp(transform.position, targetPosition, Time.deltaTime * panDamping);
 
-            // Smooth zoom
+            // Interpolación de zoom (zoom suave)
             targetCamera.orthographicSize = Mathf.Lerp(targetCamera.orthographicSize, targetZoom, Time.deltaTime * panDamping);
+        }
+
+        private void HandleMouseWheelZoom()
+        {
+            float scroll = 0f;
+
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Mouse.current != null)
+            {
+                scroll = UnityEngine.InputSystem.Mouse.current.scroll.ReadValue().y;
+            }
+#endif
+            try
+            {
+                if (Mathf.Abs(scroll) < 0.001f)
+                {
+                    scroll = Input.GetAxis("Mouse ScrollWheel");
+                }
+            }
+            catch { }
+
+            if (Mathf.Abs(scroll) > 0.01f)
+            {
+                // Normalizar delta según provenga de GetAxis (~0.1 por notch) o InputSystem (~120 por notch)
+                float delta = Mathf.Abs(scroll) > 5f ? Mathf.Sign(scroll) * 1.2f : scroll * 12f;
+                Zoom(delta);
+            }
+        }
+
+        public void FindAndFollowPlayer()
+        {
+            GameObject player = GameObject.Find("PlayerAvatar_Chef") ?? GameObject.Find("PlayerAvatar");
+            if (player != null)
+            {
+                SetTarget(player.transform);
+            }
+        }
+
+        public void SetTarget(Transform newTarget)
+        {
+            targetToFollow = newTarget;
+            isFollowing = true;
+            if (newTarget != null)
+            {
+                targetPosition = new Vector3(
+                    newTarget.position.x + followOffset.x,
+                    newTarget.position.y + followOffset.y,
+                    transform.position.z
+                );
+                ClampPosition();
+            }
+        }
+
+        public void ResumeFollowing()
+        {
+            isFollowing = true;
         }
 
         public void Pan(Vector2 deltaWorld)
         {
+            // Al arrastrar manualmente la cámara para explorar el mapa, pausamos el seguimiento automático
+            isFollowing = false;
             targetPosition -= new Vector3(deltaWorld.x * panSpeed, deltaWorld.y * panSpeed, 0f);
             ClampPosition();
         }
@@ -76,7 +182,7 @@ namespace VillaDelChef.PlayerInput
 
         public void FocusOn(Vector3 worldPos)
         {
-            targetPosition = new Vector3(worldPos.x, worldPos.y, transform.position.z);
+            targetPosition = new Vector3(worldPos.x + followOffset.x, worldPos.y + followOffset.y, transform.position.z);
             ClampPosition();
         }
 

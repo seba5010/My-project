@@ -102,10 +102,11 @@ namespace VillaDelChef.EditorTools
             cam.nearClipPlane = 0.3f;
             cam.farClipPlane = 100f;
             camGO.tag = "MainCamera";
-            camGO.transform.position = new Vector3(0f, 4f, -10f);
+            camGO.transform.position = new Vector3(0f, -2.5f, -10f);
             camGO.AddComponent<AudioListener>();
             CameraController2D camCtrl = camGO.AddComponent<CameraController2D>();
             camCtrl.targetCamera = cam;
+            camCtrl.defaultZoom = 8.5f;
             camCtrl.minBounds = new Vector2(-25f, -18f);
             camCtrl.maxBounds = new Vector2(25f, 25f);
 
@@ -205,8 +206,8 @@ namespace VillaDelChef.EditorTools
 
             BuildUI buildUI = buildPanelGO.AddComponent<BuildUI>();
             buildUI.panelRoot = buildPanelGO;
-            buildUI.rotateButton = CreateButton(buildPanelGO, "RotateBtn", "ROTAR\n(90°)", new Vector2(80f, 85f), new Vector2(110f, 90f), new Color(0.35f, 0.45f, 0.85f));
-            buildUI.closeButton = CreateButton(buildPanelGO, "DoneBtn", "LISTO", new Vector2(1920f - 180f, 85f), new Vector2(110f, 90f), new Color(0.2f, 0.75f, 0.4f));
+            buildUI.rotateButton = CreateButton(buildPanelGO, "RotateBtn", "ROTAR\n(90°)", new Vector2(25f, 0f), new Vector2(110f, 90f), new Color(0.35f, 0.45f, 0.85f), anchorMin: new Vector2(0f, 0.5f), anchorMax: new Vector2(0f, 0.5f), pivot: new Vector2(0f, 0.5f));
+            buildUI.closeButton = CreateButton(buildPanelGO, "DoneBtn", "LISTO", new Vector2(-25f, 0f), new Vector2(110f, 90f), new Color(0.2f, 0.75f, 0.4f), anchorMin: new Vector2(1f, 0.5f), anchorMax: new Vector2(1f, 0.5f), pivot: new Vector2(1f, 0.5f));
 
             GameObject catalogContainer = new GameObject("CatalogContainer");
             catalogContainer.transform.SetParent(buildPanelGO.transform, false);
@@ -235,14 +236,14 @@ namespace VillaDelChef.EditorTools
 
             CookStationUI cookUI = cookStationModalGO.AddComponent<CookStationUI>();
             cookUI.panelRoot = cookStationModalGO;
-            cookUI.stationTitleText = CreateTextElement(cookStationModalGO, "Title", "Estación de Cocina", 30, new Vector2(370, -40), new Vector2(500, 50), Color.white);
-            cookUI.closeButton = CreateButton(cookStationModalGO, "CloseBtn", "X", new Vector2(680, 470), new Vector2(50, 50), new Color(0.85f, 0.25f, 0.25f));
+            cookUI.stationTitleText = CreateTextElement(cookStationModalGO, "Title", "Estación de Cocina", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), Color.white, anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            cookUI.closeButton = CreateCloseButton(cookStationModalGO);
 
             GameObject recipeScroll = new GameObject("RecipeScroll");
             recipeScroll.transform.SetParent(cookStationModalGO.transform, false);
             RectTransform rsRT = recipeScroll.AddComponent<RectTransform>();
             rsRT.anchorMin = new Vector2(0.05f, 0.05f);
-            rsRT.anchorMax = new Vector2(0.95f, 0.82f);
+            rsRT.anchorMax = new Vector2(0.95f, 0.84f);
             rsRT.offsetMin = Vector2.zero;
             rsRT.offsetMax = Vector2.zero;
             VerticalLayoutGroup vlg = recipeScroll.AddComponent<VerticalLayoutGroup>();
@@ -263,20 +264,20 @@ namespace VillaDelChef.EditorTools
 
             InventoryUI invUI = invModalGO.AddComponent<InventoryUI>();
             invUI.panelRoot = invModalGO;
-            CreateTextElement(invModalGO, "Title", "Mochila de Ingredientes", 30, new Vector2(380, -40), new Vector2(500, 50), Color.white);
-            invUI.closeButton = CreateButton(invModalGO, "CloseBtn", "X", new Vector2(700, 480), new Vector2(50, 50), new Color(0.85f, 0.25f, 0.25f));
+            CreateTextElement(invModalGO, "Title", "Mochila de Ingredientes", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), new Color(1f, 0.92f, 0.65f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            invUI.closeButton = CreateCloseButton(invModalGO);
 
             GameObject invScroll = new GameObject("InventoryScroll");
             invScroll.transform.SetParent(invModalGO.transform, false);
             RectTransform invScrollRT = invScroll.AddComponent<RectTransform>();
-            invScrollRT.anchorMin = new Vector2(0.06f, 0.06f);
-            invScrollRT.anchorMax = new Vector2(0.94f, 0.84f);
+            invScrollRT.anchorMin = new Vector2(0.05f, 0.05f);
+            invScrollRT.anchorMax = new Vector2(0.95f, 0.84f);
             invScrollRT.offsetMin = Vector2.zero;
             invScrollRT.offsetMax = Vector2.zero;
             GridLayoutGroup invGlg = invScroll.AddComponent<GridLayoutGroup>();
             invGlg.cellSize = new Vector2(140, 150);
             invGlg.spacing = new Vector2(15, 15);
-            invUI.emptyMessageText = CreateTextElement(invModalGO, "EmptyMessage", "Tu mochila de ingredientes está vacía.\n¡Cultiva cosechas o compra suministros!", 22, new Vector2(380, -250), new Vector2(520, 80), new Color(0.7f, 0.75f, 0.85f));
+            invUI.emptyMessageText = CreateTextElement(invModalGO, "EmptyMessage", "Tu mochila de ingredientes está vacía.\n¡Cultiva cosechas o compra suministros!", 22, Vector2.zero, new Vector2(520, 80), new Color(0.7f, 0.75f, 0.85f), anchorMin: new Vector2(0.5f, 0.5f), anchorMax: new Vector2(0.5f, 0.5f));
             invUI.itemsContainer = invScroll.transform;
             hud.inventoryPanel = invModalGO;
             invModalGO.SetActive(false);
@@ -293,20 +294,20 @@ namespace VillaDelChef.EditorTools
 
             QuestUI questUI = questModalGO.AddComponent<QuestUI>();
             questUI.panelRoot = questModalGO;
-            CreateTextElement(questModalGO, "Title", "Misiones del Restaurante", 30, new Vector2(380, -40), new Vector2(500, 50), Color.white);
-            questUI.closeButton = CreateButton(questModalGO, "CloseBtn", "X", new Vector2(700, 480), new Vector2(50, 50), new Color(0.85f, 0.25f, 0.25f));
+            CreateTextElement(questModalGO, "Title", "Misiones del Restaurante", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), new Color(1f, 0.92f, 0.65f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            questUI.closeButton = CreateCloseButton(questModalGO);
 
             GameObject questScroll = new GameObject("QuestScroll");
             questScroll.transform.SetParent(questModalGO.transform, false);
             RectTransform qScrollRT = questScroll.AddComponent<RectTransform>();
-            qScrollRT.anchorMin = new Vector2(0.06f, 0.06f);
-            qScrollRT.anchorMax = new Vector2(0.94f, 0.84f);
+            qScrollRT.anchorMin = new Vector2(0.05f, 0.05f);
+            qScrollRT.anchorMax = new Vector2(0.95f, 0.84f);
             qScrollRT.offsetMin = Vector2.zero;
             qScrollRT.offsetMax = Vector2.zero;
             VerticalLayoutGroup qVlg = questScroll.AddComponent<VerticalLayoutGroup>();
             qVlg.spacing = 15;
             qVlg.childForceExpandHeight = false;
-            questUI.emptyMessageText = CreateTextElement(questModalGO, "EmptyMessage", "¡No tienes misiones pendientes!\nSigue gestionando tu restaurante.", 22, new Vector2(380, -250), new Vector2(520, 80), new Color(0.7f, 0.75f, 0.85f));
+            questUI.emptyMessageText = CreateTextElement(questModalGO, "EmptyMessage", "¡No tienes misiones pendientes!\nSigue gestionando tu restaurante.", 22, Vector2.zero, new Vector2(520, 80), new Color(0.7f, 0.75f, 0.85f), anchorMin: new Vector2(0.5f, 0.5f), anchorMax: new Vector2(0.5f, 0.5f));
             questUI.questListContainer = questScroll.transform;
             hud.questPanel = questModalGO;
             questModalGO.SetActive(false);
@@ -323,8 +324,8 @@ namespace VillaDelChef.EditorTools
 
             MarketUI marketUI = marketModalGO.AddComponent<MarketUI>();
             marketUI.panelRoot = marketModalGO;
-            CreateTextElement(marketModalGO, "Title", "Mercado del Proveedor NPC", 30, new Vector2(410, -40), new Vector2(500, 50), new Color(1f, 0.85f, 0.3f));
-            marketUI.closeButton = CreateButton(marketModalGO, "CloseBtn", "X", new Vector2(750, 500), new Vector2(50, 50), new Color(0.85f, 0.25f, 0.25f));
+            CreateTextElement(marketModalGO, "Title", "Mercado de la Villa", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), new Color(1f, 0.88f, 0.35f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            marketUI.closeButton = CreateCloseButton(marketModalGO);
 
             GameObject marketScroll = new GameObject("MarketScroll");
             marketScroll.transform.SetParent(marketModalGO.transform, false);
@@ -352,7 +353,7 @@ namespace VillaDelChef.EditorTools
 
             VendorUI vendorUI = vendorModalGO.AddComponent<VendorUI>();
             vendorUI.panelRoot = vendorModalGO;
-            vendorUI.closeButton = CreateButton(vendorModalGO, "CloseBtn", "X", new Vector2(790, 520), new Vector2(50, 50), new Color(0.85f, 0.25f, 0.25f));
+            vendorUI.closeButton = CreateCloseButton(vendorModalGO);
 
             // NPC Header: Portrait, Name, Role, Dialogue, Restock Timer
             GameObject vPortraitGO = new GameObject("Portrait", typeof(RectTransform), typeof(Image));
@@ -360,20 +361,28 @@ namespace VillaDelChef.EditorTools
             RectTransform vpRT = vPortraitGO.GetComponent<RectTransform>();
             vpRT.anchorMin = new Vector2(0f, 1f);
             vpRT.anchorMax = new Vector2(0f, 1f);
-            vpRT.sizeDelta = new Vector2(70, 70);
-            vpRT.anchoredPosition = new Vector2(55, -50);
+            vpRT.pivot = new Vector2(0f, 1f);
+            vpRT.sizeDelta = new Vector2(68, 68);
+            vpRT.anchoredPosition = new Vector2(24, -14);
             vendorUI.npcPortraitImage = vPortraitGO.GetComponent<Image>();
 
-            vendorUI.npcNameText = CreateTextElement(vendorModalGO, "NPCName", "Elena", 26, new Vector2(230, -35), new Vector2(260, 36), new Color(1f, 0.88f, 0.35f));
-            vendorUI.npcRoleText = CreateTextElement(vendorModalGO, "NPCRole", "Agricultora de la Villa", 16, new Vector2(230, -65), new Vector2(260, 26), new Color(0.75f, 0.85f, 0.75f));
-            vendorUI.dialogueText = CreateTextElement(vendorModalGO, "Dialogue", "¡Hola Chef! Aquí tienes los ingredientes más frescos de la villa.", 15, new Vector2(540, -40), new Vector2(360, 50), Color.white);
-            vendorUI.restockTimerText = CreateTextElement(vendorModalGO, "Timer", "Reabastecimiento en: 03:00", 15, new Vector2(540, -75), new Vector2(360, 24), new Color(0.4f, 0.9f, 1f));
+            vendorUI.npcNameText = CreateTextElement(vendorModalGO, "NPCName", "Elena", 24, new Vector2(105, -20), new Vector2(260, 32), new Color(1f, 0.88f, 0.35f), anchorMin: new Vector2(0f, 1f), anchorMax: new Vector2(0f, 1f), pivot: new Vector2(0f, 1f));
+            vendorUI.npcNameText.alignment = TextAnchor.MiddleLeft;
+
+            vendorUI.npcRoleText = CreateTextElement(vendorModalGO, "NPCRole", "Agricultora de la Villa", 15, new Vector2(105, -52), new Vector2(260, 24), new Color(0.75f, 0.88f, 0.75f), anchorMin: new Vector2(0f, 1f), anchorMax: new Vector2(0f, 1f), pivot: new Vector2(0f, 1f));
+            vendorUI.npcRoleText.alignment = TextAnchor.MiddleLeft;
+
+            vendorUI.dialogueText = CreateTextElement(vendorModalGO, "Dialogue", "¡Hola Chef! Aquí tienes los suministros más frescos de la villa.", 14, new Vector2(380, -20), new Vector2(390, 32), Color.white, anchorMin: new Vector2(0f, 1f), anchorMax: new Vector2(0f, 1f), pivot: new Vector2(0f, 1f));
+            vendorUI.dialogueText.alignment = TextAnchor.MiddleLeft;
+
+            vendorUI.restockTimerText = CreateTextElement(vendorModalGO, "Timer", "Reabastecimiento en: 03:00", 14, new Vector2(380, -52), new Vector2(390, 24), new Color(0.4f, 0.9f, 1f), anchorMin: new Vector2(0f, 1f), anchorMax: new Vector2(0f, 1f), pivot: new Vector2(0f, 1f));
+            vendorUI.restockTimerText.alignment = TextAnchor.MiddleLeft;
 
             GameObject vendorScroll = new GameObject("VendorScroll");
             vendorScroll.transform.SetParent(vendorModalGO.transform, false);
             RectTransform vScrollRT = vendorScroll.AddComponent<RectTransform>();
             vScrollRT.anchorMin = new Vector2(0.04f, 0.04f);
-            vScrollRT.anchorMax = new Vector2(0.96f, 0.80f);
+            vScrollRT.anchorMax = new Vector2(0.96f, 0.82f);
             vScrollRT.offsetMin = Vector2.zero;
             vScrollRT.offsetMax = Vector2.zero;
             ScrollRect vSr = vendorScroll.AddComponent<ScrollRect>();
@@ -414,10 +423,10 @@ namespace VillaDelChef.EditorTools
 
             CraftingUI craftingUI = craftingModalGO.AddComponent<CraftingUI>();
             craftingUI.panelRoot = craftingModalGO;
-            craftingUI.closeButton = CreateButton(craftingModalGO, "CloseBtn", "X", new Vector2(790, 520), new Vector2(50, 50), new Color(0.85f, 0.25f, 0.25f));
+            craftingUI.closeButton = CreateCloseButton(craftingModalGO);
 
-            craftingUI.titleText = CreateTextElement(craftingModalGO, "Title", "Estación de Elaboración", 26, new Vector2(300, -35), new Vector2(400, 36), new Color(1f, 0.85f, 0.3f));
-            craftingUI.subtitleText = CreateTextElement(craftingModalGO, "Subtitle", "Selecciona una receta para procesar:", 16, new Vector2(300, -68), new Vector2(400, 26), new Color(0.75f, 0.85f, 0.9f));
+            craftingUI.titleText = CreateTextElement(craftingModalGO, "Title", "Estación de Elaboración", 26, new Vector2(0f, -28f), new Vector2(600f, 36f), new Color(1f, 0.85f, 0.3f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            craftingUI.subtitleText = CreateTextElement(craftingModalGO, "Subtitle", "Selecciona una receta para procesar:", 16, new Vector2(0f, -60f), new Vector2(600f, 26f), new Color(0.75f, 0.85f, 0.9f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
 
             // Recipe Selection View
             GameObject rViewGO = new GameObject("RecipeSelectionView");
@@ -474,18 +483,22 @@ namespace VillaDelChef.EditorTools
             GameObject pIconGO = new GameObject("ProductIcon", typeof(RectTransform), typeof(Image));
             pIconGO.transform.SetParent(activeViewGO.transform, false);
             RectTransform piRT = pIconGO.GetComponent<RectTransform>();
-            piRT.anchoredPosition = new Vector2(430, -200);
+            piRT.anchorMin = new Vector2(0.5f, 1f);
+            piRT.anchorMax = new Vector2(0.5f, 1f);
+            piRT.anchoredPosition = new Vector2(0, -180);
             piRT.sizeDelta = new Vector2(96, 96);
             craftingUI.activeProductIcon = pIconGO.GetComponent<Image>();
 
-            craftingUI.activeProductNameText = CreateTextElement(activeViewGO, "ProductName", "Harina Blanca x2", 24, new Vector2(430, -270), new Vector2(400, 36), Color.white);
+            craftingUI.activeProductNameText = CreateTextElement(activeViewGO, "ProductName", "Harina Blanca x2", 24, new Vector2(0, -250), new Vector2(500, 36), Color.white, anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
 
             // Progress bar
             GameObject pbBg = new GameObject("ProgressBarBg", typeof(RectTransform), typeof(Image));
             pbBg.transform.SetParent(activeViewGO.transform, false);
             RectTransform pbBgRT = pbBg.GetComponent<RectTransform>();
-            pbBgRT.anchoredPosition = new Vector2(430, -320);
-            pbBgRT.sizeDelta = new Vector2(400, 28);
+            pbBgRT.anchorMin = new Vector2(0.5f, 1f);
+            pbBgRT.anchorMax = new Vector2(0.5f, 1f);
+            pbBgRT.anchoredPosition = new Vector2(0, -300);
+            pbBgRT.sizeDelta = new Vector2(460, 28);
             pbBg.GetComponent<Image>().color = new Color(0.2f, 0.22f, 0.28f);
 
             GameObject pbFill = new GameObject("Fill", typeof(RectTransform), typeof(Image));
@@ -501,10 +514,10 @@ namespace VillaDelChef.EditorTools
             pbFillImg.fillMethod = Image.FillMethod.Horizontal;
             craftingUI.progressBarFill = pbFillImg;
 
-            craftingUI.progressTimerText = CreateTextElement(activeViewGO, "TimerText", "Tiempo restante: 8s", 18, new Vector2(430, -360), new Vector2(300, 30), new Color(0.7f, 0.85f, 1f));
+            craftingUI.progressTimerText = CreateTextElement(activeViewGO, "TimerText", "Tiempo restante: 8s", 18, new Vector2(0, -345), new Vector2(300, 30), new Color(0.7f, 0.85f, 1f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
 
-            craftingUI.speedUpButton = CreateButton(activeViewGO, "SpeedUpBtn", "⚡ Acelerar", new Vector2(350, -430), new Vector2(160, 48), new Color(0.3f, 0.6f, 0.85f));
-            craftingUI.collectButton = CreateButton(activeViewGO, "CollectBtn", "✨ ¡Recolectar!", new Vector2(510, -430), new Vector2(180, 52), new Color(0.25f, 0.75f, 0.35f));
+            craftingUI.speedUpButton = CreateButton(activeViewGO, "SpeedUpBtn", "⚡ Acelerar", new Vector2(-105, -415), new Vector2(170, 48), new Color(0.3f, 0.6f, 0.85f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            craftingUI.collectButton = CreateButton(activeViewGO, "CollectBtn", "✨ ¡Recolectar!", new Vector2(105, -415), new Vector2(180, 52), new Color(0.25f, 0.75f, 0.35f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
 
             activeViewGO.SetActive(false);
             craftingModalGO.SetActive(false);
@@ -521,13 +534,13 @@ namespace VillaDelChef.EditorTools
 
             ExpansionUI expansionUI = expansionModalGO.AddComponent<ExpansionUI>();
             expansionUI.panelRoot = expansionModalGO;
-            expansionUI.closeButton = CreateButton(expansionModalGO, "CloseBtn", "X", new Vector2(620, 420), new Vector2(48, 48), new Color(0.85f, 0.25f, 0.25f));
-            expansionUI.titleText = CreateTextElement(expansionModalGO, "Title", "Expansión de la Villa", 26, new Vector2(340, -45), new Vector2(450, 40), new Color(1f, 0.85f, 0.25f));
-            expansionUI.descriptionText = CreateTextElement(expansionModalGO, "Desc", "Desbloquea este terreno para ampliar tu restaurante y villa gastronómica.", 18, new Vector2(340, -130), new Vector2(520, 70), Color.white);
-            expansionUI.levelRequirementText = CreateTextElement(expansionModalGO, "LevelReq", "Nivel requerido: 2", 18, new Vector2(340, -210), new Vector2(450, 30), new Color(0.4f, 1f, 0.5f));
-            expansionUI.costText = CreateTextElement(expansionModalGO, "Cost", "Costo: $200 Monedas", 20, new Vector2(340, -260), new Vector2(450, 35), new Color(1f, 0.9f, 0.3f));
-            expansionUI.xpRewardText = CreateTextElement(expansionModalGO, "XPReward", "+60 XP", 16, new Vector2(340, -300), new Vector2(450, 25), new Color(0.6f, 0.85f, 1f));
-            expansionUI.unlockButton = CreateButton(expansionModalGO, "UnlockBtn", "✨ ¡Desbloquear Zona!", new Vector2(340, -380), new Vector2(250, 56), new Color(0.25f, 0.75f, 0.35f));
+            expansionUI.closeButton = CreateCloseButton(expansionModalGO);
+            expansionUI.titleText = CreateTextElement(expansionModalGO, "Title", "Expansión de la Villa", 26, new Vector2(0f, -36f), new Vector2(500f, 40f), new Color(1f, 0.85f, 0.25f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            expansionUI.descriptionText = CreateTextElement(expansionModalGO, "Desc", "Desbloquea este terreno para ampliar tu restaurante y villa gastronómica.", 18, new Vector2(0f, -110f), new Vector2(560f, 70f), Color.white, anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            expansionUI.levelRequirementText = CreateTextElement(expansionModalGO, "LevelReq", "Nivel requerido: 2", 18, new Vector2(0f, -180f), new Vector2(450f, 30f), new Color(0.4f, 1f, 0.5f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            expansionUI.costText = CreateTextElement(expansionModalGO, "Cost", "Costo: $200 Monedas", 20, new Vector2(0f, -225f), new Vector2(450f, 35f), new Color(1f, 0.9f, 0.3f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            expansionUI.xpRewardText = CreateTextElement(expansionModalGO, "XPReward", "+60 XP", 16, new Vector2(0f, -265f), new Vector2(450f, 25f), new Color(0.6f, 0.85f, 1f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            expansionUI.unlockButton = CreateButton(expansionModalGO, "UnlockBtn", "✨ ¡Desbloquear Zona!", new Vector2(0f, 45f), new Vector2(250f, 56f), new Color(0.25f, 0.75f, 0.35f), anchorMin: new Vector2(0.5f, 0f), anchorMax: new Vector2(0.5f, 0f));
             expansionUI.unlockButtonText = expansionUI.unlockButton.GetComponentInChildren<Text>();
             expansionModalGO.SetActive(false);
 
@@ -543,10 +556,10 @@ namespace VillaDelChef.EditorTools
 
             LevelUpModalUI levelUpUI = levelUpModalGO.AddComponent<LevelUpModalUI>();
             levelUpUI.panelRoot = levelUpModalGO;
-            levelUpUI.levelNumberText = CreateTextElement(levelUpModalGO, "LevelNum", "¡NIVEL 2!", 46, new Vector2(340, -70), new Vector2(500, 70), new Color(1f, 0.85f, 0.2f));
-            levelUpUI.rewardText = CreateTextElement(levelUpModalGO, "Reward", "+$100 Monedas de Bonificación", 24, new Vector2(340, -160), new Vector2(500, 50), new Color(0.4f, 1f, 0.5f));
-            levelUpUI.descriptionText = CreateTextElement(levelUpModalGO, "Desc", "¡Tu restaurante es cada vez más popular! Sigue cocinando para desbloquear nuevas recetas.", 18, new Vector2(340, -230), new Vector2(550, 70), Color.white);
-            levelUpUI.claimButton = CreateButton(levelUpModalGO, "ClaimBtn", "¡GENIAL!", new Vector2(340, -360), new Vector2(220, 60), new Color(0.2f, 0.75f, 0.4f));
+            levelUpUI.levelNumberText = CreateTextElement(levelUpModalGO, "LevelNum", "¡NIVEL 2!", 46, new Vector2(0f, -65f), new Vector2(500f, 70f), new Color(1f, 0.85f, 0.2f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            levelUpUI.rewardText = CreateTextElement(levelUpModalGO, "Reward", "+$100 Monedas de Bonificación", 24, new Vector2(0f, -145f), new Vector2(500f, 50f), new Color(0.4f, 1f, 0.5f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            levelUpUI.descriptionText = CreateTextElement(levelUpModalGO, "Desc", "¡Tu restaurante es cada vez más popular! Sigue cocinando para desbloquear nuevas recetas.", 18, new Vector2(0f, -215f), new Vector2(560f, 70f), Color.white, anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
+            levelUpUI.claimButton = CreateButton(levelUpModalGO, "ClaimBtn", "¡GENIAL!", new Vector2(0f, 50f), new Vector2(220f, 60f), new Color(0.2f, 0.75f, 0.4f), anchorMin: new Vector2(0.5f, 0f), anchorMax: new Vector2(0.5f, 0f));
             levelUpModalGO.SetActive(false);
 
             // Tutorial UI Banner (Modern UIDesignTheme Parchment Banner)
@@ -708,39 +721,63 @@ namespace VillaDelChef.EditorTools
                 bWSR.size = new Vector2(18f, 1f);
                 bWSR.sortingOrder = -40;
 
-                // Top Left
+                // Top Walls (North Tavern Wall with molded cornice, windows, and entrance doorway)
+                Sprite rusticWallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/wall_wood_rustic.png") ?? wallBorderSprite;
+                Sprite windowSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains.png");
+
+                // Top Left Wall (7x2 units)
                 GameObject topWallL = new GameObject("Wall_Top_Left");
                 topWallL.transform.SetParent(floorRoot.transform);
-                topWallL.transform.position = GridToWorldEditor(new Vector2Int(7, 16), 7, 1);
+                topWallL.transform.position = new Vector3(-5.5f, 5.0f, 0f);
                 SpriteRenderer tWLSR = topWallL.AddComponent<SpriteRenderer>();
-                tWLSR.sprite = wallBorderSprite;
+                tWLSR.sprite = rusticWallSprite;
                 tWLSR.drawMode = SpriteDrawMode.Tiled;
-                tWLSR.size = new Vector2(7f, 1f);
-                tWLSR.sortingOrder = -40;
+                tWLSR.size = new Vector2(7f, 2f);
+                tWLSR.sortingOrder = 2;
 
-                // Top Right
+                if (windowSprite != null)
+                {
+                    GameObject winL = new GameObject("Window_Top_Left");
+                    winL.transform.SetParent(floorRoot.transform);
+                    winL.transform.position = new Vector3(-5.5f, 5.0f, 0f);
+                    SpriteRenderer winLSR = winL.AddComponent<SpriteRenderer>();
+                    winLSR.sprite = windowSprite;
+                    winLSR.sortingOrder = 4;
+                }
+
+                // Top Right Wall (7x2 units)
                 GameObject topWallR = new GameObject("Wall_Top_Right");
                 topWallR.transform.SetParent(floorRoot.transform);
-                topWallR.transform.position = GridToWorldEditor(new Vector2Int(18, 16), 7, 1);
+                topWallR.transform.position = new Vector3(5.5f, 5.0f, 0f);
                 SpriteRenderer tWRSR = topWallR.AddComponent<SpriteRenderer>();
-                tWRSR.sprite = wallBorderSprite;
+                tWRSR.sprite = rusticWallSprite;
                 tWRSR.drawMode = SpriteDrawMode.Tiled;
-                tWRSR.size = new Vector2(7f, 1f);
-                tWRSR.sortingOrder = -40;
+                tWRSR.size = new Vector2(7f, 2f);
+                tWRSR.sortingOrder = 2;
+
+                if (windowSprite != null)
+                {
+                    GameObject winR = new GameObject("Window_Top_Right");
+                    winR.transform.SetParent(floorRoot.transform);
+                    winR.transform.position = new Vector3(5.5f, 5.0f, 0f);
+                    SpriteRenderer winRSR = winR.AddComponent<SpriteRenderer>();
+                    winRSR.sprite = windowSprite;
+                    winRSR.sortingOrder = 4;
+                }
             }
 
-            // 2. Kitchen Stations & Appliances
+            // 2. Kitchen Stations & Appliances (Integrated visible kitchen layout)
             GameObject stationsRoot = new GameObject("--- KITCHEN STATIONS & APPLIANCES ---");
-            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(10, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png");
-            SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(13, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png");
-            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(7, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png");
-            SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(16, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_industrial.png");
-            SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(19, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_microwave.png");
-            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(22, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png");
-            SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(22, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_freezer.png");
+            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(11, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png");
+            SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(14, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png");
+            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(8, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png");
+            SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(17, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_industrial.png");
+            SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(20, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_microwave.png");
+            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(23, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png");
+            SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(23, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_freezer.png");
 
-            // Delivery Counter
-            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(17, 3), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            // Delivery Counter (Service pass between dining room and kitchen)
+            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(15, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
 
             // 3. Dining Tables & Chairs
             GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
@@ -830,20 +867,30 @@ namespace VillaDelChef.EditorTools
             {
                 GameObject playerGO = new GameObject("PlayerAvatar_Chef");
                 playerGO.transform.SetParent(charactersRoot.transform);
-                playerGO.transform.position = GridToWorldEditor(new Vector2Int(15, 3), 1, 1);
+                playerGO.transform.position = new Vector3(-0.5f, -6.2f, 0f);
                 SpriteRenderer pSR = playerGO.AddComponent<SpriteRenderer>();
-                pSR.sprite = chefPlayerSprite;
-                pSR.sortingOrder = 5;
+                Sprite belialSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Friends/Belial/Chef_Black/chef_black_belial_preview.png")
+                                   ?? chefPlayerSprite;
+                pSR.sprite = belialSprite;
+                pSR.sortingOrder = 6;
+
+                var app = playerGO.AddComponent<Characters.CharacterAppearanceController>();
+                CharacterSO belialSO = Resources.Load<CharacterSO>("Characters/belial") 
+                                    ?? Resources.Load<CharacterSO>("Characters/alex");
+                if (belialSO != null)
+                {
+                    app.ApplyCharacter(belialSO, CharacterOutfit.ChefBlack);
+                }
             }
 
             if (workerSprite != null)
             {
                 GameObject workerGO = new GameObject("Worker_Tomas");
                 workerGO.transform.SetParent(charactersRoot.transform);
-                workerGO.transform.position = GridToWorldEditor(new Vector2Int(16, 4), 1, 1);
+                workerGO.transform.position = new Vector3(1.5f, -6.2f, 0f);
                 SpriteRenderer wSR = workerGO.AddComponent<SpriteRenderer>();
                 wSR.sprite = workerSprite;
-                wSR.sortingOrder = 5;
+                wSR.sortingOrder = 6;
             }
         }
 
@@ -1553,13 +1600,14 @@ namespace VillaDelChef.EditorTools
         }
 
 
-        private static Text CreateTextElement(GameObject parent, string name, string initialText, int fontSize, Vector2 anchoredPos, Vector2 size, Color? color = null, Vector2? anchorMin = null, Vector2? anchorMax = null)
+        private static Text CreateTextElement(GameObject parent, string name, string initialText, int fontSize, Vector2 anchoredPos, Vector2 size, Color? color = null, Vector2? anchorMin = null, Vector2? anchorMax = null, Vector2? pivot = null)
         {
             GameObject textGO = new GameObject(name);
             textGO.transform.SetParent(parent.transform, false);
             RectTransform rt = textGO.AddComponent<RectTransform>();
             if (anchorMin.HasValue) rt.anchorMin = anchorMin.Value;
             if (anchorMax.HasValue) rt.anchorMax = anchorMax.Value;
+            if (pivot.HasValue) rt.pivot = pivot.Value;
             rt.sizeDelta = size;
             rt.anchoredPosition = anchoredPos;
 
@@ -1573,11 +1621,14 @@ namespace VillaDelChef.EditorTools
             return t;
         }
 
-        private static Button CreateButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color? btnColor = null, Sprite btnSprite = null)
+        private static Button CreateButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color? btnColor = null, Sprite btnSprite = null, Vector2? anchorMin = null, Vector2? anchorMax = null, Vector2? pivot = null)
         {
             GameObject btnGO = new GameObject(name);
             btnGO.transform.SetParent(parent.transform, false);
             RectTransform rt = btnGO.AddComponent<RectTransform>();
+            if (anchorMin.HasValue) rt.anchorMin = anchorMin.Value;
+            if (anchorMax.HasValue) rt.anchorMax = anchorMax.Value;
+            if (pivot.HasValue) rt.pivot = pivot.Value;
             rt.sizeDelta = size;
             rt.anchoredPosition = anchoredPos;
 
@@ -1601,7 +1652,7 @@ namespace VillaDelChef.EditorTools
             Button btn = btnGO.AddComponent<Button>();
             ColorBlock cb = btn.colors;
             cb.normalColor = Color.white;
-            cb.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
+            cb.highlightedColor = new Color(1.15f, 1.15f, 1.15f, 1f);
             cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
             cb.selectedColor = Color.white;
             cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
@@ -1623,7 +1674,8 @@ namespace VillaDelChef.EditorTools
             t.color = Color.white;
             t.resizeTextForBestFit = true;
             t.resizeTextMinSize = 11;
-            t.resizeTextMaxSize = 20;
+            t.resizeTextMaxSize = 22;
+            t.fontStyle = FontStyle.Bold;
             t.raycastTarget = false;
 
             Shadow shadow = textGO.AddComponent<Shadow>();
@@ -1631,6 +1683,25 @@ namespace VillaDelChef.EditorTools
             shadow.effectDistance = new Vector2(1.5f, -1.5f);
 
             return btn;
+        }
+
+        private static Button CreateCloseButton(GameObject parentModal, string name = "CloseBtn")
+        {
+            Sprite dangerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_button_danger_9slice.png")
+                               ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_danger.png");
+
+            return CreateButton(
+                parentModal,
+                name,
+                "X",
+                new Vector2(-14f, -14f),
+                new Vector2(46f, 46f),
+                new Color(0.92f, 0.25f, 0.25f, 1f),
+                dangerSprite,
+                anchorMin: new Vector2(1f, 1f),
+                anchorMax: new Vector2(1f, 1f),
+                pivot: new Vector2(1f, 1f)
+            );
         }
 
         public static void SetupPrologueScene()
