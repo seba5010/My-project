@@ -975,4 +975,43 @@ El usuario solicitó las siguientes mejoras críticas para la experiencia jugabl
 - `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
 - Escenas `01_MainMenu.unity` y `02_Restaurant.unity` validadas contra referencias nulas y colisiones visuales.
 
+---
+
+## Sesión 013: Protagonista Dinámico a Elección del Jugador y Centrado Instantáneo de Cámara
+
+**Fecha**: 2026-10-15  
+**Objetivo Solicitado**:
+Garantizar que el protagonista en el restaurante sea estrictamente el personaje elegido por el jugador (no un personaje fijo como Belial o Alex) y centrar la cámara de seguimiento de forma inmediata en el protagonista elegido.
+
+### Diagnóstico y Puntos de Intervención
+1. **Protagonista a Elección del Jugador**:
+   - `SaveData.selectedPlayerCharacterID` y `SaveData.selectedChefOutfit` almacenan la identidad confirmada por el usuario en el Prólogo (`03_Prologue`) o Menú de Personal.
+   - En `RestaurantBootstrap.cs`, existía una inicialización fija `string playerCharID = "belial";` y fallbacks forzados a `"Characters/belial"` y `"Characters/alex"`.
+   - `PlayerController.cs` no resolvía su propia apariencia en `Start()`, delegándola de forma pasiva en scripts externos.
+2. **Centrado Inmediato de Cámara**:
+   - `CameraController2D` inicializaba en `(0, -2.5)` e interpolaba lentamente (lerp con damping 8) hacia el jugador, produciendo un desfase de encuadre al inicio de la escena en lugar de iniciar inmediatamente centrada sobre el avatar.
+
+### Cambios Realizados
+1. **`PlayerController.cs`**:
+   - Implementado método público `ApplySelectedCharacterFromSave()` invocado directamente en `Start()`.
+   - Lee `SaveManager.Instance.SaveData.selectedPlayerCharacterID` y `selectedChefOutfit`.
+   - Si no hay datos de guardado previos (ej. ejecución directa de `02_Restaurant` en Editor para pruebas aisladas), escanea dinámicamente `Resources.LoadAll<CharacterSO>("Characters")` y selecciona el primer personaje elegible con `selectableAsPlayer == true`, sin asumir ninguna identidad fija por defecto.
+   - Aplica el `CharacterSO` y su atuendo mediante `appearanceController.ApplyCharacter(charSO, outfit)` y ejecuta `animator.Rebind(); animator.Update(0f);` en t=0 con orientación Idle sur.
+   - Registra el avatar con `CameraController2D.Instance.SetTarget(transform, snapImmediately: true)`.
+2. **`RestaurantBootstrap.cs`**:
+   - En `EnsurePlayerAvatarAndHelper()`, se eliminó la inicialización `"belial"` y los fallbacks estáticos a "belial" o "alex".
+   - Se reemplazó por búsqueda dinámica basada en `SaveData.selectedPlayerCharacterID` y fallback dinámico en el pool de personajes elegibles.
+   - Añadida llamada a `CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true)`.
+3. **`CameraController2D.cs`**:
+   - Implementado método `SnapToTarget()` para posicionar instantáneamente `transform.position = targetPosition;`.
+   - Añadido parámetro opcional `snapImmediately = false` en `SetTarget()` y `FindAndFollowPlayer()`.
+   - En `Start()`, si el target está asignado o es encontrado, se ejecuta `SnapToTarget()` garantizando encuadre 100% centrado en el protagonista desde el frame 1.
+   - Al pulsar la tecla `Espacio` o `C`, se ejecuta `ResumeFollowing()` y `SnapToTarget()` para re-centrar instantáneamente sobre el personaje.
+
+### Verificación y Calidad
+- `dotnet build .\Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
+- `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
+- Regla Crítica de Elenco Social Dinámico (`AGENTS.md` Sección 4.5): Cumplida rigurosamente. El protagonista es 100% dinámico y no fijo.
+
+
 

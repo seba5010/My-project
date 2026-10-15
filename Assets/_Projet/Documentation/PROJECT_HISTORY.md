@@ -642,6 +642,31 @@ RESTAURANTE Y MENÚ PRINCIPAL 100% OPERATIVOS Y VISUALMENTE COHERENTES.
 PRÓXIMO PASO:
 Prueba en vivo en Play Mode por parte del usuario.
 ------------------------------------------------------------
+FECHA: 2026-10-15
+VERSIÓN / FASE: FASE 7.0.3 — PROTAGONISTA DINÁMICO A ELECCIÓN DEL JUGADOR Y CENTRADO DE CÁMARA
+OBJETIVO:
+Garantizar que el protagonista en el restaurante sea estrictamente el personaje elegido por el jugador (no uno fijo predeterminado como Belial o Alex) e implementar centrado instantáneo de la cámara (CameraController2D) sobre el protagonista al iniciar y mediante atajos (Espacio/C).
+
+CAMBIOS REALIZADOS:
+- PlayerController: Implementado `ApplySelectedCharacterFromSave()` en `Start()` que carga autónomamente `SaveData.selectedPlayerCharacterID` y `selectedChefOutfit`. Búsqueda genérica de primer personaje elegible sin hardcodear identidades en caso de partidas sin guardado. Invocación de `CameraController2D.Instance.SetTarget(transform, snapImmediately: true)`.
+- RestaurantBootstrap: Eliminada la inicialización fija `"belial"` y fallbacks a Belial/Alex en `EnsurePlayerAvatarAndHelper()`. Lectura puramente dinámica de la identidad del jugador y centrado inmediato de cámara.
+- CameraController2D: Implementado `SnapToTarget()` para posicionamiento instantáneo de `transform.position = targetPosition;`. Ampliado `SetTarget()` con soporte de `snapImmediately`. En `Start()`, centrado inmediato sobre el protagonista desde el frame 1. Re-centrado instantáneo con teclas `Espacio` o `C`.
+
+ARCHIVOS MODIFICADOS:
+- `Assets/_Projet/Scripts/Characters/PlayerController.cs`
+- `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs`
+- `Assets/_Projet/Scripts/Input/CameraController2D.cs`
+- `Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md`
+- `Assets/_Projet/Documentation/KNOWN_ISSUES.md`
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+- `Assets/_Projet/Documentation/PROJECT_HISTORY.md`
+
+ESTADO:
+PROTAGONISTA 100% DINÁMICO Y CÁMARA CENTRADA DESDE FRAME 1. COMPILACIÓN: 0 ERRORES, 0 ADVERTENCIAS.
+PRÓXIMO PASO:
+Prueba interactiva del usuario en Play Mode.
+------------------------------------------------------------
+
 
 
 

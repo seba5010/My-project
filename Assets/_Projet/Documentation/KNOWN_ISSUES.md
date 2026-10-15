@@ -1419,4 +1419,19 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   2. `MainMenuJuiceController.cs:SetupStartPromptVisuals()` desactiva defensivamente cualquier texto huérfano previo y asegura que el cartel de madera `CozyPromptBanner` sea el único y verdadero fondo para las letras `✦  TOCA PARA COMENZAR  ✦`, con estilo `#FFF3D0`, contorno oscuro y sombra cálida.
 - **Estado**: CERRADO Y VERIFICADO.
 
+---
+
+### [RESOLVED] Selección Dinámica del Protagonista y Centrado Inmediato de Cámara
+- **Causa**:
+  1. El protagonista no debe ser un personaje fijo (Belial, Alex u otro), sino cualquiera de los Friends disponibles que el jugador elija en el Prólogo o Menú de Personal (`selectedPlayerCharacterID`) con su vestuario correspondiente (`selectedChefOutfit`).
+  2. En `RestaurantBootstrap.cs`, existía un fallback hardcodeado `string playerCharID = "belial";` si el guardado era nulo o vacío.
+  3. `PlayerController.cs` no sincronizaba por sí mismo la apariencia del protagonista en `Start()`, dependiendo enteramente de que `RestaurantBootstrap` la aplicara previamente.
+  4. La cámara (`CameraController2D`) iniciaba en coordenadas genéricas `(0, -2.5)` e interpolaba con retraso hacia el jugador, en vez de aparecer centrada de inmediato sobre el avatar.
+- **Solución**:
+  1. `PlayerController.cs` implementa `ApplySelectedCharacterFromSave()` en `Start()` para cargar el `CharacterSO` elegido en `SaveData.selectedPlayerCharacterID` (o resolver dinámicamente el primer personaje seleccionable si no hay partida previa), aplicando su atuendo y animador de forma autónoma.
+  2. `RestaurantBootstrap.cs:EnsurePlayerAvatarAndHelper()` elimina cualquier fallback estático a "belial" o "alex" y utiliza resolución dinámica.
+  3. `CameraController2D.cs` implementa `SnapToTarget()` y el parámetro `snapImmediately: true` en `SetTarget()`, posicionando la cámara instantáneamente sobre el protagonista al inicio y permitiendo re-centrar de inmediato al pulsar `Espacio` o `C`.
+- **Estado**: CERRADO Y VERIFICADO.
+
+
 
