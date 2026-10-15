@@ -216,7 +216,7 @@ namespace VillaDelChef.UI
             if (btn == null) return;
 
             var img = btn.GetComponent<Image>();
-            if (img != null)
+            if (img != null && img.sprite == null)
             {
                 img.color = baseColor;
             }

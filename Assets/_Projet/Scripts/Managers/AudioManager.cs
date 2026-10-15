@@ -6,7 +6,28 @@ namespace VillaDelChef.Managers
 {
     public class AudioManager : MonoBehaviour
     {
-        public static AudioManager Instance { get; private set; }
+        private static AudioManager _instance;
+        public static AudioManager Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+#if UNITY_2023_1_OR_NEWER
+                    _instance = FindAnyObjectByType<AudioManager>();
+#else
+                    _instance = FindObjectOfType<AudioManager>();
+#endif
+                    if (_instance == null)
+                    {
+                        var go = new GameObject("AudioManager");
+                        _instance = go.AddComponent<AudioManager>();
+                    }
+                }
+                return _instance;
+            }
+            private set => _instance = value;
+        }
 
         [Header("Audio Sources")]
         public AudioSource musicSource;
@@ -23,12 +44,14 @@ namespace VillaDelChef.Managers
 
         private void Awake()
         {
-            if (Instance == null)
+            if (_instance == null)
             {
-                Instance = this;
+                _instance = this;
                 DontDestroyOnLoad(gameObject);
+                if (musicSource == null) musicSource = gameObject.AddComponent<AudioSource>();
+                if (sfxSource == null) sfxSource = gameObject.AddComponent<AudioSource>();
             }
-            else
+            else if (_instance != this)
             {
                 Destroy(gameObject);
             }

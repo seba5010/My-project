@@ -7,7 +7,28 @@ namespace VillaDelChef.Save
 {
     public class SaveManager : MonoBehaviour
     {
-        public static SaveManager Instance { get; private set; }
+        private static SaveManager _instance;
+        public static SaveManager Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+#if UNITY_2023_1_OR_NEWER
+                    _instance = FindAnyObjectByType<SaveManager>();
+#else
+                    _instance = FindObjectOfType<SaveManager>();
+#endif
+                    if (_instance == null)
+                    {
+                        var go = new GameObject("SaveManager");
+                        _instance = go.AddComponent<SaveManager>();
+                    }
+                }
+                return _instance;
+            }
+            private set => _instance = value;
+        }
 
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
@@ -26,14 +47,14 @@ namespace VillaDelChef.Save
 
         private void Awake()
         {
-            if (Instance == null)
+            if (_instance == null)
             {
-                Instance = this;
+                _instance = this;
                 DontDestroyOnLoad(gameObject);
                 saveFilePath = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
                 LoadOrCreateData();
             }
-            else
+            else if (_instance != this)
             {
                 Destroy(gameObject);
             }

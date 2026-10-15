@@ -989,7 +989,15 @@ namespace VillaDelChef.EditorTools
             EditorSceneManager.SaveScene(scene, scenePath);
             Debug.Log($"[RestaurantSceneSetupEditor] 00_Boot scene created at {scenePath}!");
         }
+        [MenuItem("Tools/Villa del Chef/Bake Modern Menu Scenes", false, 3)]
+        public static void BakeModernMenuScenes()
+        {
+            SetupMainMenuScene();
+            SetupPrologueScene();
+            Debug.Log("[RestaurantSceneSetupEditor] MainMenu y Prologue horneadas con estilo cocina 9-slice!");
+        }
 
+        [MenuItem("Tools/Villa del Chef/Setup Main Menu Scene", false, 4)]
         public static void SetupMainMenuScene()
         {
             string scenePath = "Assets/_Projet/Scenes/01_MainMenu.unity";
@@ -1105,7 +1113,14 @@ namespace VillaDelChef.EditorTools
             Text spText = CreateTextElement(spTextHolder, "PromptText", "✦ TOCA PARA COMENZAR ✦", 28, Vector2.zero, new Vector2(480, 50), UIDesignTheme.ColorTextLight);
             spText.fontStyle = FontStyle.Bold;
 
-            // 8. MainMenuPanel (Diseño integrado con Design System cálido, no panel tosco gigante)
+            // 8. MainMenuPanel (Diseño moderno ambientado a cocina con 9-slice y madera/pergamino)
+            Sprite panelKitchenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_panel_kitchen_menu.png");
+            Sprite panelParchmentSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_panel_parchment.png");
+            Sprite btnPrimarySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_primary.png");
+            Sprite btnWoodSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_wood.png");
+            Sprite btnSuccessSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_success.png");
+            Sprite btnDangerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_danger.png");
+
             GameObject menuPanelGO = new GameObject("MainMenuPanel");
             menuPanelGO.transform.SetParent(uiRootGO.transform, false);
             RectTransform mpRT = menuPanelGO.AddComponent<RectTransform>();
@@ -1115,44 +1130,51 @@ namespace VillaDelChef.EditorTools
             mpRT.anchoredPosition = new Vector2(0f, -140f);
 
             Image mpFrameImg = menuPanelGO.AddComponent<Image>();
-            mpFrameImg.color = UIDesignTheme.ColorWoodDark;
+            if (panelKitchenSprite != null)
+            {
+                mpFrameImg.sprite = panelKitchenSprite;
+                mpFrameImg.type = Image.Type.Sliced;
+                mpFrameImg.color = Color.white;
+            }
+            else
+            {
+                mpFrameImg.color = UIDesignTheme.ColorWoodDark;
+            }
 
             GameObject mpInnerGO = new GameObject("InnerParchment");
             mpInnerGO.transform.SetParent(menuPanelGO.transform, false);
             RectTransform mpiRT = mpInnerGO.AddComponent<RectTransform>();
             mpiRT.anchorMin = Vector2.zero;
             mpiRT.anchorMax = Vector2.one;
-            mpiRT.offsetMin = new Vector2(6, 6);
-            mpiRT.offsetMax = new Vector2(-6, -6);
-            Image mpiImg = mpInnerGO.AddComponent<Image>();
-            mpiImg.color = new Color(UIDesignTheme.ColorParchment.r, UIDesignTheme.ColorParchment.g, UIDesignTheme.ColorParchment.b, 0.94f);
+            mpiRT.offsetMin = Vector2.zero;
+            mpiRT.offsetMax = Vector2.zero;
 
-            Button continueBtn = CreateThemeButton(mpInnerGO, "ContinueBtn", "▶  CONTINUAR", new Vector2(0f, 130f), new Vector2(310f, 54f), UIDesignTheme.ColorSuccess, UIDesignTheme.ColorTextLight);
-            Button playBtn = CreateThemeButton(mpInnerGO, "PlayBtn", "🍽️  NUEVA PARTIDA", new Vector2(0f, 65f), new Vector2(310f, 54f), UIDesignTheme.ColorAccentWarm, UIDesignTheme.ColorTextLight);
-            Button optionsBtn = CreateThemeButton(mpInnerGO, "OptionsBtn", "⚙️  OPCIONES", new Vector2(0f, 0f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
-            Button creditsBtn = CreateThemeButton(mpInnerGO, "CreditsBtn", "📜  CRÉDITOS", new Vector2(0f, -60f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
-            Button quitBtn = CreateThemeButton(mpInnerGO, "QuitBtn", "SALIR", new Vector2(0f, -120f), new Vector2(310f, 48f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight);
+            Button continueBtn = CreateThemeButton(mpInnerGO, "ContinueBtn", "▶  CONTINUAR", new Vector2(0f, 130f), new Vector2(310f, 54f), UIDesignTheme.ColorSuccess, UIDesignTheme.ColorTextLight, btnSuccessSprite);
+            Button playBtn = CreateThemeButton(mpInnerGO, "PlayBtn", "🍽️  NUEVA PARTIDA", new Vector2(0f, 65f), new Vector2(310f, 54f), UIDesignTheme.ColorAccentWarm, UIDesignTheme.ColorTextLight, btnPrimarySprite);
+            Button optionsBtn = CreateThemeButton(mpInnerGO, "OptionsBtn", "⚙️  OPCIONES", new Vector2(0f, 0f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
+            Button creditsBtn = CreateThemeButton(mpInnerGO, "CreditsBtn", "📜  CRÉDITOS", new Vector2(0f, -60f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
+            Button quitBtn = CreateThemeButton(mpInnerGO, "QuitBtn", "🚪  SALIR", new Vector2(0f, -120f), new Vector2(310f, 48f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight, btnDangerSprite);
 
             // 9. OptionsPanel
-            GameObject optPanelGO = CreateModalPanel(uiRootGO, "OptionsPanel", new Vector2(660f, 480f));
+            GameObject optPanelGO = CreateModalPanel(uiRootGO, "OptionsPanel", new Vector2(660f, 480f), panelKitchenSprite);
             CreateTextElement(optPanelGO, "OptTitle", "OPCIONES", 32, new Vector2(0f, 170f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
             CreateTextElement(optPanelGO, "MusicLabel", "Música de Fondo", 22, new Vector2(0f, 80f), new Vector2(400f, 35f), UIDesignTheme.ColorTextDark);
             CreateTextElement(optPanelGO, "SFXLabel", "Efectos de Sonido", 22, new Vector2(0f, -10f), new Vector2(400f, 35f), UIDesignTheme.ColorTextDark);
-            Button closeOptBtn = CreateThemeButton(optPanelGO, "CloseOptBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
+            Button closeOptBtn = CreateThemeButton(optPanelGO, "CloseOptBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
             optPanelGO.SetActive(false);
 
             // 10. CreditsPanel
-            GameObject credPanelGO = CreateModalPanel(uiRootGO, "CreditsPanel", new Vector2(660f, 480f));
+            GameObject credPanelGO = CreateModalPanel(uiRootGO, "CreditsPanel", new Vector2(660f, 480f), panelKitchenSprite);
             CreateTextElement(credPanelGO, "CredTitle", "CRÉDITOS", 32, new Vector2(0f, 170f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
             CreateTextElement(credPanelGO, "CredBody", "VILLA DEL CHEF\n\nDesarrollo, Diseño y Arte Pixel Art\nEquipo de Villa del Chef\n\nHecho con pasión en Unity 6", 20, new Vector2(0f, 25f), new Vector2(520f, 200f), UIDesignTheme.ColorTextDark);
-            Button closeCredBtn = CreateThemeButton(credPanelGO, "CloseCredBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
+            Button closeCredBtn = CreateThemeButton(credPanelGO, "CloseCredBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
             credPanelGO.SetActive(false);
 
             // 11. ConfirmNewGamePanel
-            GameObject cnfPanelGO = CreateModalPanel(uiRootGO, "ConfirmNewGamePanel", new Vector2(640f, 320f));
+            GameObject cnfPanelGO = CreateModalPanel(uiRootGO, "ConfirmNewGamePanel", new Vector2(640f, 320f), panelKitchenSprite);
             CreateTextElement(cnfPanelGO, "CnfText", "¿Comenzar una nueva partida?\nSe perderá el progreso guardado actual.", 22, new Vector2(0f, 40f), new Vector2(560f, 110f), UIDesignTheme.ColorTextDark);
-            Button confirmNewGameBtn = CreateThemeButton(cnfPanelGO, "ConfirmBtn", "CONFIRMAR", new Vector2(130f, -80f), new Vector2(180f, 52f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight);
-            Button cancelNewGameBtn = CreateThemeButton(cnfPanelGO, "CancelBtn", "CANCELAR", new Vector2(-130f, -80f), new Vector2(180f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight);
+            Button confirmNewGameBtn = CreateThemeButton(cnfPanelGO, "ConfirmBtn", "CONFIRMAR", new Vector2(130f, -80f), new Vector2(180f, 52f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight, btnDangerSprite);
+            Button cancelNewGameBtn = CreateThemeButton(cnfPanelGO, "CancelBtn", "CANCELAR", new Vector2(-130f, -80f), new Vector2(180f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
             cnfPanelGO.SetActive(false);
 
             // 12. TransitionOverlay
@@ -1204,7 +1226,10 @@ namespace VillaDelChef.EditorTools
             spawner.spawnIntervalMin = 5.0f;
             spawner.spawnIntervalMax = 10.0f;
 
-            // 14. Audio Manager
+            // 14. Save & Audio Managers
+            GameObject saveGO = new GameObject("SaveManager");
+            saveGO.AddComponent<SaveManager>();
+
             GameObject audioGO = new GameObject("AudioManager");
             AudioManager audioMgr = audioGO.AddComponent<AudioManager>();
             audioMgr.musicSource = audioGO.AddComponent<AudioSource>();
@@ -1216,7 +1241,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log($"[RestaurantSceneSetupEditor] 01_MainMenu Living Menu scene created successfully at {scenePath}!");
         }
 
-        private static Button CreateThemeButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color btnColor, Color textColor)
+        private static Button CreateThemeButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color btnColor, Color textColor, Sprite btnSprite = null)
         {
             GameObject btnGO = new GameObject(name);
             btnGO.transform.SetParent(parent.transform, false);
@@ -1225,9 +1250,25 @@ namespace VillaDelChef.EditorTools
             rt.anchoredPosition = anchoredPos;
 
             Image img = btnGO.AddComponent<Image>();
-            img.color = btnColor;
+            if (btnSprite != null)
+            {
+                img.sprite = btnSprite;
+                img.type = Image.Type.Sliced;
+                img.color = Color.white;
+            }
+            else
+            {
+                img.color = btnColor;
+            }
 
             Button btn = btnGO.AddComponent<Button>();
+            ColorBlock cb = btn.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
+            cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+            cb.selectedColor = Color.white;
+            cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
+            btn.colors = cb;
 
             GameObject textGO = new GameObject("Text");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -1248,10 +1289,14 @@ namespace VillaDelChef.EditorTools
             t.resizeTextMinSize = 12;
             t.resizeTextMaxSize = 20;
 
+            Shadow shadow = textGO.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+
             return btn;
         }
 
-        private static GameObject CreateModalPanel(GameObject parent, string name, Vector2 size)
+        private static GameObject CreateModalPanel(GameObject parent, string name, Vector2 size, Sprite panelSprite = null)
         {
             GameObject modalGO = new GameObject(name);
             modalGO.transform.SetParent(parent.transform, false);
@@ -1262,17 +1307,16 @@ namespace VillaDelChef.EditorTools
             rt.anchoredPosition = Vector2.zero;
 
             Image frameImg = modalGO.AddComponent<Image>();
-            frameImg.color = UIDesignTheme.ColorWoodDark;
-
-            GameObject innerGO = new GameObject("InnerParchment");
-            innerGO.transform.SetParent(modalGO.transform, false);
-            RectTransform innerRT = innerGO.AddComponent<RectTransform>();
-            innerRT.anchorMin = Vector2.zero;
-            innerRT.anchorMax = Vector2.one;
-            innerRT.offsetMin = new Vector2(6, 6);
-            innerRT.offsetMax = new Vector2(-6, -6);
-            Image innerImg = innerGO.AddComponent<Image>();
-            innerImg.color = UIDesignTheme.ColorParchment;
+            if (panelSprite != null)
+            {
+                frameImg.sprite = panelSprite;
+                frameImg.type = Image.Type.Sliced;
+                frameImg.color = Color.white;
+            }
+            else
+            {
+                frameImg.color = UIDesignTheme.ColorWoodDark;
+            }
 
             return modalGO;
         }
@@ -1331,10 +1375,11 @@ namespace VillaDelChef.EditorTools
             t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             t.alignment = TextAnchor.MiddleCenter;
             t.color = color.HasValue ? color.Value : Color.white;
+            t.raycastTarget = false;
             return t;
         }
 
-        private static Button CreateButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color? btnColor = null)
+        private static Button CreateButton(GameObject parent, string name, string label, Vector2 anchoredPos, Vector2 size, Color? btnColor = null, Sprite btnSprite = null)
         {
             GameObject btnGO = new GameObject(name);
             btnGO.transform.SetParent(parent.transform, false);
@@ -1343,9 +1388,30 @@ namespace VillaDelChef.EditorTools
             rt.anchoredPosition = anchoredPos;
 
             Image img = btnGO.AddComponent<Image>();
-            img.color = btnColor.HasValue ? btnColor.Value : new Color(0.24f, 0.50f, 0.85f, 0.95f);
+            if (btnSprite == null)
+            {
+                btnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_primary.png");
+            }
+
+            if (btnSprite != null)
+            {
+                img.sprite = btnSprite;
+                img.type = Image.Type.Sliced;
+                img.color = btnColor.HasValue ? btnColor.Value : Color.white;
+            }
+            else
+            {
+                img.color = btnColor.HasValue ? btnColor.Value : new Color(0.24f, 0.50f, 0.85f, 0.95f);
+            }
 
             Button btn = btnGO.AddComponent<Button>();
+            ColorBlock cb = btn.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
+            cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+            cb.selectedColor = Color.white;
+            cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
+            btn.colors = cb;
 
             GameObject textGO = new GameObject("Text");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -1364,6 +1430,11 @@ namespace VillaDelChef.EditorTools
             t.resizeTextForBestFit = true;
             t.resizeTextMinSize = 11;
             t.resizeTextMaxSize = 20;
+            t.raycastTarget = false;
+
+            Shadow shadow = textGO.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
 
             return btn;
         }
@@ -1411,7 +1482,7 @@ namespace VillaDelChef.EditorTools
 
             var prologue = safeAreaGO.AddComponent<PrologueController>();
 
-            // Background Shade
+            // Background Shade (Overlay ambiental translúcido cálido - no bloquea raycasts ni oculta el fondo)
             GameObject bgShadeGO = new GameObject("BackgroundShade");
             bgShadeGO.transform.SetParent(safeAreaGO.transform, false);
             RectTransform bgRT = bgShadeGO.AddComponent<RectTransform>();
@@ -1420,7 +1491,19 @@ namespace VillaDelChef.EditorTools
             bgRT.offsetMin = Vector2.zero;
             bgRT.offsetMax = Vector2.zero;
             Image bgImg = bgShadeGO.AddComponent<Image>();
-            bgImg.color = new Color(0.08f, 0.1f, 0.14f, 0.92f);
+            bgImg.color = new Color(0.12f, 0.08f, 0.04f, 0.40f);
+            bgImg.raycastTarget = false;
+
+            // Managers de soporte en caso de ejecutar directamente la escena
+            GameObject prologueManagersGO = new GameObject("PrologueManagers");
+            prologueManagersGO.AddComponent<SaveManager>();
+            prologueManagersGO.AddComponent<AudioManager>();
+
+            Sprite panelKitchenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_panel_kitchen_menu.png");
+            Sprite panelParchmentSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_panel_parchment.png");
+            Sprite btnPrimarySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_primary.png");
+            Sprite btnWoodSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_wood.png");
+            Sprite btnSuccessSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_success.png");
 
             // ==========================================
             // PANEL 1: NOMBRE
@@ -1433,13 +1516,22 @@ namespace VillaDelChef.EditorTools
             p1RT.sizeDelta = new Vector2(760, 480);
             p1RT.anchoredPosition = Vector2.zero;
             Image p1Bg = p1GO.AddComponent<Image>();
-            p1Bg.color = new Color(0.14f, 0.16f, 0.22f, 0.98f);
+            if (panelKitchenSprite != null)
+            {
+                p1Bg.sprite = panelKitchenSprite;
+                p1Bg.type = Image.Type.Sliced;
+                p1Bg.color = Color.white;
+            }
+            else
+            {
+                p1Bg.color = new Color(0.14f, 0.16f, 0.22f, 0.98f);
+            }
 
-            CreateTextElement(p1GO, "Title", "¡BIENVENIDO A VILLA DEL CHEF!", 34, new Vector2(0, 160), new Vector2(700, 50), new Color(1f, 0.88f, 0.25f));
-            CreateTextElement(p1GO, "Prompt", "Hola... ¿cómo te llamas, nuevo Chef?", 24, new Vector2(0, 80), new Vector2(650, 40), Color.white);
-            prologue.nameInputField = CreateInputField(p1GO, "InputField", "Ingresa tu nombre...", new Vector2(0, 0), new Vector2(420, 60));
-            prologue.submitNameBtn = CreateButton(p1GO, "SubmitBtn", "CONTINUAR ▶", new Vector2(0, -90), new Vector2(260, 60), new Color(0.2f, 0.75f, 0.4f));
-            prologue.nameErrorText = CreateTextElement(p1GO, "ErrorText", "", 18, new Vector2(0, -170), new Vector2(600, 30), new Color(1f, 0.4f, 0.4f));
+            CreateTextElement(p1GO, "Title", "¡BIENVENIDO A VILLA DEL CHEF!", 34, new Vector2(0, 160), new Vector2(700, 50), new Color(0.40f, 0.22f, 0.08f));
+            CreateTextElement(p1GO, "Prompt", "Hola... ¿cómo te llamas, nuevo Chef?", 24, new Vector2(0, 80), new Vector2(650, 40), new Color(0.28f, 0.16f, 0.08f));
+            prologue.nameInputField = CreateInputField(p1GO, "InputField", "Ingresa tu nombre...", new Vector2(0, 0), new Vector2(420, 60), panelParchmentSprite);
+            prologue.submitNameBtn = CreateButton(p1GO, "SubmitBtn", "CONTINUAR ▶", new Vector2(0, -90), new Vector2(260, 60), null, btnSuccessSprite);
+            prologue.nameErrorText = CreateTextElement(p1GO, "ErrorText", "", 18, new Vector2(0, -170), new Vector2(600, 30), new Color(0.85f, 0.2f, 0.2f));
             prologue.nameInputPanel = p1GO;
 
             // ==========================================
@@ -1453,10 +1545,19 @@ namespace VillaDelChef.EditorTools
             p2RT.sizeDelta = new Vector2(900, 640);
             p2RT.anchoredPosition = Vector2.zero;
             Image p2Bg = p2GO.AddComponent<Image>();
-            p2Bg.color = new Color(0.14f, 0.16f, 0.22f, 0.98f);
+            if (panelKitchenSprite != null)
+            {
+                p2Bg.sprite = panelKitchenSprite;
+                p2Bg.type = Image.Type.Sliced;
+                p2Bg.color = Color.white;
+            }
+            else
+            {
+                p2Bg.color = new Color(0.14f, 0.16f, 0.22f, 0.98f);
+            }
 
-            CreateTextElement(p2GO, "Title", "ELIGE A TU PROTAGONISTA", 34, new Vector2(0, 250), new Vector2(800, 50), new Color(1f, 0.88f, 0.25f));
-            CreateTextElement(p2GO, "Subtitle", "Ropa casual — Este aspecto te identificará como habitante de la villa", 18, new Vector2(0, 205), new Vector2(800, 30), new Color(0.85f, 0.88f, 0.95f));
+            CreateTextElement(p2GO, "Title", "ELIGE A TU PROTAGONISTA", 34, new Vector2(0, 250), new Vector2(800, 50), new Color(0.40f, 0.22f, 0.08f));
+            CreateTextElement(p2GO, "Subtitle", "Ropa casual — Este aspecto te identificará como habitante de la villa", 18, new Vector2(0, 205), new Vector2(800, 30), new Color(0.45f, 0.30f, 0.18f));
 
             // Preview Box
             GameObject prevBoxGO = new GameObject("PreviewBox");
@@ -1465,7 +1566,16 @@ namespace VillaDelChef.EditorTools
             pbRT.sizeDelta = new Vector2(280, 360);
             pbRT.anchoredPosition = new Vector2(0, 20);
             Image pbBg = prevBoxGO.AddComponent<Image>();
-            pbBg.color = new Color(0.08f, 0.1f, 0.14f, 0.7f);
+            if (panelParchmentSprite != null)
+            {
+                pbBg.sprite = panelParchmentSprite;
+                pbBg.type = Image.Type.Sliced;
+                pbBg.color = Color.white;
+            }
+            else
+            {
+                pbBg.color = new Color(0.08f, 0.1f, 0.14f, 0.7f);
+            }
 
             GameObject prevImgGO = new GameObject("CharacterImage");
             prevImgGO.transform.SetParent(prevBoxGO.transform, false);
@@ -1476,12 +1586,12 @@ namespace VillaDelChef.EditorTools
             prologue.characterPreviewImage.preserveAspect = true;
 
             // Nav Buttons
-            prologue.prevCharacterBtn = CreateButton(p2GO, "PrevBtn", "◀", new Vector2(-220, 20), new Vector2(70, 70), new Color(0.3f, 0.45f, 0.7f));
-            prologue.nextCharacterBtn = CreateButton(p2GO, "NextBtn", "▶", new Vector2(220, 20), new Vector2(70, 70), new Color(0.3f, 0.45f, 0.7f));
+            prologue.prevCharacterBtn = CreateButton(p2GO, "PrevBtn", "◀", new Vector2(-220, 20), new Vector2(70, 70), null, btnWoodSprite);
+            prologue.nextCharacterBtn = CreateButton(p2GO, "NextBtn", "▶", new Vector2(220, 20), new Vector2(70, 70), null, btnWoodSprite);
 
-            prologue.characterNameText = CreateTextElement(p2GO, "CharName", "Nombre de Personaje", 28, new Vector2(0, -185), new Vector2(500, 40), Color.white);
-            prologue.characterLoreText = CreateTextElement(p2GO, "CharLore", "Descripción", 16, new Vector2(0, -225), new Vector2(700, 40), new Color(0.8f, 0.85f, 0.9f));
-            prologue.selectCharacterBtn = CreateButton(p2GO, "SelectBtn", "ELEGIR ESTE CHEF ▶", new Vector2(0, -275), new Vector2(300, 55), new Color(0.2f, 0.75f, 0.4f));
+            prologue.characterNameText = CreateTextElement(p2GO, "CharName", "Nombre de Personaje", 28, new Vector2(0, -185), new Vector2(500, 40), new Color(0.32f, 0.18f, 0.08f));
+            prologue.characterLoreText = CreateTextElement(p2GO, "CharLore", "Descripción", 16, new Vector2(0, -225), new Vector2(700, 40), new Color(0.48f, 0.32f, 0.18f));
+            prologue.selectCharacterBtn = CreateButton(p2GO, "SelectBtn", "ELEGIR ESTE CHEF ▶", new Vector2(0, -275), new Vector2(300, 55), null, btnPrimarySprite);
             prologue.characterSelectPanel = p2GO;
             p2GO.SetActive(false);
 
@@ -1496,12 +1606,21 @@ namespace VillaDelChef.EditorTools
             p3RT.sizeDelta = new Vector2(720, 420);
             p3RT.anchoredPosition = Vector2.zero;
             Image p3Bg = p3GO.AddComponent<Image>();
-            p3Bg.color = new Color(0.12f, 0.14f, 0.20f, 0.99f);
+            if (panelKitchenSprite != null)
+            {
+                p3Bg.sprite = panelKitchenSprite;
+                p3Bg.type = Image.Type.Sliced;
+                p3Bg.color = Color.white;
+            }
+            else
+            {
+                p3Bg.color = new Color(0.12f, 0.14f, 0.20f, 0.99f);
+            }
 
-            CreateTextElement(p3GO, "Title", "CONFIRMAR PROTAGONISTA", 32, new Vector2(0, 140), new Vector2(650, 45), new Color(1f, 0.88f, 0.25f));
-            prologue.confirmPromptText = CreateTextElement(p3GO, "Prompt", "¿Estás seguro?\n\nEste será el protagonista de tu historia.\nNo podrás cambiarlo durante esta partida.", 22, new Vector2(0, 20), new Vector2(620, 160), Color.white);
-            prologue.confirmCharacterBtn = CreateButton(p3GO, "ConfirmBtn", "CONFIRMAR", new Vector2(150, -130), new Vector2(220, 60), new Color(0.2f, 0.75f, 0.4f));
-            prologue.backToSelectionBtn = CreateButton(p3GO, "BackBtn", "VOLVER", new Vector2(-150, -130), new Vector2(220, 60), new Color(0.5f, 0.55f, 0.6f));
+            CreateTextElement(p3GO, "Title", "CONFIRMAR PROTAGONISTA", 32, new Vector2(0, 140), new Vector2(650, 45), new Color(0.40f, 0.22f, 0.08f));
+            prologue.confirmPromptText = CreateTextElement(p3GO, "Prompt", "¿Estás seguro?\n\nEste será el protagonista de tu historia.\nNo podrás cambiarlo durante esta partida.", 22, new Vector2(0, 20), new Vector2(620, 160), new Color(0.32f, 0.18f, 0.08f));
+            prologue.confirmCharacterBtn = CreateButton(p3GO, "ConfirmBtn", "CONFIRMAR", new Vector2(150, -130), new Vector2(220, 60), null, btnSuccessSprite);
+            prologue.backToSelectionBtn = CreateButton(p3GO, "BackBtn", "VOLVER", new Vector2(-150, -130), new Vector2(220, 60), null, btnWoodSprite);
             prologue.confirmCharacterPanel = p3GO;
             p3GO.SetActive(false);
 
@@ -1516,10 +1635,19 @@ namespace VillaDelChef.EditorTools
             p4RT.sizeDelta = new Vector2(980, 680);
             p4RT.anchoredPosition = Vector2.zero;
             Image p4Bg = p4GO.AddComponent<Image>();
-            p4Bg.color = new Color(0.14f, 0.16f, 0.22f, 0.98f);
+            if (panelKitchenSprite != null)
+            {
+                p4Bg.sprite = panelKitchenSprite;
+                p4Bg.type = Image.Type.Sliced;
+                p4Bg.color = Color.white;
+            }
+            else
+            {
+                p4Bg.color = new Color(0.14f, 0.16f, 0.22f, 0.98f);
+            }
 
-            CreateTextElement(p4GO, "Title", "¿QUÉ UNIFORME DE CHEF QUIERES USAR?", 34, new Vector2(0, 270), new Vector2(900, 50), new Color(1f, 0.88f, 0.25f));
-            CreateTextElement(p4GO, "Subtitle", "Elige tu vestimenta para trabajar dentro de la cocina del restaurante", 18, new Vector2(0, 225), new Vector2(850, 30), new Color(0.85f, 0.88f, 0.95f));
+            CreateTextElement(p4GO, "Title", "¿QUÉ UNIFORME DE CHEF QUIERES USAR?", 34, new Vector2(0, 270), new Vector2(900, 50), new Color(0.40f, 0.22f, 0.08f));
+            CreateTextElement(p4GO, "Subtitle", "Elige tu vestimenta para trabajar dentro de la cocina del restaurante", 18, new Vector2(0, 225), new Vector2(850, 30), new Color(0.45f, 0.30f, 0.18f));
 
             // Card 1: Chef Negro
             GameObject cardBlackGO = new GameObject("Card_ChefBlack");
@@ -1528,9 +1656,18 @@ namespace VillaDelChef.EditorTools
             cbRT.sizeDelta = new Vector2(360, 460);
             cbRT.anchoredPosition = new Vector2(-220, -20);
             Image cbBg = cardBlackGO.AddComponent<Image>();
-            cbBg.color = new Color(0.18f, 0.2f, 0.26f, 0.95f);
+            if (panelParchmentSprite != null)
+            {
+                cbBg.sprite = panelParchmentSprite;
+                cbBg.type = Image.Type.Sliced;
+                cbBg.color = Color.white;
+            }
+            else
+            {
+                cbBg.color = new Color(0.18f, 0.2f, 0.26f, 0.95f);
+            }
 
-            CreateTextElement(cardBlackGO, "Title", "UNIFORME NEGRO", 24, new Vector2(0, 185), new Vector2(320, 35), Color.white);
+            CreateTextElement(cardBlackGO, "Title", "UNIFORME NEGRO", 24, new Vector2(0, 185), new Vector2(320, 35), new Color(0.28f, 0.16f, 0.08f));
             GameObject bImgGO = new GameObject("BlackImg");
             bImgGO.transform.SetParent(cardBlackGO.transform, false);
             RectTransform biRT = bImgGO.AddComponent<RectTransform>();
@@ -1538,7 +1675,7 @@ namespace VillaDelChef.EditorTools
             biRT.anchoredPosition = new Vector2(0, 10);
             prologue.blackUniformPreviewImage = bImgGO.AddComponent<Image>();
             prologue.blackUniformPreviewImage.preserveAspect = true;
-            prologue.chooseBlackOutfitBtn = CreateButton(cardBlackGO, "ChooseBlackBtn", "ELEGIR CHEF NEGRO", new Vector2(0, -180), new Vector2(280, 50), new Color(0.2f, 0.22f, 0.28f));
+            prologue.chooseBlackOutfitBtn = CreateButton(cardBlackGO, "ChooseBlackBtn", "ELEGIR CHEF NEGRO", new Vector2(0, -180), new Vector2(280, 50), null, btnWoodSprite);
 
             // Card 2: Chef Blanco
             GameObject cardWhiteGO = new GameObject("Card_ChefWhite");
@@ -1547,9 +1684,18 @@ namespace VillaDelChef.EditorTools
             cwRT.sizeDelta = new Vector2(360, 460);
             cwRT.anchoredPosition = new Vector2(220, -20);
             Image cwBg = cardWhiteGO.AddComponent<Image>();
-            cwBg.color = new Color(0.24f, 0.27f, 0.35f, 0.95f);
+            if (panelParchmentSprite != null)
+            {
+                cwBg.sprite = panelParchmentSprite;
+                cwBg.type = Image.Type.Sliced;
+                cwBg.color = Color.white;
+            }
+            else
+            {
+                cwBg.color = new Color(0.24f, 0.27f, 0.35f, 0.95f);
+            }
 
-            CreateTextElement(cardWhiteGO, "Title", "UNIFORME BLANCO", 24, new Vector2(0, 185), new Vector2(320, 35), Color.white);
+            CreateTextElement(cardWhiteGO, "Title", "UNIFORME BLANCO", 24, new Vector2(0, 185), new Vector2(320, 35), new Color(0.28f, 0.16f, 0.08f));
             GameObject wImgGO = new GameObject("WhiteImg");
             wImgGO.transform.SetParent(cardWhiteGO.transform, false);
             RectTransform wiRT = wImgGO.AddComponent<RectTransform>();
@@ -1557,7 +1703,7 @@ namespace VillaDelChef.EditorTools
             wiRT.anchoredPosition = new Vector2(0, 10);
             prologue.whiteUniformPreviewImage = wImgGO.AddComponent<Image>();
             prologue.whiteUniformPreviewImage.preserveAspect = true;
-            prologue.chooseWhiteOutfitBtn = CreateButton(cardWhiteGO, "ChooseWhiteBtn", "ELEGIR CHEF BLANCO", new Vector2(0, -180), new Vector2(280, 50), new Color(0.85f, 0.72f, 0.3f));
+            prologue.chooseWhiteOutfitBtn = CreateButton(cardWhiteGO, "ChooseWhiteBtn", "ELEGIR CHEF BLANCO", new Vector2(0, -180), new Vector2(280, 50), null, btnPrimarySprite);
 
             prologue.outfitSelectPanel = p4GO;
             p4GO.SetActive(false);
@@ -1573,11 +1719,20 @@ namespace VillaDelChef.EditorTools
             p5RT.sizeDelta = new Vector2(800, 500);
             p5RT.anchoredPosition = Vector2.zero;
             Image p5Bg = p5GO.AddComponent<Image>();
-            p5Bg.color = new Color(0.12f, 0.14f, 0.20f, 0.99f);
+            if (panelKitchenSprite != null)
+            {
+                p5Bg.sprite = panelKitchenSprite;
+                p5Bg.type = Image.Type.Sliced;
+                p5Bg.color = Color.white;
+            }
+            else
+            {
+                p5Bg.color = new Color(0.12f, 0.14f, 0.20f, 0.99f);
+            }
 
-            CreateTextElement(p5GO, "Title", "¡LAS PUERTAS SE ABREN!", 36, new Vector2(0, 170), new Vector2(750, 50), new Color(1f, 0.88f, 0.25f));
-            prologue.welcomeStoryText = CreateTextElement(p5GO, "Story", "¡Bienvenido a Villa del Chef!\n\nLas mesas están puestas, la huerta tiene sus primeros brotes y los clientes comenzarán a llegar pronto.\n\nPrepara tus fogones para deleitar al valle.", 22, new Vector2(0, 30), new Vector2(700, 180), Color.white);
-            prologue.enterRestaurantBtn = CreateButton(p5GO, "EnterBtn", "ENTRAR AL RESTAURANTE 🍽️", new Vector2(0, -160), new Vector2(360, 65), new Color(0.2f, 0.75f, 0.4f));
+            CreateTextElement(p5GO, "Title", "¡LAS PUERTAS SE ABREN!", 36, new Vector2(0, 170), new Vector2(750, 50), new Color(0.40f, 0.22f, 0.08f));
+            prologue.welcomeStoryText = CreateTextElement(p5GO, "Story", "¡Bienvenido a Villa del Chef!\n\nLas mesas están puestas, la huerta tiene sus primeros brotes y los clientes comenzarán a llegar pronto.\n\nPrepara tus fogones para deleitar al valle.", 22, new Vector2(0, 30), new Vector2(700, 180), new Color(0.32f, 0.18f, 0.08f));
+            prologue.enterRestaurantBtn = CreateButton(p5GO, "EnterBtn", "ENTRAR AL RESTAURANTE 🍽️", new Vector2(0, -160), new Vector2(360, 65), null, btnPrimarySprite);
             prologue.welcomeStoryPanel = p5GO;
             p5GO.SetActive(false);
 
@@ -1585,7 +1740,7 @@ namespace VillaDelChef.EditorTools
             Debug.Log($"[RestaurantSceneSetupEditor] 03_Prologue scene successfully created at {scenePath}!");
         }
 
-        private static InputField CreateInputField(GameObject parent, string name, string placeholderText, Vector2 anchoredPos, Vector2 size)
+        private static InputField CreateInputField(GameObject parent, string name, string placeholderText, Vector2 anchoredPos, Vector2 size, Sprite bgSprite = null)
         {
             GameObject inputGO = new GameObject(name);
             inputGO.transform.SetParent(parent.transform, false);
@@ -1594,42 +1749,59 @@ namespace VillaDelChef.EditorTools
             rt.anchoredPosition = anchoredPos;
 
             Image bg = inputGO.AddComponent<Image>();
-            bg.color = new Color(0.18f, 0.22f, 0.30f);
+            if (bgSprite != null)
+            {
+                bg.sprite = bgSprite;
+                bg.type = Image.Type.Sliced;
+                bg.color = Color.white;
+            }
+            else
+            {
+                bg.color = new Color(0.18f, 0.22f, 0.30f);
+            }
+            bg.raycastTarget = true;
 
             InputField inputField = inputGO.AddComponent<InputField>();
+            inputField.targetGraphic = bg;
 
             GameObject textGO = new GameObject("Text");
             textGO.transform.SetParent(inputGO.transform, false);
             RectTransform textRT = textGO.AddComponent<RectTransform>();
             textRT.anchorMin = Vector2.zero;
             textRT.anchorMax = Vector2.one;
-            textRT.offsetMin = new Vector2(10, 5);
-            textRT.offsetMax = new Vector2(-10, -5);
+            textRT.offsetMin = new Vector2(15, 8);
+            textRT.offsetMax = new Vector2(-15, -8);
 
             Text text = textGO.AddComponent<Text>();
             text.fontSize = 22;
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.color = Color.white;
+            text.color = bgSprite != null ? new Color(0.20f, 0.10f, 0.05f) : Color.white;
             text.alignment = TextAnchor.MiddleLeft;
+            text.raycastTarget = false; // CRÍTICO: No debe bloquear raycasts al InputField
 
             GameObject phGO = new GameObject("Placeholder");
             phGO.transform.SetParent(inputGO.transform, false);
             RectTransform phRT = phGO.AddComponent<RectTransform>();
             phRT.anchorMin = Vector2.zero;
             phRT.anchorMax = Vector2.one;
-            phRT.offsetMin = new Vector2(10, 5);
-            phRT.offsetMax = new Vector2(-10, -5);
+            phRT.offsetMin = new Vector2(15, 8);
+            phRT.offsetMax = new Vector2(-15, -8);
 
             Text placeholder = phGO.AddComponent<Text>();
             placeholder.text = placeholderText;
             placeholder.fontSize = 20;
             placeholder.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             placeholder.fontStyle = FontStyle.Italic;
-            placeholder.color = new Color(0.65f, 0.70f, 0.80f, 0.8f);
+            placeholder.color = bgSprite != null ? new Color(0.55f, 0.45f, 0.35f, 0.85f) : new Color(0.65f, 0.70f, 0.80f, 0.8f);
             placeholder.alignment = TextAnchor.MiddleLeft;
+            placeholder.raycastTarget = false; // CRÍTICO: No debe bloquear raycasts al InputField
 
             inputField.textComponent = text;
             inputField.placeholder = placeholder;
+            inputField.interactable = true;
+            inputField.customCaretColor = true;
+            inputField.caretColor = new Color(0.20f, 0.10f, 0.05f, 1f);
+            inputField.selectionColor = new Color(0.85f, 0.65f, 0.30f, 0.5f);
 
             return inputField;
         }

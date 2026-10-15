@@ -225,6 +225,16 @@ namespace VillaDelChef.UI
         private void HookUIEvents()
         {
             if (submitNameBtn != null) submitNameBtn.onClick.AddListener(OnSubmitName);
+            if (nameInputField != null)
+            {
+                nameInputField.onEndEdit.AddListener((val) =>
+                {
+                    if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    {
+                        OnSubmitName();
+                    }
+                });
+            }
             if (prevCharacterBtn != null) prevCharacterBtn.onClick.AddListener(OnPrevCharacter);
             if (nextCharacterBtn != null) nextCharacterBtn.onClick.AddListener(OnNextCharacter);
             if (selectCharacterBtn != null) selectCharacterBtn.onClick.AddListener(OnSelectCharacterClicked);
@@ -243,7 +253,15 @@ namespace VillaDelChef.UI
             if (outfitSelectPanel != null) outfitSelectPanel.SetActive(step == 4);
             if (welcomeStoryPanel != null) welcomeStoryPanel.SetActive(step == 5);
 
-            if (step == 2)
+            if (step == 1)
+            {
+                if (nameInputField != null)
+                {
+                    nameInputField.Select();
+                    nameInputField.ActivateInputField();
+                }
+            }
+            else if (step == 2)
             {
                 UpdateCharacterDisplay();
             }
