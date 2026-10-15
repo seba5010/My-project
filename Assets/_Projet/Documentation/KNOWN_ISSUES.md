@@ -1433,5 +1433,19 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   3. `CameraController2D.cs` implementa `SnapToTarget()` y el parámetro `snapImmediately: true` en `SetTarget()`, posicionando la cámara instantáneamente sobre el protagonista al inicio y permitiendo re-centrar de inmediato al pulsar `Espacio` o `C`.
 - **Estado**: CERRADO Y VERIFICADO.
 
+---
+
+### [RESOLVED] Reemplazo de Poses Faltantes por Molde Chibi ("Plantilla 16x4") Durante Entrenamiento de Modelos de IA
+- **Causa**:
+  1. El usuario se encuentra en proceso de entrenar modelos de IA generativa para confeccionar todas las combinaciones de poses y vestuarios de los personajes.
+  2. Actualmente varias hojas individuales en `Assets/_Drop/personajes/dataset_frames_individuales/` y vestuarios Chef contienen conjuntos reducidos de fotogramas (3 a 48 frames), careciendo de secuencias de cocción (`Cook`), recogida (`Pickup`), espera (`Think`), transporte (`CarryServe`) o celebración (`Celebrate`).
+  3. Sin un mecanismo de fallback preventivo, las secuencias no encontradas producían AnimationClips vacíos o congelamiento de actores en pantalla.
+- **Solución**:
+  1. Se implementó `ChibiMoldProvider.cs` en `VillaDelChef.Core`, cargando la plantilla canónica `plantilla_movimientos_16x4` (64 frames) desde `Resources/Characters/Plantilla/` con fallback de Editor en `Art/Characters/Plantilla/`.
+  2. En `CharacterSO.cs` y `AmbientSpriteAnimator.cs`, ante cualquier pose o acción no encontrada o incompleta para un personaje en runtime, se resuelve automáticamente hacia el Molde Chibi (preservando el comportamiento para mocks de prueba como `custom_mock_test`).
+  3. En `CharacterPipelineEditor.cs:GetOutfitActionFrames`, durante el bakeado de animadores por vestuario (`Normal`, `ChefBlack`, `ChefWhite`), toda fila ausente o con fotogramas nulos se rellena automáticamente con los 4 fotogramas correspondientes del Molde Chibi, garantizando controladores de animación 100% operativos, clips con curvas activas y estricto aislamiento de vestuarios.
+- **Estado**: CERRADO Y VERIFICADO.
+
+
 
 

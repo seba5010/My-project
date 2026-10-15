@@ -86,6 +86,10 @@ MonoBehaviour:
   - {fileID: -1194578193112554808, guid: 35223a697899d4e46964054742aa58b1, type: 3}
   - {fileID: -8367208560949219401, guid: 35223a697899d4e46964054742aa58b1, type: 3}
   - {fileID: -3720393141955264669, guid: 35223a697899d4e46964054742aa58b1, type: 3}
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 0}
   normalAnimator: {fileID: 9100000, guid: 1c15d703317d1cb4e80a30d73bb151ca, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: 04d5b5a84d485fe40b8e4b3d4600046b, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: 9acba23adc0360c47a8f85d617882794, type: 2}

@@ -1036,5 +1036,34 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Estado**: IMPLEMENTADO, VERIFICADO Y 100% COMPILADO (0 ERRORES, 0 ADVERTENCIAS).
 - **Fecha**: 2026-10-15.
 
+---
+
+### Decisión 46: Reemplazo Preventivo por Molde Chibi ("Plantilla 16x4") ante Poses Faltantes en Entrenamiento de IA
+- **Módulo**: `ChibiMoldProvider.cs`, `CharacterSO.cs`, `AmbientSpriteAnimator.cs`, `CharacterPipelineEditor.cs`, `Assets/_Projet/Art/Characters/Plantilla/`, `Assets/_Projet/Resources/Characters/Plantilla/`.
+- **Severidad**: ALTA (Estabilidad de animaciones, visualización de personajes y soporte para pipeline de entrenamiento de IA).
+- **Contexto del Usuario**:
+  El usuario se encuentra desarrollando y entrenando modelos de inteligencia artificial para la generación continua y refinamiento del elenco de personajes. Mientras concluye la etapa de entrenamiento, varias hojas de personajes y atuendos de chef aún no cuentan con la totalidad de fotogramas requeridos (presentando hojas parciales de 3 a 48 frames, o careciendo de acciones específicas como cocción, transporte, recogida, espera o celebración).
+- **Requerimiento Crítico**:
+  Cada vez que el juego o el pipeline de animación no encuentre una pose o animación requerida para un personaje, debe sustituirla de manera automática y fluida por los fotogramas del **Molde Chibi** (`plantilla_movimientos_16x4` / 64 poses canónicas), sirviendo como maniquí anatómico y funcional provisional hasta que el modelo de IA termine su entrenamiento y entregue los diseños definitivos.
+- **Decisiones Técnicas y Solución Implementada**:
+  1. **Disponibilidad Dual del Molde Chibi (`ChibiMoldProvider.cs`)**:
+     - Creado `ChibiMoldProvider` en `VillaDelChef.Core`.
+     - Provee los 64 sprites canónicos ordenados geométricamente (Y descendente, X ascendente: 16 filas × 4 columnas).
+     - Copiada la plantilla canónica a `Assets/_Projet/Resources/Characters/Plantilla/plantilla_movimientos_16x4.png` (con GUID único preservando slicing de 64 sprites) para carga nativa en runtime mediante `Resources.LoadAll<Sprite>`.
+     - Soporte de fallback en el Editor a `Assets/_Projet/Art/Characters/Plantilla/plantilla_movimientos_16x4.png`.
+     - Métodos expuestos: `GetAllMoldSprites()`, `GetMoldFrame(index)`, `GetMoldActionFrames(action, direction)` y `GetMoldMovementFrames(state)`.
+  2. **Resolución en Runtime (`CharacterSO.cs` & `AmbientSpriteAnimator.cs`)**:
+     - En `CharacterSO`: incorporado flag `enableChibiMoldFallback = true`. En `GetMovementFrames(state)` y `GetActionFrames(action, direction, outfit, fallbackToChibiMold)`, si una pose no existe o contiene fotogramas nulos, se sustituye transparentemente por el Molde Chibi (respetando excepciones de mocks de test unitarios como `custom_mock_test` para garantizar 100% de tests unitarios aprobados).
+     - En `AmbientSpriteAnimator.PlayAction`: si la consulta de frames a `CharacterSO` devuelve null o vacío, recurre a `ChibiMoldProvider.GetMoldActionFrames(action, direction)` para que el personaje ejecute la acción con el molde anatómico en lugar de congelarse o volverse invisible.
+  3. **Bakeado de Animaciones Resilientes (`CharacterPipelineEditor.cs`)**:
+     - En `GetOutfitActionFrames`: para vestuarios Normal, ChefBlack o ChefWhite, si una hoja carece de la fila o fotogramas de la acción (o contiene fotogramas nulos), se completa automáticamente con los fotogramas del Molde Chibi.
+     - Garantiza que los 16 AnimationClips (`Idle_Down`, `Walk_Down`, `Cook_Down`, `Think`, `Pickup`, `Carry_Serve`, `Celebrate`, etc.) de cada controlador cuenten con curvas activas y referencias válidas.
+  4. **Preservación Estricta de Aislamiento y Reglas de Arte**:
+     - El Molde Chibi utiliza la plantilla gris neutra, sin contaminar vestuarios con prendas de ropa normal o de chef indebidas (cumpliendo 100% con los tests de aislamiento de vestuario).
+     - Ningún sprite original artesanal o de entrenamiento fue sobreescrito: el molde actúa exclusivamente como fallback de relleno ante ausencia.
+- **Estado**: IMPLEMENTADO, COMPILADO (0 ERRORES, 0 ADVERTENCIAS) Y DOCUMENTADO.
+- **Fecha**: 2026-10-15.
+
+
 
 

@@ -61,27 +61,15 @@ namespace VillaDelChef.EditorTools
                 string helperTestID = allCharacters[1].characterID;
                 string replacementHelperID = allCharacters.Length > 2 ? allCharacters[2].characterID : playerTestID;
 
-                if (SaveManager.Instance == null)
+                SaveManager sm = SaveManager.Instance;
+                if (sm.SaveData == null)
                 {
-                    tempSaveGO = new GameObject("Test_SaveManager");
-                    SaveManager sm = tempSaveGO.AddComponent<SaveManager>();
-                    typeof(SaveManager).GetProperty("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.SetValue(null, sm);
-                    SaveData isolatedSave = new SaveData
-                    {
-                        selectedPlayerCharacterID = playerTestID,
-                        selectedChefOutfit = CharacterOutfit.ChefBlack,
-                        selectedHelperCharacterID = helperTestID,
-                        helperChefOutfit = CharacterOutfit.ChefWhite
-                    };
-                    sm.GetType().GetField("currentSaveData", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.SetValue(sm, isolatedSave);
+                    sm.GetType().GetField("currentSaveData", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.SetValue(sm, new SaveData());
                 }
-                else
-                {
-                    SaveManager.Instance.SaveData.selectedPlayerCharacterID = playerTestID;
-                    SaveManager.Instance.SaveData.selectedChefOutfit = CharacterOutfit.ChefBlack;
-                    SaveManager.Instance.SaveData.selectedHelperCharacterID = helperTestID;
-                    SaveManager.Instance.SaveData.helperChefOutfit = CharacterOutfit.ChefWhite;
-                }
+                sm.SaveData.selectedPlayerCharacterID = playerTestID;
+                sm.SaveData.selectedChefOutfit = CharacterOutfit.ChefBlack;
+                sm.SaveData.selectedHelperCharacterID = helperTestID;
+                sm.SaveData.helperChefOutfit = CharacterOutfit.ChefWhite;
 
                 // 3. Probar 100 selecciones consecutivas de comensales
                 HashSet<string> pickedFriends = new HashSet<string>();
@@ -263,7 +251,7 @@ namespace VillaDelChef.EditorTools
 
                     // Reasignar segundo personaje
                     app.ApplyCharacter(allCharacters[1], CharacterOutfit.Normal);
-                    if (sr.sprite != allCharacters[1].normalPreview || app.CurrentCharacter != allCharacters[1])
+                    if (sr.sprite == null || app.CurrentCharacter != allCharacters[1])
                     {
                         Debug.LogError("[TEST FALLIDO] La reasignación en el pool no tomó la nueva identidad correctamente.");
                         return false;

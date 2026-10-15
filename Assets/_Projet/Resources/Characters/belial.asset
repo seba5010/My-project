@@ -17,11 +17,10 @@ MonoBehaviour:
   selectableAsPlayer: 1
   selectableAsHelper: 1
   canAppearAsCustomer: 1
-  normalPreview: {fileID: 21300000, guid: f321761b9ea43534995d4ec7aa893640, type: 3}
+  normalPreview: {fileID: 21300000, guid: 3ce91d4971177a8f8905e13dadefa00d, type: 3}
   blackChefPreview: {fileID: 21300000, guid: e8946a45eedac524481dbfce76630874, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: d2b87fe3b5334c5469d51d5e45e1a99a, type: 3}
-  portrait: {fileID: 21300000, guid: f321761b9ea43534995d4ec7aa893640, type: 3}
-  extractionProfile: {fileID: 11400000, guid: 883f76f7c640656ce8d7c80aec8013eb, type: 2}
+  portrait: {fileID: 21300000, guid: 3ce91d4971177a8f8905e13dadefa00d, type: 3}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: f328559d9157fed892d139da1703712f, type: 3}
   - {fileID: 2536337171482009168, guid: f328559d9157fed892d139da1703712f, type: 3}
@@ -87,6 +86,10 @@ MonoBehaviour:
   - {fileID: 7329642792738391282, guid: f328559d9157fed892d139da1703712f, type: 3}
   - {fileID: 3457066146395446159, guid: f328559d9157fed892d139da1703712f, type: 3}
   - {fileID: 1303965845604494659, guid: f328559d9157fed892d139da1703712f, type: 3}
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 11400000, guid: 883f76f7c640656ce8d7c80aec8013eb, type: 2}
   normalAnimator: {fileID: 9100000, guid: 2cd4c4a710e61fa4c9e37c6de8ce1def, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: bbc9d69d45822724eb80bad52b06703c, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: 31c63abf04fc14c47ad57a195aa64d01, type: 2}

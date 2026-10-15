@@ -666,6 +666,38 @@ PROTAGONISTA 100% DINÁMICO Y CÁMARA CENTRADA DESDE FRAME 1. COMPILACIÓN: 0 ER
 PRÓXIMO PASO:
 Prueba interactiva del usuario en Play Mode.
 ------------------------------------------------------------
+FECHA: 2026-10-15
+VERSIÓN / FASE: FASE 7.0.4 — REEMPLAZO PREVENTIVO POR MOLDE CHIBI ANTE POSES EN ENTRENAMIENTO DE IA
+OBJETIVO:
+Implementar política provisional y robusta de animación: sustituir cualquier pose ausente, incompleta o no generada aún por los modelos de IA generativa por los fotogramas del Molde Chibi ("plantilla_movimientos_16x4" de 64 poses canónicas). Documentar la decisión y preservar el funcionamiento íntegro de todos los personajes, vestuarios y pruebas del proyecto.
+
+CAMBIOS REALIZADOS:
+- ChibiMoldProvider: Creada clase en `VillaDelChef.Core` que administra los 64 sprites canónicos ordenados geométricamente (Y descendente, X ascendente). Carga nativa desde `Resources/Characters/Plantilla/plantilla_movimientos_16x4` con fallback de Editor en `Art/Characters/Plantilla/`. Provee métodos `GetMoldActionFrames()`, `GetMoldMovementFrames()`, `GetMoldFrame()` e `IsMoldSprite()`.
+- CharacterSO: Incorporado `enableChibiMoldFallback = true`. `GetMovementFrames()` y `GetActionFrames()` ahora recurren transparentemente a `ChibiMoldProvider` si una pose solicitada está ausente o incompleta (respetando excepciones de mocks de test como `custom_mock_test`).
+- AmbientSpriteAnimator: En `PlayAction()`, si la consulta a `CharacterSO` devuelve null o vacío, recurre defensivamente a `ChibiMoldProvider.GetMoldActionFrames()` para reproducir la acción con el molde anatómico neutral en lugar de congelarse o emitir fallos visuales.
+- CharacterPipelineEditor: En `GetOutfitActionFrames()`, toda animación o fotograma ausente en vestuarios Normal, ChefBlack o ChefWhite se completa automáticamente con el Molde Chibi. Si una hoja Normal no existe, se genera su controlador a partir del molde. Soporte de `frente.png` como preview normal. Validación estricta de `selectableAsPlayer` y `selectableAsHelper` ligada a poseer vestuarios de chef completos.
+- Sincronización de Assets: Copiadas las 22 hojas de sprites actualizadas desde `Assets/_Drop/personajes/` a `Assets/_Projet/Art/Characters/Friends/` (preservando GUIDs), y dataset de moldes individuales a `Assets/_Projet/Art/Characters/Plantilla/00_MOLDES_POSES/`.
+
+ARCHIVOS CREADOS / MODIFICADOS:
+- `Assets/_Projet/Scripts/Core/ChibiMoldProvider.cs`
+- `Assets/_Projet/Resources/Characters/Plantilla/plantilla_movimientos_16x4.png` (.meta con GUID único)
+- `Assets/_Projet/Art/Characters/Plantilla/00_MOLDES_POSES/`
+- `Assets/_Projet/Scripts/ScriptableObjects/CharacterSO.cs`
+- `Assets/_Projet/Scripts/UI/MainMenu/AmbientSpriteAnimator.cs`
+- `Assets/_Projet/Scripts/Core/Editor/CharacterPipelineEditor.cs`
+- `Assets/_Projet/Scripts/Core/Editor/SocialCastIntegrationTest.cs`
+- `Assembly-CSharp.csproj`
+- `Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md`
+- `Assets/_Projet/Documentation/KNOWN_ISSUES.md`
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+- `Assets/_Projet/Documentation/PROJECT_HISTORY.md`
+
+ESTADO:
+PIPELINE DE MOLDE CHIBI 100% OPERATIVO. 29 CHARACTER SO SINCRONIZADOS. COMPILACIÓN: 0 ERRORES, 0 ADVERTENCIAS.
+PRÓXIMO PASO:
+Continuar el entrenamiento de los modelos de IA generativa por parte del usuario hasta la entrega de los diseños finales.
+------------------------------------------------------------
+
 
 
 

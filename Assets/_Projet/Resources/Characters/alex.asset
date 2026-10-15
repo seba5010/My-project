@@ -21,7 +21,6 @@ MonoBehaviour:
   blackChefPreview: {fileID: 21300000, guid: 3b62279d4e2592e4d9855a38b3c7cd46, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: b5748b2193f36f5478ae32b2518d0256, type: 3}
   portrait: {fileID: 21300000, guid: 89d47ff743aa58c4ab56dcbb6f94550d, type: 3}
-  extractionProfile: {fileID: 11400000, guid: d01ca5f0eeb70bb414f24eb822ab5f6b, type: 2}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
   - {fileID: 2536337171482009168, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
@@ -75,140 +74,106 @@ MonoBehaviour:
   - {fileID: 6262842570932008019, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
   - {fileID: -4216882918160045101, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
   - {fileID: 8492642048976975694, guid: 0df2287a174b08254c8e3dd91a1a9c50, type: 3}
+  enableChibiMoldFallback: 1
   usesCustomLayout: 1
   customActionSequences:
   - action: 1
     direction: 0
-    frameIndices:
-    - 0
-    - 4
-    - 8
-    - 12
+    frameIndices: 0000000004000000080000000c000000i
     isValid: 1
   - action: 1
     direction: 1
-    frameIndices:
-    - 2
-    - 6
-    - 10
-    - 14
+    frameIndices: 02000000060000000a0000000e000000i
     isValid: 1
   - action: 1
     direction: 2
-    frameIndices:
-    - 9
-    - 13
-    - 17
-    - 21
+    frameIndices: 090000000d0000001100000015000000i
     isValid: 1
   - action: 1
     direction: 3
-    frameIndices:
-    - 3
-    - 7
-    - 11
-    - 15
+    frameIndices: 03000000070000000b0000000f000000i
     isValid: 1
   - action: 0
     direction: 0
-    frameIndices:
-    - 0
+    frameIndices: 00000000i
     isValid: 1
   - action: 0
     direction: 1
-    frameIndices:
-    - 2
+    frameIndices: 02000000i
     isValid: 1
   - action: 0
     direction: 2
-    frameIndices:
-    - 9
+    frameIndices: 09000000i
     isValid: 1
   - action: 0
     direction: 3
-    frameIndices:
-    - 3
+    frameIndices: 03000000i
     isValid: 1
   - action: 3
     direction: 0
-    frameIndices:
-    - 28
+    frameIndices: 1c000000i
     isValid: 1
   - action: 3
     direction: 1
-    frameIndices:
-    - 30
+    frameIndices: 1e000000i
     isValid: 1
   - action: 3
     direction: 2
-    frameIndices:
-    - 29
+    frameIndices: 1d000000i
     isValid: 1
   - action: 3
     direction: 3
-    frameIndices:
-    - 31
+    frameIndices: 1f000000i
     isValid: 1
   - action: 4
     direction: 0
-    frameIndices:
-    - 24
+    frameIndices: 18000000i
     isValid: 0
   - action: 4
     direction: 1
-    frameIndices:
-    - 26
+    frameIndices: 1a000000i
     isValid: 0
   - action: 4
     direction: 2
-    frameIndices:
-    - 25
+    frameIndices: 19000000i
     isValid: 0
   - action: 4
     direction: 3
-    frameIndices:
-    - 27
+    frameIndices: 1b000000i
     isValid: 0
   - action: 5
     direction: 0
-    frameIndices:
-    - 40
+    frameIndices: 28000000i
     isValid: 1
   - action: 5
     direction: 1
-    frameIndices:
-    - 42
+    frameIndices: 2a000000i
     isValid: 0
   - action: 5
     direction: 2
-    frameIndices:
-    - 41
+    frameIndices: 29000000i
     isValid: 0
   - action: 5
     direction: 3
-    frameIndices:
-    - 43
+    frameIndices: 2b000000i
     isValid: 0
   - action: 6
     direction: 0
-    frameIndices:
-    - 48
+    frameIndices: 30000000i
     isValid: 0
   - action: 6
     direction: 1
-    frameIndices:
-    - 50
+    frameIndices: 32000000i
     isValid: 0
   - action: 6
     direction: 2
-    frameIndices:
-    - 49
+    frameIndices: 31000000i
     isValid: 0
   - action: 6
     direction: 3
-    frameIndices:
-    - 51
+    frameIndices: 33000000i
     isValid: 0
+  extractionProfile: {fileID: 11400000, guid: d01ca5f0eeb70bb414f24eb822ab5f6b, type: 2}
   normalAnimator: {fileID: 9100000, guid: b7e887c575898e54d94d48eb78ba494c, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: 09e8f70b798b4954699719dbe68ebb9c, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: 2a1e50095dfa6284fbb837235194a65c, type: 2}

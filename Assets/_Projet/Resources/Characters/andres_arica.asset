@@ -21,7 +21,6 @@ MonoBehaviour:
   blackChefPreview: {fileID: 21300000, guid: 5e4d9091f7d842248b0ddd4df54ff2e8, type: 3}
   whiteChefPreview: {fileID: 0}
   portrait: {fileID: 21300000, guid: cc86d4573c06e0347b6b46def25c1d0d, type: 3}
-  extractionProfile: {fileID: 11400000, guid: dcf96236a3c0bffe13a775935a0cc690, type: 2}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: 2536337171482009168, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
@@ -63,112 +62,69 @@ MonoBehaviour:
   - {fileID: 5704255964731842015, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: 5779905285446233343, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
   - {fileID: -7067035996683246039, guid: 5dee2863b620fad783822b5ec2bbb340, type: 3}
+  enableChibiMoldFallback: 1
   usesCustomLayout: 1
   customActionSequences:
   - action: 1
     direction: 0
-    frameIndices:
-    - 0
-    - 1
-    - 2
-    - 3
+    frameIndices: 00000000010000000200000003000000i
     isValid: 1
   - action: 1
     direction: 1
-    frameIndices:
-    - 4
-    - 5
-    - 6
-    - 7
+    frameIndices: 04000000050000000600000007000000i
     isValid: 1
   - action: 1
     direction: 2
-    frameIndices:
-    - 8
-    - 9
-    - 10
-    - 11
+    frameIndices: 08000000090000000a0000000b000000i
     isValid: 1
   - action: 1
     direction: 3
-    frameIndices:
-    - 12
-    - 13
-    - 14
-    - 15
+    frameIndices: 0c0000000d0000000e0000000f000000i
     isValid: 1
   - action: 0
     direction: 0
-    frameIndices:
-    - 0
+    frameIndices: 00000000i
     isValid: 1
   - action: 0
     direction: 1
-    frameIndices:
-    - 5
+    frameIndices: 05000000i
     isValid: 1
   - action: 0
     direction: 2
-    frameIndices:
-    - 8
+    frameIndices: 08000000i
     isValid: 1
   - action: 0
     direction: 3
-    frameIndices:
-    - 12
+    frameIndices: 0c000000i
     isValid: 1
   - action: 2
     direction: 0
-    frameIndices:
-    - 16
-    - 17
-    - 18
-    - 19
+    frameIndices: 10000000110000001200000013000000i
     isValid: 1
   - action: 2
     direction: 1
-    frameIndices:
-    - 20
-    - 21
-    - 22
-    - 23
+    frameIndices: 14000000150000001600000017000000i
     isValid: 1
   - action: 3
     direction: 0
-    frameIndices:
-    - 24
-    - 25
-    - 26
-    - 27
+    frameIndices: 18000000190000001a0000001b000000i
     isValid: 1
   - action: 4
     direction: 0
-    frameIndices:
-    - 28
-    - 29
-    - 30
-    - 31
+    frameIndices: 1c0000001d0000001e0000001f000000i
     isValid: 1
   - action: 5
     direction: 0
-    frameIndices:
-    - 32
-    - 33
-    - 34
-    - 35
+    frameIndices: 20000000210000002200000023000000i
     isValid: 1
   - action: 6
     direction: 0
-    frameIndices:
-    - 36
-    - 37
-    - 38
-    - 39
+    frameIndices: 24000000250000002600000027000000i
     isValid: 1
+  extractionProfile: {fileID: 11400000, guid: dcf96236a3c0bffe13a775935a0cc690, type: 2}
   normalAnimator: {fileID: 9100000, guid: d1d07535e301f7e4b9c277f634e3b1eb, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: eec54dffbfb283d48927fe5715772fce, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: b2bbcf9dea2308a40be88fe5a0b4601b, type: 2}
   description: 'Chef y amigo de la villa: Andres Arica.'
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
-

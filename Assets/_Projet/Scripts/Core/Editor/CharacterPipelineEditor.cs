@@ -270,7 +270,7 @@ namespace VillaDelChef.Core.Editor
                     }
                     else
                     {
-                        if (fName.EndsWith("_rnormal.png")) normalPreviewPath = uPath;
+                        if (fName.EndsWith("_rnormal.png") || fName == "frente.png") normalPreviewPath = uPath;
                         else if (fName.EndsWith("_rnchef.png")) blackChefPreviewPath = uPath;
                         else if (fName.EndsWith("_rbchef.png")) whiteChefPreviewPath = uPath;
                         else if (fName.Contains("rbnormal"))
@@ -282,6 +282,11 @@ namespace VillaDelChef.Core.Editor
 
                 // Cargar Sprites estáticos
                 Sprite normalPreview = !string.IsNullOrEmpty(normalPreviewPath) ? AssetDatabase.LoadAssetAtPath<Sprite>(normalPreviewPath) : null;
+                if (normalPreview == null)
+                {
+                    // Fallback provisional al Molde Chibi si el modelo de IA no ha generado aún el preview de ropa normal (Decisión 46)
+                    normalPreview = ChibiMoldProvider.GetMoldFrame(0);
+                }
                 Sprite blackChefPreview = !string.IsNullOrEmpty(blackChefPreviewPath) ? AssetDatabase.LoadAssetAtPath<Sprite>(blackChefPreviewPath) : null;
                 Sprite whiteChefPreview = !string.IsNullOrEmpty(whiteChefPreviewPath) ? AssetDatabase.LoadAssetAtPath<Sprite>(whiteChefPreviewPath) : null;
 
@@ -341,9 +346,9 @@ namespace VillaDelChef.Core.Editor
                         }
                     }
                 }
-                else if (charSO.normalMovementSprites == null)
+                else if (charSO.normalMovementSprites == null || charSO.normalMovementSprites.Length == 0)
                 {
-                    charSO.normalMovementSprites = new Sprite[0];
+                    charSO.normalMovementSprites = ChibiMoldProvider.GetAllMoldSprites();
                 }
 
                 // Crear / Actualizar AnimationClips & Animators por Outfit
@@ -363,16 +368,23 @@ namespace VillaDelChef.Core.Editor
                     charSO.description = $"Chef y amigo de la villa: {displayName}.";
                 }
 
+                bool hasChefOutfit = (charSO.blackChefPreview != null && charSO.blackChefAnimator != null) ||
+                                     (charSO.whiteChefPreview != null && charSO.whiteChefAnimator != null);
                 if (isNew)
                 {
                     charSO.canAppearAsCustomer = true;
-                    charSO.selectableAsPlayer = true;
-                    charSO.selectableAsHelper = true;
+                    charSO.selectableAsPlayer = hasChefOutfit;
+                    charSO.selectableAsHelper = hasChefOutfit;
                     AssetDatabase.CreateAsset(charSO, soPath);
                 }
                 else
                 {
-                    // Preservar valores manuales existentes de canAppearAsCustomer/selectableAsPlayer/selectableAsHelper
+                    if (!hasChefOutfit)
+                    {
+                        charSO.selectableAsPlayer = false;
+                        charSO.selectableAsHelper = false;
+                        charSO.canAppearAsCustomer = true;
+                    }
                     EditorUtility.SetDirty(charSO);
                 }
 
@@ -399,7 +411,17 @@ namespace VillaDelChef.Core.Editor
 
         public static RuntimeAnimatorController BuildOutfitAnimator(string characterID, string outfitName, string spritesheetPath, string animDir, CharacterSO charSO = null)
         {
-            if (string.IsNullOrEmpty(spritesheetPath)) return null;
+            if (string.IsNullOrEmpty(spritesheetPath))
+            {
+                if (outfitName == "Normal")
+                {
+                    spritesheetPath = ChibiMoldProvider.EditorAssetPath;
+                }
+                else
+                {
+                    return null;
+                }
+            }
 
             // Cargar los sprites rebanados
             Object[] allAssets = AssetDatabase.LoadAllAssetsAtPath(spritesheetPath);

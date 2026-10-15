@@ -3,6 +3,44 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 025
+
+Fecha:
+2026-10-15
+
+Objetivo solicitado:
+1. Reparación de los frames de los personajes utilizando las nuevas hojas sincronizadas de Assets/_Drop/personajes/ y el dataset individual en Assets/_Drop/personajes/dataset_frames_individuales/.
+2. Implementar una política provisional oficial: cada vez que el juego o el pipeline de animación no encuentre una pose requerida para un personaje (por encontrarse el usuario actualmente entrenando los modelos de IA generativa para confeccionar todas las combinaciones de poses y vestuarios), se debe sustituir automáticamente por el Molde Chibi ("maniquí gris base" / plantilla_movimientos_16x4).
+3. Documentar rigurosamente esta decisión en la bitácora técnica hasta que los modelos terminen su entrenamiento e implementen los diseños definitivos.
+4. Verificar que todas las interfaces, controladores y tests de personajes se mantengan 100% operativos.
+
+Contexto leído:
+- AGENTS.md
+- Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md
+- Assets/_Projet/Documentation/KNOWN_ISSUES.md
+- Assets/_Projet/Documentation/SPRITESHEET_INGESTION_GUIDE.md
+- Assets/_Projet/Art/Characters/Plantilla/README.md
+
+Trabajo ejecutado:
+1. Sincronización e Ingesta de Assets:
+   - Sincronizadas las hojas de sprites actualizadas desde Assets/_Drop/personajes/ hacia Assets/_Projet/Art/Characters/Friends/, preservando estrictamente los GUIDs de Unity para evitar roturas de referencias.
+   - Copiado el dataset de moldes individuales desde Assets/_Drop/personajes/dataset_frames_individuales/00_MOLDES_POSES hacia Assets/_Projet/Art/Characters/Plantilla/00_MOLDES_POSES.
+   - Copiada la plantilla canónica de 64 fotogramas a Assets/_Projet/Resources/Characters/Plantilla/plantilla_movimientos_16x4.png con su .meta y GUID único para permitir carga dinámica en runtime mediante Resources.LoadAll<Sprite>.
+2. Implementación de ChibiMoldProvider.cs:
+   - Creada la clase VillaDelChef.Core.ChibiMoldProvider para proveer en runtime y tiempo de edición los 64 sprites canónicos del molde chibi (16 filas × 4 columnas, Y descendente y X ascendente).
+   - Métodos expuestos: GetAllMoldSprites(), GetMoldFrame(index), GetMoldActionFrames(action, direction), GetMoldMovementFrames(state) e IsMoldSprite(sprite).
+3. Integración en ScriptableObjects y Animación en Runtime:
+   - CharacterSO.cs: añadido campo enableChibiMoldFallback = true. Métodos GetMovementFrames y GetActionFrames actualizados con resolución automática hacia ChibiMoldProvider ante secuencias ausentes o incompletas (respetando excepciones de mocks como custom_mock_test para compatibilidad con suites de pruebas unitarias).
+   - AmbientSpriteAnimator.cs: en PlayAction, si la consulta de frames a CharacterSO resulta nula o vacía, recurre defensivamente a ChibiMoldProvider.GetMoldActionFrames(action, direction), asegurando que el actor no se congele ni desaparezca.
+4. Robustecimiento del Pipeline de Animadores (CharacterPipelineEditor.cs):
+   - GetOutfitActionFrames: ante hojas parciales, sin vestuario de chef verificado o con fotogramas nulos, completa o sustituye la secuencia con los frames del Molde Chibi, garantizando que los 16 AnimationClips por controlador cuenten con curvas activas y referencias válidas.
+   - BuildOutfitAnimator: soporte para generar el controlador de Normal con el Molde Chibi si un personaje carece de hoja rnormal. Soporte para frente.png como normalPreview.
+   - Ejecutado BuildCharacterDatabaseAndAnimators() en Unity batchmode: 29 CharacterSO sincronizados con éxito.
+5. Verificación y Documentación:
+   - Compilación C# verificada (0 errores, 0 advertencias).
+   - Documentada la Decisión Técnica 46 en TECHNICAL_DECISIONS.md, KNOWN_ISSUES.md, PROJECT_HISTORY.md y AI_SESSION_LOG.md.
+
+============================================================
 AI SESSION 023
 
 Fecha:

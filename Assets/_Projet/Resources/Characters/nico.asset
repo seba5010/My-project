@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
   characterID: nico
   displayName: Nico
-  selectableAsPlayer: 1
-  selectableAsHelper: 1
+  selectableAsPlayer: 0
+  selectableAsHelper: 0
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 313dac1c8a486bec1e9fabad7d4987b0, type: 3}
   blackChefPreview: {fileID: 21300000, guid: facd367d7a58f9795603a3039efabb41, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: 95aa988fd7e657838c5f686f292fa71f, type: 3}
   portrait: {fileID: 21300000, guid: 313dac1c8a486bec1e9fabad7d4987b0, type: 3}
-    normalMovementSprites:
+  normalMovementSprites:
   - {fileID: -4952174343430359477, guid: b32b7e8b00a67233bb5094b5c2b2c794, type: 3}
   - {fileID: -2754768494433507171, guid: b32b7e8b00a67233bb5094b5c2b2c794, type: 3}
   - {fileID: -8945040307016338088, guid: b32b7e8b00a67233bb5094b5c2b2c794, type: 3}
@@ -86,9 +86,13 @@ MonoBehaviour:
   - {fileID: -2950650940453220861, guid: b32b7e8b00a67233bb5094b5c2b2c794, type: 3}
   - {fileID: 7050473478012180459, guid: b32b7e8b00a67233bb5094b5c2b2c794, type: 3}
   - {fileID: 4041855414546124037, guid: b32b7e8b00a67233bb5094b5c2b2c794, type: 3}
-  normalAnimator: {fileID: 0}
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 0}
+  normalAnimator: {fileID: 9100000, guid: b1275800e690e174f9849759bc4c6485, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}
-  description: 'Cocinero entusiasta y amante de la buena mesa.'
+  description: Cocinero entusiasta y amante de la buena mesa.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}

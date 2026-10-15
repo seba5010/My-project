@@ -21,7 +21,6 @@ MonoBehaviour:
   blackChefPreview: {fileID: 21300000, guid: 3994019f2a64ced4287b89232b16f848, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: 9d27e6db7930d1e449e36141c408eac3, type: 3}
   portrait: {fileID: 21300000, guid: 849595d17f70f6342a5b0c5ee522c6fc, type: 3}
-  extractionProfile: {fileID: 11400000, guid: 6f5b182dca0269ea3315c0a9ac57656d, type: 2}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: 369b265b75c7ce75e86a4faf7613ab4a, type: 3}
   - {fileID: 2536337171482009168, guid: 369b265b75c7ce75e86a4faf7613ab4a, type: 3}
@@ -87,6 +86,10 @@ MonoBehaviour:
   - {fileID: 7329642792738391282, guid: 369b265b75c7ce75e86a4faf7613ab4a, type: 3}
   - {fileID: 3457066146395446159, guid: 369b265b75c7ce75e86a4faf7613ab4a, type: 3}
   - {fileID: 1303965845604494659, guid: 369b265b75c7ce75e86a4faf7613ab4a, type: 3}
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 11400000, guid: 6f5b182dca0269ea3315c0a9ac57656d, type: 2}
   normalAnimator: {fileID: 9100000, guid: a16c9fbd18b8bb84cb550c00638c6cd7, type: 2}
   blackChefAnimator: {fileID: 9100000, guid: 1b208db3236e8d14a96cead4f7da6fee, type: 2}
   whiteChefAnimator: {fileID: 9100000, guid: 03fe2eb3ae04609409a5eb6cfa45a325, type: 2}
