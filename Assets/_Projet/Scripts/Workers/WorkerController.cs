@@ -268,6 +268,7 @@ namespace VillaDelChef.Workers
             currentlyReservedDish = null; // Handled directly via carryingDish now
             carryingDish.transform.SetParent(carrySocket != null ? carrySocket : transform);
             carryingDish.transform.localPosition = carrySocket != null ? Vector3.zero : new Vector3(0f, 0.4f, 0f);
+            carryingDish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.Carried);
 
             // 3. Deliver to Table
             currentState = WorkerState.DeliveringToTable;

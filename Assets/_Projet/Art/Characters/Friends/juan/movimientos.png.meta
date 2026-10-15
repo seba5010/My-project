@@ -213,17 +213,17 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMipmapLimit: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 0
@@ -236,63 +236,31 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrusion: 1
   spriteMeshType: 1
   alignment: 0
-  spritePivot: {x: 0.5, y: 0.5}
+  spritePivot: {x: 0.5, y: 0}
   spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
-  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
-  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
-  flipbookRows: 1
-  flipbookColumns: 1
-  maxTextureSizeSet: 0
-  compressionQualitySet: 0
-  textureFormatSet: 0
+  flipbook: 0
   ignorePngGamma: 0
-  applyGammaDecoding: 0
-  swizzle: 50462976
   cookieLightType: 0
+  editorQuality: 0
+  ignoreMipmapLimit: 0
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -307,10 +275,10 @@ TextureImporter:
       name: movimientos_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1920
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 2036.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -319,7 +287,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a83c33cf27ba39f40800000000000000
+      spriteID: c2d50270ac9f6a1757ef4eae763ed6f5
       internalID: 5734115260918645642
       vertices: []
       indices: 
@@ -329,10 +297,10 @@ TextureImporter:
       name: movimientos_1
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1920
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 2036.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -341,7 +309,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b243a20338eaa31a0800000000000000
+      spriteID: ed8e539788e05270b295ea5811ccc51a
       internalID: -6828954006481914837
       vertices: []
       indices: 
@@ -351,10 +319,10 @@ TextureImporter:
       name: movimientos_2
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1920
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 2036.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -363,7 +331,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b4ea5aeeafa3605c0800000000000000
+      spriteID: 856942df1e067de8332a768653ab968e
       internalID: -4249644348957413813
       vertices: []
       indices: 
@@ -373,10 +341,10 @@ TextureImporter:
       name: movimientos_3
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1920
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 2036.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -385,7 +353,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c44bf22f197dfbe10800000000000000
+      spriteID: af2a684e5b32932ef346d640ea91a7a1
       internalID: 2215726563523015756
       vertices: []
       indices: 
@@ -395,10 +363,10 @@ TextureImporter:
       name: movimientos_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1792
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1900.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -407,7 +375,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 71d270874f995cf40800000000000000
+      spriteID: 39994f3a66f78844ce22cf101407a368
       internalID: 5748169774673112343
       vertices: []
       indices: 
@@ -417,10 +385,10 @@ TextureImporter:
       name: movimientos_5
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1792
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1900.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -429,7 +397,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f1129d6fcc430b220800000000000000
+      spriteID: 7ffec97ee9419affec180faa3fe0498e
       internalID: 2499555848110022943
       vertices: []
       indices: 
@@ -439,10 +407,10 @@ TextureImporter:
       name: movimientos_6
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1792
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1900.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -451,7 +419,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f5ec2181fdc15af0800000000000000
+      spriteID: b081129d2fab18a708f5573d0aca1e71
       internalID: -409319653975988750
       vertices: []
       indices: 
@@ -461,10 +429,10 @@ TextureImporter:
       name: movimientos_7
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1792
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1900.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -473,7 +441,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e21888c7d90e7d350800000000000000
+      spriteID: 5dc64d68a9bac7e33ec28f4db36d7d35
       internalID: 6041544392144617774
       vertices: []
       indices: 
@@ -483,10 +451,10 @@ TextureImporter:
       name: movimientos_8
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1664
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1764.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -495,7 +463,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cb650ad1470195410800000000000000
+      spriteID: 163878fab5c9aa15d56a64e9d35dee11
       internalID: 1466221244585105084
       vertices: []
       indices: 
@@ -505,10 +473,10 @@ TextureImporter:
       name: movimientos_9
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1664
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1764.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -517,7 +485,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3dc5e143488f0c410800000000000000
+      spriteID: 87a865d6d9545bfdd6dbd5025180ece7
       internalID: 1495468322980781267
       vertices: []
       indices: 
@@ -527,10 +495,10 @@ TextureImporter:
       name: movimientos_10
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1664
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1764.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -539,7 +507,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c65f6d6f083096fe0800000000000000
+      spriteID: 2895c9e8cc328d9a6faa44cda438aea0
       internalID: -1195420373658176148
       vertices: []
       indices: 
@@ -549,10 +517,10 @@ TextureImporter:
       name: movimientos_11
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1664
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1764.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -561,7 +529,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e6f7e8c0261bdb030800000000000000
+      spriteID: cb8ab298b5ad732aa606c7bab1c3cea0
       internalID: 3512158319094431598
       vertices: []
       indices: 
@@ -571,10 +539,10 @@ TextureImporter:
       name: movimientos_12
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1536
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1629.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -583,7 +551,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14bcdf874ae717b10800000000000000
+      spriteID: 20de0ba6ba4fc53ba4e095e4ea72c41f
       internalID: 1977500956261993281
       vertices: []
       indices: 
@@ -593,10 +561,10 @@ TextureImporter:
       name: movimientos_13
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1536
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1629.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -605,7 +573,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 51ae48f2e08df0300800000000000000
+      spriteID: a5a22286bdf8b871f18b782057ac624d
       internalID: 220632462202825237
       vertices: []
       indices: 
@@ -615,10 +583,10 @@ TextureImporter:
       name: movimientos_14
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1536
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1629.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -627,7 +595,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7b2e8398e02f27ae0800000000000000
+      spriteID: 22ba9958cae512bf3c9f8ca5596984ba
       internalID: -1552912777243729225
       vertices: []
       indices: 
@@ -637,10 +605,10 @@ TextureImporter:
       name: movimientos_15
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1536
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1629.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -649,7 +617,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 086ba4db798794600800000000000000
+      spriteID: 53813a59e6f6c92b4b24bd5e44f0b84b
       internalID: 453025830638630528
       vertices: []
       indices: 
@@ -659,10 +627,10 @@ TextureImporter:
       name: movimientos_16
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1408
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1493.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -671,7 +639,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5847872596bc9e440800000000000000
+      spriteID: 62c68c5a3ccab7982f4d36522f48d66e
       internalID: 4965723717368312965
       vertices: []
       indices: 
@@ -681,10 +649,10 @@ TextureImporter:
       name: movimientos_17
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1408
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1493.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -693,7 +661,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 795ef5c09ddce7180800000000000000
+      spriteID: 00d2ac1cdc99934221287b6721cdc685
       internalID: -9115622263652096617
       vertices: []
       indices: 
@@ -703,10 +671,10 @@ TextureImporter:
       name: movimientos_18
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1408
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1493.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -715,7 +683,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9568256f118608f30800000000000000
+      spriteID: b1f35ab3ac1891b4bc07be3f5a2857e4
       internalID: 4575771647764760153
       vertices: []
       indices: 
@@ -725,10 +693,10 @@ TextureImporter:
       name: movimientos_19
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1408
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1493.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -737,7 +705,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 855f4a44e1b4fac80800000000000000
+      spriteID: 3cdf06a114033c66ac28dc642021e933
       internalID: -8309340194102512296
       vertices: []
       indices: 
@@ -747,10 +715,10 @@ TextureImporter:
       name: movimientos_20
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1280
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1357.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -759,7 +727,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1b35a3e6ce4bfef20800000000000000
+      spriteID: e39033ff40995525dc28a941183fe631
       internalID: 3454178366771057585
       vertices: []
       indices: 
@@ -769,10 +737,10 @@ TextureImporter:
       name: movimientos_21
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1280
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1357.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -781,7 +749,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cabe516c3e0c48e40800000000000000
+      spriteID: c6ec07eafbafd28c1e1009c291d0c75c
       internalID: 5657859116397620140
       vertices: []
       indices: 
@@ -791,10 +759,10 @@ TextureImporter:
       name: movimientos_22
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1280
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1357.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -803,7 +771,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2e0c8c332803ad290800000000000000
+      spriteID: fd72bd79e3f1a81ea33148620a72153d
       internalID: -7864920463476473630
       vertices: []
       indices: 
@@ -813,10 +781,10 @@ TextureImporter:
       name: movimientos_23
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1280
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1357.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -825,7 +793,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 18b9b5b04af7fed20800000000000000
+      spriteID: 7d58633bdf5d4a4a9714b2df5aa6c052
       internalID: 3310004593682520961
       vertices: []
       indices: 
@@ -835,10 +803,10 @@ TextureImporter:
       name: movimientos_24
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1152
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1221.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -847,7 +815,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 17d454e03c69824b0800000000000000
+      spriteID: 396e4295a0a95814fe562f1970737cfa
       internalID: -5464952383311884943
       vertices: []
       indices: 
@@ -857,10 +825,10 @@ TextureImporter:
       name: movimientos_25
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1152
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1221.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -869,7 +837,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2eee022a6584c6330800000000000000
+      spriteID: 2d9d3ceb3ccdfebfbbea65de927de484
       internalID: 3705416130343530210
       vertices: []
       indices: 
@@ -879,10 +847,10 @@ TextureImporter:
       name: movimientos_26
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1152
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1221.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -891,7 +859,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cc1ed947427fbce60800000000000000
+      spriteID: aa05bdd3f70c0f649119511119fe1a33
       internalID: 7983746500391723468
       vertices: []
       indices: 
@@ -901,10 +869,10 @@ TextureImporter:
       name: movimientos_27
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1152
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1221.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -913,7 +881,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bba430ea7d950f820800000000000000
+      spriteID: 5bab775dba829cccce93ae1a8d9beae4
       internalID: 2949956538799966907
       vertices: []
       indices: 
@@ -923,10 +891,10 @@ TextureImporter:
       name: movimientos_28
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1024
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 1086.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -935,7 +903,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: df4898c6d135bc800800000000000000
+      spriteID: a68d63f8892a071799c2ead6118f1f3e
       internalID: 633691558415795453
       vertices: []
       indices: 
@@ -945,10 +913,10 @@ TextureImporter:
       name: movimientos_29
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 1024
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 1086.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -957,7 +925,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 12a77efc0ca649b20800000000000000
+      spriteID: 796b054b7bb4171be13e059407daf5d6
       internalID: 3140252216538397217
       vertices: []
       indices: 
@@ -967,10 +935,10 @@ TextureImporter:
       name: movimientos_30
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 1024
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 1086.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -979,7 +947,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd15ae08d800d1490800000000000000
+      spriteID: b1c16637f4871c880f9e1653c7300bc7
       internalID: -7774056774018379301
       vertices: []
       indices: 
@@ -989,10 +957,10 @@ TextureImporter:
       name: movimientos_31
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 1024
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 1086.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1001,7 +969,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 485c52f6ebd3a1d30800000000000000
+      spriteID: 62038caf4f29c54dcca5bbfcf70652ca
       internalID: 4402899473825908100
       vertices: []
       indices: 
@@ -1011,10 +979,10 @@ TextureImporter:
       name: movimientos_32
       rect:
         serializedVersion: 2
-        x: 0
-        y: 896
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 950.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1023,7 +991,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aebe450640d163a70800000000000000
+      spriteID: e2945947fbc75d2388c445497cc1ffe6
       internalID: 8806258026002836458
       vertices: []
       indices: 
@@ -1033,10 +1001,10 @@ TextureImporter:
       name: movimientos_33
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 896
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 950.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1045,7 +1013,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 63732bc76760e9b10800000000000000
+      spriteID: 35f51618ced7100b4000283fe38e1b3b
       internalID: 1990035191312299830
       vertices: []
       indices: 
@@ -1055,10 +1023,10 @@ TextureImporter:
       name: movimientos_34
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 896
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 950.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1067,7 +1035,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 30cfd8563474040e0800000000000000
+      spriteID: a27a32ca686e2e4475ffb724e979c8e2
       internalID: -2287750255912027133
       vertices: []
       indices: 
@@ -1077,10 +1045,10 @@ TextureImporter:
       name: movimientos_35
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 896
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 950.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1089,7 +1057,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bef5c993c76f1eac0800000000000000
+      spriteID: c958c2dbf553b4edb52d14d3bbeb3f17
       internalID: -3827507194885283861
       vertices: []
       indices: 
@@ -1099,10 +1067,10 @@ TextureImporter:
       name: movimientos_36
       rect:
         serializedVersion: 2
-        x: 0
-        y: 768
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 814.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1111,7 +1079,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f731d022e659b62f0800000000000000
+      spriteID: 907222b51c6d8a473177a34b59454a19
       internalID: -978524193772727425
       vertices: []
       indices: 
@@ -1121,10 +1089,10 @@ TextureImporter:
       name: movimientos_37
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 768
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 814.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1133,7 +1101,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4f33510dc98308350800000000000000
+      spriteID: 538817349cfb71ce2f76867cd4b96476
       internalID: 6016871348324086772
       vertices: []
       indices: 
@@ -1143,10 +1111,10 @@ TextureImporter:
       name: movimientos_38
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 768
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 814.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1155,7 +1123,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c70ae6dd33312f610800000000000000
+      spriteID: 5a57ea9e394d07b9933661ae300b4617
       internalID: 1653405126677667964
       vertices: []
       indices: 
@@ -1165,10 +1133,10 @@ TextureImporter:
       name: movimientos_39
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 768
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 814.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1177,7 +1145,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 17f59a4df4d85cbb0800000000000000
+      spriteID: 30b0770776b576369ea7e0201c299a91
       internalID: -4916368044195225743
       vertices: []
       indices: 
@@ -1187,10 +1155,10 @@ TextureImporter:
       name: movimientos_40
       rect:
         serializedVersion: 2
-        x: 0
-        y: 640
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 678.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1199,7 +1167,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed63048205e904b10800000000000000
+      spriteID: f5fbb3f381b9dbb6c670d9b4a67f3a01
       internalID: 1963743504643405534
       vertices: []
       indices: 
@@ -1209,10 +1177,10 @@ TextureImporter:
       name: movimientos_41
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 640
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 678.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1221,7 +1189,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 36473854975b54820800000000000000
+      spriteID: bee41327bbebf676e10f4af570c75bfe
       internalID: 2901925067372065891
       vertices: []
       indices: 
@@ -1231,10 +1199,10 @@ TextureImporter:
       name: movimientos_42
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 640
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 678.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1243,7 +1211,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fee49634e12fbebf0800000000000000
+      spriteID: 043c04be0f200c07d7e109227a136cb5
       internalID: -293875138868719889
       vertices: []
       indices: 
@@ -1253,10 +1221,10 @@ TextureImporter:
       name: movimientos_43
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 640
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 678.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1265,7 +1233,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9becb08b9b10f2a70800000000000000
+      spriteID: fcd64e61b3499be9829b84fc0ceb5c39
       internalID: 8804257693700968121
       vertices: []
       indices: 
@@ -1275,10 +1243,10 @@ TextureImporter:
       name: movimientos_44
       rect:
         serializedVersion: 2
-        x: 0
-        y: 512
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 543.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1287,7 +1255,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 07b4ea21c086cbaa0800000000000000
+      spriteID: 0f41d649177334a089d231bfe296c0fe
       internalID: -6143921390577890448
       vertices: []
       indices: 
@@ -1297,10 +1265,10 @@ TextureImporter:
       name: movimientos_45
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 512
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 543.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1309,7 +1277,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 576d2ff785a385ee0800000000000000
+      spriteID: c06a4e684cd799a93b79b3ae4470bc41
       internalID: -1272202742954011019
       vertices: []
       indices: 
@@ -1319,10 +1287,10 @@ TextureImporter:
       name: movimientos_46
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 512
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 543.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1331,7 +1299,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 84d94048327dfa990800000000000000
+      spriteID: cd5485a89b8795d83da1a33d34250e3c
       internalID: -7372437517443490488
       vertices: []
       indices: 
@@ -1341,10 +1309,10 @@ TextureImporter:
       name: movimientos_47
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 512
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 543.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1353,7 +1321,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3b8ac1ca72a1e74a0800000000000000
+      spriteID: 20779618e816f86bc1a95c0fe2e4a28e
       internalID: -6593804046730221389
       vertices: []
       indices: 
@@ -1363,10 +1331,10 @@ TextureImporter:
       name: movimientos_48
       rect:
         serializedVersion: 2
-        x: 0
-        y: 384
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 407.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1375,7 +1343,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7308295bf4dcaed40800000000000000
+      spriteID: 6c530ef479056e90e860ee501b2f9346
       internalID: 5614525627703132215
       vertices: []
       indices: 
@@ -1385,10 +1353,10 @@ TextureImporter:
       name: movimientos_49
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 384
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 407.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1397,7 +1365,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 74fbc8f677a02dce0800000000000000
+      spriteID: 79ef3a401f74116799aadda3199b5464
       internalID: -1382030627560439993
       vertices: []
       indices: 
@@ -1407,10 +1375,10 @@ TextureImporter:
       name: movimientos_50
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 384
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 407.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1419,7 +1387,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1e0d96d086c188870800000000000000
+      spriteID: 5a369d3fe8afe54429139d0766461067
       internalID: 8685223114611216609
       vertices: []
       indices: 
@@ -1429,10 +1397,10 @@ TextureImporter:
       name: movimientos_51
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 384
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 407.25
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1441,7 +1409,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4138c308f752ff900800000000000000
+      spriteID: 346145270ccdc2b1a9f26be0243a7d4a
       internalID: 720335694945092372
       vertices: []
       indices: 
@@ -1451,10 +1419,10 @@ TextureImporter:
       name: movimientos_52
       rect:
         serializedVersion: 2
-        x: 0
-        y: 256
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 271.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1463,7 +1431,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cf26daa6e780065f0800000000000000
+      spriteID: 9940dba52eccc6e68f099a7abfe7d606
       internalID: -765602597604334852
       vertices: []
       indices: 
@@ -1473,10 +1441,10 @@ TextureImporter:
       name: movimientos_53
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 256
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 271.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1485,7 +1453,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d8138b2772e8554c0800000000000000
+      spriteID: a6dc4340053770ee44af667c1ca02d76
       internalID: -4299373969175727731
       vertices: []
       indices: 
@@ -1495,10 +1463,10 @@ TextureImporter:
       name: movimientos_54
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 256
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 271.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1507,7 +1475,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a22537bfbfe0b9ce0800000000000000
+      spriteID: 22edf1466737436aa6da75077c0047ed
       internalID: -1397506783950187990
       vertices: []
       indices: 
@@ -1517,10 +1485,10 @@ TextureImporter:
       name: movimientos_55
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 256
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 271.50
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1529,7 +1497,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d17d6276c9597fa50800000000000000
+      spriteID: 8aee37f995679fb66983ba3aacef782d
       internalID: 6554872281639081757
       vertices: []
       indices: 
@@ -1539,10 +1507,10 @@ TextureImporter:
       name: movimientos_56
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 135.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1551,7 +1519,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6772455e924164b10800000000000000
+      spriteID: ab8a35038acfdaadcba0e8af0d573cb8
       internalID: 1965280457567512438
       vertices: []
       indices: 
@@ -1561,10 +1529,10 @@ TextureImporter:
       name: movimientos_57
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 128
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 135.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1573,7 +1541,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f65c592c8361eaa50800000000000000
+      spriteID: d2bd4aa035889f78b90e3a30b31646d7
       internalID: 6534184542399743343
       vertices: []
       indices: 
@@ -1583,10 +1551,10 @@ TextureImporter:
       name: movimientos_58
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 128
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 135.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1595,7 +1563,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4cb3c8724cf1c8420800000000000000
+      spriteID: 8096fdc7fed9713902714f6956644820
       internalID: 2633514809442450372
       vertices: []
       indices: 
@@ -1605,10 +1573,10 @@ TextureImporter:
       name: movimientos_59
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 128
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 135.75
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1617,7 +1585,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 768e97c39fa10bc20800000000000000
+      spriteID: 4d0ec74ebdf6d2045931a99cb455a17b
       internalID: 3220103391333705831
       vertices: []
       indices: 
@@ -1627,10 +1595,10 @@ TextureImporter:
       name: movimientos_60
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 170.75
-        height: 128
+        x: 0.00
+        y: 0.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1639,7 +1607,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c5e38db6ce034ee0800000000000000
+      spriteID: 9315de813f281b036f524d1e731777bb
       internalID: -1278161622497237565
       vertices: []
       indices: 
@@ -1649,10 +1617,10 @@ TextureImporter:
       name: movimientos_61
       rect:
         serializedVersion: 2
-        x: 170.75
-        y: 0
-        width: 170.75
-        height: 128
+        x: 181.00
+        y: 0.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1661,7 +1629,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8c2291766710c6fe0800000000000000
+      spriteID: 0b7916d273939a7f119b7a04a2d06ee2
       internalID: -1194578193112554808
       vertices: []
       indices: 
@@ -1671,10 +1639,10 @@ TextureImporter:
       name: movimientos_62
       rect:
         serializedVersion: 2
-        x: 341.5
-        y: 0
-        width: 170.75
-        height: 128
+        x: 362.00
+        y: 0.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1683,7 +1651,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7bfa30b2524b1eb80800000000000000
+      spriteID: ff772a9195666faf81e3e136ea7c148a
       internalID: -8367208560949219401
       vertices: []
       indices: 
@@ -1693,10 +1661,10 @@ TextureImporter:
       name: movimientos_63
       rect:
         serializedVersion: 2
-        x: 512.25
-        y: 0
-        width: 170.75
-        height: 128
+        x: 543.00
+        y: 0.00
+        width: 181.00
+        height: 135.75
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1705,14 +1673,13 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 36ff4fc16228e5cc0800000000000000
+      spriteID: c566e1dd015818b381b26e186d2e78a9
       internalID: -3720393141955264669
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
-    customData: 
     physicsShape: []
     bones: []
     spriteID: 
@@ -1722,11 +1689,17 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    spriteCustomMetadata:
-      entries: []
     nameFileIdTable:
       movimientos_0: 5734115260918645642
       movimientos_1: -6828954006481914837
+      movimientos_2: -4249644348957413813
+      movimientos_3: 2215726563523015756
+      movimientos_4: 5748169774673112343
+      movimientos_5: 2499555848110022943
+      movimientos_6: -409319653975988750
+      movimientos_7: 6041544392144617774
+      movimientos_8: 1466221244585105084
+      movimientos_9: 1495468322980781267
       movimientos_10: -1195420373658176148
       movimientos_11: 3512158319094431598
       movimientos_12: 1977500956261993281
@@ -1737,7 +1710,6 @@ TextureImporter:
       movimientos_17: -9115622263652096617
       movimientos_18: 4575771647764760153
       movimientos_19: -8309340194102512296
-      movimientos_2: -4249644348957413813
       movimientos_20: 3454178366771057585
       movimientos_21: 5657859116397620140
       movimientos_22: -7864920463476473630
@@ -1748,7 +1720,6 @@ TextureImporter:
       movimientos_27: 2949956538799966907
       movimientos_28: 633691558415795453
       movimientos_29: 3140252216538397217
-      movimientos_3: 2215726563523015756
       movimientos_30: -7774056774018379301
       movimientos_31: 4402899473825908100
       movimientos_32: 8806258026002836458
@@ -1759,7 +1730,6 @@ TextureImporter:
       movimientos_37: 6016871348324086772
       movimientos_38: 1653405126677667964
       movimientos_39: -4916368044195225743
-      movimientos_4: 5748169774673112343
       movimientos_40: 1963743504643405534
       movimientos_41: 2901925067372065891
       movimientos_42: -293875138868719889
@@ -1770,7 +1740,6 @@ TextureImporter:
       movimientos_47: -6593804046730221389
       movimientos_48: 5614525627703132215
       movimientos_49: -1382030627560439993
-      movimientos_5: 2499555848110022943
       movimientos_50: 8685223114611216609
       movimientos_51: 720335694945092372
       movimientos_52: -765602597604334852
@@ -1781,14 +1750,10 @@ TextureImporter:
       movimientos_57: 6534184542399743343
       movimientos_58: 2633514809442450372
       movimientos_59: 3220103391333705831
-      movimientos_6: -409319653975988750
       movimientos_60: -1278161622497237565
       movimientos_61: -1194578193112554808
       movimientos_62: -8367208560949219401
       movimientos_63: -3720393141955264669
-      movimientos_7: 6041544392144617774
-      movimientos_8: 1466221244585105084
-      movimientos_9: 1495468322980781267
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

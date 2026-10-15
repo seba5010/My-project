@@ -22,7 +22,11 @@ MonoBehaviour:
   requiredStation: 0
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: dce71e93750e1e442b507f4e7794fcef, type: 2}
-    amount: 2
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 280b6007e5a3450b90cabe269b664023, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 7b6c3b8c867a4ba69ec9c357562fa7fa, type: 2}
+    amount: 1
   cookTimeSeconds: 15
   sellPrice: 210
   experienceReward: 42

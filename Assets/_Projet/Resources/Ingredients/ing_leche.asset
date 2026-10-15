@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_leche
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_leche
+  ingredientName: "Leche Fresca de Granja"
+  description: "Botella de leche de vaca recién ordeñada, cremosa y pura para tartas, waffles y masas."
+  category: 1
+  icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
+  buyPrice: 12
+  sellPrice: 6
+  unlockLevel: 1

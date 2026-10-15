@@ -11,8 +11,9 @@ namespace VillaDelChef.Cooking
         [System.NonSerialized] public object targetTable;
         [System.NonSerialized] public bool isReserved = false;
 
-        [Header("Visuals")]
+        [Header("Visuals & Animation")]
         public SpriteRenderer dishRenderer;
+        public FoodMotionAnimator motionAnimator;
 
         public void Setup(RecipeSO recipe, object customer = null, object table = null)
         {
@@ -34,6 +35,60 @@ namespace VillaDelChef.Cooking
                 dishRenderer.sprite = recipe.finishedDishSprite != null ? recipe.finishedDishSprite : recipe.icon;
                 dishRenderer.sortingOrder = 10;
             }
+
+            // Ensure motion animator is active and configured
+            if (motionAnimator == null)
+            {
+                motionAnimator = GetComponent<FoodMotionAnimator>();
+                if (motionAnimator == null)
+                {
+                    motionAnimator = gameObject.AddComponent<FoodMotionAnimator>();
+                }
+            }
+
+            if (motionAnimator != null && recipe != null)
+            {
+                // Hot dishes have rising steam
+                bool isHotDish = recipe.category == RecipeCategory.PlatoPrincipal ||
+                                 recipe.category == RecipeCategory.Acompanamiento ||
+                                 recipe.recipeID.Contains("cazuela") ||
+                                 recipe.recipeID.Contains("ramen") ||
+                                 recipe.recipeID.Contains("asado") ||
+                                 recipe.recipeID.Contains("pizza") ||
+                                 recipe.recipeID.Contains("completo") ||
+                                 recipe.recipeID.Contains("pastel") ||
+                                 recipe.recipeID.Contains("steak") ||
+                                 recipe.recipeID.Contains("burger");
+
+                motionAnimator.SetBaseTransform(transform.localPosition, Vector3.one);
+                motionAnimator.SetupSteam(isHotDish);
+                motionAnimator.SetState(FoodMotionState.IdleFloating);
+                motionAnimator.TriggerSpawnBounce();
+            }
+        }
+
+        public void SetMotionState(FoodMotionState state)
+        {
+            if (motionAnimator == null)
+            {
+                motionAnimator = GetComponent<FoodMotionAnimator>() ?? gameObject.AddComponent<FoodMotionAnimator>();
+            }
+            motionAnimator.SetState(state);
+        }
+
+        public void TriggerSpawnBounce(float peakScaleMultiplier = 1.35f, float duration = 0.38f)
+        {
+            motionAnimator?.TriggerSpawnBounce(peakScaleMultiplier, duration);
+        }
+
+        public void TriggerServeBounce(float dropHeight = 0.12f, float duration = 0.3f)
+        {
+            motionAnimator?.TriggerServeBounce(dropHeight, duration);
+        }
+
+        public void TriggerBiteJiggle(float intensity = 0.04f, float duration = 0.22f)
+        {
+            motionAnimator?.TriggerBiteJiggle(intensity, duration);
         }
     }
 }

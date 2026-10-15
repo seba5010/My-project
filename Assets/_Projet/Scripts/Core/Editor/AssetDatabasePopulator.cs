@@ -36,6 +36,9 @@ namespace VillaDelChef.EditorTools
             var ingSalmon = CreateOrUpdateIngredient("ing_salmon", "Salmón Fresco", IngredientCategory.Carnico, FindSpriteByName("88_salmon"), 22, 11, PreparationStage.EnteroCrudo, MeatType.Pescado, PreservationState.Ambiente, true);
             var ingBacon = CreateOrUpdateIngredient("ing_bacon", "Tocino Crujiente", IngredientCategory.Carnico, FindSpriteByName("13_bacon"), 12, 6, PreparationStage.CozinadoFinal, MeatType.Cerdo, PreservationState.Ambiente, true);
             var ingChocolate = CreateOrUpdateIngredient("ing_chocolate", "Chocolate Dulce", IngredientCategory.Comprable, FindSpriteByName("26_chocolate"), 10, 5, PreparationStage.EnteroCrudo, MeatType.None, PreservationState.Ambiente, false);
+            var ingFlour = CreateOrUpdateIngredient("ing_flour", "Harina Blanca", IngredientCategory.Comprable, FindSpriteByName("ing_flour") ?? ingBread.icon, 8, 4, PreparationStage.EnteroCrudo, MeatType.None, PreservationState.Ambiente, false);
+            var ingDough = CreateOrUpdateIngredient("ing_dough", "Masa Artesanal", IngredientCategory.Procesado, FindSpriteByName("ing_dough") ?? ingBread.icon, 14, 7, PreparationStage.MolidoProcesado, MeatType.None, PreservationState.Ambiente, false);
+            var ingSauce = CreateOrUpdateIngredient("ing_sauce", "Salsa de Tomate Casera", IngredientCategory.Procesado, FindSpriteByName("ing_sauce") ?? ingBread.icon, 10, 5, PreparationStage.MolidoProcesado, MeatType.None, PreservationState.Ambiente, false);
 
             // ====================================================================
             // 1.1 DIFERENCIACIÓN COMPLETA DE CARNES (VACUNO, CERDO, POLLO)
@@ -126,11 +129,11 @@ namespace VillaDelChef.EditorTools
             ingCebollaPicada.previousStage = ingCebollaLavada;
 
             // LECHUGA
-            var ingLettuce = CreateOrUpdateIngredient("ing_lettuce_cosechada", "Lechuga Costina Cosechada", IngredientCategory.Cultivable, FindSpriteByName("ing_lettuce_cosechada") ?? FindSpriteByName("lettuce") ?? ingPotato.icon, 6, 3, PreparationStage.EnteroCrudo, MeatType.None, PreservationState.Ambiente, true);
-            var ingLettuceLavada = CreateOrUpdateIngredient("ing_lettuce_lavada", "Lechuga Costina Lavada", IngredientCategory.Cultivable, FindSpriteByName("ing_lettuce_lavada") ?? ingLettuce.icon, 8, 4, PreparationStage.LavadoHigienico, MeatType.None, PreservationState.Lavado, true, 20);
-            var ingLettuceCongelada = CreateOrUpdateIngredient("ing_lettuce_congelada", "Lechuga Congelada", IngredientCategory.Conserva, FindSpriteByName("ing_lettuce_congelada") ?? ingLettuce.icon, 7, 3, PreparationStage.CongeladoPreservado, MeatType.None, PreservationState.Congelado, false);
-            ingLettuce.washedVariant = ingLettuceLavada;
-            ingLettuce.frozenVariant = ingLettuceCongelada;
+            var ingLettuceCosechada = CreateOrUpdateIngredient("ing_lettuce_cosechada", "Lechuga Costina Cosechada", IngredientCategory.Cultivable, FindSpriteByName("ing_lettuce_cosechada") ?? FindSpriteByName("lettuce") ?? ingPotato.icon, 6, 3, PreparationStage.EnteroCrudo, MeatType.None, PreservationState.Ambiente, true);
+            var ingLettuceLavada = CreateOrUpdateIngredient("ing_lettuce_lavada", "Lechuga Costina Lavada", IngredientCategory.Cultivable, FindSpriteByName("ing_lettuce_lavada") ?? ingLettuceCosechada.icon, 8, 4, PreparationStage.LavadoHigienico, MeatType.None, PreservationState.Lavado, true, 20);
+            var ingLettuceCongelada = CreateOrUpdateIngredient("ing_lettuce_congelada", "Lechuga Congelada", IngredientCategory.Conserva, FindSpriteByName("ing_lettuce_congelada") ?? ingLettuceCosechada.icon, 7, 3, PreparationStage.CongeladoPreservado, MeatType.None, PreservationState.Congelado, false);
+            ingLettuceCosechada.washedVariant = ingLettuceLavada;
+            ingLettuceCosechada.frozenVariant = ingLettuceCongelada;
 
             // PAPA Y ZAPALLO (LAVADOS Y CONGELADOS)
             var ingPapaLavada = CreateOrUpdateIngredient("ing_papa_lavada", "Papa de Campo Lavada", IngredientCategory.Cultivable, FindSpriteByName("ing_papa_lavada") ?? ingPotato.icon, 7, 3, PreparationStage.LavadoHigienico, MeatType.None, PreservationState.Lavado, true, 10);
@@ -150,6 +153,17 @@ namespace VillaDelChef.EditorTools
             var ingHuesillo = CreateOrUpdateIngredient("ing_huesillo", "Huesillos Secos", IngredientCategory.Cultivable, FindSpriteByName("ing_huesillo") ?? ingApple.icon, 8, 4, PreparationStage.EnteroCrudo);
             var ingPinoCarne = CreateOrUpdateIngredient("ing_pino_carne", "Pino Tradicional Chileno", IngredientCategory.Procesado, FindSpriteByName("ing_pino_carne") ?? ingMeat.icon, 28, 14, PreparationStage.CozinadoFinal);
             var ingMasaAmasada = CreateOrUpdateIngredient("ing_masa_amasada", "Masa de Empanada Amasada", IngredientCategory.Procesado, FindSpriteByName("ing_masa_amasada") ?? ingBread.icon, 16, 8, PreparationStage.CozinadoFinal);
+
+            // NUEVOS INGREDIENTES ARTESANALES
+            var ingArroz = CreateOrUpdateIngredient("ing_arroz", "Arroz Blanco Graneado", IngredientCategory.Comprable, FindSpriteByName("ing_arroz") ?? ingBread.icon, 10, 5, PreparationStage.EnteroCrudo);
+            var ingNori = CreateOrUpdateIngredient("ing_nori", "Alga Nori Tostada", IngredientCategory.Comprable, FindSpriteByName("ing_nori") ?? ingBread.icon, 12, 6, PreparationStage.EnteroCrudo);
+            var ingFideosRamen = CreateOrUpdateIngredient("ing_fideos_ramen", "Fideos Ramen Artesanales", IngredientCategory.Procesado, FindSpriteByName("ing_fideos_ramen") ?? ingBread.icon, 16, 8, PreparationStage.PeladoCortado);
+            var ingCaldo = CreateOrUpdateIngredient("ing_caldo", "Caldo Concentrado de Campo", IngredientCategory.Procesado, FindSpriteByName("ing_caldo") ?? ingMeat.icon, 14, 7, PreparationStage.CozinadoFinal);
+            var ingTortilla = CreateOrUpdateIngredient("ing_tortilla", "Tortillas de Maíz Tradicionales", IngredientCategory.Procesado, FindSpriteByName("ing_tortilla") ?? ingBread.icon, 12, 6, PreparationStage.CozinadoFinal);
+            var ingVienesa = CreateOrUpdateIngredient("ing_vienesa", "Salchicha Vienesa Sureña", IngredientCategory.Carnico, FindSpriteByName("ing_vienesa") ?? ingMeat.icon, 16, 8, PreparationStage.EnteroCrudo, MeatType.Cerdo);
+            var ingMayonesa = CreateOrUpdateIngredient("ing_mayonesa", "Mayonesa Casera al Huevo", IngredientCategory.Procesado, FindSpriteByName("ing_mayonesa") ?? ingEgg.icon, 12, 6, PreparationStage.MolidoProcesado);
+            var ingLeche = CreateOrUpdateIngredient("ing_leche", "Leche Fresca de Granja", IngredientCategory.Comprable, FindSpriteByName("ing_leche") ?? ingBread.icon, 12, 6, PreparationStage.EnteroCrudo);
+            var ingLettuce = CreateOrUpdateIngredient("ing_lettuce", "Lechuga Costina Fresca", IngredientCategory.Cultivable, FindSpriteByName("ing_lettuce") ?? ingLettuceCosechada.icon, 8, 4, PreparationStage.EnteroCrudo);
 
             // ====================================================================
             // 1.3 CICLO ORGÁNICO & SUBPRODUCTOS DE PRESERVACIÓN
@@ -171,7 +185,7 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateRecipe("rec_burger", "Hamburguesa Clásica", StationType.Parrilla, 12f, 130, 25,
                 FindSpriteByName("15_burger"),
                 FindSpriteByName("16_burger_dish"),
-                new[] { (ingBread, 1), (ingMeat, 1), (ingCheese, 1) });
+                new[] { (ingBread, 1), (ingMeat, 1), (ingCheese, 1), (ingLettuce, 1), (ingTomate, 1) });
 
             // Papas Fritas
             CreateOrUpdateRecipe("rec_fries", "Papas Fritas Crujientes", StationType.Freidora, 8f, 80, 15,
@@ -183,7 +197,7 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateRecipe("rec_pizza", "Pizza Margarita", StationType.Horno, 20f, 190, 40,
                 FindSpriteByName("81_pizza"),
                 FindSpriteByName("82_pizza_dish"),
-                new[] { (ingBread, 1), (ingCheese, 2) });
+                new[] { (ingDough, 1), (ingSauce, 1), (ingCheese, 2) });
 
             // Bife Asado
             CreateOrUpdateRecipe("rec_steak", "Bife de Lomo Jugoso", StationType.Parrilla, 16f, 220, 45,
@@ -195,56 +209,56 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateRecipe("rec_tacos", "Tacos con Carne y Queso", StationType.Parrilla, 14f, 160, 30,
                 FindSpriteByName("99_taco"),
                 FindSpriteByName("100_taco_dish"),
-                new[] { (ingMeat, 1), (ingCheese, 1), (ingBread, 1) });
+                new[] { (ingTortilla, 1), (ingMeat, 1), (ingCheese, 1) });
 
             // Tarta de Frutillas
             CreateOrUpdateRecipe("rec_strawberry_cake", "Tarta de Frutillas Frescas", StationType.Horno, 22f, 240, 50,
                 FindSpriteByName("90_strawberrycake"),
                 FindSpriteByName("91_strawberrycake_dish"),
-                new[] { (ingBread, 1), (ingStrawberry, 3), (ingCheese, 1) });
+                new[] { (ingDough, 1), (ingStrawberry, 3), (ingCheese, 1), (ingLeche, 1) });
 
             // Tarta de Manzana
             CreateOrUpdateRecipe("rec_apple_pie", "Pie de Manzana Horneado", StationType.Horno, 18f, 175, 35,
                 FindSpriteByName("05_apple_pie"),
                 FindSpriteByName("06_apple_pie_dish"),
-                new[] { (ingBread, 1), (ingApple, 3) });
+                new[] { (ingDough, 1), (ingApple, 3) });
 
             // Tarta de Limón
             CreateOrUpdateRecipe("rec_lemon_pie", "Pie de Limón Merengado", StationType.Horno, 16f, 165, 32,
                 FindSpriteByName("63_lemonpie"),
                 FindSpriteByName("64_lemonpie_dish"),
-                new[] { (ingBread, 1), (ingLemon, 3), (ingEgg, 1) });
+                new[] { (ingDough, 1), (ingLemon, 3), (ingEgg, 1) });
 
             // Sushi Rolls
             CreateOrUpdateRecipe("rec_sushi", "Rolls de Salmón", StationType.Cocina, 15f, 210, 42,
                 FindSpriteByName("97_sushi"),
                 FindSpriteByName("98_sushi_dish"),
-                new[] { (ingSalmon, 2) });
+                new[] { (ingSalmon, 1), (ingArroz, 1), (ingNori, 1) });
 
             // Hot Dog
             CreateOrUpdateRecipe("rec_hotdog", "Hot Dog Americano", StationType.Parrilla, 10f, 110, 20,
                 FindSpriteByName("54_hotdog"),
                 FindSpriteByName("56_hotdog_dish"),
-                new[] { (ingBread, 1), (ingMeat, 1), (ingCheese, 1) });
+                new[] { (ingBread, 1), (ingVienesa, 1), (ingSauce, 1) });
 
             // Ramen
             CreateOrUpdateRecipe("rec_ramen", "Ramen Tradicional", StationType.Cocina, 16f, 185, 38,
                 FindSpriteByName("87_ramen"),
                 FindSpriteByName("87_ramen"),
-                new[] { (ingMeat, 1), (ingEgg, 1) });
+                new[] { (ingMeat, 1), (ingEgg, 1), (ingFideosRamen, 1), (ingCaldo, 1) });
 
             // Waffles
             CreateOrUpdateRecipe("rec_waffle", "Waffles con Frutas", StationType.Cocina, 10f, 125, 24,
                 FindSpriteByName("101_waffle"),
                 FindSpriteByName("102_waffle_dish"),
-                new[] { (ingBread, 1), (ingStrawberry, 1), (ingBanana, 1) });
+                new[] { (ingDough, 1), (ingStrawberry, 1), (ingBanana, 1), (ingLeche, 1) });
 
             // --- GASTRONOMÍA CHILENA TRADICIONAL ---
             // Cazuela de Campo
             CreateOrUpdateRecipe("rec_cazuela", "Cazuela de Campo Tradicional", StationType.Cocina, 18f, 240, 48,
                 FindSpriteByName("rec_cazuela") ?? FindSpriteByName("32_curry"),
                 FindSpriteByName("rec_cazuela") ?? FindSpriteByName("33_curry_dish"),
-                new[] { (ingMeat, 1), (ingPotato, 1), (ingChoclo, 1), (ingZapallo, 1) });
+                new[] { (ingVacuno, 1), (ingPotato, 1), (ingChoclo, 1), (ingZapallo, 1), (ingArroz, 1) });
 
             // Pastel de Choclo en Greda
             CreateOrUpdateRecipe("rec_pastel_choclo", "Pastel de Choclo en Greda", StationType.Horno, 20f, 280, 55,
@@ -274,13 +288,13 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateRecipe("rec_completo_italiano", "Completo Italiano", StationType.Parrilla, 10f, 140, 28,
                 FindSpriteByName("rec_completo_italiano") ?? FindSpriteByName("54_hotdog"),
                 FindSpriteByName("rec_completo_italiano") ?? FindSpriteByName("56_hotdog_dish"),
-                new[] { (ingBread, 1), (ingMeat, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1) });
+                new[] { (ingBread, 1), (ingVienesa, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingMayonesa, 1) });
 
             // Asado Parrillero Criollo
             CreateOrUpdateRecipe("rec_asado_parrillero", "Asado Criollo a la Parrilla", StationType.Parrilla, 17f, 270, 52,
                 FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("95_steak"),
                 FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("96_steak_dish"),
-                new[] { (ingMeat, 2), (ingBacon, 1), (ingPotato, 1) });
+                new[] { (ingVacuno, 1), (ingCerdo, 1), (ingBacon, 1), (ingPotato, 1) });
 
             // Mote con Huesillos
             CreateOrUpdateRecipe("rec_mote_huesillos", "Mote con Huesillos Helado", StationType.Cocina, 11f, 160, 30,
@@ -346,7 +360,8 @@ namespace VillaDelChef.EditorTools
                 new VendorItemEntry { itemID = "ing_apple", displayName = "Manzana de Huerta", icon = ingApple.icon, buyPrice = 10, maxStock = 15 },
                 new VendorItemEntry { itemID = "ing_potato", displayName = "Papas de Campo", icon = ingPotato.icon, buyPrice = 8, maxStock = 20 },
                 new VendorItemEntry { itemID = "ing_banana", displayName = "Plátano Maduro", icon = ingBanana.icon, buyPrice = 10, maxStock = 15 },
-                new VendorItemEntry { itemID = "ing_blueberry", displayName = "Arándano Silvestre", icon = ingBlueberry.icon, buyPrice = 12, maxStock = 15 }
+                new VendorItemEntry { itemID = "ing_blueberry", displayName = "Arándano Silvestre", icon = ingBlueberry.icon, buyPrice = 12, maxStock = 15 },
+                new VendorItemEntry { itemID = "ing_lettuce", displayName = "Lechuga Costina Fresca", icon = ingLettuce.icon, buyPrice = 8, maxStock = 25 }
             };
             var vendorElena = CreateOrUpdateVendor("vendor_elena", "Semillas & Huerto de Elena", 180, elenaItems);
             CreateOrUpdateNPC("npc_elena", "Elena", "Agricultora de la Villa", FindSpriteByName("portrait_elena") ?? ingStrawberry.icon, FindSpriteByName("npc_elena"), "¡Hola Chef! La tierra fértil de la villa nos da las mejores semillas y verduras frescas.", vendorElena, 1);
@@ -358,6 +373,7 @@ namespace VillaDelChef.EditorTools
                 new VendorItemEntry { itemID = "ing_carne_cerdo", displayName = "Carne de Cerdo", icon = ingCerdo.icon, buyPrice = 16, maxStock = 20 },
                 new VendorItemEntry { itemID = "ing_carne_pollo", displayName = "Pollo de Granja", icon = ingPollo.icon, buyPrice = 14, maxStock = 20 },
                 new VendorItemEntry { itemID = "ing_meat", displayName = "Carne Fresca", icon = ingMeat.icon, buyPrice = 18, maxStock = 20 },
+                new VendorItemEntry { itemID = "ing_vienesa", displayName = "Salchicha Vienesa Sureña", icon = ingVienesa.icon, buyPrice = 16, maxStock = 25 },
                 new VendorItemEntry { itemID = "ing_bacon", displayName = "Tocino Ahumado", icon = ingBacon.icon, buyPrice = 14, maxStock = 15 },
                 new VendorItemEntry { itemID = "ing_egg", displayName = "Huevos de Granja", icon = ingEgg.icon, buyPrice = 6, maxStock = 30 }
             };
@@ -369,6 +385,9 @@ namespace VillaDelChef.EditorTools
             {
                 new VendorItemEntry { itemID = "ing_bread", displayName = "Pan Rústico Artesanal", icon = ingBread.icon, buyPrice = 8, maxStock = 25 },
                 new VendorItemEntry { itemID = "ing_cheese", displayName = "Queso Fundido Suave", icon = ingCheese.icon, buyPrice = 10, maxStock = 20 },
+                new VendorItemEntry { itemID = "ing_leche", displayName = "Leche Fresca de Granja", icon = ingLeche.icon, buyPrice = 12, maxStock = 25 },
+                new VendorItemEntry { itemID = "ing_arroz", displayName = "Arroz Blanco Graneado", icon = ingArroz.icon, buyPrice = 10, maxStock = 30 },
+                new VendorItemEntry { itemID = "ing_flour", displayName = "Harina Blanca", icon = ingFlour.icon, buyPrice = 8, maxStock = 30 },
                 new VendorItemEntry { itemID = "ing_chocolate", displayName = "Chocolate Dulce", icon = ingChocolate.icon, buyPrice = 12, maxStock = 15 },
                 new VendorItemEntry { itemID = "ing_walnut", displayName = "Nueces Tostadas", icon = ingWalnut.icon, buyPrice = 12, maxStock = 15 }
             };
@@ -378,7 +397,8 @@ namespace VillaDelChef.EditorTools
             // Marina: Pescadería
             var marinaItems = new List<VendorItemEntry>
             {
-                new VendorItemEntry { itemID = "ing_salmon", displayName = "Salmón Fresco del Muelle", icon = ingSalmon.icon, buyPrice = 25, maxStock = 15 }
+                new VendorItemEntry { itemID = "ing_salmon", displayName = "Salmón Fresco del Muelle", icon = ingSalmon.icon, buyPrice = 25, maxStock = 15 },
+                new VendorItemEntry { itemID = "ing_nori", displayName = "Alga Nori Tostada", icon = ingNori.icon, buyPrice = 12, maxStock = 20 }
             };
             var vendorMarina = CreateOrUpdateVendor("vendor_marina", "Lonja Marina de Pescados", 180, marinaItems);
             CreateOrUpdateNPC("npc_marina", "Marina", "Pescadora del Muelle", FindSpriteByName("portrait_marina") ?? ingSalmon.icon, FindSpriteByName("npc_marina"), "¡Directo del agua cristalina! Salmón fresco y delicias marinas para tu menú.", vendorMarina, 2);
@@ -415,9 +435,9 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateNPC("npc_sofia", "Sofía", "Decoradora & Paisajista", FindSpriteByName("portrait_sofia") ?? FindSpriteByName("star"), FindSpriteByName("npc_sofia"), "¡La estética lo es todo! Plantas ornamentales, lámparas y faroles para enamorar a los clientes.", vendorSofia, 3);
 
             // 7. INSUMOS Y RECETAS DE CRAFTING INTERMEDIO (FASE 3)
-            var ingFlour = CreateOrUpdateIngredient("ing_flour", "Harina Blanca", IngredientCategory.Procesado, FindSpriteByName("ing_flour") ?? FindSpriteByName("tools"), 10, 5);
-            var ingDough = CreateOrUpdateIngredient("ing_dough", "Masa Artesanal", IngredientCategory.Procesado, FindSpriteByName("ing_dough") ?? FindSpriteByName("tools"), 14, 7);
-            var ingSauce = CreateOrUpdateIngredient("ing_sauce", "Salsa Casera", IngredientCategory.Procesado, FindSpriteByName("ing_sauce") ?? FindSpriteByName("tools"), 12, 6);
+            ingFlour = CreateOrUpdateIngredient("ing_flour", "Harina Blanca", IngredientCategory.Procesado, FindSpriteByName("ing_flour") ?? FindSpriteByName("tools"), 10, 5);
+            ingDough = CreateOrUpdateIngredient("ing_dough", "Masa Artesanal", IngredientCategory.Procesado, FindSpriteByName("ing_dough") ?? FindSpriteByName("tools"), 14, 7);
+            ingSauce = CreateOrUpdateIngredient("ing_sauce", "Salsa Casera", IngredientCategory.Procesado, FindSpriteByName("ing_sauce") ?? FindSpriteByName("tools"), 12, 6);
             var ingJam = CreateOrUpdateIngredient("ing_jam", "Mermelada Dulce", IngredientCategory.Procesado, FindSpriteByName("ing_jam") ?? FindSpriteByName("tools"), 18, 9);
 
             // Receta 1: Molienda de Harina (Molino)
@@ -486,6 +506,30 @@ namespace VillaDelChef.EditorTools
                 CraftingStationType.MesaAmasado, 8f,
                 new[] { (ingFlour, 1), (ingEgg, 1) },
                 ingMasaAmasada, 2, 20, FindSpriteByName("ing_masa_amasada") ?? ingBread.icon);
+
+            // Receta 12: Mayonesa Casera al Huevo
+            CreateOrUpdateCraftingRecipe("craft_mayonesa", "Mayonesa Casera al Huevo", "Emulsión batida de huevo fresco con gotas de limón para salsas y completos.",
+                CraftingStationType.MesaAmasado, 6f,
+                new[] { (ingEgg, 1), (ingLemon, 1) },
+                ingMayonesa, 1, 12, FindSpriteByName("ing_mayonesa") ?? ingEgg.icon);
+
+            // Receta 13: Tortillas de Maíz al Comal
+            CreateOrUpdateCraftingRecipe("craft_tortillas", "Tortillas de Maíz al Comal", "Masa amasada y prensada en tortillas doradas al horno/comal.",
+                CraftingStationType.MesaAmasado, 8f,
+                new[] { (ingFlour, 1), (ingEgg, 1) },
+                ingTortilla, 2, 12, FindSpriteByName("ing_tortilla") ?? ingBread.icon);
+
+            // Receta 14: Fideos Ramen Artesanales
+            CreateOrUpdateCraftingRecipe("craft_fideos", "Fideos Ramen Artesanales", "Amasado y corte fino de fideos ramen frescos al huevo.",
+                CraftingStationType.MesaAmasado, 8f,
+                new[] { (ingFlour, 1), (ingEgg, 1) },
+                ingFideosRamen, 2, 16, FindSpriteByName("ing_fideos_ramen") ?? ingBread.icon);
+
+            // Receta 15: Caldo Concentrado de Campo
+            CreateOrUpdateCraftingRecipe("craft_caldo", "Caldo Concentrado de Campo", "Caldo dorado campesino con carne y cebolla a fuego lento.",
+                CraftingStationType.Procesador, 12f,
+                new[] { (ingMeat, 1), (ingCebolla, 1) },
+                ingCaldo, 2, 14, FindSpriteByName("ing_caldo") ?? ingMeat.icon);
 
             // --- RECETAS DE PRESERVACIÓN, HIGIENE Y RECICLAJE ORGÁNICO ---
             // Lavado en Fregadero

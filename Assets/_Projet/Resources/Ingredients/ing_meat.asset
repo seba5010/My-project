@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Carne Fresca
   description: 
   category: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
   buyPrice: 15
   sellPrice: 8
   unlockLevel: 1

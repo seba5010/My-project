@@ -27,6 +27,10 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 8b0d8780365154b489c8afbd704436e3, type: 2}
     amount: 1
+  - ingredient: {fileID: 11400000, guid: 96e7b303618b496cbd833377303bae11, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 554602509858f4f06ddba581f7747792, type: 2}
+    amount: 1
   cookTimeSeconds: 12
   sellPrice: 130
   experienceReward: 25

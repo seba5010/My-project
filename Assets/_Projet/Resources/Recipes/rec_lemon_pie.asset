@@ -21,7 +21,7 @@ MonoBehaviour:
   rarity: 0
   requiredStation: 2
   requiredIngredients:
-  - ingredient: {fileID: 11400000, guid: 66aa9b6638da7a846925f60b306404f0, type: 2}
+  - ingredient: {fileID: 11400000, guid: 651fe85c5bf9b68459663649a050a0d9, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: 3429ccd32ca106448996fc7551601c8c, type: 2}
     amount: 3

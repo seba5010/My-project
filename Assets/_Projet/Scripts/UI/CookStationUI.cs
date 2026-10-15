@@ -109,6 +109,7 @@ namespace VillaDelChef.UI
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
             Image iconImg = iconGO.AddComponent<Image>();
             if (recipe.icon != null) iconImg.sprite = recipe.icon;
+            iconGO.AddComponent<FoodUIBounce>();
 
             if (recipe.cookingPhaseSprite != null && recipe.cookingPhaseSprite != recipe.icon)
             {
@@ -120,6 +121,7 @@ namespace VillaDelChef.UI
                 prepRT.anchoredPosition = new Vector2(-295f, 6f);
                 Image prepImg = prepGO.AddComponent<Image>();
                 prepImg.sprite = recipe.cookingPhaseSprite;
+                prepGO.AddComponent<FoodUIBounce>();
 
                 // Flow arrow
                 GameObject arrowGO = new GameObject("PhaseArrow");

@@ -38,6 +38,16 @@ namespace VillaDelChef.Cooking
         public SpriteRenderer readyIndicator;
 
         private DishInstance finishedDish;
+        private GameObject cookingFoodVisualGO;
+
+        private void OnDisable()
+        {
+            if (cookingFoodVisualGO != null)
+            {
+                Destroy(cookingFoodVisualGO);
+                cookingFoodVisualGO = null;
+            }
+        }
 
         private void Update()
         {
@@ -95,6 +105,19 @@ namespace VillaDelChef.Cooking
             if (cookingFX != null) cookingFX.SetActive(true);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
 
+            // Spawn active cooking phase food visual with sizzling motion
+            if (cookingFoodVisualGO != null) Destroy(cookingFoodVisualGO);
+            cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
+            Vector3 spawnPos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.25f, 0f);
+            cookingFoodVisualGO.transform.position = spawnPos;
+            var prepSr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
+            prepSr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : (recipe.icon != null ? recipe.icon : recipe.finishedDishSprite);
+            prepSr.sortingOrder = 9;
+            var prepAnim = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
+            prepAnim.SetBaseTransform(spawnPos, Vector3.one);
+            prepAnim.SetState(FoodMotionState.Cooking);
+            prepAnim.SetupSteam(true);
+
             GameEvents.TriggerCookingStarted(this, recipe);
             return true;
         }
@@ -105,7 +128,14 @@ namespace VillaDelChef.Cooking
             if (cookingFX != null) cookingFX.SetActive(false);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
 
-            // Instantiate finished dish visual on station
+            // Clean up cooking phase visual
+            if (cookingFoodVisualGO != null)
+            {
+                Destroy(cookingFoodVisualGO);
+                cookingFoodVisualGO = null;
+            }
+
+            // Instantiate finished dish visual on station with juicy spawn bounce
             GameObject dishGO = new GameObject($"Dish_{currentRecipe.recipeName}");
             dishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
             finishedDish = dishGO.AddComponent<DishInstance>();

@@ -211,3 +211,183 @@ Trabajo ejecutado:
 6. Compilación Verificada:
    - `dotnet build .\Assembly-CSharp.csproj`: 0 advertencias, 0 errores.
 
+---
+
+## [2026-10-14] Auditoría, Slicing y Asignación de Frames de Movimiento de Personajes (Friends)
+
+### Resumen de Trabajo Realizado
+1. **Auditoría Exhaustiva de los 29 Personajes de Villa del Chef**:
+   - Se analizaron los 29 archivos `.asset` en `Assets/_Projet/Resources/Characters/`.
+   - **18 personajes** contaban con frames asignados previamente (15 canónicos de 64 frames, Carlos de 60 frames, Alex de 52 frames y Andrés Arica de 40 frames).
+   - **11 personajes** carecían de frames en `normalMovementSprites`:
+     - 9 de ellos disponían de spritesheets de movimiento en sus carpetas: `juan`, `mauricio`, `nico`, `nikol`, `rafa`, `seba`, `sebas`, `tori`, `zack`.
+     - 2 de ellos (`camilo` y `millaray`) sólo cuentan con previews frontales estáticos (`rnormal.png`, etc.) y carecen de hoja de movimiento de origen.
+2. **Corrección e Integración de Juan (`juan.asset`)**:
+   - `juan` disponía de `movimientos.png` ya rebanado con 64 frames en su `.meta`, así como de sus 16 AnimationClips y 3 AnimatorControllers.
+   - Se enlazaron los 64 `fileID`s a `normalMovementSprites` en `juan.asset`, quedando 100% operativo en runtime.
+3. **Rebanado (Slicing) y Asignación Provisional ("Por Mientras") de 8 Personajes**:
+   - Se configuraron los archivos `.meta` con import mode multiple (64 sprites en cuadrícula 4x16 canónica) con `internalIDToNameTable` determinista para:
+     - `mauricio` (`movimientos_rnormal.png`: 724x2172 -> celdas 181.0 x 135.8 px)
+     - `nico` (`movimientos_rnormal.png`: 1024x1536 -> celdas 256.0 x 96.0 px)
+     - `nikol` (`movimientos_rnormal.png`: 736x2135 -> celdas 184.0 x 133.4 px)
+     - `rafa` (`movimientos_rnormal.png`: 724x2172 -> celdas 181.0 x 135.8 px)
+     - `seba` (`movimientos_rnormal.png`: 724x2172 -> celdas 181.0 x 135.8 px)
+     - `sebas` (`movimientos.png`: 724x2172 -> celdas 181.0 x 135.8 px)
+     - `tori` (`movimientos.png`: 724x2172 -> celdas 181.0 x 135.8 px)
+     - `zack` (`movimientos_rnormal.png`: 1024x1139 -> celdas 256.0 x 71.2 px)
+   - Se asignaron los 64 sprites rebanados a `normalMovementSprites` en sus respectivos `CharacterSO`.
+   - Esto habilita inmediatamente la animación fluida en `AmbientCharacterActor` (Living Main Menu) y comensales (`CustomerController`).
+4. **Generación de Tiras de QA Visual Obligatorias (`Temp/QA_V2/`)**:
+   - Se generaron tiras comparativas con línea guía de piso roja ($Y_{floor}$) para los 9 personajes procesados en `Temp/QA_V2/{nombre}/qa_strip_{nombre}.png`.
+   - Se verificó la alineación de calzado, altura de coronilla y proporciones anatómicas.
+5. **Estado Final de Implementación**:
+   - **27 personajes con frames de movimiento activos** (93.1% del catálogo total).
+   - **2 personajes pendientes de arte de movimiento** (`camilo`, `millaray`), documentados para futura generación.
+6. **Compilación**:
+   - `dotnet build .\Assembly-CSharp.csproj`: 0 advertencias, 0 errores.
+
+---
+
+## [2026-10-14] Rediseño y Texturizado de Alta Calidad: Completo Italiano Tradicional
+
+### Resumen de Trabajo Realizado
+1. **Rediseño Completo del Plato `rec_completo_italiano`**:
+   - Se reemplazaron los assets procedurales planos previos por pixel art de alta densidad (64×64) con fidelidad culinaria chilena:
+     - **Pan Copihue**: Tostado dorado suave, hendidura longitudinal con miga y sombra de corteza.
+     - **Vienesa Jugosa**: Acomodada adentro y asomando por los dos extremos con cortes en cruz.
+     - **Tomate Picado**: Cubitos rojos jugosos con reflejos y sutiles semillitas.
+     - **Palta Molida Chilena**: Capa generosa, rústica y cremosa de puré verde con texturas y luces.
+     - **Mayonesa Casera**: Cinta gruesa y ondulada en zigzag blanco crema sobre la palta.
+2. **Actualización de las 3 Fases del Plato**:
+   - `rec_completo_italiano.png` (64×64): Ícono del plato aislado con fondo transparente.
+   - `prep_completo_italiano.png` (64×64): Mise en place en tabla de corte con pan, vienesa, dados de tomate, pocillo de palta molida y jarro de mayonesa.
+   - `rec_completo_italiano_dish.png` (64×64): Completo servido en canastilla plástica roja tradicional con papel mantequilla a cuadros.
+3. **Compilación y Validación**:
+   - `dotnet build .\Assembly-CSharp.csproj`: 0 advertencias, 0 errores.
+
+---
+
+## [2026-10-14] Rediseño y Texturizado de Alta Calidad: Carnes y Conservación (Pollo, Vacuno, Cerdo)
+
+### Resumen de Trabajo Realizado
+1. **Identificación y Corrección de Assets Geométricos**:
+   - El sprite anterior de `ing_pollo_congelado.png` (y los derivados de carne generados proceduralmente con primitivas circulares de PIL) presentaban formas esquemáticas que asemejaban una lupa o espejo en lugar de una presa de pollo real con hueso.
+   - Se rediseñó la familia completa de 13 assets de carnes y estados de conservación en pixel art de alta densidad (64×64) con iluminación volumétrica, texturas de marmoleado, brillos jugosos, escarcha de hielo cristalina y sombras suaves.
+
+2. **Detalle de los 13 Assets Rediseñados e Instalados**:
+   - **Familia Pollo (Granja & Cocina)**:
+     - `ing_carne_pollo.png`: Trutro de pollo crudo con piel suave rosada, carne tierna y hueso blanco limpio en su extremo.
+     - `ing_pollo_congelado.png`: Presa de pollo ultracongelada con capa de escarcha vítrea, cristales de hielo brillantes y estalactitas frías, manteniendo inequívocamente su silueta anatómica.
+     - `ing_pollo_dorado.png`: Trutro asado crujiente al horno con piel caramelizada, brillos de jugo y salpicado de finas hierbas.
+     - `ing_pollo_desmenuzado.png`: Cuenco cerámico rústico con tiernas hebras de pechuga de pollo cocida desmenuzada.
+   - **Familia Vacuno (Parrilla & Ollas)**:
+     - `ing_carne_vacuno.png`: Corte grueso de bife de lomo vetado crudo con marmoleado blanco intramuscular y cordón de grasa exterior.
+     - `ing_vacuno_congelado.png`: Trozo de carne de vacuno congelado en bloque con escarcha blanca-azulada y brillo gélido.
+     - `ing_vacuno_asado.png`: Bife a la parrilla humeante con sellado oscuro, marcas cruzadas de brasas y centro rosado tierno.
+     - `ing_vacuno_picado.png`: Paila tradicional de greda chilena con pino sazonado de carne molida, cebolla pochada y aceitunas.
+   - **Familia Cerdo (Campo & Asados)**:
+     - `ing_carne_cerdo.png`: Chuleta de cerdo fresca de color rosa pálido, ribete de tocino blanco y sección de huesito.
+     - `ing_cerdo_congelado.png`: Chuleta de cerdo congelada con película de escarcha y destellos cristalinos.
+     - `ing_cerdo_asado.png`: Chuleta/costillar asado con corteza crocante dorada color miel, hierbas y brillo de glaseado.
+     - `ing_cerdo_trozado.png`: Cuenco de madera rústica con cubos limpios de carne de pulpa de cerdo fresca.
+   - **Comida Descompuesta & Compost**:
+     - `ing_comida_descompuesta.png`: Pocillo agrietado con restos en descomposición, moho verdeazul aterciopelado y moscas zumbando.
+
+3. **Instalación y Preservación de Referencias**:
+   - Reemplazados los 13 archivos en `Assets/_Projet/Art/Food/InUse/Ingredients/Stages/`.
+   - Se mantuvieron intactos todos los archivos `.meta` con sus GUIDs originales, garantizando que todos los ScriptableObjects `IngredientSO` y la interfaz de cocina (`PreservationUI`, `CookingStation`) mantengan sus enlaces automáticos.
+
+4. **Compilación y Validación**:
+   - `dotnet build .\Assembly-CSharp.csproj`: 0 advertencias, 0 errores.
+
+---
+
+## [2026-10-14] Auditoría Integral de Ingredientes y Autenticidad Culinaria de Recetas
+
+### Resumen de Trabajo Realizado
+1. **Auditoría Exhaustiva de Recetas e Ingredientes**:
+   - Se analizaron las **20 recetas culinarias** (`RecipeSO`) y las **11 recetas de crafteo** (`CraftingRecipeSO`).
+   - Se detectó que `ing_meat.asset` tenía `icon: {fileID: 0}` (referencia nula). Se corrigió de inmediato enlazándolo a `ing_carne_vacuno.png`.
+   - Se detectó que múltiples recetas utilizaban `ing_bread` (pan de molde) como marcador provisional para platillos incongruentes (ej. tacos sin tortillas, sushi sin arroz ni nori, ramen sin fideos ni caldo, pizza sin masa ni salsa de tomate, pasteles y pies sin masa quebrada).
+
+2. **Creación e Instalación de 9 Nuevos Ingredientes Artesanales**:
+   - Generados en pixel art 16-bit de alta textura con paleta cálida e instalados en `Assets/_Projet/Art/Food/InUse/Ingredients/` con metadatos `.meta` deterministas:
+     - `ing_arroz`: Arroz blanco de grano corto al vapor para sushi rolls y cazuelas.
+     - `ing_nori`: Láminas crujientes de alga nori tostada para sushi y ramen.
+     - `ing_fideos_ramen`: Nido de fideos ramen frescos al huevo.
+     - `ing_caldo`: Caldo dorado concentrado de campo a fuego lento.
+     - `ing_tortilla`: Tortillas de maíz suaves y doradas para tacos.
+     - `ing_vienesa`: Salchicha vienesa sureña ahumada para completos y hot dogs.
+     - `ing_mayonesa`: Mayonesa casera cremosa emulsionada con huevo y limón.
+     - `ing_leche`: Botella de leche fresca de granja para masas, waffles y tartas.
+     - `ing_lettuce`: Cogollo crujiente de lechuga costina fresca para hamburguesas.
+   - Creados sus respectivos ScriptableObjects `IngredientSO` en `Assets/_Projet/Resources/Ingredients/`.
+
+3. **Actualización Culinaria de las 20 Recetas del Juego**:
+   - `rec_burger`: Pan + Carne + Queso + **Lechuga Costina** + **Tomate**.
+   - `rec_pizza`: **Masa de Pizza** + **Salsa de Tomate** + Queso Mozzarella.
+   - `rec_tacos`: **Tortillas de Maíz** + Carne + Queso.
+   - `rec_sushi`: Salmón + **Arroz Blanco** + **Alga Nori**.
+   - `rec_ramen`: Carne + Huevo + **Fideos Ramen** + **Caldo Concentrado**.
+   - `rec_completo_italiano`: Pan Copihue + **Salchicha Vienesa** + Palta Molida + Tomate Picado + **Mayonesa Casera**.
+   - `rec_hotdog`: Pan + **Salchicha Vienesa** + Salsa/Mostaza.
+   - `rec_cazuela`: Vacuno + Papa + Choclo + Zapallo + **Arroz Blanco**.
+   - `rec_asado_parrillero`: Vacuno + Cerdo + Tocino + Papa.
+   - `rec_apple_pie` y `rec_lemon_pie`: **Masa Artesanal** (en lugar de pan de molde) + Frutas + Huevo.
+   - `rec_waffle` y `rec_strawberry_cake`: **Masa Artesanal** + **Leche Fresca** + Frutas + Huevo/Queso.
+
+4. **Incorporación de 4 Nuevas Recetas de Crafteo**:
+   - `craft_mayonesa`: Huevo + Limón -> Mayonesa Casera.
+   - `craft_tortillas`: Harina + Huevo -> 2x Tortillas de Maíz.
+   - `craft_fideos`: Harina + Huevo -> 2x Fideos Ramen.
+   - `craft_caldo`: Carne + Cebolla -> 2x Caldo Concentrado de Campo.
+
+5. **Actualización de Comerciantes de la Villa**:
+   - Bruno vende ahora `ing_vienesa` (Vienesas Criollas).
+   - Tomás vende ahora `ing_leche` (Leche Fresca), `ing_arroz` (Arroz) e `ing_flour` (Harina).
+   - Marina vende ahora `ing_nori` (Algas Nori Tostadas).
+   - Elena vende ahora `ing_lettuce` (Lechuga Costina Fresca).
+
+6. **Validación y Compilación Automatizada**:
+   - **75/75 ingredientes con íconos y GUIDs válidos**.
+   - **20/20 recetas con ingredientes 100% resueltos sin referencias nulas**.
+   - **15/15 recetas de crafteo operativas con entradas y salidas validadas**.
+   - `dotnet build .\Assembly-CSharp.csproj`: 0 advertencias, 0 errores.
+
+---
+
+## [2026-10-14] Sistema de Animación y Dinamismo Orgánico para Alimentos (Food Motion & Juiciness)
+
+### Resumen de Trabajo Realizado
+1. **Creación del Componente Central `FoodMotionAnimator.cs`**:
+   - Componente procedural de código C# ligero y de alto rendimiento para dotar de vida a los alimentos pixel art en 2D sin sobrecosto de clips de animación o Animator Controllers estáticos.
+   - **Máquina de Estados de Movimiento (`FoodMotionState`)**:
+     - `IdleFloating`: Flotación vertical senoidal (`Mathf.Sin`) y respiración de volumen elástica (Squash-and-Stretch) preservando PPU 16 y pixel snap.
+     - `Carried`: Inclinación pendular armónica al paso de los meseros/ayudantes simulando balanceo de bandeja en mano (`carryTiltAngle` de 4.5° a frecuencia de paso).
+     - `OnTable`: Posición asentada y estable sobre la mesa de los clientes.
+     - `Eating`: Vibración y sacudida reactiva (`TriggerBiteJiggle`) simula mordiscos y consumo por comensales.
+     - `Cooking`: Chisporroteo y vibración de alta frecuencia (`PerlinNoise` a 25 Hz) con pulso de ebullición mientras se cocina en sartenes, parrillas y hornos.
+   - **Generador de Volutas de Vapor Pixel Art Procedural (`SteamGenerator`)**:
+     - Puffs radiales de vapor 8x8 generados en memoria con filtrado Point (sin dependencias de assets externos ni texturas faltantes).
+     - Trayectoria ondulante ascendente con disipación progresiva de opacidad (alpha fade).
+     - Activación automática inteligente para recetas calientes (cazuela, ramen, asado, bife, pizza, sopa, pastel de choclo, hamburguesa) y estaciones de cocina activas.
+   - **Rutinas de Rebote Elástico y Respuesta Jugosa (Juiciness)**:
+     - `TriggerSpawnBounce`: Pop elástico con sobre-escala al culminar la cocción en la estación.
+     - `TriggerServeBounce`: Caída suave y asentamiento elástico cuando el mesero deposita el plato en la mesa.
+     - `TriggerBiteJiggle`: Sacudida lateral amortiguada cuando el comensal muerde el platillo.
+
+2. **Integración Profunda en el Loop de Juego**:
+   - `DishInstance.cs`: Vinculación automática con `FoodMotionAnimator`, detección contextual de temperatura/vapor por ID de receta y delegación de rebotes.
+   - `Table.cs`: Al ejecutar `PlaceDish(dish)`, transiciona a `OnTable` y ejecuta `TriggerServeBounce(0.12f, 0.32f)`.
+   - `WorkerController.cs`: Al transportar pedidos hacia las mesas, transiciona la bandeja a `FoodMotionState.Carried` para balanceo dinámico sincronizado.
+   - `CustomerController.cs`: Durante la corrutina `CustomerState.Eating`, activa `FoodMotionState.Eating` y dispara sacudidas de mordisco rítmicas (`TriggerBiteJiggle`) cada 0.85s.
+   - `CookingStation.cs`: Instancia visual preliminar de fase de preparación con estado `FoodMotionState.Cooking` y vapor activo; al finalizar genera el plato con pop elástico.
+   - `CropPlot.cs`: Los vegetales y cultivos del huerto reaccionan con oscilación suave ante la brisa campestre (`Mathf.Sin(t * 2.2f) * 2.5f`) y pulsan sutilmente al estar listos para cosechar (`ReadyToHarvest`).
+   - `FoodUIBounce.cs` & `CookStationUI.cs`: Micro-animaciones en los menús de la estación de cocina (miniaturas de preparación y plato final con flotación y respiración).
+
+3. **Verificación y Compilación**:
+   - `ba87b31c00974f3f8c4a2bf8fa840e99` asignado a `FoodMotionAnimator.cs.meta`.
+   - `93761a80b29f4dc5bd90843b14918f46` asignado a `FoodUIBounce.cs.meta`.
+   - Sincronización de `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+   - `dotnet build`: **0 Advertencias, 0 Errores en ambos ensamblados**.
+

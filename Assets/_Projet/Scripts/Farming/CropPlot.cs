@@ -44,6 +44,28 @@ namespace VillaDelChef.Farming
             }
         }
 
+        private void Update()
+        {
+            if (plantRenderer != null && plantRenderer.gameObject.activeInHierarchy && currentState != PlotState.Empty)
+            {
+                float t = Time.time + plotIndex * 0.7f;
+                // Suave balanceo con la brisa del campo
+                float swayAngle = Mathf.Sin(t * 2.2f) * 2.5f;
+                plantRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, swayAngle);
+
+                // Si está listo para cosechar, pulso alegre de respiración para llamar la atención
+                if (currentState == PlotState.ReadyToHarvest)
+                {
+                    float harvestBreath = 1f + Mathf.Sin(t * 3.5f) * 0.06f;
+                    plantRenderer.transform.localScale = new Vector3(harvestBreath, harvestBreath, 1f);
+                }
+                else
+                {
+                    plantRenderer.transform.localScale = Vector3.one;
+                }
+            }
+        }
+
         public void TickGrowth(long currentNow)
         {
             if (currentState == PlotState.Growing && plantedCrop != null)

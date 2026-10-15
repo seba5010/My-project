@@ -331,7 +331,27 @@ namespace VillaDelChef.Customers
             if (orderBubble != null) orderBubble.SetActive(false);
             if (isParty && partyController != null) partyController.NotifyMemberServed();
 
-            yield return new WaitForSeconds(eatingDuration);
+            if (assignedTable != null && assignedTable.servedDish != null)
+            {
+                assignedTable.servedDish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.Eating);
+            }
+
+            float eatTimer = 0f;
+            float nextBiteTimer = 0.4f;
+            while (eatTimer < eatingDuration)
+            {
+                eatTimer += Time.deltaTime;
+                nextBiteTimer -= Time.deltaTime;
+                if (nextBiteTimer <= 0f)
+                {
+                    nextBiteTimer = 0.85f;
+                    if (assignedTable != null && assignedTable.servedDish != null)
+                    {
+                        assignedTable.servedDish.TriggerBiteJiggle(0.04f, 0.22f);
+                    }
+                }
+                yield return null;
+            }
 
             // 6. Paying
             currentState = CustomerState.Paying;

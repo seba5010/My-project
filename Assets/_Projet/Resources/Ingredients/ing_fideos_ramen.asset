@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_fideos_ramen
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_fideos_ramen
+  ingredientName: "Fideos Ramen Artesanales"
+  description: "Nido de fideos finos al huevo amasados artesanalmente para un ramen tradicional humeante."
+  category: 2
+  icon: {fileID: 21300000, guid: 3c7a6e357d774339a3bba9d2dd60f327, type: 3}
+  buyPrice: 16
+  sellPrice: 8
+  unlockLevel: 1

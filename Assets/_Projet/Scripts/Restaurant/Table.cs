@@ -174,7 +174,10 @@ namespace VillaDelChef.Restaurant
             if (dish != null)
             {
                 dish.transform.SetParent(dishSpot != null ? dishSpot : transform);
-                dish.transform.localPosition = dishSpot != null ? Vector3.zero : new Vector3(0f, 0.2f, 0f);
+                Vector3 targetLocalPos = dishSpot != null ? Vector3.zero : new Vector3(0f, 0.2f, 0f);
+                dish.transform.localPosition = targetLocalPos;
+                dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
+                dish.TriggerServeBounce(0.12f, 0.32f);
             }
         }
 

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_caldo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
+  craftID: craft_caldo
+  recipeName: "Caldo Concentrado de Campo"
+  description: "Caldo dorado campesino con carne y cebolla a fuego lento."
+  requiredStation: 2
+  icon: {fileID: 21300000, guid: f368bd4128384cb399d5464a1a9ba299, type: 3}
+  craftTimeSeconds: 12
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 078b5dcd7363ed94ba632a53701d1b86, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 85ae1362544451e42dd0e4c18acbcd7b, type: 2}
+    amount: 1
+  resultIngredient: {fileID: 11400000, guid: c50d93956c1a418199c7e0d3efb93f7a, type: 2}
+  resultAmount: 2
+  experienceReward: 16
+  requiredPlayerLevel: 1
