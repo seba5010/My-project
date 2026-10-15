@@ -69,9 +69,20 @@ namespace VillaDelChef.Managers
         public void LoadRecipesDatabase()
         {
             var loaded = Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes");
+            allCraftRecipes.Clear();
             if (loaded != null && loaded.Length > 0)
             {
-                allCraftRecipes = new List<CraftingRecipeSO>(loaded);
+                foreach (var r in loaded)
+                {
+                    if (r != null && !string.IsNullOrEmpty(r.craftID) && r.resultIngredient != null && r.requiredIngredients != null && r.requiredIngredients.Count > 0)
+                    {
+                        allCraftRecipes.Add(r);
+                    }
+                    else if (r != null)
+                    {
+                        Debug.LogWarning($"[CraftingManager] Receta incompleta excluida del catálogo: '{r.name}' (craftID: '{r.craftID}')");
+                    }
+                }
             }
         }
 

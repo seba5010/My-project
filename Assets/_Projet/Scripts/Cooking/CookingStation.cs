@@ -40,12 +40,86 @@ namespace VillaDelChef.Cooking
         private DishInstance finishedDish;
         private GameObject cookingFoodVisualGO;
 
+        public static System.Collections.Generic.List<CookingStation> allActiveStations = new System.Collections.Generic.List<CookingStation>();
+
+        private void OnEnable()
+        {
+            if (!allActiveStations.Contains(this))
+            {
+                allActiveStations.Add(this);
+            }
+        }
+
         private void OnDisable()
         {
+            allActiveStations.Remove(this);
             if (cookingFoodVisualGO != null)
             {
                 Destroy(cookingFoodVisualGO);
                 cookingFoodVisualGO = null;
+            }
+        }
+
+        private void Start()
+        {
+            if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
+            {
+                RestoreStationState(Save.SaveManager.Instance.CurrentSave);
+            }
+        }
+
+        public static void PopulateAllStationsSaveData(Save.SaveData data)
+        {
+            if (data == null) return;
+            if (data.activeCookingStations == null)
+            {
+                data.activeCookingStations = new System.Collections.Generic.List<Save.CookingStationSaveEntry>();
+            }
+            data.activeCookingStations.Clear();
+
+            for (int i = 0; i < allActiveStations.Count; i++)
+            {
+                var s = allActiveStations[i];
+                if (s != null && s.currentState != StationState.Idle && s.currentRecipe != null)
+                {
+                    data.activeCookingStations.Add(new Save.CookingStationSaveEntry
+                    {
+                        stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}",
+                        gridX = s.gridPosition.x,
+                        gridY = s.gridPosition.y,
+                        currentRecipeID = s.currentRecipe.recipeID,
+                        currentTimer = s.currentCookTimer,
+                        totalTimer = s.totalCookTime,
+                        isCooking = (s.currentState == StationState.Cooking),
+                        isReadyToCollect = (s.currentState == StationState.DishReady)
+                    });
+                }
+            }
+        }
+
+        public void RestoreStationState(Save.SaveData data)
+        {
+            if (data == null || data.activeCookingStations == null) return;
+            var entry = data.activeCookingStations.Find(e => e != null && e.gridX == gridPosition.x && e.gridY == gridPosition.y);
+            if (entry != null && !string.IsNullOrEmpty(entry.currentRecipeID))
+            {
+                RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.currentRecipeID}");
+                if (recipe != null)
+                {
+                    currentRecipe = recipe;
+                    totalCookTime = recipe.cookTimeSeconds;
+                    if (entry.isReadyToCollect || entry.currentTimer >= totalCookTime)
+                    {
+                        currentCookTimer = totalCookTime;
+                        OnCookingFinished();
+                    }
+                    else
+                    {
+                        currentCookTimer = Mathf.Clamp(entry.currentTimer, 0f, totalCookTime);
+                        currentState = StationState.Cooking;
+                        if (cookingFX != null) cookingFX.SetActive(true);
+                    }
+                }
             }
         }
 

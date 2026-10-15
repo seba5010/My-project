@@ -71,6 +71,21 @@ namespace VillaDelChef.Cooking
             timeSeed = Random.Range(0f, 100f);
         }
 
+        private void OnTransformParentChanged()
+        {
+            // F11: Al cambiar de padre (mostrador -> worker -> mesa -> bandeja), recalibrar origen local
+            RecalibrateOrigin();
+        }
+
+        public void RecalibrateOrigin(Vector3? explicitLocalPos = null)
+        {
+            baseLocalPosition = explicitLocalPos ?? transform.localPosition;
+            if (baseLocalScale == Vector3.zero)
+            {
+                baseLocalScale = Vector3.one;
+            }
+        }
+
         private void OnEnable()
         {
             if (baseLocalScale == Vector3.zero)
@@ -95,6 +110,7 @@ namespace VillaDelChef.Cooking
             {
                 // Reset tilt smoothly
                 transform.localRotation = Quaternion.identity;
+                baseLocalPosition = transform.localPosition;
             }
             else if (newState == FoodMotionState.OnTable)
             {

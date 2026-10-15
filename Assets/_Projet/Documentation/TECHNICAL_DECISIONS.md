@@ -1,6 +1,6 @@
-# KNOWN_ISSUES.md — Villa del Chef
+# TECHNICAL_DECISIONS.md — Villa del Chef
 
-Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proyecto.
+Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de diseño aplicadas en el proyecto.
 
 ---
 

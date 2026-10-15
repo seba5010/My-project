@@ -32,7 +32,7 @@ Para consultar detalles técnicos completos dirigidos a desarrolladores y agente
 
 ## 🎮 Cómo Ejecutar en Unity
 
-1. Abre el proyecto con **Unity 2022.3 LTS** o superior.
+1. Abre el proyecto con **Unity 6000.6.2f1 (Unity 6)**.
 2. Abre la escena inicial:
    - [`Assets/_Projet/Scenes/00_Boot.unity`](file:///c:/Users/seba5/My%20project/Assets/_Projet/Scenes/00_Boot.unity)
 3. Presiona el botón **Play**. El juego cargará los managers persistentes y te llevará al menú principal.

@@ -32,25 +32,42 @@ namespace VillaDelChef.Utilities
                 return null;
             }
 
-            // If target is blocked, find closest neighbor
-            if (!grid.IsWalkable(end.x, end.y))
+            // F16: Si start == end, ya se encuentra en el destino (ruta vacía válida con éxito)
+            if (start == end)
             {
-                Vector2Int? alternate = GetWalkableNeighbor(end, grid);
-                if (alternate.HasValue)
-                {
-                    end = alternate.Value;
-                }
-                else
+                return new List<Vector2Int>();
+            }
+
+            // F17: Evaluar TODOS los vecinos transitables del destino si está bloqueado, no solo el primero
+            HashSet<Vector2Int> goals = new HashSet<Vector2Int>();
+            if (grid.IsWalkable(end.x, end.y))
+            {
+                goals.Add(end);
+            }
+            else
+            {
+                List<Vector2Int> walkableNeighbors = GetAllWalkableNeighbors(end, grid);
+                if (walkableNeighbors.Count == 0)
                 {
                     return null;
                 }
+                foreach (var n in walkableNeighbors)
+                {
+                    goals.Add(n);
+                }
+            }
+
+            // Si la posición inicial ya es uno de los puntos de interacción válidos
+            if (goals.Contains(start))
+            {
+                return new List<Vector2Int>();
             }
 
             List<PathNode> openList = new List<PathNode>();
             HashSet<Vector2Int> closedSet = new HashSet<Vector2Int>();
             Dictionary<Vector2Int, PathNode> allNodes = new Dictionary<Vector2Int, PathNode>();
 
-            PathNode startNode = new PathNode(start.x, start.y) { gCost = 0, hCost = CalculateDistance(start, end) };
+            PathNode startNode = new PathNode(start.x, start.y) { gCost = 0, hCost = CalculateDistanceToAnyGoal(start, goals) };
             openList.Add(startNode);
             allNodes[start] = startNode;
 
@@ -69,7 +86,7 @@ namespace VillaDelChef.Utilities
                     }
                 }
 
-                if (current.x == end.x && current.y == end.y)
+                if (goals.Contains(new Vector2Int(current.x, current.y)))
                 {
                     return RetracePath(startNode, current);
                 }
@@ -92,7 +109,7 @@ namespace VillaDelChef.Utilities
                     if (tentativeGCost < neighbor.gCost || !openList.Contains(neighbor))
                     {
                         neighbor.gCost = tentativeGCost;
-                        neighbor.hCost = CalculateDistance(neighborPos, end);
+                        neighbor.hCost = CalculateDistanceToAnyGoal(neighborPos, goals);
                         neighbor.parent = current;
 
                         if (!openList.Contains(neighbor))
@@ -129,8 +146,9 @@ namespace VillaDelChef.Utilities
             return neighbors;
         }
 
-        private static Vector2Int? GetWalkableNeighbor(Vector2Int pos, GridManager grid)
+        public static List<Vector2Int> GetAllWalkableNeighbors(Vector2Int pos, GridManager grid)
         {
+            List<Vector2Int> list = new List<Vector2Int>();
             Vector2Int[] directions = new Vector2Int[]
             {
                 new Vector2Int(0, 1),
@@ -145,10 +163,21 @@ namespace VillaDelChef.Utilities
                 int ny = pos.y + dir.y;
                 if (grid.IsInsideGrid(nx, ny) && grid.IsWalkable(nx, ny))
                 {
-                    return new Vector2Int(nx, ny);
+                    list.Add(new Vector2Int(nx, ny));
                 }
             }
-            return null;
+            return list;
+        }
+
+        private static int CalculateDistanceToAnyGoal(Vector2Int a, HashSet<Vector2Int> goals)
+        {
+            int minDst = int.MaxValue;
+            foreach (var g in goals)
+            {
+                int dst = (Mathf.Abs(a.x - g.x) + Mathf.Abs(a.y - g.y)) * 10;
+                if (dst < minDst) minDst = dst;
+            }
+            return minDst;
         }
 
         private static int CalculateDistance(Vector2Int a, Vector2Int b)

@@ -12,7 +12,7 @@ namespace VillaDelChef.Core.Editor
     public static class GameDataValidatorEditor
     {
         [MenuItem("Tools/Villa del Chef/Validate Game Data", priority = 10)]
-        public static void ValidateAllGameData()
+        public static bool ValidateAllGameData()
         {
             int errorCount = 0;
             int warningCount = 0;
@@ -237,6 +237,14 @@ namespace VillaDelChef.Core.Editor
                     EditorUtility.DisplayDialog("Validación de Datos", $"Validación finalizada con:\n• {errorCount} errores\n• {warningCount} advertencias\n\nRevisa la Consola para ver los detalles.", "Aceptar");
                 }
             }
+
+            return errorCount == 0;
+        }
+
+        public static void ValidateAllGameDataBatch()
+        {
+            bool ok = ValidateAllGameData();
+            EditorApplication.Exit(ok ? 0 : 1);
         }
 
         [MenuItem("Tools/Villa del Chef/Characters/Validate Character Database", priority = 11)]

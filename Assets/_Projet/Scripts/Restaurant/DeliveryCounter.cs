@@ -64,9 +64,64 @@ namespace VillaDelChef.Restaurant
             {
                 Instance = this;
             }
-            else
+            else if (Instance != this)
             {
-                Destroy(gameObject);
+                Destroy(this);
+            }
+        }
+
+        private void Start()
+        {
+            if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
+            {
+                RestoreFromSave(Save.SaveManager.Instance.CurrentSave);
+            }
+        }
+
+        public void PopulateSaveData(Save.SaveData data)
+        {
+            if (data == null) return;
+            if (data.deliveryCounterDishes == null)
+            {
+                data.deliveryCounterDishes = new List<Save.ReadyDishSaveEntry>();
+            }
+            data.deliveryCounterDishes.Clear();
+
+            foreach (var d in readyDishes)
+            {
+                if (d != null && d.recipeData != null)
+                {
+                    data.deliveryCounterDishes.Add(new Save.ReadyDishSaveEntry
+                    {
+                        recipeID = d.recipeData.recipeID,
+                        appliedDressingID = d.appliedDressing != null ? d.appliedDressing.ingredientID : "",
+                        dressingTipBonus = d.dressingTipBonus
+                    });
+                }
+            }
+        }
+
+        public void RestoreFromSave(Save.SaveData data)
+        {
+            if (data == null || data.deliveryCounterDishes == null || data.deliveryCounterDishes.Count == 0) return;
+
+            foreach (var entry in data.deliveryCounterDishes)
+            {
+                if (entry == null || string.IsNullOrEmpty(entry.recipeID)) continue;
+                RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.recipeID}");
+                if (recipe != null && HasSpace())
+                {
+                    GameObject dishGO = new GameObject($"Dish_{recipe.recipeName}");
+                    dishGO.transform.position = transform.position + new Vector3(0f, 0.3f, 0f);
+                    var newDish = dishGO.AddComponent<DishInstance>();
+                    newDish.Setup(recipe);
+                    if (!string.IsNullOrEmpty(entry.appliedDressingID))
+                    {
+                        IngredientSO dressing = Resources.Load<IngredientSO>($"Ingredients/{entry.appliedDressingID}");
+                        if (dressing != null) newDish.ApplyDressing(dressing);
+                    }
+                    AddDish(newDish);
+                }
             }
         }
 

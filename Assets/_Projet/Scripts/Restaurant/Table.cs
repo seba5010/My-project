@@ -21,9 +21,17 @@ namespace VillaDelChef.Restaurant
 
     public class Table : GridObject, IInteractable
     {
-        public string InteractionPrompt => tableState == TableState.Dirty ? "Mesa Sucia (esperando limpieza)" : "Mesa del Restaurante";
+        public string InteractionPrompt => (tableState == TableState.Dirty || needsCleaning) ? "Mesa Sucia (toca para limpiar)" : "Mesa del Restaurante";
         public bool CanInteract => true;
-        public void Interact() { }
+        public void Interact()
+        {
+            if (tableState == TableState.Dirty || needsCleaning)
+            {
+                FinishCleaning();
+                VillaDelChef.UI.FloatingTextManager.Instance?.Show("✨ ¡Mesa limpia!", transform.position + Vector3.up * 0.5f, Color.green);
+                VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
+            }
+        }
 
         [Header("Chairs & Capacity")]
         public List<Chair> chairs = new List<Chair>();
@@ -82,6 +90,18 @@ namespace VillaDelChef.Restaurant
                 chairs.Remove(chair);
                 if (chair.attachedTable == this) chair.attachedTable = null;
             }
+        }
+
+        public void UnlinkAllChairs()
+        {
+            foreach (var chair in chairs)
+            {
+                if (chair != null && chair.attachedTable == this)
+                {
+                    chair.attachedTable = null;
+                }
+            }
+            chairs.Clear();
         }
 
         /// <summary>
@@ -256,10 +276,86 @@ namespace VillaDelChef.Restaurant
             tableState = TableState.Occupied;
         }
 
+        [System.Serializable]
+        public class DinerOrderInfo
+        {
+            public CustomerController customer;
+            public RecipeSO recipe;
+            public bool isServed;
+            public DishInstance deliveredDish;
+        }
+
+        public List<DinerOrderInfo> pendingDinerOrders = new List<DinerOrderInfo>();
+
+        public void RegisterDinerOrder(CustomerController customer, RecipeSO order)
+        {
+            if (customer == null || order == null) return;
+            var existing = pendingDinerOrders.Find(o => o.customer == customer);
+            if (existing != null)
+            {
+                existing.recipe = order;
+                existing.isServed = false;
+            }
+            else
+            {
+                pendingDinerOrders.Add(new DinerOrderInfo
+                {
+                    customer = customer,
+                    recipe = order,
+                    isServed = false
+                });
+            }
+
+            currentOrder = order;
+            tableState = TableState.WaitingFood;
+        }
+
+        public DinerOrderInfo FindPendingOrderForRecipe(RecipeSO recipe)
+        {
+            if (recipe == null) return null;
+            return pendingDinerOrders.Find(o => !o.isServed && o.customer != null && o.recipe != null && o.recipe.recipeID == recipe.recipeID);
+        }
+
+        public void FulfillDinerOrder(DinerOrderInfo order, DishInstance dish)
+        {
+            if (order == null) return;
+            order.isServed = true;
+            order.deliveredDish = dish;
+
+            bool allServed = true;
+            foreach (var o in pendingDinerOrders)
+            {
+                if (!o.isServed)
+                {
+                    allServed = false;
+                    break;
+                }
+            }
+
+            if (allServed)
+            {
+                tableState = TableState.Eating;
+            }
+        }
+
+        public void RemoveDinerOrder(CustomerController customer)
+        {
+            if (customer == null) return;
+            pendingDinerOrders.RemoveAll(o => o.customer == customer);
+            if (pendingDinerOrders.Count == 0 && tableState == TableState.WaitingFood)
+            {
+                currentOrder = null;
+            }
+        }
+
         public void SetWaitingOrder(RecipeSO order)
         {
             currentOrder = order;
             tableState = TableState.WaitingFood;
+            if (currentCustomer != null)
+            {
+                RegisterDinerOrder(currentCustomer, order);
+            }
         }
 
         public void PlaceDish(DishInstance dish)
@@ -321,6 +417,7 @@ namespace VillaDelChef.Restaurant
 
             currentOrder = null;
             currentCustomer = null;
+            pendingDinerOrders.Clear();
             isReserved = false;
             isCleaningReserved = false;
             needsCleaning = false;

@@ -118,12 +118,52 @@ namespace VillaDelChef.NPC
                 EconomyManager.Instance.SpendCoins(totalCost);
             }
 
-            stockMap[item.itemID] = currentStock - amount;
-
-            // Add to inventory
-            if (item.isInventoryItem && InventoryManager.Instance != null)
+            // F05: Entrega garantizada para ingredientes y objetos colocables con reversión si falla
+            if (item.isInventoryItem)
             {
-                InventoryManager.Instance.AddItem(item.itemID, amount);
+                if (InventoryManager.Instance != null)
+                {
+                    InventoryManager.Instance.AddItem(item.itemID, amount);
+                }
+            }
+            else
+            {
+                // Es un objeto colocable (Mobiliario o Estación)
+                FurnitureSO furn = Resources.Load<FurnitureSO>($"Furniture/{item.itemID}") 
+                                   ?? Resources.Load<FurnitureSO>(item.itemID);
+
+                if (furn != null)
+                {
+                    if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
+                    {
+                        if (Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace == null)
+                        {
+                            Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace = new List<string>();
+                        }
+                        for (int i = 0; i < amount; i++)
+                        {
+                            Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace.Add(furn.furnitureID);
+                        }
+                    }
+
+                    if (Building.BuildManager.Instance != null)
+                    {
+                        Building.BuildManager.Instance.SelectFurnitureToBuild(furn);
+                    }
+
+                    UI.FloatingTextManager.Instance?.Show($"Adquirido: {furn.furnitureName}", transform.position + Vector3.up * 1f, Color.cyan);
+                }
+                else
+                {
+                    // Reversión atómica si el objeto colocable no se puede resolver
+                    if (EconomyManager.Instance != null)
+                    {
+                        EconomyManager.Instance.AddCoins(totalCost);
+                    }
+                    stockMap[item.itemID] = currentStock;
+                    Debug.LogError($"[VendorController] Fallo al entregar objeto colocable {item.itemID}. Compra revertida.");
+                    return false;
+                }
             }
 
             SaveToCurrentSave();

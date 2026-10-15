@@ -198,14 +198,34 @@ namespace VillaDelChef.Workers
             foreach (var obj in BuildManager.Instance.activeFurniture)
             {
                 Table table = obj as Table;
-                if (table != null && table.currentOrder != null && table.servedDish == null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied))
+                if (table != null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied))
                 {
-                    DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(table.currentOrder);
-                    if (readyDish != null && !readyDish.isReserved)
+                    // F08: Priorizar revisión de comensales individuales del grupo
+                    if (table.pendingDinerOrders != null && table.pendingDinerOrders.Count > 0)
                     {
-                        matchingTable = table;
-                        matchingDish = readyDish;
-                        return true;
+                        foreach (var dinerOrder in table.pendingDinerOrders)
+                        {
+                            if (dinerOrder != null && !dinerOrder.isServed && dinerOrder.recipe != null && dinerOrder.customer != null)
+                            {
+                                DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(dinerOrder.recipe);
+                                if (readyDish != null && !readyDish.isReserved)
+                                {
+                                    matchingTable = table;
+                                    matchingDish = readyDish;
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                    else if (table.currentOrder != null && table.servedDish == null)
+                    {
+                        DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(table.currentOrder);
+                        if (readyDish != null && !readyDish.isReserved)
+                        {
+                            matchingTable = table;
+                            matchingDish = readyDish;
+                            return true;
+                        }
                     }
                 }
             }
@@ -282,26 +302,39 @@ namespace VillaDelChef.Workers
                 yield break;
             }
 
-            // Verify customer and order state before delivering
-            bool canDeliver = false;
-            if (targetTable != null && targetTable.currentCustomer != null)
+            // F08: Encontrar el comensal específico al que le corresponde el plato
+            CustomerController targetCustomer = null;
+            Table.DinerOrderInfo matchingDinerOrder = null;
+
+            if (targetTable != null && carryingDish != null && carryingDish.recipeData != null)
             {
-                var cust = targetTable.currentCustomer;
-                if (cust.currentState == CustomerState.WaitingForFood &&
-                    targetTable.currentOrder != null &&
-                    carryingDish != null &&
-                    carryingDish.recipeData != null &&
-                    targetTable.currentOrder.recipeID == carryingDish.recipeData.recipeID)
+                matchingDinerOrder = targetTable.FindPendingOrderForRecipe(carryingDish.recipeData);
+                if (matchingDinerOrder != null && matchingDinerOrder.customer != null)
                 {
-                    canDeliver = true;
+                    targetCustomer = matchingDinerOrder.customer;
                 }
+                else if (targetTable.currentCustomer != null)
+                {
+                    targetCustomer = targetTable.currentCustomer;
+                }
+            }
+
+            bool canDeliver = false;
+            if (targetCustomer != null && targetCustomer.currentState == CustomerState.WaitingForFood)
+            {
+                canDeliver = true;
             }
 
             if (canDeliver)
             {
-                bool accepted = targetTable.currentCustomer.ReceiveDish(carryingDish);
+                bool accepted = targetCustomer.ReceiveDish(carryingDish);
                 if (accepted)
                 {
+                    if (matchingDinerOrder != null)
+                    {
+                        targetTable.FulfillDinerOrder(matchingDinerOrder, carryingDish);
+                    }
+
                     if (animator != null && animator.enabled)
                     {
                         animator.SetTrigger("Serve");
@@ -371,8 +404,19 @@ namespace VillaDelChef.Workers
             if (!reached)
             {
                 // Abort cleaning if table unreachable
-                targetTable.isCleaningReserved = false;
+                if (targetTable != null) targetTable.isCleaningReserved = false;
                 currentlyReservedTable = null;
+                currentState = WorkerState.Idle;
+                activeTaskRoutine = null;
+                yield break;
+            }
+
+            // Si la mesa fue limpiada manualmente por el jugador o destruida mientras caminaba:
+            if (targetTable == null || (!targetTable.needsCleaning && targetTable.tableState != TableState.Dirty))
+            {
+                currentlyReservedTable = null;
+                currentState = WorkerState.ReturningToIdle;
+                yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -400,10 +444,17 @@ namespace VillaDelChef.Workers
             Vector2Int startGrid = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : Vector2Int.zero;
             List<Vector2Int> path = GridPathfinding.FindPath(startGrid, targetGrid);
 
-            if (path == null || path.Count == 0)
+            if (path == null)
             {
                 Debug.LogWarning($"[WorkerController] No se encontró ruta transitable desde {startGrid} hasta {targetGrid}. Tarea cancelada sin teletransporte.");
                 onComplete?.Invoke(false);
+                yield break;
+            }
+
+            if (path.Count == 0)
+            {
+                // F16: Ya se encuentra en el destino o en la casilla de interacción
+                onComplete?.Invoke(true);
                 yield break;
             }
 

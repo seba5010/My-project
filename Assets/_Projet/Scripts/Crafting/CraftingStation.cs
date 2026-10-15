@@ -145,29 +145,14 @@ namespace VillaDelChef.Crafting
         {
             if (currentState != CraftingState.ReadyToCollect || currentRecipe == null) return false;
 
-            int amount = currentRecipe.resultAmount;
-            string itemID = currentRecipe.resultIngredient != null ? currentRecipe.resultIngredient.ingredientID : currentRecipe.craftID;
-
-            if (InventoryManager.Instance != null && currentRecipe.resultIngredient != null)
-            {
-                InventoryManager.Instance.AddItem(currentRecipe.resultIngredient.ingredientID, amount);
-            }
-
-            if (ProgressionManager.Instance != null && currentRecipe.experienceReward > 0)
-            {
-                ProgressionManager.Instance.AddExperience(currentRecipe.experienceReward);
-            }
-
-            GameEvents.TriggerCraftCollected(this, currentRecipe, amount);
-            GameEvents.TriggerQuestProgressMade(QuestType.CraftItems, currentRecipe.craftID, amount);
-
-            VillaDelChef.UI.FloatingTextManager.Instance?.ShowSuccess($"+{amount} {currentRecipe.recipeName}", transform.position + Vector3.up * 0.8f);
-            if (currentRecipe.experienceReward > 0)
-            {
-                VillaDelChef.UI.FloatingTextManager.Instance?.ShowXP(currentRecipe.experienceReward, transform.position + Vector3.up * 1.1f);
-            }
-
-            Debug.Log($"[CraftingStation] Recolectado {amount}x {currentRecipe.recipeName}. Recompensa: +{currentRecipe.experienceReward} XP");
+            // F09: Guardar variables locales y resetear estado a Idle PRIMERO,
+            // antes de que cualquier listener o guardado síncrono pueda duplicar la recolección
+            CraftingRecipeSO recipe = currentRecipe;
+            int amount = recipe.resultAmount;
+            string recipeName = recipe.recipeName;
+            int xp = recipe.experienceReward;
+            IngredientSO result = recipe.resultIngredient;
+            string craftId = recipe.craftID;
 
             currentRecipe = null;
             currentState = CraftingState.Idle;
@@ -175,8 +160,28 @@ namespace VillaDelChef.Crafting
             totalCraftTime = 0f;
             craftStartTimestampUTC = 0;
             craftFinishTimestampUTC = 0;
-
             UpdateVisuals();
+
+            if (InventoryManager.Instance != null && result != null)
+            {
+                InventoryManager.Instance.AddItem(result.ingredientID, amount);
+            }
+
+            if (ProgressionManager.Instance != null && xp > 0)
+            {
+                ProgressionManager.Instance.AddExperience(xp);
+            }
+
+            GameEvents.TriggerCraftCollected(this, recipe, amount);
+            GameEvents.TriggerQuestProgressMade(QuestType.CraftItems, craftId, amount);
+
+            VillaDelChef.UI.FloatingTextManager.Instance?.ShowSuccess($"+{amount} {recipeName}", transform.position + Vector3.up * 0.8f);
+            if (xp > 0)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowXP(xp, transform.position + Vector3.up * 1.1f);
+            }
+
+            Debug.Log($"[CraftingStation] Recolectado {amount}x {recipeName}. Recompensa: +{xp} XP");
             CraftingManager.Instance?.SaveToCurrentSave();
             return true;
         }

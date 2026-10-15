@@ -118,7 +118,7 @@ namespace VillaDelChef.Building
         {
             if (GridManager.Instance != null)
             {
-                GridManager.Instance.SetOccupancy(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, null, false);
+                GridManager.Instance.ClearOccupancyForObject(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this);
             }
         }
 

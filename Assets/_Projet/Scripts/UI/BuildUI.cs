@@ -168,10 +168,16 @@ namespace VillaDelChef.UI
                 Destroy(child.gameObject);
             }
 
+            int currentLevel = VillaDelChef.Progression.ProgressionManager.Instance != null 
+                ? VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel 
+                : 1;
+
             foreach (var item in catalogItems)
             {
                 if (item == null) continue;
                 if (!MatchesFilter(item, currentFilter)) continue;
+
+                bool isLocked = item.unlockLevel > currentLevel;
 
                 GameObject card = furnitureCardPrefab != null ? Instantiate(furnitureCardPrefab, itemsContainer) : new GameObject(item.furnitureName);
                 if (furnitureCardPrefab == null)
@@ -180,7 +186,9 @@ namespace VillaDelChef.UI
                     RectTransform crt = card.AddComponent<RectTransform>();
                     crt.sizeDelta = new Vector2(130, 130);
                     Image cBg = card.AddComponent<Image>();
-                    cBg.color = new Color(0.20f, 0.16f, 0.12f, 0.92f);
+                    cBg.color = isLocked 
+                        ? new Color(0.12f, 0.10f, 0.08f, 0.85f)
+                        : new Color(0.20f, 0.16f, 0.12f, 0.92f);
 
                     // Icon
                     GameObject iconGO = new GameObject("Icon");
@@ -192,6 +200,7 @@ namespace VillaDelChef.UI
                     Image iconImg = iconGO.AddComponent<Image>();
                     iconImg.sprite = item.shopIcon;
                     iconImg.preserveAspect = true;
+                    if (isLocked) iconImg.color = new Color(0.5f, 0.5f, 0.5f, 0.65f);
 
                     // Name
                     GameObject nameGO = new GameObject("NameText");
@@ -207,9 +216,9 @@ namespace VillaDelChef.UI
                     nt.fontSize = 11;
                     nt.fontStyle = FontStyle.Bold;
                     nt.alignment = TextAnchor.MiddleCenter;
-                    nt.color = new Color(0.95f, 0.90f, 0.80f);
+                    nt.color = isLocked ? new Color(0.6f, 0.55f, 0.5f) : new Color(0.95f, 0.90f, 0.80f);
 
-                    // Price
+                    // Price / Lock Level Badge
                     GameObject priceGO = new GameObject("PriceText");
                     priceGO.transform.SetParent(card.transform, false);
                     RectTransform prt = priceGO.AddComponent<RectTransform>();
@@ -218,17 +227,31 @@ namespace VillaDelChef.UI
                     prt.offsetMin = Vector2.zero;
                     prt.offsetMax = Vector2.zero;
                     Text pt = priceGO.AddComponent<Text>();
-                    pt.text = Economy.ChileanCurrency.FormatCompact(item.cost);
                     pt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                     pt.fontSize = 12;
                     pt.fontStyle = FontStyle.Bold;
                     pt.alignment = TextAnchor.MiddleCenter;
-                    pt.color = new Color(1f, 0.85f, 0.35f);
+
+                    if (isLocked)
+                    {
+                        pt.text = $"🔒 Nivel {item.unlockLevel}";
+                        pt.color = new Color(0.9f, 0.35f, 0.35f);
+                    }
+                    else
+                    {
+                        pt.text = Economy.ChileanCurrency.FormatCompact(item.cost);
+                        pt.color = new Color(1f, 0.85f, 0.35f);
+                    }
                 }
 
                 Button selectBtn = card.GetComponent<Button>() ?? card.AddComponent<Button>();
                 selectBtn.onClick.AddListener(() =>
                 {
+                    if (isLocked)
+                    {
+                        FloatingTextManager.Instance?.Show($"¡Requiere Nivel {item.unlockLevel}!", Vector3.zero, Color.red);
+                        return;
+                    }
                     BuildManager.Instance?.SelectFurnitureToBuild(item);
                 });
             }

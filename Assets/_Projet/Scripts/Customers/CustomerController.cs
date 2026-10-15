@@ -68,6 +68,11 @@ namespace VillaDelChef.Customers
             assignedChair = null;
             orderedDish = null;
             currentPath = null;
+            // F23: Limpiar estado de grupo al salir del pool
+            isPartyMember = false;
+            partyController = null;
+            transform.SetParent(null);
+
             if (characterRenderer != null) characterRenderer.color = Color.white;
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
@@ -88,6 +93,12 @@ namespace VillaDelChef.Customers
             ReleaseTableReference();
             orderedDish = null;
             currentPath = null;
+
+            // F23: Resetear pertenencia grupal y desvincular del transform de grupo
+            isPartyMember = false;
+            partyController = null;
+            transform.SetParent(null);
+
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
             if (animator != null && animator.enabled)
@@ -128,11 +139,12 @@ namespace VillaDelChef.Customers
             }
         }
 
-        public void Setup(CustomerSO behaviorData, CharacterSO friendAppearance, Vector2Int spawnGrid, Vector2Int exitGrid)
+        public void Setup(CustomerSO behaviorData, CharacterSO friendAppearance, Vector2Int spawnGrid, Vector2Int exitGrid, bool asParty = false)
         {
             customerData = behaviorData;
             characterAppearance = friendAppearance;
             exitGridPos = exitGrid;
+            isPartyMember = asParty;
 
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
@@ -165,6 +177,8 @@ namespace VillaDelChef.Customers
 
             transform.position = GridManager.Instance != null ? GridManager.Instance.GridToWorld(spawnGrid) : (Vector3)(Vector2)spawnGrid;
             currentState = CustomerState.Entering;
+
+            // F07: Si es miembro de un grupo, el CustomerPartyController gestiona la mesa y sillas; no arranca el ciclo solitario
             if (!isPartyMember)
             {
                 StartCoroutine(CustomerLifecycleRoutine());
@@ -173,7 +187,7 @@ namespace VillaDelChef.Customers
 
         public void Setup(CustomerSO data, Vector2Int spawnGrid, Vector2Int exitGrid)
         {
-            Setup(data, null, spawnGrid, exitGrid);
+            Setup(data, null, spawnGrid, exitGrid, false);
         }
 
         private IEnumerator CustomerLifecycleRoutine()
@@ -288,7 +302,7 @@ namespace VillaDelChef.Customers
 
             if (assignedTable != null)
             {
-                assignedTable.SetWaitingOrder(orderedDish);
+                assignedTable.RegisterDinerOrder(this, orderedDish);
             }
 
             // 4. Waiting for Food
@@ -307,6 +321,10 @@ namespace VillaDelChef.Customers
                 currentPatience -= Time.deltaTime;
                 if (currentPatience <= 0f)
                 {
+                    if (assignedTable != null)
+                    {
+                        assignedTable.RemoveDinerOrder(this);
+                    }
                     if (orderBubble != null) orderBubble.SetActive(false);
                     if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
                     int repPenalty = (customerData != null) ? customerData.reputationPenalty : 2;
@@ -534,11 +552,19 @@ namespace VillaDelChef.Customers
             Vector2Int startGrid = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : Vector2Int.zero;
             currentPath = GridPathfinding.FindPath(startGrid, targetGrid);
 
-            if (currentPath == null || currentPath.Count == 0)
+            if (currentPath == null)
             {
                 Debug.LogWarning($"[CustomerController] No se encontró ruta caminable desde {startGrid} hasta {targetGrid}. Deteniendo movimiento sin teletransporte.");
                 if (animator != null && animator.enabled) animator.SetFloat("Speed", 0f);
                 onComplete?.Invoke(false);
+                yield break;
+            }
+
+            if (currentPath.Count == 0)
+            {
+                // F16: Ya se encuentra en el destino o en el punto de interacción alcanzable
+                if (animator != null && animator.enabled) animator.SetFloat("Speed", 0f);
+                onComplete?.Invoke(true);
                 yield break;
             }
 

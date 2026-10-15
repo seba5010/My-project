@@ -18,6 +18,32 @@ namespace VillaDelChef.Save
         public int gridY;
         public int rotationDegrees;
         public bool isDirty = false;
+        public string instanceID = "";
+    }
+
+    [Serializable]
+    public class CookingStationSaveEntry
+    {
+        public string stationID;
+        public int gridX;
+        public int gridY;
+        public string currentRecipeID;
+        public float currentTimer;
+        public float totalTimer;
+        public bool isCooking;
+        public bool isReadyToCollect;
+        public long startTimestampSeconds;
+        public long finishTimestampSeconds;
+    }
+
+    [Serializable]
+    public class ReadyDishSaveEntry
+    {
+        public string recipeID;
+        public string appliedDressingID;
+        public float dressingTipBonus;
+        public float heatLevel = 1.0f;
+        public int slotIndex;
     }
 
     [Serializable]
@@ -134,8 +160,14 @@ namespace VillaDelChef.Save
         // Recipes unlocked
         public List<string> unlockedRecipes = new List<string>();
 
-        // Placed Furniture
+        // Placed Furniture & Layout
+        public bool hasSavedFurnitureLayout = false;
         public List<PlacedFurnitureData> placedFurniture = new List<PlacedFurnitureData>();
+        public List<string> pendingFurnitureToPlace = new List<string>();
+
+        // Kitchen Live Stations & Delivery Counter
+        public List<CookingStationSaveEntry> activeCookingStations = new List<CookingStationSaveEntry>();
+        public List<ReadyDishSaveEntry> deliveryCounterDishes = new List<ReadyDishSaveEntry>();
 
         // Crop plots
         public List<CropPlotData> cropPlots = new List<CropPlotData>();

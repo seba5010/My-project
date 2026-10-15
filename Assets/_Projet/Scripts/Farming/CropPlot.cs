@@ -144,21 +144,29 @@ namespace VillaDelChef.Farming
         {
             if (currentState != PlotState.ReadyToHarvest || plantedCrop == null) return;
 
-            // Add harvested ingredients to inventory
-            if (InventoryManager.Instance != null && plantedCrop.harvestIngredient != null)
-            {
-                InventoryManager.Instance.AddItem(plantedCrop.harvestIngredient.ingredientID, plantedCrop.harvestAmount);
-            }
-
-            GameEvents.TriggerCropHarvested(this, plantedCrop, plantedCrop.harvestAmount);
-            GameEvents.TriggerQuestProgressMade(QuestType.HarvestCrops, plantedCrop.cropID, plantedCrop.harvestAmount);
-
-            VillaDelChef.UI.FloatingTextManager.Instance?.ShowSuccess($"+{plantedCrop.harvestAmount} {plantedCrop.cropName}", transform.position + Vector3.up * 0.5f);
+            // F10: Guardar datos en variables locales y vaciar la parcela PRIMERO,
+            // antes de que cualquier evento síncrono pueda capturar o persistir el estado.
+            CropSO crop = plantedCrop;
+            int amount = crop.harvestAmount;
+            IngredientSO ingredient = crop.harvestIngredient;
+            string cropId = crop.cropID;
+            string cropName = crop.cropName;
 
             plantedCrop = null;
             plantTimestampSeconds = 0;
             currentState = PlotState.Empty;
             UpdateVisuals();
+
+            // Agregar ingredientes recolectados al inventario
+            if (InventoryManager.Instance != null && ingredient != null)
+            {
+                InventoryManager.Instance.AddItem(ingredient.ingredientID, amount);
+            }
+
+            GameEvents.TriggerCropHarvested(this, crop, amount);
+            GameEvents.TriggerQuestProgressMade(QuestType.HarvestCrops, cropId, amount);
+
+            VillaDelChef.UI.FloatingTextManager.Instance?.ShowSuccess($"+{amount} {cropName}", transform.position + Vector3.up * 0.5f);
         }
 
         private void UpdateVisuals()

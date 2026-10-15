@@ -252,11 +252,44 @@ Leyenda:
 
 ---
 
-## FASE 7.1 — Customer Parties & Mesas por Grupo [DISEÑO APROBADO — PENDIENTE]
-- [ ] Implementación de `CustomerPartyController` y gestión de grupos (1, 2, 3, 4, 5+ comensales).
-- [ ] Mesas por capacidad y asignación de la mesa más pequeña compatible.
-- [ ] Exclusión de comensales desconocidos en la misma mesa.
-- [ ] Consumo y facturación consolidada por grupo.
+## FASE 7.1 — Customer Parties & Mesas por Grupo [IMPLEMENTADO]
+- [x] Implementación de `CustomerPartyController` y gestión de grupos (1, 2, 3, 4 comensales) con pooling limpio (`OnReturnToPool`).
+- [x] Mesas por capacidad física y asignación dinámica (`Table.maxDinersCapacity`, detección de sillas contiguas).
+- [x] Exclusión de comensales ajenos en mesa ocupada o reservada por grupo.
+- [x] Pedidos individuales por asiento (`DinerOrderInfo`) y servicio coordinado por `WorkerController`.
+- [x] Cobro, XP y limpieza integrada al retirarse el grupo.
+
+---
+
+## FASE 7.2 — Reparación Integral de Auditoría (F01–F28) [IMPLEMENTADO]
+- [x] F01: Aislamiento del singleton `SaveManager` en GameObject dedicado `SaveManager_Persistent`.
+- [x] F02: Fallback controlado para pooling de clientes nulo sin excepciones de spawn.
+- [x] F03: Sangría YAML estandarizada (2 espacios) en CharacterSO de Friends.
+- [x] F04: Captura y restauración completa del layout de mobiliario en `BuildManager` con `PlacedFurnitureData`.
+- [x] F05: Entrega transaccional de mobiliario comprado en comerciantes a `BuildManager.SelectFurnitureToBuild`.
+- [x] F06: Fábrica funcional de mobiliario con colliders y componentes especializados en `BuildManager`.
+- [x] F07: Supresión de corrutina individual en comensales de grupo para evitar carreras.
+- [x] F08: Pedidos por asiento en `Table.cs` y entrega exacta al comensal destinatario por el camarero.
+- [x] F09: Completadas las 6 recetas de crafting vacías con ingredientes, estaciones, iconos y balance.
+- [x] F10: Transición atómica de `CropPlot` a `Empty` antes de emitir evento de cosecha.
+- [x] F11: Recalibración de origen local en `FoodMotionAnimator` al cambiar de padre.
+- [x] F12: Separación de componentes especializados (`MicrowaveStation`, `ColdStorageStation`, `WashStation`) e incorporación de freidora en layout.
+- [x] F13: Persistencia de estaciones de cocina (`CookingStationSaveEntry`) y platos en mostrador (`ReadyDishSaveEntry`).
+- [x] F14: Reemplazo atómico con validación de JSON en `SaveManager` (`.tmp` -> `.bak` -> `.json`).
+- [x] F15: Desvinculación y auto-detección sincronizada de sillas y mesas al moverlas en `BuildManager`.
+- [x] F16: Ruta vacía (`start == end`) tratada como llegada inmediata exitosa en `GridPathfinding`.
+- [x] F17: Búsqueda exhaustiva entre todos los vecinos transitables del perímetro si el destino está bloqueado.
+- [x] F18: Rotación por clic derecho consumida exactamente una vez sin duplicación en `TouchInputManager`.
+- [x] F19: Limpieza manual directa en `Table.Interact()` coordinada con reservas del camarero.
+- [x] F20: Registro de ocupación de tiendas estáticas en la grilla (`GridManager.SetOccupancy`).
+- [x] F21: Verificación de espacio libre en mostrador antes de recalentar platos conservados.
+- [x] F22: Sincronización autoritativa de frescura en `SaveManager.SaveGame` mediante `PreservationManager.SyncToSave`.
+- [x] F23: Limpieza total de estado de grupo (`isPartyMember`, `partyController`) al devolver al pool.
+- [x] F24: Restricción y feedback visual de `unlockLevel` en `BuildUI` y `BuildManager`.
+- [x] F25: Autosave periódico configurable (60s) con bandera `isSaveDirty`.
+- [x] F26: Estandarización de `CURRENT_SAVE_VERSION = 4` y alineación de documentación.
+- [x] F27: Verificación de referencias de clips de Andrea contra `movimientos_rnormal_normalized.png.meta` (64 frames íntegros).
+- [x] F28: Contrato Point/PPU 16 uniforme en hojas Friends verificado.
 
 ---
 

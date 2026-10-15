@@ -19,6 +19,7 @@ using VillaDelChef.NPC;
 using VillaDelChef.Farming;
 using VillaDelChef.Restaurant;
 using VillaDelChef.Crafting;
+using VillaDelChef.Preservation;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.EditorTools
@@ -772,6 +773,7 @@ namespace VillaDelChef.EditorTools
             SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(14, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png");
             SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(8, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png");
             SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(17, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_industrial.png");
+            SpawnEditorCookingStation(stationsRoot, "Freidora Profesional", "station_freidora", StationType.Freidora, new Vector2Int(11, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_fryer_basket.png");
             SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(20, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_microwave.png");
             SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(23, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png");
             SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(23, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_freezer.png");
@@ -908,11 +910,41 @@ namespace VillaDelChef.EditorTools
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
             col.size = new Vector2(2f, 2f);
 
-            CookingStation station = go.AddComponent<CookingStation>();
-            station.stationType = type;
-            station.gridPosition = gridPos;
-            station.furnitureData = Resources.Load<FurnitureSO>($"Furniture/{soId}");
-            station.stationData = Resources.Load<StationSO>($"Stations/station_{type.ToString().ToLower()}");
+            var furnSO = Resources.Load<FurnitureSO>($"Furniture/{soId}");
+            var stationSO = Resources.Load<StationSO>($"Stations/station_{type.ToString().ToLower()}");
+
+            if (type == StationType.Microondas)
+            {
+                var micro = go.AddComponent<MicrowaveStation>();
+                micro.gridPosition = gridPos;
+                micro.furnitureData = furnSO;
+                micro.stationData = stationSO;
+                micro.stationRenderer = sr;
+            }
+            else if (type == StationType.Refrigerador || type == StationType.Congelador)
+            {
+                var cold = go.AddComponent<ColdStorageStation>();
+                cold.gridPosition = gridPos;
+                cold.furnitureData = furnSO;
+                cold.stationData = stationSO;
+                cold.stationRenderer = sr;
+            }
+            else if (type == StationType.Fregadero)
+            {
+                var wash = go.AddComponent<WashStation>();
+                wash.gridPosition = gridPos;
+                wash.furnitureData = furnSO;
+                wash.stationData = stationSO;
+                wash.stationRenderer = sr;
+            }
+            else
+            {
+                CookingStation station = go.AddComponent<CookingStation>();
+                station.stationType = type;
+                station.gridPosition = gridPos;
+                station.furnitureData = furnSO;
+                station.stationData = stationSO;
+            }
         }
 
         private static void SpawnEditorDeliveryCounter(GameObject parent, string soId, Vector2Int gridPos, string spritePath)

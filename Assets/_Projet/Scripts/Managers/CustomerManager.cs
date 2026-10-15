@@ -218,7 +218,7 @@ namespace VillaDelChef.Managers
             return notInRestaurant[Random.Range(0, notInRestaurant.Count)];
         }
 
-        public CustomerController CreateSingleCustomerInstance()
+        public CustomerController CreateSingleCustomerInstance(bool asPartyMember = false)
         {
             if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
             {
@@ -232,23 +232,28 @@ namespace VillaDelChef.Managers
             CharacterSO selectedFriend = SelectEligibleFriendAppearance();
 
             Vector3 spawnPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(entranceGridPos) : (Vector3)(Vector2)entranceGridPos;
-            GameObject cObj;
+            GameObject cObj = null;
 
             if (ObjectPoolManager.Instance != null)
             {
                 cObj = ObjectPoolManager.Instance.Spawn("Customers", spawnPos, Quaternion.identity, customerPrefab);
             }
-            else if (customerPrefab != null)
+            
+            if (cObj == null && customerPrefab != null)
             {
                 cObj = Instantiate(customerPrefab, spawnPos, Quaternion.identity);
             }
-            else
+
+            // F02: Fallback dinámico funcional si el prefab es nulo o el pool devuelve null
+            if (cObj == null)
             {
                 string namePrefix = (selectedFriend != null) ? selectedFriend.displayName : selectedType.customerTitle;
                 cObj = new GameObject("Customer_" + namePrefix);
                 cObj.transform.position = spawnPos;
                 SpriteRenderer sr = cObj.AddComponent<SpriteRenderer>();
                 sr.sortingOrder = 5;
+                CircleCollider2D col = cObj.AddComponent<CircleCollider2D>();
+                col.radius = 0.35f;
             }
 
             CustomerController controller = cObj.GetComponent<CustomerController>();
@@ -258,14 +263,15 @@ namespace VillaDelChef.Managers
             }
 
             activeCustomers.Add(controller);
-            controller.Setup(selectedType, selectedFriend, entranceGridPos, exitGridPos);
+            // F07: Pasar asPartyMember para suprimir CustomerLifecycleRoutine individual
+            controller.Setup(selectedType, selectedFriend, entranceGridPos, exitGridPos, asPartyMember);
             GameEvents.TriggerCustomerArrived(controller);
             return controller;
         }
 
         public void SpawnCustomer()
         {
-            CreateSingleCustomerInstance();
+            CreateSingleCustomerInstance(asPartyMember: false);
         }
 
         public void SpawnCustomerParty(int partySize)
@@ -276,7 +282,8 @@ namespace VillaDelChef.Managers
             List<CustomerController> partyMembers = new List<CustomerController>();
             for (int i = 0; i < partySize; i++)
             {
-                CustomerController c = CreateSingleCustomerInstance();
+                // F07: Los miembros del party se crean explícitamente con asPartyMember = true
+                CustomerController c = CreateSingleCustomerInstance(asPartyMember: true);
                 if (c != null)
                 {
                     partyMembers.Add(c);

@@ -199,11 +199,7 @@ namespace VillaDelChef.PlayerInput
 
                 if (mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame)
                 {
-                    if (!isRightPan && mouse.rightButton.wasPressedThisFrame && BuildManager.Instance != null && BuildManager.Instance.isBuildMode)
-                    {
-                        BuildManager.Instance.RotateSelection();
-                    }
-                    else
+                    if (isRightPan || isMiddlePan)
                     {
                         mousePanStartPos = mousePos;
                         isMousePanDragging = true;
@@ -389,11 +385,7 @@ namespace VillaDelChef.PlayerInput
 
             if (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
             {
-                if (!isRightPan && Input.GetMouseButtonDown(1) && BuildManager.Instance != null && BuildManager.Instance.isBuildMode)
-                {
-                    BuildManager.Instance.RotateSelection();
-                }
-                else
+                if (isRightPan || isMiddlePan)
                 {
                     mousePanStartPos = Input.mousePosition;
                     isMousePanDragging = true;

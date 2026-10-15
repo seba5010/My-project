@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using VillaDelChef.Core;
@@ -30,6 +31,7 @@ namespace VillaDelChef.Save
             private set => _instance = value;
         }
 
+        public const int CURRENT_SAVE_VERSION = 4;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -38,6 +40,16 @@ namespace VillaDelChef.Save
         public SaveData SaveData => currentSaveData;
         public long OfflineSecondsElapsed { get; private set; }
         public bool RestoredFromBackup { get; private set; } = false;
+
+        [Header("Autosave Settings")]
+        public float autosaveIntervalSeconds = 60f;
+        private bool isSaveDirty = false;
+        private Coroutine autosaveCoroutine;
+
+        public void MarkDirty()
+        {
+            isSaveDirty = true;
+        }
 
         public static bool HasSaveFile()
         {
@@ -49,6 +61,20 @@ namespace VillaDelChef.Save
         {
             if (_instance == null)
             {
+                // F01: Si este componente está adjunto a un GameObject compartido con otros managers o con un transform.parent,
+                // creamos un GameObject persistente dedicado exclusivo para SaveManager, evitando arrastrar sistemas de escena con DontDestroyOnLoad.
+                bool isSharedObject = (transform.parent != null) || (GetComponents<MonoBehaviour>().Length > 1);
+                if (isSharedObject)
+                {
+                    var persistentGO = new GameObject("SaveManager_Persistent");
+                    _instance = persistentGO.AddComponent<SaveManager>();
+                    DontDestroyOnLoad(persistentGO);
+                    _instance.saveFilePath = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+                    _instance.LoadOrCreateData();
+                    Destroy(this);
+                    return;
+                }
+
                 _instance = this;
                 DontDestroyOnLoad(gameObject);
                 saveFilePath = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
@@ -56,13 +82,34 @@ namespace VillaDelChef.Save
             }
             else if (_instance != this)
             {
-                Destroy(gameObject);
+                // F01: Destruir ÚNICAMENTE este componente duplicado, NUNCA Destroy(gameObject) en un objeto compartido
+                Destroy(this);
             }
         }
 
         private void Start()
         {
-            Application.targetFrameRate = currentSaveData.targetFrameRate;
+            if (currentSaveData != null)
+            {
+                Application.targetFrameRate = currentSaveData.targetFrameRate;
+            }
+            if (autosaveCoroutine == null)
+            {
+                autosaveCoroutine = StartCoroutine(AutosaveLoop());
+            }
+        }
+
+        private System.Collections.IEnumerator AutosaveLoop()
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(autosaveIntervalSeconds);
+                if (isSaveDirty && currentSaveData != null && currentSaveData.hasStartedGame)
+                {
+                    SaveGame();
+                    isSaveDirty = false;
+                }
+            }
         }
 
         private void OnApplicationPause(bool pauseStatus)
@@ -195,13 +242,45 @@ namespace VillaDelChef.Save
                 SaveGame();
                 Debug.Log($"[SaveManager] Migración a v3 completada. prologueCompleted={data.prologueCompleted}, playerName={data.playerName}");
             }
+
+            if (data.saveVersion < CURRENT_SAVE_VERSION)
+            {
+                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 4: Persistencia y Mobiliario)...");
+                if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
+                if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
+                if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
+                if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+
+                data.saveVersion = CURRENT_SAVE_VERSION;
+                SaveGame();
+                Debug.Log($"[SaveManager] Migración a v{CURRENT_SAVE_VERSION} completada con éxito.");
+            }
         }
 
         public void SaveGame()
         {
             if (currentSaveData == null) return;
 
-            // Sync dynamic subsystems before serialization
+            // F22: Sincronizar temporizadores de frescura y descomposición antes de serializar
+            if (VillaDelChef.Managers.PreservationManager.Instance != null)
+            {
+                VillaDelChef.Managers.PreservationManager.Instance.SyncToSave();
+            }
+
+            // F04: Sincronizar mobiliario colocado en grilla
+            if (VillaDelChef.Building.BuildManager.Instance != null)
+            {
+                VillaDelChef.Building.BuildManager.Instance.PopulateSaveData(currentSaveData);
+            }
+
+            // F13: Sincronizar estaciones de cocina y mostrador de platos preparados
+            VillaDelChef.Cooking.CookingStation.PopulateAllStationsSaveData(currentSaveData);
+            if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
+            {
+                VillaDelChef.Restaurant.DeliveryCounter.Instance.PopulateSaveData(currentSaveData);
+            }
+
+            // Sincronizar subsistemas adicionales
             if (VillaDelChef.Managers.CraftingManager.Instance != null)
             {
                 VillaDelChef.Managers.CraftingManager.Instance.PopulateSaveData(currentSaveData);
@@ -219,24 +298,54 @@ namespace VillaDelChef.Save
             {
                 string json = JsonUtility.ToJson(currentSaveData, true);
 
-                // 1. Write to temporary file
+                // 1. F14: Escribir a archivo temporal y validar integridad
                 File.WriteAllText(tempPath, json);
 
-                // 2. Backup existing save if present AND not recovering from backup
-                // (Si acabamos de restaurar desde backup, no sobreescribir el backup con el main corrupto anterior)
-                if (!RestoredFromBackup && File.Exists(saveFilePath))
+                var validationCheck = JsonUtility.FromJson<SaveData>(File.ReadAllText(tempPath));
+                if (validationCheck == null)
                 {
-                    File.Copy(saveFilePath, backupPath, true);
+                    throw new IOException("Fallo de validación de integridad en archivo temporal guardado.");
                 }
 
-                // 3. Atomically replace main file
-                File.Copy(tempPath, saveFilePath, true);
-                File.Delete(tempPath);
+                // 2. F14: Actualizar backup previo si existe save principal válido
+                if (!RestoredFromBackup && File.Exists(saveFilePath))
+                {
+                    try
+                    {
+                        File.Copy(saveFilePath, backupPath, true);
+                    }
+                    catch (Exception bEx)
+                    {
+                        Debug.LogWarning($"[SaveManager] No se pudo actualizar el backup: {bEx.Message}");
+                    }
+                }
 
-                // Una vez guardado el main válido, reseteamos la bandera para que futuros guardados generen backup normal
+                // 3. F14: Reemplazo atómico de archivo principal
+                if (File.Exists(saveFilePath))
+                {
+                    try
+                    {
+                        File.Replace(tempPath, saveFilePath, null, true);
+                    }
+                    catch
+                    {
+                        File.Delete(saveFilePath);
+                        File.Move(tempPath, saveFilePath);
+                    }
+                }
+                else
+                {
+                    File.Move(tempPath, saveFilePath);
+                }
+
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+
                 RestoredFromBackup = false;
-
-                Debug.Log($"[SaveManager] Game saved atomically at {saveFilePath}");
+                isSaveDirty = false;
+                Debug.Log($"[SaveManager] Partida guardada atómicamente con éxito en {saveFilePath}");
             }
             catch (Exception ex)
             {
@@ -274,7 +383,7 @@ namespace VillaDelChef.Save
         {
             currentSaveData = new SaveData
             {
-                saveVersion = 3,
+                saveVersion = CURRENT_SAVE_VERSION,
                 coins = 200,
                 experience = 0,
                 level = 1,

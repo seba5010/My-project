@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
   m_Name: craft_congelar_vacuno
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
-  craftID: 
-  recipeName: 
-  description: 
-  requiredStation: 0
-  icon: {fileID: 0}
-  craftTimeSeconds: 8
-  requiredIngredients: []
-  resultIngredient: {fileID: 0}
+  craftID: craft_congelar_vacuno
+  recipeName: "Congelación de Carne de Vacuno"
+  description: "Preserva carne de vacuno fresca en el congelador industrial para evitar su descomposición."
+  requiredStation: 6
+  icon: {fileID: 21300000, guid: 55b5226289274b838feb649134b51528, type: 3}
+  craftTimeSeconds: 6
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: d3de91af91cf4032814e492172fe085b, type: 2}
+    amount: 1
+  resultIngredient: {fileID: 11400000, guid: ec3ee58f34ff49c88022b7ad1aa4add2, type: 2}
   resultAmount: 1
-  experienceReward: 15
+  experienceReward: 8
   requiredPlayerLevel: 1

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Building
@@ -37,9 +38,17 @@ namespace VillaDelChef.Building
             {
                 Instance = this;
             }
-            else
+            else if (Instance != this)
             {
-                Destroy(gameObject);
+                Destroy(this);
+            }
+        }
+
+        private void Start()
+        {
+            if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
+            {
+                RestoreFromSave(Save.SaveManager.Instance.CurrentSave);
             }
         }
 
@@ -71,7 +80,30 @@ namespace VillaDelChef.Building
         public void StartMovingObject(GridObject obj)
         {
             if (obj == null || !obj.playerMovable || obj.furnitureData == null) return;
+
+            // F15: No permitir mover mesas o sillas con comensales activos
+            if (obj is VillaDelChef.Restaurant.Table table && (table.tableState != VillaDelChef.Restaurant.TableState.Available && table.tableState != VillaDelChef.Restaurant.TableState.Dirty))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes mover una mesa ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return;
+            }
+            if (obj is VillaDelChef.Restaurant.Chair chair && chair.isOccupied)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes mover una silla ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return;
+            }
+
             if (!isBuildMode) SetBuildMode(true);
+
+            // F15: Desvincular asociaciones antes de desplazar
+            if (obj is VillaDelChef.Restaurant.Table tbl)
+            {
+                tbl.UnlinkAllChairs();
+            }
+            else if (obj is VillaDelChef.Restaurant.Chair chr && chr.attachedTable != null)
+            {
+                chr.attachedTable.UnregisterChair(chr);
+            }
 
             movingObject = obj;
             selectedFurniture = obj.furnitureData;
@@ -147,9 +179,22 @@ namespace VillaDelChef.Building
             }
 
 
-            // If buying new object, check economy
+            // If buying new object, check unlock level and economy
             if (movingObject == null)
             {
+                // F24: Nivel de desbloqueo requerido
+                int currentLevel = Progression.ProgressionManager.Instance != null ? Progression.ProgressionManager.Instance.CurrentLevel : 1;
+                if (selectedFurniture.unlockLevel > currentLevel)
+                {
+                    Debug.LogWarning($"[BuildManager] Nivel insuficiente para comprar {selectedFurniture.furnitureName}. Requiere nivel {selectedFurniture.unlockLevel}, actual: {currentLevel}.");
+                    if (GridManager.Instance != null)
+                    {
+                        Vector3 worldPos = GridManager.Instance.GridToWorld(currentHoverGrid, sizeX, sizeY);
+                        VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning($"Requiere Nivel {selectedFurniture.unlockLevel}", worldPos + Vector3.up * 0.8f);
+                    }
+                    return false;
+                }
+
                 if (EconomyManager.Instance != null && !EconomyManager.Instance.HasCoins(selectedFurniture.cost))
                 {
                     Debug.Log("[BuildManager] Not enough coins!");
@@ -161,41 +206,41 @@ namespace VillaDelChef.Building
                 }
             }
 
-
-            GameObject spawnedObj = null;
             GridObject gridObj = null;
 
             if (movingObject != null)
             {
-                spawnedObj = movingObject.gameObject;
-                spawnedObj.SetActive(true);
+                movingObject.gameObject.SetActive(true);
                 gridObj = movingObject;
                 movingObject = null;
             }
             else
             {
-                if (selectedFurniture.prefab != null)
+                // F06: Fábrica funcional de mobiliario e interactuables
+                gridObj = CreateFunctionalFurniture(selectedFurniture);
+                if (gridObj != null)
                 {
-                    spawnedObj = Instantiate(selectedFurniture.prefab);
+                    activeFurniture.Add(gridObj);
                 }
-                else
-                {
-                    spawnedObj = new GameObject(selectedFurniture.furnitureName);
-                    SpriteRenderer sr = spawnedObj.AddComponent<SpriteRenderer>();
-                    sr.sprite = selectedFurniture.shopIcon;
-                }
-
-                gridObj = spawnedObj.GetComponent<GridObject>();
-                if (gridObj == null)
-                {
-                    gridObj = spawnedObj.AddComponent<GridObject>();
-                }
-                activeFurniture.Add(gridObj);
             }
 
-            gridObj.Setup(selectedFurniture, currentHoverGrid, currentRotation);
-            GameEvents.TriggerFurniturePlaced(selectedFurniture, currentHoverGrid);
-            GameEvents.TriggerQuestProgressMade(QuestType.BuyFurniture, selectedFurniture.furnitureID, 1);
+            if (gridObj != null)
+            {
+                gridObj.Setup(selectedFurniture, currentHoverGrid, currentRotation);
+
+                // F15: Si es una mesa, escanear sillas contiguas; si es una silla, vincular a mesa
+                if (gridObj is VillaDelChef.Restaurant.Table table)
+                {
+                    table.AutoDetectAdjacentChairs();
+                }
+                else if (gridObj is VillaDelChef.Restaurant.Chair chair)
+                {
+                    chair.AutoDetectAdjacentTable();
+                }
+
+                GameEvents.TriggerFurniturePlaced(selectedFurniture, currentHoverGrid);
+                GameEvents.TriggerQuestProgressMade(QuestType.BuyFurniture, selectedFurniture.furnitureID, 1);
+            }
 
             CancelSelection();
             return true;
@@ -204,6 +249,28 @@ namespace VillaDelChef.Building
         public void SellObject(GridObject obj)
         {
             if (obj == null || obj.furnitureData == null) return;
+
+            // F15: No permitir vender mesas o sillas ocupadas
+            if (obj is VillaDelChef.Restaurant.Table table && (table.tableState != VillaDelChef.Restaurant.TableState.Available && table.tableState != VillaDelChef.Restaurant.TableState.Dirty))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes vender una mesa ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return;
+            }
+            if (obj is VillaDelChef.Restaurant.Chair chair && chair.isOccupied)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes vender una silla ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return;
+            }
+
+            // F15: Desvincular sillas antes de vender la mesa
+            if (obj is VillaDelChef.Restaurant.Table tbl)
+            {
+                tbl.UnlinkAllChairs();
+            }
+            else if (obj is VillaDelChef.Restaurant.Chair chr && chr.attachedTable != null)
+            {
+                chr.attachedTable.UnregisterChair(chr);
+            }
 
             int refund = obj.furnitureData.sellPrice;
             if (EconomyManager.Instance != null)
@@ -224,6 +291,16 @@ namespace VillaDelChef.Building
                 movingObject.gameObject.SetActive(true);
                 movingObject.RegisterWithGrid();
                 movingObject.UpdateWorldPosition();
+
+                if (movingObject is VillaDelChef.Restaurant.Table table)
+                {
+                    table.AutoDetectAdjacentChairs();
+                }
+                else if (movingObject is VillaDelChef.Restaurant.Chair chair)
+                {
+                    chair.AutoDetectAdjacentTable();
+                }
+
                 movingObject = null;
             }
 
@@ -232,6 +309,199 @@ namespace VillaDelChef.Building
             {
                 Destroy(ghostPreviewInstance);
                 ghostPreviewInstance = null;
+            }
+        }
+
+        /// <summary>
+        /// F06: Fábrica funcional de mobiliario con componentes, colliders y registro según FurnitureCategory.
+        /// </summary>
+        public GridObject CreateFunctionalFurniture(FurnitureSO data)
+        {
+            if (data == null) return null;
+
+            GameObject obj = null;
+            if (data.prefab != null)
+            {
+                obj = Instantiate(data.prefab);
+            }
+            else
+            {
+                obj = new GameObject(data.furnitureName);
+                var sr = obj.AddComponent<SpriteRenderer>();
+                sr.sprite = data.shopIcon;
+                sr.sortingOrder = 10;
+            }
+
+            GridObject gridObj = null;
+
+            switch (data.category)
+            {
+                case FurnitureCategory.Mesa:
+                    var table = obj.GetComponent<VillaDelChef.Restaurant.Table>() ?? obj.AddComponent<VillaDelChef.Restaurant.Table>();
+                    var tCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    tCol.isTrigger = false;
+                    gridObj = table;
+                    break;
+
+                case FurnitureCategory.Silla:
+                    var chair = obj.GetComponent<VillaDelChef.Restaurant.Chair>() ?? obj.AddComponent<VillaDelChef.Restaurant.Chair>();
+                    var cCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    cCol.isTrigger = false;
+                    gridObj = chair;
+                    break;
+
+                case FurnitureCategory.Cocina:
+                    var sCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    sCol.isTrigger = false;
+
+                    string fid = data != null ? data.furnitureID.ToLowerInvariant() : "";
+                    if (fid.Contains("microondas"))
+                    {
+                        var micro = obj.GetComponent<VillaDelChef.Cooking.MicrowaveStation>() ?? obj.AddComponent<VillaDelChef.Cooking.MicrowaveStation>();
+                        micro.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
+                        gridObj = micro;
+                    }
+                    else if (fid.Contains("refrigerador") || fid.Contains("congelador"))
+                    {
+                        var cold = obj.GetComponent<VillaDelChef.Preservation.ColdStorageStation>() ?? obj.AddComponent<VillaDelChef.Preservation.ColdStorageStation>();
+                        cold.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
+                        gridObj = cold;
+                    }
+                    else if (fid.Contains("fregadero") || fid.Contains("lavado"))
+                    {
+                        var wash = obj.GetComponent<VillaDelChef.Preservation.WashStation>() ?? obj.AddComponent<VillaDelChef.Preservation.WashStation>();
+                        wash.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
+                        gridObj = wash;
+                    }
+                    else
+                    {
+                        var station = obj.GetComponent<VillaDelChef.Cooking.CookingStation>() ?? obj.AddComponent<VillaDelChef.Cooking.CookingStation>();
+                        if (fid.Contains("parrilla")) station.stationType = StationType.Parrilla;
+                        else if (fid.Contains("freidora")) station.stationType = StationType.Freidora;
+                        else if (fid.Contains("horno_industrial")) station.stationType = StationType.HornoIndustrial;
+                        else if (fid.Contains("horno")) station.stationType = StationType.Horno;
+                        else if (fid.Contains("cafetera")) station.stationType = StationType.Cafetera;
+                        else station.stationType = StationType.Cocina;
+                        gridObj = station;
+                    }
+                    break;
+
+                case FurnitureCategory.Sembradero:
+                    var cropPlot = obj.GetComponent<VillaDelChef.Farming.CropPlot>() ?? obj.AddComponent<VillaDelChef.Farming.CropPlot>();
+                    var cpCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    cpCol.isTrigger = false;
+                    gridObj = cropPlot;
+                    break;
+
+                case FurnitureCategory.MesaEntrega:
+                    var counter = obj.GetComponent<VillaDelChef.Restaurant.DeliveryCounter>() ?? obj.AddComponent<VillaDelChef.Restaurant.DeliveryCounter>();
+                    var dcCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    dcCol.isTrigger = false;
+                    gridObj = counter;
+                    break;
+
+                default:
+                    gridObj = obj.GetComponent<GridObject>() ?? obj.AddComponent<GridObject>();
+                    if (data.category != FurnitureCategory.Piso)
+                    {
+                        var col = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                        col.isTrigger = false;
+                    }
+                    break;
+            }
+
+            return gridObj;
+        }
+
+        /// <summary>
+        /// F04: Captura el mobiliario activo para persistencia en SaveData.
+        /// </summary>
+        public void PopulateSaveData(SaveData data)
+        {
+            if (data == null) return;
+            if (data.placedFurniture == null)
+            {
+                data.placedFurniture = new List<PlacedFurnitureData>();
+            }
+            data.placedFurniture.Clear();
+
+            int idIndex = 0;
+            foreach (var item in activeFurniture)
+            {
+                if (item != null && item.furnitureData != null)
+                {
+                    data.placedFurniture.Add(new PlacedFurnitureData
+                    {
+                        furnitureID = item.furnitureData.furnitureID,
+                        gridX = item.gridPosition.x,
+                        gridY = item.gridPosition.y,
+                        rotationDegrees = item.rotationDegrees,
+                        instanceID = $"furn_{idIndex++}_{item.furnitureData.furnitureID}"
+                    });
+                }
+            }
+            data.hasSavedFurnitureLayout = true;
+        }
+
+        /// <summary>
+        /// F04: Restaura el mobiliario desde SaveData preservando layout y asociaciones.
+        /// </summary>
+        public void RestoreFromSave(SaveData data)
+        {
+            if (data == null || !data.hasSavedFurnitureLayout || data.placedFurniture == null)
+            {
+                // Si aún no hay snapshot guardado, mantener layout inicial de la escena y vincular sillas
+                foreach (var obj in activeFurniture)
+                {
+                    if (obj is VillaDelChef.Restaurant.Table table)
+                    {
+                        table.AutoDetectAdjacentChairs();
+                    }
+                }
+                return;
+            }
+
+            // Destruir mobiliario dinámico existente para reconstruir fielmente el guardado
+            for (int i = activeFurniture.Count - 1; i >= 0; i--)
+            {
+                var obj = activeFurniture[i];
+                if (obj != null && obj.playerMovable)
+                {
+                    obj.UnregisterFromGrid();
+                    Destroy(obj.gameObject);
+                }
+            }
+            activeFurniture.Clear();
+
+            // Reconstruir piezas guardadas
+            foreach (var entry in data.placedFurniture)
+            {
+                if (entry == null || string.IsNullOrEmpty(entry.furnitureID)) continue;
+
+                var furnSO = Resources.Load<FurnitureSO>($"Furniture/{entry.furnitureID}");
+                if (furnSO == null)
+                {
+                    furnSO = Resources.Load<FurnitureSO>(entry.furnitureID);
+                }
+
+                if (furnSO != null)
+                {
+                    var gridObj = CreateFunctionalFurniture(furnSO);
+                    if (gridObj != null)
+                    {
+                        activeFurniture.Add(gridObj);
+                        gridObj.Setup(furnSO, new Vector2Int(entry.gridX, entry.gridY), entry.rotationDegrees);
+                    }
+                }
+            }
+
+            // Auto-vincular sillas y mesas reconstruidas
+            foreach (var obj in activeFurniture)
+            {
+                if (obj is VillaDelChef.Restaurant.Table table)
+                {
+                    table.AutoDetectAdjacentChairs();
+                }
             }
         }
 

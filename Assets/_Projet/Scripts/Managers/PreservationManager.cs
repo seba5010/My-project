@@ -41,9 +41,9 @@ namespace VillaDelChef.Managers
                 Instance = this;
                 DontDestroyOnLoad(gameObject);
             }
-            else
+            else if (Instance != this)
             {
-                Destroy(gameObject);
+                Destroy(this);
             }
         }
 
@@ -438,6 +438,16 @@ namespace VillaDelChef.Managers
         {
             if (entry == null || !storedDishes.Contains(entry)) return null;
 
+            // F21: Verificar que el mostrador de entrega tenga espacio ANTES de remover el plato del frío
+            if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null && !VillaDelChef.Restaurant.DeliveryCounter.Instance.HasSpace())
+            {
+                Vector3 noticePos = spawnPoint != null ? spawnPoint.position :
+                    (VillaDelChef.Restaurant.DeliveryCounter.Instance != null ? VillaDelChef.Restaurant.DeliveryCounter.Instance.transform.position + new Vector3(0f, 0.5f, 0f) : Vector3.zero);
+                FloatingTextManager.Instance?.Show("⚠️ ¡Mostrador de entrega lleno! Libera un espacio primero.", noticePos, Color.yellow);
+                Debug.LogWarning("[PreservationManager] No se puede recalentar el platillo: el mostrador de entrega no tiene espacio disponible.");
+                return null;
+            }
+
             RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.recipeID}");
             if (recipe == null) return null;
 
@@ -507,7 +517,7 @@ namespace VillaDelChef.Managers
             return Resources.Load<IngredientSO>($"Ingredients/{itemID}");
         }
 
-        private void SyncToSave()
+        public void SyncToSave()
         {
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {

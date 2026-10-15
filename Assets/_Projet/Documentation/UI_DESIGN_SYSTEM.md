@@ -1,6 +1,6 @@
-# TECHNICAL_DECISIONS.md — Villa del Chef
+# UI_DESIGN_SYSTEM.md — Villa del Chef
 
-Registro permanente de decisiones arquitectónicas y técnicas tomadas en el proyecto. Ninguna decisión debe eliminarse; si queda obsoleta, marcar como OBSOLETA y referenciar la nueva decisión.
+Guía del sistema de diseño visual, interfaz de usuario (UI), safe area y estética de Villa del Chef.
 
 ---
 

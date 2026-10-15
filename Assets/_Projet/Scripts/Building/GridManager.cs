@@ -150,7 +150,26 @@ namespace VillaDelChef.Building
                     if (IsInsideGrid(x, y))
                     {
                         cells[x, y].occupyingObject = obj;
-                        cells[x, y].isWalkable = (obj == null) || !blocksWalkability;
+                        cells[x, y].isWalkable = !blocksWalkability;
+                    }
+                }
+            }
+        }
+
+        public void ClearOccupancyForObject(int startX, int startY, int sizeX, int sizeY, GridObject expectedObj)
+        {
+            for (int x = startX; x < startX + sizeX; x++)
+            {
+                for (int y = startY; y < startY + sizeY; y++)
+                {
+                    if (IsInsideGrid(x, y))
+                    {
+                        // Solo liberar si la celda pertenece a este objeto específico
+                        if (expectedObj == null || cells[x, y].occupyingObject == expectedObj)
+                        {
+                            cells[x, y].occupyingObject = null;
+                            cells[x, y].isWalkable = true;
+                        }
                     }
                 }
             }
