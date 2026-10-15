@@ -161,34 +161,38 @@ namespace VillaDelChef.EditorTools
             Color greenProduce = new Color(0.28f, 0.75f, 0.32f);
             Color redProduce = new Color(0.92f, 0.22f, 0.20f);
             Color yellowProduce = new Color(0.98f, 0.78f, 0.18f);
-            Color npcSkin = new Color(0.96f, 0.78f, 0.65f);
-            Color npcShirt = new Color(0.20f, 0.50f, 0.85f);
-            Color npcHat = new Color(0.95f, 0.95f, 0.95f);
+            // B. Estantería de fondo y frascos gourmet artesanales (y: 21..32, x: 7..40) - SIN monigote procedural
+            Color backWall = new Color(0.45f, 0.22f, 0.12f);
+            Color backWallDark = new Color(0.35f, 0.16f, 0.08f);
+            Color shelfWood = new Color(0.72f, 0.48f, 0.22f);
+            Color jarHoney = new Color(0.96f, 0.68f, 0.15f);
+            Color jarOil = new Color(0.18f, 0.65f, 0.25f);
+            Color jarSpice = new Color(0.85f, 0.20f, 0.18f);
 
-            // A. Postes de madera laterales (y: 14..36)
-            for (int y = 14; y <= 36; y++)
+            for (int y = 21; y <= 32; y++)
             {
-                for (int x = 4; x <= 6; x++) tex.SetPixel(x, y, woodMid);
-                for (int x = 41; x <= 43; x++) tex.SetPixel(x, y, woodMid);
+                for (int x = 7; x <= 40; x++)
+                {
+                    tex.SetPixel(x, y, (y % 4 == 0) ? backWallDark : backWall);
+                }
             }
-
-            // B. NPC Mercader visible detrás del mostrador (y: 20..35, x: 19..28)
-            for (int y = 30; y <= 36; y++)
+            for (int x = 7; x <= 40; x++)
             {
-                for (int x = 20; x <= 27; x++) tex.SetPixel(x, y, npcHat);
+                tex.SetPixel(x, 27, shelfWood);
+                tex.SetPixel(x, 26, woodDark);
             }
-            for (int y = 24; y <= 29; y++)
+            // Frascos de especias, aceite de oliva y saco de granos
+            tex.SetPixel(12, 28, jarHoney); tex.SetPixel(12, 29, jarHoney * 1.2f);
+            tex.SetPixel(16, 28, jarOil); tex.SetPixel(16, 29, jarOil * 1.2f); tex.SetPixel(16, 30, jarOil * 0.8f);
+            tex.SetPixel(20, 28, jarSpice); tex.SetPixel(20, 29, jarSpice * 1.2f);
+            for (int sx = 32; sx <= 36; sx++)
             {
-                for (int x = 21; x <= 26; x++) tex.SetPixel(x, y, npcSkin);
+                for (int sy = 28; sy <= 31; sy++)
+                {
+                    tex.SetPixel(sx, sy, new Color(0.90f, 0.88f, 0.84f));
+                }
             }
-            tex.SetPixel(22, 27, Color.black);
-            tex.SetPixel(25, 27, Color.black);
-            tex.SetPixel(23, 25, new Color(0.6f, 0.2f, 0.2f));
-            tex.SetPixel(24, 25, new Color(0.6f, 0.2f, 0.2f));
-            for (int y = 18; y <= 23; y++)
-            {
-                for (int x = 18; x <= 29; x++) tex.SetPixel(x, y, npcShirt);
-            }
+            tex.SetPixel(34, 32, new Color(0.75f, 0.45f, 0.15f));
 
             // C. Mostrador de madera (y: 14..20, x: 3..44)
             for (int y = 14; y <= 20; y++)

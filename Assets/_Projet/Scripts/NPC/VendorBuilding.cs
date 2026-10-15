@@ -160,7 +160,7 @@ namespace VillaDelChef.NPC
 
                 SpriteRenderer npcSR = npcGO.AddComponent<SpriteRenderer>();
                 npcSR.sortingOrder = 7;
-                npcSR.sprite = npcData.worldSprite ?? npcData.portrait;
+                npcSR.sprite = npcData.GetWorldSprite();
 
                 BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
                 npcCol.size = new Vector2(1f, 1.4f);
@@ -185,8 +185,8 @@ namespace VillaDelChef.NPC
 
             TextMesh tm = floatingSign.AddComponent<TextMesh>();
             tm.text = $"🛒 {shopName}\n[Tocar]";
-            tm.characterSize = 0.14f;
-            tm.fontSize = 26;
+            tm.characterSize = 0.11f;
+            tm.fontSize = 24;
             tm.alignment = TextAlignment.Center;
             tm.anchor = TextAnchor.MiddleCenter;
             tm.color = new Color(1f, 0.92f, 0.35f);

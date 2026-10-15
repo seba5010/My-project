@@ -48,6 +48,21 @@ namespace VillaDelChef.UI
         private void Start()
         {
             if (closeButton != null) closeButton.onClick.AddListener(Close);
+
+            if (panelRoot != null)
+            {
+                var img = panelRoot.GetComponent<Image>();
+                if (img != null && (img.sprite == null || img.sprite.name == "Background"))
+                {
+                    Sprite menuSp = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                    if (menuSp != null)
+                    {
+                        img.sprite = menuSp;
+                        img.type = Image.Type.Sliced;
+                        img.color = Color.white;
+                    }
+                }
+            }
         }
 
         public void OpenForStation(CookingStation station)

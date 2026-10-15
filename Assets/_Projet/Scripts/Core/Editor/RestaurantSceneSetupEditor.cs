@@ -557,8 +557,10 @@ namespace VillaDelChef.EditorTools
             avRT.sizeDelta = new Vector2(76, 76);
             avRT.anchoredPosition = new Vector2(-360f, 0f);
             Image avImg = avGO.AddComponent<Image>();
-            Sprite chefSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_player.png");
+            Sprite chefSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_mentor_portrait.png")
+                ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_player.png");
             if (chefSprite != null) avImg.sprite = chefSprite;
+            avImg.preserveAspect = true;
             tutUI.avatarImage = avImg;
 
             tutUI.speakerNameText = CreateTextElement(tutBannerGO, "SpeakerName", "Chef Mentor", 18, new Vector2(-120, 30), new Vector2(360, 30), new Color(1f, 0.85f, 0.3f));
