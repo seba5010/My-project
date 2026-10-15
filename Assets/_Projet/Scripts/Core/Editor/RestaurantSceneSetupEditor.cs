@@ -1155,19 +1155,32 @@ namespace VillaDelChef.EditorTools
             Button creditsBtn = CreateThemeButton(mpInnerGO, "CreditsBtn", "📜  CRÉDITOS", new Vector2(0f, -60f), new Vector2(310f, 50f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
             Button quitBtn = CreateThemeButton(mpInnerGO, "QuitBtn", "🚪  SALIR", new Vector2(0f, -120f), new Vector2(310f, 48f), UIDesignTheme.ColorDanger, UIDesignTheme.ColorTextLight, btnDangerSprite);
 
-            // 9. OptionsPanel
-            GameObject optPanelGO = CreateModalPanel(uiRootGO, "OptionsPanel", new Vector2(660f, 480f), panelKitchenSprite);
-            CreateTextElement(optPanelGO, "OptTitle", "OPCIONES", 32, new Vector2(0f, 170f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
-            CreateTextElement(optPanelGO, "MusicLabel", "Música de Fondo", 22, new Vector2(0f, 80f), new Vector2(400f, 35f), UIDesignTheme.ColorTextDark);
-            CreateTextElement(optPanelGO, "SFXLabel", "Efectos de Sonido", 22, new Vector2(0f, -10f), new Vector2(400f, 35f), UIDesignTheme.ColorTextDark);
-            Button closeOptBtn = CreateThemeButton(optPanelGO, "CloseOptBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
+            // 9. OptionsPanel (Con Sliders para Música, Efectos de Sonido y selectores de 30/60 FPS)
+            GameObject optPanelGO = CreateModalPanel(uiRootGO, "OptionsPanel", new Vector2(660f, 540f), panelKitchenSprite);
+            CreateTextElement(optPanelGO, "OptTitle", "OPCIONES", 34, new Vector2(0f, 215f), new Vector2(400f, 45f), UIDesignTheme.ColorTextDark);
+
+            // Control de Música de Fondo
+            CreateTextElement(optPanelGO, "MusicLabel", "🎵  Música de Fondo", 22, new Vector2(0f, 155f), new Vector2(450f, 30f), UIDesignTheme.ColorTextDark);
+            Slider musicSlider = CreateThemeSlider(optPanelGO, "MusicSlider", new Vector2(0f, 115f), new Vector2(420f, 32f), 1.0f);
+
+            // Control de Efectos de Sonido
+            CreateTextElement(optPanelGO, "SFXLabel", "🔊  Efectos de Sonido", 22, new Vector2(0f, 60f), new Vector2(450f, 30f), UIDesignTheme.ColorTextDark);
+            Slider sfxSlider = CreateThemeSlider(optPanelGO, "SFXSlider", new Vector2(0f, 20f), new Vector2(420f, 32f), 1.0f);
+
+            // Control de Rendimiento / FPS
+            CreateTextElement(optPanelGO, "FPSLabel", "⚡  Rendimiento (Cuadros por segundo)", 20, new Vector2(0f, -35f), new Vector2(450f, 28f), UIDesignTheme.ColorTextDark);
+            Button fps30Btn = CreateThemeButton(optPanelGO, "FPS30Btn", "30 FPS", new Vector2(-85f, -80f), new Vector2(150f, 44f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
+            Button fps60Btn = CreateThemeButton(optPanelGO, "FPS60Btn", "60 FPS", new Vector2(85f, -80f), new Vector2(150f, 44f), UIDesignTheme.ColorAccentWarm, UIDesignTheme.ColorTextLight, btnPrimarySprite);
+
+            // Botón Volver
+            Button closeOptBtn = CreateThemeButton(optPanelGO, "CloseOptBtn", "VOLVER", new Vector2(0f, -190f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
             optPanelGO.SetActive(false);
 
             // 10. CreditsPanel
-            GameObject credPanelGO = CreateModalPanel(uiRootGO, "CreditsPanel", new Vector2(660f, 480f), panelKitchenSprite);
-            CreateTextElement(credPanelGO, "CredTitle", "CRÉDITOS", 32, new Vector2(0f, 170f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
-            CreateTextElement(credPanelGO, "CredBody", "VILLA DEL CHEF\n\nDesarrollo, Diseño y Arte Pixel Art\nEquipo de Villa del Chef\n\nHecho con pasión en Unity 6", 20, new Vector2(0f, 25f), new Vector2(520f, 200f), UIDesignTheme.ColorTextDark);
-            Button closeCredBtn = CreateThemeButton(credPanelGO, "CloseCredBtn", "VOLVER", new Vector2(0f, -170f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
+            GameObject credPanelGO = CreateModalPanel(uiRootGO, "CreditsPanel", new Vector2(660f, 500f), panelKitchenSprite);
+            CreateTextElement(credPanelGO, "CredTitle", "CRÉDITOS", 34, new Vector2(0f, 185f), new Vector2(400f, 50f), UIDesignTheme.ColorTextDark);
+            CreateTextElement(credPanelGO, "CredBody", "VILLA DEL CHEF\n\nDesarrollo, Diseño y Arte Pixel Art\nHecho por seba5010\n(o como me conocen en Instagram: @code_seba5010)\n\nHecho con pasión en Unity 6", 20, new Vector2(0f, 20f), new Vector2(560f, 220f), UIDesignTheme.ColorTextDark);
+            Button closeCredBtn = CreateThemeButton(credPanelGO, "CloseCredBtn", "VOLVER", new Vector2(0f, -180f), new Vector2(220f, 52f), UIDesignTheme.ColorWoodBase, UIDesignTheme.ColorTextLight, btnWoodSprite);
             credPanelGO.SetActive(false);
 
             // 11. ConfirmNewGamePanel
@@ -1205,6 +1218,10 @@ namespace VillaDelChef.EditorTools
             menuController.confirmNewGameBtn = confirmNewGameBtn;
             menuController.cancelNewGameBtn = cancelNewGameBtn;
             menuController.optionsPanel = optPanelGO;
+            menuController.musicVolumeSlider = musicSlider;
+            menuController.sfxVolumeSlider = sfxSlider;
+            menuController.fpsToggle30Button = fps30Btn;
+            menuController.fpsToggle60Button = fps60Btn;
             menuController.closeOptionsButton = closeOptBtn;
             menuController.creditsPanel = credPanelGO;
             menuController.closeCreditsButton = closeCredBtn;
@@ -1319,6 +1336,101 @@ namespace VillaDelChef.EditorTools
             }
 
             return modalGO;
+        }
+
+        private static Slider CreateThemeSlider(GameObject parent, string name, Vector2 anchoredPos, Vector2 size, float initialValue = 1.0f)
+        {
+            Sprite troughSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Controls/ui_slider_trough.png");
+            Sprite fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Controls/ui_slider_fill.png");
+            Sprite knobSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Controls/ui_slider_knob.png");
+
+            GameObject sliderGO = new GameObject(name);
+            sliderGO.transform.SetParent(parent.transform, false);
+            RectTransform sliderRT = sliderGO.AddComponent<RectTransform>();
+            sliderRT.sizeDelta = size;
+            sliderRT.anchoredPosition = anchoredPos;
+
+            // 1. Background (Rail)
+            GameObject bgGO = new GameObject("Background");
+            bgGO.transform.SetParent(sliderGO.transform, false);
+            RectTransform bgRT = bgGO.AddComponent<RectTransform>();
+            bgRT.anchorMin = new Vector2(0f, 0.25f);
+            bgRT.anchorMax = new Vector2(1f, 0.75f);
+            bgRT.offsetMin = Vector2.zero;
+            bgRT.offsetMax = Vector2.zero;
+            Image bgImg = bgGO.AddComponent<Image>();
+            if (troughSprite != null)
+            {
+                bgImg.sprite = troughSprite;
+                bgImg.type = Image.Type.Sliced;
+                bgImg.color = Color.white;
+            }
+            else
+            {
+                bgImg.color = new Color(0.18f, 0.10f, 0.05f, 1f);
+            }
+
+            // 2. Fill Area
+            GameObject fillAreaGO = new GameObject("Fill Area");
+            fillAreaGO.transform.SetParent(sliderGO.transform, false);
+            RectTransform fillAreaRT = fillAreaGO.AddComponent<RectTransform>();
+            fillAreaRT.anchorMin = new Vector2(0f, 0.25f);
+            fillAreaRT.anchorMax = new Vector2(1f, 0.75f);
+            fillAreaRT.offsetMin = new Vector2(5f, 0f);
+            fillAreaRT.offsetMax = new Vector2(-5f, 0f);
+
+            GameObject fillGO = new GameObject("Fill");
+            fillGO.transform.SetParent(fillAreaGO.transform, false);
+            RectTransform fillRT = fillGO.AddComponent<RectTransform>();
+            fillRT.sizeDelta = Vector2.zero;
+            Image fillImg = fillGO.AddComponent<Image>();
+            if (fillSprite != null)
+            {
+                fillImg.sprite = fillSprite;
+                fillImg.type = Image.Type.Sliced;
+                fillImg.color = Color.white;
+            }
+            else
+            {
+                fillImg.color = new Color(0.92f, 0.62f, 0.18f, 1f);
+            }
+
+            // 3. Handle Slide Area
+            GameObject handleAreaGO = new GameObject("Handle Slide Area");
+            handleAreaGO.transform.SetParent(sliderGO.transform, false);
+            RectTransform handleAreaRT = handleAreaGO.AddComponent<RectTransform>();
+            handleAreaRT.anchorMin = Vector2.zero;
+            handleAreaRT.anchorMax = Vector2.one;
+            handleAreaRT.offsetMin = new Vector2(10f, 0f);
+            handleAreaRT.offsetMax = new Vector2(-10f, 0f);
+
+            GameObject handleGO = new GameObject("Handle");
+            handleGO.transform.SetParent(handleAreaGO.transform, false);
+            RectTransform handleRT = handleGO.AddComponent<RectTransform>();
+            handleRT.sizeDelta = new Vector2(28f, 28f);
+            Image handleImg = handleGO.AddComponent<Image>();
+            if (knobSprite != null)
+            {
+                handleImg.sprite = knobSprite;
+                handleImg.color = Color.white;
+            }
+            else
+            {
+                handleImg.color = new Color(0.95f, 0.82f, 0.55f, 1f);
+            }
+
+            // 4. Slider Component
+            Slider slider = sliderGO.AddComponent<Slider>();
+            slider.fillRect = fillRT;
+            slider.handleRect = handleRT;
+            slider.targetGraphic = handleImg;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = initialValue;
+            slider.interactable = true;
+
+            return slider;
         }
 
         private static void SetupWorldBackground()

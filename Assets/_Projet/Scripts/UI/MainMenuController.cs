@@ -83,15 +83,53 @@ namespace VillaDelChef.UI
 
             if (musicVolumeSlider != null)
             {
-                musicVolumeSlider.onValueChanged.AddListener(val => AudioManager.Instance?.SetMusicVolume(val));
+                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                {
+                    musicVolumeSlider.value = VillaDelChef.Save.SaveManager.Instance.CurrentSave.musicVolume;
+                }
+                musicVolumeSlider.onValueChanged.AddListener(val =>
+                {
+                    AudioManager.Instance?.SetMusicVolume(val);
+                    if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                    {
+                        VillaDelChef.Save.SaveManager.Instance.CurrentSave.musicVolume = val;
+                    }
+                });
             }
             if (sfxVolumeSlider != null)
             {
-                sfxVolumeSlider.onValueChanged.AddListener(val => AudioManager.Instance?.SetSFXVolume(val));
+                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                {
+                    sfxVolumeSlider.value = VillaDelChef.Save.SaveManager.Instance.CurrentSave.sfxVolume;
+                }
+                sfxVolumeSlider.onValueChanged.AddListener(val =>
+                {
+                    AudioManager.Instance?.SetSFXVolume(val);
+                    if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                    {
+                        VillaDelChef.Save.SaveManager.Instance.CurrentSave.sfxVolume = val;
+                    }
+                });
             }
 
-            if (fpsToggle30Button != null) fpsToggle30Button.onClick.AddListener(() => Application.targetFrameRate = 30);
-            if (fpsToggle60Button != null) fpsToggle60Button.onClick.AddListener(() => Application.targetFrameRate = 60);
+            if (fpsToggle30Button != null) fpsToggle30Button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlayButtonClick();
+                Application.targetFrameRate = 30;
+                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                {
+                    VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate = 30;
+                }
+            });
+            if (fpsToggle60Button != null) fpsToggle60Button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlayButtonClick();
+                Application.targetFrameRate = 60;
+                if (VillaDelChef.Save.SaveManager.Instance?.CurrentSave != null)
+                {
+                    VillaDelChef.Save.SaveManager.Instance.CurrentSave.targetFrameRate = 60;
+                }
+            });
         }
 
         private void OnPlayClicked()

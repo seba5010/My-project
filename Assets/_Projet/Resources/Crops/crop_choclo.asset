@@ -20,9 +20,9 @@ MonoBehaviour:
   seedCost: 18
   unlockLevel: 1
   totalGrowthTimeSeconds: 100
-  seedStageSprite: {fileID: 0}
-  stage01Sprite: {fileID: 0}
-  stage02Sprite: {fileID: 0}
-  stage03Sprite: {fileID: 0}
+  seedStageSprite: {fileID: 21300000, guid: 106d79d1fdb549f38b236f5cfcdf2362, type: 3}
+  stage01Sprite: {fileID: 21300000, guid: c33ff9f9f38443c5b8cdafb2dbc28124, type: 3}
+  stage02Sprite: {fileID: 21300000, guid: 6dbbb36023574c83bdf26e37b09c1b41, type: 3}
+  stage03Sprite: {fileID: 21300000, guid: 4b8559a2d697474db36f4f53546cb1eb, type: 3}
   readyStageSprite: {fileID: 0}
   harvestedStageSprite: {fileID: 0}

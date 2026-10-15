@@ -24,7 +24,7 @@ namespace VillaDelChef.EditorTools
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.mipmapEnabled = false;
 
-                if (assetPath.Contains("PreparedDishes") || assetPath.Contains("PreparedFood") || assetPath.Contains("UI"))
+                if (assetPath.Contains("PreparedDishes") || assetPath.Contains("PreparedFood") || assetPath.Contains("UI") || assetPath.Contains("Furniture/Chairs") || assetPath.Contains("Furniture/Tables"))
                 {
                     importer.spritePixelsPerUnit = 32;
                 }
@@ -55,7 +55,7 @@ namespace VillaDelChef.EditorTools
                         importer.textureCompression = TextureImporterCompression.Uncompressed;
                         importer.mipmapEnabled = false;
 
-                        if (path.Contains("PreparedDishes") || path.Contains("PreparedFood") || path.Contains("UI"))
+                        if (path.Contains("PreparedDishes") || path.Contains("PreparedFood") || path.Contains("UI") || path.Contains("Furniture/Chairs") || path.Contains("Furniture/Tables"))
                         {
                             importer.spritePixelsPerUnit = 32;
                         }

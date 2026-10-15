@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
+  m_Name: table_terrace_wicker
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
+  furnitureID: table_terrace_wicker
+  furnitureName: Mesa de Terraza Teca y Ratán
+  category: 0
+  shopIcon: {fileID: 21300000, guid: 547aa41f16ca1fd54cce9361d32ecb53, type: 3}
+  prefab: {fileID: 0}
+  allowedZones: 0100000006000000i
+  sizeX: 2
+  sizeY: 2
+  cost: 85
+  sellPrice: 42
+  unlockLevel: 1
+  comfortRating: 5
+  description: "Mesa de café para terraza con borde de ratán tejido y listones de teca natural."

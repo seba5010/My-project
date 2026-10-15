@@ -1,19 +1,7 @@
 fileFormatVersion: 2
 guid: 77604a7ef51338142b05b887128948e0
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -4035819521405361359
-    second: station_stove_dual_withshadow_0
-  - first:
-      213: -6485407556282519663
-    second: station_stove_dual_withshadow_1
-  - first:
-      213: 5044271643984763123
-    second: station_stove_dual_withshadow_2
-  - first:
-      213: -7677542960400102202
-    second: station_stove_dual_withshadow_3
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -99,7 +87,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,7 +100,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -122,95 +110,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: station_stove_dual_withshadow_0
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 17
-        width: 11
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 133eb092783edf7c0800000000000000
-      internalID: -4035819521405361359
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: station_stove_dual_withshadow_1
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 17
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 19f652050343ff5a0800000000000000
-      internalID: -6485407556282519663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: station_stove_dual_withshadow_2
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 1
-        width: 11
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3f89942a55ad00640800000000000000
-      internalID: 5044271643984763123
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: station_stove_dual_withshadow_3
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 1
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6cc0d89da53e37590800000000000000
-      internalID: -7677542960400102202
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []

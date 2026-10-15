@@ -21,8 +21,8 @@ MonoBehaviour:
   unlockLevel: 1
   totalGrowthTimeSeconds: 120
   seedStageSprite: {fileID: 21300000, guid: 053b1536ade995e4e8e797bb20f4c25e, type: 3}
-  stage01Sprite: {fileID: 0}
-  stage02Sprite: {fileID: 0}
-  stage03Sprite: {fileID: 0}
+  stage01Sprite: {fileID: 21300000, guid: c33ff9f9f38443c5b8cdafb2dbc28124, type: 3}
+  stage02Sprite: {fileID: 21300000, guid: 6dbbb36023574c83bdf26e37b09c1b41, type: 3}
+  stage03Sprite: {fileID: 21300000, guid: 4b8559a2d697474db36f4f53546cb1eb, type: 3}
   readyStageSprite: {fileID: 21300000, guid: 053b1536ade995e4e8e797bb20f4c25e, type: 3}
   harvestedStageSprite: {fileID: 0}
