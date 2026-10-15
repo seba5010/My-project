@@ -34,6 +34,10 @@
    - En hojas con columnas desalineadas (ej. Diego Serena), usar segmentación per-columna.
    - Generar e inspeccionar siempre la tira de QA visual (`Temp/QA_V2/{nombre}/qa_strip_{nombre}.png`) con línea guía roja en el piso antes de autorizar cualquier cambio.
    - **PROHIBIDO** hacer commit o push a Git sin revisión visual y autorización expresa del usuario.
+5. **Prohibición Estricta de Modificaciones Visuales Masivas No Solicitadas (Regla de Oro de Arte)**:
+   - **NUNCA** reemplazar, alterar o rediseñar masivamente sprites existentes (ingredientes base, platillos preparados, fases de cocción o elementos del mundo) por iniciativa propia ni mediante scripts automáticos en lote.
+   - **ÚNICAMENTE** se pueden intervenir, rediseñar o mejorar sprites si el usuario lo solicita explícitamente o si envía una captura de pantalla (pantallazo) del asset específico pidiendo su mejora.
+   - Si un asset ya cuenta con un pixel art original detallado, característico y funcional (por ejemplo, ingredientes como `ing_choclo`, `ing_palta`, `ing_vienesa`, `rec_humita`), está **terminantemente prohibido** sobreescribirlo con plantillas genéricas. Los assets no solicitados deben preservarse intactos.
 
 ---
 

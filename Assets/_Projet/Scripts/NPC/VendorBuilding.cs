@@ -123,17 +123,32 @@ namespace VillaDelChef.NPC
             gridPosition = gridPos;
             unlockLevelRequirement = minLevel;
 
-            if (stallRenderer == null) stallRenderer = GetComponent<SpriteRenderer>() ?? gameObject.AddComponent<SpriteRenderer>();
+            if (stallRenderer == null)
+            {
+                stallRenderer = GetComponent<SpriteRenderer>();
+                if (stallRenderer == null)
+                {
+                    stallRenderer = gameObject.AddComponent<SpriteRenderer>();
+                }
+            }
             if (stallSprite != null) stallRenderer.sprite = stallSprite;
             stallRenderer.sortingOrder = 5;
 
             // Box collider for 2D interaction
-            BoxCollider2D col = GetComponent<BoxCollider2D>() ?? gameObject.AddComponent<BoxCollider2D>();
+            BoxCollider2D col = GetComponent<BoxCollider2D>();
+            if (col == null)
+            {
+                col = gameObject.AddComponent<BoxCollider2D>();
+            }
             col.size = new Vector2(sizeX, sizeY + 0.5f);
             col.offset = new Vector2(0f, 0.25f);
 
             // Register occupancy in GridManager using a static GridObject so furniture cannot be placed on top and footprint unregisters cleanly
-            GridObject gridObj = GetComponent<GridObject>() ?? gameObject.AddComponent<GridObject>();
+            GridObject gridObj = GetComponent<GridObject>();
+            if (gridObj == null)
+            {
+                gridObj = gameObject.AddComponent<GridObject>();
+            }
             gridObj.SetupStatic(gridPosition, sizeX, sizeY, true);
 
             // Spawn or configure NPC character attached to building

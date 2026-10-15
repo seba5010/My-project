@@ -15,6 +15,11 @@ using VillaDelChef.Progression;
 using VillaDelChef.Save;
 using VillaDelChef.UI;
 using VillaDelChef.UI.MainMenu;
+using VillaDelChef.NPC;
+using VillaDelChef.Farming;
+using VillaDelChef.Restaurant;
+using VillaDelChef.Crafting;
+using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.EditorTools
 {
@@ -83,11 +88,6 @@ namespace VillaDelChef.EditorTools
         [MenuItem("Tools/Villa del Chef/Setup Restaurant MVP Scene", false, 1)]
         public static void SetupRestaurantScene()
         {
-            // 0. Ensure all sprites are point filtered and ScriptableObjects populated
-            ArtAssetGenerator.GenerateAllSprites();
-            PixelArtAssetPostprocessor.ConfigureAllExistingSprites();
-            AssetDatabasePopulator.GenerateAllScriptableObjects();
-
             // 1. Create or Open 02_Restaurant scene
             string scenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -599,9 +599,377 @@ namespace VillaDelChef.EditorTools
             audioMgr.cookingSFX = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/cooking_sizzle.wav");
             audioMgr.levelUpSFX = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/level_up.wav");
 
+            // 8. Setup Physical World Entities (Option B: Visible & Editable in Scene View)
+            SetupPhysicalWorldEntities();
+
             // Save Scene
             EditorSceneManager.SaveScene(scene, scenePath);
             Debug.Log($"[RestaurantSceneSetupEditor] Restaurant MVP Scene successfully created at {scenePath}!");
+        }
+
+        private static Vector3 GridToWorldEditor(Vector2Int gridPos, int sizeX, int sizeY)
+        {
+            float worldX = -16f + (gridPos.x + sizeX * 0.5f);
+            float worldY = -12f + (gridPos.y + sizeY * 0.5f);
+            return new Vector3(worldX, worldY, 0f);
+        }
+
+        private static void SetupPhysicalWorldEntities()
+        {
+            // 1. Structure & Floors
+            GameObject floorRoot = new GameObject("--- RESTAURANT STRUCTURE & FLOORS ---");
+
+            Sprite woodFloorSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_restaurant_wood.png");
+            Sprite kitchenFloorSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png");
+            Sprite wallBorderSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/border_restaurant_wall.png");
+
+            // Kitchen Floor (grid x: 8..23, y: 1..6 -> width: 16, height: 6)
+            Vector3 kitchenCenter = GridToWorldEditor(new Vector2Int(8, 1), 16, 6);
+            GameObject kitchenFloorGO = new GameObject("Floor_Kitchen");
+            kitchenFloorGO.transform.SetParent(floorRoot.transform);
+            kitchenFloorGO.transform.position = kitchenCenter;
+            SpriteRenderer kSR = kitchenFloorGO.AddComponent<SpriteRenderer>();
+            kSR.sprite = kitchenFloorSprite;
+            kSR.drawMode = SpriteDrawMode.Tiled;
+            kSR.size = new Vector2(16f, 6f);
+            kSR.sortingOrder = -50;
+
+            // Dining Floor (grid x: 8..23, y: 7..15 -> width: 16, height: 9)
+            Vector3 diningCenter = GridToWorldEditor(new Vector2Int(8, 7), 16, 9);
+            GameObject diningFloorGO = new GameObject("Floor_Dining");
+            diningFloorGO.transform.SetParent(floorRoot.transform);
+            diningFloorGO.transform.position = diningCenter;
+            SpriteRenderer dSR = diningFloorGO.AddComponent<SpriteRenderer>();
+            dSR.sprite = woodFloorSprite;
+            dSR.drawMode = SpriteDrawMode.Tiled;
+            dSR.size = new Vector2(16f, 9f);
+            dSR.sortingOrder = -50;
+
+            // Boundary Walls
+            if (wallBorderSprite != null)
+            {
+                // Left
+                GameObject leftWall = new GameObject("Wall_Left");
+                leftWall.transform.SetParent(floorRoot.transform);
+                leftWall.transform.position = GridToWorldEditor(new Vector2Int(7, 1), 1, 15);
+                SpriteRenderer lWSR = leftWall.AddComponent<SpriteRenderer>();
+                lWSR.sprite = wallBorderSprite;
+                lWSR.drawMode = SpriteDrawMode.Tiled;
+                lWSR.size = new Vector2(1f, 15f);
+                lWSR.sortingOrder = -40;
+
+                // Right
+                GameObject rightWall = new GameObject("Wall_Right");
+                rightWall.transform.SetParent(floorRoot.transform);
+                rightWall.transform.position = GridToWorldEditor(new Vector2Int(24, 1), 1, 15);
+                SpriteRenderer rWSR = rightWall.AddComponent<SpriteRenderer>();
+                rWSR.sprite = wallBorderSprite;
+                rWSR.drawMode = SpriteDrawMode.Tiled;
+                rWSR.size = new Vector2(1f, 15f);
+                rWSR.sortingOrder = -40;
+
+                // Bottom
+                GameObject bottomWall = new GameObject("Wall_Bottom");
+                bottomWall.transform.SetParent(floorRoot.transform);
+                bottomWall.transform.position = GridToWorldEditor(new Vector2Int(7, 0), 18, 1);
+                SpriteRenderer bWSR = bottomWall.AddComponent<SpriteRenderer>();
+                bWSR.sprite = wallBorderSprite;
+                bWSR.drawMode = SpriteDrawMode.Tiled;
+                bWSR.size = new Vector2(18f, 1f);
+                bWSR.sortingOrder = -40;
+
+                // Top Left
+                GameObject topWallL = new GameObject("Wall_Top_Left");
+                topWallL.transform.SetParent(floorRoot.transform);
+                topWallL.transform.position = GridToWorldEditor(new Vector2Int(7, 16), 7, 1);
+                SpriteRenderer tWLSR = topWallL.AddComponent<SpriteRenderer>();
+                tWLSR.sprite = wallBorderSprite;
+                tWLSR.drawMode = SpriteDrawMode.Tiled;
+                tWLSR.size = new Vector2(7f, 1f);
+                tWLSR.sortingOrder = -40;
+
+                // Top Right
+                GameObject topWallR = new GameObject("Wall_Top_Right");
+                topWallR.transform.SetParent(floorRoot.transform);
+                topWallR.transform.position = GridToWorldEditor(new Vector2Int(18, 16), 7, 1);
+                SpriteRenderer tWRSR = topWallR.AddComponent<SpriteRenderer>();
+                tWRSR.sprite = wallBorderSprite;
+                tWRSR.drawMode = SpriteDrawMode.Tiled;
+                tWRSR.size = new Vector2(7f, 1f);
+                tWRSR.sortingOrder = -40;
+            }
+
+            // 2. Kitchen Stations & Appliances
+            GameObject stationsRoot = new GameObject("--- KITCHEN STATIONS & APPLIANCES ---");
+            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(10, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png");
+            SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(13, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png");
+            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(7, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png");
+            SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(16, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_industrial.png");
+            SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(19, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_microwave.png");
+            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(22, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png");
+            SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(22, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_freezer.png");
+
+            // Delivery Counter
+            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(17, 3), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+
+            // 3. Dining Tables & Chairs
+            GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
+            Sprite tableSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_wood.png");
+            Sprite chairSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood.png");
+            FurnitureSO tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
+            FurnitureSO chairSO = Resources.Load<FurnitureSO>("Furniture/chair_wood");
+
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 8), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 8), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
+
+            // 4. Exterior & Farming
+            GameObject exteriorRoot = new GameObject("--- EXTERIOR & FARMING ---");
+            Sprite plotSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Crops/crop_plot.png");
+            FurnitureSO plotSO = Resources.Load<FurnitureSO>("Furniture/crop_plot");
+            CropSO cropStrawberry = Resources.Load<CropSO>("Crops/crop_strawberry");
+            CropSO cropPotato = Resources.Load<CropSO>("Crops/crop_potato");
+
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(8, 17), plotSprite, cropStrawberry);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(10, 17), plotSprite, cropPotato);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(18, 17), plotSprite, null);
+
+            // Crafting Stations
+            Sprite millSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Kitchen/station_mill.png");
+            Sprite procSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            Sprite doughSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(12, 17), millSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(14, 17), procSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(16, 17), doughSprite);
+
+            // Specialist Vendor Buildings at y = 20
+            Sprite stallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/shop_market_stall.png");
+            SpawnEditorVendorBuildings(exteriorRoot, stallSprite);
+
+            // Expansion Signs
+            SpawnEditorExpansionSigns(exteriorRoot);
+
+            // 5. Characters Previews in Scene
+            GameObject charactersRoot = new GameObject("--- CHARACTERS (AVATAR & WORKER) ---");
+            Sprite chefPlayerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_player.png");
+            Sprite workerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/NPC/npc_tomas.png");
+
+            if (chefPlayerSprite != null)
+            {
+                GameObject playerGO = new GameObject("PlayerAvatar_Chef");
+                playerGO.transform.SetParent(charactersRoot.transform);
+                playerGO.transform.position = GridToWorldEditor(new Vector2Int(15, 3), 1, 1);
+                SpriteRenderer pSR = playerGO.AddComponent<SpriteRenderer>();
+                pSR.sprite = chefPlayerSprite;
+                pSR.sortingOrder = 5;
+            }
+
+            if (workerSprite != null)
+            {
+                GameObject workerGO = new GameObject("Worker_Tomas");
+                workerGO.transform.SetParent(charactersRoot.transform);
+                workerGO.transform.position = GridToWorldEditor(new Vector2Int(16, 4), 1, 1);
+                SpriteRenderer wSR = workerGO.AddComponent<SpriteRenderer>();
+                wSR.sprite = workerSprite;
+                wSR.sortingOrder = 5;
+            }
+        }
+
+        private static void SpawnEditorCookingStation(GameObject parent, string name, string soId, StationType type, Vector2Int gridPos, string spritePath)
+        {
+            GameObject go = new GameObject($"Station_{name}");
+            go.transform.SetParent(parent.transform);
+            go.transform.position = GridToWorldEditor(gridPos, 2, 2);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            if (sp != null) sr.sprite = sp;
+            sr.sortingOrder = 2;
+
+            BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(2f, 2f);
+
+            CookingStation station = go.AddComponent<CookingStation>();
+            station.stationType = type;
+            station.gridPosition = gridPos;
+            station.furnitureData = Resources.Load<FurnitureSO>($"Furniture/{soId}");
+            station.stationData = Resources.Load<StationSO>($"Stations/station_{type.ToString().ToLower()}");
+        }
+
+        private static void SpawnEditorDeliveryCounter(GameObject parent, string soId, Vector2Int gridPos, string spritePath)
+        {
+            GameObject go = new GameObject("DeliveryCounter");
+            go.transform.SetParent(parent.transform);
+            go.transform.position = GridToWorldEditor(gridPos, 3, 1);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            if (sp != null) sr.sprite = sp;
+            sr.sortingOrder = 2;
+
+            BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(3f, 1f);
+
+            DeliveryCounter counter = go.AddComponent<DeliveryCounter>();
+            counter.gridPosition = gridPos;
+            counter.furnitureData = Resources.Load<FurnitureSO>($"Furniture/{soId}");
+        }
+
+        private static void SpawnEditorTableWithChairs(GameObject parent, FurnitureSO tableSO, FurnitureSO chairSO, Vector2Int gridPos, Sprite tableSprite, Sprite chairSprite)
+        {
+            GameObject tableGO = new GameObject($"Table_{gridPos.x}_{gridPos.y}");
+            tableGO.transform.SetParent(parent.transform);
+            tableGO.transform.position = GridToWorldEditor(gridPos, 2, 2);
+
+            SpriteRenderer sr = tableGO.AddComponent<SpriteRenderer>();
+            sr.sprite = tableSprite;
+            sr.sortingOrder = 2;
+
+            BoxCollider2D col = tableGO.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(2f, 2f);
+
+            Table table = tableGO.AddComponent<Table>();
+            table.gridPosition = gridPos;
+            table.furnitureData = tableSO;
+
+            // Left chair
+            Vector2Int leftPos = new Vector2Int(gridPos.x - 1, gridPos.y);
+            GameObject cLeft = new GameObject("Chair_Left");
+            cLeft.transform.SetParent(tableGO.transform);
+            cLeft.transform.position = GridToWorldEditor(leftPos, 1, 1);
+            SpriteRenderer srL = cLeft.AddComponent<SpriteRenderer>();
+            srL.sprite = chairSprite;
+            srL.sortingOrder = 1;
+            Chair chair1 = cLeft.AddComponent<Chair>();
+            chair1.attachedTable = table;
+            chair1.gridPosition = leftPos;
+            chair1.furnitureData = chairSO;
+            table.chairs.Add(chair1);
+
+            // Right chair
+            Vector2Int rightPos = new Vector2Int(gridPos.x + 2, gridPos.y);
+            GameObject cRight = new GameObject("Chair_Right");
+            cRight.transform.SetParent(tableGO.transform);
+            cRight.transform.position = GridToWorldEditor(rightPos, 1, 1);
+            SpriteRenderer srR = cRight.AddComponent<SpriteRenderer>();
+            srR.sprite = chairSprite;
+            srR.sortingOrder = 1;
+            Chair chair2 = cRight.AddComponent<Chair>();
+            chair2.attachedTable = table;
+            chair2.gridPosition = rightPos;
+            chair2.furnitureData = chairSO;
+            table.chairs.Add(chair2);
+        }
+
+        private static void SpawnEditorCropPlot(GameObject parent, FurnitureSO plotSO, Vector2Int gridPos, Sprite plotSprite, CropSO initialCrop)
+        {
+            GameObject go = new GameObject($"CropPlot_{gridPos.x}_{gridPos.y}");
+            go.transform.SetParent(parent.transform);
+            go.transform.position = GridToWorldEditor(gridPos, 2, 2);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = plotSprite;
+            sr.sortingOrder = 1;
+
+            BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(2f, 2f);
+
+            GameObject plantLayer = new GameObject("PlantVisual");
+            plantLayer.transform.SetParent(go.transform);
+            plantLayer.transform.localPosition = new Vector3(0f, 0.2f, 0f);
+            SpriteRenderer plantSR = plantLayer.AddComponent<SpriteRenderer>();
+            plantSR.sortingOrder = 3;
+
+            CropPlot plot = go.AddComponent<CropPlot>();
+            plot.plotBaseRenderer = sr;
+            plot.plantRenderer = plantSR;
+            plot.gridPosition = gridPos;
+            plot.furnitureData = plotSO;
+
+            if (initialCrop != null)
+            {
+                plot.Plant(initialCrop);
+            }
+        }
+
+        private static void SpawnEditorCraftingStation(GameObject parent, CraftingStationType type, string name, Vector2Int gridPos, Sprite sprite)
+        {
+            GameObject go = new GameObject($"CraftingStation_{name}");
+            go.transform.SetParent(parent.transform);
+            go.transform.position = GridToWorldEditor(gridPos, 2, 2);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = 3;
+
+            BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(2f, 2f);
+
+            CraftingStation station = go.AddComponent<CraftingStation>();
+            station.stationType = type;
+            station.stationName = name;
+            station.stationRenderer = sr;
+            station.gridPosition = gridPos;
+            station.furnitureData = Resources.Load<FurnitureSO>($"Furniture/station_{type.ToString().ToLower()}");
+        }
+
+        private static void SpawnEditorVendorBuildings(GameObject parent, Sprite stallSprite)
+        {
+            var shops = new[]
+            {
+                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(1, 20), minLevel = 2 },
+                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(5, 20), minLevel = 1 },
+                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(9, 20), minLevel = 1 },
+                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(13, 20), minLevel = 1 },
+                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(17, 20), minLevel = 3 },
+                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(21, 20), minLevel = 2 },
+                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(25, 20), minLevel = 2 }
+            };
+
+            foreach (var s in shops)
+            {
+                GameObject shopGO = new GameObject(s.name);
+                shopGO.transform.SetParent(parent.transform);
+                shopGO.transform.position = GridToWorldEditor(s.pos, 3, 2);
+
+                SpriteRenderer sr = shopGO.AddComponent<SpriteRenderer>();
+                if (stallSprite != null) sr.sprite = stallSprite;
+
+                NPCSO npc = Resources.Load<NPCSO>($"NPC/{s.npcId}");
+                VendorBuilding vb = shopGO.AddComponent<VendorBuilding>();
+                vb.stallRenderer = sr;
+                vb.Setup(s.id, s.name, npc, s.pos, stallSprite, s.minLevel);
+            }
+        }
+
+        private static void SpawnEditorExpansionSigns(GameObject parent)
+        {
+            var expansions = Resources.LoadAll<ExpansionSO>("Expansions");
+            if (expansions == null || expansions.Length == 0) return;
+
+            Sprite signSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/sign_wood.png");
+
+            foreach (var exp in expansions)
+            {
+                if (exp == null) continue;
+
+                GameObject signGO = new GameObject($"ExpansionSign_{exp.expansionID}");
+                signGO.transform.SetParent(parent.transform);
+                signGO.transform.position = new Vector3(exp.worldSignPosition.x, exp.worldSignPosition.y, 0f);
+
+                SpriteRenderer sr = signGO.AddComponent<SpriteRenderer>();
+                if (signSprite != null) sr.sprite = signSprite;
+                sr.sortingOrder = 5;
+
+                BoxCollider2D col = signGO.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(1.2f, 1.6f);
+                col.isTrigger = true;
+
+                ExpansionSign sign = signGO.AddComponent<ExpansionSign>();
+                sign.expansionData = exp;
+                sign.signRenderer = sr;
+            }
         }
 
         public static void SetupBootScene()

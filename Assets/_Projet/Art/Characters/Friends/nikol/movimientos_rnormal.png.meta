@@ -217,7 +217,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -236,7 +236,7 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrusion: 1
+  spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0}
@@ -245,18 +245,50 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
-  flipbook: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
   ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
-  editorQuality: 0
-  ignoreMipmapLimit: 0
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
     maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
@@ -275,9 +307,9 @@ TextureImporter:
       name: movimientos_rnormal_0
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 2001.56
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -297,9 +329,9 @@ TextureImporter:
       name: movimientos_rnormal_1
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 2001.56
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -319,9 +351,9 @@ TextureImporter:
       name: movimientos_rnormal_2
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 2001.56
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -341,9 +373,9 @@ TextureImporter:
       name: movimientos_rnormal_3
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 2001.56
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -363,9 +395,9 @@ TextureImporter:
       name: movimientos_rnormal_4
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 1868.12
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -385,9 +417,9 @@ TextureImporter:
       name: movimientos_rnormal_5
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 1868.12
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -407,9 +439,9 @@ TextureImporter:
       name: movimientos_rnormal_6
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 1868.12
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -429,9 +461,9 @@ TextureImporter:
       name: movimientos_rnormal_7
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 1868.12
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -451,9 +483,9 @@ TextureImporter:
       name: movimientos_rnormal_8
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 1734.69
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -473,9 +505,9 @@ TextureImporter:
       name: movimientos_rnormal_9
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 1734.69
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -495,9 +527,9 @@ TextureImporter:
       name: movimientos_rnormal_10
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 1734.69
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -517,9 +549,9 @@ TextureImporter:
       name: movimientos_rnormal_11
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 1734.69
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -539,9 +571,9 @@ TextureImporter:
       name: movimientos_rnormal_12
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 1601.25
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -561,9 +593,9 @@ TextureImporter:
       name: movimientos_rnormal_13
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 1601.25
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -583,9 +615,9 @@ TextureImporter:
       name: movimientos_rnormal_14
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 1601.25
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -605,9 +637,9 @@ TextureImporter:
       name: movimientos_rnormal_15
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 1601.25
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -627,9 +659,9 @@ TextureImporter:
       name: movimientos_rnormal_16
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 1467.81
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -649,9 +681,9 @@ TextureImporter:
       name: movimientos_rnormal_17
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 1467.81
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -671,9 +703,9 @@ TextureImporter:
       name: movimientos_rnormal_18
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 1467.81
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -693,9 +725,9 @@ TextureImporter:
       name: movimientos_rnormal_19
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 1467.81
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -715,9 +747,9 @@ TextureImporter:
       name: movimientos_rnormal_20
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 1334.38
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -737,9 +769,9 @@ TextureImporter:
       name: movimientos_rnormal_21
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 1334.38
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -759,9 +791,9 @@ TextureImporter:
       name: movimientos_rnormal_22
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 1334.38
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -781,9 +813,9 @@ TextureImporter:
       name: movimientos_rnormal_23
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 1334.38
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -803,9 +835,9 @@ TextureImporter:
       name: movimientos_rnormal_24
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 1200.94
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -825,9 +857,9 @@ TextureImporter:
       name: movimientos_rnormal_25
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 1200.94
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -847,9 +879,9 @@ TextureImporter:
       name: movimientos_rnormal_26
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 1200.94
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -869,9 +901,9 @@ TextureImporter:
       name: movimientos_rnormal_27
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 1200.94
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -891,9 +923,9 @@ TextureImporter:
       name: movimientos_rnormal_28
       rect:
         serializedVersion: 2
-        x: 0.00
-        y: 1067.50
-        width: 184.00
+        x: 0
+        y: 1067.5
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -913,9 +945,9 @@ TextureImporter:
       name: movimientos_rnormal_29
       rect:
         serializedVersion: 2
-        x: 184.00
-        y: 1067.50
-        width: 184.00
+        x: 184
+        y: 1067.5
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -935,9 +967,9 @@ TextureImporter:
       name: movimientos_rnormal_30
       rect:
         serializedVersion: 2
-        x: 368.00
-        y: 1067.50
-        width: 184.00
+        x: 368
+        y: 1067.5
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -957,9 +989,9 @@ TextureImporter:
       name: movimientos_rnormal_31
       rect:
         serializedVersion: 2
-        x: 552.00
-        y: 1067.50
-        width: 184.00
+        x: 552
+        y: 1067.5
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -979,9 +1011,9 @@ TextureImporter:
       name: movimientos_rnormal_32
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 934.06
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1001,9 +1033,9 @@ TextureImporter:
       name: movimientos_rnormal_33
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 934.06
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1023,9 +1055,9 @@ TextureImporter:
       name: movimientos_rnormal_34
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 934.06
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1045,9 +1077,9 @@ TextureImporter:
       name: movimientos_rnormal_35
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 934.06
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1067,9 +1099,9 @@ TextureImporter:
       name: movimientos_rnormal_36
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 800.62
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1089,9 +1121,9 @@ TextureImporter:
       name: movimientos_rnormal_37
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 800.62
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1111,9 +1143,9 @@ TextureImporter:
       name: movimientos_rnormal_38
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 800.62
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1133,9 +1165,9 @@ TextureImporter:
       name: movimientos_rnormal_39
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 800.62
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1155,9 +1187,9 @@ TextureImporter:
       name: movimientos_rnormal_40
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 667.19
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1177,9 +1209,9 @@ TextureImporter:
       name: movimientos_rnormal_41
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 667.19
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1199,9 +1231,9 @@ TextureImporter:
       name: movimientos_rnormal_42
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 667.19
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1221,9 +1253,9 @@ TextureImporter:
       name: movimientos_rnormal_43
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 667.19
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1243,9 +1275,9 @@ TextureImporter:
       name: movimientos_rnormal_44
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 533.75
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1265,9 +1297,9 @@ TextureImporter:
       name: movimientos_rnormal_45
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 533.75
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1287,9 +1319,9 @@ TextureImporter:
       name: movimientos_rnormal_46
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 533.75
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1309,9 +1341,9 @@ TextureImporter:
       name: movimientos_rnormal_47
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 533.75
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1331,9 +1363,9 @@ TextureImporter:
       name: movimientos_rnormal_48
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 400.31
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1353,9 +1385,9 @@ TextureImporter:
       name: movimientos_rnormal_49
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 400.31
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1375,9 +1407,9 @@ TextureImporter:
       name: movimientos_rnormal_50
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 400.31
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1397,9 +1429,9 @@ TextureImporter:
       name: movimientos_rnormal_51
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 400.31
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1419,9 +1451,9 @@ TextureImporter:
       name: movimientos_rnormal_52
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 266.88
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1441,9 +1473,9 @@ TextureImporter:
       name: movimientos_rnormal_53
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 266.88
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1463,9 +1495,9 @@ TextureImporter:
       name: movimientos_rnormal_54
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 266.88
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1485,9 +1517,9 @@ TextureImporter:
       name: movimientos_rnormal_55
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 266.88
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1507,9 +1539,9 @@ TextureImporter:
       name: movimientos_rnormal_56
       rect:
         serializedVersion: 2
-        x: 0.00
+        x: 0
         y: 133.44
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1529,9 +1561,9 @@ TextureImporter:
       name: movimientos_rnormal_57
       rect:
         serializedVersion: 2
-        x: 184.00
+        x: 184
         y: 133.44
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1551,9 +1583,9 @@ TextureImporter:
       name: movimientos_rnormal_58
       rect:
         serializedVersion: 2
-        x: 368.00
+        x: 368
         y: 133.44
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1573,9 +1605,9 @@ TextureImporter:
       name: movimientos_rnormal_59
       rect:
         serializedVersion: 2
-        x: 552.00
+        x: 552
         y: 133.44
-        width: 184.00
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1595,9 +1627,9 @@ TextureImporter:
       name: movimientos_rnormal_60
       rect:
         serializedVersion: 2
-        x: 0.00
-        y: 0.00
-        width: 184.00
+        x: 0
+        y: 0
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1617,9 +1649,9 @@ TextureImporter:
       name: movimientos_rnormal_61
       rect:
         serializedVersion: 2
-        x: 184.00
-        y: 0.00
-        width: 184.00
+        x: 184
+        y: 0
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1639,9 +1671,9 @@ TextureImporter:
       name: movimientos_rnormal_62
       rect:
         serializedVersion: 2
-        x: 368.00
-        y: 0.00
-        width: 184.00
+        x: 368
+        y: 0
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1661,9 +1693,9 @@ TextureImporter:
       name: movimientos_rnormal_63
       rect:
         serializedVersion: 2
-        x: 552.00
-        y: 0.00
-        width: 184.00
+        x: 552
+        y: 0
+        width: 184
         height: 133.44
       alignment: 7
       pivot: {x: 0.5, y: 0}
@@ -1680,6 +1712,7 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 
@@ -1689,17 +1722,11 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
     nameFileIdTable:
       movimientos_rnormal_0: 1132831453633512067
       movimientos_rnormal_1: 7809442977593370816
-      movimientos_rnormal_2: 6143706290361108519
-      movimientos_rnormal_3: 3186738242211298272
-      movimientos_rnormal_4: 3324738842602628721
-      movimientos_rnormal_5: -6317460016308291324
-      movimientos_rnormal_6: -962386321676547499
-      movimientos_rnormal_7: -6396755208741780273
-      movimientos_rnormal_8: 2196995847544023524
-      movimientos_rnormal_9: 6744230344373903146
       movimientos_rnormal_10: 5682079232854641210
       movimientos_rnormal_11: 8246184262628218471
       movimientos_rnormal_12: -8422782542546290970
@@ -1710,6 +1737,7 @@ TextureImporter:
       movimientos_rnormal_17: -6382766639638837437
       movimientos_rnormal_18: -5334621108966181343
       movimientos_rnormal_19: 5206361299995176668
+      movimientos_rnormal_2: 6143706290361108519
       movimientos_rnormal_20: -4573057232290541605
       movimientos_rnormal_21: 1201498797173437139
       movimientos_rnormal_22: 80971936564703385
@@ -1720,6 +1748,7 @@ TextureImporter:
       movimientos_rnormal_27: -3664576381857211232
       movimientos_rnormal_28: -6892491225612980681
       movimientos_rnormal_29: -4549702050318045174
+      movimientos_rnormal_3: 3186738242211298272
       movimientos_rnormal_30: 2500223687085590019
       movimientos_rnormal_31: 4103431279217997935
       movimientos_rnormal_32: -7338768200861231982
@@ -1730,6 +1759,7 @@ TextureImporter:
       movimientos_rnormal_37: 345908872273751349
       movimientos_rnormal_38: -7075002535821627037
       movimientos_rnormal_39: -5536449333710653569
+      movimientos_rnormal_4: 3324738842602628721
       movimientos_rnormal_40: 415228449578739459
       movimientos_rnormal_41: 5483754295366508090
       movimientos_rnormal_42: -3784692854409771316
@@ -1740,6 +1770,7 @@ TextureImporter:
       movimientos_rnormal_47: -1634588147448826515
       movimientos_rnormal_48: 8357411567669717712
       movimientos_rnormal_49: 9186037630875785691
+      movimientos_rnormal_5: -6317460016308291324
       movimientos_rnormal_50: -4621738888312772112
       movimientos_rnormal_51: 7590478020609410995
       movimientos_rnormal_52: -8929980600185100703
@@ -1750,10 +1781,14 @@ TextureImporter:
       movimientos_rnormal_57: -4452108058145807177
       movimientos_rnormal_58: -2068412692101694304
       movimientos_rnormal_59: -6508980943132212822
+      movimientos_rnormal_6: -962386321676547499
       movimientos_rnormal_60: -6842401452680522248
       movimientos_rnormal_61: -1540478924393934558
       movimientos_rnormal_62: -8512738346531889467
       movimientos_rnormal_63: 3096528042864722062
+      movimientos_rnormal_7: -6396755208741780273
+      movimientos_rnormal_8: 2196995847544023524
+      movimientos_rnormal_9: 6744230344373903146
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

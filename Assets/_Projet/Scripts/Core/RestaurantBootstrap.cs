@@ -17,6 +17,7 @@ using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
+using VillaDelChef.Workers;
 
 namespace VillaDelChef.Core
 {
@@ -552,10 +553,18 @@ namespace VillaDelChef.Core
                 BuildUI.Instance.PopulateCatalog();
             }
 
-            // 7. Create Restaurant Architectural Floors and Borders
+            // 7. Check if physical scene entities already exist (Option B: Pre-baked scene in Editor)
+            if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>().Length > 0)
+            {
+                RegisterExistingSceneObjects();
+                Debug.Log("[RestaurantBootstrap] Entidades físicas pre-horneadas en la escena registradas con éxito (Modo Visual Escena Activo).");
+                return;
+            }
+
+            // 8. Create Restaurant Architectural Floors and Borders
             CreateRestaurantFloors(woodFloorSprite, kitchenFloorSprite, wallBorderSprite);
 
-            // 8. Place Initial Furniture on Valid Grid Coordinates (x: 0..31, y: 0..23)
+            // 9. Place Initial Furniture on Valid Grid Coordinates (x: 0..31, y: 0..23)
             // Cocina a Gas (size: 2x2) in kitchen area
             SpawnCookingStation(stoveSO, StationType.Cocina, new Vector2Int(10, 2), stoveSprite);
 
@@ -597,6 +606,135 @@ namespace VillaDelChef.Core
             SpawnInitialExpansionSigns();
 
             Debug.Log("[RestaurantBootstrap] ¡Restaurante, pisos, tienda física y expansiones configurados con éxito!");
+        }
+
+        private void RegisterExistingSceneObjects()
+        {
+            // 1. Cooking Stations
+            var stations = FindObjectsByType<CookingStation>();
+            foreach (var st in stations)
+            {
+                if (st != null)
+                {
+                    if (st.furnitureData != null)
+                    {
+                        st.RegisterWithGrid();
+                    }
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(st))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(st);
+                    }
+                }
+            }
+
+            // 2. Delivery Counter
+            var counter = FindAnyObjectByType<DeliveryCounter>();
+            if (counter != null)
+            {
+                counter.RegisterWithGrid();
+                if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(counter))
+                {
+                    BuildManager.Instance.activeFurniture.Add(counter);
+                }
+            }
+
+            // 3. Dining Tables and Chairs
+            var tables = FindObjectsByType<Table>();
+            foreach (var t in tables)
+            {
+                if (t != null)
+                {
+                    t.RegisterWithGrid();
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(t))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(t);
+                    }
+
+                    var childChairs = t.GetComponentsInChildren<Chair>();
+                    foreach (var c in childChairs)
+                    {
+                        if (c != null)
+                        {
+                            c.attachedTable = t;
+                            c.RegisterWithGrid();
+                            if (!t.chairs.Contains(c)) t.chairs.Add(c);
+                            if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(c))
+                            {
+                                BuildManager.Instance.activeFurniture.Add(c);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 4. Crop Plots
+            var plots = FindObjectsByType<CropPlot>();
+            foreach (var p in plots)
+            {
+                if (p != null)
+                {
+                    p.RegisterWithGrid();
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(p))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(p);
+                    }
+                    if (FarmingManager.Instance != null)
+                    {
+                        FarmingManager.Instance.RegisterPlot(p);
+                    }
+                }
+            }
+
+            // 5. Crafting Stations
+            var craftingStations = FindObjectsByType<CraftingStation>();
+            foreach (var cs in craftingStations)
+            {
+                if (cs != null)
+                {
+                    cs.RegisterWithGrid();
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(cs))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(cs);
+                    }
+                    if (CraftingManager.Instance != null)
+                    {
+                        CraftingManager.Instance.RegisterStation(cs);
+                    }
+                }
+            }
+
+            // 6. Vendor Buildings
+            var vendorBuildings = FindObjectsByType<VendorBuilding>();
+            foreach (var vb in vendorBuildings)
+            {
+                if (vb != null && GridManager.Instance != null)
+                {
+                    GridManager.Instance.SetOccupancy(vb.gridPosition.x, vb.gridPosition.y, vb.sizeX, vb.sizeY, null, true);
+                }
+            }
+
+            // 7. Expansion Signs
+            var expansionSigns = FindObjectsByType<ExpansionSign>();
+            foreach (var es in expansionSigns)
+            {
+                if (es != null && ExpansionManager.Instance != null)
+                {
+                    ExpansionManager.Instance.RegisterSign(es);
+                }
+            }
+
+            // 8. Ensure helper worker exists
+            var existingWorkers = FindObjectsByType<WorkerController>();
+            if (existingWorkers.Length == 0 && WorkerManager.Instance != null)
+            {
+                var workerSprite = GetOrCreateFallbackSprite("Characters/Workers/worker_helper.png", () => CreatePixelSprite(24, 32, new Color(0.95f, 0.55f, 0.15f), false));
+                var workerSO = ScriptableObject.CreateInstance<WorkerSO>();
+                workerSO.workerID = "worker_01";
+                workerSO.workerName = "Tomas el Ayudante";
+                workerSO.characterSprite = workerSprite;
+                workerSO.movementSpeed = 3.5f;
+                WorkerManager.Instance.SpawnWorker(workerSO, new Vector2Int(16, 4));
+            }
         }
 
         private void SpawnCookingStation(FurnitureSO so, StationType type, Vector2Int gridPos, Sprite sprite)

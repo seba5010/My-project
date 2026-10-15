@@ -1,0 +1,1796 @@
+fileFormatVersion: 2
+guid: 938ca94d9c1ff364096364e32cf61f3f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3688124102459623335
+    second: movimiento_rnormal_0
+  - first:
+      213: -7609846534215145242
+    second: movimiento_rnormal_1
+  - first:
+      213: 6730677358142737474
+    second: movimiento_rnormal_2
+  - first:
+      213: -7208929056933438526
+    second: movimiento_rnormal_3
+  - first:
+      213: -2025603546493767999
+    second: movimiento_rnormal_4
+  - first:
+      213: 7473336066318701369
+    second: movimiento_rnormal_5
+  - first:
+      213: 865515434901064963
+    second: movimiento_rnormal_6
+  - first:
+      213: 1215591534028020106
+    second: movimiento_rnormal_7
+  - first:
+      213: -7592637750029363765
+    second: movimiento_rnormal_8
+  - first:
+      213: -1362128356948614207
+    second: movimiento_rnormal_9
+  - first:
+      213: -1209842495516640637
+    second: movimiento_rnormal_10
+  - first:
+      213: -1621100517833479552
+    second: movimiento_rnormal_11
+  - first:
+      213: 2664771855757090441
+    second: movimiento_rnormal_12
+  - first:
+      213: -9049621105508560971
+    second: movimiento_rnormal_13
+  - first:
+      213: -1908327552877447903
+    second: movimiento_rnormal_14
+  - first:
+      213: 2287800352067700386
+    second: movimiento_rnormal_15
+  - first:
+      213: 6270235754622479946
+    second: movimiento_rnormal_16
+  - first:
+      213: -4943285670970228357
+    second: movimiento_rnormal_17
+  - first:
+      213: -9011892714926515054
+    second: movimiento_rnormal_18
+  - first:
+      213: 5593019591286135734
+    second: movimiento_rnormal_19
+  - first:
+      213: 5463262886926018094
+    second: movimiento_rnormal_20
+  - first:
+      213: -8590370162805120652
+    second: movimiento_rnormal_21
+  - first:
+      213: -3608838695487581035
+    second: movimiento_rnormal_22
+  - first:
+      213: 6980171574663516543
+    second: movimiento_rnormal_23
+  - first:
+      213: 2953332598209315407
+    second: movimiento_rnormal_24
+  - first:
+      213: 6995701562453822887
+    second: movimiento_rnormal_25
+  - first:
+      213: 4933244977488624499
+    second: movimiento_rnormal_26
+  - first:
+      213: -2152060866576675867
+    second: movimiento_rnormal_27
+  - first:
+      213: 7887930318512081433
+    second: movimiento_rnormal_28
+  - first:
+      213: 7758332602573594496
+    second: movimiento_rnormal_29
+  - first:
+      213: 6651221988023032642
+    second: movimiento_rnormal_30
+  - first:
+      213: 1459480678556942902
+    second: movimiento_rnormal_31
+  - first:
+      213: -2978739575447095106
+    second: movimiento_rnormal_32
+  - first:
+      213: 4944123185477076711
+    second: movimiento_rnormal_33
+  - first:
+      213: 4812612895505227097
+    second: movimiento_rnormal_34
+  - first:
+      213: 1614643118992003429
+    second: movimiento_rnormal_35
+  - first:
+      213: -3363453406759504494
+    second: movimiento_rnormal_36
+  - first:
+      213: 5685056261988367702
+    second: movimiento_rnormal_37
+  - first:
+      213: 7542797205463429342
+    second: movimiento_rnormal_38
+  - first:
+      213: -3803238404804288138
+    second: movimiento_rnormal_39
+  - first:
+      213: -8672321861381071741
+    second: movimiento_rnormal_40
+  - first:
+      213: 2117890374510740806
+    second: movimiento_rnormal_41
+  - first:
+      213: 4644380384240171517
+    second: movimiento_rnormal_42
+  - first:
+      213: 2631871399274016467
+    second: movimiento_rnormal_43
+  - first:
+      213: 5137083476290921836
+    second: movimiento_rnormal_44
+  - first:
+      213: -8407680641940112412
+    second: movimiento_rnormal_45
+  - first:
+      213: -8956363815495819099
+    second: movimiento_rnormal_46
+  - first:
+      213: 4923325882412724639
+    second: movimiento_rnormal_47
+  - first:
+      213: -6732101128206249268
+    second: movimiento_rnormal_48
+  - first:
+      213: -3813541596327300544
+    second: movimiento_rnormal_49
+  - first:
+      213: -5796175409344601807
+    second: movimiento_rnormal_50
+  - first:
+      213: 9220785950126900158
+    second: movimiento_rnormal_51
+  - first:
+      213: -6864704411683888845
+    second: movimiento_rnormal_52
+  - first:
+      213: 5290753057599841543
+    second: movimiento_rnormal_53
+  - first:
+      213: 4306223371584060853
+    second: movimiento_rnormal_54
+  - first:
+      213: -3293784950514069431
+    second: movimiento_rnormal_55
+  - first:
+      213: 8760462598233854584
+    second: movimiento_rnormal_56
+  - first:
+      213: -529239142694139964
+    second: movimiento_rnormal_57
+  - first:
+      213: -5618487771084549904
+    second: movimiento_rnormal_58
+  - first:
+      213: 5819835801623031019
+    second: movimiento_rnormal_59
+  - first:
+      213: -4699219827075095893
+    second: movimiento_rnormal_60
+  - first:
+      213: -4943681046329769555
+    second: movimiento_rnormal_61
+  - first:
+      213: -2138977777880271165
+    second: movimiento_rnormal_62
+  - first:
+      213: 7014174570589354384
+    second: movimiento_rnormal_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimiento_rnormal_0
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 1927
+        width: 62
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95876595ba621dcc0800000000000000
+      internalID: -3688124102459623335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 1927
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e86ed455e4646690800000000000000
+      internalID: -7609846534215145242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_2
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 1927
+        width: 62
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24cccd5856b286d50800000000000000
+      internalID: 6730677358142737474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_3
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1927
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb9d7e973db4fb90800000000000000
+      internalID: -7208929056933438526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_4
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 1799
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cea77b7e4c93e3e0800000000000000
+      internalID: -2025603546493767999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_5
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 1799
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9339a009e8f96b760800000000000000
+      internalID: 7473336066318701369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1799
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d45ecc3bde20c00800000000000000
+      internalID: 865515434901064963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_7
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1799
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8956b94f06aed010800000000000000
+      internalID: 1215591534028020106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_8
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1671
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc55741a13881a690800000000000000
+      internalID: -7592637750029363765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_9
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 1671
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c36799e97fb81de0800000000000000
+      internalID: -1362128356948614207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_10
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1671
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38afe8c09a6c53fe0800000000000000
+      internalID: -1209842495516640637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_11
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1671
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a65510ba1b089e0800000000000000
+      internalID: -1621100517833479552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_12
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1543
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e1cdd52eb2bf420800000000000000
+      internalID: 2664771855757090441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_13
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 1543
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bfc84e2d89496280800000000000000
+      internalID: -9049621105508560971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_14
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1543
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12536af83324485e0800000000000000
+      internalID: -1908327552877447903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_15
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1543
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a642068c46efbf10800000000000000
+      internalID: 2287800352067700386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_16
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1415
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ee93c923a540750800000000000000
+      internalID: 6270235754622479946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_17
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 1415
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b718a867fdbe56bb0800000000000000
+      internalID: -4943285670970228357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_18
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1415
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cdfd4a2535fe280800000000000000
+      internalID: -9011892714926515054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_19
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1415
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb19686fa56e9d40800000000000000
+      internalID: 5593019591286135734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_20
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1287
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26ecc966a861db40800000000000000
+      internalID: 5463262886926018094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_21
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 1287
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471e2e4c9dfd8c880800000000000000
+      internalID: -8590370162805120652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_22
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1287
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59457cfa354daedc0800000000000000
+      internalID: -3608838695487581035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_23
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1287
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71191b801d8ed060800000000000000
+      internalID: 6980171574663516543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_24
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 1159
+        width: 68
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4209d3c9585cf820800000000000000
+      internalID: 2953332598209315407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_25
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 1159
+        width: 68
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad84b89189b51160800000000000000
+      internalID: 6995701562453822887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_26
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1159
+        width: 68
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b70396b28667440800000000000000
+      internalID: 4933244977488624499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_27
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1159
+        width: 70
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb8da04b085222e0800000000000000
+      internalID: -2152060866576675867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_28
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 1031
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a42f725de877d60800000000000000
+      internalID: 7887930318512081433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_29
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 1031
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f1bb985622bab60800000000000000
+      internalID: 7758332602573594496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_30
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1031
+        width: 67
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b516e8823ed4c50800000000000000
+      internalID: 6651221988023032642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_31
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 1031
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632cee9c1fd114410800000000000000
+      internalID: 1459480678556942902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_32
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 903
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8f31f532469a6d0800000000000000
+      internalID: -2978739575447095106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_33
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 903
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6422497dd0d9440800000000000000
+      internalID: 4944123185477076711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_34
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 903
+        width: 65
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d9d0e1ee5d9c240800000000000000
+      internalID: 4812612895505227097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_35
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 903
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5611c8aac5d586610800000000000000
+      internalID: 1614643118992003429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_36
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 775
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295b58762fc9251d0800000000000000
+      internalID: -3363453406759504494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_37
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 775
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d3defac8065ee40800000000000000
+      internalID: 5685056261988367702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_38
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 775
+        width: 60
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed0f47c48166da860800000000000000
+      internalID: 7542797205463429342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_39
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 775
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671648d32de283bc0800000000000000
+      internalID: -3803238404804288138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_40
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 647
+        width: 71
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cd68a0739b5a780800000000000000
+      internalID: -8672321861381071741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_41
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 647
+        width: 71
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6458ee51312446d10800000000000000
+      internalID: 2117890374510740806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_42
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 647
+        width: 71
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df97d6c3a57247040800000000000000
+      internalID: 4644380384240171517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_43
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 647
+        width: 72
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3deec38e719468420800000000000000
+      internalID: 2631871399274016467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_44
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 519
+        width: 70
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6569d944369a4740800000000000000
+      internalID: 5137083476290921836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_45
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 519
+        width: 70
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb3b30800be15b80800000000000000
+      internalID: -8407680641940112412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_46
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 519
+        width: 69
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0a53a009a94b380800000000000000
+      internalID: -8956363815495819099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_47
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 519
+        width: 70
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9172be1eca235440800000000000000
+      internalID: 4923325882412724639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_48
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 391
+        width: 55
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2924d21b5c292a0800000000000000
+      internalID: -6732101128206249268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_49
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 391
+        width: 60
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0423cb68f14931bc0800000000000000
+      internalID: -3813541596327300544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_50
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 391
+        width: 61
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1312926bc29df8fa0800000000000000
+      internalID: -5796175409344601807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_51
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 391
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb30a33c7ffc6ff70800000000000000
+      internalID: 9220785950126900158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_52
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 263
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331668555bbabb0a0800000000000000
+      internalID: -6864704411683888845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_53
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 263
+        width: 75
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705ec80dfd78c6940800000000000000
+      internalID: 5290753057599841543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_54
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 263
+        width: 62
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdb0c25757c2cb30800000000000000
+      internalID: 4306223371584060853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_55
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 263
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940d41ae9002a42d0800000000000000
+      internalID: -3293784950514069431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_56
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 135
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87213d3715a639970800000000000000
+      internalID: 8760462598233854584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_57
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 135
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7cb72cdc3c7a8f0800000000000000
+      internalID: -529239142694139964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_58
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 135
+        width: 77
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f011a5e32f1702b0800000000000000
+      internalID: -5618487771084549904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_59
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 135
+        width: 64
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec67d6a3d534c050800000000000000
+      internalID: 5819835801623031019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_60
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 7
+        width: 92
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba267bdf67409ceb0800000000000000
+      internalID: -4699219827075095893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_61
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 7
+        width: 91
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1cea6f744846bb0800000000000000
+      internalID: -4943681046329769555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_62
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 7
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6fdf63b03d052e0800000000000000
+      internalID: -2138977777880271165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_rnormal_63
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 7
+        width: 77
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0997e88fb9a575160800000000000000
+      internalID: 7014174570589354384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimiento_rnormal_0: -3688124102459623335
+      movimiento_rnormal_1: -7609846534215145242
+      movimiento_rnormal_10: -1209842495516640637
+      movimiento_rnormal_11: -1621100517833479552
+      movimiento_rnormal_12: 2664771855757090441
+      movimiento_rnormal_13: -9049621105508560971
+      movimiento_rnormal_14: -1908327552877447903
+      movimiento_rnormal_15: 2287800352067700386
+      movimiento_rnormal_16: 6270235754622479946
+      movimiento_rnormal_17: -4943285670970228357
+      movimiento_rnormal_18: -9011892714926515054
+      movimiento_rnormal_19: 5593019591286135734
+      movimiento_rnormal_2: 6730677358142737474
+      movimiento_rnormal_20: 5463262886926018094
+      movimiento_rnormal_21: -8590370162805120652
+      movimiento_rnormal_22: -3608838695487581035
+      movimiento_rnormal_23: 6980171574663516543
+      movimiento_rnormal_24: 2953332598209315407
+      movimiento_rnormal_25: 6995701562453822887
+      movimiento_rnormal_26: 4933244977488624499
+      movimiento_rnormal_27: -2152060866576675867
+      movimiento_rnormal_28: 7887930318512081433
+      movimiento_rnormal_29: 7758332602573594496
+      movimiento_rnormal_3: -7208929056933438526
+      movimiento_rnormal_30: 6651221988023032642
+      movimiento_rnormal_31: 1459480678556942902
+      movimiento_rnormal_32: -2978739575447095106
+      movimiento_rnormal_33: 4944123185477076711
+      movimiento_rnormal_34: 4812612895505227097
+      movimiento_rnormal_35: 1614643118992003429
+      movimiento_rnormal_36: -3363453406759504494
+      movimiento_rnormal_37: 5685056261988367702
+      movimiento_rnormal_38: 7542797205463429342
+      movimiento_rnormal_39: -3803238404804288138
+      movimiento_rnormal_4: -2025603546493767999
+      movimiento_rnormal_40: -8672321861381071741
+      movimiento_rnormal_41: 2117890374510740806
+      movimiento_rnormal_42: 4644380384240171517
+      movimiento_rnormal_43: 2631871399274016467
+      movimiento_rnormal_44: 5137083476290921836
+      movimiento_rnormal_45: -8407680641940112412
+      movimiento_rnormal_46: -8956363815495819099
+      movimiento_rnormal_47: 4923325882412724639
+      movimiento_rnormal_48: -6732101128206249268
+      movimiento_rnormal_49: -3813541596327300544
+      movimiento_rnormal_5: 7473336066318701369
+      movimiento_rnormal_50: -5796175409344601807
+      movimiento_rnormal_51: 9220785950126900158
+      movimiento_rnormal_52: -6864704411683888845
+      movimiento_rnormal_53: 5290753057599841543
+      movimiento_rnormal_54: 4306223371584060853
+      movimiento_rnormal_55: -3293784950514069431
+      movimiento_rnormal_56: 8760462598233854584
+      movimiento_rnormal_57: -529239142694139964
+      movimiento_rnormal_58: -5618487771084549904
+      movimiento_rnormal_59: 5819835801623031019
+      movimiento_rnormal_6: 865515434901064963
+      movimiento_rnormal_60: -4699219827075095893
+      movimiento_rnormal_61: -4943681046329769555
+      movimiento_rnormal_62: -2138977777880271165
+      movimiento_rnormal_63: 7014174570589354384
+      movimiento_rnormal_7: 1215591534028020106
+      movimiento_rnormal_8: -7592637750029363765
+      movimiento_rnormal_9: -1362128356948614207
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
