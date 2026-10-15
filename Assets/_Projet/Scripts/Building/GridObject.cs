@@ -88,7 +88,7 @@ namespace VillaDelChef.Building
             }
         }
 
-        private void OnDestroy()
+        protected virtual void OnDestroy()
         {
             UnregisterFromGrid();
         }
