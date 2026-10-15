@@ -147,6 +147,12 @@ namespace VillaDelChef.UI.MainMenu
                 requestedFrames = currentCharacter.GetActionFrames(action, direction);
             }
 
+            // Fallback a Molde Chibi si la pose no está disponible en la hoja del personaje (Decisión Técnica 46)
+            if ((requestedFrames == null || requestedFrames.Length == 0) && currentCharacter != null && currentCharacter.enableChibiMoldFallback && currentCharacter.characterID != "custom_mock_test")
+            {
+                requestedFrames = ChibiMoldProvider.GetMoldActionFrames(action, direction);
+            }
+
             // POLÍTICA CONTROLADA: Secuencia ausente o inválida
             if (requestedFrames == null || requestedFrames.Length == 0)
             {

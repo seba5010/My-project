@@ -80,6 +80,10 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("64 frames canónicos de movimientos_rnormal (orden Y descendente, X ascendente: 16 filas x 4 columnas)")]
         public Sprite[] normalMovementSprites = new Sprite[0];
 
+        [Header("Chibi Mold Fallback (Decisión 46)")]
+        [Tooltip("Habilita el reemplazo automático por fotogramas del Molde Chibi si una pose o animación no está disponible en la hoja del personaje.")]
+        public bool enableChibiMoldFallback = true;
+
         [Header("Layout Type")]
         [Tooltip("Indica si el personaje utiliza una hoja personalizada con mapeo explícito de secuencias (ej. Alex, Andrés Arica)")]
         public bool usesCustomLayout = false;
@@ -286,24 +290,49 @@ namespace VillaDelChef.ScriptableObjects
                 }
                 if (HasCustomLayout)
                 {
+                    if (enableChibiMoldFallback && characterID != "custom_mock_test")
+                    {
+                        return ChibiMoldProvider.GetMoldMovementFrames(state);
+                    }
                     return null;
                 }
             }
 
             if (HasCustomLayout)
             {
+                if (enableChibiMoldFallback && characterID != "custom_mock_test")
+                {
+                    return ChibiMoldProvider.GetMoldMovementFrames(state);
+                }
                 return null;
             }
 
             int start = CharacterAnimationUtility.GetStateStartFrame(state);
             if (normalMovementSprites == null || normalMovementSprites.Length < start + 4)
             {
+                if (enableChibiMoldFallback && characterID != "custom_mock_test")
+                {
+                    return ChibiMoldProvider.GetMoldMovementFrames(state);
+                }
                 return null;
             }
             Sprite[] frames = new Sprite[4];
+            bool hasNull = false;
             for (int i = 0; i < 4; i++)
             {
                 frames[i] = normalMovementSprites[start + i];
+                if (frames[i] == null) hasNull = true;
+            }
+            if (hasNull && enableChibiMoldFallback && characterID != "custom_mock_test")
+            {
+                var mold = ChibiMoldProvider.GetMoldMovementFrames(state);
+                for (int i = 0; i < 4; i++)
+                {
+                    if (frames[i] == null && mold != null && i < mold.Length)
+                    {
+                        frames[i] = mold[i];
+                    }
+                }
             }
             return frames;
         }
@@ -315,17 +344,33 @@ namespace VillaDelChef.ScriptableObjects
         /// </summary>
         public Sprite[] GetActionFrames(CharacterAction action, CharacterDirection direction = CharacterDirection.Down, CharacterOutfit outfit = CharacterOutfit.Normal)
         {
+            return GetActionFrames(action, direction, outfit, fallbackToChibiMold: false);
+        }
+
+        /// <summary>
+        /// Retorna los frames de la acción y dirección solicitadas, recurriendo al Molde Chibi si no están disponibles (Decisión 46).
+        /// </summary>
+        public Sprite[] GetActionFramesWithMoldFallback(CharacterAction action, CharacterDirection direction = CharacterDirection.Down, CharacterOutfit outfit = CharacterOutfit.Normal)
+        {
+            return GetActionFrames(action, direction, outfit, fallbackToChibiMold: true);
+        }
+
+        public Sprite[] GetActionFrames(CharacterAction action, CharacterDirection direction, CharacterOutfit outfit, bool fallbackToChibiMold)
+        {
             if (HasCustomLayout)
             {
                 if (TryGetCustomSequence(action, direction, out int[] customIndices, outfit))
                 {
-                    if (normalMovementSprites == null || customIndices == null || customIndices.Length == 0) return null;
+                    if (normalMovementSprites == null || customIndices == null || customIndices.Length == 0)
+                    {
+                        return FallbackMoldIfRequested(action, direction, fallbackToChibiMold);
+                    }
                     for (int i = 0; i < customIndices.Length; i++)
                     {
                         int idx = customIndices[i];
                         if (idx < 0 || idx >= normalMovementSprites.Length || normalMovementSprites[idx] == null)
                         {
-                            return null; // Fallo controlado: índice fuera de rango o frame nulo
+                            return FallbackMoldIfRequested(action, direction, fallbackToChibiMold);
                         }
                     }
                     Sprite[] frames = new Sprite[customIndices.Length];
@@ -335,7 +380,7 @@ namespace VillaDelChef.ScriptableObjects
                     }
                     return frames;
                 }
-                return null;
+                return FallbackMoldIfRequested(action, direction, fallbackToChibiMold);
             }
 
             // Comprobar si el perfil de extracción define un override de secuencia para caminata
@@ -344,13 +389,13 @@ namespace VillaDelChef.ScriptableObjects
                 int[] profSeq = extractionProfile.GetWalkSequence(direction);
                 if (profSeq != null && profSeq.Length > 0)
                 {
-                    if (normalMovementSprites == null) return null;
+                    if (normalMovementSprites == null) return FallbackMoldIfRequested(action, direction, fallbackToChibiMold);
                     for (int i = 0; i < profSeq.Length; i++)
                     {
                         int idx = profSeq[i];
                         if (idx < 0 || idx >= normalMovementSprites.Length || normalMovementSprites[idx] == null)
                         {
-                            return null;
+                            return FallbackMoldIfRequested(action, direction, fallbackToChibiMold);
                         }
                     }
                     Sprite[] customFrames = new Sprite[profSeq.Length];
@@ -365,14 +410,41 @@ namespace VillaDelChef.ScriptableObjects
             int start = CharacterAnimationResolver.GetStartFrame(action, direction);
             if (normalMovementSprites == null || normalMovementSprites.Length < start + 4)
             {
-                return null;
+                return FallbackMoldIfRequested(action, direction, fallbackToChibiMold);
             }
             Sprite[] canonicalFrames = new Sprite[4];
+            bool hasNull = false;
             for (int i = 0; i < 4; i++)
             {
                 canonicalFrames[i] = normalMovementSprites[start + i];
+                if (canonicalFrames[i] == null) hasNull = true;
+            }
+            if (hasNull)
+            {
+                if (fallbackToChibiMold && enableChibiMoldFallback && characterID != "custom_mock_test")
+                {
+                    var moldFrames = ChibiMoldProvider.GetMoldActionFrames(action, direction);
+                    for (int i = 0; i < 4; i++)
+                    {
+                        if (canonicalFrames[i] == null && moldFrames != null && i < moldFrames.Length)
+                        {
+                            canonicalFrames[i] = moldFrames[i];
+                        }
+                    }
+                    return canonicalFrames;
+                }
+                return null;
             }
             return canonicalFrames;
+        }
+
+        private Sprite[] FallbackMoldIfRequested(CharacterAction action, CharacterDirection direction, bool fallbackToChibiMold)
+        {
+            if (fallbackToChibiMold && enableChibiMoldFallback && characterID != "custom_mock_test")
+            {
+                return ChibiMoldProvider.GetMoldActionFrames(action, direction);
+            }
+            return null;
         }
 
         public Sprite[] GetActionFrames(CharacterAction action, FacingDirection direction)
