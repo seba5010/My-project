@@ -145,6 +145,51 @@ namespace VillaDelChef.UI
         private void PopulateColdStorageTab()
         {
             if (InventoryManager.Instance == null) return;
+            bool foundAny = false;
+
+            // 0. Platillos preparados sobrantes en el Mostrador de Entrega
+            if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null && VillaDelChef.Restaurant.DeliveryCounter.Instance.readyDishes.Count > 0)
+            {
+                foreach (var dish in VillaDelChef.Restaurant.DeliveryCounter.Instance.readyDishes)
+                {
+                    if (dish == null || dish.recipeData == null) continue;
+                    var localDish = dish;
+                    string dressingText = localDish.appliedDressing != null ? $" + {localDish.appliedDressing.ingredientName}" : "";
+                    foundAny = true;
+                    CreateActionCard(
+                        localDish.dishRenderer != null ? localDish.dishRenderer.sprite : localDish.recipeData.icon,
+                        $"🍽️ {localDish.recipeData.recipeName}{dressingText}",
+                        "Sobrante en Mostrador. ¡Guárdalo en el refrigerador para no perderlo!",
+                        "❄️ Refrigerar Plato",
+                        new Color(0.18f, 0.65f, 0.85f),
+                        () => PreservationManager.Instance?.StorePreparedDish(localDish, false)
+                    );
+                }
+            }
+
+            // 0.1 Platillos guardados en frío listos para recalentar en el microondas
+            if (PreservationManager.Instance != null)
+            {
+                var stored = PreservationManager.Instance.GetStoredDishes();
+                for (int i = 0; i < stored.Count; i++)
+                {
+                    var entry = stored[i];
+                    RecipeSO rec = Resources.Load<RecipeSO>($"Recipes/{entry.recipeID}");
+                    if (rec != null)
+                    {
+                        foundAny = true;
+                        string stateDesc = entry.isFrozen ? "🧊 Ultracongelado" : "❄️ Refrigerado (Frío)";
+                        CreateActionCard(
+                            rec.finishedDishSprite != null ? rec.finishedDishSprite : rec.icon,
+                            $"🍲 {rec.recipeName} ({stateDesc})",
+                            "Listo para recalentar al vapor en el Microondas y servir sin desperdicio.",
+                            "♨️ Microondas",
+                            new Color(0.95f, 0.55f, 0.15f),
+                            () => PreservationManager.Instance?.ReheatStoredDish(entry)
+                        );
+                    }
+                }
+            }
 
             // 1. Items to freeze (Raw meats & fresh vegetables)
             string[] freezeCandidates = new[]
@@ -155,7 +200,6 @@ namespace VillaDelChef.UI
                 "ing_tomate", "ing_tomate_lavado", "ing_choclo", "ing_choclo_lavado", "ing_palta", "ing_cebolla", "ing_lettuce_lavada", "ing_papa", "ing_zapallo"
             };
 
-            bool foundFreezable = false;
             foreach (var id in freezeCandidates)
             {
                 int count = InventoryManager.Instance.GetItemCount(id);
@@ -164,7 +208,7 @@ namespace VillaDelChef.UI
                     IngredientSO ing = Resources.Load<IngredientSO>($"Ingredients/{id}");
                     if (ing != null && ing.frozenVariant != null)
                     {
-                        foundFreezable = true;
+                        foundAny = true;
                         CreateActionCard(
                             ing.icon,
                             ing.ingredientName,
@@ -184,7 +228,6 @@ namespace VillaDelChef.UI
                 "ing_tomate_congelado", "ing_choclo_congelado", "ing_palta_congelada", "ing_cebolla_congelada", "ing_lettuce_congelada", "ing_papa_congelada", "ing_zapallo_congelado"
             };
 
-            bool foundFrozen = false;
             foreach (var fId in frozenCandidates)
             {
                 int count = InventoryManager.Instance.GetItemCount(fId);
@@ -193,7 +236,7 @@ namespace VillaDelChef.UI
                     IngredientSO fIng = Resources.Load<IngredientSO>($"Ingredients/{fId}");
                     if (fIng != null)
                     {
-                        foundFrozen = true;
+                        foundAny = true;
                         CreateActionCard(
                             fIng.icon,
                             fIng.ingredientName,
@@ -206,9 +249,9 @@ namespace VillaDelChef.UI
                 }
             }
 
-            if (!foundFreezable && !foundFrozen)
+            if (!foundAny)
             {
-                CreateEmptyMessage("No tienes alimentos perecederos ni congelados en inventario.\n¡Consigue carnes en la carnicería de Bruno o verduras en tu huerta!");
+                CreateEmptyMessage("No tienes alimentos perecederos, congelados ni platillos guardados en frío.\n¡Consigue carnes en la carnicería de Bruno o verduras en tu huerta!");
             }
         }
 

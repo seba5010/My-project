@@ -9,7 +9,8 @@ namespace VillaDelChef.ScriptableObjects
         Procesado = 2,
         Especial = 3,
         Carnico = 4,
-        Conserva = 5
+        Conserva = 5,
+        Aderezo = 6
     }
 
     public enum MeatType
@@ -40,6 +41,25 @@ namespace VillaDelChef.ScriptableObjects
         CongeladoPreservado = 5 // Congelado para conservación a largo plazo
     }
 
+    public enum CookingMethod
+    {
+        Ninguno = 0,
+        Asado = 1,      // Parrilla / Plancha / Grill
+        Frito = 2,      // Freidora / Sartén con aceite caliente
+        Cocido = 3,     // Olla / Hervido / Al vapor / Estofado
+        Horneado = 4    // Horno de piedra o barro
+    }
+
+    public enum LeaveningType
+    {
+        Ninguno = 0,               // No es harina ni agente leudante
+        HarinaSinPolvos = 1,       // Harina de trigo pura / Sin polvos de hornear (ideal empanadas crocantes, pastas)
+        HarinaConPolvos = 2,       // Harina con polvos químicos de hornear / Leudante (ideal roscas, queques esponjosos)
+        PolvoDeHornear = 3,        // Polvo químico leudante concentrado
+        LevaduraActiva = 4,        // Levadura viva para fermentación biológica
+        MasaFermentada = 5         // Masa leudada con levadura (pan, pizza)
+    }
+
     [CreateAssetMenu(fileName = "NewIngredient", menuName = "VillaDelChef/Ingredient")]
     public class IngredientSO : ScriptableObject
     {
@@ -50,6 +70,11 @@ namespace VillaDelChef.ScriptableObjects
         public string description;
         public IngredientCategory category;
         public Sprite icon;
+
+        [Header("Panadería & Leudado")]
+        public LeaveningType leaveningType = LeaveningType.Ninguno;
+        [Tooltip("¿Aporta esponjosidad por reacción química o fermentación biológica?")]
+        public bool hasLeaveningAgent = false;
 
         [Header("Tipos de Carne")]
         public MeatType meatType = MeatType.None;
@@ -64,6 +89,15 @@ namespace VillaDelChef.ScriptableObjects
         public IngredientSO thawedVariant;
         [Tooltip("Bono de satisfacción o propina (%) al usar este ingrediente limpio en un plato")]
         public int hygieneBonus = 0;
+
+        [Header("Técnica Culinaria & Variantes de Cocción")]
+        public CookingMethod cookingMethod = CookingMethod.Ninguno;
+        [Tooltip("Variante asada a la parrilla, grill o plancha")]
+        public IngredientSO roastedVariant;
+        [Tooltip("Variante frita en freidora o sartén con aceite")]
+        public IngredientSO friedVariant;
+        [Tooltip("Variante cocida en olla, hervida al vapor o estofada")]
+        public IngredientSO boiledVariant;
 
         [Header("Fases de Preparación Culinaria")]
         public PreparationStage preparationStage = PreparationStage.EnteroCrudo;

@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: c3d4e5f60718293a4b5c6d7e8f90a1b2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+  textureSettings:
+    filterMode: 0
+    wrapMode: 0
+  spriteMode: 1
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePivotExtractName: 0
+  textureFormat: -1
+  maxTextureSize: 2048
+  textureCompression: 0
+  compressionQuality: 50
+  crunchedCompression: 0

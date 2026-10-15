@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2fd015f6fc96f4a9a2fc8371504a07, type: 3}
+  m_Name: ing_chimichurri
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_chimichurri
+  ingredientName: "Chimichurri Campesino"
+  description: "Aderezo parrillero de hierbas, cebolla picada y emulsión cítrica para asados y carnes."
+  category: 6
+  icon: {fileID: 21300000, guid: ffc7fd728ea347b6b4de048d0ac1baca, type: 3}
+  buyPrice: 13
+  sellPrice: 6
+  unlockLevel: 1
+  preparationStage: 4
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  hygieneBonus: 5
+  cookingMethod: 0

@@ -391,3 +391,255 @@ Trabajo ejecutado:
    - Sincronización de `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
    - `dotnet build`: **0 Advertencias, 0 Errores en ambos ensamblados**.
 
+---
+
+## [2026-10-14] Overhaul Integral de Texturas y Calidad Pixel Art en Todos los Alimentos
+
+### Resumen de Trabajo Realizado
+1. **Auditoría Completa de Assets Gastronómicos y Detección de Calidad Promedio**:
+   - A partir de la retroalimentación del usuario sobre el acabado sobresaliente del Completo Italiano y el reporte de assets geométricos planos (ej. `ing_tomate_congelado.png` con barra gris y píxeles cian artificiales), se realizó un escaneo total de las carpetas de arte:
+     - `Assets/_Projet/Art/Food/InUse/PreparedDishes/`
+     - `Assets/_Projet/Art/Food/InUse/CookingPhases/`
+     - `Assets/_Projet/Art/Food/InUse/Ingredients/Stages/`
+     - `Assets/_Projet/Art/Food/InUse/Ingredients/`
+     - `Assets/_Projet/Art/Food/`
+   - Se detectaron más de 45 assets con texturas planas de 32x32 y apenas 6 a 12 colores básicos sin sombras, volumen ni apetitosidad visual.
+
+2. **Rediseño y Renderizado de Platos Emblemáticos (64x64)**:
+   - `rec_cazuela` & `rec_cazuela_dish`: Paila de greda tradicional con caldo dorado burbujeante, choclo con granos definidos, zapallo camote naranja encendido con cáscara verde, posta de vacuno tierna, papa dorada y cilantro picado.
+   - `rec_pastel_choclo` & `rec_pastel_choclo_dish`: Paila de greda sobre base de madera rústica, corteza gratinada y caramelizada con azúcar flor tostada, aceituna negra, cuarto de huevo duro de yema brillante y pino jugoso.
+   - `rec_asado_parrillero` & `rec_asado_parrillero_dish`: Tabla de corte rústica con corte grueso de lomo vetado con marcas de grill y sal gruesa, costillar caramelizado con chimichurri, chorizo parrillero y gajos de papa al horno.
+   - `rec_empanada_pino` & `rec_empanada_pino_dish`: Empanada de horno dorada con barniz brillante de yema, repulgue trenzado artesanal tradicional chileno, tostado parejo y papel kraft rústico con volutas de vapor.
+   - `rec_porotos_granados` & `rec_porotos_granados_dish`: Plato hondo de greda con porotos tiernos, mazamorra cremosa de choclo dulce, albahaca fresca y espiral brillante de color chilena.
+   - `81_pizza` & `82_pizza_dish`: Pizza napolitana a la leña sobre pala redonda con bordes inflados moteados de tostado (*leopard spots*), salsa de tomate brillante, mozzarella fundida y albahaca.
+   - `15_burger` & `16_burger_dish`: Hamburguesa gourmet con pan brioche con sésamo, medallón de carne sellada, queso cheddar derretido derramándose, lechuga rizada, tomate y papas fritas doradas.
+
+3. **Reconstrucción de Fases de Preparación Culinaria (`CookingPhases`)**:
+   - `prep_cazuela`: Olla de cocina de acero con caldo concentrado hirviendo y trozos frescos de choclo, zapallo y carne al fuego.
+   - `prep_pastel_choclo`: Paila de greda con la base de pino de carne, aceitunas y cuartos de huevo duro lista para recibir la pastelera.
+   - `prep_asado_parrillero`: Tabla de carnicero con cortes frescos de vacuno y costillar sazonados con sal marina gruesa y romero fresco.
+   - `prep_empanada_pino`: Masa estirada sobre papel con el pino sellado y el repulgue artesanal en proceso de doblado.
+   - `prep_pizza`: Masa cruda estirada sobre pala de madera con salsa en espiral y dados de mozzarella fresca.
+   - `prep_burger`: Pan brioche abierto en tabla con medallón crudo sazonado, lechuga y tomate frescos.
+
+4. **Rediseño Integral de Estados de Preservación e Ingredientes (`Stages`)**:
+   - **Tomate**: Reemplazo total de la versión congelada plana por un tomate heirloom voluptuoso cubierto con glaseado de escarcha realista y cristales de hielo; versiones entera, lavada (con gotas cristalinas) y picada (en dados jugosos con semillas).
+   - **Cebolla**: Capas de piel apergaminada dorada con estrías verticales, raíz rústica, y versiones picada (brunoise), lavada y congelada con escarcha.
+   - **Palta Hass**: Textura rugosa característica Hass en piel, versión cortada con cuesco lustroso y versión molida en paila de greda con ondas de tenedor.
+   - **Choclo Tierno**: Mazorca con chala verde, seda dorada y granos individuales; versiones desgranada en cuenco y pastelera con albahaca.
+   - **Papa y Zapallo**: Piel terrosa natural con ojos orgánicos para la papa; trozo curvo de zapallo camote con pulpa naranja luminosa y semillas.
+   - **Insumos de Crafteo (`ing_flour`, `ing_dough`, `ing_sauce`, `ing_jam`)**: Saco de arpillera con harina desbordando, bola de masa elástica leudada con pliegues, frasco de vidrio conservero con salsa espesa y orégano, y tarro de mermelada con tapa de tela cuadrillé atada con cordel.
+
+5. **Validación Técnica y Estandarización**:
+   - Todos los 63 sprites nuevos y actualizados estandarizados a **PPU = 16**, **Filter Mode = Point (no filter)** y **Compression = None**.
+   - `dotnet build .\Assembly-CSharp.csproj`: **0 Advertencias, 0 Errores**.
+   - `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Advertencias, 0 Errores**.
+
+---
+
+## Sesión 2026-10-14 (Capítulo 66) - Sistema Completo de Variantes Culinarias (Asada, Frita, Cocida) y Sincronización Gastronómica de Recetas
+
+### 1. Resumen Ejecutivo
+A requerimiento expreso del usuario (*"recuerda que quiero todas las variantes de la comida asada, frita, cocida segun la receta correspondiente porfavor"*), se completó la arquitectura culinaria del restaurante integrando las tres técnicas maestras de cocción (**Asada / Parrilla**, **Frita / Sartén & Freidora**, **Cocida / Olla & Vapor**) para todos los alimentos e insumos proteicos, vegetales y embutidos del juego, vinculándolos a cada una de las recetas gastronómicas del menú.
+
+### 2. Catálogo de Variantes Culinarias Implementadas (Pixel Art 64x64, PPU 16, Point Filter)
+Se generaron y calibraron 20 sprites artesanales en alta resolución:
+| Alimento Base | Variante Asada / Grill | Variante Frita / Sartén | Variante Cocida / Olla |
+| :--- | :--- | :--- | :--- |
+| **Carne de Vacuno** | `ing_vacuno_asado` (Bife a la brasa con marcas de parrilla) | `ing_vacuno_frito` (Tiras salteadas en sartén de hierro) | `ing_vacuno_cocido` (Carne tierna mechada en caldo con cilantro) |
+| **Carne de Cerdo** | `ing_cerdo_asado` (Costillar glaseado a las brasas) | `ing_cerdo_frito` (Chicharrones crujientes dorados) | `ing_cerdo_cocido` (Pulpa tierna cocida a fuego lento) |
+| **Pollo de Granja** | `ing_pollo_dorado` (Presa dorada y asada con costra) | `ing_pollo_frito` (Tuto crujiente rebozado estilo broaster) | `ing_pollo_cocido` (Presa tierna pochada en consomé campesino) |
+| **Salmón / Pescado** | `ing_salmon_asado` (Filete a la plancha con piel crocante) | `ing_pescado_frito` (Merluza/reineta crocante frita en batido) | `ing_salmon_cocido` (Filete magro cocido al vapor con finas hierbas) |
+| **Salchicha Vienesa** | `ing_vienesa_asada` (Vienesa marcada a la parrilla con tajos) | `ing_vienesa_frita` (Vienesa dorada frita a la sartén) | `ing_vienesa_cocida` (Vienesa tierna hervida en agua con sal) |
+| **Papa de Campo** | `ing_papa_asada` (Papa al plomo asada a las brasas) | `ing_papa_frita` (Bastones crujientes dorados en freidora) | `ing_papa_cocida` (Papa pelada y cocida de olla humeante) |
+| **Choclo Dulce** | `ing_choclo_asado` (Mazorca a las brasas caramelizada) | — | `ing_choclo_cocido` (Choclo tierno desgranado cocido al vapor) |
+| **Cebolla Criolla** | `ing_cebolla_asada` (Aros asados y caramelizados) | `ing_cebolla_frita` (Sofrito chileno dorado en aceite) | — |
+| **Huevo de Granja** | — | `ing_huevo_frito` (Huevo frito montado con yema tierna) | `ing_huevo_cocido` (Huevo duro cortado al medio con yema firme) |
+
+### 3. Modelo de Datos y ScriptableObjects (`IngredientSO.cs`)
+- Creado el enum `CookingMethod`: `Ninguno`, `Asado`, `Frito`, `Cocido`, `Horneado`.
+- Incorporados los campos serializados de variantes culinarias:
+  - `public CookingMethod cookingMethod;`
+  - `public IngredientSO roastedVariant;`
+  - `public IngredientSO friedVariant;`
+  - `public IngredientSO boiledVariant;`
+- Todos los ingredientes base (`ing_carne_vacuno`, `ing_carne_cerdo`, `ing_carne_pollo`, `ing_salmon`, `ing_vienesa`, `ing_potato`, `ing_choclo`, `ing_cebolla`, `ing_egg`) enlazan directamente a sus variantes según la técnica aplicada.
+
+### 4. Mapeo Gastronómico Estricto de Recetas (`AssetDatabasePopulator.cs` y `.asset`)
+Cada receta del menú gastronómico exige ahora de manera estricta los ingredientes en su estado culinario correcto:
+- **`rec_cazuela`**: Requiere `ing_vacuno_cocido` (1), `ing_papa_cocida` (1), `ing_choclo_cocido` (1), `ing_zapallo` (1), `ing_arroz` (1).
+- **`rec_asado_parrillero`**: Requiere `ing_vacuno_asado` (1), `ing_cerdo_asado` (1), `ing_bacon` (1), `ing_papa_asada` (1).
+- **`rec_completo_italiano`**: Requiere `ing_bread` (1), `ing_vienesa_cocida` (1) *(hervida en agua con sal como dicta la tradición chilena)*, `ing_palta_molida` (1), `ing_tomate_picado` (1), `ing_mayonesa` (1).
+- **`rec_hotdog`**: Requiere `ing_bread` (1), `ing_vienesa_asada` (1) *(estilo grill americano)*, `ing_sauce` (1).
+- **`rec_charquican`**: Requiere `ing_vacuno_cocido` (1), `ing_papa_cocida` (1), `ing_zapallo` (1), `ing_huevo_frito` (1) *(huevo montado)*, `ing_cebolla_frita` (1) *(sofrito)*.
+- **`rec_porotos_granados`**: Requiere `ing_porotos` (2), `ing_choclo_cocido` (1), `ing_zapallo` (1), `ing_cebolla_frita` (1) *(sofrito)*.
+- **`rec_pastel_choclo`**: Requiere `ing_choclo_pastelera` (2), `ing_pino_carne` (1), `ing_huevo_cocido` (1) *(cuartos de huevo duro tradicional)*.
+- **`rec_empanada_pino`**: Requiere `ing_masa_amasada` (1), `ing_pino_carne` (1), `ing_huevo_cocido` (1) *(huevo duro en rodajas)*.
+- **`rec_ramen`**: Requiere `ing_cerdo_asado` (1) *(chashu dorado)*, `ing_huevo_cocido` (1) *(huevo ajitsuke cocido)*, `ing_fideos_ramen` (1), `ing_caldo` (1).
+- **`rec_steak`**: Requiere `ing_vacuno_asado` (2), `ing_papa_asada` (1).
+- **`rec_burger`**: Requiere `ing_bread` (1), `ing_vacuno_asado` (1), `ing_cheese` (1), `ing_lettuce` (1), `ing_tomate` (1).
+- **`rec_fries`**: Requiere `ing_papa_frita` (2).
+- **`rec_pescado_frito`**: Requiere `ing_pescado_frito` (1), `ing_papa_frita` (1), `ing_tomate_picado` (1), `ing_cebolla_picada` (1).
+- **`rec_salmon_grill`**: Requiere `ing_salmon_asado` (1), `ing_papa_asada` (1), `ing_lettuce` (1).
+- **`rec_pollo_frito`**: Requiere `ing_pollo_frito` (1), `ing_papa_frita` (1).
+
+### 5. Verificación de Compilación y Salud del Proyecto
+- `dotnet build .\Assembly-CSharp.csproj`: **0 Advertencias, 0 Errores** (1.46s).
+- `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Advertencias, 0 Errores** (2.79s).
+- Todos los assets `.asset` y `.meta` sincronizados en disco en `Assets/_Projet/Resources/Ingredients/` y `Assets/_Projet/Resources/Recipes/`.
+
+---
+
+## Sesión 2026-10-14 (Capítulo 67) - Sistema Maestro de Aderezos & Salsas Caseras (Mayonesa Casera al Huevo, Crafteo en Procesador y Bonificación de Propinas)
+
+### 1. Resumen Ejecutivo
+En respuesta directa al requerimiento del usuario (*"tambien quiero aderesos si es posible como mayo , la mayo casera que sea un ingrediente en si porfavor para que implementes esa logica"*), se implementó el **Sistema Completo de Aderezos y Salsas Caseras** en Villa del Chef.
+La **Mayonesa Casera al Huevo** (`ing_mayonesa`) y la familia tradicional de aderezos chilenos y parrilleros se consolidaron como ingredientes de primera clase (`IngredientCategory.Aderezo`), con recetas de emulsión y maceración artesanal en el Procesador de Alimentos (`station_procesador`), integración culinaria estricta en platos emblemáticos y un sistema dinámico de propinas y satisfacción en comensales.
+
+### 2. Catálogo de Aderezos y Salsas Caseras (Pixel Art 64x64, PPU 16, Point Filter, No Compression)
+Se diseñaron e instalaron 7 sprites artesanales en `Assets/_Projet/Art/Food/InUse/Ingredients/`:
+| ID de Ingrediente | Nombre Display | Técnica / Descripción Visual | Precio Compra / Venta |
+| :--- | :--- | :--- | :--- |
+| **`ing_mayonesa`** | **Mayonesa Casera al Huevo** | Emulsión cremosa batida en pocillo de greda con huevo de campo, gotas de limón, aceite y textura voluptuosa. | 12 / 6 |
+| **`ing_ketchup`** | **Kétchup Casero de Tomate** | Reducción espesa de tomates limachinos maduros sazonados con toques cítricos en ramequín de loza blanca. | 10 / 5 |
+| **`ing_mostaza`** | **Mostaza Criolla en Grano** | Molienda rústica de semillas de mostaza con vinagre suave y limón en salsera artesanal. | 11 / 5 |
+| **`ing_pebre`** | **Pebre Chileno Tradicional** | Picado fino de tomate jugoso, cebolla criolla, cilantro fresco y ají rojo con aliño de aceite y limón. | 14 / 7 |
+| **`ing_chimichurri`** | **Chimichurri Campesino** | Emulsión parrillera de hierbas aromáticas, orégano, ajo, cebolla picada y gotas cítricas en cuenco. | 13 / 6 |
+| **`ing_salsa_tartara`** | **Salsa Tártara Casera** | Suave mayonesa artesanal aligerada con alcaparras/pepinillos, cebolla en brunoise y limón fresco. | 15 / 7 |
+| **`ing_aji_chileno`** | **Pasta de Ají Chileno** | Pasta intensa de ajíes cacho de cabra y tomates maduros molidos en piedra tradicional. | 12 / 6 |
+
+### 3. Fórmulas de Crafteo en Procesador (`CraftingStationType.Procesador`)
+Se configuraron las recetas de elaboración intermedia en la estación procesadora:
+1. **`craft_mayonesa`**: 1x Huevo de Granja (`ing_egg`) + 1x Limón Cítrico (`ing_lemon`) ➔ **2x Mayonesa Casera** (6 seg, 12 XP).
+2. **`craft_ketchup`**: 2x Tomates Maduros (`ing_tomate`) + 1x Limón Cítrico (`ing_lemon`) ➔ **2x Kétchup Casero** (6 seg, 12 XP).
+3. **`craft_mostaza`**: 1x Harina Blanca (`ing_flour`) + 1x Limón Cítrico (`ing_lemon`) ➔ **2x Mostaza Criolla** (6 seg, 12 XP).
+4. **`craft_pebre`**: 1x Tomate Picado (`ing_tomate_picado`) + 1x Cebolla Picada (`ing_cebolla_picada`) + 1x Limón (`ing_lemon`) ➔ **2x Pebre Chileno** (7 seg, 16 XP).
+5. **`craft_chimichurri`**: 1x Cebolla Picada (`ing_cebolla_picada`) + 1x Limón (`ing_lemon`) ➔ **2x Chimichurri Campesino** (6 seg, 14 XP).
+6. **`craft_salsa_tartara`**: 1x Mayonesa Casera (`ing_mayonesa`) + 1x Cebolla Picada (`ing_cebolla_picada`) + 1x Limón (`ing_lemon`) ➔ **2x Salsa Tártara** (6 seg, 16 XP).
+7. **`craft_aji_chileno`**: 1x Tomate Criollo (`ing_tomate`) + 1x Limón (`ing_lemon`) ➔ **2x Pasta de Ají Chileno** (6 seg, 12 XP).
+
+### 4. Arquitectura de Código y Lógica de Aderezos
+- **`IngredientCategory.cs` / `IngredientSO.cs`**:
+  - Incorporado el valor de enumerador `Aderezo = 6`.
+  - Propiedades higiénicas y de frescura configuradas (`isPerishable = true`, `hygieneBonus = 5`).
+- **`DishInstance.cs`**:
+  - Incorporados los campos `public IngredientSO appliedDressing;` y `public float dressingTipBonus;`.
+  - Método `ApplyDressing(IngredientSO dressing)` para salsear platos terminados en la barra o mostrador de despacho, otorgando un multiplicador de propina base de **+25%**.
+- **`CustomerController.cs`**:
+  - En la finalización de consumo del cliente (`State_Eating`), se evalúa si el plato contiene aderezos (sea por receta o por aderezo aplicado).
+  - Los platos con aderezos caseros otorgan un **+15% a +25% de propina adicional** y disparan un texto flotante en verde lima: `¡Con Aderezo Casero! +{propinaExtra} Oro`.
+
+### 5. Integración en Recetas del Menú Gastronómico
+- **`rec_completo_italiano`**: Requiere obligatoriamente `ing_mayonesa` como corona de la palta molida y vienesa cocida.
+- **`rec_burger`**: Requiere `ing_mayonesa` para un bocado jugoso con queso fundido y carne asada.
+- **`rec_fries`**: Acompañadas con `ing_ketchup` casero recién preparado.
+- **`rec_asado_parrillero`**: Incorpora `ing_pebre` chileno tradicional para realzar los cortes a la brasa.
+- **`rec_pescado_frito`**: Acompañado con `ing_salsa_tartara` casera fresca.
+
+### 6. Verificación de Compilación y Salud del Proyecto
+- `dotnet build .\Assembly-CSharp.csproj`: **0 Advertencias, 0 Errores** (1.5s).
+- `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Advertencias, 0 Errores** (3.2s).
+- Todos los assets `.asset` y `.meta` sincronizados en `Assets/_Projet/Resources/Ingredients/`, `CraftingRecipes/` y `Recipes/`.
+
+---
+
+## Sesión 2026-10-14 (Capítulo 68) - Sistema de Panadería: Harinas con y sin Polvos de Hornear, Levadura Activa y Receta Tradicional de Roscas
+
+### 1. Resumen Ejecutivo
+Atendiendo al requerimiento expreso del usuario (*"quiero que coloques las roscas de receta porfavor e implementes arina con polvo de hornear y sin polvo porfavor para que implementes la logica de harina con levadura o sin levadura porfavor"*), se completó la diferenciación culinaria de panadería y repostería en Villa del Chef.
+Se implementó la lógica de leudado químico (polvos de hornear) vs leudado biológico (levadura madre) vs masa elástica no leudada (empanadas y pastas), y se introdujo la receta emblemática de **Roscas Dulces Tradicionales** (`rec_roscas`) con sus fases de preparación y sprites artesanales en Pixel Art de 64x64.
+
+### 2. Catálogo de Harinas, Leudantes y Repostería (Pixel Art 64x64, PPU 16, Point Filter, No Compression)
+Se diseñaron e integraron 7 assets gráficos:
+1. **`ing_flour` (Harina Sin Polvos de Hornear)**: Bolsa rústica de papel kraft con franja azul y espiga de trigo. Harina pura sin agentes químicos, ideal para masas crocantes/firmes que no deben inflar descontroladamente (empanadas de pino) o para amasar con levadura madre.
+2. **`ing_flour_con_polvo` (Harina Con Polvos de Hornear / Leudante)**: Bolsa blanca pulcra con franja roja y sello dorado de leudado, con harina suave y esponjosa desbordando.
+3. **`ing_polvo_hornear` (Polvos de Hornear)**: Tarro vintage de hojalata roja (estilo Royal clásico) con tapa metálica, etiqueta con corona y cucharita dosificadora con polvito blanco efervescente.
+4. **`ing_levadura` (Levadura Activa de Panadería)**: Bloque cúbico de levadura fresca prensada sobre papel pergamino desdoblado, con textura porosa y migajas aromáticas de fermentación biológica.
+5. **`prep_roscas` (Fase de Preparación)**: Tabla de madera de amasar con harina espolvoreada y roscas crudas moldeadas con su clásico orificio y pliegues trenzados antes de entrar a la freidora.
+6. **`rec_roscas` & `rec_roscas_dish` (Plato Servido)**: Plato de cerámica con servilleta de tela cuadrillé roja, cargado con roscas doradas crujientes y esponjosas, cubiertas con fina nevazón de azúcar flor y volutas de vapor aromático.
+
+### 3. Modelo de Datos y Lógica en C#
+- **`IngredientSO.cs`**:
+  - Incorporado el enum `LeaveningType`:
+    - `Ninguno = 0`
+    - `HarinaSinPolvos = 1`
+    - `HarinaConPolvos = 2`
+    - `PolvoDeHornear = 3`
+    - `LevaduraActiva = 4`
+    - `MasaFermentada = 5`
+  - Campos serializados: `public LeaveningType leaveningType;` y `public bool hasLeaveningAgent;`.
+- **`DishInstance.cs`**:
+  - Se vinculó `recipe.recipeID.Contains("roscas")` a la detección de platos calientes con vapor ascendente dinámico (`motionAnimator.SetupSteam(true)`).
+- **`CustomerController.cs`**:
+  - Al terminarse de consumir unas roscas tradicionales, se premia la esponjosidad y técnica repostera con un **+20% de propina extra** y texto flotante dorado:
+    `+${bono} ¡Roscas Esponjosas!`.
+
+### 4. Cadena de Crafteo y Transformación en Estaciones
+- **Molino (`station_molino`)**:
+  - `craft_flour`: 2x Papas/Granos ➔ **2x Harina Sin Polvos de Hornear** (`ing_flour`).
+- **Mesa de Amasado (`station_amasado`)**:
+  - `craft_flour_con_polvo`: 1x Harina Sin Polvos + 1x Polvos de Hornear ➔ **2x Harina Con Polvos de Hornear** (`ing_flour_con_polvo`) (6s, 14 XP).
+  - `craft_dough`: 1x Harina Sin Polvos + 1x Levadura Activa + 1x Huevo ➔ **2x Masa con Levadura Fermentada** (`ing_dough`) (10s, 20 XP).
+  - `craft_masa`: 1x Harina Sin Polvos + 1x Huevo ➔ **2x Masa de Empanadas Crocante** (`ing_masa_amasada`) (8s, 20 XP).
+- **Tienda de Tomás (`vendor_tomas`)**:
+  - Incorporados al catálogo de venta: `ing_flour` (Harina Sin Polvos), `ing_polvo_hornear` (Polvos de Hornear) e `ing_levadura` (Levadura Activa).
+
+### 5. Nueva Receta: Roscas Dulces Tradicionales (`rec_roscas`)
+- **Estación Requerida**: `StationType.Freidora` (o sartén hondo de campo).
+- **Ingredientes Requeridos**:
+  1. `ing_flour_con_polvo` (1) *(Exige Harina Con Polvos para esponjosidad instantánea al calor)*.
+  2. `ing_egg` (1)
+  3. `ing_leche` (1)
+  4. `ing_lemon` (1) *(Ralladura aromática campesina)*.
+- **Tiempos & Recompensas**: 10 segundos de cocción, 155 Oro de venta, 32 XP de chef.
+- **Visuales**: Conectados a `prep_roscas` y `rec_roscas_dish`.
+
+### 6. Verificación de Compilación y Salud del Proyecto
+- `dotnet build .\Assembly-CSharp.csproj`: **0 Advertencias, 0 Errores** (1.67s).
+- `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Advertencias, 0 Errores** (3.22s).
+- Todos los assets y metadatas creados y verificados en `Assets/_Projet/Resources/Ingredients/`, `CraftingRecipes/` y `Recipes/`.
+
+
+
+
+
+---
+
+## Capítulo 69: Rediseño Premium de Maquinaria de Cocina, Microondas Digital y Ciclo de Calentamiento / Descongelamiento de Platillos
+
+### 1. Contexto y Objetivos
+El usuario solicitó una renovación total de la indumentaria y maquinaria pesada de cocina, sustituyendo los placeholders desalineados por Pixel Art de alta densidad (64x64, PPU = 16, Point Filter, No Compression). Asimismo, solicitó la implementación de la mecánica completa de **Microondas**, abordando el caso real de gameplay donde un comensal se retira antes de recibir su orden, permitiendo conservar el platillo cocinado en frío (Refrigerador/Congelador) para posteriormente recalentarlo al vapor o descongelar ingredientes crudos de forma ultrarrápida.
+
+### 2. Auditoría y Nuevos Diseños Isométricos 3D Modernos (64x64)
+A petición expresa del usuario para descartar diseños planos frontales y adoptar la estética moderna, volumétrica y acogedora del *Completo Italiano* (perspectiva isométrica 3/4, sombreado suave con gradientes metálicos, iluminación interior cálida, biseles redondeados y reflejos diagonales en cristal):
+1. **Cocina a Gas Profesional (`station_stove_pro`)**: Perspectiva isométrica 3/4, acero inoxidable satinado con bisel superior iluminado, 4 fogones con quemadores de hierro fundido y llamas de gas azul cian en relieve, 5 perillas cromadas con muesca de regulación, horno inferior con puerta de cristal oscuro templado, iluminación cálida interior, bandeja dorada sobre rejilla y doble reflejo diagonal de cristal.
+2. **Horno de Barro y Piedra Rústico (`station_oven_stone`)**: Cúpula curva de terracota y arcilla con hiladas de ladrillos sombreados, base de mampostería rústica con juntas de mortero, chimenea de piedra con volutas de humo, arco de piedra labrada con fuego de leña ardiente en 3 niveles de resplandor (dorado, naranja y blanco incandescente) con brasas de carbón y pala pizzera de madera noble apoyada en ángulo.
+3. **Horno Convector Industrial (`station_oven_industrial`)**: Chasis comercial de acero pesado en 3/4, puerta panorámica con doble acristalamiento templado, luz interior halógena, 4 bandejas doradas con repostería recién horneada sobre rejillas de varilla, ventilador convector posterior, tirador industrial vertical cromado y torre lateral de control digital con displays LED ('180°C' / '12m') y botonera táctil iluminada.
+4. **Microondas Digital Profesional (`station_microwave`)**: Perspectiva isométrica con bisel de titanio oscuro, rejillas de ventilación laterales en perspectiva, puerta acristalada con ventana halógena cálida, plato giratorio de vidrio con cazuela humeante, reflejo especular en cristal, tirador cromado y columna de mando digital con reloj LED cian ('0:30'), botones retroiluminados de descongelar (*), calentar (~) y encendido.
+5. **Refrigerador Industrial de Dos Puertas (`station_refrigerator_tall`)**: Gran volumen vertical imponente en 3/4, doble puerta de acero cepillado con textura vertical de brillo metálico, tiradores cilíndricos largos de cromo pulido, cabezal digital superior con pantalla de temperatura LED (+3°C en cian y LED eco verde), zócalo de ventilación inferior y patas de goma antivibración.
+6. **Arcón Congelador Criogénico (`station_freezer`)**: Arcón horizontal con tapa contrapesada en perspectiva 3/4, acabado esmaltado blanco níveo con esquineros protectores de aluminio cepillado, asa reforzada en tapa, panel de control criogénico frontal con lectura digital (-18°C), logotipo de copo de nieve escarchado y cristales de hielo en el chasis.
+
+### 3. Mecánica de Conservación de Platillos Sobrantes
+- **Problema de Restaurante**: Cuando un cliente agota su paciencia (currentPatience <= 0) y se marcha, el platillo recién cocinado queda en el Mostrador de Entrega ocupando espacio útil.
+- **Solución Implementada**:
+  - DishInstance.cs: Incorpora variables de temperatura (isChilled, isFrozen, heatLevel) y métodos de transición (ChillDish(), FreezeDish(), ReheatDish()). Los platillos fríos pierden el vapor ascendente y adoptan un tinte azulado/escarchado.
+  - DeliveryCounter.cs: Soporte para transferir platillos sobrantes individuales o en lote (StoreAllUnclaimedDishesInColdStorage) al almacenamiento en frío de PreservationManager.
+  - SaveData.cs: Nueva estructura serializable StoredPreparedDishEntry y lista persistente storedPreparedDishes para guardar id de receta, aderezos aplicados, bonus de propina y estado térmico.
+
+### 4. Lógica del Microondas: Recalentamiento y Descongelamiento
+- **Estación Interactiva (MicrowaveStation.cs)**:
+  - StartReheatingRoutine: Ciclo de 2.2 segundos con zumbido operativo. Al finalizar: campanada PlayDishReady(), restauración del 100% de calor (heatLevel = 1.0f), volutas de vapor humeante (motionAnimator.SetupSteam(true)), rebote jugoso y reposición en el Mostrador de Entrega listo para un nuevo cliente.
+  - StartDefrostRoutine: Ciclo de 1.4 segundos para carnes y verduras congeladas (ing_vacuno_congelado, ing_pollo_congelado, ing_tomate_congelado, etc.), transformándolas instantáneamente en sus versiones crudas frescas para cocción inmediata.
+- **Interfaz Integral (MicrowaveUI.cs) & PreservationUI.cs**:
+  - Pestaña de recalentamiento con vista previa del estado del platillo y botón de un clic.
+  - Pestaña de descongelamiento rápido de materias primas.
+  - Pestaña de resguardo directo de platos sobrantes del mostrador.
+
+### 5. Catálogo Comercial y ScriptableObjects
+- StationSO.cs: Nuevos tipos en StationType: Microondas = 10 y HornoIndustrial = 11.
+- AssetDatabasePopulator.cs: Estaciones agregadas al catálogo de Amelia (endor_amelia) y como muebles colocables en grilla interior.
+- RestaurantBootstrap.cs: Registro y auto-instanciación de MicrowaveUI.
+
+### 6. Validación de Compilación
+- dotnet build Assembly-CSharp.csproj: **0 Advertencias, 0 Errores** (Compilación Correcta).
+- dotnet build Assembly-CSharp-Editor.csproj: **0 Advertencias, 0 Errores** (Compilación Correcta).

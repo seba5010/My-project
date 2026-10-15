@@ -15,15 +15,15 @@ MonoBehaviour:
   craftID: craft_mayonesa
   recipeName: "Mayonesa Casera al Huevo"
   description: "Emulsión batida de huevo fresco con gotas de limón para salsas y completos."
-  requiredStation: 1
+  requiredStation: 2
   icon: {fileID: 21300000, guid: 70581a27eaee4e19ba71593192631f9b, type: 3}
-  craftTimeSeconds: 6
+  craftTimeSeconds: 6.0
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 010a2bfdade38194bb55ff1f9c7fb26d, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: 3429ccd32ca106448996fc7551601c8c, type: 2}
     amount: 1
   resultIngredient: {fileID: 11400000, guid: c7ca0bab85e0496eb82e8e3aab87d7ef, type: 2}
-  resultAmount: 1
-  experienceReward: 10
+  resultAmount: 2
+  experienceReward: 12
   requiredPlayerLevel: 1

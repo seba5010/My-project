@@ -21,9 +21,9 @@ MonoBehaviour:
   rarity: 0
   requiredStation: 1
   requiredIngredients:
-  - ingredient: {fileID: 11400000, guid: 078b5dcd7363ed94ba632a53701d1b86, type: 2}
+  - ingredient: {fileID: 11400000, guid: 21e2948354724574a1d17558845b7e04, type: 2}
     amount: 2
-  - ingredient: {fileID: 11400000, guid: de9123cd2fc562a4a899e19e24776986, type: 2}
+  - ingredient: {fileID: 11400000, guid: 252e2001ae8745c0b2bbfa7355a51ad2, type: 2}
     amount: 1
   cookTimeSeconds: 16
   sellPrice: 220

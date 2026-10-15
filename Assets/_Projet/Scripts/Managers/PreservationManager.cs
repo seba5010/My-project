@@ -32,6 +32,7 @@ namespace VillaDelChef.Managers
         private float checkTimer = 0f;
         private Dictionary<string, float> activePerishableTimers = new Dictionary<string, float>();
         private List<ColdStorageItemEntry> coldStorage = new List<ColdStorageItemEntry>();
+        private List<StoredPreparedDishEntry> storedDishes = new List<StoredPreparedDishEntry>();
 
         private void Awake()
         {
@@ -68,6 +69,7 @@ namespace VillaDelChef.Managers
         private void LoadColdStorageFromSave()
         {
             coldStorage.Clear();
+            storedDishes.Clear();
             activePerishableTimers.Clear();
 
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
@@ -76,6 +78,11 @@ namespace VillaDelChef.Managers
                 if (save.coldStorageInventory != null)
                 {
                     coldStorage.AddRange(save.coldStorageInventory);
+                }
+
+                if (save.storedPreparedDishes != null)
+                {
+                    storedDishes.AddRange(save.storedPreparedDishes);
                 }
 
                 if (save.perishableTrackers != null)
@@ -385,6 +392,115 @@ namespace VillaDelChef.Managers
             return coldStorage;
         }
 
+        public IReadOnlyList<StoredPreparedDishEntry> GetStoredDishes()
+        {
+            return storedDishes;
+        }
+
+        // ====================================================================
+        // CONSERVACIÓN & RECALENTAMIENTO DE PLATILLOS PREPARADOS
+        // ====================================================================
+
+        public bool StorePreparedDish(Cooking.DishInstance dish, bool asFrozen = false)
+        {
+            if (dish == null || dish.recipeData == null) return false;
+
+            // Retirar del mostrador de entrega si se encuentra en él
+            if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
+            {
+                VillaDelChef.Restaurant.DeliveryCounter.Instance.TakeSpecificDish(dish);
+            }
+
+            var entry = new StoredPreparedDishEntry
+            {
+                recipeID = dish.recipeData.recipeID,
+                appliedDressingID = dish.appliedDressing != null ? dish.appliedDressing.ingredientID : "",
+                dressingTipBonus = dish.dressingTipBonus,
+                isFrozen = asFrozen,
+                heatLevel = asFrozen ? 0.0f : 0.2f,
+                storedTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+            };
+
+            storedDishes.Add(entry);
+            SyncToSave();
+            GameEvents.TriggerDishStoredInCold(entry);
+            GameEvents.TriggerColdStorageUpdated();
+
+            string modeLabel = asFrozen ? "🧊 Ultracongelador (Detenido al 100%)" : "❄️ Refrigerador (Frío listo para microondas)";
+            FloatingTextManager.Instance?.Show($"❄️ ¡{dish.recipeData.recipeName} guardado en {modeLabel}!", Vector3.up * 1.5f, Color.cyan);
+            Debug.Log($"[PreservationManager] Platillo {dish.recipeData.recipeName} conservado en frío exitosamente.");
+
+            Destroy(dish.gameObject);
+            return true;
+        }
+
+        public Cooking.DishInstance ReheatStoredDish(StoredPreparedDishEntry entry, Transform spawnPoint = null)
+        {
+            if (entry == null || !storedDishes.Contains(entry)) return null;
+
+            RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.recipeID}");
+            if (recipe == null) return null;
+
+            storedDishes.Remove(entry);
+            SyncToSave();
+            GameEvents.TriggerColdStorageUpdated();
+
+            Vector3 spawnPos = spawnPoint != null ? spawnPoint.position :
+                               (VillaDelChef.Restaurant.DeliveryCounter.Instance != null ? VillaDelChef.Restaurant.DeliveryCounter.Instance.transform.position + new Vector3(0f, 0.3f, 0f) : Vector3.zero);
+
+            GameObject dishGO = new GameObject($"Dish_{recipe.recipeName}");
+            dishGO.transform.position = spawnPos;
+
+            var newDish = dishGO.AddComponent<Cooking.DishInstance>();
+            newDish.Setup(recipe);
+
+            if (!string.IsNullOrEmpty(entry.appliedDressingID))
+            {
+                IngredientSO dressing = Resources.Load<IngredientSO>($"Ingredients/{entry.appliedDressingID}");
+                if (dressing != null)
+                {
+                    newDish.ApplyDressing(dressing);
+                }
+            }
+
+            newDish.ReheatDish(); // Restaura volutas de vapor, color dorado/caliente y salto jugoso
+
+            if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null && VillaDelChef.Restaurant.DeliveryCounter.Instance.HasSpace())
+            {
+                VillaDelChef.Restaurant.DeliveryCounter.Instance.AddDish(newDish);
+            }
+
+            GameEvents.TriggerDishReheated(recipe, entry.isFrozen);
+            FloatingTextManager.Instance?.Show($"♨️ ¡{recipe.recipeName} Recalentado al Vapor!", spawnPos + Vector3.up * 1.0f, new Color(1f, 0.65f, 0.2f));
+
+            return newDish;
+        }
+
+        public bool QuickDefrostInMicrowave(string frozenIngredientID, int amount = 1)
+        {
+            if (string.IsNullOrEmpty(frozenIngredientID) || amount <= 0) return false;
+            if (InventoryManager.Instance == null || InventoryManager.Instance.GetItemCount(frozenIngredientID) < amount) return false;
+
+            IngredientSO frozenIng = FindIngredient(frozenIngredientID);
+            if (frozenIng == null) return false;
+
+            IngredientSO targetThawed = frozenIng.thawedVariant ?? frozenIng.previousStage;
+            if (targetThawed == null) return false;
+
+            if (InventoryManager.Instance.RemoveItem(frozenIngredientID, amount))
+            {
+                InventoryManager.Instance.AddItem(targetThawed.ingredientID, amount);
+                activePerishableTimers[targetThawed.ingredientID] = 0f;
+
+                GameEvents.TriggerFoodDefrostedInMicrowave(frozenIngredientID, targetThawed.ingredientID);
+                FloatingTextManager.Instance?.Show($"⚡ ¡{targetThawed.ingredientName} Descongelado!", Vector3.up * 1.2f, new Color(0.2f, 0.9f, 1f));
+                SyncToSave();
+                return true;
+            }
+
+            return false;
+        }
+
         private IngredientSO FindIngredient(string itemID)
         {
             if (string.IsNullOrEmpty(itemID)) return null;
@@ -402,6 +518,13 @@ namespace VillaDelChef.Managers
                 }
                 save.coldStorageInventory.Clear();
                 save.coldStorageInventory.AddRange(coldStorage);
+
+                if (save.storedPreparedDishes == null)
+                {
+                    save.storedPreparedDishes = new List<StoredPreparedDishEntry>();
+                }
+                save.storedPreparedDishes.Clear();
+                save.storedPreparedDishes.AddRange(storedDishes);
 
                 if (save.perishableTrackers == null)
                 {

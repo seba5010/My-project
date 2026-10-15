@@ -138,6 +138,11 @@ namespace VillaDelChef.Core
                 var pUIObj = new GameObject("PreservationUI");
                 pUIObj.AddComponent<VillaDelChef.UI.PreservationUI>();
             }
+            if (FindAnyObjectByType<VillaDelChef.UI.MicrowaveUI>() == null)
+            {
+                var mUIObj = new GameObject("MicrowaveUI");
+                mUIObj.AddComponent<VillaDelChef.UI.MicrowaveUI>();
+            }
 
             // Ensure camera has CameraController2D
             Camera mainCam = Camera.main;

@@ -12,9 +12,42 @@ namespace VillaDelChef.Restaurant
     {
         public static DeliveryCounter Instance { get; private set; }
 
-        public string InteractionPrompt => $"Mostrador de Entrega ({readyDishes.Count}/{GetEffectiveCapacity()})";
+        public string InteractionPrompt => readyDishes.Count > 0 ? $"Mostrador de Entrega ({readyDishes.Count}/{GetEffectiveCapacity()}) - Toca para Guardar en Frío" : $"Mostrador de Entrega ({readyDishes.Count}/{GetEffectiveCapacity()})";
         public bool CanInteract => true;
-        public void Interact() { }
+        public void Interact()
+        {
+            if (readyDishes.Count > 0)
+            {
+                if (UI.PreservationUI.Instance != null)
+                {
+                    UI.PreservationUI.Instance.OpenTab(UI.PreservationTab.Congelador);
+                }
+            }
+            else
+            {
+                UI.FloatingTextManager.Instance?.Show("Mostrador despejado y limpio.", transform.position + Vector3.up * 0.8f, Color.white);
+            }
+        }
+
+        public bool StoreAllUnclaimedDishesInColdStorage(bool asFrozen = false)
+        {
+            if (readyDishes.Count == 0 || Managers.PreservationManager.Instance == null) return false;
+
+            var dishesToStore = new List<DishInstance>(readyDishes);
+            int count = 0;
+            foreach (var d in dishesToStore)
+            {
+                if (d != null && !d.isReserved)
+                {
+                    if (Managers.PreservationManager.Instance.StorePreparedDish(d, asFrozen))
+                    {
+                        count++;
+                    }
+                }
+            }
+            RealignDishes();
+            return count > 0;
+        }
 
         [Header("Counter Settings")]
         [Range(1, 3)]

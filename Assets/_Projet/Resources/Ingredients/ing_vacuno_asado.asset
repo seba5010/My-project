@@ -14,20 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_vacuno_asado
   ingredientName: "Bife de Vacuno Asado"
-  description: "Bife de lomo asado a las brasas de carbón con marcas doradas de parrilla."
+  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
   category: 4
   icon: {fileID: 21300000, guid: 8f1cfc55523c470fae6a86ce98fe0096, type: 3}
   meatType: 1
   preservationState: 0
   isPerishable: 1
-  shelfLifeSeconds: 900
+  shelfLifeSeconds: 720
   washedVariant: {fileID: 0}
   frozenVariant: {fileID: 0}
   thawedVariant: {fileID: 0}
   hygieneBonus: 0
+  cookingMethod: 1
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 3
   nextStage: {fileID: 0}
-  previousStage: {fileID: 11400000, guid: 7a854545fc4b466ca1281502ae596103, type: 2}
+  previousStage: {fileID: 0}
   stageSprites: []
   buyPrice: 28
   sellPrice: 15

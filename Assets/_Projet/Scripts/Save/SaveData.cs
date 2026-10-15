@@ -76,6 +76,17 @@ namespace VillaDelChef.Save
     }
 
     [Serializable]
+    public class StoredPreparedDishEntry
+    {
+        public string recipeID;
+        public string appliedDressingID;
+        public float dressingTipBonus;
+        public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
+        public float heatLevel; // 1.0 = recién hecho caliente, 0.0 = frío
+        public long storedTimestampSeconds;
+    }
+
+    [Serializable]
     public class PerishableTrackerEntry
     {
         public string itemID;
@@ -117,6 +128,7 @@ namespace VillaDelChef.Save
 
         // Food Preservation & Cold Storage
         public List<ColdStorageItemEntry> coldStorageInventory = new List<ColdStorageItemEntry>();
+        public List<StoredPreparedDishEntry> storedPreparedDishes = new List<StoredPreparedDishEntry>();
         public List<PerishableTrackerEntry> perishableTrackers = new List<PerishableTrackerEntry>();
 
         // Recipes unlocked

@@ -369,6 +369,39 @@ namespace VillaDelChef.Customers
                 tip += Mathf.RoundToInt(payAmount * 0.25f); // +25% propina por mesa completa
             }
 
+            // Bono de satisfacción por Aderezo Artesanal / Mayonesa Casera
+            if (assignedTable != null && assignedTable.servedDish != null && assignedTable.servedDish.appliedDressing != null)
+            {
+                int dressingTip = Mathf.RoundToInt(payAmount * assignedTable.servedDish.dressingTipBonus);
+                tip += dressingTip;
+                FloatingTextManager.Instance?.Show($"+${dressingTip} ¡{assignedTable.servedDish.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
+            }
+            else if (orderedDish != null && orderedDish.requiredIngredients != null)
+            {
+                bool hasAderezo = false;
+                foreach (var req in orderedDish.requiredIngredients)
+                {
+                    if (req.ingredient != null && req.ingredient.category == IngredientCategory.Aderezo)
+                    {
+                        hasAderezo = true;
+                        break;
+                    }
+                }
+                if (hasAderezo && satisfactionRatio > 0.5f)
+                {
+                    int aderezoBonus = Mathf.RoundToInt(payAmount * 0.15f);
+                    tip += aderezoBonus;
+                }
+            }
+
+            // Bono de repostería leudada tradicional (Roscas con harina con polvos de hornear)
+            if (orderedDish != null && orderedDish.recipeID.Contains("roscas") && satisfactionRatio > 0.5f)
+            {
+                int roscasBonus = Mathf.RoundToInt(payAmount * 0.20f);
+                tip += roscasBonus;
+                FloatingTextManager.Instance?.Show($"+${roscasBonus} ¡Roscas Esponjosas!", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.4f));
+            }
+
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
             {
                 animator.SetTrigger("Celebrate");

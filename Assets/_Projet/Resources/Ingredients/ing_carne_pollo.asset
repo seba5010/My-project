@@ -25,6 +25,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 11400000, guid: 7825c451896d46f884f61d3947cb21e7, type: 2}
   thawedVariant: {fileID: 0}
   hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 11400000, guid: 8eedfba7613b44678b73150f52ca8f6c, type: 2}
+  friedVariant: {fileID: 11400000, guid: 994026ef95b24349bc6d0d57a9fb29a7, type: 2}
+  boiledVariant: {fileID: 11400000, guid: cbe6fea9b9ee416a97912541bf296ba3, type: 2}
   preparationStage: 0
   nextStage: {fileID: 11400000, guid: 3b6722fb08eb433a9b3e9351ee3b91b8, type: 2}
   previousStage: {fileID: 0}

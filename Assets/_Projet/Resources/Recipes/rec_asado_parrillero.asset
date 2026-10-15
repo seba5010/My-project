@@ -21,13 +21,15 @@ MonoBehaviour:
   rarity: 1
   requiredStation: 1
   requiredIngredients:
-  - ingredient: {fileID: 11400000, guid: d3de91af91cf4032814e492172fe085b, type: 2}
+  - ingredient: {fileID: 11400000, guid: b730c0d45e6f7a8b0c9d8e7f6a5b4c32, type: 2}
     amount: 1
-  - ingredient: {fileID: 11400000, guid: ca97f2489c10406b857892aa12a56181, type: 2}
+  - ingredient: {fileID: 11400000, guid: 21e2948354724574a1d17558845b7e04, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: bb3a2007180e429f89facf0f87584f14, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: b61b46ee519534943b2a408a2b4232b8, type: 2}
     amount: 1
-  - ingredient: {fileID: 11400000, guid: de9123cd2fc562a4a899e19e24776986, type: 2}
+  - ingredient: {fileID: 11400000, guid: 252e2001ae8745c0b2bbfa7355a51ad2, type: 2}
     amount: 1
   cookTimeSeconds: 17
   sellPrice: 270

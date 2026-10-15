@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_pebre
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
+  craftID: craft_pebre
+  recipeName: "Pebre Chileno Tradicional"
+  description: "Picado fino de tomate, cebolla criolla y gotas de limón con toque picante campesino."
+  requiredStation: 2
+  icon: {fileID: 21300000, guid: dcefa23753b94a60a6a98a34cf572a44, type: 3}
+  craftTimeSeconds: 7.0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: b0cb4d119a905f60bb91c9d98d1ac352, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 3429ccd32ca106448996fc7551601c8c, type: 2}
+    amount: 1
+  resultIngredient: {fileID: 11400000, guid: b730c0d45e6f7a8b0c9d8e7f6a5b4c32, type: 2}
+  resultAmount: 2
+  experienceReward: 16
+  requiredPlayerLevel: 1

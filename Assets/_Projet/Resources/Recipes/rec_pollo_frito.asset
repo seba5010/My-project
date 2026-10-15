@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_pollo_frito
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_pollo_frito
+  recipeName: "Pollo Frito"
+  icon: {fileID: 21300000, guid: , type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: , type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: , type: 3}
+  category: 0
+  rarity: 1
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 994026ef95b24349bc6d0d57a9fb29a7, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: ab011be5fd8c45ba8a1f2ea42a3b2b7d, type: 2}
+    amount: 1
+  cookTimeSeconds: 14
+  sellPrice: 220
+  experienceReward: 40
+  unlockLevel: 1
+  description: Receta tradicional preparada con ingredientes de la villa.

@@ -103,5 +103,15 @@ namespace VillaDelChef.Core
 
         public static event Action OnColdStorageUpdated;
         public static void TriggerColdStorageUpdated() => OnColdStorageUpdated?.Invoke();
+
+        // Microwave & Prepared Dish Reheating
+        public static event Action<Save.StoredPreparedDishEntry> OnDishStoredInCold;
+        public static void TriggerDishStoredInCold(Save.StoredPreparedDishEntry dish) => OnDishStoredInCold?.Invoke(dish);
+
+        public static event Action<RecipeSO, bool> OnDishReheated;
+        public static void TriggerDishReheated(RecipeSO recipe, bool fromFrozen) => OnDishReheated?.Invoke(recipe, fromFrozen);
+
+        public static event Action<string, string> OnFoodDefrostedInMicrowave;
+        public static void TriggerFoodDefrostedInMicrowave(string frozenID, string thawedID) => OnFoodDefrostedInMicrowave?.Invoke(frozenID, thawedID);
     }
 }

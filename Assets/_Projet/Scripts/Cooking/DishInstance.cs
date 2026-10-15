@@ -11,6 +11,15 @@ namespace VillaDelChef.Cooking
         [System.NonSerialized] public object targetTable;
         [System.NonSerialized] public bool isReserved = false;
 
+        [Header("Aderezos & Condimentos")]
+        public IngredientSO appliedDressing;
+        public float dressingTipBonus = 0f;
+
+        [Header("Temperatura & Preservación")]
+        public bool isChilled = false;
+        public bool isFrozen = false;
+        public float heatLevel = 1.0f; // 1.0 = recién hecho humeante, 0.2 = refrigerado, 0.0 = congelado
+
         [Header("Visuals & Animation")]
         public SpriteRenderer dishRenderer;
         public FoodMotionAnimator motionAnimator;
@@ -58,6 +67,7 @@ namespace VillaDelChef.Cooking
                                  recipe.recipeID.Contains("completo") ||
                                  recipe.recipeID.Contains("pastel") ||
                                  recipe.recipeID.Contains("steak") ||
+                                 recipe.recipeID.Contains("roscas") ||
                                  recipe.recipeID.Contains("burger");
 
                 motionAnimator.SetBaseTransform(transform.localPosition, Vector3.one);
@@ -89,6 +99,66 @@ namespace VillaDelChef.Cooking
         public void TriggerBiteJiggle(float intensity = 0.04f, float duration = 0.22f)
         {
             motionAnimator?.TriggerBiteJiggle(intensity, duration);
+        }
+
+        public void ApplyDressing(IngredientSO dressing)
+        {
+            if (dressing == null) return;
+            appliedDressing = dressing;
+            dressingTipBonus = (dressing.category == IngredientCategory.Aderezo) ? 0.25f : 0.15f;
+            TriggerSpawnBounce(1.15f, 0.2f);
+        }
+
+        public void ChillDish()
+        {
+            isChilled = true;
+            isFrozen = false;
+            heatLevel = 0.2f;
+            if (dishRenderer != null)
+            {
+                dishRenderer.color = new Color(0.85f, 0.92f, 1f, 1f); // Tono frío / refrigerado
+            }
+            motionAnimator?.SetupSteam(false);
+        }
+
+        public void FreezeDish()
+        {
+            isChilled = false;
+            isFrozen = true;
+            heatLevel = 0.0f;
+            if (dishRenderer != null)
+            {
+                dishRenderer.color = new Color(0.72f, 0.88f, 1.0f, 1f); // Tono escarchado criogénico
+            }
+            motionAnimator?.SetupSteam(false);
+        }
+
+        public void ReheatDish()
+        {
+            isChilled = false;
+            isFrozen = false;
+            heatLevel = 1.0f;
+            if (dishRenderer != null)
+            {
+                dishRenderer.color = Color.white; // Color vibrante restaurado
+            }
+
+            bool isHotDish = recipeData != null && (
+                recipeData.category == RecipeCategory.PlatoPrincipal ||
+                recipeData.category == RecipeCategory.Acompanamiento ||
+                recipeData.recipeID.Contains("cazuela") ||
+                recipeData.recipeID.Contains("ramen") ||
+                recipeData.recipeID.Contains("asado") ||
+                recipeData.recipeID.Contains("pizza") ||
+                recipeData.recipeID.Contains("completo") ||
+                recipeData.recipeID.Contains("pastel") ||
+                recipeData.recipeID.Contains("steak") ||
+                recipeData.recipeID.Contains("roscas") ||
+                recipeData.recipeID.Contains("burger")
+            );
+
+            motionAnimator?.SetupSteam(isHotDish);
+            TriggerSpawnBounce(1.3f, 0.35f);
         }
     }
 }
