@@ -866,12 +866,10 @@ namespace VillaDelChef.EditorTools
             if (chefPlayerSprite != null)
             {
                 GameObject playerGO = new GameObject("PlayerAvatar_Chef");
+                playerGO.tag = "Player";
                 playerGO.transform.SetParent(charactersRoot.transform);
                 playerGO.transform.position = new Vector3(-0.5f, -6.2f, 0f);
                 SpriteRenderer pSR = playerGO.AddComponent<SpriteRenderer>();
-                Sprite belialSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Friends/Belial/Chef_Black/chef_black_belial_preview.png")
-                                   ?? chefPlayerSprite;
-                pSR.sprite = belialSprite;
                 pSR.sortingOrder = 6;
 
                 var app = playerGO.AddComponent<Characters.CharacterAppearanceController>();
@@ -881,6 +879,8 @@ namespace VillaDelChef.EditorTools
                 {
                     app.ApplyCharacter(belialSO, CharacterOutfit.ChefBlack);
                 }
+
+                playerGO.AddComponent<Characters.PlayerController>();
             }
 
             if (workerSprite != null)

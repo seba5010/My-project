@@ -934,3 +934,45 @@ El usuario solicitó las siguientes mejoras críticas para la experiencia jugabl
 - `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
 - Ejecución de Unity en Batchmode: `SetupRestaurantScene()` ejecutado con éxito, `02_Restaurant.unity` guardada en disco sin advertencias.
 
+---
+
+## AI SESSION 012
+
+**Fecha**: 2026-10-15  
+**Objetivo Solicitado**:
+1. Reparar el cartel de inicio en el Menú Principal: las letras deben estar integradas dentro del cartel de madera como fondo, eliminando cualquier texto flotante huérfano.
+2. Reparar el error crítico en el restaurante: la pantalla estaba tapada por el torso/ilustración gigante del personaje (Belial rnchef), ocultando el restaurante. Se debe ver el restaurante con claridad y el personaje seleccionado en su versión chibi debe poder moverse con WASD/teclado.
+3. Reparación de sintaxis YAML en ScriptableObjects de estaciones (`icon: {{...}}`).
+4. Documentación integral de todo lo implementado.
+
+### Diagnóstico de Bitácoras y Código
+1. **Cartel de Inicio (Main Menu)**:
+   - En `01_MainMenu.unity`, el GameObject `PromptTextContainer` (ID 1487265563) renderizaba en `(0, -380)` el texto `✦ TOCA PARA COMENZAR ✦` sin fondo.
+   - En `MainMenuJuiceController.cs:581`, se creaba dinámicamente `CozyPromptBanner` en `(0, 75f)` con su propio texto.
+   - Ambos elementos se renderizaban simultáneamente, produciendo el texto flotante superior no deseado.
+2. **Ilustración Gigante y Falta de Avatar Chibi Móvil**:
+   - `02_Restaurant.unity`: `PlayerAvatar_Chef` (GameObject 1446070401, SpriteRenderer 1446070403) tenía serializado directamente el sprite `e8946a45eedac524481dbfce76630874` (`belial_rnchef.png`). Con dimensiones de 1086×1448 px a PPU=16, alcanzaba 90.5 unidades de altura en un viewport de cámara de 15 unidades, cubriendo todo el restaurante.
+   - `CharacterAppearanceController.cs`: `ApplyCharacter` asignaba `character.GetPreviewSprite(outfit)` (la ilustración gigante de cuerpo entero de los diálogos UI) al `SpriteRenderer` de mundo.
+   - `PlayerController.cs` y `CameraController2D.cs`: No se reseteaban sus singletons estáticos al deshabilitar Reload Domain en Unity, lo cual provocaba auto-destrucción al reingresar a la escena.
+   - `PlayerAvatar_Chef` en escena carecía de `PlayerController`, `Animator` y `Rigidbody2D` serializados.
+3. **Estaciones con Sintaxis YAML Inválida**:
+   - `station_cocina.asset`, `station_congelador.asset`, `station_horno.asset`, `station_horno_industrial.asset`, `station_microondas.asset`, `station_refrigerador.asset` tenían `icon: {{...}}` con doble llave.
+
+### Soluciones Aplicadas
+1. **Integración del Cartel en Main Menu**:
+   - `01_MainMenu.unity`: Desactivado `PromptTextContainer` (`m_IsActive: 0`).
+   - `MainMenuJuiceController.cs`: `SetupStartPromptVisuals()` desactiva cualquier texto huérfano y configura `CozyPromptBanner` como fondo exclusivo de las letras, con panel de madera de 460x62 px, texto `#FFF3D0` de 22 pt, contorno oscuro y sombra cálida.
+2. **Avatar Chibi y Visibilidad del Restaurante**:
+   - `CharacterAppearanceController.cs`: Se implementó un filtro de seguridad que rechaza terminantemente previews de tamaño > 200 px en el mundo. Asigna el frame chibi de `normalMovementSprites[0]` y ejecuta `animator.Rebind(); animator.Update(0f);` en t=0 para proyectar de inmediato el clip Idle direccional chibi del vestuario activo (ChefBlack o ChefWhite).
+   - `02_Restaurant.unity`: `PlayerAvatar_Chef` actualizado con el sprite chibi `movimientos_rnchef_0`, `Animator` con `belial_ChefBlack_Controller`, `CharacterAppearanceController`, `Rigidbody2D` (Dynamic, freeze rotation, continuous), `CircleCollider2D` en los pies y `PlayerController`.
+   - `PlayerController.cs` y `CameraController2D.cs`: Añadido `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]` y `OnDestroy()` para blindar instancias estáticas ante recargas sin dominio.
+   - `RestaurantBootstrap.cs`: Fuerza rebind del Animator y asignación del objetivo de cámara al avatar del jugador.
+3. **Reparación de Sintaxis YAML**:
+   - Corregidas las llaves dobles a llaves simples en los 6 assets de estaciones de cocina.
+
+### Verificación
+- `dotnet build .\Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
+- `dotnet build .\Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
+- Escenas `01_MainMenu.unity` y `02_Restaurant.unity` validadas contra referencias nulas y colisiones visuales.
+
+

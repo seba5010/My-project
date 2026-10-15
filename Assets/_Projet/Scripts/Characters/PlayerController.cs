@@ -2,6 +2,8 @@ using UnityEngine;
 using VillaDelChef.Interaction;
 using VillaDelChef.PlayerInput;
 using VillaDelChef.Restaurant;
+using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Characters
 {
@@ -34,9 +36,15 @@ namespace VillaDelChef.Characters
         public bool IsMoving => isMoving;
         public Vector2 FacingDirection => lastFacingDir;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
+
         private void Awake()
         {
-            if (Instance == null)
+            if (Instance == null || Instance.gameObject == null)
             {
                 Instance = this;
             }
@@ -66,12 +74,99 @@ namespace VillaDelChef.Characters
             feetCollider.offset = new Vector2(0f, -0.32f);
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
         private void Start()
         {
-            // Registrar como objetivo primario para la cámara
+            // 1. Cargar y proyectar dinámicamente la identidad del protagonista elegido por el jugador
+            ApplySelectedCharacterFromSave();
+
+            // 2. Registrar como objetivo primario para la cámara y centrar de inmediato
             if (CameraController2D.Instance != null)
             {
-                CameraController2D.Instance.SetTarget(transform);
+                CameraController2D.Instance.SetTarget(transform, snapImmediately: true);
+            }
+
+            // 3. Inicializar animación en reposo mirando hacia el sur (Idle_Down)
+            if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+            {
+                animator.SetFloat("Speed", 0f);
+                animator.SetFloat("MoveX", 0f);
+                animator.SetFloat("MoveY", -1f);
+            }
+        }
+
+        /// <summary>
+        /// Aplica la apariencia y animaciones del personaje elegido por el jugador desde SaveData.
+        /// El protagonista NUNCA es fijo: se resuelve dinámicamente según la elección del usuario (Fase 7).
+        /// </summary>
+        public void ApplySelectedCharacterFromSave()
+        {
+            if (appearanceController == null)
+            {
+                appearanceController = GetComponent<CharacterAppearanceController>();
+            }
+
+            string playerCharID = "";
+            CharacterOutfit outfit = CharacterOutfit.ChefBlack;
+
+            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+            {
+                var save = SaveManager.Instance.SaveData;
+                if (!string.IsNullOrEmpty(save.selectedPlayerCharacterID))
+                {
+                    playerCharID = save.selectedPlayerCharacterID;
+                }
+                if (save.selectedChefOutfit != CharacterOutfit.Normal)
+                {
+                    outfit = save.selectedChefOutfit;
+                }
+            }
+
+            CharacterSO characterSO = null;
+            if (!string.IsNullOrEmpty(playerCharID))
+            {
+                characterSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
+            }
+
+            // Fallback dinámico si no hay guardado previo: seleccionar el primer personaje elegible sin fijar uno forzado
+            if (characterSO == null)
+            {
+                var allChars = Resources.LoadAll<CharacterSO>("Characters");
+                if (allChars != null && allChars.Length > 0)
+                {
+                    characterSO = System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) ?? allChars[0];
+                    if (characterSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+                    {
+                        SaveManager.Instance.SaveData.selectedPlayerCharacterID = characterSO.characterID;
+                    }
+                }
+            }
+
+            if (characterSO != null && appearanceController != null)
+            {
+                appearanceController.ApplyCharacter(characterSO, outfit);
+                Debug.Log($"[PlayerController] Protagonista dinámico aplicado: '{characterSO.displayName}' ({characterSO.characterID}) con atuendo {outfit}.");
+            }
+
+            if (animator == null) animator = GetComponent<Animator>();
+            if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+            {
+                animator.SetFloat("Speed", 0f);
+                animator.SetFloat("MoveX", 0f);
+                animator.SetFloat("MoveY", -1f);
+                try
+                {
+                    animator.Rebind();
+                    animator.Update(0f);
+                }
+                catch { }
             }
         }
 

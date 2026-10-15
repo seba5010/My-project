@@ -179,7 +179,9 @@ namespace VillaDelChef.Core
         private void EnsurePlayerAvatarAndHelper()
         {
             // 1. Protagonista (Player Avatar)
-            string playerCharID = "belial";
+            // Se lee estrictamente la identidad elegida por el jugador desde SaveData.
+            // NUNCA hardcodear un personaje fijo (Regla Oficial de Elenco Social Dinámico).
+            string playerCharID = "";
             CharacterOutfit playerOutfit = CharacterOutfit.ChefBlack;
 
             if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
@@ -189,17 +191,21 @@ namespace VillaDelChef.Core
                 {
                     playerCharID = save.selectedPlayerCharacterID;
                 }
-                playerOutfit = save.selectedChefOutfit;
+                if (save.selectedChefOutfit != CharacterOutfit.Normal)
+                {
+                    playerOutfit = save.selectedChefOutfit;
+                }
             }
 
-            GameObject playerObj = GameObject.Find("PlayerAvatar") ?? GameObject.Find("PlayerAvatar_Chef");
+            GameObject playerObj = GameObject.Find("PlayerAvatar") ?? GameObject.Find("PlayerAvatar_Chef") ?? GameObject.FindWithTag("Player");
             if (playerObj == null)
             {
                 playerObj = new GameObject("PlayerAvatar_Chef");
             }
             playerObj.name = "PlayerAvatar_Chef";
+            playerObj.tag = "Player";
 
-            // Posicionar en el área de cocina/mostrador visible
+            // Posicionar en el área de cocina/mostrador visible si está fuera de rango
             if (playerObj.transform.position.y < -7.0f || playerObj.transform.position.y > 2.0f)
             {
                 playerObj.transform.position = new Vector3(-0.5f, -6.2f, 0f);
@@ -215,22 +221,37 @@ namespace VillaDelChef.Core
                 appearance = playerObj.AddComponent<Characters.CharacterAppearanceController>();
             }
 
-            CharacterSO charSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
+            CharacterSO charSO = null;
+            if (!string.IsNullOrEmpty(playerCharID))
+            {
+                charSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
+            }
+
+            // Fallback dinámico si no hay guardado previo: seleccionar el primer personaje elegible sin fijar uno forzado
             if (charSO == null)
             {
-                charSO = Resources.Load<CharacterSO>("Characters/belial")
-                      ?? Resources.Load<CharacterSO>("Characters/alex");
-                if (charSO == null)
+                var allChars = Resources.LoadAll<CharacterSO>("Characters");
+                if (allChars != null && allChars.Length > 0)
                 {
-                    var allChars = Resources.LoadAll<CharacterSO>("Characters");
-                    if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+                    charSO = System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) ?? allChars[0];
+                    if (charSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+                    {
+                        SaveManager.Instance.SaveData.selectedPlayerCharacterID = charSO.characterID;
+                    }
                 }
             }
 
             if (charSO != null)
             {
                 appearance.ApplyCharacter(charSO, playerOutfit);
-                Debug.Log($"[RestaurantBootstrap] Protagonista {charSO.displayName} configurado con uniforme {playerOutfit} en {playerObj.transform.position}.");
+                Debug.Log($"[RestaurantBootstrap] Protagonista dinámico a elección del jugador: '{charSO.displayName}' ({charSO.characterID}) configurado con uniforme {playerOutfit} en {playerObj.transform.position}.");
+            }
+
+            var anim = playerObj.GetComponent<Animator>();
+            if (anim != null && anim.runtimeAnimatorController != null)
+            {
+                anim.Rebind();
+                anim.Update(0f);
             }
 
             var playerController = playerObj.GetComponent<Characters.PlayerController>();
@@ -241,7 +262,7 @@ namespace VillaDelChef.Core
 
             if (CameraController2D.Instance != null)
             {
-                CameraController2D.Instance.SetTarget(playerObj.transform);
+                CameraController2D.Instance.SetTarget(playerObj.transform, snapImmediately: true);
             }
 
             // 2. Ayudante / Helper si ya fue desbloqueado

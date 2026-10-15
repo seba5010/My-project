@@ -45,19 +45,24 @@ namespace VillaDelChef.Characters
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
 
-            // 1. Asignar Sprite de fallback / preview
-            Sprite previewSprite = character.GetPreviewSprite(outfit, allowCrossOutfitFallback);
-            if (previewSprite != null && spriteRenderer != null)
+            // 1. Asignar Sprite in-world / chibi (REGLA CRÍTICA: NUNCA asignar previews de busto/diálogo > 200px a un SpriteRenderer en el mundo)
+            Sprite inWorldSprite = null;
+            if (character.normalMovementSprites != null && character.normalMovementSprites.Length > 0)
             {
-                spriteRenderer.sprite = previewSprite;
+                inWorldSprite = character.normalMovementSprites[0];
+            }
+
+            if (inWorldSprite != null && spriteRenderer != null)
+            {
+                spriteRenderer.sprite = inWorldSprite;
             }
             else if (spriteRenderer != null)
             {
-                if (!allowCrossOutfitFallback)
+                // Si el sprite actual es una ilustración de preview gigante (> 200px), limpiarlo de inmediato
+                if (spriteRenderer.sprite != null && (spriteRenderer.sprite.rect.width > 200 || spriteRenderer.sprite.rect.height > 200))
                 {
-                    Debug.LogError($"[CharacterAppearanceController] El personaje '{character.displayName}' no tiene vestuario Normal (rnormal) válido. Se rechaza fallback a chef.");
+                    spriteRenderer.sprite = null;
                 }
-                spriteRenderer.sprite = null;
             }
 
             // 2. Asignar Animator Controller emparejado exactamente
@@ -67,11 +72,28 @@ namespace VillaDelChef.Characters
                 if (animator == null) animator = GetComponent<Animator>() ?? gameObject.AddComponent<Animator>();
                 animator.runtimeAnimatorController = runtimeController;
                 animator.enabled = true;
+
+                // Forzar rebind y evaluación inmediata en t=0 para que el Animator proyecte el frame chibi exacto (Idle)
+                try
+                {
+                    animator.Rebind();
+                    animator.Update(0f);
+                }
+                catch { }
             }
             else if (animator != null)
             {
                 animator.runtimeAnimatorController = null;
                 animator.enabled = false;
+            }
+
+            // 3. Salvaguarda estricta contra sprites gigantes de preview en el mundo
+            if (spriteRenderer != null && spriteRenderer.sprite != null &&
+                (spriteRenderer.sprite.rect.width > 200 || spriteRenderer.sprite.rect.height > 200))
+            {
+                spriteRenderer.sprite = (character.normalMovementSprites != null && character.normalMovementSprites.Length > 0)
+                    ? character.normalMovementSprites[0]
+                    : null;
             }
         }
 

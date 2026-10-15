@@ -587,41 +587,57 @@ namespace VillaDelChef.UI.MainMenu
                 if (tr != null) promptGO = tr.gameObject;
             }
 
-            if (promptGO != null && promptGO.transform.Find("CozyPromptBanner") == null)
+            if (promptGO != null)
             {
-                var bannerObj = new GameObject("CozyPromptBanner", typeof(RectTransform), typeof(Image));
-                bannerObj.transform.SetParent(promptGO.transform, false);
-                var rt = bannerObj.GetComponent<RectTransform>();
-                rt.anchorMin = new Vector2(0.5f, 0f);
-                rt.anchorMax = new Vector2(0.5f, 0f);
-                rt.pivot = new Vector2(0.5f, 0.5f);
-                rt.anchoredPosition = new Vector2(0f, 75f);
-                rt.sizeDelta = new Vector2(400f, 54f);
+                // Desactivar cualquier texto flotante huérfano para evitar letras duplicadas encima del cartel
+                var oldContainer = promptGO.transform.Find("PromptTextContainer");
+                if (oldContainer != null) oldContainer.gameObject.SetActive(false);
 
-                var img = bannerObj.GetComponent<Image>();
-                img.sprite = woodPanelSprite;
-                img.type = Image.Type.Sliced;
-                img.color = Color.white;
+                var directPrompt = promptGO.transform.Find("PromptText");
+                if (directPrompt != null && directPrompt.parent == promptGO.transform) directPrompt.gameObject.SetActive(false);
 
-                var txtObj = new GameObject("PromptText", typeof(RectTransform), typeof(Text));
-                txtObj.transform.SetParent(bannerObj.transform, false);
-                var txtRt = txtObj.GetComponent<RectTransform>();
-                txtRt.anchorMin = Vector2.zero;
-                txtRt.anchorMax = Vector2.one;
-                txtRt.offsetMin = Vector2.zero;
-                txtRt.offsetMax = Vector2.zero;
+                if (promptGO.transform.Find("CozyPromptBanner") == null)
+                {
+                    var bannerObj = new GameObject("CozyPromptBanner", typeof(RectTransform), typeof(Image));
+                    bannerObj.transform.SetParent(promptGO.transform, false);
+                    var rt = bannerObj.GetComponent<RectTransform>();
+                    rt.anchorMin = new Vector2(0.5f, 0f);
+                    rt.anchorMax = new Vector2(0.5f, 0f);
+                    rt.pivot = new Vector2(0.5f, 0.5f);
+                    rt.anchoredPosition = new Vector2(0f, 85f);
+                    rt.sizeDelta = new Vector2(460f, 62f);
 
-                var txt = txtObj.GetComponent<Text>();
-                txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                txt.fontSize = 18;
-                txt.fontStyle = FontStyle.Bold;
-                txt.alignment = TextAnchor.MiddleCenter;
-                txt.text = "✦  TOCA PARA COMENZAR  ✦";
-                txt.color = new Color(1.0f, 0.95f, 0.80f);
+                    var img = bannerObj.GetComponent<Image>();
+                    img.sprite = woodPanelSprite;
+                    img.type = Image.Type.Sliced;
+                    img.color = Color.white;
+                    img.raycastTarget = false;
 
-                var shadow = txtObj.AddComponent<Shadow>();
-                shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.90f);
-                shadow.effectDistance = new Vector2(1.5f, -1.5f);
+                    var txtObj = new GameObject("PromptText", typeof(RectTransform), typeof(Text), typeof(Outline), typeof(Shadow));
+                    txtObj.transform.SetParent(bannerObj.transform, false);
+                    var txtRt = txtObj.GetComponent<RectTransform>();
+                    txtRt.anchorMin = Vector2.zero;
+                    txtRt.anchorMax = Vector2.one;
+                    txtRt.offsetMin = Vector2.zero;
+                    txtRt.offsetMax = Vector2.zero;
+
+                    var txt = txtObj.GetComponent<Text>();
+                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    txt.fontSize = 22;
+                    txt.fontStyle = FontStyle.Bold;
+                    txt.alignment = TextAnchor.MiddleCenter;
+                    txt.text = "✦  TOCA PARA COMENZAR  ✦";
+                    txt.color = new Color(1.0f, 0.94f, 0.78f);
+                    txt.raycastTarget = false;
+
+                    var outline = txtObj.GetComponent<Outline>();
+                    outline.effectColor = new Color(0.18f, 0.08f, 0.03f, 0.95f);
+                    outline.effectDistance = new Vector2(1.5f, -1.5f);
+
+                    var shadow = txtObj.GetComponent<Shadow>();
+                    shadow.effectColor = new Color(0.08f, 0.04f, 0.01f, 0.85f);
+                    shadow.effectDistance = new Vector2(2f, -2f);
+                }
             }
         }
 

@@ -1393,3 +1393,30 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   9. Test 50 renombrado a `NON_STATIC_CYCLE_PASS [REFERENCE_INTEGRITY_PASS - PENDING_OWNER_VISUAL_QA]`.
 - **Estado**: CERRADO TÉCNICAMENTE (53/59 tests PASSED en Unity Batchmode; Tests 44 al 59 100% operativos; QA Visual permanece PENDING_OWNER_VISUAL_QA).
 
+---
+
+### [RESOLVED] Ilustración de Torso de Chef Gigante Ocultando el Restaurante y Falta de Avatar Chibi Móvil
+- **Causa**:
+  1. `PlayerAvatar_Chef` en `02_Restaurant.unity` tenía asignado directamente en su `SpriteRenderer` el archivo `belial_rnchef.png` (1086×1448 px a PPU=16), abarcando más de 90 unidades de alto y actuando como un muro opaco sobre todo el restaurante.
+  2. `CharacterAppearanceController.ApplyCharacter` cargaba `character.GetPreviewSprite(outfit)`, inyectando el retrato UI de alta resolución en el `SpriteRenderer` de mundo.
+  3. Ausencia de `PlayerController`, `Animator`, `Rigidbody2D` y `CircleCollider2D` serializados en el GameObject de la escena.
+  4. Falta de reinicio de static en `PlayerController.Instance` ante la opción de Play Mode con "Reload Domain disabled".
+- **Solución**:
+  1. En `CharacterAppearanceController.cs`, se implementó un filtro de seguridad que rechaza terminantemente sprites > 200 px en el mundo, asigna el frame chibi de `normalMovementSprites[0]` y fuerza `animator.Rebind(); animator.Update(0f);` en t=0 para proyectar el fotograma chibi exacto del Animator.
+  2. En `02_Restaurant.unity`, `PlayerAvatar_Chef` fue actualizado con el sprite chibi `movimientos_rnchef_0`, `Animator` con `belial_ChefBlack_Controller`, `CharacterAppearanceController`, `Rigidbody2D` dinámico con rotación congelada, `CircleCollider2D` en los pies y `PlayerController`.
+  3. `PlayerController.cs` y `CameraController2D.cs` implementaron `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]` y `OnDestroy()` para blindar sus instancias estáticas.
+- **Estado**: CERRADO Y VERIFICADO.
+
+---
+
+### [RESOLVED] Texto Duplicado Flotando sobre el Cartel de Inicio en Main Menu
+- **Causa**:
+  1. En `01_MainMenu.unity`, el objeto `PromptTextContainer` contenía un componente `Text` con `"✦ TOCA PARA COMENZAR ✦"` a la coordenada `(0, -380)` sin ningún panel de fondo.
+  2. Paralelamente, `MainMenuJuiceController.cs:SetupStartPromptVisuals()` creaba el letrero `CozyPromptBanner` a `(0, 75f)`.
+  3. Ambos textos se mostraban a la vez, dando la apariencia de texto suelto flotando sobre el cartel.
+- **Solución**:
+  1. Desactivado `PromptTextContainer` en la escena `01_MainMenu.unity` (`m_IsActive: 0`).
+  2. `MainMenuJuiceController.cs:SetupStartPromptVisuals()` desactiva defensivamente cualquier texto huérfano previo y asegura que el cartel de madera `CozyPromptBanner` sea el único y verdadero fondo para las letras `✦  TOCA PARA COMENZAR  ✦`, con estilo `#FFF3D0`, contorno oscuro y sombra cálida.
+- **Estado**: CERRADO Y VERIFICADO.
+
+

@@ -15,7 +15,7 @@ MonoBehaviour:
   stationID: station_cocina
   stationName: Cocina a Gas Profesional
   stationType: 0
-  icon: {{fileID: 21300000, guid: a9466e092fb6a0b499a4bdeb12f1efe3, type: 3}}
+  icon: {fileID: 21300000, guid: a9466e092fb6a0b499a4bdeb12f1efe3, type: 3}
   spriteFront: {fileID: 21300000, guid: a9466e092fb6a0b499a4bdeb12f1efe3, type: 3}
   spriteBack: {fileID: 21300000, guid: 8d8cc818dee6bdffbf56415932f102f3, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 29a22581ef792ebaa1ee3466697d1f90, type: 3}

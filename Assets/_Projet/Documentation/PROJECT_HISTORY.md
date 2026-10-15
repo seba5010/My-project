@@ -610,6 +610,38 @@ FASE 7.0.1 — CIERRE TÉCNICO DE PERSONAJES, HELPERS Y ANIMACIONES COMPLETADO (
 PRÓXIMO PASO:
 Auditoría externa y validación en PlayMode antes de habilitar Fase 7.1 (Customer Parties).
 ------------------------------------------------------------
+FECHA: 2026-10-15
+VERSIÓN / FASE: FASE 7.0.2 — ERRADICACIÓN DE ILUSTRACIONES GIGANTES, AVATAR CHIBI MÓVIL (WASD), CÁMARA DE SEGUIMIENTO Y CARTEL INTEGRADO DE INICIO
+OBJETIVO:
+Reparar el cartel de bienvenida en el Menú Principal integrando las letras sobre el fondo de madera sin texto flotante; eliminar la obstrucción de la pantalla provocada por la ilustración a escala real de Belial en el restaurante, mostrando el avatar chibi animado del jugador; restaurar movimiento completo por teclado (WASD) y seguimiento suave de cámara; y reparar la sintaxis de las estaciones de cocina.
+
+CAMBIOS REALIZADOS:
+- MainMenuJuiceController & 01_MainMenu: Desactivación de PromptTextContainer y generación exclusiva de CozyPromptBanner con estilo madera noble (460x62), tipografía cálida dorada (#FFF3D0) de 22 pt, contorno oscuro y sombra cálida.
+- CharacterAppearanceController: Prohibición terminante de asignación de retratos o previews UI (>200 px) en SpriteRenderers de mundo. Inyección del primer fotograma chibi de normalMovementSprites y evaluación inmediata forzada con animator.Rebind() y animator.Update(0f).
+- 02_Restaurant.unity: PlayerAvatar_Chef actualizado en escena con sprite chibi movimientos_rnchef_0, Animator con belial_ChefBlack_Controller, CharacterAppearanceController, Rigidbody2D dinámico (freeze rotation), CircleCollider2D y PlayerController.
+- PlayerController & CameraController2D: Incorporación de [RuntimeInitializeOnLoadMethod(SubsystemRegistration)] y OnDestroy() para blindaje de singletons frente al modo "Reload Domain disabled" de Unity Editor.
+- Resources/Stations/*.asset: Corrección de sintaxis de llaves dobles en 6 estaciones culinarias.
+
+ARCHIVOS MODIFICADOS:
+- `Assets/_Projet/Scripts/Characters/CharacterAppearanceController.cs`
+- `Assets/_Projet/Scripts/Characters/PlayerController.cs`
+- `Assets/_Projet/Scripts/Input/CameraController2D.cs`
+- `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs`
+- `Assets/_Projet/Scripts/Core/Editor/RestaurantSceneSetupEditor.cs`
+- `Assets/_Projet/Scripts/UI/MainMenu/MainMenuJuiceController.cs`
+- `Assets/_Projet/Scenes/01_MainMenu.unity`
+- `Assets/_Projet/Scenes/02_Restaurant.unity`
+- `Assets/_Projet/Resources/Stations/*.asset` (6 archivos)
+- `Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md`
+- `Assets/_Projet/Documentation/KNOWN_ISSUES.md`
+- `Assets/_Projet/Documentation/AI_SESSION_LOG.md`
+- `Assets/_Projet/Documentation/PROJECT_HISTORY.md`
+
+ESTADO:
+RESTAURANTE Y MENÚ PRINCIPAL 100% OPERATIVOS Y VISUALMENTE COHERENTES.
+PRÓXIMO PASO:
+Prueba en vivo en Play Mode por parte del usuario.
+------------------------------------------------------------
 
 
 

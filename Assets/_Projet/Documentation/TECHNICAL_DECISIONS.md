@@ -976,3 +976,65 @@ Registro de bugs, fallos de arquitectura y deuda técnica detectados en el proye
 - **Estado**: IMPLEMENTADO, COMPILADO (0 ERRORES) Y BAKEADO EN ESCENA OFICIAL.
 - **Fecha**: 2026-10-15.
 
+---
+
+### Decisión 44: Erradicación de Ilustraciones Gigantes en Escena, Control del Protagonista Chibi (WASD), Cámara de Seguimiento y Cartel Integrado de Inicio
+- **Módulo**: `CharacterAppearanceController.cs`, `PlayerController.cs`, `CameraController2D.cs`, `RestaurantBootstrap.cs`, `MainMenuJuiceController.cs`, `01_MainMenu.unity`, `02_Restaurant.unity`.
+- **Severidad**: CRÍTICA (Fidelidad visual, cámara bloqueada y control del avatar del jugador).
+- **Descripción del Problema**:
+  1. En `02_Restaurant.unity`, el avatar del jugador (`PlayerAvatar_Chef`) mostraba en pantalla completa un busto/torso anime gigante de Belial (`belial_rnchef.png`, 1086×1448 px a PPU=16), midiendo más de 90 unidades de alto y tapando por completo el suelo, paredes, cocina y mesas del restaurante.
+  2. El protagonista no se podía mover con las teclas WASD / flechas, y el avatar chibi elegido por el usuario no aparecía en el restaurante.
+  3. En `01_MainMenu.unity`, el texto `✦ TOCA PARA COMENZAR ✦` flotaba huérfano en el aire directamente sobre el cartel de madera de la portada, produciendo un texto duplicado y desalineado.
+  4. Los ScriptableObjects de estaciones de cocina en `Resources/Stations/` contenían sintaxis YAML defectuosa (`icon: {{...}}`), generando errores en el parser de Unity.
+- **Causa Raíz**:
+  1. `CharacterAppearanceController.ApplyCharacter` asignaba `character.GetPreviewSprite(outfit)` al `SpriteRenderer` del mundo. Los previews son ilustraciones de cuerpo entero para diálogos y cartas (1086×1448 px), no sprites de grilla pixel art (32x48 px).
+  2. En `02_Restaurant.unity`, `PlayerAvatar_Chef` carecía de `PlayerController`, `Animator`, `Rigidbody2D` y `CircleCollider2D` serializados directamente en la escena.
+  3. Los singletons de `PlayerController` y `CameraController2D` carecían de limpieza `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]` y `OnDestroy()`, provocando auto-destrucción al reingresar en Play Mode cuando la recarga de dominios está desactivada.
+  4. `StartPrompt` en `01_MainMenu.unity` contenía un `PromptTextContainer` serializado en la escena que permanecía activo a la vez que `MainMenuJuiceController` instanciaba `CozyPromptBanner`.
+- **Decisiones Técnicas y Solución Aplicada**:
+  1. **Prohibición Estricta de Retratos en SpriteRenderers de Mundo (`CharacterAppearanceController.cs`)**:
+     - Filtro defensivo que rechaza cualquier sprite de tamaño superior a 200 píxeles para el renderizado del mundo.
+     - Asignación prioritaria del primer frame chibi (`normalMovementSprites[0]`) y ejecución inmediata de `animator.Rebind(); animator.Update(0f);` en el frame 0 para proyectar de inmediato el clip Idle direccional chibi del vestuario activo (ChefBlack o ChefWhite).
+  2. **Serialización Completa del Protagonista en Escena (`02_Restaurant.unity`)**:
+     - `PlayerAvatar_Chef` cuenta en escena con el sprite chibi `movimientos_rnchef_0`, `Animator` configurado con `belial_ChefBlack_Controller`, `CharacterAppearanceController` con Belial, `Rigidbody2D` (Dynamic, freeze rotation, continuous), `CircleCollider2D` en los pies y `PlayerController` completamente cableado.
+  3. **Control y Movimiento WASD Robusto (`PlayerController.cs`)**:
+     - Soporte completo para WASD, flechas de dirección y teclas de interacción (`E` / `Enter`).
+     - Lógica de Singletons segura frente a domain reload y reanudación automática de seguimiento en cámara al presionar cualquier tecla de movimiento.
+  4. **Cámara de Seguimiento y Zooms Suaves (`CameraController2D.cs`)**:
+     - Limpieza de singletons en `OnDestroy` y `SubsystemRegistration`. Enlace automático al protagonista con límites de zoom (3.5x a 12x) y movimiento dinámico sin saltos.
+  5. **Cartel de Inicio Integrado (`MainMenuJuiceController.cs` & `01_MainMenu.unity`)**:
+     - Se desactivó el contenedor de texto huérfano (`PromptTextContainer`).
+     - El letrero de madera `CozyPromptBanner` (460x62 px) contiene de forma exclusiva el texto `✦  TOCA PARA COMENZAR  ✦`, con tipografía `#FFF3D0`, contorno oscuro y sombra cálida. El cartel es el fondo auténtico de las letras.
+  6. **Corrección de Assets de Estaciones**:
+     - Reparadas las llaves dobles en `station_cocina.asset`, `station_congelador.asset`, `station_horno.asset`, `station_horno_industrial.asset`, `station_microondas.asset` y `station_refrigerador.asset`.
+- **Estado**: IMPLEMENTADO, VERIFICADO Y 100% COMPILADO (0 ERRORES, 0 ADVERTENCIAS).
+- **Fecha**: 2026-10-15.
+
+---
+
+### Decisión 45: Protagonista 100% Dinámico a Elección del Jugador y Centrado Inmediato de Cámara
+- **Módulo**: `PlayerController.cs`, `RestaurantBootstrap.cs`, `CameraController2D.cs`, `SaveData.cs`.
+- **Severidad**: ALTA (Coherencia narrativa, Elenco Social Dinámico y encuadre de cámara).
+- **Descripción del Problema**:
+  1. El protagonista no debe ser un personaje fijo (como Belial o Alex), sino aquel que el jugador eligió de manera explícita en el Prólogo (`selectedPlayerCharacterID`) con su vestuario seleccionado (`selectedChefOutfit`).
+  2. En `RestaurantBootstrap.cs`, existía una inicialización por defecto `string playerCharID = "belial";` y un fallback explícito a `"Characters/belial"` y `"Characters/alex"`.
+  3. En `02_Restaurant.unity`, `PlayerAvatar_Chef` no invocaba la sincronización de personaje desde `SaveData` en su propio ciclo de vida (`PlayerController.Start()`), dependiendo enteramente de `RestaurantBootstrap`.
+  4. La cámara (`CameraController2D`) iniciaba en coordenadas fijas del mapa `(0, -2.5)` e interpolaba lentamente (lerp con damping) hacia la posición del protagonista `(-0.5, -6.2)`, generando un desfase visual en el primer frame en lugar de comenzar inmediatamente centrada sobre el avatar del jugador.
+- **Decisiones Técnicas y Solución Aplicada**:
+  1. **Resolución Dinámica del Protagonista (`PlayerController.ApplySelectedCharacterFromSave`)**:
+     - `PlayerController` implementa `ApplySelectedCharacterFromSave()` en `Start()`. Lee directamente `SaveManager.Instance.SaveData.selectedPlayerCharacterID` y `selectedChefOutfit`.
+     - Si la partida no cuenta con guardado previo (ej. pruebas aisladas directas en el Editor de Unity), busca dinámicamente cualquier personaje disponible en `Resources/Characters` con `selectableAsPlayer == true` (o el primero del catálogo), sin asumir jamás una identidad fija ni forzada.
+     - Aplica el `CharacterSO` y su atuendo mediante `appearanceController.ApplyCharacter(charSO, outfit)` y re-inicializa el `Animator` con `animator.Rebind(); animator.Update(0f);` en t=0 con orientación Idle sur.
+  2. **Eliminación de Fallback Hardcodeado en `RestaurantBootstrap.cs`**:
+     - Se reemplazó el valor fijo `"belial"` por lectura dinámica estricta de `save.selectedPlayerCharacterID`.
+     - Si no hay datos, se escanea el pool de personajes elegibles de forma genérica y se sincroniza la sesión.
+  3. **Centrado Inmediato de Cámara (`CameraController2D.SnapToTarget`)**:
+     - Se implementó `SnapToTarget()` en `CameraController2D` para posicionar instantáneamente `transform.position = targetPosition;`.
+     - Se amplió `SetTarget(Transform newTarget, bool snapImmediately = false)` y `FindAndFollowPlayer(bool snapImmediately = false)`.
+     - Al iniciar la escena (`Start()`), la cámara localiza al protagonista y se teletransporta de inmediato a sus coordenadas exactas, garantizando un encuadre 100% centrado desde el frame 1.
+     - Presionar la tecla `Espacio` o `C` durante la partida activa `ResumeFollowing()` y `SnapToTarget()`, re-centrando instantáneamente la cámara en el personaje controlado.
+- **Estado**: IMPLEMENTADO, VERIFICADO Y 100% COMPILADO (0 ERRORES, 0 ADVERTENCIAS).
+- **Fecha**: 2026-10-15.
+
+
+

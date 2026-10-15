@@ -31,13 +31,19 @@ namespace VillaDelChef.PlayerInput
         private Vector3 targetPosition;
         private float targetZoom;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
+
         private void Awake()
         {
-            if (Instance == null)
+            if (Instance == null || Instance.gameObject == null)
             {
                 Instance = this;
             }
-            else
+            else if (Instance != this)
             {
                 Destroy(gameObject);
                 return;
@@ -53,12 +59,25 @@ namespace VillaDelChef.PlayerInput
             targetZoom = targetCamera != null ? targetCamera.orthographicSize : defaultZoom;
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
         private void Start()
         {
             // Si no se asignó manualmente un target, buscar al protagonista
             if (targetToFollow == null)
             {
-                FindAndFollowPlayer();
+                FindAndFollowPlayer(snapImmediately: true);
+            }
+            else
+            {
+                // Centrar inmediatamente la cámara sobre el protagonista en el primer frame
+                SnapToTarget();
             }
         }
 
@@ -67,7 +86,7 @@ namespace VillaDelChef.PlayerInput
             // Si el target se perdió o aún no se encontraba, intentar enlazarlo
             if (targetToFollow == null)
             {
-                FindAndFollowPlayer();
+                FindAndFollowPlayer(snapImmediately: true);
             }
 
             // Zoom directo con la rueda del ratón en PC
@@ -79,7 +98,7 @@ namespace VillaDelChef.PlayerInput
                 ResumeFollowing();
                 if (targetToFollow != null)
                 {
-                    FocusOn(targetToFollow.position);
+                    SnapToTarget();
                 }
             }
         }
@@ -133,16 +152,18 @@ namespace VillaDelChef.PlayerInput
             }
         }
 
-        public void FindAndFollowPlayer()
+        public void FindAndFollowPlayer(bool snapImmediately = false)
         {
-            GameObject player = GameObject.Find("PlayerAvatar_Chef") ?? GameObject.Find("PlayerAvatar");
+            GameObject player = GameObject.FindWithTag("Player")
+                             ?? GameObject.Find("PlayerAvatar_Chef")
+                             ?? GameObject.Find("PlayerAvatar");
             if (player != null)
             {
-                SetTarget(player.transform);
+                SetTarget(player.transform, snapImmediately);
             }
         }
 
-        public void SetTarget(Transform newTarget)
+        public void SetTarget(Transform newTarget, bool snapImmediately = false)
         {
             targetToFollow = newTarget;
             isFollowing = true;
@@ -154,6 +175,24 @@ namespace VillaDelChef.PlayerInput
                     transform.position.z
                 );
                 ClampPosition();
+                if (snapImmediately)
+                {
+                    transform.position = targetPosition;
+                }
+            }
+        }
+
+        public void SnapToTarget()
+        {
+            if (targetToFollow != null)
+            {
+                targetPosition = new Vector3(
+                    targetToFollow.position.x + followOffset.x,
+                    targetToFollow.position.y + followOffset.y,
+                    transform.position.z
+                );
+                ClampPosition();
+                transform.position = targetPosition;
             }
         }
 

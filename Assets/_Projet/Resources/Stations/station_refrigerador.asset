@@ -15,7 +15,7 @@ MonoBehaviour:
   stationID: station_refrigerador
   stationName: Refrigerador Industrial de Dos Puertas
   stationType: 6
-  icon: {{fileID: 21300000, guid: 43368e0072d48ff49951b2659ac44c6b, type: 3}}
+  icon: {fileID: 21300000, guid: 43368e0072d48ff49951b2659ac44c6b, type: 3}
   spriteFront: {fileID: 21300000, guid: 43368e0072d48ff49951b2659ac44c6b, type: 3}
   spriteBack: {fileID: 21300000, guid: f02411b9874467cfb35b0413b0e6ff26, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 61120f68a85f6529d3919004d504eb9b, type: 3}
