@@ -50,6 +50,8 @@ namespace VillaDelChef.Save
     public class CropPlotData
     {
         public int plotIndex;
+        public int gridX;
+        public int gridY;
         public string cropID;
         public long plantTimestampSeconds;
         public bool isPlanted;

@@ -344,7 +344,7 @@ Trabajo ejecutado:
 
 ### Resumen de Trabajo Realizado
 1. **Auditoría Exhaustiva de Recetas e Ingredientes**:
-   - Se analizaron las **20 recetas culinarias** (`RecipeSO`) y las **11 recetas de crafteo** (`CraftingRecipeSO`).
+   - Se analizaron las **20 recetas culinarias** (`RecipeSO`) y las **28 recetas de crafteo** (`CraftingRecipeSO`) existentes en el repositorio.
    - Se detectó que `ing_meat.asset` tenía `icon: {fileID: 0}` (referencia nula). Se corrigió de inmediato enlazándolo a `ing_carne_vacuno.png`.
    - Se detectó que múltiples recetas utilizaban `ing_bread` (pan de molde) como marcador provisional para platillos incongruentes (ej. tacos sin tortillas, sushi sin arroz ni nori, ramen sin fideos ni caldo, pizza sin masa ni salsa de tomate, pasteles y pies sin masa quebrada).
 

@@ -89,6 +89,10 @@ namespace VillaDelChef.Restaurant
             {
                 chairs.Remove(chair);
                 if (chair.attachedTable == this) chair.attachedTable = null;
+                if (chair.transform.parent == transform)
+                {
+                    chair.transform.SetParent(transform.parent, true);
+                }
             }
         }
 
@@ -96,9 +100,16 @@ namespace VillaDelChef.Restaurant
         {
             foreach (var chair in chairs)
             {
-                if (chair != null && chair.attachedTable == this)
+                if (chair != null)
                 {
-                    chair.attachedTable = null;
+                    if (chair.attachedTable == this)
+                    {
+                        chair.attachedTable = null;
+                    }
+                    if (chair.transform.parent == transform)
+                    {
+                        chair.transform.SetParent(transform.parent, true);
+                    }
                 }
             }
             chairs.Clear();
@@ -282,6 +293,7 @@ namespace VillaDelChef.Restaurant
             public CustomerController customer;
             public RecipeSO recipe;
             public bool isServed;
+            public bool isDeliveryReserved;
             public DishInstance deliveredDish;
         }
 
@@ -295,6 +307,8 @@ namespace VillaDelChef.Restaurant
             {
                 existing.recipe = order;
                 existing.isServed = false;
+                existing.isDeliveryReserved = false;
+                existing.deliveredDish = null;
             }
             else
             {
@@ -302,7 +316,9 @@ namespace VillaDelChef.Restaurant
                 {
                     customer = customer,
                     recipe = order,
-                    isServed = false
+                    isServed = false,
+                    isDeliveryReserved = false,
+                    deliveredDish = null
                 });
             }
 
@@ -316,10 +332,17 @@ namespace VillaDelChef.Restaurant
             return pendingDinerOrders.Find(o => !o.isServed && o.customer != null && o.recipe != null && o.recipe.recipeID == recipe.recipeID);
         }
 
+        public DinerOrderInfo FindUnreservedOrderForRecipe(RecipeSO recipe)
+        {
+            if (recipe == null) return null;
+            return pendingDinerOrders.Find(o => !o.isServed && !o.isDeliveryReserved && o.customer != null && o.customer.currentState == CustomerState.WaitingForFood && o.recipe != null && o.recipe.recipeID == recipe.recipeID);
+        }
+
         public void FulfillDinerOrder(DinerOrderInfo order, DishInstance dish)
         {
             if (order == null) return;
             order.isServed = true;
+            order.isDeliveryReserved = false;
             order.deliveredDish = dish;
 
             bool allServed = true;
@@ -335,6 +358,10 @@ namespace VillaDelChef.Restaurant
             if (allServed)
             {
                 tableState = TableState.Eating;
+            }
+            else
+            {
+                tableState = TableState.WaitingFood;
             }
         }
 
@@ -361,15 +388,33 @@ namespace VillaDelChef.Restaurant
         public void PlaceDish(DishInstance dish)
         {
             servedDish = dish;
-            tableState = TableState.Eating;
 
             if (dish != null)
             {
                 dish.transform.SetParent(dishSpot != null ? dishSpot : transform);
                 Vector3 targetLocalPos = dishSpot != null ? Vector3.zero : new Vector3(0f, 0.2f, 0f);
                 dish.transform.localPosition = targetLocalPos;
+                dish.motionAnimator?.RecalibrateOrigin(targetLocalPos);
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
+            }
+
+            if (pendingDinerOrders != null && pendingDinerOrders.Count > 0)
+            {
+                bool allServed = true;
+                foreach (var o in pendingDinerOrders)
+                {
+                    if (!o.isServed)
+                    {
+                        allServed = false;
+                        break;
+                    }
+                }
+                tableState = allServed ? TableState.Eating : TableState.WaitingFood;
+            }
+            else
+            {
+                tableState = TableState.Eating;
             }
         }
 

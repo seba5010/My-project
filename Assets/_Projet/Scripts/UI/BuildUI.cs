@@ -57,6 +57,24 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnEnable()
+        {
+            VillaDelChef.Core.GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
+        }
+
+        private void OnDisable()
+        {
+            VillaDelChef.Core.GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+        }
+
+        private void HandleBuildModeToggled(bool active)
+        {
+            if (active)
+            {
+                PopulateCatalog();
+            }
+        }
+
         private void Start()
         {
             if (catalogItems == null || catalogItems.Count == 0)
@@ -177,7 +195,9 @@ namespace VillaDelChef.UI
                 if (item == null) continue;
                 if (!MatchesFilter(item, currentFilter)) continue;
 
-                bool isLocked = item.unlockLevel > currentLevel;
+                bool hasPending = BuildManager.Instance != null && BuildManager.Instance.HasPendingFurniture(item.furnitureID);
+                int pendingCount = BuildManager.Instance != null ? BuildManager.Instance.GetPendingCount(item.furnitureID) : 0;
+                bool isLocked = !hasPending && (item.unlockLevel > currentLevel);
 
                 GameObject card = furnitureCardPrefab != null ? Instantiate(furnitureCardPrefab, itemsContainer) : new GameObject(item.furnitureName);
                 if (furnitureCardPrefab == null)
@@ -188,7 +208,7 @@ namespace VillaDelChef.UI
                     Image cBg = card.AddComponent<Image>();
                     cBg.color = isLocked 
                         ? new Color(0.12f, 0.10f, 0.08f, 0.85f)
-                        : new Color(0.20f, 0.16f, 0.12f, 0.92f);
+                        : (hasPending ? new Color(0.14f, 0.24f, 0.18f, 0.95f) : new Color(0.20f, 0.16f, 0.12f, 0.92f));
 
                     // Icon
                     GameObject iconGO = new GameObject("Icon");
@@ -218,7 +238,7 @@ namespace VillaDelChef.UI
                     nt.alignment = TextAnchor.MiddleCenter;
                     nt.color = isLocked ? new Color(0.6f, 0.55f, 0.5f) : new Color(0.95f, 0.90f, 0.80f);
 
-                    // Price / Lock Level Badge
+                    // Price / Lock Level Badge / Pending Badge
                     GameObject priceGO = new GameObject("PriceText");
                     priceGO.transform.SetParent(card.transform, false);
                     RectTransform prt = priceGO.AddComponent<RectTransform>();
@@ -232,7 +252,12 @@ namespace VillaDelChef.UI
                     pt.fontStyle = FontStyle.Bold;
                     pt.alignment = TextAnchor.MiddleCenter;
 
-                    if (isLocked)
+                    if (hasPending && pendingCount > 0)
+                    {
+                        pt.text = $"x{pendingCount} Pendiente";
+                        pt.color = new Color(0.4f, 0.95f, 0.45f);
+                    }
+                    else if (isLocked)
                     {
                         pt.text = $"🔒 Nivel {item.unlockLevel}";
                         pt.color = new Color(0.9f, 0.35f, 0.35f);

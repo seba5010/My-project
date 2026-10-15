@@ -92,6 +92,37 @@ namespace VillaDelChef.NPC
             return Math.Max(0, nextRestockTimestampSeconds - now);
         }
 
+        public static FurnitureSO ResolvePlaceableFurniture(string itemID)
+        {
+            if (string.IsNullOrEmpty(itemID)) return null;
+
+            // 1. Ruta directa por Resources
+            FurnitureSO furn = Resources.Load<FurnitureSO>($"Furniture/{itemID}") 
+                               ?? Resources.Load<FurnitureSO>(itemID);
+            if (furn != null) return furn;
+
+            // 2. Mapeo explícito para IDs de estaciones y mobiliario de vendedores (ej. Amelia)
+            switch (itemID)
+            {
+                case "station_cocina":
+                    return Resources.Load<FurnitureSO>("Furniture/stove_01") ?? Resources.Load<FurnitureSO>("stove_01");
+                case "station_parrilla":
+                    return Resources.Load<FurnitureSO>("Furniture/grill_01") ?? Resources.Load<FurnitureSO>("grill_01");
+                case "station_horno":
+                    return Resources.Load<FurnitureSO>("Furniture/station_horno");
+                case "station_freidora":
+                    return Resources.Load<FurnitureSO>("Furniture/station_freidora");
+                case "station_microondas":
+                    return Resources.Load<FurnitureSO>("Furniture/station_microondas");
+                case "station_congelador":
+                    return Resources.Load<FurnitureSO>("Furniture/station_congelador");
+                case "station_horno_industrial":
+                    return Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
+                default:
+                    return null;
+            }
+        }
+
         public bool TryPurchaseItem(VendorItemEntry item, int amount = 1)
         {
             if (item == null || amount <= 0) return false;
@@ -101,24 +132,44 @@ namespace VillaDelChef.NPC
             int currentStock = GetStock(item.itemID);
             if (currentStock < amount)
             {
-                Debug.LogWarning($"[VendorController] Stock insuficiente para {item.displayName}.");
+                Debug.LogWarning($"[VendorController] Stock insuficiente para {item.displayName}. Stock actual: {currentStock}, Solicitado: {amount}");
                 return false;
             }
 
             int totalCost = item.buyPrice * amount;
             if (EconomyManager.Instance != null && !EconomyManager.Instance.HasCoins(totalCost))
             {
-                Debug.LogWarning($"[VendorController] Monedas insuficientes para comprar {item.displayName}.");
+                Debug.LogWarning($"[VendorController] Monedas insuficientes para comprar {item.displayName}. Costo: {totalCost}");
                 return false;
             }
 
-            // Deduct economy & stock
-            if (EconomyManager.Instance != null)
+            // Para ítems colocables, resolver el ScriptableObject ANTES de descontar dinero y stock
+            FurnitureSO furnToDeliver = null;
+            if (!item.isInventoryItem)
             {
-                EconomyManager.Instance.SpendCoins(totalCost);
+                furnToDeliver = ResolvePlaceableFurniture(item.itemID);
+                if (furnToDeliver == null)
+                {
+                    Debug.LogError($"[VendorController] No se pudo resolver FurnitureSO para el ítem colocable '{item.itemID}'. Transacción abortada sin cobro.");
+                    return false;
+                }
             }
 
-            // F05: Entrega garantizada para ingredientes y objetos colocables con reversión si falla
+            // Deducción económica con verificación de éxito
+            if (EconomyManager.Instance != null)
+            {
+                bool spendOk = EconomyManager.Instance.SpendCoins(totalCost);
+                if (!spendOk)
+                {
+                    Debug.LogWarning($"[VendorController] Falló la deducción de monedas para {item.displayName}. Transacción cancelada.");
+                    return false;
+                }
+            }
+
+            // Descontar stock exactamente una vez tras validar fondos y destino
+            stockMap[item.itemID] = currentStock - amount;
+
+            // Entrega garantizada con reversión atómica si la entrega falla
             if (item.isInventoryItem)
             {
                 if (InventoryManager.Instance != null)
@@ -128,11 +179,7 @@ namespace VillaDelChef.NPC
             }
             else
             {
-                // Es un objeto colocable (Mobiliario o Estación)
-                FurnitureSO furn = Resources.Load<FurnitureSO>($"Furniture/{item.itemID}") 
-                                   ?? Resources.Load<FurnitureSO>(item.itemID);
-
-                if (furn != null)
+                if (furnToDeliver != null)
                 {
                     if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
                     {
@@ -142,31 +189,32 @@ namespace VillaDelChef.NPC
                         }
                         for (int i = 0; i < amount; i++)
                         {
-                            Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace.Add(furn.furnitureID);
+                            Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace.Add(furnToDeliver.furnitureID);
                         }
                     }
 
                     if (Building.BuildManager.Instance != null)
                     {
-                        Building.BuildManager.Instance.SelectFurnitureToBuild(furn);
+                        Building.BuildManager.Instance.SelectFurnitureToBuild(furnToDeliver);
                     }
 
-                    UI.FloatingTextManager.Instance?.Show($"Adquirido: {furn.furnitureName}", transform.position + Vector3.up * 1f, Color.cyan);
+                    UI.FloatingTextManager.Instance?.Show($"Adquirido: {furnToDeliver.furnitureName}", transform.position + Vector3.up * 1f, Color.cyan);
                 }
                 else
                 {
-                    // Reversión atómica si el objeto colocable no se puede resolver
+                    // Reversión total si falló la entrega del objeto colocable
                     if (EconomyManager.Instance != null)
                     {
                         EconomyManager.Instance.AddCoins(totalCost);
                     }
                     stockMap[item.itemID] = currentStock;
-                    Debug.LogError($"[VendorController] Fallo al entregar objeto colocable {item.itemID}. Compra revertida.");
+                    Debug.LogError($"[VendorController] Fallo inesperado al entregar objeto colocable {item.itemID}. Compra revertida.");
                     return false;
                 }
             }
 
             SaveToCurrentSave();
+            Save.SaveManager.Instance?.MarkDirty();
             GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, item.itemID, amount);
             Debug.Log($"[VendorController] Comprado {amount}x {item.displayName} por {totalCost} monedas. Stock restante: {stockMap[item.itemID]}");
             return true;

@@ -98,6 +98,53 @@ namespace VillaDelChef.Crafting
         {
             if (currentState != CraftingState.Idle || recipe == null) return false;
 
+            // R13: Validar contratos completos de la receta antes de cualquier mutación de estado
+            if (string.IsNullOrEmpty(recipe.craftID))
+            {
+                Debug.LogWarning($"[CraftingStation] Receta rechazada: craftID nulo o vacío.");
+                return false;
+            }
+
+            if (recipe.requiredStation != stationType)
+            {
+                Debug.LogWarning($"[CraftingStation] Receta {recipe.craftID} incompatible con estación {stationType} (requiere {recipe.requiredStation}).");
+                return false;
+            }
+
+            if (recipe.resultIngredient == null || recipe.resultAmount <= 0)
+            {
+                Debug.LogWarning($"[CraftingStation] Receta {recipe.craftID} inválida: resultado nulo o cantidad <= 0 ({recipe.resultAmount}).");
+                return false;
+            }
+
+            if (recipe.craftTimeSeconds < 0f)
+            {
+                Debug.LogWarning($"[CraftingStation] Receta {recipe.craftID} inválida: tiempo negativo ({recipe.craftTimeSeconds}).");
+                return false;
+            }
+
+            if (recipe.requiredIngredients == null || recipe.requiredIngredients.Count == 0)
+            {
+                Debug.LogWarning($"[CraftingStation] Receta {recipe.craftID} inválida: sin ingredientes requeridos.");
+                return false;
+            }
+
+            for (int i = 0; i < recipe.requiredIngredients.Count; i++)
+            {
+                var req = recipe.requiredIngredients[i];
+                if (req == null || req.ingredient == null || req.amount <= 0)
+                {
+                    Debug.LogWarning($"[CraftingStation] Receta {recipe.craftID} inválida: ingrediente requerido nulo o cantidad <= 0 en índice {i}.");
+                    return false;
+                }
+            }
+
+            if (ProgressionManager.Instance != null && ProgressionManager.Instance.CurrentLevel < recipe.requiredLevel)
+            {
+                Debug.LogWarning($"[CraftingStation] Nivel insuficiente para {recipe.recipeName} (requiere nivel {recipe.requiredLevel}, actual: {ProgressionManager.Instance.CurrentLevel}).");
+                return false;
+            }
+
             if (InventoryManager.Instance != null && !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients))
             {
                 Debug.LogWarning($"[CraftingStation] No tienes los ingredientes requeridos para {recipe.recipeName}.");

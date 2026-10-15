@@ -35,6 +35,7 @@ namespace VillaDelChef.Customers
         public Table assignedTable;
         public Chair assignedChair;
         public RecipeSO orderedDish;
+        public DishInstance personalDish;
         public Vector2Int exitGridPos;
 
         [Header("Timers & Patience")]
@@ -349,9 +350,10 @@ namespace VillaDelChef.Customers
             if (orderBubble != null) orderBubble.SetActive(false);
             if (isParty && partyController != null) partyController.NotifyMemberServed();
 
-            if (assignedTable != null && assignedTable.servedDish != null)
+            DishInstance activeDish = personalDish != null ? personalDish : (assignedTable != null ? assignedTable.servedDish : null);
+            if (activeDish != null)
             {
-                assignedTable.servedDish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.Eating);
+                activeDish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.Eating);
             }
 
             float eatTimer = 0f;
@@ -363,9 +365,10 @@ namespace VillaDelChef.Customers
                 if (nextBiteTimer <= 0f)
                 {
                     nextBiteTimer = 0.85f;
-                    if (assignedTable != null && assignedTable.servedDish != null)
+                    DishInstance biteDish = personalDish != null ? personalDish : (assignedTable != null ? assignedTable.servedDish : null);
+                    if (biteDish != null)
                     {
-                        assignedTable.servedDish.TriggerBiteJiggle(0.04f, 0.22f);
+                        biteDish.TriggerBiteJiggle(0.04f, 0.22f);
                     }
                 }
                 yield return null;
@@ -388,11 +391,12 @@ namespace VillaDelChef.Customers
             }
 
             // Bono de satisfacción por Aderezo Artesanal / Mayonesa Casera
-            if (assignedTable != null && assignedTable.servedDish != null && assignedTable.servedDish.appliedDressing != null)
+            DishInstance dishForBonus = personalDish != null ? personalDish : (assignedTable != null ? assignedTable.servedDish : null);
+            if (dishForBonus != null && dishForBonus.appliedDressing != null)
             {
-                int dressingTip = Mathf.RoundToInt(payAmount * assignedTable.servedDish.dressingTipBonus);
+                int dressingTip = Mathf.RoundToInt(payAmount * dishForBonus.dressingTipBonus);
                 tip += dressingTip;
-                FloatingTextManager.Instance?.Show($"+${dressingTip} ¡{assignedTable.servedDish.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
+                FloatingTextManager.Instance?.Show($"+${dressingTip} ¡{dishForBonus.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
             }
             else if (orderedDish != null && orderedDish.requiredIngredients != null)
             {
@@ -492,8 +496,23 @@ namespace VillaDelChef.Customers
                 return false;
             }
 
+            personalDish = dish;
+
             if (assignedTable != null)
             {
+                Transform parentT = assignedTable.dishSpot != null ? assignedTable.dishSpot : assignedTable.transform;
+                dish.transform.SetParent(parentT);
+                Vector3 seatOffset = Vector3.zero;
+                if (assignedChair != null)
+                {
+                    seatOffset = (assignedChair.transform.position - assignedTable.transform.position) * 0.35f;
+                }
+                Vector3 targetPos = (assignedTable.dishSpot != null ? assignedTable.dishSpot.position : assignedTable.transform.position) + seatOffset + new Vector3(0f, 0.15f, 0f);
+                dish.transform.position = targetPos;
+                dish.motionAnimator?.RecalibrateOrigin(dish.transform.localPosition);
+                dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
+                dish.TriggerServeBounce(0.12f, 0.32f);
+
                 assignedTable.PlaceDish(dish);
             }
             currentState = CustomerState.Eating;
@@ -510,15 +529,34 @@ namespace VillaDelChef.Customers
         {
             bool hadEaten = (currentState == CustomerState.Paying || currentState == CustomerState.Eating);
             currentState = CustomerState.Leaving;
+
+            if (personalDish != null)
+            {
+                Destroy(personalDish.gameObject);
+                personalDish = null;
+            }
+
             if (assignedTable != null)
             {
-                if (hadEaten)
+                if (isParty || isPartyMember)
                 {
-                    assignedTable.MarkDirty();
+                    assignedTable.RemoveDinerOrder(this);
+                    if (assignedChair != null)
+                    {
+                        assignedChair.SetOccupied(false);
+                    }
+                    // No marcar mesa sucia aquí: CustomerPartyController lo hace cuando TODOS terminen
                 }
                 else
                 {
-                    assignedTable.CancelCustomerReservation(this);
+                    if (hadEaten)
+                    {
+                        assignedTable.MarkDirty();
+                    }
+                    else
+                    {
+                        assignedTable.CancelCustomerReservation(this);
+                    }
                 }
                 ReleaseTableReference();
             }

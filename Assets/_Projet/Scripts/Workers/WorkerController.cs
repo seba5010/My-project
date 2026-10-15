@@ -165,12 +165,16 @@ namespace VillaDelChef.Workers
             // PRIORITY 1: Find a ready dish that matches a customer's waiting order
             if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0)
             {
-                if (FindMatchingOrderAndDish(out Table waitingTable, out DishInstance matchingDish))
+                if (FindMatchingOrderAndDish(out Table waitingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner))
                 {
                     matchingDish.isReserved = true;
                     currentlyReservedDish = matchingDish;
+                    if (matchingDiner != null)
+                    {
+                        matchingDiner.isDeliveryReserved = true;
+                    }
                     if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
-                    activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish));
+                    activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
                     return;
                 }
             }
@@ -187,37 +191,38 @@ namespace VillaDelChef.Workers
             }
         }
 
-        private bool FindMatchingOrderAndDish(out Table matchingTable, out DishInstance matchingDish)
+        private bool FindMatchingOrderAndDish(out Table matchingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner)
         {
             matchingTable = null;
             matchingDish = null;
+            matchingDiner = null;
 
             if (BuildManager.Instance == null || DeliveryCounter.Instance == null) return false;
 
-            // Search all tables waiting for food
+            // Search all tables waiting for food (including tables where some members are eating but others are still waiting)
             foreach (var obj in BuildManager.Instance.activeFurniture)
             {
                 Table table = obj as Table;
-                if (table != null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied))
+                if (table != null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied || table.tableState == TableState.Eating))
                 {
-                    // F08: Priorizar revisión de comensales individuales del grupo
                     if (table.pendingDinerOrders != null && table.pendingDinerOrders.Count > 0)
                     {
                         foreach (var dinerOrder in table.pendingDinerOrders)
                         {
-                            if (dinerOrder != null && !dinerOrder.isServed && dinerOrder.recipe != null && dinerOrder.customer != null)
+                            if (dinerOrder != null && !dinerOrder.isServed && !dinerOrder.isDeliveryReserved && dinerOrder.recipe != null && dinerOrder.customer != null && dinerOrder.customer.currentState == CustomerState.WaitingForFood)
                             {
                                 DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(dinerOrder.recipe);
                                 if (readyDish != null && !readyDish.isReserved)
                                 {
                                     matchingTable = table;
                                     matchingDish = readyDish;
+                                    matchingDiner = dinerOrder;
                                     return true;
                                 }
                             }
                         }
                     }
-                    else if (table.currentOrder != null && table.servedDish == null)
+                    else if (table.currentOrder != null && table.servedDish == null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied))
                     {
                         DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(table.currentOrder);
                         if (readyDish != null && !readyDish.isReserved)
@@ -249,7 +254,7 @@ namespace VillaDelChef.Workers
             return null;
         }
 
-        private IEnumerator DeliveryTaskRoutine(Table targetTable, DishInstance targetDish)
+        private IEnumerator DeliveryTaskRoutine(Table targetTable, DishInstance targetDish, Table.DinerOrderInfo targetDinerOrder = null)
         {
             // 1. Walk to Delivery Counter
             currentState = WorkerState.WalkingToCounter;
@@ -259,6 +264,7 @@ namespace VillaDelChef.Workers
             if (!reachedCounter)
             {
                 if (targetDish != null) targetDish.isReserved = false;
+                if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
@@ -272,6 +278,7 @@ namespace VillaDelChef.Workers
             {
                 // If dish is no longer available, cleanly return to idle without picking wrong order
                 if (targetDish != null) targetDish.isReserved = false;
+                if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
@@ -298,17 +305,23 @@ namespace VillaDelChef.Workers
             if (!reachedTable)
             {
                 Debug.LogWarning($"[WorkerController] No pudo alcanzar la mesa en {targetTable.gridPosition}. Devolviendo plato al mostrador.");
+                if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 yield return StartCoroutine(ReturnDishRoutine());
                 yield break;
             }
 
-            // F08: Encontrar el comensal específico al que le corresponde el plato
+            // Encontrar el comensal específico al que le corresponde el plato
             CustomerController targetCustomer = null;
-            Table.DinerOrderInfo matchingDinerOrder = null;
+            Table.DinerOrderInfo matchingDinerOrder = targetDinerOrder;
 
-            if (targetTable != null && carryingDish != null && carryingDish.recipeData != null)
+            if (matchingDinerOrder != null && matchingDinerOrder.customer != null)
             {
-                matchingDinerOrder = targetTable.FindPendingOrderForRecipe(carryingDish.recipeData);
+                targetCustomer = matchingDinerOrder.customer;
+            }
+            else if (targetTable != null && carryingDish != null && carryingDish.recipeData != null)
+            {
+                matchingDinerOrder = targetTable.FindUnreservedOrderForRecipe(carryingDish.recipeData) 
+                                     ?? targetTable.FindPendingOrderForRecipe(carryingDish.recipeData);
                 if (matchingDinerOrder != null && matchingDinerOrder.customer != null)
                 {
                     targetCustomer = matchingDinerOrder.customer;
@@ -349,6 +362,7 @@ namespace VillaDelChef.Workers
             {
                 // Customer despawned, table empty, wrong order, or rejected:
                 // Safely return to counter / wait for counter space
+                if (matchingDinerOrder != null) matchingDinerOrder.isDeliveryReserved = false;
                 Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido al llegar a la mesa. Devolviendo plato al mostrador.");
                 yield return StartCoroutine(ReturnDishRoutine());
                 yield break;

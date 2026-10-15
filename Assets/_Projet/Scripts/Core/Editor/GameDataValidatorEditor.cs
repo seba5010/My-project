@@ -77,6 +77,44 @@ namespace VillaDelChef.Core.Editor
                     Debug.LogError($"[GameDataValidator] ID duplicado en CraftingRecipeSO: '{cr.craftID}' en asset '{cr.name}'.", cr);
                     errorCount++;
                 }
+
+                if (cr.resultIngredient == null)
+                {
+                    Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) no tiene resultIngredient asignado.", cr);
+                    errorCount++;
+                }
+                if (cr.resultAmount <= 0)
+                {
+                    Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) tiene resultAmount <= 0 ({cr.resultAmount}).", cr);
+                    errorCount++;
+                }
+                if (cr.craftTimeSeconds < 0f)
+                {
+                    Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) tiene craftTimeSeconds negativo ({cr.craftTimeSeconds}).", cr);
+                    errorCount++;
+                }
+                if (cr.requiredIngredients == null || cr.requiredIngredients.Count == 0)
+                {
+                    Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) no tiene ingredientes requeridos.", cr);
+                    errorCount++;
+                }
+                else
+                {
+                    for (int i = 0; i < cr.requiredIngredients.Count; i++)
+                    {
+                        var req = cr.requiredIngredients[i];
+                        if (req == null || req.ingredient == null)
+                        {
+                            Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) tiene ingrediente requerido nulo en índice {i}.", cr);
+                            errorCount++;
+                        }
+                        else if (req.amount <= 0)
+                        {
+                            Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) tiene cantidad requerida <= 0 ({req.amount}) para '{req.ingredient.name}'.", cr);
+                            errorCount++;
+                        }
+                    }
+                }
             }
 
             // 4. Vendors

@@ -60,13 +60,22 @@ namespace VillaDelChef.Restaurant
 
         private void Awake()
         {
-            if (Instance == null)
+            if (Instance == null || Instance.gameObject == null || !Instance.gameObject.activeInHierarchy)
             {
                 Instance = this;
             }
             else if (Instance != this)
             {
-                Destroy(this);
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
             }
         }
 
@@ -87,16 +96,37 @@ namespace VillaDelChef.Restaurant
             }
             data.deliveryCounterDishes.Clear();
 
-            foreach (var d in readyDishes)
+            for (int i = 0; i < readyDishes.Count; i++)
             {
+                var d = readyDishes[i];
                 if (d != null && d.recipeData != null)
                 {
                     data.deliveryCounterDishes.Add(new Save.ReadyDishSaveEntry
                     {
                         recipeID = d.recipeData.recipeID,
                         appliedDressingID = d.appliedDressing != null ? d.appliedDressing.ingredientID : "",
-                        dressingTipBonus = d.dressingTipBonus
+                        dressingTipBonus = d.dressingTipBonus,
+                        heatLevel = d.heatLevel,
+                        slotIndex = i
                     });
+                }
+            }
+
+            if (VillaDelChef.Workers.WorkerManager.Instance != null && VillaDelChef.Workers.WorkerManager.Instance.activeWorkers != null)
+            {
+                foreach (var w in VillaDelChef.Workers.WorkerManager.Instance.activeWorkers)
+                {
+                    if (w != null && w.carryingDish != null && w.carryingDish.recipeData != null)
+                    {
+                        data.deliveryCounterDishes.Add(new Save.ReadyDishSaveEntry
+                        {
+                            recipeID = w.carryingDish.recipeData.recipeID,
+                            appliedDressingID = w.carryingDish.appliedDressing != null ? w.carryingDish.appliedDressing.ingredientID : "",
+                            dressingTipBonus = w.carryingDish.dressingTipBonus,
+                            heatLevel = w.carryingDish.heatLevel,
+                            slotIndex = data.deliveryCounterDishes.Count
+                        });
+                    }
                 }
             }
         }
@@ -120,6 +150,11 @@ namespace VillaDelChef.Restaurant
                         IngredientSO dressing = Resources.Load<IngredientSO>($"Ingredients/{entry.appliedDressingID}");
                         if (dressing != null) newDish.ApplyDressing(dressing);
                     }
+                    newDish.heatLevel = entry.heatLevel;
+                    if (entry.heatLevel <= 0.05f) newDish.FreezeDish();
+                    else if (entry.heatLevel <= 0.35f) newDish.ChillDish();
+                    else newDish.ReheatDish();
+
                     AddDish(newDish);
                 }
             }
@@ -208,16 +243,19 @@ namespace VillaDelChef.Restaurant
             {
                 if (readyDishes[i] == null) continue;
 
+                Vector3 targetLocalPos;
                 if (dishSlots != null && i < dishSlots.Count && dishSlots[i] != null)
                 {
                     readyDishes[i].transform.SetParent(dishSlots[i]);
-                    readyDishes[i].transform.localPosition = Vector3.zero;
+                    targetLocalPos = Vector3.zero;
                 }
                 else
                 {
                     readyDishes[i].transform.SetParent(transform);
-                    readyDishes[i].transform.localPosition = new Vector3((i - (GetEffectiveCapacity() / 2f) + 0.5f) * 0.35f, 0.2f, 0f);
+                    targetLocalPos = new Vector3((i - (GetEffectiveCapacity() / 2f) + 0.5f) * 0.35f, 0.2f, 0f);
                 }
+                readyDishes[i].transform.localPosition = targetLocalPos;
+                readyDishes[i].motionAnimator?.RecalibrateOrigin(targetLocalPos);
             }
         }
     }

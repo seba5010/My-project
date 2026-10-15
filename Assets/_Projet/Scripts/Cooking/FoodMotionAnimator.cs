@@ -79,11 +79,23 @@ namespace VillaDelChef.Cooking
 
         public void RecalibrateOrigin(Vector3? explicitLocalPos = null)
         {
+            if (activePopRoutine != null)
+            {
+                StopCoroutine(activePopRoutine);
+                activePopRoutine = null;
+            }
+            if (activeJiggleRoutine != null)
+            {
+                StopCoroutine(activeJiggleRoutine);
+                activeJiggleRoutine = null;
+            }
             baseLocalPosition = explicitLocalPos ?? transform.localPosition;
+            transform.localPosition = baseLocalPosition;
             if (baseLocalScale == Vector3.zero)
             {
                 baseLocalScale = Vector3.one;
             }
+            transform.localScale = baseLocalScale;
         }
 
         private void OnEnable()

@@ -75,13 +75,28 @@ namespace VillaDelChef.Cooking
             {
                 data.activeCookingStations = new System.Collections.Generic.List<Save.CookingStationSaveEntry>();
             }
+
+            // Distinguir un subsistema ausente de un mundo cargado realmente vacío:
+            // Si no hay estaciones activas en memoria, verificar si la escena del restaurante está cargada.
+            // Si estamos en 00_Boot o 01_MainMenu, NO sobreescribir ni vaciar el snapshot guardado.
+            UnityEngine.SceneManagement.Scene activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (allActiveStations.Count == 0 && (activeScene.name != "02_Restaurant" && activeScene.name != "Restaurant"))
+            {
+                return;
+            }
+
             data.activeCookingStations.Clear();
+
+            long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
             for (int i = 0; i < allActiveStations.Count; i++)
             {
                 var s = allActiveStations[i];
                 if (s != null && s.currentState != StationState.Idle && s.currentRecipe != null)
                 {
+                    long elapsedSec = (long)Mathf.Floor(s.currentCookTimer);
+                    long remainingSec = (long)Mathf.Ceil(Mathf.Max(0f, s.totalCookTime - s.currentCookTimer));
+
                     data.activeCookingStations.Add(new Save.CookingStationSaveEntry
                     {
                         stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}",
@@ -91,7 +106,9 @@ namespace VillaDelChef.Cooking
                         currentTimer = s.currentCookTimer,
                         totalTimer = s.totalCookTime,
                         isCooking = (s.currentState == StationState.Cooking),
-                        isReadyToCollect = (s.currentState == StationState.DishReady)
+                        isReadyToCollect = (s.currentState == StationState.DishReady),
+                        startTimestampSeconds = now - elapsedSec,
+                        finishTimestampSeconds = now + remainingSec
                     });
                 }
             }
@@ -107,20 +124,61 @@ namespace VillaDelChef.Cooking
                 if (recipe != null)
                 {
                     currentRecipe = recipe;
-                    totalCookTime = recipe.cookTimeSeconds;
-                    if (entry.isReadyToCollect || entry.currentTimer >= totalCookTime)
+                    totalCookTime = recipe.cookTimeSeconds > 0 ? recipe.cookTimeSeconds : entry.totalTimer;
+
+                    long offlineSec = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
+                    float effectiveTimer = entry.currentTimer + (entry.isCooking ? offlineSec : 0);
+
+                    if (entry.isReadyToCollect || effectiveTimer >= totalCookTime)
                     {
                         currentCookTimer = totalCookTime;
-                        OnCookingFinished();
+                        RestoreReadyDish(recipe);
                     }
                     else
                     {
-                        currentCookTimer = Mathf.Clamp(entry.currentTimer, 0f, totalCookTime);
+                        currentCookTimer = Mathf.Clamp(effectiveTimer, 0f, totalCookTime);
                         currentState = StationState.Cooking;
                         if (cookingFX != null) cookingFX.SetActive(true);
+                        SpawnCookingPhaseVisual(recipe);
                     }
                 }
             }
+        }
+
+        private void RestoreReadyDish(RecipeSO recipe)
+        {
+            currentState = StationState.DishReady;
+            if (cookingFX != null) cookingFX.SetActive(false);
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
+
+            if (cookingFoodVisualGO != null)
+            {
+                Destroy(cookingFoodVisualGO);
+                cookingFoodVisualGO = null;
+            }
+
+            if (finishedDish == null)
+            {
+                GameObject dishGO = new GameObject($"Dish_{recipe.recipeName}");
+                dishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
+                finishedDish = dishGO.AddComponent<DishInstance>();
+                finishedDish.Setup(recipe);
+            }
+        }
+
+        private void SpawnCookingPhaseVisual(RecipeSO recipe)
+        {
+            if (cookingFoodVisualGO != null) Destroy(cookingFoodVisualGO);
+            cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
+            Vector3 spawnPos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.25f, 0f);
+            cookingFoodVisualGO.transform.position = spawnPos;
+            var prepSr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
+            prepSr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : (recipe.icon != null ? recipe.icon : recipe.finishedDishSprite);
+            prepSr.sortingOrder = 9;
+            var prepAnim = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
+            prepAnim.SetBaseTransform(spawnPos, Vector3.one);
+            prepAnim.SetState(FoodMotionState.Cooking);
+            prepAnim.SetupSteam(true);
         }
 
         private void Update()
@@ -200,18 +258,7 @@ namespace VillaDelChef.Cooking
             if (cookingFX != null) cookingFX.SetActive(true);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
 
-            // Spawn active cooking phase food visual with sizzling motion
-            if (cookingFoodVisualGO != null) Destroy(cookingFoodVisualGO);
-            cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
-            Vector3 spawnPos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.25f, 0f);
-            cookingFoodVisualGO.transform.position = spawnPos;
-            var prepSr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
-            prepSr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : (recipe.icon != null ? recipe.icon : recipe.finishedDishSprite);
-            prepSr.sortingOrder = 9;
-            var prepAnim = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
-            prepAnim.SetBaseTransform(spawnPos, Vector3.one);
-            prepAnim.SetState(FoodMotionState.Cooking);
-            prepAnim.SetupSteam(true);
+            SpawnCookingPhaseVisual(recipe);
 
             GameEvents.TriggerCookingStarted(this, recipe);
             return true;

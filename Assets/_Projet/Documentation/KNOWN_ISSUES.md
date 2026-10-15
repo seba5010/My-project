@@ -1,6 +1,6 @@
-# AI_SESSION_LOG.md — Villa del Chef
+# KNOWN_ISSUES.md — Villa del Chef
 
-Bitácora obligatoria de sesiones de trabajo de IA y agentes. Cada sesión debe registrar su entrada al inicio y cierre del trabajo.
+Historial y registro consolidado de problemas técnicos detectados, estado de resolución (F01–F28, R01–R13) y notas de QA.
 
 ============================================================
 AI SESSION 001

@@ -79,9 +79,20 @@ namespace VillaDelChef.Managers
 
         public void RegisterPlot(CropPlot plot)
         {
+            if (plot == null) return;
+
             if (!activePlots.Contains(plot))
             {
-                plot.plotIndex = activePlots.Count;
+                // R04: Asignar el menor índice no ocupado para evitar colisiones tras venta/destrucción de parcelas
+                int nextIndex = 0;
+                HashSet<int> usedIndices = new HashSet<int>();
+                for (int i = 0; i < activePlots.Count; i++)
+                {
+                    if (activePlots[i] != null) usedIndices.Add(activePlots[i].plotIndex);
+                }
+                while (usedIndices.Contains(nextIndex)) nextIndex++;
+
+                plot.plotIndex = nextIndex;
                 activePlots.Add(plot);
                 RestorePlotFromSave(plot);
             }
@@ -89,28 +100,46 @@ namespace VillaDelChef.Managers
 
         public void UnregisterPlot(CropPlot plot)
         {
-            activePlots.Remove(plot);
+            if (plot != null)
+            {
+                activePlots.Remove(plot);
+            }
         }
 
-        private void SavePlotStates()
+        public void PopulateSaveData(SaveData data)
         {
-            if (SaveManager.Instance == null || SaveManager.Instance.CurrentSave == null) return;
+            if (data == null) return;
+            if (activePlots.Count == 0 && data.cropPlots != null && data.cropPlots.Count > 0)
+            {
+                // Preservar snapshot si no hay parcelas cargadas (ej. guardado desde menú principal)
+                return;
+            }
 
-            SaveManager.Instance.CurrentSave.cropPlots.Clear();
+            if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
+            data.cropPlots.Clear();
+
             for (int i = 0; i < activePlots.Count; i++)
             {
                 CropPlot plot = activePlots[i];
                 if (plot != null)
                 {
-                    SaveManager.Instance.CurrentSave.cropPlots.Add(new CropPlotData
+                    data.cropPlots.Add(new CropPlotData
                     {
-                        plotIndex = i,
+                        plotIndex = plot.plotIndex,
+                        gridX = plot.gridPosition.x,
+                        gridY = plot.gridPosition.y,
                         cropID = plot.plantedCrop != null ? plot.plantedCrop.cropID : "",
                         plantTimestampSeconds = plot.plantTimestampSeconds,
                         isPlanted = plot.currentState != PlotState.Empty
                     });
                 }
             }
+        }
+
+        private void SavePlotStates()
+        {
+            if (SaveManager.Instance == null || SaveManager.Instance.CurrentSave == null) return;
+            PopulateSaveData(SaveManager.Instance.CurrentSave);
         }
 
         private void LoadPlotStates()
@@ -131,7 +160,13 @@ namespace VillaDelChef.Managers
             var savedPlots = SaveManager.Instance.CurrentSave.cropPlots;
             if (savedPlots == null || savedPlots.Count == 0) return;
 
-            var data = savedPlots.Find(p => p != null && p.plotIndex == plot.plotIndex);
+            // Priorizar coincidencia espacial exacta por coordenadas de grilla (R04)
+            var data = savedPlots.Find(p => p != null && p.gridX == plot.gridPosition.x && p.gridY == plot.gridPosition.y);
+            if (data == null)
+            {
+                data = savedPlots.Find(p => p != null && p.plotIndex == plot.plotIndex);
+            }
+
             if (data != null && data.isPlanted && !string.IsNullOrEmpty(data.cropID))
             {
                 CropSO crop = allCrops.Find(c => c != null && c.cropID == data.cropID);

@@ -22,7 +22,22 @@ namespace VillaDelChef.Utilities
 
     public static class GridPathfinding
     {
-        public static List<Vector2Int> FindPath(Vector2Int start, Vector2Int end)
+        /// <summary>
+        /// Busca ruta hacia un GridObject considerando su huella y orientación completas.
+        /// </summary>
+        public static List<Vector2Int> FindPath(Vector2Int start, GridObject targetObject)
+        {
+            if (targetObject == null) return null;
+            return FindPath(start, targetObject.gridPosition, targetObject.CurrentSizeX, targetObject.CurrentSizeY);
+        }
+
+        /// <summary>
+        /// Busca ruta hacia una posición o huella multicelda.
+        /// Retorna null si no hay ruta posible (o está completamente bloqueado).
+        /// Retorna lista vacía si ya se encuentra en el destino o en uno de los puntos transitables del perímetro.
+        /// Retorna lista con pasos si se requiere desplazamiento.
+        /// </summary>
+        public static List<Vector2Int> FindPath(Vector2Int start, Vector2Int end, int targetSizeX = 1, int targetSizeY = 1)
         {
             GridManager grid = GridManager.Instance;
             if (grid == null) return null;
@@ -32,25 +47,52 @@ namespace VillaDelChef.Utilities
                 return null;
             }
 
-            // F16: Si start == end, ya se encuentra en el destino (ruta vacía válida con éxito)
-            if (start == end)
+            // Si start == end y el destino es transitable (ej. casilla vacía 1x1)
+            if (start == end && targetSizeX == 1 && targetSizeY == 1 && grid.IsWalkable(end.x, end.y))
             {
                 return new List<Vector2Int>();
             }
 
-            // F17: Evaluar TODOS los vecinos transitables del destino si está bloqueado, no solo el primero
+            // Resolver huella de GridObject si la celda objetivo tiene uno asignado
+            GridCell targetCell = grid.GetCell(end.x, end.y);
+            if (targetCell != null && targetCell.occupyingObject != null)
+            {
+                GridObject obj = targetCell.occupyingObject;
+                end = obj.gridPosition;
+                targetSizeX = obj.CurrentSizeX;
+                targetSizeY = obj.CurrentSizeY;
+            }
+
             HashSet<Vector2Int> goals = new HashSet<Vector2Int>();
-            if (grid.IsWalkable(end.x, end.y))
+
+            // Si es celda 1x1 y es transitable directamente
+            if (targetSizeX == 1 && targetSizeY == 1 && grid.IsWalkable(end.x, end.y))
             {
                 goals.Add(end);
             }
             else
             {
-                List<Vector2Int> walkableNeighbors = GetAllWalkableNeighbors(end, grid);
+                // Objeto o casilla bloqueada: obtener todos los puntos transitables del perímetro completo (R11)
+                List<Vector2Int> walkableNeighbors;
+                if (targetCell != null && targetCell.occupyingObject != null)
+                {
+                    walkableNeighbors = GetPerimeterWalkableNeighbors(end.x, end.y, targetSizeX, targetSizeY, grid);
+                }
+                else if (targetSizeX > 1 || targetSizeY > 1)
+                {
+                    walkableNeighbors = GetPerimeterWalkableNeighbors(end.x, end.y, targetSizeX, targetSizeY, grid);
+                }
+                else
+                {
+                    // Si no hay GridObject pero hay celdas contiguas no transitables, inspeccionar perímetro del cluster
+                    walkableNeighbors = GetContiguousUnwalkablePerimeter(end, grid);
+                }
+
                 if (walkableNeighbors.Count == 0)
                 {
-                    return null;
+                    return null; // Objetivo completamente encerrado
                 }
+
                 foreach (var n in walkableNeighbors)
                 {
                     goals.Add(n);
@@ -72,11 +114,10 @@ namespace VillaDelChef.Utilities
             allNodes[start] = startNode;
 
             int iterations = 0;
-            const int maxIterations = 800; // Mobile safety guard against infinite loops
+            const int maxIterations = 1000;
 
             while (openList.Count > 0 && iterations++ < maxIterations)
             {
-                // Get node with lowest fCost
                 PathNode current = openList[0];
                 for (int i = 1; i < openList.Count; i++)
                 {
@@ -120,7 +161,7 @@ namespace VillaDelChef.Utilities
                 }
             }
 
-            return null; // Path not found
+            return null; // Ruta no encontrada
         }
 
         private static List<Vector2Int> GetNeighbors(int x, int y, GridManager grid)
@@ -146,10 +187,80 @@ namespace VillaDelChef.Utilities
             return neighbors;
         }
 
+        /// <summary>
+        /// Retorna todos los vecinos transitables del perímetro de una celda o de su objeto ocupante.
+        /// </summary>
         public static List<Vector2Int> GetAllWalkableNeighbors(Vector2Int pos, GridManager grid)
         {
-            List<Vector2Int> list = new List<Vector2Int>();
-            Vector2Int[] directions = new Vector2Int[]
+            if (grid == null) return new List<Vector2Int>();
+            GridCell cell = grid.GetCell(pos.x, pos.y);
+            if (cell != null && cell.occupyingObject != null)
+            {
+                GridObject obj = cell.occupyingObject;
+                return GetPerimeterWalkableNeighbors(obj.gridPosition.x, obj.gridPosition.y, obj.CurrentSizeX, obj.CurrentSizeY, grid);
+            }
+            return GetContiguousUnwalkablePerimeter(pos, grid);
+        }
+
+        /// <summary>
+        /// Retorna todos los vecinos transitables del perímetro de una huella multicelda (R11).
+        /// </summary>
+        public static List<Vector2Int> GetAllWalkableNeighbors(int startX, int startY, int sizeX, int sizeY, GridManager grid)
+        {
+            return GetPerimeterWalkableNeighbors(startX, startY, sizeX, sizeY, grid);
+        }
+
+        public static List<Vector2Int> GetPerimeterWalkableNeighbors(int startX, int startY, int sizeX, int sizeY, GridManager grid)
+        {
+            List<Vector2Int> result = new List<Vector2Int>();
+            if (grid == null) return result;
+
+            HashSet<Vector2Int> added = new HashSet<Vector2Int>();
+
+            // Perímetro inferior (y = startY - 1) y superior (y = startY + sizeY)
+            for (int x = startX; x < startX + sizeX; x++)
+            {
+                CheckAndAddPerimeterCell(x, startY - 1, grid, result, added);
+                CheckAndAddPerimeterCell(x, startY + sizeY, grid, result, added);
+            }
+
+            // Perímetro izquierdo (x = startX - 1) y derecho (x = startX + sizeX)
+            for (int y = startY; y < startY + sizeY; y++)
+            {
+                CheckAndAddPerimeterCell(startX - 1, y, grid, result, added);
+                CheckAndAddPerimeterCell(startX + sizeX, y, grid, result, added);
+            }
+
+            return result;
+        }
+
+        private static void CheckAndAddPerimeterCell(int x, int y, GridManager grid, List<Vector2Int> result, HashSet<Vector2Int> added)
+        {
+            Vector2Int pos = new Vector2Int(x, y);
+            if (!added.Contains(pos) && grid.IsInsideGrid(x, y) && grid.IsWalkable(x, y))
+            {
+                added.Add(pos);
+                result.Add(pos);
+            }
+        }
+
+        private static List<Vector2Int> GetContiguousUnwalkablePerimeter(Vector2Int origin, GridManager grid)
+        {
+            List<Vector2Int> result = new List<Vector2Int>();
+            if (grid == null) return result;
+
+            // Si la celda de origen es transitable, sus vecinos son los 4 adyacentes
+            if (grid.IsWalkable(origin.x, origin.y))
+            {
+                return GetNeighbors(origin.x, origin.y, grid);
+            }
+
+            HashSet<Vector2Int> unwalkableCluster = new HashSet<Vector2Int>();
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            queue.Enqueue(origin);
+            unwalkableCluster.Add(origin);
+
+            Vector2Int[] dirs = new Vector2Int[]
             {
                 new Vector2Int(0, 1),
                 new Vector2Int(1, 0),
@@ -157,16 +268,40 @@ namespace VillaDelChef.Utilities
                 new Vector2Int(-1, 0)
             };
 
-            foreach (var dir in directions)
+            const int maxClusterSize = 36;
+            while (queue.Count > 0 && unwalkableCluster.Count < maxClusterSize)
             {
-                int nx = pos.x + dir.x;
-                int ny = pos.y + dir.y;
-                if (grid.IsInsideGrid(nx, ny) && grid.IsWalkable(nx, ny))
+                Vector2Int curr = queue.Dequeue();
+                foreach (var dir in dirs)
                 {
-                    list.Add(new Vector2Int(nx, ny));
+                    Vector2Int next = curr + dir;
+                    if (grid.IsInsideGrid(next.x, next.y) && !grid.IsWalkable(next.x, next.y) && !unwalkableCluster.Contains(next))
+                    {
+                        GridCell nextCell = grid.GetCell(next.x, next.y);
+                        if (nextCell != null && nextCell.occupyingObject == null)
+                        {
+                            unwalkableCluster.Add(next);
+                            queue.Enqueue(next);
+                        }
+                    }
                 }
             }
-            return list;
+
+            HashSet<Vector2Int> added = new HashSet<Vector2Int>();
+            foreach (var cell in unwalkableCluster)
+            {
+                foreach (var dir in dirs)
+                {
+                    Vector2Int p = cell + dir;
+                    if (!unwalkableCluster.Contains(p) && !added.Contains(p) && grid.IsInsideGrid(p.x, p.y) && grid.IsWalkable(p.x, p.y))
+                    {
+                        added.Add(p);
+                        result.Add(p);
+                    }
+                }
+            }
+
+            return result;
         }
 
         private static int CalculateDistanceToAnyGoal(Vector2Int a, HashSet<Vector2Int> goals)

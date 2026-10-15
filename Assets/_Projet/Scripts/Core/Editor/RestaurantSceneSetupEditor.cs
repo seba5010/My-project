@@ -86,6 +86,161 @@ namespace VillaDelChef.EditorTools
             Debug.Log("[RestaurantSceneSetupEditor] ¡Las 4 escenas (00_Boot, 01_MainMenu, 02_Restaurant, 03_Prologue) han sido generadas y registradas con éxito!");
         }
 
+        [MenuItem("Tools/Villa del Chef/Repair 02_Restaurant Scene Stations", false, 2)]
+        public static void RepairRestaurantSceneStations()
+        {
+            string scenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            if (!scene.IsValid())
+            {
+                Debug.LogError($"[RestaurantSceneSetupEditor] No se pudo abrir la escena en {scenePath}");
+                return;
+            }
+
+            GameObject stationsRoot = GameObject.Find("--- KITCHEN STATIONS & APPLIANCES ---");
+            if (stationsRoot == null)
+            {
+                var dc = Object.FindAnyObjectByType<DeliveryCounter>();
+                if (dc != null && dc.transform.parent != null)
+                {
+                    stationsRoot = dc.transform.parent.gameObject;
+                }
+            }
+            if (stationsRoot == null)
+            {
+                stationsRoot = new GameObject("--- KITCHEN STATIONS & APPLIANCES ---");
+            }
+
+            // 1. Horno a la Piedra
+            var horno = GameObject.Find("Station_Horno a la Piedra");
+            if (horno != null)
+            {
+                var cs = horno.GetComponent<CookingStation>() ?? horno.AddComponent<CookingStation>();
+                cs.stationType = StationType.Horno;
+                cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno");
+                cs.stationData = Resources.Load<StationSO>("Stations/station_horno");
+                EditorUtility.SetDirty(horno);
+            }
+
+            // 2. Horno Industrial
+            var hornoInd = GameObject.Find("Station_Horno Industrial");
+            if (hornoInd != null)
+            {
+                var cs = hornoInd.GetComponent<CookingStation>() ?? hornoInd.AddComponent<CookingStation>();
+                cs.stationType = StationType.HornoIndustrial;
+                cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
+                cs.stationData = Resources.Load<StationSO>("Stations/station_horno_industrial");
+                EditorUtility.SetDirty(hornoInd);
+            }
+
+            // 3. Microondas Gourmet
+            var micro = GameObject.Find("Station_Microondas Gourmet");
+            if (micro != null)
+            {
+                Vector2Int pos = Vector2Int.zero;
+                var oldCS = micro.GetComponent<CookingStation>();
+                if (oldCS != null && !(oldCS is MicrowaveStation))
+                {
+                    pos = oldCS.gridPosition;
+                    Object.DestroyImmediate(oldCS);
+                }
+                var mw = micro.GetComponent<MicrowaveStation>() ?? micro.AddComponent<MicrowaveStation>();
+                mw.stationType = StationType.Microondas;
+                mw.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(19, 2);
+                mw.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_microondas");
+                mw.stationData = Resources.Load<StationSO>("Stations/station_microondas");
+                mw.stationRenderer = micro.GetComponent<SpriteRenderer>();
+                EditorUtility.SetDirty(micro);
+            }
+
+            // 4. Refrigerador Alto
+            var refri = GameObject.Find("Station_Refrigerador Alto");
+            if (refri != null)
+            {
+                Vector2Int pos = Vector2Int.zero;
+                var oldCS = refri.GetComponent<CookingStation>();
+                if (oldCS != null)
+                {
+                    pos = oldCS.gridPosition;
+                    Object.DestroyImmediate(oldCS);
+                }
+                var cold = refri.GetComponent<ColdStorageStation>() ?? refri.AddComponent<ColdStorageStation>();
+                cold.stationType = StationType.Refrigerador;
+                cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 2);
+                cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_refrigerador");
+                cold.stationData = Resources.Load<StationSO>("Stations/station_refrigerador");
+                cold.stationRenderer = refri.GetComponent<SpriteRenderer>();
+                EditorUtility.SetDirty(refri);
+            }
+
+            // 5. Arcón Congelador
+            var congelador = GameObject.Find("Station_Arcón Congelador") ?? GameObject.Find("Station_Arc\xF3n Congelador");
+            if (congelador != null)
+            {
+                Vector2Int pos = Vector2Int.zero;
+                var oldCS = congelador.GetComponent<CookingStation>();
+                if (oldCS != null)
+                {
+                    pos = oldCS.gridPosition;
+                    Object.DestroyImmediate(oldCS);
+                }
+                var cold = congelador.GetComponent<ColdStorageStation>() ?? congelador.AddComponent<ColdStorageStation>();
+                cold.stationType = StationType.Congelador;
+                cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 4);
+                cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_congelador");
+                cold.stationData = Resources.Load<StationSO>("Stations/station_congelador");
+                cold.stationRenderer = congelador.GetComponent<SpriteRenderer>();
+                EditorUtility.SetDirty(congelador);
+            }
+
+            // 6. Freidora Profesional
+            var freidora = GameObject.Find("Station_Freidora Profesional");
+            if (freidora == null)
+            {
+                freidora = new GameObject("Station_Freidora Profesional");
+                freidora.transform.SetParent(stationsRoot.transform);
+                freidora.transform.position = new Vector3(-3.5f, -5.5f, 0f); // gridPos: (10, 4)
+                var sr = freidora.AddComponent<SpriteRenderer>();
+                var furnSO = Resources.Load<FurnitureSO>("Furniture/station_freidora");
+                if (furnSO != null) sr.sprite = furnSO.shopIcon;
+                sr.sortingOrder = 2;
+                var col = freidora.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(2f, 2f);
+                var cs = freidora.AddComponent<CookingStation>();
+                cs.stationType = StationType.Freidora;
+                cs.gridPosition = new Vector2Int(10, 4);
+                cs.furnitureData = furnSO;
+                cs.stationData = Resources.Load<StationSO>("Stations/station_freidora");
+                EditorUtility.SetDirty(freidora);
+            }
+
+            // 7. Fregadero Doble (WashStation)
+            var fregadero = GameObject.Find("Station_Fregadero Doble");
+            if (fregadero == null)
+            {
+                fregadero = new GameObject("Station_Fregadero Doble");
+                fregadero.transform.SetParent(stationsRoot.transform);
+                fregadero.transform.position = new Vector3(-6f, -5.5f, 0f); // gridPos: (7, 4)
+                var sr = fregadero.AddComponent<SpriteRenderer>();
+                var furnSO = Resources.Load<FurnitureSO>("Furniture/station_fregadero");
+                if (furnSO != null) sr.sprite = furnSO.shopIcon;
+                sr.sortingOrder = 2;
+                var col = fregadero.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(2f, 2f);
+                var ws = fregadero.AddComponent<WashStation>();
+                ws.stationType = StationType.Fregadero;
+                ws.gridPosition = new Vector2Int(7, 4);
+                ws.furnitureData = furnSO;
+                ws.stationData = Resources.Load<StationSO>("Stations/station_fregadero");
+                ws.stationRenderer = sr;
+                EditorUtility.SetDirty(fregadero);
+            }
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[RestaurantSceneSetupEditor] ¡Escena 02_Restaurant actualizada y guardada con éxito con todas las estaciones especializadas y referencias!");
+        }
+
         [MenuItem("Tools/Villa del Chef/Setup Restaurant MVP Scene", false, 1)]
         public static void SetupRestaurantScene()
         {

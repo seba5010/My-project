@@ -37,10 +37,36 @@ namespace VillaDelChef.Farming
 
         private void Start()
         {
+            EnsureVisualComponents();
             UpdateVisuals();
             if (FarmingManager.Instance != null)
             {
                 FarmingManager.Instance.RegisterPlot(this);
+            }
+        }
+
+        public void EnsureVisualComponents()
+        {
+            if (plotBaseRenderer == null)
+            {
+                plotBaseRenderer = GetComponent<SpriteRenderer>();
+            }
+
+            if (plantRenderer == null)
+            {
+                Transform plantChild = transform.Find("PlantVisual");
+                if (plantChild != null)
+                {
+                    plantRenderer = plantChild.GetComponent<SpriteRenderer>();
+                }
+                else
+                {
+                    GameObject plantGO = new GameObject("PlantVisual");
+                    plantGO.transform.SetParent(transform, false);
+                    plantGO.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+                    plantRenderer = plantGO.AddComponent<SpriteRenderer>();
+                    plantRenderer.sortingOrder = (plotBaseRenderer != null ? plotBaseRenderer.sortingOrder : 10) + 1;
+                }
             }
         }
 
@@ -171,6 +197,10 @@ namespace VillaDelChef.Farming
 
         private void UpdateVisuals()
         {
+            if (plantRenderer == null)
+            {
+                EnsureVisualComponents();
+            }
             if (plantRenderer == null) return;
 
             if (currentState == PlotState.Empty || plantedCrop == null)
@@ -208,6 +238,15 @@ namespace VillaDelChef.Farming
                 plantRenderer.sprite = plantedCrop.seedStageSprite;
                 if (readyVFX != null) readyVFX.SetActive(false);
             }
+        }
+
+        protected override void OnDestroy()
+        {
+            if (FarmingManager.Instance != null)
+            {
+                FarmingManager.Instance.UnregisterPlot(this);
+            }
+            base.OnDestroy();
         }
     }
 }

@@ -11,6 +11,7 @@ namespace VillaDelChef.Building
         [Header("Placement State")]
         public Vector2Int gridPosition;
         public int rotationDegrees = 0; // 0, 90, 180, 270
+        public string instanceID = "";
 
         [Header("Settings")]
         public bool blocksWalkability = true;

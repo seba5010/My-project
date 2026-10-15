@@ -87,6 +87,74 @@ namespace VillaDelChef.Save
             }
         }
 
+        private void OnEnable()
+        {
+            RegisterEventHooks();
+        }
+
+        private void OnDisable()
+        {
+            UnregisterEventHooks();
+        }
+
+        private void RegisterEventHooks()
+        {
+            GameEvents.OnCoinsChanged += OnPersistentChange;
+            GameEvents.OnExperienceChanged += OnPersistentChangeXP;
+            GameEvents.OnLevelUp += OnPersistentChange;
+            GameEvents.OnReputationChanged += OnPersistentChange;
+            GameEvents.OnInventoryUpdated += OnPersistentChangeItem;
+            GameEvents.OnCookingStarted += OnPersistentChange2;
+            GameEvents.OnDishReady += OnPersistentChange1;
+            GameEvents.OnDishDelivered += OnPersistentChange2;
+            GameEvents.OnCropPlanted += OnPersistentChange2;
+            GameEvents.OnCropHarvested += OnPersistentChange3;
+            GameEvents.OnCraftStarted += OnPersistentChange2;
+            GameEvents.OnCraftCompleted += OnPersistentChange2;
+            GameEvents.OnCraftCollected += OnPersistentChange3;
+            GameEvents.OnFurniturePlaced += OnPersistentChangePlaced;
+            GameEvents.OnFurnitureSold += OnPersistentChangeSold;
+            GameEvents.OnQuestCompleted += OnPersistentChange1;
+            GameEvents.OnExpansionUnlocked += OnPersistentChange1;
+            GameEvents.OnFoodWashed += OnPersistentChange3Str;
+            GameEvents.OnFoodFrozen += OnPersistentChange3Str;
+            GameEvents.OnFoodThawed += OnPersistentChange3Str;
+        }
+
+        private void UnregisterEventHooks()
+        {
+            GameEvents.OnCoinsChanged -= OnPersistentChange;
+            GameEvents.OnExperienceChanged -= OnPersistentChangeXP;
+            GameEvents.OnLevelUp -= OnPersistentChange;
+            GameEvents.OnReputationChanged -= OnPersistentChange;
+            GameEvents.OnInventoryUpdated -= OnPersistentChangeItem;
+            GameEvents.OnCookingStarted -= OnPersistentChange2;
+            GameEvents.OnDishReady -= OnPersistentChange1;
+            GameEvents.OnDishDelivered -= OnPersistentChange2;
+            GameEvents.OnCropPlanted -= OnPersistentChange2;
+            GameEvents.OnCropHarvested -= OnPersistentChange3;
+            GameEvents.OnCraftStarted -= OnPersistentChange2;
+            GameEvents.OnCraftCompleted -= OnPersistentChange2;
+            GameEvents.OnCraftCollected -= OnPersistentChange3;
+            GameEvents.OnFurniturePlaced -= OnPersistentChangePlaced;
+            GameEvents.OnFurnitureSold -= OnPersistentChangeSold;
+            GameEvents.OnQuestCompleted -= OnPersistentChange1;
+            GameEvents.OnExpansionUnlocked -= OnPersistentChange1;
+            GameEvents.OnFoodWashed -= OnPersistentChange3Str;
+            GameEvents.OnFoodFrozen -= OnPersistentChange3Str;
+            GameEvents.OnFoodThawed -= OnPersistentChange3Str;
+        }
+
+        private void OnPersistentChange(int _) => MarkDirty();
+        private void OnPersistentChangeXP(int _, int __) => MarkDirty();
+        private void OnPersistentChangeItem(string _, int __) => MarkDirty();
+        private void OnPersistentChange1(object _) => MarkDirty();
+        private void OnPersistentChange2(object _, object __) => MarkDirty();
+        private void OnPersistentChange3(object _, object __, int ___) => MarkDirty();
+        private void OnPersistentChange3Str(string _, string __, int ___) => MarkDirty();
+        private void OnPersistentChangePlaced(ScriptableObjects.FurnitureSO _, Vector2Int __) => MarkDirty();
+        private void OnPersistentChangeSold(ScriptableObjects.FurnitureSO _) => MarkDirty();
+
         private void Start()
         {
             if (currentSaveData != null)
@@ -106,8 +174,11 @@ namespace VillaDelChef.Save
                 yield return new WaitForSeconds(autosaveIntervalSeconds);
                 if (isSaveDirty && currentSaveData != null && currentSaveData.hasStartedGame)
                 {
-                    SaveGame();
-                    isSaveDirty = false;
+                    bool ok = SaveGame();
+                    if (ok)
+                    {
+                        isSaveDirty = false;
+                    }
                 }
             }
         }
@@ -184,6 +255,9 @@ namespace VillaDelChef.Save
         {
             if (data == null) return;
 
+            // Normalizar listas nulas siempre, sin importar la versión indicada por el save
+            NormalizeCollections(data);
+
             if (data.saveVersion < 2)
             {
                 Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v2...");
@@ -246,10 +320,7 @@ namespace VillaDelChef.Save
             if (data.saveVersion < CURRENT_SAVE_VERSION)
             {
                 Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 4: Persistencia y Mobiliario)...");
-                if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
-                if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
-                if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
-                if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+                NormalizeCollections(data);
 
                 data.saveVersion = CURRENT_SAVE_VERSION;
                 SaveGame();
@@ -257,9 +328,25 @@ namespace VillaDelChef.Save
             }
         }
 
-        public void SaveGame()
+        private void NormalizeCollections(SaveData data)
         {
-            if (currentSaveData == null) return;
+            if (data == null) return;
+            if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
+            if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
+            if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
+            if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+            if (data.inventory == null) data.inventory = new List<InventorySaveItem>();
+            if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
+            if (data.quests == null) data.quests = new List<QuestSaveData>();
+            if (data.vendors == null) data.vendors = new List<VendorSaveData>();
+            if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveData>();
+            if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
+            if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
+        }
+
+        public bool SaveGame()
+        {
+            if (currentSaveData == null) return false;
 
             // F22: Sincronizar temporizadores de frescura y descomposición antes de serializar
             if (VillaDelChef.Managers.PreservationManager.Instance != null)
@@ -281,6 +368,10 @@ namespace VillaDelChef.Save
             }
 
             // Sincronizar subsistemas adicionales
+            if (VillaDelChef.Managers.FarmingManager.Instance != null)
+            {
+                VillaDelChef.Managers.FarmingManager.Instance.PopulateSaveData(currentSaveData);
+            }
             if (VillaDelChef.Managers.CraftingManager.Instance != null)
             {
                 VillaDelChef.Managers.CraftingManager.Instance.PopulateSaveData(currentSaveData);
@@ -298,7 +389,7 @@ namespace VillaDelChef.Save
             {
                 string json = JsonUtility.ToJson(currentSaveData, true);
 
-                // 1. F14: Escribir a archivo temporal y validar integridad
+                // 1. Escribir a archivo temporal y validar integridad
                 File.WriteAllText(tempPath, json);
 
                 var validationCheck = JsonUtility.FromJson<SaveData>(File.ReadAllText(tempPath));
@@ -307,7 +398,7 @@ namespace VillaDelChef.Save
                     throw new IOException("Fallo de validación de integridad en archivo temporal guardado.");
                 }
 
-                // 2. F14: Actualizar backup previo si existe save principal válido
+                // 2. Actualizar backup previo si existe save principal válido
                 if (!RestoredFromBackup && File.Exists(saveFilePath))
                 {
                     try
@@ -320,36 +411,54 @@ namespace VillaDelChef.Save
                     }
                 }
 
-                // 3. F14: Reemplazo atómico de archivo principal
+                // 3. Reemplazo seguro de archivo principal
+                bool replacedSuccessfully = false;
                 if (File.Exists(saveFilePath))
                 {
                     try
                     {
                         File.Replace(tempPath, saveFilePath, null, true);
+                        replacedSuccessfully = true;
                     }
-                    catch
+                    catch (PlatformNotSupportedException)
                     {
-                        File.Delete(saveFilePath);
-                        File.Move(tempPath, saveFilePath);
+                        File.Copy(tempPath, saveFilePath, true);
+                        File.Delete(tempPath);
+                        replacedSuccessfully = true;
+                    }
+                    catch (Exception replaceEx)
+                    {
+                        Debug.LogWarning($"[SaveManager] File.Replace no soportado o con error: {replaceEx.Message}. Preservando backup y sobrescribiendo vía copia.");
+                        File.Copy(tempPath, saveFilePath, true);
+                        File.Delete(tempPath);
+                        replacedSuccessfully = true;
                     }
                 }
                 else
                 {
                     File.Move(tempPath, saveFilePath);
+                    replacedSuccessfully = true;
                 }
 
                 if (File.Exists(tempPath))
                 {
-                    File.Delete(tempPath);
+                    try { File.Delete(tempPath); } catch { }
+                }
+
+                if (!replacedSuccessfully)
+                {
+                    throw new IOException("No se pudo completar el reemplazo del archivo de guardado.");
                 }
 
                 RestoredFromBackup = false;
                 isSaveDirty = false;
-                Debug.Log($"[SaveManager] Partida guardada atómicamente con éxito en {saveFilePath}");
+                Debug.Log($"[SaveManager] Partida guardada con éxito en {saveFilePath}");
+                return true;
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[SaveManager] Failed to save game: {ex.Message}");
+                return false;
             }
         }
 

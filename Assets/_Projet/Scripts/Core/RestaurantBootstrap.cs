@@ -658,19 +658,56 @@ namespace VillaDelChef.Core
 
         private void RegisterExistingSceneObjects()
         {
-            // 1. Cooking Stations
+            // 1. Cooking Stations (incluye MicrowaveStation)
             var stations = FindObjectsByType<CookingStation>();
             foreach (var st in stations)
             {
                 if (st != null)
                 {
-                    if (st.furnitureData != null)
+                    if (st.furnitureData == null)
                     {
-                        st.RegisterWithGrid();
+                        st.furnitureData = BuildManager.ResolveMissingFurnitureData(st);
                     }
+                    st.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(st))
                     {
                         BuildManager.Instance.activeFurniture.Add(st);
+                    }
+                }
+            }
+
+            // 1b. Cold Storage Stations (Refrigeradores y Congeladores)
+            var coldStations = FindObjectsByType<VillaDelChef.Preservation.ColdStorageStation>();
+            foreach (var cs in coldStations)
+            {
+                if (cs != null)
+                {
+                    if (cs.furnitureData == null)
+                    {
+                        cs.furnitureData = BuildManager.ResolveMissingFurnitureData(cs);
+                    }
+                    cs.RegisterWithGrid();
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(cs))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(cs);
+                    }
+                }
+            }
+
+            // 1c. Wash Stations (Fregaderos / Estaciones de lavado)
+            var washStations = FindObjectsByType<VillaDelChef.Preservation.WashStation>();
+            foreach (var ws in washStations)
+            {
+                if (ws != null)
+                {
+                    if (ws.furnitureData == null)
+                    {
+                        ws.furnitureData = BuildManager.ResolveMissingFurnitureData(ws);
+                    }
+                    ws.RegisterWithGrid();
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(ws))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(ws);
                     }
                 }
             }
