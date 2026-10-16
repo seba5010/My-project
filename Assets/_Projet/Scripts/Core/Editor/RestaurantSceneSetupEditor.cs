@@ -823,20 +823,26 @@ namespace VillaDelChef.EditorTools
                 extSR.sortingOrder = -70;
             }
 
-            // 0b. City Streets & Town Environment (ChefVille aesthetic on eastern border)
-            Sprite roadSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_asphalt.png");
-            Sprite sidewalkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_sidewalk.png");
-            Sprite lampSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp.png");
+            // 0b. Vicuña Historic Streets, Boulevard & Plaza de Armas Setting (IV Región de Coquimbo)
+            Sprite roadSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_cobblestone_elqui.png")
+                             ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_asphalt.png");
+            Sprite sidewalkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_vereda_vicuna.png")
+                                 ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_sidewalk.png");
+            Sprite bauerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_torre_bauer.png");
+            Sprite lampSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp_vicuna.png")
+                             ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp.png");
             Sprite truckSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/delivery_truck_blue.png");
             Sprite binSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/city_trash_bin.png");
+            Sprite pircaSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_pirca_elqui.png");
+            Sprite planterSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_planter_bougainvillea.png");
 
-            GameObject townRoot = new GameObject("--- CITY STREETS & TOWN ---");
+            GameObject townRoot = new GameObject("--- VICUÑA HISTORIC STREETS & PLAZA ---");
             townRoot.transform.SetParent(floorRoot.transform);
 
-            // Sidewalk (width 3.5, height 34, running along eastern boundary at x=10.5f, y=0f)
+            // Sidewalk - Vereda Colonial Elquina (width 3.5, height 34, running along eastern boundary at x=10.5f, y=0f)
             if (sidewalkSprite != null)
             {
-                GameObject swGO = new GameObject("Town_Sidewalk");
+                GameObject swGO = new GameObject("Town_Sidewalk_Vicuna");
                 swGO.transform.SetParent(townRoot.transform);
                 swGO.transform.position = new Vector3(10.5f, 0f, 0f);
                 SpriteRenderer swSR = swGO.AddComponent<SpriteRenderer>();
@@ -846,10 +852,10 @@ namespace VillaDelChef.EditorTools
                 swSR.sortingOrder = -55;
             }
 
-            // Road Asphalt (width 14, height 34, east of the sidewalk at x=19f, y=0f)
+            // Roadway - Calzada de Adoquines de Río del Elqui (width 14, height 34, east of the sidewalk at x=19f, y=0f)
             if (roadSprite != null)
             {
-                GameObject roadGO = new GameObject("Town_Road_Asphalt");
+                GameObject roadGO = new GameObject("Town_Road_Cobblestone_Elqui");
                 roadGO.transform.SetParent(townRoot.transform);
                 roadGO.transform.position = new Vector3(19f, 0f, 0f);
                 SpriteRenderer rSR = roadGO.AddComponent<SpriteRenderer>();
@@ -859,7 +865,22 @@ namespace VillaDelChef.EditorTools
                 rSR.sortingOrder = -60;
             }
 
-            // Street Lamps along Sidewalk
+            // Iconic Monument - Torre Bauer (Bavarian Vermillion Red, German Clock & Spire, North Boulevard Vista)
+            if (bauerSprite != null)
+            {
+                GameObject bauerGO = new GameObject("Town_Monument_TorreBauer");
+                bauerGO.transform.SetParent(townRoot.transform);
+                bauerGO.transform.position = new Vector3(18.5f, 13.5f, 0f);
+                SpriteRenderer bSR = bauerGO.AddComponent<SpriteRenderer>();
+                bSR.sprite = bauerSprite;
+                bSR.sortingOrder = 8;
+
+                var bCol = bauerGO.AddComponent<BoxCollider2D>();
+                bCol.size = new Vector2(2.8f, 1.6f);
+                bCol.offset = new Vector2(0f, -3.2f);
+            }
+
+            // Colonial Wrought-Iron Lampposts of Vicuña along Sidewalk and Plaza
             if (lampSprite != null)
             {
                 GameObject lamp1 = new GameObject("Town_StreetLamp_North");
@@ -869,15 +890,72 @@ namespace VillaDelChef.EditorTools
                 l1SR.sprite = lampSprite;
                 l1SR.sortingOrder = 5;
 
-                GameObject lamp2 = new GameObject("Town_StreetLamp_South");
+                GameObject lamp2 = new GameObject("Town_StreetLamp_Center");
                 lamp2.transform.SetParent(townRoot.transform);
-                lamp2.transform.position = new Vector3(10.2f, -5f, 0f);
+                lamp2.transform.position = new Vector3(10.2f, 2f, 0f);
                 SpriteRenderer l2SR = lamp2.AddComponent<SpriteRenderer>();
                 l2SR.sprite = lampSprite;
                 l2SR.sortingOrder = 5;
+
+                GameObject lamp3 = new GameObject("Town_StreetLamp_South");
+                lamp3.transform.SetParent(townRoot.transform);
+                lamp3.transform.position = new Vector3(10.2f, -5f, 0f);
+                SpriteRenderer l3SR = lamp3.AddComponent<SpriteRenderer>();
+                l3SR.sprite = lampSprite;
+                l3SR.sortingOrder = 5;
+
+                GameObject lampBauer = new GameObject("Town_StreetLamp_TorreBauer");
+                lampBauer.transform.SetParent(townRoot.transform);
+                lampBauer.transform.position = new Vector3(15.5f, 10.5f, 0f);
+                SpriteRenderer lbSR = lampBauer.AddComponent<SpriteRenderer>();
+                lbSR.sprite = lampSprite;
+                lbSR.sortingOrder = 5;
             }
 
-            // Parked Blue Delivery Van (ChefVille Photo 4 icon) along the curb
+            // Pircas Tradicionales de Piedra del Elqui
+            if (pircaSprite != null)
+            {
+                GameObject pircaNorth = new GameObject("Decor_Pirca_NorthEast");
+                pircaNorth.transform.SetParent(townRoot.transform);
+                pircaNorth.transform.position = new Vector3(7.2f, 15.5f, 0f);
+                SpriteRenderer pnSR = pircaNorth.AddComponent<SpriteRenderer>();
+                pnSR.sprite = pircaSprite;
+                pnSR.sortingOrder = 2;
+
+                GameObject pircaWest = new GameObject("Decor_Pirca_NorthWest");
+                pircaWest.transform.SetParent(townRoot.transform);
+                pircaWest.transform.position = new Vector3(-7.5f, 15.5f, 0f);
+                SpriteRenderer pwSR = pircaWest.AddComponent<SpriteRenderer>();
+                pwSR.sprite = pircaSprite;
+                pwSR.sortingOrder = 2;
+            }
+
+            // Macetones de Greda con Buganvilias Fucsias del Elqui
+            if (planterSprite != null)
+            {
+                GameObject pl1 = new GameObject("Decor_Planter_Entrance_Left");
+                pl1.transform.SetParent(townRoot.transform);
+                pl1.transform.position = new Vector3(-2.8f, 3.6f, 0f);
+                SpriteRenderer pl1SR = pl1.AddComponent<SpriteRenderer>();
+                pl1SR.sprite = planterSprite;
+                pl1SR.sortingOrder = 5;
+
+                GameObject pl2 = new GameObject("Decor_Planter_Entrance_Right");
+                pl2.transform.SetParent(townRoot.transform);
+                pl2.transform.position = new Vector3(2.8f, 3.6f, 0f);
+                SpriteRenderer pl2SR = pl2.AddComponent<SpriteRenderer>();
+                pl2SR.sprite = planterSprite;
+                pl2SR.sortingOrder = 5;
+
+                GameObject pl3 = new GameObject("Decor_Planter_Sidewalk");
+                pl3.transform.SetParent(townRoot.transform);
+                pl3.transform.position = new Vector3(10.2f, -8.5f, 0f);
+                SpriteRenderer pl3SR = pl3.AddComponent<SpriteRenderer>();
+                pl3SR.sprite = planterSprite;
+                pl3SR.sortingOrder = 5;
+            }
+
+            // Parked Blue Delivery Van along the curb
             if (truckSprite != null)
             {
                 GameObject truckGO = new GameObject("Town_DeliveryTruck");
@@ -897,7 +975,7 @@ namespace VillaDelChef.EditorTools
             {
                 GameObject binGO = new GameObject("Town_TrashBin");
                 binGO.transform.SetParent(townRoot.transform);
-                binGO.transform.position = new Vector3(10.6f, -9f, 0f);
+                binGO.transform.position = new Vector3(10.6f, -11f, 0f);
                 SpriteRenderer bSR = binGO.AddComponent<SpriteRenderer>();
                 bSR.sprite = binSprite;
                 bSR.sortingOrder = 3;

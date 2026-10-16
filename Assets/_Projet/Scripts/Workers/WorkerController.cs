@@ -137,6 +137,13 @@ namespace VillaDelChef.Workers
                     if (GetComponent<Characters.CharacterAppearanceController>() == null)
                     {
                         characterRenderer.sprite = workerData.characterSprite;
+                        // Calibrar escala del trabajador para que coincida con la escala chibi (~1.20 unidades)
+                        float spriteHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
+                        if (spriteHeight > 0.05f)
+                        {
+                            float scale = 1.20f / spriteHeight;
+                            transform.localScale = new Vector3(scale, scale, 1f);
+                        }
                     }
                 }
             }

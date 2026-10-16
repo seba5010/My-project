@@ -257,6 +257,9 @@ namespace VillaDelChef.Core
                 Debug.Log($"[RestaurantBootstrap] Protagonista dinámico a elección del jugador: '{charSO.displayName}' ({charSO.characterID}) configurado con uniforme {playerOutfit} en {playerObj.transform.position}.");
             }
 
+            // Calibrar escala humana chibi (~1.20 unidades) de inmediato
+            appearance.CalibrateWorldScale();
+
             var anim = playerObj.GetComponent<Animator>();
             if (anim != null && anim.runtimeAnimatorController != null)
             {
@@ -615,6 +618,10 @@ namespace VillaDelChef.Core
             if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>().Length > 0)
             {
                 RegisterExistingSceneObjects();
+                if (BuildManager.Instance != null)
+                {
+                    BuildManager.Instance.EnsureStarterRestaurantSetup();
+                }
                 Debug.Log("[RestaurantBootstrap] Entidades físicas pre-horneadas en la escena registradas con éxito (Modo Visual Escena Activo).");
                 return;
             }
@@ -1026,8 +1033,8 @@ namespace VillaDelChef.Core
             dSR.size = new Vector2(16f, 9f);
             dSR.sortingOrder = -50;
 
-            // Exterior Ground / Patio covering the playable area
-            Sprite cobbleSprite = GetOrCreateFallbackSprite("Environment/Tiles/floor_cobblestone.png", () => CreatePixelSprite(16, 16, new Color(0.48f, 0.45f, 0.42f), false));
+            // Exterior Ground / Patio covering the playable area (Vicuña Elqui cobblestone)
+            Sprite cobbleSprite = GetOrCreateFallbackSprite("Environment/Tiles/road_cobblestone_elqui.png", "Environment/Tiles/floor_cobblestone.png", () => CreatePixelSprite(16, 16, new Color(0.48f, 0.45f, 0.42f), false));
             if (cobbleSprite != null)
             {
                 Vector3 exteriorCenter = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(0, 0), 32, 24) : Vector3.zero;
