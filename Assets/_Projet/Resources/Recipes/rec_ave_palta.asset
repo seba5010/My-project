@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_ave_palta
   recipeName: Ave Palta
-  icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 8acffe6a2794d7749a1dcb0df0650dc8, type: 3}
+  icon: {fileID: 21300000, guid: 22954cbc572b4630a87ea0a0afa53362, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 22954cbc572b4630a87ea0a0afa53362, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 0efa4c01af324716a29420351f2e2029, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0

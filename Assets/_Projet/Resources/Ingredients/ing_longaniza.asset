@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: "Longaniza de Chill\xE1n"
   description: 
   category: 4
-  icon: {fileID: 21300000, guid: 1fad8a3ba5cd4ce2aff86c03894cb5f9, type: 3}
+  icon: {fileID: 21300000, guid: 5a34ff7855c64b8fbfc7a20c60543cae, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 2

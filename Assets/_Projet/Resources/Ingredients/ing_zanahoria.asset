@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Zanahoria Fresca
   description: 
   category: 0
-  icon: {fileID: 21300000, guid: a73d45f98cd5648113586c627004a91d, type: 3}
+  icon: {fileID: 21300000, guid: 61fc9d8cefd6471f9a6a92a332c44fa2, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

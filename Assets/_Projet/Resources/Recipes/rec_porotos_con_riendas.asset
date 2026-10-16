@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_porotos_con_riendas
   recipeName: Porotos con Riendas
-  icon: {fileID: 21300000, guid: 08fdeebce64c4f04395945d1e4978e7f, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 08fdeebce64c4f04395945d1e4978e7f, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 911b669c01ebbc849a2e1e4ca86b0981, type: 3}
+  icon: {fileID: 21300000, guid: 910b8b5685f54ddca51fd9bc2ef4efb1, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 910b8b5685f54ddca51fd9bc2ef4efb1, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 13e70b4495e8445f861b4ced102f4395, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_lentejas_con_longaniza
   recipeName: Lentejas con Longaniza
-  icon: {fileID: 21300000, guid: 08fdeebce64c4f04395945d1e4978e7f, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 08fdeebce64c4f04395945d1e4978e7f, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 911b669c01ebbc849a2e1e4ca86b0981, type: 3}
+  icon: {fileID: 21300000, guid: ea43733c4e4d4cb695d5622cf662c263, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: ea43733c4e4d4cb695d5622cf662c263, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 0ee0f2cab75541db83c4b52ee8311b2e, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0

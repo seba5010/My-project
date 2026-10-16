@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_arroz_con_leche
   recipeName: Arroz con Leche Cremoso
-  icon: {fileID: 21300000, guid: 13f413c0b9c6b3a44b99bb7105892532, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 13f413c0b9c6b3a44b99bb7105892532, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: f87a073cb81e0924f882fd12e3d52a7d, type: 3}
+  icon: {fileID: 21300000, guid: 4392897289aa40548f3969bf81c12cb8, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 4392897289aa40548f3969bf81c12cb8, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 4646749ff2b449d7939e9b23a4089446, type: 3}
   category: 3
   rarity: 0
   requiredStation: 0

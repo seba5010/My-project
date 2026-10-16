@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_humitas
   recipeName: Humitas Chilenas con Albahaca
-  icon: {fileID: 21300000, guid: 397703597e671cd46bcc9b57cfa05a46, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 397703597e671cd46bcc9b57cfa05a46, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: f43fa875c1315dc4cb5be6540a192f75, type: 3}
+  icon: {fileID: 21300000, guid: fd3e23bacfcf4eb39fd156ed8e4e985e, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: fd3e23bacfcf4eb39fd156ed8e4e985e, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 205d8e2e53fe4ba8bf8732fd149998a4, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0

@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: "Camar\xF3n Costero"
   description: 
   category: 4
-  icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  icon: {fileID: 21300000, guid: 0a35213acc494dca87ce91cfb8f978e5, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 4

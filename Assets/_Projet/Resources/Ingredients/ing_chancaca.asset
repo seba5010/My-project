@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Chancaca Tradicional
   description: 
   category: 1
-  icon: {fileID: 21300000, guid: 48c394bce8be76d4a8de4b504f1b9293, type: 3}
+  icon: {fileID: 21300000, guid: 31b5e56cb327468f865974235488dd7e, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

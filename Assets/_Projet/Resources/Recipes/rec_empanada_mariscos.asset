@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_empanada_mariscos
   recipeName: Empanada de Mariscos
-  icon: {fileID: 21300000, guid: 397703597e671cd46bcc9b57cfa05a46, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 397703597e671cd46bcc9b57cfa05a46, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: f43fa875c1315dc4cb5be6540a192f75, type: 3}
+  icon: {fileID: 21300000, guid: 269deb7410e2483996fe8f9fa7eac6ee, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 269deb7410e2483996fe8f9fa7eac6ee, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: ced59171dc764973ae9212208926fa3d, type: 3}
   category: 0
   rarity: 0
   requiredStation: 3

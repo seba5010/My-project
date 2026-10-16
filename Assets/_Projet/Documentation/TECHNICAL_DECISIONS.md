@@ -1128,3 +1128,19 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
 - **Estado**: RESUELTO Y CERTIFICADO.
 - **Solución Aplicada**: Arquitectura completa implementada, validada en Unity batchmode con 33/33 tests aprobados en `QAMasteryProgressionSuite.cs` y 59/59 en `QAValidationSuiteR01R13.cs`. Documentos Word y bitácoras sincronizados.
 - **Fecha**: 2026-10-16.
+
+---
+
+### ISSUE #031
+- **Título**: Estandarización Canónica de Pixel Art Culinario (Referencia Completo Italiano 64x64 Isométrico 3D) y Cobertura Total de Sprites.
+- **Severidad**: ALTA / ARTE Y CALIDAD VISUAL.
+- **Sistema**: Arte Culinario, Recetas e Ingredientes (`Assets/_Projet/Art/Food/`, `RecipeSO`, `IngredientSO`).
+- **Descripción**: Múltiples recetas recientemente añadidas carecían de sprites o utilizaban placeholders genéricos que desentonaban con la calidad cozy del juego. El usuario estipuló que todas las imágenes de alimentos y materiales deben regirse obligatoriamente por la calidad, densidad de píxeles, textura y diseño tridimensional del Completo Italiano (`rec_completo_italiano.png`).
+- **Solución Propuesta**:
+  1. Diseñar e implementar un motor de renderizado volumétrico isométrico 3D en 64x64 px RGBA con recipientes físicos tradicionales chilenos (greda, canastilla con papel mantequilla, tabla de nogal, porcelana blanca).
+  2. Generar 31 nuevos sprites de alta fidelidad (11 ingredientes + 20 recetas).
+  3. Vincular los GUIDs correspondientes en todos los ScriptableObjects.
+  4. Establecer la Regla 7 en `AGENTS.md` para garantizar la continuidad estética en el desarrollo futuro.
+- **Estado**: RESUELTO Y CERTIFICADO.
+- **Solución Aplicada**: 100% de cobertura alcanzada (70/70 recetas y 120/120 ingredientes con sprite oficial). Tira y cuadrícula de QA visual exportadas.
+- **Fecha**: 2026-10-16.

@@ -46,6 +46,20 @@
      - **Micro-detalles y Texturas**: Inclusión de remaches, herrajes, biseles, vetas de madera, nervaduras, ranuras y rebordes que aporten profundidad tangible.
      - **Sombra de Contacto**: Todo objeto asentado en el suelo debe proyectar su sombra de oclusión ambiental/contacto para no flotar.
      - **Contratos Pixel Art**: PPU = 16, FilterMode = Point (no filter), Compression = None.
+7. **Estándar Canónico de Pixel Art Culinario y Alimentos (Referencia 'Completo Italiano' - 64x64 Isométrico 3D)**:
+   - **DIRECTIVA EXPRESA DEL USUARIO (MANDATORIA PARA TODA IMAGEN DE ALIMENTOS O MATERIALES)**:
+     - El usuario ha ordenado explícitamente que **TODAS LAS IMÁGENES DE RECETAS, PLATOS, MATERIALES E INGREDIENTES** (presentes y futuras) deben tener **la misma calidad, densidad de píxeles, textura y diseño tridimensional que el Completo Italiano** (`Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_completo_italiano.png`).
+     - **Especificaciones Técnicas Obligatorias del Pipeline de Alimentos**:
+       - **Resolución y Geometría**: Sprites finales de 64x64 píxeles en formato RGBA, renderizados con supersampling (canvas 256x256 reescalado con Lanczos de alta fidelidad).
+       - **Perspectiva Isométrica 3/4**: Ángulo picado superior-frontal que exhiba volumen, profundidad y capas de ingredientes.
+       - **Presentación Gastronómica Tradicional Chilena**:
+         - *Platos de Olla, Guisos y Cazuelas*: Paila de greda chilena horneada con brillo vidriado y oclusión cóncava interior.
+         - *Sándwiches, Completos y Frituras*: Canastilla plástica roja tradicional con papel mantequilla encerado a cuadros blancos y rojos.
+         - *Cortes de Carne, Pescados y Tablas*: Tabla artesanal de madera noble (nogal/roble) con cantos biselados 3D y brillo perimetral.
+         - *Postres y Cremas*: Cuencos cerámicos glaseados o vasos de cristal con refracción y reflejos luminosos.
+       - **Paleta y Sombreado**: Mínimo de 5 a 8 tonos por material. Sombra de oclusión ambiental suave en la base (`draw_shadow`), medios tonos apetitosos y destellos especulares en jugos, mayonesa o vidriados.
+       - **Micro-detalles Sensoriales**: Inclusión de vapor caliente ascendente (`draw_steam_wisps`), cintas de mayonesa en zigzag ondulado, queso fundido elástico con burbujas tostadas, granos de choclo, cilantro fresco picado y costras doradas.
+       - **Contrato de Importación en Unity**: `TextureType = Sprite (2D and UI)`, `SpriteMode = Single`, `Pixels Per Unit = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
 
 ---
 

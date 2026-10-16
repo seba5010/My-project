@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Albahaca Fresca
   description: 
   category: 0
-  icon: {fileID: 21300000, guid: dc3f9c6949ea4041b43bd329bf9336e5, type: 3}
+  icon: {fileID: 21300000, guid: 46b9fd42a91247b1a2397bba6a9d19ec, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

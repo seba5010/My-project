@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Surtido de Mariscos
   description: 
   category: 4
-  icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  icon: {fileID: 21300000, guid: 62688a18b3124eceb2044a0ca4d07251, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 4

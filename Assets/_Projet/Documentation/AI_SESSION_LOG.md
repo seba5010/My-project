@@ -1221,3 +1221,47 @@ Implementación completa, integración sistémica, persistencia (saveVersion = 5
 - **Verificación Documental**:
   - `Villa_del_Chef_GDD.docx` actualizado en Secciones 5.2, 6, 14, 15 y 16 con verificación de integridad ZIP/OOXML.
   - `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx` actualizado en Secciones 52, 55, 60, 64, 69 y nuevo Capítulo 63 con verificación de integridad ZIP/OOXML.
+
+---
+
+## Sesión 015 / AI SESSION 015: Auditoría, Creación y Estandarización de Imágenes de Nuevas Recetas y Materiales bajo el Estándar Dorado del Completo Italiano (64x64 Isométrico 3D)
+
+**Fecha**: 2026-10-16  
+**Objetivo Solicitado**:  
+Verificar exhaustivamente si las recetas recientemente incorporadas y sus ingredientes/materiales cuentan con sus imágenes y sprites correspondientes en el proyecto. Implementar los sprites faltantes garantizando que tengan la misma calidad, densidad de píxeles, textura y diseño tridimensional que el Completo Italiano (`rec_completo_italiano.png`), y documentar formalmente esta directiva como estándar de arte canónico para todas las imágenes presentes y futuras.
+
+### Diagnóstico Inicial y Auditoría Automatizada
+1. **Auditoría de Ingredientes / Materiales (120 totales)**:
+   - 119 ingredientes contaban con sprite, pero `ing_cheese` (Queso Fundido) se encontraba roto sin sprite asignado (`SIN_SPRITE`), siendo un material vital para Empanada de Queso, Chupe de Jaiba, Barros Luco y Barros Jarpa.
+   - Varios ingredientes marinos y de despensa utilizaban fallbacks planos o desalineados (`ing_jaiba`, `ing_camaron`, `ing_mariscos`, `ing_congrio` apuntaban genéricamente a `88_salmon.png`, `ing_chancaca` a `26_chocolate.png`, `ing_zanahoria` a papa, `ing_longaniza` a vienesa).
+2. **Auditoría de Recetas (70 totales)**:
+   - 14 recetas carecían por completo de ícono (`icon: {fileID: 0}`):
+     `rec_arroz_con_leche`, `rec_carbonada`, `rec_cazuela_pollo`, `rec_chupe_de_jaiba`, `rec_empanada_camaron_queso`, `rec_empanada_mariscos`, `rec_empanada_queso`, `rec_ensalada_chilena`, `rec_humitas`, `rec_lentejas_con_longaniza`, `rec_pantrucas`, `rec_porotos_con_riendas`, `rec_sopaipillas_pasadas`, `rec_tomatican`.
+   - 6 recetas emblemáticas chilenas empleaban placeholders genéricos que requerían modernización al estilo Completo:
+     `rec_as_italiano`, `rec_ave_palta`, `rec_barros_jarpa`, `rec_barros_luco`, `rec_anticuchos`, `rec_caldillo_de_congrio`.
+
+### Trabajo Realizado y Motor de Renderizado Culinario
+1. **Generador Procedural Culinario de Alta Definición (`scratch/generate_chilean_master_food.py`)**:
+   - Modelado isométrico 3D en lienzo 256x256 con supersampling y reescalado Lanczos a 64x64 px RGBA.
+   - Sombra de contacto de oclusión ambiental (`draw_shadow`).
+   - Contenedores físicos autóctonos chilenos:
+     - **Canastilla Roja con Papel Mantequilla** (`draw_red_basket`): Idéntica a la del Completo Italiano para sándwiches y empanadas.
+     - **Paila de Greda Chilena** (`draw_greda_paila`): Borde vidriado rústico, profundidad cóncava y destellos para guisos, cazuelas y caldillos.
+     - **Tablas de Nogal Biseladas** (`draw_artisan_board`): Para quesos, carnes y anticuchos parrilleros.
+     - **Platos Hondos y Cuencos Cerámicos** (`draw_white_plate`, `draw_ceramic_bowl`): Para ensalada chilena, sopaipillas pasadas y arroz con leche.
+   - Micro-detalles sensoriales: vapor caliente (`draw_steam_wisps`), cintas de mayonesa en zigzag, queso fundido desbordando, granos de choclo, cilantro fresco picado y brillo especular de jugos.
+2. **Assets Generados (31 Sprites Nuevos de Calidad Completo)**:
+   - **11 Ingredientes**: `ing_cheese`, `ing_camaron`, `ing_jaiba`, `ing_mariscos`, `ing_congrio`, `ing_chancaca`, `ing_longaniza`, `ing_lentejas`, `ing_zanahoria`, `ing_albahaca`, `ing_azucar`.
+   - **20 Recetas y Platos**: `rec_arroz_con_leche`, `rec_carbonada`, `rec_cazuela_pollo`, `rec_chupe_de_jaiba`, `rec_empanada_camaron_queso`, `rec_empanada_mariscos`, `rec_empanada_queso`, `rec_ensalada_chilena`, `rec_humitas`, `rec_lentejas_con_longaniza`, `rec_pantrucas`, `rec_porotos_con_riendas`, `rec_sopaipillas_pasadas`, `rec_tomatican`, `rec_as_italiano`, `rec_ave_palta`, `rec_barros_jarpa`, `rec_barros_luco`, `rec_anticuchos`, `rec_caldillo_de_congrio` (y sus variantes `_dish`).
+3. **Vinculación Oficial en Unity (`scratch/link_food_assets.py`)**:
+   - Generación de `.meta` con `spritePixelsToUnits: 16`, `filterMode: 0` (Point), `textureCompression: 0` (None).
+   - Enlace de GUIDs en los ScriptableObjects `RecipeSO` e `IngredientSO`.
+4. **Verificación Visual de QA**:
+   - Generada la tira continua de QA (`qa_strip_chilean_master_food.png`) y la cuadrícula completa (`qa_food_mastery_grid.png`, 960x960 px) en los artefactos de la sesión.
+5. **Estandarización y Documentación**:
+   - Se añadió la **Regla 7** a `AGENTS.md` estipulando al Completo Italiano como estándar canónico obligatorio para todas las imágenes de alimentos del proyecto presentes y futuras.
+
+### Verificación y Cobertura Final
+- **Auditoría de Recetas**: **70 / 70 recetas con ícono válido (100% de cobertura, 0 rotas)**.
+- **Auditoría de Ingredientes**: **120 / 120 ingredientes con ícono válido (100% de cobertura, 0 rotas)**.
+- `dotnet build`: **0 Errores, 0 Advertencias Nuevas**.

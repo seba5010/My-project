@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_carbonada
   recipeName: Carbonada Casera
-  icon: {fileID: 21300000, guid: 5a34b35f79f70034a956f42c5ca72836, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 5a34b35f79f70034a956f42c5ca72836, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: b21fa62b27575d04ca3979b107a42e89, type: 3}
+  icon: {fileID: 21300000, guid: 47368ecc3e324bc0bb856890ffaeda6e, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 47368ecc3e324bc0bb856890ffaeda6e, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 8c19c11cbd1641969ca1a6772553cc2a, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_anticuchos
   recipeName: Anticuchos Parrilleros Criollos
-  icon: {fileID: 21300000, guid: 202d3f8a6e2414f43a6ecf6e4a3e763f, type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: 202d3f8a6e2414f43a6ecf6e4a3e763f, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 8df569c3fe435c04fa452c1395f7cb4e, type: 3}
+  icon: {fileID: 21300000, guid: 2a5ffb3536944358b01b299db2cc6e25, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 2a5ffb3536944358b01b299db2cc6e25, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 21f2d56c58b845508eabf22299217d00, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1

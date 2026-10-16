@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Carne de Jaiba
   description: 
   category: 4
-  icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  icon: {fileID: 21300000, guid: 924cc3f4cf2e436aa3cc98d76317e1b4, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 4
