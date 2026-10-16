@@ -84,11 +84,48 @@ namespace VillaDelChef.Core
         }
 
         /// <summary>
+        /// Resuelve el fotograma inicial específico para la plantilla del Molde Chibi (plantilla_movimientos_16x4),
+        /// según la inspección visual directa de su textura 4x16:
+        /// Fila 00 (0..3): Idle Down / Sur
+        /// Fila 01 (4..7): Walk Down / Sur
+        /// Fila 02 (8..11): Walk Right / Lateral
+        /// Fila 03 (12..15): Walk Right alternativa
+        /// Fila 04 (16..19): Idle Up / Norte (espalda)
+        /// Fila 05 (20..23): Walk Up / Norte (espalda)
+        /// Fila 06 (24..27): Idle Right / Lateral
+        /// Fila 07 (28..31): Idle Right alternativa
+        /// </summary>
+        public static int GetMoldStartFrame(CharacterAction action, CharacterDirection direction)
+        {
+            if (action == CharacterAction.Walk)
+            {
+                switch (direction)
+                {
+                    case CharacterDirection.Down: return 4;   // Fila 01: Caminata Frontal / Sur
+                    case CharacterDirection.Up: return 20;    // Fila 05: Caminata Espalda / Norte
+                    case CharacterDirection.Right: return 8;  // Fila 02: Caminata Lateral Derecha
+                    case CharacterDirection.Left: return 8;   // Fila 02: Caminata Lateral Izquierda
+                }
+            }
+            else if (action == CharacterAction.Idle)
+            {
+                switch (direction)
+                {
+                    case CharacterDirection.Down: return 0;   // Fila 00: Reposo Frontal / Sur
+                    case CharacterDirection.Up: return 16;    // Fila 04: Reposo Espalda / Norte
+                    case CharacterDirection.Right: return 24; // Fila 06: Reposo Lateral Derecha
+                    case CharacterDirection.Left: return 24;  // Fila 06: Reposo Lateral Izquierda
+                }
+            }
+            return CharacterAnimationResolver.GetStartFrame(action, direction);
+        }
+
+        /// <summary>
         /// Retorna los 4 frames del molde para la acción y dirección solicitadas.
         /// </summary>
         public static Sprite[] GetMoldActionFrames(CharacterAction action, CharacterDirection direction = CharacterDirection.Down)
         {
-            int start = CharacterAnimationResolver.GetStartFrame(action, direction);
+            int start = GetMoldStartFrame(action, direction);
             var all = GetAllMoldSprites();
             if (all == null || all.Length < start + 4) return null;
 
@@ -105,7 +142,22 @@ namespace VillaDelChef.Core
         /// </summary>
         public static Sprite[] GetMoldMovementFrames(AmbientAnimationState state)
         {
-            int start = CharacterAnimationUtility.GetStateStartFrame(state);
+            int start = 0;
+            switch (state)
+            {
+                case AmbientAnimationState.IdleDown: start = 0; break;
+                case AmbientAnimationState.WalkDown: start = 4; break;
+                case AmbientAnimationState.IdleUp: start = 16; break;
+                case AmbientAnimationState.WalkUp: start = 20; break;
+                case AmbientAnimationState.IdleRight: start = 24; break;
+                case AmbientAnimationState.WalkRight: start = 8; break;
+                case AmbientAnimationState.IdleLeft: start = 24; break;
+                case AmbientAnimationState.WalkLeft: start = 8; break;
+                default:
+                    start = CharacterAnimationUtility.GetStateStartFrame(state);
+                    break;
+            }
+
             var all = GetAllMoldSprites();
             if (all == null || all.Length < start + 4) return null;
 

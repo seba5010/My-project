@@ -305,6 +305,12 @@ namespace VillaDelChef.Core.Editor
                 string derivedMovPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rnormal_normalized.png";
                 string effectiveNormalMovPath = File.Exists(derivedMovPath) ? derivedMovPath : normalMovPath;
 
+                string derivedBlackChefMovPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rnchef_normalized.png";
+                string effectiveBlackChefMovPath = File.Exists(derivedBlackChefMovPath) ? derivedBlackChefMovPath : blackChefMovPath;
+
+                string derivedWhiteChefMovPath = $"Assets/_Projet/Generated/CharacterSprites/{characterID}/movimientos_rbchef_normalized.png";
+                string effectiveWhiteChefMovPath = File.Exists(derivedWhiteChefMovPath) ? derivedWhiteChefMovPath : whiteChefMovPath;
+
                 charSO.displayName = displayName;
                 charSO.normalPreview = normalPreview;
                 charSO.blackChefPreview = blackChefPreview;
@@ -356,8 +362,8 @@ namespace VillaDelChef.Core.Editor
                 if (!Directory.Exists(charAnimDir)) Directory.CreateDirectory(charAnimDir);
 
                 RuntimeAnimatorController normalAnimator = BuildOutfitAnimator(characterID, "Normal", effectiveNormalMovPath, charAnimDir, charSO);
-                RuntimeAnimatorController blackChefAnimator = BuildOutfitAnimator(characterID, "ChefBlack", blackChefMovPath, charAnimDir, charSO);
-                RuntimeAnimatorController whiteChefAnimator = BuildOutfitAnimator(characterID, "ChefWhite", whiteChefMovPath, charAnimDir, charSO);
+                RuntimeAnimatorController blackChefAnimator = BuildOutfitAnimator(characterID, "ChefBlack", effectiveBlackChefMovPath, charAnimDir, charSO);
+                RuntimeAnimatorController whiteChefAnimator = BuildOutfitAnimator(characterID, "ChefWhite", effectiveWhiteChefMovPath, charAnimDir, charSO);
 
                 charSO.normalAnimator = normalAnimator;
                 charSO.blackChefAnimator = blackChefAnimator;
@@ -825,6 +831,24 @@ namespace VillaDelChef.Core.Editor
                     else if (mold != null && i < mold.Length) res.Add(mold[i]);
                 }
                 return res;
+            }
+
+            // 2.5. Si el vestuario Chef tiene frames disponibles (ej. hoja parcial de 32 o 52 frames):
+            if (outfitFrames != null && outfitFrames.Count > 0)
+            {
+                int start = canonicalRow * 4;
+                var slice = GetFramesSlice(outfitFrames, start, 4);
+                if (slice.Count > 0)
+                {
+                    var mold = ChibiMoldProvider.GetMoldActionFrames(action, direction);
+                    List<Sprite> res = new List<Sprite>();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        if (i < slice.Count && slice[i] != null) res.Add(slice[i]);
+                        else if (mold != null && i < mold.Length) res.Add(mold[i]);
+                    }
+                    if (res.Count > 0) return res;
+                }
             }
 
             // 3. Decisión Técnica 46: Para personajes que no tienen vestuario Chef verificado (ej. Alex, Andrés Arica)
