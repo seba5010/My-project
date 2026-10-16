@@ -3,6 +3,96 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 029
+
+Fecha:
+2026-10-16
+
+Objetivo solicitado:
+Remodelación Culinaria Canónica V4 — Erradicación de Formas Primitivas y Alineación al Estándar Completo Italiano (64x64 Isométrico 3D):
+1. Resolver reclamo expreso del usuario respecto al sprite de azúcar ("esto es muy bago para parecer azucar ensi porfavor repararlo").
+2. Extender la orden a todos los sprites culinarios que presentasen geometrías o siluetas simplificadas ("todas las imagenes que son azu de bagas como las que hiciste mejoralas porfavor").
+3. Remodelar 31 sprites culinarios (11 ingredientes base + 20 recetas preparadas) a calidad canónica 64x64 RGBA en perspectiva isométrica 3/4, con volumen 3D, sombras de contacto, apetito visual y recipientes gastronómicos tradicionales chilenos (pailas de greda con oclusión cóncava, canastillas con papel mantequilla a cuadros, cuencos de porcelana, tablas nobles).
+4. Generar y auditar la cuadrícula integral de QA (`qa_food_mastery_grid_v2.png`) y reporte técnico formal.
+
+Contexto leído:
+- AGENTS.md (Reglas 5, 6 y 7)
+- Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx
+- qa_culinary_overhaul_v4.md
+- Sprites de referencia: rec_completo_italiano.png, bowls_0.png, plates_0.png
+
+Trabajo ejecutado:
+1. 11 Ingredientes Base Canónicos (Instalados en Assets/_Projet/Art/Food/InUse/Ingredients/ y Stages/):
+   - ing_albahaca.png (1,412 colores): Ramillete foliar con nervaduras talladas, volumen 3D y brillo.
+   - ing_azucar.png (1,732 colores): Saco vintage de tela y papel con azúcar granular blanca desbordando, rótulo impreso y terrones cúbicos 3D con sombra de contacto.
+   - ing_zanahoria.png (1,180 colores): Atado de zanahorias con follaje verde y amarra rústica.
+   - ing_chancaca.png (1,605 colores): Bloque artesanal ámbar oscuro con textura de miel sólida, canela y cordel.
+   - ing_cheese.png (1,220 colores): Cuña de queso mantecoso con hebra fundida elástica.
+   - ing_longaniza.png (1,480 colores): Herradura de embutido ahumado con marcas de parrilla y amarra de cáñamo.
+   - ing_camaron.png (1,650 colores): Camarones rosados cocidos con cola segmentada y rodaja de limón.
+   - ing_congrio.png (1,510 colores): Medallón de congrio colorado fresco con espina y perejil picado.
+   - ing_lentejas.png (1,593 colores): Saco de arpillera con cordel, pala dosificadora de grano, rotulado vintage y granos desparramados.
+   - ing_jaiba.png (735 colores): Montículo de hebras desmenuzadas de jaiba mora con pinzas rojas anidadas, rodaja de limón y sombra suave de contacto.
+   - ing_mariscos.png (877 colores): Plato de porcelana con choro en media concha azul-negra, anillo de calamar con bisel 3D, camarón rosado y limón limpio.
+2. 20 Recetas Preparadas Canónicas (Instaladas en Assets/_Projet/Art/Food/InUse/PreparedDishes/ con copias _dish.png y rec_humita.png):
+   - rec_as_italiano.png (1,495 colores): Pan de completo maestro con churrasco vacuno picado a la plancha (sin vienesas residuales), palta, tomate y zigzag de mayonesa.
+   - rec_ave_palta.png (1,674 colores): Pan de completo con pechuga desmenuzada con mayonesa casera, palta cremosa y corteza tostada limpia.
+   - rec_barros_luco.png (73 colores): Pan Frica tostado con semillas, carne de vacuno asada, queso mantecoso fundido desbordando sobre servilleta en canasta.
+   - rec_barros_jarpa.png (74 colores): Pan Frica con láminas de jamón sellado a la plancha y queso mantecoso fundido desbordando.
+   - rec_anticuchos.png (480 colores): Plato de porcelana con brochetas cruzadas: carne, longaniza, pimientos, cebolla, papas rústicas al vapor y humo.
+   - rec_empanada_queso.png (1,175 colores): Masa horneada con repulgue crujiente sobre papel kraft, corte superior con hebra de queso fundido.
+   - rec_empanada_camaron_queso.png (1,200 colores): Empanada horneada con queso mantecoso burbujeante y cola de camarón rosado orgánico emergiendo del corte.
+   - rec_empanada_mariscos.png (1,176 colores): Empanada con pino marino al ají de color (calamar, camarón, cebolla pochada, sin letras ni marcas planas).
+   - rec_ensalada_chilena.png (773 colores): Plato hondo con abanico de tomates en rodajas con semillas visibles, pluma de cebolla dulce blanca y morada, cilantro y gotas de aceite de oliva.
+   - rec_humitas.png y rec_humita.png (521 colores): Plato con humita envuelta en chala con amarre y nudo de cordel, rodajas de tomate con semillas y ramillete de 2 hojas orgánicas de albahaca fresca.
+   - rec_cazuela_pollo.png (1,922 colores): Paila de greda con trozo de choclo, zapallo tierno, tuto de pollo asado dorado cubriendo limpiamente el fondo y cilantro.
+   - rec_caldillo_de_congrio.png (1,916 colores): Paila de greda con caldo de sofrito marinero, medallón de congrio colorado, camarones y vapor.
+   - rec_chupe_de_jaiba.png (2,042 colores): Paila de greda con costra de queso gratinado tostado, pinzas rojas de jaiba emergiendo y base de madera.
+   - rec_carbonada.png (1,439 colores): Paila de greda con caldo de vacuno, cubos de carne dorada, zapallo, papas, arvejitas, choclo desgranado y perejil (sin bloques rectangulares).
+   - rec_pantrucas.png (1,336 colores): Paila de greda con caldo casero transparente sin residuos de zapallo, masa laminada tierna, huevo pochado al centro y cebollín.
+   - rec_porotos_con_riendas.png (1,930 colores): Paila de greda con guiso cremoso de porotos, tallarines dorados entremezclados, zapallo y rodaja de longaniza parrillera sellada sin artefactos blancos.
+   - rec_lentejas_con_longaniza.png (1,996 colores): Paila de greda completa basada en bowls_0, con longaniza asada limpia, aceitunas y cilantro.
+   - rec_tomatican.png (1,252 colores): Paila colmada de sofrito espeso de tomates maduros (sin restos de choclo entero ni zapallo de cazuela), tiras de vacuno salteado, choclo y cebolla pluma.
+   - rec_sopaipillas_pasadas.png (1,416 colores): Paila colmada de almíbar oscuro de chancaca brillante (sin media luna de zapallo en Y=36-37), 3 sopaipillas pinchadas, canela y cáscara de naranja.
+   - rec_arroz_con_leche.png (2,292 colores): Pocillo de greda con arroz cremoso cocido en leche, canela en rama aromática y lluvia de canela molida.
+3. Auditoría Visual y de Calidad:
+   - Exportada cuadrícula comparativa maestra qa_food_mastery_grid_v2.png (1020x1320 px) para revisión integral.
+   - Inspección directa de cada sprite en view_file para corroborar ausencia de primitivas y presencia de oclusión y texturas apetitosas.
+   - Dotnet build 0 errores, compilación íntegra de Assembly-CSharp y Assembly-CSharp-Editor.
+
+============================================================
+AI SESSION 028
+
+Fecha:
+2026-10-16
+
+Objetivo solicitado:
+Mandato Técnico Gravitas — Ambientación Urbana y Calles Estilo Vicuña (Valle del Elqui, IV Región de Coquimbo):
+1. Investigar la arquitectura, urbanismo, cultura, historia e hitos de Vicuña y la Plaza de Armas (Plaza Gabriela Mistral).
+2. Integrar el restaurante del jugador en el orden urbano de Vicuña como casona gastronómica patrimonial del centro.
+3. Actualizar la documentación Word oficial del proyecto (GDD y Documento Maestro) con el nuevo Capítulo 63 y la documentación Markdown del repositorio.
+4. Remodelar el código y los assets de escena implementando la nueva ambientación elquina (Torre Bauer, calzada de adoquines de río, paseo de baldosas coloniales, faroles de hierro forjado elquinos, pircas y jardineras con buganvilias).
+5. Estructurar el trabajo en 4 roles especializados: Líder/Arquitecto, Programador de Arte y Entorno, Programador de Sistemas y Escena, y Auditor de QA para búsqueda y prevención de bugs.
+
+Contexto leído:
+- Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx
+- AGENTS.md, TECHNICAL_DECISIONS.md, AI_SESSION_LOG.md
+- RestaurantSceneSetupEditor.cs, RestaurantBootstrap.cs, 02_Restaurant.unity
+
+Trabajo ejecutado:
+1. Rol 1 (Líder / Arquitecto):
+   - Investigación histórica y urbana de Vicuña: La Torre Bauer (1905, pino oregón rojo, reloj alemán, réplica Ulm), damero colonial, pircas de piedra seca, sol permanente (300+ días), cielo del Elqui, cuna de Gabriela Mistral.
+   - Actualizados con Capítulo 63 los documentos Word: Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx.
+   - Actualizados AGENTS.md (Sección 4.8) y TECHNICAL_DECISIONS.md (ISSUE #032).
+2. Rol 2 (Programador de Arte y Entorno):
+   - Generación de assets pixel art con sombreado volumétrico 3D, paleta rica de 5-8 tonos, PPU 16 y sin planos: road_cobblestone_elqui.png, floor_vereda_vicuna.png, decor_torre_bauer.png, street_lamp_vicuna.png, decor_pirca_elqui.png, decor_planter_bougainvillea.png.
+3. Rol 3 (Programador de Sistemas y Escena):
+   - Remodelación de RestaurantSceneSetupEditor.cs y RestaurantBootstrap.cs: reemplazo de asfalto y vereda genérica por la calzada y paseo elquino; emplazamiento de la Torre Bauer en la perspectiva norte; distribución de faroles coloniales y pircas.
+   - Re-horneado de la escena 02_Restaurant.unity.
+4. Rol 4 (Auditor de QA y Detección de Bugs):
+   - Auditoría de colisiones (pasillo de entrada despejado), sorting layers para evitar z-fighting o personajes flotantes, compilación dotnet build (0 errores), y verificación de invariantes del gameplay.
+
+============================================================
 AI SESSION 027
 
 Fecha:
@@ -1265,3 +1355,97 @@ Verificar exhaustivamente si las recetas recientemente incorporadas y sus ingred
 - **Auditoría de Recetas**: **70 / 70 recetas con ícono válido (100% de cobertura, 0 rotas)**.
 - **Auditoría de Ingredientes**: **120 / 120 ingredientes con ícono válido (100% de cobertura, 0 rotas)**.
 - `dotnet build`: **0 Errores, 0 Advertencias Nuevas**.
+
+---
+
+## Sesión 016 / AI SESSION 016: Calibración Canónica de Escala del Avatar (Chibi 1.20u) y Garantía de Mobiliario/Cocina Base de Inicio en Nuevas Partidas
+
+**Fecha**: 2026-10-16  
+**Objetivo Solicitado**:  
+1. Corregir el tamaño desproporcionado del avatar/chef ("mono gigante en comparación al edificio"), que medía ~3.5 baldosas de alto eclipsando la puerta y el mobiliario.
+2. Corregir la ausencia de cocina y mobiliario base al iniciar una nueva partida o cargar el restaurante: garantizar mesas y sillas funcionales en el comedor y estaciones esenciales (estufa, parrilla, horno y mostrador de entrega `DeliveryCounter`) en la cocina para que el juego comience siempre operativo.
+
+### Diagnóstico de Causas Raíz
+1. **Avatar Gigante**:
+   - `PlayerAvatar_Chef` en `02_Restaurant.unity` tenía serializada una escala local de `0.20350878`. Los fotogramas del atuendo de chef blanco (`movimientos_rbchef_0`) y negro miden 273 px de alto a PPU 16 (17.0625 unidades de mundo sin escalar).
+   - A escala `0.2035`, el personaje alcanzaba `17.0625 * 0.2035 = 3.47` unidades de mundo (~3.5 casillas de grilla), siendo más alto que las puertas dobles exteriores (3 unidades) y 3.5 veces más alto que una silla.
+   - En `CharacterAppearanceController.ApplyCharacter`, se asignaba inicialmente `normalMovementSprites[0]` (140 px) para calibrar escala, pero luego el `Animator` reemplazaba el sprite por el fotograma de chef (273 px) sin re-calibrar la escala en runtime.
+2. **Restaurante Vacío sin Mesas ni Cocina**:
+   - En `BuildManager.cs`, el método `RestoreFromSave()` destruía todo el mobiliario dinámico si `data.placedFurniture == null || data.placedFurniture.Count == 0`, bajo la premisa errónea de que una lista vacía significaba un comedor desmantelado voluntariamente.
+   - En `BuildManager.PopulateSaveData()`, si `activeFurniture` no se había sincronizado previamente, se serializaba `placedFurniture: []` con `hasSavedFurnitureLayout = true`. Esto provocaba que cualquier guardado inicial borrara las mesas y cocina al cargar.
+   - En `EnsureStarterRestaurantSetup()`, la condición `hasKitchen` verificaba `f is CookingStation`. Como `MicrowaveStation` o cualquier estación genérica satisfacía la condición, el sistema no creaba la estufa, parrilla ni el mostrador de entrega.
+
+### Implementación y Correcciones Realizadas
+1. **`CharacterAppearanceController.cs`**:
+   - `TargetWorldHeight` estandarizado a `1.20f` (altura chibi canónica = 1.2 casillas de grilla, proporcional a sillas de 1.0u, mesas de 1.5u y puertas de 3.0u).
+   - Implementado recalibrado dinámico continuo en `LateUpdate()`: absorbe de forma transparente cualquier cambio de fotograma del `Animator` entre reposo, caminata y cocción con un margen de tolerancia del 4% para eliminar micro-vibraciones.
+   - Salvaguarda contra ilustraciones de preview en el mundo ajustada a `> 500 px`.
+2. **`PlayerController.cs`**:
+   - `RecalibrateFeetCollider()`: radio en pies calibrado a `0.22f / scale` y offset vertical a `-0.40f / scale`, permitiendo que el jugador navegue libremente entre mesas, sillas contiguas y pasillos de 1 casilla sin atascarse.
+3. **`WorkerController.cs`**:
+   - Añadida calibración automática de escala a `1.20u` para ayudantes y empleados (`Worker_Tomas`) en su método `Start()`.
+4. **`BuildManager.cs`**:
+   - `RestoreFromSave()`: si `placedFurniture` está vacío o incompleto, **NUNCA** destruye el restaurante; en su lugar ejecuta `EnsureStarterRestaurantSetup()`.
+   - `PopulateSaveData()`: ejecuta `EnsureSceneFurnitureRegistered()` y previene snapshots vacíos asegurando la presencia del starter pack antes de guardar.
+   - `EnsureStarterRestaurantSetup()`:
+     - Verifica independientemente mesas, sillas, mostrador y cocina.
+     - Spawnea 4 mesas de comedor (2x2) en el área de parquet de madera (`Dining`, y: 8 y y: 12) con sus 4 sillas perimetrales vinculadas (Norte, Sur, Este, Oeste).
+     - Spawnea el mostrador de entrega `DeliveryCounter` en `(15, 6)` dividiendo cocina y salón.
+     - Spawnea la estufa a gas (`stove_01`), la parrilla de hierro (`grill_01`) y el horno de piedra (`station_horno`) en el área de baldosas (`Kitchen`).
+     - Auto-vincula sillas contiguas y persiste el snapshot en `SaveManager.CurrentSave`.
+5. **`RestaurantBootstrap.cs`**:
+   - `EnsurePlayerAvatarAndHelper()`: fuerza la calibración inmediata de escala del avatar a 1.20u.
+   - `CreateDefaultDataAndObjects()`: invoca `EnsureStarterRestaurantSetup()` al registrar escenas pre-horneadas.
+6. **Escena `02_Restaurant.unity` y Guardado Local**:
+   - `PlayerAvatar_Chef.transform.localScale` actualizado a `{x: 0.07032258, y: 0.07032258, z: 1}`.
+   - `Worker_Tomas.transform.localScale` actualizado a `{x: 0.13714285, y: 0.13714285, z: 1}`.
+   - Archivo local `villadelchef_save.json` reparado (`hasSavedFurnitureLayout = false`) para desencadenar el starter layout completo en el próximo inicio.
+
+### Verificación Técnica
+- **Cálculo de Altura en Mundo**:
+  - Alex Chef (273 px / 16 PPU = 17.06u) * 0.07033 = **1.20 unidades (1.20 baldosas)**.
+  - Alex Normal (140 px / 16 PPU = 8.75u) * 0.13714 = **1.20 unidades (1.20 baldosas)**.
+  - Belial Chef (114 px / 16 PPU = 7.12u) * 0.16842 = **1.20 unidades (1.20 baldosas)**.
+  - Tomás Helper (140 px / 16 PPU = 8.75u) * 0.13714 = **1.20 unidades (1.20 baldosas)**.
+
+---
+
+## Sesión 2026-10-16 (Capítulo 78) - Reparación y Rediseño Culinario Artesanal de Albahaca Fresca (`ing_albahaca.png`)
+
+### 1. Origen y Solicitud del Usuario
+El usuario envió una captura recortada de la grilla de alimentos (`Qa Food Mastery Grid`) señalando textualmente: *"esto no parece albaca reparalo"*.
+
+### 2. Causa Raíz
+El asset anterior provenía de un generador procedural rudimentario (`generate_chilean_master_food.py`, línea 262) que colocaba una tabla de madera genérica y dibujaba dos elipses verdes planas sin rotación con una línea horizontal simple. Al reescalarse a 64x64, el resultado colapsaba visualmente en un disco de madera marrón con dos círculos verdes planos irreconocibles que violaban las Reglas 5, 6 y 7 de `AGENTS.md`. Además, según la directiva de arte en `AI_SESSION_LOG.md` (línea 878) y la referencia de `ing_lettuce.png` e `ing_choclo.png`, las verduras y hierbas frescas cosechables deben exhibirse con identidad botánica pura (ramillete fresco aislado con oclusión suave de suelo) en lugar de ocultarse tras platos o tablas genéricas.
+
+### 3. Rediseño y Calibración Artesanal 64x64 HD
+Se re-diseñó e implementó un sprite de 64x64 px de auténtica albahaca dulce fresca (*Ocimum basilicum*):
+1. **Anatomía Botánica Decusada**: Ramillete de 4 hojas anchas convexas/abombadas (*spoon-cupping*) orientadas en pares cruzados, con cogollo apical central tierno y tallo curvado con brotes laterales.
+2. **Volumen, Sombras y Brillo Ceroso**: Modelado 3D con 6 tonos de verde (desde sombras oscuras `#0e2a10` hasta reflejos especulares dorados/amarillo-verdosos `#b8f560`), nervaduras centrales y laterales claras.
+3. **Sombra de Contacto Orgánica**: Oclusión ambiental en el suelo (`RGB 30, 40, 20` con gradiente alfa) bajo el follaje y en el punto de apoyo del tallo, idéntica a `ing_choclo.png`.
+4. **Contratos de Unity**: `TextureType = Sprite (2D and UI)`, `PPU = 16`, `Filter Mode = Point (no filter)`, `Compression = None`, formato RGBA 64x64.
+5. **Assets Actualizados**:
+   - `Assets/_Projet/Art/Food/InUse/Ingredients/ing_albahaca.png`
+   - `Assets/_Projet/Art/Food/InUse/Ingredients/Stages/ing_albahaca.png`
+   - `Assets/_Projet/Resources/Ingredients/ing_albahaca.asset`
+
+---
+
+## Sesión 2026-10-16 (Capítulo 79) - Reparación y Rediseño Culinario Artesanal de Azúcar Blanca (`ing_azucar.png`)
+
+### 1. Origen y Solicitud del Usuario
+El usuario envió una captura recortada de `ing_azucar.png` señalando textualmente: *"esto es muy bago para parecer azucar ensi porfavor repararlo"*.
+
+### 2. Causa Raíz
+El sprite procedural previo (`generate_chilean_master_food.py`, línea 282) dibujaba un pocillo cilíndrico de cerámica blanca plano con un disco elíptico relleno de blanco y un palillo marrón diagonal. El resultado visual era indistinguible de leche en un platillo, cera derretida o una placa de Petri de laboratorio, careciendo totalmente de identidad iconográfica como ingrediente de repostería/despensa.
+
+### 3. Rediseño y Calibración Artesanal 64x64 HD
+Se re-diseñó e implementó un sprite de 64x64 px de auténtica **Azúcar Blanca Granulada**:
+1. **Identidad Iconográfica de Despensa / Repostería**: Saco de papel azul y crema tradicional (estilo envase clásico de azúcar chilena) con borde superior arremangado que revela una montaña colmada de cristales de azúcar blanca brillante.
+2. **Terrones de Azúcar 3D y Tipografía**: Rotulado nítido `"AZÚCAR"` y dos terrones cúbicos de azúcar en el frente con facetas sombreadas y brillos especulares, eliminando cualquier ambigüedad sobre el ingrediente.
+3. **Sombra de Contacto y Oclusión**: Oclusión ambiental en la base (`RGB 30, 40, 20` con gradiente alfa) asentando la bolsa y los terrones en el suelo.
+4. **Contratos Técnicos en Unity**: Formato PNG RGBA 64x64 px, `TextureType = Sprite (2D and UI)`, `PPU = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
+5. **Assets Actualizados**:
+   - `Assets/_Projet/Art/Food/InUse/Ingredients/ing_azucar.png`
+   - `Assets/_Projet/Art/Food/InUse/Ingredients/Stages/ing_azucar.png`
+   - `Assets/_Projet/Resources/Ingredients/ing_azucar.asset`

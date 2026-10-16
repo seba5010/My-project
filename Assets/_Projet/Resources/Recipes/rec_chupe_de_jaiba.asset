@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Chupe de Jaiba Gratinado
   icon: {fileID: 21300000, guid: 3558f4b9f5a747a08845dccc36d1cd14, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 3558f4b9f5a747a08845dccc36d1cd14, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: b70e776a4cbd47679bca94238bae01c3, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 3558f4b9f5a747a08845dccc36d1cd14, type: 3}
   category: 0
   rarity: 0
   requiredStation: 2
@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 310
   experienceReward: 62
   unlockLevel: 15
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Crema horneada de carne de jaiba desmenuzada con miga de pan, leche y queso.

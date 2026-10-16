@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 130
   experienceReward: 25
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Hamburguesa Cl\xE1sica"

@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 210
   experienceReward: 42
   unlockLevel: 10
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Prietas campesinas a la parrilla acompa\xF1adas de papas cocidas al vapor."

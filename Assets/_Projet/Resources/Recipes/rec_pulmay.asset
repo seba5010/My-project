@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 330
   experienceReward: 66
   unlockLevel: 15
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Variante sure\xF1a de curanto cocida en olla con pollo, mariscos y caldo concentrado."

@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 210
   experienceReward: 42
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Rolls de Salm\xF3n"

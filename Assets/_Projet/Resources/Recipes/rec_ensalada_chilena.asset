@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Ensalada Chilena Fresca
   icon: {fileID: 21300000, guid: b5c1ebb4be3a42ffbf9dd9809e65c989, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: b5c1ebb4be3a42ffbf9dd9809e65c989, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: abf9e9b93212424fb544a4e5990891ab, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: b5c1ebb4be3a42ffbf9dd9809e65c989, type: 3}
   category: 1
   rarity: 0
   requiredStation: 0
@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 90
   experienceReward: 18
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Ensalada fresca de tomates en gajos con cebolla en pluma lavada.

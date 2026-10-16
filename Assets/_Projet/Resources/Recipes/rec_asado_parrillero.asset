@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 270
   experienceReward: 52
   unlockLevel: 8
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Cortes selectos asados a la parrilla con papas asadas.

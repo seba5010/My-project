@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: "Empanada Camar\xF3n Queso"
   icon: {fileID: 21300000, guid: 9409aaa1aa684c418a40eef1e2efb823, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 9409aaa1aa684c418a40eef1e2efb823, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: fdf1208d606749bc823deb2e6aafe40b, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 9409aaa1aa684c418a40eef1e2efb823, type: 3}
   category: 0
   rarity: 0
   requiredStation: 3

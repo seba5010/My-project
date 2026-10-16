@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 200
   experienceReward: 40
   unlockLevel: 9
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Longaniza chillaneja asada servida con papas cocidas y pebre cuchareado.

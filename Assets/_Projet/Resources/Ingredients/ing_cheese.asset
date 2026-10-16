@@ -16,7 +16,7 @@ MonoBehaviour:
   ingredientName: Queso Fundido
   description: 
   category: 1
-  icon: {fileID: 21300000, guid: 795a53665e4d454389052a44be659b68, type: 3}
+  icon: {fileID: 21300000, guid: c7d835960326c9b4bb7524a46809f7bc, type: 3}
   leaveningType: 0
   hasLeaveningAgent: 0
   meatType: 0

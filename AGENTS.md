@@ -179,6 +179,19 @@ El tamaño físico de una mesa en la cuadrícula (`GridManager`) dicta estrictam
   - Las sillas adyacentes a una mesa detectan automáticamente la posición del centro de la mesa y adoptan la orientación cardinal correspondiente (la silla al sur se orienta de espaldas a la cámara mirando hacia la mesa; las sillas laterales se orientan de perfil; la silla al norte mira de frente hacia el sur).
 - **Extensión de Nuevos Muebles**: Al crear cualquier nuevo ScriptableObject derivado de `FurnitureSO` o `StationSO`, es obligatorio enlazar sus sprites frontales, traseros y laterales en el Inspector o vía código antes de instanciarlos en escena.
 
+---
+
+### 4.8. Ambientación Territorial y Urbanismo Patrimonial de Vicuña (Valle de Elqui, IV Región)
+- **Marco Territorial y Casona Gastronómica del Jugador**:
+  - El restaurante del jugador está situado en el casco histórico de **Vicuña** (Valle del Elqui, IV Región de Coquimbo), frente al paseo peatonal de la **Plaza de Armas (Plaza Gabriela Mistral)**, delimitada por las calles San Martín y Gabriela Mistral.
+  - Se prohíbe el uso de asfalto moderno genérico o mobiliario urbano estadounidense. El entorno debe respetar la identidad colonial y rural elquina:
+    - **Calzada de Adoquines de Río (`road_cobblestone_elqui.png`, PPU 16)**: Piedra volcánica y andesita con juntas de tierra y textura mineral.
+    - **Paseo Peatonal y Vereda Colonial (`floor_vereda_vicuna.png`, PPU 16)**: Baldosas cerámicas de terracota/arenisca con biseles y solera de piedra.
+    - **Torre Bauer Monumental (`decor_torre_bauer.png`, 64x128 px, PPU 16)**: Hito iconográfico de madera de pino oregón rojo bermellón, molduras blancas y reloj alemán de cuatro esferas, emplazado en la perspectiva norte de la calle contigua.
+    - **Faroles Coloniales Elquinos (`street_lamp_vicuna.png`, 32x64 px, PPU 16)**: Faroles de hierro forjado negro con linterna hexagonal y luz cálida dorada a lo largo del paseo peatonal.
+    - **Pircas y Vegetación del Elqui (`decor_pirca_elqui.png`, `decor_planter_bougainvillea.png`)**: Muros de piedra seca tradicional elquina y jardineras de greda con buganvilias fucsias exuberantes.
+- **Walkability y Colisiones**: Todos los elementos decorativos urbanos deben preservar el corredor libre hacia el portal de doble puerta (`Entrance_DoubleDoors`) para garantizar el flujo sin obstáculos de comensales y empleados.
+
 ## 5. Herramientas del Editor (Menú Superior en Unity)
 
 Dentro de la barra de menú de Unity, bajo **`Tools > Villa del Chef/`**:

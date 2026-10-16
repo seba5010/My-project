@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 230
   experienceReward: 46
   unlockLevel: 12
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Tarta dulce sure\xF1a con base crujiente, l\xE1minas de manzana y crema pastelera horneada."

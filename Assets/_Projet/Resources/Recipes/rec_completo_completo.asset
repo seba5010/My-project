@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 145
   experienceReward: 29
   unlockLevel: 2
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "La f\xF3rmula tradicional con vienesa, tomate, chucrut crocante y mayonesa."

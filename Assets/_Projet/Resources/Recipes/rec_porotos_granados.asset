@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 250
   experienceReward: 50
   unlockLevel: 8
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Plato veraniego de porotos frescos con mazamorra de choclo tierno y albahaca.

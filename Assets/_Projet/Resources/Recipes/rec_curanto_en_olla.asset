@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 340
   experienceReward: 68
   unlockLevel: 15
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Fest\xEDn chilote al vapor de olla con mariscos, costilla ahumada, longaniza y papas."

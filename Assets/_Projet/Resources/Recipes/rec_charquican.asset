@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 200
   experienceReward: 40
   unlockLevel: 7
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Pur\xE9 r\xFAstico de papas y zapallo chancado con carne desmenuzada y sofrito."

@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 290
   experienceReward: 58
   unlockLevel: 14
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Sopa caliente de mariscos surtidos, pescado fresco y caldo reconfortante en paila.

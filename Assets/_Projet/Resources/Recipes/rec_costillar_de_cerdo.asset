@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 270
   experienceReward: 54
   unlockLevel: 11
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Costillar de cerdo macerado en pasta de aj\xED chileno horneado con papas."

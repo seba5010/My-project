@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 170
   experienceReward: 34
   unlockLevel: 11
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Tortilla chilota elaborada con mezcla de papas crudas ralladas, cocidas y chicharrones.

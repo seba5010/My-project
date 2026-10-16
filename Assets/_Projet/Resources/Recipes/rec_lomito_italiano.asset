@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 175
   experienceReward: 35
   unlockLevel: 5
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Jugoso lomo de cerdo asado en tajadas finas con palta, tomate y mayonesa.

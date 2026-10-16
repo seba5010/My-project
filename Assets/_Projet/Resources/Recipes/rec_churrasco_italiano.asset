@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 175
   experienceReward: 35
   unlockLevel: 4
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Finas l\xE1minas de vacuno a la plancha con suave palta y tomate en pan frica."

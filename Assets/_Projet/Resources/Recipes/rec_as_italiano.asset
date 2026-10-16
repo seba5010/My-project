@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: As Italiano
   icon: {fileID: 21300000, guid: de2c95467c604516879be20071a61012, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: de2c95467c604516879be20071a61012, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: a7df536bf7ea49bbb3e5fc93619be812, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: de2c95467c604516879be20071a61012, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1
@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 160
   experienceReward: 32
   unlockLevel: 2
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Carne de vacuno salteada en pan de completo con palta y tomate fresco.

@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 280
   experienceReward: 55
   unlockLevel: 10
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Pastel de choclo en paila de greda.

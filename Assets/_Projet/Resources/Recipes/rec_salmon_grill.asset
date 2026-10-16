@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 255
   experienceReward: 48
   unlockLevel: 9
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Salm\xF3n a la plancha grill con ensalada."

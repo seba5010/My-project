@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Pantrucas Criollas
   icon: {fileID: 21300000, guid: be96f52609354805b744c77cf7f31834, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: be96f52609354805b744c77cf7f31834, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 54b462b1d647439189c2a7686f83028a, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: be96f52609354805b744c77cf7f31834, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0
@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 200
   experienceReward: 40
   unlockLevel: 9
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Caldo sustancioso con tiritas de masa fina cortadas a mano y huevo escalfado.

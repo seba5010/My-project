@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Carbonada Casera
   icon: {fileID: 21300000, guid: 47368ecc3e324bc0bb856890ffaeda6e, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 47368ecc3e324bc0bb856890ffaeda6e, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 8c19c11cbd1641969ca1a6772553cc2a, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 47368ecc3e324bc0bb856890ffaeda6e, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0
@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 210
   experienceReward: 42
   unlockLevel: 6
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Guiso espeso de carne picada en cubitos finos, verduras y arroz graneado.

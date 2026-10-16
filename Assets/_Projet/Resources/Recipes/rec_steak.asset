@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 220
   experienceReward: 45
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Bife de Lomo Jugoso

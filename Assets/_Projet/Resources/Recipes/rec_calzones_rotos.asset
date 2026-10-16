@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 155
   experienceReward: 32
   unlockLevel: 6
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Masitas fritas dobladas con toque de lim\xF3n, espolvoreadas con az\xFAcar flor."

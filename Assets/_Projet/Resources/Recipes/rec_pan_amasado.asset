@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 70
   experienceReward: 15
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Pan r\xFAstico reci\xE9n salido del horno de greda con miga tierna y corteza dorada."

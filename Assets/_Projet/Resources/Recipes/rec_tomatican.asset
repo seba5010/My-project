@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: "Tomatic\xE1n de Campo"
   icon: {fileID: 21300000, guid: b30875a6fddb4e6dacd0bb83100bd845, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: b30875a6fddb4e6dacd0bb83100bd845, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: a3b06707e54a4cafa6fea45b1df1dd63, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: b30875a6fddb4e6dacd0bb83100bd845, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0
@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 195
   experienceReward: 39
   unlockLevel: 8
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Guiso veraniego de tomates maduros, choclo tierno y posta de vacuno salteada.

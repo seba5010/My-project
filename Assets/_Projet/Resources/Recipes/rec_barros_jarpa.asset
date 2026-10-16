@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Barros Jarpa
   icon: {fileID: 21300000, guid: 6b8f726202a44201bcb64610c1536a1f, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 6b8f726202a44201bcb64610c1536a1f, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: f513186862714d31b8e63e724abcd2a6, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 6b8f726202a44201bcb64610c1536a1f, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1
@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 140
   experienceReward: 28
   unlockLevel: 3
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Tost\xF3n caliente con jam\xF3n o cerdo tierno y abundante queso fundido."

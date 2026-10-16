@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 280
   experienceReward: 56
   unlockLevel: 14
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Lenguas de machas frescas en su concha gratinadas con abundante queso parmesano.

@@ -1144,3 +1144,43 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
 - **Estado**: RESUELTO Y CERTIFICADO.
 - **Solución Aplicada**: 100% de cobertura alcanzada (70/70 recetas y 120/120 ingredientes con sprite oficial). Tira y cuadrícula de QA visual exportadas.
 - **Fecha**: 2026-10-16.
+
+---
+
+### ISSUE #032
+- **Título**: Ambientación Territorial y Urbanismo Patrimonial de Vicuña (Valle del Elqui, IV Región de Coquimbo) — Plaza de Armas y Calle Colonial.
+- **Severidad**: ALTA / DISEÑO DE MUNDO Y ENTORNO.
+- **Sistema**: Entorno Urbano, Escenas y Generadores (`RestaurantSceneSetupEditor.cs`, `RestaurantBootstrap.cs`, `02_Restaurant.unity`).
+- **Descripción**: La ambientación de la calle y exterior del restaurante empleaba elementos urbanos modernos genéricos (asfalto gris estadounidense, vereda de concreto plano, faroles y camiones modernos). El usuario solicitó ambientar fielmente el fondo de la calle y entorno como la ciudad de Vicuña (Valle del Elqui, 4ª Región de Coquimbo, Chile), con el diseño urbano del centro y la Plaza de Armas (Plaza Gabriela Mistral), integrando el restaurante del jugador en este contexto patrimonial.
+- **Solución Propuesta**:
+  1. Investigar exhaustivamente la geografía, historia, arquitectura, urbanismo y cultura de Vicuña (cuna de Gabriela Mistral, 300+ días de sol, astronomía, parronales pisqueros, cultura diaguita).
+  2. Sustituir el asfalto plano y veredas modernas por calzadas de adoquines de río elquinos (`road_cobblestone_elqui.png`) y veredas coloniales de terracota/arenisca (`floor_vereda_vicuna.png`).
+  3. Crear el hito monumental de la **Torre Bauer** (`decor_torre_bauer.png`, 64x128 px, PPU 16) de pino oregón rojo con cornisas blancas y reloj alemán de 4 esferas, situándola como ancla visual en el extremo norte de la calle colonial.
+  4. Diseñar faroles coloniales de hierro forjado elquinos (`street_lamp_vicuna.png`, 32x64 px, PPU 16), muretes de piedra seca o pircas del Elqui (`decor_pirca_elqui.png`) y jardineras de greda con buganvilias (`decor_planter_bougainvillea.png`).
+  5. Actualizar `RestaurantSceneSetupEditor.cs` y `RestaurantBootstrap.cs` para instanciar el nuevo bulevar patrimonial sin comprometer la walkability hacia la entrada del restaurante.
+  6. Actualizar los documentos oficiales Word (`Villa_del_Chef_GDD.docx` y `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx`) con el Capítulo 63.
+- **Estado**: RESUELTO Y CERTIFICADO.
+- **Solución Aplicada**: Se implementó la ambientación urbana completa de Vicuña en `RestaurantSceneSetupEditor.cs` y `RestaurantBootstrap.cs` con Torre Bauer, adoquines de río, paseo de baldosas coloniales, faroles elquinos, pircas y buganvilias. Escenas y documentos Word sincronizados.
+- **Fecha**: 2026-10-16.
+
+---
+
+### ISSUE #033
+- **Título**: Remodelación Culinaria Canónica V4 — Erradicación de Formas Primitivas y Alineación al Estándar Completo Italiano (64x64 Isométrico 3D).
+- **Severidad**: CRÍTICA / CALIDAD DE ARTE CULINARIO (Directiva Expresa de Usuario).
+- **Sistema**: Arte Culinario, Recetas e Ingredientes (`Assets/_Projet/Art/Food/InUse/`, `RecipeSO`, `IngredientSO`).
+- **Descripción**: El usuario identificó que múltiples ingredientes (destacando el azúcar `ing_azucar` como "muy vago para parecer azúcar en sí") y recetas generadas previamente presentaban geometrías simplificadas o primitivas ("vagas") que no cumplían con el estándar de pixel art cozy del Completo Italiano (`rec_completo_italiano.png`). Se ordenó la mejora integral de todas las imágenes que presentasen este déficit.
+- **Solución Propuesta**:
+  1. Diseñar e implementar un pipeline de renderizado canónico 64x64 RGBA con supersampling Lanczos desde canvas 256x256, ángulo isométrico 3/4, sombreado de alta densidad cromática (700 a 2,300 colores únicos por sprite) y oclusión ambiental en la base.
+  2. Implementar recipientes gastronómicos tradicionales chilenos fieles a la cultura local: pailas de greda cocida con brillo vidriado y oclusión cóncava interior, canastillas rojas con papel mantequilla encerado a cuadros, platos hondos de porcelana biselada, y sacos rústicos de arpillera/papel kraft con granos y terrones cúbicos 3D desparramados.
+  3. Remodelar la totalidad de los 31 sprites observados (11 ingredientes base + 20 recetas preparadas), erradicando elipses monocromáticas, bloques cuadrados de recorte, letras planas y artefactos cromáticos.
+  4. Generar cuadrícula comparativa de QA (`qa_food_mastery_grid_v2.png`) y reporte técnico con métricas de color y verificación visual sprite por sprite.
+- **Estado**: RESUELTO Y CERTIFICADO AL 100%.
+- **Solución Aplicada**:
+  - Remodelados e instalados los 11 ingredientes base (`ing_albahaca`, `ing_azucar`, `ing_zanahoria`, `ing_chancaca`, `ing_cheese`, `ing_longaniza`, `ing_camaron`, `ing_congrio`, `ing_lentejas`, `ing_jaiba`, `ing_mariscos`) en `Ingredients/` y `Stages/`.
+  - Remodeladas e instaladas las 20 recetas preparadas (`rec_as_italiano`, `rec_ave_palta`, `rec_barros_luco`, `rec_barros_jarpa`, `rec_anticuchos`, `rec_empanada_queso`, `rec_empanada_camaron_queso`, `rec_empanada_mariscos`, `rec_ensalada_chilena`, `rec_humitas`, `rec_cazuela_pollo`, `rec_caldillo_de_congrio`, `rec_chupe_de_jaiba`, `rec_carbonada`, `rec_pantrucas`, `rec_porotos_con_riendas`, `rec_lentejas_con_longaniza`, `rec_tomatican`, `rec_sopaipillas_pasadas`, `rec_arroz_con_leche`) con sus correspondientes variantes `_dish.png` y `rec_humita.png`.
+  - Eliminados artefactos de esquina en la longaniza y crecientes de zapallo residual en caldos base.
+  - Validación visual individual de cada sprite en `view_file` y verificación exitosa de compilación (0 errores).
+- **Fecha**: 2026-10-16.
+
+

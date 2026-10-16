@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Caldillo de Congrio
   icon: {fileID: 21300000, guid: bcdc9b3105cc4b7a9cc24fd21cf42543, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: bcdc9b3105cc4b7a9cc24fd21cf42543, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 8d3c5009c4154fcdb5ddb6ffdb5de116, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: bcdc9b3105cc4b7a9cc24fd21cf42543, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0
@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 270
   experienceReward: 54
   unlockLevel: 13
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Famoso caldo nerudiano de congrio colorado con cebolla frita y tomate fresco.

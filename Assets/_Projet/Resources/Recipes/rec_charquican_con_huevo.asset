@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 220
   experienceReward: 42
   unlockLevel: 7
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Charquic\xE1n tradicional coronado con un huevo frito a la sart\xE9n."

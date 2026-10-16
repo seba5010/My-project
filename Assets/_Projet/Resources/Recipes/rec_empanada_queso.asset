@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Empanada de Queso Frita
   icon: {fileID: 21300000, guid: 372a0d7acac94d058ee6267bcc84e0ce, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 372a0d7acac94d058ee6267bcc84e0ce, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 8811211f45094170a120916ebfd648c9, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 372a0d7acac94d058ee6267bcc84e0ce, type: 3}
   category: 0
   rarity: 0
   requiredStation: 3
@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 150
   experienceReward: 30
   unlockLevel: 5
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Masa frita crujiente con relleno desbordante de queso fundido.

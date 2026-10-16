@@ -37,4 +37,7 @@ MonoBehaviour:
   sellPrice: 155
   experienceReward: 30
   unlockLevel: 3
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Completo cargado con vienesa, palta, tomate, chucrut y mayonesa.

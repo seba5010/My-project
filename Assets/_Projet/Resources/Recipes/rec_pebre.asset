@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 80
   experienceReward: 16
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Aderezo campesino infaltable con tomate, cebolla, cilantro y aj\xED verde."

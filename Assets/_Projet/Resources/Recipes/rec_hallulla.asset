@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 65
   experienceReward: 14
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Pan plano chileno punteado, ideal para acompa\xF1ar la once o el desayuno."

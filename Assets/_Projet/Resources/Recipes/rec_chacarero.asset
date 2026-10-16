@@ -35,4 +35,7 @@ MonoBehaviour:
   sellPrice: 180
   experienceReward: 36
   unlockLevel: 4
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Churrasco con porotos verdes, rodajas de tomate y aj\xED verde."

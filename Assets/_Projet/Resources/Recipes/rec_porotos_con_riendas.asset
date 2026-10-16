@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Porotos con Riendas
   icon: {fileID: 21300000, guid: 910b8b5685f54ddca51fd9bc2ef4efb1, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 910b8b5685f54ddca51fd9bc2ef4efb1, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 13e70b4495e8445f861b4ced102f4395, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 910b8b5685f54ddca51fd9bc2ef4efb1, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0
@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 240
   experienceReward: 48
   unlockLevel: 9
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Plato invernal de porotos cocidos a fuego lento con tallarines y rodajas de longaniza.

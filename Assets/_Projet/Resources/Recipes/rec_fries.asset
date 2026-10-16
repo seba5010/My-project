@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 80
   experienceReward: 15
   unlockLevel: 1
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Papas Fritas Crujientes

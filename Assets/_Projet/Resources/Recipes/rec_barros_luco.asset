@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Barros Luco
   icon: {fileID: 21300000, guid: 66d211c2b30547b2b1ba0ceeefebd1b7, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 66d211c2b30547b2b1ba0ceeefebd1b7, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: f246f5531b8443b3bf89a9a7e551a175, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 66d211c2b30547b2b1ba0ceeefebd1b7, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1
@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 165
   experienceReward: 33
   unlockLevel: 4
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Legendario s\xE1ndwich de churrasco de vacuno caliente y queso derretido."

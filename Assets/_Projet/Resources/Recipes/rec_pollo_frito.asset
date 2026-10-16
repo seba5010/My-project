@@ -29,4 +29,7 @@ MonoBehaviour:
   sellPrice: 210
   experienceReward: 42
   unlockLevel: 5
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: Presas de pollo frito con papas fritas.

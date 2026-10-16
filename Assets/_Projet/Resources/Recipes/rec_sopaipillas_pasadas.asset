@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Sopaipillas Pasadas
   icon: {fileID: 21300000, guid: 81ad00fb69ca49bc804128fa70fc9fea, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 81ad00fb69ca49bc804128fa70fc9fea, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 8018a1fd391d4401838f93b3c94e89ba, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 81ad00fb69ca49bc804128fa70fc9fea, type: 3}
   category: 3
   rarity: 0
   requiredStation: 0
@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 130
   experienceReward: 26
   unlockLevel: 3
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
   description: "Sopaipillas ba\xF1adas en alm\xEDbar caliente de chancaca, naranja y canela."
