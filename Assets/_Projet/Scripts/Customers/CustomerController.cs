@@ -431,6 +431,29 @@ namespace VillaDelChef.Customers
                 animator.SetTrigger("Celebrate");
             }
 
+            // Bonificaciones de Maestría Culinaria (5 Estrellas)
+            int masteryCoinBonus = 0;
+            int masteryXPBonus = 0;
+            int masteryTipBonus = 0;
+            int masteryRepBonus = 0;
+
+            if (RecipeMasteryManager.Instance != null && orderedDish != null)
+            {
+                // ★☆☆☆☆ (+5% Monedas y +5% XP)
+                masteryCoinBonus = Mathf.RoundToInt(payAmount * RecipeMasteryManager.Instance.GetCoinBonusMultiplier(orderedDish.recipeID));
+                masteryXPBonus = Mathf.RoundToInt(orderedDish.experienceReward * RecipeMasteryManager.Instance.GetXPBonusMultiplier(orderedDish.recipeID));
+
+                // ★★★★☆ (+10% Propina y +1 Reputación)
+                if (satisfactionRatio > 0.5f)
+                {
+                    masteryTipBonus = Mathf.RoundToInt(payAmount * RecipeMasteryManager.Instance.GetTipBonusMultiplier(orderedDish.recipeID));
+                }
+                masteryRepBonus = RecipeMasteryManager.Instance.GetBonusReputation(orderedDish.recipeID);
+            }
+
+            payAmount += masteryCoinBonus;
+            tip += masteryTipBonus;
+
             int totalGold = payAmount + tip;
             if (VillaDelChef.Managers.FrenzyManager.IsFrenzyActive)
             {
@@ -438,13 +461,14 @@ namespace VillaDelChef.Customers
             }
 
             int repReward = (customerData != null) ? customerData.reputationReward : 1;
+            repReward += masteryRepBonus;
 
             if (EconomyManager.Instance != null)
             {
                 EconomyManager.Instance.AddCoins(totalGold);
                 if (orderedDish != null)
                 {
-                    EconomyManager.Instance.AddExperience(orderedDish.experienceReward);
+                    EconomyManager.Instance.AddExperience(orderedDish.experienceReward + masteryXPBonus);
                 }
 
                 EconomyManager.Instance.ModifyReputation(repReward);
@@ -455,6 +479,12 @@ namespace VillaDelChef.Customers
                 }
             }
 
+            // Acreditación Canónica de Maestría Culinaria: Solo ante servicio efectivamente pagado
+            if (RecipeMasteryManager.Instance != null && orderedDish != null)
+            {
+                RecipeMasteryManager.Instance.RecordSuccessfulServing(orderedDish.recipeID);
+            }
+
             FloatingTextManager.Instance?.ShowGold(totalGold, transform.position + Vector3.up * 0.4f);
             FloatingTextManager.Instance?.ShowReputation(repReward, transform.position + Vector3.up * 0.7f);
 
@@ -462,9 +492,10 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
             // 7. Leaving
+            currentState = CustomerState.Leaving;
             if (isParty && partyController != null)
             {
-                partyController.NotifyMemberFinishedEating();
+                partyController.NotifyMemberFinishedEating(this);
             }
             yield return StartCoroutine(LeaveRestaurantRoutine());
         }
@@ -515,7 +546,7 @@ namespace VillaDelChef.Customers
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
 
-                assignedTable.PlaceDish(dish);
+                assignedTable.PlaceDish(dish, this);
             }
             currentState = CustomerState.Eating;
             return true;
@@ -547,7 +578,11 @@ namespace VillaDelChef.Customers
                     {
                         assignedChair.SetOccupied(false);
                     }
-                    // No marcar mesa sucia aquí: CustomerPartyController lo hace cuando TODOS terminen
+                    if (partyController != null)
+                    {
+                        partyController.NotifyMemberFinishedEating(this);
+                    }
+                    // CustomerPartyController gestiona el estado Dirty cuando todos los miembros terminen
                 }
                 else
                 {

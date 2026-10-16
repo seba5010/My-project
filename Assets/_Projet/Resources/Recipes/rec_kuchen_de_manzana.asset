@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_kuchen_de_manzana
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_kuchen_de_manzana
+  recipeName: "Kuchen de Manzana Sure\xF1o"
+  icon: {fileID: 21300000, guid: 63ea17a6238c6ac489fcad8141303f63, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 63ea17a6238c6ac489fcad8141303f63, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: b2a8f0309d3b7bc4d8e2dd2212ec9b26, type: 3}
+  category: 3
+  rarity: 0
+  requiredStation: 2
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 1dc050d55d313a341b34f6e9bbdf6301, type: 2}
+    amount: 2
+  - ingredient: {fileID: 11400000, guid: 651fe85c5bf9b68459663649a050a0d9, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 42d4893abc0b490599776470238160dd, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 010a2bfdade38194bb55ff1f9c7fb26d, type: 2}
+    amount: 1
+  cookTimeSeconds: 18
+  sellPrice: 230
+  experienceReward: 46
+  unlockLevel: 12
+  description: "Tarta dulce sure\xF1a con base crujiente, l\xE1minas de manzana y crema pastelera horneada."

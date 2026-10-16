@@ -62,7 +62,7 @@ namespace VillaDelChef.Restaurant
 
         private void Awake()
         {
-            if (Instance == null || Instance.gameObject == null || !Instance.gameObject.activeInHierarchy)
+            if (Instance == null || !Instance || Instance.gameObject == null || !Instance.gameObject.activeInHierarchy)
             {
                 Instance = this;
             }
@@ -157,7 +157,14 @@ namespace VillaDelChef.Restaurant
                     else if (entry.heatLevel <= 0.35f) newDish.ChillDish();
                     else newDish.ReheatDish();
 
-                    AddDish(newDish);
+                    if (HasSpace())
+                    {
+                        AddDish(newDish);
+                    }
+                    else
+                    {
+                        ForceAddOverflowDish(newDish);
+                    }
                 }
             }
         }

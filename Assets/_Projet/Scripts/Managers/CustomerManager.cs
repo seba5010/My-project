@@ -120,7 +120,9 @@ namespace VillaDelChef.Managers
                 int currentRep = (EconomyManager.Instance != null) ? EconomyManager.Instance.Reputation : 10;
                 float repMultiplier = Mathf.Clamp(1f - (currentRep * 0.004f), 0.55f, 1.15f);
                 float frenzyMult = FrenzyManager.CustomerSpawnIntervalMultiplier;
-                float waitTime = Random.Range(minSpawnInterval, maxSpawnInterval) * repMultiplier * frenzyMult;
+                float clockInflow = (WorldClockManager.Instance != null) ? WorldClockManager.Instance.GetInflowMultiplier() : 1.0f;
+                float clockWaitFactor = Mathf.Clamp(1f / Mathf.Max(0.1f, clockInflow), 0.5f, 2.5f);
+                float waitTime = Random.Range(minSpawnInterval, maxSpawnInterval) * repMultiplier * frenzyMult * clockWaitFactor;
                 yield return new WaitForSeconds(waitTime);
 
                 bool isOpen = RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;

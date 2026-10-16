@@ -551,6 +551,8 @@ namespace VillaDelChef.Managers
                         lastUpdateTimestampSeconds = now
                     });
                 }
+
+                SaveManager.Instance.MarkDirty();
             }
         }
     }

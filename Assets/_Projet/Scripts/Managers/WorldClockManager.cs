@@ -1,0 +1,267 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using VillaDelChef.Core;
+using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.Managers
+{
+    public enum MealTimeInterval
+    {
+        Madrugada = 0,   // 00:00 - 05:59 (Tranquilidad, baja afluencia)
+        Desayuno = 1,    // 06:00 - 10:59 (Desayuno campesino, masas, té/café)
+        Prealmuerzo = 2, // 11:00 - 11:59 (Preparación y aperitivos rápidos)
+        Almuerzo = 3,    // 12:00 - 15:59 (Pico de demanda: platos de olla, cazuelas, pastel de choclo)
+        Once = 4,        // 16:00 - 19:29 (Tradición chilena: té, completos, empanadas, sopaipillas)
+        Cena = 5,        // 19:30 - 22:59 (Parrillas, asados, mariscos, reuniones familiares)
+        Noche = 6        // 23:00 - 23:59 (Cierre de caja, limpieza y preparaciones nocturnas)
+    }
+
+    public class WorldClockManager : MonoBehaviour
+    {
+        public static WorldClockManager Instance { get; private set; }
+
+        [Header("Configuración Temporal")]
+        [Tooltip("Segundos reales que tarda en transcurrir 1 minuto del juego (0.5s = 12 minutos reales por día completo)")]
+        public float realSecondsPerGameMinute = 0.5f;
+
+        [Tooltip("Pausa el reloj del mundo (útil durante tutoriales o modales bloqueantes)")]
+        public bool isClockPaused = false;
+
+        [Header("Estado Actual del Reloj")]
+        [SerializeField] private int currentMinutesOfDay = 480; // 08:00 AM inicio por defecto
+        [SerializeField] private int currentDay = 1;
+        [SerializeField] private MealTimeInterval currentInterval = MealTimeInterval.Desayuno;
+
+        public int CurrentHour => currentMinutesOfDay / 60;
+        public int CurrentMinute => currentMinutesOfDay % 60;
+        public int DayOfPlaythrough => currentDay;
+        public DayOfWeek CurrentDayOfWeek => (DayOfWeek)((currentDay - 1) % 7);
+        public MealTimeInterval CurrentInterval => currentInterval;
+
+        public string CurrentIntervalName => GetIntervalDisplayName(currentInterval);
+
+        [Header("Menú Especial del Día (1 a 3 platos recomendados)")]
+        public List<string> dailyMenuSpecials = new List<string>();
+
+        private float minuteTimer = 0f;
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else if (Instance != this)
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        private void Start()
+        {
+            LoadClockFromSave();
+            EvaluateInterval(suppressEvents: true);
+            EnsureDailyMenuSpecials();
+        }
+
+        private void Update()
+        {
+            if (isClockPaused) return;
+
+            minuteTimer += Time.deltaTime;
+            if (minuteTimer >= realSecondsPerGameMinute)
+            {
+                minuteTimer -= realSecondsPerGameMinute;
+                AdvanceGameMinute();
+            }
+        }
+
+        public void AdvanceGameMinute()
+        {
+            currentMinutesOfDay++;
+            if (currentMinutesOfDay >= 1440)
+            {
+                currentMinutesOfDay = 0;
+                currentDay++;
+                EnsureDailyMenuSpecials(forceRefresh: true);
+            }
+
+            EvaluateInterval(suppressEvents: false);
+            GameEvents.TriggerClockTick(CurrentHour, CurrentMinute, CurrentIntervalName);
+        }
+
+        private void EvaluateInterval(bool suppressEvents)
+        {
+            int hour = CurrentHour;
+            MealTimeInterval newInterval;
+
+            if (hour >= 0 && hour < 6)
+            {
+                newInterval = MealTimeInterval.Madrugada;
+            }
+            else if (hour >= 6 && hour < 11)
+            {
+                newInterval = MealTimeInterval.Desayuno;
+            }
+            else if (hour == 11)
+            {
+                newInterval = MealTimeInterval.Prealmuerzo;
+            }
+            else if (hour >= 12 && hour < 16)
+            {
+                newInterval = MealTimeInterval.Almuerzo;
+            }
+            else if (hour >= 16 && (hour < 19 || (hour == 19 && CurrentMinute < 30)))
+            {
+                newInterval = MealTimeInterval.Once;
+            }
+            else if ((hour == 19 && CurrentMinute >= 30) || (hour >= 20 && hour < 23))
+            {
+                newInterval = MealTimeInterval.Cena;
+            }
+            else
+            {
+                newInterval = MealTimeInterval.Noche;
+            }
+
+            if (newInterval != currentInterval)
+            {
+                currentInterval = newInterval;
+                if (!suppressEvents)
+                {
+                    GameEvents.TriggerMealIntervalChanged(CurrentIntervalName);
+                    Debug.Log($"[WorldClockManager] Transición de franja horaria a: {CurrentIntervalName} (Día {currentDay}, {CurrentHour:D2}:{CurrentMinute:D2})");
+                    SyncToSave();
+                }
+            }
+        }
+
+        public float GetInflowMultiplier()
+        {
+            switch (currentInterval)
+            {
+                case MealTimeInterval.Madrugada: return 0.3f;
+                case MealTimeInterval.Desayuno: return 1.0f;
+                case MealTimeInterval.Prealmuerzo: return 0.8f;
+                case MealTimeInterval.Almuerzo: return 1.5f;
+                case MealTimeInterval.Once: return 1.3f;
+                case MealTimeInterval.Cena: return 1.4f;
+                case MealTimeInterval.Noche: return 0.4f;
+                default: return 1.0f;
+            }
+        }
+
+        public List<string> GetRecommendedRecipesForCurrentInterval()
+        {
+            var list = new List<string>();
+            switch (currentInterval)
+            {
+                case MealTimeInterval.Desayuno:
+                    list.Add("rec_pan_amasado");
+                    list.Add("rec_hallulla");
+                    list.Add("rec_dobladitas");
+                    list.Add("rec_ave_palta");
+                    break;
+                case MealTimeInterval.Almuerzo:
+                    list.Add("rec_cazuela");
+                    list.Add("rec_pastel_choclo");
+                    list.Add("rec_charquican");
+                    list.Add("rec_porotos_granados");
+                    list.Add("rec_carbonada");
+                    break;
+                case MealTimeInterval.Once:
+                    list.Add("rec_completo_italiano");
+                    list.Add("rec_sopaipillas");
+                    list.Add("rec_churrasco_italiano");
+                    list.Add("rec_empanada_pino");
+                    list.Add("rec_mote_huesillos");
+                    break;
+                case MealTimeInterval.Cena:
+                    list.Add("rec_asado_parrillero");
+                    list.Add("rec_salmon_grill");
+                    list.Add("rec_pescado_frito");
+                    list.Add("rec_lentejas_longaniza");
+                    list.Add("rec_costillar_cerdo");
+                    break;
+                default:
+                    list.Add("rec_completo_italiano");
+                    list.Add("rec_empanada_pino");
+                    break;
+            }
+            return list;
+        }
+
+        public void EnsureDailyMenuSpecials(bool forceRefresh = false)
+        {
+            if (forceRefresh || dailyMenuSpecials == null || dailyMenuSpecials.Count == 0)
+            {
+                dailyMenuSpecials = new List<string>();
+                var candidates = GetRecommendedRecipesForCurrentInterval();
+                if (candidates != null && candidates.Count > 0)
+                {
+                    int count = Mathf.Min(3, candidates.Count);
+                    for (int i = 0; i < count; i++)
+                    {
+                        dailyMenuSpecials.Add(candidates[i]);
+                    }
+                }
+                SyncToSave();
+            }
+        }
+
+        public bool IsDailySpecial(string recipeID)
+        {
+            return dailyMenuSpecials != null && dailyMenuSpecials.Contains(recipeID);
+        }
+
+        public static string GetIntervalDisplayName(MealTimeInterval interval)
+        {
+            switch (interval)
+            {
+                case MealTimeInterval.Madrugada: return "Madrugada (00:00 - 05:59)";
+                case MealTimeInterval.Desayuno: return "Desayuno (06:00 - 10:59)";
+                case MealTimeInterval.Prealmuerzo: return "Prealmuerzo (11:00 - 11:59)";
+                case MealTimeInterval.Almuerzo: return "Almuerzo (12:00 - 15:59)";
+                case MealTimeInterval.Once: return "Once Chilena (16:00 - 19:29)";
+                case MealTimeInterval.Cena: return "Cena (19:30 - 22:59)";
+                case MealTimeInterval.Noche: return "Noche (23:00 - 23:59)";
+                default: return "Horario Habitual";
+            }
+        }
+
+        public string GetFormattedTimeString()
+        {
+            return $"{CurrentHour:D2}:{CurrentMinute:D2}";
+        }
+
+        private void LoadClockFromSave()
+        {
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                var save = SaveManager.Instance.CurrentSave;
+                currentMinutesOfDay = Mathf.Clamp(save.gameTimeMinutes, 0, 1439);
+                currentDay = Mathf.Max(1, save.gameDay);
+                if (save.dailyMenuSpecialRecipeIDs != null && save.dailyMenuSpecialRecipeIDs.Count > 0)
+                {
+                    dailyMenuSpecials = new List<string>(save.dailyMenuSpecialRecipeIDs);
+                }
+            }
+        }
+
+        public void SyncToSave()
+        {
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                var save = SaveManager.Instance.CurrentSave;
+                save.gameTimeMinutes = currentMinutesOfDay;
+                save.gameDay = currentDay;
+                save.dailyMenuSpecialRecipeIDs = new List<string>(dailyMenuSpecials);
+                SaveManager.Instance.MarkDirty();
+            }
+        }
+    }
+}

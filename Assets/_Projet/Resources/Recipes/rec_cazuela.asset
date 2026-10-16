@@ -34,5 +34,5 @@ MonoBehaviour:
   cookTimeSeconds: 18
   sellPrice: 240
   experienceReward: 48
-  unlockLevel: 1
-  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."
+  unlockLevel: 8
+  description: "Cazuela cl\xE1sica de campo."

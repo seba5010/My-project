@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_curanto_en_olla
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_curanto_en_olla
+  recipeName: Curanto en Olla (Pulmay)
+  icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 1c7e6cfeaf726254081ddcde8d0411a2, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 7181a8d2d1674490ab1b63e824df5b77, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 6eeff405eb6f91a4591a97c35ec3e06c, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: bc5c38c3c69a40fea5ffe0702f442170, type: 2}
+    amount: 1
+  cookTimeSeconds: 22
+  sellPrice: 340
+  experienceReward: 68
+  unlockLevel: 15
+  description: "Fest\xEDn chilote al vapor de olla con mariscos, costilla ahumada, longaniza y papas."

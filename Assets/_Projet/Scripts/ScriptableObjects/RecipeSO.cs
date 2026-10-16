@@ -49,6 +49,15 @@ namespace VillaDelChef.ScriptableObjects
         public int experienceReward = 15;
         public int unlockLevel = 1;
 
+        [Header("Mastery Prerequisites")]
+        [Tooltip("ID de otra receta que debe dominarse previamente para desbloquear esta")]
+        public string requiredMasteryRecipeID = "";
+        [Tooltip("Cantidad de estrellas requeridas en la receta prerrequisito (1 a 5)")]
+        [Range(0, 5)]
+        public int requiredMasteryStars = 0;
+        [Tooltip("Estrellas totales acumuladas de maestría en el restaurante requeridas")]
+        public int requiredTotalMasteryStars = 0;
+
         [TextArea(2, 4)]
         public string description;
     }

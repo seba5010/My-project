@@ -90,6 +90,47 @@ namespace VillaDelChef.Building
                     cells[x, y] = new GridCell(x, y, zone);
                 }
             }
+
+            RegisterWallObstacles();
+        }
+
+        public void RegisterWallObstacles()
+        {
+            // Muro izquierdo: (7, 1..15)
+            for (int y = 1; y <= 15; y++)
+            {
+                if (IsInsideGrid(7, y)) cells[7, y].isWalkable = false;
+            }
+
+            // Muro derecho: (24, 1..15)
+            for (int y = 1; y <= 15; y++)
+            {
+                if (IsInsideGrid(24, y)) cells[24, y].isWalkable = false;
+            }
+
+            // Muro inferior: (7..24, 0)
+            for (int x = 7; x <= 24; x++)
+            {
+                if (IsInsideGrid(x, 0)) cells[x, 0].isWalkable = false;
+            }
+
+            // Muro superior izquierdo: (7..13, 16)
+            for (int x = 7; x <= 13; x++)
+            {
+                if (IsInsideGrid(x, 16)) cells[x, 16].isWalkable = false;
+            }
+
+            // Muro superior derecho: (18..24, 16)
+            for (int x = 18; x <= 24; x++)
+            {
+                if (IsInsideGrid(x, 16)) cells[x, 16].isWalkable = false;
+            }
+
+            // Vano de puerta principal: (14..17, 16) siempre transitable
+            for (int x = 14; x <= 17; x++)
+            {
+                if (IsInsideGrid(x, 16)) cells[x, 16].isWalkable = true;
+            }
         }
 
         public Vector2Int WorldToGrid(Vector3 worldPos)

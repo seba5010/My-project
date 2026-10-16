@@ -49,6 +49,7 @@ namespace VillaDelChef.Workers
         private Coroutine activeTaskRoutine;
         private DishInstance currentlyReservedDish;
         private Table currentlyReservedTable;
+        private Table.DinerOrderInfo currentlyReservedDinerOrder;
 
         private void Awake()
         {
@@ -77,6 +78,11 @@ namespace VillaDelChef.Workers
             {
                 currentlyReservedTable.isCleaningReserved = false;
                 currentlyReservedTable = null;
+            }
+            if (currentlyReservedDinerOrder != null)
+            {
+                currentlyReservedDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
             }
             if (carryingDish != null)
             {
@@ -256,6 +262,8 @@ namespace VillaDelChef.Workers
 
         private IEnumerator DeliveryTaskRoutine(Table targetTable, DishInstance targetDish, Table.DinerOrderInfo targetDinerOrder = null)
         {
+            currentlyReservedDinerOrder = targetDinerOrder;
+
             // 1. Walk to Delivery Counter
             currentState = WorkerState.WalkingToCounter;
             bool reachedCounter = false;
@@ -266,6 +274,7 @@ namespace VillaDelChef.Workers
                 if (targetDish != null) targetDish.isReserved = false;
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
+                currentlyReservedDinerOrder = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -280,6 +289,7 @@ namespace VillaDelChef.Workers
                 if (targetDish != null) targetDish.isReserved = false;
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
+                currentlyReservedDinerOrder = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -293,6 +303,8 @@ namespace VillaDelChef.Workers
 
             carryingDish.isReserved = false;
             currentlyReservedDish = null; // Handled directly via carryingDish now
+            carryingDish.targetDinerOrder = targetDinerOrder;
+            carryingDish.targetCustomer = targetDinerOrder?.customer;
             carryingDish.transform.SetParent(carrySocket != null ? carrySocket : transform);
             carryingDish.transform.localPosition = carrySocket != null ? Vector3.zero : new Vector3(0f, 0.4f, 0f);
             carryingDish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.Carried);
@@ -306,6 +318,7 @@ namespace VillaDelChef.Workers
             {
                 Debug.LogWarning($"[WorkerController] No pudo alcanzar la mesa en {targetTable.gridPosition}. Devolviendo plato al mostrador.");
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 yield return StartCoroutine(ReturnDishRoutine());
                 yield break;
             }
@@ -347,6 +360,7 @@ namespace VillaDelChef.Workers
                     {
                         targetTable.FulfillDinerOrder(matchingDinerOrder, carryingDish);
                     }
+                    currentlyReservedDinerOrder = null;
 
                     if (animator != null && animator.enabled)
                     {
@@ -363,6 +377,7 @@ namespace VillaDelChef.Workers
                 // Customer despawned, table empty, wrong order, or rejected:
                 // Safely return to counter / wait for counter space
                 if (matchingDinerOrder != null) matchingDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido al llegar a la mesa. Devolviendo plato al mostrador.");
                 yield return StartCoroutine(ReturnDishRoutine());
                 yield break;

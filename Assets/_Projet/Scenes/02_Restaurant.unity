@@ -2107,6 +2107,8 @@ MonoBehaviour:
   currentState: 0
   plantedCrop: {fileID: 0}
   plantTimestampSeconds: 0
+  isFertilized: 0
+  fertilizerMultiplier: 1.5
   plantRenderer: {fileID: 996977056}
   plotBaseRenderer: {fileID: 108693047}
   readyVFX: {fileID: 0}
@@ -4525,6 +4527,7 @@ MonoBehaviour:
   openCloseButton: {fileID: 260201579}
   openCloseText: {fileID: 1362569086}
   staffButton: {fileID: 1406025632}
+  masteryButton: {fileID: 0}
   buildPanel: {fileID: 105252515}
   inventoryPanel: {fileID: 834976490}
   questPanel: {fileID: 260445100}
@@ -5157,6 +5160,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   appearanceController: {fileID: 0}
+  touchMoveInput: {x: 0, y: 0}
 --- !u!114 &450432240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8534,6 +8538,8 @@ MonoBehaviour:
   currentState: 1
   plantedCrop: {fileID: 11400000, guid: 420e00580bab5cb439f7d6546544c9ad, type: 2}
   plantTimestampSeconds: 1792130512
+  isFertilized: 0
+  fertilizerMultiplier: 1.5
   plantRenderer: {fileID: 557696849}
   plotBaseRenderer: {fileID: 752428747}
   readyVFX: {fileID: 0}
@@ -18864,6 +18870,8 @@ MonoBehaviour:
   currentState: 0
   plantedCrop: {fileID: 0}
   plantTimestampSeconds: 0
+  isFertilized: 0
+  fertilizerMultiplier: 1.5
   plantRenderer: {fileID: 1181491588}
   plotBaseRenderer: {fileID: 1775010999}
   readyVFX: {fileID: 0}

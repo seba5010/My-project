@@ -31,7 +31,7 @@ namespace VillaDelChef.Save
             private set => _instance = value;
         }
 
-        public const int CURRENT_SAVE_VERSION = 4;
+        public const int CURRENT_SAVE_VERSION = 5;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -119,6 +119,7 @@ namespace VillaDelChef.Save
             GameEvents.OnFoodWashed += OnPersistentChange3Str;
             GameEvents.OnFoodFrozen += OnPersistentChange3Str;
             GameEvents.OnFoodThawed += OnPersistentChange3Str;
+            GameEvents.OnRecipeMasteryUpgraded += OnPersistentChangeMastery;
         }
 
         private void UnregisterEventHooks()
@@ -143,6 +144,7 @@ namespace VillaDelChef.Save
             GameEvents.OnFoodWashed -= OnPersistentChange3Str;
             GameEvents.OnFoodFrozen -= OnPersistentChange3Str;
             GameEvents.OnFoodThawed -= OnPersistentChange3Str;
+            GameEvents.OnRecipeMasteryUpgraded -= OnPersistentChangeMastery;
         }
 
         private void OnPersistentChange(int _) => MarkDirty();
@@ -154,6 +156,7 @@ namespace VillaDelChef.Save
         private void OnPersistentChange3Str(string _, string __, int ___) => MarkDirty();
         private void OnPersistentChangePlaced(ScriptableObjects.FurnitureSO _, Vector2Int __) => MarkDirty();
         private void OnPersistentChangeSold(ScriptableObjects.FurnitureSO _) => MarkDirty();
+        private void OnPersistentChangeMastery(string _, int __) => MarkDirty();
 
         private void Start()
         {
@@ -205,7 +208,15 @@ namespace VillaDelChef.Save
                 try
                 {
                     string json = File.ReadAllText(saveFilePath);
+                    if (string.IsNullOrWhiteSpace(json) || json.Length < 10)
+                    {
+                        throw new IOException("Archivo de guardado principal vacío o truncado.");
+                    }
                     currentSaveData = JsonUtility.FromJson<SaveData>(json);
+                    if (currentSaveData == null)
+                    {
+                        throw new IOException("Fallo de deserialización de JSON principal.");
+                    }
                     
                     // Calculate offline time
                     long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -230,10 +241,30 @@ namespace VillaDelChef.Save
                 try
                 {
                     string json = File.ReadAllText(backupPath);
+                    if (string.IsNullOrWhiteSpace(json) || json.Length < 10)
+                    {
+                        throw new IOException("Archivo backup vacío o corrupto.");
+                    }
                     currentSaveData = JsonUtility.FromJson<SaveData>(json);
+                    if (currentSaveData == null)
+                    {
+                        throw new IOException("Fallo de deserialización de JSON en backup.");
+                    }
+
                     long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                     OfflineSecondsElapsed = Math.Max(0, now - currentSaveData.lastSaveTimestampSeconds);
                     RestoredFromBackup = true;
+
+                    // Autorreparar el archivo principal truncado desde el backup íntegro
+                    try
+                    {
+                        File.Copy(backupPath, saveFilePath, true);
+                        Debug.Log("[SaveManager] Archivo principal autorreparado exitosamente desde backup.");
+                    }
+                    catch (Exception repEx)
+                    {
+                        Debug.LogWarning($"[SaveManager] No se pudo sobrescribir archivo principal tras restaurar backup: {repEx.Message}");
+                    }
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
@@ -317,10 +348,32 @@ namespace VillaDelChef.Save
                 Debug.Log($"[SaveManager] Migración a v3 completada. prologueCompleted={data.prologueCompleted}, playerName={data.playerName}");
             }
 
+            if (data.saveVersion < 4)
+            {
+                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v4 (Fase 4: Persistencia y Mobiliario)...");
+                NormalizeCollections(data);
+                data.saveVersion = 4;
+            }
+
             if (data.saveVersion < CURRENT_SAVE_VERSION)
             {
-                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 4: Persistencia y Mobiliario)...");
+                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Maestría Culinaria 5 Estrellas y Expansiones)...");
                 NormalizeCollections(data);
+
+                if (data.recipeMastery != null)
+                {
+                    foreach (var entry in data.recipeMastery)
+                    {
+                        if (entry != null)
+                        {
+                            if (entry.successfulServings <= 0 && entry.preparationCount > 0)
+                            {
+                                entry.successfulServings = entry.preparationCount;
+                            }
+                            entry.masteryStars = VillaDelChef.Managers.RecipeMasteryManager.CalculateStarsFromServings(entry.successfulServings);
+                        }
+                    }
+                }
 
                 data.saveVersion = CURRENT_SAVE_VERSION;
                 SaveGame();
@@ -342,6 +395,8 @@ namespace VillaDelChef.Save
             if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveEntry>();
             if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
             if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
+            if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
+            if (data.dailyMenuSpecialRecipeIDs == null) data.dailyMenuSpecialRecipeIDs = new List<string>();
         }
 
         public bool SaveGame()
@@ -417,21 +472,31 @@ namespace VillaDelChef.Save
                 {
                     try
                     {
-                        File.Replace(tempPath, saveFilePath, null, true);
-                        replacedSuccessfully = true;
-                    }
-                    catch (PlatformNotSupportedException)
-                    {
-                        File.Copy(tempPath, saveFilePath, true);
-                        File.Delete(tempPath);
+                        File.Replace(tempPath, saveFilePath, backupPath, true);
                         replacedSuccessfully = true;
                     }
                     catch (Exception replaceEx)
                     {
-                        Debug.LogWarning($"[SaveManager] File.Replace no soportado o con error: {replaceEx.Message}. Preservando backup y sobrescribiendo vía copia.");
-                        File.Copy(tempPath, saveFilePath, true);
-                        File.Delete(tempPath);
-                        replacedSuccessfully = true;
+                        Debug.LogWarning($"[SaveManager] File.Replace no disponible o con fallo: {replaceEx.Message}. Realizando swap seguro vía Move.");
+                        try
+                        {
+                            if (!File.Exists(backupPath))
+                            {
+                                File.Copy(saveFilePath, backupPath, true);
+                            }
+                            File.Delete(saveFilePath);
+                            File.Move(tempPath, saveFilePath);
+                            replacedSuccessfully = true;
+                        }
+                        catch (Exception swapEx)
+                        {
+                            Debug.LogError($"[SaveManager] Falló swap seguro: {swapEx.Message}. Restaurando desde backup.");
+                            if (File.Exists(backupPath))
+                            {
+                                File.Copy(backupPath, saveFilePath, true);
+                            }
+                            throw;
+                        }
                     }
                 }
                 else

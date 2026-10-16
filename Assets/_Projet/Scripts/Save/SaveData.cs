@@ -55,6 +55,16 @@ namespace VillaDelChef.Save
         public string cropID;
         public long plantTimestampSeconds;
         public bool isPlanted;
+        public bool isFertilized;
+    }
+
+    [Serializable]
+    public class RecipeMasteryEntry
+    {
+        public string recipeID;
+        public int successfulServings;
+        public int preparationCount;
+        public int masteryStars;
     }
 
     [Serializable]
@@ -125,7 +135,7 @@ namespace VillaDelChef.Save
     [Serializable]
     public class SaveData
     {
-        public int saveVersion = 4;
+        public int saveVersion = 5;
 
         // Player stats
         public int coins = 250;
@@ -159,8 +169,14 @@ namespace VillaDelChef.Save
         public List<StoredPreparedDishEntry> storedPreparedDishes = new List<StoredPreparedDishEntry>();
         public List<PerishableTrackerEntry> perishableTrackers = new List<PerishableTrackerEntry>();
 
-        // Recipes unlocked
+        // Recipes unlocked & Mastery
         public List<string> unlockedRecipes = new List<string>();
+        public List<RecipeMasteryEntry> recipeMastery = new List<RecipeMasteryEntry>();
+
+        // World Clock (Minutes 0..1439, Day 1..N)
+        public int gameTimeMinutes = 480; // 08:00 AM inicial
+        public int gameDay = 1;
+        public List<string> dailyMenuSpecialRecipeIDs = new List<string>();
 
         // Placed Furniture & Layout
         public bool hasSavedFurnitureLayout = false;

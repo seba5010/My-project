@@ -66,9 +66,9 @@ namespace VillaDelChef.Inventory
             return inventory;
         }
 
-        public void AddItem(string itemID, int amount)
+        public bool AddItem(string itemID, int amount)
         {
-            if (string.IsNullOrEmpty(itemID) || amount <= 0) return;
+            if (string.IsNullOrEmpty(itemID) || amount <= 0) return false;
 
             if (inventory.ContainsKey(itemID))
             {
@@ -81,6 +81,7 @@ namespace VillaDelChef.Inventory
 
             SyncToSave();
             GameEvents.TriggerInventoryUpdated(itemID, inventory[itemID]);
+            return true;
         }
 
         public bool RemoveItem(string itemID, int amount)

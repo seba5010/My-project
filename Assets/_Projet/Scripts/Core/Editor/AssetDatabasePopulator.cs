@@ -231,6 +231,21 @@ namespace VillaDelChef.EditorTools
             var ingSalsaTartara = CreateOrUpdateIngredient("ing_salsa_tartara", "Salsa Tártara Casera", IngredientCategory.Aderezo, FindSpriteByName("ing_salsa_tartara") ?? ingEgg.icon, 15, 7, PreparationStage.MolidoProcesado, MeatType.None, PreservationState.Ambiente, true, 5);
             var ingAjiChileno = CreateOrUpdateIngredient("ing_aji_chileno", "Pasta de Ají Chileno", IngredientCategory.Aderezo, FindSpriteByName("ing_aji_chileno") ?? ingTomate.icon, 12, 6, PreparationStage.MolidoProcesado, MeatType.None, PreservationState.Ambiente, true, 5);
 
+            // INGREDIENTES PARA LA BIBLIOTECA GASTRONÓMICA CHILENA COMPLETA
+            var ingMariscos = CreateOrUpdateIngredient("ing_mariscos", "Surtido de Mariscos", IngredientCategory.Carnico, FindSpriteByName("ing_mariscos") ?? FindSpriteByName("88_salmon"), 24, 12, PreparationStage.EnteroCrudo, MeatType.Pescado);
+            var ingCamaron = CreateOrUpdateIngredient("ing_camaron", "Camarón Costero", IngredientCategory.Carnico, FindSpriteByName("ing_camaron") ?? FindSpriteByName("88_salmon"), 26, 13, PreparationStage.EnteroCrudo, MeatType.Pescado);
+            var ingCongrio = CreateOrUpdateIngredient("ing_congrio", "Congrio Colorado", IngredientCategory.Carnico, FindSpriteByName("ing_congrio") ?? FindSpriteByName("88_salmon"), 28, 14, PreparationStage.EnteroCrudo, MeatType.Pescado);
+            var ingJaiba = CreateOrUpdateIngredient("ing_jaiba", "Carne de Jaiba", IngredientCategory.Carnico, FindSpriteByName("ing_jaiba") ?? FindSpriteByName("88_salmon"), 30, 15, PreparationStage.EnteroCrudo, MeatType.Pescado);
+            var ingMachas = CreateOrUpdateIngredient("ing_machas", "Machas Frescas", IngredientCategory.Carnico, FindSpriteByName("ing_machas") ?? FindSpriteByName("88_salmon"), 27, 13, PreparationStage.EnteroCrudo, MeatType.Pescado);
+            var ingLonganiza = CreateOrUpdateIngredient("ing_longaniza", "Longaniza de Chillán", IngredientCategory.Carnico, FindSpriteByName("ing_longaniza") ?? ingVienesa.icon, 22, 11, PreparationStage.EnteroCrudo, MeatType.Cerdo);
+            var ingPrieta = CreateOrUpdateIngredient("ing_prieta", "Prieta Campesina", IngredientCategory.Carnico, FindSpriteByName("ing_prieta") ?? ingVienesa.icon, 20, 10, PreparationStage.EnteroCrudo, MeatType.Cerdo);
+            var ingLentejas = CreateOrUpdateIngredient("ing_lentejas", "Lentejas de Campo", IngredientCategory.Cultivable, FindSpriteByName("ing_lentejas") ?? ingPorotos.icon, 8, 4);
+            var ingZanahoria = CreateOrUpdateIngredient("ing_zanahoria", "Zanahoria Fresca", IngredientCategory.Cultivable, FindSpriteByName("ing_zanahoria") ?? ingPotato.icon, 6, 3);
+            var ingChancaca = CreateOrUpdateIngredient("ing_chancaca", "Chancaca Tradicional", IngredientCategory.Comprable, FindSpriteByName("ing_chancaca") ?? ingChocolate.icon, 10, 5);
+            var ingAzucar = CreateOrUpdateIngredient("ing_azucar", "Azúcar Blanca", IngredientCategory.Comprable, FindSpriteByName("ing_azucar") ?? ingFlour.icon, 6, 3);
+            var ingChucrut = CreateOrUpdateIngredient("ing_chucrut", "Chucrut en Conserva", IngredientCategory.Procesado, FindSpriteByName("ing_chucrut") ?? ingLettuce.icon, 8, 4);
+            var ingAlbahaca = CreateOrUpdateIngredient("ing_albahaca", "Albahaca Fresca", IngredientCategory.Cultivable, FindSpriteByName("ing_albahaca") ?? ingLettuce.icon, 5, 2);
+
             // ====================================================================
             // 1.3 CICLO ORGÁNICO & SUBPRODUCTOS DE PRESERVACIÓN
             // ====================================================================
@@ -319,79 +334,401 @@ namespace VillaDelChef.EditorTools
                 FindSpriteByName("102_waffle_dish"),
                 new[] { (ingDough, 1), (ingStrawberry, 1), (ingBanana, 1), (ingLeche, 1) });
 
-            // --- GASTRONOMÍA CHILENA TRADICIONAL & VARIANTES CULINARIAS ---
-            // Cazuela de Campo (Vacuno Cocido + Papa Cocida + Choclo Cocido)
-            CreateOrUpdateRecipe("rec_cazuela", "Cazuela de Campo Tradicional", StationType.Cocina, 18f, 240, 48,
-                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("32_curry"),
-                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("33_curry_dish"),
-                new[] { (ingVacunoCocido, 1), (ingPapaCocida, 1), (ingChocloCocido, 1), (ingZapallo, 1), (ingArroz, 1) });
-
-            // Pastel de Choclo en Greda (Pastelera + Pino + Huevo Cocido Duro)
-            CreateOrUpdateRecipe("rec_pastel_choclo", "Pastel de Choclo en Greda", StationType.Horno, 20f, 280, 55,
-                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("42_eggtart"),
-                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("43_eggtart_dish"),
-                new[] { (ingChocloPastelera, 2), (ingPinoCarne, 1), (ingHuevoCocido, 1) });
-
-            // Empanadas de Pino (Masa + Pino + Huevo Cocido Duro)
-            CreateOrUpdateRecipe("rec_empanada_pino", "Empanada de Pino al Horno", StationType.Horno, 15f, 190, 36,
-                FindSpriteByName("rec_empanada_pino") ?? FindSpriteByName("18_burrito"),
-                FindSpriteByName("rec_empanada_pino") ?? FindSpriteByName("19_burrito_dish"),
-                new[] { (ingMasaAmasada, 1), (ingPinoCarne, 1), (ingHuevoCocido, 1) });
-
-            // Charquicán con Huevo Frito (Vacuno Cocido + Papa Cocida + Sofrito Cebolla Frita + Huevo Frito)
-            CreateOrUpdateRecipe("rec_charquican", "Charquicán con Huevo Frito", StationType.Cocina, 16f, 220, 42,
-                FindSpriteByName("rec_charquican") ?? FindSpriteByName("73_omlet"),
-                FindSpriteByName("rec_charquican") ?? FindSpriteByName("74_omlet_dish"),
-                new[] { (ingVacunoCocido, 1), (ingPapaCocida, 1), (ingZapallo, 1), (ingHuevoFrito, 1), (ingCebollaFrita, 1) });
-
-            // Porotos Granados (Porotos + Choclo Cocido + Zapallo + Sofrito Cebolla Frita)
-            CreateOrUpdateRecipe("rec_porotos_granados", "Porotos Granados", StationType.Cocina, 19f, 250, 50,
-                FindSpriteByName("rec_porotos_granados") ?? FindSpriteByName("40_eggsalad"),
-                FindSpriteByName("rec_porotos_granados") ?? FindSpriteByName("41_eggsalad_bowl"),
-                new[] { (ingPorotos, 2), (ingChocloCocido, 1), (ingZapallo, 1), (ingCebollaFrita, 1) });
-
-            // Completo Italiano (Pan + Vienesa Cocida en Agua + Palta Molida + Tomate Picado + Mayonesa)
+            // --- GASTRONOMÍA CHILENA TRADICIONAL COMPLETA (50 PREPARACIONES DE REFERENCIA) ---
+            // 1. Completo italiano
             CreateOrUpdateRecipe("rec_completo_italiano", "Completo Italiano", StationType.Parrilla, 10f, 140, 28,
                 FindSpriteByName("rec_completo_italiano") ?? FindSpriteByName("54_hotdog"),
                 FindSpriteByName("rec_completo_italiano") ?? FindSpriteByName("56_hotdog_dish"),
-                new[] { (ingBread, 1), (ingVienesaCocida, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingMayonesa, 1) });
+                new[] { (ingBread, 1), (ingVienesaCocida, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingMayonesa, 1) },
+                null, 1, RecipeCategory.PlatoPrincipal, "Clásico completo chileno con vienesa, palta molida, tomate fresco y mayonesa casera.");
 
-            // Asado Parrillero Criollo (Vacuno Asado + Cerdo Asado + Tocino + Papa Asada a las Brasas + Pebre Chileno)
-            CreateOrUpdateRecipe("rec_asado_parrillero", "Asado Criollo a la Parrilla", StationType.Parrilla, 17f, 270, 52,
-                FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("95_steak"),
-                FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("96_steak_dish"),
-                new[] { (ingVacunoAsado, 1), (ingCerdoAsado, 1), (ingBacon, 1), (ingPapaAsada, 1), (ingPebre, 1) });
+            // 2. Completo dinámico
+            CreateOrUpdateRecipe("rec_completo_dinamico", "Completo Dinámico", StationType.Parrilla, 11f, 155, 30,
+                FindSpriteByName("rec_completo_dinamico") ?? FindSpriteByName("54_hotdog"),
+                FindSpriteByName("rec_completo_dinamico") ?? FindSpriteByName("56_hotdog_dish"),
+                new[] { (ingBread, 1), (ingVienesaCocida, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingChucrut, 1), (ingMayonesa, 1) },
+                null, 3, RecipeCategory.PlatoPrincipal, "Completo cargado con vienesa, palta, tomate, chucrut y mayonesa.");
 
-            // Mote con Huesillos
+            // 3. Completo completo
+            CreateOrUpdateRecipe("rec_completo_completo", "Completo Completo", StationType.Parrilla, 10f, 145, 29,
+                FindSpriteByName("rec_completo_completo") ?? FindSpriteByName("54_hotdog"),
+                FindSpriteByName("rec_completo_completo") ?? FindSpriteByName("56_hotdog_dish"),
+                new[] { (ingBread, 1), (ingVienesaCocida, 1), (ingTomatePicado, 1), (ingChucrut, 1), (ingMayonesa, 1) },
+                null, 2, RecipeCategory.PlatoPrincipal, "La fórmula tradicional con vienesa, tomate, chucrut crocante y mayonesa.");
+
+            // 4. As italiano
+            CreateOrUpdateRecipe("rec_as_italiano", "As Italiano", StationType.Parrilla, 11f, 160, 32,
+                FindSpriteByName("rec_as_italiano") ?? FindSpriteByName("54_hotdog"),
+                FindSpriteByName("rec_as_italiano") ?? FindSpriteByName("56_hotdog_dish"),
+                new[] { (ingBread, 1), (ingVacunoFrito, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingMayonesa, 1) },
+                null, 2, RecipeCategory.PlatoPrincipal, "Carne de vacuno salteada en pan de completo con palta y tomate fresco.");
+
+            // 5. Churrasco italiano
+            CreateOrUpdateRecipe("rec_churrasco_italiano", "Churrasco Italiano", StationType.Parrilla, 12f, 175, 35,
+                FindSpriteByName("rec_churrasco_italiano") ?? FindSpriteByName("15_burger"),
+                FindSpriteByName("rec_churrasco_italiano") ?? FindSpriteByName("16_burger_dish"),
+                new[] { (ingBread, 1), (ingVacunoAsado, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingMayonesa, 1) },
+                null, 4, RecipeCategory.PlatoPrincipal, "Finas láminas de vacuno a la plancha con suave palta y tomate en pan frica.");
+
+            // 6. Chacarero
+            CreateOrUpdateRecipe("rec_chacarero", "Chacarero Tradicional", StationType.Parrilla, 13f, 180, 36,
+                FindSpriteByName("rec_chacarero") ?? FindSpriteByName("15_burger"),
+                FindSpriteByName("rec_chacarero") ?? FindSpriteByName("16_burger_dish"),
+                new[] { (ingBread, 1), (ingVacunoAsado, 1), (ingPorotos, 1), (ingTomatePicado, 1), (ingAjiChileno, 1) },
+                null, 4, RecipeCategory.PlatoPrincipal, "Churrasco con porotos verdes, rodajas de tomate y ají verde.");
+
+            // 7. Barros Luco
+            CreateOrUpdateRecipe("rec_barros_luco", "Barros Luco", StationType.Parrilla, 10f, 165, 33,
+                FindSpriteByName("rec_barros_luco") ?? FindSpriteByName("15_burger"),
+                FindSpriteByName("rec_barros_luco") ?? FindSpriteByName("16_burger_dish"),
+                new[] { (ingBread, 1), (ingVacunoAsado, 1), (ingCheese, 2) },
+                null, 4, RecipeCategory.PlatoPrincipal, "Legendario sándwich de churrasco de vacuno caliente y queso derretido.");
+
+            // 8. Barros Jarpa
+            CreateOrUpdateRecipe("rec_barros_jarpa", "Barros Jarpa", StationType.Parrilla, 8f, 140, 28,
+                FindSpriteByName("rec_barros_jarpa") ?? FindSpriteByName("15_burger"),
+                FindSpriteByName("rec_barros_jarpa") ?? FindSpriteByName("16_burger_dish"),
+                new[] { (ingBread, 1), (ingCerdoCocido, 1), (ingCheese, 2) },
+                null, 3, RecipeCategory.PlatoPrincipal, "Tostón caliente con jamón o cerdo tierno y abundante queso fundido.");
+
+            // 9. Lomito italiano
+            CreateOrUpdateRecipe("rec_lomito_italiano", "Lomito Italiano", StationType.Parrilla, 12f, 175, 35,
+                FindSpriteByName("rec_lomito_italiano") ?? FindSpriteByName("15_burger"),
+                FindSpriteByName("rec_lomito_italiano") ?? FindSpriteByName("16_burger_dish"),
+                new[] { (ingBread, 1), (ingCerdoAsado, 1), (ingPaltaMolida, 1), (ingTomatePicado, 1), (ingMayonesa, 1) },
+                null, 5, RecipeCategory.PlatoPrincipal, "Jugoso lomo de cerdo asado en tajadas finas con palta, tomate y mayonesa.");
+
+            // 10. Ave palta
+            CreateOrUpdateRecipe("rec_ave_palta", "Ave Palta", StationType.Cocina, 9f, 150, 30,
+                FindSpriteByName("rec_ave_palta") ?? FindSpriteByName("15_burger"),
+                FindSpriteByName("rec_ave_palta") ?? FindSpriteByName("16_burger_dish"),
+                new[] { (ingBread, 1), (ingPolloDesmenuzado, 1), (ingPaltaMolida, 1), (ingMayonesa, 1) },
+                null, 3, RecipeCategory.PlatoPrincipal, "Pechuga de pollo desmenuzada mezclada con palta Hass y mayonesa casera.");
+
+            // 11. Empanada de pino
+            CreateOrUpdateRecipe("rec_empanada_pino", "Empanada de Pino al Horno", StationType.Horno, 15f, 190, 36,
+                FindSpriteByName("rec_empanada_pino") ?? FindSpriteByName("18_burrito"),
+                FindSpriteByName("rec_empanada_pino") ?? FindSpriteByName("19_burrito_dish"),
+                new[] { (ingMasaAmasada, 1), (ingPinoCarne, 1), (ingHuevoCocido, 1) },
+                null, 6, RecipeCategory.PlatoPrincipal, "Empanada dorada horneada, rellena de pino de carne, cebolla y huevo duro.");
+
+            // 12. Empanada de queso
+            CreateOrUpdateRecipe("rec_empanada_queso", "Empanada de Queso Frita", StationType.Freidora, 10f, 150, 30,
+                FindSpriteByName("rec_empanada_queso") ?? FindSpriteByName("18_burrito"),
+                FindSpriteByName("rec_empanada_queso") ?? FindSpriteByName("19_burrito_dish"),
+                new[] { (ingMasaAmasada, 1), (ingCheese, 2) },
+                null, 5, RecipeCategory.PlatoPrincipal, "Masa frita crujiente con relleno desbordante de queso fundido.");
+
+            // 13. Empanada de mariscos
+            CreateOrUpdateRecipe("rec_empanada_mariscos", "Empanada de Mariscos", StationType.Freidora, 12f, 210, 42,
+                FindSpriteByName("rec_empanada_mariscos") ?? FindSpriteByName("18_burrito"),
+                FindSpriteByName("rec_empanada_mariscos") ?? FindSpriteByName("19_burrito_dish"),
+                new[] { (ingMasaAmasada, 1), (ingMariscos, 1), (ingCebollaFrita, 1) },
+                null, 12, RecipeCategory.PlatoPrincipal, "Empanada marina frita con sofrito campesino y surtido de mariscos frescos.");
+
+            // 14. Empanada camarón queso
+            CreateOrUpdateRecipe("rec_empanada_camaron_queso", "Empanada Camarón Queso", StationType.Freidora, 11f, 220, 44,
+                FindSpriteByName("rec_empanada_camaron_queso") ?? FindSpriteByName("18_burrito"),
+                FindSpriteByName("rec_empanada_camaron_queso") ?? FindSpriteByName("19_burrito_dish"),
+                new[] { (ingMasaAmasada, 1), (ingCamaron, 1), (ingCheese, 1) },
+                null, 13, RecipeCategory.PlatoPrincipal, "Combinación costera de camarones seleccionados con queso caliente.");
+
+            // 15. Sopaipillas
+            CreateOrUpdateRecipe("rec_sopaipillas", "Sopaipillas Tradicionales", StationType.Freidora, 8f, 90, 18,
+                FindSpriteByName("rec_sopaipillas") ?? FindSpriteByName("77_potatochips"),
+                FindSpriteByName("rec_sopaipillas") ?? FindSpriteByName("77_potatochips"),
+                new[] { (ingFlourConPolvo, 1), (ingZapalloLavado, 1) },
+                null, 2, RecipeCategory.Acompanamiento, "Masa frita con puré de zapallo camote, crujiente por fuera y tierna por dentro.");
+
+            // 16. Sopaipillas pasadas
+            CreateOrUpdateRecipe("rec_sopaipillas_pasadas", "Sopaipillas Pasadas", StationType.Cocina, 12f, 130, 26,
+                FindSpriteByName("rec_sopaipillas_pasadas") ?? FindSpriteByName("59_jelly"),
+                FindSpriteByName("rec_sopaipillas_pasadas") ?? FindSpriteByName("60_jelly_dish"),
+                new[] { (ingFlourConPolvo, 1), (ingZapalloLavado, 1), (ingChancaca, 1) },
+                null, 3, RecipeCategory.Postre, "Sopaipillas bañadas en almíbar caliente de chancaca, naranja y canela.");
+
+            // 17. Pan amasado
+            CreateOrUpdateRecipe("rec_pan_amasado", "Pan Amasado Calentito", StationType.Horno, 10f, 70, 15,
+                FindSpriteByName("rec_pan_amasado") ?? FindSpriteByName("65_loafbread"),
+                FindSpriteByName("rec_pan_amasado") ?? FindSpriteByName("65_loafbread"),
+                new[] { (ingFlourConPolvo, 1), (ingLeche, 1) },
+                null, 1, RecipeCategory.Acompanamiento, "Pan rústico recién salido del horno de greda con miga tierna y corteza dorada.");
+
+            // 18. Hallulla
+            CreateOrUpdateRecipe("rec_hallulla", "Hallulla Tradicional", StationType.Horno, 9f, 65, 14,
+                FindSpriteByName("rec_hallulla") ?? FindSpriteByName("65_loafbread"),
+                FindSpriteByName("rec_hallulla") ?? FindSpriteByName("65_loafbread"),
+                new[] { (ingFlour, 1), (ingLeche, 1) },
+                null, 1, RecipeCategory.Acompanamiento, "Pan plano chileno punteado, ideal para acompañar la once o el desayuno.");
+
+            // 19. Dobladitas
+            CreateOrUpdateRecipe("rec_dobladitas", "Dobladitas Criollas", StationType.Horno, 9f, 75, 16,
+                FindSpriteByName("rec_dobladitas") ?? FindSpriteByName("65_loafbread"),
+                FindSpriteByName("rec_dobladitas") ?? FindSpriteByName("65_loafbread"),
+                new[] { (ingFlourConPolvo, 1), (ingLeche, 1) },
+                null, 2, RecipeCategory.Acompanamiento, "Hojaldre tradicional doblado en cuatro partes con brillo dorado.");
+
+            // 20. Cazuela de vacuno (con alias rec_cazuela)
+            CreateOrUpdateRecipe("rec_cazuela_vacuno", "Cazuela de Vacuno", StationType.Cocina, 18f, 240, 48,
+                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingVacunoCocido, 1), (ingPapaCocida, 1), (ingChocloCocido, 1), (ingZapallo, 1), (ingArroz, 1) },
+                null, 8, RecipeCategory.PlatoPrincipal, "Sopa reconstituyente con carne de vacuno de olla, papa, choclo y zapallo.");
+            CreateOrUpdateRecipe("rec_cazuela", "Cazuela de Campo Tradicional", StationType.Cocina, 18f, 240, 48,
+                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_cazuela") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingVacunoCocido, 1), (ingPapaCocida, 1), (ingChocloCocido, 1), (ingZapallo, 1), (ingArroz, 1) },
+                null, 8, RecipeCategory.PlatoPrincipal, "Cazuela clásica de campo.");
+
+            // 21. Cazuela de pollo
+            CreateOrUpdateRecipe("rec_cazuela_pollo", "Cazuela de Pollo de Campo", StationType.Cocina, 17f, 220, 44,
+                FindSpriteByName("rec_cazuela_pollo") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_cazuela_pollo") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingPolloCocido, 1), (ingPapaCocida, 1), (ingChocloCocido, 1), (ingZapallo, 1), (ingArroz, 1) },
+                null, 7, RecipeCategory.PlatoPrincipal, "Cazuela casera de presa de pollo con verduras de la huerta y caldo claro.");
+
+            // 22. Carbonada
+            CreateOrUpdateRecipe("rec_carbonada", "Carbonada Casera", StationType.Cocina, 15f, 210, 42,
+                FindSpriteByName("rec_carbonada") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_carbonada") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingVacunoPicado, 1), (ingPapaCocida, 1), (ingZapallo, 1), (ingArroz, 1), (ingZanahoria, 1) },
+                null, 6, RecipeCategory.PlatoPrincipal, "Guiso espeso de carne picada en cubitos finos, verduras y arroz graneado.");
+
+            // 23. Charquicán
+            CreateOrUpdateRecipe("rec_charquican", "Charquicán Campesino", StationType.Cocina, 15f, 200, 40,
+                FindSpriteByName("rec_charquican") ?? FindSpriteByName("73_omlet"),
+                FindSpriteByName("rec_charquican") ?? FindSpriteByName("74_omlet_dish"),
+                new[] { (ingVacunoCocido, 1), (ingPapaCocida, 1), (ingZapallo, 1), (ingCebollaFrita, 1) },
+                null, 7, RecipeCategory.PlatoPrincipal, "Puré rústico de papas y zapallo chancado con carne desmenuzada y sofrito.");
+
+            // 24. Charquicán con huevo
+            CreateOrUpdateRecipe("rec_charquican_con_huevo", "Charquicán con Huevo Frito", StationType.Cocina, 16f, 220, 42,
+                FindSpriteByName("rec_charquican") ?? FindSpriteByName("73_omlet"),
+                FindSpriteByName("rec_charquican") ?? FindSpriteByName("74_omlet_dish"),
+                new[] { (ingVacunoCocido, 1), (ingPapaCocida, 1), (ingZapallo, 1), (ingHuevoFrito, 1), (ingCebollaFrita, 1) },
+                null, 7, RecipeCategory.PlatoPrincipal, "Charquicán tradicional coronado con un huevo frito a la sartén.");
+
+            // 25. Porotos con riendas
+            CreateOrUpdateRecipe("rec_porotos_con_riendas", "Porotos con Riendas", StationType.Cocina, 18f, 240, 48,
+                FindSpriteByName("rec_porotos_con_riendas") ?? FindSpriteByName("40_eggsalad"),
+                FindSpriteByName("rec_porotos_con_riendas") ?? FindSpriteByName("41_eggsalad_bowl"),
+                new[] { (ingPorotos, 1), (ingFideosRamen, 1), (ingZapallo, 1), (ingLonganiza, 1) },
+                null, 9, RecipeCategory.PlatoPrincipal, "Plato invernal de porotos cocidos a fuego lento con tallarines y rodajas de longaniza.");
+
+            // 26. Porotos granados
+            CreateOrUpdateRecipe("rec_porotos_granados", "Porotos Granados con Mazamorra", StationType.Cocina, 19f, 250, 50,
+                FindSpriteByName("rec_porotos_granados") ?? FindSpriteByName("40_eggsalad"),
+                FindSpriteByName("rec_porotos_granados") ?? FindSpriteByName("41_eggsalad_bowl"),
+                new[] { (ingPorotos, 2), (ingChocloCocido, 1), (ingZapallo, 1), (ingCebollaFrita, 1) },
+                null, 8, RecipeCategory.PlatoPrincipal, "Plato veraniego de porotos frescos con mazamorra de choclo tierno y albahaca.");
+
+            // 27. Lentejas con longaniza
+            CreateOrUpdateRecipe("rec_lentejas_con_longaniza", "Lentejas con Longaniza", StationType.Cocina, 17f, 230, 46,
+                FindSpriteByName("rec_lentejas_con_longaniza") ?? FindSpriteByName("40_eggsalad"),
+                FindSpriteByName("rec_lentejas_con_longaniza") ?? FindSpriteByName("41_eggsalad_bowl"),
+                new[] { (ingLentejas, 1), (ingLonganiza, 1), (ingArroz, 1), (ingZapallo, 1) },
+                null, 10, RecipeCategory.PlatoPrincipal, "Guiso caliente de lentejas de campo cocidas con longaniza y arroz.");
+
+            // 28. Pastel de choclo (con alias rec_pastel_choclo)
+            CreateOrUpdateRecipe("rec_pastel_de_choclo", "Pastel de Choclo en Greda", StationType.Horno, 20f, 280, 55,
+                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("42_eggtart"),
+                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("43_eggtart_dish"),
+                new[] { (ingChocloPastelera, 2), (ingPinoCarne, 1), (ingHuevoCocido, 1) },
+                null, 10, RecipeCategory.PlatoPrincipal, "Pastelera dulce gratinada al horno sobre pino de carne, pollo y huevo duro.");
+            CreateOrUpdateRecipe("rec_pastel_choclo", "Pastel de Choclo en Greda", StationType.Horno, 20f, 280, 55,
+                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("42_eggtart"),
+                FindSpriteByName("rec_pastel_choclo") ?? FindSpriteByName("43_eggtart_dish"),
+                new[] { (ingChocloPastelera, 2), (ingPinoCarne, 1), (ingHuevoCocido, 1) },
+                null, 10, RecipeCategory.PlatoPrincipal, "Pastel de choclo en paila de greda.");
+
+            // 29. Humitas
+            CreateOrUpdateRecipe("rec_humitas", "Humitas Chilenas con Albahaca", StationType.Cocina, 16f, 210, 42,
+                FindSpriteByName("rec_humitas") ?? FindSpriteByName("18_burrito"),
+                FindSpriteByName("rec_humitas") ?? FindSpriteByName("19_burrito_dish"),
+                new[] { (ingChocloPastelera, 2), (ingCebollaFrita, 1), (ingAlbahaca, 1) },
+                null, 10, RecipeCategory.PlatoPrincipal, "Pasta de choclo fresco aliñada con albahaca y cebolla, envuelta en hojas de choclo.");
+
+            // 30. Tomaticán
+            CreateOrUpdateRecipe("rec_tomatican", "Tomaticán de Campo", StationType.Cocina, 14f, 195, 39,
+                FindSpriteByName("rec_tomatican") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_tomatican") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingTomatePicado, 2), (ingChocloCocido, 1), (ingVacunoPicado, 1), (ingCebollaPicada, 1) },
+                null, 8, RecipeCategory.PlatoPrincipal, "Guiso veraniego de tomates maduros, choclo tierno y posta de vacuno salteada.");
+
+            // 31. Pantrucas
+            CreateOrUpdateRecipe("rec_pantrucas", "Pantrucas Criollas", StationType.Cocina, 15f, 200, 40,
+                FindSpriteByName("rec_pantrucas") ?? FindSpriteByName("32_curry"),
+                FindSpriteByName("rec_pantrucas") ?? FindSpriteByName("33_curry_dish"),
+                new[] { (ingCaldo, 1), (ingFlour, 1), (ingHuevoCocido, 1), (ingCebollaPicada, 1) },
+                null, 9, RecipeCategory.PlatoPrincipal, "Caldo sustancioso con tiritas de masa fina cortadas a mano y huevo escalfado.");
+
+            // 32. Caldillo de congrio
+            CreateOrUpdateRecipe("rec_caldillo_de_congrio", "Caldillo de Congrio", StationType.Cocina, 19f, 270, 54,
+                FindSpriteByName("rec_caldillo_de_congrio") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("rec_caldillo_de_congrio") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingCongrio, 1), (ingTomatePicado, 1), (ingCebollaPicada, 1), (ingCaldo, 1) },
+                null, 13, RecipeCategory.PlatoPrincipal, "Famoso caldo nerudiano de congrio colorado con cebolla frita y tomate fresco.");
+
+            // 33. Paila marina
+            CreateOrUpdateRecipe("rec_paila_marina", "Paila Marina Tradicional", StationType.Cocina, 20f, 290, 58,
+                FindSpriteByName("rec_paila_marina") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("rec_paila_marina") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingMariscos, 2), (ingSalmonCocido, 1), (ingCaldo, 1) },
+                null, 14, RecipeCategory.PlatoPrincipal, "Sopa caliente de mariscos surtidos, pescado fresco y caldo reconfortante en paila.");
+
+            // 34. Chupe de jaiba
+            CreateOrUpdateRecipe("rec_chupe_de_jaiba", "Chupe de Jaiba Gratinado", StationType.Horno, 20f, 310, 62,
+                FindSpriteByName("rec_chupe_de_jaiba") ?? FindSpriteByName("42_eggtart"),
+                FindSpriteByName("rec_chupe_de_jaiba") ?? FindSpriteByName("43_eggtart_dish"),
+                new[] { (ingJaiba, 2), (ingBread, 1), (ingLeche, 1), (ingCheese, 1) },
+                null, 15, RecipeCategory.PlatoPrincipal, "Crema horneada de carne de jaiba desmenuzada con miga de pan, leche y queso.");
+
+            // 35. Machas a la parmesana
+            CreateOrUpdateRecipe("rec_machas_a_la_parmesana", "Machas a la Parmesana", StationType.Horno, 15f, 280, 56,
+                FindSpriteByName("rec_machas_a_la_parmesana") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("rec_machas_a_la_parmesana") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingMachas, 2), (ingCheese, 2) },
+                null, 14, RecipeCategory.PlatoPrincipal, "Lenguas de machas frescas en su concha gratinadas con abundante queso parmesano.");
+
+            // 36. Curanto en olla
+            CreateOrUpdateRecipe("rec_curanto_en_olla", "Curanto en Olla (Pulmay)", StationType.Cocina, 22f, 340, 68,
+                FindSpriteByName("rec_curanto_en_olla") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("rec_curanto_en_olla") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingMariscos, 1), (ingCerdoCocido, 1), (ingLonganiza, 1), (ingPapaCocida, 1) },
+                null, 15, RecipeCategory.PlatoPrincipal, "Festín chilote al vapor de olla con mariscos, costilla ahumada, longaniza y papas.");
+
+            // 37. Pulmay
+            CreateOrUpdateRecipe("rec_pulmay", "Pulmay Costero", StationType.Cocina, 22f, 330, 66,
+                FindSpriteByName("rec_pulmay") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("rec_pulmay") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingMariscos, 1), (ingPolloCocido, 1), (ingLonganiza, 1), (ingCaldo, 1) },
+                null, 15, RecipeCategory.PlatoPrincipal, "Variante sureña de curanto cocida en olla con pollo, mariscos y caldo concentrado.");
+
+            // 38. Milcao
+            CreateOrUpdateRecipe("rec_milcao", "Milcao Frito Chilote", StationType.Freidora, 12f, 170, 34,
+                FindSpriteByName("rec_milcao") ?? FindSpriteByName("77_potatochips"),
+                FindSpriteByName("rec_milcao") ?? FindSpriteByName("77_potatochips"),
+                new[] { (ingPapaCocida, 2), (ingCerdoFrito, 1) },
+                null, 11, RecipeCategory.PlatoPrincipal, "Tortilla chilota elaborada con mezcla de papas crudas ralladas, cocidas y chicharrones.");
+
+            // 39. Chapaleles
+            CreateOrUpdateRecipe("rec_chapaleles", "Chapaleles Chiloé", StationType.Cocina, 12f, 160, 32,
+                FindSpriteByName("rec_chapaleles") ?? FindSpriteByName("65_loafbread"),
+                FindSpriteByName("rec_chapaleles") ?? FindSpriteByName("65_loafbread"),
+                new[] { (ingPapaCocida, 2), (ingFlour, 1) },
+                null, 12, RecipeCategory.Acompanamiento, "Masa tradicional chilota a base de papa cocida molida y harina.");
+
+            // 40. Prietas con papas
+            CreateOrUpdateRecipe("rec_prietas_con_papas", "Prietas con Papas Cocidas", StationType.Parrilla, 14f, 210, 42,
+                FindSpriteByName("rec_prietas_con_papas") ?? FindSpriteByName("54_hotdog"),
+                FindSpriteByName("rec_prietas_con_papas") ?? FindSpriteByName("56_hotdog_dish"),
+                new[] { (ingPrieta, 2), (ingPapaCocida, 1) },
+                null, 10, RecipeCategory.PlatoPrincipal, "Prietas campesinas a la parrilla acompañadas de papas cocidas al vapor.");
+
+            // 41. Longaniza con papas
+            CreateOrUpdateRecipe("rec_longaniza_con_papas", "Longaniza con Papas y Pebre", StationType.Parrilla, 13f, 200, 40,
+                FindSpriteByName("rec_longaniza_con_papas") ?? FindSpriteByName("54_hotdog"),
+                FindSpriteByName("rec_longaniza_con_papas") ?? FindSpriteByName("56_hotdog_dish"),
+                new[] { (ingLonganiza, 2), (ingPapaCocida, 1), (ingPebre, 1) },
+                null, 9, RecipeCategory.PlatoPrincipal, "Longaniza chillaneja asada servida con papas cocidas y pebre cuchareado.");
+
+            // 42. Anticuchos
+            CreateOrUpdateRecipe("rec_anticuchos", "Anticuchos Parrilleros Criollos", StationType.Parrilla, 15f, 250, 50,
+                FindSpriteByName("rec_anticuchos") ?? FindSpriteByName("95_steak"),
+                FindSpriteByName("rec_anticuchos") ?? FindSpriteByName("96_steak_dish"),
+                new[] { (ingVacunoAsado, 1), (ingCerdoAsado, 1), (ingLonganiza, 1), (ingCebollaAsada, 1) },
+                null, 11, RecipeCategory.PlatoPrincipal, "Fierritos dieciocheros con trozos de vacuno, cerdo, longaniza y cebolla asada.");
+
+            // 43. Costillar de cerdo
+            CreateOrUpdateRecipe("rec_costillar_de_cerdo", "Costillar de Cerdo al Horno", StationType.Horno, 18f, 270, 54,
+                FindSpriteByName("rec_costillar_de_cerdo") ?? FindSpriteByName("95_steak"),
+                FindSpriteByName("rec_costillar_de_cerdo") ?? FindSpriteByName("96_steak_dish"),
+                new[] { (ingCerdoAsado, 2), (ingAjiChileno, 1), (ingPapaCocida, 1) },
+                null, 11, RecipeCategory.PlatoPrincipal, "Costillar de cerdo macerado en pasta de ají chileno horneado con papas.");
+
+            // 44. Ensalada chilena
+            CreateOrUpdateRecipe("rec_ensalada_chilena", "Ensalada Chilena Fresca", StationType.Cocina, 8f, 90, 18,
+                FindSpriteByName("rec_ensalada_chilena") ?? FindSpriteByName("40_eggsalad"),
+                FindSpriteByName("rec_ensalada_chilena") ?? FindSpriteByName("41_eggsalad_bowl"),
+                new[] { (ingTomatePicado, 2), (ingCebollaPicada, 1) },
+                null, 1, RecipeCategory.Acompanamiento, "Ensalada fresca de tomates en gajos con cebolla en pluma lavada.");
+
+            // 45. Pebre
+            CreateOrUpdateRecipe("rec_pebre", "Pebre Cuchareado", StationType.Cocina, 7f, 80, 16,
+                FindSpriteByName("ing_pebre") ?? FindSpriteByName("rec_pebre"),
+                FindSpriteByName("ing_pebre") ?? FindSpriteByName("rec_pebre"),
+                new[] { (ingTomatePicado, 1), (ingCebollaPicada, 1), (ingAjiChileno, 1) },
+                null, 1, RecipeCategory.Acompanamiento, "Aderezo campesino infaltable con tomate, cebolla, cilantro y ají verde.");
+
+            // 46. Mote con huesillos (con alias rec_mote_huesillos)
+            CreateOrUpdateRecipe("rec_mote_con_huesillos", "Mote con Huesillos Helado", StationType.Cocina, 11f, 160, 30,
+                FindSpriteByName("rec_mote_huesillos") ?? FindSpriteByName("59_jelly"),
+                FindSpriteByName("rec_mote_huesillos") ?? FindSpriteByName("60_jelly_dish"),
+                new[] { (ingMote, 1), (ingHuesillo, 1) },
+                null, 5, RecipeCategory.Bebida, "Bebida refrescante dulce con jugo acaramelado, huesillos secos hidratados y mote de trigo.");
             CreateOrUpdateRecipe("rec_mote_huesillos", "Mote con Huesillos Helado", StationType.Cocina, 11f, 160, 30,
                 FindSpriteByName("rec_mote_huesillos") ?? FindSpriteByName("59_jelly"),
                 FindSpriteByName("rec_mote_huesillos") ?? FindSpriteByName("60_jelly_dish"),
-                new[] { (ingMote, 1), (ingHuesillo, 1) });
+                new[] { (ingMote, 1), (ingHuesillo, 1) },
+                null, 5, RecipeCategory.Bebida, "Mote con huesillos helado.");
 
-            // Pescado Frito Crocante con Papas Fritas y Tártara (Pescado Frito + Papa Frita + Salsa Tártara)
-            CreateOrUpdateRecipe("rec_pescado_frito", "Pescado Frito con Papas Fritas", StationType.Freidora, 14f, 230, 45,
-                FindSpriteByName("ing_pescado_frito") ?? FindSpriteByName("88_salmon"),
-                FindSpriteByName("ing_pescado_frito") ?? FindSpriteByName("88_salmon"),
-                new[] { (ingPescadoFrito, 1), (ingPapaFrita, 1), (ingSalsaTartara, 1), (ingTomatePicado, 1) });
+            // 47. Leche asada
+            CreateOrUpdateRecipe("rec_leche_asada", "Leche Asada Casera", StationType.Horno, 15f, 180, 36,
+                FindSpriteByName("rec_leche_asada") ?? FindSpriteByName("90_strawberrycake"),
+                FindSpriteByName("rec_leche_asada") ?? FindSpriteByName("91_strawberrycake_dish"),
+                new[] { (ingLeche, 2), (ingEgg, 2), (ingAzucar, 1) },
+                null, 5, RecipeCategory.Postre, "Postre tradicional de leche, huevos y caramelo horneado hasta dorar su capa superior.");
 
-            // Salmón a la Plancha Grill con Papa Asada (Salmón Asado + Papa Asada + Ensalada)
-            CreateOrUpdateRecipe("rec_salmon_grill", "Salmón Grill con Papa Asada", StationType.Parrilla, 15f, 255, 48,
-                FindSpriteByName("ing_salmon_asado") ?? FindSpriteByName("88_salmon"),
-                FindSpriteByName("ing_salmon_asado") ?? FindSpriteByName("88_salmon"),
-                new[] { (ingSalmonAsado, 1), (ingPapaAsada, 1), (ingLettuce, 1) });
+            // 48. Arroz con leche
+            CreateOrUpdateRecipe("rec_arroz_con_leche", "Arroz con Leche Cremoso", StationType.Cocina, 12f, 150, 30,
+                FindSpriteByName("rec_arroz_con_leche") ?? FindSpriteByName("59_jelly"),
+                FindSpriteByName("rec_arroz_con_leche") ?? FindSpriteByName("60_jelly_dish"),
+                new[] { (ingArroz, 1), (ingLeche, 2), (ingAzucar, 1) },
+                null, 4, RecipeCategory.Postre, "Postre tibio o frío de arroz cocido lentamente en leche aromatizada con canela.");
 
-            // Pollo Frito Crujiente con Papas (Pollo Frito + Papa Frita)
-            CreateOrUpdateRecipe("rec_pollo_frito", "Pollo Frito Crujiente", StationType.Freidora, 13f, 210, 42,
-                FindSpriteByName("ing_pollo_frito") ?? FindSpriteByName("chicken_drumstick_cooked"),
-                FindSpriteByName("ing_pollo_frito") ?? FindSpriteByName("chicken_drumstick_cooked"),
-                new[] { (ingPolloFrito, 1), (ingPapaFrita, 1) });
+            // 49. Kuchen de manzana
+            CreateOrUpdateRecipe("rec_kuchen_de_manzana", "Kuchen de Manzana Sureño", StationType.Horno, 18f, 230, 46,
+                FindSpriteByName("rec_kuchen_de_manzana") ?? FindSpriteByName("90_strawberrycake"),
+                FindSpriteByName("rec_kuchen_de_manzana") ?? FindSpriteByName("91_strawberrycake_dish"),
+                new[] { (ingApple, 2), (ingDough, 1), (ingLeche, 1), (ingEgg, 1) },
+                null, 12, RecipeCategory.Postre, "Tarta dulce sureña con base crujiente, láminas de manzana y crema pastelera horneada.");
 
-            // Roscas Dulces Tradicionales (Freidora: Harina con Polvos de Hornear + Huevo + Leche + Limón)
+            // 50. Calzones rotos (con alias rec_roscas)
+            CreateOrUpdateRecipe("rec_calzones_rotos", "Calzones Rotos Tradicionales", StationType.Freidora, 10f, 155, 32,
+                FindSpriteByName("rec_roscas"),
+                FindSpriteByName("rec_roscas_dish"),
+                new[] { (ingFlourConPolvo, 1), (ingEgg, 1), (ingAzucar, 1), (ingLemon, 1) },
+                FindSpriteByName("prep_roscas"), 6, RecipeCategory.Postre, "Masitas fritas dobladas con toque de limón, espolvoreadas con azúcar flor.");
             CreateOrUpdateRecipe("rec_roscas", "Roscas Dulces Tradicionales", StationType.Freidora, 10f, 155, 32,
                 FindSpriteByName("rec_roscas"),
                 FindSpriteByName("rec_roscas_dish"),
                 new[] { (ingFlourConPolvo, 1), (ingEgg, 1), (ingLeche, 1), (ingLemon, 1) },
-                FindSpriteByName("prep_roscas"));
+                FindSpriteByName("prep_roscas"), 6, RecipeCategory.Postre, "Roscas dulces tradicionales.");
+
+            // RECETAS CLÁSICAS ADICIONALES (RETROCOMPATIBILIDAD)
+            CreateOrUpdateRecipe("rec_asado_parrillero", "Asado Criollo a la Parrilla", StationType.Parrilla, 17f, 270, 52,
+                FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("95_steak"),
+                FindSpriteByName("rec_asado_parrillero") ?? FindSpriteByName("96_steak_dish"),
+                new[] { (ingVacunoAsado, 1), (ingCerdoAsado, 1), (ingBacon, 1), (ingPapaAsada, 1), (ingPebre, 1) },
+                null, 8, RecipeCategory.PlatoPrincipal, "Cortes selectos asados a la parrilla con papas asadas.");
+
+            CreateOrUpdateRecipe("rec_pescado_frito", "Pescado Frito con Papas Fritas", StationType.Freidora, 14f, 230, 45,
+                FindSpriteByName("ing_pescado_frito") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("ing_pescado_frito") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingPescadoFrito, 1), (ingPapaFrita, 1), (ingSalsaTartara, 1), (ingTomatePicado, 1) },
+                null, 7, RecipeCategory.PlatoPrincipal, "Pescado frito crujiente con papas y salsa tártara.");
+
+            CreateOrUpdateRecipe("rec_salmon_grill", "Salmón Grill con Papa Asada", StationType.Parrilla, 15f, 255, 48,
+                FindSpriteByName("ing_salmon_asado") ?? FindSpriteByName("88_salmon"),
+                FindSpriteByName("ing_salmon_asado") ?? FindSpriteByName("88_salmon"),
+                new[] { (ingSalmonAsado, 1), (ingPapaAsada, 1), (ingLettuce, 1) },
+                null, 9, RecipeCategory.PlatoPrincipal, "Salmón a la plancha grill con ensalada.");
+
+            CreateOrUpdateRecipe("rec_pollo_frito", "Pollo Frito Crujiente", StationType.Freidora, 13f, 210, 42,
+                FindSpriteByName("ing_pollo_frito") ?? FindSpriteByName("chicken_drumstick_cooked"),
+                FindSpriteByName("ing_pollo_frito") ?? FindSpriteByName("chicken_drumstick_cooked"),
+                new[] { (ingPolloFrito, 1), (ingPapaFrita, 1) },
+                null, 5, RecipeCategory.PlatoPrincipal, "Presas de pollo frito con papas fritas.");
 
             // 4. CULTIVOS EXTERIORES
             CreateOrUpdateCrop("crop_strawberry", "Sembradero de Frutillas", 60f, ingStrawberry, 4, 15,
@@ -907,7 +1244,7 @@ namespace VillaDelChef.EditorTools
             return so;
         }
 
-        private static RecipeSO CreateOrUpdateRecipe(string id, string name, StationType station, float cookTime, int sellPrice, int xp, Sprite icon, Sprite dishSprite, (IngredientSO ing, int count)[] ingredients, Sprite prepSprite = null)
+        private static RecipeSO CreateOrUpdateRecipe(string id, string name, StationType station, float cookTime, int sellPrice, int xp, Sprite icon, Sprite dishSprite, (IngredientSO ing, int count)[] ingredients, Sprite prepSprite = null, int unlockLevel = 1, RecipeCategory category = RecipeCategory.PlatoPrincipal, string desc = "")
         {
             string path = $"Assets/_Projet/Resources/Recipes/{id}.asset";
             RecipeSO so = AssetDatabase.LoadAssetAtPath<RecipeSO>(path);
@@ -922,6 +1259,9 @@ namespace VillaDelChef.EditorTools
             so.cookTimeSeconds = cookTime;
             so.sellPrice = sellPrice;
             so.experienceReward = xp;
+            so.unlockLevel = unlockLevel;
+            so.category = category;
+            so.description = !string.IsNullOrEmpty(desc) ? desc : name;
             so.icon = icon;
             string cleanId = id.Replace("rec_", "");
             so.cookingPhaseSprite = prepSprite != null ? prepSprite : (FindSpriteByName($"prep_{cleanId}") ?? icon);

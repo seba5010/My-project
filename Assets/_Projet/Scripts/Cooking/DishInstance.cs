@@ -11,6 +11,7 @@ namespace VillaDelChef.Cooking
         public bool isCooked = true;
         [System.NonSerialized] public object targetCustomer;
         [System.NonSerialized] public object targetTable;
+        [System.NonSerialized] public object targetDinerOrder;
         [System.NonSerialized] public bool isReserved = false;
 
         [Header("Aderezos & Condimentos")]

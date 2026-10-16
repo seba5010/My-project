@@ -3,6 +3,7 @@ using VillaDelChef.Building;
 using VillaDelChef.Core;
 using VillaDelChef.Interaction;
 using VillaDelChef.Inventory;
+using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
@@ -90,9 +91,18 @@ namespace VillaDelChef.Cooking
 
             long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
-            for (int i = 0; i < allActiveStations.Count; i++)
+            var candidateStations = new System.Collections.Generic.List<CookingStation>(allActiveStations);
+            if (VillaDelChef.Building.BuildManager.Instance != null && VillaDelChef.Building.BuildManager.Instance.MovingObject is CookingStation movingStation)
             {
-                var s = allActiveStations[i];
+                if (!candidateStations.Contains(movingStation))
+                {
+                    candidateStations.Add(movingStation);
+                }
+            }
+
+            for (int i = 0; i < candidateStations.Count; i++)
+            {
+                var s = candidateStations[i];
                 if (s != null && s.currentState != StationState.Idle && s.currentRecipe != null)
                 {
                     long elapsedSec = (long)Mathf.Floor(s.currentCookTimer);
@@ -127,10 +137,32 @@ namespace VillaDelChef.Cooking
                     currentRecipe = recipe;
                     totalCookTime = recipe.cookTimeSeconds > 0 ? recipe.cookTimeSeconds : entry.totalTimer;
 
-                    long offlineSec = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
-                    float effectiveTimer = entry.currentTimer + (entry.isCooking ? offlineSec : 0);
+                    long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                    bool isFinished = entry.isReadyToCollect;
+                    float effectiveTimer = entry.currentTimer;
 
-                    if (entry.isReadyToCollect || effectiveTimer >= totalCookTime)
+                    // A12: Evaluación temporal por timestamp UTC absoluto para inmunidad a recargas desde menú
+                    if (entry.finishTimestampSeconds > 0)
+                    {
+                        if (now >= entry.finishTimestampSeconds)
+                        {
+                            isFinished = true;
+                            effectiveTimer = totalCookTime;
+                        }
+                        else
+                        {
+                            float remaining = entry.finishTimestampSeconds - now;
+                            effectiveTimer = Mathf.Clamp(totalCookTime - remaining, 0f, totalCookTime);
+                        }
+                    }
+                    else
+                    {
+                        long offlineSec = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
+                        effectiveTimer = entry.currentTimer + (entry.isCooking ? offlineSec : 0);
+                        if (effectiveTimer >= totalCookTime) isFinished = true;
+                    }
+
+                    if (isFinished)
                     {
                         currentCookTimer = totalCookTime;
                         RestoreReadyDish(recipe);
@@ -257,6 +289,13 @@ namespace VillaDelChef.Cooking
 
             currentRecipe = recipe;
             totalCookTime = recipe.cookTimeSeconds;
+
+            // Bonificación de Maestría Culinaria ★★☆☆☆ (Conocedor): -5% tiempo de cocción
+            if (RecipeMasteryManager.Instance != null && RecipeMasteryManager.Instance.GetStars(recipe.recipeID) >= 2)
+            {
+                totalCookTime = Mathf.Max(1f, totalCookTime * RecipeMasteryManager.Instance.GetCookTimeMultiplier(recipe.recipeID));
+            }
+
             currentCookTimer = 0f;
             currentState = StationState.Cooking;
 
@@ -300,8 +339,30 @@ namespace VillaDelChef.Cooking
             if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
             {
                 string finishedName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
+                RecipeSO collectedRecipe = currentRecipe;
+
+                // Entrega del plato principal al mostrador
                 DeliveryCounter.Instance.AddDish(finishedDish);
                 finishedDish = null;
+
+                // Bonificación de Maestría Culinaria ★★★☆☆ (Experimentado): Porción adicional si hay capacidad en el mostrador
+                if (collectedRecipe != null && RecipeMasteryManager.Instance != null && RecipeMasteryManager.Instance.HasBonusPortion(collectedRecipe.recipeID))
+                {
+                    if (DeliveryCounter.Instance.HasSpace())
+                    {
+                        GameObject bonusDishGO = new GameObject($"Dish_{collectedRecipe.recipeName}_Bonus");
+                        bonusDishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
+                        DishInstance bonusDish = bonusDishGO.AddComponent<DishInstance>();
+                        bonusDish.Setup(collectedRecipe);
+                        DeliveryCounter.Instance.AddDish(bonusDish);
+                        FloatingTextManager.Instance?.ShowSuccess("⭐ ¡Porción Extra de Maestría!", transform.position + Vector3.up * 1.5f);
+                    }
+                    else
+                    {
+                        FloatingTextManager.Instance?.ShowWarning("⚠️ Mostrador sin espacio para porción extra de maestría", transform.position + Vector3.up * 1.5f);
+                    }
+                }
+
                 currentState = StationState.Idle;
                 currentRecipe = null;
                 if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);

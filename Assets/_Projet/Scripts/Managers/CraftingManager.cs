@@ -177,7 +177,7 @@ namespace VillaDelChef.Managers
             var list = SaveManager.Instance.CurrentSave.craftingStations;
             if (list == null || list.Count == 0) return;
 
-            var entry = list.Find(e => e != null && e.gridX == station.gridPosition.x && e.gridY == station.gridPosition.y);
+            var entry = list.Find(e => e != null && ((!string.IsNullOrEmpty(station.instanceID) && e.stationID == station.instanceID) || (e.gridX == station.gridPosition.x && e.gridY == station.gridPosition.y)));
             if (entry == null || string.IsNullOrEmpty(entry.currentCraftID)) return;
 
             var recipe = GetRecipeByID(entry.currentCraftID);

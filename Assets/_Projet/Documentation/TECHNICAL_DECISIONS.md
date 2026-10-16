@@ -1064,6 +1064,67 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
 - **Estado**: IMPLEMENTADO, COMPILADO (0 ERRORES, 0 ADVERTENCIAS) Y DOCUMENTADO.
 - **Fecha**: 2026-10-15.
 
+---
+
+### Decisión 47: Estándar de Arte No-Simplista y Rediseño Premium de la Papelera Urbana (`city_trash_bin.png`)
+- **Módulo**: `Assets/_Projet/Art/Environment/Decorations/city_trash_bin.png`, `RestaurantSceneSetupEditor.cs`, `AGENTS.md`.
+- **Severidad**: ALTA (Dirección artística obligatoria y requerimiento expreso del usuario).
+- **Directiva del Usuario**:
+  El usuario señaló explícitamente mediante pantallazo que el diseño previo del basurero urbano (`city_trash_bin.png`) era inaceptablemente simple y plano (un bloque gris monótono de 2 colores sin volumen ni texturas). El usuario ordenó taxativamente: *"mejora el diseño de la basura y documenta que no quiero diseños muy simples porfavor"*.
+- **Criterios del Estándar Artístico**:
+  1. **Prohibición de Diseños Planos/Rudimentarios**: Queda terminantemente vetado en todo el proyecto crear o integrar sprites geométricos simplistas o de aspecto "placeholder" sin texturizar.
+  2. **Micro-Detalles y Materialidad**: Los elementos urbanos y de restaurante deben lucir artesanales, acogedores ("cozy") y con materialidad definida (madera con vetas, hierro fundido, bronce/latón pulido, piedra, telas con pliegues).
+  3. **Volumen 3D y Shading 4-6 Tonos**: Todo objeto debe tener una gradiente rica de sombra, medio tono, iluminación direccional (luz superior izquierda), reflejos especulares metálicos y sombra de contacto en la base.
+- **Implementación del Rediseño**:
+  - Reemplazado el sprite de 18x26 plano por un diseño de papelera urbana de parque/restaurante de 20x28 px a PPU 16 con:
+    - **Tapa Abovedada (Domed Roof)** en metal fundido oscuro con visera protectora y remate superior de latón dorado.
+    - **Boca Frontal Curvada** que muestra la cavidad interior oscura y el reborde de bolsa de basura verde oscuro.
+    - **Cuerpo Cilíndrico de Duelas de Madera (Slats)** con rica textura de teca cálida, sombras cilíndricas y nervaduras metálicas verticales.
+    - **Zunchos de Refuerzo de Latón Dorado** superior, medio e inferior con remaches brillantes.
+    - **Pedestal de Apoyo Escalonado** con sombra de contacto semitransparente suave sobre el pavimento.
+  - La `.meta` conserva su GUID original `a941c00a88bb42558d1cce870fdfe4cc`, Point Filter y PPU 16 sin romper ninguna referencia de escena.
+- **Estado**: IMPLEMENTADO, VERIFICADO Y DOCUMENTADO.
+- **Fecha**: 2026-10-16.
+
+---
+
+### Decisión 48: Rediseño Integral de la Colección de Accesorios Urbanos y Decoraciones de Calle
+- **Módulo**: `Assets/_Projet/Art/Environment/Decorations/` (`street_lamp.png`, `delivery_truck_blue.png`, `arch_restaurant_entrance.png`, `door_restaurant_double.png`, `door_restaurant_double_open.png`), `RestaurantSceneSetupEditor.cs`.
+- **Severidad**: ALTA (Alineación con la directiva del usuario de eliminar diseños planos y simples en todo el entorno exterior).
+- **Directiva del Usuario**:
+  A raíz del rediseño de la papelera urbana, el usuario requirió explícitamente aplicar el mismo estándar de calidad superior a todos los accesorios de la calle (*"para los accesorios de la calle lo mismo porfavor para que lo ajustes porfavor"*).
+- **Assets Rediseñados**:
+  1. **Farola Urbana Victoriana (`street_lamp.png`, 32x64 px)**:
+     - Reemplazada la barra plana monocolor por una farola de hierro forjado con linterna trapezoidal de 4 cristales, manto interior incandescente con gradiente radial cálido, destellos de refracción en el vidrio, ménsulas laterales con volutas de forja, fuste cilíndrico estriado con collar de latón y pedestal octogonal con placa de inspección y sombra en el suelo.
+  2. **Furgón Vintage de Reparto (`delivery_truck_blue.png`, 56x40 px)**:
+     - Reemplazados los rectángulos planos por una furgoneta clásica de reparto gastronómico con cabina azul francesa curvada, parabrisas inclinado con reflejos diagonales de cristal, retrovisor y manillas cromadas, parrilla frontal cromada, faros redondos con bisel y luces de posición ámbar, caja de carga crema con nervaduras de techo, remaches metálicos, cinta decorativa gourmet en oro y azul marino con emblema de gorro de chef, ruedas con neumáticos de banda estriada, tapacubos cromados y sombra de chasis.
+  3. **Arco Monumental de Entrada (`arch_restaurant_entrance.png`, 96x32 px)**:
+     - Diseñado con cubierta de tejas coloniales de terracota redondeadas y escamadas, viga maciza de roble rústico con vetas y abrazaderas de hierro forjado con remaches, tornapuntas diagonales de apoyo, letrero colgante de caoba con cadenas de latón, marco biselado dorado y emblema culinario en relieve, además de dos faroles de carruaje laterales con luz cálida.
+  4. **Puertas Dobles de Restaurante (`door_restaurant_double.png` y `door_restaurant_double_open.png`, 64x48 px)**:
+     - Versión cerrada con molduras boiserie de nogal oscuro biseladas, grandes ventanales con destellos especulares limpios, tiradores curvos de latón pulido, planchas de pateo inferiores (kickplates) con remaches y umbral de piedra.
+     - Versión abierta con hojas abatidas en perspectiva 3D revelando el grosor del canto de las puertas, el suelo de parqué en espiga del restaurante y una acogedora iluminación cálida interior.
+  - Todos los archivos conservan intactos sus archivos `.meta`, GUIDs originales, contratos PPU = 16 y Point Filter.
+- **Estado**: IMPLEMENTADO, VERIFICADO Y DOCUMENTADO.
+- **Fecha**: 2026-10-16.
 
 
 
+
+
+---
+
+### ISSUE #030
+- **Título**: Sistema Canónico de Maestría Culinaria de 5 Estrellas, Desacoplamiento de Servicio y Progresión Territorial.
+- **Severidad**: ALTA / ARQUITECTÓNICA.
+- **Sistema**: Progresión Culinaria, Economía y Persistencia (`RecipeMasteryManager.cs`, `CookingStation.cs`, `CustomerController.cs`, `RecipeManager.cs`, `ExpansionManager.cs`, `SaveManager.cs`).
+- **Descripción**: El esquema original de recetas contaba con un prototipo provisional de 3 estrellas sin beneficios balanceados ni vinculación territorial. Se requería adoptar la especificación canónica de 5 estrellas del GDD, desterrar cualquier mecánica de energía o gemas, vincular el progreso al cobro real de comensales, respetar la capacidad de mostrador en la porción extra de 3★, y garantizar persistencia retrocompatible en saveVersion = 5.
+- **Solución Propuesta**:
+  1. Crear `RecipeMasteryManager` con umbrales acumulativos `[0, 3, 8, 15, 25, 40]`.
+  2. Implementar deduplicación por tokens (`servingTransactionTokens`) y acreditar servicios estrictamente en `CustomerController.State.Paying`.
+  3. En `CookingStation`, condicionar la porción extra de 3★ a `DeliveryCounter.HasSpace()`.
+  4. Extender `RecipeSO` con `requiredMasteryRecipeID`, `requiredMasteryStars` y `requiredTotalMasteryStars`, asegurando que `RecipeManager.CanUnlockRecipe()` no sea omitido por subidas de nivel de chef.
+  5. Extender `ExpansionSO` con `requiredMasteryStars` permanentes no consumibles.
+  6. Actualizar `SaveData` a versión 5 y codificar migración v4 -> v5.
+- **Estado**: RESUELTO Y CERTIFICADO.
+- **Solución Aplicada**: Arquitectura completa implementada, validada en Unity batchmode con 33/33 tests aprobados en `QAMasteryProgressionSuite.cs` y 59/59 en `QAValidationSuiteR01R13.cs`. Documentos Word y bitácoras sincronizados.
+- **Fecha**: 2026-10-16.

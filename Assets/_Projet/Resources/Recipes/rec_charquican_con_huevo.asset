@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_charquican_con_huevo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_charquican_con_huevo
+  recipeName: "Charquic\xE1n con Huevo Frito"
+  icon: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: fe1d96c2fa3e4904881ae071516e5a4d, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: bc5c38c3c69a40fea5ffe0702f442170, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: e6282eccd45469111dddbede72ee8590, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 56a23c8843d44d69afc21703687cf7f1, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: b7bc3864c91348b5ab207460ba3f3ced, type: 2}
+    amount: 1
+  cookTimeSeconds: 16
+  sellPrice: 220
+  experienceReward: 42
+  unlockLevel: 7
+  description: "Charquic\xE1n tradicional coronado con un huevo frito a la sart\xE9n."

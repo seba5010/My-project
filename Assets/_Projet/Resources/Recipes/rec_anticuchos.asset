@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_anticuchos
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_anticuchos
+  recipeName: Anticuchos Parrilleros Criollos
+  icon: {fileID: 21300000, guid: 202d3f8a6e2414f43a6ecf6e4a3e763f, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 202d3f8a6e2414f43a6ecf6e4a3e763f, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 8df569c3fe435c04fa452c1395f7cb4e, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 1
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 21e2948354724574a1d17558845b7e04, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: bb3a2007180e429f89facf0f87584f14, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 6eeff405eb6f91a4591a97c35ec3e06c, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 6e06c9b1fa394280a28b0939541c0b94, type: 2}
+    amount: 1
+  cookTimeSeconds: 15
+  sellPrice: 250
+  experienceReward: 50
+  unlockLevel: 11
+  description: Fierritos dieciocheros con trozos de vacuno, cerdo, longaniza y cebolla asada.

@@ -38,6 +38,14 @@
    - **NUNCA** reemplazar, alterar o rediseñar masivamente sprites existentes (ingredientes base, platillos preparados, fases de cocción o elementos del mundo) por iniciativa propia ni mediante scripts automáticos en lote.
    - **ÚNICAMENTE** se pueden intervenir, rediseñar o mejorar sprites si el usuario lo solicita explícitamente o si envía una captura de pantalla (pantallazo) del asset específico pidiendo su mejora.
    - Si un asset ya cuenta con un pixel art original detallado, característico y funcional (por ejemplo, ingredientes como `ing_choclo`, `ing_palta`, `ing_vienesa`, `rec_humita`), está **terminantemente prohibido** sobreescribirlo con plantillas genéricas. Los assets no solicitados deben preservarse intactos.
+6. **Prohibición Estricta de Diseños Excesivamente Simples o Planos (Estándar de Calidad Pixel Art)**:
+   - **DIRECTIVA EXPRESA DEL USUARIO**: El usuario ha estipulado taxativamente que **NO QUIERE DISEÑOS MUY SIMPLES**, planos, monocolor o de aspecto geométrico rudimentario tipo "placeholder".
+   - Todo asset visual que se cree, mejore o intervenga (decoraciones urbanas, mobiliario, edificaciones, herramientas, estaciones o elementos del entorno) debe cumplir con un estándar premium de pixel art cozy:
+     - **Volumen y Modelado 3D**: Sombras degradadas, medios tonos, luces y reflejos especulares direccionales coherentes (luz desde arriba a la izquierda).
+     - **Paleta Rica**: Mínimo de 4 a 6 tonos bien calibrados por material (madera, hierro forjado, bronce/latón, tela, piedra, etc.).
+     - **Micro-detalles y Texturas**: Inclusión de remaches, herrajes, biseles, vetas de madera, nervaduras, ranuras y rebordes que aporten profundidad tangible.
+     - **Sombra de Contacto**: Todo objeto asentado en el suelo debe proyectar su sombra de oclusión ambiental/contacto para no flotar.
+     - **Contratos Pixel Art**: PPU = 16, FilterMode = Point (no filter), Compression = None.
 
 ---
 

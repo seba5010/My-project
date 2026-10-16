@@ -395,7 +395,7 @@ namespace VillaDelChef.Restaurant
             return false;
         }
 
-        public void PlaceDish(DishInstance dish)
+        public void PlaceDish(DishInstance dish, Customers.CustomerController targetCustomer = null)
         {
             servedDish = dish;
 
@@ -408,14 +408,39 @@ namespace VillaDelChef.Restaurant
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
 
-                // Asignar el plato al pedido individual pendiente correspondiente (R05)
-                if (dish.recipeData != null && pendingDinerOrders != null && pendingDinerOrders.Count > 0)
+                // Asignar el plato al pedido individual pendiente correspondiente por identidad exacta (A05)
+                if (pendingDinerOrders != null && pendingDinerOrders.Count > 0)
                 {
-                    var matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.recipe != null && o.recipe.recipeID == dish.recipeData.recipeID);
+                    DinerOrderInfo matchingOrder = null;
+
+                    // 1. Identidad exacta de comensal
+                    if (targetCustomer != null)
+                    {
+                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.customer == targetCustomer);
+                    }
+                    if (matchingOrder == null && dish.targetCustomer is Customers.CustomerController directCustomer)
+                    {
+                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.customer == directCustomer);
+                    }
+
+                    // 2. Identidad exacta de orden registrada
+                    if (matchingOrder == null && dish.targetDinerOrder is DinerOrderInfo orderInfo)
+                    {
+                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o == orderInfo);
+                    }
+
+                    // 3. Coincidencia por ID de receta
+                    if (matchingOrder == null && dish.recipeData != null)
+                    {
+                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.recipe != null && o.recipe.recipeID == dish.recipeData.recipeID);
+                    }
+
+                    // 4. Fallback al primer pedido pendiente
                     if (matchingOrder == null)
                     {
                         matchingOrder = pendingDinerOrders.Find(o => !o.isServed);
                     }
+
                     if (matchingOrder != null)
                     {
                         matchingOrder.isServed = true;

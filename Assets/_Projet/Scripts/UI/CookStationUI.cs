@@ -265,19 +265,45 @@ namespace VillaDelChef.UI
                 iconRT.anchoredPosition = new Vector2(-260f, 0f);
             }
 
-            // Name & Time & Profit
+            // Name & Time & Profit & Mastery Stars
+            int stars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipe.recipeID) : 0;
+            int servings = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipe.recipeID) : 0;
+            int nextThreshold = RecipeMasteryManager.GetRequiredServingsForNextStar(stars);
+            string starString = new string('★', stars) + new string('☆', 5 - stars);
+
+            float effectiveCookTime = recipe.cookTimeSeconds;
+            if (RecipeMasteryManager.Instance != null && stars >= 2)
+            {
+                effectiveCookTime = Mathf.Max(1f, effectiveCookTime * RecipeMasteryManager.Instance.GetCookTimeMultiplier(recipe.recipeID));
+            }
+
             GameObject nameGO = new GameObject("NameText");
             nameGO.transform.SetParent(card.transform, false);
             RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(350, 26);
-            nameRT.anchoredPosition = new Vector2(-25f, 32f);
+            nameRT.sizeDelta = new Vector2(350, 24);
+            nameRT.anchoredPosition = new Vector2(-25f, 34f);
             Text nameText = nameGO.AddComponent<Text>();
-            nameText.text = $"<b>{recipe.recipeName}</b>  <color=#88CCFF>({recipe.cookTimeSeconds}s)</color>  <color=#FFD700>+{recipe.sellPrice} Oro</color>";
-            nameText.fontSize = 17;
+            nameText.text = $"<b>{recipe.recipeName}</b>  <color=#FFD700>{starString}</color>  <color=#88CCFF>({effectiveCookTime:0.#}s)</color>  <color=#FFD700>+{recipe.sellPrice} Oro</color>";
+            nameText.fontSize = 16;
             nameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             nameText.alignment = TextAnchor.MiddleLeft;
             nameText.color = Color.white;
             nameText.supportRichText = true;
+
+            // Mastery Info Line
+            GameObject masteryGO = new GameObject("MasteryText");
+            masteryGO.transform.SetParent(card.transform, false);
+            RectTransform masteryRT = masteryGO.AddComponent<RectTransform>();
+            masteryRT.sizeDelta = new Vector2(350, 18);
+            masteryRT.anchoredPosition = new Vector2(-25f, 13f);
+            Text masteryText = masteryGO.AddComponent<Text>();
+            string rankLabel = RecipeMasteryManager.GetRankTitle(stars);
+            string servingsText = stars >= 5 ? "40+ (Máximo)" : $"{servings}/{nextThreshold}";
+            masteryText.text = $"<color=#FFD700>Dominio {stars}★</color> ({servingsText}) • <color=#FFEE88>{rankLabel}</color>";
+            masteryText.fontSize = 11;
+            masteryText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            masteryText.alignment = TextAnchor.MiddleLeft;
+            masteryText.supportRichText = true;
 
             // Ingredients requirements breakdown
             bool hasAll = true;
@@ -313,11 +339,11 @@ namespace VillaDelChef.UI
             GameObject reqGO = new GameObject("ReqText");
             reqGO.transform.SetParent(card.transform, false);
             RectTransform reqRT = reqGO.AddComponent<RectTransform>();
-            reqRT.sizeDelta = new Vector2(350, 48);
-            reqRT.anchoredPosition = new Vector2(-25f, -8f);
+            reqRT.sizeDelta = new Vector2(350, 42);
+            reqRT.anchoredPosition = new Vector2(-25f, -14f);
             Text reqText = reqGO.AddComponent<Text>();
             reqText.text = sb.ToString();
-            reqText.fontSize = 13;
+            reqText.fontSize = 12;
             reqText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             reqText.alignment = TextAnchor.MiddleLeft;
             reqText.supportRichText = true;

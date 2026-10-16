@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_ensalada_chilena
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_ensalada_chilena
+  recipeName: Ensalada Chilena Fresca
+  icon: {fileID: 21300000, guid: 08fdeebce64c4f04395945d1e4978e7f, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 08fdeebce64c4f04395945d1e4978e7f, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 911b669c01ebbc849a2e1e4ca86b0981, type: 3}
+  category: 1
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: b0cb4d119a905f60bb91c9d98d1ac352, type: 2}
+    amount: 2
+  - ingredient: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
+    amount: 1
+  cookTimeSeconds: 8
+  sellPrice: 90
+  experienceReward: 18
+  unlockLevel: 1
+  description: Ensalada fresca de tomates en gajos con cebolla en pluma lavada.

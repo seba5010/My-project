@@ -176,7 +176,21 @@ namespace VillaDelChef.NPC
             {
                 if (InventoryManager.Instance != null)
                 {
-                    InventoryManager.Instance.AddItem(item.itemID, amount);
+                    bool added = InventoryManager.Instance.AddItem(item.itemID, amount);
+                    if (!added)
+                    {
+                        if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(totalCost);
+                        stockMap[item.itemID] = currentStock;
+                        Debug.LogError($"[VendorController] Falló la entrega en inventario para {item.displayName}. Rollback completado.");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(totalCost);
+                    stockMap[item.itemID] = currentStock;
+                    Debug.LogError($"[VendorController] InventoryManager no disponible. Rollback de {totalCost} monedas.");
+                    return false;
                 }
             }
             else

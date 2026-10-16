@@ -113,5 +113,20 @@ namespace VillaDelChef.Core
 
         public static event Action<string, string> OnFoodDefrostedInMicrowave;
         public static void TriggerFoodDefrostedInMicrowave(string frozenID, string thawedID) => OnFoodDefrostedInMicrowave?.Invoke(frozenID, thawedID);
+
+        // Recipe Mastery
+        public static event Action<string, int> OnRecipeMasteryUpgraded; // (recipeID, newStars)
+        public static void TriggerRecipeMasteryUpgraded(string recipeID, int newStars) => OnRecipeMasteryUpgraded?.Invoke(recipeID, newStars);
+
+        // World Clock & Day-Night System
+        public static event Action<int, int, string> OnClockTick; // (hour, minute, intervalName)
+        public static void TriggerClockTick(int hour, int minute, string intervalName) => OnClockTick?.Invoke(hour, minute, intervalName);
+
+        public static event Action<string> OnMealIntervalChanged; // (newIntervalName)
+        public static void TriggerMealIntervalChanged(string newIntervalName) => OnMealIntervalChanged?.Invoke(newIntervalName);
+
+        // Farming & Compost Fertilization
+        public static event Action<object> OnCropFertilized; // (cropPlot)
+        public static void TriggerCropFertilized(object cropPlot) => OnCropFertilized?.Invoke(cropPlot);
     }
 }

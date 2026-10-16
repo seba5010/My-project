@@ -28,6 +28,7 @@ namespace VillaDelChef.Building
         public GridObject MovingObject => movingObject;
         public bool HasSelection => selectedFurniture != null;
         public bool IsMovingExistingObject => movingObject != null;
+        public bool isWorldRestoring { get; private set; } = false;
 
         private Vector2Int currentHoverGrid;
         private bool isCurrentPosValid = false;
@@ -74,6 +75,11 @@ namespace VillaDelChef.Building
         public void SelectFurnitureToBuild(FurnitureSO furniture)
         {
             if (!isBuildMode) SetBuildMode(true);
+
+            if (movingObject != null)
+            {
+                CancelSelection();
+            }
 
             selectedFurniture = furniture;
             movingObject = null;
@@ -149,6 +155,11 @@ namespace VillaDelChef.Building
             if (obj is VillaDelChef.Restaurant.Chair chair && chair.isOccupied)
             {
                 VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes mover una silla ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return;
+            }
+            if (obj is VillaDelChef.Cooking.CookingStation cs && (cs.currentState == VillaDelChef.Cooking.StationState.Cooking || cs.currentState == VillaDelChef.Cooking.StationState.DishReady))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes mover una cocina en uso.", obj.transform.position + Vector3.up * 0.5f);
                 return;
             }
 
@@ -471,10 +482,6 @@ namespace VillaDelChef.Building
                     else if (cid == "station_marmitadulce" || cid.Contains("marmita") || cid.Contains("dulce") || cid.Contains("pot")) craftStation.stationType = CraftingStationType.MarmitaDulce;
                     else craftStation.stationType = CraftingStationType.Molino;
 
-                    if (VillaDelChef.Managers.CraftingManager.Instance != null)
-                    {
-                        VillaDelChef.Managers.CraftingManager.Instance.RegisterStation(craftStation);
-                    }
                     gridObj = craftStation;
                     break;
 
@@ -582,6 +589,11 @@ namespace VillaDelChef.Building
         public void PopulateSaveData(SaveData data)
         {
             if (data == null) return;
+            if (isWorldRestoring)
+            {
+                Debug.LogWarning("[BuildManager] Restauración de mundo en progreso. Omitiendo captura de mobiliario para prevenir snapshot vacío.");
+                return;
+            }
             if (data.placedFurniture == null)
             {
                 data.placedFurniture = new List<PlacedFurnitureData>();
@@ -675,73 +687,108 @@ namespace VillaDelChef.Building
         /// </summary>
         public void RestoreFromSave(SaveData data)
         {
-            if (data == null || !data.hasSavedFurnitureLayout || data.placedFurniture == null || data.placedFurniture.Count == 0)
+            if (data == null || !data.hasSavedFurnitureLayout)
             {
                 // Snapshot vacío o inicial: asegurar que el mobiliario starter esté activo y registrado
                 EnsureStarterRestaurantSetup();
                 return;
             }
 
-            // 3. Pre-validar si los muebles del snapshot se pueden resolver antes de destruir la escena
-            List<System.Tuple<PlacedFurnitureData, FurnitureSO>> toReconstruct = new List<System.Tuple<PlacedFurnitureData, FurnitureSO>>();
-            foreach (var entry in data.placedFurniture)
+            if (data.placedFurniture == null || data.placedFurniture.Count == 0)
             {
-                if (entry == null || string.IsNullOrEmpty(entry.furnitureID)) continue;
-                var furnSO = Resources.Load<FurnitureSO>($"Furniture/{entry.furnitureID}") 
-                             ?? Resources.Load<FurnitureSO>(entry.furnitureID)
-                             ?? NPC.VendorController.ResolvePlaceableFurniture(entry.furnitureID);
-                if (furnSO != null)
+                // Layout intencionalmente vacío: destruir muebles dinámicos sin recrear starter
+                for (int i = activeFurniture.Count - 1; i >= 0; i--)
                 {
-                    toReconstruct.Add(new System.Tuple<PlacedFurnitureData, FurnitureSO>(entry, furnSO));
+                    var obj = activeFurniture[i];
+                    if (obj != null && obj.playerMovable)
+                    {
+                        obj.UnregisterFromGrid();
+                        Destroy(obj.gameObject);
+                    }
                 }
-            }
-
-            // Snapshot incompleto: si algún mueble no se puede resolver, no destruir el mundo actual para prevenir pérdida
-            if (toReconstruct.Count < data.placedFurniture.Count)
-            {
-                Debug.LogWarning($"[BuildManager] Snapshot incompleto ({toReconstruct.Count}/{data.placedFurniture.Count} muebles resueltos). Abortando reconstrucción para prevenir pérdida de objetos.");
+                activeFurniture.Clear();
                 return;
             }
 
-            // Destruir mobiliario dinámico existente para reconstruir fielmente el guardado
-            for (int i = activeFurniture.Count - 1; i >= 0; i--)
+            isWorldRestoring = true;
+            try
             {
-                var obj = activeFurniture[i];
-                if (obj != null && obj.playerMovable)
+                // 3. Pre-validar si los muebles del snapshot se pueden resolver antes de destruir la escena
+                List<System.Tuple<PlacedFurnitureData, FurnitureSO>> toReconstruct = new List<System.Tuple<PlacedFurnitureData, FurnitureSO>>();
+                foreach (var entry in data.placedFurniture)
                 {
-                    obj.UnregisterFromGrid();
-                    Destroy(obj.gameObject);
-                }
-            }
-            activeFurniture.Clear();
-
-            // Reconstruir piezas resueltas
-            foreach (var tuple in toReconstruct)
-            {
-                var entry = tuple.Item1;
-                var furnSO = tuple.Item2;
-
-                var gridObj = CreateFunctionalFurniture(furnSO);
-                if (gridObj != null)
-                {
-                    gridObj.instanceID = !string.IsNullOrEmpty(entry.instanceID) ? entry.instanceID : System.Guid.NewGuid().ToString("N");
-                    activeFurniture.Add(gridObj);
-                    gridObj.Setup(furnSO, new Vector2Int(entry.gridX, entry.gridY), entry.rotationDegrees);
-
-                    if (gridObj is VillaDelChef.Restaurant.Table table && entry.isDirty)
+                    if (entry == null || string.IsNullOrEmpty(entry.furnitureID)) continue;
+                    var furnSO = Resources.Load<FurnitureSO>($"Furniture/{entry.furnitureID}") 
+                                 ?? Resources.Load<FurnitureSO>(entry.furnitureID)
+                                 ?? NPC.VendorController.ResolvePlaceableFurniture(entry.furnitureID);
+                    if (furnSO != null)
                     {
-                        table.MarkDirty();
+                        toReconstruct.Add(new System.Tuple<PlacedFurnitureData, FurnitureSO>(entry, furnSO));
+                    }
+                }
+
+                // Snapshot incompleto: si algún mueble no se puede resolver, no destruir el mundo actual para prevenir pérdida
+                if (toReconstruct.Count < data.placedFurniture.Count)
+                {
+                    Debug.LogWarning($"[BuildManager] Snapshot incompleto ({toReconstruct.Count}/{data.placedFurniture.Count} muebles resueltos). Abortando reconstrucción para prevenir pérdida de objetos.");
+                    return;
+                }
+
+                // Destruir mobiliario dinámico existente para reconstruir fielmente el guardado
+                for (int i = activeFurniture.Count - 1; i >= 0; i--)
+                {
+                    var obj = activeFurniture[i];
+                    if (obj != null && obj.playerMovable)
+                    {
+                        obj.UnregisterFromGrid();
+                        Destroy(obj.gameObject);
+                    }
+                }
+                activeFurniture.Clear();
+
+                // Reconstruir piezas resueltas
+                foreach (var tuple in toReconstruct)
+                {
+                    var entry = tuple.Item1;
+                    var furnSO = tuple.Item2;
+
+                    var gridObj = CreateFunctionalFurniture(furnSO);
+                    if (gridObj != null)
+                    {
+                        gridObj.instanceID = !string.IsNullOrEmpty(entry.instanceID) ? entry.instanceID : System.Guid.NewGuid().ToString("N");
+                        activeFurniture.Add(gridObj);
+                        gridObj.Setup(furnSO, new Vector2Int(entry.gridX, entry.gridY), entry.rotationDegrees);
+
+                        if (gridObj is VillaDelChef.Restaurant.Table table && entry.isDirty)
+                        {
+                            table.MarkDirty();
+                        }
+                        else if (gridObj is VillaDelChef.Crafting.CraftingStation cs)
+                        {
+                            if (VillaDelChef.Managers.CraftingManager.Instance != null)
+                            {
+                                VillaDelChef.Managers.CraftingManager.Instance.RegisterStation(cs);
+                            }
+                        }
+                        else if (gridObj is VillaDelChef.Cooking.CookingStation cookStation)
+                        {
+                            cookStation.RestoreStationState(data);
+                        }
+                    }
+                }
+
+                // Auto-vincular sillas y mesas reconstruidas
+                foreach (var obj in activeFurniture)
+                {
+                    if (obj is VillaDelChef.Restaurant.Table table)
+                    {
+                        table.AutoDetectAdjacentChairs();
                     }
                 }
             }
-
-            // Auto-vincular sillas y mesas reconstruidas
-            foreach (var obj in activeFurniture)
+            finally
             {
-                if (obj is VillaDelChef.Restaurant.Table table)
-                {
-                    table.AutoDetectAdjacentChairs();
-                }
+                isWorldRestoring = false;
             }
         }
 

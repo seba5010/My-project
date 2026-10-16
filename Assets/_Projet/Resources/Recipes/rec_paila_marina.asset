@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_paila_marina
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_paila_marina
+  recipeName: Paila Marina Tradicional
+  icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 1c7e6cfeaf726254081ddcde8d0411a2, type: 2}
+    amount: 2
+  - ingredient: {fileID: 11400000, guid: 87eb31638f654fa6a99eec3521c0f819, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: c50d93956c1a418199c7e0d3efb93f7a, type: 2}
+    amount: 1
+  cookTimeSeconds: 20
+  sellPrice: 290
+  experienceReward: 58
+  unlockLevel: 14
+  description: Sopa caliente de mariscos surtidos, pescado fresco y caldo reconfortante en paila.

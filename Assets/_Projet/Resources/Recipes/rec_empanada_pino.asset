@@ -30,5 +30,5 @@ MonoBehaviour:
   cookTimeSeconds: 15
   sellPrice: 190
   experienceReward: 36
-  unlockLevel: 1
-  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."
+  unlockLevel: 6
+  description: Empanada dorada horneada, rellena de pino de carne, cebolla y huevo duro.

@@ -1511,3 +1511,17 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
 - **Solución**:
   1. Se ajustó la altura a `height = 3` (`yMax = 19`) en `AssetDatabasePopulator.cs`, `exp_crops.asset` y `exp_crafting.asset`.
 - **Estado**: CERRADO Y VERIFICADO (QA Suite R01–R13: 59/59 PASS).
+
+---
+
+### [RESOLVED] Integración Canónica de Maestría Culinaria (5 Estrellas), Seguridad de Porción Extra y Persistencia v5
+- **Causa**:
+  1. Discrepancia histórica entre prototipo de 3 estrellas y el GDD oficial de 5 estrellas.
+  2. Riesgo de duplicación de platos o saturación en mostrador si la porción extra de 3★ no validaba casillas disponibles.
+  3. Desfase en `saveVersion = 4` al carecer de recuento persistente de `successfulServings`.
+- **Solución**:
+  1. Implementado `RecipeMasteryManager.cs` con umbrales `[0, 3, 8, 15, 25, 40]`.
+  2. Verificación estricta en `CookingStation.cs` llamando `DeliveryCounter.Instance.HasSpace()` antes de emitir la porción extra.
+  3. Migración v4 a v5 en `SaveManager.cs` reconstruyendo el piso de servicios a partir de las estrellas existentes y recalculando la maestría oficial.
+- **Estado**: CERRADO Y VERIFICADO (33/33 Mastery Suite Tests Pass, 59/59 R01-R13 Regression Pass).
+- **Fecha**: 2026-10-16.

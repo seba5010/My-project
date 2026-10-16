@@ -112,6 +112,16 @@ namespace VillaDelChef.Managers
                 return false;
             }
 
+            if (exp.requiredMasteryStars > 0)
+            {
+                int totalStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTotalMasteryStars() : 0;
+                if (totalStars < exp.requiredMasteryStars)
+                {
+                    reason = $"Requiere {exp.requiredMasteryStars} estrellas de maestría culinaria acumuladas (Tienes {totalStars}).";
+                    return false;
+                }
+            }
+
             return true;
         }
 

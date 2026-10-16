@@ -30,5 +30,5 @@ MonoBehaviour:
   cookTimeSeconds: 15
   sellPrice: 255
   experienceReward: 48
-  unlockLevel: 1
-  description: Receta tradicional preparada con ingredientes de la villa.
+  unlockLevel: 9
+  description: "Salm\xF3n a la plancha grill con ensalada."

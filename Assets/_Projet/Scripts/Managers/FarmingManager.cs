@@ -45,6 +45,7 @@ namespace VillaDelChef.Managers
             LoadPlotStates();
             GameEvents.OnCropPlanted += (plot, crop) => SavePlotStates();
             GameEvents.OnCropHarvested += (plot, crop, amount) => SavePlotStates();
+            GameEvents.OnCropFertilized += (plot) => SavePlotStates();
 
             StartCoroutine(CentralizedFarmingTickRoutine());
         }
@@ -130,7 +131,8 @@ namespace VillaDelChef.Managers
                         gridY = plot.gridPosition.y,
                         cropID = plot.plantedCrop != null ? plot.plantedCrop.cropID : "",
                         plantTimestampSeconds = plot.plantTimestampSeconds,
-                        isPlanted = plot.currentState != PlotState.Empty
+                        isPlanted = plot.currentState != PlotState.Empty,
+                        isFertilized = plot.isFertilized
                     });
                 }
             }
@@ -172,7 +174,7 @@ namespace VillaDelChef.Managers
                 CropSO crop = allCrops.Find(c => c != null && c.cropID == data.cropID);
                 if (crop != null)
                 {
-                    plot.RestoreState(crop, data.plantTimestampSeconds);
+                    plot.RestoreState(crop, data.plantTimestampSeconds, data.isFertilized);
                 }
             }
         }

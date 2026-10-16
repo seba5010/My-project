@@ -3,6 +3,65 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 027
+
+Fecha:
+2026-10-16
+
+Objetivo solicitado:
+Mandato Técnico Gravitas: Integración completa de requisitos de los dos documentos Word (GDD y Documento Maestro), resolución y verificación de los hallazgos del núcleo A01–A20, implementación del catálogo completo de 50 recetas chilenas, maestría culinaria (RecipeMastery), reloj de mundo (WorldClockManager) con las 7 franjas del GDD, ciclo de compost orgánico, persistencia atómica y ejecución formal de la suite de pruebas en Unity batchmode.
+
+Contexto leído:
+- Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx
+- Auditoría cd2cf89365cd5ee320c15bac90f5e8ecc70cd8f2 y Auditoria_Villa_del_Chef_cd2cf893_2026-10-16.md
+- Cobertura_Villa_del_Chef_Dos_Word_cd2cf893.md
+- AGENTS.md, TECHNICAL_DECISIONS.md, KNOWN_ISSUES.md, ROADMAP.md
+
+Trabajo ejecutado:
+1. Resolución y Verificación Integral de A01–A20:
+   - A01: IsWorldRestoring guard en BuildManager; distinción de mundo no inicializado de layout intencionalmente vacío.
+   - A02: Liberación de mesas grupales en CustomerPartyController mediante finalización por identidad (finishedMembers) y transición a Dirty.
+   - A03: Paredes registradas como obstáculos de pathfinding en GridManager preservando vano de puerta.
+   - A04: Escala de Alex ChefBlack calibrada a PPU 28.74 (altura 9.5u / 1.45u en mundo) igualando a Normal.
+   - A05: Entrega exacta por identidad de pedido y cliente en Table.PlaceDish.
+   - A06: Reserva de pedido liberada en WorkerController ante despido o cancelación.
+   - A07: MicrowaveStation registrada en colocables 2x2, grilla y persistencia.
+   - A08: Configuración e instancia de estación completada antes de registrar en crafting.
+   - A09: Buffer overflowDishQueue en DeliveryCounter para platos transportados al cargar con mostrador lleno.
+   - A10 & A11: Bloqueo de traslado de estaciones activas y preservación de selección al cancelar en BuildManager.
+   - A12: Evaluación temporal por timestamp UTC absoluto en CookingStation evitando reinicio de cocción en menús.
+   - A13: Validación transaccional y rollback atómico en MarketUI y VendorController.
+   - A14: Guardado atómico con verificación de integridad .tmp -> .bak -> replace seguro.
+   - A15: VirtualJoystick y tap-to-move para control móvil sin teclado físico.
+   - A16: Inclusión de CharacterOutfit en ActionSequenceMapping para evitar desfasaje de frames.
+   - A17: Viewport bounds clamping en CameraController2D con fondo continuo de 90x70.
+   - A18: Autosave de conservación al modificar almacén en frío (SaveManager.MarkDirty).
+   - A19: Prioridad de scroll de UI sobre zoom de cámara mediante EventSystem.IsPointerOverGameObject().
+   - A20: Aislamiento total de suites de prueba QA y ejecución limpia en batchmode.
+2. Catálogo Gastronómico de 50 Recetas Chilenas:
+   - Implementadas y generadas las 50 recetas tradicionales de referencia del GDD en Assets/_Projet/Resources/Recipes/ con estaciones, ingredientes reales, tiempos, recompensas y progresión de desbloqueo (niveles 1 a 15).
+   - Implementado RecipeMastery en SaveData, SaveManager y RecipeManager (estrellas 1 a 3, bonos de propina +5%/+10%/+15% y recompensas de monedas).
+3. Reloj de Mundo y Franjas Horarias (WorldClockManager):
+   - Creado WorldClockManager.cs con las 7 franjas del GDD: Madrugada, Desayuno, Prealmuerzo, Almuerzo, Once, Cena, Noche.
+   - Modificadores de afluencia integrados en CustomerManager.cs.
+   - Menú del día especial con 1 a 3 platos destacados y bonificaciones.
+4. Agricultura & Ciclo de Compost:
+   - CropPlot.cs actualizado con soporte de fertilizante orgánico (+50% velocidad de crecimiento) y persistencia en SaveData.
+5. Verificación Formal en Unity 6000.6.2f1 Batchmode:
+   - AssetDatabasePopulator ejecutado: 70 recetas y ScriptableObjects generados exitosamente.
+   - QAValidationSuiteR01R13 ejecutada: 59 PASADAS, 0 FALLADAS (100% PASS).
+6. Rediseño Premium de la Papelera Urbana (city_trash_bin.png) y Regla Artística:
+   - Rediseñado completamente el sprite de la papelera urbana a un modelo detallado de duelas de madera de teca cálida, zunchos de latón dorado con remaches, tapa abovedada de metal fundido con remate, boca con borde de bolsa de basura y pedestal con sombra de contacto.
+   - Documentada la prohibición estricta de diseños simples, planos o geométricos tipo placeholder en AGENTS.md (Regla 6) y TECHNICAL_DECISIONS.md (Decisión 47), estableciendo como estándar de calidad obligatorio el uso de volumen 3D, sombreado de 4 a 6 tonos, micro-detalles materiales y calidez cozy en todo asset del juego.
+7. Rediseño Integral de la Colección de Accesorios Urbanos y Decoraciones de Calle:
+   - Siguiendo la petición de extender el estándar no-simplista a todos los accesorios exteriores, se rediseñaron por completo:
+     - `street_lamp.png` (32x64): Farola victoriana con linterna trapezoidal, manto radial incandescente, volutas de hierro forjado, fuste estriado y pedestal octogonal con sombra.
+     - `delivery_truck_blue.png` (56x40): Furgón clásico de reparto con cabina azul redondeada, parrilla y parachoques cromados, faros redondos, cinta gourmet con emblema de chef, ventanilla con reflejos diagonales y ruedas detalladas.
+     - `arch_restaurant_entrance.png` (96x32): Arco monumental con tejas de terracota escamadas, viga de roble rústico con herrajes, letrero de caoba con cadenas y dos faroles colgantes.
+     - `door_restaurant_double.png` y `door_restaurant_double_open.png` (64x48): Puertas dobles con molduras boiserie, cristales biselados, tiradores de latón, planchas de pateo y vista interior en perspectiva con suelo de parqué y luz cálida.
+   - Registrado en TECHNICAL_DECISIONS.md (Decisión 48). Todos los .meta y GUIDs preservados intactos.
+
+============================================================
 AI SESSION 026
 
 Fecha:
@@ -1097,3 +1156,68 @@ Garantizar que el protagonista en el restaurante sea estrictamente el personaje 
 
 
 
+
+---
+
+## Sesión 014 / AI SESSION 014: Sistema Canónico de Maestría Culinaria de 5 Estrellas, Progresión Integrada y Expansión Territorial
+
+**Fecha**: 2026-10-16  
+**Objetivo Solicitado**:  
+Implementación completa, integración sistémica, persistencia (saveVersion = 5), validación determinista de QA (T01–T33) y actualización documental del sistema de progresión culinaria adaptado de ChefVille para Villa del Chef, bajo una arquitectura data-driven de 5 estrellas canónicas, sin energía, sin gemas ni monetización predatoria.
+
+### Diagnóstico Inicial y Brechas Detectadas
+1. **Esquema Histórico Incompleto**: El diseño anterior contenía prototipos dispersos de 3 estrellas sin beneficios funcionales claros en cocina ni mostrador. El GDD oficial dictamina 5 estrellas canónicas.
+2. **Acreditación Prematura**: Antiguamente existían llamadas desarticuladas en `OnDishReady` en lugar de acreditar dominio estrictamente tras el servicio completo y pagado del comensal.
+3. **Desacoplamiento Territorial**: Las expansiones territoriales en `ExpansionSO` solo solicitaban oro y nivel, sin valorar la reputación culinaria acumulada del restaurante.
+4. **Prerrequisitos de Recetas Carentes de Dominio Cruzado**: No existía una validación que exigiera dominar un plato base (ej. Empanada de Pino a 2★) antes de poder acceder a una variante avanzada (Empanada de Camarón Queso).
+5. **Persistencia Desactualizada**: `SaveData.cs` se encontraba en `saveVersion = 4` y carecía de conteo explícito de servicios exitosos acumulados (`successfulServings`), lo que provocaba divergencia de fuentes de verdad.
+
+### Arquitectura Implementada y Nuevos Componentes
+1. **`RecipeMasteryManager.cs` (Nuevo Singleton Central)**:
+   - Administra el progreso histórico por `recipeID`.
+   - Umbrales canónicos acumulados: `[0, 3, 8, 15, 25, 40]` servicios exitosos.
+   - Bonificaciones acumulativas:
+     - 1★ Aprendiz: +5% monedas y XP al cobrar el plato.
+     - 2★ Conocedor: -5% tiempo de cocción base en estaciones (`cookTime * 0.95f`).
+     - 3★ Experimentado: +1 porción extra por ciclo de cocción, verificando previamente `DeliveryCounter.Instance.HasSpace()` para evitar pérdidas o saturación física.
+     - 4★ Especialista: +10% de propina y +1 punto de reputación extra por comensal satisfecho.
+     - 5★ Maestro: Insignia permanente de Maestro y desbloqueo de recetas de alta gama.
+   - Deduplicación atómica mediante `servingTransactionTokens` para evitar doble conteo ante pausas o recargas.
+   - Sincronización transparente con `SaveManager`.
+2. **`RecipeSO.cs` & `RecipeManager.cs`**:
+   - Nuevos campos: `requiredMasteryRecipeID`, `requiredMasteryStars`, `requiredTotalMasteryStars`.
+   - `RecipeManager.CanUnlockRecipe()` evalúa conjuntamente nivel y condiciones culinarias. La subida de nivel global nunca omite los prerrequisitos de maestría.
+   - Configuración de recetas dependientes: Empanada Camarón Queso (exige Empanada de Pino a 2★), Cazuela de Vacuno (exige Cazuela de Pollo a 2★), Dobladitas (exige Pan Amasado a 1★).
+3. **`CustomerController.cs`**:
+   - Al completar la transición a `State.Paying`, se ejecuta la acreditación oficial de servicio con token de transacción único.
+   - Se aplican las bonificaciones monetarias de 1★ (+5% monedas/XP) y 4★ (+10% propina, +1 reputación extra).
+4. **`CookingStation.cs`**:
+   - Aplica reducción de tiempo en 2★.
+   - En 3★, genera de manera segura la porción adicional instanciando un segundo `DishInstance` solo si el mostrador tiene casillas libres.
+5. **`ExpansionSO.cs`, `ExpansionManager.cs` & `ExpansionUI.cs`**:
+   - Incorporado `requiredMasteryStars` (estrellas acumuladas requeridas).
+   - Las estrellas son permanentes y NUNCA se consumen al comprar parcelas.
+   - Configuraciones canónicas: Huerto (2★, $450), Taller (6★, $750), Terraza (1★, $300), Mercado (12★, $1,500).
+   - `ExpansionUI` despliega requisitos en color verde/rojo y bloquea compra si falta maestría o fondos.
+6. **`QuestSO.cs` & `QuestManager.cs`**:
+   - Ampliado enum con `MasterRecipe`, `ReachTotalMasteryStars` y `ReachRecipeStars` preservando la serialización numérica de misiones anteriores.
+   - Registro único de recompensas sin duplicación.
+7. **`SaveData.cs` & `SaveManager.cs` (Versión 5)**:
+   - Esquema actualizado a `saveVersion = 5` con `RecipeMasteryEntry` persistiendo `successfulServings`.
+   - Migración automática v4 -> v5 con reconstrucción de piso de servicios y recálculo canónico de estrellas.
+   - Escritura atómica `.tmp` -> `.bak` -> `.json`.
+8. **Interfaz Visual**:
+   - `CookStationUI.cs`: Muestra estrellas (★/☆), tiempo reducido, progreso de servicios y etiquetas de bonos.
+   - `RecipeMasteryUI.cs`: Modal completo con estadísticas globales del restaurante, catálogo de recetas y barras de progreso.
+   - `HUDController.cs`: Botón interactivo "MAESTRÍA" (`Btn_RecipeMastery`).
+
+### Control de Calidad y Verificación (100% Determinista)
+- **Suite de Pruebas Unitarias `QAMasteryProgressionSuite.cs`**:
+  - Evaluadas 33 pruebas de T01 a T33 en Unity 6000.6.2f1 (batchmode).
+  - **Resultado**: **33 APROBADAS | 0 FALLIDAS (100% PASS)**.
+- **Suite de Regresión `QAValidationSuiteR01R13.cs`**:
+  - Evaluadas 59 pruebas de subsistemas de restaurante, cocina, NPCs y economía.
+  - **Resultado**: **59 APROBADAS | 0 FALLIDAS (100% PASS)**.
+- **Verificación Documental**:
+  - `Villa_del_Chef_GDD.docx` actualizado en Secciones 5.2, 6, 14, 15 y 16 con verificación de integridad ZIP/OOXML.
+  - `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx` actualizado en Secciones 52, 55, 60, 64, 69 y nuevo Capítulo 63 con verificación de integridad ZIP/OOXML.

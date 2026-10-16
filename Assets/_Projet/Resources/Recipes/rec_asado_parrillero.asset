@@ -34,5 +34,5 @@ MonoBehaviour:
   cookTimeSeconds: 17
   sellPrice: 270
   experienceReward: 52
-  unlockLevel: 1
-  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."
+  unlockLevel: 8
+  description: Cortes selectos asados a la parrilla con papas asadas.

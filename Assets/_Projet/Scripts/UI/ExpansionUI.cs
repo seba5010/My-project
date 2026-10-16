@@ -173,10 +173,19 @@ namespace VillaDelChef.UI
 
             int currentLevel = (ProgressionManager.Instance != null) ? ProgressionManager.Instance.CurrentLevel : 1;
             bool levelMet = currentLevel >= currentExpansion.requiredRestaurantLevel;
+            int totalStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTotalMasteryStars() : 0;
+            bool starsMet = currentExpansion.requiredMasteryStars <= 0 || totalStars >= currentExpansion.requiredMasteryStars;
+
             if (levelRequirementText != null)
             {
                 string statusColor = levelMet ? "#44FF77" : "#FF5555";
-                levelRequirementText.text = $"Nivel requerido: <color={statusColor}>{currentExpansion.requiredRestaurantLevel}</color> (Tu nivel: {currentLevel})";
+                string reqText = $"Nivel requerido: <color={statusColor}>{currentExpansion.requiredRestaurantLevel}</color> (Tu nivel: {currentLevel})";
+                if (currentExpansion.requiredMasteryStars > 0)
+                {
+                    string starColor = starsMet ? "#FFD700" : "#FF5555";
+                    reqText += $"\n⭐ Maestría Culinaria: <color={starColor}>{currentExpansion.requiredMasteryStars}★</color> (Tienes {totalStars}★)";
+                }
+                levelRequirementText.text = reqText;
             }
 
             int currentCoins = (EconomyManager.Instance != null) ? EconomyManager.Instance.Coins : 0;
@@ -192,7 +201,7 @@ namespace VillaDelChef.UI
                 xpRewardText.text = $"+{currentExpansion.rewardXP} XP de Villa";
             }
 
-            bool canUnlock = levelMet && coinsMet;
+            bool canUnlock = levelMet && coinsMet && starsMet;
             if (unlockButton != null)
             {
                 unlockButton.interactable = canUnlock;
@@ -203,6 +212,10 @@ namespace VillaDelChef.UI
                 if (!levelMet)
                 {
                     unlockButtonText.text = "🔒 Nivel Insuficiente";
+                }
+                else if (!starsMet)
+                {
+                    unlockButtonText.text = "⭐ Maestría Insuficiente";
                 }
                 else if (!coinsMet)
                 {

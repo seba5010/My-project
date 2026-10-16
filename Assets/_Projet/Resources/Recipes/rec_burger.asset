@@ -35,4 +35,4 @@ MonoBehaviour:
   sellPrice: 130
   experienceReward: 25
   unlockLevel: 1
-  description: 
+  description: "Hamburguesa Cl\xE1sica"

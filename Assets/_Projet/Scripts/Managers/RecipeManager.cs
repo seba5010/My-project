@@ -14,6 +14,7 @@ namespace VillaDelChef.Managers
         public List<RecipeSO> allRecipes = new List<RecipeSO>();
 
         private HashSet<string> unlockedRecipeIDs = new HashSet<string>();
+        private Dictionary<string, RecipeMasteryEntry> masteryEntries = new Dictionary<string, RecipeMasteryEntry>();
 
         private void Awake()
         {
@@ -35,30 +36,52 @@ namespace VillaDelChef.Managers
             }
             LoadUnlockedRecipes();
             GameEvents.OnLevelUp += OnPlayerLevelUp;
+            GameEvents.OnRecipeMasteryUpgraded += OnRecipeMasteryUpgradedCallback;
         }
 
         private void OnDestroy()
         {
             GameEvents.OnLevelUp -= OnPlayerLevelUp;
+            GameEvents.OnRecipeMasteryUpgraded -= OnRecipeMasteryUpgradedCallback;
+        }
+
+        private void OnRecipeMasteryUpgradedCallback(string recipeID, int stars)
+        {
+            EvaluateMasteryUnlocks();
         }
 
         private void LoadUnlockedRecipes()
         {
             unlockedRecipeIDs.Clear();
 
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null && SaveManager.Instance.CurrentSave.unlockedRecipes.Count > 0)
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
-                foreach (var id in SaveManager.Instance.CurrentSave.unlockedRecipes)
+                var save = SaveManager.Instance.CurrentSave;
+                if (save.unlockedRecipes != null && save.unlockedRecipes.Count > 0)
                 {
-                    unlockedRecipeIDs.Add(id);
+                    foreach (var id in save.unlockedRecipes)
+                    {
+                        unlockedRecipeIDs.Add(id);
+                    }
+                }
+                else
+                {
+                    // Desbloquear recetas iniciales válidas (nivel 1 sin requisitos de maestría pendientes)
+                    foreach (var recipe in allRecipes)
+                    {
+                        if (recipe != null && CanUnlockRecipe(recipe, out _))
+                        {
+                            unlockedRecipeIDs.Add(recipe.recipeID);
+                        }
+                    }
+                    SyncToSave();
                 }
             }
             else
             {
-                // Unlock level 1 recipes initially
                 foreach (var recipe in allRecipes)
                 {
-                    if (recipe != null && recipe.unlockLevel <= 1)
+                    if (recipe != null && CanUnlockRecipe(recipe, out _))
                     {
                         unlockedRecipeIDs.Add(recipe.recipeID);
                     }
@@ -67,17 +90,113 @@ namespace VillaDelChef.Managers
             }
         }
 
-        private void OnPlayerLevelUp(int newLevel)
+        /// <summary>
+        /// Evalúa si una receta cumple todas las condiciones para desbloquearse (nivel + maestría).
+        /// </summary>
+        public bool CanUnlockRecipe(RecipeSO recipe, out string reason)
         {
-            foreach (var recipe in allRecipes)
+            reason = string.Empty;
+            if (recipe == null)
             {
-                if (recipe != null && recipe.unlockLevel <= newLevel && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                reason = "Receta no especificada.";
+                return false;
+            }
+
+            // 1. Requisito de Nivel del Chef
+            int currentLevel = Progression.ProgressionManager.Instance != null ? Progression.ProgressionManager.Instance.CurrentLevel : 1;
+            if (currentLevel < recipe.unlockLevel)
+            {
+                reason = $"Requiere Nivel {recipe.unlockLevel} de Chef (Nivel actual: {currentLevel}).";
+                return false;
+            }
+
+            // 2. Requisito de Dominio de Receta Prerrequisito
+            if (!string.IsNullOrEmpty(recipe.requiredMasteryRecipeID) && recipe.requiredMasteryStars > 0)
+            {
+                int currentStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipe.requiredMasteryRecipeID) : 0;
+                if (currentStars < recipe.requiredMasteryStars)
                 {
-                    unlockedRecipeIDs.Add(recipe.recipeID);
-                    Debug.Log($"[RecipeManager] New recipe unlocked: {recipe.recipeName}!");
+                    RecipeSO prereqRecipe = GetRecipeByID(recipe.requiredMasteryRecipeID);
+                    string prereqName = prereqRecipe != null ? prereqRecipe.recipeName : recipe.requiredMasteryRecipeID;
+                    reason = $"Requiere dominar '{prereqName}' con {recipe.requiredMasteryStars}★ (Tienes {currentStars}★).";
+                    return false;
                 }
             }
-            SyncToSave();
+
+            // 3. Requisito de Estrellas Totales Acumuladas
+            if (recipe.requiredTotalMasteryStars > 0)
+            {
+                int totalStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTotalMasteryStars() : 0;
+                if (totalStars < recipe.requiredTotalMasteryStars)
+                {
+                    reason = $"Requiere {recipe.requiredTotalMasteryStars} estrellas de maestría culinaria acumuladas (Tienes {totalStars}).";
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public void EvaluateMasteryUnlocks()
+        {
+            bool anyUnlocked = false;
+            foreach (var recipe in allRecipes)
+            {
+                if (recipe != null && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                {
+                    if (CanUnlockRecipe(recipe, out _))
+                    {
+                        unlockedRecipeIDs.Add(recipe.recipeID);
+                        anyUnlocked = true;
+                        Debug.Log($"[RecipeManager] ¡Nueva receta desbloqueada por maestría culinaria: {recipe.recipeName}!");
+                        VillaDelChef.UI.FloatingTextManager.Instance?.Show(
+                            $"📖 ¡Nueva Receta Desbloqueada!\n{recipe.recipeName}",
+                            Vector3.up * 1.8f,
+                            new Color(0.4f, 0.9f, 1f)
+                        );
+                    }
+                }
+            }
+
+            if (anyUnlocked)
+            {
+                SyncToSave();
+            }
+        }
+
+        // Métodos de compatibilidad y delegación directa al RecipeMasteryManager
+        public int GetPreparationCount(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipeID) : 0;
+        public int GetMasteryStars(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipeID) : 0;
+        public float GetMasteryTipBonusMultiplier(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTipBonusMultiplier(recipeID) : 0f;
+        public float GetMasteryGoldBonusMultiplier(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetCoinBonusMultiplier(recipeID) : 0f;
+
+        public RecipeSO GetRecipeByID(string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return null;
+            return allRecipes.Find(r => r != null && r.recipeID == recipeID) ?? Resources.Load<RecipeSO>($"Recipes/{recipeID}");
+        }
+
+        private void OnPlayerLevelUp(int newLevel)
+        {
+            bool anyUnlocked = false;
+            foreach (var recipe in allRecipes)
+            {
+                if (recipe != null && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                {
+                    // No saltar requisitos de maestría: validar todas las condiciones
+                    if (CanUnlockRecipe(recipe, out _))
+                    {
+                        unlockedRecipeIDs.Add(recipe.recipeID);
+                        anyUnlocked = true;
+                        Debug.Log($"[RecipeManager] Nueva receta desbloqueada por nivel {newLevel}: {recipe.recipeName}!");
+                    }
+                }
+            }
+
+            if (anyUnlocked)
+            {
+                SyncToSave();
+            }
         }
 
         public bool IsRecipeUnlocked(string recipeID)
@@ -91,7 +210,7 @@ namespace VillaDelChef.Managers
             if (!unlockedRecipeIDs.Contains(recipeID))
             {
                 unlockedRecipeIDs.Add(recipeID);
-                Debug.Log($"[RecipeManager] Receta desbloqueada: {recipeID}");
+                Debug.Log($"[RecipeManager] Receta desbloqueada manualmente: {recipeID}");
                 SyncToSave();
             }
         }
@@ -132,6 +251,7 @@ namespace VillaDelChef.Managers
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 SaveManager.Instance.CurrentSave.unlockedRecipes = new List<string>(unlockedRecipeIDs);
+                SaveManager.Instance.MarkDirty();
             }
         }
     }

@@ -6,6 +6,7 @@ using VillaDelChef.Interaction;
 using VillaDelChef.Inventory;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Managers;
+using VillaDelChef.Save;
 
 namespace VillaDelChef.Farming
 {
@@ -29,6 +30,8 @@ namespace VillaDelChef.Farming
         public PlotState currentState = PlotState.Empty;
         public CropSO plantedCrop;
         public long plantTimestampSeconds = 0;
+        public bool isFertilized = false;
+        public float fertilizerMultiplier = 1.5f; // +50% aceleración de crecimiento con compost
 
         [Header("Visual Components")]
         public SpriteRenderer plantRenderer;
@@ -97,7 +100,8 @@ namespace VillaDelChef.Farming
             if (currentState == PlotState.Growing && plantedCrop != null)
             {
                 long elapsed = currentNow - plantTimestampSeconds;
-                if (elapsed >= plantedCrop.totalGrowthTimeSeconds)
+                float effectiveGrowth = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
+                if (effectiveGrowth >= plantedCrop.totalGrowthTimeSeconds)
                 {
                     currentState = PlotState.ReadyToHarvest;
                     UpdateVisuals();
@@ -109,6 +113,31 @@ namespace VillaDelChef.Farming
             }
         }
 
+        public bool ApplyFertilizer()
+        {
+            if (isFertilized)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.Show("Esta parcela ya tiene fertilizante orgánico aplicado", transform.position, Color.yellow);
+                return false;
+            }
+
+            if (InventoryManager.Instance == null || InventoryManager.Instance.GetItemCount("ing_fertilizante_organico") <= 0)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.Show("No tienes fertilizante orgánico en el inventario", transform.position, Color.red);
+                return false;
+            }
+
+            if (InventoryManager.Instance.RemoveItem("ing_fertilizante_organico", 1))
+            {
+                isFertilized = true;
+                GameEvents.TriggerCropFertilized(this);
+                if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
+                VillaDelChef.UI.FloatingTextManager.Instance?.Show("🌱 ¡Parcela Fertilizada con Compost! (+50% velocidad)", transform.position + Vector3.up * 0.5f, new Color(0.3f, 1f, 0.4f));
+                UpdateVisuals();
+                return true;
+            }
+            return false;
+        }
 
         public void OnInteract()
         {
@@ -127,8 +156,19 @@ namespace VillaDelChef.Farming
                     break;
 
                 case PlotState.Growing:
-                    long remaining = (long)plantedCrop.totalGrowthTimeSeconds - (DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds);
-                    Debug.Log($"[CropPlot] {plantedCrop.cropName} growing... ({Math.Max(0, remaining)}s remaining)");
+                    if (!isFertilized && InventoryManager.Instance != null && InventoryManager.Instance.GetItemCount("ing_fertilizante_organico") > 0)
+                    {
+                        ApplyFertilizer();
+                    }
+                    else
+                    {
+                        long elapsed = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds;
+                        float effectiveElapsed = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
+                        long remaining = (long)Mathf.Max(0, (plantedCrop.totalGrowthTimeSeconds - effectiveElapsed) / (isFertilized ? fertilizerMultiplier : 1f));
+                        string fertLabel = isFertilized ? " (🌱 Fertilizado)" : "";
+                        Debug.Log($"[CropPlot] {plantedCrop.cropName} growing... ({remaining}s remaining){fertLabel}");
+                        VillaDelChef.UI.FloatingTextManager.Instance?.Show($"{plantedCrop.cropName}: {remaining}s restantes{fertLabel}", transform.position + Vector3.up * 0.5f, Color.white);
+                    }
                     break;
 
                 case PlotState.ReadyToHarvest:
@@ -150,14 +190,16 @@ namespace VillaDelChef.Farming
             return true;
         }
 
-        public void RestoreState(CropSO crop, long timestamp)
+        public void RestoreState(CropSO crop, long timestamp, bool fertilized = false)
         {
             plantedCrop = crop;
             plantTimestampSeconds = timestamp;
+            isFertilized = fertilized;
             if (crop != null)
             {
                 long elapsed = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - timestamp;
-                currentState = (elapsed >= crop.totalGrowthTimeSeconds) ? PlotState.ReadyToHarvest : PlotState.Growing;
+                float effectiveGrowth = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
+                currentState = (effectiveGrowth >= crop.totalGrowthTimeSeconds) ? PlotState.ReadyToHarvest : PlotState.Growing;
             }
             else
             {
@@ -180,6 +222,7 @@ namespace VillaDelChef.Farming
 
             plantedCrop = null;
             plantTimestampSeconds = 0;
+            isFertilized = false;
             currentState = PlotState.Empty;
             UpdateVisuals();
 
@@ -211,7 +254,8 @@ namespace VillaDelChef.Farming
             }
 
             long elapsed = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - plantTimestampSeconds;
-            float progress = Mathf.Clamp01((float)elapsed / plantedCrop.totalGrowthTimeSeconds);
+            float effectiveElapsed = isFertilized ? (elapsed * fertilizerMultiplier) : elapsed;
+            float progress = Mathf.Clamp01(effectiveElapsed / plantedCrop.totalGrowthTimeSeconds);
 
             if (progress >= 1f)
             {

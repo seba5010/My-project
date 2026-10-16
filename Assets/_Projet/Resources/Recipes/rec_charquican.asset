@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: rec_charquican
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_charquican
-  recipeName: "Charquic\xE1n con Huevo Frito"
+  recipeName: "Charquic\xE1n Campesino"
   icon: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: fc5cf2509a695ef7b0847c5c1f70681c, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 9326c38c41c45b0bed3c66027200237e, type: 3}
@@ -27,12 +27,10 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: e6282eccd45469111dddbede72ee8590, type: 2}
     amount: 1
-  - ingredient: {fileID: 11400000, guid: 56a23c8843d44d69afc21703687cf7f1, type: 2}
-    amount: 1
   - ingredient: {fileID: 11400000, guid: b7bc3864c91348b5ab207460ba3f3ced, type: 2}
     amount: 1
-  cookTimeSeconds: 16
-  sellPrice: 220
-  experienceReward: 42
-  unlockLevel: 1
-  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."
+  cookTimeSeconds: 15
+  sellPrice: 200
+  experienceReward: 40
+  unlockLevel: 7
+  description: "Pur\xE9 r\xFAstico de papas y zapallo chancado con carne desmenuzada y sofrito."

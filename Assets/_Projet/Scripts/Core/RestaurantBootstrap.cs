@@ -89,6 +89,11 @@ namespace VillaDelChef.Core
                 var rmObj = new GameObject("RecipeManager");
                 rmObj.AddComponent<RecipeManager>();
             }
+            if (FindAnyObjectByType<RecipeMasteryManager>() == null)
+            {
+                var rmmObj = new GameObject("RecipeMasteryManager");
+                rmmObj.AddComponent<RecipeMasteryManager>();
+            }
             if (FindAnyObjectByType<FarmingManager>() == null)
             {
                 var fmObj = new GameObject("FarmingManager");
@@ -143,6 +148,11 @@ namespace VillaDelChef.Core
             {
                 var mUIObj = new GameObject("MicrowaveUI");
                 mUIObj.AddComponent<VillaDelChef.UI.MicrowaveUI>();
+            }
+            if (FindAnyObjectByType<VillaDelChef.Managers.WorldClockManager>() == null)
+            {
+                var wcObj = new GameObject("WorldClockManager");
+                wcObj.AddComponent<VillaDelChef.Managers.WorldClockManager>();
             }
 
             // Ensure camera has CameraController2D

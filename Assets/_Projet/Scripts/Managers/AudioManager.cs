@@ -53,6 +53,21 @@ namespace VillaDelChef.Managers
             }
             else if (_instance != this)
             {
+                // A20: Copiar clips no nulos de la nueva escena hacia el singleton persistente
+                if (_instance.backgroundMusic == null && this.backgroundMusic != null) _instance.backgroundMusic = this.backgroundMusic;
+                if (_instance.coinSFX == null && this.coinSFX != null) _instance.coinSFX = this.coinSFX;
+                if (_instance.cookingSFX == null && this.cookingSFX != null) _instance.cookingSFX = this.cookingSFX;
+                if (_instance.harvestSFX == null && this.harvestSFX != null) _instance.harvestSFX = this.harvestSFX;
+                if (_instance.dishReadySFX == null && this.dishReadySFX != null) _instance.dishReadySFX = this.dishReadySFX;
+                if (_instance.levelUpSFX == null && this.levelUpSFX != null) _instance.levelUpSFX = this.levelUpSFX;
+                if (_instance.buttonClickSFX == null && this.buttonClickSFX != null) _instance.buttonClickSFX = this.buttonClickSFX;
+
+                if (this.backgroundMusic != null && this.backgroundMusic != _instance.backgroundMusic)
+                {
+                    _instance.backgroundMusic = this.backgroundMusic;
+                    _instance.PlayMusic(this.backgroundMusic);
+                }
+
                 Destroy(gameObject);
             }
         }
