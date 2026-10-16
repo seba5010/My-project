@@ -3,6 +3,100 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 031
+
+Fecha:
+2026-10-16
+
+Objetivo solicitado:
+Auditoría técnica profunda en busca de bugs en el proyecto (código C#, escenas Unity, datos de ScriptableObjects, Resources.Load en runtime) y enumeración técnica de causas con resolución completa.
+
+Trabajo realizado:
+1. Auditoría Estática Masiva:
+   - 9.376 GUIDs analizados en el proyecto.
+   - 3 escenas auditadas (0 Missing Scripts detectados).
+   - 120 ingredientes, 70 recetas y 12 cultivos validados sin IDs duplicados ni faltantes.
+2. Detección y Resolución de 6 Bugs Críticos de Runtime y Arquitectura:
+   - BUG-01 (División por cero en vapor): FoodMotionAnimator.cs amortiguado con Mathf.Max(1, steamPuffCount).
+   - BUG-02 (Fallo de Resources.Load en builds móviles/standalone): Creado Assets/_Projet/Resources/SFX/ con 11 clips .wav y Assets/_Projet/Resources/Furniture/Kitchen/Stations/ con sprites fx_ para luz y fuego.
+   - BUG-03 (Cultivo inexistente crop_potato): Reemplazado por Crops/crop_tomate en RestaurantBootstrap.cs y RestaurantSceneSetupEditor.cs.
+   - BUG-04 (WorkerSO inexistente Workers/worker_tomas): Creado Assets/_Projet/Resources/Workers/worker_tomas.asset y añadido fallback seguro en Editor.
+   - BUG-05 (Mapeo erróneo de estaciones): Corregido en BuildManager.cs y VendorController.cs para resolver canónicamente desde Furniture/stove_01 y Furniture/grill_01.
+   - BUG-06 (Riesgo numérico en corrutinas de Fade Out): Protegido con Mathf.Clamp01 y Mathf.Max en FrenzyUI.cs, PrologueVisualController.cs y MainMenuVisualController.cs.
+3. Validación de Compilación:
+   - Assembly-CSharp.csproj y Assembly-CSharp-Editor.csproj compilan con 0 errores y 0 advertencias.
+   - scratch/deep_bug_audit.py finalizado con 0 alertas restantes.
+
+============================================================
+AI SESSION 030
+
+Fecha:
+2026-10-16
+
+Objetivo solicitado:
+1. Micro-animaciones y Retroalimentación Táctil Interactiva ("Juice"):
+   - Permitir que las cosas del restaurante se muevan con deformación física elástica cuando el jugador las toca o activa.
+   - Microondas funcional con luz interior encendida, zumbido electromagnético en bucle, micro-vibración y campana final (Ding!).
+   - Horno y estaciones de cocina con fuego vivo, parpadeo orgánico de llama (*fire flicker*), sonido térmico continuo y campana de aviso al emplatar.
+   - Puertas vaivén con rebote elástico de oscilación al abrirse y cerrarse, y parcelas de cultivo con reacción física al sembrar y cosechar.
+2. Documentación Oficial del Sistema de Regalo Culinario Real:
+   - Diseñar y documentar la mecánica donde, al alcanzar el nivel máximo de maestría en una receta (5 estrellas / 150 platos cocinados), el juego regala al jugador una Tarjeta Culinaria Real en formato PDF de alta calidad e Imagen HD lista para guardar en el celular o imprimir, con medidas domésticas exactas (gramos, tazas, cucharaditas) e instrucciones para cocinarla de verdad en casa.
+   - Generar el documento oficial en Word (`.docx`), actualizar el Game Design Document (GDD) y registrar la entrada en la bitácora de la IA y el backlog de ideas.
+
+Contexto leído:
+- AGENTS.md (Reglas 4, 5, 6 y 7)
+- Villa_del_Chef_GDD.docx y Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx
+- IDEAS_BACKLOG.md y ROADMAP.md
+- CookingStation.cs, MicrowaveStation.cs, TouchInputManager.cs, DoorController.cs, CropPlot.cs
+
+Trabajo ejecutado:
+1. Sistema Universal de "Juice" Táctil y Micro-animaciones (WorldObjectJuice.cs):
+   - Creado componente universal en `Assets/_Projet/Scripts/Utilities/WorldObjectJuice.cs`.
+   - Implementado algoritmo de Squash & Stretch amortiguado por muelle natural (preservando de forma estricta la escala base calibrada sin drifting de punto flotante).
+   - Implementada micro-vibración continua con Perlin noise de alta frecuencia para maquinaria y ebullición.
+   - Helper estático `WorldObjectJuice.PlayTouchFeedback(Transform, playSound, punchAmount)`.
+   - Generado audio táctil cálido de madera `Assets/_Projet/Audio/SFX/touch_pop.wav` (44.1 kHz, 16-bit Mono WAV con pitch variable 0.94 - 1.08).
+   - Vinculado a `TouchInputManager.cs` en `HandleTap` para que cualquier objeto tocado o pulsado en el mundo reaccione con elasticidad y sonido pop.
+2. Microondas Digital Audiovisual (MicrowaveStation.cs):
+   - Generado sprite FX `Assets/_Projet/Art/Furniture/Kitchen/Stations/fx_microwave_light.png` (PPU 16, Point Filter, luz cálida de ventana).
+   - Generado SFX `Assets/_Projet/Audio/SFX/microwave_hum.wav` (zumbido de 60 Hz con armónicos y motor giratorio).
+   - Luz ámbar activa con parpadeo suave de bombilla durante el recalentado.
+   - AudioSource en bucle sincronizado con micro-vibración de chasis.
+   - Campana Ding! al terminar con rebote elástico simulando apertura de puerta.
+3. Hornos y Estaciones de Cocina Vivas (CookingStation.cs):
+   - Generados sprites FX `fx_oven_fire.png` (brasas y llamas) y `fx_station_glow.png` (resplandor radial cálido).
+   - Generado SFX `Assets/_Projet/Audio/SFX/oven_flame.wav` (resplandor sordo de llama con crujidos suaves de leña).
+   - Encendido de fuego vivo diferenciado por estación (hornos: ventana de brasas doradas; cocinas/parrillas: quemadores vivos; freidoras: aceite burbujeante).
+   - Parpadeo orgánico (*fire flicker*) en Update() con doble onda sinusoidal y Perlin noise.
+   - Bucle de sonido térmico propio y micro-vibración de calor.
+   - Apagado automático, campana de plato listo `AudioManager.Instance.PlayDishReady()` y punch elástico al emplatar o retirar.
+4. Puertas Vaivén (DoorController.cs) y Huerto (CropPlot.cs):
+   - Puertas vaivén con rebote elástico swing hacia afuera al abrirse y rebote amortiguado de impacto al cerrarse tras el retardo.
+   - Parcelas con pop elástico al sembrar, salto elástico pronunciado al cosechar y rebote de tierra al fertilizar.
+5. Generación del Documento Word Oficial de Diseño (.docx):
+   - Creado `Assets/_Projet/Documentation/Sistema_Regalo_Recetas_Reales_PDF_IMG.docx` con formato profesional:
+     * 1. Visión y Filosofía: La Recompensa Tangible que Rompe la Cuarta Pared.
+     * 2. Condición de Activación: Maestría Culinaria Nivel 5 (Gran Maestro - 150 platos cocinados).
+     * 3. Estructura Anatómica de la Tarjeta Culinaria Coleccionable (Encabezado, Sello dorado, Arte pixel art HD 64x64, Ficha técnica, Ingredientes reales de mercado, Paso a paso casero, Secreto del Chef de Vicuña, Código QR).
+     * 4. Catálogo Inicial de Recetas Reales Adaptadas al Hogar (Completo Italiano Tradicional y Pastel de Choclo en Paila de Greda con medidas domésticas exactas).
+     * 5. Arquitectura Técnica de Implementación en Unity (RealRecipeDataSO, RecipeCardRenderer con Canvas a RenderTexture HD, RecipeExportService con EncodeToPNG y exportación a PDF, RecipeRewardModalUI y Colección 'Mi Libro de Cocina').
+     * 6. Flujo de Usuario en 4 Pasos (Notificación, Modal de Gala, Exportación con 1 Clic y Consulta Permanente).
+     * 7. Impacto en Retención, Comunidad y Viralidad Orgánica (#CocinandoConVillaDelChef).
+     * 8. Fases de Implementación en la Hoja de Ruta.
+   - Actualizado el Game Design Document oficial: `Villa_del_Chef_GDD_Actualizado.docx` (y copia en `Documentation/`) con los Capítulos 64 y 65.
+6. Actualización de Backlog y Hoja de Ruta:
+   - Registrada `IDEA #007` en `Assets/_Projet/Documentation/IDEAS_BACKLOG.md`.
+7. Verificación de Compilación del Proyecto:
+   - Corregida inclusión en `Assembly-CSharp.csproj` para `WorldObjectJuice.cs`.
+   - `dotnet build Assembly-CSharp.csproj`: 0 Errores, 0 Advertencias.
+   - `dotnet build Assembly-CSharp-Editor.csproj`: 0 Errores, 0 Advertencias.
+8. Erradicación del Árbol de Pimientos Rudimentario y Creación del Schinus Molle Centenario HD 3D (decor_arbol_pimiento.png):
+   - Ante la orden taxativa e inflexible del usuario (*"ese arbol de pimientos esta horrible porfavor dale ese nivel de detalle como se hizo con el completo y documenta porfavor que este tipo de imples en si no la aceptare porfavor"*), se erradicó por completo el sprite plano geométrico tipo placeholder.
+   - Renderizado con arquitectura supersampling 4x y reescalado Lanczos: 2.474 colores únicos degradados, copa ancha y asimétrica con zarcillos llorones (*weeping canopy*), ramas leñosas visibles, tronco retorcido con raíces expuestas clavadas en el suelo, y 14 racimos péndulos de pimienta rosa 3D en cascada orgánica con sombras carmín, cuerpo coral y destellos especulares.
+   - Generado panel de QA en `Assets/_Projet/Documentation/QA/qa_pimiento_tree_overhaul.png` evidenciando paridad milimétrica con el Completo Italiano Canónico.
+   - Incorporada la **Regla 8 en AGENTS.md** con prohibición absoluta y no negociable de implementaciones planas o geométricas en vegetación y elementos del entorno.
+
+============================================================
 AI SESSION 029
 
 Fecha:
@@ -1449,3 +1543,52 @@ Se re-diseñó e implementó un sprite de 64x64 px de auténtica **Azúcar Blanc
    - `Assets/_Projet/Art/Food/InUse/Ingredients/ing_azucar.png`
    - `Assets/_Projet/Art/Food/InUse/Ingredients/Stages/ing_azucar.png`
    - `Assets/_Projet/Resources/Ingredients/ing_azucar.asset`
+
+---
+
+## Sesión 2026-10-16 (Capítulo 79) - Unificación Universal de Escala: Protagonista, Empleados, Comensales y NPCs (1.20 Unidades Canónicas)
+
+### 1. Origen y Solicitud del Usuario
+El usuario solicitó textualmente: *"revisa el tamaño del jugador y los npc en si porfavor tienen que ser igual y que no sean gigantes porfavor"*.
+
+### 2. Diagnóstico y Causas Raíz
+Tras auditar el código fuente, prefabs y la escena `02_Restaurant.unity`, se identificaron las siguientes discrepancias que producían personajes gigantes o desproporcionados:
+1. **`NPCController.cs`**: La escala de los comerciantes de la villa estaba hardcodeada a `1.45f / currentHeight`, haciéndolos un 21% más altos (1.45 unidades de mundo) que el protagonista y los trabajadores (1.20 unidades).
+2. **`VendorBuilding.cs`**: El método `Setup` asignaba `1.45f / currentHeight` a los avatares instanciados de los 7 especialistas.
+3. **Escena `02_Restaurant.unity`**: Los 7 NPCs de la villa (`NPC_Amelia`, `NPC_Elena`, `NPC_Marina`, `NPC_Sofía`, `NPC_Bruno`, `NPC_Tomás`, `NPC_Lucas`) tenían serializada en escena una escala local de `0.1657143` (derivada de $1.45 / 8.75$), colocándolos en 1.45 unidades de altura en lugar de 1.20.
+4. **`CustomerController.cs`**: En el flujo de comensales sin Friend asociado (fallback procedural), el sprite de `CustomerSO` se asignaba sin ajustar `transform.localScale`, dejando a los clientes en su escala original sin calibrar (hasta 8.75 unidades de altura, generando clientes gigantes). Asimismo, al salir del Object Pool, no se aseguraba la recalibración inmediata.
+
+### 3. Implementación y Unificación de Escala
+1. **`CharacterAppearanceController.cs`**:
+   - `TargetWorldHeight = 1.20f` se mantiene como la única fuente canónica de verdad para la altura de personajes bípedos en el restaurante.
+2. **`NPCController.cs`**:
+   - Eliminado el valor hardcodeado `1.45f`.
+   - Implementado método `CalibrateScale()` que toma `CharacterAppearanceController.TargetWorldHeight` (`1.20f`).
+   - Añadido `LateUpdate()` para recalibración dinámica continua frente a cualquier cambio de fotograma de animación.
+3. **`VendorBuilding.cs`**:
+   - Actualizado el spawn del avatar del NPC para utilizar `CharacterAppearanceController.TargetWorldHeight` (`1.20f`).
+   - Ajustado el tamaño de su `BoxCollider2D` interactivo a `(0.8f, 1.2f)`.
+4. **`CustomerController.cs`**:
+   - Añadido `CalibrateScale()` en `Setup()`, `OnSpawnFromPool()` y `LateUpdate()`.
+   - Soporte dual: si cuenta con `CharacterAppearanceController` invoca `CalibrateWorldScale()`; si utiliza fallback legado calcula y aplica la escala exacta a 1.20 unidades.
+   - En `OnReturnToPool()`, se resetea `transform.localScale = Vector3.one` para evitar estados residuales en la piscina de objetos.
+5. **`WorkerController.cs`**:
+   - Estandarizado para referenciar `CharacterAppearanceController.TargetWorldHeight` (`1.20f`) tanto si posee o carece de `CharacterAppearanceController`.
+6. **Escena `02_Restaurant.unity`**:
+   - Actualizados los 7 NPCs (`NPC_Amelia`, `NPC_Elena`, `NPC_Marina`, `NPC_Sofía`, `NPC_Bruno`, `NPC_Tomás`, `NPC_Lucas`) a `m_LocalScale: {x: 0.13714286, y: 0.13714286, z: 1}`, resultando en exactamente 1.20 unidades de mundo ($8.75 \times 0.13714286 = 1.2000$).
+   - `PlayerAvatar_Chef` (`0.16842106` * 7.125 = 1.2000) y `Worker_Tomas` (`0.13714286` * 8.75 = 1.2000) confirmados idénticos en 1.20 unidades.
+
+### 4. Tabla de Verificación de Alturas en Escena
+| Personaje | Altura Sprite | LocalScale Y | Altura Efectiva en Mundo |
+| :--- | :--- | :--- | :--- |
+| **`PlayerAvatar_Chef`** | 7.1250 u (114 px @ PPU 16) | 0.16842106 | **1.2000 unidades** |
+| **`Worker_Tomas`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Amelia`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Elena`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Marina`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Sofía`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Bruno`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Tomás`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`NPC_Lucas`** | 8.7500 u (140 px @ PPU 16) | 0.13714286 | **1.2000 unidades** |
+| **`Clientes (CustomerController)`** | Dinámico (Friends / Procedural) | Dinámico | **1.2000 unidades** |
+

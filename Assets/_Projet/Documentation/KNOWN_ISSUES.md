@@ -1525,3 +1525,17 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   3. Migración v4 a v5 en `SaveManager.cs` reconstruyendo el piso de servicios a partir de las estrellas existentes y recalculando la maestría oficial.
 - **Estado**: CERRADO Y VERIFICADO (33/33 Mastery Suite Tests Pass, 59/59 R01-R13 Regression Pass).
 - **Fecha**: 2026-10-16.
+
+---
+
+### [RESOLVED] Deficiencia Crítica de Calidad Visual: Árbol de Pimiento Geométrico / Plano — Erradicado y Sustituido por Schinus Molle Centenario HD 3D
+- **Causa**:
+  1. El sprite anterior `decor_arbol_pimiento.png` consistía en una representación geométrica y excesivamente simple (dos elipses verdes planas sobre un tronco recto cilíndrico con líneas verticales y puntos rosados tipo cerdas de cepillo), incumpliendo frontalmente la directiva de calidad cozy y volumen 3D.
+- **Acción Correctiva**:
+  1. El usuario ordenó taxativamente su erradicación y mejora al nivel de calidad canónica del Completo Italiano (*"ese arbol de pimientos esta horrible porfavor dale ese nivel de detalle como se hizo con el completo y documenta porfavor que este tipo de imples en si no la aceptare porfavor"*).
+  2. Se diseñó y renderizó un nuevo `decor_arbol_pimiento.png` en canvas 4x reescalado con Lanczos (2.474 colores únicos degradados), incorporando copa ancha asimétrica con zarcillos llorones (*weeping canopy*), ramas leñosas sinuosas que abrazan el follaje, tronco añoso nudoso con raíces expuestas clavadas al suelo, sombra de oclusión ambiental suave en la base y 14 racimos colgantes de pimienta rosa 3D con destellos especulares.
+  3. Se incorporó formalmente la **Regla 8 en AGENTS.md** con prohibición taxativa e inflexible de introducir cualquier tipo de vegetación o elemento del entorno rudimentario, plano o geométrico.
+  4. Generado y auditado el panel visual de control de calidad: `Assets/_Projet/Documentation/QA/qa_pimiento_tree_overhaul.png`.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-16.
+

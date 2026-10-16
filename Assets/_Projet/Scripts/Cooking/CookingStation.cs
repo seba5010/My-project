@@ -7,6 +7,7 @@ using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
+using VillaDelChef.Utilities;
 
 namespace VillaDelChef.Cooking
 {
@@ -38,11 +39,119 @@ namespace VillaDelChef.Cooking
         public GameObject cookingFX;
         public SpriteRenderer readyIndicator;
 
+        [Header("Efectos Audiovisuales y Juice")]
+        public GameObject fireGlowGO;
+        public SpriteRenderer fireGlowRenderer;
+        public AudioSource stationAudioSource;
+        public AudioClip stationCookingAudio;
+        private WorldObjectJuice juice;
+        private float baseFlameAlpha = 0.88f;
+
         private DishInstance finishedDish;
         private GameObject cookingFoodVisualGO;
 
         public static System.Collections.Generic.List<CookingStation> allActiveStations = new System.Collections.Generic.List<CookingStation>();
         public static System.Collections.Generic.List<CookingStation> activeStations => allActiveStations;
+
+        private void Awake()
+        {
+            juice = GetComponent<WorldObjectJuice>() ?? gameObject.AddComponent<WorldObjectJuice>();
+            SetupStationAudio();
+            SetupFireGlow();
+        }
+
+        private void SetupStationAudio()
+        {
+            if (stationAudioSource == null)
+            {
+                stationAudioSource = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+                stationAudioSource.playOnAwake = false;
+                stationAudioSource.loop = true;
+                stationAudioSource.spatialBlend = 0f;
+                stationAudioSource.volume = 0.35f;
+            }
+
+            if (stationCookingAudio == null)
+            {
+                bool isOven = (stationType == StationType.Horno || stationType == StationType.HornoIndustrial);
+                string clipPath = isOven ? "SFX/oven_flame" : "SFX/cooking_sizzle";
+                stationCookingAudio = Resources.Load<AudioClip>(clipPath);
+#if UNITY_EDITOR
+                if (stationCookingAudio == null)
+                {
+                    string diskPath = isOven ? "Assets/_Projet/Audio/SFX/oven_flame.wav" : "Assets/_Projet/Audio/SFX/cooking_sizzle.wav";
+                    stationCookingAudio = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(diskPath);
+                }
+#endif
+            }
+        }
+
+        private void SetupFireGlow()
+        {
+            if (fireGlowGO == null)
+            {
+                Transform existing = transform.Find("Station_FireGlow");
+                if (existing != null)
+                {
+                    fireGlowGO = existing.gameObject;
+                    fireGlowRenderer = fireGlowGO.GetComponent<SpriteRenderer>();
+                }
+                else
+                {
+                    fireGlowGO = new GameObject("Station_FireGlow");
+                    fireGlowGO.transform.SetParent(transform, false);
+
+                    bool isOven = (stationType == StationType.Horno || stationType == StationType.HornoIndustrial);
+                    bool isFryer = (stationType == StationType.Freidora);
+
+                    if (isOven)
+                    {
+                        fireGlowGO.transform.localPosition = new Vector3(0f, -0.05f, 0f);
+                    }
+                    else
+                    {
+                        fireGlowGO.transform.localPosition = new Vector3(0f, 0.16f, 0f);
+                    }
+
+                    fireGlowRenderer = fireGlowGO.AddComponent<SpriteRenderer>();
+                    var baseSr = GetComponentInChildren<SpriteRenderer>();
+                    int baseOrder = (baseSr != null) ? baseSr.sortingOrder : 2;
+                    fireGlowRenderer.sortingOrder = baseOrder + 2;
+
+                    string spriteName = isFryer ? "fx_station_glow" : (isOven ? "fx_oven_fire" : "fx_oven_fire");
+                    Sprite glowSprite = Resources.Load<Sprite>($"Furniture/Kitchen/Stations/{spriteName}");
+#if UNITY_EDITOR
+                    if (glowSprite == null)
+                    {
+                        glowSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Furniture/Kitchen/Stations/{spriteName}.png")
+                                   ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/fx_station_glow.png");
+                    }
+#endif
+                    if (glowSprite != null)
+                    {
+                        fireGlowRenderer.sprite = glowSprite;
+                    }
+
+                    if (isOven)
+                    {
+                        fireGlowRenderer.color = new Color(1f, 0.65f, 0.18f, baseFlameAlpha);
+                    }
+                    else if (isFryer)
+                    {
+                        fireGlowRenderer.color = new Color(1f, 0.85f, 0.25f, baseFlameAlpha);
+                    }
+                    else
+                    {
+                        fireGlowRenderer.color = new Color(1f, 0.52f, 0.12f, baseFlameAlpha);
+                    }
+                }
+            }
+
+            if (fireGlowGO != null)
+            {
+                fireGlowGO.SetActive(false);
+            }
+        }
 
         private void OnEnable()
         {
@@ -59,6 +168,14 @@ namespace VillaDelChef.Cooking
             {
                 Destroy(cookingFoodVisualGO);
                 cookingFoodVisualGO = null;
+            }
+            if (stationAudioSource != null && stationAudioSource.isPlaying)
+            {
+                stationAudioSource.Stop();
+            }
+            if (juice != null)
+            {
+                juice.SetVibration(false);
             }
         }
 
@@ -172,6 +289,13 @@ namespace VillaDelChef.Cooking
                         currentCookTimer = Mathf.Clamp(effectiveTimer, 0f, totalCookTime);
                         currentState = StationState.Cooking;
                         if (cookingFX != null) cookingFX.SetActive(true);
+                        if (fireGlowGO != null) fireGlowGO.SetActive(true);
+                        if (stationAudioSource != null && stationCookingAudio != null)
+                        {
+                            stationAudioSource.clip = stationCookingAudio;
+                            stationAudioSource.Play();
+                        }
+                        if (juice != null) juice.SetVibration(true, 0.012f, 16f);
                         SpawnCookingPhaseVisual(recipe);
                     }
                 }
@@ -182,7 +306,17 @@ namespace VillaDelChef.Cooking
         {
             currentState = StationState.DishReady;
             if (cookingFX != null) cookingFX.SetActive(false);
+            if (fireGlowGO != null) fireGlowGO.SetActive(false);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
+
+            if (stationAudioSource != null && stationAudioSource.isPlaying)
+            {
+                stationAudioSource.Stop();
+            }
+            if (juice != null)
+            {
+                juice.SetVibration(false);
+            }
 
             if (cookingFoodVisualGO != null)
             {
@@ -218,6 +352,16 @@ namespace VillaDelChef.Cooking
         {
             if (currentState == StationState.Cooking)
             {
+                // Parpadeo orgánico sutil de fuego o hervor de cocción
+                if (fireGlowGO != null && fireGlowGO.activeSelf && fireGlowRenderer != null)
+                {
+                    float flicker = (Mathf.PerlinNoise(Time.time * 14f, 0f) - 0.5f) * 0.22f
+                                  + Mathf.Sin(Time.time * 26f) * 0.05f;
+                    Color c = fireGlowRenderer.color;
+                    c.a = Mathf.Clamp01(baseFlameAlpha + flicker);
+                    fireGlowRenderer.color = c;
+                }
+
                 float speedMult = VillaDelChef.Managers.FrenzyManager.CookingSpeedMultiplier;
                 currentCookTimer += Time.deltaTime * speedMult;
                 if (currentCookTimer >= totalCookTime)
@@ -229,6 +373,11 @@ namespace VillaDelChef.Cooking
 
         public void OnInteract()
         {
+            if (juice != null)
+            {
+                juice.Punch(0.08f, 0.20f);
+            }
+
             switch (currentState)
             {
                 case StationState.Idle:
@@ -301,6 +450,20 @@ namespace VillaDelChef.Cooking
 
             if (cookingFX != null) cookingFX.SetActive(true);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
+            if (fireGlowGO != null) fireGlowGO.SetActive(true);
+
+            if (stationAudioSource != null && stationCookingAudio != null)
+            {
+                stationAudioSource.clip = stationCookingAudio;
+                stationAudioSource.pitch = Random.Range(0.96f, 1.04f);
+                stationAudioSource.Play();
+            }
+
+            if (juice != null)
+            {
+                juice.Punch(0.10f, 0.25f);
+                juice.SetVibration(true, 0.012f, 16f);
+            }
 
             SpawnCookingPhaseVisual(recipe);
 
@@ -313,6 +476,18 @@ namespace VillaDelChef.Cooking
             currentState = StationState.DishReady;
             if (cookingFX != null) cookingFX.SetActive(false);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
+            if (fireGlowGO != null) fireGlowGO.SetActive(false);
+
+            if (stationAudioSource != null && stationAudioSource.isPlaying)
+            {
+                stationAudioSource.Stop();
+            }
+
+            if (juice != null)
+            {
+                juice.SetVibration(false);
+                juice.Punch(0.14f, 0.35f);
+            }
 
             // Clean up cooking phase visual
             if (cookingFoodVisualGO != null)
@@ -327,6 +502,8 @@ namespace VillaDelChef.Cooking
             finishedDish = dishGO.AddComponent<DishInstance>();
             finishedDish.Setup(currentRecipe);
 
+            AudioManager.Instance?.PlayDishReady();
+
             GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1);
             FloatingTextManager.Instance?.ShowSuccess($"✨ ¡{currentRecipe.recipeName} Listo!", transform.position + Vector3.up * 1.2f);
             Debug.Log($"[CookingStation] {currentRecipe.recipeName} is ready!");
@@ -335,6 +512,11 @@ namespace VillaDelChef.Cooking
         public void CollectFinishedDish()
         {
             if (currentState != StationState.DishReady || finishedDish == null) return;
+
+            if (juice != null)
+            {
+                juice.Punch(0.08f, 0.22f);
+            }
 
             if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
             {

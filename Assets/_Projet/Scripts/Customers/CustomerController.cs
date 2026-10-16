@@ -84,6 +84,7 @@ namespace VillaDelChef.Customers
                 animator.SetFloat("Speed", 0f);
                 animator.SetBool("IsThinking", false);
             }
+            CalibrateScale();
         }
 
         public void OnReturnToPool()
@@ -123,6 +124,7 @@ namespace VillaDelChef.Customers
                 characterRenderer.sprite = null;
             }
             characterAppearance = null;
+            transform.localScale = Vector3.one;
         }
 
         public void ReleaseTableReference()
@@ -172,6 +174,9 @@ namespace VillaDelChef.Customers
                     characterRenderer.sprite = customerData.characterSprite;
                 }
             }
+
+            // Calibrar escala universal canónica (1.20 unidades de mundo)
+            CalibrateScale();
 
             moveSpeed = customerData != null ? customerData.movementSpeed : 2.5f;
             maxPatience = customerData != null ? customerData.basePatienceSeconds : 60f;
@@ -695,6 +700,43 @@ namespace VillaDelChef.Customers
                 }
             }
             return null;
+        }
+
+        private void LateUpdate()
+        {
+            if (characterRenderer != null && characterRenderer.sprite != null)
+            {
+                CalibrateScale();
+            }
+        }
+
+        /// <summary>
+        /// Calibra dinámicamente la escala del cliente para garantizar que su altura en unidades de mundo coincida
+        /// con la escala humana canónica (~1.20 unidades, idéntica a PlayerAvatar_Chef, Worker_Tomas y NPCs).
+        /// </summary>
+        public void CalibrateScale()
+        {
+            if (appearanceController != null)
+            {
+                appearanceController.CalibrateWorldScale();
+            }
+            else
+            {
+                if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
+                if (characterRenderer != null && characterRenderer.sprite != null)
+                {
+                    float currentHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
+                    if (currentHeight > 0.05f)
+                    {
+                        float targetHeight = Characters.CharacterAppearanceController.TargetWorldHeight;
+                        float desiredScale = targetHeight / currentHeight;
+                        if (Mathf.Abs(transform.localScale.y - desiredScale) > desiredScale * 0.04f)
+                        {
+                            transform.localScale = new Vector3(desiredScale, desiredScale, 1f);
+                        }
+                    }
+                }
+            }
         }
     }
 }

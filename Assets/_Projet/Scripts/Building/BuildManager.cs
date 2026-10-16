@@ -821,8 +821,8 @@ namespace VillaDelChef.Building
 
             var tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
             var chairSO = Resources.Load<FurnitureSO>("Furniture/chair_wood");
-            var stoveSO = Resources.Load<FurnitureSO>("Furniture/stove_01") ?? Resources.Load<FurnitureSO>("Furniture/station_cocina");
-            var grillSO = Resources.Load<FurnitureSO>("Furniture/grill_01") ?? Resources.Load<FurnitureSO>("Furniture/station_parrilla");
+            var stoveSO = Resources.Load<FurnitureSO>("Furniture/stove_01");
+            var grillSO = Resources.Load<FurnitureSO>("Furniture/grill_01");
             var ovenSO = Resources.Load<FurnitureSO>("Furniture/station_horno");
             var counterSO = Resources.Load<FurnitureSO>("Furniture/counter_delivery");
 

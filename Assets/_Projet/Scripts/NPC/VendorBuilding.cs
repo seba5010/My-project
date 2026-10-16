@@ -187,15 +187,15 @@ namespace VillaDelChef.NPC
                 if (worldSpr != null)
                 {
                     float currentHeight = worldSpr.rect.height / worldSpr.pixelsPerUnit;
-                    if (currentHeight > 0.1f)
+                    if (currentHeight > 0.05f)
                     {
-                        float scale = 1.45f / currentHeight;
+                        float scale = Characters.CharacterAppearanceController.TargetWorldHeight / currentHeight;
                         npcGO.transform.localScale = new Vector3(scale, scale, 1f);
                     }
                 }
 
                 BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
-                npcCol.size = new Vector2(1f, 1.4f);
+                npcCol.size = new Vector2(0.8f, 1.2f);
 
                 associatedNPC = npcGO.AddComponent<NPCController>();
                 associatedNPC.npcData = npcData;
@@ -216,8 +216,7 @@ namespace VillaDelChef.NPC
             floatingSign.transform.localPosition = new Vector3(0f, 1.85f, 0f);
 
             // Wooden sign board graphic
-            Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")
-                ?? Resources.Load<Sprite>("sign_stall_wood");
+            Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood");
 #if UNITY_EDITOR
             if (signBoardSprite == null)
             {

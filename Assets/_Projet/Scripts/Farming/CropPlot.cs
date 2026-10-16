@@ -7,6 +7,7 @@ using VillaDelChef.Inventory;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
+using VillaDelChef.Utilities;
 
 namespace VillaDelChef.Farming
 {
@@ -132,6 +133,7 @@ namespace VillaDelChef.Farming
                 isFertilized = true;
                 GameEvents.TriggerCropFertilized(this);
                 if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
+                WorldObjectJuice.PlayTouchFeedback(transform, playSound: false, punchAmount: 0.10f);
                 VillaDelChef.UI.FloatingTextManager.Instance?.Show("🌱 ¡Parcela Fertilizada con Compost! (+50% velocidad)", transform.position + Vector3.up * 0.5f, new Color(0.3f, 1f, 0.4f));
                 UpdateVisuals();
                 return true;
@@ -185,6 +187,7 @@ namespace VillaDelChef.Farming
             plantTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             currentState = PlotState.Growing;
 
+            WorldObjectJuice.PlayTouchFeedback(transform, playSound: true, punchAmount: 0.12f);
             UpdateVisuals();
             GameEvents.TriggerCropPlanted(this, crop);
             return true;
@@ -225,6 +228,7 @@ namespace VillaDelChef.Farming
             isFertilized = false;
             currentState = PlotState.Empty;
             UpdateVisuals();
+            WorldObjectJuice.PlayTouchFeedback(transform, playSound: true, punchAmount: 0.18f);
 
             // Agregar ingredientes recolectados al inventario
             if (InventoryManager.Instance != null && ingredient != null)

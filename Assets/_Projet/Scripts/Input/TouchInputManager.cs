@@ -7,6 +7,7 @@ using VillaDelChef.Farming;
 using VillaDelChef.Interaction;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
+using VillaDelChef.Utilities;
 
 namespace VillaDelChef.PlayerInput
 {
@@ -498,6 +499,12 @@ namespace VillaDelChef.PlayerInput
 
             if (col != null)
             {
+                // Juice táctil universal: que se mueva y reaccione alegremente cualquier objeto del mundo al tocarlo
+                Transform targetTransform = col.transform;
+                var parentGridObj = col.GetComponentInParent<GridObject>();
+                if (parentGridObj != null) targetTransform = parentGridObj.transform;
+                WorldObjectJuice.PlayTouchFeedback(targetTransform, playSound: true, punchAmount: 0.10f);
+
                 // Detección polimórfica de IInteractable (Estaciones, Parcelas, Puestos comerciales, Mostrador, etc.)
                 IInteractable interactable = col.GetComponentInParent<IInteractable>();
                 if (interactable != null)

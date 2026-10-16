@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using VillaDelChef.Utilities;
 
 namespace VillaDelChef.Restaurant
 {
@@ -25,6 +26,7 @@ namespace VillaDelChef.Restaurant
 
         private SpriteRenderer _sr;
         private AudioSource _audioSource;
+        private WorldObjectJuice _juice;
         private int _occupantCount = 0;
         private Coroutine _closeCoroutine;
         private bool _isOpen = false;
@@ -34,6 +36,7 @@ namespace VillaDelChef.Restaurant
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            _juice = GetComponent<WorldObjectJuice>() ?? gameObject.AddComponent<WorldObjectJuice>();
 
             _audioSource = GetComponent<AudioSource>();
             if (_audioSource == null)
@@ -87,10 +90,14 @@ namespace VillaDelChef.Restaurant
             if (col == null)
             {
                 col = gameObject.AddComponent<BoxCollider2D>();
+                col.isTrigger = true;
+                col.size = new Vector2(3.5f, 2.0f);
+                col.offset = new Vector2(0f, -0.2f);
             }
-            col.isTrigger = true;
-            col.size = new Vector2(3.5f, 2.0f);
-            col.offset = new Vector2(0f, -0.2f);
+            else
+            {
+                col.isTrigger = true;
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -143,6 +150,11 @@ namespace VillaDelChef.Restaurant
                 _sr.sprite = spriteOpen;
             }
 
+            if (_juice != null)
+            {
+                _juice.Punch(0.08f, 0.25f);
+            }
+
             if (sfxDoorOpen != null && _audioSource != null)
             {
                 _audioSource.pitch = Random.Range(0.96f, 1.04f);
@@ -156,6 +168,11 @@ namespace VillaDelChef.Restaurant
             if (spriteClosed != null && _sr != null)
             {
                 _sr.sprite = spriteClosed;
+            }
+
+            if (_juice != null)
+            {
+                _juice.Punch(0.05f, 0.20f);
             }
 
             if (sfxDoorClose != null && _audioSource != null)

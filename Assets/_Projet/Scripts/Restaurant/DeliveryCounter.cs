@@ -73,8 +73,9 @@ namespace VillaDelChef.Restaurant
             }
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
+            base.OnDestroy();
             if (Instance == this)
             {
                 Instance = null;

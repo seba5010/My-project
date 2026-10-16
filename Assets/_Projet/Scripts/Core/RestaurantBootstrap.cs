@@ -509,7 +509,7 @@ namespace VillaDelChef.Core
                 }
 
                 initialPlotCrop1 = Resources.Load<CropSO>("Crops/crop_strawberry") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 0 ? FarmingManager.Instance.allCrops[0] : null);
-                initialPlotCrop2 = Resources.Load<CropSO>("Crops/crop_potato") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 1 ? FarmingManager.Instance.allCrops[1] : initialPlotCrop1);
+                initialPlotCrop2 = Resources.Load<CropSO>("Crops/crop_tomate") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 1 ? FarmingManager.Instance.allCrops[1] : initialPlotCrop1);
             }
 
             var workerSO = ScriptableObject.CreateInstance<WorkerSO>();

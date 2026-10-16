@@ -107,9 +107,9 @@ namespace VillaDelChef.NPC
             switch (itemID)
             {
                 case "station_cocina":
-                    return Resources.Load<FurnitureSO>("Furniture/stove_01") ?? Resources.Load<FurnitureSO>("stove_01");
+                    return Resources.Load<FurnitureSO>("Furniture/stove_01");
                 case "station_parrilla":
-                    return Resources.Load<FurnitureSO>("Furniture/grill_01") ?? Resources.Load<FurnitureSO>("grill_01");
+                    return Resources.Load<FurnitureSO>("Furniture/grill_01");
                 case "station_horno":
                     return Resources.Load<FurnitureSO>("Furniture/station_horno");
                 case "station_freidora":

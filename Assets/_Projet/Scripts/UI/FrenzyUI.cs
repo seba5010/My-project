@@ -350,7 +350,7 @@ namespace VillaDelChef.UI
             while (elapsed < fadeOutDuration)
             {
                 elapsed += Time.unscaledDeltaTime;
-                float t = elapsed / fadeOutDuration;
+                float t = Mathf.Clamp01(elapsed / Mathf.Max(0.001f, fadeOutDuration));
                 centerAlertCanvasGroup.alpha = 1f - t;
                 centerAlertRoot.transform.localScale = Vector3.Lerp(startScale, startScale * 1.15f, t);
                 yield return null;

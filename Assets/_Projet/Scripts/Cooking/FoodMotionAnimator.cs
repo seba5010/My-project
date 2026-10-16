@@ -408,7 +408,7 @@ namespace VillaDelChef.Cooking
                 {
                     go = puffGO,
                     sr = sr,
-                    age = ((float)i / steamPuffCount) * 1.8f, // Stagger initial spawn
+                    age = ((float)i / Mathf.Max(1, steamPuffCount)) * 1.8f, // Stagger initial spawn
                     lifetime = Random.Range(1.6f, 2.2f),
                     startOffset = new Vector3(Random.Range(-0.1f, 0.1f), 0.1f, 0f),
                     horizontalPhase = Random.Range(0f, Mathf.PI * 2f)

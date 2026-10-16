@@ -60,6 +60,17 @@
        - **Paleta y Sombreado**: Mínimo de 5 a 8 tonos por material. Sombra de oclusión ambiental suave en la base (`draw_shadow`), medios tonos apetitosos y destellos especulares en jugos, mayonesa o vidriados.
        - **Micro-detalles Sensoriales**: Inclusión de vapor caliente ascendente (`draw_steam_wisps`), cintas de mayonesa en zigzag ondulado, queso fundido elástico con burbujas tostadas, granos de choclo, cilantro fresco picado y costras doradas.
        - **Contrato de Importación en Unity**: `TextureType = Sprite (2D and UI)`, `SpriteMode = Single`, `Pixels Per Unit = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
+8. **Prohibición Absoluta de Diseños Geométricos o Rudimentarios en Vegetación y Entorno (Precedente Taxativo del 'Árbol de Pimientos')**:
+   - **DIRECTIVA EXPRESA, INFLEXIBLE Y TAXATIVA DEL USUARIO**: El usuario ha ordenado explícitamente: *"ese arbol de pimientos esta horrible porfavor dale ese nivel de detalle como se hizo con el completo y documenta porfavor que este tipo de imples en si no la aceptare porfavor"*.
+   - **QUEDA ESTRICTAMENTE PROHIBIDO** crear, proponer o introducir árboles, arbustos, flores o cualquier elemento del entorno que consista en formas geométricas primitivas (círculos o elipses planas de color uniforme, troncos como palitos rectos, hojas tipo cerdas de cepillo o patrones simplistas de tipo 'placeholder'). **ESTE TIPO DE IMPLEMENTACIONES NO SERÁ ACEPTADO BAJO NINGUNA CIRCUNSTANCIA**.
+   - **Estándar Botánico Patrimonial Exigido (Paridad Total con Completo Italiano)**:
+     - **Resolución y Supersampling**: Mínimo 4x de resolución interna en canvas de dibujo (ej. 256x384 para árboles de 64x96 px) reescalado con filtro Lanczos de alta fidelidad.
+     - **Riqueza Cromática**: Mínimo de 1.500 a 2.500 colores únicos degradados por asset vegetal (el nuevo `decor_arbol_pimiento.png` cuenta con 2.474 colores únicos).
+     - **Volumen y Anatomía Real**:
+       - *Tronco y Raíces*: Troncos añosos retorcidos con volumen cilíndrico 3D, corteza profundamente surcada con estrías oscuras, labios de luz en nudos leñosos y poderosas raíces que emergen y se aferran al suelo.
+       - *Copa y Follaje Llorón*: Silueta asimétrica orgánica (nunca domos esféricos monótonos), masas foliares modeladas con luces direccionales (arriba a la izquierda) y sombras oclusivas inferiores, ramas leñosas visibles que abrazan los grupos de hojas, y guías péndulas lloronas en cascada con micro-hojas pinadas plumosas.
+       - *Frutos y Flores*: Racimos orgánicos péndulos con bayas esféricas 3D (como la pimienta rosa del *Schinus molle* con sombra carmín, cuerpo coral y destellos especulares blancos).
+       - *Sombra de Contacto*: Elipse suave de oclusión ambiental proyectada sobre el pavimento o césped.
 
 ---
 

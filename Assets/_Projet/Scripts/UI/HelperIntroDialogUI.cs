@@ -290,7 +290,7 @@ namespace VillaDelChef.UI
                 else
                 {
                     // Crear worker con WorkerSO fallback y aplicarle CharacterAppearanceController
-                    var defaultWorkerSO = Resources.Load<WorkerSO>("Worker_Waiter");
+                    var defaultWorkerSO = Resources.Load<WorkerSO>("Workers/worker_tomas");
                     if (defaultWorkerSO == null)
                     {
                         defaultWorkerSO = ScriptableObject.CreateInstance<WorkerSO>();
