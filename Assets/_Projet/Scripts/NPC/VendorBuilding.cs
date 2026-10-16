@@ -100,13 +100,13 @@ namespace VillaDelChef.NPC
 
         private string GetShortCategoryTitle()
         {
-            if (shopID.Contains("marina")) return "🐟 Pescadería";
+            if (shopID.Contains("condimento") || shopID.Contains("amaro")) return "🌿 Especias";
             if (shopID.Contains("bruno")) return "🥩 Carnicería";
-            if (shopID.Contains("elena")) return "🌱 Huerto";
+            if (shopID.Contains("elena")) return "🍅 Verdulería";
             if (shopID.Contains("tomas")) return "🥖 Panadería";
-            if (shopID.Contains("amelia")) return "🍳 Cocina Pro";
-            if (shopID.Contains("lucas")) return "🪑 Carpintería";
-            if (shopID.Contains("sofia")) return "🌸 Botánica";
+            if (shopID.Contains("lucas") || shopID.Contains("marina")) return "🐟 Pescadería";
+            if (shopID.Contains("sofia")) return "🧀 Quesería";
+            if (shopID.Contains("amelia")) return "🍳 Bazar";
             return "🏪 Puesto";
         }
 
@@ -213,7 +213,7 @@ namespace VillaDelChef.NPC
 
             floatingSign = new GameObject("Sign_Indicator");
             floatingSign.transform.SetParent(transform, false);
-            floatingSign.transform.localPosition = new Vector3(0f, 1.85f, 0f);
+            floatingSign.transform.localPosition = new Vector3(0f, 5.25f, 0f);
 
             // Wooden sign board graphic
             Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood");
@@ -228,7 +228,7 @@ namespace VillaDelChef.NPC
                 SpriteRenderer signSR = floatingSign.AddComponent<SpriteRenderer>();
                 signSR.sprite = signBoardSprite;
                 signSR.sortingOrder = 24;
-                floatingSign.transform.localScale = new Vector3(1.4f, 1.25f, 1f);
+                floatingSign.transform.localScale = new Vector3(0.65f, 0.55f, 1f);
             }
 
             // Text on top of the wooden board

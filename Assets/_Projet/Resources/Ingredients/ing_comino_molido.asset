@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d193160a2b5349544bc5f2e1a3bc3d45, type: 3}
+  m_Name: ing_comino_molido
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
+  ingredientID: ing_comino_molido
+  ingredientName: Comino Molido
+  icon: {fileID: 21300000, guid: ec4c4cd4ebc70c191dfed521c0485b54, type: 3}
+  category: 0
+  baseBuyPrice: 18
+  baseSellPrice: 9
+  unlockedByDefault: 1
+  requiredLevel: 1
+  maxStackSize: 99

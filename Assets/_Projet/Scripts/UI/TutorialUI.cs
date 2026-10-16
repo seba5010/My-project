@@ -25,19 +25,36 @@ namespace VillaDelChef.UI
             else
             {
                 Destroy(gameObject);
+                return;
+            }
+
+            if (panelRoot != null) panelRoot.SetActive(false);
+
+            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
+            {
+                if (panelRoot != null) panelRoot.SetActive(false);
+                gameObject.SetActive(false);
             }
         }
 
         private void Start()
         {
+            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
+            {
+                if (panelRoot != null) panelRoot.SetActive(false);
+                gameObject.SetActive(false);
+                return;
+            }
+
             if (TutorialManager.Instance != null)
             {
                 TutorialManager.Instance.OnTutorialStepChanged += HandleStepChanged;
                 TutorialManager.Instance.OnTutorialFinished += HandleTutorialFinished;
 
-                if (!TutorialManager.Instance.isTutorialActive)
+                if (!TutorialManager.Instance.isTutorialActive || TutorialManager.Instance.currentStep >= TutorialStep.Completed)
                 {
                     if (panelRoot != null) panelRoot.SetActive(false);
+                    gameObject.SetActive(false);
                 }
                 else
                 {

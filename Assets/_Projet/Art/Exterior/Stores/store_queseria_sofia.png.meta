@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: d3510539c52ec1ef6dad4f8a840879cc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  spritePixelsToUnits: 16
+  spritePivot: {x: 0.5, y: 0.05}
+  filterMode: 0
+  textureCompression: 0
