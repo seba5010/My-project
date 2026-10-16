@@ -50,6 +50,10 @@ namespace VillaDelChef.Building
             {
                 RestoreFromSave(Save.SaveManager.Instance.CurrentSave);
             }
+            else
+            {
+                EnsureStarterRestaurantSetup();
+            }
         }
 
         public void ToggleBuildMode()
@@ -671,32 +675,10 @@ namespace VillaDelChef.Building
         /// </summary>
         public void RestoreFromSave(SaveData data)
         {
-            if (data == null || !data.hasSavedFurnitureLayout || data.placedFurniture == null)
+            if (data == null || !data.hasSavedFurnitureLayout || data.placedFurniture == null || data.placedFurniture.Count == 0)
             {
-                // 1. Ausencia de snapshot: mantener layout inicial de la escena y vincular sillas
-                foreach (var obj in activeFurniture)
-                {
-                    if (obj is VillaDelChef.Restaurant.Table table)
-                    {
-                        table.AutoDetectAdjacentChairs();
-                    }
-                }
-                return;
-            }
-
-            // 2. Layout intencionalmente vacío
-            if (data.placedFurniture.Count == 0)
-            {
-                for (int i = activeFurniture.Count - 1; i >= 0; i--)
-                {
-                    var obj = activeFurniture[i];
-                    if (obj != null && obj.playerMovable)
-                    {
-                        obj.UnregisterFromGrid();
-                        Destroy(obj.gameObject);
-                    }
-                }
-                activeFurniture.Clear();
+                // Snapshot vacío o inicial: asegurar que el mobiliario starter esté activo y registrado
+                EnsureStarterRestaurantSetup();
                 return;
             }
 
@@ -759,6 +741,109 @@ namespace VillaDelChef.Building
                 if (obj is VillaDelChef.Restaurant.Table table)
                 {
                     table.AutoDetectAdjacentChairs();
+                }
+            }
+        }
+
+        public void EnsureSceneFurnitureRegistered()
+        {
+            if (activeFurniture == null) activeFurniture = new List<GridObject>();
+            var sceneObjects = Object.FindObjectsByType<GridObject>(FindObjectsSortMode.None);
+            foreach (var obj in sceneObjects)
+            {
+                if (obj != null && !activeFurniture.Contains(obj))
+                {
+                    if (obj.furnitureData == null)
+                    {
+                        obj.furnitureData = ResolveMissingFurnitureData(obj);
+                    }
+                    obj.RegisterWithGrid();
+                    activeFurniture.Add(obj);
+                }
+            }
+        }
+
+        public void EnsureStarterRestaurantSetup()
+        {
+            EnsureSceneFurnitureRegistered();
+
+            bool hasTables = activeFurniture.Exists(f => f is VillaDelChef.Restaurant.Table);
+            bool hasKitchen = activeFurniture.Exists(f => f is VillaDelChef.Cooking.CookingStation);
+
+            if (!hasTables || !hasKitchen)
+            {
+                var tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
+                var chairSO = Resources.Load<FurnitureSO>("Furniture/chair_wood");
+                var stoveSO = Resources.Load<FurnitureSO>("Furniture/stove_01") ?? Resources.Load<FurnitureSO>("Furniture/station_cocina");
+                var grillSO = Resources.Load<FurnitureSO>("Furniture/grill_01") ?? Resources.Load<FurnitureSO>("Furniture/station_parrilla");
+                var ovenSO = Resources.Load<FurnitureSO>("Furniture/station_horno");
+                var counterSO = Resources.Load<FurnitureSO>("Furniture/counter_delivery");
+
+                if (!hasTables && tableSO != null && chairSO != null)
+                {
+                    Vector2Int[] tablePositions = new Vector2Int[]
+                    {
+                        new Vector2Int(10, 8),
+                        new Vector2Int(18, 8),
+                        new Vector2Int(10, 12),
+                        new Vector2Int(18, 12)
+                    };
+
+                    foreach (var pos in tablePositions)
+                    {
+                        var tbl = CreateFunctionalFurniture(tableSO);
+                        if (tbl != null)
+                        {
+                            activeFurniture.Add(tbl);
+                            tbl.Setup(tableSO, pos, 0);
+                        }
+
+                        // Sillas adyacentes a cada mesa
+                        var chL = CreateFunctionalFurniture(chairSO);
+                        if (chL != null)
+                        {
+                            activeFurniture.Add(chL);
+                            chL.Setup(chairSO, new Vector2Int(pos.x - 1, pos.y), 90);
+                        }
+                        var chR = CreateFunctionalFurniture(chairSO);
+                        if (chR != null)
+                        {
+                            activeFurniture.Add(chR);
+                            chR.Setup(chairSO, new Vector2Int(pos.x + 2, pos.y), 270);
+                        }
+                    }
+                }
+
+                if (!hasKitchen)
+                {
+                    if (stoveSO != null)
+                    {
+                        var st = CreateFunctionalFurniture(stoveSO);
+                        if (st != null) { activeFurniture.Add(st); st.Setup(stoveSO, new Vector2Int(11, 4), 0); }
+                    }
+                    if (grillSO != null)
+                    {
+                        var gr = CreateFunctionalFurniture(grillSO);
+                        if (gr != null) { activeFurniture.Add(gr); gr.Setup(grillSO, new Vector2Int(14, 4), 0); }
+                    }
+                    if (ovenSO != null)
+                    {
+                        var ov = CreateFunctionalFurniture(ovenSO);
+                        if (ov != null) { activeFurniture.Add(ov); ov.Setup(ovenSO, new Vector2Int(8, 4), 0); }
+                    }
+                    if (counterSO != null)
+                    {
+                        var cnt = CreateFunctionalFurniture(counterSO);
+                        if (cnt != null) { activeFurniture.Add(cnt); cnt.Setup(counterSO, new Vector2Int(15, 6), 0); }
+                    }
+                }
+            }
+
+            foreach (var obj in activeFurniture)
+            {
+                if (obj is VillaDelChef.Restaurant.Table t)
+                {
+                    t.AutoDetectAdjacentChairs();
                 }
             }
         }

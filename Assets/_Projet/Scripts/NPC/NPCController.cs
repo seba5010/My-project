@@ -89,6 +89,16 @@ namespace VillaDelChef.NPC
                 }
             }
 
+            if (characterRenderer != null && characterRenderer.sprite != null)
+            {
+                float currentHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
+                if (currentHeight > 0.1f)
+                {
+                    float scale = 1.45f / currentHeight;
+                    transform.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+
             if (vendorController != null && npcData.vendorData != null)
             {
                 vendorController.vendorData = npcData.vendorData;

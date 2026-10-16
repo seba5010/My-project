@@ -31,6 +31,18 @@ namespace VillaDelChef.UI
         public Button closeButton;
         public Text merchantGreetingText;
 
+        public enum MarketFilter
+        {
+            Todos,
+            Carnes,
+            Vegetales,
+            Despensa,
+            Procesados
+        }
+
+        public MarketFilter currentFilter = MarketFilter.Todos;
+        public Transform tabsContainer;
+
         private void Awake()
         {
             if (_instance == null)
@@ -151,6 +163,120 @@ namespace VillaDelChef.UI
                     titleText.alignment = TextAnchor.MiddleCenter;
                 }
             }
+
+            // 3. Ensure ScrollRect, Viewport, and ContentSizeFitter
+            if (itemsContainer != null)
+            {
+                UIScrollHelper.EnsureScrollRectSetup(itemsContainer, isGrid: true, columns: 4);
+            }
+
+            // 4. Category Tabs Setup (ChefVille photo 5 style)
+            EnsureCategoryTabs(root);
+        }
+
+        private void EnsureCategoryTabs(Transform root)
+        {
+            if (tabsContainer == null)
+            {
+                Transform existingTabs = root.Find("CategoryTabs");
+                if (existingTabs != null) tabsContainer = existingTabs;
+            }
+
+            if (tabsContainer == null)
+            {
+                GameObject tabsGO = new GameObject("CategoryTabs", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+                tabsGO.transform.SetParent(root, false);
+                tabsContainer = tabsGO.transform;
+
+                RectTransform tRt = tabsGO.GetComponent<RectTransform>();
+                tRt.anchorMin = new Vector2(0.05f, 1f);
+                tRt.anchorMax = new Vector2(0.95f, 1f);
+                tRt.pivot = new Vector2(0.5f, 1f);
+                tRt.anchoredPosition = new Vector2(0f, -68f);
+                tRt.sizeDelta = new Vector2(0f, 36f);
+
+                HorizontalLayoutGroup hlg = tabsGO.GetComponent<HorizontalLayoutGroup>();
+                hlg.spacing = 8;
+                hlg.childControlWidth = true;
+                hlg.childControlHeight = true;
+                hlg.childForceExpandWidth = true;
+                hlg.childForceExpandHeight = true;
+
+                CreateCategoryTab(MarketFilter.Todos, "TODOS");
+                CreateCategoryTab(MarketFilter.Carnes, "🥩 CARNES");
+                CreateCategoryTab(MarketFilter.Vegetales, "🥕 VEGETALES");
+                CreateCategoryTab(MarketFilter.Despensa, "🌾 DESPENSA");
+                CreateCategoryTab(MarketFilter.Procesados, "🍯 PROCESADOS");
+            }
+
+            UpdateTabVisuals();
+        }
+
+        private void CreateCategoryTab(MarketFilter filter, string label)
+        {
+            GameObject btnGO = new GameObject($"Tab_{filter}", typeof(RectTransform), typeof(Image), typeof(Button));
+            btnGO.transform.SetParent(tabsContainer, false);
+
+            Image img = btnGO.GetComponent<Image>();
+            img.color = (filter == currentFilter) ? new Color(0.85f, 0.65f, 0.2f) : new Color(0.2f, 0.22f, 0.28f);
+
+            Button btn = btnGO.GetComponent<Button>();
+            btn.onClick.AddListener(() => SetFilter(filter));
+
+            GameObject textGO = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            textGO.transform.SetParent(btnGO.transform, false);
+            RectTransform trt = textGO.GetComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+
+            Text t = textGO.GetComponent<Text>();
+            t.text = label;
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.fontSize = 13;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = Color.white;
+            t.raycastTarget = false;
+        }
+
+        public void SetFilter(MarketFilter filter)
+        {
+            currentFilter = filter;
+            UpdateTabVisuals();
+            RefreshMarket();
+        }
+
+        private void UpdateTabVisuals()
+        {
+            if (tabsContainer == null) return;
+            foreach (Transform child in tabsContainer)
+            {
+                var img = child.GetComponent<Image>();
+                bool isActive = child.name == $"Tab_{currentFilter}";
+                if (img != null)
+                {
+                    img.color = isActive ? new Color(0.88f, 0.68f, 0.22f) : new Color(0.2f, 0.23f, 0.28f);
+                }
+            }
+        }
+
+        private bool MatchesFilter(IngredientSO ing)
+        {
+            switch (currentFilter)
+            {
+                case MarketFilter.Carnes:
+                    return ing.category == IngredientCategory.Carnico || ing.meatType != MeatType.None;
+                case MarketFilter.Vegetales:
+                    return ing.category == IngredientCategory.Cultivable;
+                case MarketFilter.Despensa:
+                    return ing.category == IngredientCategory.Comprable;
+                case MarketFilter.Procesados:
+                    return ing.category == IngredientCategory.Procesado || ing.category == IngredientCategory.Conserva || ing.category == IngredientCategory.Aderezo;
+                default:
+                    return true;
+            }
         }
 
         public bool IsOpen()
@@ -193,6 +319,7 @@ namespace VillaDelChef.UI
                 foreach (var ing in allIngredients)
                 {
                     if (ing == null) continue;
+                    if (!MatchesFilter(ing)) continue;
                     CreateMarketCard(ing);
                 }
             }

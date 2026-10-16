@@ -167,6 +167,12 @@ namespace VillaDelChef.UI
                 emRt.anchoredPosition = Vector2.zero;
                 emptyMessageText.alignment = TextAnchor.MiddleCenter;
             }
+
+            // 4. Ensure ScrollRect, Viewport, and ContentSizeFitter
+            if (questListContainer != null)
+            {
+                UIScrollHelper.EnsureScrollRectSetup(questListContainer, isGrid: false);
+            }
         }
 
         public bool IsOpen()

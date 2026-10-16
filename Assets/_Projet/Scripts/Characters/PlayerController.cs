@@ -100,6 +100,23 @@ namespace VillaDelChef.Characters
                 animator.SetFloat("MoveX", 0f);
                 animator.SetFloat("MoveY", -1f);
             }
+
+            if (appearanceController != null)
+            {
+                appearanceController.CalibrateWorldScale();
+            }
+            RecalibrateFeetCollider();
+        }
+
+        public void RecalibrateFeetCollider()
+        {
+            if (feetCollider == null) feetCollider = GetComponent<CircleCollider2D>();
+            if (feetCollider != null)
+            {
+                float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
+                feetCollider.radius = 0.28f / scale;
+                feetCollider.offset = new Vector2(0f, -0.20f / scale);
+            }
         }
 
         /// <summary>

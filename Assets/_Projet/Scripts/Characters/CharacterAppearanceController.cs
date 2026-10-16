@@ -97,6 +97,33 @@ namespace VillaDelChef.Characters
                     ? character.normalMovementSprites[0]
                     : null;
             }
+
+            CalibrateWorldScale();
+        }
+
+        public const float TargetWorldHeight = 1.45f;
+
+        private void Start()
+        {
+            CalibrateWorldScale();
+        }
+
+        /// <summary>
+        /// Calibra la escala local del personaje para que su altura en unidades de mundo
+        /// coincida exactamente con la escala arquitectónica de mesas, sillas y estaciones (~1.45 unidades).
+        /// </summary>
+        public void CalibrateWorldScale()
+        {
+            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null && spriteRenderer.sprite != null)
+            {
+                float currentHeight = spriteRenderer.sprite.rect.height / spriteRenderer.sprite.pixelsPerUnit;
+                if (currentHeight > 0.1f)
+                {
+                    float uniformScale = TargetWorldHeight / currentHeight;
+                    transform.localScale = new Vector3(uniformScale, uniformScale, 1f);
+                }
+            }
         }
 
         /// <summary>

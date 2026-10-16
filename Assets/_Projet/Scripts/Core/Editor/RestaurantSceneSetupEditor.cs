@@ -324,10 +324,28 @@ namespace VillaDelChef.EditorTools
                 topBarBg.color = new Color(0.16f, 0.11f, 0.08f, 0.95f);
             }
 
-            // Top Bar Badges & Texts (Cleanly aligned with parchment badges)
-            hud.levelText = CreateTextElement(topBarGO, "LevelText", "⭐ Nivel 1", 20, new Vector2(110f, -4f), new Vector2(140f, 40f), new Color(1f, 0.88f, 0.35f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.coinsText = CreateTextElement(topBarGO, "CoinsText", "💰 $ 250", 20, new Vector2(270f, -4f), new Vector2(160f, 40f), new Color(1f, 0.95f, 0.60f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.reputationText = CreateTextElement(topBarGO, "RepText", "🏆 Rep: 10", 20, new Vector2(440f, -4f), new Vector2(150f, 40f), new Color(1f, 0.75f, 0.35f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            // Top Bar Badges & Displays (ChefVille Photo 4 aesthetic)
+            // 1. Star Level Badge
+            hud.levelText = CreateTextElement(topBarGO, "LevelText", "⭐ Nivel 1", 18, new Vector2(16f, 0f), new Vector2(130f, 44f), new Color(1f, 0.88f, 0.35f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.levelText.fontStyle = FontStyle.Bold;
+
+            // 2. Interactive XP Slider
+            (hud.xpSlider, hud.xpText) = CreateXPSlider(topBarGO, new Vector2(155f, 0f), new Vector2(170f, 26f));
+
+            // 3. Coins Badge Pill
+            hud.coinsText = CreateTextElement(topBarGO, "CoinsText", "🪙 $ 250", 18, new Vector2(340f, 0f), new Vector2(140f, 44f), new Color(1f, 0.95f, 0.60f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.coinsText.fontStyle = FontStyle.Bold;
+
+            // 4. Reputation / Hearts Badge Pill
+            hud.reputationText = CreateTextElement(topBarGO, "RepText", "❤️ 10", 18, new Vector2(490f, 0f), new Vector2(95f, 44f), new Color(1f, 0.55f, 0.55f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.reputationText.fontStyle = FontStyle.Bold;
+
+            // 5. Open / Close Restaurant Button docked in TopBar
+            hud.openCloseButton = CreateButton(topBarGO, "Btn_OpenCloseRestaurant", "CERRADO", new Vector2(600f, 0f), new Vector2(125f, 44f), new Color(0.85f, 0.28f, 0.25f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.openCloseText = hud.openCloseButton.GetComponentInChildren<Text>();
+
+            // 6. Staff / Personal Button docked in TopBar
+            hud.staffButton = CreateButton(topBarGO, "Btn_StaffMenu", "👨‍🍳 PERSONAL", new Vector2(735f, 0f), new Vector2(135f, 44f), new Color(0.24f, 0.45f, 0.72f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
 
             // Lateral Action Buttons (Sidebar with rich wood and icon badges)
             GameObject sideBarGO = new GameObject("SideBar");
@@ -419,18 +437,9 @@ namespace VillaDelChef.EditorTools
             CreateTextElement(invModalGO, "Title", "Mochila de Ingredientes", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), new Color(1f, 0.92f, 0.65f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
             invUI.closeButton = CreateCloseButton(invModalGO);
 
-            GameObject invScroll = new GameObject("InventoryScroll");
-            invScroll.transform.SetParent(invModalGO.transform, false);
-            RectTransform invScrollRT = invScroll.AddComponent<RectTransform>();
-            invScrollRT.anchorMin = new Vector2(0.05f, 0.05f);
-            invScrollRT.anchorMax = new Vector2(0.95f, 0.84f);
-            invScrollRT.offsetMin = Vector2.zero;
-            invScrollRT.offsetMax = Vector2.zero;
-            GridLayoutGroup invGlg = invScroll.AddComponent<GridLayoutGroup>();
-            invGlg.cellSize = new Vector2(140, 150);
-            invGlg.spacing = new Vector2(15, 15);
+            (var invScrollGO, var invContentRT) = CreateScrollView(invModalGO, "InventoryScroll", new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.84f), true, new Vector2(140, 150), new Vector2(15, 15), 4);
             invUI.emptyMessageText = CreateTextElement(invModalGO, "EmptyMessage", "Tu mochila de ingredientes está vacía.\n¡Cultiva cosechas o compra suministros!", 22, Vector2.zero, new Vector2(520, 80), new Color(0.7f, 0.75f, 0.85f), anchorMin: new Vector2(0.5f, 0.5f), anchorMax: new Vector2(0.5f, 0.5f));
-            invUI.itemsContainer = invScroll.transform;
+            invUI.itemsContainer = invContentRT;
             hud.inventoryPanel = invModalGO;
             invModalGO.SetActive(false);
 
@@ -449,18 +458,9 @@ namespace VillaDelChef.EditorTools
             CreateTextElement(questModalGO, "Title", "Misiones del Restaurante", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), new Color(1f, 0.92f, 0.65f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
             questUI.closeButton = CreateCloseButton(questModalGO);
 
-            GameObject questScroll = new GameObject("QuestScroll");
-            questScroll.transform.SetParent(questModalGO.transform, false);
-            RectTransform qScrollRT = questScroll.AddComponent<RectTransform>();
-            qScrollRT.anchorMin = new Vector2(0.05f, 0.05f);
-            qScrollRT.anchorMax = new Vector2(0.95f, 0.84f);
-            qScrollRT.offsetMin = Vector2.zero;
-            qScrollRT.offsetMax = Vector2.zero;
-            VerticalLayoutGroup qVlg = questScroll.AddComponent<VerticalLayoutGroup>();
-            qVlg.spacing = 15;
-            qVlg.childForceExpandHeight = false;
+            (var qScrollGO, var qContentRT) = CreateScrollView(questModalGO, "QuestScroll", new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.84f), false, Vector2.zero, new Vector2(0, 15), 0);
             questUI.emptyMessageText = CreateTextElement(questModalGO, "EmptyMessage", "¡No tienes misiones pendientes!\nSigue gestionando tu restaurante.", 22, Vector2.zero, new Vector2(520, 80), new Color(0.7f, 0.75f, 0.85f), anchorMin: new Vector2(0.5f, 0.5f), anchorMax: new Vector2(0.5f, 0.5f));
-            questUI.questListContainer = questScroll.transform;
+            questUI.questListContainer = qContentRT;
             hud.questPanel = questModalGO;
             questModalGO.SetActive(false);
 
@@ -479,17 +479,8 @@ namespace VillaDelChef.EditorTools
             CreateTextElement(marketModalGO, "Title", "Mercado de la Villa", 28, new Vector2(0f, -36f), new Vector2(500f, 44f), new Color(1f, 0.88f, 0.35f), anchorMin: new Vector2(0.5f, 1f), anchorMax: new Vector2(0.5f, 1f));
             marketUI.closeButton = CreateCloseButton(marketModalGO);
 
-            GameObject marketScroll = new GameObject("MarketScroll");
-            marketScroll.transform.SetParent(marketModalGO.transform, false);
-            RectTransform mScrollRT = marketScroll.AddComponent<RectTransform>();
-            mScrollRT.anchorMin = new Vector2(0.05f, 0.05f);
-            mScrollRT.anchorMax = new Vector2(0.95f, 0.84f);
-            mScrollRT.offsetMin = Vector2.zero;
-            mScrollRT.offsetMax = Vector2.zero;
-            GridLayoutGroup mGlg = marketScroll.AddComponent<GridLayoutGroup>();
-            mGlg.cellSize = new Vector2(170, 190);
-            mGlg.spacing = new Vector2(15, 15);
-            marketUI.itemsContainer = marketScroll.transform;
+            (var mScrollGO, var mContentRT) = CreateScrollView(marketModalGO, "MarketScroll", new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.80f), true, new Vector2(170, 190), new Vector2(15, 15), 4);
+            marketUI.itemsContainer = mContentRT;
             hud.marketPanel = marketModalGO;
             marketModalGO.SetActive(false);
 
@@ -818,19 +809,98 @@ namespace VillaDelChef.EditorTools
             Sprite kitchenFloorSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png");
             Sprite wallBorderSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/border_restaurant_wall.png");
 
-            // 0. Exterior Ground / Patio covering the entire playable world
+            // 0. Exterior Ground / Patio covering the entire playable world seamlessly
             Sprite cobbleSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
             if (cobbleSprite != null)
             {
-                Vector3 exteriorCenter = GridToWorldEditor(new Vector2Int(0, 0), 32, 24);
                 GameObject exteriorFloorGO = new GameObject("Floor_Exterior_Ground");
                 exteriorFloorGO.transform.SetParent(floorRoot.transform);
-                exteriorFloorGO.transform.position = exteriorCenter;
+                exteriorFloorGO.transform.position = new Vector3(0f, 0f, 0f);
                 SpriteRenderer extSR = exteriorFloorGO.AddComponent<SpriteRenderer>();
                 extSR.sprite = cobbleSprite;
                 extSR.drawMode = SpriteDrawMode.Tiled;
-                extSR.size = new Vector2(36f, 28f);
-                extSR.sortingOrder = -60;
+                extSR.size = new Vector2(90f, 70f);
+                extSR.sortingOrder = -70;
+            }
+
+            // 0b. City Streets & Town Environment (ChefVille aesthetic on eastern border)
+            Sprite roadSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_asphalt.png");
+            Sprite sidewalkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_sidewalk.png");
+            Sprite lampSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp.png");
+            Sprite truckSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/delivery_truck_blue.png");
+            Sprite binSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/city_trash_bin.png");
+
+            GameObject townRoot = new GameObject("--- CITY STREETS & TOWN ---");
+            townRoot.transform.SetParent(floorRoot.transform);
+
+            // Sidewalk (width 3.5, height 34, running along eastern boundary at x=10.5f, y=0f)
+            if (sidewalkSprite != null)
+            {
+                GameObject swGO = new GameObject("Town_Sidewalk");
+                swGO.transform.SetParent(townRoot.transform);
+                swGO.transform.position = new Vector3(10.5f, 0f, 0f);
+                SpriteRenderer swSR = swGO.AddComponent<SpriteRenderer>();
+                swSR.sprite = sidewalkSprite;
+                swSR.drawMode = SpriteDrawMode.Tiled;
+                swSR.size = new Vector2(3.5f, 34f);
+                swSR.sortingOrder = -55;
+            }
+
+            // Road Asphalt (width 14, height 34, east of the sidewalk at x=19f, y=0f)
+            if (roadSprite != null)
+            {
+                GameObject roadGO = new GameObject("Town_Road_Asphalt");
+                roadGO.transform.SetParent(townRoot.transform);
+                roadGO.transform.position = new Vector3(19f, 0f, 0f);
+                SpriteRenderer rSR = roadGO.AddComponent<SpriteRenderer>();
+                rSR.sprite = roadSprite;
+                rSR.drawMode = SpriteDrawMode.Tiled;
+                rSR.size = new Vector2(14f, 34f);
+                rSR.sortingOrder = -60;
+            }
+
+            // Street Lamps along Sidewalk
+            if (lampSprite != null)
+            {
+                GameObject lamp1 = new GameObject("Town_StreetLamp_North");
+                lamp1.transform.SetParent(townRoot.transform);
+                lamp1.transform.position = new Vector3(10.2f, 9f, 0f);
+                SpriteRenderer l1SR = lamp1.AddComponent<SpriteRenderer>();
+                l1SR.sprite = lampSprite;
+                l1SR.sortingOrder = 5;
+
+                GameObject lamp2 = new GameObject("Town_StreetLamp_South");
+                lamp2.transform.SetParent(townRoot.transform);
+                lamp2.transform.position = new Vector3(10.2f, -5f, 0f);
+                SpriteRenderer l2SR = lamp2.AddComponent<SpriteRenderer>();
+                l2SR.sprite = lampSprite;
+                l2SR.sortingOrder = 5;
+            }
+
+            // Parked Blue Delivery Van (ChefVille Photo 4 icon) along the curb
+            if (truckSprite != null)
+            {
+                GameObject truckGO = new GameObject("Town_DeliveryTruck");
+                truckGO.transform.SetParent(townRoot.transform);
+                truckGO.transform.position = new Vector3(14.8f, 1f, 0f);
+                SpriteRenderer tSR = truckGO.AddComponent<SpriteRenderer>();
+                tSR.sprite = truckSprite;
+                tSR.sortingOrder = 4;
+
+                var truckCol = truckGO.AddComponent<BoxCollider2D>();
+                truckCol.size = new Vector2(3.5f, 2.2f);
+                truckCol.offset = new Vector2(0f, -0.2f);
+            }
+
+            // City Trash Bin / Street decor
+            if (binSprite != null)
+            {
+                GameObject binGO = new GameObject("Town_TrashBin");
+                binGO.transform.SetParent(townRoot.transform);
+                binGO.transform.position = new Vector3(10.6f, -9f, 0f);
+                SpriteRenderer bSR = binGO.AddComponent<SpriteRenderer>();
+                bSR.sprite = binSprite;
+                bSR.sortingOrder = 3;
             }
 
             // Kitchen Floor (grid x: 8..23, y: 1..6 -> width: 16, height: 6)
@@ -1019,6 +1089,12 @@ namespace VillaDelChef.EditorTools
                 SpriteRenderer doorsSR = doorsGO.AddComponent<SpriteRenderer>();
                 doorsSR.sprite = doorsSprite;
                 doorsSR.sortingOrder = 5;
+
+                var doorCtrl = doorsGO.AddComponent<DoorController>();
+                doorCtrl.spriteClosed = doorsSprite;
+                doorCtrl.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/door_restaurant_double_open.png");
+                doorCtrl.sfxDoorOpen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_open.wav");
+                doorCtrl.sfxDoorClose = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_close.wav");
             }
 
             // Grand Entrance Archway with Lanterns
@@ -1812,6 +1888,155 @@ namespace VillaDelChef.EditorTools
             }
         }
 
+
+        private static (GameObject scrollRoot, RectTransform contentRT) CreateScrollView(
+            GameObject parent, 
+            string name, 
+            Vector2 anchorMin, 
+            Vector2 anchorMax, 
+            bool isGrid, 
+            Vector2 cellSize, 
+            Vector2 spacing, 
+            int constraintCount = 0)
+        {
+            // 1. ScrollRoot with ScrollRect
+            GameObject scrollRoot = new GameObject(name);
+            scrollRoot.transform.SetParent(parent.transform, false);
+            RectTransform scrollRT = scrollRoot.AddComponent<RectTransform>();
+            scrollRT.anchorMin = anchorMin;
+            scrollRT.anchorMax = anchorMax;
+            scrollRT.offsetMin = Vector2.zero;
+            scrollRT.offsetMax = Vector2.zero;
+
+            ScrollRect sr = scrollRoot.AddComponent<ScrollRect>();
+            sr.horizontal = false;
+            sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 35f;
+
+            // 2. Viewport with RectMask2D and transparent raycast target
+            GameObject viewportGO = new GameObject("Viewport");
+            viewportGO.transform.SetParent(scrollRoot.transform, false);
+            RectTransform vpRT = viewportGO.AddComponent<RectTransform>();
+            vpRT.anchorMin = Vector2.zero;
+            vpRT.anchorMax = Vector2.one;
+            vpRT.offsetMin = Vector2.zero;
+            vpRT.offsetMax = Vector2.zero;
+            vpRT.pivot = new Vector2(0f, 1f);
+
+            Image vpImg = viewportGO.AddComponent<Image>();
+            vpImg.color = new Color(0, 0, 0, 0.001f);
+            vpImg.raycastTarget = true;
+            viewportGO.AddComponent<RectMask2D>();
+            sr.viewport = vpRT;
+
+            // 3. Content
+            GameObject contentGO = new GameObject("Content");
+            contentGO.transform.SetParent(viewportGO.transform, false);
+            RectTransform contentRT = contentGO.AddComponent<RectTransform>();
+            contentRT.anchorMin = new Vector2(0f, 1f);
+            contentRT.anchorMax = new Vector2(1f, 1f);
+            contentRT.pivot = new Vector2(0.5f, 1f);
+            contentRT.anchoredPosition = Vector2.zero;
+            contentRT.sizeDelta = new Vector2(0f, 0f);
+
+            if (isGrid)
+            {
+                GridLayoutGroup glg = contentGO.AddComponent<GridLayoutGroup>();
+                glg.cellSize = cellSize;
+                glg.spacing = spacing;
+                glg.childAlignment = TextAnchor.UpperCenter;
+                if (constraintCount > 0)
+                {
+                    glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                    glg.constraintCount = constraintCount;
+                }
+            }
+            else
+            {
+                VerticalLayoutGroup vlg = contentGO.AddComponent<VerticalLayoutGroup>();
+                vlg.spacing = spacing.y;
+                vlg.childControlWidth = true;
+                vlg.childControlHeight = false;
+                vlg.childForceExpandWidth = true;
+                vlg.childForceExpandHeight = false;
+            }
+
+            ContentSizeFitter csf = contentGO.AddComponent<ContentSizeFitter>();
+            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+
+            sr.content = contentRT;
+
+            return (scrollRoot, contentRT);
+        }
+
+        private static (Slider slider, Text xpText) CreateXPSlider(GameObject parent, Vector2 anchoredPos, Vector2 size)
+        {
+            GameObject sliderGO = new GameObject("XPSlider");
+            sliderGO.transform.SetParent(parent.transform, false);
+            RectTransform sRT = sliderGO.AddComponent<RectTransform>();
+            sRT.anchorMin = new Vector2(0f, 0.5f);
+            sRT.anchorMax = new Vector2(0f, 0.5f);
+            sRT.pivot = new Vector2(0f, 0.5f);
+            sRT.anchoredPosition = anchoredPos;
+            sRT.sizeDelta = size;
+
+            Slider slider = sliderGO.AddComponent<Slider>();
+            slider.interactable = false;
+            slider.transition = Selectable.Transition.None;
+            slider.minValue = 0;
+            slider.maxValue = 100;
+            slider.value = 0;
+
+            // Background
+            GameObject bgGO = new GameObject("Background");
+            bgGO.transform.SetParent(sliderGO.transform, false);
+            RectTransform bgRT = bgGO.AddComponent<RectTransform>();
+            bgRT.anchorMin = Vector2.zero;
+            bgRT.anchorMax = Vector2.one;
+            bgRT.offsetMin = Vector2.zero;
+            bgRT.offsetMax = Vector2.zero;
+            Image bgImg = bgGO.AddComponent<Image>();
+            bgImg.color = new Color(0.12f, 0.14f, 0.18f, 0.95f);
+
+            // Fill Area
+            GameObject fillAreaGO = new GameObject("Fill Area");
+            fillAreaGO.transform.SetParent(sliderGO.transform, false);
+            RectTransform faRT = fillAreaGO.AddComponent<RectTransform>();
+            faRT.anchorMin = new Vector2(0f, 0.15f);
+            faRT.anchorMax = new Vector2(1f, 0.85f);
+            faRT.offsetMin = new Vector2(4f, 0f);
+            faRT.offsetMax = new Vector2(-4f, 0f);
+
+            // Fill
+            GameObject fillGO = new GameObject("Fill");
+            fillGO.transform.SetParent(fillAreaGO.transform, false);
+            RectTransform fRT = fillGO.AddComponent<RectTransform>();
+            fRT.sizeDelta = Vector2.zero;
+            Image fillImg = fillGO.AddComponent<Image>();
+            fillImg.color = new Color(0.32f, 0.72f, 0.35f, 1f); // Vibrant green XP fill
+            slider.fillRect = fRT;
+
+            // XP Text centered over bar
+            GameObject textGO = new GameObject("XPText");
+            textGO.transform.SetParent(sliderGO.transform, false);
+            RectTransform tRT = textGO.AddComponent<RectTransform>();
+            tRT.anchorMin = Vector2.zero;
+            tRT.anchorMax = Vector2.one;
+            tRT.offsetMin = Vector2.zero;
+            tRT.offsetMax = Vector2.zero;
+            Text xpTxt = textGO.AddComponent<Text>();
+            xpTxt.text = "0 / 100 XP";
+            xpTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            xpTxt.fontSize = 12;
+            xpTxt.fontStyle = FontStyle.Bold;
+            xpTxt.alignment = TextAnchor.MiddleCenter;
+            xpTxt.color = Color.white;
+            xpTxt.raycastTarget = false;
+
+            return (slider, xpTxt);
+        }
 
         private static Text CreateTextElement(GameObject parent, string name, string initialText, int fontSize, Vector2 anchoredPos, Vector2 size, Color? color = null, Vector2? anchorMin = null, Vector2? anchorMax = null, Vector2? pivot = null)
         {

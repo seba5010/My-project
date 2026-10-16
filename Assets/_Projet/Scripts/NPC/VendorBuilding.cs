@@ -182,7 +182,17 @@ namespace VillaDelChef.NPC
 
                 SpriteRenderer npcSR = npcGO.AddComponent<SpriteRenderer>();
                 npcSR.sortingOrder = 7;
-                npcSR.sprite = npcData.GetWorldSprite();
+                Sprite worldSpr = npcData.GetWorldSprite();
+                npcSR.sprite = worldSpr;
+                if (worldSpr != null)
+                {
+                    float currentHeight = worldSpr.rect.height / worldSpr.pixelsPerUnit;
+                    if (currentHeight > 0.1f)
+                    {
+                        float scale = 1.45f / currentHeight;
+                        npcGO.transform.localScale = new Vector3(scale, scale, 1f);
+                    }
+                }
 
                 BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
                 npcCol.size = new Vector2(1f, 1.4f);

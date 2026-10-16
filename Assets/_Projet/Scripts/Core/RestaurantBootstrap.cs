@@ -820,6 +820,13 @@ namespace VillaDelChef.Core
                 workerSO.movementSpeed = 3.5f;
                 WorkerManager.Instance.SpawnWorker(workerSO, new Vector2Int(16, 4));
             }
+
+            // 9. Ensure Entrance Double Doors has DoorController
+            var doorsObj = GameObject.Find("Entrance_DoubleDoors");
+            if (doorsObj != null && doorsObj.GetComponent<VillaDelChef.Restaurant.DoorController>() == null)
+            {
+                doorsObj.AddComponent<VillaDelChef.Restaurant.DoorController>();
+            }
         }
 
         private void SpawnCookingStation(FurnitureSO so, StationType type, Vector2Int gridPos, Sprite sprite)

@@ -229,29 +229,30 @@ namespace VillaDelChef.UI
 
         private void UpdateCoins(int coins)
         {
-            if (coinsText != null) coinsText.text = Economy.ChileanCurrency.Format(coins);
+            if (coinsText != null) coinsText.text = $"🪙 {Economy.ChileanCurrency.Format(coins)}";
         }
 
         private void UpdateReputation(int rep)
         {
-            if (reputationText != null) reputationText.text = rep.ToString();
+            if (reputationText != null) reputationText.text = $"❤️ {rep}";
         }
 
         private void UpdateXP(int currentXP, int currentLevel)
         {
-            if (levelText != null) levelText.text = $"Nivel {currentLevel}";
+            if (levelText != null) levelText.text = $"⭐ Nivel {currentLevel}";
 
             int requiredXP = Progression.ProgressionManager.Instance != null ?
                 Progression.ProgressionManager.Instance.GetExperienceRequiredForLevel(currentLevel) : 100;
 
             if (xpSlider != null)
             {
+                xpSlider.minValue = 0;
                 xpSlider.maxValue = requiredXP;
                 xpSlider.value = currentXP;
             }
             if (xpText != null)
             {
-                xpText.text = $"{currentXP}/{requiredXP}";
+                xpText.text = $"{currentXP} / {requiredXP} XP";
             }
         }
 

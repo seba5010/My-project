@@ -175,6 +175,12 @@ namespace VillaDelChef.UI
                     sRT.offsetMax = Vector2.zero;
                 }
             }
+
+            // 5. Ensure ScrollRect, Viewport, and ContentSizeFitter
+            if (itemsContainer != null)
+            {
+                UIScrollHelper.EnsureScrollRectSetup(itemsContainer, isGrid: true, columns: 4);
+            }
         }
 
         public bool IsOpen()
