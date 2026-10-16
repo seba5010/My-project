@@ -139,9 +139,9 @@ namespace VillaDelChef.Crafting
                 }
             }
 
-            if (ProgressionManager.Instance != null && ProgressionManager.Instance.CurrentLevel < recipe.requiredLevel)
+            if (ProgressionManager.Instance != null && ProgressionManager.Instance.CurrentLevel < recipe.requiredPlayerLevel)
             {
-                Debug.LogWarning($"[CraftingStation] Nivel insuficiente para {recipe.recipeName} (requiere nivel {recipe.requiredLevel}, actual: {ProgressionManager.Instance.CurrentLevel}).");
+                Debug.LogWarning($"[CraftingStation] Nivel insuficiente para {recipe.recipeName} (requiere nivel {recipe.requiredPlayerLevel}, actual: {ProgressionManager.Instance.CurrentLevel}).");
                 return false;
             }
 

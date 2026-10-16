@@ -41,6 +41,7 @@ namespace VillaDelChef.Cooking
         private GameObject cookingFoodVisualGO;
 
         public static System.Collections.Generic.List<CookingStation> allActiveStations = new System.Collections.Generic.List<CookingStation>();
+        public static System.Collections.Generic.List<CookingStation> activeStations => allActiveStations;
 
         private void OnEnable()
         {

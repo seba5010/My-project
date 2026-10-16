@@ -63,7 +63,7 @@ namespace VillaDelChef.Building
             }
         }
 
-        private void InitializeGrid()
+        public void InitializeGrid()
         {
             cells = new GridCell[gridWidth, gridHeight];
             for (int x = 0; x < gridWidth; x++)

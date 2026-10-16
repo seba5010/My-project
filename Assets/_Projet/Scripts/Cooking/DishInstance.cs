@@ -7,6 +7,8 @@ namespace VillaDelChef.Cooking
     {
         [Header("Dish Data")]
         public RecipeSO recipeData;
+        public RecipeSO recipe { get => recipeData; set => recipeData = value; }
+        public bool isCooked = true;
         [System.NonSerialized] public object targetCustomer;
         [System.NonSerialized] public object targetTable;
         [System.NonSerialized] public bool isReserved = false;

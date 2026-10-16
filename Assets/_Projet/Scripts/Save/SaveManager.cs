@@ -43,7 +43,7 @@ namespace VillaDelChef.Save
 
         [Header("Autosave Settings")]
         public float autosaveIntervalSeconds = 60f;
-        private bool isSaveDirty = false;
+        public bool isSaveDirty = false;
         private Coroutine autosaveCoroutine;
 
         public void MarkDirty()
@@ -335,11 +335,11 @@ namespace VillaDelChef.Save
             if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
             if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
             if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
-            if (data.inventory == null) data.inventory = new List<InventorySaveItem>();
+            if (data.inventory == null) data.inventory = new List<InventoryItemEntry>();
             if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
             if (data.quests == null) data.quests = new List<QuestSaveData>();
             if (data.vendors == null) data.vendors = new List<VendorSaveData>();
-            if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveData>();
+            if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveEntry>();
             if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
             if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
         }

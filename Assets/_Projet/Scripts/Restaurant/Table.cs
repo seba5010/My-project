@@ -385,6 +385,16 @@ namespace VillaDelChef.Restaurant
             }
         }
 
+        public bool HasUnservedOrders()
+        {
+            if (pendingDinerOrders == null || pendingDinerOrders.Count == 0) return currentOrder != null;
+            foreach (var o in pendingDinerOrders)
+            {
+                if (!o.isServed) return true;
+            }
+            return false;
+        }
+
         public void PlaceDish(DishInstance dish)
         {
             servedDish = dish;
@@ -397,6 +407,26 @@ namespace VillaDelChef.Restaurant
                 dish.motionAnimator?.RecalibrateOrigin(targetLocalPos);
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
+
+                // Asignar el plato al pedido individual pendiente correspondiente (R05)
+                if (dish.recipeData != null && pendingDinerOrders != null && pendingDinerOrders.Count > 0)
+                {
+                    var matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.recipe != null && o.recipe.recipeID == dish.recipeData.recipeID);
+                    if (matchingOrder == null)
+                    {
+                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed);
+                    }
+                    if (matchingOrder != null)
+                    {
+                        matchingOrder.isServed = true;
+                        matchingOrder.isDeliveryReserved = false;
+                        matchingOrder.deliveredDish = dish;
+                        if (matchingOrder.customer != null)
+                        {
+                            matchingOrder.customer.personalDish = dish;
+                        }
+                    }
+                }
             }
 
             if (pendingDinerOrders != null && pendingDinerOrders.Count > 0)

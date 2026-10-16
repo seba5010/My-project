@@ -195,8 +195,8 @@ namespace VillaDelChef.UI
                 if (item == null) continue;
                 if (!MatchesFilter(item, currentFilter)) continue;
 
-                bool hasPending = BuildManager.Instance != null && BuildManager.Instance.HasPendingFurniture(item.furnitureID);
-                int pendingCount = BuildManager.Instance != null ? BuildManager.Instance.GetPendingCount(item.furnitureID) : 0;
+                bool hasPending = BuildManager.HasPendingFurniture(item.furnitureID);
+                int pendingCount = BuildManager.GetPendingCount(item.furnitureID);
                 bool isLocked = !hasPending && (item.unlockLevel > currentLevel);
 
                 GameObject card = furnitureCardPrefab != null ? Instantiate(furnitureCardPrefab, itemsContainer) : new GameObject(item.furnitureName);

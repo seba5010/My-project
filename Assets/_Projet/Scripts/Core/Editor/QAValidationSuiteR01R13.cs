@@ -10,6 +10,7 @@ using VillaDelChef.Cooking;
 using VillaDelChef.Crafting;
 using VillaDelChef.Customers;
 using VillaDelChef.Economy;
+using VillaDelChef.EditorTools;
 using VillaDelChef.Farming;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
@@ -101,7 +102,9 @@ namespace VillaDelChef.Core.Editor
             Debug.Log($"RESUMEN FINAL DE PRUEBAS: {passedTests} PASADAS, {failedTests} FALLADAS.");
             Debug.Log("==================================================");
 
-            string reportPath = Path.Combine(Application.dataPath, "../Temp/qa_r01_r13_results.log");
+            string logsDir = Path.Combine(Application.dataPath, "../Logs");
+            if (!Directory.Exists(logsDir)) Directory.CreateDirectory(logsDir);
+            string reportPath = Path.Combine(logsDir, "qa_r01_r13_results.log");
             File.WriteAllLines(reportPath, testLog);
             Debug.Log($"Reporte de pruebas guardado en: {reportPath}");
 
@@ -111,62 +114,75 @@ namespace VillaDelChef.Core.Editor
             }
         }
 
+        private static void SetSingleton<T>(T instance) where T : class
+        {
+            typeof(T).GetProperty("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.SetValue(null, instance);
+        }
+
         // ==========================================
         // R01: Compras, stock y productos colocables
         // ==========================================
         private static void Test_R01_PurchasesAndStock()
         {
+            var saveGO = new GameObject("TestSaveR01");
+            var sm = saveGO.AddComponent<SaveManager>();
+            var mockSave = new SaveData { coins = 500, hasStartedGame = true };
+            typeof(SaveManager).GetField("currentSaveData", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(sm, mockSave);
+            SetSingleton(sm);
+
+            var econGO = new GameObject("TestEconomy");
+            var econ = econGO.AddComponent<EconomyManager>();
+            typeof(EconomyManager).GetField("coins", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(econ, 500);
+            SetSingleton(econ);
+
+            var invGO = new GameObject("TestInventory");
+            var inv = invGO.AddComponent<InventoryManager>();
+            SetSingleton(inv);
+
+            var buildGO = new GameObject("TestBuildManager");
+            var build = buildGO.AddComponent<BuildManager>();
+            SetSingleton(build);
+
             var go = new GameObject("TestVendorHolder");
             var vendor = go.AddComponent<VendorController>();
             var vendorSO = ScriptableObject.CreateInstance<VendorSO>();
             vendorSO.vendorID = "amelia_test";
-            vendorSO.itemsForSale = new List<VendorItemEntry>();
+            vendorSO.catalog = new List<VendorItemEntry>();
 
             var itemStove = new VendorItemEntry
             {
                 itemID = "station_cocina",
-                itemType = VendorItemType.PlaceableFurniture,
-                coinPrice = 100,
-                initialStock = 2,
-                unlimitedStock = false
+                displayName = "Cocina",
+                buyPrice = 100,
+                maxStock = 2,
+                isInventoryItem = false
             };
-            vendorSO.itemsForSale.Add(itemStove);
+            vendorSO.catalog.Add(itemStove);
             vendor.vendorData = vendorSO;
-            vendor.InitializeVendor();
-
-            // Configurar Economy e Inventory
-            var econGO = new GameObject("TestEconomy");
-            var econ = econGO.AddComponent<EconomyManager>();
-            econ.Initialize(500, 0);
-
-            var invGO = new GameObject("TestInventory");
-            var inv = invGO.AddComponent<InventoryManager>();
-
-            var buildGO = new GameObject("TestBuildManager");
-            var build = buildGO.AddComponent<BuildManager>();
+            vendor.InitializeStockIfNeeded();
 
             // 1. Stock inicial es 2
-            Assert(vendor.GetStock("station_cocina") == 2, "R01_InitialStock", "Stock inicial debe ser 2");
+            Assert(vendor.GetCurrentStock("station_cocina") == 2, "R01_InitialStock", "Stock inicial debe ser 2");
 
             // 2. Primera compra (1 unidad)
             bool p1 = vendor.TryPurchaseItem(itemStove, 1);
-            Assert(p1 && vendor.GetStock("station_cocina") == 1 && econ.CurrentGold == 400, "R01_Purchase1", $"Stock tras compra 1: {vendor.GetStock("station_cocina")}, Oro: {econ.CurrentGold}");
-            Assert(build.GetPendingCount("stove_01") == 1, "R01_AmeliaStoveResolved", "station_cocina debe resolverse a stove_01 en pendientes");
+            Assert(p1 && vendor.GetCurrentStock("station_cocina") == 1 && econ.Coins == 400, "R01_Purchase1", $"Stock tras compra 1: {vendor.GetCurrentStock("station_cocina")}, Oro: {econ.Coins}");
+            Assert(BuildManager.GetPendingCount("stove_01") == 1, "R01_AmeliaStoveResolved", "station_cocina debe resolverse a stove_01 en pendientes");
 
             // 3. Segunda compra (1 unidad)
             bool p2 = vendor.TryPurchaseItem(itemStove, 1);
-            Assert(p2 && vendor.GetStock("station_cocina") == 0 && econ.CurrentGold == 300, "R01_Purchase2", $"Stock tras compra 2: {vendor.GetStock("station_cocina")}, Oro: {econ.CurrentGold}");
+            Assert(p2 && vendor.GetCurrentStock("station_cocina") == 0 && econ.Coins == 300, "R01_Purchase2", $"Stock tras compra 2: {vendor.GetCurrentStock("station_cocina")}, Oro: {econ.Coins}");
 
             // 4. Tercera compra (sin stock) debe fallar sin cobrar
             bool p3 = vendor.TryPurchaseItem(itemStove, 1);
-            Assert(!p3 && vendor.GetStock("station_cocina") == 0 && econ.CurrentGold == 300, "R01_Purchase3_NoStock", "Compra sin stock debe fallar y conservar oro");
+            Assert(!p3 && vendor.GetCurrentStock("station_cocina") == 0 && econ.Coins == 300, "R01_Purchase3_NoStock", "Compra sin stock debe fallar y conservar oro");
 
             // 5. Compra fallida por fondos insuficientes conserva stock
             econ.SpendCoins(300); // 0 oro
-            itemStove.initialStock = 5;
-            vendor.InitializeVendor();
+            var stockMap = typeof(VendorController).GetField("stockMap", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(vendor) as Dictionary<string, int>;
+            if (stockMap != null) stockMap["station_cocina"] = 5;
             bool p4 = vendor.TryPurchaseItem(itemStove, 1);
-            Assert(!p4 && vendor.GetStock("station_cocina") == 5, "R01_Purchase_NoCoins", "Compra sin monedas debe conservar stock intacto");
+            Assert(!p4 && vendor.GetCurrentStock("station_cocina") == 5, "R01_Purchase_NoCoins", "Compra sin monedas debe conservar stock intacto");
 
             // 6. Los 4 productos colocables de Amelia se resuelven
             Assert(VendorController.ResolvePlaceableFurniture("station_cocina") != null, "R01_Amelia_Cocina_Resolved");
@@ -175,9 +191,14 @@ namespace VillaDelChef.Core.Editor
             Assert(VendorController.ResolvePlaceableFurniture("station_freidora") != null, "R01_Amelia_Freidora_Resolved");
 
             UnityEngine.Object.DestroyImmediate(go);
+            UnityEngine.Object.DestroyImmediate(saveGO);
             UnityEngine.Object.DestroyImmediate(econGO);
             UnityEngine.Object.DestroyImmediate(invGO);
             UnityEngine.Object.DestroyImmediate(buildGO);
+            SetSingleton<SaveManager>(null);
+            SetSingleton<EconomyManager>(null);
+            SetSingleton<InventoryManager>(null);
+            SetSingleton<BuildManager>(null);
         }
 
         // ==========================================
@@ -185,48 +206,68 @@ namespace VillaDelChef.Core.Editor
         // ==========================================
         private static void Test_R02_PendingFurnitureConsumptionAndNoDoubleCharge()
         {
+            var saveGO = new GameObject("TestSaveR02");
+            var sm = saveGO.AddComponent<SaveManager>();
+            var mockSave = new SaveData { coins = 500, hasStartedGame = true };
+            typeof(SaveManager).GetField("currentSaveData", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(sm, mockSave);
+            SetSingleton(sm);
+
             var econGO = new GameObject("TestEconomyR02");
             var econ = econGO.AddComponent<EconomyManager>();
-            econ.Initialize(500, 0);
+            typeof(EconomyManager).GetField("coins", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(econ, 500);
+            SetSingleton(econ);
 
             var gridGO = new GameObject("TestGridR02");
             var grid = gridGO.AddComponent<GridManager>();
+            grid.InitializeGrid();
+            SetSingleton(grid);
 
             var buildGO = new GameObject("TestBuildManagerR02");
             var build = buildGO.AddComponent<BuildManager>();
+            SetSingleton(build);
 
             var tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
             Assert(tableSO != null, "R02_TableSOLoaded");
 
-            // Comprar 2 mesas a través de pendientes
-            build.AddPendingFurniture(tableSO, 2);
-            Assert(build.GetPendingCount(tableSO.furnitureID) == 2, "R02_PendingCountIs2");
+            // Comprar 2 mesas a través de pendientes en SaveData
+            mockSave.pendingFurnitureToPlace.Add(tableSO.furnitureID);
+            mockSave.pendingFurnitureToPlace.Add(tableSO.furnitureID);
+            Assert(BuildManager.GetPendingCount(tableSO.furnitureID) == 2, "R02_PendingCountIs2");
 
-            int goldBeforePlacement = econ.CurrentGold; // 500
+            int goldBeforePlacement = econ.Coins; // 500
 
-            // Seleccionar y colocar la primera mesa pendiente
-            build.SelectFurniture(tableSO);
-            bool placed1 = build.TryPlaceObject(new Vector2Int(5, 5));
+            // Seleccionar y colocar la primera mesa pendiente en zona Dining (x=8, y=8)
+            build.SelectFurnitureToBuild(tableSO);
+            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(8, 8), tableSO.sizeX, tableSO.sizeY));
+            bool placed1 = build.TryPlaceObject();
             Assert(placed1, "R02_Placed1Success");
-            Assert(econ.CurrentGold == goldBeforePlacement, "R02_NoDoubleChargeOnPlacement", $"Oro esperado: {goldBeforePlacement}, real: {econ.CurrentGold}");
-            Assert(build.GetPendingCount(tableSO.furnitureID) == 1, "R02_PendingConsumedToOne", $"Pendientes restantes: {build.GetPendingCount(tableSO.furnitureID)}");
+            Assert(econ.Coins == goldBeforePlacement, "R02_NoDoubleChargeOnPlacement", $"Oro esperado: {goldBeforePlacement}, real: {econ.Coins}");
+            Assert(BuildManager.GetPendingCount(tableSO.furnitureID) == 1, "R02_PendingConsumedToOne", $"Pendientes restantes: {BuildManager.GetPendingCount(tableSO.furnitureID)}");
 
             // Cancelar coloca nada y conserva el pendiente restante
-            build.CancelPlacement();
-            Assert(build.GetPendingCount(tableSO.furnitureID) == 1, "R02_CancelPreservesPending");
+            build.SelectFurnitureToBuild(tableSO);
+            build.CancelSelection();
+            Assert(BuildManager.GetPendingCount(tableSO.furnitureID) == 1, "R02_CancelPreservesPending");
 
             // Compra directa de catálogo (cuando no hay pendientes de un objeto)
             var chairSO = Resources.Load<FurnitureSO>("Furniture/chair_wood");
-            Assert(build.GetPendingCount(chairSO.furnitureID) == 0, "R02_NoChairPending");
-            int goldBeforeDirect = econ.CurrentGold;
-            build.SelectFurniture(chairSO);
-            bool placedDirect = build.TryPlaceObject(new Vector2Int(5, 4));
+            Assert(chairSO != null, "R02_ChairSOLoaded");
+            Assert(BuildManager.GetPendingCount(chairSO.furnitureID) == 0, "R02_NoChairPending");
+            int goldBeforeDirect = econ.Coins;
+            build.SelectFurnitureToBuild(chairSO);
+            build.UpdateHoverPosition(grid.GridToWorld(new Vector2Int(8, 7), chairSO.sizeX, chairSO.sizeY));
+            bool placedDirect = build.TryPlaceObject();
             Assert(placedDirect, "R02_PlacedDirectSuccess");
-            Assert(econ.CurrentGold == goldBeforeDirect - chairSO.cost, "R02_DirectCatalogChargesOnce", $"Oro tras compra directa: {econ.CurrentGold} (cobro: {chairSO.cost})");
+            Assert(econ.Coins == goldBeforeDirect - chairSO.cost, "R02_DirectCatalogChargesOnce", $"Oro tras compra directa: {econ.Coins} (cobro: {chairSO.cost})");
 
+            UnityEngine.Object.DestroyImmediate(saveGO);
             UnityEngine.Object.DestroyImmediate(econGO);
             UnityEngine.Object.DestroyImmediate(gridGO);
             UnityEngine.Object.DestroyImmediate(buildGO);
+            SetSingleton<SaveManager>(null);
+            SetSingleton<EconomyManager>(null);
+            SetSingleton<GridManager>(null);
+            SetSingleton<BuildManager>(null);
         }
 
         // ==========================================
@@ -396,12 +437,12 @@ namespace VillaDelChef.Core.Editor
             table.PlaceDish(dishInstanceB);
             Assert(table.tableState == TableState.Eating, "R05_TableTransitionsToEatingWhenAllServed", $"Estado final de mesa: {table.tableState}");
 
-            UnityEngine.Object.DestroyImmediate(tableGO);
-            UnityEngine.Object.DestroyImmediate(chairGO);
-            UnityEngine.Object.DestroyImmediate(cust1GO);
-            UnityEngine.Object.DestroyImmediate(cust2GO);
-            UnityEngine.Object.DestroyImmediate(dishInstanceA.gameObject);
-            UnityEngine.Object.DestroyImmediate(dishInstanceB.gameObject);
+            if (dishInstanceA != null) UnityEngine.Object.DestroyImmediate(dishInstanceA.gameObject);
+            if (dishInstanceB != null) UnityEngine.Object.DestroyImmediate(dishInstanceB.gameObject);
+            if (cust1GO != null) UnityEngine.Object.DestroyImmediate(cust1GO);
+            if (cust2GO != null) UnityEngine.Object.DestroyImmediate(cust2GO);
+            if (chairGO != null) UnityEngine.Object.DestroyImmediate(chairGO);
+            if (tableGO != null) UnityEngine.Object.DestroyImmediate(tableGO);
         }
 
         // ==========================================
@@ -411,7 +452,9 @@ namespace VillaDelChef.Core.Editor
         {
             var saveGO = new GameObject("TestSaveManagerR06");
             var sm = saveGO.AddComponent<SaveManager>();
-            sm.CurrentSave.hasStartedGame = true;
+            var mockSave = new SaveData { hasStartedGame = true };
+            typeof(SaveManager).GetField("currentSaveData", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(sm, mockSave);
+            typeof(SaveManager).GetMethod("RegisterEventHooks", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(sm, null);
 
             sm.isSaveDirty = false;
             // Emitir evento de cambio de economía
@@ -425,6 +468,7 @@ namespace VillaDelChef.Core.Editor
             GameEvents.TriggerCropHarvested(null, cropSO, 3);
             Assert(sm.isSaveDirty, "R06_CropHarvestedMarksDirty", "Evento de cosecha debe activar isSaveDirty");
 
+            typeof(SaveManager).GetMethod("UnregisterEventHooks", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(sm, null);
             UnityEngine.Object.DestroyImmediate(saveGO);
         }
 
@@ -439,17 +483,19 @@ namespace VillaDelChef.Core.Editor
                 new CookingStationSaveEntry
                 {
                     stationID = "cs_0",
-                    stationType = "Cocina",
                     gridX = 10,
                     gridY = 2,
                     currentRecipeID = "rec_tacos",
-                    remainingTime = 15f,
-                    isReady = false,
+                    currentTimer = 5f,
+                    totalTimer = 20f,
+                    isCooking = true,
+                    isReadyToCollect = false,
                     startTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
                 }
             };
 
-            // Simular guardado desde menú principal llamando PopulateAllStationsSaveData cuando no hay estaciones
+            // Simular guardado desde menú principal abriendo la escena de MainMenu
+            EditorSceneManager.OpenScene("Assets/_Projet/Scenes/01_MainMenu.unity", OpenSceneMode.Single);
             CookingStation.activeStations.Clear();
             CookingStation.PopulateAllStationsSaveData(data);
             Assert(data.activeCookingStations.Count == 1, "R07_MenuSavePreservesCookingSnapshot", "Guardado fuera del restaurante no debe borrar activeCookingStations");
@@ -528,6 +574,8 @@ namespace VillaDelChef.Core.Editor
         {
             var gridGO = new GameObject("GridManagerR11");
             var grid = gridGO.AddComponent<GridManager>();
+            grid.InitializeGrid();
+            SetSingleton(grid);
 
             // Caso obligatorio de especificación:
             // Objeto 2x2 en: (3,3), (4,3), (3,4), (4,4)
@@ -565,6 +613,7 @@ namespace VillaDelChef.Core.Editor
             Assert(pathEnclosed == null, "R11_FullyEnclosedObjectReturnsNull");
 
             UnityEngine.Object.DestroyImmediate(gridGO);
+            SetSingleton<GridManager>(null);
         }
 
         // ==========================================
@@ -612,9 +661,9 @@ namespace VillaDelChef.Core.Editor
             badRecipe.requiredStation = CraftingStationType.MarmitaDulce; // Incompatible con Molino
             badRecipe.resultAmount = 1;
             badRecipe.resultIngredient = ScriptableObject.CreateInstance<IngredientSO>();
-            badRecipe.requiredIngredients = new List<CraftingIngredientEntry>
+            badRecipe.requiredIngredients = new List<IngredientRequirement>
             {
-                new CraftingIngredientEntry { ingredient = ScriptableObject.CreateInstance<IngredientSO>(), amount = 1 }
+                new IngredientRequirement { ingredient = ScriptableObject.CreateInstance<IngredientSO>(), amount = 1 }
             };
 
             bool startedBad = station.StartCrafting(badRecipe);

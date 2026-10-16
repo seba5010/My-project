@@ -4,7 +4,9 @@ using VillaDelChef.Building;
 using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Interaction;
+using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Workers;
 
 namespace VillaDelChef.Restaurant
 {
@@ -112,9 +114,9 @@ namespace VillaDelChef.Restaurant
                 }
             }
 
-            if (VillaDelChef.Workers.WorkerManager.Instance != null && VillaDelChef.Workers.WorkerManager.Instance.activeWorkers != null)
+            if (WorkerManager.Instance != null && WorkerManager.Instance.activeWorkers != null)
             {
-                foreach (var w in VillaDelChef.Workers.WorkerManager.Instance.activeWorkers)
+                foreach (var w in WorkerManager.Instance.activeWorkers)
                 {
                     if (w != null && w.carryingDish != null && w.carryingDish.recipeData != null)
                     {

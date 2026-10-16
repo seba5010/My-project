@@ -35,6 +35,7 @@ namespace VillaDelChef.Customers
         public Table assignedTable;
         public Chair assignedChair;
         public RecipeSO orderedDish;
+        public RecipeSO orderedRecipe { get => orderedDish; set => orderedDish = value; }
         public DishInstance personalDish;
         public Vector2Int exitGridPos;
 
@@ -57,6 +58,7 @@ namespace VillaDelChef.Customers
         [Header("Party Membership")]
         public bool isPartyMember = false;
         public CustomerPartyController partyController;
+        public bool isParty => isPartyMember || partyController != null;
 
         private List<Vector2Int> currentPath;
         private int currentPathIndex = 0;

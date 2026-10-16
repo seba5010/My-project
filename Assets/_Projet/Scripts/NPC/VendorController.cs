@@ -86,6 +86,8 @@ namespace VillaDelChef.NPC
             return 0;
         }
 
+        public int GetCurrentStock(string itemID) => GetStock(itemID);
+
         public long GetRemainingRestockSeconds()
         {
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();

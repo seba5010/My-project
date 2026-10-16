@@ -145,7 +145,6 @@ namespace VillaDelChef.EditorTools
                     Object.DestroyImmediate(oldCS);
                 }
                 var mw = micro.GetComponent<MicrowaveStation>() ?? micro.AddComponent<MicrowaveStation>();
-                mw.stationType = StationType.Microondas;
                 mw.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(19, 2);
                 mw.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_microondas");
                 mw.stationData = Resources.Load<StationSO>("Stations/station_microondas");
@@ -165,7 +164,6 @@ namespace VillaDelChef.EditorTools
                     Object.DestroyImmediate(oldCS);
                 }
                 var cold = refri.GetComponent<ColdStorageStation>() ?? refri.AddComponent<ColdStorageStation>();
-                cold.stationType = StationType.Refrigerador;
                 cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 2);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_refrigerador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_refrigerador");
@@ -185,7 +183,6 @@ namespace VillaDelChef.EditorTools
                     Object.DestroyImmediate(oldCS);
                 }
                 var cold = congelador.GetComponent<ColdStorageStation>() ?? congelador.AddComponent<ColdStorageStation>();
-                cold.stationType = StationType.Congelador;
                 cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 4);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_congelador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_congelador");
@@ -228,7 +225,6 @@ namespace VillaDelChef.EditorTools
                 var col = fregadero.AddComponent<BoxCollider2D>();
                 col.size = new Vector2(2f, 2f);
                 var ws = fregadero.AddComponent<WashStation>();
-                ws.stationType = StationType.Fregadero;
                 ws.gridPosition = new Vector2Int(7, 4);
                 ws.furnitureData = furnSO;
                 ws.stationData = Resources.Load<StationSO>("Stations/station_fregadero");

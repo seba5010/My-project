@@ -45,6 +45,7 @@ namespace VillaDelChef.Cooking
 
         // Internal timing and references
         private Vector3 baseLocalPosition;
+        public Vector3 BaseLocalPosition => baseLocalPosition;
         private Vector3 baseLocalScale = Vector3.one;
         private float timeSeed;
         private Coroutine activePopRoutine;

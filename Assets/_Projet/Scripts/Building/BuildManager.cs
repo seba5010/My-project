@@ -77,7 +77,7 @@ namespace VillaDelChef.Building
             CreateOrUpdateGhost();
         }
 
-        public bool HasPendingFurniture(string furnitureID)
+        public static bool HasPendingFurniture(string furnitureID)
         {
             if (string.IsNullOrEmpty(furnitureID)) return false;
             if (Save.SaveManager.Instance?.CurrentSave?.pendingFurnitureToPlace == null) return false;
@@ -87,7 +87,7 @@ namespace VillaDelChef.Building
             return !string.IsNullOrEmpty(alias) && list.Contains(alias);
         }
 
-        public int GetPendingCount(string furnitureID)
+        public static int GetPendingCount(string furnitureID)
         {
             if (string.IsNullOrEmpty(furnitureID)) return 0;
             if (Save.SaveManager.Instance?.CurrentSave?.pendingFurnitureToPlace == null) return 0;
@@ -101,7 +101,7 @@ namespace VillaDelChef.Building
             return count;
         }
 
-        public bool ConsumePendingFurniture(string furnitureID)
+        public static bool ConsumePendingFurniture(string furnitureID)
         {
             if (string.IsNullOrEmpty(furnitureID)) return false;
             if (Save.SaveManager.Instance?.CurrentSave?.pendingFurnitureToPlace == null) return false;
@@ -401,6 +401,14 @@ namespace VillaDelChef.Building
         /// <summary>
         /// F06: Fábrica funcional de mobiliario con componentes, colliders y registro según FurnitureCategory.
         /// </summary>
+        private static T GetOrAddComponent<T>(GameObject target) where T : Component
+        {
+            if (target == null) return null;
+            T comp = target.GetComponent<T>();
+            if (comp == null) comp = target.AddComponent<T>();
+            return comp;
+        }
+
         public GridObject CreateFunctionalFurniture(FurnitureSO data)
         {
             if (data == null) return null;
@@ -431,23 +439,23 @@ namespace VillaDelChef.Building
             switch (data.category)
             {
                 case FurnitureCategory.Mesa:
-                    var table = obj.GetComponent<VillaDelChef.Restaurant.Table>() ?? obj.AddComponent<VillaDelChef.Restaurant.Table>();
-                    var tCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    var table = GetOrAddComponent<VillaDelChef.Restaurant.Table>(obj);
+                    var tCol = GetOrAddComponent<BoxCollider2D>(obj);
                     tCol.isTrigger = false;
                     gridObj = table;
                     break;
 
                 case FurnitureCategory.Silla:
-                    var chair = obj.GetComponent<VillaDelChef.Restaurant.Chair>() ?? obj.AddComponent<VillaDelChef.Restaurant.Chair>();
-                    var cCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    var chair = GetOrAddComponent<VillaDelChef.Restaurant.Chair>(obj);
+                    var cCol = GetOrAddComponent<BoxCollider2D>(obj);
                     cCol.isTrigger = false;
                     gridObj = chair;
                     break;
 
                 case FurnitureCategory.EstacionCrafting:
-                    var craftCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    var craftCol = GetOrAddComponent<BoxCollider2D>(obj);
                     craftCol.isTrigger = false;
-                    var craftStation = obj.GetComponent<VillaDelChef.Crafting.CraftingStation>() ?? obj.AddComponent<VillaDelChef.Crafting.CraftingStation>();
+                    var craftStation = GetOrAddComponent<VillaDelChef.Crafting.CraftingStation>(obj);
                     craftStation.stationName = data.furnitureName;
                     craftStation.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
 
@@ -467,20 +475,20 @@ namespace VillaDelChef.Building
                     break;
 
                 case FurnitureCategory.Cocina:
-                    var sCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    var sCol = GetOrAddComponent<BoxCollider2D>(obj);
                     sCol.isTrigger = false;
 
                     string fid = data.furnitureID.ToLowerInvariant();
                     if (fid == "station_microondas" || fid.Contains("microondas"))
                     {
-                        var micro = obj.GetComponent<VillaDelChef.Cooking.MicrowaveStation>() ?? obj.AddComponent<VillaDelChef.Cooking.MicrowaveStation>();
+                        var micro = GetOrAddComponent<VillaDelChef.Cooking.MicrowaveStation>(obj);
                         micro.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
                         micro.stationData = Resources.Load<StationSO>("Stations/station_microondas");
                         gridObj = micro;
                     }
                     else if (fid == "station_refrigerador" || fid == "station_congelador" || fid.Contains("refrigerador") || fid.Contains("congelador"))
                     {
-                        var cold = obj.GetComponent<VillaDelChef.Preservation.ColdStorageStation>() ?? obj.AddComponent<VillaDelChef.Preservation.ColdStorageStation>();
+                        var cold = GetOrAddComponent<VillaDelChef.Preservation.ColdStorageStation>(obj);
                         cold.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
                         string soName = (fid == "station_congelador" || fid.Contains("congelador")) ? "Stations/station_congelador" : "Stations/station_refrigerador";
                         cold.stationData = Resources.Load<StationSO>(soName);
@@ -488,14 +496,14 @@ namespace VillaDelChef.Building
                     }
                     else if (fid == "station_fregadero" || fid.Contains("fregadero") || fid.Contains("lavado"))
                     {
-                        var wash = obj.GetComponent<VillaDelChef.Preservation.WashStation>() ?? obj.AddComponent<VillaDelChef.Preservation.WashStation>();
+                        var wash = GetOrAddComponent<VillaDelChef.Preservation.WashStation>(obj);
                         wash.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
                         wash.stationData = Resources.Load<StationSO>("Stations/station_fregadero");
                         gridObj = wash;
                     }
                     else
                     {
-                        var station = obj.GetComponent<VillaDelChef.Cooking.CookingStation>() ?? obj.AddComponent<VillaDelChef.Cooking.CookingStation>();
+                        var station = GetOrAddComponent<VillaDelChef.Cooking.CookingStation>(obj);
                         if (fid == "station_parrilla" || fid == "grill_01" || fid.Contains("parrilla") || fid.Contains("grill"))
                         {
                             station.stationType = StationType.Parrilla;
@@ -531,8 +539,8 @@ namespace VillaDelChef.Building
                     break;
 
                 case FurnitureCategory.Sembradero:
-                    var cropPlot = obj.GetComponent<VillaDelChef.Farming.CropPlot>() ?? obj.AddComponent<VillaDelChef.Farming.CropPlot>();
-                    var cpCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    var cropPlot = GetOrAddComponent<VillaDelChef.Farming.CropPlot>(obj);
+                    var cpCol = GetOrAddComponent<BoxCollider2D>(obj);
                     cpCol.isTrigger = false;
 
                     cropPlot.EnsureVisualComponents();
@@ -545,17 +553,17 @@ namespace VillaDelChef.Building
                     break;
 
                 case FurnitureCategory.MesaEntrega:
-                    var counter = obj.GetComponent<VillaDelChef.Restaurant.DeliveryCounter>() ?? obj.AddComponent<VillaDelChef.Restaurant.DeliveryCounter>();
-                    var dcCol = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                    var counter = GetOrAddComponent<VillaDelChef.Restaurant.DeliveryCounter>(obj);
+                    var dcCol = GetOrAddComponent<BoxCollider2D>(obj);
                     dcCol.isTrigger = false;
                     gridObj = counter;
                     break;
 
                 default:
-                    gridObj = obj.GetComponent<GridObject>() ?? obj.AddComponent<GridObject>();
+                    gridObj = GetOrAddComponent<GridObject>(obj);
                     if (data.category != FurnitureCategory.Piso)
                     {
-                        var col = obj.GetComponent<BoxCollider2D>() ?? obj.AddComponent<BoxCollider2D>();
+                        var col = GetOrAddComponent<BoxCollider2D>(obj);
                         col.isTrigger = false;
                     }
                     break;
