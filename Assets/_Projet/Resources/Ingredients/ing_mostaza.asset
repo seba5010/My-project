@@ -13,16 +13,28 @@ MonoBehaviour:
   m_Name: ing_mostaza
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_mostaza
-  ingredientName: "Mostaza Criolla en Grano"
-  description: "Molienda y maceración artesanal de granos con limón para hamburguesas y carnes."
+  ingredientName: Mostaza Criolla en Grano
+  description: "Molienda y maceraci\xF3n artesanal de granos con lim\xF3n para hamburguesas y carnes."
   category: 6
   icon: {fileID: 21300000, guid: 886759ecba9149ff90e71a5ab3d6127c, type: 3}
-  buyPrice: 11
-  sellPrice: 5
-  unlockLevel: 1
-  preparationStage: 4
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 5
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 2
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 11
+  sellPrice: 5
+  unlockLevel: 1

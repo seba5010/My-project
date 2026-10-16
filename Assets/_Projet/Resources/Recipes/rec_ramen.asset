@@ -16,7 +16,7 @@ MonoBehaviour:
   recipeName: Ramen Tradicional
   icon: {fileID: 21300000, guid: 4a3242773f57b9e4c8badc1f182b3bd7, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 10715091ad505892a7b48859091ff6d9, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: be88a0604693556eb4a32c5cb3385162, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 4a3242773f57b9e4c8badc1f182b3bd7, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0

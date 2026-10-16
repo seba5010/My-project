@@ -818,6 +818,21 @@ namespace VillaDelChef.EditorTools
             Sprite kitchenFloorSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png");
             Sprite wallBorderSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/border_restaurant_wall.png");
 
+            // 0. Exterior Ground / Patio covering the entire playable world
+            Sprite cobbleSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
+            if (cobbleSprite != null)
+            {
+                Vector3 exteriorCenter = GridToWorldEditor(new Vector2Int(0, 0), 32, 24);
+                GameObject exteriorFloorGO = new GameObject("Floor_Exterior_Ground");
+                exteriorFloorGO.transform.SetParent(floorRoot.transform);
+                exteriorFloorGO.transform.position = exteriorCenter;
+                SpriteRenderer extSR = exteriorFloorGO.AddComponent<SpriteRenderer>();
+                extSR.sprite = cobbleSprite;
+                extSR.drawMode = SpriteDrawMode.Tiled;
+                extSR.size = new Vector2(36f, 28f);
+                extSR.sortingOrder = -60;
+            }
+
             // Kitchen Floor (grid x: 8..23, y: 1..6 -> width: 16, height: 6)
             Vector3 kitchenCenter = GridToWorldEditor(new Vector2Int(8, 1), 16, 6);
             GameObject kitchenFloorGO = new GameObject("Floor_Kitchen");
@@ -840,7 +855,7 @@ namespace VillaDelChef.EditorTools
             dSR.size = new Vector2(16f, 9f);
             dSR.sortingOrder = -50;
 
-            // Boundary Walls
+            // Boundary Walls with solid physical colliders
             if (wallBorderSprite != null)
             {
                 // Left
@@ -852,6 +867,8 @@ namespace VillaDelChef.EditorTools
                 lWSR.drawMode = SpriteDrawMode.Tiled;
                 lWSR.size = new Vector2(1f, 15f);
                 lWSR.sortingOrder = -40;
+                var lCol = leftWall.AddComponent<BoxCollider2D>();
+                lCol.size = new Vector2(1f, 15f);
 
                 // Right
                 GameObject rightWall = new GameObject("Wall_Right");
@@ -862,6 +879,8 @@ namespace VillaDelChef.EditorTools
                 rWSR.drawMode = SpriteDrawMode.Tiled;
                 rWSR.size = new Vector2(1f, 15f);
                 rWSR.sortingOrder = -40;
+                var rCol = rightWall.AddComponent<BoxCollider2D>();
+                rCol.size = new Vector2(1f, 15f);
 
                 // Bottom
                 GameObject bottomWall = new GameObject("Wall_Bottom");
@@ -872,6 +891,8 @@ namespace VillaDelChef.EditorTools
                 bWSR.drawMode = SpriteDrawMode.Tiled;
                 bWSR.size = new Vector2(18f, 1f);
                 bWSR.sortingOrder = -40;
+                var bCol = bottomWall.AddComponent<BoxCollider2D>();
+                bCol.size = new Vector2(18f, 1f);
 
                 // Top Walls (North Tavern Wall with molded cornice, windows, and entrance doorway)
                 Sprite rusticWallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/wall_wood_rustic.png") ?? wallBorderSprite;
@@ -886,6 +907,8 @@ namespace VillaDelChef.EditorTools
                 tWLSR.drawMode = SpriteDrawMode.Tiled;
                 tWLSR.size = new Vector2(7f, 2f);
                 tWLSR.sortingOrder = 2;
+                var tlCol = topWallL.AddComponent<BoxCollider2D>();
+                tlCol.size = new Vector2(7f, 2f);
 
                 if (windowSprite != null)
                 {
@@ -906,6 +929,8 @@ namespace VillaDelChef.EditorTools
                 tWRSR.drawMode = SpriteDrawMode.Tiled;
                 tWRSR.size = new Vector2(7f, 2f);
                 tWRSR.sortingOrder = 2;
+                var trCol = topWallR.AddComponent<BoxCollider2D>();
+                trCol.size = new Vector2(7f, 2f);
 
                 if (windowSprite != null)
                 {
@@ -931,6 +956,10 @@ namespace VillaDelChef.EditorTools
 
             // Delivery Counter (Service pass between dining room and kitchen)
             SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(15, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+
+            // Mesa de Crafteo / Amasado en la cocina para preparación inmediata
+            Sprite doughKitchenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(18, 6), doughKitchenSprite);
 
             // 3. Dining Tables & Chairs
             GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
@@ -1025,6 +1054,7 @@ namespace VillaDelChef.EditorTools
                 SpriteRenderer pSR = playerGO.AddComponent<SpriteRenderer>();
                 pSR.sortingOrder = 6;
 
+                playerGO.AddComponent<Animator>();
                 var app = playerGO.AddComponent<Characters.CharacterAppearanceController>();
                 CharacterSO belialSO = Resources.Load<CharacterSO>("Characters/belial") 
                                     ?? Resources.Load<CharacterSO>("Characters/alex");

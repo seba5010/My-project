@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_palta_molida
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_palta_molida
-  recipeName: "Molienda de Palta para Completos"
-  description: "Pela y muele palta Hass en un pocillo de greda hasta lograr una textura cremosa para completos y sándwiches."
+  recipeName: Molienda de Palta para Completos
+  description: "Pela y muele palta Hass en un pocillo de greda hasta lograr una textura cremosa para completos y s\xE1ndwiches."
   requiredStation: 2
   icon: {fileID: 21300000, guid: 261b4f440072a61104d096894cf505b5, type: 3}
   craftTimeSeconds: 5

@@ -17,9 +17,9 @@ MonoBehaviour:
   category: 2
   shopIcon: {fileID: 21300000, guid: dc9bc0d777984c448cd64c8e1288987c, type: 3}
   prefab: {fileID: 0}
-  allowedZones: 00000000
+  allowedZones: 00000000i
   sizeX: 2
-  sizeY: 2
+  sizeY: 1
   maxDinersCapacity: 4
   spriteFront: {fileID: 21300000, guid: dc9bc0d777984c448cd64c8e1288987c, type: 3}
   spriteBack: {fileID: 21300000, guid: e8d5152c12ecd455029242630f45f294, type: 3}
@@ -27,6 +27,6 @@ MonoBehaviour:
   spriteSideLeft: {fileID: 0}
   cost: 220
   sellPrice: 110
-  unlockLevel: 1
+  unlockLevel: 2
   comfortRating: 0
-  description: Microondas digital para calentar y descongelar rapidamente.
+  description: "Microondas digital para descongelamiento ultrarr\xE1pido y recalentamiento de platillos fr\xEDos al vapor."

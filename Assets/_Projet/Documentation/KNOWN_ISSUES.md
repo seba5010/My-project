@@ -1446,6 +1446,68 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   3. En `CharacterPipelineEditor.cs:GetOutfitActionFrames`, durante el bakeado de animadores por vestuario (`Normal`, `ChefBlack`, `ChefWhite`), toda fila ausente o con fotogramas nulos se rellena automáticamente con los 4 fotogramas correspondientes del Molde Chibi, garantizando controladores de animación 100% operativos, clips con curvas activas y estricto aislamiento de vestuarios.
 - **Estado**: CERRADO Y VERIFICADO.
 
+---
 
+### [RESOLVED] Colisiones Físicas de Muros Perimetrales (Atravesar Paredes)
+- **Causa**:
+  1. Los GameObjects de paredes del restaurante (`Wall_Left`, `Wall_Right`, `Wall_Bottom`, `Wall_Top_Left`, `Wall_Top_Right`) en `RestaurantBootstrap.cs` y `RestaurantSceneSetupEditor.cs` carecían de `BoxCollider2D` sólido.
+  2. El `CircleCollider2D` de los pies del jugador en `PlayerController.cs` no estaba calibrado adecuadamente para evitar solapamientos con la geometría.
+- **Solución**:
+  1. Se implementó la asignación sistemática de `BoxCollider2D` no-trigger con dimensiones y offsets exactos para cada muro perimetral en `RestaurantBootstrap.cs` y `RestaurantSceneSetupEditor.cs`.
+  2. Se calibró el `CircleCollider2D` en `PlayerController.cs` con radio `0.28f` y desplazamiento `(0, -0.20f)` enfocado exclusivamente en la base de los pies.
+- **Estado**: CERRADO Y VERIFICADO (59/59 QA Suites Pass).
 
+---
 
+### [RESOLVED] Normalización de Escala de Sprites de NPCs (PPU 16 vs 100) y Busto de Diálogo
+- **Causa**:
+  1. Los spritesheets de los 7 NPCs (`npc_amelia`, `npc_bruno`, `npc_elena`, `npc_lucas`, `npc_marina`, `npc_sofia`, `npc_tomas`) fueron importados con `spritePixelsToUnits: 100` debido a un filtro en `PixelArtAssetPostprocessor.cs`.
+  2. El protagonista y los Friends utilizan `PPU: 16`, ocasionando que los NPCs se vieran minúsculos (1/6 del tamaño real).
+  3. `NPCSO.GetWorldSprite()` retornaba por error el retrato de diálogo (`dialogPortraitBust`) en vez del frame de movimiento de mundo.
+- **Solución**:
+  1. `PixelArtAssetPostprocessor.cs` actualizado para asignar PPU = 16 de forma homogénea a todos los sprites de NPCs.
+  2. Modificados los archivos `.meta` de los 7 NPCs fijando `spritePixelsToUnits: 16`.
+  3. `NPCSO.GetWorldSprite()` refactorizado para priorizar `normalMovementSprites[0]`.
+- **Estado**: CERRADO Y VERIFICADO.
+
+---
+
+### [RESOLVED] Animaciones Direccionales de Caminar e Inversión Errónea (flipX)
+- **Causa**:
+  1. `PlayerController.cs`, `CustomerController.cs`, `WorkerController.cs` y `CharacterAppearanceController.cs` ejecutaban `sr.flipX = movement.x > 0` indiscriminadamente cada frame, interfiriendo con el `Animator` direccional.
+  2. En `CharacterSO.cs:TryGetCustomSequence`, se limitaba la búsqueda a atuendos `Normal`, impidiendo resolver secuencias de atuendos `Chef`.
+- **Solución**:
+  1. Se forzó `sr.flipX = false` cuando un `Animator` activo está gestionando el movimiento.
+  2. Se levantó la restricción de vestuario en `CharacterSO.cs` permitiendo resolución adecuada de secuencias para atuendos Chef.
+- **Estado**: CERRADO Y VERIFICADO (20/20 Social Cast Tests Pass).
+
+---
+
+### [RESOLVED] Cocina Inicial Completa en Escena y Claridad de Interfaz (CookStationUI)
+- **Causa**:
+  1. La escena inicial solo incluía una cocina básica y un mostrador, careciendo de Horno a la Piedra, Parrilla, Mesa de Preparación y Mesa de Amasado.
+  2. `CookStationUI.cs` no detallaba la recompensa en oro de cada receta ni el estado individual por ingrediente en el panel de preparación.
+- **Solución**:
+  1. En `RestaurantSceneSetupEditor.cs` y `RestaurantBootstrap.cs`, se configuró la cocina inicial con Horno en `(2, 7)`, Encimera en `(4, 7)`, Parrilla en `(6, 7)`, Mesa de Preparación en `(4, 5)` y Mesa de Amasado en `(6, 5)`.
+  2. `CookStationUI.cs` dotado de etiquetas de recompensa de oro (`+XX Oro`), indicadores `[✓]` / `[✗]` para cada ingrediente y botón `🍳 COCINAR`.
+  3. `CookingStation.cs` dotado de retroalimentación flotante para cocción en curso, falta de ingredientes y mostrador lleno.
+- **Estado**: CERRADO Y VERIFICADO.
+
+---
+
+### [RESOLVED] Cobertura de Fondo y Piso Exterior Continuo
+- **Causa**:
+  1. La cámara orthographic revelaba áreas sin renderizado (color de fondo plano) fuera del área pavimentada del restaurante al desplazarse hacia los límites de la grilla 32x24.
+- **Solución**:
+  1. Se incorporó `Floor_Exterior_Ground` con textura de adoquines/empedrado continuo cubriendo desde `(-16, -12)` hasta `(16, 12)` en sortingOrder `-60`.
+  2. Re-horneadas las 4 escenas del proyecto en batchmode.
+- **Estado**: CERRADO Y VERIFICADO.
+
+---
+
+### [RESOLVED] Invasión de Límites de Expansiones sobre el Bulevar del Mercado
+- **Causa**:
+  1. En `AssetDatabasePopulator.cs`, `exp_crops` y `exp_crafting` tenían `height = 8` con `y = 16`, extendiéndose hasta `y = 24` e invadiendo la zona `y >= 19` del Mercado Gastronómico.
+- **Solución**:
+  1. Se ajustó la altura a `height = 3` (`yMax = 19`) en `AssetDatabasePopulator.cs`, `exp_crops.asset` y `exp_crafting.asset`.
+- **Estado**: CERRADO Y VERIFICADO (QA Suite R01–R13: 59/59 PASS).

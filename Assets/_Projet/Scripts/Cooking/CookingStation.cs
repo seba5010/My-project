@@ -205,7 +205,10 @@ namespace VillaDelChef.Cooking
                     break;
 
                 case StationState.Cooking:
-                    Debug.Log($"[CookingStation] Cooking in progress... ({Mathf.RoundToInt(totalCookTime - currentCookTimer)}s remaining)");
+                    int remaining = Mathf.CeilToInt(Mathf.Max(0f, totalCookTime - currentCookTimer));
+                    string dishName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
+                    Debug.Log($"[CookingStation] Cooking in progress... ({remaining}s remaining)");
+                    FloatingTextManager.Instance?.Show($"🍳 Cocinando {dishName} ({remaining}s)", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.2f));
                     break;
 
                 case StationState.DishReady:
@@ -243,6 +246,7 @@ namespace VillaDelChef.Cooking
             if (InventoryManager.Instance != null && !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients))
             {
                 Debug.Log("[CookingStation] Missing ingredients in inventory!");
+                FloatingTextManager.Instance?.ShowWarning("Faltan ingredientes", transform.position + Vector3.up * 1.0f);
                 return false;
             }
 
@@ -285,6 +289,7 @@ namespace VillaDelChef.Cooking
             finishedDish.Setup(currentRecipe);
 
             GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1);
+            FloatingTextManager.Instance?.ShowSuccess($"✨ ¡{currentRecipe.recipeName} Listo!", transform.position + Vector3.up * 1.2f);
             Debug.Log($"[CookingStation] {currentRecipe.recipeName} is ready!");
         }
 
@@ -294,15 +299,18 @@ namespace VillaDelChef.Cooking
 
             if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
             {
+                string finishedName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
                 DeliveryCounter.Instance.AddDish(finishedDish);
                 finishedDish = null;
                 currentState = StationState.Idle;
                 currentRecipe = null;
                 if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
+                FloatingTextManager.Instance?.ShowSuccess($"✨ {finishedName} al mostrador", transform.position + Vector3.up * 1.0f);
                 Debug.Log("[CookingStation] Dish sent to Delivery Counter!");
             }
             else
             {
+                FloatingTextManager.Instance?.ShowWarning("⚠️ Mostrador de entrega lleno", transform.position + Vector3.up * 1.0f);
                 Debug.Log("[CookingStation] Delivery counter is full! Wait for helper to serve dishes.");
             }
         }

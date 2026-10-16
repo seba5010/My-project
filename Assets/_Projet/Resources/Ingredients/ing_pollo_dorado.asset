@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_pollo_dorado
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_pollo_dorado
-  ingredientName: "Presa de Pollo Asada / Dorada"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Presa de Pollo Asada / Dorada
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 4
   icon: {fileID: 21300000, guid: e2a75c5579604b1994db8f7b51cc8047, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 3
   preservationState: 0
   isPerishable: 1
@@ -31,7 +33,7 @@ MonoBehaviour:
   boiledVariant: {fileID: 0}
   preparationStage: 3
   nextStage: {fileID: 0}
-  previousStage: {fileID: 0}
+  previousStage: {fileID: 11400000, guid: 3b6722fb08eb433a9b3e9351ee3b91b8, type: 2}
   stageSprites: []
   buyPrice: 22
   sellPrice: 12

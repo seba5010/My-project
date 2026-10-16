@@ -17,6 +17,24 @@ MonoBehaviour:
   description: 
   category: 0
   icon: {fileID: 21300000, guid: e6eb1809f7e7ae04b99163b56751c41b, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
   buyPrice: 8
   sellPrice: 4
   unlockLevel: 1

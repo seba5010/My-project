@@ -13,13 +13,27 @@ MonoBehaviour:
   m_Name: ing_choclo_pastelera
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_choclo_pastelera
-  ingredientName: "Pastelera de Choclo con Albahaca"
-  description: "Pastelera cremosa en paila campesina de greda para pastel de choclo y porotos granados."
+  ingredientName: Pastelera de Choclo con Albahaca
+  description: Pastelera cremosa en paila campesina de greda para pastel de choclo y porotos granados.
   category: 2
   icon: {fileID: 21300000, guid: 6d23783a4f23081097063f38154bb621, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 2
   nextStage: {fileID: 0}
-  previousStage: {fileID: 11400000, guid: e4742864b2eba34c117cc0be78a60ce8, type: 2}
+  previousStage: {fileID: 11400000, guid: 50b133f8b51649f98ebd6d99635ea1d4, type: 2}
   stageSprites: []
   buyPrice: 16
   sellPrice: 8

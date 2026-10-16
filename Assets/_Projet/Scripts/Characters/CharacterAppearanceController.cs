@@ -55,6 +55,7 @@ namespace VillaDelChef.Characters
             if (inWorldSprite != null && spriteRenderer != null)
             {
                 spriteRenderer.sprite = inWorldSprite;
+                spriteRenderer.flipX = false;
             }
             else if (spriteRenderer != null)
             {
@@ -69,7 +70,8 @@ namespace VillaDelChef.Characters
             RuntimeAnimatorController runtimeController = character.GetAnimator(outfit, allowCrossOutfitFallback);
             if (runtimeController != null)
             {
-                if (animator == null) animator = GetComponent<Animator>() ?? gameObject.AddComponent<Animator>();
+                if (animator == null) animator = GetComponent<Animator>();
+                if (animator == null) animator = gameObject.AddComponent<Animator>();
                 animator.runtimeAnimatorController = runtimeController;
                 animator.enabled = true;
 

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_cebolla_picada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_cebolla_picada
-  recipeName: "Picado de Cebolla Criolla"
-  description: "Corta finamente la cebolla criolla en cuadritos para la base del pino y charquicán."
+  recipeName: Picado de Cebolla Criolla
+  description: "Corta finamente la cebolla criolla en cuadritos para la base del pino y charquic\xE1n."
   requiredStation: 2
   icon: {fileID: 21300000, guid: 6459c806d7cc7c97d2b3aaa452a4b24b, type: 3}
   craftTimeSeconds: 4

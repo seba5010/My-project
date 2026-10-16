@@ -13,10 +13,24 @@ MonoBehaviour:
   m_Name: ing_pino_carne
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_pino_carne
-  ingredientName: "Pino Tradicional Chileno"
-  description: "Pino jugoso salteado de carne picada y cebolla con comino y orégano de campo."
+  ingredientName: Pino Tradicional Chileno
+  description: "Pino jugoso salteado de carne picada y cebolla con comino y or\xE9gano de campo."
   category: 2
   icon: {fileID: 21300000, guid: 70c39b8ed4cf476c74b080e2a1bc1900, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 3
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

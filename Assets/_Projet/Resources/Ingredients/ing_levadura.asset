@@ -13,19 +13,28 @@ MonoBehaviour:
   m_Name: ing_levadura
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_levadura
-  ingredientName: "Levadura Activa de Panadería"
-  description: "Levadura biológica viva en bloque fresco. Fermenta los azúcares de la harina para crear masas aireadas de pan y pizza."
+  ingredientName: "Levadura Activa de Panader\xEDa"
+  description: "Levadura biol\xF3gica viva en bloque fresco. Fermenta los az\xFAcares de la harina para crear masas aireadas de pan y pizza."
   category: 1
   icon: {fileID: 21300000, guid: c3d4e5f60718293a4b5c6d7e8f90a1b2, type: 3}
   leaveningType: 4
   hasLeaveningAgent: 1
-  buyPrice: 7
-  sellPrice: 3
-  unlockLevel: 1
-  preparationStage: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1
   shelfLifeSeconds: 900
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 0
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 7
+  sellPrice: 3
+  unlockLevel: 1

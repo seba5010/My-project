@@ -210,12 +210,6 @@ namespace VillaDelChef.ScriptableObjects
 
         public bool TryGetCustomSequence(CharacterAction action, CharacterDirection direction, out int[] indices, CharacterOutfit outfit = CharacterOutfit.Normal)
         {
-            if (outfit != CharacterOutfit.Normal)
-            {
-                indices = null;
-                return false;
-            }
-
             if (customActionSequences != null && customActionSequences.Count > 0)
             {
                 for (int i = 0; i < customActionSequences.Count; i++)

@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: craft_dough
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_dough
-  recipeName: Amasado Tradicional
-  description: Mezcla harina con huevo de granja para amasar bases de pizza y panes dorados.
+  recipeName: Amasado con Levadura
+  description: Mezcla harina sin polvos con levadura activa y huevo para amasar bases esponjosas de pizza y panes dorados.
   requiredStation: 1
   icon: {fileID: 21300000, guid: 1ba327d654c4e4d45b3dabc7e346b0c3, type: 3}
   craftTimeSeconds: 10
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: b2fecfe40738b9c4782644710079abff, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: c9d8e7f6a5b4039c0d9e8f7a6b5c4d32, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: 010a2bfdade38194bb55ff1f9c7fb26d, type: 2}
     amount: 1

@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
   m_Name: station_parrilla
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
-  stationID: station_parrilla
-  stationName: "Parrilla de Carb\xF3n Industrial"
-  stationType: 1
-  icon: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
   spriteFront: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
   spriteBack: {fileID: 21300000, guid: b689e8c80d43808c5b7923ec676779cc, type: 3}
   spriteSideRight: {fileID: 21300000, guid: f2204dfb1d89045c36b73771a3d9d31d, type: 3}
   spriteSideLeft: {fileID: 0}
+  stationID: station_parrilla
+  stationName: Parrilla de Hierro Industrial
+  stationType: 1
+  icon: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
   unlockLevel: 1
   description: 

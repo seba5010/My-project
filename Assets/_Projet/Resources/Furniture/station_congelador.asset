@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: station_congelador
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
   furnitureID: station_congelador
-  furnitureName: Arcon Congelador Criogenico
+  furnitureName: "Arc\xF3n Congelador Criog\xE9nico"
   category: 2
   shopIcon: {fileID: 21300000, guid: 6d570d8f568d4db4b69e324b3408b123, type: 3}
   prefab: {fileID: 0}
-  allowedZones: 00000000
+  allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
   maxDinersCapacity: 4
@@ -27,6 +27,6 @@ MonoBehaviour:
   spriteSideLeft: {fileID: 0}
   cost: 280
   sellPrice: 140
-  unlockLevel: 1
+  unlockLevel: 2
   comfortRating: 0
-  description: Arcon congelador para preservacion criogenica indefinida de ingredientes.
+  description: "Arc\xF3n congelador con enfriamiento a -18\xB0C para detener el deterioro de carnes y verduras al 100%."

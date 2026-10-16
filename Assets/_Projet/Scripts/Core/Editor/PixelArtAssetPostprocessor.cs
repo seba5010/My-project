@@ -30,7 +30,7 @@ namespace VillaDelChef.EditorTools
                 }
                 else if (assetPath.Contains("Characters/NPC") && !assetPath.Contains("portrait_"))
                 {
-                    importer.spritePixelsPerUnit = 100;
+                    importer.spritePixelsPerUnit = 16;
                 }
                 else
                 {
@@ -65,7 +65,7 @@ namespace VillaDelChef.EditorTools
                         }
                         else if (path.Contains("Characters/NPC") && !path.Contains("portrait_"))
                         {
-                            importer.spritePixelsPerUnit = 100;
+                            importer.spritePixelsPerUnit = 16;
                         }
                         else
                         {

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: rec_salmon_grill
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_salmon_grill
-  recipeName: "Salmon Grill"
-  icon: {fileID: 21300000, guid: , type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: , type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: , type: 3}
+  recipeName: "Salm\xF3n Grill con Papa Asada"
+  icon: {fileID: 21300000, guid: aed4ea23fe624b098316464d950b29a3, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: aed4ea23fe624b098316464d950b29a3, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: aed4ea23fe624b098316464d950b29a3, type: 3}
   category: 0
   rarity: 1
-  requiredStation: 0
+  requiredStation: 1
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: db7468bb49874a0f804ba40e3701074f, type: 2}
     amount: 1
@@ -27,8 +27,8 @@ MonoBehaviour:
     amount: 1
   - ingredient: {fileID: 11400000, guid: 96e7b303618b496cbd833377303bae11, type: 2}
     amount: 1
-  cookTimeSeconds: 14
-  sellPrice: 220
-  experienceReward: 40
+  cookTimeSeconds: 15
+  sellPrice: 255
+  experienceReward: 48
   unlockLevel: 1
   description: Receta tradicional preparada con ingredientes de la villa.

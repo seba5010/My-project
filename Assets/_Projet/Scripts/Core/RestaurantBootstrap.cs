@@ -1009,7 +1009,22 @@ namespace VillaDelChef.Core
             dSR.size = new Vector2(16f, 9f);
             dSR.sortingOrder = -50;
 
-            // Boundary walls / decorative wooden wainscoting
+            // Exterior Ground / Patio covering the playable area
+            Sprite cobbleSprite = GetOrCreateFallbackSprite("Environment/Tiles/floor_cobblestone.png", () => CreatePixelSprite(16, 16, new Color(0.48f, 0.45f, 0.42f), false));
+            if (cobbleSprite != null)
+            {
+                Vector3 exteriorCenter = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(0, 0), 32, 24) : Vector3.zero;
+                GameObject exteriorFloorGO = new GameObject("Floor_Exterior_Ground");
+                exteriorFloorGO.transform.SetParent(floorRoot.transform);
+                exteriorFloorGO.transform.position = exteriorCenter;
+                SpriteRenderer extSR = exteriorFloorGO.AddComponent<SpriteRenderer>();
+                extSR.sprite = cobbleSprite;
+                extSR.drawMode = SpriteDrawMode.Tiled;
+                extSR.size = new Vector2(36f, 28f);
+                extSR.sortingOrder = -60;
+            }
+
+            // Boundary walls / decorative wooden wainscoting with solid physical colliders
             if (wallSprite != null)
             {
                 // Left Border Wall
@@ -1022,6 +1037,8 @@ namespace VillaDelChef.Core
                 lWSR.drawMode = SpriteDrawMode.Tiled;
                 lWSR.size = new Vector2(1f, 15f);
                 lWSR.sortingOrder = -40;
+                var lCol = leftWall.AddComponent<BoxCollider2D>();
+                lCol.size = new Vector2(1f, 15f);
 
                 // Right Border Wall
                 Vector3 rightWallPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(24, 1), 1, 15) : new Vector3(8.5f, -4f, 0f);
@@ -1033,6 +1050,8 @@ namespace VillaDelChef.Core
                 rWSR.drawMode = SpriteDrawMode.Tiled;
                 rWSR.size = new Vector2(1f, 15f);
                 rWSR.sortingOrder = -40;
+                var rCol = rightWall.AddComponent<BoxCollider2D>();
+                rCol.size = new Vector2(1f, 15f);
 
                 // Bottom Border Wall
                 Vector3 bottomWallPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(7, 0), 18, 1) : new Vector3(0f, -11.5f, 0f);
@@ -1044,6 +1063,8 @@ namespace VillaDelChef.Core
                 bWSR.drawMode = SpriteDrawMode.Tiled;
                 bWSR.size = new Vector2(18f, 1f);
                 bWSR.sortingOrder = -40;
+                var bCol = bottomWall.AddComponent<BoxCollider2D>();
+                bCol.size = new Vector2(18f, 1f);
 
                 // Top Partition Walls with doorway (Entrance between dining and garden)
                 Vector3 topWallLeftPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(7, 16), 7, 1) : new Vector3(-5f, 4.5f, 0f);
@@ -1055,6 +1076,8 @@ namespace VillaDelChef.Core
                 tWLSR.drawMode = SpriteDrawMode.Tiled;
                 tWLSR.size = new Vector2(7f, 1f);
                 tWLSR.sortingOrder = -40;
+                var tlCol = topWallL.AddComponent<BoxCollider2D>();
+                tlCol.size = new Vector2(7f, 1f);
 
                 Vector3 topWallRightPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(18, 16), 7, 1) : new Vector3(5f, 4.5f, 0f);
                 GameObject topWallR = new GameObject("Wall_Top_Right");
@@ -1065,6 +1088,8 @@ namespace VillaDelChef.Core
                 tWRSR.drawMode = SpriteDrawMode.Tiled;
                 tWRSR.size = new Vector2(7f, 1f);
                 tWRSR.sortingOrder = -40;
+                var trCol = topWallR.AddComponent<BoxCollider2D>();
+                trCol.size = new Vector2(7f, 1f);
             }
         }
 

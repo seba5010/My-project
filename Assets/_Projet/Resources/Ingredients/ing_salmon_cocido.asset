@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_salmon_cocido
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_salmon_cocido
-  ingredientName: "Salmón Cocido al Vapor"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: "Salm\xF3n Cocido al Vapor"
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 4
   icon: {fileID: 21300000, guid: 62dac6c7f0f1427ba3e240bced1ab6bb, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 4
   preservationState: 0
   isPerishable: 1

@@ -13,10 +13,28 @@ MonoBehaviour:
   m_Name: ing_leche
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_leche
-  ingredientName: "Leche Fresca de Granja"
-  description: "Botella de leche de vaca recién ordeñada, cremosa y pura para tartas, waffles y masas."
+  ingredientName: Leche Fresca de Granja
+  description: "Botella de leche de vaca reci\xE9n orde\xF1ada, cremosa y pura para tartas, waffles y masas."
   category: 1
   icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
   buyPrice: 12
   sellPrice: 6
   unlockLevel: 1

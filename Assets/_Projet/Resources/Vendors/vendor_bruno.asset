@@ -16,11 +16,39 @@ MonoBehaviour:
   vendorTitle: "Carnicer\xEDa Criolla de Bruno"
   restockIntervalSeconds: 180
   catalog:
-  - itemID: ing_meat
-    displayName: Carne Fresca
-    icon: {fileID: 0}
+  - itemID: ing_carne_vacuno
+    displayName: Carne de Vacuno
+    icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
     buyPrice: 18
     maxStock: 20
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_carne_cerdo
+    displayName: Carne de Cerdo
+    icon: {fileID: 21300000, guid: 0a194a3b136d4c06a2f855abdd8332ee, type: 3}
+    buyPrice: 16
+    maxStock: 20
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_carne_pollo
+    displayName: Pollo de Granja
+    icon: {fileID: 21300000, guid: a91811ff240a42d0bec8c2e51114d97c, type: 3}
+    buyPrice: 14
+    maxStock: 20
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_meat
+    displayName: Carne Fresca
+    icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
+    buyPrice: 18
+    maxStock: 20
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_vienesa
+    displayName: "Salchicha Vienesa Sure\xF1a"
+    icon: {fileID: 21300000, guid: 1fad8a3ba5cd4ce2aff86c03894cb5f9, type: 3}
+    buyPrice: 16
+    maxStock: 25
     requiredPlayerLevel: 1
     isInventoryItem: 1
   - itemID: ing_bacon
@@ -32,7 +60,7 @@ MonoBehaviour:
     isInventoryItem: 1
   - itemID: ing_egg
     displayName: Huevos de Granja
-    icon: {fileID: 21300000, guid: 9c5f12c801c62df4380cd1f66a8b5f58, type: 3}
+    icon: {fileID: 21300000, guid: 820b7e4841fe9cffd8b17fa6e4ca1f92, type: 3}
     buyPrice: 6
     maxStock: 30
     requiredPlayerLevel: 1

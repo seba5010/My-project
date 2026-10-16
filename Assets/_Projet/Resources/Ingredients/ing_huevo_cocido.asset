@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_huevo_cocido
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_huevo_cocido
-  ingredientName: "Huevo Duro Cocido"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Huevo Duro Cocido
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 2
   icon: {fileID: 21300000, guid: ad352943165d4cdcade4db61a27078e0, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_papa_congelada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_papa_congelada
-  ingredientName: "Papa Congelada"
-  description: "Papas en rodajas conservadas en frío para freír o guisar."
+  ingredientName: Papa Congelada
+  description: "Papas en rodajas conservadas en fr\xEDo para fre\xEDr o guisar."
   category: 5
   icon: {fileID: 21300000, guid: 199d8c81433248699d25d58defe78c02, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 3
   isPerishable: 0
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 0}
   thawedVariant: {fileID: 11400000, guid: 2aa53b6d88e44b708e5006c4aad9942b, type: 2}
   hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 5
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

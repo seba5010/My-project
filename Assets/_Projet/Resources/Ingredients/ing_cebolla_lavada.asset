@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_cebolla_lavada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_cebolla_lavada
-  ingredientName: "Cebolla Criolla Lavada"
-  description: "Cebolla pelada y lavada sin restos de tierra ni astringencia."
+  ingredientName: Cebolla Criolla Lavada
+  description: Cebolla pelada y lavada sin restos de tierra ni astringencia.
   category: 1
   icon: {fileID: 21300000, guid: 2f236a29fef84b069a61a5b495064afb, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 1
   isPerishable: 1
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 11400000, guid: 0c2ebc44697c4338ae5afbce56d8a2ae, type: 2}
   thawedVariant: {fileID: 0}
   hygieneBonus: 15
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 4
   nextStage: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
   previousStage: {fileID: 0}

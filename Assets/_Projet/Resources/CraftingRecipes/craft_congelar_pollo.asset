@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_congelar_pollo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
+  craftID: craft_congelar_pollo
+  recipeName: "Ultracongelaci\xF3n de Pollo"
+  description: Congela presas de pollo fresco manteniendo su terneza para futuras cazuelas.
+  requiredStation: 6
+  icon: {fileID: 21300000, guid: f219860ca27e4d9eb2ff5892625d617b, type: 3}
+  craftTimeSeconds: 3
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 80e01888f4c84a918124fa34030050f1, type: 2}
+    amount: 1
+  resultIngredient: {fileID: 11400000, guid: 7825c451896d46f884f61d3947cb21e7, type: 2}
+  resultAmount: 1
+  experienceReward: 8
+  requiredPlayerLevel: 1

@@ -21,10 +21,10 @@ MonoBehaviour:
   rarity: 0
   requiredStation: 3
   requiredIngredients:
-  - ingredient: {fileID: 11400000, guid: 9f10a8b23c4d4e5f8a7b6c5d4e3f2a10, type: 2}
-    amount: 1
   - ingredient: {fileID: 11400000, guid: ab011be5fd8c45ba8a1f2ea42a3b2b7d, type: 2}
     amount: 2
+  - ingredient: {fileID: 11400000, guid: 9f10a8b23c4d4e5f8a7b6c5d4e3f2a10, type: 2}
+    amount: 1
   cookTimeSeconds: 8
   sellPrice: 80
   experienceReward: 15

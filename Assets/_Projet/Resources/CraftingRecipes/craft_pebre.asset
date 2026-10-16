@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_pebre
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_pebre
-  recipeName: "Pebre Chileno Tradicional"
-  description: "Picado fino de tomate, cebolla criolla y gotas de limón con toque picante campesino."
+  recipeName: Pebre Chileno Tradicional
+  description: "Picado fino de tomate, cebolla criolla y gotas de lim\xF3n con toque picante campesino."
   requiredStation: 2
   icon: {fileID: 21300000, guid: dcefa23753b94a60a6a98a34cf572a44, type: 3}
-  craftTimeSeconds: 7.0
+  craftTimeSeconds: 7
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: b0cb4d119a905f60bb91c9d98d1ac352, type: 2}
     amount: 1

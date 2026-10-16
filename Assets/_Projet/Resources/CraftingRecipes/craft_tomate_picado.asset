@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_tomate_picado
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_tomate_picado
-  recipeName: "Picado de Tomate Limachino"
-  description: "Corta tomates maduros en cubos uniformes para completos italianos y pebres."
+  recipeName: Picado de Tomate Limachino
+  description: Corta tomates maduros en cubos uniformes para completos italianos y pebres.
   requiredStation: 2
   icon: {fileID: 21300000, guid: 5a71dfdd78d979677ed8735c01a51b20, type: 3}
   craftTimeSeconds: 4

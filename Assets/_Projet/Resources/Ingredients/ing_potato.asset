@@ -13,10 +13,28 @@ MonoBehaviour:
   m_Name: ing_potato
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_potato
-  ingredientName: Papa
+  ingredientName: Papa de Campo
   description: 
   category: 0
-  icon: {fileID: 21300000, guid: 6f77a8ab778ece44b8d6d3887d88f74e, type: 3}
+  icon: {fileID: 21300000, guid: a73d45f98cd5648113586c627004a91d, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 11400000, guid: 2aa53b6d88e44b708e5006c4aad9942b, type: 2}
+  frozenVariant: {fileID: 11400000, guid: 030ebc2007954cf4844dcf82f3bcf1a6, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 11400000, guid: 252e2001ae8745c0b2bbfa7355a51ad2, type: 2}
+  friedVariant: {fileID: 11400000, guid: ab011be5fd8c45ba8a1f2ea42a3b2b7d, type: 2}
+  boiledVariant: {fileID: 11400000, guid: bc5c38c3c69a40fea5ffe0702f442170, type: 2}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
   buyPrice: 5
   sellPrice: 2
   unlockLevel: 1

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: rec_cazuela
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_cazuela
-  recipeName: "Cazuela de Campo Tradicional"
+  recipeName: Cazuela de Campo Tradicional
   icon: {fileID: 21300000, guid: 57e072501affe4437c409ce1655e197c, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: ed7faa3f4dde543689cde6e7ca267863, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 4ee85bbc88615216a21236b7d0ab43d8, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 57e072501affe4437c409ce1655e197c, type: 3}
   category: 0
   rarity: 1
   requiredStation: 0
@@ -35,4 +35,4 @@ MonoBehaviour:
   sellPrice: 240
   experienceReward: 48
   unlockLevel: 1
-  description: Plato autóctono de la gastronomía chilena campesina.
+  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."

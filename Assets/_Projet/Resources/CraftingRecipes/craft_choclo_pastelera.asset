@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_choclo_pastelera
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_choclo_pastelera
-  recipeName: "Pastelera de Choclo con Albahaca"
-  description: "Desgrana y procesa choclo dulce con hojas de albahaca fresca en paila tradicional para pastel de choclo y porotos."
+  recipeName: Pastelera de Choclo con Albahaca
+  description: Desgrana y procesa choclo dulce con hojas de albahaca fresca en paila tradicional para pastel de choclo y porotos.
   requiredStation: 2
   icon: {fileID: 21300000, guid: 6d23783a4f23081097063f38154bb621, type: 3}
   craftTimeSeconds: 8

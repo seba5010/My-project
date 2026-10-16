@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_comida_descompuesta
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_comida_descompuesta
-  ingredientName: "Comida Descompuesta"
-  description: "Alimento que perdió su frescura por calor ambiental. ¡Llévalo a la compostera!"
+  ingredientName: Comida Descompuesta
+  description: "Alimento que perdi\xF3 su frescura por calor ambiental. \xA1Ll\xE9valo a la compostera!"
   category: 2
   icon: {fileID: 21300000, guid: 4f9cfa3fe8d04b80a9ef2015e8f31200, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 4
   isPerishable: 0
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 0}
   thawedVariant: {fileID: 0}
   hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 0
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

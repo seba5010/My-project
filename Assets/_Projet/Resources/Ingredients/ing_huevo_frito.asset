@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_huevo_frito
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_huevo_frito
-  ingredientName: "Huevo Frito a la Sartén"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: "Huevo Frito a la Sart\xE9n"
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 2
   icon: {fileID: 21300000, guid: 640ad1fe8b2c3428941810e75ba188c4, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

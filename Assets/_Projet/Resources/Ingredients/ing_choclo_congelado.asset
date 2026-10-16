@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_choclo_congelado
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_choclo_congelado
-  ingredientName: "Choclo Congelado"
-  description: "Choclo dulce conservado en frío para mantener su dulzura natural."
+  ingredientName: Choclo Congelado
+  description: "Choclo dulce conservado en fr\xEDo para mantener su dulzura natural."
   category: 5
   icon: {fileID: 21300000, guid: 92648969d20046ea8d72bee18954aec4, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 3
   isPerishable: 0
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 0}
   thawedVariant: {fileID: 11400000, guid: 50b133f8b51649f98ebd6d99635ea1d4, type: 2}
   hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 5
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_cebolla_asada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_cebolla_asada
-  ingredientName: "Cebolla Asada Caramelizada"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Cebolla Asada Caramelizada
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 1
   icon: {fileID: 21300000, guid: a40ed958961448769dc121dd483266f1, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

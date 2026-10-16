@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_lavar_choclo
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_lavar_choclo
-  recipeName: "Lavado de Choclo"
-  description: "Lava y deshoja las mazorcas de choclo recién cosechadas para la cocina tradicional."
+  recipeName: Lavado de Mazorcas de Choclo
+  description: Limpia y deshoja choclos tiernos bajo agua fresca para dejarlos listos para desgranar o pastelera.
   requiredStation: 5
   icon: {fileID: 21300000, guid: 542b10f334b04979b9ad7cdce5a946c2, type: 3}
-  craftTimeSeconds: 4
+  craftTimeSeconds: 2
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: e4742864b2eba34c117cc0be78a60ce8, type: 2}
     amount: 1

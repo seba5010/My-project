@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: rec_completo_italiano
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_completo_italiano
-  recipeName: "Completo Italiano Tradicional"
+  recipeName: Completo Italiano
   icon: {fileID: 21300000, guid: 2cae125598649b81fc8c82d87b3af387, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: d514391db62b5dfa95db6a486bf05983, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 30acb6a4233c5f3bb9e72301ced903dc, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 2cae125598649b81fc8c82d87b3af387, type: 3}
   category: 0
   rarity: 1
   requiredStation: 1
@@ -35,4 +35,4 @@ MonoBehaviour:
   sellPrice: 140
   experienceReward: 28
   unlockLevel: 1
-  description: Plato autóctono de la gastronomía chilena campesina.
+  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."

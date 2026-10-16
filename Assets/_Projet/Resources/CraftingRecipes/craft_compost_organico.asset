@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_compost_organico
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
+  craftID: craft_compost_organico
+  recipeName: "Compostaje en Fertilizante Org\xE1nico"
+  description: Transforma desechos y comida descompuesta por calor en sacos de abono rico para tu huerta.
+  requiredStation: 2
+  icon: {fileID: 21300000, guid: 9193131805a36544fb83a95a6d2c9840, type: 3}
+  craftTimeSeconds: 5
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 6a0c7dfd20424d7391ed3ae63745d65b, type: 2}
+    amount: 3
+  resultIngredient: {fileID: 11400000, guid: bd23e7dc221c45f1874354839895584d, type: 2}
+  resultAmount: 1
+  experienceReward: 15
+  requiredPlayerLevel: 1

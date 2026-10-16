@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_fideos
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_fideos
-  recipeName: "Fideos Ramen Artesanales"
-  description: "Amasado y corte fino de fideos ramen frescos al huevo."
+  recipeName: Fideos Ramen Artesanales
+  description: Amasado y corte fino de fideos ramen frescos al huevo.
   requiredStation: 1
   icon: {fileID: 21300000, guid: 3c7a6e357d774339a3bba9d2dd60f327, type: 3}
   craftTimeSeconds: 8
@@ -25,5 +25,5 @@ MonoBehaviour:
     amount: 1
   resultIngredient: {fileID: 11400000, guid: d04a985a43fa4c759e93869d792e0dab, type: 2}
   resultAmount: 2
-  experienceReward: 14
+  experienceReward: 16
   requiredPlayerLevel: 1

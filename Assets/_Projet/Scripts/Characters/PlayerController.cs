@@ -70,8 +70,8 @@ namespace VillaDelChef.Characters
             // Collider elíptico en los pies para deslizarse contra muebles y paredes
             if (feetCollider == null) feetCollider = GetComponent<CircleCollider2D>();
             if (feetCollider == null) feetCollider = gameObject.AddComponent<CircleCollider2D>();
-            feetCollider.radius = 0.22f;
-            feetCollider.offset = new Vector2(0f, -0.32f);
+            feetCollider.radius = 0.28f;
+            feetCollider.offset = new Vector2(0f, -0.20f);
         }
 
         private void OnDestroy()
@@ -271,6 +271,7 @@ namespace VillaDelChef.Characters
 
                 if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
                 {
+                    if (spriteRenderer != null && spriteRenderer.flipX) spriteRenderer.flipX = false;
                     animator.SetFloat("MoveX", dirX);
                     animator.SetFloat("MoveY", dirY);
                     animator.SetFloat("Speed", 1f);
@@ -284,6 +285,7 @@ namespace VillaDelChef.Characters
             {
                 if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
                 {
+                    if (spriteRenderer != null && spriteRenderer.flipX) spriteRenderer.flipX = false;
                     animator.SetFloat("Speed", 0f);
                     animator.SetFloat("MoveX", lastFacingDir.x);
                     animator.SetFloat("MoveY", lastFacingDir.y);

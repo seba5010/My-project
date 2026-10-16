@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_carne_vacuno
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_carne_vacuno
-  ingredientName: "Carne de Vacuno"
-  description: "Corte fresco de vacuno de primera selección, marmolado y jugoso."
+  ingredientName: Carne de Vacuno
+  description: "Corte fresco de vacuno de primera selecci\xF3n, marmolado y jugoso."
   category: 4
   icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 1
   preservationState: 0
   isPerishable: 1

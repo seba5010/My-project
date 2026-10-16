@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
   m_Name: station_cafetera
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
+  spriteFront: {fileID: 0}
+  spriteBack: {fileID: 0}
+  spriteSideRight: {fileID: 0}
+  spriteSideLeft: {fileID: 0}
   stationID: station_cafetera
   stationName: Cafetera Espresso
   stationType: 4

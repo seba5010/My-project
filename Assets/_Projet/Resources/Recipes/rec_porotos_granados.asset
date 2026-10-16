@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: rec_porotos_granados
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_porotos_granados
-  recipeName: "Porotos Granados con Mazamorra"
+  recipeName: Porotos Granados
   icon: {fileID: 21300000, guid: 300b122b9de694ba6df7a680cebb96e1, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: a96e143cdd4756f69afce2c81b760e1e, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 18acd95bd77f5b7ba46d43030f6a3eb4, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 300b122b9de694ba6df7a680cebb96e1, type: 3}
   category: 0
   rarity: 1
   requiredStation: 0
@@ -33,4 +33,4 @@ MonoBehaviour:
   sellPrice: 250
   experienceReward: 50
   unlockLevel: 1
-  description: Plato autóctono de la gastronomía chilena campesina.
+  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."

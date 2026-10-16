@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_masa
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_masa
-  recipeName: "Masa de Empanada Amasada"
-  description: "Mezcla harina de trigo con huevo de granja para amasar una masa suave y dorada."
+  recipeName: Masa de Empanada Amasada
+  description: Mezcla harina de trigo con huevo de granja para amasar una masa suave y dorada.
   requiredStation: 1
   icon: {fileID: 21300000, guid: 7fa469019529f4816f309eefd04461de, type: 3}
   craftTimeSeconds: 8

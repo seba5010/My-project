@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_papa_cocida
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_papa_cocida
-  ingredientName: "Papa Cocida de Olla"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Papa Cocida de Olla
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 0
   icon: {fileID: 21300000, guid: 449839c11ce442959ef1221ad2a47f99, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

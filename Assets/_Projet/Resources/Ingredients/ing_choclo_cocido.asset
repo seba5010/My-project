@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_choclo_cocido
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_choclo_cocido
-  ingredientName: "Choclo Cocido Tierno"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Choclo Cocido Tierno
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 0
   icon: {fileID: 21300000, guid: 933c03ed1455433aa77c52f01b001047, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

@@ -16,7 +16,25 @@ MonoBehaviour:
   ingredientName: Huevo de Granja
   description: 
   category: 1
-  icon: {fileID: 21300000, guid: 9c5f12c801c62df4380cd1f66a8b5f58, type: 3}
+  icon: {fileID: 21300000, guid: 820b7e4841fe9cffd8b17fa6e4ca1f92, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 11400000, guid: 56a23c8843d44d69afc21703687cf7f1, type: 2}
+  boiledVariant: {fileID: 11400000, guid: ddbf5f470ee2445eb16ba3354d9b43dc, type: 2}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
   buyPrice: 5
   sellPrice: 2
   unlockLevel: 1

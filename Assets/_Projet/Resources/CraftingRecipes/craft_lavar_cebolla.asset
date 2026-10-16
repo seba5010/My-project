@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_lavar_cebolla
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_lavar_cebolla
-  recipeName: "Lavado de Cebolla Criolla"
-  description: "Higieniza y limpia cebollas cosechadas de la huerta para su uso seguro en la cocina."
+  recipeName: Pelado y Lavado de Cebollas
+  description: "Retira la c\xE1scara terrosa y lava cebollas criollas en agua para un corte brillante y sin picor."
   requiredStation: 5
   icon: {fileID: 21300000, guid: 2f236a29fef84b069a61a5b495064afb, type: 3}
-  craftTimeSeconds: 4
+  craftTimeSeconds: 2
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 85ae1362544451e42dd0e4c18acbcd7b, type: 2}
     amount: 1

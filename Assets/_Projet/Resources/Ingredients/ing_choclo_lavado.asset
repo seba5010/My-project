@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_choclo_lavado
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_choclo_lavado
-  ingredientName: "Choclo Tierno Lavado"
-  description: "Mazorca de choclo deshojada y lavada con agua fresca de manantial."
+  ingredientName: Choclo Tierno Lavado
+  description: Mazorca de choclo deshojada y lavada con agua fresca de manantial.
   category: 0
   icon: {fileID: 21300000, guid: 542b10f334b04979b9ad7cdce5a946c2, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 1
   isPerishable: 1
@@ -25,7 +27,9 @@ MonoBehaviour:
   frozenVariant: {fileID: 11400000, guid: 6486420c1c404a03bc9ce239c6b5b96a, type: 2}
   thawedVariant: {fileID: 0}
   hygieneBonus: 15
+  cookingMethod: 0
   roastedVariant: {fileID: 11400000, guid: 2d1da41057654a5b9963c8e2e162c84c, type: 2}
+  friedVariant: {fileID: 0}
   boiledVariant: {fileID: 11400000, guid: 6d1acaca3f824e39ae9a29b39b8657c3, type: 2}
   preparationStage: 4
   nextStage: {fileID: 11400000, guid: 5e6064f6029558738bba49711f8bcb69, type: 2}

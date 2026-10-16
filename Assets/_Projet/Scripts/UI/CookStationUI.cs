@@ -265,15 +265,15 @@ namespace VillaDelChef.UI
                 iconRT.anchoredPosition = new Vector2(-260f, 0f);
             }
 
-            // Name & Time
+            // Name & Time & Profit
             GameObject nameGO = new GameObject("NameText");
             nameGO.transform.SetParent(card.transform, false);
             RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(330, 26);
+            nameRT.sizeDelta = new Vector2(350, 26);
             nameRT.anchoredPosition = new Vector2(-25f, 32f);
             Text nameText = nameGO.AddComponent<Text>();
-            nameText.text = $"{recipe.recipeName}  <color=#88CCFF>({recipe.cookTimeSeconds}s)</color>";
-            nameText.fontSize = 18;
+            nameText.text = $"<b>{recipe.recipeName}</b>  <color=#88CCFF>({recipe.cookTimeSeconds}s)</color>  <color=#FFD700>+{recipe.sellPrice} Oro</color>";
+            nameText.fontSize = 17;
             nameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             nameText.alignment = TextAnchor.MiddleLeft;
             nameText.color = Color.white;
@@ -298,21 +298,22 @@ namespace VillaDelChef.UI
                     }
 
                     string colorHex = ok ? "#55FF55" : "#FF6666";
+                    string statusPrefix = ok ? "✓ " : "✗ ";
                     string stageTag = "";
                     switch (req.ingredient.preparationStage)
                     {
-                        case PreparationStage.PeladoCortado: stageTag = " <color=#FFCC00>[Picado]</color>"; break;
-                        case PreparationStage.MolidoProcesado: stageTag = " <color=#FF9933>[Molido]</color>"; break;
-                        case PreparationStage.CozinadoFinal: stageTag = " <color=#FF6666>[Mise en Place]</color>"; break;
+                        case PreparationStage.PeladoCortado: stageTag = " [Picado]"; break;
+                        case PreparationStage.MolidoProcesado: stageTag = " [Molido]"; break;
+                        case PreparationStage.CozinadoFinal: stageTag = " [Prep]"; break;
                     }
-                    sb.Append($"<color={colorHex}>{req.ingredient.ingredientName}{stageTag}: {count}/{req.amount}</color>  ");
+                    sb.Append($"<color={colorHex}>{statusPrefix}{req.ingredient.ingredientName}{stageTag} ({count}/{req.amount})</color>  ");
                 }
             }
 
             GameObject reqGO = new GameObject("ReqText");
             reqGO.transform.SetParent(card.transform, false);
             RectTransform reqRT = reqGO.AddComponent<RectTransform>();
-            reqRT.sizeDelta = new Vector2(330, 45);
+            reqRT.sizeDelta = new Vector2(350, 48);
             reqRT.anchoredPosition = new Vector2(-25f, -8f);
             Text reqText = reqGO.AddComponent<Text>();
             reqText.text = sb.ToString();
@@ -348,7 +349,7 @@ namespace VillaDelChef.UI
 
             if (hasAll)
             {
-                btnText.text = "COCINAR";
+                btnText.text = "🍳 COCINAR";
                 btn.onClick.AddListener(() =>
                 {
                     if (targetStation != null && targetStation.StartCooking(recipe))

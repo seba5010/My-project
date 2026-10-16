@@ -15,6 +15,7 @@ MonoBehaviour:
   npcID: npc_amelia
   npcName: Amelia
   roleTitle: Proveedora de Cocinas & Equipamiento
+  characterReference: {fileID: 0}
   portrait: {fileID: 21300000, guid: fcb9be81322262a41a63e05501e01b29, type: 3}
   worldSprite: {fileID: 21300000, guid: 323a9a4b31b29e846a0e593444c27579, type: 3}
   animatorController: {fileID: 0}

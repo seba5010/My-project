@@ -13,10 +13,28 @@ MonoBehaviour:
   m_Name: ing_fideos_ramen
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_fideos_ramen
-  ingredientName: "Fideos Ramen Artesanales"
-  description: "Nido de fideos finos al huevo amasados artesanalmente para un ramen tradicional humeante."
+  ingredientName: Fideos Ramen Artesanales
+  description: Nido de fideos finos al huevo amasados artesanalmente para un ramen tradicional humeante.
   category: 2
   icon: {fileID: 21300000, guid: 3c7a6e357d774339a3bba9d2dd60f327, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 1
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
   buyPrice: 16
   sellPrice: 8
   unlockLevel: 1

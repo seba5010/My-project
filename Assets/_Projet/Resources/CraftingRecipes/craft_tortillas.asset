@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: craft_tortillas
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_tortillas
-  recipeName: "Tortillas de Maíz al Comal"
-  description: "Masa amasada y prensada en tortillas doradas al horno/comal."
+  recipeName: "Tortillas de Ma\xEDz al Comal"
+  description: Masa amasada y prensada en tortillas doradas al horno/comal.
   requiredStation: 1
   icon: {fileID: 21300000, guid: 4802f455515e464cb725a1c65b76f0fc, type: 3}
   craftTimeSeconds: 8

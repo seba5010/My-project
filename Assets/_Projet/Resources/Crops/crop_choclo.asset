@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CropSO
   cropID: crop_choclo
   cropName: Maizal de Choclo Dulce
-  seedIcon: {fileID: 0}
+  seedIcon: {fileID: 21300000, guid: c1eb1f6914ca1aa1435d286797a3cc54, type: 3}
   harvestIngredient: {fileID: 11400000, guid: e4742864b2eba34c117cc0be78a60ce8, type: 2}
   harvestAmount: 4
   seedCost: 18
   unlockLevel: 1
   totalGrowthTimeSeconds: 100
-  seedStageSprite: {fileID: 21300000, guid: 106d79d1fdb549f38b236f5cfcdf2362, type: 3}
+  seedStageSprite: {fileID: 21300000, guid: c1eb1f6914ca1aa1435d286797a3cc54, type: 3}
   stage01Sprite: {fileID: 21300000, guid: c33ff9f9f38443c5b8cdafb2dbc28124, type: 3}
   stage02Sprite: {fileID: 21300000, guid: 6dbbb36023574c83bdf26e37b09c1b41, type: 3}
   stage03Sprite: {fileID: 21300000, guid: 4b8559a2d697474db36f4f53546cb1eb, type: 3}
-  readyStageSprite: {fileID: 0}
+  readyStageSprite: {fileID: 21300000, guid: c1eb1f6914ca1aa1435d286797a3cc54, type: 3}
   harvestedStageSprite: {fileID: 0}

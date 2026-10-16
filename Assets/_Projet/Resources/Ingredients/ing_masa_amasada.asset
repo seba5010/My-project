@@ -13,10 +13,24 @@ MonoBehaviour:
   m_Name: ing_masa_amasada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_masa_amasada
-  ingredientName: "Masa de Empanada Amasada"
-  description: "Bolo de masa elástica y dorada lista para hornear empanadas de pino y sopaipillas."
+  ingredientName: Masa de Empanada Amasada
+  description: "Bolo de masa el\xE1stica y dorada lista para hornear empanadas de pino y sopaipillas."
   category: 2
   icon: {fileID: 21300000, guid: 7fa469019529f4816f309eefd04461de, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 3
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

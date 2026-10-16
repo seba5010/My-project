@@ -17,7 +17,16 @@ MonoBehaviour:
   description: Ingrediente tradicional chileno para recetas criollas.
   category: 0
   icon: {fileID: 21300000, guid: c1eb1f6914ca1aa1435d286797a3cc54, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 0
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
   washedVariant: {fileID: 11400000, guid: 50b133f8b51649f98ebd6d99635ea1d4, type: 2}
+  frozenVariant: {fileID: 11400000, guid: 6486420c1c404a03bc9ce239c6b5b96a, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
   cookingMethod: 0
   roastedVariant: {fileID: 11400000, guid: 2d1da41057654a5b9963c8e2e162c84c, type: 2}
   friedVariant: {fileID: 0}

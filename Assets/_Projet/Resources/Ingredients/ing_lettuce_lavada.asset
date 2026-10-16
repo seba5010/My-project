@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_lettuce_lavada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_lettuce_lavada
-  ingredientName: "Lechuga Costina Lavada"
-  description: "Hojas de lechuga lavadas e higienizadas con gotas de agua cristalina."
+  ingredientName: Lechuga Costina Lavada
+  description: Hojas de lechuga lavadas e higienizadas con gotas de agua cristalina.
   category: 0
   icon: {fileID: 21300000, guid: 995e47875ecc4a87ae1b385234ecce24, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 1
   isPerishable: 1
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 11400000, guid: 0e0933277c804f9caccaf29652c4d29d, type: 2}
   thawedVariant: {fileID: 0}
   hygieneBonus: 20
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 4
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

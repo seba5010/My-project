@@ -16,14 +16,15 @@ MonoBehaviour:
   furnitureName: Mesa de Amasado
   category: 5
   shopIcon: {fileID: 21300000, guid: f0061211cbf57cd46a7c4881b0e457cb, type: 3}
-  spriteFront: {fileID: 21300000, guid: 261f292010ded02439d3a6853b2a2cb9, type: 3}
-  spriteBack: {fileID: 21300000, guid: 950904f342fa82b7712921b3326421e7, type: 3}
-  spriteSideRight: {fileID: 21300000, guid: bbc0e0d750f701af8ca568dc0edcf594, type: 3}
-  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
+  maxDinersCapacity: 4
+  spriteFront: {fileID: 21300000, guid: 261f292010ded02439d3a6853b2a2cb9, type: 3}
+  spriteBack: {fileID: 21300000, guid: 950904f342fa82b7712921b3326421e7, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: bbc0e0d750f701af8ca568dc0edcf594, type: 3}
+  spriteSideLeft: {fileID: 0}
   cost: 200
   sellPrice: 100
   unlockLevel: 2

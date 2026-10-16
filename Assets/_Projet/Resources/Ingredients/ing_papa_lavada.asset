@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_papa_lavada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_papa_lavada
-  ingredientName: "Papa de Campo Lavada"
-  description: "Papas lavadas de piel limpia y dorada, listas para pelar y hervir."
+  ingredientName: Papa de Campo Lavada
+  description: Papas lavadas de piel limpia y dorada, listas para pelar y hervir.
   category: 0
   icon: {fileID: 21300000, guid: f5404875071846bd86b631def85229c9, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 1
   isPerishable: 1
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 11400000, guid: 030ebc2007954cf4844dcf82f3bcf1a6, type: 2}
   thawedVariant: {fileID: 0}
   hygieneBonus: 10
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 4
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

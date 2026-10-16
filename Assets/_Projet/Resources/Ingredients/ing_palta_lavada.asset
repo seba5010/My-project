@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_palta_lavada
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_palta_lavada
-  ingredientName: "Palta Hass Lavada"
-  description: "Palta limpia con piel higienizada para un corte seguro en tabla."
+  ingredientName: Palta Hass Lavada
+  description: Palta limpia con piel higienizada para un corte seguro en tabla.
   category: 0
   icon: {fileID: 21300000, guid: e14772a9ed5d48c9a85972d86dfcbbae, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 1
   isPerishable: 1
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 11400000, guid: 2a72891a63f647498e9840e2874f5ff7, type: 2}
   thawedVariant: {fileID: 0}
   hygieneBonus: 15
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 4
   nextStage: {fileID: 11400000, guid: 270a4cb49dd4503e883552d9ad79cb03, type: 2}
   previousStage: {fileID: 0}

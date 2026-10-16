@@ -15,6 +15,7 @@ MonoBehaviour:
   npcID: npc_bruno
   npcName: Bruno
   roleTitle: Maestro Carnicero
+  characterReference: {fileID: 0}
   portrait: {fileID: 21300000, guid: 92061f42f94b7444cb8c4df5c691b4e9, type: 3}
   worldSprite: {fileID: 21300000, guid: e1d3237714174bf448bae7fb160dd95d, type: 3}
   animatorController: {fileID: 0}

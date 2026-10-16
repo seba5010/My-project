@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_salsa_tartara
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_salsa_tartara
-  recipeName: "Salsa Tártara Casera"
-  description: "Suave combinación de mayonesa casera, cebolla picada y gotas de limón para pescados y frituras."
+  recipeName: "Salsa T\xE1rtara Casera"
+  description: "Suave combinaci\xF3n de mayonesa casera, cebolla picada y gotas de lim\xF3n para pescados y frituras."
   requiredStation: 2
   icon: {fileID: 21300000, guid: d37626198dbe4f1d82ea919acc493a4d, type: 3}
-  craftTimeSeconds: 6.0
+  craftTimeSeconds: 6
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: c7ca0bab85e0496eb82e8e3aab87d7ef, type: 2}
     amount: 1

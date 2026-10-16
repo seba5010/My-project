@@ -35,11 +35,13 @@ namespace VillaDelChef.ScriptableObjects
 
         public Sprite GetWorldSprite()
         {
-            if (characterReference != null && characterReference.normalPreview != null)
+            if (characterReference != null && characterReference.normalMovementSprites != null && characterReference.normalMovementSprites.Length > 0)
             {
-                return characterReference.normalPreview;
+                return characterReference.normalMovementSprites[0];
             }
-            return worldSprite != null ? worldSprite : portrait;
+            if (worldSprite != null) return worldSprite;
+            if (characterReference != null && characterReference.normalPreview != null) return characterReference.normalPreview;
+            return portrait;
         }
 
         public RuntimeAnimatorController GetAnimator()

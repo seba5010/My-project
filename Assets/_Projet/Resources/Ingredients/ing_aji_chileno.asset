@@ -13,16 +13,28 @@ MonoBehaviour:
   m_Name: ing_aji_chileno
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_aji_chileno
-  ingredientName: "Pasta de Ají Chileno"
-  description: "Molienda intensa de ajíes rojos y tomates criollos con limón para sazonar platos chilenos."
+  ingredientName: "Pasta de Aj\xED Chileno"
+  description: "Molienda intensa de aj\xEDes rojos y tomates criollos con lim\xF3n para sazonar platos chilenos."
   category: 6
   icon: {fileID: 21300000, guid: 2afd435ee4154c0591e7187c1d9fed3c, type: 3}
-  buyPrice: 12
-  sellPrice: 6
-  unlockLevel: 1
-  preparationStage: 4
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 5
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 2
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 12
+  sellPrice: 6
+  unlockLevel: 1

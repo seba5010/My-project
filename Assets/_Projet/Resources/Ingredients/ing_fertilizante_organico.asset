@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_fertilizante_organico
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_fertilizante_organico
-  ingredientName: "Fertilizante Orgánico"
-  description: "Abono vegetal puro obtenido de la compostera. Acelera el crecimiento de cultivos en un 50%."
+  ingredientName: "Fertilizante Org\xE1nico"
+  description: Abono vegetal puro obtenido de la compostera. Acelera el crecimiento de cultivos en un 50%.
   category: 2
-  icon: {fileID: 21300000, guid: b7912b2edd12467dbda68aa5372f7f21, type: 3}
+  icon: {fileID: 21300000, guid: 9193131805a36544fb83a95a6d2c9840, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 0
@@ -25,6 +27,10 @@ MonoBehaviour:
   frozenVariant: {fileID: 0}
   thawedVariant: {fileID: 0}
   hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
   preparationStage: 3
   nextStage: {fileID: 0}
   previousStage: {fileID: 0}

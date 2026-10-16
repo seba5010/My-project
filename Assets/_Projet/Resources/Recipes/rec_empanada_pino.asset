@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: rec_empanada_pino
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_empanada_pino
-  recipeName: "Empanada de Pino al Horno"
+  recipeName: Empanada de Pino al Horno
   icon: {fileID: 21300000, guid: 136580194180638081e30dfce520b865, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 1174690fbbf15da9913ababf7d59158c, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 4ae4e0b1a1125657b58af7920bb8e6bb, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 136580194180638081e30dfce520b865, type: 3}
   category: 0
   rarity: 1
   requiredStation: 2
@@ -31,4 +31,4 @@ MonoBehaviour:
   sellPrice: 190
   experienceReward: 36
   unlockLevel: 1
-  description: Plato autóctono de la gastronomía chilena campesina.
+  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."

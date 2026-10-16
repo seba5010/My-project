@@ -724,10 +724,10 @@ namespace VillaDelChef.EditorTools
                 ZoneType.Terrace, new RectInt(0, 7, 6, 9), 2, 200, 60, new Vector2(-12.5f, -3.5f), FindSpriteByName("exp_terrace") ?? FindSpriteByName("star"));
 
             CreateOrUpdateExpansion("exp_crops", "Huerto Alto del Valle", "Tierra fértil rica en minerales para duplicar tu producción agrícola. Desbloquea espacio para nuevas parcelas de cultivo.",
-                ZoneType.Farming, new RectInt(0, 16, 12, 8), 3, 450, 100, new Vector2(-10f, 4.5f), FindSpriteByName("exp_crops") ?? FindSpriteByName("star"));
+                ZoneType.Farming, new RectInt(0, 16, 12, 3), 3, 450, 100, new Vector2(-10f, 4.5f), FindSpriteByName("exp_crops") ?? FindSpriteByName("star"));
 
             CreateOrUpdateExpansion("exp_crafting", "Taller de Molienda & Artesanía", "Espacio pavimentado ideal para instalar múltiples molinos, mesas de amasado, prensas y marmitas de salsas.",
-                ZoneType.Crafting, new RectInt(18, 16, 14, 8), 4, 750, 150, new Vector2(8f, 4.5f), FindSpriteByName("exp_crafting") ?? FindSpriteByName("tools"));
+                ZoneType.Crafting, new RectInt(18, 16, 14, 3), 4, 750, 150, new Vector2(8f, 4.5f), FindSpriteByName("exp_crafting") ?? FindSpriteByName("tools"));
 
             CreateOrUpdateExpansion("exp_market", "Plaza del Mercado Gastronómico", "Un amplio bulevar adoquinado donde los 7 comerciantes de la villa pueden establecer sus puestos comerciales permanentes.",
                 ZoneType.Market, new RectInt(26, 0, 6, 16), 5, 1200, 250, new Vector2(10.5f, -6f), FindSpriteByName("exp_market") ?? FindSpriteByName("coins"));

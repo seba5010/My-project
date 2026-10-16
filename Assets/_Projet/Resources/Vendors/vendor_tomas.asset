@@ -30,6 +30,41 @@ MonoBehaviour:
     maxStock: 20
     requiredPlayerLevel: 1
     isInventoryItem: 1
+  - itemID: ing_leche
+    displayName: Leche Fresca de Granja
+    icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
+    buyPrice: 12
+    maxStock: 25
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_arroz
+    displayName: Arroz Blanco Graneado
+    icon: {fileID: 21300000, guid: c4116e544371479aad698c51e00c776d, type: 3}
+    buyPrice: 10
+    maxStock: 30
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_flour
+    displayName: Harina Sin Polvos de Hornear
+    icon: {fileID: 21300000, guid: e3a0f4a0f15cc504981670a979c55a64, type: 3}
+    buyPrice: 8
+    maxStock: 30
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_polvo_hornear
+    displayName: Polvos de Hornear
+    icon: {fileID: 21300000, guid: b2c3d4e5f60718293a4b5c6d7e8f90a1, type: 3}
+    buyPrice: 6
+    maxStock: 25
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_levadura
+    displayName: "Levadura Activa de Panader\xEDa"
+    icon: {fileID: 21300000, guid: c3d4e5f60718293a4b5c6d7e8f90a1b2, type: 3}
+    buyPrice: 7
+    maxStock: 25
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
   - itemID: ing_chocolate
     displayName: Chocolate Dulce
     icon: {fileID: 21300000, guid: 48c394bce8be76d4a8de4b504f1b9293, type: 3}

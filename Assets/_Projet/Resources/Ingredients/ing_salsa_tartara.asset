@@ -13,16 +13,28 @@ MonoBehaviour:
   m_Name: ing_salsa_tartara
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_salsa_tartara
-  ingredientName: "Salsa Tártara Casera"
-  description: "Suave combinación de mayonesa casera, cebolla picada y gotas de limón para pescados y frituras."
+  ingredientName: "Salsa T\xE1rtara Casera"
+  description: "Suave combinaci\xF3n de mayonesa casera, cebolla picada y gotas de lim\xF3n para pescados y frituras."
   category: 6
   icon: {fileID: 21300000, guid: d37626198dbe4f1d82ea919acc493a4d, type: 3}
-  buyPrice: 15
-  sellPrice: 7
-  unlockLevel: 1
-  preparationStage: 4
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 5
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 2
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 15
+  sellPrice: 7
+  unlockLevel: 1

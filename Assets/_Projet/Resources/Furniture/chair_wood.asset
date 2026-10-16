@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: chair_wood
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
   furnitureID: chair_wood
-  furnitureName: Silla de Madera Rústica
+  furnitureName: Silla de Madera
   category: 1
   shopIcon: {fileID: 21300000, guid: 1c9aeeb331f79cf4baa639c6b8573973, type: 3}
-  spriteFront: {fileID: 21300000, guid: 1c9aeeb331f79cf4baa639c6b8573973, type: 3}
-  spriteBack: {fileID: 21300000, guid: 1d0fe9d63cf063e7406bf1c4cf51ba61, type: 3}
-  spriteSideRight: {fileID: 21300000, guid: e14d11c9c0549f030c325d8e024a9762, type: 3}
-  spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
   allowedZones: 0100000006000000i
   sizeX: 1
   sizeY: 1
+  maxDinersCapacity: 4
+  spriteFront: {fileID: 21300000, guid: 1c9aeeb331f79cf4baa639c6b8573973, type: 3}
+  spriteBack: {fileID: 21300000, guid: 1d0fe9d63cf063e7406bf1c4cf51ba61, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: e14d11c9c0549f030c325d8e024a9762, type: 3}
+  spriteSideLeft: {fileID: 0}
   cost: 30
   sellPrice: 15
   unlockLevel: 1
   comfortRating: 3
-  description: "Silla tradicional de roble noble con respaldo torneado y asiento esculpido."
+  description: "Silla c\xF3moda para comensales en el sal\xF3n comedor o terraza."

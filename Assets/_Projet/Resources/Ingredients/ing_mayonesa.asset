@@ -13,16 +13,28 @@ MonoBehaviour:
   m_Name: ing_mayonesa
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_mayonesa
-  ingredientName: "Mayonesa Casera al Huevo"
-  description: "Cremosa emulsión casera de huevo de campo, aceite y gotas de limón para coronar completos y hamburguesas."
+  ingredientName: Mayonesa Casera al Huevo
+  description: "Cremosa emulsi\xF3n casera de huevo de campo, aceite y gotas de lim\xF3n para coronar completos y hamburguesas."
   category: 6
   icon: {fileID: 21300000, guid: 70581a27eaee4e19ba71593192631f9b, type: 3}
-  buyPrice: 12
-  sellPrice: 6
-  unlockLevel: 1
-  preparationStage: 4
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 5
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 2
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 12
+  sellPrice: 6
+  unlockLevel: 1

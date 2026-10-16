@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_mostaza
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_mostaza
-  recipeName: "Mostaza Criolla en Grano"
-  description: "Molienda y maceración artesanal de granos con limón para hamburguesas y carnes."
+  recipeName: Mostaza Criolla en Grano
+  description: "Molienda y maceraci\xF3n artesanal de granos con lim\xF3n para hamburguesas y carnes."
   requiredStation: 2
   icon: {fileID: 21300000, guid: 886759ecba9149ff90e71a5ab3d6127c, type: 3}
-  craftTimeSeconds: 6.0
+  craftTimeSeconds: 6
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: b2fecfe40738b9c4782644710079abff, type: 2}
     amount: 1

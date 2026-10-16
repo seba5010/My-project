@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_chimichurri
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_chimichurri
-  recipeName: "Chimichurri Campesino"
-  description: "Aderezo parrillero de hierbas, cebolla picada y emulsión cítrica para asados y carnes."
+  recipeName: Chimichurri Campesino
+  description: "Aderezo parrillero de hierbas, cebolla picada y emulsi\xF3n c\xEDtrica para asados y carnes."
   requiredStation: 2
   icon: {fileID: 21300000, guid: ffc7fd728ea347b6b4de048d0ac1baca, type: 3}
-  craftTimeSeconds: 6.0
+  craftTimeSeconds: 6
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
     amount: 1

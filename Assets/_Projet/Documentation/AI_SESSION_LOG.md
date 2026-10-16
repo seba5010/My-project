@@ -3,6 +3,50 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 026
+
+Fecha:
+2026-10-15 / 2026-10-16
+
+Objetivo solicitado:
+Auditoría arquitectónica y desarrollo multiagente bajo metodología Gravitas:
+1. Inspección integral del proyecto y análisis de la documentación de diseño (Word GDD & Maestro).
+2. Reparación del sistema de personajes: selección de protagonista, corrección de animación de caminar (eliminación de flipX erróneo que interfería con el Animator direccional), escala uniforme de NPCs respecto al jugador (PPU 16 homogéneo y corrección de busto de diálogo en el mundo).
+3. Mejora de la experiencia e interfaz de cocina: nueva cocina inicial configurada (horno a la piedra, encimera de gas, parrilla, mesa de preparación y mesa de amasado/crafteo), etiquetas de recompensas de oro y estado de ingredientes en CookStationUI, y feedback flotante en CookingStation.
+4. Escenario y colisiones: colocación de BoxCollider2D físico en todos los muros perimetrales para evitar que el jugador atraviese paredes, calibración del collider de pies del jugador, y cobertura total del mapa con piso exterior de terreno/adoquines (-16 a 16, -12 a 12) a sortingOrder -60 para eliminar vacíos visuales.
+5. Verificación formal en Unity batchmode de suites de pruebas automáticas (QAValidationSuiteR01R13, SocialCastIntegrationTest, AmbientCharacterSystemTest) y ajuste de límites de expansiones para compatibilidad con el bulevar del Mercado.
+
+Contexto leído:
+- AGENTS.md
+- Documentación de diseño en Word (GDD extraído y Documento Maestro)
+- Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md
+- Assets/_Projet/Documentation/KNOWN_ISSUES.md
+- Assets/_Projet/Documentation/ROADMAP.md
+- Código fuente C# completo de subsistemas y herramientas de editor
+
+Trabajo ejecutado:
+1. Auditoría de Requisitos y Arquitectura:
+   - Evaluados requisitos del Word GDD: flujo de cocina multietapa, estaciones especializadas, escala visual PPU=16, límites de colisión, y preservación de pixel art original.
+2. Sistema de Personajes y Animaciones:
+   - Corregido CharacterAppearanceController, PlayerController, CustomerController y WorkerController para resetear flipX = false cuando el Animator controla el movimiento, eliminando el reflejo errático.
+   - Corregido TryGetCustomSequence en CharacterSO para permitir que los atuendos de Chef resuelvan secuencias personalizadas.
+   - Homogeneizada la importación de sprites de los 7 NPCs (Amelia, Bruno, Elena, Lucas, Marina, Sofía, Tomás) a PPU = 16 (anteriormente PPU = 100), igualando su escala a la del jugador y Friends.
+   - Corregido NPCSO.GetWorldSprite() para devolver el fotograma chibi de mundo en lugar del busto de diálogo.
+3. Cocina y UI de Preparación:
+   - Configurada la cocina inicial funcional en RestaurantSceneSetupEditor y RestaurantBootstrap con Horno a la Piedra, Encimera a Gas, Parrilla, Mesa de Preparación y Mesa de Amasado.
+   - CookStationUI actualizado con recompensas de oro por receta (+XX Oro), indicadores de disponibilidad [✓]/[✗] por ingrediente y botón de acción 🍳 COCINAR.
+   - CookingStation ampliado con feedback flotante informativo para estados de cocción, ingredientes insuficientes y mostrador lleno.
+4. Mapa, Escenarios y Colisiones:
+   - Asignados componentes BoxCollider2D físicos no-trigger en muros perimetrales (izquierdo, derecho, inferior, superior izquierdo, superior derecho) tanto en bootstrap de runtime como en horneado de escena.
+   - Calibrado CircleCollider2D en PlayerController (radio 0.28, offset y=-0.20) para colisión sólida a nivel de pies.
+   - Agregado Floor_Exterior_Ground cubriendo la grilla 32x24 (-16 a 16, -12 a 12) a sortingOrder -60. Re-horneadas las escenas 00_Boot, 01_MainMenu, 02_Restaurant y 03_Prologue en batchmode.
+5. Validación y Pruebas Automatizadas:
+   - Corregidos límites de expansiones exp_crops y exp_crafting en AssetDatabasePopulator.cs y assets serializados a height = 3 (yMax <= 19) para evitar invasión sobre el Mercado público.
+   - Ejecutada suite QAValidationSuiteR01R13 en Unity batchmode: 59/59 PRUEBAS PASARON EXITOSAMENTE (100%).
+   - Ejecutada suite SocialCastIntegrationTest: 20/20 PRUEBAS PASARON EXITOSAMENTE (100%).
+   - Todo documentado rigurosamente en KNOWN_ISSUES.md y AI_SESSION_LOG.md.
+
+============================================================
 AI SESSION 025
 
 Fecha:

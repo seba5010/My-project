@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_aji_chileno
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_aji_chileno
-  recipeName: "Pasta de Ají Chileno"
-  description: "Molienda intensa de ajíes rojos y tomates criollos con limón para sazonar platos chilenos."
+  recipeName: "Pasta de Aj\xED Chileno"
+  description: "Molienda intensa de aj\xEDes rojos y tomates criollos con lim\xF3n para sazonar platos chilenos."
   requiredStation: 2
   icon: {fileID: 21300000, guid: 2afd435ee4154c0591e7187c1d9fed3c, type: 3}
-  craftTimeSeconds: 6.0
+  craftTimeSeconds: 6
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 554602509858f4f06ddba581f7747792, type: 2}
     amount: 1

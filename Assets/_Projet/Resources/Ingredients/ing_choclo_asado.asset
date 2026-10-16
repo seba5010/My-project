@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_choclo_asado
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_choclo_asado
-  ingredientName: "Choclo Asado a las Brasas"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Choclo Asado a las Brasas
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 0
   icon: {fileID: 21300000, guid: 2d8624e57cc9421fac131f18a7d3fb57, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

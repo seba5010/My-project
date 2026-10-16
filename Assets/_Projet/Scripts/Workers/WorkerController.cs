@@ -483,6 +483,7 @@ namespace VillaDelChef.Workers
 
                     if (animator != null && animator.enabled)
                     {
+                        if (characterRenderer != null && characterRenderer.flipX) characterRenderer.flipX = false;
                         if (moveDir.sqrMagnitude > 0.01f)
                         {
                             float ax = Mathf.Abs(moveDir.x);

@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
   m_Name: station_horno_industrial
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
-  stationID: station_horno_industrial
-  stationName: Horno Convector Industrial
-  stationType: 11
-  icon: {fileID: 21300000, guid: afaf57db41aa4bb09d3a07485ea7b18e, type: 3}
   spriteFront: {fileID: 21300000, guid: afaf57db41aa4bb09d3a07485ea7b18e, type: 3}
   spriteBack: {fileID: 21300000, guid: 4d8d4438c43319053a2b03814b17320d, type: 3}
   spriteSideRight: {fileID: 21300000, guid: 8d47b45b6bb25e299d67f80dacf238af, type: 3}
   spriteSideLeft: {fileID: 0}
+  stationID: station_horno_industrial
+  stationName: Horno Convector Industrial
+  stationType: 11
+  icon: {fileID: 21300000, guid: afaf57db41aa4bb09d3a07485ea7b18e, type: 3}
   unlockLevel: 1
   description: 

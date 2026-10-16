@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: rec_pollo_frito
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_pollo_frito
-  recipeName: "Pollo Frito"
-  icon: {fileID: 21300000, guid: , type: 3}
-  cookingPhaseSprite: {fileID: 21300000, guid: , type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: , type: 3}
+  recipeName: Pollo Frito Crujiente
+  icon: {fileID: 21300000, guid: 406308a678524cfeadd1b928c914499b, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 406308a678524cfeadd1b928c914499b, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 406308a678524cfeadd1b928c914499b, type: 3}
   category: 0
   rarity: 1
-  requiredStation: 0
+  requiredStation: 3
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 994026ef95b24349bc6d0d57a9fb29a7, type: 2}
     amount: 1
   - ingredient: {fileID: 11400000, guid: ab011be5fd8c45ba8a1f2ea42a3b2b7d, type: 2}
     amount: 1
-  cookTimeSeconds: 14
-  sellPrice: 220
-  experienceReward: 40
+  cookTimeSeconds: 13
+  sellPrice: 210
+  experienceReward: 42
   unlockLevel: 1
   description: Receta tradicional preparada con ingredientes de la villa.

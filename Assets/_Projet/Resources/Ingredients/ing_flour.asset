@@ -13,18 +13,28 @@ MonoBehaviour:
   m_Name: ing_flour
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_flour
-  ingredientName: "Harina Sin Polvos de Hornear"
-  description: "Harina blanca de trigo pura molida sin agentes leudantes. Ideal para masas que no deben inflar como empanadas crocantes y fideos."
-  category: 1
-  icon: {fileID: 21300000, guid: 83608e2ec38bf5a469d5cc0bb4e9d2a5, type: 3}
+  ingredientName: Harina Sin Polvos de Hornear
+  description: Harina blanca de trigo pura molida sin agentes leudantes. Ideal para masas que no deben inflar como empanadas crocantes y fideos.
+  category: 2
+  icon: {fileID: 21300000, guid: e3a0f4a0f15cc504981670a979c55a64, type: 3}
   leaveningType: 1
   hasLeaveningAgent: 0
-  buyPrice: 8
-  sellPrice: 4
-  unlockLevel: 1
-  preparationStage: 0
   meatType: 0
   preservationState: 0
   isPerishable: 0
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 0
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 10
+  sellPrice: 5
+  unlockLevel: 1

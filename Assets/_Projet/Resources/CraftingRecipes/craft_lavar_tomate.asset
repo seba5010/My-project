@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_lavar_tomate
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_lavar_tomate
-  recipeName: "Lavado de Tomate Limachino"
-  description: "Lava cuidadosamente los tomates de huerta para la preparación de ensaladas y pebre."
+  recipeName: Lavado de Tomates Frescos
+  description: Lava tomates limachinos con agua corriente para eliminar tierra y maximizar su frescura e higiene.
   requiredStation: 5
   icon: {fileID: 21300000, guid: 8e37aa142f554a1aba8b10b7f6d1442e, type: 3}
-  craftTimeSeconds: 4
+  craftTimeSeconds: 2
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: 554602509858f4f06ddba581f7747792, type: 2}
     amount: 1

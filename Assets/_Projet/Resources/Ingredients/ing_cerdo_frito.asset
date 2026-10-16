@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_cerdo_frito
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_cerdo_frito
-  ingredientName: "Chicharrón de Cerdo Frito"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: "Chicharr\xF3n de Cerdo Frito"
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 4
   icon: {fileID: 21300000, guid: ae67bf8b072b485890f87fee3494d8d2, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 2
   preservationState: 0
   isPerishable: 1

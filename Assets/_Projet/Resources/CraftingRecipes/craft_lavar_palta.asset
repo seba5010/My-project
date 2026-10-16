@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: craft_lavar_palta
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
   craftID: craft_lavar_palta
-  recipeName: "Lavado de Palta Hass"
-  description: "Lava la piel de las paltas cosechadas antes de su molienda o corte."
+  recipeName: Lavado de Paltas Hass
+  description: Higieniza la piel rugosa de las paltas de la huerta para cortes seguros sin impurezas.
   requiredStation: 5
   icon: {fileID: 21300000, guid: e14772a9ed5d48c9a85972d86dfcbbae, type: 3}
-  craftTimeSeconds: 4
+  craftTimeSeconds: 2
   requiredIngredients:
   - ingredient: {fileID: 11400000, guid: d71e5e42aac447be451cd6f56e172638, type: 2}
     amount: 1

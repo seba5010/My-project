@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_pescado_frito
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_pescado_frito
-  ingredientName: "Pescado Frito Crocante"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Pescado Frito Crocante
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 4
   icon: {fileID: 21300000, guid: 95d4f18fba554428a680145424328010, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 4
   preservationState: 0
   isPerishable: 1

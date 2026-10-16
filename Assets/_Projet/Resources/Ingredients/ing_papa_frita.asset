@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_papa_frita
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_papa_frita
-  ingredientName: "Papas Fritas Crujientes"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Papas Fritas Crujientes
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 2
   icon: {fileID: 21300000, guid: d6869d09a3be491ea563819b9bb00cb4, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1

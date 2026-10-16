@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ing_vacuno_cocido
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_vacuno_cocido
-  ingredientName: "Vacuno Cocido de Olla"
-  description: "Variante culinaria de alta calidad gastronómica para el restaurante."
+  ingredientName: Vacuno Cocido de Olla
+  description: "Variante culinaria de alta calidad gastron\xF3mica para el restaurante."
   category: 4
   icon: {fileID: 21300000, guid: ed3f758ee11841d6b8294a764906cf4e, type: 3}
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 1
   preservationState: 0
   isPerishable: 1

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_congelar_cerdo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CraftingRecipeSO
+  craftID: craft_congelar_cerdo
+  recipeName: "Ultracongelaci\xF3n de Cerdo"
+  description: "Conserva pulpa y costillares de cerdo en bloque criog\xE9nico."
+  requiredStation: 6
+  icon: {fileID: 21300000, guid: abc2d30b2b16494cb961504d746c0f8f, type: 3}
+  craftTimeSeconds: 3
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: ca97f2489c10406b857892aa12a56181, type: 2}
+    amount: 1
+  resultIngredient: {fileID: 11400000, guid: 545e575a03ac45bb82c9859ce65777b6, type: 2}
+  resultAmount: 1
+  experienceReward: 8
+  requiredPlayerLevel: 1

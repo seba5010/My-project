@@ -13,10 +13,28 @@ MonoBehaviour:
   m_Name: ing_meat
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_meat
-  ingredientName: Carne Fresca
+  ingredientName: Carne Fresca (Vacuno)
   description: 
-  category: 1
+  category: 4
   icon: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
-  buyPrice: 15
-  sellPrice: 8
+  leaveningType: 0
+  hasLeaveningAgent: 0
+  meatType: 1
+  preservationState: 0
+  isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 11400000, guid: ec3ee58f34ff49c88022b7ad1aa4add2, type: 2}
+  thawedVariant: {fileID: 0}
+  hygieneBonus: 0
+  cookingMethod: 0
+  roastedVariant: {fileID: 11400000, guid: 21e2948354724574a1d17558845b7e04, type: 2}
+  friedVariant: {fileID: 11400000, guid: 502b7612ccbc4e95bf79981ed2da3311, type: 2}
+  boiledVariant: {fileID: 11400000, guid: fe1d96c2fa3e4904881ae071516e5a4d, type: 2}
+  preparationStage: 0
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 18
+  sellPrice: 9
   unlockLevel: 1

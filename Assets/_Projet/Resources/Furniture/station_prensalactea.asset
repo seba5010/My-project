@@ -20,6 +20,11 @@ MonoBehaviour:
   allowedZones: 0000000002000000i
   sizeX: 2
   sizeY: 2
+  maxDinersCapacity: 4
+  spriteFront: {fileID: 0}
+  spriteBack: {fileID: 0}
+  spriteSideRight: {fileID: 0}
+  spriteSideLeft: {fileID: 0}
   cost: 280
   sellPrice: 140
   unlockLevel: 2

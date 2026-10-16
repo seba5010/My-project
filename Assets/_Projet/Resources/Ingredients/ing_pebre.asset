@@ -13,16 +13,28 @@ MonoBehaviour:
   m_Name: ing_pebre
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.IngredientSO
   ingredientID: ing_pebre
-  ingredientName: "Pebre Chileno Tradicional"
-  description: "Picado fino de tomate, cebolla criolla y gotas de limón con toque picante campesino."
+  ingredientName: Pebre Chileno Tradicional
+  description: "Picado fino de tomate, cebolla criolla y gotas de lim\xF3n con toque picante campesino."
   category: 6
   icon: {fileID: 21300000, guid: dcefa23753b94a60a6a98a34cf572a44, type: 3}
-  buyPrice: 14
-  sellPrice: 7
-  unlockLevel: 1
-  preparationStage: 4
+  leaveningType: 0
+  hasLeaveningAgent: 0
   meatType: 0
   preservationState: 0
   isPerishable: 1
+  shelfLifeSeconds: 720
+  washedVariant: {fileID: 0}
+  frozenVariant: {fileID: 0}
+  thawedVariant: {fileID: 0}
   hygieneBonus: 5
   cookingMethod: 0
+  roastedVariant: {fileID: 0}
+  friedVariant: {fileID: 0}
+  boiledVariant: {fileID: 0}
+  preparationStage: 2
+  nextStage: {fileID: 0}
+  previousStage: {fileID: 0}
+  stageSprites: []
+  buyPrice: 14
+  sellPrice: 7
+  unlockLevel: 1

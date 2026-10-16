@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: rec_roscas
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_roscas
-  recipeName: "Roscas Dulces Tradicionales"
+  recipeName: Roscas Dulces Tradicionales
   icon: {fileID: 21300000, guid: e5f60718293a4b5c6d7e8f90a1b2c3d4, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: d4e5f60718293a4b5c6d7e8f90a1b2c3, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: f60718293a4b5c6d7e8f90a1b2c3d4e5, type: 3}
@@ -33,4 +33,4 @@ MonoBehaviour:
   sellPrice: 155
   experienceReward: 32
   unlockLevel: 1
-  description: "Roscas artesanales de masa dulce preparadas con harina con polvos de hornear, fritas hasta quedar doradas y esponjosas, espolvoreadas con fina lluvia de azúcar flor."
+  description: "Roscas artesanales de masa dulce preparadas con harina con polvos de hornear, fritas hasta quedar doradas y esponjosas, espolvoreadas con fina lluvia de az\xFAcar flor."
