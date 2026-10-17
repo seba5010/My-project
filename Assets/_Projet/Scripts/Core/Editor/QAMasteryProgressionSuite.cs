@@ -77,8 +77,12 @@ namespace VillaDelChef.Core.Editor
             {
                 // Configurar Managers aislados para pruebas con inyección de singleton
                 var saveManager = testRoot.AddComponent<SaveManager>();
-                var mockSave = new SaveData { saveVersion = 5, coins = 1000, level = 1, experience = 0 };
+                var mockSave = new SaveData { saveVersion = SaveManager.CURRENT_SAVE_VERSION, coins = 1000, level = 1, experience = 0 };
                 typeof(SaveManager).GetField("currentSaveData", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.SetValue(saveManager, mockSave);
+                string fixtureDirectory = Path.GetFullPath("Temp/QA_Mastery");
+                Directory.CreateDirectory(fixtureDirectory);
+                typeof(SaveManager).GetField("saveFilePath", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                    ?.SetValue(saveManager, Path.Combine(fixtureDirectory, "test_save.json"));
                 SetSingleton(saveManager);
 
                 var masteryManager = testRoot.AddComponent<RecipeMasteryManager>();
@@ -659,10 +663,10 @@ namespace VillaDelChef.Core.Editor
         private static void Test_T29_CleanNewGame()
         {
             var newSave = new SaveData();
-            bool isV5 = newSave.saveVersion == 5;
+            bool isCurrentVersion = newSave.saveVersion == SaveManager.CURRENT_SAVE_VERSION;
             bool cleanMastery = newSave.recipeMastery != null && newSave.recipeMastery.Count == 0;
 
-            Assert(isV5 && cleanMastery, "T29", "Una partida nueva inicia limpiamente en saveVersion = 5.");
+            Assert(isCurrentVersion && cleanMastery, "T29", $"Una partida nueva inicia limpiamente en saveVersion = {SaveManager.CURRENT_SAVE_VERSION}.");
         }
 
         private static void Test_T30_VisualUIIntegrity(GameObject root)

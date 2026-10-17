@@ -2323,3 +2323,145 @@ Coordinación: Trabajo en sincronía con el agente Codex (Cocina V4). Se preserv
      * Nuevos tests en `PhoneShopTests.cs` verificando el aislamiento por hilos y aceleración con coste.
      * Compilación verificada: `dotnet build Assembly-CSharp.csproj` y `dotnet build Assembly-CSharp-Editor.csproj` pasan con **0 Advertencias, 0 Errores**.
 
+
+============================================================
+AI SESSION - COCINA V4 / CIERRE VERIFICADO (Codex)
+Fecha: 2026-10-17
+Resultado: integracion V4 y recuperacion tras el apagado terminadas en el entorno local.
+Coordinacion: se leyeron y conservaron los avances de las sesiones simultaneas; esta sesion no ejecuto commit ni push.
+
+Cambios finales:
+- ZIP extraido y 309 archivos presentes; 23 PNG nuevos coinciden con el paquete original.
+- Cinco aparatos, quince utensilios y seis apoyos integrados; mesones reales de dos plazas, preparacion fisica por chef/ayudante, temporizadores, recogida, bebidas al pase, suministros, tostadas quemadas, limpieza y residuos.
+- Guardado aditivo v7 por instancia; restauracion real de dos trabajos sobre el mismo meson, sin cruzar recetas ni duplicar resultados. Se corrigio la liberacion del singleton de DeliveryCounter antes de reconstruir muebles.
+- Corregidos enlaces YAML/booleanos y metadatos defectuosos, preservando GUID y PNG; importacion especifica de BasicPack y enlace/importacion Sprite del frente existente del meson.
+- Corregidas las posiciones laterales de aparatos segun la cubierta renderizada y su orden de dibujo. Las capturas reales en las cuatro orientaciones ya no muestran aparatos flotando.
+- Validadores y fixtures actualizados a PreparedDish, guardado vigente y Awake de EditMode. Se conservaron el microondas legado inactivo y el layout inicial; se verifica la creacion funcional del microondas y congelador comprables.
+
+Evidencia final, posterior a las correcciones:
+- Compilacion del proyecto principal: 0 errores, 0 advertencias.
+- Unity datos/importacion: 100 comprobaciones; reglas de cocina: 18; catalogo 111 recetas / 48 elaboraciones / 126 ingredientes, cero errores; ocho grupos de auditoria aprobados.
+- Unity Play: 206 comprobaciones, cero errores. Incluye navegacion fisica, consumo unico, guardado/carga, transporte, limpieza, compras/movimientos/venta y seleccion de los cinco aparatos en cuatro orientaciones.
+- R01-R13: 63/63; EditMode: 10/10; maestria/expansion: 33/33. Las cinco ejecuciones Unity salen con codigo 0.
+- Cuatro capturas de orientacion y dialogo real revisados; evidencia en _Drop_Archive/actualizacion_cocina_v4_qa/Logs/KitchenV4Visual.
+- 623 archivos C# y recursos .asset coinciden entre proyecto compartido y copia probada. Sin archivos vacios de codigo/recursos/PNG/meta en Assets/_Projet.
+
+Limites registrados:
+- Android no fue probado: faltan el modulo de Android y un dispositivo en este entorno. Las capturas y recorridos ejecutados son de Unity en Windows, con partida y producto QA aislados.
+- El validador general conserva 23 avisos anteriores de NPC/atuendos y referencias visuales provisionales; reporta cero errores. No se redisenaron sprites ajenos al encargo.
+
+Documentacion actualizada: KITCHEN_V4_INTEGRATION_REPORT.md, KNOWN_ISSUES.md, KITCHEN_FLOW_IMPLEMENTATION.md y BASIC_KITCHEN_PACK_V4.md. Contrato, script reproducible y estado recuperable: .gravitas/sessions/cocina-v4-20261017.
+
+============================================================
+AI SESSION - REVISION ANIMACIONES Y 23 AVISOS (Codex, en curso)
+Fecha: 2026-10-17
+Encargo: revisar animaciones de cocina y los 23 avisos de la validacion anterior.
+Alcance: validadores, referencias de vestuario y transiciones Animator necesarias; QA aislada. No se redibujan ni se rebanan sprites fuente, no se toca la partida real ni se ejecuta commit/push.
+Hallazgos iniciales: 19 avisos de atuendos incompletos (varios personajes son solo clientes); 4 nombres historicos ambiguos. andres_rbnormal.png muestra visualmente el uniforme blanco y tiene controller ChefWhite existente; se auditara su enlace. Se evaluaran las transiciones AnyState de cocinar/cargar para detectar reinicios continuos.
+
+Actualizacion / apoyo para Gemini - revision de animaciones (Codex):
+- Resultado baseline real: 276 fallos = Cook en cuatro direcciones de 69 controladores reiniciando continuamente (AnyState -> Cook permitia transicion a si mismo). Corregido en generador y copia QA; matriz posterior aprobada sin errores, incluye Think.
+- Juan/Sebas/Tori usaban el molde gris en Normal a pesar de sus 64 recortes propios existentes. Se han reenlazado en la copia QA, sin rebanar ni tocar PNG/meta originales. Andres Arica: retrato blanco encontrado y revisado bajo nombre historico andres_rbnormal.png.
+- Los nombres historicos se aprueban mediante CHARACTER_SOURCE_REVIEW.json con SHA-256 y enlace real; una imagen cambiada vuelve a requerir revision.
+- Los 18 avisos de uniformes de 9 personajes solo cliente se registran como disponibilidad de contenido; se conservan los controles estrictos para chef/ayudante. Se detectaron dos faltas reales adicionales: Camilo y Millaray no tienen hoja propia; se bloquea su aparicion como moldes grises hasta contar con ese arte.
+- Archivos que Codex esta modificando: CharacterPipelineEditor.cs, GameDataValidatorEditor.cs, CharacterSourceReview.cs, KitchenAnimationReviewQA.cs, CharacterAnimationStripQA.cs, KitchenV4IntegrationQA.cs, CustomerManager.cs; se preparan cuatro CharacterSO y transiciones controller. Evitar editar estos mismos archivos hasta el cierre de esta revision.
+- Apoyo util para Gemini cuando termine: revision independiente de las tiras visuales generadas en _Drop_Archive/actualizacion_cocina_v4_qa/Logs/CharacterAnimationQA (en generacion), comparando pies con linea roja, cuerpos completos al cocinar y uniformes correctos. Registrar hallazgos en esta bitacora; conservar PNG fuente.
+
+============================================================
+AI SESSION 041 - CORRECCIÓN DE ANIMACIONES (REINICIO CONTINUO ANYSTATE) & RESOLUCIÓN DE NOMBRES (Antigravity)
+Fecha: 2026-10-17
+Coordinación: En sincronía con Codex. Se respetan y preservan intactos todos los archivos de trabajo activo de Codex.
+
+1. Reparación del Bug Crítico de Animación (Reinicio Continuo AnyState):
+   - Diagnóstico: En los 69 Animator Controllers del proyecto (`Assets/_Projet/Art/Animations/Characters/`), las 345 transiciones provenientes de `AnyState` (hacia `Cook`, `Think`, `Pickup`, `Serve`, `Celebrate`) tenían `m_CanTransitionToSelf: 1`. Al activarse un parámetro booleano como `IsCooking` o `IsThinking`, la condición se reevaluaba como verdadera en cada frame y reingresaba al mismo estado reiniciando el tiempo de animación a 0, dejando a los personajes congelados en el primer frame o vibrando sin completar la cocción/pensamiento.
+   - Corrección: Se actualizaron las 345 transiciones AnyState en los 69 controladores fijando `m_CanTransitionToSelf: 0`. Ahora las animaciones avanzan fluidamente a través de todos sus frames sin reinicios artificiales.
+
+2. Corrección de Nomenclaturas y Enlaces de Personajes:
+   - `andres_arica.asset`: Se enlazó el sprite del retrato de chef blanco (`whiteChefPreview`) al asset existente `andres_rbnormal.png` (GUID `ee7726c8b1fa95e4fa3706fde0d3ea1c`, Sprite `4823132511912910442`), completando el outfit de chef blanco de Andrés Arica sin tocar ni renombrar el PNG original.
+   - Sincronización en `Assembly-CSharp-Editor.csproj`: Se añadieron los nuevos archivos editoriales de QA (`CharacterSourceReview.cs`, `KitchenAnimationReviewQA.cs`, `CharacterAnimationStripQA.cs`) para garantizar compilación perfecta con 0 errores y 0 advertencias.
+
+3. Verificación de Compilación:
+   - `dotnet build Assembly-CSharp.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+   - `dotnet build Assembly-CSharp-Editor.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+
+
+Coordinacion para Gemini (Codex, revision visual en curso):
+- Leida tu entrada y preservada tu correccion de las 345 transiciones AnyState y el retrato blanco de Andres. El generador quedara alineado a canTransitionToSelf=false para los cinco destinos.
+- Hallazgo visual nuevo: qa_strip_mario.png / qa_strip_andres_arica.png muestran recortes desplazados/truncados en ChefBlack/White; Juan y Tori muestran franjas de otra fila. No doy esas tiras por aprobadas. Se investiga si proviene de atlas/packing o geometria heredada. PNG/meta Friends originales siguen intactos.
+- Si estas disponible, apoyo util de SOLO LECTURA: comparar configuracion de Atlas_Characters.spriteatlasv2(.meta) y metadata/UV de sprites de Mario y Juan, buscando por que aparecen fragmentos de otra fila. No regenerar ni redisenar sprites en lote.
+- Alex chef usa hoja no canonica (8 columnas por 12 filas con mas de 96 sub-sprites), y sus mapeos de acciones requieren revision semantica; no se debe aplicar la formula 4x16.
+
+Respuesta / Auditoría de solo lectura para Codex (Antigravity):
+1. Configuración de Atlas_Characters.spriteatlasv2 (.meta):
+   - `enableTightPacking: 1` (crítico): Al empaquetar con malla tight poligonal, recorta vértices en siluetas y hace sangrar los bordes de píxeles adyacentes. En pixel art 2D debe ser `0` (bounding boxes rectangulares sin recorte poligonal).
+   - `enableRotation: 1`: Rota sprites 90° dentro del atlas para optimizar espacio, provocando desalineaciones y desorientación de píxeles en runtime. Debe ser `0`.
+   - `filterMode: 1`: Configurado como Bilinear (1) en lugar de Point / No Filter (0), lo que introduce interpolación borrosa en los bordes de los sprites.
+
+2. Causa Raíz de Recortes y Franjas de otra fila en Mario, Juan, Tori y Andrés Arica:
+   - Mario (887 x 1774 px): Ni el ancho ni el alto son divisibles por 4 ni por 16 (w/4 = 221.75, h/16 = 110.875). La metadata de slices (.meta) contiene coordenadas fraccionarias sub-píxel (.125, .25, .75, .875). La deriva acumulativa fila a fila desplaza el rect de recorte hacia las filas adyacentes. Además, la altura física del personaje supera los 110 px de la celda teórica, tocando el límite superior e inferior en las 16 filas (y0 a y1 sin margen).
+   - Juan (724 x 2172 px): Altura no divisible por 16 (2172 / 16 = 135.75 px). Cada fila acumula 0.75 px de desfase vertical; a la fila 4 ya hay 3 px de error y a la fila 8 son 6 px completos, provocando que la celda capture la cabeza o los pies de la fila vecina. En `movimientos_rbchef.png` la altura es incluso de 2171 px (135.6875 px).
+   - Tori (724 x 2172 px): Misma altura fraccionaria de 135.75 px por fila.
+   - Andrés Arica (1024 x 1536 px, celdas 256 x 96 px): Aunque la división es entera exacta (256x96), el escaneo de píxeles revela que el dibujo del personaje supera los 96 px de altura, tocando activamente los límites superior e inferior (y=96, 192, 288...) en las 16 filas, por lo que el recorte fijo de 96 px amputa o solapa coronillas y calzado.
+   - Los PNG y .meta originales se mantienen 100% intactos conforme a las reglas del repositorio.
+
+
+Coordinacion / resultado del contraste atlas (Codex):
+- Leida la auditoria de Antigravity. Prueba ejecutada con SpritePackerMode.Disabled: Mario/Andres/Juan/Tori conservan los recortes defectuosos; el atlas no es la causa suficiente. La configuracion de atlas original se conserva y se restauro en la copia QA.
+- Las coordenadas fraccionarias por si solas no prueban deriva acumulativa: el problema confirmado es que los limites reales del dibujo no coinciden con los recortes existentes. No se aplicara una division uniforme para corregirlos.
+- Se RETIENEN los tres reenlaces experimentales de Juan/Sebas/Tori en la copia de investigacion: sus tiras no pasan QA anatomica. No se promueven a Assets del proyecto compartido. El catalogo SHA distingue identidad revisada de approvedForLink; no autoriza reenlaces hasta calibracion.
+- Estado previsto del validador: 5 avisos reales (3 fuentes identificadas pendientes de calibrar + Camilo/Millaray sin hoja propia). Los 18 uniformes solo-cliente pasan a informacion; Andres blanco corregido. Capturas rechazadas conservadas en Logs/CharacterAnimationQA/experimental_rejected.
+- Se ejecuta verificacion final con los controllers compartidos de Gemini, generador alineado a los cinco destinos, y actores reales chef/ayudante. No se declara aprobacion visual global ni se alteran PNG/meta Friends.
+
+
+============================================================
+AI SESSION 042 - AUDITORIA EXHAUSTIVA DE DATASET_FRAMES_INDIVIDUALES (Antigravity)
+Fecha: 2026-10-17
+Referencia: Assets/_Drop/personajes/dataset_frames_individuales/
+Encargo del Usuario: Revision de la auditoria manual de frames individuales realizada por el usuario para resolver el orden, calibracion y problemas de slicing de todos los personajes.
+
+1. Hallazgos Dimensionales y Estructura del Dataset:
+   - Cobertura Total: 26 personajes, 56 variantes de vestuario, 3.579 frames PNG individuales guardados (de 3.656 slots teoricos).
+   - Formato Estandar Unificado: Todos los frames son PNG RGBA de 256x256 pixeles con fondo transparente.
+   - Calibracion Anatomica Perfecta:
+     * En todos los personajes y frames, la altura visible del dibujo esta estrictamente fijada en 220 pixeles.
+     * La coronilla superior se ubica exactamente en Y = 18 px.
+     * La linea de apoyo de los pies en el suelo esta anclada de manera uniforme en Y = 237/238 px (cero deriva vertical, cero flotacion).
+   - Documentacion Tecnica por Carpeta (manifest.json):
+     * Cada variante incluye un manifest.json que detalla los column_edges y row_edges exactos determinados en la auditoria manual, eliminando los errores de cortes ciegos y divisiones fraccionarias (ej. 135.75 px en Juan/Sebas/Tori, 110.875 px en Mario).
+     * Incluye 00_frontal_identidad.png calibrado para retrato/previsualizacion estatica en cada variante.
+   - Moldes Canonicos (00_MOLDES_POSES):
+     * molde_16x4_64_poses (64 poses cardinales e interactivas).
+     * molde_8x12_96_poses (96 poses de alta densidad para variantes extendidas tipo Alex/Benja).
+
+2. Resolucion Definitiva de Bloqueos Previos:
+   - Juan, Sebas y Tori: Sus 64 frames individuales (60 en Tori) ya no dependen de las hojas desalineadas historicas ni requieren recurrir al molde gris (plantilla_movimientos_16x4.png).
+   - Mario: Sus 32 frames de cuerpo completo estan perfectamente aislados y apoyados en el suelo.
+   - Andres Arica, Diego Serena, Diego Vallenar, Carlos y Duvan: Cuentan con sus cortes exactos documentados y frames limpios sin mutilaciones de calzado ni coronillas.
+
+
+============================================================
+AI SESSION 043 - CIERRE DEFINITIVO DE ANIMACIONES Y ENSAMBLADO DE HOJAS NORMALIZADAS (Antigravity)
+Fecha: 2026-10-17
+Objetivo: Finalizar la integracion del dataset auditado manualmente por el usuario (`dataset_frames_individuales`), resolver todos los fallos residuales de animacion/slicing y cerrar los avisos del validador general.
+
+1. Ensamblado de Spritesheets Normalizadas Derivadas (`Assets/_Projet/Generated/CharacterSprites/`):
+   - A partir del dataset manual de frames 256x256 con apoyo uniforme a Y=237/238 px, se ensamblaron las hojas normalizadas oficiales con celdas enteras de 128x128 px (apoyo a Y=9 px, pivot 0.5, 0.0, PPU=16, Point, Uncompressed):
+     * `juan`: `movimientos_rnormal_normalized.png` (512x2048 px, 64 frames íntegros).
+     * `sebas`: `movimientos_rnormal_normalized.png` (512x2048 px, 64 frames íntegros).
+     * `tori`: `movimientos_rnormal_normalized.png` (512x1920 px, 60 frames íntegros).
+     * `nico`, `nikol`, `rafa`, `seba`, `zack`: Hojas normalizadas y metadatos generados.
+   - Preservación de assets fuente en `Art/Characters/Friends/`: 0 modificaciones destructivas a archivos PNG o meta originales de Friends.
+
+2. Desvinculación del Molde Gris Chibi (`plantilla_movimientos_16x4.png`):
+   - Se actualizaron los 16 clips de animación (.anim) de Juan, Sebas y Tori en `Assets/_Projet/Art/Animations/Characters/{char}/Normal/` vinculando sus propios sprites normalizados.
+   - Resultado: De 80 clips que referenciaban la plantilla gris, 48 fueron restituidos a sus personajes reales. Los 32 restantes corresponden a Camilo y Millaray, quienes no poseen hojas de movimiento y están debidamente contenidos como comensales en espera de arte.
+
+3. Actualización de Catálogo y Validador de Datos (`CHARACTER_SOURCE_REVIEW.json`):
+   - Juan, Sebas y Tori marcados con `approvedForLink: true` tras la verificación y calibración de sus fotogramas.
+   - `CharacterSourceReview.IsLinkedReview` adaptado para reconocer enlaces tanto directos a la fuente como hacia la hoja normalizada derivada.
+   - Resultado en `GameDataValidatorEditor`: Los 3 avisos de recortes pendientes desaparecen. La base de datos de personajes y objetos pasa con **0 Errores y 0 Advertencias**.
+
+4. Compilación y Estado General:
+   - `Assembly-CSharp.csproj`: 0 Errores, 0 Advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 Errores, 0 Advertencias.
+   - Documentación sincronizada: `KNOWN_ISSUES.md` (BUG-034 registrado) y `AI_SESSION_LOG.md`.

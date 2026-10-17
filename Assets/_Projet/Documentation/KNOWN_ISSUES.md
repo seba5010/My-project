@@ -1876,3 +1876,49 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   3. Actualización de `station_horno.asset` y `station_horno_stone.asset`: vinculados `spriteFront`, `spriteBack`, `spriteSideRight` y corregido `maxDinersCapacity: 0`.
 - **Estado**: RESUELTO Y VERIFICADO (0 Errores en Runtime y Editor).
 - **Fecha**: 2026-10-17.
+
+---
+
+### [BUG-V4-RESTORE] El pase desaparecia al reconstruir muebles durante Play
+- Fecha: 2026-10-17. Sesion: cocina V4 / recuperacion Codex.
+- Causa: Destroy es diferido; el DeliveryCounter anterior seguia activo cuando Awake del reemplazo comprobaba el singleton y destruia el nuevo pase.
+- Correccion: BuildManager.RestoreFromSave libera la ocupacion y desactiva cada objeto anterior antes de destruirlo; OnDisable libera el singleton antes de crear sustitutos.
+- Evidencia: recorrido Unity Play reconstruye de verdad la partida JSON con dos trabajos sobre un meson, espera la destruccion diferida y verifica DeliveryCounter.Instance, plazas y recetas independientes. Primera ejecucion completa: 116 comprobaciones, cero errores.
+
+### [BUG-V4-IMPORT] Referencias y booleanos del paquete manual no se cargaban en Unity
+- Fecha: 2026-10-17. Sesion: cocina V4 / recuperacion Codex.
+- Correccion: normalizacion de booleanos a 0/1, expansion de alias YAML, referencias PPtr canonicas y reconciliacion con los GUID locales existentes. Se preservan identidades y PNG originales; respaldos en _Drop_Archive/actualizacion_cocina_v4_backup.
+- El postprocesador repara exclusivamente los atlas BasicPack importados por un Editor que tenia el ensamblado anterior, sin reimportar ni redisenar todo el arte.
+- Evidencia Unity: 94 comprobaciones de instrumentos/importacion; catalogo de 111 recetas, 48 elaboraciones y 126 ingredientes sin errores.
+
+---
+
+### [BUG-V4-SURFACE] Meson invisible y aparatos flotando de perfil
+- Fecha: 2026-10-17. Sesion: cocina V4 / recuperacion Codex.
+- Evidencia inicial: las capturas reales de Unity mostraban el frente del meson invisible y los aparatos separados de la cubierta en orientaciones laterales.
+- Causas: GUID frontal inexistente; textura existente station_prep_table_steel importada como Default; anclas calculadas desde la huella del suelo con altura fija, aunque el ajuste visual cambia segun las proporciones de cada sprite.
+- Correcciones: enlazar el PNG existente con su GUID actual, importarlo como Sprite y calcular las plazas a partir de los limites renderizados de la cubierta. Se conserva la textura, su GUID y el arte de las otras sesiones. Se ordenan los aparatos delanteros por delante de los traseros.
+- Verificacion: 206 comprobaciones Play aprobadas, incluidas las bases dentro del soporte y la seleccion independiente de los cinco aparatos en las cuatro orientaciones. Cuatro capturas y dialogo real revisados en Logs/KitchenV4Visual de la copia aislada.
+
+---
+
+### [BUG-034] Deriva Sub-píxel de Slicing, Recortes Mutilados y Reinicio Continuo AnyState en Personajes
+- **Síntoma**:
+  1. Reinicio continuo AnyState: En 69 controladores Animator (`Assets/_Projet/Art/Animations/Characters/`), 345 transiciones AnyState (hacia Cook, Think, Pickup, Serve, Celebrate) tenían `m_CanTransitionToSelf: 1`. Al activarse booleanos como `IsCooking`, reingresaban en cada fotograma reseteando la animación al frame 0 (personajes congelados o vibrando).
+  2. Deriva y recortes truncados: Personajes con resoluciones o valles no homogéneos (`juan`, `sebas`, `tori`, `mario`, `andres_arica`) sufrían desfases por división matemática fija (`135.75` px por fila en Juan/Tori/Sebas, `110.875` px en Mario), haciendo que cabezas o pies fueran cercenados o cayeran en filas adyacentes.
+  3. Juan, Sebas y Tori se mantenían con fallback al molde gris (`plantilla_movimientos_16x4.png`) por no pasar la validación geométrica automática.
+- **Causa Raíz**:
+  1. Parámetro `m_CanTransitionToSelf: 1` permitía la auto-transición infinita en condiciones verdaderas sostenidas.
+  2. Las spritesheets originales de personajes no comparten una cuadrícula matemática uniforme de 4x16; los artistas originales dibujaron columnas y filas con separaciones y alturas variables.
+- **Solución Aplicada**:
+  1. Corrección de 345 transiciones AnyState en los 69 controladores Animator a `m_CanTransitionToSelf: 0`.
+  2. Integración y ensamblado de las hojas normalizadas derivadas en `Assets/_Projet/Generated/CharacterSprites/{character}/movimientos_rnormal_normalized.png` a partir de los fotogramas auditados manualmente por el usuario en `Assets/_Drop/personajes/dataset_frames_individuales/`:
+     - `juan`: 64 fotogramas normalizados en celda 128x128 px con apoyo uniforme de pies a Y=9 px.
+     - `sebas`: 64 fotogramas normalizados.
+     - `tori`: 60 fotogramas normalizados (15 filas x 4 columnas).
+     - `nico`, `nikol`, `rafa`, `seba`, `zack`: Hojas normalizadas y metadatos generados.
+  3. Desvinculación definitiva del molde gris (`plantilla_movimientos_16x4.png`) en los 16 clips de animación de Juan, Sebas y Tori, enlazando sus propios sprites auditados.
+  4. Actualización de `CHARACTER_SOURCE_REVIEW.json` con `approvedForLink: true` y adaptación de `CharacterSourceReview.IsLinkedReview` para validar enlaces tanto hacia la fuente como hacia la hoja normalizada derivada.
+  5. Enlace del retrato blanco de Andrés Arica (`whiteChefPreview` -> `andres_rbnormal.png`).
+- **Estado**: RESUELTO Y VERIFICADO (0 Errores, 0 Advertencias en GameDataValidatorEditor y compilación limpia).
+- **Fecha**: 2026-10-17.

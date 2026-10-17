@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -305,6 +306,20 @@ namespace VillaDelChef.Core.Editor
             Assert(plot.plantRenderer != null, "R03_CropPlotPlantRendererAssigned", "plantRenderer debe crearse e inicializarse automáticamente");
             UnityEngine.Object.DestroyImmediate(plotObj.gameObject);
 
+            // Advanced appliances are purchasable even when absent from the starter layout.
+            foreach (string id in new[] { "station_microondas", "station_congelador" })
+            {
+                var data = Resources.Load<FurnitureSO>("Furniture/" + id);
+                Assert(data != null, "R03_Catalog_" + id);
+                var appliance = data != null ? build.CreateFunctionalFurniture(data) : null;
+                bool valid = id == "station_microondas"
+                    ? appliance is MicrowaveStation microwave && microwave.stationData != null
+                    : appliance is ColdStorageStation cold && cold.stationData != null
+                        && cold.stationData.stationType == StationType.Congelador;
+                Assert(valid, "R03_Functional_" + id);
+                if (appliance != null) UnityEngine.Object.DestroyImmediate(appliance.gameObject);
+            }
+
             UnityEngine.Object.DestroyImmediate(buildGO);
         }
 
@@ -510,14 +525,18 @@ namespace VillaDelChef.Core.Editor
             var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             Assert(scene.IsValid(), "R08_SceneLoadedValid");
 
-            var micro = GameObject.Find("Station_Microondas Gourmet");
+            // Include serialized inactive legacy furniture; visibility is a layout decision.
+            var micro = UnityEngine.Object.FindObjectsByType<MicrowaveStation>(FindObjectsInactive.Include)
+                .FirstOrDefault(item => item.gameObject.scene == scene);
             Assert(micro != null && micro.GetComponent<MicrowaveStation>() != null, "R08_MicrowaveStationInScene");
 
             var refri = GameObject.Find("Station_Refrigerador Alto");
             Assert(refri != null && refri.GetComponent<ColdStorageStation>() != null, "R08_ColdStorageRefrigeradorInScene");
 
-            var congelador = GameObject.Find("Station_Arcón Congelador") ?? GameObject.Find("Station_Arc\xF3n Congelador");
-            Assert(congelador != null && congelador.GetComponent<ColdStorageStation>() != null, "R08_ColdStorageCongeladorInScene");
+            var coldStations = UnityEngine.Object.FindObjectsByType<ColdStorageStation>(FindObjectsInactive.Include)
+                .Where(item => item.gameObject.scene == scene).ToArray();
+            Assert(coldStations.Length > 0 && coldStations.All(item => item.stationData != null),
+                "R08_ColdStorageSceneComponentsConfigured", "El congelador comprable se verifica en R03; la escena inicial puede omitirlo.");
 
             var freidora = GameObject.Find("Station_Freidora Profesional");
             Assert(freidora != null && freidora.GetComponent<CookingStation>() != null && freidora.GetComponent<CookingStation>().stationType == StationType.Freidora, "R08_FreidoraInScene");

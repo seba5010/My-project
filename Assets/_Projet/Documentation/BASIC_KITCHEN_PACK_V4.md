@@ -1,5 +1,9 @@
 # Cocina básica V4: instrumentos, lógica y arte
 
+> Integración local y recuperación tras el apagado: consultar
+> [KITCHEN_V4_INTEGRATION_REPORT.md](KITCHEN_V4_INTEGRATION_REPORT.md)
+> para los resultados reales de Unity, las correcciones y las limitaciones.
+
 Paquete para `seba5010/My-project`, base `499c87b676c56843599fd007056c62cbcaeec37f`. Continúa la cocina física y la interfaz de referencia V2/V3.
 
 ## Contenido exacto

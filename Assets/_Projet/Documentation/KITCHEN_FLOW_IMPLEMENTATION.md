@@ -1,5 +1,10 @@
 # Cocina por estaciones y traslado al mesón
 
+> Estado local de integración V4 (17-10-2026): el guardado vigente es v7.
+> Los resultados de compilación, importación, Play, regresión y revisión visual
+> están en [KITCHEN_V4_INTEGRATION_REPORT.md](KITCHEN_V4_INTEGRATION_REPORT.md).
+> Las secciones V2/V3 y su matriz describen la entrega original del paquete.
+
 Fecha: 16 de octubre de 2026 (Chile). Estado: revisión V2 ajustada a las capturas; pendiente compilar y jugar en Unity.
 Base revisada: seba5010/My-project, main, commit 499c87b676c56843599fd007056c62cbcaeec37f.
 

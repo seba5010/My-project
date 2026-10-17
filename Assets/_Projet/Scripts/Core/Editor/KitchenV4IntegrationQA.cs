@@ -177,6 +177,14 @@ namespace VillaDelChef.EditorTools
             Check(inventory.GetItemCount(operation.requirements[0].ingredient.ingredientID) == before, "No ingredient debit before arrival");
             yield return Until(() => appliance.IsPreparingAtStation, "Actor arrives by a valid perimeter path");
             Check(!build.isBuildMode && actor.IsBusy, "Actor owns preparation");
+            var animator = actor.GetComponent<Animator>();
+            yield return new WaitForSeconds(0.15f);
+            float phase = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+            yield return new WaitForSeconds(0.2f);
+            Check(animator.GetBool("IsCooking") && animator.GetCurrentAnimatorStateInfo(0).IsName("Cook")
+                && animator.GetCurrentAnimatorStateInfo(0).normalizedTime > phase,
+                "Real actor cooking animation advances during physical preparation");
+            yield return CapturePreparation(actor, appliance, operation.id);
             while (appliance.PreparationStep < appliance.PreparationStepCount)
             { appliance.AdvancePreparation(appliance.PreparationStep); yield return new WaitForSeconds(0.42f); }
             yield return Until(() => appliance.State == StationState.Cooking || appliance.State == StationState.DishReady, "Ingredient and tool steps commit production");
@@ -186,13 +194,21 @@ namespace VillaDelChef.EditorTools
         private IEnumerator Exercise()
         {
             saves = Add<SaveManager>("QA_Save");
-            KitchenV4IntegrationQA.Set(saves, "currentSaveData", new SaveData { saveVersion = 7, coins = 10000, level = 50 });
+            KitchenV4IntegrationQA.Set(saves, "currentSaveData", new SaveData { saveVersion = 7, coins = 10000, level = 50,
+                selectedPlayerCharacterID = "alex", selectedChefOutfit = CharacterOutfit.ChefBlack });
             KitchenV4IntegrationQA.Set(saves, "saveFilePath", Path.GetFullPath("Temp/kitchen-v4-test-save.json"));
             inventory = Add<InventoryManager>("QA_Inventory");
             grid = Add<GridManager>("QA_Grid"); build = Add<BuildManager>("QA_Build"); build.enabled = false;
             crafts = Add<CraftingManager>("QA_Crafts"); Add<RecipeManager>("QA_Recipes"); Add<EconomyManager>("QA_Economy");
-            chef = Add<KitchenActor>("QA_Chef"); chef.transform.position = grid.GridToWorld(new Vector2Int(1, 3)); chef.Select();
-            var worker = Add<VillaDelChef.Workers.WorkerController>("QA_Helper"); worker.enabled = false;
+            var chefRoot = new GameObject("QA_Chef");
+            chefRoot.AddComponent<VillaDelChef.Characters.CharacterAppearanceController>()
+                .ApplyCharacter(Resources.Load<CharacterSO>("Characters/alex"), CharacterOutfit.ChefBlack, false);
+            chefRoot.AddComponent<VillaDelChef.Characters.PlayerController>();
+            chef = chefRoot.GetComponent<KitchenActor>(); chef.transform.position = grid.GridToWorld(new Vector2Int(1, 3)); chef.Select();
+            var helperRoot = new GameObject("QA_Helper");
+            helperRoot.AddComponent<VillaDelChef.Characters.CharacterAppearanceController>()
+                .ApplyCharacter(Resources.Load<CharacterSO>("Characters/mario"), CharacterOutfit.ChefWhite, false);
+            var worker = helperRoot.AddComponent<VillaDelChef.Workers.WorkerController>(); worker.enabled = false;
             helper = worker.GetComponent<KitchenActor>(); helper.transform.position = grid.GridToWorld(new Vector2Int(1, 4));
             counter = (DeliveryCounter)Place("counter_delivery", new Vector2Int(10, 2), "pass");
             var surface = (KitchenWorkSurface)Place("kitchen_worktop", new Vector2Int(4, 2), "worktop");
@@ -240,7 +256,14 @@ namespace VillaDelChef.EditorTools
             int outputBefore = inventory.GetItemCount(mixer.currentRecipe.resultIngredient.ingredientID);
             string outputID = mixer.currentRecipe.resultIngredient.ingredientID; int outputAmount = mixer.currentRecipe.resultAmount;
             Check(chef.RequestApplianceCollect(mix) && helper.RequestApplianceCollect(blend), "Two characters reserve distinct results");
-            yield return Until(() => !chef.IsBusy && !helper.IsBusy, "Characters finish collection and delivery", 22);
+            bool sawCarryAnimation = false;
+            yield return Until(() => {
+                var animation = helper.GetComponent<Animator>();
+                if (helper.CarriedDish != null && animation.GetBool("IsCarrying") && animation.GetCurrentAnimatorStateInfo(0).IsName("Carry"))
+                    sawCarryAnimation = true;
+                return !chef.IsBusy && !helper.IsBusy;
+            }, "Characters finish collection and delivery", 22);
+            Check(sawCarryAnimation, "Real helper uses carrying animation during physical delivery");
             Check(inventory.GetItemCount(outputID) == outputBefore + outputAmount, "Crafted mixture credited once");
             Check(counter.readyDishes.Count == 1 && helper.CarriedDish == null, "Helper physically transports drink to delivery pass");
             Check(!chef.RequestApplianceCollect(mix), "Repeated collection rejected");
@@ -314,6 +337,88 @@ namespace VillaDelChef.EditorTools
             int beforeBaseSale = EconomyManager.Instance.Coins; build.SellObject(emptyAfterSale); yield return null;
             Check(EconomyManager.Instance.Coins == beforeBaseSale, "Included base cannot be converted into extra coins");
             build.SetBuildMode(false);
+            yield return CaptureVisuals();
+        }
+
+        private IEnumerator CaptureVisuals()
+        {
+            foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>()) canvas.enabled = false;
+            var surfaces = new List<KitchenWorkSurface>();
+            var appliances = new List<GridObject>();
+            string[] ids = { "station_batidora", "station_juguera", "station_tostadora", "station_cafetera", "station_hervidor" };
+            for (int i = 0; i < 3; i++)
+                surfaces.Add((KitchenWorkSurface)Place("kitchen_worktop", new Vector2Int(4 + i * 4, 10), "visual-host-" + i));
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var item = Place(ids[i], surfaces[i / 2].gridPosition, "visual-" + ids[i]);
+                Check(surfaces[i / 2].Mount(item, i % 2), "Visual stage mounts " + ids[i]);
+                appliances.Add(item);
+            }
+            Place("station_refrigerador", new Vector2Int(16, 10), "visual-fridge");
+            // An existing unmodified frame provides an actor height reference.
+            var frame = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Generated/CharacterFramesV2/alex/000.png");
+            Check(frame != null, "Existing actor frame available for visual scale reference");
+            var person = new GameObject("QA_ActorScaleReference").AddComponent<SpriteRenderer>();
+            person.sprite = frame; person.sortingOrder = 20;
+            person.transform.localScale = Vector3.one * (1.3f / frame.bounds.size.y);
+            person.transform.position = grid.GridToWorld(new Vector2Int(7, 9));
+            var camera = Add<Camera>("QA_VisualCamera");
+            camera.orthographic = true; camera.orthographicSize = 4.1f;
+            camera.transform.position = grid.GridToWorld(new Vector2Int(10, 10)) + new Vector3(0, 0.5f, -10);
+            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(0.35f, 0.39f, 0.35f);
+            var target = new RenderTexture(1350, 727, 24); camera.targetTexture = target;
+            string output = Path.GetFullPath("Logs/KitchenV4Visual"); Directory.CreateDirectory(output);
+            var picker = typeof(VillaDelChef.PlayerInput.TouchInputManager).GetMethod("PickKitchenCollider", BindingFlags.Static | BindingFlags.NonPublic);
+            foreach (int direction in new[] { 0, 90, 180, 270 })
+            {
+                foreach (var host in surfaces) { host.ApplyRotationVisuals(direction); host.UpdateWorldPosition(); KitchenFurniturePresentation.Ensure(host); }
+                foreach (var item in appliances) { item.ApplyRotationVisuals(direction); item.UpdateWorldPosition(); KitchenFurniturePresentation.Ensure(item); }
+                yield return null; yield return null;
+                Physics2D.SyncTransforms();
+                foreach (var item in appliances)
+                {
+                    var hit = item.GetComponent<Collider2D>();
+                    var picked = (Collider2D)picker.Invoke(null, new object[] { (Vector2)hit.bounds.center, 0.45f, false });
+                    Check(picked != null && picked.GetComponentInParent<GridObject>() == item, "Tap selects mounted appliance: " + item.furnitureData.furnitureID + " / " + direction);
+                    Check(hit.isTrigger && item.transform.rotation == Quaternion.identity, "Mounted collider remains traversable and upright: " + direction);
+                    var hostVisual = item.SurfaceHost.transform.Find("KitchenVisual").GetComponent<SpriteRenderer>();
+                    Check(item.transform.position.y <= hostVisual.bounds.max.y && item.transform.position.y >= hostVisual.bounds.min.y,
+                        "Appliance base lies on rendered support: " + item.furnitureData.furnitureID + " / " + direction);
+                }
+                Capture(target, Path.Combine(output, "kitchen_direction_" + direction + ".png"));
+            }
+            var ui = Add<VillaDelChef.UI.CookStationUI>("QA_CookingUI");
+            yield return null;
+            ui.OpenForAppliance(appliances[0].GetComponent<ApplianceWorkstation>());
+            var overlay = GameObject.Find("CookingReferenceOverlay").GetComponent<Canvas>();
+            overlay.renderMode = RenderMode.ScreenSpaceCamera; overlay.worldCamera = camera; overlay.planeDistance = 1;
+            yield return null; yield return null;
+            Check(overlay.isActiveAndEnabled && overlay.GetComponentsInChildren<UnityEngine.UI.Button>().Any(b => b.name == "StartRecipe"), "Cooking dialog renders with physical preparation command");
+            Capture(target, Path.Combine(output, "cooking_dialog.png"));
+            ui.Close(); camera.targetTexture = null; target.Release(); Destroy(target);
+        }
+
+        private IEnumerator CapturePreparation(KitchenActor actor, ApplianceWorkstation appliance, string operation)
+        {
+            var camera = Add<Camera>("QA_PhysicalAnimationCamera");
+            camera.orthographic = true; camera.orthographicSize = 2.2f;
+            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(0.2f, 0.24f, 0.24f);
+            camera.transform.position = (actor.transform.position + appliance.Object.transform.position) * 0.5f + new Vector3(0, 0.4f, -10);
+            var target = new RenderTexture(960, 720, 24); camera.targetTexture = target;
+            yield return null; yield return null;
+            string directory = "Logs/CharacterAnimationQA"; Directory.CreateDirectory(directory);
+            Capture(target, Path.Combine(directory, "physical_" + actor.Role + "_" + operation.Replace(':', '_') + ".png"));
+            camera.targetTexture = null; target.Release(); Destroy(target); Destroy(camera.gameObject);
+        }
+
+        private static void Capture(RenderTexture target, string path)
+        {
+            var previous = RenderTexture.active; RenderTexture.active = target;
+            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0); pixels.Apply();
+            File.WriteAllBytes(path, pixels.EncodeToPNG());
+            RenderTexture.active = previous; Destroy(pixels);
+            Check(new FileInfo(path).Length > 5000, "Unity render captured: " + Path.GetFileName(path));
         }
     }
 }

@@ -32,7 +32,9 @@ namespace VillaDelChef.EditorTests
             {
                 var radio = go.AddComponent<CustomRadioManager>();
                 // EditMode does not invoke Awake for this runtime component.
-                go.SendMessage("Awake", SendMessageOptions.RequireReceiver);
+                typeof(CustomRadioManager).GetMethod("Awake",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                    .Invoke(radio, null);
                 Assert.IsNotNull(radio.MusicDirectory);
                 Assert.GreaterOrEqual(radio.TrackCount, 0);
                 Assert.AreEqual(0.85f, radio.Volume, 0.05f);

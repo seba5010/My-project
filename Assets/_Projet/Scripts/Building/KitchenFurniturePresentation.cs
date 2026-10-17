@@ -69,6 +69,21 @@ namespace VillaDelChef.Building
             var p=root.GetComponent<KitchenFurniturePresentation>()??root.AddComponent<KitchenFurniturePresentation>();
             p.data=furniture;p.previewRotation=rotation;p.Refresh();
         }
+        public bool TryGetSurfaceAnchor(int slot,int capacity,out Vector3 anchor)
+        {
+            Refresh();anchor=transform.position;
+            if(visual==null||!visual.enabled||visual.sprite==null)return false;
+            var bounds=visual.bounds;
+            bool vertical=gridObject!=null&&gridObject.rotationDegrees%180!=0;
+            int direction=gridObject!=null?gridObject.rotationDegrees:previewRotation;
+            float place=(slot+0.5f)/Mathf.Max(1,capacity)-0.5f;
+            // Existing front, back and side sprites have different aspect ratios.
+            // Project onto the rendered tabletop after fitting instead of assuming a fixed world height.
+            float inset=direction==0?0.12f:0.28f;
+            anchor=new Vector3(bounds.center.x+(vertical?0:place*bounds.size.x*0.9f),
+                bounds.max.y-bounds.size.y*inset+(vertical?place*bounds.size.y*0.5f:0),transform.position.z);
+            return true;
+        }
         private void OnEnable(){gridObject=GetComponent<GridObject>();if(gridObject!=null)data=gridObject.furnitureData;}
         private void LateUpdate(){if(gridObject!=null)data=gridObject.furnitureData;if(data!=null)Refresh();}
         public void Refresh()
@@ -91,6 +106,8 @@ namespace VillaDelChef.Building
             bool mounted=gridObject!=null?gridObject.SurfaceHost!=null:top;
             visual.enabled=true;visual.sprite=source.sprite;visual.flipX=source.flipX;visual.flipY=source.flipY;visual.color=source.color;
             visual.sortingLayerID=source.sortingLayerID;visual.sortingOrder=source.sortingOrder+(top?1:0);visual.sharedMaterial=source.sharedMaterial;
+            if(mounted&&gridObject!=null&&gridObject.SurfaceHost.rotationDegrees%180!=0)
+                visual.sortingOrder+=gridObject.SurfaceHost.Capacity-1-gridObject.SurfaceSlot;
             Fit(visual,(mounted?1:width)*cell*(top?0.72f:0.9f),cell*(top?0.8f:KitchenModuleRules.IsTall(data)?2.3f:1.55f),mounted?0:(-depth*0.5f+(top?0.93f:0.06f))*cell);
             if(top&&gridObject==null&&showPreviewSurface)
             {

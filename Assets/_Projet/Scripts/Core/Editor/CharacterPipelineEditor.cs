@@ -257,6 +257,24 @@ namespace VillaDelChef.Core.Editor
                     string fName = Path.GetFileName(png).ToLower();
                     string uPath = png.Replace('\\', '/');
 
+                    var reviewed = VillaDelChef.EditorTools.CharacterSourceReview.Find(uPath);
+                    if (reviewed != null && reviewed.approvedForLink && reviewed.characterID == characterID)
+                    {
+                        if (reviewed.movement)
+                        {
+                            if (reviewed.outfit == CharacterOutfit.Normal) normalMovPath = uPath;
+                            else if (reviewed.outfit == CharacterOutfit.ChefBlack) blackChefMovPath = uPath;
+                            else whiteChefMovPath = uPath;
+                        }
+                        else
+                        {
+                            if (reviewed.outfit == CharacterOutfit.Normal) normalPreviewPath = uPath;
+                            else if (reviewed.outfit == CharacterOutfit.ChefBlack) blackChefPreviewPath = uPath;
+                            else whiteChefPreviewPath = uPath;
+                        }
+                        continue;
+                    }
+
                     if (fName.StartsWith("movimientos"))
                     {
                         if (fName == "movimientos_rnormal.png") normalMovPath = uPath;
@@ -596,6 +614,7 @@ namespace VillaDelChef.Core.Editor
 
             // Transiciones AnyState -> Cocina
             var toCook = rootStateMachine.AddAnyStateTransition(stateCook);
+            toCook.canTransitionToSelf = false;
             toCook.AddCondition(AnimatorConditionMode.If, 0, "IsCooking");
             toCook.hasExitTime = false;
             toCook.duration = 0.05f;
@@ -607,6 +626,7 @@ namespace VillaDelChef.Core.Editor
 
             // Transiciones AnyState -> Think
             var toThink = rootStateMachine.AddAnyStateTransition(stateThink);
+            toThink.canTransitionToSelf = false;
             toThink.AddCondition(AnimatorConditionMode.If, 0, "IsThinking");
             toThink.hasExitTime = false;
             toThink.duration = 0.05f;
@@ -618,6 +638,7 @@ namespace VillaDelChef.Core.Editor
 
             // Triggers: Pickup, Serve, Celebrate
             var toPickup = rootStateMachine.AddAnyStateTransition(statePickup);
+            toPickup.canTransitionToSelf = false;
             toPickup.AddCondition(AnimatorConditionMode.If, 0, "Pickup");
             toPickup.hasExitTime = false;
             toPickup.duration = 0.05f;
@@ -628,6 +649,7 @@ namespace VillaDelChef.Core.Editor
             fromPickup.duration = 0.05f;
 
             var toServe = rootStateMachine.AddAnyStateTransition(stateServe);
+            toServe.canTransitionToSelf = false;
             toServe.AddCondition(AnimatorConditionMode.If, 0, "Serve");
             toServe.hasExitTime = false;
             toServe.duration = 0.05f;
@@ -638,6 +660,7 @@ namespace VillaDelChef.Core.Editor
             fromServe.duration = 0.05f;
 
             var toCelebrate = rootStateMachine.AddAnyStateTransition(stateCelebrate);
+            toCelebrate.canTransitionToSelf = false;
             toCelebrate.AddCondition(AnimatorConditionMode.If, 0, "Celebrate");
             toCelebrate.hasExitTime = false;
             toCelebrate.duration = 0.05f;

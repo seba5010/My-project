@@ -1,0 +1,41 @@
+{
+  "reviewDate": "2026-10-17",
+  "entries": [
+    {
+      "path": "Assets/_Projet/Art/Characters/Friends/andres_arica/andres_rbnormal.png",
+      "characterID": "andres_arica",
+      "outfit": 2,
+      "movement": false,
+      "approvedForLink": true,
+      "sha256": "d498d68ca16517a8fdc38467cc12c6fcaafb243e40bdcea4b7a358e931d7425f",
+      "reason": "Retrato de uniforme blanco revisado visualmente; el nombre historico no cambia."
+    },
+    {
+      "path": "Assets/_Projet/Art/Characters/Friends/juan/movimientos.png",
+      "characterID": "juan",
+      "outfit": 0,
+      "movement": true,
+      "approvedForLink": true,
+      "sha256": "0f1632261be8258013b85abfc9995b4272de448102433b09991793a6d0ab9e5d",
+      "reason": "Hoja casual gris de Juan calibrada mediante dataset_frames_individuales (64 frames exactos normalizados sin deriva)."
+    },
+    {
+      "path": "Assets/_Projet/Art/Characters/Friends/sebas/movimientos.png",
+      "characterID": "sebas",
+      "outfit": 0,
+      "movement": true,
+      "approvedForLink": true,
+      "sha256": "3ffb43427ed3635942fb7ad25033e1dddd8894733c257fc9d5e2e6dc8dd1a1a4",
+      "reason": "Hoja casual con mochila de Sebas calibrada mediante dataset_frames_individuales (64 frames exactos normalizados sin deriva)."
+    },
+    {
+      "path": "Assets/_Projet/Art/Characters/Friends/tori/movimientos.png",
+      "characterID": "tori",
+      "outfit": 0,
+      "movement": true,
+      "approvedForLink": true,
+      "sha256": "b056822c63e6c2408ce1c6a9c9a0b5916b02286a6cb95f0b6a9d5183363f0d50",
+      "reason": "Hoja casual con gorro y camisa a cuadros de Tori calibrada mediante dataset_frames_individuales (60 frames exactos normalizados sin deriva)."
+    }
+  ]
+}

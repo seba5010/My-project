@@ -19,7 +19,7 @@ MonoBehaviour:
   furnitureID: kitchen_worktop
   furnitureName: Mesón de trabajo
   category: 6
-  shopIcon: {fileID: 21300000, guid: 261f292010ded02439d3a6853b2a2cb9, type: 3}
+  shopIcon: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
   prefab:
     fileID: 0
   useExplicitCraftStation: 0
@@ -36,7 +36,7 @@ MonoBehaviour:
   sizeX: 2
   sizeY: 1
   maxDinersCapacity: 0
-  spriteFront: {fileID: 21300000, guid: 261f292010ded02439d3a6853b2a2cb9, type: 3}
+  spriteFront: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
   spriteBack: {fileID: 21300000, guid: 950904f342fa82b7712921b3326421e7, type: 3}
   spriteSideRight: {fileID: 21300000, guid: bbc0e0d750f701af8ca568dc0edcf594, type: 3}
   spriteSideLeft:

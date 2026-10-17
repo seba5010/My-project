@@ -188,6 +188,8 @@ namespace VillaDelChef.Managers
             {
                 if (c == null) continue;
                 if (!c.canAppearAsCustomer) continue;
+                // A generic mold controller does not provide this Friend's appearance.
+                if (!c.HasValidWalkAndIdle() || c.GetAnimator(CharacterOutfit.Normal, false) == null) continue;
                 if (!string.IsNullOrEmpty(playerID) && c.characterID.Equals(playerID, System.StringComparison.OrdinalIgnoreCase)) continue;
                 if (!string.IsNullOrEmpty(helperID) && c.characterID.Equals(helperID, System.StringComparison.OrdinalIgnoreCase)) continue;
                 eligible.Add(c);

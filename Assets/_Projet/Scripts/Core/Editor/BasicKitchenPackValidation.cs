@@ -34,6 +34,11 @@ namespace VillaDelChef.EditorTools
                 Check(f.spriteFront!=null&&f.spriteBack!=null&&f.spriteSideRight!=null&&f.spriteSideLeft!=null,ids[i]+": cuatro vistas");
                 Check(Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes").Any(r=>r.availableInRecipeBook&&r.requiredStation==f.craftStationType),ids[i]+": recetas disponibles");
             }
+            foreach(string id in new[]{"kitchen_worktop","kitchen_drawer_cabinet","kitchen_spice_shelf","kitchen_dish_rack","kitchen_waste_bin","kitchen_ingredient_containers"})
+            {
+                var f=Resources.Load<FurnitureSO>("Furniture/"+id);
+                Check(f!=null&&f.shopIcon!=null&&f.spriteFront!=null&&f.spriteBack!=null&&f.spriteSideRight!=null,id+": apoyo con icono y vistas enlazadas");
+            }
             foreach(var g in AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/_Projet/Art/Kitchen/BasicPack"}))
             {
                 string path=AssetDatabase.GUIDToAssetPath(g);var importer=AssetImporter.GetAtPath(path) as TextureImporter;

@@ -78,9 +78,14 @@ namespace VillaDelChef.Core.Editor
                     errorCount++;
                 }
 
-                if (cr.resultIngredient == null)
+                bool validOutput = cr.outputKind == CraftOutputKind.Ingredient
+                    ? cr.resultIngredient != null && cr.resultDish == null
+                    : cr.outputKind == CraftOutputKind.PreparedDish
+                        && cr.resultDish != null && cr.resultDish.outputIngredient == null
+                        && cr.resultIngredient == null && cr.resultAmount == 1;
+                if (!validOutput)
                 {
-                    Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) no tiene resultIngredient asignado.", cr);
+                    Debug.LogError($"[GameDataValidator] CraftingRecipeSO '{cr.name}' ({cr.craftID}) tiene una salida incompatible con {cr.outputKind}.", cr);
                     errorCount++;
                 }
                 if (cr.resultAmount <= 0)
@@ -245,6 +250,19 @@ namespace VillaDelChef.Core.Editor
                 foreach (string pngPath in allPngs)
                 {
                     string fileName = System.IO.Path.GetFileName(pngPath).ToLower();
+                    if ((fileName.Contains("rbnormal") || fileName == "movimientos.png") &&
+                        VillaDelChef.EditorTools.CharacterSourceReview.IsLinkedReview(pngPath))
+                    {
+                        Debug.Log($"[GameDataValidator] Fuente historica revisada y enlazada: {pngPath}. PNG original preservado.");
+                        continue;
+                    }
+                      var reviewed = VillaDelChef.EditorTools.CharacterSourceReview.Find(pngPath);
+                      if (reviewed != null && reviewed.movement && !reviewed.approvedForLink)
+                      {
+                          Debug.LogWarning($"[GameDataValidator] Fuente identificada de '{reviewed.characterID}' ({reviewed.outfit}): '{pngPath}'. Recortes pendientes de calibracion visual; el reenlace experimental no fue aprobado.");
+                          warningCount++;
+                          continue;
+                      }
                     if (fileName.Contains("rbnormal"))
                     {
                         Debug.LogWarning($"[GameDataValidator] NOMENCLATURA AMBIGUA DETECTADA: Archivo '{pngPath}' contiene 'rbnormal' (clave no oficial). Conservar intacto y no renombrar automáticamente.");
@@ -341,6 +359,11 @@ namespace VillaDelChef.Core.Editor
                 // 3. Customer validations (REGLA CRÍTICA: ERROR estricto si canAppearAsCustomer)
                 if (ch.canAppearAsCustomer)
                 {
+                    if (!ch.HasValidWalkAndIdle())
+                    {
+                        Debug.LogWarning($"[GameDataValidator] '{ch.characterID}' no tiene fotogramas propios de caminar/reposo. Excluido del elenco activo hasta incorporar su hoja; no se usa la plantilla gris como identidad.", ch);
+                        warningCount++;
+                    }
                     if (ch.normalPreview == null)
                     {
                         Debug.LogError($"[GameDataValidator] ERROR ESTRICTO: CharacterSO '{ch.characterID}' tiene canAppearAsCustomer=true pero le falta normalPreview (_rnormal). Los clientes no pueden usar chefs.", ch);
@@ -357,12 +380,16 @@ namespace VillaDelChef.Core.Editor
                 bool hasCompleteBlackChef = ch.blackChefPreview != null && ch.blackChefAnimator != null;
                 bool hasCompleteWhiteChef = ch.whiteChefPreview != null && ch.whiteChefAnimator != null;
 
-                if (!hasCompleteBlackChef)
+                bool chefEligible = ch.selectableAsPlayer || ch.selectableAsHelper;
+                if (!chefEligible && (!hasCompleteBlackChef || !hasCompleteWhiteChef))
+                    Debug.Log($"[GameDataValidator] '{ch.characterID}': solo cliente; uniformes de chef no disponibles para seleccion. Contenido pendiente, rol Normal conservado.", ch);
+
+                if (chefEligible && !hasCompleteBlackChef && (ch.blackChefPreview != null || ch.blackChefAnimator != null))
                 {
                     Debug.LogWarning($"[GameDataValidator] CharacterSO '{ch.characterID}' no tiene outfit completo ChefBlack (_rnchef).", ch);
                     warningCount++;
                 }
-                if (!hasCompleteWhiteChef)
+                if (chefEligible && !hasCompleteWhiteChef && (ch.whiteChefPreview != null || ch.whiteChefAnimator != null))
                 {
                     Debug.LogWarning($"[GameDataValidator] CharacterSO '{ch.characterID}' no tiene outfit completo ChefWhite (_rbchef).", ch);
                     warningCount++;

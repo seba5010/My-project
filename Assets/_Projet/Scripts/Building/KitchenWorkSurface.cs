@@ -33,10 +33,14 @@ namespace VillaDelChef.Building
         }
         public Vector3 Anchor(int slot)
         {
+            var presentation=GetComponent<KitchenFurniturePresentation>();
+            if(presentation!=null&&presentation.TryGetSurfaceAnchor(slot,Capacity,out var anchor))return anchor;
             float cell=GridManager.Instance!=null?GridManager.Instance.cellSize:1;
             float offset=((slot+0.5f)/Capacity-0.5f);
             bool vertical=rotationDegrees%180!=0;
-            return transform.position+new Vector3(vertical?0:offset*CurrentSizeX*cell,vertical?offset*CurrentSizeY*cell:0,0)+Vector3.up*(0.43f*cell);
+            // Side-view depth is projected onto the visible countertop, not the full floor footprint.
+            // A whole-cell separation would leave the rear appliance floating above the furniture.
+            return transform.position+new Vector3(vertical?0:offset*CurrentSizeX*cell,vertical?offset*0.6f*cell:0,0)+Vector3.up*(0.43f*cell);
         }
         public static KitchenWorkSurface FindAt(IList<GridObject> objects,Vector2Int pos,GridObject ignore,out int slot)
         {
