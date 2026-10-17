@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
+  m_Name: station_tostadora
+  m_EditorClassIdentifier: ''
+  furnitureID: station_tostadora
+  furnitureName: Tostadora
+  category: 5
+  shopIcon: {fileID: 21300000, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  prefab:
+    fileID: 0
+  useExplicitCraftStation: 1
+  craftStationType: 9
+  useExplicitCookingStation: 0
+  requiresWorkSurface: 1
+  workSurfaceSlots: 0
+  kitchenUtility: ''
+  allowedZones:
+  - 0
+  useKitchenModules: 1
+  kitchenModuleWidth: 1
+  kitchenModuleDepth: 1
+  sizeX: 1
+  sizeY: 1
+  maxDinersCapacity: 0
+  spriteFront: {fileID: 21300000, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteBack: {fileID: 21300002, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteSideRight: {fileID: 21300004, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteSideLeft: {fileID: 21300006, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  cost: 150
+  sellPrice: 75
+  unlockLevel: 1
+  comfortRating: 0
+  description: V4. Aparato de sobremesa; incluye base si falta un mesón. Recetario
+    exclusivo por elaboración.

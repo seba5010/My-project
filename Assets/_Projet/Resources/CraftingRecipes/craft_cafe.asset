@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
+  m_Name: craft_cafe
+  m_EditorClassIdentifier: ''
+  craftID: craft_cafe
+  recipeName: Café de filtro
+  description: V4. Receta filtrada por aparato; recogida física y transporte según
+    salida.
+  requiredStation: 10
+  icon: {fileID: 21300000, guid: b843c9ac32214ac3bbb373932bf4477e, type: 3}
+  availableInRecipeBook: 1
+  canSpoilOnStation: 0
+  collectionGraceSeconds: 0
+  craftTimeSeconds: 10
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: e1332f9e167a5e45bab939644a463d8b, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 18b75955d3d75d7290860f4a73117045, type: 2}
+    amount: 1
+  requiredToolIDs:
+  - measuring_set
+  outputKind: 1
+  resultDish: {fileID: 11400000, guid: bd3886283aad54678868c1e9664f7a91, type: 2}
+  resultIngredient:
+    fileID: 0
+  resultAmount: 1
+  experienceReward: 10
+  requiredPlayerLevel: 1

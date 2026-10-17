@@ -91,3 +91,10 @@ La propuesta de tarjetas anterior no cumple la referencia del usuario. Se reempl
 ### Producción y distribución V3 — propuesta revisable
 
 101 elaboraciones de receta, 28 conversiones y conservación contextual catalogadas; batidora y juguera tienen contratos y recetas separados. Recetas de insumos cocidos cierran cadenas a platos existentes; pino/caldo se reasignan a Cocina. Proporciones compactas y plano de cocina responden a la foto del propietario. Estado: [PREPARADO — PENDIENTE COMPILACIÓN/PLAY/VISUAL]. Se conserva arte original; faltan direcciones oficiales de dos muebles e iconos definitivos de resultados nuevos. No equivale a los resultados históricos de compilación/tests consignados en secciones anteriores.
+
+
+## Revisión V4 — instrumentos y soportes físicos, 2026-10-17
+
+Solicitud: ZIP con lógica y arte de frente/espalda/lados para instrumentos faltantes. Se agregan 23 atlas de cuatro vistas, 15 KitchenToolSO, cinco aparatos de sobremesa y seis apoyos (tres reutilizan arte existente). Los pequeños requieren KitchenWorkSurface real, con plazas y guardado por ID; se incluye base donde falta y cabe. Recetas exclusivas de tostadora/cafetera/hervidor y suministros comprables; tostadas con quemado/limpieza. Utensilios reutilizables integrados en pasos de preparación. SaveData v7 conserva números de enums e identidad al compartir coordenadas. Catálogo de producción: 105 recetas, 28 conversiones y cuatro acciones contextuales.
+
+Se conserva arte original y flujo UI aprobado. No se alteran escenas, no se hace commit/push. Validación local: sintaxis, datos, atlas y aplicación/reconstrucción de parches; Unity/Editor/Play/Android pendientes. Ver BASIC_KITCHEN_PACK_V4.md para contratos y casos de aceptación.

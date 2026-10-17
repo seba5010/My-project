@@ -289,14 +289,16 @@ namespace VillaDelChef.UI
                 }
                 else
                 {
-                    // Crear worker con WorkerSO fallback y aplicarle CharacterAppearanceController
-                    var defaultWorkerSO = Resources.Load<WorkerSO>("Workers/worker_tomas");
-                    if (defaultWorkerSO == null)
-                    {
-                        defaultWorkerSO = ScriptableObject.CreateInstance<WorkerSO>();
-                        defaultWorkerSO.workerName = helperCharacter.displayName;
-                    }
-                    WorkerManager.Instance.SpawnWorker(defaultWorkerSO, WorkerManager.Instance.initialWorkerGrid);
+                    // REGLA CANÓNICA: El ayudante SIEMPRE debe ser uno de los personajes creados (Friends pool), nunca un dummy del sistema.
+                    var helperWorkerSO = ScriptableObject.CreateInstance<WorkerSO>();
+                    helperWorkerSO.workerID = $"worker_{helperCharacter.characterID}";
+                    helperWorkerSO.workerName = helperCharacter.displayName;
+                    helperWorkerSO.movementSpeed = 3.5f;
+                    helperWorkerSO.carryCapacity = 1;
+                    helperWorkerSO.canCleanTables = true;
+                    helperWorkerSO.canCollectDishes = true;
+
+                    WorkerManager.Instance.SpawnWorker(helperWorkerSO, WorkerManager.Instance.initialWorkerGrid);
                     if (WorkerManager.Instance.activeWorkers.Count > 0)
                     {
                         var worker = WorkerManager.Instance.activeWorkers[0];

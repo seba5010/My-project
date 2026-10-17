@@ -22,7 +22,7 @@ namespace VillaDelChef.Core.Editor
         {
             GUILayout.Label("Mueble nuevo con arte direccional",EditorStyles.boldLabel);
             mixer=GUILayout.Toolbar(mixer?0:1,new[]{"Batidora","Juguera"})==0;
-            EditorGUILayout.HelpBox("Las recetas V3 ya están en Resources. Asigna los sprites oficiales del aparato para habilitar su compra y colocación. PPU 16, Point, sin compresión; oeste usa el perfil invertido.",MessageType.Info);
+            EditorGUILayout.HelpBox("Las recetas V3 ya están en Resources. V4 incluye los cinco aparatos con cuatro vistas en Resources/Furniture. Este asistente permite crear variantes adicionales. PPU 16, Point, sin compresión. Los nuevos PNG V4 incluyen dos perfiles reales.",MessageType.Info);
             front=(Sprite)EditorGUILayout.ObjectField("Frente",front,typeof(Sprite),false);
             back=(Sprite)EditorGUILayout.ObjectField("Espalda",back,typeof(Sprite),false);
             side=(Sprite)EditorGUILayout.ObjectField("Perfil",side,typeof(Sprite),false);
@@ -81,8 +81,8 @@ namespace VillaDelChef.Core.Editor
                 check(!string.IsNullOrEmpty(r.craftID)&&ids.Add(r.craftID),"Craft duplicado/sin ID: "+r.name);
                 if(r.outputKind==CraftOutputKind.PreparedDish&&r.resultDish!=null)
                 {
-                    var expected=r.requiredStation==CraftingStationType.Batidora?StationType.Batidora:StationType.Juguera;
-                    check((r.requiredStation==CraftingStationType.Batidora||r.requiredStation==CraftingStationType.Juguera)&&r.resultDish.requiredStation==expected,"Salida de bebida incompatible: "+r.name);
+                    var expected=r.requiredStation==CraftingStationType.Batidora?StationType.Batidora:r.requiredStation==CraftingStationType.Juguera?StationType.Juguera:r.requiredStation==CraftingStationType.Tostadora?StationType.Tostadora:r.requiredStation==CraftingStationType.Cafetera?StationType.Cafetera:StationType.Hervidor;
+                    check(r.resultDish.requiredStation==expected,"Salida de bebida incompatible: "+r.name);
                 }
             }
             check((int)CraftingStationType.Molino==0&&(int)CraftingStationType.CongeladorPreservacion==6&&(int)CraftingStationType.Batidora==7&&(int)CraftingStationType.Juguera==8,"Se alteraron valores persistidos de CraftingStationType");

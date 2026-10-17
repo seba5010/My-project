@@ -83,7 +83,9 @@ namespace VillaDelChef.UI
                     K.Image(button.transform,"Ingredient",37,37,55,55,reqs[index].ingredient.icon);
                 else
                 {
-                    var tool=K.Shape(button.transform,"FinalSpatula",37,37,24,48,ActionGlyph(station.Action),new Color(0.87f,0.82f,0.63f),new Color(0.53f,0.35f,0.18f));tool.rectTransform.localRotation=Quaternion.Euler(0,0,-35);
+                    var sprite=KitchenEquipment.ToolSprite(builtRecipe,station.Action,station.Object.rotationDegrees,index-(reqs!=null?reqs.Count:0));
+                    if(sprite!=null)K.Image(button.transform,"Tool",37,37,56,56,sprite);
+                    else {var tool=K.Shape(button.transform,"FinalSpatula",37,37,24,48,ActionGlyph(station.Action),new Color(0.87f,0.82f,0.63f),new Color(0.53f,0.35f,0.18f));tool.rectTransform.localRotation=Quaternion.Euler(0,0,-35);}
                 }
                 var check=K.Shape(button.transform,"CompletedCheck",60,59,31,31,KitchenGlyph.Check,new Color(0.47f,0.8f,0.16f));checks.Add(check);
             }

@@ -13,10 +13,7 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: af3860d56470ea540997303c5c01c829
-    type: 3
+  m_Script: {fileID: 11500000, guid: af3860d56470ea540997303c5c01c829, type: 3}
   m_Name: craft_bebida_manzana
   m_EditorClassIdentifier: ''
   craftID: craft_bebida_manzana
@@ -24,22 +21,13 @@ MonoBehaviour:
   description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
     cuando no existe sprite propio.
   requiredStation: 8
-  icon:
-    fileID: 21300000
-    guid: 053b1536ade995e4e8e797bb20f4c25e
-    type: 3
+  icon: {fileID: 21300000, guid: 053b1536ade995e4e8e797bb20f4c25e, type: 3}
   craftTimeSeconds: 6
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 1dc050d55d313a341b34f6e9bbdf6301
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 1dc050d55d313a341b34f6e9bbdf6301, type: 2}
     amount: 2
   outputKind: 1
-  resultDish:
-    fileID: 11400000
-    guid: 5277e40980b853b493c4140d4891ae14
-    type: 2
+  resultDish: {fileID: 11400000, guid: 34521680b74b2b542afcdfae9a3c5c03, type: 2}
   resultIngredient:
     fileID: 0
   resultAmount: 1

@@ -50,7 +50,7 @@ namespace VillaDelChef.Cooking
         public bool IsPreparingAtStation { get; private set; }
         // Each ingredient is an explicit bubble; a final utensil bubble completes preparation.
         public int PreparationStepCount => (currentRecipe != null && currentRecipe.requiredIngredients != null
-            ? currentRecipe.requiredIngredients.Count : 0) + 1;
+            ? currentRecipe.requiredIngredients.Count : 0) + Mathf.Max(1,KitchenEquipment.Required(currentRecipe!=null?currentRecipe.requiredToolIDs:null,Action).Count);
         public float GraceSeconds => savedGraceSeconds > 0 ? savedGraceSeconds : CookingRules.GracePeriod(totalCookTime, currentRecipe != null ? currentRecipe.collectionGraceSeconds : 0f);
         public static List<CookingStation> allActiveStations = new List<CookingStation>();
         public static List<CookingStation> activeStations => allActiveStations;
@@ -140,6 +140,7 @@ namespace VillaDelChef.Cooking
         {
             reason = "";
             if (recipe == null || currentState != StationState.Idle) reason = "Estación ocupada";
+            else if(!KitchenEquipment.Check(recipe.requiredToolIDs,Action,out reason)){}
             else if (!ProductionRecipeValidation.Valid(recipe)) reason="Receta incompleta";
             else if (!ProductionProfiles.CanCook(stationType,recipe.requiredStation)) reason = "Esta receta necesita otra estación";
             else if (RecipeManager.Instance == null || !RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID)) reason = "Receta bloqueada";
@@ -174,9 +175,10 @@ namespace VillaDelChef.Cooking
         {
             if (actor != TaskOwner || currentState != StationState.Preparing || PreparationStep < PreparationStepCount) return false;
             // Revalidate after travel/prep; other stations may have consumed the stock.
-            if (!ProductionRecipeValidation.Valid(currentRecipe) || !ProductionProfiles.CanCook(stationType,currentRecipe.requiredStation) || RecipeManager.Instance == null ||
+            if (!ProductionRecipeValidation.Valid(currentRecipe) || !KitchenEquipment.Check(currentRecipe.requiredToolIDs,Action,out _) || !ProductionProfiles.CanCook(stationType,currentRecipe.requiredStation) || RecipeManager.Instance == null ||
                 !RecipeManager.Instance.IsRecipeUnlocked(currentRecipe.recipeID) || InventoryManager.Instance == null ||
                 !InventoryManager.Instance.ConsumeIngredients(currentRecipe.requiredIngredients)) return false;
+            KitchenEquipment.RecordUse(currentRecipe.requiredToolIDs,Action);
             totalCookTime = CookingRules.EffectiveCookTime(currentRecipe.cookTimeSeconds, RecipeManager.Instance.GetMasteryStars(currentRecipe.recipeID));
             currentCookTimer = 0f; readyElapsed = 0f; savedGraceSeconds = CookingRules.GracePeriod(totalCookTime, currentRecipe.collectionGraceSeconds);
             currentState = StationState.Cooking; TaskOwner = null; IsPreparingAtStation = false;
@@ -216,6 +218,7 @@ namespace VillaDelChef.Cooking
         {
             if (TaskOwner != actor || currentState != StationState.Cleaning) return false;
             if (finishedDish != null) Destroy(finishedDish.gameObject);
+            if(Save.SaveManager.Instance?.CurrentSave!=null)Save.SaveManager.Instance.CurrentSave.kitchenWasteCount++;
             finishedDish = null; ResetStation(); return true;
         }
         public void ReleaseTask(KitchenActor actor)
@@ -298,7 +301,7 @@ namespace VillaDelChef.Cooking
                 // Preparation has not consumed ingredients. It safely cancels on reload.
                 if (s == null || s.currentRecipe == null || s.currentState == StationState.Idle || s.currentState == StationState.Preparing) continue;
                 data.activeCookingStations.Add(new Save.CookingStationSaveEntry {
-                    stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}", gridX = s.gridPosition.x, gridY = s.gridPosition.y,
+                    instanceID = s.instanceID, stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}", gridX = s.gridPosition.x, gridY = s.gridPosition.y,
                     currentRecipeID = s.currentRecipe.recipeID, currentTimer = s.currentCookTimer, totalTimer = s.totalCookTime,
                     isCooking = s.currentState == StationState.Cooking, isReadyToCollect = s.currentState == StationState.DishReady,
                     isBurnt = s.currentState == StationState.Burnt || s.currentState == StationState.Cleaning,
@@ -311,7 +314,7 @@ namespace VillaDelChef.Cooking
         public void RestoreStationState(Save.SaveData data)
         {
             if (data?.activeCookingStations == null || currentState != StationState.Idle) return;
-            var e = data.activeCookingStations.Find(x => x != null && x.gridX == gridPosition.x && x.gridY == gridPosition.y);
+            var e = data.activeCookingStations.Find(x => x != null && (!string.IsNullOrEmpty(x.instanceID)?x.instanceID==instanceID:x.gridX == gridPosition.x && x.gridY == gridPosition.y));
             if (e == null || string.IsNullOrEmpty(e.currentRecipeID)) return;
             var recipe = Resources.Load<RecipeSO>($"Recipes/{e.currentRecipeID}");
             if (recipe == null || !ProductionProfiles.CanCook(stationType,recipe.requiredStation)) return;

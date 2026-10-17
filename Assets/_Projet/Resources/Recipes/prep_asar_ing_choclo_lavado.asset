@@ -13,39 +13,24 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: prep_asar_ing_choclo_lavado
   m_EditorClassIdentifier: ''
   recipeID: prep_asar_ing_choclo_lavado
   recipeName: Preparar Choclo Asado a las Brasas
-  icon: &id001
-    fileID: 21300000
-    guid: 2d8624e57cc9421fac131f18a7d3fb57
-    type: 3
-  cookingPhaseSprite:
-    fileID: 21300000
-    guid: 542b10f334b04979b9ad7cdce5a946c2
-    type: 3
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: 2d8624e57cc9421fac131f18a7d3fb57, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 542b10f334b04979b9ad7cdce5a946c2, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 2d8624e57cc9421fac131f18a7d3fb57, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 50b133f8b51649f98ebd6d99635ea1d4
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 50b133f8b51649f98ebd6d99635ea1d4, type: 2}
     amount: 1
   cookTimeSeconds: 8
   collectionGraceSeconds: 0
   canSpoilOnStation: 1
-  outputIngredient:
-    fileID: 11400000
-    guid: 2d1da41057654a5b9963c8e2e162c84c
-    type: 2
+  outputIngredient: {fileID: 11400000, guid: 2d1da41057654a5b9963c8e2e162c84c, type: 2}
   outputAmount: 1
   sellPrice: 0
   experienceReward: 5

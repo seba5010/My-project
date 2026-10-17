@@ -28,16 +28,18 @@ namespace VillaDelChef.EditorTests
         public void CustomRadioInitializesCleanlyWithoutCrashing()
         {
             var go = new GameObject("CustomRadioTest");
-            var radio = go.AddComponent<CustomRadioManager>();
-
-            Assert.IsNotNull(radio.MusicDirectory);
-            Assert.GreaterOrEqual(radio.TrackCount, 0);
-            Assert.AreEqual(0.85f, radio.Volume, 0.05f);
-
-            radio.SetVolume(0.5f);
-            Assert.AreEqual(0.5f, radio.Volume, 0.01f);
-
-            Object.DestroyImmediate(go);
+            try
+            {
+                var radio = go.AddComponent<CustomRadioManager>();
+                // EditMode does not invoke Awake for this runtime component.
+                go.SendMessage("Awake", SendMessageOptions.RequireReceiver);
+                Assert.IsNotNull(radio.MusicDirectory);
+                Assert.GreaterOrEqual(radio.TrackCount, 0);
+                Assert.AreEqual(0.85f, radio.Volume, 0.05f);
+                radio.SetVolume(0.5f);
+                Assert.AreEqual(0.5f, radio.Volume, 0.01f);
+            }
+            finally { Object.DestroyImmediate(go); }
         }
     }
 }

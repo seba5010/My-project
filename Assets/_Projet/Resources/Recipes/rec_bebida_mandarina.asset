@@ -13,28 +13,19 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: rec_bebida_mandarina
   m_EditorClassIdentifier: ''
   recipeID: rec_bebida_mandarina
   recipeName: Jugo de Mandarina
-  icon: &id001
-    fileID: 21300000
-    guid: bbed67ae18622d244829051d476b9552
-    type: 3
-  cookingPhaseSprite: *id001
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: bbed67ae18622d244829051d476b9552, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: bbed67ae18622d244829051d476b9552, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: bbed67ae18622d244829051d476b9552, type: 3}
   category: 2
   rarity: 0
   requiredStation: 13
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 70b9463c112953744883cc8abdf2eaad
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 70b9463c112953744883cc8abdf2eaad, type: 2}
     amount: 2
   cookTimeSeconds: 6
   collectionGraceSeconds: 0

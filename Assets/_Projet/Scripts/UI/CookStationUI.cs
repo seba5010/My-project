@@ -51,47 +51,71 @@ namespace VillaDelChef.UI
         private void StockChanged(string id,int amount)=>refreshPending=true;
         private void LevelChanged(int level)=>refreshPending=true;
         private void ColdChanged()=>refreshPending=true;
-        public void EnsureLayoutIntegrity(){if(Application.isPlaying&&view==null)BuildReferenceView();}
+        private void Start()
+        {
+            EnsureLayoutIntegrity();
+            Close();
+        }
+        public void EnsureLayoutIntegrity()
+        {
+            if (Application.isPlaying && view == null) BuildReferenceView();
+            if (view != null && targetStation == null && targetAppliance == null) view.SetActive(false);
+        }
         private void BuildReferenceView()
         {
-            var legacy=panelRoot;
-            // The new Canvas is independent so a hidden old dialog cannot disable it through a CanvasGroup.
-            view=new GameObject("CookingReferenceOverlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
-            var canvas=view.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=1900;
-            var scaler=view.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1350,727);scaler.matchWidthOrHeight=0.5f;
-            var shade=K.Shape(view.transform,"RestaurantDim",0,0,1,1,KitchenGlyph.Rounded,new Color(0,0,0,0.55f));
-            var shadeRect=shade.rectTransform;shadeRect.anchorMin=Vector2.zero;shadeRect.anchorMax=Vector2.one;shadeRect.offsetMin=shadeRect.offsetMax=Vector2.zero;shade.raycastTarget=true;shade.radius=0;
-            artboard=K.Rect(view.transform,"ReferenceComposition",0,0,1350,727);artboard.anchorMin=artboard.anchorMax=new Vector2(0.5f,0.5f);artboard.anchoredPosition=Vector2.zero;
-            BuildHeader();BuildGuide();
-            ingredients=K.Rect(artboard,"IngredientsLeft",675,363.5f,1350,727);
-            // The existing station sprite is shown behind the large finished dish, as in the capture.
-            K.Shape(artboard,"ApplianceShadow",660,466,350,58,KitchenGlyph.Disc,new Color(0,0,0,0.3f));
-            stationImage=K.Image(artboard,"SelectedAppliance",667,395,385,290,null);
-            dishImage=K.Image(artboard,"LargeFinishedDish",652,327,370,225,null);
-            var output=K.Shape(artboard,"OutputArrow",888,375,90,54,KitchenGlyph.Arrow,new Color(0.67f,0.86f,0.94f),new Color(0.33f,0.57f,0.7f));output.gameObject.AddComponent<Shadow>().effectDistance=new Vector2(2,-3);
-            recipeDetail=K.Rect(artboard,"MasteryAndRewardsRight",675,363.5f,1350,727);
-            var down=K.Shape(artboard,"StartArrow",710,446,94,48,KitchenGlyph.Arrow,K.Gold,new Color(1,0.67f,0.12f));down.rectTransform.localRotation=Quaternion.Euler(0,0,-90);
-            K.Shape(artboard,"ClockDarkRim",496,516,86,86,KitchenGlyph.Disc,new Color(0.16f,0.19f,0.2f));
-            K.Shape(artboard,"ClockSilverRim",496,516,76,76,KitchenGlyph.Disc,new Color(0.94f,0.98f,0.97f));
-            K.Shape(artboard,"ClockFace",496,516,65,65,KitchenGlyph.Disc,new Color(0.23f,0.52f,0.68f),new Color(0.03f,0.17f,0.31f));
-            var hand=K.Shape(artboard,"ClockHand1",496,504,3,25,KitchenGlyph.Rounded,Color.white);hand.radius=0;
-            K.Shape(artboard,"ClockHand2",504,516,18,3,KitchenGlyph.Rounded,Color.white).radius=0;
-            clock=K.Text(artboard,"CookDuration",496,550,132,30,"",22,new Color(0.76f,0.92f,1));
-            K.Shape(artboard,"StartGoldRim",718,516,361,83,KitchenGlyph.Rounded,K.Gold,new Color(0.92f,0.65f,0.12f)).radius=22;
-            K.Shape(artboard,"StartLightRim",718,513,344,66,KitchenGlyph.Rounded,new Color(0.93f,1,0.57f)).radius=17;
-            start=K.Button(artboard,"StartRecipe",718,514,332,58,"",BeginSelected,new Color(0.77f,0.94f,0.4f),new Color(0.52f,0.76f,0.25f));
-            startLabel=K.Text(start.transform,"StartLabel",166,29,316,54,"¡Comenzar!",38,new Color(0.25f,0.39f,0.1f),false);
-            K.Button(artboard,"ChooseChef",610,583,175,33,"Chef",()=>SelectActor(false),new Color(0.96f,0.94f,0.8f),new Color(0.73f,0.72f,0.59f));
-            K.Button(artboard,"ChooseHelper",802,583,175,33,"Ayudante",()=>SelectActor(true),new Color(0.96f,0.94f,0.8f),new Color(0.73f,0.72f,0.59f));
-            selectionText=K.Text(artboard,"ActorSelection",710,611,470,25,"",15,K.Cream);
-            BuildRecipeStrip();
-            if(legacy!=null)
+            var legacy = panelRoot;
+            try
             {
-                if(legacy==gameObject || transform.IsChildOf(legacy.transform))
-                {var group=legacy.GetComponent<CanvasGroup>()??legacy.AddComponent<CanvasGroup>();group.alpha=0;group.blocksRaycasts=false;group.interactable=false;}
-                else legacy.SetActive(false);
+                // The new Canvas is independent so a hidden old dialog cannot disable it through a CanvasGroup.
+                view = new GameObject("CookingReferenceOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+                var canvas = view.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 1900;
+                var scaler = view.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1350, 727); scaler.matchWidthOrHeight = 0.5f;
+                var shade = K.Shape(view.transform, "RestaurantDim", 0, 0, 1, 1, KitchenGlyph.Rounded, new Color(0, 0, 0, 0.55f));
+                var shadeRect = shade.rectTransform; shadeRect.anchorMin = Vector2.zero; shadeRect.anchorMax = Vector2.one; shadeRect.offsetMin = shadeRect.offsetMax = Vector2.zero; shade.raycastTarget = true; shade.radius = 0;
+                artboard = K.Rect(view.transform, "ReferenceComposition", 0, 0, 1350, 727); artboard.anchorMin = artboard.anchorMax = new Vector2(0.5f, 0.5f); artboard.anchoredPosition = Vector2.zero;
+                BuildHeader(); BuildGuide();
+                ingredients = K.Rect(artboard, "IngredientsLeft", 675, 363.5f, 1350, 727);
+                // The existing station sprite is shown behind the large finished dish, as in the capture.
+                K.Shape(artboard, "ApplianceShadow", 660, 466, 350, 58, KitchenGlyph.Disc, new Color(0, 0, 0, 0.3f));
+                stationImage = K.Image(artboard, "SelectedAppliance", 667, 395, 385, 290, null);
+                dishImage = K.Image(artboard, "LargeFinishedDish", 652, 327, 370, 225, null);
+                var output = K.Shape(artboard, "OutputArrow", 888, 375, 90, 54, KitchenGlyph.Arrow, new Color(0.67f, 0.86f, 0.94f), new Color(0.33f, 0.57f, 0.7f)); output.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -3);
+                recipeDetail = K.Rect(artboard, "MasteryAndRewardsRight", 675, 363.5f, 1350, 727);
+                var down = K.Shape(artboard, "StartArrow", 710, 446, 94, 48, KitchenGlyph.Arrow, K.Gold, new Color(1, 0.67f, 0.12f)); down.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+                K.Shape(artboard, "ClockDarkRim", 496, 516, 86, 86, KitchenGlyph.Disc, new Color(0.16f, 0.19f, 0.2f));
+                K.Shape(artboard, "ClockSilverRim", 496, 516, 76, 76, KitchenGlyph.Disc, new Color(0.94f, 0.98f, 0.97f));
+                K.Shape(artboard, "ClockFace", 496, 516, 65, 65, KitchenGlyph.Disc, new Color(0.23f, 0.52f, 0.68f), new Color(0.03f, 0.17f, 0.31f));
+                var hand = K.Shape(artboard, "ClockHand1", 496, 504, 3, 25, KitchenGlyph.Rounded, Color.white); hand.radius = 0;
+                K.Shape(artboard, "ClockHand2", 504, 516, 18, 3, KitchenGlyph.Rounded, Color.white).radius = 0;
+                clock = K.Text(artboard, "CookDuration", 496, 550, 132, 30, "", 22, new Color(0.76f, 0.92f, 1));
+                K.Shape(artboard, "StartGoldRim", 718, 516, 361, 83, KitchenGlyph.Rounded, K.Gold, new Color(0.92f, 0.65f, 0.12f)).radius = 22;
+                K.Shape(artboard, "StartLightRim", 718, 513, 344, 66, KitchenGlyph.Rounded, new Color(0.93f, 1, 0.57f)).radius = 17;
+                start = K.Button(artboard, "StartRecipe", 718, 514, 332, 58, "", BeginSelected, new Color(0.77f, 0.94f, 0.4f), new Color(0.52f, 0.76f, 0.25f));
+                startLabel = K.Text(start.transform, "StartLabel", 166, 29, 316, 54, "¡Comenzar!", 38, new Color(0.25f, 0.39f, 0.1f), false);
+                K.Button(artboard, "ChooseChef", 610, 583, 175, 33, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
+                K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
+                selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, K.Cream);
+                BuildRecipeStrip();
+                if (legacy != null)
+                {
+                    if (legacy == gameObject || transform.IsChildOf(legacy.transform))
+                    {
+                        var group = legacy.GetComponent<CanvasGroup>();
+                        if (group == null) group = legacy.AddComponent<CanvasGroup>();
+                        group.alpha = 0; group.blocksRaycasts = false; group.interactable = false;
+                    }
+                    else legacy.SetActive(false);
+                }
             }
-            panelRoot=view;view.SetActive(false);
+            catch (System.Exception ex)
+            {
+                Debug.LogError($"[CookStationUI] Error al inicializar panel de cocina: {ex}", this);
+            }
+            finally
+            {
+                panelRoot = view;
+                if (view != null) view.SetActive(false);
+            }
         }
         private void BuildHeader()
         {
@@ -112,6 +136,7 @@ namespace VillaDelChef.UI
             guideText=K.Text(guide,"GuideWords",1067,172,445,104,"Elige una receta. Luego prepara sus ingredientes sobre la estación.",23,new Color(0.18f,0.34f,0.39f),false);
             K.Shape(guide,"PortraitRim",755,162,117,117,KitchenGlyph.Disc,new Color(0.99f,0.95f,0.77f));
             var disc=K.Shape(guide,"PortraitMask",755,162,102,102,KitchenGlyph.Disc,new Color(0.3f,0.46f,0.44f));
+            if (disc.gameObject.GetComponent<CanvasRenderer>() == null) disc.gameObject.AddComponent<CanvasRenderer>();
             var mask=disc.gameObject.AddComponent<Mask>();mask.showMaskGraphic=true;
             portrait=K.Image(disc.transform,"Portrait",51,51,102,102,null);
             portraitFallback=K.Text(disc.transform,"PortraitFallback",51,51,96,72,"Chef",22,K.Cream).transform;

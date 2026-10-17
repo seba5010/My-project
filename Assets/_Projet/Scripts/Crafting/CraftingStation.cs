@@ -14,7 +14,8 @@ namespace VillaDelChef.Crafting
     {
         Idle,
         Crafting,
-        ReadyToCollect
+        ReadyToCollect,
+        Burnt
     }
 
     public class CraftingStation : GridObject, IInteractable
@@ -35,6 +36,10 @@ namespace VillaDelChef.Crafting
         public CraftingRecipeSO currentRecipe;
         public float currentCraftTimer = 0f;
         public float totalCraftTime = 0f;
+        public float readyElapsed;
+        public float savedGraceSeconds;
+        public float GraceSeconds=>savedGraceSeconds>0?savedGraceSeconds:VillaDelChef.Cooking.CookingRules.GracePeriod(totalCraftTime,currentRecipe!=null?currentRecipe.collectionGraceSeconds:0);
+        public bool CanSpoil=>currentRecipe!=null&&currentRecipe.canSpoilOnStation;
         public long craftStartTimestampUTC = 0;
         public long craftFinishTimestampUTC = 0;
 
@@ -57,6 +62,12 @@ namespace VillaDelChef.Crafting
 
         public void TickCrafting(float deltaSeconds, long nowUtc)
         {
+            if(currentState==CraftingState.ReadyToCollect&&CanSpoil)
+            {
+                readyElapsed+=Mathf.Max(0,deltaSeconds);
+                if(readyElapsed>=GraceSeconds){currentState=CraftingState.Burnt;UpdateVisuals();CraftingManager.Instance?.SaveToCurrentSave();}
+                return;
+            }
             if (currentState == CraftingState.Crafting)
             {
                 if (craftFinishTimestampUTC > 0 && nowUtc >= craftFinishTimestampUTC)
@@ -83,6 +94,8 @@ namespace VillaDelChef.Crafting
         internal bool StartCraftingImmediate(CraftingRecipeSO recipe)
         {
             if (currentState != CraftingState.Idle || recipe == null || !recipe.availableInRecipeBook) return false;
+
+            if(!VillaDelChef.Cooking.KitchenEquipment.Check(recipe.requiredToolIDs,VillaDelChef.Cooking.ProductionProfiles.ForCraft(stationType),out _))return false;
 
             // R13: Validar contratos completos de la receta antes de cualquier mutación de estado
             if (string.IsNullOrEmpty(recipe.craftID))
@@ -142,7 +155,7 @@ namespace VillaDelChef.Crafting
 
             currentRecipe = recipe;
             totalCraftTime = VillaDelChef.Cooking.CookingRules.EffectiveCookTime(recipe.craftTimeSeconds,RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars("craft:"+recipe.craftID):0);
-            currentCraftTimer = 0f;
+            currentCraftTimer = 0f;readyElapsed=0;savedGraceSeconds=0;
             currentState = CraftingState.Crafting;
 
             long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -158,6 +171,7 @@ namespace VillaDelChef.Crafting
 
         public void OnCraftFinished()
         {
+            readyElapsed=Mathf.Max(0,System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()-craftFinishTimestampUTC);
             currentState = CraftingState.ReadyToCollect;
             currentCraftTimer = totalCraftTime;
 
@@ -227,6 +241,13 @@ namespace VillaDelChef.Crafting
             GameEvents.TriggerCraftCollected(this,r,1);GameEvents.TriggerQuestProgressMade(QuestType.CraftItems,r.craftID,1);CraftingManager.Instance?.SaveToCurrentSave();return dish;
         }
 
+        internal bool DiscardBurnt()
+        {
+            if(currentState!=CraftingState.Burnt)return false;
+            currentRecipe=null;currentState=CraftingState.Idle;currentCraftTimer=totalCraftTime=readyElapsed=savedGraceSeconds=0;craftStartTimestampUTC=craftFinishTimestampUTC=0;
+            var save=Save.SaveManager.Instance?.CurrentSave;if(save!=null)save.kitchenWasteCount++;
+            UpdateVisuals();CraftingManager.Instance?.SaveToCurrentSave();return true;
+        }
         public void SpeedUpInstantly()
         {
             if (currentState == CraftingState.Crafting)

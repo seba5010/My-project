@@ -1,20 +1,22 @@
-# Catálogo de elaboración — Villa del Chef V3
+# Catálogo de elaboración — Villa del Chef V4
 
 Fuente: `seba5010/My-project`, commit `499c87b676c56843599fd007056c62cbcaeec37f`, más los assets nuevos preparados en esta revisión. No es un catálogo gastronómico supuesto: los ingredientes se resolvieron desde sus GUID de Unity.
 
 ## Cobertura y disponibilidad
 
-Base revisada: 24 platos, 31 crafteos y 107 ingredientes. Resultado preparado: **101 elaboraciones de receta**, **28 conversiones adicionales** y 4 tipos de acción contextual de conservación. Se añaden 2 insumos y 3 definiciones de bebida para la salida del crafteo; esas definiciones no se cuentan dos veces como otra forma de cocinar.
+Base revisada: 24 platos, 31 crafteos y 107 ingredientes. Resultado preparado: **105 elaboraciones de receta**, **28 conversiones adicionales** y 4 tipos de acción contextual de conservación. Se añaden 6 insumos y 6 definiciones de platos/bebidas respecto de la base; esas definiciones de salida no se cuentan dos veces como otra forma de cocinar.
 
-“Se puede elaborar” significa que existe una receta o transformación configurada; en partida exige nivel, stock exacto, aparato colocado y ruta accesible. Batidora y juguera necesitan sus sprites direccionales para crear sus muebles. No se ha ejecutado Unity aquí.
+“Se puede elaborar” significa que existe una receta o transformación configurada; en partida exige nivel, stock exacto, aparato colocado y ruta accesible. Los cinco aparatos nuevos incluyen sprites de frente, espalda y ambos perfiles y requieren un mesón físico. Los utensilios se reutilizan en los pasos de preparación. No se ha ejecutado Unity aquí.
 
 | Aparato / menú | Elaboraciones de receta |
 | --- | ---: |
 | Batidora | 2 |
+| Cafetera | 1 |
 | Cocina | 19 |
 | Congelador | 3 |
 | Fregadero | 5 |
 | Freidora | 13 |
+| Hervidor | 2 |
 | Horno / Horno industrial | 7 |
 | Juguera | 3 |
 | Marmita dulce | 2 |
@@ -23,8 +25,9 @@ Base revisada: 24 platos, 31 crafteos y 107 ingredientes. Resultado preparado: *
 | Parrilla | 20 |
 | Prensa láctea | 1 |
 | Procesador | 20 |
+| Tostadora | 1 |
 
-Cafetera y mesa de preparación genérica: código compatible, sin recetas finales asignadas en la base actual. La mesa de amasado y el procesador sí tienen sus propios recetarios. No se inventó disponibilidad de granos de café.
+La cafetera recibe café de filtro; la tostadora, tostadas; el hervidor, agua hervida e infusión. Los contenedores permiten comprar agua potable, café molido y té. La mesa de preparación genérica sigue sin un menú final propio; amasado y procesador sí conservan sus recetarios.
 
 ## Cadenas que ya quedan expresadas
 
@@ -54,23 +57,29 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 
 | Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Batir Mezcla de Chocolate `craft_mezcla_chocolate` | 1 × Mezcla de Repostería [ing_mezcla_reposteria; Molido/procesado] + 1 × Chocolate Dulce [ing_chocolate; Entero/crudo] | Mezcla de Queque de Chocolate [ing_mezcla_chocolate; Molido/procesado] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Batir Mezcla de Repostería `craft_mezcla_reposteria` | 1 × Harina Sin Polvos de Hornear [ing_flour; Entero/crudo] + 1 × Huevo de Granja [ing_egg; Entero/crudo] + 1 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Mezcla de Repostería [ing_mezcla_reposteria; Molido/procesado] | 1 | 8 | 1 | Inventario | Nueva V3 |
+| Batir Mezcla de Chocolate `craft_mezcla_chocolate` | 1 × Mezcla de Repostería [ing_mezcla_reposteria; Molido/procesado] + 1 × Chocolate Dulce [ing_chocolate; Entero/crudo] | Mezcla de Queque de Chocolate [ing_mezcla_chocolate; Molido/procesado] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Batir Mezcla de Repostería `craft_mezcla_reposteria` | 1 × Harina Sin Polvos de Hornear [ing_flour; Entero/crudo] + 1 × Huevo de Granja [ing_egg; Entero/crudo] + 1 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Mezcla de Repostería [ing_mezcla_reposteria; Molido/procesado] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+
+### Cafetera
+
+| Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Café de filtro `craft_cafe` | 1 × Agua potable [ing_agua_potable; Entero/crudo] + 1 × Café molido [ing_cafe_molido; Entero/crudo] | Café de filtro | 1 | 10 | 1 | Mesón de servicio | Nueva V3/V4 |
 
 ### Cocina
 
 | Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Preparar Pulpa de Cerdo Cocida `prep_cocer_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Pulpa de Cerdo Cocida [ing_cerdo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Presa de Pollo Cocida en Caldo `prep_cocer_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Presa de Pollo Cocida en Caldo [ing_pollo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Vacuno Cocido de Olla `prep_cocer_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Vacuno Cocido de Olla [ing_vacuno_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Choclo Cocido Tierno `prep_cocer_ing_choclo` | 1 × Choclo Tierno [ing_choclo; Entero/crudo] | Choclo Cocido Tierno [ing_choclo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Choclo Cocido Tierno `prep_cocer_ing_choclo_lavado` | 1 × Choclo Tierno Lavado [ing_choclo_lavado; Lavado] | Choclo Cocido Tierno [ing_choclo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Huevo Duro Cocido `prep_cocer_ing_egg` | 1 × Huevo de Granja [ing_egg; Entero/crudo] | Huevo Duro Cocido [ing_huevo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Vacuno Cocido de Olla `prep_cocer_ing_meat` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] | Vacuno Cocido de Olla [ing_vacuno_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Papa Cocida de Olla `prep_cocer_ing_potato` | 1 × Papa de Campo [ing_potato; Entero/crudo] | Papa Cocida de Olla [ing_papa_cocida; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Salmón Cocido al Vapor `prep_cocer_ing_salmon` | 1 × Salmón Fresco [ing_salmon; Entero/crudo] | Salmón Cocido al Vapor [ing_salmon_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Vienesa Cocida en Agua `prep_cocer_ing_vienesa` | 1 × Salchicha Vienesa Sureña [ing_vienesa; Entero/crudo] | Vienesa Cocida en Agua [ing_vienesa_cocida; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
+| Preparar Pulpa de Cerdo Cocida `prep_cocer_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Pulpa de Cerdo Cocida [ing_cerdo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Presa de Pollo Cocida en Caldo `prep_cocer_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Presa de Pollo Cocida en Caldo [ing_pollo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Vacuno Cocido de Olla `prep_cocer_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Vacuno Cocido de Olla [ing_vacuno_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Choclo Cocido Tierno `prep_cocer_ing_choclo` | 1 × Choclo Tierno [ing_choclo; Entero/crudo] | Choclo Cocido Tierno [ing_choclo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Choclo Cocido Tierno `prep_cocer_ing_choclo_lavado` | 1 × Choclo Tierno Lavado [ing_choclo_lavado; Lavado] | Choclo Cocido Tierno [ing_choclo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Huevo Duro Cocido `prep_cocer_ing_egg` | 1 × Huevo de Granja [ing_egg; Entero/crudo] | Huevo Duro Cocido [ing_huevo_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Vacuno Cocido de Olla `prep_cocer_ing_meat` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] | Vacuno Cocido de Olla [ing_vacuno_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Papa Cocida de Olla `prep_cocer_ing_potato` | 1 × Papa de Campo [ing_potato; Entero/crudo] | Papa Cocida de Olla [ing_papa_cocida; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Salmón Cocido al Vapor `prep_cocer_ing_salmon` | 1 × Salmón Fresco [ing_salmon; Entero/crudo] | Salmón Cocido al Vapor [ing_salmon_cocido; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Vienesa Cocida en Agua `prep_cocer_ing_vienesa` | 1 × Salchicha Vienesa Sureña [ing_vienesa; Entero/crudo] | Vienesa Cocida en Agua [ing_vienesa_cocida; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
 | Caldo Concentrado de Campo `prep_elaborar_craft_caldo` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] + 1 × Cebolla Criolla [ing_cebolla; Entero/crudo] | Caldo Concentrado de Campo [ing_caldo; Cocinado final] | 2 | 12 | 1 | Inventario | Migrada desde Procesador |
 | Pino Tradicional Chileno `prep_elaborar_craft_pino` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] + 1 × Cebolla Criolla Picada [ing_cebolla_picada; Pelado/cortado] | Pino Tradicional Chileno [ing_pino_carne; Cocinado final] | 2 | 10 | 1 | Inventario | Migrada desde Procesador |
 | Cazuela de Campo Tradicional `rec_cazuela` | 1 × Vacuno Cocido de Olla [ing_vacuno_cocido; Cocinado final] + 1 × Papa Cocida de Olla [ing_papa_cocida; Cocinado final] + 1 × Choclo Cocido Tierno [ing_choclo_cocido; Cocinado final] + 1 × Zapallo Camote [ing_zapallo; Entero/crudo] + 1 × Arroz Blanco Graneado [ing_arroz; Entero/crudo] | Cazuela de Campo Tradicional | 1 | 18 | 1 | Mesón de servicio | Repositorio base |
@@ -103,19 +112,26 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 
 | Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Preparar Chicharrón de Cerdo Frito `prep_freir_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Chicharrón de Cerdo Frito [ing_cerdo_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Pollo Frito Crujiente `prep_freir_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Pollo Frito Crujiente [ing_pollo_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Tiras de Vacuno Salteadas / Fritas `prep_freir_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Tiras de Vacuno Salteadas / Fritas [ing_vacuno_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Sofrito de Cebolla Frita `prep_freir_ing_cebolla` | 1 × Cebolla Criolla [ing_cebolla; Entero/crudo] | Sofrito de Cebolla Frita [ing_cebolla_frita; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Huevo Frito a la Sartén `prep_freir_ing_egg` | 1 × Huevo de Granja [ing_egg; Entero/crudo] | Huevo Frito a la Sartén [ing_huevo_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Tiras de Vacuno Salteadas / Fritas `prep_freir_ing_meat` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] | Tiras de Vacuno Salteadas / Fritas [ing_vacuno_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Papas Fritas Crujientes `prep_freir_ing_potato` | 1 × Papa de Campo [ing_potato; Entero/crudo] | Papas Fritas Crujientes [ing_papa_frita; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Pescado Frito Crocante `prep_freir_ing_salmon` | 1 × Salmón Fresco [ing_salmon; Entero/crudo] | Pescado Frito Crocante [ing_pescado_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Vienesa Frita Dorada `prep_freir_ing_vienesa` | 1 × Salchicha Vienesa Sureña [ing_vienesa; Entero/crudo] | Vienesa Frita Dorada [ing_vienesa_frita; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
+| Preparar Chicharrón de Cerdo Frito `prep_freir_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Chicharrón de Cerdo Frito [ing_cerdo_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Pollo Frito Crujiente `prep_freir_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Pollo Frito Crujiente [ing_pollo_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Tiras de Vacuno Salteadas / Fritas `prep_freir_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Tiras de Vacuno Salteadas / Fritas [ing_vacuno_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Sofrito de Cebolla Frita `prep_freir_ing_cebolla` | 1 × Cebolla Criolla [ing_cebolla; Entero/crudo] | Sofrito de Cebolla Frita [ing_cebolla_frita; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Huevo Frito a la Sartén `prep_freir_ing_egg` | 1 × Huevo de Granja [ing_egg; Entero/crudo] | Huevo Frito a la Sartén [ing_huevo_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Tiras de Vacuno Salteadas / Fritas `prep_freir_ing_meat` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] | Tiras de Vacuno Salteadas / Fritas [ing_vacuno_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Papas Fritas Crujientes `prep_freir_ing_potato` | 1 × Papa de Campo [ing_potato; Entero/crudo] | Papas Fritas Crujientes [ing_papa_frita; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Pescado Frito Crocante `prep_freir_ing_salmon` | 1 × Salmón Fresco [ing_salmon; Entero/crudo] | Pescado Frito Crocante [ing_pescado_frito; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Vienesa Frita Dorada `prep_freir_ing_vienesa` | 1 × Salchicha Vienesa Sureña [ing_vienesa; Entero/crudo] | Vienesa Frita Dorada [ing_vienesa_frita; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
 | Papas Fritas Crujientes `rec_fries` | 2 × Papas Fritas Crujientes [ing_papa_frita; Cocinado final] + 1 × Kétchup Casero de Tomate [ing_ketchup; Molido/procesado] | Papas Fritas Crujientes | 1 | 8 | 1 | Mesón de servicio | Repositorio base |
 | Pescado Frito con Papas Fritas `rec_pescado_frito` | 1 × Pescado Frito Crocante [ing_pescado_frito; Cocinado final] + 1 × Papas Fritas Crujientes [ing_papa_frita; Cocinado final] + 1 × Salsa Tártara Casera [ing_salsa_tartara; Molido/procesado] + 1 × Tomate Limachino Picado [ing_tomate_picado; Pelado/cortado] | Pescado Frito con Papas Fritas | 1 | 14 | 1 | Mesón de servicio | Repositorio base |
 | Pollo Frito Crujiente `rec_pollo_frito` | 1 × Pollo Frito Crujiente [ing_pollo_frito; Cocinado final] + 1 × Papas Fritas Crujientes [ing_papa_frita; Cocinado final] | Pollo Frito Crujiente | 1 | 13 | 1 | Mesón de servicio | Repositorio base |
 | Roscas Dulces Tradicionales `rec_roscas` | 1 × Harina Con Polvos de Hornear [ing_flour_con_polvo; Entero/crudo] + 1 × Huevo de Granja [ing_egg; Entero/crudo] + 1 × Leche Fresca de Granja [ing_leche; Entero/crudo] + 1 × Limón [ing_lemon; Entero/crudo] | Roscas Dulces Tradicionales | 1 | 10 | 1 | Mesón de servicio | Repositorio base |
+
+### Hervidor
+
+| Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Hervir agua `craft_hervir_agua` | 1 × Agua potable [ing_agua_potable; Entero/crudo] | Agua hervida [ing_agua_hervida; Cocinado final] | 1 | 6 | 1 | Inventario | Nueva V3/V4 |
+| Infusión de té `craft_te` | 1 × Agua hervida [ing_agua_hervida; Cocinado final] + 1 × Hojas de té [ing_te_seco; Entero/crudo] | Infusión de té | 1 | 5 | 1 | Mesón de servicio | Nueva V3/V4 |
 
 ### Horno / Horno industrial
 
@@ -126,16 +142,16 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 | Pie de Limón Merengado `rec_lemon_pie` | 1 × Masa Artesanal con Levadura [ing_dough; Molido/procesado] + 3 × Limón [ing_lemon; Entero/crudo] + 1 × Huevo de Granja [ing_egg; Entero/crudo] | Pie de Limón Merengado | 1 | 16 | 1 | Mesón de servicio | Repositorio base |
 | Pastel de Choclo en Greda `rec_pastel_choclo` | 2 × Pastelera de Choclo con Albahaca [ing_choclo_pastelera; Molido/procesado] + 1 × Pino Tradicional Chileno [ing_pino_carne; Cocinado final] + 1 × Huevo Duro Cocido [ing_huevo_cocido; Cocinado final] | Pastel de Choclo en Greda | 1 | 20 | 1 | Mesón de servicio | Repositorio base |
 | Pizza Margarita `rec_pizza` | 1 × Masa Artesanal con Levadura [ing_dough; Molido/procesado] + 1 × Salsa Casera [ing_sauce; Entero/crudo] + 2 × Queso Fundido [ing_cheese; Entero/crudo] | Pizza Margarita | 1 | 20 | 1 | Mesón de servicio | Repositorio base |
-| Queque de Chocolate `rec_queque_chocolate` | 1 × Mezcla de Queque de Chocolate [ing_mezcla_chocolate; Molido/procesado] | Queque de Chocolate | 1 | 20 | 1 | Mesón de servicio | Nueva V3 |
+| Queque de Chocolate `rec_queque_chocolate` | 1 × Mezcla de Queque de Chocolate [ing_mezcla_chocolate; Molido/procesado] | Queque de Chocolate | 1 | 20 | 1 | Mesón de servicio | Nueva V3/V4 |
 | Tarta de Frutillas Frescas `rec_strawberry_cake` | 1 × Masa Artesanal con Levadura [ing_dough; Molido/procesado] + 3 × Frutilla [ing_strawberry; Entero/crudo] + 1 × Queso Fundido [ing_cheese; Entero/crudo] + 1 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Tarta de Frutillas Frescas | 1 | 22 | 1 | Mesón de servicio | Repositorio base |
 
 ### Juguera
 
 | Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Licuado de Frutilla `craft_bebida_frutilla` | 2 × Frutilla [ing_strawberry; Entero/crudo] + 1 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Licuado de Frutilla | 1 | 6 | 1 | Mesón de servicio | Nueva V3 |
-| Jugo de Mandarina `craft_bebida_mandarina` | 2 × Mandarina [ing_orange; Entero/crudo] | Jugo de Mandarina | 1 | 6 | 1 | Mesón de servicio | Nueva V3 |
-| Jugo de Manzana `craft_bebida_manzana` | 2 × Manzana Roja [ing_apple; Entero/crudo] | Jugo de Manzana | 1 | 6 | 1 | Mesón de servicio | Nueva V3 |
+| Licuado de Frutilla `craft_bebida_frutilla` | 2 × Frutilla [ing_strawberry; Entero/crudo] + 1 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Licuado de Frutilla | 1 | 6 | 1 | Mesón de servicio | Nueva V3/V4 |
+| Jugo de Mandarina `craft_bebida_mandarina` | 2 × Mandarina [ing_orange; Entero/crudo] | Jugo de Mandarina | 1 | 6 | 1 | Mesón de servicio | Nueva V3/V4 |
+| Jugo de Manzana `craft_bebida_manzana` | 2 × Manzana Roja [ing_apple; Entero/crudo] | Jugo de Manzana | 1 | 6 | 1 | Mesón de servicio | Nueva V3/V4 |
 
 ### Marmita dulce
 
@@ -164,19 +180,19 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 
 | Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Asar Costillar de Cerdo Asado `prep_asar_corte_ing_cerdo_trozado` | 1 × Pulpa de Cerdo Trozada [ing_cerdo_trozado; Pelado/cortado] | Costillar de Cerdo Asado [ing_cerdo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Asar Presa de Pollo Asada / Dorada `prep_asar_corte_ing_pollo_desmenuzado` | 1 × Pollo Desmenuzado [ing_pollo_desmenuzado; Pelado/cortado] | Presa de Pollo Asada / Dorada [ing_pollo_dorado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Asar Bife de Vacuno Asado `prep_asar_corte_ing_vacuno_picado` | 1 × Posta de Vacuno Picada [ing_vacuno_picado; Pelado/cortado] | Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Costillar de Cerdo Asado `prep_asar_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Costillar de Cerdo Asado [ing_cerdo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Presa de Pollo Asada / Dorada `prep_asar_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Presa de Pollo Asada / Dorada [ing_pollo_dorado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Bife de Vacuno Asado `prep_asar_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Cebolla Asada Caramelizada `prep_asar_ing_cebolla` | 1 × Cebolla Criolla [ing_cebolla; Entero/crudo] | Cebolla Asada Caramelizada [ing_cebolla_asada; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Choclo Asado a las Brasas `prep_asar_ing_choclo` | 1 × Choclo Tierno [ing_choclo; Entero/crudo] | Choclo Asado a las Brasas [ing_choclo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Choclo Asado a las Brasas `prep_asar_ing_choclo_lavado` | 1 × Choclo Tierno Lavado [ing_choclo_lavado; Lavado] | Choclo Asado a las Brasas [ing_choclo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Bife de Vacuno Asado `prep_asar_ing_meat` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] | Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Papa Asada a las Brasas `prep_asar_ing_potato` | 1 × Papa de Campo [ing_potato; Entero/crudo] | Papa Asada a las Brasas [ing_papa_asada; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Salmón a la Plancha Grill `prep_asar_ing_salmon` | 1 × Salmón Fresco [ing_salmon; Entero/crudo] | Salmón a la Plancha Grill [ing_salmon_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Vienesa Asada a la Parrilla `prep_asar_ing_vienesa` | 1 × Salchicha Vienesa Sureña [ing_vienesa; Entero/crudo] | Vienesa Asada a la Parrilla [ing_vienesa_asada; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3 |
+| Asar Costillar de Cerdo Asado `prep_asar_corte_ing_cerdo_trozado` | 1 × Pulpa de Cerdo Trozada [ing_cerdo_trozado; Pelado/cortado] | Costillar de Cerdo Asado [ing_cerdo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Asar Presa de Pollo Asada / Dorada `prep_asar_corte_ing_pollo_desmenuzado` | 1 × Pollo Desmenuzado [ing_pollo_desmenuzado; Pelado/cortado] | Presa de Pollo Asada / Dorada [ing_pollo_dorado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Asar Bife de Vacuno Asado `prep_asar_corte_ing_vacuno_picado` | 1 × Posta de Vacuno Picada [ing_vacuno_picado; Pelado/cortado] | Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Costillar de Cerdo Asado `prep_asar_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Costillar de Cerdo Asado [ing_cerdo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Presa de Pollo Asada / Dorada `prep_asar_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Presa de Pollo Asada / Dorada [ing_pollo_dorado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Bife de Vacuno Asado `prep_asar_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Cebolla Asada Caramelizada `prep_asar_ing_cebolla` | 1 × Cebolla Criolla [ing_cebolla; Entero/crudo] | Cebolla Asada Caramelizada [ing_cebolla_asada; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Choclo Asado a las Brasas `prep_asar_ing_choclo` | 1 × Choclo Tierno [ing_choclo; Entero/crudo] | Choclo Asado a las Brasas [ing_choclo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Choclo Asado a las Brasas `prep_asar_ing_choclo_lavado` | 1 × Choclo Tierno Lavado [ing_choclo_lavado; Lavado] | Choclo Asado a las Brasas [ing_choclo_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Bife de Vacuno Asado `prep_asar_ing_meat` | 1 × Carne Fresca (Vacuno) [ing_meat; Entero/crudo] | Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Papa Asada a las Brasas `prep_asar_ing_potato` | 1 × Papa de Campo [ing_potato; Entero/crudo] | Papa Asada a las Brasas [ing_papa_asada; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Salmón a la Plancha Grill `prep_asar_ing_salmon` | 1 × Salmón Fresco [ing_salmon; Entero/crudo] | Salmón a la Plancha Grill [ing_salmon_asado; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Vienesa Asada a la Parrilla `prep_asar_ing_vienesa` | 1 × Salchicha Vienesa Sureña [ing_vienesa; Entero/crudo] | Vienesa Asada a la Parrilla [ing_vienesa_asada; Cocinado final] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
 | Asado Criollo a la Parrilla `rec_asado_parrillero` | 1 × Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] + 1 × Costillar de Cerdo Asado [ing_cerdo_asado; Cocinado final] + 1 × Tocino Crujiente [ing_bacon; Cocinado final] + 1 × Papa Asada a las Brasas [ing_papa_asada; Cocinado final] + 1 × Pebre Chileno Tradicional [ing_pebre; Molido/procesado] | Asado Criollo a la Parrilla | 1 | 17 | 1 | Mesón de servicio | Repositorio base |
 | Hamburguesa Clásica `rec_burger` | 1 × Pan de Campo [ing_bread; Entero/crudo] + 1 × Bife de Vacuno Asado [ing_vacuno_asado; Cocinado final] + 1 × Queso Fundido [ing_cheese; Entero/crudo] + 1 × Lechuga Costina Fresca [ing_lettuce; Entero/crudo] + 1 × Mayonesa Casera al Huevo [ing_mayonesa; Molido/procesado] | Hamburguesa Clásica | 1 | 12 | 1 | Mesón de servicio | Repositorio base |
 | Completo Italiano `rec_completo_italiano` | 1 × Pan de Campo [ing_bread; Entero/crudo] + 1 × Vienesa Cocida en Agua [ing_vienesa_cocida; Cocinado final] + 1 × Palta Molida para Completos [ing_palta_molida; Molido/procesado] + 1 × Tomate Limachino Picado [ing_tomate_picado; Pelado/cortado] + 1 × Mayonesa Casera al Huevo [ing_mayonesa; Molido/procesado] | Completo Italiano | 1 | 10 | 1 | Mesón de servicio | Repositorio base |
@@ -189,7 +205,7 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 
 | Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| Prensado de Queso `craft_prensar_queso` | 2 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Queso Fundido [ing_cheese; Entero/crudo] | 1 | 12 | 1 | Inventario | Nueva V3 |
+| Prensado de Queso `craft_prensar_queso` | 2 × Leche Fresca de Granja [ing_leche; Entero/crudo] | Queso Fundido [ing_cheese; Entero/crudo] | 1 | 12 | 1 | Inventario | Nueva V3/V4 |
 
 ### Procesador
 
@@ -205,16 +221,22 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 | Mostaza Criolla en Grano `craft_mostaza` | 1 × Harina Sin Polvos de Hornear [ing_flour; Entero/crudo] + 1 × Limón [ing_lemon; Entero/crudo] | Mostaza Criolla en Grano [ing_mostaza; Molido/procesado] | 2 | 6 | 1 | Inventario | Repositorio base |
 | Molienda de Palta para Completos `craft_palta_molida` | 1 × Palta Hass [ing_palta; Entero/crudo] | Palta Molida para Completos [ing_palta_molida; Molido/procesado] | 1 | 5 | 1 | Inventario | Repositorio base |
 | Pebre Chileno Tradicional `craft_pebre` | 1 × Tomate Limachino Picado [ing_tomate_picado; Pelado/cortado] + 1 × Cebolla Criolla Picada [ing_cebolla_picada; Pelado/cortado] + 1 × Limón [ing_lemon; Entero/crudo] | Pebre Chileno Tradicional [ing_pebre; Molido/procesado] | 2 | 7 | 1 | Inventario | Repositorio base |
-| Preparar Pulpa de Cerdo Trozada `craft_preparar_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Pulpa de Cerdo Trozada [ing_cerdo_trozado; Pelado/cortado] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Pollo Desmenuzado `craft_preparar_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Pollo Desmenuzado [ing_pollo_desmenuzado; Pelado/cortado] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Posta de Vacuno Picada `craft_preparar_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Posta de Vacuno Picada [ing_vacuno_picado; Pelado/cortado] | 1 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Cebolla Criolla Picada `craft_preparar_ing_cebolla_lavada` | 1 × Cebolla Criolla Lavada [ing_cebolla_lavada; Lavado] | Cebolla Criolla Picada [ing_cebolla_picada; Pelado/cortado] | 1 | 4 | 1 | Inventario | Nueva V3 |
-| Preparar Pastelera de Choclo con Albahaca `craft_preparar_ing_choclo_lavado` | 2 × Choclo Tierno Lavado [ing_choclo_lavado; Lavado] | Pastelera de Choclo con Albahaca [ing_choclo_pastelera; Molido/procesado] | 2 | 8 | 1 | Inventario | Nueva V3 |
-| Preparar Palta Molida para Completos `craft_preparar_ing_palta_lavada` | 1 × Palta Hass Lavada [ing_palta_lavada; Lavado] | Palta Molida para Completos [ing_palta_molida; Molido/procesado] | 1 | 5 | 1 | Inventario | Nueva V3 |
-| Preparar Tomate Limachino Picado `craft_preparar_ing_tomate_lavado` | 1 × Tomate Limachino Lavado [ing_tomate_lavado; Lavado] | Tomate Limachino Picado [ing_tomate_picado; Pelado/cortado] | 1 | 4 | 1 | Inventario | Nueva V3 |
+| Preparar Pulpa de Cerdo Trozada `craft_preparar_ing_carne_cerdo` | 1 × Carne de Cerdo [ing_carne_cerdo; Entero/crudo] | Pulpa de Cerdo Trozada [ing_cerdo_trozado; Pelado/cortado] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Pollo Desmenuzado `craft_preparar_ing_carne_pollo` | 1 × Carne de Pollo de Granja [ing_carne_pollo; Entero/crudo] | Pollo Desmenuzado [ing_pollo_desmenuzado; Pelado/cortado] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Posta de Vacuno Picada `craft_preparar_ing_carne_vacuno` | 1 × Carne de Vacuno [ing_carne_vacuno; Entero/crudo] | Posta de Vacuno Picada [ing_vacuno_picado; Pelado/cortado] | 1 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Cebolla Criolla Picada `craft_preparar_ing_cebolla_lavada` | 1 × Cebolla Criolla Lavada [ing_cebolla_lavada; Lavado] | Cebolla Criolla Picada [ing_cebolla_picada; Pelado/cortado] | 1 | 4 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Pastelera de Choclo con Albahaca `craft_preparar_ing_choclo_lavado` | 2 × Choclo Tierno Lavado [ing_choclo_lavado; Lavado] | Pastelera de Choclo con Albahaca [ing_choclo_pastelera; Molido/procesado] | 2 | 8 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Palta Molida para Completos `craft_preparar_ing_palta_lavada` | 1 × Palta Hass Lavada [ing_palta_lavada; Lavado] | Palta Molida para Completos [ing_palta_molida; Molido/procesado] | 1 | 5 | 1 | Inventario | Nueva V3/V4 |
+| Preparar Tomate Limachino Picado `craft_preparar_ing_tomate_lavado` | 1 × Tomate Limachino Lavado [ing_tomate_lavado; Lavado] | Tomate Limachino Picado [ing_tomate_picado; Pelado/cortado] | 1 | 4 | 1 | Inventario | Nueva V3/V4 |
 | Salsa Tártara Casera `craft_salsa_tartara` | 1 × Mayonesa Casera al Huevo [ing_mayonesa; Molido/procesado] + 1 × Cebolla Criolla Picada [ing_cebolla_picada; Pelado/cortado] + 1 × Limón [ing_lemon; Entero/crudo] | Salsa Tártara Casera [ing_salsa_tartara; Molido/procesado] | 2 | 6 | 1 | Inventario | Repositorio base |
 | Salsa Especial de la Casa `craft_sauce` | 2 × Papa de Campo [ing_potato; Entero/crudo] | Salsa Casera [ing_sauce; Entero/crudo] | 2 | 12 | 1 | Inventario | Repositorio base |
 | Picado de Tomate Limachino `craft_tomate_picado` | 1 × Tomate Limachino [ing_tomate; Entero/crudo] | Tomate Limachino Picado [ing_tomate_picado; Pelado/cortado] | 1 | 4 | 1 | Inventario | Repositorio base |
+
+### Tostadora
+
+| Producto / ID | Ingredientes exactos | Resultado | Cant. | Seg. | Nivel | Destino | Origen |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Tostadas `craft_tostadas` | 1 × Pan de Campo [ing_bread; Entero/crudo] | Tostadas | 1 | 8 | 1 | Mesón de servicio | Nueva V3/V4 |
 
 ## Conservación dinámica
 
@@ -226,4 +248,4 @@ Se conservan dos particularidades originales de balance: `craft_flour` usa papa 
 | Refrigerador / congelador | Guardar y retirar | Conserva identidad y cantidad; distingue refrigerado y congelado |
 | Microondas | Recalentar | Quita una entrada de plato guardado y produce un plato para traslado físico |
 
-El CSV incluye cada conversión concreta y todas las recetas. Los tiempos son los valores base; la maestría de recetas reduce 5/10/15% a 1/2/3 estrellas. Conservación contextual no genera maestría. Las nuevas recetas usan tiempos iniciales de balance, señalados como “Nueva V3”.
+El CSV incluye cada conversión concreta y todas las recetas. Los tiempos son los valores base; la maestría de recetas reduce 5/10/15% a 1/2/3 estrellas. Conservación contextual no genera maestría. Las nuevas recetas usan tiempos iniciales de balance, señalados como “Nueva V3/V4”.

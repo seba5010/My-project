@@ -19,11 +19,14 @@ namespace VillaDelChef.Save
         public int rotationDegrees;
         public bool isDirty = false;
         public string instanceID = "";
+        public string surfaceHostID = "";
+        public int surfaceSlot = -1;
     }
 
     [Serializable]
     public class CookingStationSaveEntry
     {
+        public string instanceID = "";
         public string stationID;
         public int gridX;
         public int gridY;
@@ -98,6 +101,7 @@ namespace VillaDelChef.Save
     [Serializable]
     public class CraftingStationSaveEntry
     {
+        public string instanceID = "";
         public string stationID;
         public string stationType;
         public float totalDuration;
@@ -137,6 +141,7 @@ namespace VillaDelChef.Save
     [Serializable]
     public class ApplianceJobSaveEntry
     {
+        public string instanceID = "";
         public int gridX,gridY,kind,action,amount;
         public string family,operationID,name,inputID,outputID,recipeID;
         public float totalSeconds;
@@ -155,7 +160,10 @@ namespace VillaDelChef.Save
     [Serializable]
     public class SaveData
     {
-        public int saveVersion = 6;
+        public int saveVersion = 7;
+        public List<string> kitchenToolsOwned = new List<string>();
+        public List<InventoryItemEntry> kitchenToolUses = new List<InventoryItemEntry>();
+        public int kitchenWasteCount;
 
         // Player stats
         public int coins = 250;

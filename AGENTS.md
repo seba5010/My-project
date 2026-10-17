@@ -164,6 +164,10 @@ Si una escena de gameplay se ejecuta sola en el editor sin pasar por `00_Boot`:
   - 1 Friend es elegido como **Protagonista (Player)** (Uniforme de chef negro o blanco).
   - 1 Friend es contratado como **Ayudante (Helper/Worker)** (Uniforme de chef negro o blanco).
   - **Todos los Friends restantes** forman el pool principal de **Clientes** que visitan el restaurante como comensales con ropa normal casual (`rnormal` + `movimientos_rnormal`).
+- **Regla Canónica del Ayudante y Prohibición de Dummies en Restaurante (DIRECTIVA EXPRESA)**:
+  - El ayudante del restaurante **DEBE ser siempre uno de los personajes creados por el usuario** (`Assets/_Projet/Art/Characters/Friends/` / `Resources/Characters/`), nunca un dummy o NPC procedimental inventado por el sistema.
+  - Si el jugador no ha contratado un ayudante aún, **NO se debe instanciar ningún NPC dentro de la cocina**.
+  - **Preservación del 'Mono' / Tomas**: El sprite y asset del mono (`worker_helper.png`, `npc_tomas.png`, `worker_tomas.asset`) **NO se debe borrar**; queda reservado en el repositorio para un uso futuro (ej. evento, NPC de la villa o tienda externa).
 - **Regla de Exclusión Dinámica**: El Player y el Helper activo están excluidos del pool de clientes. Si el helper cambia, el helper anterior vuelve a ser cliente elegible y el nuevo pasa a ser helper.
 - **Separación de Responsabilidades**: `CharacterSO` define la apariencia e identidad visual. `CustomerSO` define el comportamiento de juego (arquetipo, paciencia, propina, reputación, XP).
 

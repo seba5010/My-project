@@ -33,6 +33,11 @@ namespace VillaDelChef.ScriptableObjects
         public bool useExplicitCookingStation;
         public StationType cookingStationType;
 
+        [Header("Soporte físico V4")]
+        public bool requiresWorkSurface;
+        public int workSurfaceSlots;
+        public string kitchenUtility;
+
         [Header("Zonification")]
         [Tooltip("Zonas permitidas donde este mueble puede colocarse. Si está vacía, se permite en cualquier zona.")]
         public List<ZoneType> allowedZones = new List<ZoneType>();

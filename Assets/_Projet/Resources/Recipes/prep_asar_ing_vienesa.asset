@@ -13,39 +13,24 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: prep_asar_ing_vienesa
   m_EditorClassIdentifier: ''
   recipeID: prep_asar_ing_vienesa
   recipeName: Preparar Vienesa Asada a la Parrilla
-  icon: &id001
-    fileID: 21300000
-    guid: 191ba27cce444b35a5d8946953fbaff3
-    type: 3
-  cookingPhaseSprite:
-    fileID: 21300000
-    guid: 1fad8a3ba5cd4ce2aff86c03894cb5f9
-    type: 3
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: 191ba27cce444b35a5d8946953fbaff3, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 1fad8a3ba5cd4ce2aff86c03894cb5f9, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 191ba27cce444b35a5d8946953fbaff3, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 42e449836a2645fe8d332829ea8e597f
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 42e449836a2645fe8d332829ea8e597f, type: 2}
     amount: 1
   cookTimeSeconds: 8
   collectionGraceSeconds: 0
   canSpoilOnStation: 1
-  outputIngredient:
-    fileID: 11400000
-    guid: b2ddd642b4af475c8cd2f57a086989b3
-    type: 2
+  outputIngredient: {fileID: 11400000, guid: b2ddd642b4af475c8cd2f57a086989b3, type: 2}
   outputAmount: 1
   sellPrice: 0
   experienceReward: 5

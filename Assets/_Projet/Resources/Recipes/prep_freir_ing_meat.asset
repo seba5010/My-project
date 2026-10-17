@@ -13,39 +13,24 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: prep_freir_ing_meat
   m_EditorClassIdentifier: ''
   recipeID: prep_freir_ing_meat
   recipeName: Preparar Tiras de Vacuno Salteadas / Fritas
-  icon: &id001
-    fileID: 21300000
-    guid: e93c2b3057534d4fb51605b78db415b7
-    type: 3
-  cookingPhaseSprite:
-    fileID: 21300000
-    guid: a163c9cf5c3f4ebbbf35bec24ee44fa1
-    type: 3
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: e93c2b3057534d4fb51605b78db415b7, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: e93c2b3057534d4fb51605b78db415b7, type: 3}
   category: 0
   rarity: 0
   requiredStation: 3
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 078b5dcd7363ed94ba632a53701d1b86
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 078b5dcd7363ed94ba632a53701d1b86, type: 2}
     amount: 1
   cookTimeSeconds: 8
   collectionGraceSeconds: 0
   canSpoilOnStation: 1
-  outputIngredient:
-    fileID: 11400000
-    guid: 502b7612ccbc4e95bf79981ed2da3311
-    type: 2
+  outputIngredient: {fileID: 11400000, guid: 502b7612ccbc4e95bf79981ed2da3311, type: 2}
   outputAmount: 1
   sellPrice: 0
   experienceReward: 5

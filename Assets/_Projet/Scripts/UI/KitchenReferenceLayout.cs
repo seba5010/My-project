@@ -12,7 +12,7 @@ namespace VillaDelChef.UI
         public static readonly Color Green = new Color(0.55f,0.83f,0.27f);
         public static RectTransform Rect(Transform parent,string name,float x,float y,float w,float h)
         {
-            var go=new GameObject(name,typeof(RectTransform)); go.transform.SetParent(parent,false);
+            var go=new GameObject(name,typeof(RectTransform),typeof(CanvasRenderer)); go.transform.SetParent(parent,false);
             var r=go.GetComponent<RectTransform>();r.anchorMin=r.anchorMax=new Vector2(0,1);r.pivot=new Vector2(0.5f,0.5f);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(w,h);return r;
         }
         public static KitchenReferenceGraphic Shape(Transform parent,string name,float x,float y,float w,float h,KitchenGlyph glyph,Color top,Color bottom)
