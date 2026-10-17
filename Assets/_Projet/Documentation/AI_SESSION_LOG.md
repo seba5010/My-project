@@ -30,6 +30,11 @@ Acciones y Correcciones Realizadas:
    - Se protegieron y limpiaron los archivos temporales (`.gravitas/`, `_Drop_Archive/`, `.zip`) en `.gitignore`.
    - Se integraron las estaciones de cocina multidireccionales en alta fidelidad y sus ScriptableObjects asociados para unificar limpiamente en `main`.
 
+3. **Coordinación Multi-Agente en Bitácora**:
+   - Se registró formalmente la presencia del segundo agente de desarrollo trabajando concurrentemente en el repositorio.
+   - Se sincronizaron y preservaron intactas las mejoras en `BuildManager.cs` (destrucción diferida segura de singletons) y `KitchenV4IntegrationQA.cs` (batch de pruebas aislado).
+   - Se establece como canal común de sincronización esta bitácora (`AI_SESSION_LOG.md`), `AGENTS.md` y `KNOWN_ISSUES.md`.
+
 ============================================================
 AI SESSION 039
 
@@ -2268,3 +2273,53 @@ Trabajo ejecutado:
 4. Verificación de Compilación:
    - `dotnet build Assembly-CSharp.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
    - `dotnet build Assembly-CSharp-Editor.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+
+============================================================
+AI SESSION - COCINA V4 / RECUPERACION EN CURSO (Codex)
+Fecha: 2026-10-17
+Coordinacion: el usuario confirma otras sesiones trabajando en otras tareas y la bitacora como registro compartido. Esta tarea se limita a integrar Assets/_Drop/actualizacion cocina.zip, conservar los avances locales y verificar su recuperacion tras el apagado.
+- Paquete extraido en _Drop_Archive/actualizacion_cocina_v4; 309 archivos presentes y 23 PNG nuevos con hash intacto.
+- Runtime V4 integrado: cinco aparatos, utensilios, mesones de dos plazas, preparacion fisica, bebidas, quemado/limpieza y guardado v7 por instancia.
+- Correccion comprobada: RestoreFromSave desactiva los muebles antiguos antes de destruirlos para liberar el singleton del pase y permitir reconstruir DeliveryCounter.
+- Primera ejecucion Play aprobada: 116 comprobaciones, cero errores. Auditorias Unity de datos aprobadas.
+- Archivos de QA en revision: KitchenV4IntegrationQA.cs, GameDataValidatorEditor.cs, QAValidationSuiteR01R13.cs, QAMasteryProgressionSuite.cs, PhoneMusicTests.cs. Se actualizan expectativas V4 y ciclo Awake de EditMode; no se modifica la radio del producto.
+- Microondas legado serializado inactivo y congelador ausente de la escena inicial: se conserva la decision de layout. R03 verifica la creacion funcional de ambos desde catalogo; R08 incluye objetos serializados inactivos y valida las estaciones frias presentes.
+- Pruebas en copia aislada _Drop_Archive/actualizacion_cocina_v4_qa, producto KitchenV4IsolatedQA y guardado de prueba; no se toca la partida real.
+- Regresiones actuales: R01-R13 63/63; EditMode 9/9; maestria 33/33. Se corrige tambien la ruta no inicializada del guardado ficticio de maestria para evitar errores de fixture.
+- En curso: capturas reales Unity en cuatro orientaciones, clics por aparato montado, revision final y evidencia. Sin commit ni push por esta sesion.
+
+============================================================
+AI SESSION 040 - TELÉFONO DE LA VILLA, ROSTER DE AMIGOS & COORDINACIÓN MULTI-AGENTE (Antigravity)
+Fecha: 2026-10-17
+Coordinación: Trabajo en sincronía con el agente Codex (Cocina V4). Se preservan intactos todos los cambios concurrentes de Codex en BuildManager, muebles de cocina y suites de QA. La bitácora AI_SESSION_LOG.md y AGENTS.md actúan como registro maestro compartido.
+
+1. Unificación de Ramas Git:
+   - Rama local `feature/gravitas-full-integration` fusionada limpiamente en `main`.
+   - Ramas obsoletas y redundantes eliminadas localmente tras la unificación.
+   - Árbol de trabajo unificado sobre `main`.
+
+2. Corrección de NPCs no deseados y Regla Canónica del Ayudante:
+   - Directiva de Usuario: El ayudante debe ser estrictamente uno de los personajes creados por el jugador (pool de Friends en Resources/Characters/), nunca un NPC dummy o procedural creado por sistema. El sprite del chef "mono" (worker_helper.png, npc_tomas.png, worker_tomas.asset) se preserva intacto para eventos futuros.
+   - Desactivado en escena `02_Restaurant.unity` el GameObject serializado `Worker_Tomas`.
+   - Limpieza en `RestaurantBootstrap.cs` de las instancias forzadas a `worker_01`/`worker_tomas` en arranque.
+   - Actualizado `HelperIntroDialogUI.cs` para instanciar en tiempo de ejecución el `WorkerSO` a partir del `CharacterSO` elegido por el jugador.
+   - Normativa documentada en `AGENTS.md` (Sección 4.5).
+
+3. Reconstrucción Integral del Teléfono de la Villa (Prompt Maestro):
+   - `PhoneUIController.cs`:
+     * Canvas independiente `PhoneCanvas_Root` con Canvas Scaler (1920x1080), RenderMode ScreenSpaceOverlay, sortingOrder 850, sin heredar restricciones ni deformaciones del HUD.
+     * Safe-area adaptativa para dispositivos móviles y protección de EventSystem.
+     * Corrección del bug de anclaje de `AddText()` que provocaba superposiciones masivas: creado sistema desacoplado `AddLabel` con layout apilado, `AddFullText` para botones y `AddCard` con fondo estilizado 9-slice.
+     * Pantalla Home: 5 aplicaciones organizadas en 2 filas armónicas (Fila 1: Tienda, Paquetes, Música; Fila 2: Chat, Mi perfil), cabecera de alto contraste y banner con aspect ratio bloqueado.
+     * Tienda online: 6 categorías, cards en cuadrícula de 2 columnas (174x140 px), selector de cantidad [1..20], modos de entrega Directa (+25%) y Paquete (120s, +5🪙).
+     * Paquetes: lista con temporizador regresivo dinámico, aceleración express justa (-15s por 5🪙) sin permitir tiempos negativos, y reclamo directo al inventario.
+     * Reproductor de música: contenedores desacoplados para Spotify, YouTube Music y Radio Local; barra de progreso funcional, controles circulares centrados y eliminación de recuadros verdes/negros gigantes que bloqueaban la vista.
+     * Chat social: aislamiento de mensajes por identificador de contacto (`threadID`), selector de respuestas rápidas y persistencia local sin fugas de datos.
+     * Mi Perfil: sincronización con la identidad y avatar real del jugador activo (`SaveData.selectedPlayerCharacterID`).
+   - `PhoneShopService.cs`:
+     * Incorporado `TryAccelerateOrderWithFee(orderID, out message)` con costo de 5🪙 y reducción de 15s.
+     * Incorporado `GetMessagesForThread(threadID)` y `SaveLocalMessage(body, threadID, out message)` para aislamiento de conversaciones.
+   - Pruebas y QA:
+     * Nuevos tests en `PhoneShopTests.cs` verificando el aislamiento por hilos y aceleración con coste.
+     * Compilación verificada: `dotnet build Assembly-CSharp.csproj` y `dotnet build Assembly-CSharp-Editor.csproj` pasan con **0 Advertencias, 0 Errores**.
+

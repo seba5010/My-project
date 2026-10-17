@@ -114,6 +114,39 @@ namespace VillaDelChef.EditorTests
 
             UnityEngine.Object.DestroyImmediate(go);
         }
+
+        [Test]
+        public void ChatMessagesAreIsolatedByThread()
+        {
+            var go = new UnityEngine.GameObject("PhoneShopService_ChatTest");
+            var service = go.AddComponent<PhoneShopService>();
+
+            if (VillaDelChef.Save.SaveManager.Instance != null && VillaDelChef.Save.SaveManager.Instance.CurrentSave != null)
+            {
+                var save = VillaDelChef.Save.SaveManager.Instance.CurrentSave;
+                if (save.phoneChatMessages == null) save.phoneChatMessages = new System.Collections.Generic.List<PhoneChatMessage>();
+
+                bool saved1 = service.SaveLocalMessage("Hola Mateo", "mateo", out string msg1);
+                bool saved2 = service.SaveLocalMessage("Hola Sofia", "sofia", out string msg2);
+
+                Assert.IsTrue(saved1);
+                Assert.IsTrue(saved2);
+
+                var mateoMsgs = service.GetMessagesForThread("mateo");
+                var sofiaMsgs = service.GetMessagesForThread("sofia");
+
+                Assert.IsTrue(mateoMsgs.Exists(m => m.body == "Hola Mateo"));
+                Assert.IsFalse(mateoMsgs.Exists(m => m.body == "Hola Sofia"));
+
+                Assert.IsTrue(sofiaMsgs.Exists(m => m.body == "Hola Sofia"));
+                Assert.IsFalse(sofiaMsgs.Exists(m => m.body == "Hola Mateo"));
+
+                // Clean up
+                save.phoneChatMessages.RemoveAll(m => m.threadID == "mateo" || m.threadID == "sofia");
+            }
+
+            UnityEngine.Object.DestroyImmediate(go);
+        }
     }
 }
 #endif

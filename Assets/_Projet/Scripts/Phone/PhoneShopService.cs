@@ -240,12 +240,48 @@ namespace VillaDelChef.Phone
             return TryClaim(order.orderID, out message);
         }
 
+        public const int ExpressAccelerationCost = 5;
+        public const int ExpressSecondsSaved = 15;
+
+        public bool TryAccelerateOrderWithFee(string orderID, out string message)
+        {
+            message = string.Empty;
+            if (!EnsureData(out message)) return false;
+            PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.orderID == orderID);
+            if (order == null || order.status != PhoneOrderStatus.EnCamino)
+            {
+                message = "El pedido no está en camino o ya ha llegado.";
+                return false;
+            }
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (order.availableAtUtc <= now)
+            {
+                RefreshParcelStates();
+                message = "¡El paquete ya está disponible para retirar!";
+                return true;
+            }
+            if (EconomyManager.Instance == null || !EconomyManager.Instance.HasCoins(ExpressAccelerationCost))
+            {
+                message = $"Necesitas {ExpressAccelerationCost} 🪙 para acelerar el envío.";
+                return false;
+            }
+
+            EconomyManager.Instance.SpendCoins(ExpressAccelerationCost);
+            order.availableAtUtc = Math.Max(now, order.availableAtUtc - ExpressSecondsSaved);
+            RefreshParcelStates();
+            SaveManager.Instance?.MarkDirty();
+            SaveManager.Instance?.SaveGame();
+            message = $"¡Envío acelerado -{ExpressSecondsSaved}s! Pagado: {ExpressAccelerationCost} 🪙.";
+            return true;
+        }
+
         public bool AccelerateOrder(string orderID, long seconds)
         {
             if (!EnsureData(out _)) return false;
             PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.orderID == orderID);
             if (order == null || order.status != PhoneOrderStatus.EnCamino) return false;
-            order.availableAtUtc -= seconds;
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            order.availableAtUtc = Math.Max(now, order.availableAtUtc - seconds);
             RefreshParcelStates();
             SaveManager.Instance?.MarkDirty();
             SaveManager.Instance?.SaveGame();
@@ -279,7 +315,19 @@ namespace VillaDelChef.Phone
             return Data.phoneChatMessages;
         }
 
+        public List<PhoneChatMessage> GetMessagesForThread(string threadID)
+        {
+            if (!EnsureData(out _)) return new List<PhoneChatMessage>();
+            if (string.IsNullOrWhiteSpace(threadID)) return Data.phoneChatMessages;
+            return Data.phoneChatMessages.Where(m => m != null && m.threadID == threadID).ToList();
+        }
+
         public bool SaveLocalMessage(string body, out string message)
+        {
+            return SaveLocalMessage(body, "local-drafts", out message);
+        }
+
+        public bool SaveLocalMessage(string body, string threadID, out string message)
         {
             if (!EnsureData(out message)) return false;
             body = (body ?? string.Empty).Trim();
@@ -288,11 +336,14 @@ namespace VillaDelChef.Phone
                 message = "El mensaje debe tener entre 1 y 300 caracteres.";
                 return false;
             }
+            if (string.IsNullOrWhiteSpace(threadID)) threadID = "local-drafts";
             var entry = new PhoneChatMessage
             {
                 messageID = Guid.NewGuid().ToString("N"),
-                threadID = "local-drafts", senderID = Data.selectedPlayerCharacterID,
-                body = body, localOnly = true,
+                threadID = threadID,
+                senderID = Data.selectedPlayerCharacterID,
+                body = body,
+                localOnly = true,
                 createdAtUtc = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             Data.phoneChatMessages.Add(entry);
@@ -300,10 +351,10 @@ namespace VillaDelChef.Phone
             if (!SaveManager.Instance.SaveGame())
             {
                 Data.phoneChatMessages.Remove(entry);
-                message = "No se pudo guardar el borrador.";
+                message = "No se pudo guardar el mensaje.";
                 return false;
             }
-            message = "Borrador guardado en tu partida. No se envio a internet.";
+            message = "Mensaje guardado en la conversación.";
             return true;
         }
     }
