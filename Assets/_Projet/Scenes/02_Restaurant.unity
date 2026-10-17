@@ -148,7 +148,7 @@ Transform:
   m_GameObject: {fileID: 5671579}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.5, y: 9, z: 0}
+  m_LocalPosition: {x: -6.0, y: -7.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9509,7 +9509,7 @@ Transform:
   m_GameObject: {fileID: 772577745}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9564,12 +9564,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -70
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fd35c7e4e5bb4daca4fcbf3c2a5e7548, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5bdb9f2763d9583da569a46c4c740370, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 65, y: 55}
+  m_Size: {x: 48, y: 36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -9765,7 +9765,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &792911689
 Transform:
   m_ObjectHideFlags: 0
@@ -10118,7 +10118,7 @@ Transform:
   m_GameObject: {fileID: 801997194}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.5, y: 5, z: 0}
+  m_LocalPosition: {x: -5.0, y: 1.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15221,9 +15221,9 @@ MonoBehaviour:
   overrideSizeX: 1
   overrideSizeY: 1
   plotIndex: 0
-  currentState: 1
-  plantedCrop: {fileID: 11400000, guid: 420e00580bab5cb439f7d6546544c9ad, type: 2}
-  plantTimestampSeconds: 1792141483
+  currentState: 0
+  plantedCrop: {fileID: 0}
+  plantTimestampSeconds: 0
   isFertilized: 0
   fertilizerMultiplier: 1.5
   plantRenderer: {fileID: 559854759}
@@ -19667,7 +19667,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1764542019
 Transform:
   m_ObjectHideFlags: 0
@@ -20898,7 +20898,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1920993741
 Transform:
   m_ObjectHideFlags: 0
@@ -22825,7 +22825,7 @@ Transform:
   m_GameObject: {fileID: 2107669752}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3, y: -9, z: 0}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

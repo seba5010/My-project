@@ -507,10 +507,56 @@ namespace VillaDelChef.Customers
 
         private RecipeSO SelectDishFromMenu()
         {
+            // 1. Prioridad Culinaria: Platos que el jugador ya preparó/cocinó en el restaurante (Mostrador de Entrega)
+            if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes != null && DeliveryCounter.Instance.readyDishes.Count > 0)
+            {
+                List<RecipeSO> counterRecipes = new List<RecipeSO>();
+                foreach (var dish in DeliveryCounter.Instance.readyDishes)
+                {
+                    if (dish != null && dish.recipeData != null && !dish.isReserved)
+                    {
+                        if (!counterRecipes.Contains(dish.recipeData))
+                        {
+                            counterRecipes.Add(dish.recipeData);
+                        }
+                    }
+                }
+
+                // 70% de probabilidad de pedir uno de los platos frescos recién preparados por el chef
+                if (counterRecipes.Count > 0 && Random.value < 0.70f)
+                {
+                    return counterRecipes[Random.Range(0, counterRecipes.Count)];
+                }
+            }
+
+            // 2. Preferencias del comensal (SOLO si están desbloqueadas en el menú activo del jugador)
             if (customerData != null && customerData.preferredFoods != null && customerData.preferredFoods.Count > 0)
             {
-                return customerData.preferredFoods[Random.Range(0, customerData.preferredFoods.Count)];
+                List<RecipeSO> validPreferences = new List<RecipeSO>();
+                foreach (var pref in customerData.preferredFoods)
+                {
+                    if (pref != null && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(pref.recipeID))
+                    {
+                        validPreferences.Add(pref);
+                    }
+                }
+                if (validPreferences.Count > 0)
+                {
+                    return validPreferences[Random.Range(0, validPreferences.Count)];
+                }
             }
+
+            // 3. Menú desbloqueado del restaurante
+            if (RecipeManager.Instance != null)
+            {
+                var unlockedMenu = RecipeManager.Instance.GetAvailableMenuRecipes();
+                if (unlockedMenu != null && unlockedMenu.Count > 0)
+                {
+                    return unlockedMenu[Random.Range(0, unlockedMenu.Count)];
+                }
+            }
+
+            // 4. Fallback seguro garantizado
             return RecipeManager.Instance != null ? RecipeManager.Instance.GetRandomUnlockedRecipe() : null;
         }
 

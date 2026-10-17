@@ -357,6 +357,12 @@ namespace VillaDelChef.EditorTools
             // 6. Staff / Personal Button docked in TopBar
             hud.staffButton = CreateButton(topBarGO, "Btn_StaffMenu", "👨‍🍳 PERSONAL", new Vector2(735f, 0f), new Vector2(135f, 44f), new Color(0.24f, 0.45f, 0.72f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
 
+            // 7. Day / Night Clock Widget docked at top right
+            GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
+            clockGO.transform.SetParent(hudGO.transform, false);
+            var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
+            clockUI.EnsureLayoutIntegrity();
+
             // Lateral Action Buttons (Sidebar with rich wood and icon badges)
             GameObject sideBarGO = new GameObject("SideBar");
             sideBarGO.transform.SetParent(hudGO.transform, false);
@@ -715,6 +721,13 @@ namespace VillaDelChef.EditorTools
             levelUpUI.claimButton = CreateButton(levelUpModalGO, "ClaimBtn", "¡GENIAL!", new Vector2(0f, 50f), new Vector2(220f, 60f), new Color(0.2f, 0.75f, 0.4f), anchorMin: new Vector2(0.5f, 0f), anchorMax: new Vector2(0.5f, 0f));
             levelUpModalGO.SetActive(false);
 
+            // Crop Selection Modal Dialog (Farming Crop Menu)
+            GameObject cropSelectionModalGO = new GameObject("CropSelectionModal");
+            cropSelectionModalGO.transform.SetParent(safeAreaGO.transform, false);
+            CropSelectionUI cropSelUI = cropSelectionModalGO.AddComponent<CropSelectionUI>();
+            cropSelUI.EnsureLayoutIntegrity();
+            cropSelectionModalGO.SetActive(false);
+
             // Tutorial UI Banner (Modern UIDesignTheme Parchment Banner)
             GameObject tutBannerGO = new GameObject("TutorialBanner");
             tutBannerGO.transform.SetParent(safeAreaGO.transform, false);
@@ -782,6 +795,8 @@ namespace VillaDelChef.EditorTools
             systemsGO.AddComponent<VillaDelChef.Managers.CraftingManager>();
             systemsGO.AddComponent<VillaDelChef.Managers.ExpansionManager>();
             systemsGO.AddComponent<VillaDelChef.Managers.RestaurantOperatingManager>();
+            systemsGO.AddComponent<VillaDelChef.Managers.WorldClockManager>();
+            systemsGO.AddComponent<VillaDelChef.Environment.DayNightVisualController>();
             systemsGO.AddComponent<RestaurantBootstrap>();
 
             // 7. Setup Audio System
@@ -821,18 +836,17 @@ namespace VillaDelChef.EditorTools
             Sprite kitchenFloorSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png");
             Sprite wallBorderSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/border_restaurant_wall.png");
 
-            // 0. Exterior Ground / Patio covering the immediate restaurant property (Vicuña Elqui sidewalk & plaza pavement)
-            Sprite sidewalkTileSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_vereda_vicuna.png")
-                                     ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
-            if (sidewalkTileSprite != null)
+            // 0. Exterior Ground / Patio covering the immediate restaurant property (Soft natural cobblestone ground)
+            Sprite groundTileSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
+            if (groundTileSprite != null)
             {
                 GameObject exteriorFloorGO = new GameObject("Floor_Exterior_Ground");
                 exteriorFloorGO.transform.SetParent(floorRoot.transform);
-                exteriorFloorGO.transform.position = new Vector3(0f, 1f, 0f);
+                exteriorFloorGO.transform.position = new Vector3(0f, 0f, 0f);
                 SpriteRenderer extSR = exteriorFloorGO.AddComponent<SpriteRenderer>();
-                extSR.sprite = sidewalkTileSprite;
+                extSR.sprite = groundTileSprite;
                 extSR.drawMode = SpriteDrawMode.Tiled;
-                extSR.size = new Vector2(65f, 55f);
+                extSR.size = new Vector2(48f, 36f);
                 extSR.sortingOrder = -70;
             }
 
@@ -956,13 +970,13 @@ namespace VillaDelChef.EditorTools
             }
 
             // 7. Explanada y Jardines de la Plaza Gabriela Mistral (Al este de Calle San Martín)
-            if (sidewalkTileSprite != null)
+            if (sidewalkSprite != null)
             {
                 GameObject plazaFloor = new GameObject("Town_Plaza_GabrielaMistral");
                 plazaFloor.transform.SetParent(townRoot.transform);
                 plazaFloor.transform.position = new Vector3(26.5f, 0f, 0f);
                 SpriteRenderer pfSR = plazaFloor.AddComponent<SpriteRenderer>();
-                pfSR.sprite = sidewalkTileSprite;
+                pfSR.sprite = sidewalkSprite;
                 pfSR.drawMode = SpriteDrawMode.Tiled;
                 pfSR.size = new Vector2(11f, 24f);
                 pfSR.sortingOrder = -60;
@@ -1355,8 +1369,8 @@ namespace VillaDelChef.EditorTools
             CropSO cropStrawberry = Resources.Load<CropSO>("Crops/crop_strawberry");
             CropSO cropPotato = Resources.Load<CropSO>("Crops/crop_tomate");
 
-            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 8), plotSprite, cropStrawberry);
-            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 11), plotSprite, cropPotato);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 8), plotSprite, null);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 11), plotSprite, null);
             SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 14), plotSprite, null);
 
             // Crafting Stations (Relocated to west garden boundary, leaving the entire central walkway open)
@@ -1483,12 +1497,12 @@ namespace VillaDelChef.EditorTools
             if (sp != null) sr.sprite = sp;
             sr.sortingOrder = 2;
 
-            // Escala calibrada ergonómica al tamaño del chef (1.20 unidades)
-            go.transform.localScale = new Vector3(0.60f, 0.60f, 1f);
+            // Escala unificada idéntica a las mesas (PPU = 32, escala 1.0)
+            go.transform.localScale = Vector3.one;
 
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(1.3f, 1.0f);
-            col.offset = new Vector2(0f, -0.1f);
+            col.size = new Vector2(1.2f, 0.8f);
+            col.offset = new Vector2(0f, -0.3f);
 
             var furnSO = Resources.Load<FurnitureSO>($"Furniture/{soId}");
             var stationSO = Resources.Load<StationSO>($"Stations/station_{type.ToString().ToLower()}");
@@ -1581,45 +1595,61 @@ namespace VillaDelChef.EditorTools
             GameObject tableGO = new GameObject($"Table_{gridPos.x}_{gridPos.y}");
             tableGO.transform.SetParent(parent.transform);
             tableGO.transform.position = GridToWorldEditor(gridPos, 2, 2);
+            tableGO.transform.localScale = Vector3.one;
 
             SpriteRenderer sr = tableGO.AddComponent<SpriteRenderer>();
             sr.sprite = tableSprite;
             sr.sortingOrder = 2;
 
             BoxCollider2D col = tableGO.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2f, 2f);
+            col.size = new Vector2(1.8f, 1.8f);
 
             Table table = tableGO.AddComponent<Table>();
             table.gridPosition = gridPos;
             table.furnitureData = tableSO;
 
-            // Left chair
-            Vector2Int leftPos = new Vector2Int(gridPos.x - 1, gridPos.y);
-            GameObject cLeft = new GameObject("Chair_Left");
-            cLeft.transform.SetParent(tableGO.transform);
-            cLeft.transform.position = GridToWorldEditor(leftPos, 1, 1);
-            SpriteRenderer srL = cLeft.AddComponent<SpriteRenderer>();
-            srL.sprite = chairSprite;
-            srL.sortingOrder = 1;
-            Chair chair1 = cLeft.AddComponent<Chair>();
-            chair1.attachedTable = table;
-            chair1.gridPosition = leftPos;
-            chair1.furnitureData = chairSO;
-            table.chairs.Add(chair1);
+            // Cargar variantes canónicas de sprites de sillas según orientación
+            Sprite chairBackSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood_back.png") ?? chairSprite;
+            Sprite chairSideSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood_side.png") ?? chairSprite;
 
-            // Right chair
-            Vector2Int rightPos = new Vector2Int(gridPos.x + 2, gridPos.y);
-            GameObject cRight = new GameObject("Chair_Right");
-            cRight.transform.SetParent(tableGO.transform);
-            cRight.transform.position = GridToWorldEditor(rightPos, 1, 1);
-            SpriteRenderer srR = cRight.AddComponent<SpriteRenderer>();
-            srR.sprite = chairSprite;
-            srR.sortingOrder = 1;
-            Chair chair2 = cRight.AddComponent<Chair>();
-            chair2.attachedTable = table;
-            chair2.gridPosition = rightPos;
-            chair2.furnitureData = chairSO;
-            table.chairs.Add(chair2);
+            // 1. Silla Sur (Abajo de la mesa, mirando hacia la mesa / Norte)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_South", new Vector2Int(gridPos.x, gridPos.y - 1), new Vector3(0f, -1.20f, 0f), chairBackSprite, false, 3);
+
+            // 2. Silla Norte (Arriba de la mesa, mirando hacia la mesa / Sur)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_North", new Vector2Int(gridPos.x, gridPos.y + 2), new Vector3(0f, 1.20f, 0f), chairSprite, false, 1);
+
+            // 3. Silla Oeste (Izquierda de la mesa, mirando al Este)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_West", new Vector2Int(gridPos.x - 1, gridPos.y), new Vector3(-1.20f, 0f, 0f), chairSideSprite, false, 2);
+
+            // 4. Silla Este (Derecha de la mesa, mirando al Oeste)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_East", new Vector2Int(gridPos.x + 2, gridPos.y), new Vector3(1.20f, 0f, 0f), chairSideSprite, true, 2);
+        }
+
+        private static void SpawnSingleChair(GameObject tableGO, Table table, FurnitureSO chairSO, string name, Vector2Int gridPos, Vector3 localOffset, Sprite sprite, bool flipX, int sortingOrder)
+        {
+            GameObject cGO = new GameObject(name);
+            cGO.transform.SetParent(tableGO.transform, false);
+            cGO.transform.localPosition = localOffset;
+            cGO.transform.localScale = Vector3.one;
+
+            SpriteRenderer sr = cGO.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.flipX = flipX;
+            sr.sortingOrder = sortingOrder;
+
+            BoxCollider2D col = cGO.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(0.8f, 0.8f);
+
+            GameObject sitPosGO = new GameObject("SitPosition");
+            sitPosGO.transform.SetParent(cGO.transform, false);
+            sitPosGO.transform.localPosition = Vector3.zero;
+
+            Chair chair = cGO.AddComponent<Chair>();
+            chair.attachedTable = table;
+            chair.gridPosition = gridPos;
+            chair.furnitureData = chairSO;
+            chair.sitPosition = sitPosGO.transform;
+            table.chairs.Add(chair);
         }
 
         private static void SpawnEditorCropPlot(GameObject parent, FurnitureSO plotSO, Vector2Int gridPos, Sprite plotSprite, CropSO initialCrop)

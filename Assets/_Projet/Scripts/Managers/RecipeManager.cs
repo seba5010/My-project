@@ -61,23 +61,27 @@ namespace VillaDelChef.Managers
                 {
                     foreach (var id in save.unlockedRecipes)
                     {
-                        unlockedRecipeIDs.Add(id);
-                    }
-                }
-                else
-                {
-                    // Desbloquear recetas iniciales válidas (nivel 1 sin requisitos de maestría pendientes)
-                    foreach (var recipe in allRecipes)
-                    {
-                        if (recipe != null && CanUnlockRecipe(recipe, out _))
+                        if (string.IsNullOrEmpty(id)) continue;
+                        string cleanId = id.Trim();
+                        // Normalizar IDs legacy (ej. "burger" -> "rec_burger")
+                        if (!cleanId.StartsWith("rec_"))
                         {
-                            unlockedRecipeIDs.Add(recipe.recipeID);
+                            string candidate = "rec_" + cleanId;
+                            if (allRecipes.Exists(r => r != null && r.recipeID == candidate))
+                            {
+                                cleanId = candidate;
+                            }
+                        }
+                        if (allRecipes.Exists(r => r != null && r.recipeID == cleanId))
+                        {
+                            unlockedRecipeIDs.Add(cleanId);
                         }
                     }
-                    SyncToSave();
                 }
             }
-            else
+
+            // Si no hay ninguna receta válida desbloqueada o faltan las iniciales, desbloquear recetas de nivel 1
+            if (unlockedRecipeIDs.Count == 0)
             {
                 foreach (var recipe in allRecipes)
                 {
@@ -86,8 +90,15 @@ namespace VillaDelChef.Managers
                         unlockedRecipeIDs.Add(recipe.recipeID);
                     }
                 }
-                SyncToSave();
             }
+
+            // Garantizar siempre el plato canónico chileno "Completo Italiano" si existe
+            if (allRecipes.Exists(r => r != null && r.recipeID == "rec_completo_italiano"))
+            {
+                unlockedRecipeIDs.Add("rec_completo_italiano");
+            }
+
+            SyncToSave();
         }
 
         /// <summary>
@@ -228,7 +239,7 @@ namespace VillaDelChef.Managers
             return list;
         }
 
-        public RecipeSO GetRandomUnlockedRecipe()
+        public List<RecipeSO> GetAvailableMenuRecipes()
         {
             List<RecipeSO> unlocked = new List<RecipeSO>();
             foreach (var r in allRecipes)
@@ -238,7 +249,12 @@ namespace VillaDelChef.Managers
                     unlocked.Add(r);
                 }
             }
+            return unlocked;
+        }
 
+        public RecipeSO GetRandomUnlockedRecipe()
+        {
+            List<RecipeSO> unlocked = GetAvailableMenuRecipes();
             if (unlocked.Count > 0)
             {
                 return unlocked[Random.Range(0, unlocked.Count)];

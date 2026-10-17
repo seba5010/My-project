@@ -180,10 +180,33 @@ namespace VillaDelChef.Core
                 romObj.AddComponent<RestaurantOperatingManager>();
             }
 
+            if (FindAnyObjectByType<VillaDelChef.Environment.DayNightVisualController>() == null)
+            {
+                var dnObj = new GameObject("DayNightVisualController");
+                dnObj.AddComponent<VillaDelChef.Environment.DayNightVisualController>();
+            }
+
             EnsureVendorUI();
             EnsureCraftingUI();
             EnsureExpansionUI();
+            EnsureCropSelectionUI();
+            EnsureDayNightClockUI();
             EnsurePlayerAvatarAndHelper();
+        }
+
+        private void EnsureDayNightClockUI()
+        {
+            if (VillaDelChef.UI.DayNightClockUI.Instance == null)
+            {
+                Canvas canvas = FindAnyObjectByType<Canvas>();
+                if (canvas != null)
+                {
+                    GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
+                    clockGO.transform.SetParent(canvas.transform, false);
+                    var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
+                    clockUI.EnsureLayoutIntegrity();
+                }
+            }
         }
 
         private void EnsurePlayerAvatarAndHelper()
@@ -1379,6 +1402,22 @@ namespace VillaDelChef.Core
                     cUI.recipesContainer = contentObj.transform;
 
                     cModal.SetActive(false);
+                }
+            }
+        }
+
+        private void EnsureCropSelectionUI()
+        {
+            if (CropSelectionUI.Instance == null)
+            {
+                Canvas canvas = FindAnyObjectByType<Canvas>();
+                if (canvas != null)
+                {
+                    GameObject cropModal = new GameObject("CropSelectionModal_Bootstrap", typeof(RectTransform), typeof(CropSelectionUI));
+                    cropModal.transform.SetParent(canvas.transform, false);
+                    var cropUI = cropModal.GetComponent<CropSelectionUI>();
+                    cropUI.EnsureLayoutIntegrity();
+                    cropModal.SetActive(false);
                 }
             }
         }

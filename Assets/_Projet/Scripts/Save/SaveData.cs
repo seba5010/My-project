@@ -143,6 +143,10 @@ namespace VillaDelChef.Save
         public int level = 1;
         public int reputation = 10;
 
+        // Day / Night Cycle (15 real minutes per full day)
+        public int currentDay = 1;
+        public float dayTimeSeconds = 262.5f; // 07:00 AM initial time
+
         // Session & Progression State
         public bool hasStartedGame = false;
         public bool starterItemsGranted = false;

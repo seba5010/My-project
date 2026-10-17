@@ -146,8 +146,12 @@ namespace VillaDelChef.Farming
             switch (currentState)
             {
                 case PlotState.Empty:
-                    // Plant default or selected crop
-                    if (FarmingManager.Instance != null)
+                    // Abrir menú modal para que el jugador elija qué cultivo sembrar
+                    if (VillaDelChef.UI.CropSelectionUI.Instance != null)
+                    {
+                        VillaDelChef.UI.CropSelectionUI.Instance.OpenForPlot(this);
+                    }
+                    else if (FarmingManager.Instance != null)
                     {
                         CropSO cropToPlant = FarmingManager.Instance.GetSelectedOrAvailableCrop();
                         if (cropToPlant != null)

@@ -184,8 +184,7 @@ El tamaño físico de una mesa en la cuadrícula (`GridManager`) dicta estrictam
   - Todo mueble o estación debe contar con 3 variantes de sprite:
     - `[nombre].png` (Frente / 0° / Sur)
     - `[nombre]_back.png` (Espalda / 180° / Norte)
-    - `[nombre]_side.png` (Perfil Lateral / 90° Este y 270° Oeste con flipX)
-  - PPU Estricto: Sillas y Mesas `PPU = 32`. Estaciones de Cocina y Mostradores `PPU = 16`. NPCs `PPU = 100`.
+  - PPU Estricto: Sillas, Mesas, Estaciones de Cocina, Muebles y Mostradores: `PPU = 32` (escala uniforme 1.0 idéntica para mobiliario de comedor y cocina). NPCs: `PPU = 100`.
 - **Auto-Facing Inteligente de Sillas (`Chair.UpdateChairFacing`)**:
   - Las sillas adyacentes a una mesa detectan automáticamente la posición del centro de la mesa y adoptan la orientación cardinal correspondiente (la silla al sur se orienta de espaldas a la cámara mirando hacia la mesa; las sillas laterales se orientan de perfil; la silla al norte mira de frente hacia el sur).
 - **Extensión de Nuevos Muebles**: Al crear cualquier nuevo ScriptableObject derivado de `FurnitureSO` o `StationSO`, es obligatorio enlazar sus sprites frontales, traseros y laterales en el Inspector o vía código antes de instanciarlos en escena.
