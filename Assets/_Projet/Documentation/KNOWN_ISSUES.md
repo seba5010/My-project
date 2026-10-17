@@ -1639,3 +1639,109 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
      - Se añadieron `BuildManager.Instance?.activeFurniture.Add(chair1);` y `chair2` para que las sillas inicializadas programáticamente queden registradas adecuadamente en la lista de mobiliario activo.
 - **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
 - **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Error CS0103: El nombre 'Active' no existe en ApplianceWorkstation.cs
+- **Causa**:
+  1. Durante la integración de los mesones de electrodomésticos para la cocina, el registro estático de estaciones de sobremesa `Active` no estaba declarado dentro de la clase `ApplianceWorkstation.cs`.
+  2. Provocaba 7 errores de compilación `CS0103` impidiendo cualquier ejecución en Unity.
+- **Solución y Acciones Implementadas**:
+  1. Se declaró `public static readonly List<ApplianceWorkstation> Active = new List<ApplianceWorkstation>();`.
+  2. Se configuraron los hooks de registro (`OnEnable`), desregistro (`OnDisable`) y reinicio estático (`ResetStatics`).
+  3. Compilación verificada con 0 errores y 0 advertencias.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Posibles NullReferenceException y Bloqueo de Toques en Teléfono de la Villa
+- **Causa**:
+  1. `PhoneUIController.cs` accedía al campo `shop` directamente sin garantizar que el servicio estuviera resuelto si la escena cargaba en orden distinto.
+  2. El panel del smartphone deslizante interceptaba toques de ratón y gestos táctiles hacia los personajes y el suelo del restaurante aun estando cerrado.
+  3. La resolución del Canvas UI buscaba únicamente `ScreenSpaceOverlay`, fallando en configuraciones `ScreenSpaceCamera`.
+- **Solución y Acciones Implementadas**:
+  1. Se implementó la propiedad segura `Shop => EnsureShop()` con salvaguardas de listas vacías y null-checks.
+  2. Se incorporó un `CanvasGroup` al teléfono que desactiva `blocksRaycasts` e `interactable` cuando está cerrado o deslizándose.
+  3. Se adaptó la búsqueda de Canvas a la regla canónica del proyecto (`!c.name.Contains("World") && c.renderMode != RenderMode.WorldSpace`).
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Rendimiento de Físicas 2D por Modificación Continua de BoxCollider2D.size en KitchenFurniturePresentation.cs
+- **Causa**:
+  1. `KitchenFurniturePresentation.Refresh()` se invocaba en cada frame dentro de `LateUpdate()`, reconfigurando `box.size` y ensuciando el árbol de colisiones de PhysX 2D innecesariamente.
+- **Solución y Acciones Implementadas**:
+  1. Se agregó un sistema de detección de cambios de estado (`lastSprite`, `lastRot`, `lastCell`).
+  2. Si el sprite, la orientación y el tamaño de la grilla no han cambiado, el método retorna inmediatamente, ahorrando ciclos de CPU críticos en móviles.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Restauración de BGM Ambiental y Cancelación de WebRequests en CustomRadioManager.cs
+- **Causa**:
+  1. Al reproducir la Radio Local, `AudioManager.Instance.musicSource` se pausaba. Si el objeto se destruía o se cambiaba de escena con la radio sonando, la música ambiental del restaurante quedaba pausada indefinidamente.
+  2. Peticiones de red locales en vuelo no se abortaban al descargar una nueva pista.
+- **Solución y Acciones Implementadas**:
+  1. Se implementó `activeWebRequest?.Abort()` para cancelar peticiones previas al cambiar de pista.
+  2. En `OnDestroy()`, se añadió `ResumeGameBGM()` y detención de corrutinas para garantizar que el restaurante nunca quede en silencio accidental.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Error Masivo CS0101 / CS0111 por Descompresión de Carpetas Temporales en `Assets/_Drop/`
+- **Causa Raíz**:
+  1. El compilador de Unity (Roslyn) escanea recursivamente todos los archivos `.cs` situados bajo el árbol de directorios `Assets/` para generar `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+  2. Al descomprimir los archivos `.zip` de maquetas y documentación (`mejora v2.zip` y `Villa_del_Chef_Telefono_Interfaces_y_Plan_Detallado_v2.zip`) dentro de `Assets/_Drop/temp_mejora_v2/` y `Assets/_Drop/temp_telefono_v2/`, quedaron expuestos 43 archivos de código C# que duplicaban clases centrales del proyecto (`CookStationUI`, `CookingStation`, `MicrowaveUI`, `PhoneUIController`, `BuildManager`, `GridObject`, `SaveManager`, `SaveData`, `RecipeManager`, etc.).
+  3. Unity agregó automáticamente tanto las rutas canónicas de `Assets/_Projet/Scripts/` como las de `Assets/_Drop/...` a los proyectos de Visual Studio / Roslyn, originando 576 errores de colisión de tipo (`CS0101`), miembros duplicados (`CS0111`), atributos repetidos (`CS0579`) y ambigüedad de identificadores (`CS0229`).
+- **Solución y Acciones Implementadas**:
+  1. **Aislamiento Fuera del Pipeline de Assets**:
+     - Se trasladaron las carpetas temporales descompromidas fuera del directorio de Unity a la raíz del repositorio en `_Drop_Archive/temp_mejora_v2` y `_Drop_Archive/temp_telefono_v2`.
+     - Se eliminaron los metadatos correspondientes (`.meta`) dentro de `Assets/_Drop/`.
+     - Todos los documentos Word (`.docx`), manuales, tablas (`.csv`), parches (`.patch`) e imágenes permanecen intactos y accesibles en `_Drop_Archive/` sin interferir con el motor de Unity.
+  2. **Depuración de `.csproj`**:
+     - Se filtraron y eliminaron las entradas `<Compile Include="Assets\_Drop\..."/>` en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+  3. **Verificación de Compilación**:
+     - Ejecución de `dotnet build` confirmando **0 errores y 0 advertencias** en ambos ensamblados.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Desarrollo Completo y Responsividad Total de Botones en Interfaces (`PhoneUIController.cs` y `MicrowaveUI.cs`)
+- **Objetivo**: Cumplir con la directiva taxativa del usuario de terminar y desarrollar por completo la funcionalidad de todos los botones e interacciones en las interfaces del juego.
+- **Solución y Acciones Implementadas**:
+  1. **Teléfono — Chat Social y Directorio Comunitario (`PhoneUIController.cs`)**:
+     - **Píldoras de Navegación Social ("Conversaciones", "Amigos", "Perfil")**: Convertidas de etiquetas estáticas a botones interactivos con `CreateSocialTabPill`.
+     - **Subpestaña 'Conversaciones'**:
+       - 3 botones de Reacciones Rápidas (`👋 ¡Hola!`, `🍲 ¡Nuevo Menú!`, `❤️ ¡Gracias!`) que guardan y muestran el mensaje de inmediato con un solo toque.
+       - Barra de entrada de texto (`InputField`) con envío tanto por botón `➤` como por tecla Enter (`onEndEdit`).
+     - **Subpestaña 'Amigos'**:
+       - Tarjetas individuales para 4 vecinos de Vicuña: Sofía (repostera), Diego Serena (crítico gastronómico), Don Mateo (agricultor de Paihuano) y Elena (Casa de la Cultura).
+       - Cada tarjeta cuenta con un botón interactivo `💬 Chat` (para abrir su conversación personal) y un botón de acción en juego:
+         - Sofía: `🎁 (5🪙)` — Envío de dulces elquinos con agradecimiento.
+         - Diego: `🎁 (10🪙)` — Degustación que genera críticas positivas de reputación.
+         - Don Mateo: `🎁 (15🪙)` — Compra directa de hortalizas frescas (choclos y tomates) añadidas al inventario.
+         - Elena: `📜 Saber más` — Información patrimonial de la Torre Bauer y Gabriela Mistral.
+  2. **Teléfono — Tienda Online**:
+     - Selector interactivo de cantidades para productos seleccionados: botones `[-]`, `[1 un.]`, `[5 un.]`, `[10 un.]`, `[+]` y `[✕ Quitar]`.
+     - Toda la superficie de las tarjetas de producto es ahora cliqueable directamente (`Button`).
+     - Cálculo en tiempo real del costo y actualización visual del botón de compra.
+  3. **Teléfono — Reproductor de Música**:
+     - Spotify: botones circulares de Shuffle (`🔀`) y Repeat (`🔁`) interactivos con alternancia de estado; botones de ajuste fino de volumen `[🔉 -]` y `[🔊 +]` con porcentaje en tiempo real.
+     - Radio Local: botones interactivos de pista anterior (`⏮`), reproducción/pausa (`▶ / ❚❚`), siguiente pista (`⏭`), reescaneo y botones individuales para escuchar cada canción detectada en la carpeta.
+  4. **Teléfono — Mis Pedidos (Paquetes)**:
+     - Botón `⚡ Acelerar Envío Express (-15s)` para pedidos en camino.
+     - Botón `🗑️ Limpiar Historial de Entregados` cuando hay órdenes completadas.
+  5. **Teléfono — Mi Perfil**:
+     - Botón `⭐ Cambiar Título del Chef` para alternar entre rangos gastronómicos elquinos.
+     - Botones de navegación directa a Mis Pedidos, Música y Tienda.
+  6. **Microondas Digital (`MicrowaveUI.cs`)**:
+     - Destacado visual dinámico de pestañas activas e inactivas (`UpdateTabVisuals`) con tonos dorados/ámbar cálidos.
+     - Botón de lote `♨️ Recalentar Todos los Platillos` en la pestaña de recalentado.
+     - Botón de lote `⚡ Descongelar Todo el Inventario` en la pestaña de descongelado para preparar rápidamente múltiples ingredientes.
+- **Estado**: CERRADO Y VERIFICADO (0 errores en compilación).
+- **Fecha**: 2026-10-17.

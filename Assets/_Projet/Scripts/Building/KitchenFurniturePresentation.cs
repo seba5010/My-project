@@ -66,6 +66,10 @@ namespace VillaDelChef.Building
         }
         private void OnEnable(){gridObject=GetComponent<GridObject>();if(gridObject!=null)data=gridObject.furnitureData;}
         private void LateUpdate(){if(gridObject!=null)data=gridObject.furnitureData;if(data!=null)Refresh();}
+        private Sprite lastSprite;
+        private int lastRot = -999;
+        private float lastCell = -1f;
+
         public void Refresh()
         {
             if(data==null)return;
@@ -73,15 +77,23 @@ namespace VillaDelChef.Building
             if(source==null)source=GetComponent<SpriteRenderer>();
             if(source==null)source=GetComponentsInChildren<SpriteRenderer>().Length>0?GetComponentsInChildren<SpriteRenderer>()[0]:null;
             if(source==null||source.sprite==null)return;
+
+            int rotation=gridObject!=null?gridObject.rotationDegrees:previewRotation;
+            float cell=GridManager.Instance!=null?GridManager.Instance.cellSize:1f;
+            if(visual!=null&&visual.enabled&&source.sprite==lastSprite&&rotation==lastRot&&Mathf.Approximately(cell,lastCell))
+            {
+                return;
+            }
+            lastSprite=source.sprite;lastRot=rotation;lastCell=cell;
+
             if(visualRoot==null)
             {
                 visualRoot=new GameObject("KitchenVisual",typeof(SpriteRenderer));visualRoot.hideFlags=HideFlags.DontSave;
                 visualRoot.transform.SetParent(transform,false);visual=visualRoot.GetComponent<SpriteRenderer>();
             }
             source.enabled=false;
-            var dims=KitchenModuleRules.Dimensions(data);int rotation=gridObject!=null?gridObject.rotationDegrees:previewRotation;
+            var dims=KitchenModuleRules.Dimensions(data);
             int width=rotation%180==0?dims.x:dims.y,depth=rotation%180==0?dims.y:dims.x;
-            float cell=GridManager.Instance!=null?GridManager.Instance.cellSize:1f;
             bool top=KitchenModuleRules.IsCountertop(data);
             visual.enabled=true;visual.sprite=source.sprite;visual.flipX=source.flipX;visual.flipY=source.flipY;visual.color=source.color;
             visual.sortingLayerID=source.sortingLayerID;visual.sortingOrder=source.sortingOrder+(top?1:0);visual.sharedMaterial=source.sharedMaterial;

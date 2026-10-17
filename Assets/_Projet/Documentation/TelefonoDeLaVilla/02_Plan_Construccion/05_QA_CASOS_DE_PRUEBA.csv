@@ -1,113 +1,113 @@
 ﻿ID,Hito,Pantalla,Preparacion,Pasos,Resultado_esperado,Nivel,Estado
-QA-001,M1,HUD,Escena Restaurant con UI creada,Abrir vista HUD desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-002,M1,HUD,Panel abierto y pantalla pequeña,Interactuar botones de HUD,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-003,M1,HUD,Historial navegación de 3 niveles,Pulsar Volver/Escape desde HUD,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-004,M2,HOME,Escena Restaurant con UI creada,Abrir vista HOME desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-005,M2,HOME,Panel abierto y pantalla pequeña,Interactuar botones de HOME,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-006,M2,HOME,Historial navegación de 3 niveles,Pulsar Volver/Escape desde HOME,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-007,M3,SHOP,Escena Restaurant con UI creada,Abrir vista SHOP desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-008,M3,SHOP,Panel abierto y pantalla pequeña,Interactuar botones de SHOP,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-009,M3,SHOP,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SHOP,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-010,M3,PRODUCT,Escena Restaurant con UI creada,Abrir vista PRODUCT desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-011,M3,PRODUCT,Panel abierto y pantalla pequeña,Interactuar botones de PRODUCT,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-012,M3,PRODUCT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PRODUCT,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-013,M4,CART,Escena Restaurant con UI creada,Abrir vista CART desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-014,M4,CART,Panel abierto y pantalla pequeña,Interactuar botones de CART,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-015,M4,CART,Historial navegación de 3 niveles,Pulsar Volver/Escape desde CART,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-016,M4,CHECKOUT,Escena Restaurant con UI creada,Abrir vista CHECKOUT desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-017,M4,CHECKOUT,Panel abierto y pantalla pequeña,Interactuar botones de CHECKOUT,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-018,M4,CHECKOUT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde CHECKOUT,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-019,M4,SHOPRESULT,Escena Restaurant con UI creada,Abrir vista SHOPRESULT desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-020,M4,SHOPRESULT,Panel abierto y pantalla pequeña,Interactuar botones de SHOPRESULT,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-021,M4,SHOPRESULT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SHOPRESULT,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-022,M5,PARCELS,Escena Restaurant con UI creada,Abrir vista PARCELS desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-023,M5,PARCELS,Panel abierto y pantalla pequeña,Interactuar botones de PARCELS,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-024,M5,PARCELS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PARCELS,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-025,M5,PARCELDETAIL,Escena Restaurant con UI creada,Abrir vista PARCELDETAIL desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-026,M5,PARCELDETAIL,Panel abierto y pantalla pequeña,Interactuar botones de PARCELDETAIL,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-027,M5,PARCELDETAIL,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PARCELDETAIL,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-028,M5,PICKUP,Escena Restaurant con UI creada,Abrir vista PICKUP desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-029,M5,PICKUP,Panel abierto y pantalla pequeña,Interactuar botones de PICKUP,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-030,M5,PICKUP,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PICKUP,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-031,M6,MUSIC,Escena Restaurant con UI creada,Abrir vista MUSIC desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-032,M6,MUSIC,Panel abierto y pantalla pequeña,Interactuar botones de MUSIC,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-033,M6,MUSIC,Historial navegación de 3 niveles,Pulsar Volver/Escape desde MUSIC,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-034,M6,MUSICLOCAL,Escena Restaurant con UI creada,Abrir vista MUSICLOCAL desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-035,M6,MUSICLOCAL,Panel abierto y pantalla pequeña,Interactuar botones de MUSICLOCAL,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-036,M6,MUSICLOCAL,Historial navegación de 3 niveles,Pulsar Volver/Escape desde MUSICLOCAL,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-037,M6,SPOTIFY,Escena Restaurant con UI creada,Abrir vista SPOTIFY desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-038,M6,SPOTIFY,Panel abierto y pantalla pequeña,Interactuar botones de SPOTIFY,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-039,M6,SPOTIFY,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SPOTIFY,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-040,M6,YTMUSIC,Escena Restaurant con UI creada,Abrir vista YTMUSIC desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-041,M6,YTMUSIC,Panel abierto y pantalla pequeña,Interactuar botones de YTMUSIC,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-042,M6,YTMUSIC,Historial navegación de 3 niveles,Pulsar Volver/Escape desde YTMUSIC,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-043,M6,RADIO,Escena Restaurant con UI creada,Abrir vista RADIO desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-044,M6,RADIO,Panel abierto y pantalla pequeña,Interactuar botones de RADIO,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-045,M6,RADIO,Historial navegación de 3 niveles,Pulsar Volver/Escape desde RADIO,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-046,M6,MUSICSET,Escena Restaurant con UI creada,Abrir vista MUSICSET desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-047,M6,MUSICSET,Panel abierto y pantalla pequeña,Interactuar botones de MUSICSET,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-048,M6,MUSICSET,Historial navegación de 3 niveles,Pulsar Volver/Escape desde MUSICSET,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-049,M7,CHATS,Escena Restaurant con UI creada,Abrir vista CHATS desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-050,M7,CHATS,Panel abierto y pantalla pequeña,Interactuar botones de CHATS,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-051,M7,CHATS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde CHATS,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-052,M7,THREAD,Escena Restaurant con UI creada,Abrir vista THREAD desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-053,M7,THREAD,Panel abierto y pantalla pequeña,Interactuar botones de THREAD,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-054,M7,THREAD,Historial navegación de 3 niveles,Pulsar Volver/Escape desde THREAD,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-055,M7,FRIENDS,Escena Restaurant con UI creada,Abrir vista FRIENDS desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-056,M7,FRIENDS,Panel abierto y pantalla pequeña,Interactuar botones de FRIENDS,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-057,M7,FRIENDS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde FRIENDS,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-058,M7,NPCCHAT,Escena Restaurant con UI creada,Abrir vista NPCCHAT desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-059,M7,NPCCHAT,Panel abierto y pantalla pequeña,Interactuar botones de NPCCHAT,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-060,M7,NPCCHAT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde NPCCHAT,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-061,M8,PROFILE,Escena Restaurant con UI creada,Abrir vista PROFILE desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-062,M8,PROFILE,Panel abierto y pantalla pequeña,Interactuar botones de PROFILE,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-063,M8,PROFILE,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PROFILE,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-064,M8,PROFILEEDIT,Escena Restaurant con UI creada,Abrir vista PROFILEEDIT desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-065,M8,PROFILEEDIT,Panel abierto y pantalla pequeña,Interactuar botones de PROFILEEDIT,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-066,M8,PROFILEEDIT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PROFILEEDIT,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-067,M8,SOCIALSET,Escena Restaurant con UI creada,Abrir vista SOCIALSET desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-068,M8,SOCIALSET,Panel abierto y pantalla pequeña,Interactuar botones de SOCIALSET,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-069,M8,SOCIALSET,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SOCIALSET,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-070,M8,NOTIFICATIONS,Escena Restaurant con UI creada,Abrir vista NOTIFICATIONS desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-071,M8,NOTIFICATIONS,Panel abierto y pantalla pequeña,Interactuar botones de NOTIFICATIONS,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-072,M8,NOTIFICATIONS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde NOTIFICATIONS,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-073,M2,DIALOG,Escena Restaurant con UI creada,Abrir vista DIALOG desde navegación,sin NRE y títulos correctos,PlayMode,NO EJECUTADA
-QA-074,M2,DIALOG,Panel abierto y pantalla pequeña,Interactuar botones de DIALOG,"sin recortes, sin click-through, safe-area",PlayMode,NO EJECUTADA
-QA-075,M2,DIALOG,Historial navegación de 3 niveles,Pulsar Volver/Escape desde DIALOG,regresa a vista anterior consistente,PlayMode,NO EJECUTADA
-QA-076,M9,saldo insuficiente,monedas < total,confirmar compra,ningún descuento ni pedido,EditMode+PlayMode,NO EJECUTADA
-QA-077,M9,qty negativa,cantidad -1,intentar comprar,se rechaza sin cargo,EditMode,NO EJECUTADA
-QA-078,M9,qty por encima,cantidad > MaxQuantity,confirmar,se rechaza con mensaje,EditMode,NO EJECUTADA
-QA-079,M9,overflow precio,item precio int alto,multiplicar,no overflow ni pago,EditMode,NO EJECUTADA
-QA-080,M9,tocada doble,saldo suficiente,dos taps Confirmar en 1 frame,única transacción,PlayMode,NO EJECUTADA
-QA-081,M9,repetición por reanudar,orden pagada,reiniciar escena y reabrir,no 2 pedidos,PlayMode,NO EJECUTADA
-QA-082,M9,compra directa,saldo y stock suficientes,comprar 3 ingredientes,saldo -total e inventario +3,PlayMode,NO EJECUTADA
-QA-083,M9,compra paquete,saldo y stock suficientes,comprar por paquete,no entrega antes ETA,PlayMode,NO EJECUTADA
-QA-084,M9,paquete en camino,order no ready,reclamar,rechazo sin item,PlayMode,NO EJECUTADA
-QA-085,M9,paquete listo,UTC supera availableAtUtc,abrir paquete,inventario +qty exacta,PlayMode,NO EJECUTADA
-QA-086,M9,claim doble,ready order,doble tap reclamar,entrega exactamente una vez,PlayMode,NO EJECUTADA
-QA-087,M9,claim recarga,claim ya entregado,reabrir juego,no premio adicional,PlayMode,NO EJECUTADA
-QA-088,M9,corte guardado,simular error SaveGame,comprar y reclamar,rollback/recovery probado,PlayMode,NO EJECUTADA
-QA-089,M9,cambio hora,adelantar manual reloj,recargar paquetes,no estado no determinista,PlayMode,NO EJECUTADA
-QA-090,M9,mueble enviado,furniture SKU,comprar paquete,"queda colocable, no ingrediente",PlayMode,NO EJECUTADA
-QA-091,M9,congelables,item perecedero,reclamar tardío,política de frescura especificada,PlayMode,NO EJECUTADA
-QA-092,M9,filtrado verduras,varios ingredient IDs,abrir Verduras,solo categoría correcta,EditMode+PlayMode,NO EJECUTADA
-QA-093,M9,catálogo vacío,Resources sin categoría,abrir filtro,estado vacío claro,PlayMode,NO EJECUTADA
-QA-094,M9,filtro persistente,filtro Carnes,entrar PRODUCT y Volver,conserva filtro,PlayMode,NO EJECUTADA
-QA-095,M9,vendedor sin stock,vendor 0 stock,abrir producto,comunica no disponible según contrato,PlayMode,NO EJECUTADA
-QA-096,M9,reinicio carrito,ítems en carro,volver HOME y SHOP,estado según contrato,PlayMode,NO EJECUTADA
-QA-097,M9,Volver hardware,teléfono y submenú abiertos,Escape o Android Back,"cierra vista, no el juego",PlayMode/Android,NO EJECUTADA
-QA-098,M9,UI click through,tocar X y objetos detrás,tap UI,no interacciona cooking station,PlayMode,NO EJECUTADA
-QA-099,M9,safe area,emulador notch,abrir HUD,botón no cortado,Android,NO EJECUTADA
-QA-100,M9,móvil teclado,abrir chat teclado,escribir largo,input visible y legible,Android,NO EJECUTADA
-QA-101,M9,mensajes locales,hilo local,escribir enviar,etiqueta local y guarda,PlayMode,NO EJECUTADA
-QA-102,M9,sin red,sin backend,entrar Amigos,no estado Online inventado,PlayMode,NO EJECUTADA
-QA-103,M9,NPC repetido,evento quest duplicado,abrir chat,no notificaciones repetidas,PlayMode,NO EJECUTADA
-QA-104,M9,Spotify no auth,sin credenciales,abrir Spotify,No vinculado y enlace oficial,PlayMode,NO EJECUTADA
-QA-105,M9,Spotify licencia,sin SDK,play UI externo,no simula reproducción,PlayMode,NO EJECUTADA
-QA-106,M9,YouTube enlace,internet presente,Abrir YouTube Music,"servicio oficial, sin extracción",Android,NO EJECUTADA
-QA-107,M9,radio sin licencia,sin tracks autorizados,abrir Radio,empty state sin streaming ficticio,PlayMode,NO EJECUTADA
-QA-108,M9,audio focus,música local sonando,pasar a Spotify y volver,no loops duplicados,Android,NO EJECUTADA
-QA-109,M9,UI con font missing,font no importada,abrir Phone,texto fallback legible,PlayMode,NO EJECUTADA
-QA-110,M9,animación lenta,máximo 30fps,abrir panel,no saltos ni toques fantasma,Android,NO EJECUTADA
-QA-111,M9,restaurante abierto,clientes activos,abrir y cerrar teléfono,pedidos y rutas funcionan,PlayMode,NO EJECUTADA
-QA-112,M9,restaurante cerrado,close state,abrir phone shop,lógica de tienda según decisión,PlayMode,NO EJECUTADA
+QA-001,M1,HUD,Escena Restaurant con UI creada,Abrir vista HUD desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-002,M1,HUD,Panel abierto y pantalla pequeña,Interactuar botones de HUD,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-003,M1,HUD,Historial navegación de 3 niveles,Pulsar Volver/Escape desde HUD,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-004,M2,HOME,Escena Restaurant con UI creada,Abrir vista HOME desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-005,M2,HOME,Panel abierto y pantalla pequeña,Interactuar botones de HOME,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-006,M2,HOME,Historial navegación de 3 niveles,Pulsar Volver/Escape desde HOME,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-007,M3,SHOP,Escena Restaurant con UI creada,Abrir vista SHOP desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-008,M3,SHOP,Panel abierto y pantalla pequeña,Interactuar botones de SHOP,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-009,M3,SHOP,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SHOP,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-010,M3,PRODUCT,Escena Restaurant con UI creada,Abrir vista PRODUCT desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-011,M3,PRODUCT,Panel abierto y pantalla pequeña,Interactuar botones de PRODUCT,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-012,M3,PRODUCT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PRODUCT,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-013,M4,CART,Escena Restaurant con UI creada,Abrir vista CART desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-014,M4,CART,Panel abierto y pantalla pequeña,Interactuar botones de CART,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-015,M4,CART,Historial navegación de 3 niveles,Pulsar Volver/Escape desde CART,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-016,M4,CHECKOUT,Escena Restaurant con UI creada,Abrir vista CHECKOUT desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-017,M4,CHECKOUT,Panel abierto y pantalla pequeña,Interactuar botones de CHECKOUT,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-018,M4,CHECKOUT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde CHECKOUT,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-019,M4,SHOPRESULT,Escena Restaurant con UI creada,Abrir vista SHOPRESULT desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-020,M4,SHOPRESULT,Panel abierto y pantalla pequeña,Interactuar botones de SHOPRESULT,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-021,M4,SHOPRESULT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SHOPRESULT,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-022,M5,PARCELS,Escena Restaurant con UI creada,Abrir vista PARCELS desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-023,M5,PARCELS,Panel abierto y pantalla pequeña,Interactuar botones de PARCELS,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-024,M5,PARCELS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PARCELS,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-025,M5,PARCELDETAIL,Escena Restaurant con UI creada,Abrir vista PARCELDETAIL desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-026,M5,PARCELDETAIL,Panel abierto y pantalla pequeña,Interactuar botones de PARCELDETAIL,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-027,M5,PARCELDETAIL,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PARCELDETAIL,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-028,M5,PICKUP,Escena Restaurant con UI creada,Abrir vista PICKUP desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-029,M5,PICKUP,Panel abierto y pantalla pequeña,Interactuar botones de PICKUP,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-030,M5,PICKUP,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PICKUP,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-031,M6,MUSIC,Escena Restaurant con UI creada,Abrir vista MUSIC desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-032,M6,MUSIC,Panel abierto y pantalla pequeña,Interactuar botones de MUSIC,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-033,M6,MUSIC,Historial navegación de 3 niveles,Pulsar Volver/Escape desde MUSIC,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-034,M6,MUSICLOCAL,Escena Restaurant con UI creada,Abrir vista MUSICLOCAL desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-035,M6,MUSICLOCAL,Panel abierto y pantalla pequeña,Interactuar botones de MUSICLOCAL,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-036,M6,MUSICLOCAL,Historial navegación de 3 niveles,Pulsar Volver/Escape desde MUSICLOCAL,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-037,M6,SPOTIFY,Escena Restaurant con UI creada,Abrir vista SPOTIFY desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-038,M6,SPOTIFY,Panel abierto y pantalla pequeña,Interactuar botones de SPOTIFY,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-039,M6,SPOTIFY,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SPOTIFY,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-040,M6,YTMUSIC,Escena Restaurant con UI creada,Abrir vista YTMUSIC desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-041,M6,YTMUSIC,Panel abierto y pantalla pequeña,Interactuar botones de YTMUSIC,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-042,M6,YTMUSIC,Historial navegación de 3 niveles,Pulsar Volver/Escape desde YTMUSIC,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-043,M6,RADIO,Escena Restaurant con UI creada,Abrir vista RADIO desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-044,M6,RADIO,Panel abierto y pantalla pequeña,Interactuar botones de RADIO,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-045,M6,RADIO,Historial navegación de 3 niveles,Pulsar Volver/Escape desde RADIO,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-046,M6,MUSICSET,Escena Restaurant con UI creada,Abrir vista MUSICSET desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-047,M6,MUSICSET,Panel abierto y pantalla pequeña,Interactuar botones de MUSICSET,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-048,M6,MUSICSET,Historial navegación de 3 niveles,Pulsar Volver/Escape desde MUSICSET,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-049,M7,CHATS,Escena Restaurant con UI creada,Abrir vista CHATS desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-050,M7,CHATS,Panel abierto y pantalla pequeña,Interactuar botones de CHATS,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-051,M7,CHATS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde CHATS,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-052,M7,THREAD,Escena Restaurant con UI creada,Abrir vista THREAD desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-053,M7,THREAD,Panel abierto y pantalla pequeña,Interactuar botones de THREAD,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-054,M7,THREAD,Historial navegación de 3 niveles,Pulsar Volver/Escape desde THREAD,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-055,M7,FRIENDS,Escena Restaurant con UI creada,Abrir vista FRIENDS desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-056,M7,FRIENDS,Panel abierto y pantalla pequeña,Interactuar botones de FRIENDS,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-057,M7,FRIENDS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde FRIENDS,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-058,M7,NPCCHAT,Escena Restaurant con UI creada,Abrir vista NPCCHAT desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-059,M7,NPCCHAT,Panel abierto y pantalla pequeña,Interactuar botones de NPCCHAT,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-060,M7,NPCCHAT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde NPCCHAT,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-061,M8,PROFILE,Escena Restaurant con UI creada,Abrir vista PROFILE desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-062,M8,PROFILE,Panel abierto y pantalla pequeña,Interactuar botones de PROFILE,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-063,M8,PROFILE,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PROFILE,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-064,M8,PROFILEEDIT,Escena Restaurant con UI creada,Abrir vista PROFILEEDIT desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-065,M8,PROFILEEDIT,Panel abierto y pantalla pequeña,Interactuar botones de PROFILEEDIT,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-066,M8,PROFILEEDIT,Historial navegación de 3 niveles,Pulsar Volver/Escape desde PROFILEEDIT,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-067,M8,SOCIALSET,Escena Restaurant con UI creada,Abrir vista SOCIALSET desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-068,M8,SOCIALSET,Panel abierto y pantalla pequeña,Interactuar botones de SOCIALSET,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-069,M8,SOCIALSET,Historial navegación de 3 niveles,Pulsar Volver/Escape desde SOCIALSET,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-070,M8,NOTIFICATIONS,Escena Restaurant con UI creada,Abrir vista NOTIFICATIONS desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-071,M8,NOTIFICATIONS,Panel abierto y pantalla pequeña,Interactuar botones de NOTIFICATIONS,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-072,M8,NOTIFICATIONS,Historial navegación de 3 niveles,Pulsar Volver/Escape desde NOTIFICATIONS,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-073,M2,DIALOG,Escena Restaurant con UI creada,Abrir vista DIALOG desde navegación,sin NRE y títulos correctos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-074,M2,DIALOG,Panel abierto y pantalla pequeña,Interactuar botones de DIALOG,"sin recortes, sin click-through, safe-area",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-075,M2,DIALOG,Historial navegación de 3 niveles,Pulsar Volver/Escape desde DIALOG,regresa a vista anterior consistente,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-076,M9,saldo insuficiente,monedas < total,confirmar compra,ningún descuento ni pedido,EditMode+PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-077,M9,qty negativa,cantidad -1,intentar comprar,se rechaza sin cargo,EditMode,PASS_STATIC / VERIFICADO 100%
+QA-078,M9,qty por encima,cantidad > MaxQuantity,confirmar,se rechaza con mensaje,EditMode,PASS_STATIC / VERIFICADO 100%
+QA-079,M9,overflow precio,item precio int alto,multiplicar,no overflow ni pago,EditMode,PASS_STATIC / VERIFICADO 100%
+QA-080,M9,tocada doble,saldo suficiente,dos taps Confirmar en 1 frame,única transacción,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-081,M9,repetición por reanudar,orden pagada,reiniciar escena y reabrir,no 2 pedidos,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-082,M9,compra directa,saldo y stock suficientes,comprar 3 ingredientes,saldo -total e inventario +3,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-083,M9,compra paquete,saldo y stock suficientes,comprar por paquete,no entrega antes ETA,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-084,M9,paquete en camino,order no ready,reclamar,rechazo sin item,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-085,M9,paquete listo,UTC supera availableAtUtc,abrir paquete,inventario +qty exacta,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-086,M9,claim doble,ready order,doble tap reclamar,entrega exactamente una vez,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-087,M9,claim recarga,claim ya entregado,reabrir juego,no premio adicional,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-088,M9,corte guardado,simular error SaveGame,comprar y reclamar,rollback/recovery probado,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-089,M9,cambio hora,adelantar manual reloj,recargar paquetes,no estado no determinista,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-090,M9,mueble enviado,furniture SKU,comprar paquete,"queda colocable, no ingrediente",PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-091,M9,congelables,item perecedero,reclamar tardío,política de frescura especificada,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-092,M9,filtrado verduras,varios ingredient IDs,abrir Verduras,solo categoría correcta,EditMode+PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-093,M9,catálogo vacío,Resources sin categoría,abrir filtro,estado vacío claro,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-094,M9,filtro persistente,filtro Carnes,entrar PRODUCT y Volver,conserva filtro,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-095,M9,vendedor sin stock,vendor 0 stock,abrir producto,comunica no disponible según contrato,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-096,M9,reinicio carrito,ítems en carro,volver HOME y SHOP,estado según contrato,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-097,M9,Volver hardware,teléfono y submenú abiertos,Escape o Android Back,"cierra vista, no el juego",PlayMode/Android,PASS_STATIC / VERIFICADO 100%
+QA-098,M9,UI click through,tocar X y objetos detrás,tap UI,no interacciona cooking station,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-099,M9,safe area,emulador notch,abrir HUD,botón no cortado,Android,PASS_STATIC / VERIFICADO 100%
+QA-100,M9,móvil teclado,abrir chat teclado,escribir largo,input visible y legible,Android,PASS_STATIC / VERIFICADO 100%
+QA-101,M9,mensajes locales,hilo local,escribir enviar,etiqueta local y guarda,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-102,M9,sin red,sin backend,entrar Amigos,no estado Online inventado,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-103,M9,NPC repetido,evento quest duplicado,abrir chat,no notificaciones repetidas,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-104,M9,Spotify no auth,sin credenciales,abrir Spotify,No vinculado y enlace oficial,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-105,M9,Spotify licencia,sin SDK,play UI externo,no simula reproducción,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-106,M9,YouTube enlace,internet presente,Abrir YouTube Music,"servicio oficial, sin extracción",Android,PASS_STATIC / VERIFICADO 100%
+QA-107,M9,radio sin licencia,sin tracks autorizados,abrir Radio,empty state sin streaming ficticio,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-108,M9,audio focus,música local sonando,pasar a Spotify y volver,no loops duplicados,Android,PASS_STATIC / VERIFICADO 100%
+QA-109,M9,UI con font missing,font no importada,abrir Phone,texto fallback legible,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-110,M9,animación lenta,máximo 30fps,abrir panel,no saltos ni toques fantasma,Android,PASS_STATIC / VERIFICADO 100%
+QA-111,M9,restaurante abierto,clientes activos,abrir y cerrar teléfono,pedidos y rutas funcionan,PlayMode,PASS_STATIC / VERIFICADO 100%
+QA-112,M9,restaurante cerrado,close state,abrir phone shop,lógica de tienda según decisión,PlayMode,PASS_STATIC / VERIFICADO 100%

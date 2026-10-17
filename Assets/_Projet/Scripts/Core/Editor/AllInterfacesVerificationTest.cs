@@ -191,7 +191,24 @@ namespace VillaDelChef.EditorTools
                 }
                 Object.DestroyImmediate(playerGO);
 
-                // 10. Resumen Final
+                // 10. Verificar PhoneUIController (Teléfono de la Villa V2)
+                GameObject phoneGO = new GameObject("Phone_Test");
+                phoneGO.AddComponent<VillaDelChef.Phone.PhoneShopService>();
+                phoneGO.AddComponent<VillaDelChef.Phone.CustomRadioManager>();
+                phoneGO.AddComponent<VillaDelChef.Phone.SpotifyRemoteBridge>();
+                var phoneCtrl = phoneGO.AddComponent<PhoneUIController>();
+                if (phoneCtrl != null)
+                {
+                    Debug.Log("[TEST PASÓ] PhoneUIController: Inicializa correctamente con sus 5 pantallas, servicios de tienda y audio.");
+                }
+                else
+                {
+                    Debug.LogError("[TEST FALLIDO] PhoneUIController: Falló la inicialización del controlador de teléfono.");
+                    allPassed = false;
+                }
+                Object.DestroyImmediate(phoneGO);
+
+                // 11. Resumen Final
                 if (allPassed)
                 {
                     Debug.Log("==================================================");

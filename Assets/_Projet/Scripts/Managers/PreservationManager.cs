@@ -497,6 +497,19 @@ namespace VillaDelChef.Managers
             if (frozenIng == null) return false;
 
             IngredientSO targetThawed = frozenIng.thawedVariant ?? frozenIng.previousStage;
+            if (targetThawed == null)
+            {
+                string baseId = frozenIngredientID.Replace("_congelado", "").Replace("_congelada", "");
+                targetThawed = FindIngredient(baseId);
+                if (targetThawed == null)
+                {
+                    if (baseId.Contains("vacuno")) targetThawed = FindIngredient("ing_carne_vacuno") ?? FindIngredient("ing_meat");
+                    else if (baseId.Contains("cerdo")) targetThawed = FindIngredient("ing_carne_cerdo");
+                    else if (baseId.Contains("pollo")) targetThawed = FindIngredient("ing_carne_pollo");
+                    else if (baseId.Contains("papa")) targetThawed = FindIngredient("ing_potato") ?? FindIngredient("ing_papa");
+                    else if (baseId.Contains("lettuce")) targetThawed = FindIngredient("ing_lettuce_cosechada") ?? FindIngredient("ing_lettuce");
+                }
+            }
             if (targetThawed == null) return false;
 
             if (InventoryManager.Instance.RemoveItem(frozenIngredientID, amount))

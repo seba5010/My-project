@@ -6,6 +6,7 @@ using VillaDelChef.Core;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
+using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.UI
@@ -122,6 +123,27 @@ namespace VillaDelChef.UI
                 return;
             }
 
+            // Botón de recalentado por lote si hay más de 1 platillo guardado
+            if (storedDishes.Count > 1)
+            {
+                CreateActionCard(
+                    null,
+                    "♨️ Recalentar Todos los Platillos",
+                    $"Restaura simultáneamente los {storedDishes.Count} platos conservados en frío y déjalos humeantes para servir.",
+                    "♨️ Calentar Todos",
+                    new Color(0.95f, 0.55f, 0.15f),
+                    () =>
+                    {
+                        var list = new System.Collections.Generic.List<StoredPreparedDishEntry>(storedDishes);
+                        foreach (var entry in list)
+                        {
+                            PreservationManager.Instance?.ReheatStoredDish(entry);
+                        }
+                        RefreshCurrentTab();
+                    }
+                );
+            }
+
             for (int i = 0; i < storedDishes.Count; i++)
             {
                 var entry = storedDishes[i];
@@ -158,15 +180,72 @@ namespace VillaDelChef.UI
         {
             if (InventoryManager.Instance == null) return;
 
-            string[] frozenCandidates = new[]
+            var frozenItems = new System.Collections.Generic.HashSet<string>(new[]
             {
                 "ing_vacuno_congelado", "ing_cerdo_congelado", "ing_pollo_congelado",
                 "ing_tomate_congelado", "ing_choclo_congelado", "ing_palta_congelada",
                 "ing_cebolla_congelada", "ing_lettuce_congelada", "ing_papa_congelada", "ing_zapallo_congelado"
-            };
+            });
+
+            if (InventoryManager.Instance != null)
+            {
+                foreach (var pair in InventoryManager.Instance.GetAllItems())
+                {
+                    if (pair.Value > 0)
+                    {
+                        if (pair.Key.Contains("congelad"))
+                        {
+                            frozenItems.Add(pair.Key);
+                        }
+                        else
+                        {
+                            IngredientSO ing = Resources.Load<IngredientSO>($"Ingredients/{pair.Key}");
+                            if (ing != null && (ing.preservationState == PreservationState.Congelado || ing.thawedVariant != null))
+                            {
+                                frozenItems.Add(pair.Key);
+                            }
+                        }
+                    }
+                }
+            }
+
+            var availableFrozen = new System.Collections.Generic.List<string>();
+            foreach (var fId in frozenItems)
+            {
+                if (InventoryManager.Instance.GetItemCount(fId) > 0)
+                {
+                    availableFrozen.Add(fId);
+                }
+            }
+
+            if (availableFrozen.Count > 1)
+            {
+                int totalUnits = 0;
+                foreach (var fId in availableFrozen) totalUnits += InventoryManager.Instance.GetItemCount(fId);
+
+                CreateActionCard(
+                    null,
+                    "⚡ Descongelar Todo el Inventario",
+                    $"Descongela en una sola ráfaga rápida los {totalUnits} insumos ({availableFrozen.Count} tipos) para dejarlos listos para cocinar.",
+                    "⚡ Descongelar Todo",
+                    new Color(0.15f, 0.75f, 0.95f),
+                    () =>
+                    {
+                        foreach (var fId in availableFrozen)
+                        {
+                            int count = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(fId) : 0;
+                            if (count > 0)
+                            {
+                                PreservationManager.Instance?.QuickDefrostInMicrowave(fId, count);
+                            }
+                        }
+                        RefreshCurrentTab();
+                    }
+                );
+            }
 
             bool foundAny = false;
-            foreach (var fId in frozenCandidates)
+            foreach (var fId in availableFrozen)
             {
                 int count = InventoryManager.Instance.GetItemCount(fId);
                 if (count > 0)
@@ -201,7 +280,7 @@ namespace VillaDelChef.UI
 
             if (!foundAny)
             {
-                CreateEmptyMessage("No tienes ingredientes congelados en tu inventario.\n¡Puedes congelar carnes y verduras en el Arcón Congelador o Refrigerador!");
+                CreateEmptyMessage("No tienes ingredientes congelados en tu inventario.\n¡Puedes congelar carnes y verduras en el Arcón Congelador o pedir pedidos online en el Teléfono!");
             }
         }
 
@@ -474,6 +553,7 @@ namespace VillaDelChef.UI
             btnTabRecalentar = CreateTabButton(tabsBar.transform, "♨️ Recalentar", font, () => SwitchTab(MicrowaveTab.Recalentar));
             btnTabDescongelar = CreateTabButton(tabsBar.transform, "⚡ Descongelar", font, () => SwitchTab(MicrowaveTab.Descongelar));
             btnTabGuardar = CreateTabButton(tabsBar.transform, "❄️ Guardar Sobrantes", font, () => SwitchTab(MicrowaveTab.GuardarMostrador));
+            UpdateTabVisuals();
 
             // Scroll View & Content Container
             GameObject scrollObj = new GameObject("ScrollView", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
@@ -546,7 +626,20 @@ namespace VillaDelChef.UI
         private void SwitchTab(MicrowaveTab tab)
         {
             currentTab = tab;
+            UpdateTabVisuals();
             RefreshCurrentTab();
+        }
+
+        private void UpdateTabVisuals()
+        {
+            Color activeColor = new Color(0.95f, 0.55f, 0.15f);
+            Color inactiveColor = new Color(0.24f, 0.2f, 0.17f);
+            if (btnTabRecalentar != null && btnTabRecalentar.image != null)
+                btnTabRecalentar.image.color = currentTab == MicrowaveTab.Recalentar ? activeColor : inactiveColor;
+            if (btnTabDescongelar != null && btnTabDescongelar.image != null)
+                btnTabDescongelar.image.color = currentTab == MicrowaveTab.Descongelar ? activeColor : inactiveColor;
+            if (btnTabGuardar != null && btnTabGuardar.image != null)
+                btnTabGuardar.image.color = currentTab == MicrowaveTab.GuardarMostrador ? activeColor : inactiveColor;
         }
     }
 }

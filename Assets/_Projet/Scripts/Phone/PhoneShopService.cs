@@ -61,6 +61,38 @@ namespace VillaDelChef.Phone
             return catalog;
         }
 
+        public IngredientSO GetFrozenDeliveryVariant(IngredientSO item)
+        {
+            if (item == null) return null;
+            if (item.frozenVariant != null) return item.frozenVariant;
+            if (item.preservationState == PreservationState.Congelado || item.ingredientID.Contains("congelad")) return item;
+
+            // Alimentos frescos, carnes y verduras perecibles viajan en cadena de frío
+            bool isPerishableFood = item.isPerishable 
+                                 || item.category == IngredientCategory.Carnico 
+                                 || item.category == IngredientCategory.Cultivable;
+
+            if (isPerishableFood)
+            {
+                IngredientSO candidate = Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID + "_congelado")
+                                      ?? Resources.Load<IngredientSO>("Ingredients/" + item.ingredientID + "_congelada");
+                if (candidate != null) return candidate;
+
+                if (item.ingredientID == "ing_carne_vacuno" || item.ingredientID == "ing_meat")
+                    return Resources.Load<IngredientSO>("Ingredients/ing_vacuno_congelado");
+                if (item.ingredientID == "ing_carne_cerdo")
+                    return Resources.Load<IngredientSO>("Ingredients/ing_cerdo_congelado");
+                if (item.ingredientID == "ing_carne_pollo")
+                    return Resources.Load<IngredientSO>("Ingredients/ing_pollo_congelado");
+                if (item.ingredientID == "ing_potato")
+                    return Resources.Load<IngredientSO>("Ingredients/ing_papa_congelada");
+                if (item.ingredientID == "ing_lettuce" || item.ingredientID == "ing_lettuce_cosechada")
+                    return Resources.Load<IngredientSO>("Ingredients/ing_lettuce_congelada");
+            }
+
+            return item;
+        }
+
         public bool TryOrder(IngredientSO requested, int quantity, PhoneDeliveryMode mode, out string message)
         {
             if (!EnsureData(out message)) return false;
@@ -92,10 +124,17 @@ namespace VillaDelChef.Phone
 
             var save = SaveManager.Instance;
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+            // Cadena de frío: los alimentos perecibles y carnes se entregan congelados para descongelar en microondas
+            IngredientSO deliveredItem = GetFrozenDeliveryVariant(requested);
+            string deliveredID = deliveredItem != null ? deliveredItem.ingredientID : requested.ingredientID;
+            string deliveredName = deliveredItem != null ? deliveredItem.ingredientName : requested.ingredientName;
+            bool arrivesFrozen = deliveredItem != null && deliveredItem != requested;
+
             var order = new PhoneShopOrder
             {
-                orderID = Guid.NewGuid().ToString("N"), itemID = requested.ingredientID,
-                itemName = requested.ingredientName, quantity = quantity, totalPaid = cost,
+                orderID = Guid.NewGuid().ToString("N"), itemID = deliveredID,
+                itemName = deliveredName, quantity = quantity, totalPaid = cost,
                 orderedAtUtc = now, deliveryMode = mode,
                 availableAtUtc = mode == PhoneDeliveryMode.Paquete ? now + PhoneShopPricing.DeliverySeconds : now,
                 status = mode == PhoneDeliveryMode.Directo ? PhoneOrderStatus.Entregado : PhoneOrderStatus.EnCamino
@@ -123,8 +162,12 @@ namespace VillaDelChef.Phone
                 return false;
             }
             message = mode == PhoneDeliveryMode.Directo
-                ? "Compra lista: " + quantity + " x " + order.itemName + " en el inventario."
-                : "Pedido confirmado. Tu paquete llegara en 2 minutos reales.";
+                ? (arrivesFrozen
+                    ? $"Compra lista: {quantity}x {deliveredName} en el inventario. ❄️ ¡Llegó congelado! Descongélalo en el microondas para cocinar."
+                    : $"Compra lista: {quantity}x {deliveredName} en el inventario.")
+                : (arrivesFrozen
+                    ? $"Pedido confirmado: {quantity}x {deliveredName}. ❄️ Llegará congelado en tu encomienda listo para el microondas."
+                    : "Pedido confirmado. Tu paquete llegará en 2 minutos reales.");
             return true;
         }
 
@@ -181,7 +224,10 @@ namespace VillaDelChef.Phone
                 message = "No se pudo guardar la entrega. Se revirtio en memoria.";
                 return false;
             }
-            message = "Paquete abierto: recibiste " + order.quantity + " x " + order.itemName + ".";
+            bool isFrozen = order.itemID.Contains("congelad");
+            message = isFrozen
+                ? $"¡Paquete recibido! {order.quantity}x {order.itemName}. ❄️ Recuerda descongelarlo en el microondas antes de cocinar."
+                : $"¡Paquete recibido! {order.quantity}x {order.itemName} añadidos al inventario.";
             return true;
         }
 
@@ -192,6 +238,30 @@ namespace VillaDelChef.Phone
             PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.status == PhoneOrderStatus.ListoParaRetirar);
             if (order == null) { message = "Aun no hay paquetes listos."; return false; }
             return TryClaim(order.orderID, out message);
+        }
+
+        public bool AccelerateOrder(string orderID, long seconds)
+        {
+            if (!EnsureData(out _)) return false;
+            PhoneShopOrder order = Data.phoneShopOrders.Find(o => o != null && o.orderID == orderID);
+            if (order == null || order.status != PhoneOrderStatus.EnCamino) return false;
+            order.availableAtUtc -= seconds;
+            RefreshParcelStates();
+            SaveManager.Instance?.MarkDirty();
+            SaveManager.Instance?.SaveGame();
+            return true;
+        }
+
+        public int ClearDeliveredOrders()
+        {
+            if (!EnsureData(out _)) return 0;
+            int count = Data.phoneShopOrders.RemoveAll(o => o != null && o.status == PhoneOrderStatus.Entregado);
+            if (count > 0)
+            {
+                SaveManager.Instance?.MarkDirty();
+                SaveManager.Instance?.SaveGame();
+            }
+            return count;
         }
 
         public string ProfileName

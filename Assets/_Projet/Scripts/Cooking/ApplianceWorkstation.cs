@@ -17,8 +17,9 @@ namespace VillaDelChef.Cooking
     // Adapts existing non-cooking backends to the exact same reference UI and actor command channel.
     public class ApplianceWorkstation : MonoBehaviour, IProductionFeedback
     {
-        public static readonly List<ApplianceWorkstation> Active=new List<ApplianceWorkstation>();
-        public GridObject Object {get;private set;}
+        public static readonly List<ApplianceWorkstation> Active = new List<ApplianceWorkstation>();
+        private GridObject _object;
+        public GridObject Object { get => _object != null ? _object : (_object = GetComponent<GridObject>()); private set => _object = value; }
         public CraftingStation Craft {get;private set;}
         public KitchenActor TaskOwner {get;private set;}
         public int PreparationStep {get;private set;}

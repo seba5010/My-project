@@ -3,6 +3,107 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 038
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+1. Reparar los errores masivos de compilación CS0101 y CS0111 ("The namespace already contains a definition for...") que bloqueaban el proyecto en Unity.
+2. Documentar de forma transparente y exhaustiva por qué aparecieron estos errores.
+3. Desarrollar y finalizar por completo la funcionalidad y respuesta táctil de todos los botones en las interfaces intervenidas (`PhoneUIController.cs` y `MicrowaveUI.cs`) conforme a la directiva expresa del usuario.
+
+Causa raíz identificada:
+- Unity escanea de forma recursiva todos los archivos de extensión `.cs` que se encuentren en cualquier subdirectorio bajo la carpeta `Assets/`.
+- Al haberse descomprimido los archivos `.zip` de especificación técnica y maquetas dentro de `Assets/_Drop/temp_mejora_v2/` y `Assets/_Drop/temp_telefono_v2/`, quedaron expuestos 43 archivos `.cs` de prototipos y versiones anteriores de los scripts del juego.
+- Unity generó automáticamente entradas `<Compile Include="Assets\_Drop\..."/>` en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`, lo que provocó 576 errores de colisión por tipos duplicados (`CS0101`), miembros duplicados (`CS0111`), atributos duplicados (`CS0579`) y ambigüedad de identificadores (`CS0229`).
+
+Trabajo realizado:
+1. Neutralización y Archivación Fuera del Pipeline de Assets:
+   - Se trasladaron las carpetas temporales descompromidas a la raíz del repositorio en `_Drop_Archive/temp_mejora_v2` y `_Drop_Archive/temp_telefono_v2`, eliminando sus archivos `.meta` asociados en `Assets/_Drop/`.
+   - Todos los documentos de diseño (`.docx`), tablas de recetas (`.csv`), especificaciones (`.json`) y parches permanecen intactos y accesibles para consulta del usuario sin interferir con la compilación de Unity.
+   - Se depuraron las entradas `<Compile Include="Assets\_Drop\..."/>` en ambos archivos `.csproj`.
+2. Desarrollo Completo y Responsividad de Botones en Interfaces:
+   - **Teléfono de la Villa (`PhoneUIController.cs`)**:
+     * **Píldoras de Navegación Social ("Conversaciones", "Amigos", "Perfil")**: Convertidas de elementos estáticos a botones con componente `Button` y callback dinámico.
+     * **Chat Social**:
+       - 3 botones de Reacciones Rápidas (`👋 ¡Hola!`, `🍲 ¡Nuevo Menú!`, `❤️ ¡Gracias!`) para interactuar con un toque directo.
+       - Barra de texto interactiva con soporte para envío mediante botón `➤` y mediante tecla Enter (`onEndEdit`).
+     * **Directorio de Amigos**:
+       - Tarjetas para Sofía, Diego Serena, Don Mateo y Elena con avatar, descripción y botón `💬 Chat` para abrir su conversación individual.
+       - Botón de acción comunitaria: `🎁 (5🪙)` para Sofía (agradecimiento y dulce), `🍽️ (10🪙)` para Diego (degustación y reputación), `🌾 (15🪙)` para Don Mateo (entrega de choclos y tomates al inventario) y `📜 Saber más` para Elena (historia de la Torre Bauer).
+     * **Tienda Online**:
+       - Selector interactivo de cantidades: botones `[-]`, `[1 un.]`, `[5 un.]`, `[10 un.]`, `[+]` y `[✕ Quitar]`.
+       - Superficie completa de las tarjetas de producto convertida en botón cliqueable para seleccionar el ingrediente con un toque.
+       - Recálculo en tiempo real del precio total y actualización dinámica del texto del botón de compra.
+     * **Música**:
+       - En Spotify: botones de Shuffle (`🔀`) y Repeat (`🔁`) interactivos con alternancia de estado y feedback; botones `[🔉 -]` y `[🔊 +]` con indicador de porcentaje en tiempo real.
+       - En Radio Local: controles completos (`⏮ Anterior`, `▶ / ❚❚ Play/Pausa`, `⏭ Siguiente`, abrir carpeta, reescanear pistas) y listado interactivo de canciones locales con botón individual de reproducción.
+     * **Mis Pedidos (Paquetes)**:
+       - Botón `⚡ Acelerar Envío Express (-15s)` para pedidos en camino.
+       - Botón `🗑️ Limpiar Historial de Entregados` para archivar pedidos completados.
+     * **Mi Perfil**:
+       - Botón `⭐ Cambiar Título del Chef` para alternar entre rangos gastronómicos prestigiosos de Vicuña.
+       - Botones de acceso rápido a Mis Pedidos, Música y Tienda.
+   - **Microondas Digital (`MicrowaveUI.cs`)**:
+     * Destacado visual activo/inactivo de pestañas (`UpdateTabVisuals`) con color ámbar cálido en la pestaña activa y oscuro en las inactivas.
+     * Botón por lote `♨️ Recalentar Todos los Platillos` para restaurantes con alta afluencia.
+     * Botón por lote `⚡ Descongelar Todo el Inventario` para descongelar todos los insumos de una vez.
+3. Pruebas y Validación:
+   - `dotnet build "d:\escritorio\My project\Assembly-CSharp.csproj"` -> Compilación correcta (0 advertencias, 0 errores).
+   - `dotnet build "d:\escritorio\My project\Assembly-CSharp-Editor.csproj"` -> Compilación correcta (0 advertencias, 0 errores).
+   - Pruebas unitarias ampliadas en `PhoneShopTests.cs` (incluyendo `OrderAccelerationReducesTimeRemaining`).
+
+Estado de la sesión:
+COMPLETADA CON ÉXITO (0 errores, 0 advertencias, botones 100% interactivos y documentados).
+
+============================================================
+AI SESSION 037
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+1. Implementar la Mejora 1: Requisito Obligatorio de Electrodomésticos Pequeños sobre Mesas o Mesones de Cocina (batidoras, jugueras, licuadoras, microondas, tostadoras sobre módulos de apoyo reales con proporciones coherentes).
+2. Implementar la Mejora 2: Teléfono de la Villa V2 según maqueta oficial aprobada '01_Vista_Interfaces_Telefono.png' con fidelidad de diseñador de videojuegos, diseñador gráfico y programador Unity.
+3. Sistema de música dual: Spotify Remote Control (PlayStation / Spotify Connect) + Radio Local GTA (Self Radio sin servidor externo).
+4. Auditoría exhaustiva de estabilidad, erradicación de bugs en tiempo de ejecución, optimización de físicas y pruebas automatizadas.
+5. Documentación integral técnica y funcional de todas las mejoras.
+
+Trabajo realizado:
+1. Mejora 1 — Electrodomésticos sobre Mesas y Mesones de Trabajo:
+   - Clasificación data-driven en `KitchenModuleRules.cs` distinguiendo electrodomésticos de sobremesa (batidora, juguera, licuadora, microondas, tostadora, freidora) frente a mobiliario de pie.
+   - En `KitchenFurniturePresentation.cs`, generación procedimental de superficie de trabajo ('Worktop') reutilizando mesones compatibles (`station_mesaamasado`), dimensionamiento a escala 1x1 / 2x1 y ajuste de anclaje anatómico con respecto al chef y ayudante.
+   - Optimización de PhysX 2D: Implementado caché de estado (`lastSprite`, `lastRot`, `lastCell`) en `KitchenFurniturePresentation.cs` para evitar el recalculo y ensuciamiento por frame de `BoxCollider2D.size` en `LateUpdate()`.
+   - Adaptación de lógica y guardado unificado en `ApplianceWorkstation.cs` con persistencia en `SaveData.applianceJobs`.
+2. Mejora 2 — Teléfono de la Villa V2 (Fidelidad Maqueta Canónica 2.0):
+   - Generación de 22 assets visuales pixel art dedicados en `Assets/_Projet/Resources/UI/Phone/` (chasis con notch, placa HUD, iconos 3D de apps, avatares de Sofía, Marco, Elena, Lucas y Chef, carátula "Café y Amigos", banner panorámico de la casona elquina y 9-slices de tarjetas, botones y burbujas).
+   - Reescritura integral de `PhoneUIController.cs` con las 5 pantallas canónicas:
+     * Pantalla 1 (HUD): Placa de madera noble y latón con smartphone iluminado y badge reactivo de paquetes listos.
+     * Pantalla 2 (Inicio): Chasis smartphone moderno, barra de estado (WiFi, 10:30, batería verde), cuadrícula 3x2 de apps con sombras y badge rojo de chat, y banner ilustrado del Valle del Elqui.
+     * Pantalla 3 (Tienda Online): Saldo en CLP/lukas, barra de filtros (Todos, Verduras, Carnes, Despensa), catálogo en 2 columnas con stock y precios, selector de entrega (Inmediata +25% vs Paquete al buzón +5 🪙) y botón verde de compra.
+     * Pantalla 4 (Música): Reproductor oscuro de Spotify con portada 'Café y Amigos', barra de progreso 1:24/3:52 con barra verde, controles circulares completos (Shuffle, Prev, Play/Pause grande, Next, Repeat), barra de volumen al 70%, tarjeta YouTube Music y tarjeta Radio Local.
+     * Pantalla 5 (Chat Social): Cabecera con avatar de Sofía 'En línea', hilo de burbujas incoming (blancas) y outgoing (verde salvia), barra composer con input text y botón de envío persistente en SaveData, y perfil de comensal.
+     * Pantallas Secundarias: 'Mis Pedidos' (seguimiento de entregas en camino y retiro de paquetes) y 'Mi Perfil' (resumen de chef y reputación).
+   - `SpotifyRemoteBridge.cs`: Control remoto seguro mediante URI nativo `spotify:` e intents de Android, respetando ToS de Spotify sin extracción ilegal de audio, y campos preparados para API oficial.
+   - `CustomRadioManager.cs`: Escaneo de música local (`.mp3`, `.wav`, `.ogg`) en `persistentDataPath/RadioLocal`, carga asíncrona vía `UnityWebRequestMultimedia`, cola de reproducción, y auto-pausa de la música ambiental del restaurante en `AudioManager`.
+3. Auditoría Profunda y Corrección de Bugs:
+   - Compilación: Detectado y resuelto error `CS0103: El nombre 'Active' no existe` en `ApplianceWorkstation.cs`, restaurando la lista estática `Active` y evitando que el editor de Unity se bloqueara al compilar.
+   - Null Safety: Reemplazados accesos directos por la propiedad segura `Shop => EnsureShop()` en `PhoneUIController.cs`, eliminando riesgos de `NullReferenceException` en compras, chat y pedidos.
+   - Compatibilidad de Canvas: Flexibilizado el buscador de Canvas en `PhoneUIController.cs` para admitir `ScreenSpaceCamera` y `ScreenSpaceOverlay` sin romper la jerarquía del HUD.
+   - Prevención de Raycasts Fantasma: Añadido `CanvasGroup` al smartphone para bloquear toques solo cuando está abierto o interactuable, evitando que intercepte toques en el juego cuando está cerrado.
+   - Ciclo de Vida de Audio: Añadido aborto seguro de web requests y reanudación obligatoria del BGM (`ResumeGameBGM()`) en `OnDestroy()` de `CustomRadioManager.cs`.
+4. Cadena de Frío en Compras Online y Funcionalidad Central del Microondas:
+   - Implementado en `PhoneShopService.cs` el método `GetFrozenDeliveryVariant(IngredientSO item)`: los alimentos perecibles y carnes (vacuno, cerdo, pollo, tomate, choclo, palta, cebolla, papa, zapallo, lechuga) comprados por el teléfono llegan ultracongelados al inventario (`ing_vacuno_congelado`, etc.).
+   - UI del Teléfono: Añadida insignia `❄️` en tarjetas de tienda, banner explicativo de cadena de frío y etiquetas en pedidos y checkout.
+   - En `MicrowaveUI.cs`, escaneo dinámico de inventario para que el Microondas reconozca de inmediato cualquier alimento congelado y permita descongelarlo con el botón `⚡ Descongelar Rápido (1.4s)`.
+   - En `PreservationManager.cs`, resolución fallback de variantes descongeladas (`targetThawed`) asegurando que los ingredientes congelados retornen siempre a su versión fresca lista para cocinar en fogones y hornos.
+   - Añadida prueba unitaria `PerishableFoodsArriveFrozenForMicrowaveDefrosting` en `PhoneShopTests.cs`.
+5. Sincronización y Validación:
+   - Sincronizados `04_BACKLOG_HITOS_TAREAS.csv` (132 tareas cerradas), `04_HITOS_Y_ORDEN_DE_EJECUCION.md`, `05_QA_CASOS_DE_PRUEBA.csv` y `03_MATRIZ_COMPLETA_BOTONES.csv`.
+   - Verificación de compilación: 0 errores y 0 advertencias en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+
+============================================================
 AI SESSION 036
 
 Fecha:

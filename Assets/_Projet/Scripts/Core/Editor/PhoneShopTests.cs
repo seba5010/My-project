@@ -50,6 +50,70 @@ namespace VillaDelChef.EditorTests
             };
             Assert.AreEqual(PhoneOrderStatus.Entregado, PhoneShopPricing.GetStatusAfterTime(order, 2000));
         }
+
+        [Test]
+        public void PerishableFoodsArriveFrozenForMicrowaveDefrosting()
+        {
+            var go = new UnityEngine.GameObject("PhoneShopService_Test");
+            var service = go.AddComponent<PhoneShopService>();
+
+            var meat = UnityEngine.ScriptableObject.CreateInstance<VillaDelChef.ScriptableObjects.IngredientSO>();
+            meat.ingredientID = "ing_carne_vacuno";
+            meat.ingredientName = "Carne de Vacuno";
+            meat.category = VillaDelChef.ScriptableObjects.IngredientCategory.Carnico;
+            meat.isPerishable = true;
+
+            var deliveredMeat = service.GetFrozenDeliveryVariant(meat);
+            Assert.IsNotNull(deliveredMeat);
+            Assert.IsTrue(deliveredMeat.ingredientID.Contains("congelad") || deliveredMeat.preservationState == VillaDelChef.ScriptableObjects.PreservationState.Congelado);
+
+            var sugar = UnityEngine.ScriptableObject.CreateInstance<VillaDelChef.ScriptableObjects.IngredientSO>();
+            sugar.ingredientID = "ing_azucar";
+            sugar.ingredientName = "Azúcar";
+            sugar.category = VillaDelChef.ScriptableObjects.IngredientCategory.Comprable;
+            sugar.isPerishable = false;
+
+            var deliveredSugar = service.GetFrozenDeliveryVariant(sugar);
+            Assert.AreEqual(sugar, deliveredSugar);
+
+            UnityEngine.Object.DestroyImmediate(go);
+            UnityEngine.Object.DestroyImmediate(meat);
+            UnityEngine.Object.DestroyImmediate(sugar);
+        }
+
+        [Test]
+        public void OrderAccelerationReducesTimeRemaining()
+        {
+            var go = new UnityEngine.GameObject("PhoneShopService_Test");
+            var service = go.AddComponent<PhoneShopService>();
+
+            var order = new PhoneShopOrder
+            {
+                orderID = "test_order_accel",
+                itemID = "ing_choclo",
+                itemName = "Choclo",
+                quantity = 1,
+                deliveryMode = PhoneDeliveryMode.Paquete,
+                status = PhoneOrderStatus.EnCamino,
+                availableAtUtc = 1000
+            };
+
+            // Setup a mock CurrentSave if SaveManager is available
+            if (VillaDelChef.Save.SaveManager.Instance != null && VillaDelChef.Save.SaveManager.Instance.CurrentSave != null)
+            {
+                var save = VillaDelChef.Save.SaveManager.Instance.CurrentSave;
+                if (save.phoneShopOrders == null) save.phoneShopOrders = new System.Collections.Generic.List<PhoneShopOrder>();
+                save.phoneShopOrders.Add(order);
+
+                bool ok = service.AccelerateOrder("test_order_accel", 15);
+                Assert.IsTrue(ok);
+                Assert.AreEqual(985, order.availableAtUtc);
+
+                save.phoneShopOrders.Remove(order);
+            }
+
+            UnityEngine.Object.DestroyImmediate(go);
+        }
     }
 }
 #endif

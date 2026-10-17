@@ -70,6 +70,13 @@ namespace VillaDelChef.Phone
 
         private void OnDestroy()
         {
+            if (activeLoadRoutine != null) StopCoroutine(activeLoadRoutine);
+            if (activeWebRequest != null && !activeWebRequest.isDone)
+            {
+                try { activeWebRequest.Abort(); } catch {}
+                activeWebRequest = null;
+            }
+            ResumeGameBGM();
             if (Instance == this) Instance = null;
         }
 
@@ -169,12 +176,19 @@ namespace VillaDelChef.Phone
 
         public IReadOnlyList<LocalTrack> GetTracks() => playlist;
 
+        private UnityWebRequest activeWebRequest;
+
         public void PlayTrack(int index)
         {
             if (index < 0 || index >= playlist.Count) return;
             currentTrackIndex = index;
             LocalTrack track = playlist[index];
 
+            if (activeWebRequest != null && !activeWebRequest.isDone)
+            {
+                try { activeWebRequest.Abort(); } catch {}
+                activeWebRequest = null;
+            }
             if (activeLoadRoutine != null) StopCoroutine(activeLoadRoutine);
             activeLoadRoutine = StartCoroutine(LoadAndPlayRoutine(track));
         }
@@ -184,7 +198,9 @@ namespace VillaDelChef.Phone
             string url = "file://" + track.filePath.Replace('\\', '/');
             using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
             {
+                activeWebRequest = uwr;
                 yield return uwr.SendWebRequest();
+                activeWebRequest = null;
 
                 if (uwr.result == UnityWebRequest.Result.Success)
                 {
