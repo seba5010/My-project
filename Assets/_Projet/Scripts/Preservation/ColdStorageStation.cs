@@ -17,21 +17,15 @@ namespace VillaDelChef.Preservation
         public SpriteRenderer stationRenderer;
         public GameObject frostColdFX;
 
+        private void Awake()=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this);
+
         public void Interact()
         {
             OnInteract();
         }
 
-        public void OnInteract()
-        {
-            if (PreservationUI.Instance != null)
-            {
-                PreservationUI.Instance.OpenTab(PreservationTab.Congelador);
-            }
-            else
-            {
-                Debug.Log("[ColdStorageStation] Abriendo almacenamiento en frío...");
-            }
-        }
+        public void OnInteract()=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this).Interact();
+
     }
 }
+

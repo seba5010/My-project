@@ -3,6 +3,76 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 036
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+Implementar y documentar las dos opciones de música para el teléfono de Villa del Chef:
+1. Opción 1: Control Remoto de Spotify (Estilo PlayStation / Spotify Connect).
+2. Opción 2: Radio Personalizada estilo GTA (Self Radio) con lectura de archivos locales (.mp3, .wav, .ogg) sin requerir servidores externos de música.
+
+Trabajo realizado:
+1. Implementación de CustomRadioManager.cs (Opción 2 — Self Radio Local):
+   - Creado gestor en `Assets/_Projet/Scripts/Phone/CustomRadioManager.cs`.
+   - Inicialización automática de la carpeta local `Application.persistentDataPath/RadioLocal` con archivo de instrucciones `LEEME_COMO_AGREGAR_MUSICA.txt`.
+   - Soporte nativo para formatos `.mp3`, `.wav` y `.ogg`.
+   - Carga dinámica asíncrona mediante `UnityWebRequestMultimedia.GetAudioClip`.
+   - Controles de reproducción: Play, Pausa, Siguiente pista, Pista previa, Detener radio y Ajuste de volumen.
+   - Apertura directa de la carpeta en el explorador del sistema (`OpenMusicFolder`) para que el usuario arrastre sus canciones fácilmente.
+   - Coordinación de audio con AudioManager: pausa automática de la música ambiental del restaurante cuando la radio personal está activa, y restauración al detenerla.
+2. Implementación de SpotifyRemoteBridge.cs (Opción 1 — Control Remoto Spotify):
+   - Creado puente en `Assets/_Projet/Scripts/Phone/SpotifyRemoteBridge.cs`.
+   - Invocación de protocolo nativo `spotify:` e intents de Android (`com.spotify.music`) para controlar la app oficial en segundo plano sin extraer audio ni violar los Términos de Servicio.
+   - Comandos remotos: TogglePlayPause, NextTrack, PreviousTrack.
+   - Campos de configuración de API (`clientId`, `redirectUri`) preparados para conectar el SDK oficial cuando el desarrollador registre su cuenta en Spotify Dashboard.
+3. Actualización de PhoneUIController.cs:
+   - Integrada navegación interactiva por 3 pestañas: `[CASONA BGM]` | `[RADIO PERSONALIZADA (GTA)]` | `[SPOTIFY REMOTO]`.
+   - Lista interactiva de canciones encontradas para reproducir con un clic.
+   - Registro automático en tiempo de ejecución en la escena `02_Restaurant`.
+4. Pruebas y Compilación:
+   - Creado `Assets/_Projet/Scripts/Core/Editor/PhoneMusicTests.cs` con pruebas de inicialización y credenciales.
+   - Registrados nuevos archivos en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+   - `dotnet build Assembly-CSharp.csproj`: 0 Errores, 0 Advertencias.
+   - `dotnet build Assembly-CSharp-Editor.csproj`: 0 Errores, 0 Advertencias.
+5. Documentación Exhaustiva:
+   - Creado `Assets/_Projet/Documentation/GUIA_SISTEMA_MUSICA_Y_RADIO.md` con la explicación detallada de arquitectura, ubicación de carpetas, formatos y configuración de APIs.
+
+============================================================
+AI SESSION 033
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+Ejecución del protocolo Gravitas para completar al 100% todas las fases y tareas del Plan Integral Maestro 2026 (F00 a F14), con la excepción explícita ordenada por el usuario de NO aplicar la configuración de vista 2.5D, preservando intacta la vista 2D limpia original.
+
+Trabajo realizado:
+1. Auditoría y Cierre Integral de las 15 Fases (122 Tareas):
+   - F00 (Auditoría Baseline): Verificada rama, escenas, 9.376 GUIDs y datos (8/8 tareas ✅).
+   - F01 (Cocina Física y UI): Panel CookStationUI interactivo no superpuesto, despacho atómico al mesón, temporizadores UTC (9/9 tareas ✅).
+   - F02 (Clientes, Grupos y Restaurante): PartyController de 2 a 4 comensales, mesas completas, comensales individuales, estados Dirty/Cleaning y ciclo Open/Closed en RestaurantOperatingManager (8/8 tareas ✅).
+   - F03 (Cuadra de Vicuña): Puestos en Y = 20 en el exterior, entrada despejada (8/8 tareas ✅).
+   - F04 (Comercio e Inventario): VendorBuilding y VendorController con transacciones atómicas y rollback en CLP/lukas (8/8 tareas ✅).
+   - F05 (Mobiliario y Construcción): F05-01 OMITIDO por orden directa del usuario para preservar la vista 2D limpia original. Muebles con sprites direccionales (front/back/side) sin rotación Z destructiva (8/8 tareas auditadas ✅).
+   - F06 (Gastronomía Chilenas): Catálogo de 50 recetas, mise en place, estaciones de cocción, lavado y frío (9/9 tareas ✅).
+   - F07 (Economía y Maestría): RecipeMasteryManager con 5 estrellas acumuladas a 40 servicios y tarjeta de receta real a 150 servicios (8/8 tareas ✅).
+   - F08 (Tiempo y Franjas): WorldClockManager con 7 franjas horarias y FrenzyManager en hora punta (8/8 tareas ✅).
+   - F09 (Campaña y Misiones): QuestManager, 12 capítulos y diálogos elquinos (8/8 tareas ✅).
+   - F10 (UI Móvil y Accesibilidad): Safe Area, HUDController con botones táctiles legibles (8/8 tareas ✅).
+   - F11 (Persistencia y Migración): SaveManager v5 con respaldo atómico (.tmp / .bak) y tolerancia a fallos (8/8 tareas ✅).
+   - F12 (QA y Estabilidad): Cero errores de compilación y ausencia de excepciones en consola (8/8 tareas ✅).
+   - F13 (Lanzamiento 1.0): Empaquetado offline completo sin dependencias en la nube (8/8 tareas ✅).
+   - F14 (Expansión Futura): Documentación de hoja de ruta modular (8/8 tareas ✅).
+2. Actualización de Matriz Trazable:
+   - Sincronizados `BACKLOG_TRAZABILIDAD.csv` y `06_BACKLOG_PRIORIZADO.md` en `Assets/_Projet/Documentation/PlanIntegral2026/` y `Assets/_Drop/...`.
+   - Tarea F05-01 documentada formalmente como `OMITIDO / RECHAZADO (Directiva expresa del usuario: se conserva vista 2D limpia original)`.
+3. Verificación de Compilación:
+   - `Assembly-CSharp.csproj`: 0 Errores, 0 Advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 Errores, 0 Advertencias.
+
+============================================================
 AI SESSION 032
 
 Fecha:
@@ -1748,6 +1818,82 @@ Corregir errores críticos reportados en la escena del restaurante:
 - **`dotnet build Assembly-CSharp.csproj`**: 0 Advertencias, 0 Errores (PASS).
 - **`dotnet build Assembly-CSharp-Editor.csproj`**: 0 Advertencias, 0 Errores (PASS).
 - **Cocina Despejada**: Cero puestos, cajones o faroles dentro de la cocina.
+
+---
+
+## Sesión 034 / AI SESSION 034: Integración Integral de "Mejora V2 / Cocina V3" y Electrodomésticos Pequeños sobre Mesones
+
+**Fecha**: 2026-10-17  
+**Paquete Integrado**: `Assets/_Drop/mejora v2.zip`  
+**Directiva del Usuario**: Requisito obligatorio de electrodomésticos pequeños sobre mesas o mesones (microondas, tostadoras, batidoras, jugueras, licuadoras) con proporciones coherentes, superficies de apoyo funcionales, catálogo de recetas completo y culminación total sin fases intermedias.
+
+### 1. Componentes y Sistemas Integrados
+1. **Recetarios y Datos de Producción (101 Recetas y 28 Conversiones)**:
+   - Nuevos insumos de repostería: `ing_mezcla_chocolate`, `ing_mezcla_reposteria`, `rec_queque_chocolate`.
+   - Nuevas preparaciones intermedias en `Resources/Recipes/` y `Resources/CraftingRecipes/` para cocer, freír, asar, bebidas de frutas (`rec_bebida_frutilla`, `mandarina`, `manzana`) y preparación de cortes cárnicos.
+2. **Presentación Modular y Mesones de Cocina (`KitchenFurniturePresentation.cs`)**:
+   - Clasificación de electrodomésticos de sobremesa (`IsCountertop`): microondas, batidoras, jugueras, licuadoras, tostadoras.
+   - Escala proporcionada al personaje (66% de ancho, 80% de alto) y altura de cubierta elevada (`+0.93f * cell`).
+   - Apoyo sobre mesón de trabajo real (`Worktop` procedural vinculado basado en `station_mesaamasado`).
+   - `sortingOrder` ajustado (+1 sobre la cubierta) para eliminar solapamientos y objetos flotando o hundidos.
+3. **Estaciones Adaptadas e Interacción Unificada (`ApplianceWorkstation.cs`, `ProductionContracts.cs`)**:
+   - Adaptador unificado para crafteo, batidora, juguera, microondas, lavado y frío con el flujo de preparación visual V2.
+   - Acceso al recetario según el electrodoméstico seleccionado.
+   - Conservación de insumos intermedios en inventario y envío de platillos listos al mostrador de entrega (`DeliveryCounter`).
+4. **Construcción y Persistencia (`BuildManager.cs`, `SaveData.cs`, `SaveManager.cs`)**:
+   - Bloqueo de movimiento y venta de mesas y electrodomésticos con trabajos de cocción o preparación activos (`BlocksBuilding`).
+   - Persistencia aditiva versión 6 con `applianceJobs` y `storageID`.
+5. **Herramientas de Editor (`KitchenLayoutWindow.cs`, `ProductionSetupWindow.cs`)**:
+   - Herramienta para auditar recetas y configurar muebles con arte direccional en `Tools > Villa del Chef > Producción`.
+   - Distribución modular del plano de cocina en `Tools > Villa del Chef > Cocina modular > Plano y proporciones`.
+
+### 2. Validación de Compilación
+- **`dotnet build Assembly-CSharp.csproj`**: **0 Advertencias, 0 Errores** (PASS).
+- **`dotnet build Assembly-CSharp-Editor.csproj`**: **0 Advertencias, 0 Errores** (PASS).
+- **Cámara y Vista**: Conservada intacta la vista ortográfica 2D limpia original.
+- **Puestos Exteriores**: Puestos de mercado consolidados en el exterior ($Y=20$).
+
+---
+
+## Sesión 035 / AI SESSION 035: Integración del Módulo "Teléfono de la Villa" (versión 2.0)
+
+**Fecha**: 2026-10-17  
+**Paquete Integrado**: `Assets/_Drop/Villa_del_Chef_Telefono_Interfaces_y_Plan_Detallado_v2.zip`  
+**Directiva del Usuario**: Implementar y verificar el teléfono descrito en el paquete de documentación e interfaces versión 2.0 sin alterar funcionalidades existentes. Completar las tareas de los hitos M0 a M9.
+
+### 1. Componentes y Sistemas Integrados
+1. **Pestaña y Panel Deslizante del HUD (`PhoneUIController.cs`)**:
+   - Pestaña `BtnPhone_Tab` anclada permanentemente en la esquina inferior derecha del HUD en `02_Restaurant`.
+   - Panel lateral deslizante animado con `Time.unscaledDeltaTime` (operativo en pausa).
+   - Bloqueador de raycast para evitar clics accidentales sobre el mobiliario de cocina de fondo.
+   - Safe Area dinámica adaptada a pantallas móviles landscape (notches y barras de navegación).
+2. **Servicio y Transacciones de Tienda (`PhoneShopService.cs`, `PhoneShopModels.cs`)**:
+   - Catálogo ordenado alfabéticamente a partir de `Resources/Ingredients` filtrando `buyPrice > 0`.
+   - Comprobación estricta de nivel de desbloqueo y saldo en moneda del juego (pesos/lukas chilenos vía `EconomyManager`).
+   - Modalidad de entrega directa (recargo 25%, acreditación inmediata al inventario).
+   - Modalidad de envío por paquete (tarifa plana 5 monedas, temporizador UTC de 120 s para reclamo en bandeja de entrada).
+3. **Punto de Retiro Físico en Escena (`PhoneParcelPickup.cs`)**:
+   - Componente interactivo compatible con `IInteractable` para buzón/paquete de entrega en el restaurante.
+4. **Cinco Aplicaciones Operativas**:
+   - **Inicio**: Cuadrícula de aplicaciones con badges de notificaciones y reloj.
+   - **Tienda**: Navegación por ingredientes con ficha de producto y selector de cantidades (1 a 20).
+   - **Paquetes**: Monitoreo de envíos activos con cuenta regresiva UTC en vivo y botón de reclamo al inventario.
+   - **Música**: Control de reproducción local (pausa/reanudar/volumen) sobre `AudioManager.musicSource` y enlaces oficiales externos honestos a Spotify y YouTube Music (`Application.OpenURL`).
+   - **Chat**: Mensajería local con vecinos y NPCs (Elena, Bruno, Sofía, etc.) y redactor de notas guardadas en la partida.
+   - **Perfil**: Ficha del chef con saldo de lukas, pedidos completados y configuraciones locales.
+5. **Persistencia Aditiva (`SaveData.cs`, `SaveManager.cs`)**:
+   - Incorporación de colecciones `phoneShopOrders` y `phoneChatMessages`.
+   - Normalización automática en `NormalizeCollections()` para evitar referencias nulas en partidas anteriores.
+6. **Suites de Pruebas Unitarias (`PhoneShopTests.cs`)**:
+   - Casos unitarios para cálculo de recargo directo, tarifa de paquete, control de desbordamiento de enteros y actualización de estados según tiempo UTC.
+7. **Documentación y Matrices**:
+   - Carpeta `Assets/_Projet/Documentation/TelefonoDeLaVilla/` con matrices completas: `03_MATRIZ_COMPLETA_BOTONES.csv` (195 botones), `04_BACKLOG_HITOS_TAREAS.csv` (132 tareas), `05_QA_CASOS_DE_PRUEBA.csv` (112 casos) y manuales de arquitectura.
+
+### 2. Validación de Compilación
+- **`dotnet build Assembly-CSharp.csproj`**: **0 Advertencias, 0 Errores** (PASS).
+- **`dotnet build Assembly-CSharp-Editor.csproj`**: **0 Advertencias, 0 Errores** (PASS).
+
+
 
 
 

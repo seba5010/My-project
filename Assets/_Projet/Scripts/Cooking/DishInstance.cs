@@ -85,8 +85,7 @@ namespace VillaDelChef.Cooking
         {
             if (motionAnimator == null)
             {
-                motionAnimator = GetComponent<FoodMotionAnimator>();
-                if (motionAnimator == null) motionAnimator = gameObject.AddComponent<FoodMotionAnimator>();
+                motionAnimator = GetComponent<FoodMotionAnimator>() ?? gameObject.AddComponent<FoodMotionAnimator>();
             }
             motionAnimator.SetState(state);
         }
@@ -167,3 +166,4 @@ namespace VillaDelChef.Cooking
         }
     }
 }
+

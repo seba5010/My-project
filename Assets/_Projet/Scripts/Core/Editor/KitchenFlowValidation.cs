@@ -15,9 +15,8 @@ namespace VillaDelChef.EditorTools
         [MenuItem("Tools/Villa del Chef/QA/Validate Kitchen Flow Rules")]
         public static void Run()
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Ejecuta esta prueba fuera de Play.");
-            UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
+            if (EditorApplication.isPlayingOrWillChangePlaymode || SaveManager.Instance != null || InventoryManager.Instance != null)
+                throw new InvalidOperationException("Ejecuta esta prueba fuera de Play, sin managers activos (por ejemplo en una escena vacía).");
             int passed = 0;
             void Check(bool ok, string name) { if (!ok) throw new Exception("Kitchen QA: " + name); passed++; }
             Check((int)StationState.Idle == 0 && (int)StationState.Cooking == 1 && (int)StationState.DishReady == 2, "Compatibilidad enum");

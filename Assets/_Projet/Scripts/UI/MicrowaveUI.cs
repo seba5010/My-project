@@ -64,11 +64,8 @@ namespace VillaDelChef.UI
 
         public void OpenForMicrowave(MicrowaveStation station, MicrowaveTab tab = MicrowaveTab.Recalentar)
         {
-            EnsureUIHierarchy();
-            activeStation = station;
-            currentTab = tab;
-            if (panelRoot != null) panelRoot.SetActive(true);
-            RefreshCurrentTab();
+            VillaDelChef.Cooking.ApplianceWorkstation.Ensure(station).Interact();
+
         }
 
         public void Close()
@@ -553,3 +550,4 @@ namespace VillaDelChef.UI
         }
     }
 }
+

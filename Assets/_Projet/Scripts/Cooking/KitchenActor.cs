@@ -30,6 +30,9 @@ namespace VillaDelChef.Cooking
         private Rigidbody2D body;
         private Coroutine routine;
         private CookingStation station;
+        private ApplianceWorkstation appliance;
+        private DishInstance applianceReservedDish;
+        private GameObject ingredientCarryVisual;
         private DeliveryCounter reservedCounter;
         private bool playerWasEnabled;
         private bool walkSucceeded;
@@ -104,9 +107,12 @@ namespace VillaDelChef.Cooking
         public bool RequestCollect(CookingStation target)
         {
             var counter = DeliveryCounter.Instance;
-            if (target == null || counter == null || !CanReach(target) || !Begin(target)) return false;
-            if (!counter.TryReserveKitchenSlot(this)) { Warn("Mesón lleno"); FinishTask(); return false; }
-            reservedCounter = counter;
+            if (target == null || !CanReach(target) || !Begin(target)) return false;
+            if(target.currentRecipe?.outputIngredient==null)
+            {
+                if (counter==null||!counter.TryReserveKitchenSlot(this)) { Warn("Mesón lleno"); FinishTask(); return false; }
+                reservedCounter = counter;
+            }
             if (!target.ReservePickup(this)) { FinishTask(); return false; }
             routine = StartCoroutine(CollectRoutine()); return true;
         }
@@ -115,7 +121,19 @@ namespace VillaDelChef.Cooking
             try
             {
                 Status = "Retirando comida"; yield return WalkTo(station);
-                if (!walkSucceeded || station == null || reservedCounter == null) yield break;
+                if (!walkSucceeded || station == null) yield break;
+                var recipe=station.currentRecipe;
+                if(recipe?.outputIngredient!=null)
+                {
+                    if(station.CollectPreparedIngredient(this))
+                    {
+                        ShowIngredientCarry(recipe.outputIngredient.icon);
+                        Trigger("Pickup");FloatingTextManager.Instance?.ShowSuccess($"+{recipe.outputAmount} {recipe.outputIngredient.ingredientName} · Inventario",transform.position+Vector3.up);
+                        yield return new WaitForSeconds(0.35f);
+                    }
+                    yield break;
+                }
+                if(reservedCounter==null)yield break;
                 CarriedDish = station.TakeFinishedDish(this);
                 if (CarriedDish == null) { Warn("El plato ya no está disponible o se quemó"); yield break; }
                 station = null; AttachDish(); Trigger("Pickup");
@@ -125,6 +143,87 @@ namespace VillaDelChef.Cooking
                 else Warn("Ruta al mesón bloqueada. Despeja el paso y toca el mesón para reintentar");
             }
             finally { FinishTask(); }
+        }
+        public bool RequestAppliance(ApplianceWorkstation target,ApplianceOperation op)
+        {
+            if(target==null||!target.Check(op,out string reason)||!CanReach(target.Object)){Warn("Estación incompatible, faltan recursos o ruta bloqueada");return false;}
+            if(!Begin(null))return false;appliance=target;
+            if(!target.Reserve(this,op)){FinishTask();return false;}
+            if(op.kind==ApplianceOperationKind.StoreDish){applianceReservedDish=op.sourceDish;applianceReservedDish.isReserved=true;}
+            routine=StartCoroutine(AppliancePrepareRoutine(op));return true;
+        }
+        private IEnumerator AppliancePrepareRoutine(ApplianceOperation op)
+        {
+            try
+            {
+                if(op.kind==ApplianceOperationKind.StoreDish)
+                {
+                    if(DeliveryCounter.Instance==null)yield break;
+                    Status="Retirando plato del mesón";yield return WalkTo(DeliveryCounter.Instance);
+                    if(!walkSucceeded||applianceReservedDish==null||DeliveryCounter.Instance==null)yield break;
+                    CarriedDish=DeliveryCounter.Instance.TakeSpecificDish(applianceReservedDish);applianceReservedDish=null;
+                    if(CarriedDish==null)yield break;AttachDish();Trigger("Pickup");
+                }
+                Status="Caminando a "+ProductionProfiles.Verb(op.action);yield return WalkTo(appliance.Object);
+                if(!walkSucceeded||appliance==null)yield break;
+                appliance.Arrive(this);SetBool("IsCooking",true);float idle=0;
+                while(appliance!=null&&appliance.State==StationState.Preparing&&appliance.PreparationStep<appliance.PreparationStepCount)
+                {
+                    idle+=Time.deltaTime;
+                    if(idle>90||!AtInteractionPoint(appliance.Object)||BuildManager.Instance!=null&&BuildManager.Instance.isBuildMode)yield break;
+                    Status="Toca los pasos de "+ProductionProfiles.Verb(op.action);yield return null;
+                }
+                if(appliance!=null&&!appliance.Commit(this))Warn("La operación ya no tiene los recursos necesarios");
+            }
+            finally{FinishTask();}
+        }
+        internal bool CommitStoreDish(bool frozen)
+        {
+            if(CarriedDish==null||PreservationManager.Instance==null)return false;
+            if(!PreservationManager.Instance.StorePreparedDish(CarriedDish,frozen))return false;
+            CarriedDish=null;SetBool("IsCarrying",false);return true;
+        }
+        public bool RequestApplianceCollect(ApplianceWorkstation target)
+        {
+            var op=target!=null?target.CurrentOperation:null;
+            if(target==null||op==null||!CanReach(target.Object)||!Begin(null))return false;appliance=target;
+            if(op.IsDish)
+            {
+                var counter=DeliveryCounter.Instance;
+                if(counter==null||!counter.TryReserveKitchenSlot(this)){FinishTask();return false;}
+                reservedCounter=counter;
+            }
+            if(!target.ReserveCollection(this)){FinishTask();return false;}
+            routine=StartCoroutine(ApplianceCollectRoutine(op));return true;
+        }
+        private IEnumerator ApplianceCollectRoutine(ApplianceOperation op)
+        {
+            try
+            {
+                Status="Recogiendo "+op.name;yield return WalkTo(appliance.Object);
+                if(!walkSucceeded||appliance==null)yield break;
+                Trigger("Pickup");
+                if(op.IsDish)
+                {
+                    CarriedDish=appliance.TakeDish(this);if(CarriedDish==null)yield break;AttachDish();
+                    Status="Llevando al mesón";yield return WalkTo(reservedCounter);
+                    if(walkSucceeded&&reservedCounter!=null&&reservedCounter.DepositKitchenDish(this,CarriedDish)){CarriedDish=null;Trigger("Serve");}
+                    else Warn("Conservas el plato. Despeja el paso y toca el mesón para reintentar");
+                }
+                else if(appliance.CollectIngredient(this))
+                {
+                    ShowIngredientCarry(op.Icon);
+                    FloatingTextManager.Instance?.ShowSuccess($"+{op.amount} {op.name} · Inventario",transform.position+Vector3.up);
+                    yield return new WaitForSeconds(0.35f);
+                }
+            }
+            finally{FinishTask();}
+        }
+        private void ShowIngredientCarry(Sprite icon)
+        {
+            ingredientCarryVisual=new GameObject("CollectedIngredient");ingredientCarryVisual.transform.SetParent(transform,false);
+            float scale=Mathf.Max(0.001f,Mathf.Abs(transform.lossyScale.x));ingredientCarryVisual.transform.localPosition=new Vector3(0,0.4f/scale,0);ingredientCarryVisual.transform.localScale=Vector3.one/scale;
+            var sr=ingredientCarryVisual.AddComponent<SpriteRenderer>();sr.sprite=icon;sr.sortingOrder=30;
         }
         public bool RequestDeposit(DeliveryCounter counter)
         {
@@ -175,6 +274,9 @@ namespace VillaDelChef.Cooking
         private void FinishTask()
         {
             station?.ReleaseTask(this); station = null;
+            appliance?.ReleaseTask(this);appliance=null;
+            if(applianceReservedDish!=null){applianceReservedDish.isReserved=false;applianceReservedDish=null;}
+            if(ingredientCarryVisual!=null)Destroy(ingredientCarryVisual);ingredientCarryVisual=null;
             reservedCounter?.ReleaseKitchenSlot(this); reservedCounter = null;
             if (player != null && IsBusy) player.enabled = playerWasEnabled;
             if (worker != null) worker.SetKitchenControl(CarriedDish != null);

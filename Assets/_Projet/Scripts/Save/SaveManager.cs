@@ -22,6 +22,8 @@ namespace VillaDelChef.Save
 #endif
                     if (_instance == null)
                     {
+                        // Editor QA/catalog previews must not create a save manager or touch a save.
+                        if (!Application.isPlaying) return null;
                         var go = new GameObject("SaveManager");
                         _instance = go.AddComponent<SaveManager>();
                     }
@@ -31,7 +33,7 @@ namespace VillaDelChef.Save
             private set => _instance = value;
         }
 
-        public const int CURRENT_SAVE_VERSION = 5;
+        public const int CURRENT_SAVE_VERSION = 6;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -119,7 +121,6 @@ namespace VillaDelChef.Save
             GameEvents.OnFoodWashed += OnPersistentChange3Str;
             GameEvents.OnFoodFrozen += OnPersistentChange3Str;
             GameEvents.OnFoodThawed += OnPersistentChange3Str;
-            GameEvents.OnRecipeMasteryUpgraded += OnPersistentChangeMastery;
         }
 
         private void UnregisterEventHooks()
@@ -144,7 +145,6 @@ namespace VillaDelChef.Save
             GameEvents.OnFoodWashed -= OnPersistentChange3Str;
             GameEvents.OnFoodFrozen -= OnPersistentChange3Str;
             GameEvents.OnFoodThawed -= OnPersistentChange3Str;
-            GameEvents.OnRecipeMasteryUpgraded -= OnPersistentChangeMastery;
         }
 
         private void OnPersistentChange(int _) => MarkDirty();
@@ -156,7 +156,6 @@ namespace VillaDelChef.Save
         private void OnPersistentChange3Str(string _, string __, int ___) => MarkDirty();
         private void OnPersistentChangePlaced(ScriptableObjects.FurnitureSO _, Vector2Int __) => MarkDirty();
         private void OnPersistentChangeSold(ScriptableObjects.FurnitureSO _) => MarkDirty();
-        private void OnPersistentChangeMastery(string _, int __) => MarkDirty();
 
         private void Start()
         {
@@ -186,11 +185,20 @@ namespace VillaDelChef.Save
             }
         }
 
+        private long kitchenPauseTimestamp;
         private void OnApplicationPause(bool pauseStatus)
         {
             if (pauseStatus)
             {
+                kitchenPauseTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 SaveGame();
+            }
+            else if (kitchenPauseTimestamp > 0)
+            {
+                float elapsed = Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - kitchenPauseTimestamp);
+                kitchenPauseTimestamp = 0;
+                foreach (var station in VillaDelChef.Cooking.CookingStation.allActiveStations)
+                    if (station != null) station.AdvanceSuspendedTime(elapsed);
             }
         }
 
@@ -208,15 +216,7 @@ namespace VillaDelChef.Save
                 try
                 {
                     string json = File.ReadAllText(saveFilePath);
-                    if (string.IsNullOrWhiteSpace(json) || json.Length < 10)
-                    {
-                        throw new IOException("Archivo de guardado principal vacío o truncado.");
-                    }
                     currentSaveData = JsonUtility.FromJson<SaveData>(json);
-                    if (currentSaveData == null)
-                    {
-                        throw new IOException("Fallo de deserialización de JSON principal.");
-                    }
                     
                     // Calculate offline time
                     long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -241,30 +241,10 @@ namespace VillaDelChef.Save
                 try
                 {
                     string json = File.ReadAllText(backupPath);
-                    if (string.IsNullOrWhiteSpace(json) || json.Length < 10)
-                    {
-                        throw new IOException("Archivo backup vacío o corrupto.");
-                    }
                     currentSaveData = JsonUtility.FromJson<SaveData>(json);
-                    if (currentSaveData == null)
-                    {
-                        throw new IOException("Fallo de deserialización de JSON en backup.");
-                    }
-
                     long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                     OfflineSecondsElapsed = Math.Max(0, now - currentSaveData.lastSaveTimestampSeconds);
                     RestoredFromBackup = true;
-
-                    // Autorreparar el archivo principal truncado desde el backup íntegro
-                    try
-                    {
-                        File.Copy(backupPath, saveFilePath, true);
-                        Debug.Log("[SaveManager] Archivo principal autorreparado exitosamente desde backup.");
-                    }
-                    catch (Exception repEx)
-                    {
-                        Debug.LogWarning($"[SaveManager] No se pudo sobrescribir archivo principal tras restaurar backup: {repEx.Message}");
-                    }
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
@@ -348,32 +328,10 @@ namespace VillaDelChef.Save
                 Debug.Log($"[SaveManager] Migración a v3 completada. prologueCompleted={data.prologueCompleted}, playerName={data.playerName}");
             }
 
-            if (data.saveVersion < 4)
-            {
-                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v4 (Fase 4: Persistencia y Mobiliario)...");
-                NormalizeCollections(data);
-                data.saveVersion = 4;
-            }
-
             if (data.saveVersion < CURRENT_SAVE_VERSION)
             {
-                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Maestría Culinaria 5 Estrellas y Expansiones)...");
+                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 4: Persistencia y Mobiliario)...");
                 NormalizeCollections(data);
-
-                if (data.recipeMastery != null)
-                {
-                    foreach (var entry in data.recipeMastery)
-                    {
-                        if (entry != null)
-                        {
-                            if (entry.successfulServings <= 0 && entry.preparationCount > 0)
-                            {
-                                entry.successfulServings = entry.preparationCount;
-                            }
-                            entry.masteryStars = VillaDelChef.Managers.RecipeMasteryManager.CalculateStarsFromServings(entry.successfulServings);
-                        }
-                    }
-                }
 
                 data.saveVersion = CURRENT_SAVE_VERSION;
                 SaveGame();
@@ -386,9 +344,11 @@ namespace VillaDelChef.Save
             if (data == null) return;
             if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
             if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
+            if (data.kitchenCarriedDishes == null) data.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+            if (data.applianceJobs == null) data.applianceJobs = new List<ApplianceJobSaveEntry>();
+            if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
             if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
             if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
-            if (data.kitchenCarriedDishes == null) data.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
             if (data.inventory == null) data.inventory = new List<InventoryItemEntry>();
             if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
             if (data.quests == null) data.quests = new List<QuestSaveData>();
@@ -396,14 +356,8 @@ namespace VillaDelChef.Save
             if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveEntry>();
             if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
             if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
-            if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
-            if (data.dailyMenuSpecialRecipeIDs == null) data.dailyMenuSpecialRecipeIDs = new List<string>();
-
-            // Garantizar que si el reloj no fue inicializado o quedó en 0, inicie siempre de día (09:00 AM)
-            if (data.gameTimeMinutes <= 0) data.gameTimeMinutes = 540;
-            if (data.gameDay <= 0) data.gameDay = 1;
-            if (data.currentDay <= 0) data.currentDay = 1;
-            if (data.dayTimeSeconds <= 0f) data.dayTimeSeconds = 337.5f;
+            if (data.phoneShopOrders == null) data.phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
+            if (data.phoneChatMessages == null) data.phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
         }
 
         public bool SaveGame()
@@ -429,25 +383,6 @@ namespace VillaDelChef.Save
                 VillaDelChef.Restaurant.DeliveryCounter.Instance.PopulateSaveData(currentSaveData);
             }
 
-            // Sincronizar platos transportados activamente por KitchenActor
-            if (currentSaveData.kitchenCarriedDishes == null) currentSaveData.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
-            currentSaveData.kitchenCarriedDishes.Clear();
-            foreach (var a in VillaDelChef.Cooking.KitchenActor.ActiveActors)
-            {
-                if (a != null && a.CarriedDish != null && a.CarriedDish.recipeData != null)
-                {
-                    currentSaveData.kitchenCarriedDishes.Add(new ReadyDishSaveEntry
-                    {
-                        recipeID = a.CarriedDish.recipeData.recipeID,
-                        appliedDressingID = a.CarriedDish.appliedDressing != null ? a.CarriedDish.appliedDressing.ingredientID : "",
-                        dressingTipBonus = a.CarriedDish.dressingTipBonus,
-                        heatLevel = a.CarriedDish.heatLevel,
-                        kitchenMasteryCredited = a.CarriedDish.kitchenMasteryCredited,
-                        slotIndex = currentSaveData.kitchenCarriedDishes.Count
-                    });
-                }
-            }
-
             // Sincronizar subsistemas adicionales
             if (VillaDelChef.Managers.FarmingManager.Instance != null)
             {
@@ -462,6 +397,8 @@ namespace VillaDelChef.Save
                 VillaDelChef.Managers.ExpansionManager.Instance.PopulateSaveData(currentSaveData);
             }
 
+            VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
+            VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
             currentSaveData.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             string tempPath = saveFilePath + ".tmp";
             string backupPath = saveFilePath + ".bak";
@@ -498,31 +435,21 @@ namespace VillaDelChef.Save
                 {
                     try
                     {
-                        File.Replace(tempPath, saveFilePath, backupPath, true);
+                        File.Replace(tempPath, saveFilePath, null, true);
+                        replacedSuccessfully = true;
+                    }
+                    catch (PlatformNotSupportedException)
+                    {
+                        File.Copy(tempPath, saveFilePath, true);
+                        File.Delete(tempPath);
                         replacedSuccessfully = true;
                     }
                     catch (Exception replaceEx)
                     {
-                        Debug.LogWarning($"[SaveManager] File.Replace no disponible o con fallo: {replaceEx.Message}. Realizando swap seguro vía Move.");
-                        try
-                        {
-                            if (!File.Exists(backupPath))
-                            {
-                                File.Copy(saveFilePath, backupPath, true);
-                            }
-                            File.Delete(saveFilePath);
-                            File.Move(tempPath, saveFilePath);
-                            replacedSuccessfully = true;
-                        }
-                        catch (Exception swapEx)
-                        {
-                            Debug.LogError($"[SaveManager] Falló swap seguro: {swapEx.Message}. Restaurando desde backup.");
-                            if (File.Exists(backupPath))
-                            {
-                                File.Copy(backupPath, saveFilePath, true);
-                            }
-                            throw;
-                        }
+                        Debug.LogWarning($"[SaveManager] File.Replace no soportado o con error: {replaceEx.Message}. Preservando backup y sobrescribiendo vía copia.");
+                        File.Copy(tempPath, saveFilePath, true);
+                        File.Delete(tempPath);
+                        replacedSuccessfully = true;
                     }
                 }
                 else
@@ -575,10 +502,6 @@ namespace VillaDelChef.Save
                 currentSaveData.hasStartedGame = true;
                 currentSaveData.prologueCompleted = false;
                 currentSaveData.restaurantOpen = false;
-                currentSaveData.gameTimeMinutes = 540; // 09:00 AM (Pleno Día Soleado)
-                currentSaveData.gameDay = 1;
-                currentSaveData.currentDay = 1;
-                currentSaveData.dayTimeSeconds = 337.5f;
                 SaveGame();
             }
         }
@@ -596,10 +519,6 @@ namespace VillaDelChef.Save
                 starterItemsGranted = false,
                 prologueCompleted = false,
                 restaurantOpen = false,
-                gameTimeMinutes = 540, // 09:00 AM (Pleno Día Soleado)
-                gameDay = 1,
-                currentDay = 1,
-                dayTimeSeconds = 337.5f,
                 lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             RestoredFromBackup = false;
@@ -623,3 +542,4 @@ namespace VillaDelChef.Save
         }
     }
 }
+

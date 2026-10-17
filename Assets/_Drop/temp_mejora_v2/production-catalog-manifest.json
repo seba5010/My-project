@@ -1,0 +1,28 @@
+{
+  "actions": 101,
+  "conversionActions": 28,
+  "contextActions": 4,
+  "rows": 133,
+  "perStation": {
+    "Parrilla": 20,
+    "Horno / Horno industrial": 7,
+    "Cocina": 19,
+    "Freidora": 13,
+    "Congelador": 3,
+    "Fregadero": 5,
+    "Procesador": 20,
+    "Marmita dulce": 2,
+    "Mesa de amasado": 5,
+    "Molino": 1,
+    "Batidora": 2,
+    "Juguera": 3,
+    "Prensa láctea": 1
+  },
+  "legacyHidden": [
+    "craft_pino",
+    "craft_caldo"
+  ],
+  "cookingDefinitions": 62,
+  "craftingDefinitions": 44,
+  "ingredients": 109
+}

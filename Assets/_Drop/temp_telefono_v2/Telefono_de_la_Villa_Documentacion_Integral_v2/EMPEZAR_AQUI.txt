@@ -1,0 +1,24 @@
+VILLA DEL CHEF — TELÉFONO DE LA VILLA v2
+=======================================
+
+1. Abre TELEFONO_DE_LA_VILLA_MANUAL_DE_CONSTRUCCION_V2.docx.
+2. Mira las imágenes PNG en 00_Maquetas_Aprobadas (la vista del teléfono y el diagrama de hitos).
+3. El protocolo exacto de implementación está en 02_Plan_Construccion:
+   - 00_LEEME_ESTADO_Y_ALCANCE.md
+   - 01_ARQUITECTURA_UNITY_Y_CONTRATOS.md
+   - 02_PANTALLAS_SUBMENUS_Y_CADA_BOTON.md
+   - 03_MATRIZ_COMPLETA_BOTONES.csv (195 controles)
+   - 04_BACKLOG_HITOS_TAREAS.csv (132 tareas)
+   - 04_HITOS_Y_ORDEN_DE_EJECUCION.md
+   - 05_QA_CASOS_DE_PRUEBA.csv (112 pruebas)
+   - 06_PROMPT_MAESTRO_ANTIGRAVITY.md
+   - 07_PLANTILLA_BITACORA.md
+   - 08_DECISIONES_PENDIENTES.md
+   - 09_INSTALACION_Y_VERIFICACION.md
+4. 01_Modulo_Prototipo_V01 contiene el código C# del ZIP anterior, intacto.
+   El instalador original tiene --check y --apply; usa --check primero.
+
+PROYECTO: https://github.com/seba5010/My-project
+ATENCION: Esta entrega documenta las pantallas y conserva un prototipo C#.
+NO se han instalado las interfaces completas en Unity ni ejecutado tests PlayMode/Android.
+NO se ha modificado GitHub; no hacer commit/push hasta QA visual y permiso del dueño.

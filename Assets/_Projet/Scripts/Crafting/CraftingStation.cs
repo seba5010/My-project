@@ -44,6 +44,8 @@ namespace VillaDelChef.Crafting
         public GameObject activeFX;
         public Transform outputSpawnPoint;
 
+        private void Awake()=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this);
+
         private void Start()
         {
             if (CraftingManager.Instance != null)
@@ -74,29 +76,13 @@ namespace VillaDelChef.Crafting
 
         public void OnInteract()
         {
-            switch (currentState)
-            {
-                case CraftingState.Idle:
-                case CraftingState.Crafting:
-                    if (CraftingUI.Instance != null)
-                    {
-                        CraftingUI.Instance.OpenForStation(this);
-                    }
-                    else
-                    {
-                        Debug.Log($"[CraftingStation] {stationName} en estado {currentState}. Tiempo: {Mathf.RoundToInt(totalCraftTime - currentCraftTimer)}s");
-                    }
-                    break;
-
-                case CraftingState.ReadyToCollect:
-                    CollectCraftedItem();
-                    break;
-            }
+            VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this).Interact();
         }
 
-        public bool StartCrafting(CraftingRecipeSO recipe)
+        public bool StartCrafting(CraftingRecipeSO recipe)=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this).RequestStart(VillaDelChef.Cooking.ApplianceWorkstation.FromCraft(recipe));
+        internal bool StartCraftingImmediate(CraftingRecipeSO recipe)
         {
-            if (currentState != CraftingState.Idle || recipe == null) return false;
+            if (currentState != CraftingState.Idle || recipe == null || !recipe.availableInRecipeBook) return false;
 
             // R13: Validar contratos completos de la receta antes de cualquier mutación de estado
             if (string.IsNullOrEmpty(recipe.craftID))
@@ -111,7 +97,7 @@ namespace VillaDelChef.Crafting
                 return false;
             }
 
-            if (recipe.resultIngredient == null || recipe.resultAmount <= 0)
+            if (!VillaDelChef.Cooking.ProductionRecipeValidation.Valid(recipe))
             {
                 Debug.LogWarning($"[CraftingStation] Receta {recipe.craftID} inválida: resultado nulo o cantidad <= 0 ({recipe.resultAmount}).");
                 return false;
@@ -152,19 +138,16 @@ namespace VillaDelChef.Crafting
             }
 
             // Consume ingredients
-            if (InventoryManager.Instance != null)
-            {
-                InventoryManager.Instance.ConsumeIngredients(recipe.requiredIngredients);
-            }
+            if (InventoryManager.Instance == null || !InventoryManager.Instance.ConsumeIngredients(recipe.requiredIngredients)) return false;
 
             currentRecipe = recipe;
-            totalCraftTime = recipe.craftTimeSeconds;
+            totalCraftTime = VillaDelChef.Cooking.CookingRules.EffectiveCookTime(recipe.craftTimeSeconds,RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars("craft:"+recipe.craftID):0);
             currentCraftTimer = 0f;
             currentState = CraftingState.Crafting;
 
             long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             craftStartTimestampUTC = now;
-            craftFinishTimestampUTC = now + (long)Mathf.Ceil(recipe.craftTimeSeconds);
+            craftFinishTimestampUTC = now + (long)Mathf.Ceil(totalCraftTime);
 
             GameEvents.TriggerCraftStarted(this, recipe);
             UpdateVisuals();
@@ -188,9 +171,10 @@ namespace VillaDelChef.Crafting
             Debug.Log($"[CraftingStation] ¡{currentRecipe?.recipeName} completado! Listo para recolectar.");
         }
 
-        public bool CollectCraftedItem()
+        public bool CollectCraftedItem()=>VillaDelChef.Cooking.KitchenActor.DefaultActor!=null && VillaDelChef.Cooking.KitchenActor.DefaultActor.RequestApplianceCollect(VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this));
+        internal bool CollectCraftedItemImmediate()
         {
-            if (currentState != CraftingState.ReadyToCollect || currentRecipe == null) return false;
+            if (currentState != CraftingState.ReadyToCollect || currentRecipe == null || currentRecipe.outputKind!=CraftOutputKind.Ingredient || InventoryManager.Instance==null) return false;
 
             // F09: Guardar variables locales y resetear estado a Idle PRIMERO,
             // antes de que cualquier listener o guardado síncrono pueda duplicar la recolección
@@ -231,6 +215,16 @@ namespace VillaDelChef.Crafting
             Debug.Log($"[CraftingStation] Recolectado {amount}x {recipeName}. Recompensa: +{xp} XP");
             CraftingManager.Instance?.SaveToCurrentSave();
             return true;
+        }
+
+        internal VillaDelChef.Cooking.DishInstance TakeCraftedDishImmediate()
+        {
+            var r=currentRecipe;
+            if(currentState!=CraftingState.ReadyToCollect||r==null||r.outputKind!=CraftOutputKind.PreparedDish||r.resultDish==null)return null;
+            currentRecipe=null;currentState=CraftingState.Idle;currentCraftTimer=totalCraftTime=0;craftStartTimestampUTC=craftFinishTimestampUTC=0;UpdateVisuals();
+            var go=new GameObject("CraftedDish_"+r.craftID);go.transform.position=transform.position+Vector3.up*0.4f;var dish=go.AddComponent<VillaDelChef.Cooking.DishInstance>();dish.Setup(r.resultDish);
+            if(r.experienceReward>0)ProgressionManager.Instance?.AddExperience(r.experienceReward);
+            GameEvents.TriggerCraftCollected(this,r,1);GameEvents.TriggerQuestProgressMade(QuestType.CraftItems,r.craftID,1);CraftingManager.Instance?.SaveToCurrentSave();return dish;
         }
 
         public void SpeedUpInstantly()
@@ -274,6 +268,7 @@ namespace VillaDelChef.Crafting
 
         private void OnMouseDown()
         {
+            if(VillaDelChef.PlayerInput.TouchInputManager.Instance!=null)return;
             if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
             {
                 OnInteract();
@@ -290,3 +285,4 @@ namespace VillaDelChef.Crafting
         }
     }
 }
+

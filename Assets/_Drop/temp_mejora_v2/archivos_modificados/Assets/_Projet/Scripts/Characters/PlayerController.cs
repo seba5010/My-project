@@ -1,0 +1,358 @@
+using UnityEngine;
+using VillaDelChef.Interaction;
+using VillaDelChef.PlayerInput;
+using VillaDelChef.Restaurant;
+using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.Characters
+{
+    /// <summary>
+    /// Control del protagonista en PC (WASD/Flechas) y móvil.
+    /// Maneja físicas 2D (Rigidbody2D + Collider en los pies), límites del restaurante,
+    /// sincronización con BlendTrees del Animator (MoveX, MoveY, Speed) y cámara de seguimiento.
+    /// </summary>
+    [RequireComponent(typeof(SpriteRenderer))]
+    public class PlayerController : MonoBehaviour
+    {
+        public static PlayerController Instance { get; private set; }
+
+        [Header("Movement Settings")]
+        public float moveSpeed = 4.2f;
+        public Vector2 walkBoundsMin = new Vector2(-22f, -16f);
+        public Vector2 walkBoundsMax = new Vector2(22f, 16f);
+
+        [Header("Components")]
+        [SerializeField] private Rigidbody2D rb;
+        [SerializeField] private CircleCollider2D feetCollider;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private Animator animator;
+        [SerializeField] private CharacterAppearanceController appearanceController;
+
+        private Vector2 moveInput;
+        private Vector2 lastFacingDir = Vector2.down;
+        private bool isMoving;
+
+        public bool IsMoving => isMoving;
+        public Vector2 FacingDirection => lastFacingDir;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
+
+        private void Awake()
+        {
+            if (Instance == null || Instance.gameObject == null)
+            {
+                Instance = this;
+            }
+            else if (Instance != this)
+            {
+                Destroy(this);
+                return;
+            }
+
+            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (animator == null) animator = GetComponent<Animator>();
+            if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
+
+            if (GetComponent<VillaDelChef.Cooking.KitchenActor>() == null) gameObject.AddComponent<VillaDelChef.Cooking.KitchenActor>();
+
+            // Configurar Rigidbody2D para movimiento top-down suave sin rotación física
+            if (rb == null) rb = GetComponent<Rigidbody2D>();
+            if (rb == null) rb = gameObject.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.gravityScale = 0f;
+            rb.freezeRotation = true;
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+
+            // Collider elíptico en los pies para deslizarse contra muebles y paredes
+            if (feetCollider == null) feetCollider = GetComponent<CircleCollider2D>();
+            if (feetCollider == null) feetCollider = gameObject.AddComponent<CircleCollider2D>();
+            feetCollider.radius = 0.28f;
+            feetCollider.offset = new Vector2(0f, -0.20f);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        private void Start()
+        {
+            // 1. Cargar y proyectar dinámicamente la identidad del protagonista elegido por el jugador
+            ApplySelectedCharacterFromSave();
+
+            // 2. Registrar como objetivo primario para la cámara y centrar de inmediato
+            if (CameraController2D.Instance != null)
+            {
+                CameraController2D.Instance.SetTarget(transform, snapImmediately: true);
+            }
+
+            // 3. Inicializar animación en reposo mirando hacia el sur (Idle_Down)
+            if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+            {
+                animator.SetFloat("Speed", 0f);
+                animator.SetFloat("MoveX", 0f);
+                animator.SetFloat("MoveY", -1f);
+            }
+
+            if (appearanceController != null)
+            {
+                appearanceController.CalibrateWorldScale();
+            }
+            RecalibrateFeetCollider();
+        }
+
+        public void RecalibrateFeetCollider()
+        {
+            if (feetCollider == null) feetCollider = GetComponent<CircleCollider2D>();
+            if (feetCollider != null)
+            {
+                float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
+                feetCollider.radius = 0.28f / scale;
+                feetCollider.offset = new Vector2(0f, -0.20f / scale);
+            }
+        }
+
+        /// <summary>
+        /// Aplica la apariencia y animaciones del personaje elegido por el jugador desde SaveData.
+        /// El protagonista NUNCA es fijo: se resuelve dinámicamente según la elección del usuario (Fase 7).
+        /// </summary>
+        public void ApplySelectedCharacterFromSave()
+        {
+            if (appearanceController == null)
+            {
+                appearanceController = GetComponent<CharacterAppearanceController>();
+            }
+
+            string playerCharID = "";
+            CharacterOutfit outfit = CharacterOutfit.ChefBlack;
+
+            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+            {
+                var save = SaveManager.Instance.SaveData;
+                if (!string.IsNullOrEmpty(save.selectedPlayerCharacterID))
+                {
+                    playerCharID = save.selectedPlayerCharacterID;
+                }
+                if (save.selectedChefOutfit != CharacterOutfit.Normal)
+                {
+                    outfit = save.selectedChefOutfit;
+                }
+            }
+
+            CharacterSO characterSO = null;
+            if (!string.IsNullOrEmpty(playerCharID))
+            {
+                characterSO = Resources.Load<CharacterSO>($"Characters/{playerCharID}");
+            }
+
+            // Fallback dinámico si no hay guardado previo: seleccionar el primer personaje elegible sin fijar uno forzado
+            if (characterSO == null)
+            {
+                var allChars = Resources.LoadAll<CharacterSO>("Characters");
+                if (allChars != null && allChars.Length > 0)
+                {
+                    characterSO = System.Array.Find(allChars, c => c != null && c.selectableAsPlayer) ?? allChars[0];
+                    if (characterSO != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+                    {
+                        SaveManager.Instance.SaveData.selectedPlayerCharacterID = characterSO.characterID;
+                    }
+                }
+            }
+
+            if (characterSO != null && appearanceController != null)
+            {
+                appearanceController.ApplyCharacter(characterSO, outfit);
+                Debug.Log($"[PlayerController] Protagonista dinámico aplicado: '{characterSO.displayName}' ({characterSO.characterID}) con atuendo {outfit}.");
+            }
+
+            if (animator == null) animator = GetComponent<Animator>();
+            if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+            {
+                animator.SetFloat("Speed", 0f);
+                animator.SetFloat("MoveX", 0f);
+                animator.SetFloat("MoveY", -1f);
+                try
+                {
+                    animator.Rebind();
+                    animator.Update(0f);
+                }
+                catch { }
+            }
+        }
+
+        private void Update()
+        {
+            ReadMovementInput();
+            UpdateAnimation(moveInput);
+
+            // Teclas de atajo de interacción rápida en PC (E o Enter)
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return))
+            {
+                TryInteractWithNearby();
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            MoveCharacter();
+        }
+
+        private void LateUpdate()
+        {
+            // Sorting dinámico basado en la posición vertical para respetar profundidad frente a mesas y estaciones
+            if (spriteRenderer != null)
+            {
+                int depthOrder = Mathf.RoundToInt(-transform.position.y * 10f) + 10;
+                spriteRenderer.sortingOrder = Mathf.Max(6, depthOrder);
+            }
+        }
+
+        private void ReadMovementInput()
+        {
+            float h = 0f;
+            float v = 0f;
+
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Keyboard.current != null)
+            {
+                var kb = UnityEngine.InputSystem.Keyboard.current;
+                if (kb.wKey.isPressed || kb.upArrowKey.isPressed) v += 1f;
+                if (kb.sKey.isPressed || kb.downArrowKey.isPressed) v -= 1f;
+                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) h -= 1f;
+                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) h += 1f;
+            }
+#endif
+
+            try
+            {
+                h += Input.GetAxisRaw("Horizontal");
+                v += Input.GetAxisRaw("Vertical");
+            }
+            catch { }
+
+            h = Mathf.Clamp(h, -1f, 1f);
+            v = Mathf.Clamp(v, -1f, 1f);
+
+            moveInput = new Vector2(h, v);
+            if (moveInput.sqrMagnitude > 1f)
+            {
+                moveInput.Normalize();
+            }
+
+            isMoving = moveInput.sqrMagnitude > 0.01f;
+
+            // Si el jugador pulsa teclas para moverse, la cámara reanuda el seguimiento suave automáticamente
+            if (isMoving && CameraController2D.Instance != null && !CameraController2D.Instance.isFollowing)
+            {
+                CameraController2D.Instance.ResumeFollowing();
+            }
+        }
+
+        private void MoveCharacter()
+        {
+            if (rb != null)
+            {
+                Vector2 targetPos = rb.position + moveInput * (moveSpeed * Time.fixedDeltaTime);
+                targetPos.x = Mathf.Clamp(targetPos.x, walkBoundsMin.x, walkBoundsMax.x);
+                targetPos.y = Mathf.Clamp(targetPos.y, walkBoundsMin.y, walkBoundsMax.y);
+                rb.MovePosition(targetPos);
+            }
+            else
+            {
+                Vector3 targetPos = transform.position + (Vector3)(moveInput * (moveSpeed * Time.fixedDeltaTime));
+                targetPos.x = Mathf.Clamp(targetPos.x, walkBoundsMin.x, walkBoundsMax.x);
+                targetPos.y = Mathf.Clamp(targetPos.y, walkBoundsMin.y, walkBoundsMax.y);
+                transform.position = targetPos;
+            }
+        }
+
+        private void UpdateAnimation(Vector2 dir)
+        {
+            if (animator == null) animator = GetComponent<Animator>();
+
+            if (isMoving)
+            {
+                // Determinar eje cardinal preponderante (Up, Down, Left, Right)
+                float ax = Mathf.Abs(dir.x);
+                float ay = Mathf.Abs(dir.y);
+                float dirX = (ax >= ay) ? (dir.x > 0 ? 1f : -1f) : 0f;
+                float dirY = (ax < ay) ? (dir.y > 0 ? 1f : -1f) : 0f;
+                lastFacingDir = new Vector2(dirX, dirY);
+
+                if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+                {
+                    if (spriteRenderer != null && spriteRenderer.flipX) spriteRenderer.flipX = false;
+                    animator.SetFloat("MoveX", dirX);
+                    animator.SetFloat("MoveY", dirY);
+                    animator.SetFloat("Speed", 1f);
+                }
+                else if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.05f)
+                {
+                    spriteRenderer.flipX = dir.x < 0;
+                }
+            }
+            else
+            {
+                if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+                {
+                    if (spriteRenderer != null && spriteRenderer.flipX) spriteRenderer.flipX = false;
+                    animator.SetFloat("Speed", 0f);
+                    animator.SetFloat("MoveX", lastFacingDir.x);
+                    animator.SetFloat("MoveY", lastFacingDir.y);
+                }
+            }
+        }
+
+        public void TryInteractWithNearby()
+        {
+            // Radio de interacción de 1.2 unidades alrededor de los pies del personaje
+            Vector2 checkPos = (Vector2)transform.position + new Vector2(0f, -0.2f);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(checkPos, 1.2f);
+
+            IInteractable bestInteractable = null;
+            float closestDist = float.MaxValue;
+
+            foreach (var hit in hits)
+            {
+                if (hit.gameObject == gameObject) continue;
+
+                var interactable = hit.GetComponentInParent<IInteractable>();
+                if (interactable != null && interactable.CanInteract)
+                {
+                    float dist = Vector2.Distance(checkPos, hit.transform.position);
+                    if (dist < closestDist)
+                    {
+                        closestDist = dist;
+                        bestInteractable = interactable;
+                    }
+                }
+            }
+
+            if (bestInteractable != null)
+            {
+                bestInteractable.Interact();
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(transform.position + new Vector3(0f, -0.2f, 0f), 1.2f);
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(
+                (walkBoundsMin + walkBoundsMax) * 0.5f,
+                new Vector3(walkBoundsMax.x - walkBoundsMin.x, walkBoundsMax.y - walkBoundsMin.y, 0f)
+            );
+        }
+    }
+}
+

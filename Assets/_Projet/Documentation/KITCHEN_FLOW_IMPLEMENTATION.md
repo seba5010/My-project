@@ -115,3 +115,8 @@ La indicación posterior del usuario rechaza la interfaz de tarjetas propia y pi
 ## Alcance de la entrega
 
 Se entrega un parche revisable y fuentes modificados. No se han hecho commits, push ni cambios remotos. AGENTS.md exige revisión visual y autorización expresa antes de commit/push. Esta entrega no declara terminado ni validado al 100% el juego; los resultados pendientes de Unity no se sustituyen por una afirmación de éxito.
+
+
+## Extensión V3 — electrodomésticos y cocina modular
+
+La versión de guardado vigente de esta propuesta es 6. ALL_APPLIANCES_PRODUCTION.md amplía la interacción a crafteo y conservación, incorpora salidas intermedias y filtros por elaboración. PRODUCTION_CATALOG.md / Catalogo_Produccion.csv catalogan 101 elaboraciones de receta, 28 conversiones adicionales y cuatro acciones contextuales. KITCHEN_LAYOUT_DESIGN.md incorpora la foto posterior del usuario: huellas compactas, escala de hijos visuales, aparatos pequeños sobre mesón y plano con pasillo central. Estas extensiones conservan la composición de interfaz V2.

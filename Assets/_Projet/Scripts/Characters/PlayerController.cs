@@ -63,6 +63,7 @@ namespace VillaDelChef.Characters
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
             if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
+
             if (GetComponent<VillaDelChef.Cooking.KitchenActor>() == null) gameObject.AddComponent<VillaDelChef.Cooking.KitchenActor>();
 
             // Configurar Rigidbody2D para movimiento top-down suave sin rotación física
@@ -121,10 +122,8 @@ namespace VillaDelChef.Characters
             if (feetCollider != null)
             {
                 float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
-                // Radio canónico de colisión en pies: ~0.22 unidades de mundo (permite navegar fluidamente entre muebles)
-                feetCollider.radius = 0.22f / scale;
-                // Offset canónico a la base del personaje: -0.40 unidades de mundo bajo el centro
-                feetCollider.offset = new Vector2(0f, -0.40f / scale);
+                feetCollider.radius = 0.28f / scale;
+                feetCollider.offset = new Vector2(0f, -0.20f / scale);
             }
         }
 
@@ -368,3 +367,4 @@ namespace VillaDelChef.Characters
         }
     }
 }
+

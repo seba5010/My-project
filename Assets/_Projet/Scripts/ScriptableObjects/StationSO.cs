@@ -15,7 +15,9 @@ namespace VillaDelChef.ScriptableObjects
         Fregadero = 8,
         Congelador = 9,
         Microondas = 10,
-        HornoIndustrial = 11
+        HornoIndustrial = 11,
+        Batidora = 12,
+        Juguera = 13
     }
 
     [CreateAssetMenu(fileName = "NewStation", menuName = "VillaDelChef/Station")]
@@ -71,3 +73,4 @@ namespace VillaDelChef.ScriptableObjects
         }
     }
 }
+

@@ -47,6 +47,10 @@ namespace VillaDelChef.ScriptableObjects
         public float collectionGraceSeconds = 0f;
         public bool canSpoilOnStation = true;
 
+        [Header("Salida intermedia (vacío = plato para servir)")]
+        public IngredientSO outputIngredient;
+        public int outputAmount = 1;
+
         [Header("Rewards & Progression")]
         public int sellPrice = 50;
         public int experienceReward = 15;
@@ -65,3 +69,4 @@ namespace VillaDelChef.ScriptableObjects
         public string description;
     }
 }
+

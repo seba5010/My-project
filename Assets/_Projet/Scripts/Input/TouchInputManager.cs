@@ -7,7 +7,6 @@ using VillaDelChef.Farming;
 using VillaDelChef.Interaction;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
-using VillaDelChef.Utilities;
 
 namespace VillaDelChef.PlayerInput
 {
@@ -466,20 +465,6 @@ namespace VillaDelChef.PlayerInput
 
         private void HandleTap(Vector2 screenPos)
         {
-            if (EventSystem.current != null)
-            {
-                if (EventSystem.current.IsPointerOverGameObject()) return;
-                for (int i = 0; i < Input.touchCount; i++)
-                {
-                    if (EventSystem.current.IsPointerOverGameObject(Input.GetTouch(i).fingerId)) return;
-                }
-            }
-
-            if (VillaDelChef.UI.CookStationUI.Instance != null && VillaDelChef.UI.CookStationUI.Instance.IsOpen) return;
-            if (VillaDelChef.UI.CropSelectionUI.Instance != null && VillaDelChef.UI.CropSelectionUI.Instance.IsOpen) return;
-            if (VillaDelChef.UI.CraftingUI.Instance != null && VillaDelChef.UI.CraftingUI.Instance.IsOpen()) return;
-            if (VillaDelChef.UI.RecipeMasteryUI.Instance != null && VillaDelChef.UI.RecipeMasteryUI.Instance.IsOpen) return;
-
             Vector3 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
             Vector2 worldPos2D = new Vector2(worldPos.x, worldPos.y);
 
@@ -513,14 +498,8 @@ namespace VillaDelChef.PlayerInput
 
             if (col != null)
             {
-                var kitchenActor = col.GetComponentInParent<VillaDelChef.Cooking.KitchenActor>();
+                var kitchenActor = col.GetComponentInParent<KitchenActor>();
                 if (kitchenActor != null) { kitchenActor.Select(); return; }
-
-                // Juice táctil universal: que se mueva y reaccione alegremente cualquier objeto del mundo al tocarlo
-                Transform targetTransform = col.transform;
-                var parentGridObj = col.GetComponentInParent<GridObject>();
-                if (parentGridObj != null) targetTransform = parentGridObj.transform;
-                WorldObjectJuice.PlayTouchFeedback(targetTransform, playSound: true, punchAmount: 0.10f);
 
                 // Detección polimórfica de IInteractable (Estaciones, Parcelas, Puestos comerciales, Mostrador, etc.)
                 IInteractable interactable = col.GetComponentInParent<IInteractable>();
@@ -579,3 +558,4 @@ namespace VillaDelChef.PlayerInput
         }
     }
 }
+

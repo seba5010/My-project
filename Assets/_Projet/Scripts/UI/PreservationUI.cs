@@ -57,10 +57,12 @@ namespace VillaDelChef.UI
 
         public void OpenTab(PreservationTab tab)
         {
-            EnsureUIHierarchy();
-            currentTab = tab;
-            if (panelRoot != null) panelRoot.SetActive(true);
-            RefreshCurrentTab();
+            if(tab==PreservationTab.Compost)
+            {
+                VillaDelChef.Cooking.ApplianceWorkstation.OpenNearest(a=>a.Craft!=null&&a.Craft.stationType==CraftingStationType.Procesador);return;
+            }
+            VillaDelChef.Cooking.ApplianceWorkstation.OpenNearest(a=>tab==PreservationTab.Lavado?a.Object.GetComponent<VillaDelChef.Preservation.WashStation>()!=null:a.Object.GetComponent<VillaDelChef.Preservation.ColdStorageStation>()!=null&&a.IsFreezer);
+
         }
 
         public void Close()
@@ -534,3 +536,4 @@ namespace VillaDelChef.UI
         }
     }
 }
+

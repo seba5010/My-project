@@ -1,0 +1,9 @@
+Assets/_Projet/Scripts/Core/Editor/PhoneShopTests.cs
+Assets/_Projet/Scripts/Phone/PhoneParcelPickup.cs
+Assets/_Projet/Scripts/Phone/PhoneShopModels.cs
+Assets/_Projet/Scripts/Phone/PhoneShopService.cs
+Assets/_Projet/Scripts/UI/PhoneUIController.cs
+Documentation/ESPECIFICACION_FUNCIONAL_TELEFONO.md
+Documentation/PROMPT_AGENTE_TELEFONO.md
+README_INSTALACION.md
+install_phone.py

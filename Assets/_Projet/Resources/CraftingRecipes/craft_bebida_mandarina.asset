@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script:
+    fileID: 11500000
+    guid: af3860d56470ea540997303c5c01c829
+    type: 3
+  m_Name: craft_bebida_mandarina
+  m_EditorClassIdentifier: ''
+  craftID: craft_bebida_mandarina
+  recipeName: Jugo de Mandarina
+  description: Receta nueva V3; balance inicial revisable. Arte del resultado provisional
+    cuando no existe sprite propio.
+  requiredStation: 8
+  icon:
+    fileID: 21300000
+    guid: bbed67ae18622d244829051d476b9552
+    type: 3
+  craftTimeSeconds: 6
+  requiredIngredients:
+  - ingredient:
+      fileID: 11400000
+      guid: 70b9463c112953744883cc8abdf2eaad
+      type: 2
+    amount: 2
+  outputKind: 1
+  resultDish:
+    fileID: 11400000
+    guid: 9cc1aa94a5fd58a98bebf9d947a42ef3
+    type: 2
+  resultIngredient:
+    fileID: 0
+  resultAmount: 1
+  experienceReward: 15
+  requiredPlayerLevel: 1

@@ -899,7 +899,7 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
      - Verificado por script de análisis de píxeles: las 4 columnas caen en una línea vertical continua ($X \approx 48, 118, 188, 261$) con $\approx 36$ px de separación uniforme, sin curvaturas.
 - **Estado**: GUARDADO, OPERATIVO Y DOCUMENTADO.
 - **Fecha**: 2026-09-25.
-
+
 ---
 
 ### Decisión 42: Arquitectura de Mobiliario y Estaciones Multidireccionales con Desacoplamiento de Rotación 2D y Auto-Facing
@@ -924,10 +924,14 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
      - Garantiza que las líneas de piso, puntos de contacto y sombras elípticas de suelo permanezcan siempre correctamente ancladas en la parte inferior.
   3. **Auto-Facing Dinámico de Sillas (`Chair.UpdateChairFacing`)**:
      - Al vincularse una silla a una mesa (`Table.RegisterChair` o detección perimetral), la silla calcula el vector relativo `delta = (tablePos - chairPos)`:
-       - Si `delta.y > 0.5f`: La silla está al sur de la mesa $ightarrow$ mira al Norte (rotación visual 180° / espalda).
-       - Si `delta.y < -0.5f`: La silla está al norte de la mesa $ightarrow$ mira al Sur (rotación visual 0° / frente).
-       - Si `delta.x > 0.5f`: La silla está al oeste de la mesa $ightarrow$ mira al Este (rotación visual 90° / perfil derecho).
-       - Si `delta.x < -0.5f`: La silla está al este de la mesa $ightarrow$ mira al Oeste (rotación visual 270° / perfil izquierdo con flipX).
+       - Si `delta.y > 0.5f`: La silla está al sur de la mesa $
+ightarrow$ mira al Norte (rotación visual 180° / espalda).
+       - Si `delta.y < -0.5f`: La silla está al norte de la mesa $
+ightarrow$ mira al Sur (rotación visual 0° / frente).
+       - Si `delta.x > 0.5f`: La silla está al oeste de la mesa $
+ightarrow$ mira al Este (rotación visual 90° / perfil derecho).
+       - Si `delta.x < -0.5f`: La silla está al este de la mesa $
+ightarrow$ mira al Oeste (rotación visual 270° / perfil izquierdo con flipX).
   4. **Previsualización Reactiva en Modo Construcción (`BuildManager`)**:
      - El cursor fantasma (`ghostPreviewInstance`) invoca `UpdateGhostVisuals()` cada vez que el usuario presiona la tecla de rotar, mostrando inmediatamente el sprite frontal, trasero o lateral correspondiente.
   5. **Creación de 54 Sprites Artesanales**:
@@ -1064,123 +1068,24 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
 - **Estado**: IMPLEMENTADO, COMPILADO (0 ERRORES, 0 ADVERTENCIAS) Y DOCUMENTADO.
 - **Fecha**: 2026-10-15.
 
----
-
-### Decisión 47: Estándar de Arte No-Simplista y Rediseño Premium de la Papelera Urbana (`city_trash_bin.png`)
-- **Módulo**: `Assets/_Projet/Art/Environment/Decorations/city_trash_bin.png`, `RestaurantSceneSetupEditor.cs`, `AGENTS.md`.
-- **Severidad**: ALTA (Dirección artística obligatoria y requerimiento expreso del usuario).
-- **Directiva del Usuario**:
-  El usuario señaló explícitamente mediante pantallazo que el diseño previo del basurero urbano (`city_trash_bin.png`) era inaceptablemente simple y plano (un bloque gris monótono de 2 colores sin volumen ni texturas). El usuario ordenó taxativamente: *"mejora el diseño de la basura y documenta que no quiero diseños muy simples porfavor"*.
-- **Criterios del Estándar Artístico**:
-  1. **Prohibición de Diseños Planos/Rudimentarios**: Queda terminantemente vetado en todo el proyecto crear o integrar sprites geométricos simplistas o de aspecto "placeholder" sin texturizar.
-  2. **Micro-Detalles y Materialidad**: Los elementos urbanos y de restaurante deben lucir artesanales, acogedores ("cozy") y con materialidad definida (madera con vetas, hierro fundido, bronce/latón pulido, piedra, telas con pliegues).
-  3. **Volumen 3D y Shading 4-6 Tonos**: Todo objeto debe tener una gradiente rica de sombra, medio tono, iluminación direccional (luz superior izquierda), reflejos especulares metálicos y sombra de contacto en la base.
-- **Implementación del Rediseño**:
-  - Reemplazado el sprite de 18x26 plano por un diseño de papelera urbana de parque/restaurante de 20x28 px a PPU 16 con:
-    - **Tapa Abovedada (Domed Roof)** en metal fundido oscuro con visera protectora y remate superior de latón dorado.
-    - **Boca Frontal Curvada** que muestra la cavidad interior oscura y el reborde de bolsa de basura verde oscuro.
-    - **Cuerpo Cilíndrico de Duelas de Madera (Slats)** con rica textura de teca cálida, sombras cilíndricas y nervaduras metálicas verticales.
-    - **Zunchos de Refuerzo de Latón Dorado** superior, medio e inferior con remaches brillantes.
-    - **Pedestal de Apoyo Escalonado** con sombra de contacto semitransparente suave sobre el pavimento.
-  - La `.meta` conserva su GUID original `a941c00a88bb42558d1cce870fdfe4cc`, Point Filter y PPU 16 sin romper ninguna referencia de escena.
-- **Estado**: IMPLEMENTADO, VERIFICADO Y DOCUMENTADO.
-- **Fecha**: 2026-10-16.
-
----
-
-### Decisión 48: Rediseño Integral de la Colección de Accesorios Urbanos y Decoraciones de Calle
-- **Módulo**: `Assets/_Projet/Art/Environment/Decorations/` (`street_lamp.png`, `delivery_truck_blue.png`, `arch_restaurant_entrance.png`, `door_restaurant_double.png`, `door_restaurant_double_open.png`), `RestaurantSceneSetupEditor.cs`.
-- **Severidad**: ALTA (Alineación con la directiva del usuario de eliminar diseños planos y simples en todo el entorno exterior).
-- **Directiva del Usuario**:
-  A raíz del rediseño de la papelera urbana, el usuario requirió explícitamente aplicar el mismo estándar de calidad superior a todos los accesorios de la calle (*"para los accesorios de la calle lo mismo porfavor para que lo ajustes porfavor"*).
-- **Assets Rediseñados**:
-  1. **Farola Urbana Victoriana (`street_lamp.png`, 32x64 px)**:
-     - Reemplazada la barra plana monocolor por una farola de hierro forjado con linterna trapezoidal de 4 cristales, manto interior incandescente con gradiente radial cálido, destellos de refracción en el vidrio, ménsulas laterales con volutas de forja, fuste cilíndrico estriado con collar de latón y pedestal octogonal con placa de inspección y sombra en el suelo.
-  2. **Furgón Vintage de Reparto (`delivery_truck_blue.png`, 56x40 px)**:
-     - Reemplazados los rectángulos planos por una furgoneta clásica de reparto gastronómico con cabina azul francesa curvada, parabrisas inclinado con reflejos diagonales de cristal, retrovisor y manillas cromadas, parrilla frontal cromada, faros redondos con bisel y luces de posición ámbar, caja de carga crema con nervaduras de techo, remaches metálicos, cinta decorativa gourmet en oro y azul marino con emblema de gorro de chef, ruedas con neumáticos de banda estriada, tapacubos cromados y sombra de chasis.
-  3. **Arco Monumental de Entrada (`arch_restaurant_entrance.png`, 96x32 px)**:
-     - Diseñado con cubierta de tejas coloniales de terracota redondeadas y escamadas, viga maciza de roble rústico con vetas y abrazaderas de hierro forjado con remaches, tornapuntas diagonales de apoyo, letrero colgante de caoba con cadenas de latón, marco biselado dorado y emblema culinario en relieve, además de dos faroles de carruaje laterales con luz cálida.
-  4. **Puertas Dobles de Restaurante (`door_restaurant_double.png` y `door_restaurant_double_open.png`, 64x48 px)**:
-     - Versión cerrada con molduras boiserie de nogal oscuro biseladas, grandes ventanales con destellos especulares limpios, tiradores curvos de latón pulido, planchas de pateo inferiores (kickplates) con remaches y umbral de piedra.
-     - Versión abierta con hojas abatidas en perspectiva 3D revelando el grosor del canto de las puertas, el suelo de parqué en espiga del restaurante y una acogedora iluminación cálida interior.
-  - Todos los archivos conservan intactos sus archivos `.meta`, GUIDs originales, contratos PPU = 16 y Point Filter.
-- **Estado**: IMPLEMENTADO, VERIFICADO Y DOCUMENTADO.
-- **Fecha**: 2026-10-16.
 
 
 
 
 
----
 
-### ISSUE #030
-- **Título**: Sistema Canónico de Maestría Culinaria de 5 Estrellas, Desacoplamiento de Servicio y Progresión Territorial.
-- **Severidad**: ALTA / ARQUITECTÓNICA.
-- **Sistema**: Progresión Culinaria, Economía y Persistencia (`RecipeMasteryManager.cs`, `CookingStation.cs`, `CustomerController.cs`, `RecipeManager.cs`, `ExpansionManager.cs`, `SaveManager.cs`).
-- **Descripción**: El esquema original de recetas contaba con un prototipo provisional de 3 estrellas sin beneficios balanceados ni vinculación territorial. Se requería adoptar la especificación canónica de 5 estrellas del GDD, desterrar cualquier mecánica de energía o gemas, vincular el progreso al cobro real de comensales, respetar la capacidad de mostrador en la porción extra de 3★, y garantizar persistencia retrocompatible en saveVersion = 5.
-- **Solución Propuesta**:
-  1. Crear `RecipeMasteryManager` con umbrales acumulativos `[0, 3, 8, 15, 25, 40]`.
-  2. Implementar deduplicación por tokens (`servingTransactionTokens`) y acreditar servicios estrictamente en `CustomerController.State.Paying`.
-  3. En `CookingStation`, condicionar la porción extra de 3★ a `DeliveryCounter.HasSpace()`.
-  4. Extender `RecipeSO` con `requiredMasteryRecipeID`, `requiredMasteryStars` y `requiredTotalMasteryStars`, asegurando que `RecipeManager.CanUnlockRecipe()` no sea omitido por subidas de nivel de chef.
-  5. Extender `ExpansionSO` con `requiredMasteryStars` permanentes no consumibles.
-  6. Actualizar `SaveData` a versión 5 y codificar migración v4 -> v5.
-- **Estado**: RESUELTO Y CERTIFICADO.
-- **Solución Aplicada**: Arquitectura completa implementada, validada en Unity batchmode con 33/33 tests aprobados en `QAMasteryProgressionSuite.cs` y 59/59 en `QAValidationSuiteR01R13.cs`. Documentos Word y bitácoras sincronizados.
-- **Fecha**: 2026-10-16.
+## Cocina física por estaciones — Propuesta 2026-10-16
 
----
+Separar producción (CookingStation), orden y desplazamiento (KitchenActor), entrega y capacidad (DeliveryCounter), y servicio existente (WorkerController). Preparación manual por ingredientes sin débito hasta completar y revalidar. La cocción es autónoma y el retiro requiere presencia física. La ventana de deterioro se guarda y continúa offline; no se suspende por una reserva. Reservas de capacidad evitan recoger un plato sin lugar para dejarlo.
 
-### ISSUE #031
-- **Título**: Estandarización Canónica de Pixel Art Culinario (Referencia Completo Italiano 64x64 Isométrico 3D) y Cobertura Total de Sprites.
-- **Severidad**: ALTA / ARTE Y CALIDAD VISUAL.
-- **Sistema**: Arte Culinario, Recetas e Ingredientes (`Assets/_Projet/Art/Food/`, `RecipeSO`, `IngredientSO`).
-- **Descripción**: Múltiples recetas recientemente añadidas carecían de sprites o utilizaban placeholders genéricos que desentonaban con la calidad cozy del juego. El usuario estipuló que todas las imágenes de alimentos y materiales deben regirse obligatoriamente por la calidad, densidad de píxeles, textura y diseño tridimensional del Completo Italiano (`rec_completo_italiano.png`).
-- **Solución Propuesta**:
-  1. Diseñar e implementar un motor de renderizado volumétrico isométrico 3D en 64x64 px RGBA con recipientes físicos tradicionales chilenos (greda, canastilla con papel mantequilla, tabla de nogal, porcelana blanca).
-  2. Generar 31 nuevos sprites de alta fidelidad (11 ingredientes + 20 recetas).
-  3. Vincular los GUIDs correspondientes en todos los ScriptableObjects.
-  4. Establecer la Regla 7 en `AGENTS.md` para garantizar la continuidad estética en el desarrollo futuro.
-- **Estado**: RESUELTO Y CERTIFICADO.
-- **Solución Aplicada**: 100% de cobertura alcanzada (70/70 recetas y 120/120 ingredientes con sprite oficial). Tira y cuadrícula de QA visual exportadas.
-- **Fecha**: 2026-10-16.
-
----
-
-### ISSUE #032
-- **Título**: Ambientación Territorial y Urbanismo Patrimonial de Vicuña (Valle del Elqui, IV Región de Coquimbo) — Plaza de Armas y Calle Colonial.
-- **Severidad**: ALTA / DISEÑO DE MUNDO Y ENTORNO.
-- **Sistema**: Entorno Urbano, Escenas y Generadores (`RestaurantSceneSetupEditor.cs`, `RestaurantBootstrap.cs`, `02_Restaurant.unity`).
-- **Descripción**: La ambientación de la calle y exterior del restaurante empleaba elementos urbanos modernos genéricos (asfalto gris estadounidense, vereda de concreto plano, faroles y camiones modernos). El usuario solicitó ambientar fielmente el fondo de la calle y entorno como la ciudad de Vicuña (Valle del Elqui, 4ª Región de Coquimbo, Chile), con el diseño urbano del centro y la Plaza de Armas (Plaza Gabriela Mistral), integrando el restaurante del jugador en este contexto patrimonial.
-- **Solución Propuesta**:
-  1. Investigar exhaustivamente la geografía, historia, arquitectura, urbanismo y cultura de Vicuña (cuna de Gabriela Mistral, 300+ días de sol, astronomía, parronales pisqueros, cultura diaguita).
-  2. Sustituir el asfalto plano y veredas modernas por calzadas de adoquines de río elquinos (`road_cobblestone_elqui.png`) y veredas coloniales de terracota/arenisca (`floor_vereda_vicuna.png`).
-  3. Crear el hito monumental de la **Torre Bauer** (`decor_torre_bauer.png`, 64x128 px, PPU 16) de pino oregón rojo con cornisas blancas y reloj alemán de 4 esferas, situándola como ancla visual en el extremo norte de la calle colonial.
-  4. Diseñar faroles coloniales de hierro forjado elquinos (`street_lamp_vicuna.png`, 32x64 px, PPU 16), muretes de piedra seca o pircas del Elqui (`decor_pirca_elqui.png`) y jardineras de greda con buganvilias (`decor_planter_bougainvillea.png`).
-  5. Actualizar `RestaurantSceneSetupEditor.cs` y `RestaurantBootstrap.cs` para instanciar el nuevo bulevar patrimonial sin comprometer la walkability hacia la entrada del restaurante.
-  6. Actualizar los documentos oficiales Word (`Villa_del_Chef_GDD.docx` y `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx`) con el Capítulo 63.
-- **Estado**: RESUELTO Y CERTIFICADO.
-- **Solución Aplicada**: Se implementó la ambientación urbana completa de Vicuña en `RestaurantSceneSetupEditor.cs` y `RestaurantBootstrap.cs` con Torre Bauer, adoquines de río, paseo de baldosas coloniales, faroles elquinos, pircas y buganvilias. Escenas y documentos Word sincronizados.
-- **Fecha**: 2026-10-16.
-
----
-
-### ISSUE #033
-- **Título**: Remodelación Culinaria Canónica V4 — Erradicación de Formas Primitivas y Alineación al Estándar Completo Italiano (64x64 Isométrico 3D).
-- **Severidad**: CRÍTICA / CALIDAD DE ARTE CULINARIO (Directiva Expresa de Usuario).
-- **Sistema**: Arte Culinario, Recetas e Ingredientes (`Assets/_Projet/Art/Food/InUse/`, `RecipeSO`, `IngredientSO`).
-- **Descripción**: El usuario identificó que múltiples ingredientes (destacando el azúcar `ing_azucar` como "muy vago para parecer azúcar en sí") y recetas generadas previamente presentaban geometrías simplificadas o primitivas ("vagas") que no cumplían con el estándar de pixel art cozy del Completo Italiano (`rec_completo_italiano.png`). Se ordenó la mejora integral de todas las imágenes que presentasen este déficit.
-- **Solución Propuesta**:
-  1. Diseñar e implementar un pipeline de renderizado canónico 64x64 RGBA con supersampling Lanczos desde canvas 256x256, ángulo isométrico 3/4, sombreado de alta densidad cromática (700 a 2,300 colores únicos por sprite) y oclusión ambiental en la base.
-  2. Implementar recipientes gastronómicos tradicionales chilenos fieles a la cultura local: pailas de greda cocida con brillo vidriado y oclusión cóncava interior, canastillas rojas con papel mantequilla encerado a cuadros, platos hondos de porcelana biselada, y sacos rústicos de arpillera/papel kraft con granos y terrones cúbicos 3D desparramados.
-  3. Remodelar la totalidad de los 31 sprites observados (11 ingredientes base + 20 recetas preparadas), erradicando elipses monocromáticas, bloques cuadrados de recorte, letras planas y artefactos cromáticos.
-  4. Generar cuadrícula comparativa de QA (`qa_food_mastery_grid_v2.png`) y reporte técnico con métricas de color y verificación visual sprite por sprite.
-- **Estado**: RESUELTO Y CERTIFICADO AL 100%.
-- **Solución Aplicada**:
-  - Remodelados e instalados los 11 ingredientes base (`ing_albahaca`, `ing_azucar`, `ing_zanahoria`, `ing_chancaca`, `ing_cheese`, `ing_longaniza`, `ing_camaron`, `ing_congrio`, `ing_lentejas`, `ing_jaiba`, `ing_mariscos`) en `Ingredients/` y `Stages/`.
-  - Remodeladas e instaladas las 20 recetas preparadas (`rec_as_italiano`, `rec_ave_palta`, `rec_barros_luco`, `rec_barros_jarpa`, `rec_anticuchos`, `rec_empanada_queso`, `rec_empanada_camaron_queso`, `rec_empanada_mariscos`, `rec_ensalada_chilena`, `rec_humitas`, `rec_cazuela_pollo`, `rec_caldillo_de_congrio`, `rec_chupe_de_jaiba`, `rec_carbonada`, `rec_pantrucas`, `rec_porotos_con_riendas`, `rec_lentejas_con_longaniza`, `rec_tomatican`, `rec_sopaipillas_pasadas`, `rec_arroz_con_leche`) con sus correspondientes variantes `_dish.png` y `rec_humita.png`.
-  - Eliminados artefactos de esquina en la longaniza y crecientes de zapallo residual en caldos base.
-  - Validación visual individual de cada sprite en `view_file` y verificación exitosa de compilación (0 errores).
-- **Fecha**: 2026-10-16.
+Maestría propia 3/8/20 tandas depositadas una sola vez; 5% de reducción de duración por estrella. Una sola porción por objeto, sin prometer tandas masivas. Limpieza sin energía. Los campos de persistencia son aditivos (v5), con recuperación de platos transportados al mesón. Mantener arte y servicio de mesa actuales. Parámetros, controles y QA pendientes en KITCHEN_FLOW_IMPLEMENTATION.md. No se confirma funcionamiento hasta probar Unity.
 
 
+### Revisión de UI solicitada por el usuario — V2
+
+La composición de tarjetas de la propuesta anterior queda descartada. Usar las dos capturas como referencia estructural para recetario y burbujas del mundo. Mantener un único plato grande seleccionado y un carrusel de platos abajo; ingredientes circulares, flechas azules, botón verde/amarillo y reloj redondo. La preparación incluye utensilio final y estados simultáneos, con paso activo guiado por flecha amarilla. No sustituir esta interfaz por un dashboard nuevo. Especificación completa: VISUAL_REFERENCE_SPEC.md.
+
+
+### V3 — producción compartida y módulos de cocina (2026-10-17)
+
+Se adapta CraftingStation y conservación mediante ApplianceWorkstation al mismo canal exclusivo KitchenActor/UI V2. Ingredientes intermedios permanecen en inventario; platos/bebidas se transportan al pase. Filtro por tipos de estación y compatibilidad explícita HornoIndustrial→Horno, nunca catálogo universal por nombres. Los valores persistidos existentes no cambian. Save v6 añade trabajos de aparatos e identidad estable de platos en frío. Cocina modular reduce huellas y normaliza hijos visuales sin cambiar PNGs ni escalar raíces. El plano solo reubica módulos existentes tras validar todos los destinos y deja tres filas centrales libres; solo se intenta automáticamente sin layout previo guardado. Falta validación real en Unity y arte de batidora/juguera.

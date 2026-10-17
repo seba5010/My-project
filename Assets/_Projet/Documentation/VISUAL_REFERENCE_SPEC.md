@@ -81,3 +81,8 @@ La composición del recetario se mantiene horizontal dentro del área segura, es
 - [ ] El guardado y el servicio a mesas siguen funcionando.
 
 Estado: fuentes y maquetas revisados; compilación y criterios de juego real pendientes de Unity. La maqueta ilustra la composición, no demuestra el resultado del motor.
+
+
+## Aplicación a otros aparatos y a la cocina del restaurante (V3)
+
+Se conserva esta composición para los otros recetarios. El utensilio, verbo, ingredientes y destino se adaptan al tipo de elaboración; no se añaden tarjetas universales. La foto recibida el 17 de octubre motiva un ajuste del mobiliario del restaurante, separado del menú: KITCHEN_LAYOUT_DESIGN.md. El plano PNG es propuesta de distribución, no captura de ejecución.

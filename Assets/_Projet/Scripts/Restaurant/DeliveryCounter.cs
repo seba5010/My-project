@@ -18,7 +18,7 @@ namespace VillaDelChef.Restaurant
         public bool CanInteract => true;
         public void Interact()
         {
-            var actor = VillaDelChef.Cooking.KitchenActor.DefaultActor;
+            var actor = KitchenActor.DefaultActor;
             if (actor != null && actor.CarriedDish != null)
             {
                 if (!actor.RequestDeposit(this)) UI.FloatingTextManager.Instance?.ShowWarning("Mesón lleno, personaje ocupado o sin acceso", transform.position + Vector3.up);
@@ -68,7 +68,7 @@ namespace VillaDelChef.Restaurant
 
         private void Awake()
         {
-            if (Instance == null || !Instance || Instance.gameObject == null || !Instance.gameObject.activeInHierarchy)
+            if (Instance == null || Instance.gameObject == null || !Instance.gameObject.activeInHierarchy)
             {
                 Instance = this;
             }
@@ -189,10 +189,10 @@ namespace VillaDelChef.Restaurant
             }
         }
 
-        private readonly HashSet<VillaDelChef.Cooking.KitchenActor> kitchenSlots = new HashSet<VillaDelChef.Cooking.KitchenActor>();
+        private readonly HashSet<KitchenActor> kitchenSlots = new HashSet<KitchenActor>();
         public bool HasKitchenReservations => kitchenSlots.Count > 0;
         public bool HasSpace() => readyDishes.Count + kitchenSlots.Count < GetEffectiveCapacity();
-        public bool TryReserveKitchenSlot(VillaDelChef.Cooking.KitchenActor actor)
+        public bool TryReserveKitchenSlot(KitchenActor actor)
         {
             kitchenSlots.RemoveWhere(a => a == null || !a.isActiveAndEnabled);
             if (actor == null) return false;
@@ -200,8 +200,8 @@ namespace VillaDelChef.Restaurant
             if (!HasSpace()) return false;
             kitchenSlots.Add(actor); return true;
         }
-        public void ReleaseKitchenSlot(VillaDelChef.Cooking.KitchenActor actor) => kitchenSlots.Remove(actor);
-        public bool DepositKitchenDish(VillaDelChef.Cooking.KitchenActor actor, DishInstance dish)
+        public void ReleaseKitchenSlot(KitchenActor actor) => kitchenSlots.Remove(actor);
+        public bool DepositKitchenDish(KitchenActor actor, DishInstance dish)
         {
             if (dish == null || !kitchenSlots.Contains(actor)) return false;
             kitchenSlots.Remove(actor);
@@ -223,7 +223,7 @@ namespace VillaDelChef.Restaurant
 
         public void ForceAddOverflowDish(DishInstance dish)
         {
-            if (dish == null) return;
+            if (dish == null || readyDishes.Contains(dish)) return;
             readyDishes.Add(dish);
             RealignDishes();
             GameEvents.TriggerDishReady(dish);
@@ -296,4 +296,5 @@ namespace VillaDelChef.Restaurant
         }
     }
 }
+
 
