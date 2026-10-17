@@ -23,8 +23,8 @@ namespace VillaDelChef.Building
         {
             get
             {
-                int baseW = (furnitureData != null) ? furnitureData.sizeX : Mathf.Max(1, overrideSizeX);
-                int baseH = (furnitureData != null) ? furnitureData.sizeY : Mathf.Max(1, overrideSizeY);
+                int baseW = (furnitureData != null) ? furnitureData.GridWidth : Mathf.Max(1, overrideSizeX);
+                int baseH = (furnitureData != null) ? furnitureData.GridDepth : Mathf.Max(1, overrideSizeY);
                 return (rotationDegrees % 180 == 0) ? baseW : baseH;
             }
         }
@@ -33,8 +33,8 @@ namespace VillaDelChef.Building
         {
             get
             {
-                int baseW = (furnitureData != null) ? furnitureData.sizeX : Mathf.Max(1, overrideSizeX);
-                int baseH = (furnitureData != null) ? furnitureData.sizeY : Mathf.Max(1, overrideSizeY);
+                int baseW = (furnitureData != null) ? furnitureData.GridWidth : Mathf.Max(1, overrideSizeX);
+                int baseH = (furnitureData != null) ? furnitureData.GridDepth : Mathf.Max(1, overrideSizeY);
                 return (rotationDegrees % 180 == 0) ? baseH : baseW;
             }
         }
@@ -56,8 +56,16 @@ namespace VillaDelChef.Building
             ApplyRotationVisuals(rotation);
             UpdateWorldPosition();
             RegisterWithGrid();
+            KitchenFurniturePresentation.Ensure(this);
         }
 
+        public virtual void Rotate()
+        {
+            rotationDegrees = (rotationDegrees + 90) % 360;
+            ApplyRotationVisuals(rotationDegrees);
+            UpdateWorldPosition();
+            KitchenFurniturePresentation.Ensure(this);
+        }
 
         /// <summary>
         /// Aplica la rotación visualmente sin invertir la perspectiva 2D,
@@ -82,7 +90,7 @@ namespace VillaDelChef.Building
             }
 
             // Fallback para objetos sin sprites direccionales
-            transform.rotation = Quaternion.Euler(0f, 0f, rotation);
+            transform.rotation = Quaternion.identity;
         }
 
         public virtual void SetupStatic(Vector2Int pos, int sizeX, int sizeY, bool blocks = true)
@@ -123,8 +131,11 @@ namespace VillaDelChef.Building
             }
         }
 
+        public bool IsBeingDestroyed { get; protected set; }
+
         protected virtual void OnDestroy()
         {
+            IsBeingDestroyed = true;
             UnregisterFromGrid();
         }
     }

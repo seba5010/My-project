@@ -20,6 +20,8 @@ namespace VillaDelChef
         [Header("Requirements")]
         public int requiredRestaurantLevel = 1;
         public int costGold = 250;
+        [Tooltip("Estrellas acumuladas de maestría culinaria requeridas (permanentes, no se consumen)")]
+        public int requiredMasteryStars = 0;
 
         [Header("Rewards")]
         public int rewardXP = 50;

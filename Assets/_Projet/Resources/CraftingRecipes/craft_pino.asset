@@ -27,3 +27,4 @@ MonoBehaviour:
   resultAmount: 2
   experienceReward: 25
   requiredPlayerLevel: 1
+  availableInRecipeBook: 0

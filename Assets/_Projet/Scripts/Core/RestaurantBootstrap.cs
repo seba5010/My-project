@@ -89,6 +89,11 @@ namespace VillaDelChef.Core
                 var rmObj = new GameObject("RecipeManager");
                 rmObj.AddComponent<RecipeManager>();
             }
+            if (FindAnyObjectByType<RecipeMasteryManager>() == null)
+            {
+                var rmmObj = new GameObject("RecipeMasteryManager");
+                rmmObj.AddComponent<RecipeMasteryManager>();
+            }
             if (FindAnyObjectByType<FarmingManager>() == null)
             {
                 var fmObj = new GameObject("FarmingManager");
@@ -144,6 +149,11 @@ namespace VillaDelChef.Core
                 var mUIObj = new GameObject("MicrowaveUI");
                 mUIObj.AddComponent<VillaDelChef.UI.MicrowaveUI>();
             }
+            if (FindAnyObjectByType<VillaDelChef.Managers.WorldClockManager>() == null)
+            {
+                var wcObj = new GameObject("WorldClockManager");
+                wcObj.AddComponent<VillaDelChef.Managers.WorldClockManager>();
+            }
 
             // Ensure camera has CameraController2D
             Camera mainCam = Camera.main;
@@ -170,10 +180,83 @@ namespace VillaDelChef.Core
                 romObj.AddComponent<RestaurantOperatingManager>();
             }
 
+            if (FindAnyObjectByType<VillaDelChef.Environment.DayNightVisualController>() == null)
+            {
+                var dnObj = new GameObject("DayNightVisualController");
+                dnObj.AddComponent<VillaDelChef.Environment.DayNightVisualController>();
+            }
+
             EnsureVendorUI();
             EnsureCraftingUI();
             EnsureExpansionUI();
+            EnsureCropSelectionUI();
+            EnsureDayNightClockUI();
+            EnsureCookStationUI();
             EnsurePlayerAvatarAndHelper();
+        }
+
+        public static Canvas GetScreenCanvas()
+        {
+            if (VillaDelChef.UI.HUDController.Instance != null)
+            {
+                Canvas c = VillaDelChef.UI.HUDController.Instance.GetComponentInParent<Canvas>();
+                if (c != null && c.renderMode != RenderMode.WorldSpace) return c;
+            }
+
+            Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+            foreach (var c in canvases)
+            {
+                if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
+                {
+                    return c;
+                }
+            }
+
+            foreach (var c in canvases)
+            {
+                if (c != null && !c.name.Contains("World"))
+                {
+                    return c;
+                }
+            }
+
+            return canvases.Length > 0 ? canvases[0] : null;
+        }
+
+        private void EnsureCookStationUI()
+        {
+            if (VillaDelChef.UI.CookStationUI.Instance == null)
+            {
+                Canvas canvas = GetScreenCanvas();
+                if (canvas != null)
+                {
+                    GameObject cookGO = new GameObject("CookStationUI_Runtime", typeof(RectTransform), typeof(VillaDelChef.UI.CookStationUI));
+                    cookGO.transform.SetParent(canvas.transform, false);
+                }
+            }
+            VillaDelChef.UI.CookStationUI.Instance?.EnsureLayoutIntegrity();
+            VillaDelChef.UI.CookStationUI.Instance?.Close();
+        }
+
+        private void EnsureDayNightClockUI()
+        {
+            if (VillaDelChef.UI.DayNightClockUI.Instance == null)
+            {
+                Transform targetParent = VillaDelChef.UI.DayNightClockUI.FindBestParent();
+
+                if (targetParent != null)
+                {
+                    GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
+                    clockGO.transform.SetParent(targetParent, false);
+                    var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
+                    clockUI.EnsureLayoutIntegrity();
+                }
+            }
+            else
+            {
+                VillaDelChef.UI.DayNightClockUI.Instance.EnsureCorrectParent();
+                VillaDelChef.UI.DayNightClockUI.Instance.EnsureLayoutIntegrity();
+            }
         }
 
         private void EnsurePlayerAvatarAndHelper()
@@ -246,6 +329,9 @@ namespace VillaDelChef.Core
                 appearance.ApplyCharacter(charSO, playerOutfit);
                 Debug.Log($"[RestaurantBootstrap] Protagonista dinámico a elección del jugador: '{charSO.displayName}' ({charSO.characterID}) configurado con uniforme {playerOutfit} en {playerObj.transform.position}.");
             }
+
+            // Calibrar escala humana chibi (~1.20 unidades) de inmediato
+            appearance.CalibrateWorldScale();
 
             var anim = playerObj.GetComponent<Animator>();
             if (anim != null && anim.runtimeAnimatorController != null)
@@ -496,7 +582,7 @@ namespace VillaDelChef.Core
                 }
 
                 initialPlotCrop1 = Resources.Load<CropSO>("Crops/crop_strawberry") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 0 ? FarmingManager.Instance.allCrops[0] : null);
-                initialPlotCrop2 = Resources.Load<CropSO>("Crops/crop_potato") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 1 ? FarmingManager.Instance.allCrops[1] : initialPlotCrop1);
+                initialPlotCrop2 = Resources.Load<CropSO>("Crops/crop_tomate") ?? (FarmingManager.Instance != null && FarmingManager.Instance.allCrops.Count > 1 ? FarmingManager.Instance.allCrops[1] : initialPlotCrop1);
             }
 
             var workerSO = ScriptableObject.CreateInstance<WorkerSO>();
@@ -605,6 +691,10 @@ namespace VillaDelChef.Core
             if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>().Length > 0)
             {
                 RegisterExistingSceneObjects();
+                if (BuildManager.Instance != null)
+                {
+                    BuildManager.Instance.EnsureStarterRestaurantSetup();
+                }
                 Debug.Log("[RestaurantBootstrap] Entidades físicas pre-horneadas en la escena registradas con éxito (Modo Visual Escena Activo).");
                 return;
             }
@@ -729,6 +819,13 @@ namespace VillaDelChef.Core
             {
                 if (t != null)
                 {
+                    // Corrección defensiva: Table_10_12 debe residir en el comedor (-5, 1, 0), nunca en la cocina
+                    if (t.name == "Table_10_12" && t.transform.position.y < -4f)
+                    {
+                        t.transform.position = new Vector3(-5f, 1f, 0f);
+                        Debug.LogWarning("[RestaurantBootstrap] Table_10_12 detectada en zona de cocina. Reubicada al comedor en (-5, 1, 0).");
+                    }
+
                     t.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(t))
                     {
@@ -788,13 +885,54 @@ namespace VillaDelChef.Core
                 }
             }
 
-            // 6. Vendor Buildings
+            // 6. Vendor Buildings (Puestos Comerciales del Boulevard Exterior)
             var vendorBuildings = FindObjectsByType<VendorBuilding>();
             foreach (var vb in vendorBuildings)
             {
                 if (vb != null && GridManager.Instance != null)
                 {
+                    // Si el puesto quedó accidentalmente dentro de la cocina o del restaurante (Y < 6f o gridPos.y < 18), reubicarlo a su posición canónica en el boulevard exterior
+                    if (vb.transform.position.y < 6.0f || vb.gridPosition.y < 18)
+                    {
+                        int extX = 1;
+                        string sId = (vb.shopID ?? "").ToLowerInvariant();
+                        string sNm = (vb.shopName ?? "").ToLowerInvariant();
+                        if (sId.Contains("marina") || sNm.Contains("marina")) extX = 1;
+                        else if (sId.Contains("bruno") || sNm.Contains("bruno")) extX = 5;
+                        else if (sId.Contains("elena") || sNm.Contains("elena")) extX = 9;
+                        else if (sId.Contains("tomas") || sNm.Contains("tomás") || sNm.Contains("tomas")) extX = 13;
+                        else if (sId.Contains("amelia") || sNm.Contains("amelia")) extX = 17;
+                        else if (sId.Contains("lucas") || sNm.Contains("lucas")) extX = 21;
+                        else if (sId.Contains("sofia") || sNm.Contains("sofía") || sNm.Contains("sofia")) extX = 25;
+                        else extX = Mathf.Clamp(vb.gridPosition.x, 1, 26);
+
+                        vb.gridPosition = new Vector2Int(extX, 20);
+                        Vector3 correctWorldPos = GridManager.Instance.GridToWorld(vb.gridPosition, vb.sizeX, vb.sizeY);
+                        vb.transform.position = correctWorldPos;
+                        Debug.LogWarning($"[RestaurantBootstrap] Puesto comercial '{vb.shopName}' posicionado en el boulevard exterior: grid {vb.gridPosition}, world {correctWorldPos}.");
+                    }
+
                     GridManager.Instance.SetOccupancy(vb.gridPosition.x, vb.gridPosition.y, vb.sizeX, vb.sizeY, null, true);
+                }
+            }
+
+            // Corrección de Farol Torre Bauer si quedó en la cocina
+            var lampBauer = GameObject.Find("Town_StreetLamp_TorreBauer");
+            if (lampBauer != null && lampBauer.transform.position.y < 0f)
+            {
+                lampBauer.transform.position = new Vector3(15.5f, 10.5f, 0f);
+            }
+
+            // Corrección de posición relativa de NPCs vendedores en puestos
+            var vendorNPCs = FindObjectsByType<NPCController>();
+            foreach (var npc in vendorNPCs)
+            {
+                if (npc != null && npc.transform.parent != null && npc.transform.parent.GetComponent<VendorBuilding>() != null)
+                {
+                    if (npc.transform.localPosition.y < -1f || npc.transform.localPosition.y > 1f)
+                    {
+                        npc.transform.localPosition = new Vector3(-0.6f, -0.5f, 0f);
+                    }
                 }
             }
 
@@ -881,6 +1019,7 @@ namespace VillaDelChef.Core
             chair1.attachedTable = table;
             chair1.Setup(chairSO, leftChairPos);
             table.chairs.Add(chair1);
+            BuildManager.Instance?.activeFurniture.Add(chair1);
 
             // Right chair
             Vector2Int rightChairPos = new Vector2Int(gridPos.x + tableSO.sizeX, gridPos.y);
@@ -893,6 +1032,7 @@ namespace VillaDelChef.Core
             chair2.attachedTable = table;
             chair2.Setup(chairSO, rightChairPos);
             table.chairs.Add(chair2);
+            BuildManager.Instance?.activeFurniture.Add(chair2);
         }
 
         private void SpawnCropPlot(FurnitureSO so, Vector2Int gridPos, Sprite sprite, CropSO initialCrop)
@@ -1016,8 +1156,8 @@ namespace VillaDelChef.Core
             dSR.size = new Vector2(16f, 9f);
             dSR.sortingOrder = -50;
 
-            // Exterior Ground / Patio covering the playable area
-            Sprite cobbleSprite = GetOrCreateFallbackSprite("Environment/Tiles/floor_cobblestone.png", () => CreatePixelSprite(16, 16, new Color(0.48f, 0.45f, 0.42f), false));
+            // Exterior Ground / Patio covering the playable area (Vicuña Elqui cobblestone)
+            Sprite cobbleSprite = GetOrCreateFallbackSprite("Environment/Tiles/road_cobblestone_elqui.png", "Environment/Tiles/floor_cobblestone.png", () => CreatePixelSprite(16, 16, new Color(0.48f, 0.45f, 0.42f), false));
             if (cobbleSprite != null)
             {
                 Vector3 exteriorCenter = GridManager.Instance != null ? GridManager.Instance.GridToWorld(new Vector2Int(0, 0), 32, 24) : Vector3.zero;
@@ -1216,7 +1356,7 @@ namespace VillaDelChef.Core
         {
             if (VendorUI.Instance == null)
             {
-                Canvas canvas = FindAnyObjectByType<Canvas>();
+                Canvas canvas = GetScreenCanvas();
                 if (canvas != null)
                 {
                     GameObject vModal = new GameObject("VendorModal_Bootstrap", typeof(RectTransform), typeof(Image), typeof(VendorUI));
@@ -1313,7 +1453,7 @@ namespace VillaDelChef.Core
         {
             if (CraftingUI.Instance == null)
             {
-                Canvas canvas = FindAnyObjectByType<Canvas>();
+                Canvas canvas = GetScreenCanvas();
                 if (canvas != null)
                 {
                     GameObject cModal = new GameObject("CraftingModal_Bootstrap", typeof(RectTransform), typeof(Image), typeof(CraftingUI));
@@ -1362,6 +1502,22 @@ namespace VillaDelChef.Core
                     cUI.recipesContainer = contentObj.transform;
 
                     cModal.SetActive(false);
+                }
+            }
+        }
+
+        private void EnsureCropSelectionUI()
+        {
+            if (CropSelectionUI.Instance == null)
+            {
+                Canvas canvas = GetScreenCanvas();
+                if (canvas != null)
+                {
+                    GameObject cropModal = new GameObject("CropSelectionModal_Bootstrap", typeof(RectTransform), typeof(CropSelectionUI));
+                    cropModal.transform.SetParent(canvas.transform, false);
+                    var cropUI = cropModal.GetComponent<CropSelectionUI>();
+                    cropUI.EnsureLayoutIntegrity();
+                    cropModal.SetActive(false);
                 }
             }
         }
@@ -1424,7 +1580,7 @@ namespace VillaDelChef.Core
         {
             if (Object.FindAnyObjectByType<ExpansionUI>(FindObjectsInactive.Include) == null)
             {
-                Canvas canvas = FindAnyObjectByType<Canvas>();
+                Canvas canvas = GetScreenCanvas();
                 if (canvas != null)
                 {
                     GameObject expModal = new GameObject("ExpansionModal_Bootstrap", typeof(RectTransform), typeof(Image), typeof(ExpansionUI));

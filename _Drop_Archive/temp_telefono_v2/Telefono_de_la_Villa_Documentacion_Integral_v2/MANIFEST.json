@@ -1,0 +1,12 @@
+{
+  "version": "2.0",
+  "generated": "2026-10-17",
+  "repo": "seba5010/My-project",
+  "branch_feature_sha_observed": "90091c60358da4a6ae7a76fccbea5335c324922d",
+  "screens": 25,
+  "buttons": 195,
+  "tasks": 132,
+  "qa_cases": 112,
+  "milestones": 10,
+  "status": "specification + previous prototype, not deployed"
+}

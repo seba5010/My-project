@@ -49,7 +49,8 @@ namespace VillaDelChef.UI
                 Transform parent = container.parent;
                 if (parent != null)
                 {
-                    sr = parent.gameObject.GetComponent<ScrollRect>() ?? parent.gameObject.AddComponent<ScrollRect>();
+                    sr = parent.gameObject.GetComponent<ScrollRect>();
+                    if (sr == null) sr = parent.gameObject.AddComponent<ScrollRect>();
                     sr.horizontal = false;
                     sr.vertical = true;
                     sr.movementType = ScrollRect.MovementType.Clamped;

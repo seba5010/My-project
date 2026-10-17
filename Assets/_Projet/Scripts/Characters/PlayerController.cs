@@ -30,11 +30,17 @@ namespace VillaDelChef.Characters
         [SerializeField] private CharacterAppearanceController appearanceController;
 
         private Vector2 moveInput;
+        public Vector2 touchMoveInput = Vector2.zero;
         private Vector2 lastFacingDir = Vector2.down;
         private bool isMoving;
 
         public bool IsMoving => isMoving;
         public Vector2 FacingDirection => lastFacingDir;
+
+        public void SetTouchInput(Vector2 dir)
+        {
+            touchMoveInput = Vector2.ClampMagnitude(dir, 1f);
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -57,6 +63,8 @@ namespace VillaDelChef.Characters
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
             if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
+
+            if (GetComponent<VillaDelChef.Cooking.KitchenActor>() == null) gameObject.AddComponent<VillaDelChef.Cooking.KitchenActor>();
 
             // Configurar Rigidbody2D para movimiento top-down suave sin rotación física
             if (rb == null) rb = GetComponent<Rigidbody2D>();
@@ -237,6 +245,12 @@ namespace VillaDelChef.Characters
             }
             catch { }
 
+            if (touchMoveInput.sqrMagnitude > 0.01f)
+            {
+                h = touchMoveInput.x;
+                v = touchMoveInput.y;
+            }
+
             h = Mathf.Clamp(h, -1f, 1f);
             v = Mathf.Clamp(v, -1f, 1f);
 
@@ -353,3 +367,4 @@ namespace VillaDelChef.Characters
         }
     }
 }
+

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_cazuela_pollo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_cazuela_pollo
+  recipeName: Cazuela de Pollo de Campo
+  icon: {fileID: 21300000, guid: 9d059565293b454b8741b2ccac972d73, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 9d059565293b454b8741b2ccac972d73, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 9d059565293b454b8741b2ccac972d73, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: cbe6fea9b9ee416a97912541bf296ba3, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: bc5c38c3c69a40fea5ffe0702f442170, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 6d1acaca3f824e39ae9a29b39b8657c3, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: e6282eccd45469111dddbede72ee8590, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 280b6007e5a3450b90cabe269b664023, type: 2}
+    amount: 1
+  cookTimeSeconds: 17
+  sellPrice: 220
+  experienceReward: 44
+  unlockLevel: 7
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Cazuela casera de presa de pollo con verduras de la huerta y caldo claro.

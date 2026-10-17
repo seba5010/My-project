@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 185
   experienceReward: 38
   unlockLevel: 1
-  description: 
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Ramen Tradicional

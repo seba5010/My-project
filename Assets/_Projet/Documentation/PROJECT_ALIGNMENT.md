@@ -75,3 +75,19 @@
 - **Herramienta de Auditoría de Rutas (`AmbientRouteAuditTool.cs`)**: 4/4 rutas certificadas sin intersección contra obstáculos sólidos (Fuente, Kiosco, Mercado).
 - **Nivel de Madurez Técnica Fase 7**: Verificado automatizadamente en Unity Batchmode; PlayMode interactivo y validación visual clasificados honestamente como `[PENDING_OWNER_VISUAL_QA]` hasta confirmación de video del propietario.
 
+
+
+
+### Cocina por estaciones y traslado físico — propuesta 2026-10-16
+
+Recetario con ingredientes/plato/tiempo, preparación secuencial por el personaje elegido, retiro de la cocina, transporte y depósito al mesón. Se conserva el servicio existente del ayudante a las mesas y el arte actual. Estados y maestría persistentes; sin energía. Estado: código preparado, revisión de sintaxis y parche; pendiente compilación, revisión visual y Play/Android. Véase KITCHEN_FLOW_IMPLEMENTATION.md.
+
+
+### Rectificación visual de cocina V2
+
+La propuesta de tarjetas anterior no cumple la referencia del usuario. Se reemplaza por la composición detallada en VISUAL_REFERENCE_SPEC.md y las dos capturas. Código y maquetas preparados; falta validación en Unity. Los assets de comida y personajes se preservan.
+
+
+### Producción y distribución V3 — propuesta revisable
+
+101 elaboraciones de receta, 28 conversiones y conservación contextual catalogadas; batidora y juguera tienen contratos y recetas separados. Recetas de insumos cocidos cierran cadenas a platos existentes; pino/caldo se reasignan a Cocina. Proporciones compactas y plano de cocina responden a la foto del propietario. Estado: [PREPARADO — PENDIENTE COMPILACIÓN/PLAY/VISUAL]. Se conserva arte original; faltan direcciones oficiales de dos muebles e iconos definitivos de resultados nuevos. No equivale a los resultados históricos de compilación/tests consignados en secciones anteriores.

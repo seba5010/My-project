@@ -140,6 +140,15 @@ namespace VillaDelChef.Building
         {
             if (obj == null || !obj.playerMovable || obj.furnitureData == null) return;
 
+            if (obj.GetComponent<VillaDelChef.Cooking.ApplianceWorkstation>()?.BlocksBuilding == true ||
+                obj is VillaDelChef.Cooking.CookingStation stove && stove.currentState != VillaDelChef.Cooking.StationState.Idle ||
+                obj is VillaDelChef.Restaurant.DeliveryCounter counter && (counter.readyDishes.Count > 0 || counter.HasKitchenReservations))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("Termina la cocina y despeja el mesón antes de mover o vender.", obj.transform.position + Vector3.up);
+                return;
+            }
+
+
             // F15: No permitir mover mesas o sillas con comensales activos
             if (obj is VillaDelChef.Restaurant.Table table && (table.tableState != VillaDelChef.Restaurant.TableState.Available && table.tableState != VillaDelChef.Restaurant.TableState.Dirty))
             {
@@ -198,8 +207,8 @@ namespace VillaDelChef.Building
         {
             if (ghostPreviewInstance == null || selectedFurniture == null) return;
 
-            int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.sizeX : selectedFurniture.sizeY;
-            int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.sizeY : selectedFurniture.sizeX;
+            int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.GridWidth : selectedFurniture.GridDepth;
+            int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.GridDepth : selectedFurniture.GridWidth;
 
             ghostPreviewInstance.transform.position = GridManager.Instance.GridToWorld(gridPos, sizeX, sizeY);
 
@@ -222,8 +231,8 @@ namespace VillaDelChef.Building
             if (selectedFurniture == null) return false;
             if (!isCurrentPosValid) return false;
 
-            int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.sizeX : selectedFurniture.sizeY;
-            int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.sizeY : selectedFurniture.sizeX;
+            int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.GridWidth : selectedFurniture.GridDepth;
+            int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.GridDepth : selectedFurniture.GridWidth;
 
             // Verify navigation safety: do not block critical restaurant pathways (floors never block)
             if (selectedFurniture.category != FurnitureCategory.Piso && !ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
@@ -338,6 +347,15 @@ namespace VillaDelChef.Building
         public void SellObject(GridObject obj)
         {
             if (obj == null || obj.furnitureData == null) return;
+
+            if (obj.GetComponent<VillaDelChef.Cooking.ApplianceWorkstation>()?.BlocksBuilding == true ||
+                obj is VillaDelChef.Cooking.CookingStation stove && stove.currentState != VillaDelChef.Cooking.StationState.Idle ||
+                obj is VillaDelChef.Restaurant.DeliveryCounter counter && (counter.readyDishes.Count > 0 || counter.HasKitchenReservations))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("Termina la cocina y despeja el mesón antes de mover o vender.", obj.transform.position + Vector3.up);
+                return;
+            }
+
 
             // F15: No permitir vender mesas o sillas ocupadas
             if (obj is VillaDelChef.Restaurant.Table table && (table.tableState != VillaDelChef.Restaurant.TableState.Available && table.tableState != VillaDelChef.Restaurant.TableState.Dirty))
@@ -464,17 +482,23 @@ namespace VillaDelChef.Building
                     craftStation.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
 
                     string cid = data.furnitureID.ToLowerInvariant();
-                    if (cid == "station_molino" || cid.Contains("molino") || cid.Contains("mill")) craftStation.stationType = CraftingStationType.Molino;
+                    if(data.useExplicitCraftStation) craftStation.stationType=data.craftStationType;
+                    else if(cid.Contains("batidora")||cid.Contains("mixer")) craftStation.stationType=CraftingStationType.Batidora;
+                    else if(cid.Contains("juguera")||cid.Contains("licuadora")||cid.Contains("juicer")||cid.Contains("blender")) craftStation.stationType=CraftingStationType.Juguera;
+                    else if(cid.Contains("fregadero")||cid.Contains("lavado")) craftStation.stationType=CraftingStationType.FregaderoLavado;
+                    else if(cid.Contains("congelador")) craftStation.stationType=CraftingStationType.CongeladorPreservacion;
+                    else if (cid == "station_molino" || cid.Contains("molino") || cid.Contains("mill")) craftStation.stationType = CraftingStationType.Molino;
                     else if (cid == "station_mesaamasado" || cid.Contains("amasado") || cid.Contains("dough")) craftStation.stationType = CraftingStationType.MesaAmasado;
                     else if (cid == "station_procesador" || cid.Contains("procesador") || cid.Contains("processor")) craftStation.stationType = CraftingStationType.Procesador;
                     else if (cid == "station_prensalactea" || cid.Contains("prensa") || cid.Contains("lactea") || cid.Contains("cheese")) craftStation.stationType = CraftingStationType.PrensaLactea;
                     else if (cid == "station_marmitadulce" || cid.Contains("marmita") || cid.Contains("dulce") || cid.Contains("pot")) craftStation.stationType = CraftingStationType.MarmitaDulce;
-                    else craftStation.stationType = CraftingStationType.Molino;
-
-                    if (VillaDelChef.Managers.CraftingManager.Instance != null)
+                    else
                     {
-                        VillaDelChef.Managers.CraftingManager.Instance.RegisterStation(craftStation);
+                        Debug.LogError("Estación de elaboración sin tipo explícito: "+data.furnitureID);
+                        Destroy(obj);return null;
                     }
+
+                    // CraftingStation.Start registers after GridObject.Initialize assigns its saved position.
                     gridObj = craftStation;
                     break;
 
@@ -483,7 +507,14 @@ namespace VillaDelChef.Building
                     sCol.isTrigger = false;
 
                     string fid = data.furnitureID.ToLowerInvariant();
-                    if (fid == "station_microondas" || fid.Contains("microondas"))
+                    if(data.useExplicitCraftStation||fid.Contains("batidora")||fid.Contains("mixer")||fid.Contains("juguera")||fid.Contains("licuadora")||fid.Contains("blender")||fid.Contains("juicer"))
+                    {
+                        var appliance=GetOrAddComponent<VillaDelChef.Crafting.CraftingStation>(obj);
+                        appliance.stationName=data.furnitureName;appliance.stationRenderer=obj.GetComponentInChildren<SpriteRenderer>();
+                        appliance.stationType=data.useExplicitCraftStation?data.craftStationType:fid.Contains("batidora")||fid.Contains("mixer")?CraftingStationType.Batidora:CraftingStationType.Juguera;
+                        gridObj=appliance;
+                    }
+                    else if (fid == "station_microondas" || fid.Contains("microondas"))
                     {
                         var micro = GetOrAddComponent<VillaDelChef.Cooking.MicrowaveStation>(obj);
                         micro.stationRenderer = obj.GetComponentInChildren<SpriteRenderer>();
@@ -508,7 +539,13 @@ namespace VillaDelChef.Building
                     else
                     {
                         var station = GetOrAddComponent<VillaDelChef.Cooking.CookingStation>(obj);
-                        if (fid == "station_parrilla" || fid == "grill_01" || fid.Contains("parrilla") || fid.Contains("grill"))
+                        if(data.useExplicitCookingStation)
+                        {
+                            station.stationType=data.cookingStationType;
+                            station.stationData=System.Array.Find(Resources.LoadAll<StationSO>("Stations"),s=>s.stationType==data.cookingStationType);
+                        }
+                        else if(fid.Contains("preparacion"))station.stationType=StationType.MesaPreparacion;
+                        else if (fid == "station_parrilla" || fid == "grill_01" || fid.Contains("parrilla") || fid.Contains("grill"))
                         {
                             station.stationType = StationType.Parrilla;
                             station.stationData = Resources.Load<StationSO>("Stations/station_parrilla");
@@ -654,6 +691,8 @@ namespace VillaDelChef.Building
             {
                 switch (craft.stationType)
                 {
+                    case CraftingStationType.Batidora:return Resources.Load<FurnitureSO>("Furniture/station_batidora");
+                    case CraftingStationType.Juguera:return Resources.Load<FurnitureSO>("Furniture/station_juguera");
                     case CraftingStationType.Molino: return Resources.Load<FurnitureSO>("Furniture/station_molino");
                     case CraftingStationType.MesaAmasado: return Resources.Load<FurnitureSO>("Furniture/station_mesaamasado");
                     case CraftingStationType.Procesador: return Resources.Load<FurnitureSO>("Furniture/station_procesador");
@@ -748,7 +787,7 @@ namespace VillaDelChef.Building
         public void EnsureSceneFurnitureRegistered()
         {
             if (activeFurniture == null) activeFurniture = new List<GridObject>();
-            var sceneObjects = Object.FindObjectsByType<GridObject>(FindObjectsSortMode.None);
+            var sceneObjects = Object.FindObjectsByType<GridObject>();
             foreach (var obj in sceneObjects)
             {
                 if (obj != null && !activeFurniture.Contains(obj))
@@ -757,7 +796,8 @@ namespace VillaDelChef.Building
                     {
                         obj.furnitureData = ResolveMissingFurnitureData(obj);
                     }
-                    obj.RegisterWithGrid();
+                    obj.UpdateWorldPosition();obj.ApplyRotationVisuals(obj.rotationDegrees);
+                    obj.RegisterWithGrid();KitchenFurniturePresentation.Ensure(obj);
                     activeFurniture.Add(obj);
                 }
             }
@@ -839,6 +879,11 @@ namespace VillaDelChef.Building
                 }
             }
 
+            // New restaurants receive the compact plan. Existing saved layouts keep their positions.
+            if(Save.SaveManager.Instance?.CurrentSave?.hasSavedFurnitureLayout!=true)
+            {
+                if(!KitchenLayoutPlan.TryArrange(activeFurniture,out string layoutMessage))Debug.LogWarning(layoutMessage);
+            }
             foreach (var obj in activeFurniture)
             {
                 if (obj is VillaDelChef.Restaurant.Table t)
@@ -881,8 +926,9 @@ namespace VillaDelChef.Building
             {
                 sr.sprite = selectedFurniture.shopIcon;
                 sr.flipX = false;
-                ghostPreviewInstance.transform.rotation = Quaternion.Euler(0f, 0f, currentRotation);
+                ghostPreviewInstance.transform.rotation = Quaternion.identity;
             }
+            KitchenFurniturePresentation.EnsurePreview(ghostPreviewInstance,selectedFurniture,currentRotation);
         }
 
         private bool ValidateNavigationSafety(int startX, int startY, int sizeX, int sizeY)
@@ -982,4 +1028,5 @@ namespace VillaDelChef.Building
         }
     }
 }
+
 

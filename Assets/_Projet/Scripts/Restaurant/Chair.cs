@@ -96,9 +96,10 @@ namespace VillaDelChef.Restaurant
 
         protected override void OnDestroy()
         {
+            IsBeingDestroyed = true;
             if (attachedTable != null)
             {
-                attachedTable.UnregisterChair(this);
+                attachedTable.UnregisterChair(this, reparent: false);
             }
             base.OnDestroy();
         }

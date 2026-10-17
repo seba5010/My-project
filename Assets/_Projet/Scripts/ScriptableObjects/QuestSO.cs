@@ -11,7 +11,10 @@ namespace VillaDelChef.ScriptableObjects
         BuyFurniture,
         CollectIngredients,
         CraftItems,
-        UnlockExpansion
+        UnlockExpansion,
+        MasterRecipe,
+        ReachTotalMasteryStars,
+        ReachRecipeStars
     }
 
     [CreateAssetMenu(fileName = "NewQuest", menuName = "VillaDelChef/Quest")]

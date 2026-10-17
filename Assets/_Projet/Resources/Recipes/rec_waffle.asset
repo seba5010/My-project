@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 125
   experienceReward: 24
   unlockLevel: 1
-  description: 
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Waffles con Frutas

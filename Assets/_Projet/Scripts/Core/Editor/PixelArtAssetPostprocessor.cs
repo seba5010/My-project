@@ -32,6 +32,10 @@ namespace VillaDelChef.EditorTools
                 {
                     importer.spritePixelsPerUnit = 16;
                 }
+                else if ((assetPath.Contains("alex/movimientos_r") && (assetPath.Contains("chef.png"))) || assetPath.Contains("amaro/movimientos_rbchef.png"))
+                {
+                    importer.spritePixelsPerUnit = 28.736842f;
+                }
                 else
                 {
                     importer.spritePixelsPerUnit = 16;
@@ -66,6 +70,10 @@ namespace VillaDelChef.EditorTools
                         else if (path.Contains("Characters/NPC") && !path.Contains("portrait_"))
                         {
                             importer.spritePixelsPerUnit = 16;
+                        }
+                        else if ((path.Contains("alex/movimientos_r") && (path.Contains("chef.png"))) || path.Contains("amaro/movimientos_rbchef.png"))
+                        {
+                            importer.spritePixelsPerUnit = 28.736842f;
                         }
                         else
                         {

@@ -244,7 +244,7 @@ namespace VillaDelChef.UI.MainMenu
             while (elapsed < fadeDuration)
             {
                 elapsed += Time.unscaledDeltaTime;
-                c.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
+                c.a = Mathf.Lerp(1f, 0f, Mathf.Clamp01(elapsed / Mathf.Max(0.001f, fadeDuration)));
                 transitionOverlay.color = c;
                 yield return null;
             }

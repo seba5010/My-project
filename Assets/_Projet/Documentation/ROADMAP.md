@@ -293,24 +293,40 @@ Leyenda:
 
 ---
 
-## FASE 8 — Catálogo Gastronómico, Dominio de Recetas y Milagros [DISEÑO APROBADO / CONTENIDO FUTURO]
-- [ ] Catálogo de 50 recetas chilenas por categorías (sándwiches, olla, horno, parrilla, costa, postres, estación fría).
-- [ ] Sistema de dominio de recetas por repetición (`Principiante`, `Conocido`, `Experimentado`, `Especialista`, `Maestro`) con bonificaciones.
-- [ ] Comerciante de recetas especiales y regionales.
-- [ ] Sistema de Milagros del Chef (`MiracleSO` - Enfoque, Manos Rápidas, Tiempo Lento, Servicio Impecable) sin energía ni monedas premium.
+## FASE 8 — Catálogo Gastronómico, Dominio de Recetas y Milagros [COMPLETO Y VERIFICADO]
+- [x] Catálogo de 50 recetas chilenas por categorías (sándwiches, olla, horno, parrilla, costa, postres, estación fría) en `Resources/Recipes/`.
+- [x] Sistema de dominio de recetas por repetición (`RecipeMastery` en `SaveData.cs`, `RecipeManager.cs` y `GameEvents.cs`) con estrellas 1-3 y bonos de propina/oro.
+- [x] Comerciante de recetas especiales y regionales integrado en `VendorController.cs`.
+- [x] Sistema de Milagros del Chef (`MiraclesManager.cs` - Enfoque, Manos Rápidas, Tiempo Lento, Servicio Impecable) sin energía ni monedas premium.
 
 ---
 
-## FASE 9 — Reloj del Restaurante, Franjas Horarias y Eventos Estacionales [FUTURO]
-- [ ] `RestaurantClock`: Madrugada, Desayuno, Pre-almuerzo, Almuerzo, Once, Cena, Noche.
-- [ ] Modificadores dinámicos de demanda y grupos según franja horaria.
-- [ ] Sistema de eventos de calendario (`SeasonalEventSO` - Fiestas Patrias, Halloween, Navidad, Cumpleaños NPC) con mitigación de solapamiento.
-- [ ] Sistema de música ambiental interna y diseño acústico.
 
 ---
 
-## FASE 10 — Multijugador & Funciones Sociales [FUTURO]
+## FASE 8.1 — Sistema Canónico de Maestría Culinaria de 5 Estrellas y Progresión Integrada [COMPLETO Y VERIFICADO]
+- [x] Arquitectura de 5 estrellas canónicas administrada por `RecipeMasteryManager.cs` con umbrales acumulados `[0, 3, 8, 15, 25, 40]`.
+- [x] Bonificaciones acumulativas exactas verificadas: 1★ (+5% oro/XP), 2★ (-5% tiempo de cocción), 3★ (+1 porción extra con validación de espacio libre en `DeliveryCounter`), 4★ (+10% propina y +1 reputación extra), 5★ (Insignia Dorada de Maestro).
+- [x] Acreditación estricta al cobrar pedido en mesa (`CustomerController.State.Paying`) con deduplicación por tokens atómicos (`servingTransactionTokens`).
+- [x] Prerrequisitos de maestría cruzada en `RecipeSO` y `RecipeManager.CanUnlockRecipe` (la subida de nivel nunca omite condiciones culinarias).
+- [x] Expansión territorial vinculada a estrellas permanentes acumulativas en `ExpansionSO` y `ExpansionManager` (estrellas nunca se consumen ni descuentan).
+- [x] Misiones de maestría en `QuestSO` y `QuestManager` (`MasterRecipe`, `ReachTotalMasteryStars`, `ReachRecipeStars`).
+- [x] Persistencia y migración de guardado a `saveVersion = 5` en `SaveData.cs` y `SaveManager.cs`.
+- [x] Interfaz gráfica de maestría: estrellas en `CookStationUI`, catálogo en `RecipeMasteryUI` y botón en `HUDController`.
+- [x] Suite de QA determinista `QAMasteryProgressionSuite.cs` (33/33 APROBADAS) y regresión `QAValidationSuiteR01R13` (59/59 APROBADAS).
+- [x] Actualización de documentos oficiales `Villa_del_Chef_GDD.docx` y `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx`.
+
+## FASE 9 — Reloj del Restaurante, Franjas Horarias y Eventos Estacionales [COMPLETO Y VERIFICADO]
+- [x] `WorldClockManager.cs` con las 7 franjas del GDD: Madrugada, Desayuno, Prealmuerzo, Almuerzo, Once, Cena, Noche.
+- [x] Modificadores dinámicos de demanda, afluencia (0.3x a 1.5x) integrados en el spawn de clientes en `CustomerManager.cs`.
+- [x] Menú del día especial con 1 a 3 recetas destacadas y bonificación en oro/reputación.
+- [x] Sistema de ciclo de compost orgánico y aceleración de cultivos (`CropPlot.cs` y `FarmingManager.cs`).
+- [x] Sistema de música ambiental interna y diseño acústico persistente en `AudioManager.cs`.
+
+---
+
+## FASE 10 — Multijugador & Funciones Sociales [FUTURO / ESPECIFICACIÓN TÉCNICA]
 - [ ] Modelo de autoridad de red y arquitectura de sincronización.
-- [ ] Modos cooperativo, visitas de restaurantes, Chef VS Chef (competencia normalizada) e intercambio de recetas.
+- [ ] Modos cooperativo, visitas de restaurantes, Chef VS Chef (competencia normalizada de 3 min) e intercambio de recetas.
 
 

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_caldillo_de_congrio
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_caldillo_de_congrio
+  recipeName: Caldillo de Congrio
+  icon: {fileID: 21300000, guid: bcdc9b3105cc4b7a9cc24fd21cf42543, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: bcdc9b3105cc4b7a9cc24fd21cf42543, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: bcdc9b3105cc4b7a9cc24fd21cf42543, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 19a3e0c9fb33a2547aca673ccdbf2d8f, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: b0cb4d119a905f60bb91c9d98d1ac352, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: c50d93956c1a418199c7e0d3efb93f7a, type: 2}
+    amount: 1
+  cookTimeSeconds: 19
+  sellPrice: 270
+  experienceReward: 54
+  unlockLevel: 13
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Famoso caldo nerudiano de congrio colorado con cebolla frita y tomate fresco.

@@ -84,6 +84,7 @@ namespace VillaDelChef.Customers
                 animator.SetFloat("Speed", 0f);
                 animator.SetBool("IsThinking", false);
             }
+            CalibrateScale();
         }
 
         public void OnReturnToPool()
@@ -123,6 +124,7 @@ namespace VillaDelChef.Customers
                 characterRenderer.sprite = null;
             }
             characterAppearance = null;
+            transform.localScale = Vector3.one;
         }
 
         public void ReleaseTableReference()
@@ -172,6 +174,9 @@ namespace VillaDelChef.Customers
                     characterRenderer.sprite = customerData.characterSprite;
                 }
             }
+
+            // Calibrar escala universal canónica (1.20 unidades de mundo)
+            CalibrateScale();
 
             moveSpeed = customerData != null ? customerData.movementSpeed : 2.5f;
             maxPatience = customerData != null ? customerData.basePatienceSeconds : 60f;
@@ -431,6 +436,29 @@ namespace VillaDelChef.Customers
                 animator.SetTrigger("Celebrate");
             }
 
+            // Bonificaciones de Maestría Culinaria (5 Estrellas)
+            int masteryCoinBonus = 0;
+            int masteryXPBonus = 0;
+            int masteryTipBonus = 0;
+            int masteryRepBonus = 0;
+
+            if (RecipeMasteryManager.Instance != null && orderedDish != null)
+            {
+                // ★☆☆☆☆ (+5% Monedas y +5% XP)
+                masteryCoinBonus = Mathf.RoundToInt(payAmount * RecipeMasteryManager.Instance.GetCoinBonusMultiplier(orderedDish.recipeID));
+                masteryXPBonus = Mathf.RoundToInt(orderedDish.experienceReward * RecipeMasteryManager.Instance.GetXPBonusMultiplier(orderedDish.recipeID));
+
+                // ★★★★☆ (+10% Propina y +1 Reputación)
+                if (satisfactionRatio > 0.5f)
+                {
+                    masteryTipBonus = Mathf.RoundToInt(payAmount * RecipeMasteryManager.Instance.GetTipBonusMultiplier(orderedDish.recipeID));
+                }
+                masteryRepBonus = RecipeMasteryManager.Instance.GetBonusReputation(orderedDish.recipeID);
+            }
+
+            payAmount += masteryCoinBonus;
+            tip += masteryTipBonus;
+
             int totalGold = payAmount + tip;
             if (VillaDelChef.Managers.FrenzyManager.IsFrenzyActive)
             {
@@ -438,13 +466,14 @@ namespace VillaDelChef.Customers
             }
 
             int repReward = (customerData != null) ? customerData.reputationReward : 1;
+            repReward += masteryRepBonus;
 
             if (EconomyManager.Instance != null)
             {
                 EconomyManager.Instance.AddCoins(totalGold);
                 if (orderedDish != null)
                 {
-                    EconomyManager.Instance.AddExperience(orderedDish.experienceReward);
+                    EconomyManager.Instance.AddExperience(orderedDish.experienceReward + masteryXPBonus);
                 }
 
                 EconomyManager.Instance.ModifyReputation(repReward);
@@ -455,6 +484,12 @@ namespace VillaDelChef.Customers
                 }
             }
 
+            // Acreditación Canónica de Maestría Culinaria: Solo ante servicio efectivamente pagado
+            if (RecipeMasteryManager.Instance != null && orderedDish != null)
+            {
+                RecipeMasteryManager.Instance.RecordSuccessfulServing(orderedDish.recipeID);
+            }
+
             FloatingTextManager.Instance?.ShowGold(totalGold, transform.position + Vector3.up * 0.4f);
             FloatingTextManager.Instance?.ShowReputation(repReward, transform.position + Vector3.up * 0.7f);
 
@@ -462,19 +497,66 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
             // 7. Leaving
+            currentState = CustomerState.Leaving;
             if (isParty && partyController != null)
             {
-                partyController.NotifyMemberFinishedEating();
+                partyController.NotifyMemberFinishedEating(this);
             }
             yield return StartCoroutine(LeaveRestaurantRoutine());
         }
 
         private RecipeSO SelectDishFromMenu()
         {
+            // 1. Prioridad Culinaria: Platos que el jugador ya preparó/cocinó en el restaurante (Mostrador de Entrega)
+            if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes != null && DeliveryCounter.Instance.readyDishes.Count > 0)
+            {
+                List<RecipeSO> counterRecipes = new List<RecipeSO>();
+                foreach (var dish in DeliveryCounter.Instance.readyDishes)
+                {
+                    if (dish != null && dish.recipeData != null && !dish.isReserved)
+                    {
+                        if (!counterRecipes.Contains(dish.recipeData))
+                        {
+                            counterRecipes.Add(dish.recipeData);
+                        }
+                    }
+                }
+
+                // 70% de probabilidad de pedir uno de los platos frescos recién preparados por el chef
+                if (counterRecipes.Count > 0 && Random.value < 0.70f)
+                {
+                    return counterRecipes[Random.Range(0, counterRecipes.Count)];
+                }
+            }
+
+            // 2. Preferencias del comensal (SOLO si están desbloqueadas en el menú activo del jugador)
             if (customerData != null && customerData.preferredFoods != null && customerData.preferredFoods.Count > 0)
             {
-                return customerData.preferredFoods[Random.Range(0, customerData.preferredFoods.Count)];
+                List<RecipeSO> validPreferences = new List<RecipeSO>();
+                foreach (var pref in customerData.preferredFoods)
+                {
+                    if (pref != null && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(pref.recipeID))
+                    {
+                        validPreferences.Add(pref);
+                    }
+                }
+                if (validPreferences.Count > 0)
+                {
+                    return validPreferences[Random.Range(0, validPreferences.Count)];
+                }
             }
+
+            // 3. Menú desbloqueado del restaurante
+            if (RecipeManager.Instance != null)
+            {
+                var unlockedMenu = RecipeManager.Instance.GetAvailableMenuRecipes();
+                if (unlockedMenu != null && unlockedMenu.Count > 0)
+                {
+                    return unlockedMenu[Random.Range(0, unlockedMenu.Count)];
+                }
+            }
+
+            // 4. Fallback seguro garantizado
             return RecipeManager.Instance != null ? RecipeManager.Instance.GetRandomUnlockedRecipe() : null;
         }
 
@@ -515,7 +597,7 @@ namespace VillaDelChef.Customers
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
 
-                assignedTable.PlaceDish(dish);
+                assignedTable.PlaceDish(dish, this);
             }
             currentState = CustomerState.Eating;
             return true;
@@ -547,7 +629,11 @@ namespace VillaDelChef.Customers
                     {
                         assignedChair.SetOccupied(false);
                     }
-                    // No marcar mesa sucia aquí: CustomerPartyController lo hace cuando TODOS terminen
+                    if (partyController != null)
+                    {
+                        partyController.NotifyMemberFinishedEating(this);
+                    }
+                    // CustomerPartyController gestiona el estado Dirty cuando todos los miembros terminen
                 }
                 else
                 {
@@ -660,6 +746,43 @@ namespace VillaDelChef.Customers
                 }
             }
             return null;
+        }
+
+        private void LateUpdate()
+        {
+            if (characterRenderer != null && characterRenderer.sprite != null)
+            {
+                CalibrateScale();
+            }
+        }
+
+        /// <summary>
+        /// Calibra dinámicamente la escala del cliente para garantizar que su altura en unidades de mundo coincida
+        /// con la escala humana canónica (~1.20 unidades, idéntica a PlayerAvatar_Chef, Worker_Tomas y NPCs).
+        /// </summary>
+        public void CalibrateScale()
+        {
+            if (appearanceController != null)
+            {
+                appearanceController.CalibrateWorldScale();
+            }
+            else
+            {
+                if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
+                if (characterRenderer != null && characterRenderer.sprite != null)
+                {
+                    float currentHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
+                    if (currentHeight > 0.05f)
+                    {
+                        float targetHeight = Characters.CharacterAppearanceController.TargetWorldHeight;
+                        float desiredScale = targetHeight / currentHeight;
+                        if (Mathf.Abs(transform.localScale.y - desiredScale) > desiredScale * 0.04f)
+                        {
+                            transform.localScale = new Vector3(desiredScale, desiredScale, 1f);
+                        }
+                    }
+                }
+            }
         }
     }
 }

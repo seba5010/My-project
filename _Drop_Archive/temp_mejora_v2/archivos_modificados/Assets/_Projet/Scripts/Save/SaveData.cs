@@ -1,0 +1,229 @@
+using System;
+using System.Collections.Generic;
+
+namespace VillaDelChef.Save
+{
+    [Serializable]
+    public class InventoryItemEntry
+    {
+        public string itemID;
+        public int amount;
+    }
+
+    [Serializable]
+    public class PlacedFurnitureData
+    {
+        public string furnitureID;
+        public int gridX;
+        public int gridY;
+        public int rotationDegrees;
+        public bool isDirty = false;
+        public string instanceID = "";
+    }
+
+    [Serializable]
+    public class CookingStationSaveEntry
+    {
+        public string stationID;
+        public int gridX;
+        public int gridY;
+        public string currentRecipeID;
+        public float currentTimer;
+        public float totalTimer;
+        public bool isCooking;
+        public bool isReadyToCollect;
+        public bool isBurnt;
+        public float readyElapsed;
+        public float collectionGraceSeconds;
+        public long startTimestampSeconds;
+        public long finishTimestampSeconds;
+    }
+
+    [Serializable]
+    public class ReadyDishSaveEntry
+    {
+        public string recipeID;
+        public string appliedDressingID;
+        public float dressingTipBonus;
+        public float heatLevel = 1.0f;
+        public int slotIndex;
+        public bool kitchenMasteryCredited;
+    }
+
+    [Serializable]
+    public class RecipeMasteryEntry
+    {
+        public string recipeID;
+        public int completedBatches;
+    }
+
+    [Serializable]
+    public class CropPlotData
+    {
+        public int plotIndex;
+        public int gridX;
+        public int gridY;
+        public string cropID;
+        public long plantTimestampSeconds;
+        public bool isPlanted;
+    }
+
+    [Serializable]
+    public class QuestSaveData
+    {
+        public string questID;
+        public int currentProgress;
+        public bool isCompleted;
+    }
+
+    [Serializable]
+    public class VendorStockSaveEntry
+    {
+        public string itemID;
+        public int currentStock;
+    }
+
+    [Serializable]
+    public class VendorSaveData
+    {
+        public string vendorID;
+        public long nextRestockTimestampSeconds;
+        public List<VendorStockSaveEntry> stock = new List<VendorStockSaveEntry>();
+    }
+
+    [Serializable]
+    public class CraftingStationSaveEntry
+    {
+        public string stationID;
+        public string stationType;
+        public float totalDuration;
+        public int gridX;
+        public int gridY;
+        public string currentCraftID;
+        public float remainingTime;
+        public bool isReadyToCollect;
+        public bool isBurnt;
+        public float readyElapsed;
+        public float collectionGraceSeconds;
+        public long craftFinishTimestampSeconds;
+        public long craftStartTimestampSeconds;
+    }
+
+    [Serializable]
+    public class ColdStorageItemEntry
+    {
+        public string itemID;
+        public int amount;
+        public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
+        public long storedTimestampSeconds;
+    }
+
+    [Serializable]
+    public class StoredPreparedDishEntry
+    {
+        public string storageID;
+        public string recipeID;
+        public string appliedDressingID;
+        public float dressingTipBonus;
+        public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
+        public float heatLevel; // 1.0 = recién hecho caliente, 0.0 = frío
+        public long storedTimestampSeconds;
+    }
+
+    [Serializable]
+    public class ApplianceJobSaveEntry
+    {
+        public int gridX,gridY,kind,action,amount;
+        public string family,operationID,name,inputID,outputID,recipeID;
+        public float totalSeconds;
+        public long finishUtc;
+        public bool isReady;
+        public StoredPreparedDishEntry preparedDish;
+    }
+    [Serializable]
+    public class PerishableTrackerEntry
+    {
+        public string itemID;
+        public float freshnessTimerSeconds;
+        public long lastUpdateTimestampSeconds;
+    }
+
+    [Serializable]
+    public class SaveData
+    {
+        public int saveVersion = 6;
+
+        // Player stats
+        public int coins = 250;
+        public int experience = 0;
+        public int level = 1;
+        public int reputation = 10;
+
+        // Session & Progression State
+        public bool hasStartedGame = false;
+        public bool starterItemsGranted = false;
+
+        // Phase 7: Prologue, Character Identity & Restaurant Operation
+        public string playerName = "";
+        public string selectedPlayerCharacterID = "";
+        public VillaDelChef.ScriptableObjects.CharacterOutfit selectedChefOutfit = VillaDelChef.ScriptableObjects.CharacterOutfit.ChefBlack;
+        public bool playerCharacterLocked = false;
+        public bool prologueCompleted = false;
+        public int prologueStep = 0;
+        public string selectedHelperCharacterID = "";
+        public VillaDelChef.ScriptableObjects.CharacterOutfit helperChefOutfit = VillaDelChef.ScriptableObjects.CharacterOutfit.ChefWhite;
+        public bool helperIntroTriggered = false;
+        public bool helperSelectionSkipped = false;
+        public int customersServedTotal = 0;
+        public bool restaurantOpen = false;
+
+        // Inventory
+        public List<InventoryItemEntry> inventory = new List<InventoryItemEntry>();
+
+        // Food Preservation & Cold Storage
+        public List<ColdStorageItemEntry> coldStorageInventory = new List<ColdStorageItemEntry>();
+        public List<StoredPreparedDishEntry> storedPreparedDishes = new List<StoredPreparedDishEntry>();
+        public List<PerishableTrackerEntry> perishableTrackers = new List<PerishableTrackerEntry>();
+
+        // Recipes unlocked
+        public List<string> unlockedRecipes = new List<string>();
+
+        // Placed Furniture & Layout
+        public bool hasSavedFurnitureLayout = false;
+        public List<PlacedFurnitureData> placedFurniture = new List<PlacedFurnitureData>();
+        public List<string> pendingFurnitureToPlace = new List<string>();
+
+        // Kitchen Live Stations & Delivery Counter
+        public List<CookingStationSaveEntry> activeCookingStations = new List<CookingStationSaveEntry>();
+        public List<ReadyDishSaveEntry> deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+        public List<ReadyDishSaveEntry> kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+        public List<RecipeMasteryEntry> recipeMastery = new List<RecipeMasteryEntry>();
+
+        // Crop plots
+        public List<CropPlotData> cropPlots = new List<CropPlotData>();
+
+        // Quests
+        public List<QuestSaveData> quests = new List<QuestSaveData>();
+
+        // Vendors (NPC shops stock and restock timestamps)
+        public List<VendorSaveData> vendors = new List<VendorSaveData>();
+
+        // Crafting stations
+        public List<ApplianceJobSaveEntry> applianceJobs = new List<ApplianceJobSaveEntry>();
+        public List<CraftingStationSaveEntry> craftingStations = new List<CraftingStationSaveEntry>();
+
+        // Villa Expansions Unlocked
+        public List<string> unlockedExpansions = new List<string>();
+
+        // Tutorial
+        public bool tutorialCompleted = false;
+        public int tutorialStep = 0;
+
+        // Meta & Timestamps
+        public long lastSaveTimestampSeconds;
+        public int targetFrameRate = 60;
+        public float musicVolume = 1f;
+        public float sfxVolume = 1f;
+    }
+}
+

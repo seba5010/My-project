@@ -38,6 +38,39 @@
    - **NUNCA** reemplazar, alterar o rediseñar masivamente sprites existentes (ingredientes base, platillos preparados, fases de cocción o elementos del mundo) por iniciativa propia ni mediante scripts automáticos en lote.
    - **ÚNICAMENTE** se pueden intervenir, rediseñar o mejorar sprites si el usuario lo solicita explícitamente o si envía una captura de pantalla (pantallazo) del asset específico pidiendo su mejora.
    - Si un asset ya cuenta con un pixel art original detallado, característico y funcional (por ejemplo, ingredientes como `ing_choclo`, `ing_palta`, `ing_vienesa`, `rec_humita`), está **terminantemente prohibido** sobreescribirlo con plantillas genéricas. Los assets no solicitados deben preservarse intactos.
+6. **Prohibición Estricta de Diseños Excesivamente Simples o Planos (Estándar de Calidad Pixel Art)**:
+   - **DIRECTIVA EXPRESA DEL USUARIO**: El usuario ha estipulado taxativamente que **NO QUIERE DISEÑOS MUY SIMPLES**, planos, monocolor o de aspecto geométrico rudimentario tipo "placeholder".
+   - Todo asset visual que se cree, mejore o intervenga (decoraciones urbanas, mobiliario, edificaciones, herramientas, estaciones o elementos del entorno) debe cumplir con un estándar premium de pixel art cozy:
+     - **Volumen y Modelado 3D**: Sombras degradadas, medios tonos, luces y reflejos especulares direccionales coherentes (luz desde arriba a la izquierda).
+     - **Paleta Rica**: Mínimo de 4 a 6 tonos bien calibrados por material (madera, hierro forjado, bronce/latón, tela, piedra, etc.).
+     - **Micro-detalles y Texturas**: Inclusión de remaches, herrajes, biseles, vetas de madera, nervaduras, ranuras y rebordes que aporten profundidad tangible.
+     - **Sombra de Contacto**: Todo objeto asentado en el suelo debe proyectar su sombra de oclusión ambiental/contacto para no flotar.
+     - **Contratos Pixel Art**: PPU = 16, FilterMode = Point (no filter), Compression = None.
+7. **Estándar Canónico de Pixel Art Culinario y Alimentos (Referencia 'Completo Italiano' - 64x64 Isométrico 3D)**:
+   - **DIRECTIVA EXPRESA DEL USUARIO (MANDATORIA PARA TODA IMAGEN DE ALIMENTOS O MATERIALES)**:
+     - El usuario ha ordenado explícitamente que **TODAS LAS IMÁGENES DE RECETAS, PLATOS, MATERIALES E INGREDIENTES** (presentes y futuras) deben tener **la misma calidad, densidad de píxeles, textura y diseño tridimensional que el Completo Italiano** (`Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_completo_italiano.png`).
+     - **Especificaciones Técnicas Obligatorias del Pipeline de Alimentos**:
+       - **Resolución y Geometría**: Sprites finales de 64x64 píxeles en formato RGBA, renderizados con supersampling (canvas 256x256 reescalado con Lanczos de alta fidelidad).
+       - **Perspectiva Isométrica 3/4**: Ángulo picado superior-frontal que exhiba volumen, profundidad y capas de ingredientes.
+       - **Presentación Gastronómica Tradicional Chilena**:
+         - *Platos de Olla, Guisos y Cazuelas*: Paila de greda chilena horneada con brillo vidriado y oclusión cóncava interior.
+         - *Sándwiches, Completos y Frituras*: Canastilla plástica roja tradicional con papel mantequilla encerado a cuadros blancos y rojos.
+         - *Cortes de Carne, Pescados y Tablas*: Tabla artesanal de madera noble (nogal/roble) con cantos biselados 3D y brillo perimetral.
+         - *Postres y Cremas*: Cuencos cerámicos glaseados o vasos de cristal con refracción y reflejos luminosos.
+       - **Paleta y Sombreado**: Mínimo de 5 a 8 tonos por material. Sombra de oclusión ambiental suave en la base (`draw_shadow`), medios tonos apetitosos y destellos especulares en jugos, mayonesa o vidriados.
+       - **Micro-detalles Sensoriales**: Inclusión de vapor caliente ascendente (`draw_steam_wisps`), cintas de mayonesa en zigzag ondulado, queso fundido elástico con burbujas tostadas, granos de choclo, cilantro fresco picado y costras doradas.
+       - **Contrato de Importación en Unity**: `TextureType = Sprite (2D and UI)`, `SpriteMode = Single`, `Pixels Per Unit = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
+8. **Prohibición Absoluta de Diseños Geométricos o Rudimentarios en Vegetación y Entorno (Precedente Taxativo del 'Árbol de Pimientos')**:
+   - **DIRECTIVA EXPRESA, INFLEXIBLE Y TAXATIVA DEL USUARIO**: El usuario ha ordenado explícitamente: *"ese arbol de pimientos esta horrible porfavor dale ese nivel de detalle como se hizo con el completo y documenta porfavor que este tipo de imples en si no la aceptare porfavor"*.
+   - **QUEDA ESTRICTAMENTE PROHIBIDO** crear, proponer o introducir árboles, arbustos, flores o cualquier elemento del entorno que consista en formas geométricas primitivas (círculos o elipses planas de color uniforme, troncos como palitos rectos, hojas tipo cerdas de cepillo o patrones simplistas de tipo 'placeholder'). **ESTE TIPO DE IMPLEMENTACIONES NO SERÁ ACEPTADO BAJO NINGUNA CIRCUNSTANCIA**.
+   - **Estándar Botánico Patrimonial Exigido (Paridad Total con Completo Italiano)**:
+     - **Resolución y Supersampling**: Mínimo 4x de resolución interna en canvas de dibujo (ej. 256x384 para árboles de 64x96 px) reescalado con filtro Lanczos de alta fidelidad.
+     - **Riqueza Cromática**: Mínimo de 1.500 a 2.500 colores únicos degradados por asset vegetal (el nuevo `decor_arbol_pimiento.png` cuenta con 2.474 colores únicos).
+     - **Volumen y Anatomía Real**:
+       - *Tronco y Raíces*: Troncos añosos retorcidos con volumen cilíndrico 3D, corteza profundamente surcada con estrías oscuras, labios de luz en nudos leñosos y poderosas raíces que emergen y se aferran al suelo.
+       - *Copa y Follaje Llorón*: Silueta asimétrica orgánica (nunca domos esféricos monótonos), masas foliares modeladas con luces direccionales (arriba a la izquierda) y sombras oclusivas inferiores, ramas leñosas visibles que abrazan los grupos de hojas, y guías péndulas lloronas en cascada con micro-hojas pinadas plumosas.
+       - *Frutos y Flores*: Racimos orgánicos péndulos con bayas esféricas 3D (como la pimienta rosa del *Schinus molle* con sombra carmín, cuerpo coral y destellos especulares blancos).
+       - *Sombra de Contacto*: Elipse suave de oclusión ambiental proyectada sobre el pavimento o césped.
 
 ---
 
@@ -151,11 +184,23 @@ El tamaño físico de una mesa en la cuadrícula (`GridManager`) dicta estrictam
   - Todo mueble o estación debe contar con 3 variantes de sprite:
     - `[nombre].png` (Frente / 0° / Sur)
     - `[nombre]_back.png` (Espalda / 180° / Norte)
-    - `[nombre]_side.png` (Perfil Lateral / 90° Este y 270° Oeste con flipX)
-  - PPU Estricto: Sillas y Mesas `PPU = 32`. Estaciones de Cocina y Mostradores `PPU = 16`. NPCs `PPU = 100`.
+  - PPU Estricto: Sillas, Mesas, Estaciones de Cocina, Muebles y Mostradores: `PPU = 32` (escala uniforme 1.0 idéntica para mobiliario de comedor y cocina). NPCs: `PPU = 100`.
 - **Auto-Facing Inteligente de Sillas (`Chair.UpdateChairFacing`)**:
   - Las sillas adyacentes a una mesa detectan automáticamente la posición del centro de la mesa y adoptan la orientación cardinal correspondiente (la silla al sur se orienta de espaldas a la cámara mirando hacia la mesa; las sillas laterales se orientan de perfil; la silla al norte mira de frente hacia el sur).
 - **Extensión de Nuevos Muebles**: Al crear cualquier nuevo ScriptableObject derivado de `FurnitureSO` o `StationSO`, es obligatorio enlazar sus sprites frontales, traseros y laterales en el Inspector o vía código antes de instanciarlos en escena.
+
+---
+
+### 4.8. Ambientación Territorial y Urbanismo Patrimonial de Vicuña (Valle de Elqui, IV Región)
+- **Marco Territorial y Casona Gastronómica del Jugador**:
+  - El restaurante del jugador está situado en el casco histórico de **Vicuña** (Valle del Elqui, IV Región de Coquimbo), frente al paseo peatonal de la **Plaza de Armas (Plaza Gabriela Mistral)**, delimitada por las calles San Martín y Gabriela Mistral.
+  - Se prohíbe el uso de asfalto moderno genérico o mobiliario urbano estadounidense. El entorno debe respetar la identidad colonial y rural elquina:
+    - **Calzada de Adoquines de Río (`road_cobblestone_elqui.png`, PPU 16)**: Piedra volcánica y andesita con juntas de tierra y textura mineral.
+    - **Paseo Peatonal y Vereda Colonial (`floor_vereda_vicuna.png`, PPU 16)**: Baldosas cerámicas de terracota/arenisca con biseles y solera de piedra.
+    - **Torre Bauer Monumental (`decor_torre_bauer.png`, 64x128 px, PPU 16)**: Hito iconográfico de madera de pino oregón rojo bermellón, molduras blancas y reloj alemán de cuatro esferas, emplazado en la perspectiva norte de la calle contigua.
+    - **Faroles Coloniales Elquinos (`street_lamp_vicuna.png`, 32x64 px, PPU 16)**: Faroles de hierro forjado negro con linterna hexagonal y luz cálida dorada a lo largo del paseo peatonal.
+    - **Pircas y Vegetación del Elqui (`decor_pirca_elqui.png`, `decor_planter_bougainvillea.png`)**: Muros de piedra seca tradicional elquina y jardineras de greda con buganvilias fucsias exuberantes.
+- **Walkability y Colisiones**: Todos los elementos decorativos urbanos deben preservar el corredor libre hacia el portal de doble puerta (`Entrance_DoubleDoors`) para garantizar el flujo sin obstáculos de comensales y empleados.
 
 ## 5. Herramientas del Editor (Menú Superior en Unity)
 

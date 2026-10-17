@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd0d976e5037647b8085ae43241cb9, type: 3}
+  m_Name: vendor_condimentos
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.VendorSO
+  vendorID: vendor_condimentos
+  vendorTitle: "Especias y Condimentos del Valle"
+  restockIntervalSeconds: 180
+  catalog:
+  - itemID: ing_oregano_elqui
+    displayName: "Oregano del Elqui"
+    icon: {fileID: 21300000, guid: 903251478dfc7d3031bbfd069922ea80, type: 3}
+    buyPrice: 15
+    maxStock: 25
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_comino_molido
+    displayName: "Comino Molido"
+    icon: {fileID: 21300000, guid: ec4c4cd4ebc70c191dfed521c0485b54, type: 3}
+    buyPrice: 18
+    maxStock: 25
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_aji_color
+    displayName: "Aji de Color"
+    icon: {fileID: 21300000, guid: 24a53d76ea37b0182b0d4820e3d958e6, type: 3}
+    buyPrice: 20
+    maxStock: 25
+    requiredPlayerLevel: 1
+    isInventoryItem: 1
+  - itemID: ing_sal_mar
+    displayName: "Sal de Mar"
+    icon: {fileID: 21300000, guid: 676b4bb7901e7408564eb63379811145, type: 3}
+    buyPrice: 10
+    maxStock: 30
+    requiredPlayerLevel: 1
+    isInventoryItem: 1

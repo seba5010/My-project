@@ -411,30 +411,59 @@ namespace VillaDelChef.UI
         public void BuyItem(IngredientSO ing, int price)
         {
             if (ing == null) return;
-            if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendCoins(price))
+            if (EconomyManager.Instance == null || InventoryManager.Instance == null)
+            {
+                Debug.LogWarning("[MarketUI] Subsistema de economía o inventario no disponible.");
+                return;
+            }
+
+            if (!EconomyManager.Instance.HasCoins(price))
             {
                 Debug.LogWarning("[MarketUI] No tienes suficientes monedas.");
                 return;
             }
 
-            InventoryManager.Instance?.AddItem(ing.ingredientID, 1);
+            if (!EconomyManager.Instance.SpendCoins(price))
+            {
+                Debug.LogWarning("[MarketUI] Falló la deducción de monedas.");
+                return;
+            }
+
+            bool added = InventoryManager.Instance.AddItem(ing.ingredientID, 1);
+            if (!added)
+            {
+                EconomyManager.Instance.AddCoins(price);
+                Debug.LogError($"[MarketUI] Inventario no pudo almacenar '{ing.ingredientID}'. Rollback efectuado.");
+                return;
+            }
+
             AudioManager.Instance?.PlayCoin();
+            GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, ing.ingredientID, 1);
             RefreshMarket();
         }
 
         public static bool QuickBuy(IngredientSO ing, int amount = 1)
         {
             if (ing == null || amount <= 0) return false;
+            if (EconomyManager.Instance == null || InventoryManager.Instance == null) return false;
+
             int unitPrice = ing.buyPrice > 0 ? ing.buyPrice : 10;
             int totalPrice = unitPrice * amount;
 
-            if (EconomyManager.Instance != null && EconomyManager.Instance.SpendCoins(totalPrice))
+            if (!EconomyManager.Instance.HasCoins(totalPrice)) return false;
+            if (!EconomyManager.Instance.SpendCoins(totalPrice)) return false;
+
+            bool added = InventoryManager.Instance.AddItem(ing.ingredientID, amount);
+            if (!added)
             {
-                InventoryManager.Instance?.AddItem(ing.ingredientID, amount);
-                AudioManager.Instance?.PlayCoin();
-                return true;
+                EconomyManager.Instance.AddCoins(totalPrice);
+                Debug.LogError($"[MarketUI] Falló la entrega de '{ing.ingredientID}'. Reembolsando {totalPrice} monedas.");
+                return false;
             }
-            return false;
+
+            AudioManager.Instance?.PlayCoin();
+            GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, ing.ingredientID, amount);
+            return true;
         }
     }
 }

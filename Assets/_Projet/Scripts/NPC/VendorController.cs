@@ -107,9 +107,9 @@ namespace VillaDelChef.NPC
             switch (itemID)
             {
                 case "station_cocina":
-                    return Resources.Load<FurnitureSO>("Furniture/stove_01") ?? Resources.Load<FurnitureSO>("stove_01");
+                    return Resources.Load<FurnitureSO>("Furniture/stove_01");
                 case "station_parrilla":
-                    return Resources.Load<FurnitureSO>("Furniture/grill_01") ?? Resources.Load<FurnitureSO>("grill_01");
+                    return Resources.Load<FurnitureSO>("Furniture/grill_01");
                 case "station_horno":
                     return Resources.Load<FurnitureSO>("Furniture/station_horno");
                 case "station_freidora":
@@ -176,7 +176,21 @@ namespace VillaDelChef.NPC
             {
                 if (InventoryManager.Instance != null)
                 {
-                    InventoryManager.Instance.AddItem(item.itemID, amount);
+                    bool added = InventoryManager.Instance.AddItem(item.itemID, amount);
+                    if (!added)
+                    {
+                        if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(totalCost);
+                        stockMap[item.itemID] = currentStock;
+                        Debug.LogError($"[VendorController] Falló la entrega en inventario para {item.displayName}. Rollback completado.");
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(totalCost);
+                    stockMap[item.itemID] = currentStock;
+                    Debug.LogError($"[VendorController] InventoryManager no disponible. Rollback de {totalCost} monedas.");
+                    return false;
                 }
             }
             else

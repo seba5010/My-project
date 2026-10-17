@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: c653c0b9d9ac90ef5d8b0a85306a777c, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: fed0008080c65df480098366e1d9f411, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: c653c0b9d9ac90ef5d8b0a85306a777c, type: 3}
-  category: 0
+  category: 2
   rarity: 1
   requiredStation: 0
   requiredIngredients:
@@ -28,5 +28,8 @@ MonoBehaviour:
   cookTimeSeconds: 11
   sellPrice: 160
   experienceReward: 30
-  unlockLevel: 1
-  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."
+  unlockLevel: 5
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Mote con huesillos helado.

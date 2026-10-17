@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace VillaDelChef.PlayerInput
 {
@@ -127,6 +128,11 @@ namespace VillaDelChef.PlayerInput
 
         private void HandleMouseWheelZoom()
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+
             float scroll = 0f;
 
 #if ENABLE_INPUT_SYSTEM
@@ -212,11 +218,13 @@ namespace VillaDelChef.PlayerInput
         public void Zoom(float deltaZoom)
         {
             targetZoom = Mathf.Clamp(targetZoom - deltaZoom * zoomSpeed, minZoom, maxZoom);
+            ClampPosition();
         }
 
         public void SetZoom(float zoom)
         {
             targetZoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+            ClampPosition();
         }
 
         public void FocusOn(Vector3 worldPos)
@@ -227,8 +235,32 @@ namespace VillaDelChef.PlayerInput
 
         private void ClampPosition()
         {
-            targetPosition.x = Mathf.Clamp(targetPosition.x, minBounds.x, maxBounds.x);
-            targetPosition.y = Mathf.Clamp(targetPosition.y, minBounds.y, maxBounds.y);
+            float vertExtent = (targetCamera != null && targetCamera.orthographic) ? targetCamera.orthographicSize : targetZoom;
+            float aspect = (targetCamera != null && targetCamera.aspect > 0.01f) ? targetCamera.aspect : (16f / 9f);
+            float horzExtent = vertExtent * aspect;
+
+            float minX = minBounds.x + horzExtent;
+            float maxX = maxBounds.x - horzExtent;
+            float minY = minBounds.y + vertExtent;
+            float maxY = maxBounds.y - vertExtent;
+
+            if (minX > maxX)
+            {
+                targetPosition.x = (minBounds.x + maxBounds.x) * 0.5f;
+            }
+            else
+            {
+                targetPosition.x = Mathf.Clamp(targetPosition.x, minX, maxX);
+            }
+
+            if (minY > maxY)
+            {
+                targetPosition.y = (minBounds.y + maxBounds.y) * 0.5f;
+            }
+            else
+            {
+                targetPosition.y = Mathf.Clamp(targetPosition.y, minY, maxY);
+            }
         }
     }
 }

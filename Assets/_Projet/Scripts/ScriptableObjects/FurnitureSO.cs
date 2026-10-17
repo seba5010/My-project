@@ -27,9 +27,23 @@ namespace VillaDelChef.ScriptableObjects
         public Sprite shopIcon;
         public GameObject prefab;
 
+        [Header("Elaboración explícita (opcional para muebles históricos)")]
+        public bool useExplicitCraftStation;
+        public CraftingStationType craftStationType;
+        public bool useExplicitCookingStation;
+        public StationType cookingStationType;
+
         [Header("Zonification")]
         [Tooltip("Zonas permitidas donde este mueble puede colocarse. Si está vacía, se permite en cualquier zona.")]
         public List<ZoneType> allowedZones = new List<ZoneType>();
+
+        [Header("Cocina modular (escala visual y huella en casillas)")]
+        public bool useKitchenModules = true;
+        [Tooltip("0 = perfil por tipo de aparato; no cambia sprites ni dimensiones del comedor.")]
+        public int kitchenModuleWidth;
+        public int kitchenModuleDepth = 1;
+        public int GridWidth => KitchenModuleRules.Dimensions(this).x;
+        public int GridDepth => KitchenModuleRules.Dimensions(this).y;
 
         [Header("Grid Size & Dining Capacity")]
         [Tooltip("Width in 1x1 grid cells")]
@@ -91,3 +105,4 @@ namespace VillaDelChef.ScriptableObjects
         }
     }
 }
+

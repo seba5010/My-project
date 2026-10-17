@@ -17,22 +17,14 @@ namespace VillaDelChef.Preservation
         public SpriteRenderer stationRenderer;
         public ParticleSystem waterSplashFX;
 
+        private void Awake()=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this);
+
         public void Interact()
         {
             OnInteract();
         }
 
-        public void OnInteract()
-        {
-            if (PreservationUI.Instance != null)
-            {
-                PreservationUI.Instance.OpenTab(PreservationTab.Lavado);
-            }
-            else
-            {
-                Debug.Log("[WashStation] Abriendo estación de lavado...");
-            }
-        }
+        public void OnInteract()=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this).Interact();
 
         public void PlayWashEffect()
         {
@@ -43,3 +35,4 @@ namespace VillaDelChef.Preservation
         }
     }
 }
+

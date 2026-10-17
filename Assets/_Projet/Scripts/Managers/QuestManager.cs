@@ -95,7 +95,15 @@ namespace VillaDelChef.Managers
                 {
                     if (string.IsNullOrEmpty(q.questData.targetID) || q.questData.targetID == targetID)
                     {
-                        q.currentProgress += amount;
+                        if (type == QuestType.ReachRecipeStars || type == QuestType.ReachTotalMasteryStars)
+                        {
+                            q.currentProgress = Mathf.Max(q.currentProgress, amount);
+                        }
+                        else
+                        {
+                            q.currentProgress += amount;
+                        }
+
                         if (q.currentProgress >= q.questData.requiredAmount)
                         {
                             CompleteQuest(q);

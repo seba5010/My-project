@@ -394,6 +394,7 @@ namespace VillaDelChef.Managers
 
         public IReadOnlyList<StoredPreparedDishEntry> GetStoredDishes()
         {
+            foreach(var e in storedDishes)if(string.IsNullOrEmpty(e.storageID))e.storageID=Guid.NewGuid().ToString("N");
             return storedDishes;
         }
 
@@ -413,6 +414,7 @@ namespace VillaDelChef.Managers
 
             var entry = new StoredPreparedDishEntry
             {
+                storageID = Guid.NewGuid().ToString("N"),
                 recipeID = dish.recipeData.recipeID,
                 appliedDressingID = dish.appliedDressing != null ? dish.appliedDressing.ingredientID : "",
                 dressingTipBonus = dish.dressingTipBonus,
@@ -495,6 +497,19 @@ namespace VillaDelChef.Managers
             if (frozenIng == null) return false;
 
             IngredientSO targetThawed = frozenIng.thawedVariant ?? frozenIng.previousStage;
+            if (targetThawed == null)
+            {
+                string baseId = frozenIngredientID.Replace("_congelado", "").Replace("_congelada", "");
+                targetThawed = FindIngredient(baseId);
+                if (targetThawed == null)
+                {
+                    if (baseId.Contains("vacuno")) targetThawed = FindIngredient("ing_carne_vacuno") ?? FindIngredient("ing_meat");
+                    else if (baseId.Contains("cerdo")) targetThawed = FindIngredient("ing_carne_cerdo");
+                    else if (baseId.Contains("pollo")) targetThawed = FindIngredient("ing_carne_pollo");
+                    else if (baseId.Contains("papa")) targetThawed = FindIngredient("ing_potato") ?? FindIngredient("ing_papa");
+                    else if (baseId.Contains("lettuce")) targetThawed = FindIngredient("ing_lettuce_cosechada") ?? FindIngredient("ing_lettuce");
+                }
+            }
             if (targetThawed == null) return false;
 
             if (InventoryManager.Instance.RemoveItem(frozenIngredientID, amount))
@@ -509,6 +524,29 @@ namespace VillaDelChef.Managers
             }
 
             return false;
+        }
+
+        public bool HasStoredDish(string id){foreach(var e in GetStoredDishes())if(e.storageID==id)return true;return false;}
+        public bool TryTakeStoredDishForProduction(string id,out StoredPreparedDishEntry entry)
+        {
+            GetStoredDishes();entry=storedDishes.Find(e=>e.storageID==id);if(entry==null)return false;
+            storedDishes.Remove(entry);SyncToSave();SaveManager.Instance?.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
+        }
+        public bool HasColdItem(string id,bool frozen,int amount)=>coldStorage.Exists(e=>e.itemID==id&&e.isFrozen==frozen&&e.amount>=amount);
+        public bool RetrieveColdItemForProduction(string id,bool frozen,int amount)
+        {
+            if(InventoryManager.Instance==null||amount<=0)return false;
+            var e=coldStorage.Find(x=>x.itemID==id&&x.isFrozen==frozen&&x.amount>=amount);if(e==null)return false;
+            e.amount-=amount;if(e.amount==0)coldStorage.Remove(e);
+            InventoryManager.Instance.AddItem(id,amount);activePerishableTimers[id]=0;SyncToSave();SaveManager.Instance?.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
+        }
+        public void NotifyProductionOutput(Cooking.ApplianceOperationKind kind,string source,string target,int amount,bool awardExperience=true)
+        {
+            activePerishableTimers[target]=0;
+            switch(kind){case Cooking.ApplianceOperationKind.Wash:if(awardExperience)ProgressionManager.Instance?.AddExperience(5*amount);GameEvents.TriggerFoodWashed(source,target,amount);break;
+            case Cooking.ApplianceOperationKind.Freeze:if(awardExperience)ProgressionManager.Instance?.AddExperience(4*amount);GameEvents.TriggerFoodFrozen(source,target,amount);break;
+            case Cooking.ApplianceOperationKind.Defrost:GameEvents.TriggerFoodThawed(source,target,amount);break;}
+            SyncToSave();SaveManager.Instance?.MarkDirty();
         }
 
         private IngredientSO FindIngredient(string itemID)
@@ -555,3 +593,4 @@ namespace VillaDelChef.Managers
         }
     }
 }
+

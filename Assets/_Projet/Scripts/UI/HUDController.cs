@@ -24,6 +24,7 @@ namespace VillaDelChef.UI
         public Button openCloseButton;
         public Text openCloseText;
         public Button staffButton;
+        public Button masteryButton;
 
         [Header("Panels")]
         public GameObject buildPanel;
@@ -86,6 +87,19 @@ namespace VillaDelChef.UI
                 CreateFallbackStaffButton();
             }
 
+            if (masteryButton != null)
+            {
+                masteryButton.onClick.AddListener(() =>
+                {
+                    if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
+                    else RecipeMasteryUI.CreateFallbackModal();
+                });
+            }
+            else
+            {
+                CreateFallbackMasteryButton();
+            }
+
             if (Managers.RestaurantOperatingManager.Instance != null)
             {
                 Managers.RestaurantOperatingManager.Instance.OnOperatingStateChanged += UpdateOperatingStateDisplay;
@@ -101,6 +115,24 @@ namespace VillaDelChef.UI
             if (Progression.ProgressionManager.Instance != null)
             {
                 UpdateXP(Progression.ProgressionManager.Instance.CurrentExperience, Progression.ProgressionManager.Instance.CurrentLevel);
+            }
+
+            // Asegurar reloj de ciclo día/noche en la barra superior (TopBar)
+            if (DayNightClockUI.Instance == null)
+            {
+                Transform topBar = transform.Find("TopBar");
+                if (topBar != null)
+                {
+                    GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(DayNightClockUI));
+                    clockGO.transform.SetParent(topBar, false);
+                    var clockUI = clockGO.GetComponent<DayNightClockUI>();
+                    clockUI.EnsureLayoutIntegrity();
+                }
+            }
+            else
+            {
+                DayNightClockUI.Instance.EnsureCorrectParent();
+                DayNightClockUI.Instance.EnsureLayoutIntegrity();
             }
         }
 
@@ -219,6 +251,45 @@ namespace VillaDelChef.UI
             t.text = "PERSONAL";
             t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             t.fontSize = 15;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = Color.white;
+
+            RectTransform trt = textGO.GetComponent<RectTransform>();
+            trt.sizeDelta = rt.sizeDelta;
+        }
+
+        private void CreateFallbackMasteryButton()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) return;
+
+            GameObject btnGO = new GameObject("Btn_RecipeMastery");
+            btnGO.transform.SetParent(canvas.transform, false);
+
+            RectTransform rt = btnGO.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 1f);
+            rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(290f, -80f);
+            rt.sizeDelta = new Vector2(120, 42);
+
+            Image img = btnGO.AddComponent<Image>();
+            img.color = new Color(0.85f, 0.65f, 0.15f);
+
+            masteryButton = btnGO.AddComponent<Button>();
+            masteryButton.onClick.AddListener(() =>
+            {
+                if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
+                else RecipeMasteryUI.CreateFallbackModal();
+            });
+
+            GameObject textGO = new GameObject("Label");
+            textGO.transform.SetParent(btnGO.transform, false);
+            Text t = textGO.AddComponent<Text>();
+            t.text = "MAESTRÍA";
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.fontSize = 14;
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = Color.white;

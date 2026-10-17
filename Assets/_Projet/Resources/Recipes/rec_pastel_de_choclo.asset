@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_pastel_de_choclo
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_pastel_de_choclo
+  recipeName: Pastel de Choclo en Greda
+  icon: {fileID: 21300000, guid: f9188a7b43a17680c2c2eceaf6b0bf5f, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: f9188a7b43a17680c2c2eceaf6b0bf5f, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: f9188a7b43a17680c2c2eceaf6b0bf5f, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 2
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: 5e6064f6029558738bba49711f8bcb69, type: 2}
+    amount: 2
+  - ingredient: {fileID: 11400000, guid: 7df035fe2dd857ccafeb2884d9b9b999, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: ddbf5f470ee2445eb16ba3354d9b43dc, type: 2}
+    amount: 1
+  cookTimeSeconds: 20
+  sellPrice: 280
+  experienceReward: 55
+  unlockLevel: 10
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Pastelera dulce gratinada al horno sobre pino de carne, pollo y huevo duro.

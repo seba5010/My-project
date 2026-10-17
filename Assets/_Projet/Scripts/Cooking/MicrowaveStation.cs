@@ -16,7 +16,7 @@ namespace VillaDelChef.Cooking
     public class MicrowaveStation : GridObject, IInteractable
     {
         public string InteractionPrompt => isOperating ? "Microondas Funcionando..." : "Usar Microondas (Calentar / Descongelar)";
-        public bool CanInteract => !isOperating;
+        public bool CanInteract => true;
 
         [Header("Configuración de Estación")]
         public StationSO stationData;
@@ -33,6 +33,7 @@ namespace VillaDelChef.Cooking
 
         private void Awake()
         {
+            ApplianceWorkstation.Ensure(this);
             if (stationRenderer == null)
             {
                 stationRenderer = GetComponent<SpriteRenderer>();
@@ -44,106 +45,45 @@ namespace VillaDelChef.Cooking
             OnInteract();
         }
 
-        public void OnInteract()
+        public void OnInteract()=>ApplianceWorkstation.Ensure(this).Interact();
+        private void LateUpdate()
         {
-            if (isOperating)
-            {
-                FloatingTextManager.Instance?.Show("♨️ Microondas en marcha...", transform.position + Vector3.up * 0.8f, Color.yellow);
-                return;
-            }
-
-            if (MicrowaveUI.Instance != null)
-            {
-                MicrowaveUI.Instance.OpenForMicrowave(this);
-            }
-            else if (PreservationUI.Instance != null)
-            {
-                PreservationUI.Instance.OpenTab(PreservationTab.Congelador);
-            }
+            var adapter=GetComponent<ApplianceWorkstation>();if(adapter==null)return;
+            isOperating=adapter.State==StationState.Cooking;
+            operationProgress=isOperating&&adapter.Duration>0?Mathf.Clamp01(adapter.Elapsed/adapter.Duration):0;
+            if(runningFX!=null)runningFX.SetActive(isOperating);
         }
+        private IEnumerator WaitForProcessing(ApplianceWorkstation adapter,string id,System.Action callback)
+        {
+            while(adapter!=null&&adapter.CurrentOperation?.id==id&&(adapter.State==StationState.Preparing||adapter.State==StationState.Cooking))yield return null;
+            if(adapter!=null&&adapter.CurrentOperation?.id==id&&adapter.State==StationState.DishReady)callback?.Invoke();
+        }
+
 
         /// <summary>
         /// Inicia un ciclo de calentamiento de platillo frío.
         /// </summary>
         public void StartReheatingRoutine(Save.StoredPreparedDishEntry dishEntry, System.Action onComplete = null)
         {
-            if (isOperating) return;
-            StartCoroutine(ReheatingProcess(dishEntry, onComplete));
+            if(dishEntry==null)return;
+            var adapter=ApplianceWorkstation.Ensure(this);
+            var op=adapter.Operations().Find(o=>o.storedDishID==dishEntry.storageID);
+            if(op!=null&&adapter.RequestStart(op)&&onComplete!=null)StartCoroutine(WaitForProcessing(adapter,op.id,onComplete));
         }
 
-        private IEnumerator ReheatingProcess(Save.StoredPreparedDishEntry dishEntry, System.Action onComplete)
-        {
-            isOperating = true;
-            if (runningFX != null) runningFX.SetActive(true);
 
-            RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{dishEntry.recipeID}");
-            string dishName = recipe != null ? recipe.recipeName : "Platillo";
-
-            FloatingTextManager.Instance?.Show($"♨️ Calentando {dishName}...", transform.position + Vector3.up * 0.9f, new Color(1f, 0.7f, 0.2f));
-
-            float duration = 2.2f;
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                operationProgress = elapsed / duration;
-                yield return null;
-            }
-
-            isOperating = false;
-            operationProgress = 0f;
-            if (runningFX != null) runningFX.SetActive(false);
-
-            // Campanada / Sonido de Ding de microondas
-            AudioManager.Instance?.PlayDishReady();
-
-            // Reconstituye el plato con vapor y frescura máxima
-            if (PreservationManager.Instance != null)
-            {
-                Transform targetSpawn = foodSpawnPoint != null ? foodSpawnPoint : transform;
-                PreservationManager.Instance.ReheatStoredDish(dishEntry, targetSpawn);
-            }
-
-            onComplete?.Invoke();
-        }
 
         /// <summary>
         /// Inicia un ciclo de descongelamiento rápido de ingrediente.
         /// </summary>
         public void StartDefrostRoutine(string frozenIngredientID, System.Action onComplete = null)
         {
-            if (isOperating) return;
-            StartCoroutine(DefrostProcess(frozenIngredientID, onComplete));
+            var adapter=ApplianceWorkstation.Ensure(this);
+            var op=adapter.Operations().Find(o=>o.kind==ApplianceOperationKind.Defrost&&o.input!=null&&o.input.ingredientID==frozenIngredientID);
+            if(op!=null&&adapter.RequestStart(op)&&onComplete!=null)StartCoroutine(WaitForProcessing(adapter,op.id,onComplete));
         }
 
-        private IEnumerator DefrostProcess(string frozenIngredientID, System.Action onComplete)
-        {
-            isOperating = true;
-            if (runningFX != null) runningFX.SetActive(true);
 
-            FloatingTextManager.Instance?.Show("⚡ Descongelando ingrediente...", transform.position + Vector3.up * 0.9f, new Color(0.3f, 0.85f, 1f));
-
-            float duration = 1.4f;
-            float elapsed = 0f;
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                operationProgress = elapsed / duration;
-                yield return null;
-            }
-
-            isOperating = false;
-            operationProgress = 0f;
-            if (runningFX != null) runningFX.SetActive(false);
-
-            AudioManager.Instance?.PlayCooking();
-
-            if (PreservationManager.Instance != null)
-            {
-                PreservationManager.Instance.QuickDefrostInMicrowave(frozenIngredientID, 1);
-            }
-
-            onComplete?.Invoke();
-        }
     }
 }
+

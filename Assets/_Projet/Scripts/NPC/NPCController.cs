@@ -75,7 +75,8 @@ namespace VillaDelChef.NPC
 
             if (npcData.animatorController != null)
             {
-                Animator anim = GetComponent<Animator>() ?? gameObject.AddComponent<Animator>();
+                Animator anim = GetComponent<Animator>();
+                if (anim == null) anim = gameObject.AddComponent<Animator>();
                 anim.runtimeAnimatorController = npcData.animatorController;
                 anim.enabled = true;
             }
@@ -89,15 +90,8 @@ namespace VillaDelChef.NPC
                 }
             }
 
-            if (characterRenderer != null && characterRenderer.sprite != null)
-            {
-                float currentHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
-                if (currentHeight > 0.1f)
-                {
-                    float scale = 1.45f / currentHeight;
-                    transform.localScale = new Vector3(scale, scale, 1f);
-                }
-            }
+            CalibrateScale();
+
 
             if (vendorController != null && npcData.vendorData != null)
             {
@@ -136,6 +130,33 @@ namespace VillaDelChef.NPC
             if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
             {
                 Interact();
+            }
+        }
+
+        private void LateUpdate()
+        {
+            CalibrateScale();
+        }
+
+        /// <summary>
+        /// Calibra dinámicamente la escala del NPC para que su altura en unidades de mundo coincida
+        /// con la escala humana canónica (~1.20 unidades, idéntica a PlayerAvatar_Chef y Worker_Tomas).
+        /// </summary>
+        public void CalibrateScale()
+        {
+            if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
+            if (characterRenderer != null && characterRenderer.sprite != null)
+            {
+                float currentHeight = characterRenderer.sprite.rect.height / characterRenderer.sprite.pixelsPerUnit;
+                if (currentHeight > 0.05f)
+                {
+                    float targetHeight = Characters.CharacterAppearanceController.TargetWorldHeight;
+                    float desiredScale = targetHeight / currentHeight;
+                    if (Mathf.Abs(transform.localScale.y - desiredScale) > desiredScale * 0.04f)
+                    {
+                        transform.localScale = new Vector3(desiredScale, desiredScale, 1f);
+                    }
+                }
             }
         }
     }

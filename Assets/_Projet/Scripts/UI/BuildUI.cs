@@ -269,7 +269,8 @@ namespace VillaDelChef.UI
                     }
                 }
 
-                Button selectBtn = card.GetComponent<Button>() ?? card.AddComponent<Button>();
+                Button selectBtn = card.GetComponent<Button>();
+                if (selectBtn == null) selectBtn = card.AddComponent<Button>();
                 selectBtn.onClick.AddListener(() =>
                 {
                     if (isLocked)

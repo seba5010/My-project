@@ -1,0 +1,133 @@
+using UnityEngine;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.Building
+{
+    public class GridObject : MonoBehaviour
+    {
+        [Header("Data Reference")]
+        public FurnitureSO furnitureData;
+
+        [Header("Placement State")]
+        public Vector2Int gridPosition;
+        public int rotationDegrees = 0; // 0, 90, 180, 270
+        public string instanceID = "";
+
+        [Header("Settings")]
+        public bool blocksWalkability = true;
+        public bool playerMovable = true;
+        public int overrideSizeX = 1;
+        public int overrideSizeY = 1;
+
+        public int CurrentSizeX
+        {
+            get
+            {
+                int baseW = (furnitureData != null) ? furnitureData.GridWidth : Mathf.Max(1, overrideSizeX);
+                int baseH = (furnitureData != null) ? furnitureData.GridDepth : Mathf.Max(1, overrideSizeY);
+                return (rotationDegrees % 180 == 0) ? baseW : baseH;
+            }
+        }
+
+        public int CurrentSizeY
+        {
+            get
+            {
+                int baseW = (furnitureData != null) ? furnitureData.GridWidth : Mathf.Max(1, overrideSizeX);
+                int baseH = (furnitureData != null) ? furnitureData.GridDepth : Mathf.Max(1, overrideSizeY);
+                return (rotationDegrees % 180 == 0) ? baseH : baseW;
+            }
+        }
+
+        public virtual void Setup(FurnitureSO data, Vector2Int pos, int rotation = 0)
+        {
+            this.furnitureData = data;
+            this.playerMovable = true;
+            this.gridPosition = pos;
+            this.rotationDegrees = rotation;
+
+            if (data != null && data.category == FurnitureCategory.Piso)
+            {
+                this.blocksWalkability = false;
+                SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+                if (sr != null) sr.sortingOrder = -50;
+            }
+
+            ApplyRotationVisuals(rotation);
+            UpdateWorldPosition();
+            RegisterWithGrid();
+            KitchenFurniturePresentation.Ensure(this);
+        }
+
+
+        /// <summary>
+        /// Aplica la rotación visualmente sin invertir la perspectiva 2D,
+        /// cambiando al sprite direccional adecuado (frente, espalda, lado) o usando flipX.
+        /// </summary>
+        public virtual void ApplyRotationVisuals(int rotation)
+        {
+            this.rotationDegrees = rotation;
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+
+            if (furnitureData != null)
+            {
+                bool flipX;
+                Sprite dirSprite = furnitureData.GetDirectionalSprite(rotation, out flipX);
+                if (dirSprite != null && sr != null)
+                {
+                    sr.sprite = dirSprite;
+                    sr.flipX = flipX;
+                    transform.rotation = Quaternion.identity;
+                    return;
+                }
+            }
+
+            // Fallback para objetos sin sprites direccionales
+            transform.rotation = Quaternion.identity;
+        }
+
+        public virtual void SetupStatic(Vector2Int pos, int sizeX, int sizeY, bool blocks = true)
+        {
+            this.furnitureData = null;
+            this.playerMovable = false;
+            this.gridPosition = pos;
+            this.overrideSizeX = sizeX;
+            this.overrideSizeY = sizeY;
+            this.rotationDegrees = 0;
+            this.blocksWalkability = blocks;
+
+            UpdateWorldPosition();
+            RegisterWithGrid();
+        }
+
+        public void UpdateWorldPosition()
+        {
+            if (GridManager.Instance != null)
+            {
+                transform.position = GridManager.Instance.GridToWorld(gridPosition, CurrentSizeX, CurrentSizeY);
+            }
+        }
+
+        public void RegisterWithGrid()
+        {
+            if (GridManager.Instance != null)
+            {
+                GridManager.Instance.SetOccupancy(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this, blocksWalkability);
+            }
+        }
+
+        public void UnregisterFromGrid()
+        {
+            if (GridManager.Instance != null)
+            {
+                GridManager.Instance.ClearOccupancyForObject(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this);
+            }
+        }
+
+        protected virtual void OnDestroy()
+        {
+            UnregisterFromGrid();
+        }
+    }
+}
+

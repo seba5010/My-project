@@ -11,8 +11,12 @@ namespace VillaDelChef.ScriptableObjects
         PrensaLactea = 3,       // Maduración de quesos, mantequillas
         MarmitaDulce = 4,       // Mermeladas, jaleas, jarabes dulces
         FregaderoLavado = 5,    // Lavado e higienización de verduras de huerta
-        CongeladorPreservacion = 6 // Congelación y conservación criogénica
+        CongeladorPreservacion = 6, // Existing values remain unchanged
+        Batidora = 7,
+        Juguera = 8
     }
+
+    public enum CraftOutputKind { Ingredient = 0, PreparedDish = 1 }
 
     [CreateAssetMenu(fileName = "NewCraftRecipe", menuName = "VillaDelChef/Crafting Recipe")]
     public class CraftingRecipeSO : ScriptableObject
@@ -24,6 +28,8 @@ namespace VillaDelChef.ScriptableObjects
         public string description;
         public CraftingStationType requiredStation;
         public Sprite icon;
+        [Tooltip("Oculta recetas migradas sin impedir recuperar trabajos de guardados antiguos.")]
+        public bool availableInRecipeBook = true;
 
         [Header("Production Timing")]
         public float craftTimeSeconds = 8f;
@@ -32,6 +38,8 @@ namespace VillaDelChef.ScriptableObjects
         public List<IngredientRequirement> requiredIngredients = new List<IngredientRequirement>();
 
         [Header("Result Output")]
+        public CraftOutputKind outputKind = CraftOutputKind.Ingredient;
+        public RecipeSO resultDish;
         public IngredientSO resultIngredient;
         public int resultAmount = 1;
 
@@ -40,3 +48,4 @@ namespace VillaDelChef.ScriptableObjects
         public int requiredPlayerLevel = 1;
     }
 }
+

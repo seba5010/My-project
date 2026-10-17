@@ -33,4 +33,7 @@ MonoBehaviour:
   sellPrice: 240
   experienceReward: 50
   unlockLevel: 1
-  description: 
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Tarta de Frutillas Frescas

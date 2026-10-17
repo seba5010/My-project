@@ -129,22 +129,38 @@ namespace VillaDelChef.Customers
             }
         }
 
-        public void NotifyMemberFinishedEating()
+        private readonly HashSet<CustomerController> finishedMembers = new HashSet<CustomerController>();
+
+        public void NotifyMemberFinishedEating(CustomerController member = null)
         {
-            bool allLeaving = true;
+            if (member != null)
+            {
+                finishedMembers.Add(member);
+            }
+
+            bool allDone = true;
             foreach (var m in members)
             {
-                if (m != null && m.currentState != CustomerState.Leaving)
+                if (m != null && !finishedMembers.Contains(m) && m.currentState != CustomerState.Leaving)
                 {
-                    allLeaving = false;
+                    allDone = false;
                     break;
                 }
             }
 
-            if (allLeaving && targetTable != null)
+            if (allDone && !hasFinishedEating && targetTable != null)
             {
+                hasFinishedEating = true;
+                if (assignedChairs != null)
+                {
+                    foreach (var ch in assignedChairs)
+                    {
+                        if (ch != null) ch.SetOccupied(false);
+                    }
+                }
                 targetTable.CancelPartyReservation(this);
                 targetTable.MarkDirty();
+                Destroy(gameObject, 3f);
             }
         }
 

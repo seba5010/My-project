@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_pantrucas
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_pantrucas
+  recipeName: Pantrucas Criollas
+  icon: {fileID: 21300000, guid: be96f52609354805b744c77cf7f31834, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: be96f52609354805b744c77cf7f31834, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: be96f52609354805b744c77cf7f31834, type: 3}
+  category: 0
+  rarity: 0
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: c50d93956c1a418199c7e0d3efb93f7a, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: b2fecfe40738b9c4782644710079abff, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: ddbf5f470ee2445eb16ba3354d9b43dc, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 7334dacd15485744a8d20d9f430b39c9, type: 2}
+    amount: 1
+  cookTimeSeconds: 15
+  sellPrice: 200
+  experienceReward: 40
+  unlockLevel: 9
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Caldo sustancioso con tiritas de masa fina cortadas a mano y huevo escalfado.

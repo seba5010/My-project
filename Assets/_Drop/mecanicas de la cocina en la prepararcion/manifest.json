@@ -1,0 +1,239 @@
+{
+  "revision": "V2: composici\u00f3n de las capturas",
+  "base_commit": "499c87b676c56843599fd007056c62cbcaeec37f",
+  "full_patch_files": [
+    {
+      "path": "Assets/_Projet/Documentation/AI_SESSION_LOG.md",
+      "new": false,
+      "sha256": "05270e49b3bcf4b03a25fc6dadd56bc82dac92b8911e8ecba3653639eade417b"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_FLOW_IMPLEMENTATION.md",
+      "new": true,
+      "sha256": "f1d82aad67afd3d1746b610a349bf97110566d45293a323c8f5607010462992b"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_FLOW_IMPLEMENTATION.md.meta",
+      "new": true,
+      "sha256": "14e3d63b6e2cbece79061c8da2ffde111bf44e3391480db72b4191e8a5a539ac"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md",
+      "new": false,
+      "sha256": "09d5e10b121e83de32f1caa82b04897b0d2ec62b86b990391507bc2227fedc50"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md",
+      "new": false,
+      "sha256": "19915fd426e2952574d898ed6b8d2bbdcdf116fb79931ffe737d7e920265fad4"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/VISUAL_REFERENCE_SPEC.md",
+      "new": true,
+      "sha256": "dddc8cece276cc62ca096a107ee4ef5a6814a62b3850e4c06631e43d688d08e2"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/VISUAL_REFERENCE_SPEC.md.meta",
+      "new": true,
+      "sha256": "645fa30ad5e1b7b18a03eabb884b52bad0de81107f9b27deb814c285e714bebd"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/BuildManager.cs",
+      "new": false,
+      "sha256": "5e39548e0f793005f92c77550fb18016911e31d391ad4ffa45ea4f0568fbe26f"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Characters/PlayerController.cs",
+      "new": false,
+      "sha256": "4d4c00f1ae69094d2b9760607cfcd588498081f1d61ca835660adf085bb18139"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingRules.cs",
+      "new": true,
+      "sha256": "a2f6532eb325c09a8600bd2a2450e47199d00e3b5f21eb276a7dce4e08f00739"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingRules.cs.meta",
+      "new": true,
+      "sha256": "8dac7cca8ce0abaac6bd610606229bbcf5362218450e09e81ccd1bb19ec7199f"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingStation.cs",
+      "new": false,
+      "sha256": "2c9e9c67fb61a3fd104a843e5618ee2727e3318e6b4d54b1f78dc496ab9d96a1"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/DishInstance.cs",
+      "new": false,
+      "sha256": "3625537f2f84e6fc81062055b1d7cc248e5eb1a53d5d6f6c82bbc0c5a2e8dd36"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/KitchenActor.cs",
+      "new": true,
+      "sha256": "6df908d0659eed8ee5bb6b8f5c8d3a0e8fe335f26f43d218af460d4b2a6cde07"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/KitchenActor.cs.meta",
+      "new": true,
+      "sha256": "0c97b97b9ecb15a9c7a785faccc89e1e913e33d0148c797cdc87adcdf668b20b"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/KitchenFlowValidation.cs",
+      "new": true,
+      "sha256": "68bfd5b167d51de9f6a15605ac2e6f0dcb393aa0eff258a4ba01cbcc22b61423"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/KitchenFlowValidation.cs.meta",
+      "new": true,
+      "sha256": "f5358660d17930f693ce7c33d726548fbff2e1f9889738962ec6ded946faa0db"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Input/TouchInputManager.cs",
+      "new": false,
+      "sha256": "8eeb23579117f3196d990c4ef61a7a148f2001e7ee5e5f115768a7109d936157"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Inventory/InventoryManager.cs",
+      "new": false,
+      "sha256": "d419e44efb0c869468b1691986ce927daf97f6c1bb71eba8f08fd5c53bf5f7af"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Managers/RecipeManager.cs",
+      "new": false,
+      "sha256": "528ff238f63c4992821fa67a4996b8057361446b94b83ec7b84636244ad2a394"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Restaurant/DeliveryCounter.cs",
+      "new": false,
+      "sha256": "497cb769916f39c2f3bcc1248dde99a66d160457cbfa47894b6db493ebeaa618"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Save/SaveData.cs",
+      "new": false,
+      "sha256": "881c6087efa76a4d0af421b39ab4064d50db4051b4855fb2401da7d036cd6e4c"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Save/SaveManager.cs",
+      "new": false,
+      "sha256": "337abc3942593c5d08120eb232b81a1817d0038281336b87db8e78d64cf3ff39"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/ScriptableObjects/RecipeSO.cs",
+      "new": false,
+      "sha256": "f2b083101b7e99f92e28f3949ba5dd70d53b6d0d912c2e154fbb1947d64725c6"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/CookStationUI.cs",
+      "new": false,
+      "sha256": "87475e3b399e8c699bdfecd954009b8d1070d8d2ec1d14db9db20e8cb1352139"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceGraphic.cs",
+      "new": true,
+      "sha256": "068413171c7852f26f223ce14b65e0dad859ea639c57177797697bb8e889ce2c"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceGraphic.cs.meta",
+      "new": true,
+      "sha256": "abede7f9207ca768ed2d3b93c1eb30f6033865d55fefa6fbeecd1e9a5d1f48d9"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceLayout.cs",
+      "new": true,
+      "sha256": "0aeb115bb5799d75d4012ae34d09710a1f076e32328843df458837251cfc36fa"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceLayout.cs.meta",
+      "new": true,
+      "sha256": "bdf2a443b4196b7a301b1f8965261a894d53d84e362e5d0dc9f03b780c439061"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenStationView.cs",
+      "new": true,
+      "sha256": "22ccdb79e2320371d969d192abe41d7947006143730e2ab4a956ec25ad908605"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenStationView.cs.meta",
+      "new": true,
+      "sha256": "b8c39e00127e88087e799cd5f79cf5dcfef01c3556d7bd226cbffff1f5794ea5"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Workers/WorkerController.cs",
+      "new": false,
+      "sha256": "376c52eacce24f1fbe594130bc84f2fdd075d82437f9158759a43b1a8d2d2838"
+    }
+  ],
+  "delta_patch_files": [
+    {
+      "path": "Assets/_Projet/Documentation/AI_SESSION_LOG.md",
+      "new": false,
+      "sha256": "05270e49b3bcf4b03a25fc6dadd56bc82dac92b8911e8ecba3653639eade417b"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_FLOW_IMPLEMENTATION.md",
+      "new": false,
+      "sha256": "f1d82aad67afd3d1746b610a349bf97110566d45293a323c8f5607010462992b"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md",
+      "new": false,
+      "sha256": "09d5e10b121e83de32f1caa82b04897b0d2ec62b86b990391507bc2227fedc50"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md",
+      "new": false,
+      "sha256": "19915fd426e2952574d898ed6b8d2bbdcdf116fb79931ffe737d7e920265fad4"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/VISUAL_REFERENCE_SPEC.md",
+      "new": true,
+      "sha256": "dddc8cece276cc62ca096a107ee4ef5a6814a62b3850e4c06631e43d688d08e2"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/VISUAL_REFERENCE_SPEC.md.meta",
+      "new": true,
+      "sha256": "645fa30ad5e1b7b18a03eabb884b52bad0de81107f9b27deb814c285e714bebd"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingStation.cs",
+      "new": false,
+      "sha256": "2c9e9c67fb61a3fd104a843e5618ee2727e3318e6b4d54b1f78dc496ab9d96a1"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/CookStationUI.cs",
+      "new": false,
+      "sha256": "87475e3b399e8c699bdfecd954009b8d1070d8d2ec1d14db9db20e8cb1352139"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceGraphic.cs",
+      "new": true,
+      "sha256": "068413171c7852f26f223ce14b65e0dad859ea639c57177797697bb8e889ce2c"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceGraphic.cs.meta",
+      "new": true,
+      "sha256": "abede7f9207ca768ed2d3b93c1eb30f6033865d55fefa6fbeecd1e9a5d1f48d9"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceLayout.cs",
+      "new": true,
+      "sha256": "0aeb115bb5799d75d4012ae34d09710a1f076e32328843df458837251cfc36fa"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceLayout.cs.meta",
+      "new": true,
+      "sha256": "bdf2a443b4196b7a301b1f8965261a894d53d84e362e5d0dc9f03b780c439061"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenStationView.cs",
+      "new": false,
+      "sha256": "22ccdb79e2320371d969d192abe41d7947006143730e2ab4a956ec25ad908605"
+    }
+  ],
+  "validation": [
+    "completo: aplicado y reconstruidos exactamente 32 archivos",
+    "V1 a V2: aplicado y reconstruidos exactamente 13 archivos"
+  ],
+  "csharp_parsed": 31,
+  "unity_executed": false
+}

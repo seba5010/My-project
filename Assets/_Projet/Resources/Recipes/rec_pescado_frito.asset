@@ -32,5 +32,8 @@ MonoBehaviour:
   cookTimeSeconds: 14
   sellPrice: 230
   experienceReward: 45
-  unlockLevel: 1
-  description: Receta tradicional preparada con ingredientes de la villa.
+  unlockLevel: 7
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: "Pescado frito crujiente con papas y salsa t\xE1rtara."

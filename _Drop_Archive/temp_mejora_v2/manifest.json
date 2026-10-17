@@ -1,0 +1,891 @@
+{
+  "repository": "seba5010/My-project",
+  "baseCommit": "499c87b676c56843599fd007056c62cbcaeec37f",
+  "revision": "V3 - producción y cocina modular",
+  "fileCount": 173,
+  "patches": {
+    "full": 173,
+    "deltaFromV2": 156
+  },
+  "verification": [
+    {
+      "patch": "cocina_completa_v3.patch",
+      "applies": true,
+      "exactReconstruction": true,
+      "comparedFiles": 173
+    },
+    {
+      "patch": "actualizar_v2_a_v3.patch",
+      "applies": true,
+      "exactReconstruction": true,
+      "comparedFiles": 173
+    }
+  ],
+  "files": [
+    {
+      "path": "Assets/_Projet/Documentation/AI_SESSION_LOG.md",
+      "sha256": "f5ab5f0c1f3e29f600306cbfe005033ee21c57fa3ddcd9271a6549a42720ce41",
+      "baseSha256": "7a286ab0c8201bc27ded32fb92301224f82c546c1e9695dad30a21c6d88ac6d3"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/ALL_APPLIANCES_PRODUCTION.md",
+      "sha256": "72c56eb1e73ed53d918b58ba67e918114e38f453dce495a3676383556b7b269a",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/ALL_APPLIANCES_PRODUCTION.md.meta",
+      "sha256": "a0d8b2bebe45e88db100958a2e11e15e2f5193cc1e1716405afba31306815f42",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/Catalogo_Produccion.csv",
+      "sha256": "e8a21da0037248467cc76c3ae8ab16ab864a505b16d749a6f2b8ece33b21450a",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/Catalogo_Produccion.csv.meta",
+      "sha256": "8e6d12af4a4adcdd3acb89dcf60a27c9ce8fdbb58a0fcfe761ba7dc2b2475e69",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_FLOW_IMPLEMENTATION.md",
+      "sha256": "0df196629281a3e3687fdb22e3faf0db0693d0afc307aaf816146644cc8db386",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_FLOW_IMPLEMENTATION.md.meta",
+      "sha256": "14e3d63b6e2cbece79061c8da2ffde111bf44e3391480db72b4191e8a5a539ac",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_LAYOUT_DESIGN.md",
+      "sha256": "17d35de7c60daf16f1af21d70a0140c935cb51c63a01262a5a00bf8540c4ae37",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KITCHEN_LAYOUT_DESIGN.md.meta",
+      "sha256": "2914ac06484e0ab9f9767eceb3a0d3b43f0ef0f1362b0d799431dc9c5441e305",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/PRODUCTION_CATALOG.md",
+      "sha256": "9cfaf28523b3ebe3d31c30116029915754a96e2b2144c313e64e3f58c75867f3",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/PRODUCTION_CATALOG.md.meta",
+      "sha256": "3984b3deff7f44422282c87059e88965c606e5e44ae450f0203147f4201aa4b2",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md",
+      "sha256": "4c715ea52e824f3eab88fe5e74d332447e0e383acda4fca9a2ffe105a00c4f10",
+      "baseSha256": "e87b2c723f515276e09190704c895aa17507960776d299cd0c073d7f36d15188"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/TECHNICAL_DECISIONS.md",
+      "sha256": "bd6b620aad2b5bcdc6d239779a56404cb1fe4589efa3a8bef8810875f54d066e",
+      "baseSha256": "fa271cd795ddf71dcc2eaa5061d8683bf4176e1b4d90132b9594c7b199d2662b"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/VISUAL_REFERENCE_SPEC.md",
+      "sha256": "0fb76033c82602243846a475f8e45fdaa53eb86f3c08b5303c748373d81b0737",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Documentation/VISUAL_REFERENCE_SPEC.md.meta",
+      "sha256": "645fa30ad5e1b7b18a03eabb884b52bad0de81107f9b27deb814c285e714bebd",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_bebida_frutilla.asset",
+      "sha256": "41c024fdf1840b500b949a80665d9512c5abe0a723227aa7d251bab73b8d6d7b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_bebida_frutilla.asset.meta",
+      "sha256": "ed3eab1a9b69f838a2e6f1bf47c19f2f6be1f50e8c8e6b7309eecf287a08ddb8",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_bebida_mandarina.asset",
+      "sha256": "d62d5c960a9a13e4d6dcd66bac7d996ba9582bf92780082db5cec06c095848e5",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_bebida_mandarina.asset.meta",
+      "sha256": "68f4719f2bc34f8f17e1c594ecd63711244be4752e8d4fb7aedbbf79ccdb44ff",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_bebida_manzana.asset",
+      "sha256": "43bc0dd21be2dea63d93e5ba7072698674dae4aca0b0979a4f46fe6a3b798e1b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_bebida_manzana.asset.meta",
+      "sha256": "c6d5487303fd870f920d2df23246a82f70254646f54a214e51c5b0900ce40e10",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_caldo.asset",
+      "sha256": "1049bda1ae61188fd145a626e444673e6d9e7fc75d90527ddf3022363e5aa0c3",
+      "baseSha256": "ac6cf3c6da433137e3e6aea57d49cdb122c5a3de89ac0bd07fb5a8cd0ec59d82"
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_mezcla_chocolate.asset",
+      "sha256": "222f2476dcaf850d345db8d4c66cfb66f87b6253430bfa4870dd85b0adabcca1",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_mezcla_chocolate.asset.meta",
+      "sha256": "c0090d6ba322e0a22190f7a440cb13153eeeafb011d1f9570a8c4dedf6d4a97c",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_mezcla_reposteria.asset",
+      "sha256": "c2921aa286025311f90cb5664761e37bc663c063a68316524965624330a6ef9c",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_mezcla_reposteria.asset.meta",
+      "sha256": "020be43d03b3e37441ca5c84af130fb18c0bf2abcbd771c3755912b2b12db248",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_pino.asset",
+      "sha256": "9df35705789401d7cd799bf21695e277790b1b7484472e7646c3dc67e312fbfb",
+      "baseSha256": "6e40860408ed4ef518b2e6c01b8614097050b1378964a722e9c691d241aed8c2"
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_prensar_queso.asset",
+      "sha256": "3d3faba82293de4343ccf7f829a622643ca3b43a6a1243f8c006e6172b100ed1",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_prensar_queso.asset.meta",
+      "sha256": "041efb3d01541f5a729e959d25f0ad51df0772fac37d6e5dd56c492894c51c51",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_carne_cerdo.asset",
+      "sha256": "8f9c04b6b8068c57f1eeb80dd31d38100e8d30ebfe65f3ebfeb63b355cc56af7",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_carne_cerdo.asset.meta",
+      "sha256": "a047c555a03c076eb5742cd1a875af422961bd8da5eb34215c6ede12b1c82737",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_carne_pollo.asset",
+      "sha256": "2cbcaf6fca4a79a8f0598b28662eb3ce33bd73c43cbcf16cbbf817eadccb1ceb",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_carne_pollo.asset.meta",
+      "sha256": "539bf8d8d9eab9c800fafe566974a110da5cee2674dde177fd589a8fe578aead",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_carne_vacuno.asset",
+      "sha256": "b72f9befe83cf2fd1eebff936a3b1128116f50aa09e78d8cbfa00ef1a645910d",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_carne_vacuno.asset.meta",
+      "sha256": "e74a131e01c75f5bcce339639a3d5cb9f60a83755c35d20d9e4c2ce9900a05a4",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_cebolla_lavada.asset",
+      "sha256": "f46ad39c18ff7be852d4a1ef4b1e0eeeb90d07a3fbd0da68a978e5a91716d46d",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_cebolla_lavada.asset.meta",
+      "sha256": "e72b0756e88ddbe204b9c4f8f83413f62646e49a4b11603fffe5512596d7dcbf",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_choclo_lavado.asset",
+      "sha256": "349d1ba97b7e8fc16c0009eee7ad9bcb2bbde02cdec1c4380ee99d1e3bb16a4b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_choclo_lavado.asset.meta",
+      "sha256": "5a3168f620bfae269ec63b33da282d03bf3ef7a6ae5043ff1ac09a96d242bc1c",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_palta_lavada.asset",
+      "sha256": "92458a8170abf5e3e8d46a6626c4dd211d39a6033cc4dd75da145a7c5913ce9a",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_palta_lavada.asset.meta",
+      "sha256": "f930ebee7e4ed0b3e6ec971e4a172ab3abdee8d097ab1fd00ffbd32e788fb706",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_tomate_lavado.asset",
+      "sha256": "99a33bee034c34c9fb3bb4c798112c5af0f1c13ccd9c6f9e36402c44ef685cae",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/CraftingRecipes/craft_preparar_ing_tomate_lavado.asset.meta",
+      "sha256": "b59f503547e076612d9c5de533dfcc0b4fa037fe524592387c55368dc89a80f1",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Ingredients/ing_mezcla_chocolate.asset",
+      "sha256": "41ca5fa693cb629ca86beb5275e71217d9eebdc6eae4fec66f138622a0d1ed49",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Ingredients/ing_mezcla_chocolate.asset.meta",
+      "sha256": "422a22dc4e2b7d007bba292094922039524c6d2dd9db104b055a87f02dde8ad4",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Ingredients/ing_mezcla_reposteria.asset",
+      "sha256": "97174a7c9a58c273d6458f4bd5e1f52ed7b846212d12cd8f8050203ff687decf",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Ingredients/ing_mezcla_reposteria.asset.meta",
+      "sha256": "26e7fc6bee349b024a9b3fd5f140730623528c5b4ce98bcc555cbaf2f5328294",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_corte_ing_cerdo_trozado.asset",
+      "sha256": "d1eb313cea17784154fc8d034977a81e703da2703d34f8969235ddccbc842cff",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_corte_ing_cerdo_trozado.asset.meta",
+      "sha256": "348ddc52c4dae3ea8636fe5c09096a3f11ed470c4836eccef186114a6c43f691",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_corte_ing_pollo_desmenuzado.asset",
+      "sha256": "8235b82cfcdc0730a2052ae5dd9872ab7272f9e7a45bb4d4158107bd1032baaa",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_corte_ing_pollo_desmenuzado.asset.meta",
+      "sha256": "5586f3a2166989289c81063bf6b1771234c717cc52ecc818679fcb0c5c949979",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_corte_ing_vacuno_picado.asset",
+      "sha256": "351489ca6a4e3d07c5a69a0e288c49811d6e2bbe535a8928535a3ea0087dc763",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_corte_ing_vacuno_picado.asset.meta",
+      "sha256": "9077e8372564fb046f90d3a0c25a5fb0f7ef1f61066187d04e41ce6a4081c26c",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_carne_cerdo.asset",
+      "sha256": "75d825404f3202db8c2ee288086621ac9b76d5280a9e74c857ba369194d3c5de",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_carne_cerdo.asset.meta",
+      "sha256": "32a7b1f60852d2b88a68543bc5bff6fbddeb8c83d9f280ec7b6f8b0e09719f3e",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_carne_pollo.asset",
+      "sha256": "d821ea2c76ef23e447823e727c517af8cd1bb5e59396a36993e5617b2619db0f",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_carne_pollo.asset.meta",
+      "sha256": "6bb9887444e2f3664040ba55fbc0662c54cbc94f547759f3fb6537ae730d767a",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_carne_vacuno.asset",
+      "sha256": "624300506aeec46595592be9e5f0de862b9d3c09824f26ae870517217f499801",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_carne_vacuno.asset.meta",
+      "sha256": "fe6371c7fca056746cefe2a4900f9ab76a884f37064034014f2320af890e81e2",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_cebolla.asset",
+      "sha256": "98000d225479a454eafaab08264f89535f8d2a3573ab9f3b8d88cc536a1a93de",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_cebolla.asset.meta",
+      "sha256": "26ca35a09f604c002d7e46bbafc5a93f6104f68665def9472f23efa2a598003b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_choclo.asset",
+      "sha256": "212bc0622f86cec40bd89625e0b10afc828cb5985809da0363c281b1a6089e85",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_choclo.asset.meta",
+      "sha256": "2b0f5ecf11fe8d149fc4f0245de6bae51142fc679c9e737bfac30052ed9d0e13",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_choclo_lavado.asset",
+      "sha256": "beefe4e3cbf462ea0f8e5750e20a2e33fd5e227f4c50e3c8391f0bdf834949e3",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_choclo_lavado.asset.meta",
+      "sha256": "e4f34a52024479381ae2378a6d84f8dc0c7301f5f515a984bed52068436a110b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_meat.asset",
+      "sha256": "8820b00b3472e4760a8134f0aa30c86f053dae1e19e85067209df4037461eb35",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_meat.asset.meta",
+      "sha256": "ea5faa0ecf2c593e8ccde29aad4bceb93873386d270a0a2d86d02f799d6f8f9f",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_potato.asset",
+      "sha256": "117e780518d9c5c28896f32db629dbc7f9cc02256f51873afc03d8e6776e01bb",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_potato.asset.meta",
+      "sha256": "c2f8b33fe5539d1cd2847f3184856ec38a4fe51ae6e63848613f9010f492dc93",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_salmon.asset",
+      "sha256": "ed3fb765075602c2d997ea795349f481bedfd5cf8dbd9b914855a7727d989a5e",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_salmon.asset.meta",
+      "sha256": "afacc75968f0f45df4a1181810cdcdab94a910db72a58bbaee0460df00a14200",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_vienesa.asset",
+      "sha256": "8d93271f952349142c9b14a4fb9c20a4c18503cef429245dd227326fcbf5d6cb",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_asar_ing_vienesa.asset.meta",
+      "sha256": "6a1b847ddb777849829e836154238509fd950df4990142e512c190f7d377d4a5",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_carne_cerdo.asset",
+      "sha256": "f5103dc9ff8b49c710847f86317c9b69c0b0345963b95f4e68e886e5e72bc410",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_carne_cerdo.asset.meta",
+      "sha256": "432e36c0aeee141f6b6acb6378b0983a65656bb3829caeb0d03da3f610038800",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_carne_pollo.asset",
+      "sha256": "341cddf8874c7e202d085c28966caac03a58b49ffd2439ac132a3fcc6794bf4d",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_carne_pollo.asset.meta",
+      "sha256": "247fd7177069d3289ab353c7932a3a555b054eb523e6f05d608736a25f455ab1",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_carne_vacuno.asset",
+      "sha256": "e04936e76cc535c00fe1591b0b58a50eb6302265c6cf4a3f5a6aac186c642423",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_carne_vacuno.asset.meta",
+      "sha256": "b755a711ec3e4ff0cf1bc733c0b3d204c4c75bee520c0552d62eebea29a0a48f",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_choclo.asset",
+      "sha256": "eea40fa4c306eafe0def59fc17b4b75508584d6b27bccb89db226d22bd15f7fa",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_choclo.asset.meta",
+      "sha256": "51a62fcd59f76c13b913dd23d4d995cad58c63e741fdb290555be81a37400031",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_choclo_lavado.asset",
+      "sha256": "5ffb44e680a609e0b14f9603f0b41d65e7cc669aecf46420c32a7821a24a7a01",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_choclo_lavado.asset.meta",
+      "sha256": "ffae3be6e111bd0c8852fe2e65a99b77f7e2e1ce1c15cc9048cbe40ec89a9829",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_egg.asset",
+      "sha256": "aed6bfc79027d3fac01f858c1bf896697edf48b630a034b19e8b47c7fedf5e87",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_egg.asset.meta",
+      "sha256": "15039d4ef49e26ade426e73ae99f8bc47a1616a75450671ebd2924b98b942ca6",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_meat.asset",
+      "sha256": "ea4bbbb7077b2646db7b9f9f9ce815a1fc3a1b4a42ee8a68076e570a34f3d169",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_meat.asset.meta",
+      "sha256": "8d3da9644b7ce143110f2c431f7b7946ab3ada9303ba7f625f99f7072266bfe6",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_potato.asset",
+      "sha256": "a8df182578bc70957e6b7fc50cfcae4d0a86ba6431558c4d7b89259fd99734d7",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_potato.asset.meta",
+      "sha256": "f21e135b05f2ca0deaeb05686dc07f58dce3900604fd83a2bcf0369dc017d57d",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_salmon.asset",
+      "sha256": "0a35cf1f4096dbb1c82486518d8bcbae004e196ea94f08f8ab60b995614f46b6",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_salmon.asset.meta",
+      "sha256": "e914c7e579d5918a8aba8253ed0aa1d05334e1d6efbcf985d722e67bcdfc69fe",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_vienesa.asset",
+      "sha256": "354d1f402338a17e16c6778e38ce5e40af39f0e14facff8a1ffd78d398cb0f1e",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_cocer_ing_vienesa.asset.meta",
+      "sha256": "c7d44e6c73a8a3ace9818d45c5a65229eada9b0ec8a063913ae8281bd61f4493",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_elaborar_craft_caldo.asset",
+      "sha256": "e84da947037ce1ce69f4a6f3d8c1608ff3e9d9e8acc05fa96da256bc85a4f72b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_elaborar_craft_caldo.asset.meta",
+      "sha256": "a36826715e83e785ad1f906aaab26513e54e4c238d470ae774eba924279cd8dc",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_elaborar_craft_pino.asset",
+      "sha256": "2e3b2819003147669c9269d2687aed8042d266364847a3e447c2eb184ec6ff66",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_elaborar_craft_pino.asset.meta",
+      "sha256": "a79d874bf3bf6ee9ba0ae36499d1d2ce8fbfdbe2fd855ed353ca489226328402",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_carne_cerdo.asset",
+      "sha256": "3d22f641467debec6c42bd1edd1a5b6ceab3001045e227a920f6eef181655dfa",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_carne_cerdo.asset.meta",
+      "sha256": "28a119f948d1f224c74fae09d5b13b4194a80e2a374919d73e7adb1610171585",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_carne_pollo.asset",
+      "sha256": "ca04aa7f51eb664f463c9fd171eb398081b7988c099e27cfe73068d6ff764ee7",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_carne_pollo.asset.meta",
+      "sha256": "0d90b93faa1d836ef98f3b42177ed702b5b8ad86d7532ba1043913e969ecd9f6",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_carne_vacuno.asset",
+      "sha256": "39f9a2fcb1abe6eb1bb5422cb7cb6049d35573b0087f5d7223237781c8064dc2",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_carne_vacuno.asset.meta",
+      "sha256": "305e9e4b63d65eb3cdd59ac2874d17cc0f002a2e067bc14fea8ffb7691a11309",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_cebolla.asset",
+      "sha256": "9e8a74d35ece23496c84068f55db364400b013f9336323fa92e87f5404dad8b6",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_cebolla.asset.meta",
+      "sha256": "3add08b1239b3b4048f13d7165fe480e76dfcf8f74d07693f305bef0ffb9facd",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_egg.asset",
+      "sha256": "857f553d61c7af0676dd8a8be9c557de473ea147a1bf49fe3257138a407767bb",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_egg.asset.meta",
+      "sha256": "fc9ec60536032bffe2134cbe0bdd093891beaa917c3e9c8dd298a7c7fb03520e",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_meat.asset",
+      "sha256": "62226f0e027333dadaa1899f92bd1e9f44b1766e15213d97304135120e4e9573",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_meat.asset.meta",
+      "sha256": "8708c3891ee2a9a762468e1f6a7d5befad7521f129177ff6ac97db561f2535e7",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_potato.asset",
+      "sha256": "3e32bb9afc98120bca5a3eccd4b3a65efbc489f45c0c58761ffc66dddb51f575",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_potato.asset.meta",
+      "sha256": "0e53e30a932e75bd1b6be79602dfa961e563a7a51068ccc6c83b6d1475680980",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_salmon.asset",
+      "sha256": "ad87e1302132347bd3262ae90de5faa1e2f72ef08bfba3a346aac93ce3944934",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_salmon.asset.meta",
+      "sha256": "df0882d8fb5a33c8ea141d777afedf72b39702dad66ecb2b5b004e28946e109c",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_vienesa.asset",
+      "sha256": "558e07a24f0ba1e55b57cda70f766f23e81a40e6bb907614116bdb16912e1e1f",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/prep_freir_ing_vienesa.asset.meta",
+      "sha256": "f93dd5e6bae77204a457a64295b1538baec416ff4002fef1c6a05d0d06cf5e56",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_bebida_frutilla.asset",
+      "sha256": "f2bbcc6037f3d48334f53f1dcdf47c6ee3985d3c3d1ffc343ef98beb9e5456a0",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_bebida_frutilla.asset.meta",
+      "sha256": "13a15810ad3a81f4e2e36d5dd7b189baba643b36bcc7a981996321d5469f0ca3",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_bebida_mandarina.asset",
+      "sha256": "7fe8497deed95a61f6042ed35e06bee4583fe2e114180a56ac1366e35e53541a",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_bebida_mandarina.asset.meta",
+      "sha256": "24c5ec40ec0d336784f80566874049f1bb02babbfdcc17525f32dfc25c47e295",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_bebida_manzana.asset",
+      "sha256": "d3bb226759a120c2ab5be569fb28d815fd1f3fff6991d2f79847ecf9ee0d2e6c",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_bebida_manzana.asset.meta",
+      "sha256": "b37720e24fe39a98f7dc8313958a1ebf47f3432d57a29bfa9ef84b21172cd744",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_queque_chocolate.asset",
+      "sha256": "9740c001f25aa636d0b9270c9f4c5756f3ca8ee3f4aac0855ba46fd5b06e37df",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Resources/Recipes/rec_queque_chocolate.asset.meta",
+      "sha256": "cb8857ee0d2d5dd0d3689e939a70a0e4c41c8c4bf4b4e80ed1da97c447fe2df8",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/BuildManager.cs",
+      "sha256": "653d080098f12d10c8b31ab4831fe2205e9285e39edc4b1a38f89fd0b4e8657e",
+      "baseSha256": "376271386681f51fc8ed7a0ff4187cf17036def74e0c1cbbf58776a6f8aa5439"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/GridObject.cs",
+      "sha256": "7cc87da78bec64923fcb29aa8e77e04da563de9bd9a22dbde9b9821fbaa7ebd2",
+      "baseSha256": "62a6f4c28a0609bea84e87782e8c5baa8fa9d83dd85fb7e0dcb0fb5b4449c775"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/KitchenFurniturePresentation.cs",
+      "sha256": "14fcc06907c8ea63de302733058f04e1528ed2b44f9b6f30e6f6a79475aa1415",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/KitchenFurniturePresentation.cs.meta",
+      "sha256": "dad024c08afbd11103a28de9f76b9a8ced742559ed2c815075836b897abc96f2",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/KitchenLayoutPlan.cs",
+      "sha256": "27c93f20a2b6da08a26f31fa0457ae9229c826ab5afc0589ab9deb938dfdc097",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Building/KitchenLayoutPlan.cs.meta",
+      "sha256": "2c8b60a17fb50c5f5e8f37181ed8408e66d51491e8ab107943eb5268799c57dc",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Characters/PlayerController.cs",
+      "sha256": "4d4c00f1ae69094d2b9760607cfcd588498081f1d61ca835660adf085bb18139",
+      "baseSha256": "0f6b76e9489f05570f1f8946cc345f8149d14f8c24b8870b36eb957a701baa44"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/ApplianceWorkstation.cs",
+      "sha256": "ff8a575d557ede714e2d0a75625299e54757aca9e3a7b0d5deae23535097cd39",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/ApplianceWorkstation.cs.meta",
+      "sha256": "55dbc3275d8b9252e67c045a96304eb682fa66f403d57059a083e4c40af69fb6",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingRules.cs",
+      "sha256": "a2f6532eb325c09a8600bd2a2450e47199d00e3b5f21eb276a7dce4e08f00739",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingRules.cs.meta",
+      "sha256": "8dac7cca8ce0abaac6bd610606229bbcf5362218450e09e81ccd1bb19ec7199f",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/CookingStation.cs",
+      "sha256": "7cdb5ad4c51057f996c3c1a867b68977eeeba5845c3654d3ceea39d290d009a0",
+      "baseSha256": "8fe2ebaab76c8ba2d7d87b89cc3e286e7fbb8b569c039651fc1fcb2bf0deeeb4"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/DishInstance.cs",
+      "sha256": "3625537f2f84e6fc81062055b1d7cc248e5eb1a53d5d6f6c82bbc0c5a2e8dd36",
+      "baseSha256": "592d869972b06b446c0b41c77e3057bebe2d97109e8981a6a1b350be0b33e115"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/KitchenActor.cs",
+      "sha256": "005d1b6ce7d63824578032957b3855ff8783e9433b100fedd2c4cb49b5a2622d",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/KitchenActor.cs.meta",
+      "sha256": "0c97b97b9ecb15a9c7a785faccc89e1e913e33d0148c797cdc87adcdf668b20b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/MicrowaveStation.cs",
+      "sha256": "d1915d71f92a60eeb5dbdd01bbdc849f4181a19360099ef1b8cefdf3fe4021db",
+      "baseSha256": "7d1287b599b1252502217a3c28b32479331da407396c5efeead8c1c410e6c762"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/ProductionContracts.cs",
+      "sha256": "7961dcd902d91242d49f94ceaf9f4aabb161c1282f4184d7723875d48381fdb5",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Cooking/ProductionContracts.cs.meta",
+      "sha256": "640304c0b4ed8c7e7fa384d297ef999bac2278d171dd917e13750b3c82e1e4dd",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/KitchenFlowValidation.cs",
+      "sha256": "68bfd5b167d51de9f6a15605ac2e6f0dcb393aa0eff258a4ba01cbcc22b61423",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/KitchenFlowValidation.cs.meta",
+      "sha256": "f5358660d17930f693ce7c33d726548fbff2e1f9889738962ec6ded946faa0db",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/KitchenLayoutWindow.cs",
+      "sha256": "4536b64d0eafc196fb2a0e827417828482e39ad00b456e969784bb9b764a9f7f",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/KitchenLayoutWindow.cs.meta",
+      "sha256": "730bd165e193bbc675070a5945a51f8c67abd60c69be60276ee66bda6e2294ea",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/ProductionSetupWindow.cs",
+      "sha256": "be3f5c5b0e0145b97c4cbbbb9b026b255f8289aa48bf63aea47543d8adde402b",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Core/Editor/ProductionSetupWindow.cs.meta",
+      "sha256": "47674944f5990c93d4e58059a15b2d850097fb162e31c2c5dfc5dd0d428e4a5d",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Crafting/CraftingStation.cs",
+      "sha256": "a00dbdcc943fa9335bfb2b9216bcedda393cab05f79cb8ceff5d0efd76454cd3",
+      "baseSha256": "0e02637755aca71d0046c26755bdae0d53fffc124e04202327aefc32d2b83f70"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Input/TouchInputManager.cs",
+      "sha256": "8eeb23579117f3196d990c4ef61a7a148f2001e7ee5e5f115768a7109d936157",
+      "baseSha256": "b63f964c310b5c1d96e95f9a052cf22414b78893ad2b4abf3ffc674262fec21b"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Inventory/InventoryManager.cs",
+      "sha256": "d419e44efb0c869468b1691986ce927daf97f6c1bb71eba8f08fd5c53bf5f7af",
+      "baseSha256": "835c0234ea45d981cf5715c94a6e66355a85c5f232bfb997d810847925033a12"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Managers/CraftingManager.cs",
+      "sha256": "8af383855a29a2c989eee3c03aa8a9daf7df1e2c7831b1a64a8b8dcf8326855f",
+      "baseSha256": "5126804d14495fd008875e71f0ccad7f6af658e43053b27ee900a93694f6ab81"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Managers/PreservationManager.cs",
+      "sha256": "ef7b07953463448db499e0f9590ec21b0afb129f3176b94253caa71663d94a95",
+      "baseSha256": "580b34efdcb6c6c3e38bef340430bb422a99395f50eca680a3ce81be6c63a8f8"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Managers/RecipeManager.cs",
+      "sha256": "458c3db333e1362a3bbadfb52b67ff5111bd46d795980d8d80c42ad7b2d1e480",
+      "baseSha256": "482e6c5b669e34a0b9e15b3747ff31705a1d348d50fda6b2e876ad5f15853ea0"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Preservation/ColdStorageStation.cs",
+      "sha256": "fe785b0d469b9e3665d147967e23499cbd539bb1027224c3718ac56b0238838c",
+      "baseSha256": "5ef7ca8b677f64aa162899a0836d90dab606a1734483abd37cc06d938b9c4a93"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Preservation/WashStation.cs",
+      "sha256": "9f4557be563cff7f70ae38fdcf6b86001485cd59b329b095f2ccca9d36f5961b",
+      "baseSha256": "322f0c9fd62ed4dd0f1606cd4c1d3540b61d2000db1a0a0712eacb9b39e42a60"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Restaurant/DeliveryCounter.cs",
+      "sha256": "497cb769916f39c2f3bcc1248dde99a66d160457cbfa47894b6db493ebeaa618",
+      "baseSha256": "80ce790cd4b8cf0f148639ddbdcdb1082e6cd5d58cdc59356ea131d683e6f8b1"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Save/SaveData.cs",
+      "sha256": "0c15e319ba6aa203c9d3fd093df84fd7c0dbf088b8b6776abaf62ed6031607b6",
+      "baseSha256": "8f4855e513f14b4d77e509cefe807b90b90f7d101c5b79845e2ee05fc2cb3449"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Save/SaveManager.cs",
+      "sha256": "1ddb363529afa4003a4528fb486f1bb98e8c2a8e1e6b099ccca03dac77e75acd",
+      "baseSha256": "3c07c2966208d0cdd861a2ef7053eaf803cd4a418a36be448db350c2675ba6da"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/ScriptableObjects/CraftingRecipeSO.cs",
+      "sha256": "2324874713e12a6870fa2711ec935512cf91e2c01353397c44953a0e4c203791",
+      "baseSha256": "c678ef7b42c62d80c795e300e53171131de57dbb967c9749e7f9e88e86317c07"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/ScriptableObjects/FurnitureSO.cs",
+      "sha256": "d71f3ad85fa35a33d3addb14bb07ccbcb93f44fc571c2c861a67e1c223064c2b",
+      "baseSha256": "4a5164e4e2b316f9d9afdce15aa83f931cf774b72fd66eabc6d758d7800883d1"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/ScriptableObjects/RecipeSO.cs",
+      "sha256": "2bd36f2ed00fb0b8f37ec3814abcaa0df41cec57f3579b3eabf89c184987e9d7",
+      "baseSha256": "accd68b5f9f0de2e39d5294e9744e9300e554d35f54c2869f9fed5995c195581"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/ScriptableObjects/StationSO.cs",
+      "sha256": "82e836a7057763f3027aea42aad14fcb81e6d282146b82f5c119cf3c662f83f3",
+      "baseSha256": "0ba72fcd6d0b786f3481009c70d4173b36891c3559a6efe883c4f309a3fa1797"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/CookStationUI.cs",
+      "sha256": "224a3a0447495a79a6158516343731df83dff6c3b0a6c7bd72da10486c68c127",
+      "baseSha256": "449cb62cbb244372c0241a894c487b1c3a8a3afbaedcb9b2f728a8022df6ffa7"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/CraftingUI.cs",
+      "sha256": "261bd7e3038a1a6a02616af2a3f4b7c5f1e5cb6f020aa05e98626326eff46d75",
+      "baseSha256": "3e0a9152a7da90a53b63650758612c5d0d2c16b934e7bd0fd2af29946e6ad772"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceGraphic.cs",
+      "sha256": "a795d4b425853193ec9d4194698afd2df7708df64134571aa2cb3e8a34659faf",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceGraphic.cs.meta",
+      "sha256": "abede7f9207ca768ed2d3b93c1eb30f6033865d55fefa6fbeecd1e9a5d1f48d9",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceLayout.cs",
+      "sha256": "0aeb115bb5799d75d4012ae34d09710a1f076e32328843df458837251cfc36fa",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenReferenceLayout.cs.meta",
+      "sha256": "bdf2a443b4196b7a301b1f8965261a894d53d84e362e5d0dc9f03b780c439061",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenStationView.cs",
+      "sha256": "81331d99c937216e78b45240094a983df036762ddf1852f12bd87e99fc2c1382",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/KitchenStationView.cs.meta",
+      "sha256": "b8c39e00127e88087e799cd5f79cf5dcfef01c3556d7bd226cbffff1f5794ea5",
+      "baseSha256": null
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/MicrowaveUI.cs",
+      "sha256": "e30f52b576b7163413a04cc4c3c79419934edd6473dd28af9e9b7d3ae2ed8cb8",
+      "baseSha256": "a74be5bdc520c97901ed381a1a6ae5896d59a90a01b271bf1c9971174548b398"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/UI/PreservationUI.cs",
+      "sha256": "2795c6b804b131b16a2170225d0e4feeed2ed351ad470b5978b90f5409aabb46",
+      "baseSha256": "a1215258dbd51f38372471678c4984489c16992f208e5a96c12b891872045eef"
+    },
+    {
+      "path": "Assets/_Projet/Scripts/Workers/WorkerController.cs",
+      "sha256": "376c52eacce24f1fbe594130bc84f2fdd075d82437f9158759a43b1a8d2d2838",
+      "baseSha256": "d53578eb9abf9017549fa082531e6a5f3c6c220d4f5a15fd934702f00376d1ab"
+    }
+  ]
+}

@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 190
   experienceReward: 40
   unlockLevel: 1
-  description: 
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Pizza Margarita

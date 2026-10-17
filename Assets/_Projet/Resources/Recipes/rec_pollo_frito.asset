@@ -28,5 +28,8 @@ MonoBehaviour:
   cookTimeSeconds: 13
   sellPrice: 210
   experienceReward: 42
-  unlockLevel: 1
-  description: Receta tradicional preparada con ingredientes de la villa.
+  unlockLevel: 5
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Presas de pollo frito con papas fritas.

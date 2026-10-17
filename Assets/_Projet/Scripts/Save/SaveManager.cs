@@ -22,6 +22,8 @@ namespace VillaDelChef.Save
 #endif
                     if (_instance == null)
                     {
+                        // Editor QA/catalog previews must not create a save manager or touch a save.
+                        if (!Application.isPlaying) return null;
                         var go = new GameObject("SaveManager");
                         _instance = go.AddComponent<SaveManager>();
                     }
@@ -31,7 +33,7 @@ namespace VillaDelChef.Save
             private set => _instance = value;
         }
 
-        public const int CURRENT_SAVE_VERSION = 4;
+        public const int CURRENT_SAVE_VERSION = 6;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -183,11 +185,20 @@ namespace VillaDelChef.Save
             }
         }
 
+        private long kitchenPauseTimestamp;
         private void OnApplicationPause(bool pauseStatus)
         {
             if (pauseStatus)
             {
+                kitchenPauseTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 SaveGame();
+            }
+            else if (kitchenPauseTimestamp > 0)
+            {
+                float elapsed = Math.Max(0, DateTimeOffset.UtcNow.ToUnixTimeSeconds() - kitchenPauseTimestamp);
+                kitchenPauseTimestamp = 0;
+                foreach (var station in VillaDelChef.Cooking.CookingStation.allActiveStations)
+                    if (station != null) station.AdvanceSuspendedTime(elapsed);
             }
         }
 
@@ -333,6 +344,9 @@ namespace VillaDelChef.Save
             if (data == null) return;
             if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
             if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
+            if (data.kitchenCarriedDishes == null) data.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+            if (data.applianceJobs == null) data.applianceJobs = new List<ApplianceJobSaveEntry>();
+            if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
             if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
             if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
             if (data.inventory == null) data.inventory = new List<InventoryItemEntry>();
@@ -342,6 +356,8 @@ namespace VillaDelChef.Save
             if (data.craftingStations == null) data.craftingStations = new List<CraftingStationSaveEntry>();
             if (data.unlockedExpansions == null) data.unlockedExpansions = new List<string>();
             if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
+            if (data.phoneShopOrders == null) data.phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
+            if (data.phoneChatMessages == null) data.phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
         }
 
         public bool SaveGame()
@@ -381,6 +397,8 @@ namespace VillaDelChef.Save
                 VillaDelChef.Managers.ExpansionManager.Instance.PopulateSaveData(currentSaveData);
             }
 
+            VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
+            VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
             currentSaveData.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             string tempPath = saveFilePath + ".tmp";
             string backupPath = saveFilePath + ".bak";
@@ -524,3 +542,4 @@ namespace VillaDelChef.Save
         }
     }
 }
+

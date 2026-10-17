@@ -30,5 +30,8 @@ MonoBehaviour:
   cookTimeSeconds: 20
   sellPrice: 280
   experienceReward: 55
-  unlockLevel: 1
-  description: "Plato aut\xF3ctono de la gastronom\xEDa chilena campesina."
+  unlockLevel: 10
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Pastel de choclo en paila de greda.

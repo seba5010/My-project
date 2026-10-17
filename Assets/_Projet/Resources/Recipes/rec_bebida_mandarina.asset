@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script:
+    fileID: 11500000
+    guid: bcc47e58370a07246913a8a2844398a1
+    type: 3
+  m_Name: rec_bebida_mandarina
+  m_EditorClassIdentifier: ''
+  recipeID: rec_bebida_mandarina
+  recipeName: Jugo de Mandarina
+  icon: &id001
+    fileID: 21300000
+    guid: bbed67ae18622d244829051d476b9552
+    type: 3
+  cookingPhaseSprite: *id001
+  finishedDishSprite: *id001
+  category: 2
+  rarity: 0
+  requiredStation: 13
+  requiredIngredients:
+  - ingredient:
+      fileID: 11400000
+      guid: 70b9463c112953744883cc8abdf2eaad
+      type: 2
+    amount: 2
+  cookTimeSeconds: 6
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 0
+  outputIngredient:
+    fileID: 0
+  outputAmount: 1
+  sellPrice: 90
+  experienceReward: 20
+  unlockLevel: 1
+  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
+    iniciales; validar en Play Mode.

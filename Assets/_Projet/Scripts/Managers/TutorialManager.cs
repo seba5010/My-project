@@ -36,17 +36,34 @@ namespace VillaDelChef.Managers
             else
             {
                 Destroy(gameObject);
+                return;
+            }
+
+            // Verificación temprana en Awake con PlayerPrefs y SaveManager
+            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
+            {
+                isTutorialActive = false;
+                currentStep = TutorialStep.Completed;
             }
         }
 
         private void Start()
         {
+            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
+            {
+                isTutorialActive = false;
+                currentStep = TutorialStep.Completed;
+                return;
+            }
+
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 if (SaveManager.Instance.CurrentSave.tutorialCompleted)
                 {
                     isTutorialActive = false;
                     currentStep = TutorialStep.Completed;
+                    PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
+                    PlayerPrefs.Save();
                     return;
                 }
                 currentStep = (TutorialStep)SaveManager.Instance.CurrentSave.tutorialStep;
@@ -142,6 +159,8 @@ namespace VillaDelChef.Managers
         {
             isTutorialActive = false;
             currentStep = TutorialStep.Completed;
+            PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
+            PlayerPrefs.Save();
             SaveProgress();
 
             // Reward
@@ -150,11 +169,17 @@ namespace VillaDelChef.Managers
             AudioManager.Instance?.PlayLevelUp();
 
             OnTutorialFinished?.Invoke();
-            Debug.Log("[TutorialManager] ¡Tutorial completado con éxito! Recompensa otorgada.");
+            Debug.Log("[TutorialManager] ¡Tutorial completado con éxito! Recompensa otorgada y guardado permanente.");
         }
 
         private void SaveProgress()
         {
+            if (currentStep == TutorialStep.Completed)
+            {
+                PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
+                PlayerPrefs.Save();
+            }
+
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 SaveManager.Instance.CurrentSave.tutorialStep = (int)currentStep;

@@ -33,6 +33,16 @@ namespace VillaDelChef.EditorTools
             {
                 SetPlayModeStartSceneToBoot();
 
+                if (System.IO.File.Exists("Temp/regen_scenes_trigger.flag"))
+                {
+                    try { System.IO.File.Delete("Temp/regen_scenes_trigger.flag"); } catch {}
+                    Debug.Log("[RestaurantSceneSetupEditor] Trigger de regeneración forzada detectado. Reconstruyendo Restaurant y MainMenu...");
+                    SetupMainMenuScene();
+                    SetupRestaurantScene();
+                    Debug.Log("[RestaurantSceneSetupEditor] ¡Escenas Restaurant y MainMenu actualizadas con éxito!");
+                    return;
+                }
+
                 // Only generate scenes if they are completely missing on disk
                 if (!System.IO.File.Exists("Assets/_Projet/Scenes/00_Boot.unity") ||
                     !System.IO.File.Exists("Assets/_Projet/Scenes/01_MainMenu.unity") ||
@@ -52,6 +62,36 @@ namespace VillaDelChef.EditorTools
             {
                 EditorSceneManager.playModeStartScene = bootSceneAsset;
             }
+        }
+
+        [MenuItem("Tools/Villa del Chef/UI/Dock Clock Widget in TopBar", false, 15)]
+        public static void DockClockWidgetInTopBarMenu()
+        {
+            var topBarGO = GameObject.Find("TopBar");
+            if (topBarGO == null)
+            {
+                Debug.LogWarning("[RestaurantSceneSetupEditor] No se encontró el objeto 'TopBar' en la escena activa.");
+                return;
+            }
+
+            Transform existingClock = topBarGO.transform.Find("ClockWidget_TopRight");
+            GameObject clockGO;
+            if (existingClock != null)
+            {
+                clockGO = existingClock.gameObject;
+            }
+            else
+            {
+                clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
+                clockGO.transform.SetParent(topBarGO.transform, false);
+                Undo.RegisterCreatedObjectUndo(clockGO, "Dock Clock Widget in TopBar");
+            }
+
+            var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
+            clockUI.EnsureLayoutIntegrity();
+            EditorUtility.SetDirty(clockGO);
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log("[RestaurantSceneSetupEditor] ¡ClockWidget_TopRight anclado con éxito a la derecha del TopBar!");
         }
 
         [MenuItem("Tools/Villa del Chef/Setup ALL Scenes (Boot, Menu, Restaurant, Prologue)", false, 0)]
@@ -115,7 +155,8 @@ namespace VillaDelChef.EditorTools
             var horno = GameObject.Find("Station_Horno a la Piedra");
             if (horno != null)
             {
-                var cs = horno.GetComponent<CookingStation>() ?? horno.AddComponent<CookingStation>();
+                var cs = horno.GetComponent<CookingStation>();
+                if (cs == null) cs = horno.AddComponent<CookingStation>();
                 cs.stationType = StationType.Horno;
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_horno");
@@ -126,7 +167,8 @@ namespace VillaDelChef.EditorTools
             var hornoInd = GameObject.Find("Station_Horno Industrial");
             if (hornoInd != null)
             {
-                var cs = hornoInd.GetComponent<CookingStation>() ?? hornoInd.AddComponent<CookingStation>();
+                var cs = hornoInd.GetComponent<CookingStation>();
+                if (cs == null) cs = hornoInd.AddComponent<CookingStation>();
                 cs.stationType = StationType.HornoIndustrial;
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_horno_industrial");
@@ -139,12 +181,13 @@ namespace VillaDelChef.EditorTools
             {
                 Vector2Int pos = Vector2Int.zero;
                 var oldCS = micro.GetComponent<CookingStation>();
-                if (oldCS != null && !(oldCS is MicrowaveStation))
+                if (oldCS != null && oldCS.GetType().Name != "MicrowaveStation")
                 {
                     pos = oldCS.gridPosition;
                     Object.DestroyImmediate(oldCS);
                 }
-                var mw = micro.GetComponent<MicrowaveStation>() ?? micro.AddComponent<MicrowaveStation>();
+                var mw = micro.GetComponent<MicrowaveStation>();
+                if (mw == null) mw = micro.AddComponent<MicrowaveStation>();
                 mw.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(19, 2);
                 mw.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_microondas");
                 mw.stationData = Resources.Load<StationSO>("Stations/station_microondas");
@@ -163,7 +206,8 @@ namespace VillaDelChef.EditorTools
                     pos = oldCS.gridPosition;
                     Object.DestroyImmediate(oldCS);
                 }
-                var cold = refri.GetComponent<ColdStorageStation>() ?? refri.AddComponent<ColdStorageStation>();
+                var cold = refri.GetComponent<ColdStorageStation>();
+                if (cold == null) cold = refri.AddComponent<ColdStorageStation>();
                 cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 2);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_refrigerador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_refrigerador");
@@ -182,7 +226,8 @@ namespace VillaDelChef.EditorTools
                     pos = oldCS.gridPosition;
                     Object.DestroyImmediate(oldCS);
                 }
-                var cold = congelador.GetComponent<ColdStorageStation>() ?? congelador.AddComponent<ColdStorageStation>();
+                var cold = congelador.GetComponent<ColdStorageStation>();
+                if (cold == null) cold = congelador.AddComponent<ColdStorageStation>();
                 cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 4);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_congelador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_congelador");
@@ -346,6 +391,12 @@ namespace VillaDelChef.EditorTools
 
             // 6. Staff / Personal Button docked in TopBar
             hud.staffButton = CreateButton(topBarGO, "Btn_StaffMenu", "👨‍🍳 PERSONAL", new Vector2(735f, 0f), new Vector2(135f, 44f), new Color(0.24f, 0.45f, 0.72f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+
+            // 7. Day / Night Clock Widget docked at top right inside TopBar
+            GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
+            clockGO.transform.SetParent(topBarGO.transform, false);
+            var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
+            clockUI.EnsureLayoutIntegrity();
 
             // Lateral Action Buttons (Sidebar with rich wood and icon badges)
             GameObject sideBarGO = new GameObject("SideBar");
@@ -705,6 +756,13 @@ namespace VillaDelChef.EditorTools
             levelUpUI.claimButton = CreateButton(levelUpModalGO, "ClaimBtn", "¡GENIAL!", new Vector2(0f, 50f), new Vector2(220f, 60f), new Color(0.2f, 0.75f, 0.4f), anchorMin: new Vector2(0.5f, 0f), anchorMax: new Vector2(0.5f, 0f));
             levelUpModalGO.SetActive(false);
 
+            // Crop Selection Modal Dialog (Farming Crop Menu)
+            GameObject cropSelectionModalGO = new GameObject("CropSelectionModal");
+            cropSelectionModalGO.transform.SetParent(safeAreaGO.transform, false);
+            CropSelectionUI cropSelUI = cropSelectionModalGO.AddComponent<CropSelectionUI>();
+            cropSelUI.EnsureLayoutIntegrity();
+            cropSelectionModalGO.SetActive(false);
+
             // Tutorial UI Banner (Modern UIDesignTheme Parchment Banner)
             GameObject tutBannerGO = new GameObject("TutorialBanner");
             tutBannerGO.transform.SetParent(safeAreaGO.transform, false);
@@ -761,7 +819,9 @@ namespace VillaDelChef.EditorTools
             systemsGO.AddComponent<InventoryManager>();
             systemsGO.AddComponent<RecipeManager>();
             systemsGO.AddComponent<FarmingManager>();
-            systemsGO.AddComponent<CustomerManager>();
+            var custMgr = systemsGO.AddComponent<CustomerManager>();
+            custMgr.entranceGridPos = new Vector2Int(16, 16);
+            custMgr.exitGridPos = new Vector2Int(16, 16);
             systemsGO.AddComponent<WorkerManager>();
             systemsGO.AddComponent<QuestManager>();
             systemsGO.AddComponent<TutorialManager>();
@@ -770,6 +830,8 @@ namespace VillaDelChef.EditorTools
             systemsGO.AddComponent<VillaDelChef.Managers.CraftingManager>();
             systemsGO.AddComponent<VillaDelChef.Managers.ExpansionManager>();
             systemsGO.AddComponent<VillaDelChef.Managers.RestaurantOperatingManager>();
+            systemsGO.AddComponent<VillaDelChef.Managers.WorldClockManager>();
+            systemsGO.AddComponent<VillaDelChef.Environment.DayNightVisualController>();
             systemsGO.AddComponent<RestaurantBootstrap>();
 
             // 7. Setup Audio System
@@ -809,57 +871,235 @@ namespace VillaDelChef.EditorTools
             Sprite kitchenFloorSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png");
             Sprite wallBorderSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/border_restaurant_wall.png");
 
-            // 0. Exterior Ground / Patio covering the entire playable world seamlessly
-            Sprite cobbleSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
-            if (cobbleSprite != null)
+            // 0. Exterior Ground / Patio covering the immediate restaurant property (Soft natural cobblestone ground)
+            Sprite groundTileSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
+            if (groundTileSprite != null)
             {
                 GameObject exteriorFloorGO = new GameObject("Floor_Exterior_Ground");
                 exteriorFloorGO.transform.SetParent(floorRoot.transform);
                 exteriorFloorGO.transform.position = new Vector3(0f, 0f, 0f);
                 SpriteRenderer extSR = exteriorFloorGO.AddComponent<SpriteRenderer>();
-                extSR.sprite = cobbleSprite;
+                extSR.sprite = groundTileSprite;
                 extSR.drawMode = SpriteDrawMode.Tiled;
-                extSR.size = new Vector2(90f, 70f);
+                extSR.size = new Vector2(48f, 36f);
                 extSR.sortingOrder = -70;
             }
 
-            // 0b. City Streets & Town Environment (ChefVille aesthetic on eastern border)
-            Sprite roadSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_asphalt.png");
-            Sprite sidewalkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_sidewalk.png");
-            Sprite lampSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp.png");
+            // 0b. Vicuña Urban Streets & Plaza de Armas Grid (Año 2026 - Calle San Martín & Calle Gabriela Mistral)
+            Sprite asphaltSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_asphalt_vicuna.png")
+                                ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_asphalt.png");
+            Sprite crosswalkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_crosswalk_vicuna.png");
+            Sprite sidewalkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_vereda_podotactil.png")
+                                 ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_vereda_vicuna.png");
+            Sprite cobblestoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/road_cobblestone_elqui.png");
+            Sprite bauerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_torre_bauer.png");
+            Sprite muniSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/facade_municipalidad_vicuna.png");
+            Sprite streetSignSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_sign_vicuna.png");
+            Sprite bollardSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_bollards_vicuna.png");
+            Sprite fountainSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_pileta_mistral.png");
+            Sprite pepperTreeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_arbol_pimiento.png");
+            Sprite benchSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_banca_vicuna.png");
+            Sprite lampSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp_vicuna.png")
+                             ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/street_lamp.png");
             Sprite truckSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/delivery_truck_blue.png");
             Sprite binSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/city_trash_bin.png");
+            Sprite pircaSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_pirca_elqui.png");
+            Sprite planterSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/decor_planter_bougainvillea.png");
 
-            GameObject townRoot = new GameObject("--- CITY STREETS & TOWN ---");
+            GameObject townRoot = new GameObject("--- VICUÑA HISTORIC STREETS & PLAZA ---");
             townRoot.transform.SetParent(floorRoot.transform);
 
-            // Sidewalk (width 3.5, height 34, running along eastern boundary at x=10.5f, y=0f)
+            // 1. Sidewalk - Vereda de Calle San Martín con baldosas elquinas (x=13.0f, y=0f, width 3.0, height 34)
             if (sidewalkSprite != null)
             {
-                GameObject swGO = new GameObject("Town_Sidewalk");
+                GameObject swGO = new GameObject("Town_Sidewalk_Vicuna");
                 swGO.transform.SetParent(townRoot.transform);
-                swGO.transform.position = new Vector3(10.5f, 0f, 0f);
+                swGO.transform.position = new Vector3(13.0f, 0f, 0f);
                 SpriteRenderer swSR = swGO.AddComponent<SpriteRenderer>();
                 swSR.sprite = sidewalkSprite;
                 swSR.drawMode = SpriteDrawMode.Tiled;
-                swSR.size = new Vector2(3.5f, 34f);
+                swSR.size = new Vector2(3.0f, 34f);
                 swSR.sortingOrder = -55;
             }
 
-            // Road Asphalt (width 14, height 34, east of the sidewalk at x=19f, y=0f)
-            if (roadSprite != null)
+            // 2. Roadway - Calzada Vehicular Asfaltada Calle San Martín (x=18.0f, y=-2.5f, width 6.0, height 29 -> ends before northern sidewalk)
+            if (asphaltSprite != null)
             {
-                GameObject roadGO = new GameObject("Town_Road_Asphalt");
-                roadGO.transform.SetParent(townRoot.transform);
-                roadGO.transform.position = new Vector3(19f, 0f, 0f);
-                SpriteRenderer rSR = roadGO.AddComponent<SpriteRenderer>();
-                rSR.sprite = roadSprite;
+                GameObject roadSanMartin = new GameObject("Town_Road_Calle_SanMartin");
+                roadSanMartin.transform.SetParent(townRoot.transform);
+                roadSanMartin.transform.position = new Vector3(18.0f, -2.5f, 0f);
+                SpriteRenderer rSR = roadSanMartin.AddComponent<SpriteRenderer>();
+                rSR.sprite = asphaltSprite;
                 rSR.drawMode = SpriteDrawMode.Tiled;
-                rSR.size = new Vector2(14f, 34f);
+                rSR.size = new Vector2(6.0f, 29f);
                 rSR.sortingOrder = -60;
+
+                // Calzada Norte Calle Gabriela Mistral (intersección vial en T hacia el este hacia la plaza)
+                GameObject roadMistral = new GameObject("Town_Road_Calle_GabrielaMistral");
+                roadMistral.transform.SetParent(townRoot.transform);
+                roadMistral.transform.position = new Vector3(24.5f, 13.5f, 0f);
+                SpriteRenderer rMSR = roadMistral.AddComponent<SpriteRenderer>();
+                rMSR.sprite = asphaltSprite;
+                rMSR.drawMode = SpriteDrawMode.Tiled;
+                rMSR.size = new Vector2(15.0f, 5.0f);
+                rMSR.sortingOrder = -60;
             }
 
-            // Street Lamps along Sidewalk
+            // 3. Paso de Cebra Oficial de Vicuña (Crosswalk en Calle San Martín at y=10.5f)
+            if (crosswalkSprite != null)
+            {
+                GameObject crosswalkGO = new GameObject("Town_Crosswalk_SanMartin");
+                crosswalkGO.transform.SetParent(townRoot.transform);
+                crosswalkGO.transform.position = new Vector3(18.0f, 10.5f, 0f);
+                SpriteRenderer cwSR = crosswalkGO.AddComponent<SpriteRenderer>();
+                cwSR.sprite = crosswalkSprite;
+                cwSR.sortingOrder = -58;
+            }
+
+            // 4. Señalética Vial Oficial Chilena ("CALLE SAN MARTÍN" / "GABRIELA MISTRAL" en la vereda)
+            if (streetSignSprite != null)
+            {
+                GameObject signGO = new GameObject("Town_StreetSign_SanMartin_Mistral");
+                signGO.transform.SetParent(townRoot.transform);
+                signGO.transform.position = new Vector3(14.6f, 11.2f, 0f);
+                SpriteRenderer sSR = signGO.AddComponent<SpriteRenderer>();
+                sSR.sprite = streetSignSprite;
+                sSR.sortingOrder = 6;
+
+                var sCol = signGO.AddComponent<BoxCollider2D>();
+                sCol.size = new Vector2(0.8f, 0.8f);
+                sCol.offset = new Vector2(0f, -1.2f);
+            }
+
+            // 5. Bolardos Urbanos de Seguridad en la Esquina Peatonal (borde de acera)
+            if (bollardSprite != null)
+            {
+                GameObject b1 = new GameObject("Town_Bollard_1");
+                b1.transform.SetParent(townRoot.transform);
+                b1.transform.position = new Vector3(14.6f, 9.5f, 0f);
+                SpriteRenderer b1SR = b1.AddComponent<SpriteRenderer>();
+                b1SR.sprite = bollardSprite;
+                b1SR.sortingOrder = 5;
+
+                GameObject b2 = new GameObject("Town_Bollard_2");
+                b2.transform.SetParent(townRoot.transform);
+                b2.transform.position = new Vector3(14.6f, 4.8f, 0f);
+                SpriteRenderer b2SR = b2.AddComponent<SpriteRenderer>();
+                b2SR.sprite = bollardSprite;
+                b2SR.sortingOrder = 5;
+            }
+
+            // 6. Ilustre Municipalidad de Vicuña (Frontis colonial en el lote cívico norte, fuera de la calzada)
+            if (muniSprite != null)
+            {
+                GameObject muniGO = new GameObject("Town_Building_Municipalidad");
+                muniGO.transform.SetParent(townRoot.transform);
+                muniGO.transform.position = new Vector3(6.5f, 18.0f, 0f);
+                SpriteRenderer mSR = muniGO.AddComponent<SpriteRenderer>();
+                mSR.sprite = muniSprite;
+                mSR.sortingOrder = 7;
+
+                var mCol = muniGO.AddComponent<BoxCollider2D>();
+                mCol.size = new Vector2(5.5f, 2.5f);
+                mCol.offset = new Vector2(0f, -1.2f);
+            }
+
+            // 7. Explanada y Jardines de la Plaza Gabriela Mistral (Al este de Calle San Martín)
+            if (sidewalkSprite != null)
+            {
+                GameObject plazaFloor = new GameObject("Town_Plaza_GabrielaMistral");
+                plazaFloor.transform.SetParent(townRoot.transform);
+                plazaFloor.transform.position = new Vector3(26.5f, 0f, 0f);
+                SpriteRenderer pfSR = plazaFloor.AddComponent<SpriteRenderer>();
+                pfSR.sprite = sidewalkSprite;
+                pfSR.drawMode = SpriteDrawMode.Tiled;
+                pfSR.size = new Vector2(11f, 24f);
+                pfSR.sortingOrder = -60;
+            }
+
+            // Iconic Monument - Torre Bauer (Emplazada sobre la vereda peatonal de la esquina, orientada al sur)
+            if (bauerSprite != null)
+            {
+                GameObject bauerGO = new GameObject("Town_Monument_TorreBauer");
+                bauerGO.transform.SetParent(townRoot.transform);
+                bauerGO.transform.position = new Vector3(13.2f, 14.5f, 0f);
+                SpriteRenderer bSR = bauerGO.AddComponent<SpriteRenderer>();
+                bSR.sprite = bauerSprite;
+                bSR.sortingOrder = 8;
+
+                var bCol = bauerGO.AddComponent<BoxCollider2D>();
+                bCol.size = new Vector2(2.8f, 1.6f);
+                bCol.offset = new Vector2(0f, -3.2f);
+            }
+
+            // Pileta Monumental de Gabriela Mistral (En el centro de la Plaza de Armas)
+            if (fountainSprite != null)
+            {
+                GameObject fountainGO = new GameObject("Town_Fountain_Mistral");
+                fountainGO.transform.SetParent(townRoot.transform);
+                fountainGO.transform.position = new Vector3(26.5f, 0f, 0f);
+                SpriteRenderer fSR = fountainGO.AddComponent<SpriteRenderer>();
+                fSR.sprite = fountainSprite;
+                fSR.sortingOrder = 4;
+
+                var fCol = fountainGO.AddComponent<BoxCollider2D>();
+                fCol.size = new Vector2(4.5f, 2.2f);
+                fCol.offset = new Vector2(0f, -0.4f);
+            }
+
+            // Árboles de Pimiento Patrimoniales de Vicuña (Schinus molle) dentro de la Plaza de Armas
+            if (pepperTreeSprite != null)
+            {
+                GameObject treeNorth = new GameObject("Town_PepperTree_North");
+                treeNorth.transform.SetParent(townRoot.transform);
+                treeNorth.transform.position = new Vector3(25.5f, 7.5f, 0f);
+                SpriteRenderer tnSR = treeNorth.AddComponent<SpriteRenderer>();
+                tnSR.sprite = pepperTreeSprite;
+                tnSR.sortingOrder = 9;
+
+                var tnCol = treeNorth.AddComponent<BoxCollider2D>();
+                tnCol.size = new Vector2(1.2f, 0.8f);
+                tnCol.offset = new Vector2(0f, -2.4f);
+
+                GameObject treeSouth = new GameObject("Town_PepperTree_South");
+                treeSouth.transform.SetParent(townRoot.transform);
+                treeSouth.transform.position = new Vector3(25.5f, -7.5f, 0f);
+                SpriteRenderer tsSR = treeSouth.AddComponent<SpriteRenderer>();
+                tsSR.sprite = pepperTreeSprite;
+                tsSR.sortingOrder = 9;
+
+                var tsCol = treeSouth.AddComponent<BoxCollider2D>();
+                tsCol.size = new Vector2(1.2f, 0.8f);
+                tsCol.offset = new Vector2(0f, -2.4f);
+            }
+
+            // Colonial Wrought-Iron & Teak Plaza Benches along the sidewalk
+            if (benchSprite != null)
+            {
+                GameObject benchNorth = new GameObject("Town_PlazaBench_North");
+                benchNorth.transform.SetParent(townRoot.transform);
+                benchNorth.transform.position = new Vector3(10.8f, 5.5f, 0f);
+                SpriteRenderer bnSR = benchNorth.AddComponent<SpriteRenderer>();
+                bnSR.sprite = benchSprite;
+                bnSR.sortingOrder = 4;
+
+                var bnCol = benchNorth.AddComponent<BoxCollider2D>();
+                bnCol.size = new Vector2(2.4f, 1.2f);
+                bnCol.offset = new Vector2(0f, -0.2f);
+
+                GameObject benchSouth = new GameObject("Town_PlazaBench_South");
+                benchSouth.transform.SetParent(townRoot.transform);
+                benchSouth.transform.position = new Vector3(10.8f, -1.5f, 0f);
+                SpriteRenderer bsSR = benchSouth.AddComponent<SpriteRenderer>();
+                bsSR.sprite = benchSprite;
+                bsSR.sortingOrder = 4;
+
+                var bsCol = benchSouth.AddComponent<BoxCollider2D>();
+                bsCol.size = new Vector2(2.4f, 1.2f);
+                bsCol.offset = new Vector2(0f, -0.2f);
+            }
+
+            // Colonial Wrought-Iron Lampposts of Vicuña along Sidewalk and Plaza
             if (lampSprite != null)
             {
                 GameObject lamp1 = new GameObject("Town_StreetLamp_North");
@@ -869,15 +1109,72 @@ namespace VillaDelChef.EditorTools
                 l1SR.sprite = lampSprite;
                 l1SR.sortingOrder = 5;
 
-                GameObject lamp2 = new GameObject("Town_StreetLamp_South");
+                GameObject lamp2 = new GameObject("Town_StreetLamp_Center");
                 lamp2.transform.SetParent(townRoot.transform);
-                lamp2.transform.position = new Vector3(10.2f, -5f, 0f);
+                lamp2.transform.position = new Vector3(10.2f, 2f, 0f);
                 SpriteRenderer l2SR = lamp2.AddComponent<SpriteRenderer>();
                 l2SR.sprite = lampSprite;
                 l2SR.sortingOrder = 5;
+
+                GameObject lamp3 = new GameObject("Town_StreetLamp_South");
+                lamp3.transform.SetParent(townRoot.transform);
+                lamp3.transform.position = new Vector3(10.2f, -5f, 0f);
+                SpriteRenderer l3SR = lamp3.AddComponent<SpriteRenderer>();
+                l3SR.sprite = lampSprite;
+                l3SR.sortingOrder = 5;
+
+                GameObject lampBauer = new GameObject("Town_StreetLamp_TorreBauer");
+                lampBauer.transform.SetParent(townRoot.transform);
+                lampBauer.transform.position = new Vector3(15.5f, 10.5f, 0f);
+                SpriteRenderer lbSR = lampBauer.AddComponent<SpriteRenderer>();
+                lbSR.sprite = lampSprite;
+                lbSR.sortingOrder = 5;
             }
 
-            // Parked Blue Delivery Van (ChefVille Photo 4 icon) along the curb
+            // Pircas Tradicionales de Piedra del Elqui
+            if (pircaSprite != null)
+            {
+                GameObject pircaNorth = new GameObject("Decor_Pirca_NorthEast");
+                pircaNorth.transform.SetParent(townRoot.transform);
+                pircaNorth.transform.position = new Vector3(7.2f, 15.5f, 0f);
+                SpriteRenderer pnSR = pircaNorth.AddComponent<SpriteRenderer>();
+                pnSR.sprite = pircaSprite;
+                pnSR.sortingOrder = 2;
+
+                GameObject pircaWest = new GameObject("Decor_Pirca_NorthWest");
+                pircaWest.transform.SetParent(townRoot.transform);
+                pircaWest.transform.position = new Vector3(-7.5f, 15.5f, 0f);
+                SpriteRenderer pwSR = pircaWest.AddComponent<SpriteRenderer>();
+                pwSR.sprite = pircaSprite;
+                pwSR.sortingOrder = 2;
+            }
+
+            // Macetones de Greda con Buganvilias Fucsias del Elqui
+            if (planterSprite != null)
+            {
+                GameObject pl1 = new GameObject("Decor_Planter_Entrance_Left");
+                pl1.transform.SetParent(townRoot.transform);
+                pl1.transform.position = new Vector3(-2.8f, 3.6f, 0f);
+                SpriteRenderer pl1SR = pl1.AddComponent<SpriteRenderer>();
+                pl1SR.sprite = planterSprite;
+                pl1SR.sortingOrder = 5;
+
+                GameObject pl2 = new GameObject("Decor_Planter_Entrance_Right");
+                pl2.transform.SetParent(townRoot.transform);
+                pl2.transform.position = new Vector3(2.8f, 3.6f, 0f);
+                SpriteRenderer pl2SR = pl2.AddComponent<SpriteRenderer>();
+                pl2SR.sprite = planterSprite;
+                pl2SR.sortingOrder = 5;
+
+                GameObject pl3 = new GameObject("Decor_Planter_Sidewalk");
+                pl3.transform.SetParent(townRoot.transform);
+                pl3.transform.position = new Vector3(10.2f, -8.5f, 0f);
+                SpriteRenderer pl3SR = pl3.AddComponent<SpriteRenderer>();
+                pl3SR.sprite = planterSprite;
+                pl3SR.sortingOrder = 5;
+            }
+
+            // Parked Blue Delivery Van along the curb
             if (truckSprite != null)
             {
                 GameObject truckGO = new GameObject("Town_DeliveryTruck");
@@ -897,7 +1194,7 @@ namespace VillaDelChef.EditorTools
             {
                 GameObject binGO = new GameObject("Town_TrashBin");
                 binGO.transform.SetParent(townRoot.transform);
-                binGO.transform.position = new Vector3(10.6f, -9f, 0f);
+                binGO.transform.position = new Vector3(10.6f, -11f, 0f);
                 SpriteRenderer bSR = binGO.AddComponent<SpriteRenderer>();
                 bSR.sprite = binSprite;
                 bSR.sortingOrder = 3;
@@ -1013,23 +1310,81 @@ namespace VillaDelChef.EditorTools
                 }
             }
 
-            // 2. Kitchen Stations & Appliances (Integrated visible kitchen layout)
-            GameObject stationsRoot = new GameObject("--- KITCHEN STATIONS & APPLIANCES ---");
-            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(11, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png");
-            SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(14, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png");
-            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(8, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png");
-            SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(17, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_industrial.png");
-            SpawnEditorCookingStation(stationsRoot, "Freidora Profesional", "station_freidora", StationType.Freidora, new Vector2Int(11, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_fryer_basket.png");
-            SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(20, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_microwave.png");
-            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(23, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png");
-            SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(23, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_freezer.png");
+            // 2. Kitchen Partition Walls & Swinging Door (Separating Kitchen from Dining Room)
+            Sprite kitchenWallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/wall_kitchen_partition.png");
+            Sprite kitchenDoorClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png");
+            Sprite kitchenDoorOpenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_open.png");
 
-            // Delivery Counter (Service pass between dining room and kitchen)
-            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(15, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            // Left Wall Partition (x: 8..11, y: 6 -> width 4, height 1)
+            if (kitchenWallSprite != null)
+            {
+                GameObject kwL = new GameObject("Wall_Kitchen_Partition_Left");
+                kwL.transform.SetParent(floorRoot.transform);
+                kwL.transform.position = GridToWorldEditor(new Vector2Int(8, 6), 4, 1);
+                SpriteRenderer kwLSR = kwL.AddComponent<SpriteRenderer>();
+                kwLSR.sprite = kitchenWallSprite;
+                kwLSR.drawMode = SpriteDrawMode.Tiled;
+                kwLSR.size = new Vector2(4f, 1f);
+                kwLSR.sortingOrder = 3;
+                var kwLCol = kwL.AddComponent<BoxCollider2D>();
+                kwLCol.size = new Vector2(4f, 1f);
 
-            // Mesa de Crafteo / Amasado en la cocina para preparación inmediata
-            Sprite doughKitchenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
-            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(18, 6), doughKitchenSprite);
+                // Right Wall Partition (x: 18..23, y: 6 -> width 6, height 1)
+                GameObject kwR = new GameObject("Wall_Kitchen_Partition_Right");
+                kwR.transform.SetParent(floorRoot.transform);
+                kwR.transform.position = GridToWorldEditor(new Vector2Int(18, 6), 6, 1);
+                SpriteRenderer kwRSR = kwR.AddComponent<SpriteRenderer>();
+                kwRSR.sprite = kitchenWallSprite;
+                kwRSR.drawMode = SpriteDrawMode.Tiled;
+                kwRSR.size = new Vector2(6f, 1f);
+                kwRSR.sortingOrder = 3;
+                var kwRCol = kwR.AddComponent<BoxCollider2D>();
+                kwRCol.size = new Vector2(6f, 1f);
+            }
+
+            // Kitchen Swinging Door with DoorController (x: 12, y: 6 -> width 1.0, height 2.0)
+            if (kitchenDoorClosedSprite != null)
+            {
+                GameObject kDoor = new GameObject("Door_Kitchen");
+                kDoor.transform.SetParent(floorRoot.transform);
+                kDoor.transform.position = GridToWorldEditor(new Vector2Int(12, 6), 1, 1) + new Vector3(0f, 0.5f, 0f);
+                SpriteRenderer kdSR = kDoor.AddComponent<SpriteRenderer>();
+                kdSR.sprite = kitchenDoorClosedSprite;
+                kdSR.sortingOrder = 4;
+
+                var dCtrl = kDoor.AddComponent<DoorController>();
+                dCtrl.spriteClosed = kitchenDoorClosedSprite;
+                dCtrl.spriteOpen = kitchenDoorOpenSprite;
+                dCtrl.sfxDoorOpen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_open.wav");
+                dCtrl.sfxDoorClose = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_close.wav");
+
+                var dCol = kDoor.GetComponent<BoxCollider2D>();
+                if (dCol == null) dCol = kDoor.AddComponent<BoxCollider2D>();
+                dCol.isTrigger = true;
+                dCol.size = new Vector2(1.4f, 2.0f);
+            }
+
+            // 2b. Kitchen Stations, Professional Furniture & Wall Shelves
+            GameObject stationsRoot = new GameObject("--- KITCHEN STATIONS & FURNITURE ---");
+
+            // Wall Shelves mounted on North Wall (Spices, oils, copper pot rack)
+            SpawnEditorWallShelf(stationsRoot, "Shelf_Spices", new Vector3(0f, -6.8f, 0f), "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_shelf_spices.png");
+            SpawnEditorWallShelf(stationsRoot, "Shelf_PotRack", new Vector3(3.0f, -6.8f, 0f), "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_rack_pots.png");
+
+            // Starter Cooking Line (Row y=2: back wall line - wide free aisle)
+            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(9, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png");
+            SpawnEditorCookingStation(stationsRoot, "Fregadero Doble", "station_fregadero", StationType.Fregadero, new Vector2Int(12, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_sink_double.png");
+            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(15, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png");
+            SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(18, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png");
+            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(21, 2), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png");
+
+            // Professional Stainless Steel Chef's Island (Center row y=4: Drawers + Prep Worktable + Storage Cabinet)
+            SpawnEditorKitchenCounter(stationsRoot, "Counter_Steel_Drawers", new Vector2Int(13, 4), "Assets/_Projet/Art/Furniture/Kitchen/Counters/counter_kitchen_steel_drawers.png");
+            SpawnEditorCookingStation(stationsRoot, "Mesa de Preparación", "counter_prep", StationType.MesaPreparacion, new Vector2Int(15, 4), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            SpawnEditorKitchenCounter(stationsRoot, "Counter_Steel_Cabinet", new Vector2Int(17, 4), "Assets/_Projet/Art/Furniture/Kitchen/Counters/counter_kitchen_steel_cabinet.png");
+
+            // Delivery Counter (Service pass between dining room and kitchen, x: 15..17, y: 6)
+            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(15, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/counter_service_steel.png");
 
             // 3. Dining Tables & Chairs
             GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
@@ -1043,29 +1398,29 @@ namespace VillaDelChef.EditorTools
             SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
             SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
 
-            // 4. Exterior & Farming
+            // 4. Exterior & Farming (Dedicated Chef's Garden in West Patio - zero wall overlap)
             GameObject exteriorRoot = new GameObject("--- EXTERIOR & FARMING ---");
             Sprite plotSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Crops/crop_plot.png");
             FurnitureSO plotSO = Resources.Load<FurnitureSO>("Furniture/crop_plot");
             CropSO cropStrawberry = Resources.Load<CropSO>("Crops/crop_strawberry");
-            CropSO cropPotato = Resources.Load<CropSO>("Crops/crop_potato");
+            CropSO cropPotato = Resources.Load<CropSO>("Crops/crop_tomate");
 
-            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(8, 17), plotSprite, cropStrawberry);
-            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(10, 17), plotSprite, cropPotato);
-            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(18, 17), plotSprite, null);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 8), plotSprite, null);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 11), plotSprite, null);
+            SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 14), plotSprite, null);
 
-            // Crafting Stations (Relocated to dedicated exterior workshop patio on the left, leaving the doorway clear)
+            // Crafting Stations (Relocated to west garden boundary, leaving the entire central walkway open)
             Sprite millSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Kitchen/station_mill.png");
             Sprite procSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
             Sprite doughSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(4, 16), millSprite);
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(4, 13), procSprite);
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(4, 10), doughSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(1, 14), millSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(1, 11), procSprite);
+            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(1, 8), doughSprite);
 
             // Grand Restaurant Entrance (Archway, Double Swinging Doors, and Cobblestone Threshold)
             Sprite archSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/arch_restaurant_entrance.png");
             Sprite doorsSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/door_restaurant_double.png");
-            Sprite cobblestoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png");
+            cobblestoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_cobblestone.png") ?? cobblestoneSprite;
 
             // Cobblestone Walkway connecting Market Boulevard (y=19) to Restaurant Entrance (y=16)
             if (cobblestoneSprite != null)
@@ -1109,9 +1464,11 @@ namespace VillaDelChef.EditorTools
             }
 
 
-            // Specialist Vendor Buildings at y = 20
-            Sprite stallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/shop_market_stall.png");
-            SpawnEditorVendorBuildings(exteriorRoot, stallSprite);
+            // Continuous Colonial Street Facades along Gabriela Mistral & Terral
+            SpawnEditorStreetFacades(exteriorRoot);
+
+            // Specialist Vendor Buildings at y = 20 (Individualized storefronts for all 7 merchants)
+            SpawnEditorVendorBuildings(exteriorRoot);
 
             // Expansion Signs
             SpawnEditorExpansionSigns(exteriorRoot);
@@ -1126,7 +1483,7 @@ namespace VillaDelChef.EditorTools
                 GameObject playerGO = new GameObject("PlayerAvatar_Chef");
                 playerGO.tag = "Player";
                 playerGO.transform.SetParent(charactersRoot.transform);
-                playerGO.transform.position = new Vector3(-0.5f, -6.2f, 0f);
+                playerGO.transform.position = new Vector3(0f, -7.5f, 0f);
                 SpriteRenderer pSR = playerGO.AddComponent<SpriteRenderer>();
                 pSR.sortingOrder = 6;
 
@@ -1146,10 +1503,22 @@ namespace VillaDelChef.EditorTools
             {
                 GameObject workerGO = new GameObject("Worker_Tomas");
                 workerGO.transform.SetParent(charactersRoot.transform);
-                workerGO.transform.position = new Vector3(1.5f, -6.2f, 0f);
+                workerGO.transform.position = new Vector3(2.5f, -7.5f, 0f);
+
+                float wHeight = workerSprite.rect.height / workerSprite.pixelsPerUnit;
+                float wScale = 1.20f / Mathf.Max(0.1f, wHeight);
+                workerGO.transform.localScale = new Vector3(wScale, wScale, 1f);
+
                 SpriteRenderer wSR = workerGO.AddComponent<SpriteRenderer>();
                 wSR.sprite = workerSprite;
                 wSR.sortingOrder = 6;
+
+                var wc = workerGO.AddComponent<Workers.WorkerController>();
+                wc.workerData = Resources.Load<WorkerSO>("Workers/worker_tomas") ?? ScriptableObject.CreateInstance<WorkerSO>();
+                wc.workerData.workerID = "worker_tomas";
+                wc.workerData.workerName = "Tomas el Ayudante";
+                wc.workerData.characterSprite = workerSprite;
+                workerGO.AddComponent<Characters.CharacterAppearanceController>();
             }
         }
 
@@ -1164,8 +1533,12 @@ namespace VillaDelChef.EditorTools
             if (sp != null) sr.sprite = sp;
             sr.sortingOrder = 2;
 
+            // Escala unificada idéntica a las mesas (PPU = 32, escala 1.0)
+            go.transform.localScale = Vector3.one;
+
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2f, 2f);
+            col.size = new Vector2(1.2f, 0.8f);
+            col.offset = new Vector2(0f, -0.3f);
 
             var furnSO = Resources.Load<FurnitureSO>($"Furniture/{soId}");
             var stationSO = Resources.Load<StationSO>($"Stations/station_{type.ToString().ToLower()}");
@@ -1204,6 +1577,33 @@ namespace VillaDelChef.EditorTools
             }
         }
 
+        private static void SpawnEditorWallShelf(GameObject parent, string name, Vector3 pos, string spritePath)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent.transform);
+            go.transform.position = pos;
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            if (sp != null) sr.sprite = sp;
+            sr.sortingOrder = 5;
+            go.transform.localScale = Vector3.one;
+        }
+
+        private static void SpawnEditorKitchenCounter(GameObject parent, string name, Vector2Int gridPos, string spritePath)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent.transform);
+            go.transform.position = GridToWorldEditor(gridPos, 1, 1);
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            if (sp != null) sr.sprite = sp;
+            sr.sortingOrder = 2;
+            go.transform.localScale = Vector3.one;
+
+            BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(1f, 1f);
+        }
+
         private static void SpawnEditorDeliveryCounter(GameObject parent, string soId, Vector2Int gridPos, string spritePath)
         {
             GameObject go = new GameObject("DeliveryCounter");
@@ -1215,8 +1615,11 @@ namespace VillaDelChef.EditorTools
             if (sp != null) sr.sprite = sp;
             sr.sortingOrder = 2;
 
+            go.transform.localScale = new Vector3(0.60f, 0.60f, 1f);
+
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(3f, 1f);
+            col.size = new Vector2(2.2f, 0.9f);
+            col.offset = new Vector2(0f, -0.1f);
 
             DeliveryCounter counter = go.AddComponent<DeliveryCounter>();
             counter.gridPosition = gridPos;
@@ -1228,45 +1631,61 @@ namespace VillaDelChef.EditorTools
             GameObject tableGO = new GameObject($"Table_{gridPos.x}_{gridPos.y}");
             tableGO.transform.SetParent(parent.transform);
             tableGO.transform.position = GridToWorldEditor(gridPos, 2, 2);
+            tableGO.transform.localScale = Vector3.one;
 
             SpriteRenderer sr = tableGO.AddComponent<SpriteRenderer>();
             sr.sprite = tableSprite;
             sr.sortingOrder = 2;
 
             BoxCollider2D col = tableGO.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2f, 2f);
+            col.size = new Vector2(1.8f, 1.8f);
 
             Table table = tableGO.AddComponent<Table>();
             table.gridPosition = gridPos;
             table.furnitureData = tableSO;
 
-            // Left chair
-            Vector2Int leftPos = new Vector2Int(gridPos.x - 1, gridPos.y);
-            GameObject cLeft = new GameObject("Chair_Left");
-            cLeft.transform.SetParent(tableGO.transform);
-            cLeft.transform.position = GridToWorldEditor(leftPos, 1, 1);
-            SpriteRenderer srL = cLeft.AddComponent<SpriteRenderer>();
-            srL.sprite = chairSprite;
-            srL.sortingOrder = 1;
-            Chair chair1 = cLeft.AddComponent<Chair>();
-            chair1.attachedTable = table;
-            chair1.gridPosition = leftPos;
-            chair1.furnitureData = chairSO;
-            table.chairs.Add(chair1);
+            // Cargar variantes canónicas de sprites de sillas según orientación
+            Sprite chairBackSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood_back.png") ?? chairSprite;
+            Sprite chairSideSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood_side.png") ?? chairSprite;
 
-            // Right chair
-            Vector2Int rightPos = new Vector2Int(gridPos.x + 2, gridPos.y);
-            GameObject cRight = new GameObject("Chair_Right");
-            cRight.transform.SetParent(tableGO.transform);
-            cRight.transform.position = GridToWorldEditor(rightPos, 1, 1);
-            SpriteRenderer srR = cRight.AddComponent<SpriteRenderer>();
-            srR.sprite = chairSprite;
-            srR.sortingOrder = 1;
-            Chair chair2 = cRight.AddComponent<Chair>();
-            chair2.attachedTable = table;
-            chair2.gridPosition = rightPos;
-            chair2.furnitureData = chairSO;
-            table.chairs.Add(chair2);
+            // 1. Silla Sur (Abajo de la mesa, mirando hacia la mesa / Norte)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_South", new Vector2Int(gridPos.x, gridPos.y - 1), new Vector3(0f, -1.20f, 0f), chairBackSprite, false, 3);
+
+            // 2. Silla Norte (Arriba de la mesa, mirando hacia la mesa / Sur)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_North", new Vector2Int(gridPos.x, gridPos.y + 2), new Vector3(0f, 1.20f, 0f), chairSprite, false, 1);
+
+            // 3. Silla Oeste (Izquierda de la mesa, mirando al Este)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_West", new Vector2Int(gridPos.x - 1, gridPos.y), new Vector3(-1.20f, 0f, 0f), chairSideSprite, false, 2);
+
+            // 4. Silla Este (Derecha de la mesa, mirando al Oeste)
+            SpawnSingleChair(tableGO, table, chairSO, "Chair_East", new Vector2Int(gridPos.x + 2, gridPos.y), new Vector3(1.20f, 0f, 0f), chairSideSprite, true, 2);
+        }
+
+        private static void SpawnSingleChair(GameObject tableGO, Table table, FurnitureSO chairSO, string name, Vector2Int gridPos, Vector3 localOffset, Sprite sprite, bool flipX, int sortingOrder)
+        {
+            GameObject cGO = new GameObject(name);
+            cGO.transform.SetParent(tableGO.transform, false);
+            cGO.transform.localPosition = localOffset;
+            cGO.transform.localScale = Vector3.one;
+
+            SpriteRenderer sr = cGO.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.flipX = flipX;
+            sr.sortingOrder = sortingOrder;
+
+            BoxCollider2D col = cGO.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(0.8f, 0.8f);
+
+            GameObject sitPosGO = new GameObject("SitPosition");
+            sitPosGO.transform.SetParent(cGO.transform, false);
+            sitPosGO.transform.localPosition = Vector3.zero;
+
+            Chair chair = cGO.AddComponent<Chair>();
+            chair.attachedTable = table;
+            chair.gridPosition = gridPos;
+            chair.furnitureData = chairSO;
+            chair.sitPosition = sitPosGO.transform;
+            table.chairs.Add(chair);
         }
 
         private static void SpawnEditorCropPlot(GameObject parent, FurnitureSO plotSO, Vector2Int gridPos, Sprite plotSprite, CropSO initialCrop)
@@ -1276,11 +1695,14 @@ namespace VillaDelChef.EditorTools
             go.transform.position = GridToWorldEditor(gridPos, 2, 2);
 
             SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = plotSprite;
+            if (plotSprite != null) sr.sprite = plotSprite;
             sr.sortingOrder = 1;
 
+            go.transform.localScale = new Vector3(0.85f, 0.85f, 1f);
+
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2f, 2f);
+            col.size = new Vector2(1.6f, 1.6f);
+            col.isTrigger = true;
 
             GameObject plantLayer = new GameObject("PlantVisual");
             plantLayer.transform.SetParent(go.transform);
@@ -1321,32 +1743,154 @@ namespace VillaDelChef.EditorTools
             station.furnitureData = Resources.Load<FurnitureSO>($"Furniture/station_{type.ToString().ToLower()}");
         }
 
-        private static void SpawnEditorVendorBuildings(GameObject parent, Sprite stallSprite)
+        private static void SpawnEditorStreetFacades(GameObject parent)
+        {
+            Sprite facadeTerral = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_hotel_terral_left.png");
+            Sprite facadeComercio = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png");
+
+            // Hilera continua de fachadas coloniales de adobe elquino detrás de los puestos de Gabriela Mistral (worldY = 12.5f)
+            float facadesY = 12.5f;
+
+            if (facadeTerral != null)
+            {
+                // Casona 1 (Extremo Oeste de la cuadra)
+                GameObject f1 = new GameObject("Facade_HotelTerral_West");
+                f1.transform.SetParent(parent.transform);
+                f1.transform.position = new Vector3(-14.5f, facadesY, 0f);
+                SpriteRenderer sr1 = f1.AddComponent<SpriteRenderer>();
+                sr1.sprite = facadeTerral;
+                sr1.sortingOrder = 3;
+
+                // Casona 3 (Pueblito de Artesanos Central)
+                GameObject f3 = new GameObject("Facade_PueblitoArtesanos_Center");
+                f3.transform.SetParent(parent.transform);
+                f3.transform.position = new Vector3(-2.5f, facadesY, 0f);
+                SpriteRenderer sr3 = f3.AddComponent<SpriteRenderer>();
+                sr3.sprite = facadeTerral;
+                sr3.sortingOrder = 3;
+
+                // Casona 5 (Esquina Calle Gabriela Mistral / San Martín)
+                GameObject f5 = new GameObject("Facade_Casona_MistralCorner");
+                f5.transform.SetParent(parent.transform);
+                f5.transform.position = new Vector3(9.5f, facadesY, 0f);
+                SpriteRenderer sr5 = f5.AddComponent<SpriteRenderer>();
+                sr5.sprite = facadeTerral;
+                sr5.sortingOrder = 3;
+            }
+
+            if (facadeComercio != null)
+            {
+                // Casona 2 (Comercio Centro-Oeste)
+                GameObject f2 = new GameObject("Facade_Comercio_CenterWest");
+                f2.transform.SetParent(parent.transform);
+                f2.transform.position = new Vector3(-8.5f, facadesY, 0f);
+                SpriteRenderer sr2 = f2.AddComponent<SpriteRenderer>();
+                sr2.sprite = facadeComercio;
+                sr2.sortingOrder = 3;
+
+                // Casona 4 (Comercio Centro-Este)
+                GameObject f4 = new GameObject("Facade_Comercio_CenterEast");
+                f4.transform.SetParent(parent.transform);
+                f4.transform.position = new Vector3(3.5f, facadesY, 0f);
+                SpriteRenderer sr4 = f4.AddComponent<SpriteRenderer>();
+                sr4.sprite = facadeComercio;
+                sr4.sortingOrder = 3;
+            }
+        }
+
+        private static void SpawnEditorVendorBuildings(GameObject parent)
         {
             var shops = new[]
             {
-                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(1, 20), minLevel = 2 },
-                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(5, 20), minLevel = 1 },
-                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(9, 20), minLevel = 1 },
-                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(13, 20), minLevel = 1 },
-                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(17, 20), minLevel = 3 },
-                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(21, 20), minLevel = 2 },
-                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(25, 20), minLevel = 2 }
+                // Flanco Poniente (Oeste) del restaurante (Abastecimiento primario: Pescadería, Verdulería, Carnicería)
+                new { 
+                    id = "shop_marina", 
+                    name = "Pescadería Costa & Río de Lucas y Marina", 
+                    npcId = "npc_marina", 
+                    worldPos = new Vector3(-13.5f, 7.5f, 0f),
+                    gridPos = new Vector2Int(1, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_pescaderia_lucas.png",
+                    minLevel = 2 
+                },
+                new { 
+                    id = "shop_elena", 
+                    name = "La Huertina del Elqui de Elena", 
+                    npcId = "npc_elena", 
+                    worldPos = new Vector3(-9.0f, 7.5f, 0f),
+                    gridPos = new Vector2Int(5, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png",
+                    minLevel = 1 
+                },
+                new { 
+                    id = "shop_bruno", 
+                    name = "Carnicería San Martín de Bruno", 
+                    npcId = "npc_bruno", 
+                    worldPos = new Vector3(-4.5f, 7.5f, 0f),
+                    gridPos = new Vector2Int(9, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_carniceria_bruno.png",
+                    minLevel = 1 
+                },
+
+                // [CENTRO: Portal de Entrada con Puertas Dobles del Restaurante en x = 0.0f, y = 7.0f]
+
+                // Flanco Oriente (Este) del restaurante (Condimentos, Panadería, Quesería, Bazar)
+                new { 
+                    id = "shop_condimentos", 
+                    name = "Especias y Condimentos del Valle", 
+                    npcId = "npc_condimentos", 
+                    worldPos = new Vector3(4.5f, 7.5f, 0f),
+                    gridPos = new Vector2Int(17, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png",
+                    minLevel = 1 
+                },
+                new { 
+                    id = "shop_tomas", 
+                    name = "Panadería La Espiga de Tomás", 
+                    npcId = "npc_tomas", 
+                    worldPos = new Vector3(9.0f, 7.5f, 0f),
+                    gridPos = new Vector2Int(21, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_panaderia_tomas.png",
+                    minLevel = 1 
+                },
+                new { 
+                    id = "shop_sofia", 
+                    name = "Quesería Cordillerana de Sofía", 
+                    npcId = "npc_sofia", 
+                    worldPos = new Vector3(13.5f, 7.5f, 0f),
+                    gridPos = new Vector2Int(25, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png",
+                    minLevel = 2 
+                },
+                new { 
+                    id = "shop_amelia", 
+                    name = "Bazar Gastronómico de Amelia", 
+                    npcId = "npc_amelia", 
+                    worldPos = new Vector3(18.0f, 7.5f, 0f),
+                    gridPos = new Vector2Int(29, 19), 
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_bazar_amelia.png",
+                    minLevel = 3 
+                }
             };
 
             foreach (var s in shops)
             {
                 GameObject shopGO = new GameObject(s.name);
                 shopGO.transform.SetParent(parent.transform);
-                shopGO.transform.position = GridToWorldEditor(s.pos, 3, 2);
+                shopGO.transform.position = s.worldPos;
 
                 SpriteRenderer sr = shopGO.AddComponent<SpriteRenderer>();
-                if (stallSprite != null) sr.sprite = stallSprite;
+                Sprite storeSp = AssetDatabase.LoadAssetAtPath<Sprite>(s.spritePath);
+                if (storeSp != null) sr.sprite = storeSp;
+                sr.sortingOrder = 3;
+
+                BoxCollider2D col = shopGO.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(3.8f, 2.5f);
+                col.offset = new Vector2(0f, 1.25f);
 
                 NPCSO npc = Resources.Load<NPCSO>($"NPC/{s.npcId}");
                 VendorBuilding vb = shopGO.AddComponent<VendorBuilding>();
                 vb.stallRenderer = sr;
-                vb.Setup(s.id, s.name, npc, s.pos, stallSprite, s.minLevel);
+                vb.Setup(s.id, s.name, npc, s.gridPos, storeSp, s.minLevel);
             }
         }
 

@@ -32,6 +32,9 @@ namespace VillaDelChef.Save
         public float totalTimer;
         public bool isCooking;
         public bool isReadyToCollect;
+        public bool isBurnt;
+        public float readyElapsed;
+        public float collectionGraceSeconds;
         public long startTimestampSeconds;
         public long finishTimestampSeconds;
     }
@@ -44,6 +47,17 @@ namespace VillaDelChef.Save
         public float dressingTipBonus;
         public float heatLevel = 1.0f;
         public int slotIndex;
+        public bool kitchenMasteryCredited;
+    }
+
+    [Serializable]
+    public class RecipeMasteryEntry
+    {
+        public string recipeID;
+        public int completedBatches;
+        public int successfulServings;
+        public int preparationCount;
+        public int masteryStars;
     }
 
     [Serializable]
@@ -55,6 +69,7 @@ namespace VillaDelChef.Save
         public string cropID;
         public long plantTimestampSeconds;
         public bool isPlanted;
+        public bool isFertilized;
     }
 
     [Serializable]
@@ -85,11 +100,15 @@ namespace VillaDelChef.Save
     {
         public string stationID;
         public string stationType;
+        public float totalDuration;
         public int gridX;
         public int gridY;
         public string currentCraftID;
         public float remainingTime;
         public bool isReadyToCollect;
+        public bool isBurnt;
+        public float readyElapsed;
+        public float collectionGraceSeconds;
         public long craftFinishTimestampSeconds;
         public long craftStartTimestampSeconds;
     }
@@ -106,6 +125,7 @@ namespace VillaDelChef.Save
     [Serializable]
     public class StoredPreparedDishEntry
     {
+        public string storageID;
         public string recipeID;
         public string appliedDressingID;
         public float dressingTipBonus;
@@ -114,6 +134,16 @@ namespace VillaDelChef.Save
         public long storedTimestampSeconds;
     }
 
+    [Serializable]
+    public class ApplianceJobSaveEntry
+    {
+        public int gridX,gridY,kind,action,amount;
+        public string family,operationID,name,inputID,outputID,recipeID;
+        public float totalSeconds;
+        public long finishUtc;
+        public bool isReady;
+        public StoredPreparedDishEntry preparedDish;
+    }
     [Serializable]
     public class PerishableTrackerEntry
     {
@@ -125,13 +155,22 @@ namespace VillaDelChef.Save
     [Serializable]
     public class SaveData
     {
-        public int saveVersion = 4;
+        public int saveVersion = 6;
 
         // Player stats
         public int coins = 250;
         public int experience = 0;
         public int level = 1;
         public int reputation = 10;
+
+        // Day / Night Cycle (15 real minutes per full day)
+        public int currentDay = 1;
+        public float dayTimeSeconds = 337.5f; // 09:00 AM initial time (Pleno Día Soleado)
+
+        // World Clock (Minutes 0..1439, Day 1..N)
+        public int gameTimeMinutes = 540; // 09:00 AM inicial (Pleno Día Soleado)
+        public int gameDay = 1;
+        public List<string> dailyMenuSpecialRecipeIDs = new List<string>();
 
         // Session & Progression State
         public bool hasStartedGame = false;
@@ -154,6 +193,10 @@ namespace VillaDelChef.Save
         // Inventory
         public List<InventoryItemEntry> inventory = new List<InventoryItemEntry>();
 
+        // Phone / VillaPhone
+        public List<VillaDelChef.Phone.PhoneShopOrder> phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
+        public List<VillaDelChef.Phone.PhoneChatMessage> phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
+
         // Food Preservation & Cold Storage
         public List<ColdStorageItemEntry> coldStorageInventory = new List<ColdStorageItemEntry>();
         public List<StoredPreparedDishEntry> storedPreparedDishes = new List<StoredPreparedDishEntry>();
@@ -170,6 +213,8 @@ namespace VillaDelChef.Save
         // Kitchen Live Stations & Delivery Counter
         public List<CookingStationSaveEntry> activeCookingStations = new List<CookingStationSaveEntry>();
         public List<ReadyDishSaveEntry> deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+        public List<ReadyDishSaveEntry> kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+        public List<RecipeMasteryEntry> recipeMastery = new List<RecipeMasteryEntry>();
 
         // Crop plots
         public List<CropPlotData> cropPlots = new List<CropPlotData>();
@@ -181,6 +226,7 @@ namespace VillaDelChef.Save
         public List<VendorSaveData> vendors = new List<VendorSaveData>();
 
         // Crafting stations
+        public List<ApplianceJobSaveEntry> applianceJobs = new List<ApplianceJobSaveEntry>();
         public List<CraftingStationSaveEntry> craftingStations = new List<CraftingStationSaveEntry>();
 
         // Villa Expansions Unlocked
@@ -197,3 +243,4 @@ namespace VillaDelChef.Save
         public float sfxVolume = 1f;
     }
 }
+

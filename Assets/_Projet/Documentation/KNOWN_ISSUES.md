@@ -1511,3 +1511,237 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
 - **Solución**:
   1. Se ajustó la altura a `height = 3` (`yMax = 19`) en `AssetDatabasePopulator.cs`, `exp_crops.asset` y `exp_crafting.asset`.
 - **Estado**: CERRADO Y VERIFICADO (QA Suite R01–R13: 59/59 PASS).
+
+---
+
+### [RESOLVED] Integración Canónica de Maestría Culinaria (5 Estrellas), Seguridad de Porción Extra y Persistencia v5
+- **Causa**:
+  1. Discrepancia histórica entre prototipo de 3 estrellas y el GDD oficial de 5 estrellas.
+  2. Riesgo de duplicación de platos o saturación en mostrador si la porción extra de 3★ no validaba casillas disponibles.
+  3. Desfase en `saveVersion = 4` al carecer de recuento persistente de `successfulServings`.
+- **Solución**:
+  1. Implementado `RecipeMasteryManager.cs` con umbrales `[0, 3, 8, 15, 25, 40]`.
+  2. Verificación estricta en `CookingStation.cs` llamando `DeliveryCounter.Instance.HasSpace()` antes de emitir la porción extra.
+  3. Migración v4 a v5 en `SaveManager.cs` reconstruyendo el piso de servicios a partir de las estrellas existentes y recalculando la maestría oficial.
+- **Estado**: CERRADO Y VERIFICADO (33/33 Mastery Suite Tests Pass, 59/59 R01-R13 Regression Pass).
+- **Fecha**: 2026-10-16.
+
+---
+
+### [RESOLVED] Deficiencia Crítica de Calidad Visual: Árbol de Pimiento Geométrico / Plano — Erradicado y Sustituido por Schinus Molle Centenario HD 3D
+- **Causa**:
+  1. El sprite anterior `decor_arbol_pimiento.png` consistía en una representación geométrica y excesivamente simple (dos elipses verdes planas sobre un tronco recto cilíndrico con líneas verticales y puntos rosados tipo cerdas de cepillo), incumpliendo frontalmente la directiva de calidad cozy y volumen 3D.
+- **Acción Correctiva**:
+  1. El usuario ordenó taxativamente su erradicación y mejora al nivel de calidad canónica del Completo Italiano (*"ese arbol de pimientos esta horrible porfavor dale ese nivel de detalle como se hizo con el completo y documenta porfavor que este tipo de imples en si no la aceptare porfavor"*).
+  2. Se diseñó y renderizó un nuevo `decor_arbol_pimiento.png` en canvas 4x reescalado con Lanczos (2.474 colores únicos degradados), incorporando copa ancha asimétrica con zarcillos llorones (*weeping canopy*), ramas leñosas sinuosas que abrazan el follaje, tronco añoso nudoso con raíces expuestas clavadas al suelo, sombra de oclusión ambiental suave en la base y 14 racimos colgantes de pimienta rosa 3D con destellos especulares.
+  3. Se incorporó formalmente la **Regla 8 en AGENTS.md** con prohibición taxativa e inflexible de introducir cualquier tipo de vegetación o elemento del entorno rudimentario, plano o geométrico.
+  4. Generado y auditado el panel visual de control de calidad: `Assets/_Projet/Documentation/QA/qa_pimiento_tree_overhaul.png`.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-16.
+
+---
+
+### [RESOLVED] Errores Críticos de Interfaz de Cocina (CookStationUI), Desbordamiento de FileIDs en Escena, Fallo de Null-Coalescing en Unity (??) y Triangulación Vectorial
+- **Causa**:
+  1. **Desbordamiento de FileID en `02_Restaurant.unity`**: 36 GameObjects y componentes correspondientes a tiendas y puestos (`Tienda_Pescaderia_Lucas`, `Tienda_Verduleria_Elena`, etc.) fueron serializados con FileIDs entre `9223372036854775907` y `9223372036854775971`, superando el valor máximo representable por un entero de 64 bits con signo (`long.MaxValue = 9223372036854775807`). Esto provocaba que el parser YAML de Unity rechazara la carga de estos componentes con el error `This number overflows internal type`.
+  2. **Uso erróneo del operador `??` en `UnityEngine.Object`**: En C#, el operador null-coalescing (`??`) realiza una comprobación de referencia pura de C# sin invocar la sobrecarga de `operator ==` implementada por Unity. Por ello, llamadas como `GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>()` o `legacy.GetComponent<CanvasGroup>() ?? legacy.AddComponent<CanvasGroup>()` retornaban un envoltorio pseudo-nulo en lugar de instanciar el componente, provocando `MissingComponentException: There is no 'AudioSource' / 'CanvasGroup' attached...` al intentar configurar sus propiedades en `CookingStation.cs`, `MicrowaveStation.cs`, `CookStationUI.cs`, etc.
+  3. **Falta de `CanvasRenderer` en GameObjects UI procedurales**: `KitchenReferenceLayout.Rect()` instanciaba GameObjects con `typeof(RectTransform)` pero sin `typeof(CanvasRenderer)`. Al adjuntar componentes `Mask` o elementos gráficos en `CookStationUI.BuildGuide()` (`PortraitMask`), Unity 6 arrojaba `MissingComponentException: There is no 'CanvasRenderer' attached to...`.
+  4. **Superposición bloqueante del menú de cocina al inicio**: Como consecuencia de las excepciones arrojadas en `BuildReferenceView()`, el flujo de inicialización abortaba antes de ejecutar `view.SetActive(false)`. Los elementos de texto ya instanciados quedaban huérfanos y visibles en pantalla desde el frame 1, mientras que el telón de fondo semitransparente interceptaba todos los toques/clics sin permitir cerrarlo ni interactuar con otras interfaces (como el Huerto o la Mesa de Amasado).
+  5. **Polígono degenerado en gradiente oro estirado por media pantalla**: El algoritmo de triangulación por `ear-clipping` en `KitchenReferenceGraphic.cs` fallaba al procesar los vértices de la flecha de inicio (`StartArrow`, glifo `Arrow`), produciendo índices de triángulos degenerados con coordenadas desfasadas que extendían un gradiente amarillo masivo a través de la pantalla.
+- **Solución y Acciones Implementadas**:
+  1. **Reenumeración de la Escena `02_Restaurant.unity`**: Se remapearon de forma homogénea los 36 FileIDs desbordados y sus 98 referencias cruzadas al rango seguro `920000907..920000971`, validando la eliminación total de desbordamientos con cero colisiones.
+  2. **Erradicación sistemática de `??` en componentes Unity**: Se sustituyeron todas las ocurrencias de `GetComponent<T>() ?? AddComponent<T>()` en `CookingStation.cs`, `MicrowaveStation.cs`, `CookStationUI.cs`, `DoorController.cs`, `UIScrollHelper.cs`, `HelperIntroDialogUI.cs`, `NPCController.cs`, `VendorBuilding.cs`, `DishInstance.cs`, `BuildUI.cs` y `RestaurantSceneSetupEditor.cs` por comprobaciones explícitas `comp = GetComponent<T>(); if (comp == null) comp = gameObject.AddComponent<T>();`.
+  3. **Inyección de `CanvasRenderer` y robustez vectorial**:
+     - `KitchenReferenceLayout.Rect()` ahora crea los GameObjects con `typeof(RectTransform), typeof(CanvasRenderer)`.
+     - `KitchenReferenceGraphic.cs` cuenta con `[RequireComponent(typeof(CanvasRenderer))]`.
+     - Se reemplazó el `ear-clipping` por triangulación directa determinista (shaft quad + head triangle para `Arrow`, dos quads para `Check` y handle + blade para `Spatula`), eliminando por completo cualquier riesgo de polígonos degenerados.
+  4. **Aislamiento y ciclo de vida de `CookStationUI`**:
+     - `view = new GameObject(...)` se desactiva inmediatamente tras crearse (`view.SetActive(false)`).
+     - La construcción en `BuildReferenceView()` está encapsulada en un bloque `try ... finally` garantizando que el modal permanezca cerrado e invisible ante cualquier imprevisto.
+     - Se dotó al recetario de un botón '×' prominente en rojo, cierre al pulsar fuera en la zona oscurecida, cierre con tecla `Escape` y verificación en `Update()` para auto-cerrarse si no hay estación activa interactuando.
+     - `TouchInputManager.HandleTap()` bloquea toques sobre el mundo cuando hay modales abiertos (`CookStationUI`, `CropSelectionUI`, `CraftingUI`, `RecipeMasteryUI`).
+  5. **Despeje de logs en Spawner**: Se ajustó `AmbientCharacterSpawner.cs` de `Debug.LogWarning` a `Debug.Log` para amigos omitidos intencionalmente por frames insuficientes.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor`, 0 desbordamientos en escena).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Reloj de Franja Horaria (DayNightClockUI) Gigante y Desfasado sobre el Mapa del Mundo
+- **Causa**:
+  1. **Asignación a Canvas Erróneo (World Space)**: Al inicializar el reloj en tiempo de ejecución, `RestaurantBootstrap.cs:EnsureDayNightClockUI` utilizaba `FindAnyObjectByType<Canvas>()`. Si el canvas flotante del mundo (`WorldFloatingCanvas`, con `RenderMode.WorldSpace` y `PPU = 16`, instanciado por `FloatingTextManager`) era encontrado primero, el widget del reloj quedaba emparentado a este Canvas de Mundo.
+  2. **Escala Desmesurada sobre el Mapa**: Al estar en un Canvas WorldSpace, las dimensiones de RectTransform (`175 x 65` unidades) se interpretaban como 175 metros en coordenadas de mundo (más de 10 veces el tamaño de la cámara ortográfica), proyectando un texto de hora gigante (`12:00 PM`) y un sol desmesurado flotando directamente sobre las baldosas y calles del restaurante.
+  3. **Falta de Anclaje al TopBar**: El widget no estaba integrado armónicamente dentro del contenedor `TopBar` del HUD superior (donde conviven Nivel, XP, Monedas, Reputación, Apertura y Personal), dejando un espacio vacío a la derecha de la barra superior.
+- **Solución y Acciones Implementadas**:
+  1. **Helper Seguro `GetScreenCanvas()`**:
+     - Se implementó `RestaurantBootstrap.GetScreenCanvas()`, garantizando que cualquier interfaz o modal de pantalla (`CookStationUI`, `VendorUI`, `CraftingUI`, `ExpansionUI`, etc.) filtre rigurosamente cualquier Canvas en modo `WorldSpace` o de nombres auxiliares ("World"), resolviendo exclusivamente el Canvas de pantalla principal o del HUD.
+  2. **Anclaje Preferente en `TopBar`**:
+     - `DayNightClockUI.FindBestParent()` y `EnsureCorrectParent()` detectan automáticamente el contenedor `TopBar` en la jerarquía del HUD.
+     - Se ancló a la derecha del `TopBar`: `anchorMin = (1f, 0.5f)`, `anchorMax = (1f, 0.5f)`, `pivot = (1f, 0.5f)`, `anchoredPosition = (-16f, 0f)`, `sizeDelta = (165f, 44f)`.
+     - Sus dimensiones (44 px de alto) coinciden milimétricamente con todos los demás botones y placas del `TopBar` (`LevelText`, `CoinsText`, `RepText`, `Btn_StaffMenu`).
+  3. **Auto-Reparación Dinámica (Self-Healing)**:
+     - Si en cualquier momento el widget detecta que su padre es nulo, es `WorldSpace` o no es `TopBar` (existiendo éste), se reemparenta de inmediato al `TopBar` de forma limpia.
+  4. **Micro-Diseño Visual y Tipografía Cuidada**:
+     - `iconText`: Ícono solar/lunar centrado a la izquierda (`☀️`, `🌙`, etc.) con tamaño de fuente 18 en área de `28x28`.
+     - `timeText`: Hora formateada (`12:00 PM`) en tamaño 13, negrita, en tono marfil dorado cálido (`#FFF8DC`) en la mitad superior (`anchoredPosition = (38f, 7f)`).
+     - `dayText`: Día e intervalo culinario (`Día 1 • Almuerzo`) en tamaño 10, tono plateado cálido (`#D9D1BF`) en la mitad inferior (`anchoredPosition = (38f, -9f)`).
+     - Fondo `clockBadgeBg`: Sprite 9-slice `ui_button_secondary_9slice` (madera oscura cálida tradicional con biseles y sombra de oclusión).
+  5. **Integración en `HUDController.cs` y Editor Tool**:
+     - `HUDController.Start()` asegura el docking automático en el `TopBar`.
+     - Se añadió herramienta en menú: `Tools > Villa del Chef > UI > Dock Clock Widget in TopBar`.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en compilación).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Puestos Comerciales de Vendedores (Lucas y Sofía), Mesa de Comedor y Farol Desplazados dentro de la Cocina del Restaurante
+- **Causa**:
+  1. **Coordenadas Negativas Invertidas en `02_Restaurant.unity`**: En la escena serializada, los puestos `Carpintería de Lucas` y `Decoraciones y Paisajismo de Sofía` tenían posiciones locales en `(-5.5, -9, 0)` y `(-6.0, -7.0, 0)` respectivamente (coordenadas negativas pertenecientes a la cocina del restaurante, sobre el suelo ajedrezado azul/blanco y las estaciones de cocción), en vez de sus coordenadas canónicas exteriores a lo largo del boulevard peatonal en `(6.5, 9, 0)` y `(10.5, 9, 0)` correspondientes a `gridPosition (21, 20)` y `(25, 20)`.
+  2. **NPCs y Carteles Arrastrados a la Cocina**: Al ser hijos directos de dichos puestos, `NPC_Lucas`, `NPC_Sofia` y sus letreros de madera colgantes flotaban directamente sobre los electrodomésticos de cocina. Asimismo, `NPC_Elena` tenía un offset local anómalo de `(0, -7, 0)` que la proyectaba hacia la cocina.
+  3. **Farol Torre Bauer y Mesa de Comedor en Zona de Cocina**: `Town_StreetLamp_TorreBauer` estaba posicionado en `(0.5, -5.5, 0)` sobre el `DeliveryCounter`, y la mesa `Table_10_12` estaba en `(6.0, -7.0, 0)` sobre las freidoras, en lugar del comedor en `(-5.0, 1.0, 0)`.
+- **Solución y Acciones Implementadas**:
+  1. **Corrección de Coordenadas en `02_Restaurant.unity`**:
+     - `Carpintería de Lucas`: Reubicado de `(-5.5, -9, 0)` a su coordenada exterior oficial en `(6.5, 9, 0)`.
+     - `Decoraciones y Paisajismo de Sofía`: Reubicado de `(-6.0, -7.0, 0)` a su coordenada exterior oficial en `(10.5, 9, 0)`.
+     - `NPC_Elena`: Offset local corregido de `(0, -7, 0)` a `(-0.6, -0.5, 0)` junto a su puesto agrícola.
+     - `NPC_Marina`: Offset local corregido a `(-0.6, -0.5, 0)` junto a su pescadería.
+     - `Table_10_12`: Reubicado de `(6.0, -7.0, 0)` al salón comedor en `(-5.0, 1.0, 0)` en simetría perfecta con las demás mesas.
+     - `Town_StreetLamp_TorreBauer`: Reubicado de `(0.5, -5.5, 0)` a la calle histórica de Torre Bauer en `(15.5, 10.5, 0)`.
+  2. **Auto-Corrección Defensiva en Runtime (`RestaurantBootstrap.cs`)**:
+     - En `RegisterExistingSceneObjects()`, se añadieron validaciones automáticas: si cualquier `VendorBuilding` se detecta con `position.y < 0` (dentro de la cocina), se traslada dinámicamente mediante `GridToWorld` a su celda canónica en el boulevard (`y = 20 -> WorldY = +9.0`).
+     - Misma validación defensiva para mesas de comedor (`Table_10_12`) y faroles urbanos.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en compilación).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Excepción Unity: "Cannot set the parent of the GameObject 'Chair_Right' / 'Chair_Left' while it is being destroyed"
+- **Causa**:
+  1. En `02_Restaurant.unity` y en `RestaurantBootstrap.SpawnTableWithChairs()`, las sillas (`Chair_Left` y `Chair_Right`) se instancian como hijas directas en la jerarquía del transform de la mesa (`tableGO.transform`).
+  2. Al cerrar el modo Play, recargar la escena o destruir una mesa/silla, Unity invoca el ciclo de vida `OnDestroy()` en cada componente `Chair`.
+  3. En `Chair.cs:OnDestroy()`, se llamaba a `attachedTable.UnregisterChair(this)`.
+  4. En `Table.cs:UnregisterChair()`, la línea 94 ejecutaba incondicionalmente:
+     `if (chair.transform.parent == transform) chair.transform.SetParent(transform.parent, true);`
+  5. Unity prohíbe de forma estricta modificar la jerarquía de un `Transform` (`SetParent`) cuando el GameObject ya ha entrado en la fase de destrucción del motor, disparando una excepción en la consola por cada silla hija destruida (8 errores simultáneos en consola).
+- **Solución y Acciones Implementadas**:
+  1. **Propiedad de Estado en `GridObject.cs`**:
+     - Se añadió `public bool IsBeingDestroyed { get; protected set; }`.
+     - En `GridObject.OnDestroy()`, se marca `IsBeingDestroyed = true;` antes de desvincular de la grilla.
+  2. **Sobrecarga y Guardas Defensivas en `Table.cs`**:
+     - `public void UnregisterChair(Chair chair, bool reparent = true)`
+     - `public void UnlinkAllChairs(bool reparent = true)`
+     - Se condicionó el `SetParent` a: `reparent && !chair.IsBeingDestroyed && !this.IsBeingDestroyed && chair.gameObject != null && chair.gameObject.scene.isLoaded`.
+     - En `Table.OnDestroy()`, se ejecuta `UnlinkAllChairs(reparent: false);` para garantizar que la mesa no intente reparentar sillas al ser destruida junto con ellas.
+  3. **Desacoplamiento Limpio en `Chair.cs`**:
+     - En `Chair.OnDestroy()`, se marca `IsBeingDestroyed = true;` y se invoca `attachedTable.UnregisterChair(this, reparent: false);`.
+  4. **Compatibilidad Plena con Modo Construcción (`BuildManager.cs`)**:
+     - Durante el gameplay regular (cuando el jugador desplaza o reorganiza mesas y sillas en el modo construcción), `reparent` permanece en `true` por defecto, preservando la reubicación fluida en la jerarquía sin romper la escena.
+  5. **Registro de Sillas en `RestaurantBootstrap.cs`**:
+     - Se añadieron `BuildManager.Instance?.activeFurniture.Add(chair1);` y `chair2` para que las sillas inicializadas programáticamente queden registradas adecuadamente en la lista de mobiliario activo.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Error CS0103: El nombre 'Active' no existe en ApplianceWorkstation.cs
+- **Causa**:
+  1. Durante la integración de los mesones de electrodomésticos para la cocina, el registro estático de estaciones de sobremesa `Active` no estaba declarado dentro de la clase `ApplianceWorkstation.cs`.
+  2. Provocaba 7 errores de compilación `CS0103` impidiendo cualquier ejecución en Unity.
+- **Solución y Acciones Implementadas**:
+  1. Se declaró `public static readonly List<ApplianceWorkstation> Active = new List<ApplianceWorkstation>();`.
+  2. Se configuraron los hooks de registro (`OnEnable`), desregistro (`OnDisable`) y reinicio estático (`ResetStatics`).
+  3. Compilación verificada con 0 errores y 0 advertencias.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Posibles NullReferenceException y Bloqueo de Toques en Teléfono de la Villa
+- **Causa**:
+  1. `PhoneUIController.cs` accedía al campo `shop` directamente sin garantizar que el servicio estuviera resuelto si la escena cargaba en orden distinto.
+  2. El panel del smartphone deslizante interceptaba toques de ratón y gestos táctiles hacia los personajes y el suelo del restaurante aun estando cerrado.
+  3. La resolución del Canvas UI buscaba únicamente `ScreenSpaceOverlay`, fallando en configuraciones `ScreenSpaceCamera`.
+- **Solución y Acciones Implementadas**:
+  1. Se implementó la propiedad segura `Shop => EnsureShop()` con salvaguardas de listas vacías y null-checks.
+  2. Se incorporó un `CanvasGroup` al teléfono que desactiva `blocksRaycasts` e `interactable` cuando está cerrado o deslizándose.
+  3. Se adaptó la búsqueda de Canvas a la regla canónica del proyecto (`!c.name.Contains("World") && c.renderMode != RenderMode.WorldSpace`).
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Rendimiento de Físicas 2D por Modificación Continua de BoxCollider2D.size en KitchenFurniturePresentation.cs
+- **Causa**:
+  1. `KitchenFurniturePresentation.Refresh()` se invocaba en cada frame dentro de `LateUpdate()`, reconfigurando `box.size` y ensuciando el árbol de colisiones de PhysX 2D innecesariamente.
+- **Solución y Acciones Implementadas**:
+  1. Se agregó un sistema de detección de cambios de estado (`lastSprite`, `lastRot`, `lastCell`).
+  2. Si el sprite, la orientación y el tamaño de la grilla no han cambiado, el método retorna inmediatamente, ahorrando ciclos de CPU críticos en móviles.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Restauración de BGM Ambiental y Cancelación de WebRequests en CustomRadioManager.cs
+- **Causa**:
+  1. Al reproducir la Radio Local, `AudioManager.Instance.musicSource` se pausaba. Si el objeto se destruía o se cambiaba de escena con la radio sonando, la música ambiental del restaurante quedaba pausada indefinidamente.
+  2. Peticiones de red locales en vuelo no se abortaban al descargar una nueva pista.
+- **Solución y Acciones Implementadas**:
+  1. Se implementó `activeWebRequest?.Abort()` para cancelar peticiones previas al cambiar de pista.
+  2. En `OnDestroy()`, se añadió `ResumeGameBGM()` y detención de corrutinas para garantizar que el restaurante nunca quede en silencio accidental.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Error Masivo CS0101 / CS0111 por Descompresión de Carpetas Temporales en `Assets/_Drop/`
+- **Causa Raíz**:
+  1. El compilador de Unity (Roslyn) escanea recursivamente todos los archivos `.cs` situados bajo el árbol de directorios `Assets/` para generar `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+  2. Al descomprimir los archivos `.zip` de maquetas y documentación (`mejora v2.zip` y `Villa_del_Chef_Telefono_Interfaces_y_Plan_Detallado_v2.zip`) dentro de `Assets/_Drop/temp_mejora_v2/` y `Assets/_Drop/temp_telefono_v2/`, quedaron expuestos 43 archivos de código C# que duplicaban clases centrales del proyecto (`CookStationUI`, `CookingStation`, `MicrowaveUI`, `PhoneUIController`, `BuildManager`, `GridObject`, `SaveManager`, `SaveData`, `RecipeManager`, etc.).
+  3. Unity agregó automáticamente tanto las rutas canónicas de `Assets/_Projet/Scripts/` como las de `Assets/_Drop/...` a los proyectos de Visual Studio / Roslyn, originando 576 errores de colisión de tipo (`CS0101`), miembros duplicados (`CS0111`), atributos repetidos (`CS0579`) y ambigüedad de identificadores (`CS0229`).
+- **Solución y Acciones Implementadas**:
+  1. **Aislamiento Fuera del Pipeline de Assets**:
+     - Se trasladaron las carpetas temporales descompromidas fuera del directorio de Unity a la raíz del repositorio en `_Drop_Archive/temp_mejora_v2` y `_Drop_Archive/temp_telefono_v2`.
+     - Se eliminaron los metadatos correspondientes (`.meta`) dentro de `Assets/_Drop/`.
+     - Todos los documentos Word (`.docx`), manuales, tablas (`.csv`), parches (`.patch`) e imágenes permanecen intactos y accesibles en `_Drop_Archive/` sin interferir con el motor de Unity.
+  2. **Depuración de `.csproj`**:
+     - Se filtraron y eliminaron las entradas `<Compile Include="Assets\_Drop\..."/>` en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+  3. **Verificación de Compilación**:
+     - Ejecución de `dotnet build` confirmando **0 errores y 0 advertencias** en ambos ensamblados.
+- **Estado**: CERRADO Y VERIFICADO.
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Desarrollo Completo y Responsividad Total de Botones en Interfaces (`PhoneUIController.cs` y `MicrowaveUI.cs`)
+- **Objetivo**: Cumplir con la directiva taxativa del usuario de terminar y desarrollar por completo la funcionalidad de todos los botones e interacciones en las interfaces del juego.
+- **Solución y Acciones Implementadas**:
+  1. **Teléfono — Chat Social y Directorio Comunitario (`PhoneUIController.cs`)**:
+     - **Píldoras de Navegación Social ("Conversaciones", "Amigos", "Perfil")**: Convertidas de etiquetas estáticas a botones interactivos con `CreateSocialTabPill`.
+     - **Subpestaña 'Conversaciones'**:
+       - 3 botones de Reacciones Rápidas (`👋 ¡Hola!`, `🍲 ¡Nuevo Menú!`, `❤️ ¡Gracias!`) que guardan y muestran el mensaje de inmediato con un solo toque.
+       - Barra de entrada de texto (`InputField`) con envío tanto por botón `➤` como por tecla Enter (`onEndEdit`).
+     - **Subpestaña 'Amigos'**:
+       - Tarjetas individuales para 4 vecinos de Vicuña: Sofía (repostera), Diego Serena (crítico gastronómico), Don Mateo (agricultor de Paihuano) y Elena (Casa de la Cultura).
+       - Cada tarjeta cuenta con un botón interactivo `💬 Chat` (para abrir su conversación personal) y un botón de acción en juego:
+         - Sofía: `🎁 (5🪙)` — Envío de dulces elquinos con agradecimiento.
+         - Diego: `🎁 (10🪙)` — Degustación que genera críticas positivas de reputación.
+         - Don Mateo: `🎁 (15🪙)` — Compra directa de hortalizas frescas (choclos y tomates) añadidas al inventario.
+         - Elena: `📜 Saber más` — Información patrimonial de la Torre Bauer y Gabriela Mistral.
+  2. **Teléfono — Tienda Online**:
+     - Selector interactivo de cantidades para productos seleccionados: botones `[-]`, `[1 un.]`, `[5 un.]`, `[10 un.]`, `[+]` y `[✕ Quitar]`.
+     - Toda la superficie de las tarjetas de producto es ahora cliqueable directamente (`Button`).
+     - Cálculo en tiempo real del costo y actualización visual del botón de compra.
+  3. **Teléfono — Reproductor de Música**:
+     - Spotify: botones circulares de Shuffle (`🔀`) y Repeat (`🔁`) interactivos con alternancia de estado; botones de ajuste fino de volumen `[🔉 -]` y `[🔊 +]` con porcentaje en tiempo real.
+     - Radio Local: botones interactivos de pista anterior (`⏮`), reproducción/pausa (`▶ / ❚❚`), siguiente pista (`⏭`), reescaneo y botones individuales para escuchar cada canción detectada en la carpeta.
+  4. **Teléfono — Mis Pedidos (Paquetes)**:
+     - Botón `⚡ Acelerar Envío Express (-15s)` para pedidos en camino.
+     - Botón `🗑️ Limpiar Historial de Entregados` cuando hay órdenes completadas.
+  5. **Teléfono — Mi Perfil**:
+     - Botón `⭐ Cambiar Título del Chef` para alternar entre rangos gastronómicos elquinos.
+     - Botones de navegación directa a Mis Pedidos, Música y Tienda.
+  6. **Microondas Digital (`MicrowaveUI.cs`)**:
+     - Destacado visual dinámico de pestañas activas e inactivas (`UpdateTabVisuals`) con tonos dorados/ámbar cálidos.
+     - Botón de lote `♨️ Recalentar Todos los Platillos` en la pestaña de recalentado.
+     - Botón de lote `⚡ Descongelar Todo el Inventario` en la pestaña de descongelado para preparar rápidamente múltiples ingredientes.
+- **Estado**: CERRADO Y VERIFICADO (0 errores en compilación).
+- **Fecha**: 2026-10-17.

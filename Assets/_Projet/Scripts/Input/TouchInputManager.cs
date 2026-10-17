@@ -498,6 +498,9 @@ namespace VillaDelChef.PlayerInput
 
             if (col != null)
             {
+                var kitchenActor = col.GetComponentInParent<KitchenActor>();
+                if (kitchenActor != null) { kitchenActor.Select(); return; }
+
                 // Detección polimórfica de IInteractable (Estaciones, Parcelas, Puestos comerciales, Mostrador, etc.)
                 IInteractable interactable = col.GetComponentInParent<IInteractable>();
                 if (interactable != null)
@@ -555,3 +558,4 @@ namespace VillaDelChef.PlayerInput
         }
     }
 }
+

@@ -37,13 +37,15 @@ namespace VillaDelChef.ScriptableObjects
     {
         public CharacterAction action;
         public CharacterDirection direction;
+        public CharacterOutfit outfit;
         public int[] frameIndices;
         public bool isValid;
 
-        public ActionSequenceMapping(CharacterAction action, CharacterDirection direction, int[] frameIndices, bool isValid = true)
+        public ActionSequenceMapping(CharacterAction action, CharacterDirection direction, int[] frameIndices, bool isValid = true, CharacterOutfit outfit = CharacterOutfit.Normal)
         {
             this.action = action;
             this.direction = direction;
+            this.outfit = outfit;
             this.frameIndices = frameIndices;
             this.isValid = isValid;
         }
@@ -215,7 +217,7 @@ namespace VillaDelChef.ScriptableObjects
                 for (int i = 0; i < customActionSequences.Count; i++)
                 {
                     var seq = customActionSequences[i];
-                    if (seq.action == action && seq.direction == direction && seq.isValid && seq.frameIndices != null && seq.frameIndices.Length > 0)
+                    if (seq.outfit == outfit && seq.action == action && seq.direction == direction && seq.isValid && seq.frameIndices != null && seq.frameIndices.Length > 0)
                     {
                         indices = seq.frameIndices;
                         return true;
@@ -226,11 +228,11 @@ namespace VillaDelChef.ScriptableObjects
             return false;
         }
 
-        public bool HasActionSequence(CharacterAction action, CharacterDirection direction)
+        public bool HasActionSequence(CharacterAction action, CharacterDirection direction, CharacterOutfit outfit = CharacterOutfit.Normal)
         {
             if (HasCustomLayout)
             {
-                if (!TryGetCustomSequence(action, direction, out int[] indices))
+                if (!TryGetCustomSequence(action, direction, out int[] indices, outfit))
                 {
                     return false;
                 }

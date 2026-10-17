@@ -100,13 +100,13 @@ namespace VillaDelChef.NPC
 
         private string GetShortCategoryTitle()
         {
-            if (shopID.Contains("marina")) return "🐟 Pescadería";
+            if (shopID.Contains("condimento") || shopID.Contains("amaro")) return "🌿 Especias";
             if (shopID.Contains("bruno")) return "🥩 Carnicería";
-            if (shopID.Contains("elena")) return "🌱 Huerto";
+            if (shopID.Contains("elena")) return "🍅 Verdulería";
             if (shopID.Contains("tomas")) return "🥖 Panadería";
-            if (shopID.Contains("amelia")) return "🍳 Cocina Pro";
-            if (shopID.Contains("lucas")) return "🪑 Carpintería";
-            if (shopID.Contains("sofia")) return "🌸 Botánica";
+            if (shopID.Contains("lucas") || shopID.Contains("marina")) return "🐟 Pescadería";
+            if (shopID.Contains("sofia")) return "🧀 Quesería";
+            if (shopID.Contains("amelia")) return "🍳 Bazar";
             return "🏪 Puesto";
         }
 
@@ -126,7 +126,8 @@ namespace VillaDelChef.NPC
             {
                 if (associatedNPC == null)
                 {
-                    associatedNPC = gameObject.GetComponent<NPCController>() ?? gameObject.AddComponent<NPCController>();
+                    associatedNPC = gameObject.GetComponent<NPCController>();
+                    if (associatedNPC == null) associatedNPC = gameObject.AddComponent<NPCController>();
                     associatedNPC.npcData = npcData;
                 }
                 VendorUI.Instance.OpenForNPC(associatedNPC);
@@ -187,15 +188,15 @@ namespace VillaDelChef.NPC
                 if (worldSpr != null)
                 {
                     float currentHeight = worldSpr.rect.height / worldSpr.pixelsPerUnit;
-                    if (currentHeight > 0.1f)
+                    if (currentHeight > 0.05f)
                     {
-                        float scale = 1.45f / currentHeight;
+                        float scale = Characters.CharacterAppearanceController.TargetWorldHeight / currentHeight;
                         npcGO.transform.localScale = new Vector3(scale, scale, 1f);
                     }
                 }
 
                 BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
-                npcCol.size = new Vector2(1f, 1.4f);
+                npcCol.size = new Vector2(0.8f, 1.2f);
 
                 associatedNPC = npcGO.AddComponent<NPCController>();
                 associatedNPC.npcData = npcData;
@@ -213,11 +214,10 @@ namespace VillaDelChef.NPC
 
             floatingSign = new GameObject("Sign_Indicator");
             floatingSign.transform.SetParent(transform, false);
-            floatingSign.transform.localPosition = new Vector3(0f, 1.85f, 0f);
+            floatingSign.transform.localPosition = new Vector3(0f, 5.25f, 0f);
 
             // Wooden sign board graphic
-            Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")
-                ?? Resources.Load<Sprite>("sign_stall_wood");
+            Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood");
 #if UNITY_EDITOR
             if (signBoardSprite == null)
             {
@@ -229,7 +229,7 @@ namespace VillaDelChef.NPC
                 SpriteRenderer signSR = floatingSign.AddComponent<SpriteRenderer>();
                 signSR.sprite = signBoardSprite;
                 signSR.sortingOrder = 24;
-                floatingSign.transform.localScale = new Vector3(1.4f, 1.25f, 1f);
+                floatingSign.transform.localScale = new Vector3(0.65f, 0.55f, 1f);
             }
 
             // Text on top of the wooden board

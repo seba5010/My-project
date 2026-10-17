@@ -9,8 +9,10 @@ namespace VillaDelChef.Cooking
         public RecipeSO recipeData;
         public RecipeSO recipe { get => recipeData; set => recipeData = value; }
         public bool isCooked = true;
+        public bool kitchenMasteryCredited = false;
         [System.NonSerialized] public object targetCustomer;
         [System.NonSerialized] public object targetTable;
+        [System.NonSerialized] public object targetDinerOrder;
         [System.NonSerialized] public bool isReserved = false;
 
         [Header("Aderezos & Condimentos")]
@@ -164,3 +166,4 @@ namespace VillaDelChef.Cooking
         }
     }
 }
+

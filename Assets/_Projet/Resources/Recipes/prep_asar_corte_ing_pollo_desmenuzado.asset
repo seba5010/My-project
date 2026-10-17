@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script:
+    fileID: 11500000
+    guid: bcc47e58370a07246913a8a2844398a1
+    type: 3
+  m_Name: prep_asar_corte_ing_pollo_desmenuzado
+  m_EditorClassIdentifier: ''
+  recipeID: prep_asar_corte_ing_pollo_desmenuzado
+  recipeName: Asar Presa de Pollo Asada / Dorada
+  icon: &id001
+    fileID: 21300000
+    guid: e2a75c5579604b1994db8f7b51cc8047
+    type: 3
+  cookingPhaseSprite:
+    fileID: 21300000
+    guid: d4b669488aca4d978e296b4677c575f4
+    type: 3
+  finishedDishSprite: *id001
+  category: 0
+  rarity: 0
+  requiredStation: 1
+  requiredIngredients:
+  - ingredient:
+      fileID: 11400000
+      guid: 3b6722fb08eb433a9b3e9351ee3b91b8
+      type: 2
+    amount: 1
+  cookTimeSeconds: 8
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient:
+    fileID: 11400000
+    guid: 8eedfba7613b44678b73150f52ca8f6c
+    type: 2
+  outputAmount: 1
+  sellPrice: 0
+  experienceReward: 5
+  unlockLevel: 1
+  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
+    iniciales; validar en Play Mode.

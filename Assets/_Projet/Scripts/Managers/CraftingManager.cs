@@ -74,7 +74,7 @@ namespace VillaDelChef.Managers
             {
                 foreach (var r in loaded)
                 {
-                    if (r != null && !string.IsNullOrEmpty(r.craftID) && r.resultIngredient != null && r.requiredIngredients != null && r.requiredIngredients.Count > 0)
+                    if (VillaDelChef.Cooking.ProductionRecipeValidation.Valid(r))
                     {
                         allCraftRecipes.Add(r);
                     }
@@ -108,7 +108,7 @@ namespace VillaDelChef.Managers
             List<CraftingRecipeSO> matching = new List<CraftingRecipeSO>();
             foreach (var recipe in allCraftRecipes)
             {
-                if (recipe != null && recipe.requiredStation == stationType)
+                if (recipe != null && recipe.availableInRecipeBook && recipe.requiredStation == stationType)
                 {
                     matching.Add(recipe);
                 }
@@ -144,6 +144,7 @@ namespace VillaDelChef.Managers
                     gridY = s.gridPosition.y,
                     currentCraftID = s.currentRecipe != null ? s.currentRecipe.craftID : "",
                     remainingTime = s.GetRemainingSeconds(),
+                    totalDuration = s.totalCraftTime,
                     isReadyToCollect = (s.currentState == CraftingState.ReadyToCollect),
                     craftStartTimestampSeconds = s.craftStartTimestampUTC,
                     craftFinishTimestampSeconds = s.craftFinishTimestampUTC
@@ -181,10 +182,10 @@ namespace VillaDelChef.Managers
             if (entry == null || string.IsNullOrEmpty(entry.currentCraftID)) return;
 
             var recipe = GetRecipeByID(entry.currentCraftID);
-            if (recipe == null) return;
+            if (recipe == null || recipe.requiredStation != station.stationType) return;
 
             station.currentRecipe = recipe;
-            station.totalCraftTime = recipe.craftTimeSeconds;
+            station.totalCraftTime = entry.totalDuration>0?entry.totalDuration:recipe.craftTimeSeconds;
 
             long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             float remaining;
@@ -201,14 +202,14 @@ namespace VillaDelChef.Managers
             if (entry.isReadyToCollect || remaining <= 0f)
             {
                 station.currentState = CraftingState.ReadyToCollect;
-                station.currentCraftTimer = recipe.craftTimeSeconds;
+                station.currentCraftTimer = station.totalCraftTime;
                 station.craftStartTimestampUTC = 0;
                 station.craftFinishTimestampUTC = 0;
             }
             else
             {
                 station.currentState = CraftingState.Crafting;
-                station.currentCraftTimer = Mathf.Max(0f, recipe.craftTimeSeconds - remaining);
+                station.currentCraftTimer = Mathf.Max(0f, station.totalCraftTime - remaining);
                 station.craftFinishTimestampUTC = now + (long)Mathf.Ceil(remaining);
                 station.craftStartTimestampUTC = now - (long)Mathf.Floor(station.currentCraftTimer);
             }
@@ -216,3 +217,4 @@ namespace VillaDelChef.Managers
         }
     }
 }
+

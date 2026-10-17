@@ -1,318 +1,331 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Core;
 using VillaDelChef.Interaction;
 using VillaDelChef.Inventory;
+using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
 
 namespace VillaDelChef.Cooking
 {
-    public enum StationState
-    {
-        Idle,
-        Cooking,
-        DishReady
-    }
+    // Keep serialized values 0..2 compatible with existing scenes.
+    public enum StationState { Idle = 0, Cooking = 1, DishReady = 2, Preparing = 3, Burnt = 4, Cleaning = 5 }
 
-    public class CookingStation : GridObject, IInteractable
+    public class CookingStation : GridObject, IInteractable, IProductionFeedback
     {
-        public string InteractionPrompt => currentState == StationState.DishReady ? "Recoger Plato" : "Cocinar";
+        public GridObject Object=>this;
+        public StationState State=>currentState;
+        public RecipeSO DisplayRecipe=>currentRecipe;
+        public float Elapsed=>currentCookTimer;
+        public float Duration=>totalCookTime;
+        public float ReadyAge=>readyElapsed;
+        public bool CanSpoil=>currentRecipe!=null&&currentRecipe.canSpoilOnStation;
+        public ProductionAction Action=>ProductionProfiles.ForCooking(stationType);
+        public string FinalAction=>ProductionProfiles.Verb(Action);
+        public void CollectResult()=>CollectFinishedDish();
+        public string InteractionPrompt => currentState == StationState.DishReady ? (currentRecipe?.outputIngredient!=null?"Recoger insumo":"Retirar al mesón") :
+            currentState == StationState.Burnt ? "Limpiar estación" : "Cocinar";
         public bool CanInteract => true;
         public void Interact() => OnInteract();
 
         [Header("Station Configuration")]
         public StationType stationType = StationType.Cocina;
         public StationSO stationData;
-
         [Header("Runtime State")]
         public StationState currentState = StationState.Idle;
         public RecipeSO currentRecipe;
-        public float currentCookTimer = 0f;
-        public float totalCookTime = 0f;
-
+        public float currentCookTimer;
+        public float totalCookTime;
+        public float readyElapsed;
         [Header("Visual Indicators")]
         public Transform dishSpawnPoint;
         public GameObject cookingFX;
         public SpriteRenderer readyIndicator;
 
+        public KitchenActor TaskOwner { get; private set; }
+        public int PreparationStep { get; private set; }
+        public bool IsPreparingAtStation { get; private set; }
+        // Each ingredient is an explicit bubble; a final utensil bubble completes preparation.
+        public int PreparationStepCount => (currentRecipe != null && currentRecipe.requiredIngredients != null
+            ? currentRecipe.requiredIngredients.Count : 0) + 1;
+        public float GraceSeconds => savedGraceSeconds > 0 ? savedGraceSeconds : CookingRules.GracePeriod(totalCookTime, currentRecipe != null ? currentRecipe.collectionGraceSeconds : 0f);
+        public static List<CookingStation> allActiveStations = new List<CookingStation>();
+        public static List<CookingStation> activeStations => allActiveStations;
         private DishInstance finishedDish;
         private GameObject cookingFoodVisualGO;
+        private float nextPrepTime;
+        private float savedGraceSeconds;
 
-        public static System.Collections.Generic.List<CookingStation> allActiveStations = new System.Collections.Generic.List<CookingStation>();
-        public static System.Collections.Generic.List<CookingStation> activeStations => allActiveStations;
-
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => allActiveStations.Clear();
         private void OnEnable()
         {
-            if (!allActiveStations.Contains(this))
-            {
-                allActiveStations.Add(this);
-            }
+            if (!allActiveStations.Contains(this)) allActiveStations.Add(this);
+            if (GetComponent<KitchenStationView>() == null) gameObject.AddComponent<KitchenStationView>();
         }
-
         private void OnDisable()
         {
+            TaskOwner?.CancelTask();
             allActiveStations.Remove(this);
-            if (cookingFoodVisualGO != null)
-            {
-                Destroy(cookingFoodVisualGO);
-                cookingFoodVisualGO = null;
-            }
+            // Visuals are children, so temporary deactivation hides them without destroying food.
         }
-
         private void Start()
         {
-            if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
-            {
-                RestoreStationState(Save.SaveManager.Instance.CurrentSave);
-            }
+            if (Save.SaveManager.Instance != null) RestoreStationState(Save.SaveManager.Instance.CurrentSave);
         }
-
-        public static void PopulateAllStationsSaveData(Save.SaveData data)
-        {
-            if (data == null) return;
-            if (data.activeCookingStations == null)
-            {
-                data.activeCookingStations = new System.Collections.Generic.List<Save.CookingStationSaveEntry>();
-            }
-
-            // Distinguir un subsistema ausente de un mundo cargado realmente vacío:
-            // Si no hay estaciones activas en memoria, verificar si la escena del restaurante está cargada.
-            // Si estamos en 00_Boot o 01_MainMenu, NO sobreescribir ni vaciar el snapshot guardado.
-            UnityEngine.SceneManagement.Scene activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            if (allActiveStations.Count == 0 && (activeScene.name != "02_Restaurant" && activeScene.name != "Restaurant"))
-            {
-                return;
-            }
-
-            data.activeCookingStations.Clear();
-
-            long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-
-            for (int i = 0; i < allActiveStations.Count; i++)
-            {
-                var s = allActiveStations[i];
-                if (s != null && s.currentState != StationState.Idle && s.currentRecipe != null)
-                {
-                    long elapsedSec = (long)Mathf.Floor(s.currentCookTimer);
-                    long remainingSec = (long)Mathf.Ceil(Mathf.Max(0f, s.totalCookTime - s.currentCookTimer));
-
-                    data.activeCookingStations.Add(new Save.CookingStationSaveEntry
-                    {
-                        stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}",
-                        gridX = s.gridPosition.x,
-                        gridY = s.gridPosition.y,
-                        currentRecipeID = s.currentRecipe.recipeID,
-                        currentTimer = s.currentCookTimer,
-                        totalTimer = s.totalCookTime,
-                        isCooking = (s.currentState == StationState.Cooking),
-                        isReadyToCollect = (s.currentState == StationState.DishReady),
-                        startTimestampSeconds = now - elapsedSec,
-                        finishTimestampSeconds = now + remainingSec
-                    });
-                }
-            }
-        }
-
-        public void RestoreStationState(Save.SaveData data)
-        {
-            if (data == null || data.activeCookingStations == null) return;
-            var entry = data.activeCookingStations.Find(e => e != null && e.gridX == gridPosition.x && e.gridY == gridPosition.y);
-            if (entry != null && !string.IsNullOrEmpty(entry.currentRecipeID))
-            {
-                RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.currentRecipeID}");
-                if (recipe != null)
-                {
-                    currentRecipe = recipe;
-                    totalCookTime = recipe.cookTimeSeconds > 0 ? recipe.cookTimeSeconds : entry.totalTimer;
-
-                    long offlineSec = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
-                    float effectiveTimer = entry.currentTimer + (entry.isCooking ? offlineSec : 0);
-
-                    if (entry.isReadyToCollect || effectiveTimer >= totalCookTime)
-                    {
-                        currentCookTimer = totalCookTime;
-                        RestoreReadyDish(recipe);
-                    }
-                    else
-                    {
-                        currentCookTimer = Mathf.Clamp(effectiveTimer, 0f, totalCookTime);
-                        currentState = StationState.Cooking;
-                        if (cookingFX != null) cookingFX.SetActive(true);
-                        SpawnCookingPhaseVisual(recipe);
-                    }
-                }
-            }
-        }
-
-        private void RestoreReadyDish(RecipeSO recipe)
-        {
-            currentState = StationState.DishReady;
-            if (cookingFX != null) cookingFX.SetActive(false);
-            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
-
-            if (cookingFoodVisualGO != null)
-            {
-                Destroy(cookingFoodVisualGO);
-                cookingFoodVisualGO = null;
-            }
-
-            if (finishedDish == null)
-            {
-                GameObject dishGO = new GameObject($"Dish_{recipe.recipeName}");
-                dishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
-                finishedDish = dishGO.AddComponent<DishInstance>();
-                finishedDish.Setup(recipe);
-            }
-        }
-
-        private void SpawnCookingPhaseVisual(RecipeSO recipe)
+        private void Changed() => Save.SaveManager.Instance?.MarkDirty();
+        private void ClearFoodVisual()
         {
             if (cookingFoodVisualGO != null) Destroy(cookingFoodVisualGO);
-            cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
-            Vector3 spawnPos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.25f, 0f);
-            cookingFoodVisualGO.transform.position = spawnPos;
-            var prepSr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
-            prepSr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : (recipe.icon != null ? recipe.icon : recipe.finishedDishSprite);
-            prepSr.sortingOrder = 9;
-            var prepAnim = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
-            prepAnim.SetBaseTransform(spawnPos, Vector3.one);
-            prepAnim.SetState(FoodMotionState.Cooking);
-            prepAnim.SetupSteam(true);
+            cookingFoodVisualGO = null;
         }
-
         private void Update()
         {
             if (currentState == StationState.Cooking)
             {
-                float speedMult = VillaDelChef.Managers.FrenzyManager.CookingSpeedMultiplier;
-                currentCookTimer += Time.deltaTime * speedMult;
+                currentCookTimer += Time.deltaTime * FrenzyManager.CookingSpeedMultiplier;
                 if (currentCookTimer >= totalCookTime)
                 {
+                    readyElapsed = Mathf.Max(0f, currentCookTimer - totalCookTime);
                     OnCookingFinished();
                 }
             }
+            else if (currentState == StationState.DishReady)
+            {
+                readyElapsed += Time.deltaTime;
+            }
+            if (currentState == StationState.DishReady && currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds)
+                BurnDish();
         }
-
+        public void AdvanceSuspendedTime(float seconds)
+        {
+            if (seconds <= 0) return;
+            if (currentState == StationState.Cooking)
+            {
+                currentCookTimer += seconds;
+                if (currentCookTimer >= totalCookTime)
+                { readyElapsed = currentCookTimer - totalCookTime; OnCookingFinished(); }
+            }
+            else if (currentState == StationState.DishReady) readyElapsed += seconds;
+            if (currentState == StationState.DishReady && currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds) BurnDish();
+            Changed();
+        }
         public void OnInteract()
         {
-            switch (currentState)
-            {
-                case StationState.Idle:
-                    // Open recipe book filtered to this station
-                    CookStationUI.Instance?.OpenForStation(this);
-                    break;
-
-                case StationState.Cooking:
-                    int remaining = Mathf.CeilToInt(Mathf.Max(0f, totalCookTime - currentCookTimer));
-                    string dishName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
-                    Debug.Log($"[CookingStation] Cooking in progress... ({remaining}s remaining)");
-                    FloatingTextManager.Instance?.Show($"🍳 Cocinando {dishName} ({remaining}s)", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.2f));
-                    break;
-
-                case StationState.DishReady:
-                    CollectFinishedDish();
-                    break;
-            }
+            if (currentState == StationState.Idle) CookStationUI.Instance?.OpenForStation(this);
+            else if (currentState == StationState.DishReady)
+                CollectFinishedDish();
+            else if (currentState == StationState.Burnt) KitchenActor.DefaultActor?.RequestClean(this);
+            else if (currentState == StationState.Cooking)
+                FloatingTextManager.Instance?.Show($"{currentRecipe?.recipeName}: {Mathf.CeilToInt(totalCookTime - currentCookTimer)} s", transform.position + Vector3.up, Color.yellow);
         }
-
         public override void ApplyRotationVisuals(int rotation)
         {
-            this.rotationDegrees = rotation;
-            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
-
+            rotationDegrees = rotation;
+            var sr = GetComponentInChildren<SpriteRenderer>();
             if (stationData != null)
             {
-                bool flipX;
-                Sprite dirSprite = stationData.GetDirectionalSprite(rotation, out flipX);
-                if (dirSprite != null && sr != null)
+                Sprite sprite = stationData.GetDirectionalSprite(rotation, out bool flip);
+                if (sprite != null && sr != null)
                 {
-                    sr.sprite = dirSprite;
-                    sr.flipX = flipX;
-                    transform.rotation = Quaternion.identity;
-                    return;
+                    sr.sprite = sprite; sr.flipX = flip; transform.rotation = Quaternion.identity; return;
                 }
             }
-
             base.ApplyRotationVisuals(rotation);
         }
-
+        public bool CanCook(RecipeSO recipe, out string reason)
+        {
+            reason = "";
+            if (recipe == null || currentState != StationState.Idle) reason = "Estación ocupada";
+            else if (!ProductionRecipeValidation.Valid(recipe)) reason="Receta incompleta";
+            else if (!ProductionProfiles.CanCook(stationType,recipe.requiredStation)) reason = "Esta receta necesita otra estación";
+            else if (RecipeManager.Instance == null || !RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID)) reason = "Receta bloqueada";
+            else if (InventoryManager.Instance == null || !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients)) reason = "Faltan ingredientes";
+            return reason.Length == 0;
+        }
+        // Public entry point used by existing UI: dispatch a physical actor, never cook remotely.
         public bool StartCooking(RecipeSO recipe)
         {
-            if (currentState != StationState.Idle || recipe == null) return false;
-
-            // Verify and consume ingredients
-            if (InventoryManager.Instance != null && !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients))
-            {
-                Debug.Log("[CookingStation] Missing ingredients in inventory!");
-                FloatingTextManager.Instance?.ShowWarning("Faltan ingredientes", transform.position + Vector3.up * 1.0f);
-                return false;
-            }
-
-            if (InventoryManager.Instance != null)
-            {
-                InventoryManager.Instance.ConsumeIngredients(recipe.requiredIngredients);
-            }
-
-            currentRecipe = recipe;
-            totalCookTime = recipe.cookTimeSeconds;
-            currentCookTimer = 0f;
-            currentState = StationState.Cooking;
-
+            var actor = KitchenActor.DefaultActor;
+            if (actor != null) return actor.RequestCook(this, recipe);
+            FloatingTextManager.Instance?.ShowWarning("Selecciona un chef o ayudante disponible", transform.position + Vector3.up);
+            return false;
+        }
+        public bool ReservePreparation(KitchenActor actor, RecipeSO recipe)
+        {
+            if (actor == null || !CanCook(recipe, out _)) return false;
+            currentRecipe = recipe; TaskOwner = actor; PreparationStep = 0;
+            IsPreparingAtStation = false; currentState = StationState.Preparing;
+            Changed(); return true;
+        }
+        public void ArriveForPreparation(KitchenActor actor)
+        {
+            if (TaskOwner == actor && currentState == StationState.Preparing) IsPreparingAtStation = true;
+        }
+        public void AdvancePreparation(int step)
+        {
+            if (!IsPreparingAtStation || currentState != StationState.Preparing || step != PreparationStep || Time.time < nextPrepTime) return;
+            PreparationStep++; nextPrepTime = Time.time + 0.4f;
+        }
+        public bool CommitCooking(KitchenActor actor)
+        {
+            if (actor != TaskOwner || currentState != StationState.Preparing || PreparationStep < PreparationStepCount) return false;
+            // Revalidate after travel/prep; other stations may have consumed the stock.
+            if (!ProductionRecipeValidation.Valid(currentRecipe) || !ProductionProfiles.CanCook(stationType,currentRecipe.requiredStation) || RecipeManager.Instance == null ||
+                !RecipeManager.Instance.IsRecipeUnlocked(currentRecipe.recipeID) || InventoryManager.Instance == null ||
+                !InventoryManager.Instance.ConsumeIngredients(currentRecipe.requiredIngredients)) return false;
+            totalCookTime = CookingRules.EffectiveCookTime(currentRecipe.cookTimeSeconds, RecipeManager.Instance.GetMasteryStars(currentRecipe.recipeID));
+            currentCookTimer = 0f; readyElapsed = 0f; savedGraceSeconds = CookingRules.GracePeriod(totalCookTime, currentRecipe.collectionGraceSeconds);
+            currentState = StationState.Cooking; TaskOwner = null; IsPreparingAtStation = false;
             if (cookingFX != null) cookingFX.SetActive(true);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
-
-            SpawnCookingPhaseVisual(recipe);
-
-            GameEvents.TriggerCookingStarted(this, recipe);
+            SpawnCookingPhaseVisual(currentRecipe);
+            Changed(); GameEvents.TriggerCookingStarted(this, currentRecipe); return true;
+        }
+        public bool ReservePickup(KitchenActor actor)
+        {
+            if (actor == null || TaskOwner != null || currentState != StationState.DishReady || finishedDish == null) return false;
+            TaskOwner = actor; return true;
+        }
+        public bool CollectPreparedIngredient(KitchenActor actor)
+        {
+            var r=currentRecipe;
+            if(TaskOwner!=actor||currentState!=StationState.DishReady||r?.outputIngredient==null||r.outputAmount<=0||finishedDish==null||InventoryManager.Instance==null)return false;
+            var visual=finishedDish;finishedDish=null;ResetStation();Destroy(visual.gameObject);
+            InventoryManager.Instance.AddItem(r.outputIngredient.ingredientID,r.outputAmount);
+            RecipeManager.Instance?.RecordProductionBatch(r.recipeID);
+            if(r.experienceReward>0)Progression.ProgressionManager.Instance?.AddExperience(r.experienceReward);
             return true;
         }
-
-        private void OnCookingFinished()
+        public DishInstance TakeFinishedDish(KitchenActor actor)
         {
-            currentState = StationState.DishReady;
-            if (cookingFX != null) cookingFX.SetActive(false);
-            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
-
-            // Clean up cooking phase visual
-            if (cookingFoodVisualGO != null)
-            {
-                Destroy(cookingFoodVisualGO);
-                cookingFoodVisualGO = null;
-            }
-
-            // Instantiate finished dish visual on station with juicy spawn bounce
-            GameObject dishGO = new GameObject($"Dish_{currentRecipe.recipeName}");
-            dishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
-            finishedDish = dishGO.AddComponent<DishInstance>();
-            finishedDish.Setup(currentRecipe);
-
-            GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1);
-            FloatingTextManager.Instance?.ShowSuccess($"✨ ¡{currentRecipe.recipeName} Listo!", transform.position + Vector3.up * 1.2f);
-            Debug.Log($"[CookingStation] {currentRecipe.recipeName} is ready!");
+            if (currentRecipe?.outputIngredient!=null||TaskOwner != actor || currentState != StationState.DishReady || finishedDish == null) return null;
+            var dish = finishedDish; finishedDish = null;
+            dish.transform.SetParent(null, true);
+            ResetStation(); return dish;
         }
-
+        public bool ReserveCleaning(KitchenActor actor)
+        {
+            if (actor == null || TaskOwner != null || currentState != StationState.Burnt) return false;
+            TaskOwner = actor; currentState = StationState.Cleaning; Changed(); return true;
+        }
+        public bool FinishCleaning(KitchenActor actor)
+        {
+            if (TaskOwner != actor || currentState != StationState.Cleaning) return false;
+            if (finishedDish != null) Destroy(finishedDish.gameObject);
+            finishedDish = null; ResetStation(); return true;
+        }
+        public void ReleaseTask(KitchenActor actor)
+        {
+            if (TaskOwner != actor) return;
+            TaskOwner = null; IsPreparingAtStation = false;
+            if (currentState == StationState.Preparing) ResetStation();
+            else if (currentState == StationState.Cleaning) { currentState = StationState.Burnt; Changed(); }
+        }
+        private void ResetStation()
+        {
+            currentState = StationState.Idle; currentRecipe = null; TaskOwner = null;
+            IsPreparingAtStation = false; PreparationStep = 0; currentCookTimer = 0; readyElapsed = 0; savedGraceSeconds = 0;
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
+            if (cookingFX != null) cookingFX.SetActive(false);
+            ClearFoodVisual(); Changed();
+        }
         public void CollectFinishedDish()
         {
-            if (currentState != StationState.DishReady || finishedDish == null) return;
-
-            if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
+            if (KitchenActor.DefaultActor == null) return;
+            if (!KitchenActor.DefaultActor.RequestCollect(this))
+                FloatingTextManager.Instance?.ShowWarning("Chef ocupado, sin ruta o mesón lleno", transform.position + Vector3.up);
+        }
+        private void OnCookingFinished()
+        {
+            currentCookTimer = totalCookTime;
+            RestoreReadyDish(currentRecipe);
+            GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1);
+            FloatingTextManager.Instance?.ShowSuccess($"¡{currentRecipe.recipeName} listo! Toca para recoger", transform.position + Vector3.up);
+            Changed();
+        }
+        private void RestoreReadyDish(RecipeSO recipe)
+        {
+            currentState = StationState.DishReady; ClearFoodVisual();
+            if (cookingFX != null) cookingFX.SetActive(false);
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
+            if (finishedDish == null)
             {
-                string finishedName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
-                DeliveryCounter.Instance.AddDish(finishedDish);
-                finishedDish = null;
-                currentState = StationState.Idle;
-                currentRecipe = null;
-                if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
-                FloatingTextManager.Instance?.ShowSuccess($"✨ {finishedName} al mostrador", transform.position + Vector3.up * 1.0f);
-                Debug.Log("[CookingStation] Dish sent to Delivery Counter!");
+                var go = new GameObject($"Dish_{recipe.recipeName}");
+                go.transform.SetParent(transform, true);
+                go.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.3f, 0);
+                finishedDish = go.AddComponent<DishInstance>(); finishedDish.Setup(recipe);
             }
-            else
+        }
+        private void BurnDish()
+        {
+            currentState = StationState.Burnt;
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
+            if (finishedDish != null)
             {
-                FloatingTextManager.Instance?.ShowWarning("⚠️ Mostrador de entrega lleno", transform.position + Vector3.up * 1.0f);
-                Debug.Log("[CookingStation] Delivery counter is full! Wait for helper to serve dishes.");
+                finishedDish.isCooked = false;
+                if (finishedDish.dishRenderer != null) finishedDish.dishRenderer.color = new Color(0.22f, 0.16f, 0.12f);
+                finishedDish.motionAnimator?.SetupSteam(false);
             }
+            Changed();
+        }
+        private void SpawnCookingPhaseVisual(RecipeSO recipe)
+        {
+            ClearFoodVisual(); cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
+            cookingFoodVisualGO.transform.SetParent(transform, true);
+            Vector3 pos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.25f, 0);
+            cookingFoodVisualGO.transform.position = pos;
+            var sr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
+            sr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : recipe.icon;
+            sr.sortingOrder = 9;
+            var motion = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
+            motion.SetBaseTransform(cookingFoodVisualGO.transform.localPosition, Vector3.one);
+            motion.SetState(FoodMotionState.Cooking); motion.SetupSteam(ProductionProfiles.IsHot(Action));
+        }
+        public static void PopulateAllStationsSaveData(Save.SaveData data)
+        {
+            if (data == null) return;
+            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (allActiveStations.Count == 0 && scene != "02_Restaurant" && scene != "Restaurant") return;
+            if (data.activeCookingStations == null) data.activeCookingStations = new List<Save.CookingStationSaveEntry>();
+            data.activeCookingStations.Clear();
+            long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            foreach (var s in allActiveStations)
+            {
+                // Preparation has not consumed ingredients. It safely cancels on reload.
+                if (s == null || s.currentRecipe == null || s.currentState == StationState.Idle || s.currentState == StationState.Preparing) continue;
+                data.activeCookingStations.Add(new Save.CookingStationSaveEntry {
+                    stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}", gridX = s.gridPosition.x, gridY = s.gridPosition.y,
+                    currentRecipeID = s.currentRecipe.recipeID, currentTimer = s.currentCookTimer, totalTimer = s.totalCookTime,
+                    isCooking = s.currentState == StationState.Cooking, isReadyToCollect = s.currentState == StationState.DishReady,
+                    isBurnt = s.currentState == StationState.Burnt || s.currentState == StationState.Cleaning,
+                    readyElapsed = s.readyElapsed, collectionGraceSeconds = s.GraceSeconds,
+                    startTimestampSeconds = now - (long)s.currentCookTimer,
+                    finishTimestampSeconds = now + (long)Mathf.Ceil(Mathf.Max(0, s.totalCookTime - s.currentCookTimer))
+                });
+            }
+        }
+        public void RestoreStationState(Save.SaveData data)
+        {
+            if (data?.activeCookingStations == null || currentState != StationState.Idle) return;
+            var e = data.activeCookingStations.Find(x => x != null && x.gridX == gridPosition.x && x.gridY == gridPosition.y);
+            if (e == null || string.IsNullOrEmpty(e.currentRecipeID)) return;
+            var recipe = Resources.Load<RecipeSO>($"Recipes/{e.currentRecipeID}");
+            if (recipe == null || !ProductionProfiles.CanCook(stationType,recipe.requiredStation)) return;
+            savedGraceSeconds = e.collectionGraceSeconds;
+            currentRecipe = recipe; totalCookTime = e.totalTimer > 0 ? e.totalTimer : Mathf.Max(0.1f, recipe.cookTimeSeconds);
+            float offline = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
+            readyElapsed = CookingRules.ReadyAgeAfterOffline(e.currentTimer, totalCookTime, e.readyElapsed, e.isCooking, offline);
+            currentCookTimer = Mathf.Clamp(e.currentTimer + (e.isCooking ? offline : 0), 0, totalCookTime);
+            if (e.isBurnt || e.isReadyToCollect || currentCookTimer >= totalCookTime)
+            {
+                RestoreReadyDish(recipe);
+                if (e.isBurnt || (recipe.canSpoilOnStation && readyElapsed >= GraceSeconds)) BurnDish();
+            }
+            else { currentState = StationState.Cooking; if (cookingFX != null) cookingFX.SetActive(true); SpawnCookingPhaseVisual(recipe); }
         }
     }
 }

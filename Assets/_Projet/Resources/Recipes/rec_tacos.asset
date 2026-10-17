@@ -31,4 +31,7 @@ MonoBehaviour:
   sellPrice: 160
   experienceReward: 30
   unlockLevel: 1
-  description: 
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  description: Tacos con Carne y Queso

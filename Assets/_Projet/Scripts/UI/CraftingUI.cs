@@ -227,20 +227,8 @@ namespace VillaDelChef.UI
 
         public void OpenForStation(CraftingStation station)
         {
-            if (station == null) return;
+            VillaDelChef.Cooking.ApplianceWorkstation.Ensure(station).Interact();
 
-            EnsureLayoutIntegrity();
-
-            currentStation = station;
-            gameObject.SetActive(true);
-            if (panelRoot != null) panelRoot.SetActive(true);
-
-            if (titleText != null)
-            {
-                titleText.text = station.stationName;
-            }
-
-            RefreshStationView();
         }
 
         public void Close()
@@ -463,3 +451,4 @@ namespace VillaDelChef.UI
         }
     }
 }
+

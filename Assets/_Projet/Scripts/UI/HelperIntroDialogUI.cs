@@ -158,8 +158,8 @@ namespace VillaDelChef.UI
                 GameObject cardGO = null;
                 if (characterCardPrefab != null)
                 {
-                    cardGO = Instantiate(characterCardPrefab, characterGridContainer);
-                    var cardUI = cardGO.GetComponent<CharacterCardUI>() ?? cardGO.AddComponent<CharacterCardUI>();
+                    var cardUI = cardGO.GetComponent<CharacterCardUI>();
+                    if (cardUI == null) cardUI = cardGO.AddComponent<CharacterCardUI>();
                     bool bound = cardUI.Bind(ch, isVisiting, SelectCharacter);
                     if (!bound)
                     {
@@ -290,7 +290,7 @@ namespace VillaDelChef.UI
                 else
                 {
                     // Crear worker con WorkerSO fallback y aplicarle CharacterAppearanceController
-                    var defaultWorkerSO = Resources.Load<WorkerSO>("Worker_Waiter");
+                    var defaultWorkerSO = Resources.Load<WorkerSO>("Workers/worker_tomas");
                     if (defaultWorkerSO == null)
                     {
                         defaultWorkerSO = ScriptableObject.CreateInstance<WorkerSO>();

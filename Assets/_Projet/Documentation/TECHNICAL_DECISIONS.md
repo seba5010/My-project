@@ -899,7 +899,7 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
      - Verificado por script de análisis de píxeles: las 4 columnas caen en una línea vertical continua ($X \approx 48, 118, 188, 261$) con $\approx 36$ px de separación uniforme, sin curvaturas.
 - **Estado**: GUARDADO, OPERATIVO Y DOCUMENTADO.
 - **Fecha**: 2026-09-25.
-
+
 ---
 
 ### Decisión 42: Arquitectura de Mobiliario y Estaciones Multidireccionales con Desacoplamiento de Rotación 2D y Auto-Facing
@@ -924,10 +924,14 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
      - Garantiza que las líneas de piso, puntos de contacto y sombras elípticas de suelo permanezcan siempre correctamente ancladas en la parte inferior.
   3. **Auto-Facing Dinámico de Sillas (`Chair.UpdateChairFacing`)**:
      - Al vincularse una silla a una mesa (`Table.RegisterChair` o detección perimetral), la silla calcula el vector relativo `delta = (tablePos - chairPos)`:
-       - Si `delta.y > 0.5f`: La silla está al sur de la mesa $ightarrow$ mira al Norte (rotación visual 180° / espalda).
-       - Si `delta.y < -0.5f`: La silla está al norte de la mesa $ightarrow$ mira al Sur (rotación visual 0° / frente).
-       - Si `delta.x > 0.5f`: La silla está al oeste de la mesa $ightarrow$ mira al Este (rotación visual 90° / perfil derecho).
-       - Si `delta.x < -0.5f`: La silla está al este de la mesa $ightarrow$ mira al Oeste (rotación visual 270° / perfil izquierdo con flipX).
+       - Si `delta.y > 0.5f`: La silla está al sur de la mesa $
+ightarrow$ mira al Norte (rotación visual 180° / espalda).
+       - Si `delta.y < -0.5f`: La silla está al norte de la mesa $
+ightarrow$ mira al Sur (rotación visual 0° / frente).
+       - Si `delta.x > 0.5f`: La silla está al oeste de la mesa $
+ightarrow$ mira al Este (rotación visual 90° / perfil derecho).
+       - Si `delta.x < -0.5f`: La silla está al este de la mesa $
+ightarrow$ mira al Oeste (rotación visual 270° / perfil izquierdo con flipX).
   4. **Previsualización Reactiva en Modo Construcción (`BuildManager`)**:
      - El cursor fantasma (`ghostPreviewInstance`) invoca `UpdateGhostVisuals()` cada vez que el usuario presiona la tecla de rotar, mostrando inmediatamente el sprite frontal, trasero o lateral correspondiente.
   5. **Creación de 54 Sprites Artesanales**:
@@ -1067,3 +1071,21 @@ Registro de decisiones técnicas, estándares arquitectónicos y resoluciones de
 
 
 
+
+
+
+## Cocina física por estaciones — Propuesta 2026-10-16
+
+Separar producción (CookingStation), orden y desplazamiento (KitchenActor), entrega y capacidad (DeliveryCounter), y servicio existente (WorkerController). Preparación manual por ingredientes sin débito hasta completar y revalidar. La cocción es autónoma y el retiro requiere presencia física. La ventana de deterioro se guarda y continúa offline; no se suspende por una reserva. Reservas de capacidad evitan recoger un plato sin lugar para dejarlo.
+
+Maestría propia 3/8/20 tandas depositadas una sola vez; 5% de reducción de duración por estrella. Una sola porción por objeto, sin prometer tandas masivas. Limpieza sin energía. Los campos de persistencia son aditivos (v5), con recuperación de platos transportados al mesón. Mantener arte y servicio de mesa actuales. Parámetros, controles y QA pendientes en KITCHEN_FLOW_IMPLEMENTATION.md. No se confirma funcionamiento hasta probar Unity.
+
+
+### Revisión de UI solicitada por el usuario — V2
+
+La composición de tarjetas de la propuesta anterior queda descartada. Usar las dos capturas como referencia estructural para recetario y burbujas del mundo. Mantener un único plato grande seleccionado y un carrusel de platos abajo; ingredientes circulares, flechas azules, botón verde/amarillo y reloj redondo. La preparación incluye utensilio final y estados simultáneos, con paso activo guiado por flecha amarilla. No sustituir esta interfaz por un dashboard nuevo. Especificación completa: VISUAL_REFERENCE_SPEC.md.
+
+
+### V3 — producción compartida y módulos de cocina (2026-10-17)
+
+Se adapta CraftingStation y conservación mediante ApplianceWorkstation al mismo canal exclusivo KitchenActor/UI V2. Ingredientes intermedios permanecen en inventario; platos/bebidas se transportan al pase. Filtro por tipos de estación y compatibilidad explícita HornoIndustrial→Horno, nunca catálogo universal por nombres. Los valores persistidos existentes no cambian. Save v6 añade trabajos de aparatos e identidad estable de platos en frío. Cocina modular reduce huellas y normaliza hijos visuales sin cambiar PNGs ni escalar raíces. El plano solo reubica módulos existentes tras validar todos los destinos y deja tres filas centrales libres; solo se intenta automáticamente sin layout previo guardado. Falta validación real en Unity y arte de batidora/juguera.

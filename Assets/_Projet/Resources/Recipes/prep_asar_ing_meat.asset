@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject:
+    fileID: 0
+  m_PrefabInstance:
+    fileID: 0
+  m_PrefabAsset:
+    fileID: 0
+  m_GameObject:
+    fileID: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script:
+    fileID: 11500000
+    guid: bcc47e58370a07246913a8a2844398a1
+    type: 3
+  m_Name: prep_asar_ing_meat
+  m_EditorClassIdentifier: ''
+  recipeID: prep_asar_ing_meat
+  recipeName: Preparar Bife de Vacuno Asado
+  icon: &id001
+    fileID: 21300000
+    guid: 8f1cfc55523c470fae6a86ce98fe0096
+    type: 3
+  cookingPhaseSprite:
+    fileID: 21300000
+    guid: a163c9cf5c3f4ebbbf35bec24ee44fa1
+    type: 3
+  finishedDishSprite: *id001
+  category: 0
+  rarity: 0
+  requiredStation: 1
+  requiredIngredients:
+  - ingredient:
+      fileID: 11400000
+      guid: 078b5dcd7363ed94ba632a53701d1b86
+      type: 2
+    amount: 1
+  cookTimeSeconds: 8
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient:
+    fileID: 11400000
+    guid: 21e2948354724574a1d17558845b7e04
+    type: 2
+  outputAmount: 1
+  sellPrice: 0
+  experienceReward: 5
+  unlockLevel: 1
+  description: Elaboración nueva V3 a partir de variantes existentes. Tiempo y balance
+    iniciales; validar en Play Mode.
