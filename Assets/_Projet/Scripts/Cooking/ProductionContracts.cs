@@ -5,7 +5,7 @@ using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Cooking
 {
-    public enum ProductionAction { Heat, Grill, Fry, Bake, Brew, Chop, Grind, Knead, Press, Stir, Whisk, Blend, Wash, Freeze, Chill, Defrost, Reheat, Store, Retrieve }
+    public enum ProductionAction { Heat, Grill, Fry, Bake, Brew, Chop, Grind, Knead, Press, Stir, Whisk, Blend, Wash, Freeze, Chill, Defrost, Reheat, Store, Retrieve, Toast, Boil }
     public static class ProductionProfiles
     {
         // Explicit compatibility: industrial ovens can bake the ordinary oven's menu.
@@ -15,25 +15,25 @@ namespace VillaDelChef.Cooking
         {
             switch(type){case StationType.Parrilla:return ProductionAction.Grill;case StationType.Horno:case StationType.HornoIndustrial:return ProductionAction.Bake;
             case StationType.Freidora:return ProductionAction.Fry;case StationType.Cafetera:return ProductionAction.Brew;case StationType.MesaPreparacion:return ProductionAction.Chop;
-            case StationType.Batidora:return ProductionAction.Whisk;case StationType.Juguera:return ProductionAction.Blend;default:return ProductionAction.Heat;}
+            case StationType.Tostadora:return ProductionAction.Toast;case StationType.Hervidor:return ProductionAction.Boil;case StationType.Batidora:return ProductionAction.Whisk;case StationType.Juguera:return ProductionAction.Blend;default:return ProductionAction.Heat;}
         }
         public static ProductionAction ForCraft(CraftingStationType type)
         {
-            switch(type){case CraftingStationType.Molino:return ProductionAction.Grind;case CraftingStationType.MesaAmasado:return ProductionAction.Knead;
+            switch(type){case CraftingStationType.Tostadora:return ProductionAction.Toast;case CraftingStationType.Cafetera:return ProductionAction.Brew;case CraftingStationType.Hervidor:return ProductionAction.Boil;case CraftingStationType.Molino:return ProductionAction.Grind;case CraftingStationType.MesaAmasado:return ProductionAction.Knead;
             case CraftingStationType.Procesador:return ProductionAction.Chop;case CraftingStationType.PrensaLactea:return ProductionAction.Press;
             case CraftingStationType.MarmitaDulce:return ProductionAction.Stir;case CraftingStationType.FregaderoLavado:return ProductionAction.Wash;
             case CraftingStationType.CongeladorPreservacion:return ProductionAction.Freeze;case CraftingStationType.Batidora:return ProductionAction.Whisk;case CraftingStationType.Juguera:return ProductionAction.Blend;default:return ProductionAction.Stir;}
         }
         public static string Verb(ProductionAction action)
         {
-            switch(action){case ProductionAction.Grill:return "Asar";case ProductionAction.Fry:return "Freír";case ProductionAction.Bake:return "Hornear";
+            switch(action){case ProductionAction.Toast:return "Tostar";case ProductionAction.Boil:return "Hervir agua";case ProductionAction.Grill:return "Asar";case ProductionAction.Fry:return "Freír";case ProductionAction.Bake:return "Hornear";
             case ProductionAction.Brew:return "Preparar café";case ProductionAction.Chop:return "Picar / procesar";case ProductionAction.Grind:return "Moler";
             case ProductionAction.Knead:return "Amasar";case ProductionAction.Press:return "Prensar";case ProductionAction.Stir:return "Mezclar";
             case ProductionAction.Whisk:return "Batir";case ProductionAction.Blend:return "Licuar / exprimir";case ProductionAction.Wash:return "Lavar";
             case ProductionAction.Freeze:return "Congelar";case ProductionAction.Chill:return "Refrigerar";case ProductionAction.Defrost:return "Descongelar";
             case ProductionAction.Reheat:return "Recalentar";case ProductionAction.Store:return "Guardar";case ProductionAction.Retrieve:return "Retirar";default:return "Preparar cocción";}
         }
-        public static bool IsHot(ProductionAction a)=>a==ProductionAction.Heat||a==ProductionAction.Grill||a==ProductionAction.Fry||a==ProductionAction.Bake||a==ProductionAction.Brew||a==ProductionAction.Reheat||a==ProductionAction.Stir;
+        public static bool IsHot(ProductionAction a)=>a==ProductionAction.Toast||a==ProductionAction.Boil||a==ProductionAction.Heat||a==ProductionAction.Grill||a==ProductionAction.Fry||a==ProductionAction.Bake||a==ProductionAction.Brew||a==ProductionAction.Reheat||a==ProductionAction.Stir;
     }
     public interface IProductionFeedback
     {

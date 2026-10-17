@@ -13,39 +13,24 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: prep_asar_corte_ing_vacuno_picado
   m_EditorClassIdentifier: ''
   recipeID: prep_asar_corte_ing_vacuno_picado
   recipeName: Asar Bife de Vacuno Asado
-  icon: &id001
-    fileID: 21300000
-    guid: 8f1cfc55523c470fae6a86ce98fe0096
-    type: 3
-  cookingPhaseSprite:
-    fileID: 21300000
-    guid: 91984fd47cf24437bc77ce4bd801469b
-    type: 3
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: 8f1cfc55523c470fae6a86ce98fe0096, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 91984fd47cf24437bc77ce4bd801469b, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 8f1cfc55523c470fae6a86ce98fe0096, type: 3}
   category: 0
   rarity: 0
   requiredStation: 1
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 7a854545fc4b466ca1281502ae596103
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 7a854545fc4b466ca1281502ae596103, type: 2}
     amount: 1
   cookTimeSeconds: 8
   collectionGraceSeconds: 0
   canSpoilOnStation: 1
-  outputIngredient:
-    fileID: 11400000
-    guid: 21e2948354724574a1d17558845b7e04
-    type: 2
+  outputIngredient: {fileID: 11400000, guid: 21e2948354724574a1d17558845b7e04, type: 2}
   outputAmount: 1
   sellPrice: 0
   experienceReward: 5

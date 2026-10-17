@@ -20,10 +20,10 @@ MonoBehaviour:
   allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
-  maxDinersCapacity: 4
-  spriteFront: {fileID: 0}
-  spriteBack: {fileID: 0}
-  spriteSideRight: {fileID: 0}
+  maxDinersCapacity: 0
+  spriteFront: {fileID: 21300000, guid: 0101ce26996fdd648ade412dd4f0ad6c, type: 3}
+  spriteBack: {fileID: 21300000, guid: b689e8c80d43808c5b7923ec676779cc, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: f2204dfb1d89045c36b73771a3d9d31d, type: 3}
   spriteSideLeft: {fileID: 0}
   cost: 200
   sellPrice: 100

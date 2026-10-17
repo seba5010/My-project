@@ -13,39 +13,24 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: prep_cocer_ing_carne_pollo
   m_EditorClassIdentifier: ''
   recipeID: prep_cocer_ing_carne_pollo
   recipeName: Preparar Presa de Pollo Cocida en Caldo
-  icon: &id001
-    fileID: 21300000
-    guid: b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e7
-    type: 3
-  cookingPhaseSprite:
-    fileID: 21300000
-    guid: a91811ff240a42d0bec8c2e51114d97c
-    type: 3
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e7, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: a91811ff240a42d0bec8c2e51114d97c, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e7, type: 3}
   category: 0
   rarity: 0
   requiredStation: 0
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 80e01888f4c84a918124fa34030050f1
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 80e01888f4c84a918124fa34030050f1, type: 2}
     amount: 1
   cookTimeSeconds: 8
   collectionGraceSeconds: 0
   canSpoilOnStation: 1
-  outputIngredient:
-    fileID: 11400000
-    guid: cbe6fea9b9ee416a97912541bf296ba3
-    type: 2
+  outputIngredient: {fileID: 11400000, guid: cbe6fea9b9ee416a97912541bf296ba3, type: 2}
   outputAmount: 1
   sellPrice: 0
   experienceReward: 5

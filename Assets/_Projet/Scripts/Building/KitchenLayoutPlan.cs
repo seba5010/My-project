@@ -31,6 +31,7 @@ namespace VillaDelChef.Building
         {
             var grid=GridManager.Instance!=null?GridManager.Instance:Object.FindAnyObjectByType<GridManager>();
             if(grid==null){message="Falta GridManager";return false;}
+            foreach(var obj in furniture)if(obj is KitchenWorkSurface surface&&surface.HasMounted){message="Retira los aparatos antes de reordenar el plano; puedes moverlos a otro mesón desde Construir";return false;}
             var targets=new Dictionary<GridObject,Slot>();
             foreach(var slot in Slots)
                 foreach(var obj in furniture)

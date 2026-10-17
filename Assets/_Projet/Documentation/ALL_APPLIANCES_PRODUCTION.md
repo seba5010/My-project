@@ -59,3 +59,8 @@ SaveData pasa a versión 6 con applianceJobs y storageID aditivos. Las tandas de
 | Chef/ayudante ocupado sirviendo | Conserva exclusión de órdenes y servicio de V2 | Pendiente Unity |
 
 No hay Unity ni compilador C# disponible en el entorno de preparación. No se han ejecutado estos checks del Editor, Play Mode, Animator, compilación ni APK. El ZIP contiene fuentes y parches revisables; no un juego compilado. No se hicieron commit/push.
+
+
+## Ampliación V4
+
+Las referencias anteriores a arte pendiente y mesones puramente visuales corresponden a V3. V4 incluye cuatro vistas por aparato, soportes físicos y utensilios reutilizables. Añade tostadora/cafetera/hervidor con recetas y provisiones comprables, y quemado configurable por crafteo (activado en tostadas). El catálogo actualizado y BASIC_KITCHEN_PACK_V4.md describen el comportamiento vigente.

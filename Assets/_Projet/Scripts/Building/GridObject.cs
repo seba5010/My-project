@@ -12,6 +12,10 @@ namespace VillaDelChef.Building
         public Vector2Int gridPosition;
         public int rotationDegrees = 0; // 0, 90, 180, 270
         public string instanceID = "";
+        public KitchenWorkSurface SurfaceHost { get; internal set; }
+        public int SurfaceSlot { get; internal set; } = -1;
+        public bool AwaitingSurface { get; internal set; }
+
 
         [Header("Settings")]
         public bool blocksWalkability = true;
@@ -23,6 +27,7 @@ namespace VillaDelChef.Building
         {
             get
             {
+                if(SurfaceHost!=null)return SurfaceHost.CurrentSizeX;
                 int baseW = (furnitureData != null) ? furnitureData.GridWidth : Mathf.Max(1, overrideSizeX);
                 int baseH = (furnitureData != null) ? furnitureData.GridDepth : Mathf.Max(1, overrideSizeY);
                 return (rotationDegrees % 180 == 0) ? baseW : baseH;
@@ -33,6 +38,7 @@ namespace VillaDelChef.Building
         {
             get
             {
+                if(SurfaceHost!=null)return SurfaceHost.CurrentSizeY;
                 int baseW = (furnitureData != null) ? furnitureData.GridWidth : Mathf.Max(1, overrideSizeX);
                 int baseH = (furnitureData != null) ? furnitureData.GridDepth : Mathf.Max(1, overrideSizeY);
                 return (rotationDegrees % 180 == 0) ? baseH : baseW;
@@ -42,6 +48,7 @@ namespace VillaDelChef.Building
         public virtual void Setup(FurnitureSO data, Vector2Int pos, int rotation = 0)
         {
             this.furnitureData = data;
+            AwaitingSurface = KitchenModuleRules.IsCountertop(data) && SurfaceHost == null;
             this.playerMovable = true;
             this.gridPosition = pos;
             this.rotationDegrees = rotation;
@@ -59,13 +66,6 @@ namespace VillaDelChef.Building
             KitchenFurniturePresentation.Ensure(this);
         }
 
-        public virtual void Rotate()
-        {
-            rotationDegrees = (rotationDegrees + 90) % 360;
-            ApplyRotationVisuals(rotationDegrees);
-            UpdateWorldPosition();
-            KitchenFurniturePresentation.Ensure(this);
-        }
 
         /// <summary>
         /// Aplica la rotación visualmente sin invertir la perspectiva 2D,
@@ -109,6 +109,7 @@ namespace VillaDelChef.Building
 
         public void UpdateWorldPosition()
         {
+            if(SurfaceHost!=null){gridPosition=SurfaceHost.gridPosition;transform.position=SurfaceHost.Anchor(SurfaceSlot);return;}
             if (GridManager.Instance != null)
             {
                 transform.position = GridManager.Instance.GridToWorld(gridPosition, CurrentSizeX, CurrentSizeY);
@@ -117,6 +118,7 @@ namespace VillaDelChef.Building
 
         public void RegisterWithGrid()
         {
+            if(SurfaceHost!=null||AwaitingSurface)return;
             if (GridManager.Instance != null)
             {
                 GridManager.Instance.SetOccupancy(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this, blocksWalkability);
@@ -125,6 +127,7 @@ namespace VillaDelChef.Building
 
         public void UnregisterFromGrid()
         {
+            if(SurfaceHost!=null||AwaitingSurface)return;
             if (GridManager.Instance != null)
             {
                 GridManager.Instance.ClearOccupancyForObject(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this);
@@ -133,10 +136,19 @@ namespace VillaDelChef.Building
 
         public bool IsBeingDestroyed { get; protected set; }
 
+        public virtual void Rotate()
+        {
+            rotationDegrees = (rotationDegrees + 90) % 360;
+            ApplyRotationVisuals(rotationDegrees);
+            UpdateWorldPosition();
+            KitchenFurniturePresentation.Ensure(this);
+        }
+
         protected virtual void OnDestroy()
         {
             IsBeingDestroyed = true;
             UnregisterFromGrid();
+            if(SurfaceHost!=null)SurfaceHost.Detach(this);
         }
     }
 }

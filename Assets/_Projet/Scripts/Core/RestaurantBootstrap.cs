@@ -288,10 +288,10 @@ namespace VillaDelChef.Core
             playerObj.name = "PlayerAvatar_Chef";
             playerObj.tag = "Player";
 
-            // Posicionar en el área de cocina/mostrador visible si está fuera de rango
-            if (playerObj.transform.position.y < -7.0f || playerObj.transform.position.y > 2.0f)
+            // Posicionar en el pasillo central de cocina libre y transitable (fila y=3, x=13)
+            if (playerObj.transform.position.y < -11.0f || playerObj.transform.position.y > 15.0f || Mathf.Abs(playerObj.transform.position.y - (-6.2f)) < 0.2f)
             {
-                playerObj.transform.position = new Vector3(-0.5f, -6.2f, 0f);
+                playerObj.transform.position = new Vector3(-2.5f, -8.0f, 0f);
             }
 
             var sr = playerObj.GetComponent<SpriteRenderer>();
@@ -362,6 +362,31 @@ namespace VillaDelChef.Core
                     {
                         UI.HelperIntroDialogUI.ApplyHelperToRestaurant(helperSO, save.helperChefOutfit);
                         Debug.Log($"[RestaurantBootstrap] Ayudante {helperSO.displayName} restaurado con uniforme {save.helperChefOutfit}.");
+                    }
+                }
+            }
+
+            var workerObj = GameObject.Find("Worker_Tomas") ?? GameObject.Find("Worker_Helper");
+            if (workerObj != null)
+            {
+                bool hasHiredHelper = SaveManager.Instance != null && SaveManager.Instance.SaveData != null &&
+                                      !string.IsNullOrEmpty(SaveManager.Instance.SaveData.selectedHelperCharacterID);
+                if (!hasHiredHelper)
+                {
+                    // No hay ayudante contratado por el jugador: desactivar para no mostrar dummy/mono no solicitado en el restaurante
+                    workerObj.SetActive(false);
+                }
+                else
+                {
+                    workerObj.SetActive(true);
+                    if (workerObj.transform.position.y < -11.0f || workerObj.transform.position.y > 15.0f || Mathf.Abs(workerObj.transform.position.y - (-6.2f)) < 0.2f)
+                    {
+                        workerObj.transform.position = new Vector3(1.5f, -8.0f, 0f);
+                        var wc = workerObj.GetComponent<Workers.WorkerController>();
+                        if (wc != null && Building.GridManager.Instance != null)
+                        {
+                            wc.idleGridPos = Building.GridManager.Instance.WorldToGrid(workerObj.transform.position);
+                        }
                     }
                 }
             }
@@ -734,11 +759,7 @@ namespace VillaDelChef.Core
             SpawnCraftingStation(CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(14, 17), processorSprite);
             SpawnCraftingStation(CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(16, 17), doughTableSprite);
 
-            // Helper Worker inside the kitchen
-            if (WorkerManager.Instance != null)
-            {
-                WorkerManager.Instance.SpawnWorker(workerSO, new Vector2Int(16, 4));
-            }
+            // Helper Worker inside kitchen: Only managed by SaveData and Staff selection (Friends pool)
 
             // Spawn Villa Expansion Signs
             SpawnInitialExpansionSigns();
@@ -946,18 +967,8 @@ namespace VillaDelChef.Core
                 }
             }
 
-            // 8. Ensure helper worker exists
-            var existingWorkers = FindObjectsByType<WorkerController>();
-            if (existingWorkers.Length == 0 && WorkerManager.Instance != null)
-            {
-                var workerSprite = GetOrCreateFallbackSprite("Characters/Workers/worker_helper.png", () => CreatePixelSprite(24, 32, new Color(0.95f, 0.55f, 0.15f), false));
-                var workerSO = ScriptableObject.CreateInstance<WorkerSO>();
-                workerSO.workerID = "worker_01";
-                workerSO.workerName = "Tomas el Ayudante";
-                workerSO.characterSprite = workerSprite;
-                workerSO.movementSpeed = 3.5f;
-                WorkerManager.Instance.SpawnWorker(workerSO, new Vector2Int(16, 4));
-            }
+            // 8. Helper Worker: Managed strictly by SaveData/Staff selection from Friends pool.
+            // Do not spawn procedural dummy helpers inside the restaurant.
 
             // 9. Ensure Entrance Double Doors has DoorController
             var doorsObj = GameObject.Find("Entrance_DoubleDoors");

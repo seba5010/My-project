@@ -13,7 +13,10 @@ namespace VillaDelChef.ScriptableObjects
         FregaderoLavado = 5,    // Lavado e higienización de verduras de huerta
         CongeladorPreservacion = 6, // Existing values remain unchanged
         Batidora = 7,
-        Juguera = 8
+        Juguera = 8,
+        Tostadora = 9,
+        Cafetera = 10,
+        Hervidor = 11
     }
 
     public enum CraftOutputKind { Ingredient = 0, PreparedDish = 1 }
@@ -33,9 +36,12 @@ namespace VillaDelChef.ScriptableObjects
 
         [Header("Production Timing")]
         public float craftTimeSeconds = 8f;
+        public bool canSpoilOnStation;
+        public float collectionGraceSeconds;
 
         [Header("Ingredients Required")]
         public List<IngredientRequirement> requiredIngredients = new List<IngredientRequirement>();
+        public List<string> requiredToolIDs = new List<string>();
 
         [Header("Result Output")]
         public CraftOutputKind outputKind = CraftOutputKind.Ingredient;

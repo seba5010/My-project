@@ -463,6 +463,24 @@ namespace VillaDelChef.PlayerInput
             }
         }
 
+        // A worktop and its appliances overlap in 2D. Prefer the mounted appliance at the tap,
+        // then the nearest eligible object, instead of relying on physics enumeration order.
+        private static Collider2D PickKitchenCollider(Vector2 point,float assistRadius,bool building)
+        {
+            var hits=Physics2D.OverlapPointAll(point);
+            if(hits.Length==0)hits=Physics2D.OverlapCircleAll(point,assistRadius);
+            Collider2D best=null;float bestScore=float.NegativeInfinity;
+            foreach(var hit in hits)
+            {
+                if(hit==null)continue;var obj=hit.GetComponentInParent<GridObject>();
+                var actor=hit.GetComponentInParent<KitchenActor>();
+                if(building&&(obj==null||!obj.playerMovable))continue;
+                float priority=!building&&actor!=null?100:obj!=null&&obj.SurfaceHost!=null?90:obj is KitchenWorkSurface?10:30;
+                float score=priority-Vector2.SqrMagnitude((Vector2)hit.bounds.center-point);
+                if(score>bestScore){best=hit;bestScore=score;}
+            }
+            return best;
+        }
         private void HandleTap(Vector2 screenPos)
         {
             Vector3 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
@@ -478,8 +496,7 @@ namespace VillaDelChef.PlayerInput
                     return;
                 }
 
-                RaycastHit2D buildHit = Physics2D.Raycast(worldPos2D, Vector2.zero);
-                Collider2D targetCol = buildHit.collider ?? Physics2D.OverlapCircle(worldPos2D, 0.4f);
+                Collider2D targetCol = PickKitchenCollider(worldPos2D,0.4f,true);
                 if (targetCol != null)
                 {
                     GridObject gridObj = targetCol.GetComponentInParent<GridObject>();
@@ -493,8 +510,7 @@ namespace VillaDelChef.PlayerInput
             }
 
             // 2. Detección de objetos interactivos con raycast directo y fallback de círculo de asistencia
-            RaycastHit2D hit = Physics2D.Raycast(worldPos2D, Vector2.zero);
-            Collider2D col = hit.collider ?? Physics2D.OverlapCircle(worldPos2D, 0.45f);
+            Collider2D col = PickKitchenCollider(worldPos2D,0.45f,false);
 
             if (col != null)
             {
@@ -542,8 +558,7 @@ namespace VillaDelChef.PlayerInput
             Vector3 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
             Vector2 worldPos2D = new Vector2(worldPos.x, worldPos.y);
 
-            RaycastHit2D hit = Physics2D.Raycast(worldPos2D, Vector2.zero);
-            Collider2D col = hit.collider ?? Physics2D.OverlapCircle(worldPos2D, 0.4f);
+            Collider2D col = PickKitchenCollider(worldPos2D,0.4f,true);
             if (col != null)
             {
                 GridObject gridObj = col.GetComponentInParent<GridObject>();

@@ -3,7 +3,35 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
-AI SESSION 038
+AI SESSION 040
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+1. Unificación de todas las ramas de Git en la rama `main`.
+2. Corrección de los 2 NPCs que aparecían dentro del restaurante/cocina sin autorización.
+3. Garantizar que el ayudante (Helper/Worker) del restaurante sea única y exclusivamente uno de los personajes creados por el usuario (Friends pool), nunca un dummy o mono procedimental de sistema.
+4. Preservar intacto el sprite y asset del "mono" (`worker_helper.png` / `npc_tomas.png` / `worker_tomas.asset`) para usos futuros en la villa sin borrarlo.
+5. Ejecución del Prompt Maestro de Reparación Integral del Teléfono de la Villa (Canvas, Escalado, Tienda, Paquetes, Música, Chat y Perfil).
+
+Acciones y Correcciones Realizadas:
+1. **Desactivación y Eliminación de NPCs No Solicitados en Restaurante**:
+   - `02_Restaurant.unity`: Se desactivó el GameObject pre-horneado `Worker_Tomas` (`m_IsActive: 0`).
+   - `RestaurantBootstrap.cs`:
+     * Se eliminó el `SpawnWorker(workerSO, new Vector2Int(16, 4))` hardcodeado en la inicialización inicial del restaurante.
+     * Se eliminó el bloque fallback de paso 8 en `RegisterExistingSceneObjects` que instanciaba a "Tomas el Ayudante" con sprite naranja `worker_helper.png`.
+     * Se condicionó el ciclo de vida del GameObject `Worker_Tomas` para que se desactive inmediatamente si el jugador no ha contratado un ayudante.
+   - `HelperIntroDialogUI.cs`: Se corrigió la instanciación de personal para que genere un `WorkerSO` dinámico enlazado al `CharacterSO` del amigo seleccionado, aplicando su apariencia canónica y uniforme oficial de chef sin cargar el sprite del mono.
+   - `AGENTS.md`: Se documentó formalmente la regla que prohíbe dummies de sistema en la cocina y la orden de preservación del sprite del mono para usos futuros.
+
+2. **Unificación de Ramas de Git**:
+   - Se verificó la topología del árbol de commits: las ramas `fix/reparacion-f01-f28`, `backup/fase7-...` y `backup/pre-repo-...` ya son ancestros directos de `origin/main` (commit `11318e1f`).
+   - Se protegieron y limpiaron los archivos temporales (`.gravitas/`, `_Drop_Archive/`, `.zip`) en `.gitignore`.
+   - Se integraron las estaciones de cocina multidireccionales en alta fidelidad y sus ScriptableObjects asociados para unificar limpiamente en `main`.
+
+============================================================
+AI SESSION 039
 
 Fecha:
 2026-10-17
@@ -1999,3 +2027,244 @@ Corregir errores críticos reportados en la escena del restaurante:
 
 
 
+
+
+---
+
+## Sesión: Rediseño y Modernización Integral de la Mesa de Entrega (Pase de Cocina / Despacho)
+
+- **Fecha**: 17 de Octubre de 2026
+- **Solicitud del Usuario**: *"esta mesa de entregas quiero que le recrees nuevamente como una mesa metalica en si porfavor para entregar productos en si y la modernises porfavor porque no parece una mesa la verda y documenta eso en la bitacora porfavor"*
+- **Objetivo**: Reemplazar el asset rudimentario anterior (`counter_delivery.png`, que consistía en un bloque marrón plano y aplastado de 48x16 px sin patas ni profundidad) por una auténtica mesa de pase de entrega gastronómica profesional en acero inoxidable AISI 304, con modelado tridimensional 2.5D, soporte multidireccional canónico (frente, espalda y laterales), riel de comandas (tickets de pedido), bahías de despacho, repisa inferior con bandejas gastronómicas y patas niveladoras con sombra de oclusión ambiental.
+
+### 1. Diagnóstico y Deficiencias del Asset Preexistente
+- **Apariencia**: El sprite anterior era un rectángulo marrón de 48x16 píxeles con 3 parches blancos, carente de patas, estructura metálica, volumen 3D o identidad de cocina profesional.
+- **Inconsistencia de Altura y Proyección 2.5D**: Con sólo 16 píxeles de alto para un mueble de 3 casillas de ancho (3x1 tiles = 48 px), se veía desproporcionado y aplastado contra el suelo respecto a los personajes y otras estaciones de cocina (como estufas y hornos de 64x64 o mesas de preparación de 48x32 px).
+- **Falta de Elementos de Entrega / Despacho**: No contaba con elementos propios de un pase de despacho de restaurante (riel de tickets, bahías de entrega de platos o repisa inferior de apoyo).
+
+### 2. Especificaciones Técnicas y Artísticas del Rediseño
+1. **Dimensiones y Resolución**:
+   - Canvas: **48x32 píxeles** (3 casillas de ancho x 2 casillas de proyección vertical 2.5D).
+   - Huella en Cuadrícula (`GridManager`): `sizeX = 3`, `sizeY = 1`.
+   - PPU canónico: **16** (`spritePixelsToUnits: 16`), Filter Mode: **Point (no filter)**, Compresión: **None (RGBA 32)**.
+   - Alineación de Pivot: `{x: 0.5, y: 0.5}`. A PPU 16, la elevación de platos de `DeliveryCounter.cs` (`targetLocalPos = (..., 0.2f, 0f)`, equivalente a +3.2 píxeles por encima del pivot Y=16) asienta los platos preparados con total exactitud sobre el plano superior de acero inoxidable (Y=19..20).
+2. **Materialidad y Paleta Cromática (Acero Inoxidable Quirúrgico AISI 304)**:
+   - Gradientes satinados continuos en dirección de la luz (arriba a la izquierda).
+   - Paleta rica de 12 tonos calibrados:
+     - Destellos y biseles especulares: `#FFFFFF`, `#F8FAFC`, `#E2E8F0`.
+     - Tonos medios satinados: `#CBD5E1`, `#94A3B8`.
+     - Sombras metálicas y bisel inferior: `#64748B`, `#475569`, `#334155`.
+     - Contornos y oclusión profunda: `#1E293B`, `#141A24`.
+3. **Elementos Anatómicos de la Mesa de Despacho (Pass Table)**:
+   - **Superficie de Trabajo (Top Pass)**: Cubierta lisa y brillante con reflejo especular en bisel y división sutil en 4 bahías de entrega (`maxCapacity: 4`).
+   - **Riel Superior de Comandas (Ticket Rail)**: Riel tubular de cromo/aluminio con pinzas esféricas de latón dorado (`#FEF08A`, `#CA8A04`) y 4 tickets de pedidos colgantes (papel blanco con etiquetas rojas de mesa y líneas de comanda).
+   - **Frente / Delantal (Apron Fascia)**: Canto biselado de acero con 4 indicadores LED discretos en verde esmeralda (`#22C55E`, `#BBF7D0`) que señalan las bahías activas de despacho.
+   - **Patas Tubulares Cilíndricas**: 4 patas cilíndricas con sombreado de tubo 3D y regatones niveladores de goma de alta resistencia (`#0F172A`).
+   - **Repisa Inferior Ranurada (Slotted Shelf)**: Parrilla inferior con 2 bandejas gastronómicas GN de acero inoxidable con destellos metálicos.
+   - **Sombra de Contacto**: Oclusión ambiental translúcida en la base para asentar la mesa de forma natural sobre el piso del restaurante.
+4. **Variantes Multidireccionales Canónicas (Regla 4.7)**:
+   - **`counter_delivery.png` (Frente / Sur / 0°)**: Vista desde el salón comedor hacia la cocina. Muestra el frontis de acero, LEDs de bahía, patas frontales, repisa inferior con bandejas y el reverso de los tickets de comanda.
+   - **`counter_delivery_back.png` (Espalda / Norte / 180°)**: Vista desde la cocina hacia el salón. Muestra la cubierta de trabajo abierta para que el cocinero deslice los platos, y los tickets orientados hacia el cocinero con número de mesa en rojo y notas de pedido.
+   - **`counter_delivery_side.png` (Lateral / Este / 90° & Oeste / 270° vía `flipX`)**: Vista de perfil con poste de comandera, patas conectadas por travesaño de refuerzo, bandeja gastronómica de perfil y cantos biselados.
+
+### 3. Integración en el Proyecto y Configuración de Assets
+- **Ruta de Arte**: `Assets/_Projet/Art/Furniture/Counters/`
+  - `counter_delivery.png` (48x32 px)
+  - `counter_delivery_back.png` (48x32 px)
+  - `counter_delivery_side.png` (48x32 px)
+- **Metas de Importación**: Actualizados los `.meta` para garantizar consistencia con `spriteMode: 1` (Single Sprite), `internalIDToNameTable: []` y `sprites: []`, conservando estrictamente el GUID original `3df561d32378dc54487a0d043f4ceead` para mantener vinculaciones en escenas y prefabs existentes.
+- **ScriptableObject Vinculado**: `Assets/_Projet/Resources/Furniture/counter_delivery.asset` verificado y plenamente operativo.
+
+### 4. Verificación de Compilación y Calidad
+- **`dotnet build Assembly-CSharp.csproj`**: Compilación exitosa, **0 Advertencias, 0 Errores**.
+- **Inspección Visual (QA)**: Validado visualmente en los 3 ángulos cardinales asegurando que cumple rigurosamente con la Regla 6 de `AGENTS.md` (no diseños simples/planos, volumen 3D tangible, sombras de contacto y acabados de alta fidelidad).
+
+
+---
+
+## Sesión: Rediseño Integral y Dignificación Visual de Estaciones Gastronómicas ("Mesa de Amasado" y "Molino de Grano")
+
+- **Fecha**: 17 de Octubre de 2026
+- **Solicitud del Usuario**: *"lo mismo para estos porfavor no parecen lo que deben ser"* (adjuntando captura de `station_mesaamasado.asset` y `station_molino.asset` mostrando un bloque plano gris de cocina, miniatura errónea de mesa de comedor redonda con mantel, y un molino plano con tolva triangular rudimentaria sin frente enlazado).
+- **Objetivo**: Crear desde cero y conectar adecuadamente los sprites pixel art de alta fidelidad para ambas estaciones de cocina/crafteo, cumpliendo con la Regla 6 de `AGENTS.md` (no diseños planos/simples o placeholders), soporte multidireccional canónico (frente, espalda y perfil lateral), resolución PPU=16 y escala proporcionada 2x2.
+
+### 1. Diagnóstico de Deficiencias Anteriores
+1. **Mesa de Amasado (`station_mesaamasado.asset`)**:
+   - Se le había asignado provisionalmente `station_prep_table_steel.png` (una mesa metálica genérica o la espalda de un mueble gris).
+   - Su icono de tienda (`shopIcon`) apuntaba erróneamente a `table_round.png` (mesa de comedor redonda con mantel a cuadros rojos de comensales).
+   - Tenía GUIDs huérfanos/inexistentes en `spriteBack` y `spriteSideRight`.
+   - No comunicaba en absoluto su función de repostería/panadería (amasado de marraquetas, hallullas, empanadas y masas).
+2. **Molino de Grano (`station_molino.asset`)**:
+   - `spriteFront`, `spriteBack` y `spriteSideRight` estaban en `{fileID: 0}` (nulos).
+   - Su icono `station_mill.png` era una figura geométrica rudimentaria (un triángulo marrón plano con rayas sobre un rectángulo gris).
+   - Tenía configurado erróneamente `maxDinersCapacity: 4` (como si fuera una mesa de comensales).
+
+### 2. Especificaciones Técnicas y Artísticas del Rediseño
+
+#### A) Mesa de Amasado Artesanal (`station_mesaamasado`)
+- **Canvas y Proporción**: 64x64 px (huella 2x2 casillas en grilla, PPU = 16, pivot `{x: 0.5, y: 0.5}`).
+- **Materialidad y Detalles**:
+  - Cubierta de madera maciza (butcher block) de haya y roble con bisel pulido y vetas marcadas.
+  - Superficie espolvoreada con harina blanca (`#FFFFFF`, `#FAF6EE`).
+  - Bollo suave y elástico de masa fermentando en el centro (`#FEF3C7`, `#FBD894`).
+  - Uslero / rodillo tradicional chileno de madera torneada con mangos y reflejos cilíndricos.
+  - Espátula / corta-pasta de acero inoxidable con mango de madera para dividir masas.
+  - Cajón de utensilios de panadería con tirador de hierro forjado.
+  - Patas robustas de madera con pernos de hierro negro y regatones niveladores.
+  - Repisa inferior con saco de arpillera con cordel y sello de trigo rojo, más cuenco de harina.
+  - Sombra de contacto oclusiva en el suelo.
+- **Archivos Generados**:
+  - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_mesaamasado.png` (Frente / Sur / 0°)
+  - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_mesaamasado_back.png` (Espalda / Norte / 180°)
+  - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_mesaamasado_side.png` (Lateral / Este / 90° & Oeste / 270°)
+
+#### B) Molino de Grano Patrimonial de Piedra y Roble (`station_molino`)
+- **Canvas y Proporción**: 64x64 px (huella 2x2 casillas en grilla, PPU = 16, pivot `{x: 0.5, y: 0.5}`).
+- **Materialidad y Detalles**:
+  - Muela de molino cilíndrica de granito y andesita labrada con textura de cincelado y aro de hierro forjado con remaches de bronce.
+  - Tolva superior cónica de duelas de roble añejo reforzada con cincha de hierro, colmada de granos dorados de trigo y maíz choclo con destellos especulares.
+  - Canaleta frontal de descarga con harina blanca recién molida cayendo en cascada.
+  - Saco de arpillera tradicional recogiendo la harina fresca en la base.
+  - Rueda de inercia / manivela lateral de hierro forjado con pomo de madera torneada.
+  - Caballete de hierro y madera con travesaño y patas niveladoras con sombra de contacto.
+- **Archivos Generados**:
+  - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_molino.png` (Frente / Sur / 0°)
+  - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_molino_back.png` (Espalda / Norte / 180°)
+  - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_molino_side.png` (Lateral / Este / 90° & Oeste / 270°)
+  - `Assets/_Projet/Art/Kitchen/station_mill.png` (Actualizado con el nuevo frente de alta fidelidad).
+
+### 3. Ajustes de ScriptableObjects y Código
+- **`station_mesaamasado.asset`**: Enlazados `shopIcon`, `spriteFront`, `spriteBack` y `spriteSideRight` a las nuevas texturas. Establecido `maxDinersCapacity: 0`.
+- **`station_molino.asset`**: Enlazados `shopIcon`, `spriteFront`, `spriteBack` y `spriteSideRight` a las nuevas texturas. Corregido `maxDinersCapacity: 0`.
+- **`AssetDatabasePopulator.cs`**:
+  - Se actualizaron las prioridades en la búsqueda de sprites para priorizar `FindSpriteByName("station_mesaamasado")` y `FindSpriteByName("station_molino")`.
+  - Se extendió `CreateOrUpdateFurniture` para vincular automáticamente los sprites direccionales (`_back`, `_side`) al regenerar la base de datos de muebles.
+
+### 4. Verificación de Compilación y Calidad
+- **`dotnet build Assembly-CSharp.csproj`**: Compilación exitosa, **0 Advertencias, 0 Errores**.
+- **`dotnet build Assembly-CSharp-Editor.csproj`**: Compilación exitosa, **0 Advertencias, 0 Errores**.
+- **Validación Visual de QA**: Inspeccionadas las 6 vistas direccionales garantizando coherencia anatómica, volumen 3D y apego al estándar cozy pixel art.
+
+============================================================
+AI SESSION 037
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+Creación de assets visuales definitivos y de alta fidelidad para las tres estaciones de cocina/crafteo pendientes de la tienda del teléfono:
+1. Procesador de Alimentos (`station_procesador.asset`): Actualmente con `tools.png`.
+2. Prensa Láctea (`station_prensalactea.asset`): Actualmente con "PNG no localizado" y GUID de icono roto (`c7d83596...`).
+3. Marmita Dulce (`station_marmitadulce.asset`): Actualmente con `tools.png`.
+Requerimiento específico del usuario: Crear los assets como corresponde, con vistas direccionales (de frente y de lado) para cada una de las estaciones.
+
+Contexto e Investigación previa:
+- Reglas de arte en `AGENTS.md` (Sección 2, Regla 6): Prohibición estricta de diseños simplistas o planos; requerimiento de volumen 3D, sombras de contacto, iluminación coherente desde arriba-izquierda, paletas de 4 a 6 tonos y PPU = 16.
+- Análisis de ScriptableObjects en `Assets/_Projet/Resources/Furniture/`:
+  - `station_procesador.asset`: `category: 5` (EstacionCrafting), `sizeX: 2, sizeY: 2`, `maxDinersCapacity: 4` (erróneo), `shopIcon: tools.png`, sprites nulos.
+  - `station_prensalactea.asset`: `category: 5`, `sizeX: 2, sizeY: 2`, `maxDinersCapacity: 4` (erróneo), `shopIcon: c7d83596...` (no localizado), sprites nulos.
+  - `station_marmitadulce.asset`: `category: 5`, `sizeX: 2, sizeY: 2`, `maxDinersCapacity: 4` (erróneo), `shopIcon: tools.png`, sprites nulos.
+
+Trabajo ejecutado:
+1. Generación de Arte Multidireccional Especializado (64x64 px, PPU = 16):
+   - **Procesador de Alimentos (`station_procesador`)**:
+     - `station_procesador.png` (Frente): Base de acero inoxidable con panel de control oscuro, botón verde (Start/Pulse), botón rojo (Stop), dial rotativo, recipiente con ventana translúcida y cuchilla S-blade visible, ingredientes frescos (tomate y ají/cilantro picados), canaleta con gota de salsa, tolva de alimentación con émbolo y tomate entero, regatones de goma y sombra oclusiva.
+     - `station_procesador_back.png` (Espalda): Carcasa posterior de acero inoxidable, ranuras de ventilación para el motor, toma de cable eléctrico, patas de goma y perfil posterior de la tolva.
+     - `station_procesador_side.png` (Lateral): Perfil aerodinámico con asa ergonómica posterior, canaleta con vertedor de salsa frontal y gota roja, interruptor basculante rojo lateral, biseles y patas de goma.
+   - **Prensa Láctea (`station_prensalactea`)**:
+     - `station_prensalactea.png` (Frente): Pilares gemelos de roble añejo con escuadras y remaches de hierro negro, travesaño superior, tornillo sinfín de bronce con volante transversal de giro con pomos de madera, disco compresor, cincho quesero de acero perforado con escape de suero, batea de madera acanalada, caño de desagüe, balde recolector con suero fresco y rueda de queso de cabra maduro a la derecha.
+     - `station_prensalactea_back.png` (Espalda): Vista posterior con textura de vetas leñosas, pernos de hierro, batea asentada en el plinto base y cilindro del cincho.
+     - `station_prensalactea_side.png` (Lateral): Perfil centrado en pilar único con herrajes, manivela transversal en proyección ortogonal, batea con pico vertedor hacia el frente, balde recolector de suero y cincho quesero bajo el plato compresor.
+   - **Marmita Dulce (`station_marmitadulce`)**:
+     - `station_marmitadulce.png` (Frente): Paila esférica de cobre martillado con gradiente térmico y reflejos especulares dorados, trípode de hierro forjado con quemador de gas y llama azul/naranja viva, asas anulares de bronce macizo, superficie de dulce de papaya/manjar burbujeando con destellos y pala de madera artesanal, más frasco de vidrio de conserva con tapa de tela cuadrillé roja en la repisa lateral.
+     - `station_marmitadulce_back.png` (Espalda): Convexidad posterior de cobre martillado, asas de bronce, mango de la pala emergiendo por la parte superior y cruceta de refuerzo del soporte de hierro.
+     - `station_marmitadulce_side.png` (Lateral): Silueta lateral curva de la caldera de cobre con asa de bronce orientada a la cámara, superficie de dulce con brillo, pala diagonal y patas tubulares con sombra de contacto.
+
+2. Despliegue de Texturas y `.meta`:
+   - Copia de los 9 archivos PNG a `Assets/_Projet/Art/Furniture/Kitchen/Stations/`.
+   - Creación de los 9 archivos `.meta` con GUIDs deterministas, configurados como Sprite (2D and UI), Single Sprite, PPU = 16, Point (no filter), Uncompressed.
+
+3. Actualización de ScriptableObjects:
+   - `Assets/_Projet/Resources/Furniture/station_procesador.asset`: Vinculado `shopIcon` y `spriteFront` a `41a189f72b25484897f2824df94ce101`, `spriteBack` a `78b290a83c364959a8e3935ea05df202`, `spriteSideRight` a `99c301b94d474a6ab9f4a46fb16e0303`. Corregido `maxDinersCapacity: 0`.
+   - `Assets/_Projet/Resources/Furniture/station_prensalactea.asset`: Vinculado `shopIcon` y `spriteFront` a `52b291c83d364b6bb0f5b570c27f1404`, `spriteBack` a `63c302d94e474c7cc1e6c681d3802505`, `spriteSideRight` a `74d413ea5f584d8dd2f7d792e4913606`. Corregido `maxDinersCapacity: 0`.
+   - `Assets/_Projet/Resources/Furniture/station_marmitadulce.asset`: Vinculado `shopIcon` y `spriteFront` a `85e524fb60694e9ee3a8e8a3f5a24707`, `spriteBack` a `96f635ac717a4faaf4b9f9b406b35808`, `spriteSideRight` a `07a746bd828b40bb05cafac517c46909`. Corregido `maxDinersCapacity: 0`.
+
+4. Actualización de `AssetDatabasePopulator.cs`:
+   - En `CreateOrUpdateFurniture`, se priorizaron explícitamente `station_procesador`, `station_prensalactea` y `station_marmitadulce` para que cualquier re-poblado preserve las texturas dedicadas de alta fidelidad.
+
+5. Verificación de Compilación y Calidad:
+   - `dotnet build Assembly-CSharp.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+   - `dotnet build Assembly-CSharp-Editor.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+   - Inspección visual de las 9 imágenes generadas: Coherencia anatómica y respeto total por la Regla 6 de `AGENTS.md`.
+
+============================================================
+AI SESSION 038
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+Mejora estética y rediseño completo de dos assets reportados por el usuario como excesivamente básicos y rudimentarios:
+1. Card 21: Mesa de amasado alternativa (`station_dough_table.png`).
+2. Card 25: Parrilla: otra imagen (`grill_iron.png`).
+Directiva expresa del usuario: Elevarlos al estándar de calidad, volumen y detalle del "Completo Italiano" (Regla 6 y 7 de `AGENTS.md`) con vistas direccionales (de frente y de lado).
+
+Contexto y Diagnóstico:
+- `station_dough_table.png`: Dimensiones 30x23 px, 5 rectángulos marrones planos y una forma blanca inclinada.
+- `grill_iron.png`: Dimensiones 28x25 px, bloque gris plano con dos patas y barras rojas/naranjas.
+- Ambos assets desentonaban fuertemente con el resto de la gastronomía y mobiliario del restaurante.
+
+Trabajo ejecutado:
+1. Rediseño de Pixel Art de Alta Fidelidad (64x64 px, PPU = 16, sombras de contacto, perspectiva 2.5D):
+   - **Mesa de Amasado Alternativa (`station_dough_table`)**:
+     - `station_dough_table.png` (Frente): Tablón grueso de roble y castaño con bisel y harina espolvoreada, bollo de masa madre en fermentación con greñado en cruz y harina tamizada, uslero torneado de lingue, rasqueta de acero inoxidable, cajón con tirador de hierro forjado, patas cuadradas con regatones y repisa inferior con saco de harina de arpillera con sello rojo de molino y cordel.
+     - `station_dough_table_back.png` (Espalda): Tablón posterior, reborde alzado para retención de harina, patas traseras y saco inferior.
+     - `station_dough_table_side.png` (Lateral): Perfil del faldón, travesaño lateral, perfil de la masa y uslero sobre la mesa.
+   - **Parrilla Tradicional de Hierro (`grill_iron`)**:
+     - `grill_iron.png` (Frente): Caja de fuego de hierro forjado con remaches de ensamble, lecho de carbón y leña con brasas incandescentes multicapa (amarillo, naranja, rojo, carmesí), emparrillado en ángulo V, canaleta grasera frontal con brillo, sabroso corte de carne con sellado diagonal de parrilla, chorizos chisporroteantes, manivela lateral de elevación con volante de bronce y pomo de madera, volutas de humo aromático, ruedas de transporte y leña de espino en la repisa inferior.
+     - `grill_iron_back.png` (Espalda): Pared cortaviento de hierro con costillas de refuerzo y bisagras, eje superior y soporte.
+     - `grill_iron_side.png` (Lateral): Perfil con rueda de elevación de bronce con rayos y manivela frontal, grasera y leña.
+
+2. Despliegue de Texturas y `.meta`:
+   - `Assets/_Projet/Art/Kitchen/station_dough_table.png` (y sus variantes direccionales `_back` y `_side`), preservando GUID `62ba261414706f347997c74e844d4e68` y limpiando `.meta` a Single Sprite PPU = 16.
+   - `Assets/_Projet/Art/Furniture/Kitchen/grill_iron.png` (y sus variantes `_back` y `_side`), preservando GUID `0a44d48a2f97a4841bd2c8bcdb2b2dfe` y limpiando `.meta` a Single Sprite PPU = 16.
+   - Actualización de `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png`, `_back.png` y `_side.png`.
+   - Copia de seguridad en `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_dough_table.png`.
+
+3. Actualización de ScriptableObjects:
+   - `Assets/_Projet/Resources/Furniture/grill_01.asset`: Vinculados `spriteFront`, `spriteBack`, `spriteSideRight` y corregido `maxDinersCapacity: 0`.
+
+4. Verificación de Compilación:
+   - `dotnet build Assembly-CSharp.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+   - `dotnet build Assembly-CSharp-Editor.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+
+============================================================
+AI SESSION 039
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+Rediseño estético y profesionalización del Horno de Barro y Piedra (`oven_stone.png`, Card 26) tras la solicitud expresa del usuario de elevar su nivel de detalle y estética al estándar gastronómico del juego.
+
+Contexto y Diagnóstico:
+- `oven_stone.png`: Presentaba un diseño desfasado con sombra difuminada blanda (drop shadow circular borrosa) ajena a la convención pixel art del proyecto, cúpula con anillos lisos sin textura terrosa, arco interior con plato borroso y chimenea plana.
+- Las vistas laterales y posteriores (`station_oven_stone_back.png`, `station_oven_stone_side.png`) eran modelos rudimentarios sin articulación arquitectónica.
+
+Trabajo ejecutado:
+1. Recreación de Pixel Art de Alta Fidelidad (64x64 px, PPU = 16, perspectiva 2.5D, sombra oclusiva nítida):
+   - **Horno de Barro y Piedra Rústico (`oven_stone` / `station_oven_stone`)**:
+     - `oven_stone.png` (Frente): Base de sillería y piedra de río elquina con juntas de mortero, nicho inferior arqueado para leña con leños de espino apilados, cúpula hemisférica de barro cocido y adobe con volumen 3D e iluminación superior-izquierda, chimenea de ladrillo con volutas de humo, boca arqueada de ladrillos refractarios, fuego ardiente con brasas al rojo vivo, empanada de pino tradicional con repulgue y pizza a la piedra con queso fundido y orégano sobre la solera refractaria, y pala pizzera de madera torneada apoyada al costado derecho.
+     - `oven_stone_back.png` (Espalda): Cúpula posterior de adobe modelada en 3D, base de mampostería, chimenea y pala lateral.
+     - `oven_stone_side.png` (Lateral): Perfil con resplandor cálido de la boca, chimenea central, cúpula curva y pala de madera.
+
+2. Despliegue de Texturas y `.meta`:
+   - `Assets/_Projet/Art/Furniture/Kitchen/oven_stone.png` (y sus variantes `_back` y `_side`), preservando GUID `33afaad5da8dcb240bd415c4af249aa3` y configurando Single Sprite PPU = 16 sin sub-sprites huérfanos.
+   - `Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png`, `_back.png` y `_side.png` actualizados con el nuevo arte de alta fidelidad.
+
+3. Actualización de ScriptableObjects:
+   - `Assets/_Projet/Resources/Furniture/station_horno.asset` y `station_horno_stone.asset`: Vinculados `spriteFront`, `spriteBack`, `spriteSideRight` y corregido `maxDinersCapacity: 0`.
+
+4. Verificación de Compilación:
+   - `dotnet build Assembly-CSharp.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.
+   - `dotnet build Assembly-CSharp-Editor.csproj`: Compilación exitosa, **0 Advertencias, 0 Errores**.

@@ -117,3 +117,9 @@ InitTestScene*.unity*
 scratch/
 __pycache__/
 *.pyc
+
+# Agent runtime cache and scratch archives
+.gravitas/
+_Drop_Archive/
+*.zip
+*.zip.meta

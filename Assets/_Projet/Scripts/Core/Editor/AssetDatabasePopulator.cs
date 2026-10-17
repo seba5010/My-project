@@ -1108,12 +1108,11 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateFurniture("chair_wood", "Silla de Madera", FurnitureCategory.Silla, 1, 1, 30, 15, 1, FindSpriteByName("chair_wood"), new List<ZoneType> { ZoneType.Dining, ZoneType.Terrace }, "Silla cómoda para comensales en el salón comedor o terraza.");
             CreateOrUpdateFurniture("crop_plot", "Sembradero", FurnitureCategory.Sembradero, 2, 2, 50, 25, 1, FindSpriteByName("crop_plot"), new List<ZoneType> { ZoneType.Exterior, ZoneType.Farming }, "Parcela fértil para sembrar y cosechar cultivos frescos.");
 
-            // Estaciones de crafteo como muebles colocables en grilla
-            CreateOrUpdateFurniture("station_molino", "Molino de Grano", FurnitureCategory.EstacionCrafting, 2, 2, 250, 125, 1, FindSpriteByName("station_mill") ?? FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Exterior, ZoneType.Kitchen }, "Molino de piedra para transformar granos en harina blanca.");
-            CreateOrUpdateFurniture("station_mesaamasado", "Mesa de Amasado", FurnitureCategory.EstacionCrafting, 2, 2, 200, 100, 2, FindSpriteByName("table_round") ?? FindSpriteByName("table_wood"), new List<ZoneType> { ZoneType.Kitchen }, "Mesa de trabajo para amasar masas tradicionales.");
-            CreateOrUpdateFurniture("station_procesador", "Procesador de Alimentos", FurnitureCategory.EstacionCrafting, 2, 2, 300, 150, 3, FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Kitchen }, "Triturador y procesador para salsas rústicas.");
-            CreateOrUpdateFurniture("station_prensalactea", "Prensa Láctea", FurnitureCategory.EstacionCrafting, 2, 2, 280, 140, 2, FindSpriteByName("24_cheese") ?? FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Kitchen, ZoneType.Exterior }, "Prensa tradicional para cuajar y madurar quesos.");
-            CreateOrUpdateFurniture("station_marmitadulce", "Marmita Dulce", FurnitureCategory.EstacionCrafting, 2, 2, 320, 160, 3, FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Kitchen }, "Olla de cobre para confituras y mermeladas frutales.");
+            CreateOrUpdateFurniture("station_molino", "Molino de Grano", FurnitureCategory.EstacionCrafting, 2, 2, 250, 125, 1, FindSpriteByName("station_molino") ?? FindSpriteByName("station_mill") ?? FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Exterior, ZoneType.Kitchen }, "Molino de piedra para transformar granos en harina blanca.");
+            CreateOrUpdateFurniture("station_mesaamasado", "Mesa de Amasado", FurnitureCategory.EstacionCrafting, 2, 2, 200, 100, 2, FindSpriteByName("station_mesaamasado") ?? FindSpriteByName("station_prep_table_steel") ?? FindSpriteByName("station_dough_table"), new List<ZoneType> { ZoneType.Kitchen }, "Mesa de trabajo para amasar masas tradicionales.");
+            CreateOrUpdateFurniture("station_procesador", "Procesador de Alimentos", FurnitureCategory.EstacionCrafting, 2, 2, 300, 150, 3, FindSpriteByName("station_procesador") ?? FindSpriteByName("station_prep_table_steel"), new List<ZoneType> { ZoneType.Kitchen }, "Triturador y procesador para salsas rústicas.");
+            CreateOrUpdateFurniture("station_prensalactea", "Prensa Láctea", FurnitureCategory.EstacionCrafting, 2, 2, 280, 140, 2, FindSpriteByName("station_prensalactea") ?? FindSpriteByName("24_cheese"), new List<ZoneType> { ZoneType.Kitchen, ZoneType.Exterior }, "Prensa tradicional para cuajar y madurar quesos.");
+            CreateOrUpdateFurniture("station_marmitadulce", "Marmita Dulce", FurnitureCategory.EstacionCrafting, 2, 2, 320, 160, 3, FindSpriteByName("station_marmitadulce") ?? FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Kitchen }, "Olla de cobre para confituras y mermeladas frutales.");
 
             // Estaciones de conservación e higiene
             CreateOrUpdateFurniture("station_refrigerador", "Refrigerador Industrial", FurnitureCategory.Cocina, 2, 3, 160, 80, 1, FindSpriteByName("station_refrigerator_tall") ?? FindSpriteByName("tools"), new List<ZoneType> { ZoneType.Kitchen }, "Refrigerador y congelador industrial para conservar carnes y verduras al 100%.");
@@ -1465,6 +1464,13 @@ namespace VillaDelChef.EditorTools
             so.sellPrice = sellPrice;
             so.unlockLevel = unlockLevel;
             so.shopIcon = icon;
+            if (so.spriteFront == null && icon != null) so.spriteFront = icon;
+            Sprite frontSprite = FindSpriteByName(id) ?? FindSpriteByName($"{id}_front");
+            if (frontSprite != null) so.spriteFront = frontSprite;
+            Sprite backSprite = FindSpriteByName($"{id}_back");
+            if (backSprite != null) so.spriteBack = backSprite;
+            Sprite sideSprite = FindSpriteByName($"{id}_side") ?? FindSpriteByName($"{id}_sideRight");
+            if (sideSprite != null) so.spriteSideRight = sideSprite;
             so.allowedZones = allowedZones ?? new List<ZoneType>();
             so.description = description;
             EditorUtility.SetDirty(so);

@@ -179,6 +179,9 @@ namespace VillaDelChef.UI
 
         public void PopulateCatalog()
         {
+            if(catalogItems==null)catalogItems=new List<FurnitureSO>();
+            foreach(var furniture in Resources.LoadAll<FurnitureSO>("Furniture"))
+                if(furniture!=null&&!catalogItems.Exists(f=>f!=null&&f.furnitureID==furniture.furnitureID))catalogItems.Add(furniture);
             if (itemsContainer == null) return;
 
             foreach (Transform child in itemsContainer)
@@ -292,13 +295,13 @@ namespace VillaDelChef.UI
                 case BuildFilter.Comedor:
                     return item.category == FurnitureCategory.Mesa || item.category == FurnitureCategory.Silla;
                 case BuildFilter.Cocina:
-                    return item.category == FurnitureCategory.Cocina || item.category == FurnitureCategory.MesaEntrega || item.category == FurnitureCategory.EstacionCrafting;
+                    return KitchenModuleRules.IsKitchen(item);
                 case BuildFilter.Pisos:
                     return item.category == FurnitureCategory.Piso;
                 case BuildFilter.Muros:
                     return item.category == FurnitureCategory.Pared;
                 case BuildFilter.Exterior:
-                    return item.category == FurnitureCategory.Decoracion || item.category == FurnitureCategory.Sembradero;
+                    return item.category == FurnitureCategory.Decoracion&&!KitchenModuleRules.IsKitchen(item) || item.category == FurnitureCategory.Sembradero;
                 default:
                     return true;
             }

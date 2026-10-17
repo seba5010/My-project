@@ -33,7 +33,7 @@ namespace VillaDelChef.Save
             private set => _instance = value;
         }
 
-        public const int CURRENT_SAVE_VERSION = 6;
+        public const int CURRENT_SAVE_VERSION = 7;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -342,6 +342,8 @@ namespace VillaDelChef.Save
         private void NormalizeCollections(SaveData data)
         {
             if (data == null) return;
+            if(data.kitchenToolsOwned==null)data.kitchenToolsOwned=new List<string>();
+            if(data.kitchenToolUses==null)data.kitchenToolUses=new List<InventoryItemEntry>();
             if (data.placedFurniture == null) data.placedFurniture = new List<PlacedFurnitureData>();
             if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
             if (data.kitchenCarriedDishes == null) data.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();

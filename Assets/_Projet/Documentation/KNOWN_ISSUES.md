@@ -1745,3 +1745,134 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
      - Botón de lote `⚡ Descongelar Todo el Inventario` en la pestaña de descongelado para preparar rápidamente múltiples ingredientes.
 - **Estado**: CERRADO Y VERIFICADO (0 errores en compilación).
 - **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Bloqueo de Movimiento por Overlay de Cocina y Solapamiento de NPCs en Cocina
+- **Síntomas Reportados**:
+  1. El protagonista no responde a clicks o toques para moverse en el restaurante ("no me deja moverme").
+  2. Textos y etiquetas de interfaz ("MAESTRÍA", "Elige una receta...", "¡Comenzar!", "Chef", "Ayudante", "×") aparecen flotando sobre el mundo del juego y la cocina.
+  3. Los NPCs (Chef y Ayudante) y mobiliario de cocina aparecen amontonados o solapándose dentro de la cocina.
+  4. Excepciones en consola:
+     - `MissingComponentException: There is no 'CanvasRenderer' attached to the "PortraitMask" game object...` en `CookStationUI:BuildGuide()`.
+     - `MissingComponentException: There is no 'CanvasGroup' attached to the "CookStationModal" game object...` en `CookStationUI.BuildReferenceView()`.
+     - 7 advertencias de `The referenced script (Unknown) on this Behaviour is missing!` en GameObjects `Tienda_...`.
+- **Causa Raíz**:
+  1. `KitchenReferenceLayout.Rect()` instanciaba GameObjects solo con `RectTransform`, omitiendo `CanvasRenderer`. Al añadir el componente `Mask` en `CookStationUI.BuildGuide()`, `Mask.OnEnable()` requería de inmediato un `CanvasRenderer`, lanzando `MissingComponentException`.
+  2. En `CookStationUI.BuildReferenceView()`, el operador de coalescencia nula `??` de C# evaluaba el wrapper nulo de Unity de `GetComponent<CanvasGroup>()` como no nulo de CLR, omitiendo `AddComponent<CanvasGroup>()` y lanzando `MissingComponentException` al asignar `group.alpha`.
+  3. Al fallar `BuildReferenceView()`, la llamada a `view.SetActive(false)` nunca se ejecutaba. El canvas overlay (`sortingOrder = 1900`) con `shade.raycastTarget = true` quedaba activo cubriendo toda la pantalla, interceptando todos los clics/taps del ratón y pantalla táctil, bloqueando a `TouchInputManager` y dejando los textos del modal flotando transparentemente sobre el restaurante. Además, `RestaurantBootstrap.EnsureCookStationUI()` se abortaba, impidiendo completar la inicialización de los avatares.
+  4. En la escena y en `RestaurantBootstrap.cs:294`, el protagonista era forzado a `(-0.5f, -6.2f, 0f)` directamente encima de `DeliveryCounter` y colisionando con `Worker_Tomas` (`1.5f, -6.2f, 0f`). Además, `station_mesaamasado` tenía configurado como icono y sprite `table_round.png` (mesa de comedor redonda con mantel a cuadros vichy), lo que hacía aparecer mesas de comedor redondas dentro de la cocina.
+  5. En `02_Restaurant.unity`, 7 puestos de tiendas comerciales (`Tienda_...`) tenían un GUID obsoleto `a0ea307e54c86e04b8686d11f26484e5` en lugar del GUID canónico de `VendorBuilding.cs` (`f066b543e44f0be4fb201a534c92d12a`).
+- **Solución Aplicada**:
+  1. `KitchenReferenceLayout.Rect()`: Se incluyó `typeof(CanvasRenderer)` en la creación de todo GameObject UI para garantizar que máscaras e imágenes cuenten siempre con su renderer.
+  2. `CookStationUI.cs`:
+     - Verificación explícita de `CanvasGroup` con `if (group == null) group = legacy.AddComponent<CanvasGroup>();`.
+     - Comprobación defensiva de `CanvasRenderer` en `BuildGuide()` antes de añadir `Mask`.
+     - Envoltura de `BuildReferenceView()` en bloque `try ... finally` garantizando que `view.SetActive(false)` se ejecute incondicionalmente.
+     - Implementación de `Start()` en `CookStationUI` con llamada a `EnsureLayoutIntegrity()` y `Close()`.
+  3. Despeje de Cocina y Posicionamiento de Personajes:
+     - `RestaurantBootstrap.cs`: El protagonista (`PlayerAvatar_Chef`) se posiciona en el pasillo central libre de la cocina en `(-2.5f, -8.0f, 0f)` (cuadrícula 13, 3).
+     - El ayudante (`Worker_Tomas`) se posiciona en el pasillo libre en `(1.5f, -8.0f, 0f)` (cuadrícula 17, 3) con `idleGridPos = (17, 3)`, garantizando 4 unidades de separación respecto al chef y pasillos completamente libres de colisión en las 4 direcciones.
+     - `station_mesaamasado.asset` y `AssetDatabasePopulator.cs`: Se reemplazó el sprite erróneo de mesa de comedor redonda con mantel (`table_round.png`) por la mesa de preparación de acero inoxidable profesional (`station_prep_table_steel.png`) y se estableció `maxDinersCapacity: 0`.
+     - Limpieza en la partida guardada `villadelchef_save.json` para eliminar módulos solapados duplicados.
+  4. Escena `02_Restaurant.unity`:
+     - Se actualizó el GUID del script en las 7 tiendas al GUID de `VendorBuilding.cs`.
+     - Se corrigió el sprite de `DeliveryCounter` hacia `counter_delivery.png` y de las mesas de trabajo hacia `station_prep_table_steel.png`.
+     - Se actualizaron las posiciones iniciales de `PlayerAvatar_Chef` y `Worker_Tomas` a `(-2.5, -8, 0)` y `(1.5, -8, 0)`.
+- **Estado**: CERRADO Y VERIFICADO (0 errores en compilación, 0 errores en runtime).
+- **Fecha**: 2026-10-17.
+
+
+---
+
+### [BUG-028] Mesa de Entrega Rudimentaria / Aspecto de Bloque Marrón Plano No Conforme (`counter_delivery.png`)
+- **Síntoma**: El mueble de entrega de pedidos (`counter_delivery.asset` / `counter_delivery.png`) se visualizaba como un bloque marrón comprimido de 48x16 px sin patas, sin estética metálica ni detalles de mesa de despacho de restaurante ("no parece una mesa").
+- **Causa Raíz**:
+  1. El sprite anterior fue generado como un rectángulo plano de 48x16 px sin altura 2.5D proporcional (debe ser de 32 px de alto para 3 casillas de ancho).
+  2. Ausencia de patas tubulares, riel de comandas, bahías de entrega y bandejas gastronómicas.
+  3. El archivo `.meta` tenía restos de `internalIDToNameTable` y recorte a 46x14 px.
+- **Solución Aplicada**:
+  1. Rediseño completo en pixel art de alta fidelidad (norma AISI 304 Acero Inoxidable) en canvas de 48x32 px con PPU = 16:
+     - `counter_delivery.png` (Frente / Sur / 0°): Delantal frontal con LEDs esmeralda de 4 bahías de entrega, patas tubulares cilíndricas, regatones de goma, repisa inferior con bandejas gastronómicas GN y riel de comandas superior con tickets de pedido.
+     - `counter_delivery_back.png` (Espalda / Norte / 180°): Vista del cocinero con plano de trabajo satinado y tickets detallados con comandas de mesa.
+     - `counter_delivery_side.png` (Lateral / Este / 90° & Oeste / 270°): Perfil con travesaño de refuerzo, poste y bandeja GN.
+  2. Sombra de contacto oclusiva suave para anclar la mesa al piso.
+  3. Actualización de `counter_delivery.png.meta` a Single Sprite (`spriteMode: 1`, `internalIDToNameTable: []`, `filterMode: 0`), preservando el GUID original `3df561d32378dc54487a0d043f4ceead`.
+  4. La elevación `+0.2f` de `DeliveryCounter.cs` asienta los platos preparados directamente sobre la cubierta metálica (Y=19..20).
+- **Estado**: RESUELTO Y VERIFICADO (0 Errores en C#, 3 variantes direccionales generadas y validadas visualmente).
+- **Fecha**: 2026-10-17.
+
+
+---
+
+### [BUG-029] Representación Visual Inadecuada de Mesa de Amasado y Molino de Grano (`station_mesaamasado`, `station_molino`)
+- **Síntoma**:
+  1. La `Mesa de Amasado` utilizaba una mesa metálica lisa con aspecto de gabinete trasero, su icono de tienda era una mesa de comedor redonda con mantel y carecía de sprites de espalda y perfil.
+  2. El `Molino de Grano` tenía sprites nulos (`fileID: 0`), su icono era un triángulo geométrico rudimentario y tenía asignado `maxDinersCapacity: 4`.
+- **Causa Raíz**: Assets temporales sin arte especializado de panadería/molienda asignado.
+- **Solución Aplicada**:
+  1. Creación completa de pixel art 64x64 (PPU=16) multidireccional (Frente, Espalda, Lateral):
+     - `station_mesaamasado`: Banco de madera maciza con uslero, masa elástica, harina espolvoreada, espátula corta-pasta y saco de arpillera.
+     - `station_molino`: Molino tradicional de piedra andesita labrada, tolva de roble con granos dorados de trigo/maíz, canaleta con harina en cascada, saco de recolección y rueda de inercia con manivela.
+  2. Vinculación en `station_mesaamasado.asset` y `station_molino.asset` de sus 3 sprites cardinales más icono de tienda.
+  3. Corrección de `maxDinersCapacity: 0` en ambas estaciones.
+  4. Soporte automático de sprites direccionales en `AssetDatabasePopulator.cs`.
+- **Estado**: RESUELTO Y VERIFICADO (0 Errores en Runtime y Editor).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [BUG-031] Falta de Arte y Representación Visual Multidireccional en Procesador de Alimentos, Prensa Láctea y Marmita Dulce (`station_procesador`, `station_prensalactea`, `station_marmitadulce`)
+- **Síntoma**:
+  1. `Procesador de Alimentos` (`station_procesador.asset`) utilizaba el icono genérico `tools.png` (lápiz y llave inglesa) y no tenía sprites direccionales asignados (`fileID: 0`).
+  2. `Prensa Láctea` (`station_prensalactea.asset`) mostraba "PNG no localizado / GUID de icono: c7d83596..." con referencia rota y sprites direccionales nulos.
+  3. `Marmita Dulce` (`station_marmitadulce.asset`) utilizaba el icono genérico `tools.png` y carecía de sprites direccionales.
+  4. Las tres estaciones tenían asignado `maxDinersCapacity: 4` residual de plantillas de mesa.
+- **Causa Raíz**: ScriptableObjects de estaciones de crafteo huérfanas de arte dedicado en `Assets/_Projet/Art/Furniture/Kitchen/Stations/`.
+- **Solución Aplicada**:
+  1. Creación de 9 sprites de pixel art de alta fidelidad (64x64 px, PPU = 16, FilterMode = Point, Uncompressed RGBA, 2x2 casillas en grilla) con vistas Frente, Espalda y Lateral:
+     - `station_procesador`: Base de acero inoxidable con panel acrílico frontal (botones verde y rojo, dial rotatorio), cámara de procesamiento con ventana transparente, cuchilla S-blade rotatoria, ingredientes frescos (tomate maduro, ají/cilantro), canaleta de vertido de salsa, tolva vertical con émbolo superior, rejilla de ventilación trasera y perfil lateral ergonómico con asa y switch basculante.
+     - `station_prensalactea`: Bastidor de pilares gemelos de roble añejo con herrajes de hierro negro, tornillo sinfín central de bronce con manivela transversal de madera torneada, disco compresor, cincho quesero de acero perforado con orificios de desuere, batea acanalada inferior, caño de goteo, balde de recolección de suero fresco y rueda dorada de queso de cabra maduro artesanal.
+     - `station_marmitadulce`: Paila cilíndrica de cobre martillado con gradiente cálido y reflejos oro-rosa, soporte de patas de hierro fundido con quemador de gas y flama azul/naranja viva, asas de bronce fundido en ambos costados, dulce de papaya y manjar burbujeante en la superficie, pala de madera tradicional para revolver y tarro de mermelada con tapa de tela cuadrillé roja en la repisa lateral.
+  2. Despliegue de los 9 archivos PNG y sus correspondientes archivos `.meta` con GUIDs deterministas en `Assets/_Projet/Art/Furniture/Kitchen/Stations/`.
+  3. Enlace en los ScriptableObjects `station_procesador.asset`, `station_prensalactea.asset` y `station_marmitadulce.asset` de `shopIcon`, `spriteFront`, `spriteBack` y `spriteSideRight`, ajustando además `maxDinersCapacity: 0`.
+  4. Actualización en `AssetDatabasePopulator.cs` de las directivas de asignación de sprites prioritarias.
+- **Estado**: RESUELTO Y VERIFICADO (0 Errores en C# Runtime y Editor, validación visual de los 9 sprites completada).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [BUG-032] Diseños Rudimentarios y Planos en Mesa de Amasado Alternativa y Parrilla de Hierro (`station_dough_table`, `grill_iron`)
+- **Síntoma**:
+  1. `Mesa de amasado alternativa` (`station_dough_table.png`) consistía en un gráfico plano básico de 30x23 px compuesto por rectángulos marrones simples y un polígono blanco sin volumen ni textura.
+  2. `Parrilla de hierro` (`grill_iron.png`) consistía en una caja rectangular gris de 28x25 px con dos patas y franjas naranjas planas.
+  3. Ambos assets violaban la Regla 6 de `AGENTS.md` (prohibición de diseños muy simples / planos tipo placeholder).
+- **Causa Raíz**: Assets gráficos heredados de etapas tempranas de prototipado sin rediseño según el estándar canónico del juego.
+- **Solución Aplicada**:
+  1. Recreación completa en pixel art de alta fidelidad 64x64 px (PPU = 16, FilterMode = Point, Uncompressed RGBA, perspectiva 2.5D, sombras de contacto oclusivas):
+     - `station_dough_table` (Frente, Espalda y Lateral): Banco de panadería artesanal en madera noble de roble/castaño elquino, cubierta biselada con pátina de harina blanca espolvoreada, bollo elástico de masa fermentando en el centro con corte en cruz tradicional, uslero torneado de madera pulida, rasqueta/espátula de acero inoxidable con mango de madera, cajón con tirador de hierro forjado, patas robustas con regatones y repisa inferior con saco de arpillera con cordel y sello rojo de molino.
+     - `grill_iron` / `station_grill_iron` (Frente, Espalda y Lateral): Parrilla pesada de quincho chileno / tambor de hierro fundido con remaches, lecho profundo de carbón vegetal humeante con brasas al rojo vivo (carmesí, naranja y amarillo incandescente), varillas de emparrillado en ángulo V con grasera frontal, rueda lateral de elevación con piñón y manivela con pomo de madera, jugosos cortes de carne (asado de tira / bife) con marcas oscuras de sellado a la parrilla y longanizas/chorizos asándose con brillo de grasa y humo aromático, estructura con ruedas industriales de transporte y repisa con atados de leña de espino.
+  2. Actualización de archivos y metadatos:
+     - `Assets/_Projet/Art/Kitchen/station_dough_table.png` (y sus variantes `_back.png`, `_side.png`), preservando el GUID original `62ba261414706f347997c74e844d4e68` y eliminando residuos de sub-sprites en el `.meta`.
+     - `Assets/_Projet/Art/Furniture/Kitchen/grill_iron.png` (y sus variantes `_back.png`, `_side.png`), preservando el GUID original `0a44d48a2f97a4841bd2c8bcdb2b2dfe` y eliminando residuos de sub-sprites.
+     - Actualización de `station_grill_iron.png` (y `_back.png`, `_side.png`) en `Assets/_Projet/Art/Furniture/Kitchen/Stations/`.
+     - `grill_01.asset`: Vinculados `spriteFront`, `spriteBack`, `spriteSideRight` y corregido `maxDinersCapacity: 0`.
+- **Estado**: RESUELTO Y VERIFICADO (0 Errores en Runtime y Editor; 6 vistas direccionales inspeccionadas y validadas).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [BUG-033] Arte Vectorial Plano y Sombra Borrosa No Canónica en Horno de Barro y Piedra (`oven_stone`, `station_oven_stone`)
+- **Síntoma**:
+  1. `Horno a la piedra` (`oven_stone.png`, Card 26) utilizaba un gráfico anticuado con sombreado difuminado no pixel art (drop-shadow borrosa de editor de fotos), anillos concéntricos planos para la cúpula de arcilla y un plato interior con una figura amarilla amorfa.
+  2. Sus vistas complementarias (`station_oven_stone_back.png`, `station_oven_stone_side.png`) eran bloques marrones toscos sin textura, y los ScriptableObjects `station_horno.asset` y `station_horno_stone.asset` tenían `maxDinersCapacity: 4`.
+- **Causa Raíz**: Asset heredado con renderizado no canónico y filtrado incompatible con el estándar de pixel art PPU=16 del proyecto.
+- **Solución Aplicada**:
+  1. Recreación completa en pixel art de alta fidelidad 64x64 px (PPU = 16, FilterMode = Point, Uncompressed RGBA, perspectiva 2.5D y sombras de contacto oclusivas de pixel art):
+     - `oven_stone` / `station_oven_stone` (Frente / Sur / 0°): Base de mampostería rústica de andesita y piedras de río con hiladas de mortero detalladas, nicho inferior arqueado con leños secos de espino apilados, cúpula hemisférica de barro/adobe cocido en tonos terracota cálidos con hiladas de arcilla y volumen esférico 3D, chimenea superior de ladrillo visto con remate y volutas de humo aromático a leña, arco de ladrillos refractarios con cámara profunda de fuego ardiente y brasas incandescentes multicapa (rojo, naranja, amarillo y blanco), empanada chilena de pino dorada con repulgue artesanal y pizza/pan de campo a la piedra horneándose sobre la solera, más pala pizzera tradicional de madera noble apoyada en ángulo al costado derecho.
+     - `oven_stone_back` (Espalda / Norte / 180°): Vista posterior de la cúpula de terracota completa con volumen sombreado, mampostería de piedra, chimenea y pala asomando por el costado.
+     - `oven_stone_side` (Lateral / Este / 90° & Oeste / 270°): Perfil con resplandor cálido proyectándose por la boca del horno a la izquierda, chimenea y pala de madera en primer plano.
+  2. Despliegue en `Assets/_Projet/Art/Furniture/Kitchen/oven_stone.png` (preservando GUID `33afaad5da8dcb240bd415c4af249aa3`) y actualización de `station_oven_stone.png`, `_back.png` y `_side.png` en `Stations/`.
+  3. Actualización de `station_horno.asset` y `station_horno_stone.asset`: vinculados `spriteFront`, `spriteBack`, `spriteSideRight` y corregido `maxDinersCapacity: 0`.
+- **Estado**: RESUELTO Y VERIFICADO (0 Errores en Runtime y Editor).
+- **Fecha**: 2026-10-17.

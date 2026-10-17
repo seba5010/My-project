@@ -33,6 +33,7 @@ namespace VillaDelChef.Cooking
         private ApplianceWorkstation appliance;
         private DishInstance applianceReservedDish;
         private GameObject ingredientCarryVisual;
+        private GameObject toolVisual;
         private DeliveryCounter reservedCounter;
         private bool playerWasEnabled;
         private bool walkSucceeded;
@@ -91,6 +92,7 @@ namespace VillaDelChef.Cooking
                 Status = "Caminando a la cocina"; yield return WalkTo(station);
                 if (!walkSucceeded || station == null) { Warn("No hay ruta a la estación"); yield break; }
                 station.ArriveForPreparation(this); Face(station.transform.position - transform.position);
+                ShowTool(station.DisplayRecipe,station.Action,station.rotationDegrees);
                 Status = "Toca los ingredientes sobre la estación"; SetBool("IsCooking", true);
                 float idleTimeout = 0f;
                 while (station != null && station.currentState == StationState.Preparing && station.PreparationStep < station.PreparationStepCount)
@@ -166,6 +168,7 @@ namespace VillaDelChef.Cooking
                 }
                 Status="Caminando a "+ProductionProfiles.Verb(op.action);yield return WalkTo(appliance.Object);
                 if(!walkSucceeded||appliance==null)yield break;
+                ShowTool(appliance.DisplayRecipe,op.action,appliance.Object.rotationDegrees);
                 appliance.Arrive(this);SetBool("IsCooking",true);float idle=0;
                 while(appliance!=null&&appliance.State==StationState.Preparing&&appliance.PreparationStep<appliance.PreparationStepCount)
                 {
@@ -225,6 +228,32 @@ namespace VillaDelChef.Cooking
             float scale=Mathf.Max(0.001f,Mathf.Abs(transform.lossyScale.x));ingredientCarryVisual.transform.localPosition=new Vector3(0,0.4f/scale,0);ingredientCarryVisual.transform.localScale=Vector3.one/scale;
             var sr=ingredientCarryVisual.AddComponent<SpriteRenderer>();sr.sprite=icon;sr.sortingOrder=30;
         }
+        private void ShowTool(RecipeSO recipe,ProductionAction action,int direction,int index=0)
+        {
+            var sprite=KitchenEquipment.ToolSprite(recipe,action,direction,index);if(sprite==null)return;
+            if(toolVisual!=null&&toolVisual.GetComponent<SpriteRenderer>().sprite==sprite)return;
+            if(toolVisual!=null)Destroy(toolVisual);
+            var required=KitchenEquipment.Required(recipe!=null?recipe.requiredToolIDs:null,action);
+            var definition=required.Count>0?KitchenEquipment.Find(required[Mathf.Clamp(index,0,required.Count-1)]):null;
+            var target=station!=null?(GridObject)station:appliance!=null?appliance.Object:null;
+            Transform anchor=definition!=null&&definition.displayOnWorkSurface&&target!=null?target.transform:transform;
+            toolVisual=new GameObject("KitchenTool",typeof(SpriteRenderer));toolVisual.transform.SetParent(anchor,false);
+            float parentScale=Mathf.Max(0.001f,Mathf.Abs(anchor.lossyScale.x));
+            toolVisual.transform.localPosition=new Vector3(0.22f/parentScale,0.32f/parentScale,0);
+            float size=Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y);
+            toolVisual.transform.localScale=Vector3.one*(0.34f/Mathf.Max(0.001f,size)/parentScale);
+            var sr=toolVisual.GetComponent<SpriteRenderer>();sr.sprite=sprite;sr.sortingOrder=40;
+        }
+        public bool RequestUtility(GridObject target,System.Action action)
+        {
+            if(target==null||!CanReach(target)||!Begin(null))return false;
+            routine=StartCoroutine(UtilityRoutine(target,action));return true;
+        }
+        private IEnumerator UtilityRoutine(GridObject target,System.Action action)
+        {
+            try{Status="Usando mueble de apoyo";yield return WalkTo(target);if(walkSucceeded&&target!=null)action?.Invoke();}
+            finally{FinishTask();}
+        }
         public bool RequestDeposit(DeliveryCounter counter)
         {
             if (IsBusy || CarriedDish == null || counter == null || !CanReach(counter) || !counter.TryReserveKitchenSlot(this)) return false;
@@ -242,6 +271,24 @@ namespace VillaDelChef.Cooking
                 { CarriedDish = null; Trigger("Serve"); }
             }
             finally { FinishTask(); }
+        }
+        public bool RequestApplianceClean(ApplianceWorkstation target)
+        {
+            if(target==null||!CanReach(target.Object)||!Begin(null))return false;appliance=target;
+            if(!target.ReserveCleaning(this)){FinishTask();return false;}
+            routine=StartCoroutine(ApplianceCleanRoutine());return true;
+        }
+        private IEnumerator ApplianceCleanRoutine()
+        {
+            try
+            {
+                Status="Limpiando aparato";yield return WalkTo(appliance.Object);
+                if(!walkSucceeded||appliance==null)yield break;
+                float elapsed=0;SetBool("IsThinking",true);
+                while(elapsed<2){if(appliance==null||!AtInteractionPoint(appliance.Object))yield break;elapsed+=Time.deltaTime;yield return null;}
+                appliance.FinishCleaning(this);
+            }
+            finally{FinishTask();}
         }
         public bool RequestClean(CookingStation target)
         {
@@ -273,6 +320,7 @@ namespace VillaDelChef.Cooking
         }
         private void FinishTask()
         {
+            if(toolVisual!=null)Destroy(toolVisual);toolVisual=null;
             station?.ReleaseTask(this); station = null;
             appliance?.ReleaseTask(this);appliance=null;
             if(applianceReservedDish!=null){applianceReservedDish.isReserved=false;applianceReservedDish=null;}
@@ -348,6 +396,8 @@ namespace VillaDelChef.Cooking
         }
         private void LateUpdate()
         {
+            if(station!=null&&station.IsPreparingAtStation)ShowTool(station.DisplayRecipe,station.Action,station.rotationDegrees,station.PreparationStep-(station.currentRecipe?.requiredIngredients?.Count??0));
+            else if(appliance!=null&&appliance.IsPreparingAtStation)ShowTool(appliance.DisplayRecipe,appliance.Action,appliance.Object.rotationDegrees,appliance.PreparationStep-(appliance.CurrentOperation?.requirements?.Count??0));
             if (IsBusy && player != null)
             {
                 var sr = player.GetComponent<SpriteRenderer>();

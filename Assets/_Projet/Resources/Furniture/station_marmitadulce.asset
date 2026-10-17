@@ -15,15 +15,15 @@ MonoBehaviour:
   furnitureID: station_marmitadulce
   furnitureName: Marmita Dulce
   category: 5
-  shopIcon: {fileID: 21300000, guid: 96f89c7fbc8731647b1975296be45103, type: 3}
+  shopIcon: {fileID: 21300000, guid: 85e524fb60694e9ee3a8e8a3f5a24707, type: 3}
   prefab: {fileID: 0}
   allowedZones: 00000000i
   sizeX: 2
   sizeY: 2
-  maxDinersCapacity: 4
-  spriteFront: {fileID: 0}
-  spriteBack: {fileID: 0}
-  spriteSideRight: {fileID: 0}
+  maxDinersCapacity: 0
+  spriteFront: {fileID: 21300000, guid: 85e524fb60694e9ee3a8e8a3f5a24707, type: 3}
+  spriteBack: {fileID: 21300000, guid: 96f635ac717a4faaf4b9f9b406b35808, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: 07a746bd828b40bb05cafac517c46909, type: 3}
   spriteSideLeft: {fileID: 0}
   cost: 320
   sellPrice: 160

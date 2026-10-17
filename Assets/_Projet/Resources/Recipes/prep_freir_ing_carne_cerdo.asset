@@ -13,39 +13,24 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: prep_freir_ing_carne_cerdo
   m_EditorClassIdentifier: ''
   recipeID: prep_freir_ing_carne_cerdo
   recipeName: Preparar Chicharrón de Cerdo Frito
-  icon: &id001
-    fileID: 21300000
-    guid: ae67bf8b072b485890f87fee3494d8d2
-    type: 3
-  cookingPhaseSprite:
-    fileID: 21300000
-    guid: 0a194a3b136d4c06a2f855abdd8332ee
-    type: 3
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: ae67bf8b072b485890f87fee3494d8d2, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 0a194a3b136d4c06a2f855abdd8332ee, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: ae67bf8b072b485890f87fee3494d8d2, type: 3}
   category: 0
   rarity: 0
   requiredStation: 3
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: ca97f2489c10406b857892aa12a56181
-      type: 2
+  - ingredient: {fileID: 11400000, guid: ca97f2489c10406b857892aa12a56181, type: 2}
     amount: 1
   cookTimeSeconds: 8
   collectionGraceSeconds: 0
   canSpoilOnStation: 1
-  outputIngredient:
-    fileID: 11400000
-    guid: 4f5166dd2f6e49728d6c8f408aebb3c2
-    type: 2
+  outputIngredient: {fileID: 11400000, guid: 4f5166dd2f6e49728d6c8f408aebb3c2, type: 2}
   outputAmount: 1
   sellPrice: 0
   experienceReward: 5

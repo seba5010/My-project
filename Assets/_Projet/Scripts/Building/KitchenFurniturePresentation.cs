@@ -6,12 +6,12 @@ namespace VillaDelChef.Building
     public static class KitchenModuleRules
     {
         private static string ID(FurnitureSO f)=>(f.furnitureID??"").ToLowerInvariant();
-        public static bool IsKitchen(FurnitureSO f)=>f!=null&&(f.category==FurnitureCategory.Cocina||f.category==FurnitureCategory.EstacionCrafting||f.category==FurnitureCategory.MesaEntrega);
+        public static bool IsKitchen(FurnitureSO f)=>f!=null&&(f.workSurfaceSlots>0||!string.IsNullOrEmpty(f.kitchenUtility)||f.category==FurnitureCategory.Cocina||f.category==FurnitureCategory.EstacionCrafting||f.category==FurnitureCategory.MesaEntrega);
         public static bool IsTall(FurnitureSO f)=>f!=null&&(ID(f).Contains("refrigerador")||ID(f).Contains("fridge"));
         public static bool IsCountertop(FurnitureSO f)
         {
             if(f==null)return false;string id=ID(f);
-            return id.Contains("batidora")||id.Contains("juguera")||id.Contains("licuadora")||id.Contains("microondas")||id.Contains("tostadora")||id.Contains("tostador")||
+            return f.requiresWorkSurface||id.Contains("tostadora")||id.Contains("cafetera")||id.Contains("hervidor")||id.Contains("batidora")||id.Contains("juguera")||id.Contains("licuadora")||id.Contains("microondas")||
                 f.useExplicitCraftStation&&(f.craftStationType==CraftingStationType.Batidora||f.craftStationType==CraftingStationType.Juguera);
         }
         public static Vector2Int Dimensions(FurnitureSO f)
@@ -38,6 +38,11 @@ namespace VillaDelChef.Building
         private int previewRotation;
         private SpriteRenderer source,visual,support;
         private FurnitureSO supportData;
+        private bool showPreviewSurface=true;
+        private Vector2Int previewSurfaceSize=new Vector2Int(2,1);
+        private Vector3 previewSurfaceOffset;
+        public void PreviewSurface(bool visible,Vector2Int size,Vector3 offset)
+        {showPreviewSurface=visible;previewSurfaceSize=size;previewSurfaceOffset=offset;Refresh();}
         private GameObject visualRoot;
         private static readonly System.Collections.Generic.Dictionary<Sprite,Bounds> spriteBounds=new System.Collections.Generic.Dictionary<Sprite,Bounds>();
         private static Bounds VisibleBounds(Sprite sprite)
@@ -66,10 +71,6 @@ namespace VillaDelChef.Building
         }
         private void OnEnable(){gridObject=GetComponent<GridObject>();if(gridObject!=null)data=gridObject.furnitureData;}
         private void LateUpdate(){if(gridObject!=null)data=gridObject.furnitureData;if(data!=null)Refresh();}
-        private Sprite lastSprite;
-        private int lastRot = -999;
-        private float lastCell = -1f;
-
         public void Refresh()
         {
             if(data==null)return;
@@ -77,34 +78,28 @@ namespace VillaDelChef.Building
             if(source==null)source=GetComponent<SpriteRenderer>();
             if(source==null)source=GetComponentsInChildren<SpriteRenderer>().Length>0?GetComponentsInChildren<SpriteRenderer>()[0]:null;
             if(source==null||source.sprite==null)return;
-
-            int rotation=gridObject!=null?gridObject.rotationDegrees:previewRotation;
-            float cell=GridManager.Instance!=null?GridManager.Instance.cellSize:1f;
-            if(visual!=null&&visual.enabled&&source.sprite==lastSprite&&rotation==lastRot&&Mathf.Approximately(cell,lastCell))
-            {
-                return;
-            }
-            lastSprite=source.sprite;lastRot=rotation;lastCell=cell;
-
             if(visualRoot==null)
             {
                 visualRoot=new GameObject("KitchenVisual",typeof(SpriteRenderer));visualRoot.hideFlags=HideFlags.DontSave;
                 visualRoot.transform.SetParent(transform,false);visual=visualRoot.GetComponent<SpriteRenderer>();
             }
             source.enabled=false;
-            var dims=KitchenModuleRules.Dimensions(data);
+            var dims=KitchenModuleRules.Dimensions(data);int rotation=gridObject!=null?gridObject.rotationDegrees:previewRotation;
             int width=rotation%180==0?dims.x:dims.y,depth=rotation%180==0?dims.y:dims.x;
+            float cell=GridManager.Instance!=null?GridManager.Instance.cellSize:1f;
             bool top=KitchenModuleRules.IsCountertop(data);
+            bool mounted=gridObject!=null?gridObject.SurfaceHost!=null:top;
             visual.enabled=true;visual.sprite=source.sprite;visual.flipX=source.flipX;visual.flipY=source.flipY;visual.color=source.color;
             visual.sortingLayerID=source.sortingLayerID;visual.sortingOrder=source.sortingOrder+(top?1:0);visual.sharedMaterial=source.sharedMaterial;
-            Fit(visual,width*cell*(top?0.66f:0.9f),cell*(top?0.8f:KitchenModuleRules.IsTall(data)?2.3f:1.55f),(-depth*0.5f+(top?0.93f:0.06f))*cell);
-            if(top)
+            Fit(visual,(mounted?1:width)*cell*(top?0.72f:0.9f),cell*(top?0.8f:KitchenModuleRules.IsTall(data)?2.3f:1.55f),mounted?0:(-depth*0.5f+(top?0.93f:0.06f))*cell);
+            if(top&&gridObject==null&&showPreviewSurface)
             {
                 if(support==null){var go=new GameObject("Worktop",typeof(SpriteRenderer));go.hideFlags=HideFlags.DontSave;go.transform.SetParent(transform,false);support=go.GetComponent<SpriteRenderer>();}
-                if(supportData==null)supportData=Resources.Load<FurnitureSO>("Furniture/station_mesaamasado");
+                if(supportData==null)supportData=Resources.Load<FurnitureSO>("Furniture/kitchen_worktop");
                 if(supportData!=null){support.sprite=supportData.GetDirectionalSprite(rotation,out bool flip);support.flipX=flip;}
                 support.enabled=support.sprite!=null;support.color=source.color;support.sortingLayerID=source.sortingLayerID;support.sortingOrder=source.sortingOrder;
-                Fit(support,width*cell*0.94f,cell*1.15f,-depth*cell*0.5f+cell*0.04f);
+                Fit(support,previewSurfaceSize.x*cell*0.9f,cell*1.55f,-previewSurfaceSize.y*cell*0.5f+cell*0.06f+previewSurfaceOffset.y);
+                support.transform.localPosition+=new Vector3(previewSurfaceOffset.x/Mathf.Max(0.001f,Mathf.Abs(transform.lossyScale.x)),0,0);
             }
             else if(support!=null)support.enabled=false;
             if(gridObject!=null)
@@ -113,6 +108,8 @@ namespace VillaDelChef.Building
                 if(box!=null)
                 {
                     var scale=transform.lossyScale;box.size=new Vector2(width*cell/Mathf.Max(0.001f,Mathf.Abs(scale.x)),depth*cell/Mathf.Max(0.001f,Mathf.Abs(scale.y)));box.offset=Vector2.zero;
+                    box.isTrigger=mounted; // Mounted colliders are click targets, not extra floor obstacles.
+                    if(mounted){box.size=new Vector2(0.7f*cell/Mathf.Abs(scale.x),0.7f*cell/Mathf.Abs(scale.y));box.offset=new Vector2(0,0.35f*cell/Mathf.Abs(scale.y));}
                 }
             }
         }

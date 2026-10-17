@@ -33,18 +33,18 @@ namespace VillaDelChef.Cooking
         private GameObject outputVisual;
         private readonly Dictionary<string,RecipeSO> previews=new Dictionary<string,RecipeSO>();
         public bool IsFreezer=>Object.GetComponent<ColdStorageStation>()?.stationData?.stationType==StationType.Congelador||Object.furnitureData!=null&&Object.furnitureData.furnitureID.Contains("congelador");
-        public StationState State=>state==StationState.Preparing?state:Craft!=null?(Craft.currentState==CraftingState.Crafting?StationState.Cooking:Craft.currentState==CraftingState.ReadyToCollect?StationState.DishReady:StationState.Idle):state;
+        public StationState State=>(state==StationState.Preparing||state==StationState.Cleaning)?state:Craft!=null?(Craft.currentState==CraftingState.Crafting?StationState.Cooking:Craft.currentState==CraftingState.ReadyToCollect?StationState.DishReady:Craft.currentState==CraftingState.Burnt?StationState.Burnt:StationState.Idle):state;
         public ApplianceOperation CurrentOperation
         {
             get {if(Craft!=null&&Craft.currentRecipe!=null&&(pending==null||pending.craft!=Craft.currentRecipe))pending=FromCraft(Craft.currentRecipe);return pending;}
         }
         public RecipeSO DisplayRecipe=>CurrentOperation!=null?Preview(CurrentOperation):null;
-        public int PreparationStepCount=>(CurrentOperation?.requirements?.Count??0)+1;
+        public int PreparationStepCount=>(CurrentOperation?.requirements?.Count??0)+Mathf.Max(1,KitchenEquipment.Required(CurrentOperation?.craft?.requiredToolIDs,Action).Count);
         public float Elapsed=>Craft!=null?Craft.currentCraftTimer:elapsed;
         public float Duration=>Craft!=null?Craft.totalCraftTime:duration;
-        public float GraceSeconds=>0;
-        public float ReadyAge=>0;
-        public bool CanSpoil=>false; // Storage, flour, mixes and chilled items do not use the grill's burn rule.
+        public float GraceSeconds=>Craft!=null?Craft.GraceSeconds:0;
+        public float ReadyAge=>Craft!=null?Craft.readyElapsed:0;
+        public bool CanSpoil=>Craft!=null&&Craft.CanSpoil; // Only recipes explicitly authored for spoilage (e.g. toast).
         public ProductionAction Action=>CurrentOperation?.action??(Craft!=null?ProductionProfiles.ForCraft(Craft.stationType):ProductionAction.Store);
         public string FinalAction=>ProductionProfiles.Verb(Action);
         public bool BlocksBuilding=>State!=StationState.Idle||TaskOwner!=null;
@@ -72,6 +72,7 @@ namespace VillaDelChef.Cooking
         {
             if(State==StationState.Idle)CookStationUI.Instance?.OpenForAppliance(this);
             else if(State==StationState.DishReady)CollectResult();
+            else if(State==StationState.Burnt)KitchenActor.DefaultActor?.RequestApplianceClean(this);
             else FloatingTextManager.Instance?.Show(FinalAction+" · "+KitchenReferenceLayout.Duration(Mathf.Max(0,Duration-Elapsed)),Object.transform.position+Vector3.up,Color.yellow);
         }
         public static void OpenNearest(System.Predicate<ApplianceWorkstation> match)
@@ -129,7 +130,7 @@ namespace VillaDelChef.Cooking
         public RecipeSO Preview(ApplianceOperation op)
         {
             if(previews.TryGetValue(op.id,out var p))return p;
-            p=ScriptableObject.CreateInstance<RecipeSO>();p.hideFlags=HideFlags.DontSave;p.recipeID=op.id;p.recipeName=op.name;p.icon=op.Icon;p.finishedDishSprite=op.Icon;p.requiredIngredients=op.requirements;p.cookTimeSeconds=op.seconds;p.unlockLevel=op.level;p.canSpoilOnStation=false;previews.Add(op.id,p);return p;
+            p=ScriptableObject.CreateInstance<RecipeSO>();p.hideFlags=HideFlags.DontSave;p.recipeID=op.id;p.recipeName=op.name;p.icon=op.Icon;p.finishedDishSprite=op.Icon;p.requiredIngredients=op.requirements;p.requiredToolIDs=op.craft!=null?op.craft.requiredToolIDs:new List<string>();p.cookTimeSeconds=op.seconds;p.unlockLevel=op.level;p.canSpoilOnStation=false;previews.Add(op.id,p);return p;
         }
         public int Stars(ApplianceOperation op)=>op.kind==ApplianceOperationKind.Craft&&RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars(op.id):0;
         public bool Unlocked(ApplianceOperation op)=>(ProgressionManager.Instance!=null?ProgressionManager.Instance.CurrentLevel:SaveManager.Instance?.CurrentSave?.level??1)>=op.level;
@@ -137,6 +138,8 @@ namespace VillaDelChef.Cooking
         {
             reason="";
             if(op==null||starting&&(State!=StationState.Idle||completing))reason="Estación ocupada";
+            else if(KitchenModuleRules.IsCountertop(Object.furnitureData)&&Object.SurfaceHost==null)reason="Coloca este aparato sobre un mesón";
+            else if(!KitchenEquipment.Check(op.craft!=null?op.craft.requiredToolIDs:null,op.action,out reason)){}
             else if(!Unlocked(op))reason="Nivel insuficiente";
             else if(op.kind==ApplianceOperationKind.Craft&&(!AcceptsCraft(op.craft)||!ProductionRecipeValidation.Valid(op.craft)||!op.craft.availableInRecipeBook))reason="Receta incompatible o incompleta";
             else if(op.requirements==null||op.requirements.Count>0&&(InventoryManager.Instance==null||!InventoryManager.Instance.HasIngredients(op.requirements)))reason="Faltan ingredientes";
@@ -164,6 +167,7 @@ namespace VillaDelChef.Cooking
             else if(op.kind==ApplianceOperationKind.ReheatDish)ok=PreservationManager.Instance!=null&&PreservationManager.Instance.TryTakeStoredDishForProduction(op.storedDishID,out preparedSnapshot);
             else ok=InventoryManager.Instance!=null&&InventoryManager.Instance.ConsumeIngredients(op.requirements);
             if(!ok){state=StationState.Preparing;return false;}
+            KitchenEquipment.RecordUse(op.craft!=null?op.craft.requiredToolIDs:null,op.action);
             if(op.action==ProductionAction.Wash)Object.GetComponent<WashStation>()?.PlayWashEffect();
             IsPreparingAtStation=false;TaskOwner=null;
             if(op.kind==ApplianceOperationKind.StoreIngredient||op.kind==ApplianceOperationKind.RetrieveIngredient||op.kind==ApplianceOperationKind.StoreDish)Reset();
@@ -215,9 +219,14 @@ namespace VillaDelChef.Cooking
             }
             if(dish!=null){dish.kitchenMasteryCredited=true;if(op.kind==ApplianceOperationKind.Craft)RecipeManager.Instance?.RecordProductionBatch(op.id);Reset();}return dish;
         }
+        public bool ReserveCleaning(KitchenActor actor)
+        {if(actor==null||TaskOwner!=null||State!=StationState.Burnt)return false;TaskOwner=actor;state=StationState.Cleaning;return true;}
+        public bool FinishCleaning(KitchenActor actor)
+        {if(TaskOwner!=actor||state!=StationState.Cleaning||Craft==null||!Craft.DiscardBurnt())return false;Reset();return true;}
         public void ReleaseTask(KitchenActor actor)
         {
             if(TaskOwner!=actor)return;TaskOwner=null;IsPreparingAtStation=false;
+            if(state==StationState.Cleaning)state=StationState.Idle;
             if(state==StationState.Preparing){state=StationState.Idle;pending=null;PreparationStep=0;}
         }
         private void Reset(){state=StationState.Idle;pending=null;TaskOwner=null;IsPreparingAtStation=false;PreparationStep=0;elapsed=duration=0;finishUtc=0;preparedSnapshot=null;if(outputVisual!=null)Destroy(outputVisual);SaveManager.Instance?.MarkDirty();}
@@ -229,13 +238,13 @@ namespace VillaDelChef.Cooking
             foreach(var a in Active)
             {
                 if(a==null||a.Craft!=null||a.pending==null||a.state==StationState.Idle||a.state==StationState.Preparing)continue;
-                var op=a.pending;data.applianceJobs.Add(new ApplianceJobSaveEntry{gridX=a.Object.gridPosition.x,gridY=a.Object.gridPosition.y,family=a.Object.GetType().Name,operationID=op.id,kind=(int)op.kind,action=(int)op.action,name=op.name,inputID=op.input!=null?op.input.ingredientID:"",outputID=op.output!=null?op.output.ingredientID:"",recipeID=op.dishRecipe!=null?op.dishRecipe.recipeID:"",amount=op.amount,totalSeconds=a.duration,finishUtc=a.finishUtc,isReady=a.state==StationState.DishReady,preparedDish=a.preparedSnapshot});
+                var op=a.pending;data.applianceJobs.Add(new ApplianceJobSaveEntry{instanceID=a.Object.instanceID,gridX=a.Object.gridPosition.x,gridY=a.Object.gridPosition.y,family=a.Object.GetType().Name,operationID=op.id,kind=(int)op.kind,action=(int)op.action,name=op.name,inputID=op.input!=null?op.input.ingredientID:"",outputID=op.output!=null?op.output.ingredientID:"",recipeID=op.dishRecipe!=null?op.dishRecipe.recipeID:"",amount=op.amount,totalSeconds=a.duration,finishUtc=a.finishUtc,isReady=a.state==StationState.DishReady,preparedDish=a.preparedSnapshot});
             }
         }
         private void Restore()
         {
             if(Craft!=null)return;var list=SaveManager.Instance?.CurrentSave?.applianceJobs;if(list==null)return;
-            var e=list.Find(x=>x.gridX==Object.gridPosition.x&&x.gridY==Object.gridPosition.y&&x.family==Object.GetType().Name);if(e==null)return;
+            var e=list.Find(x=>(!string.IsNullOrEmpty(x.instanceID)?x.instanceID==Object.instanceID:x.gridX==Object.gridPosition.x&&x.gridY==Object.gridPosition.y)&&x.family==Object.GetType().Name);if(e==null)return;
             pending=new ApplianceOperation{id=e.operationID,name=e.name,kind=(ApplianceOperationKind)e.kind,action=(ProductionAction)e.action,input=Resources.Load<IngredientSO>("Ingredients/"+e.inputID),output=Resources.Load<IngredientSO>("Ingredients/"+e.outputID),dishRecipe=Resources.Load<RecipeSO>("Recipes/"+e.recipeID),amount=e.amount,seconds=e.totalSeconds};
             if(pending.kind==ApplianceOperationKind.Craft)
             {

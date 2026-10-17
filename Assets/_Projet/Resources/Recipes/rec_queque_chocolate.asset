@@ -13,28 +13,19 @@ MonoBehaviour:
     fileID: 0
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script:
-    fileID: 11500000
-    guid: bcc47e58370a07246913a8a2844398a1
-    type: 3
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
   m_Name: rec_queque_chocolate
   m_EditorClassIdentifier: ''
   recipeID: rec_queque_chocolate
   recipeName: Queque de Chocolate
-  icon: &id001
-    fileID: 21300000
-    guid: 48c394bce8be76d4a8de4b504f1b9293
-    type: 3
-  cookingPhaseSprite: *id001
-  finishedDishSprite: *id001
+  icon: {fileID: 21300000, guid: 48c394bce8be76d4a8de4b504f1b9293, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 48c394bce8be76d4a8de4b504f1b9293, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 48c394bce8be76d4a8de4b504f1b9293, type: 3}
   category: 3
   rarity: 0
   requiredStation: 2
   requiredIngredients:
-  - ingredient:
-      fileID: 11400000
-      guid: 59d65d2d62375af481f0bb65f2f64fe4
-      type: 2
+  - ingredient: {fileID: 11400000, guid: 4c0de83ede32d4b41ae91c2ddc71c075, type: 2}
     amount: 1
   cookTimeSeconds: 20
   collectionGraceSeconds: 0

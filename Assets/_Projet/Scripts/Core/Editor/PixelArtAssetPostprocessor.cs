@@ -7,12 +7,41 @@ namespace VillaDelChef.EditorTools
 {
     public class PixelArtAssetPostprocessor : AssetPostprocessor
     {
+        // An already-open editor may import the ZIP with its previous postprocessor assembly.
+        // Repair only the new pack after reload; never reimport the existing art collection.
+        [InitializeOnLoadMethod]
+        private static void ScheduleBasicPackRepair()
+        {
+            EditorApplication.delayCall += EnsureBasicPackImports;
+        }
+
+        public static void EnsureBasicPackImports()
+        {
+            const string folder = "Assets/_Projet/Art/Kitchen/BasicPack";
+            if (!AssetDatabase.IsValidFolder(folder) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { folder }))
+            {
+                var importer = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) as TextureImporter;
+                if (importer == null || importer.spriteImportMode == SpriteImportMode.Multiple &&
+                    importer.textureType == TextureImporterType.Sprite && importer.filterMode == FilterMode.Point &&
+                    Mathf.Approximately(importer.spritePixelsPerUnit, 16) &&
+                    importer.textureCompression == TextureImporterCompression.Uncompressed && !importer.mipmapEnabled) continue;
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Multiple;
+                importer.spritePixelsPerUnit = 16;
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.mipmapEnabled = false;
+                importer.SaveAndReimport();
+            }
+        }
+
         private void OnPreprocessTexture()
         {
             if (assetPath.Contains("Assets/_Projet/Art/"))
             {
                 TextureImporter importer = (TextureImporter)assetImporter;
-                if (assetPath.Contains("movimientos_") || assetPath.Contains("movimientos"))
+                if (assetPath.Contains("/Kitchen/BasicPack/") || assetPath.Contains("movimientos_") || assetPath.Contains("movimientos"))
                 {
                     importer.spriteImportMode = SpriteImportMode.Multiple;
                 }

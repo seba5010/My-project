@@ -58,7 +58,7 @@ namespace VillaDelChef.Managers
                 long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 for (int i = 0; i < activeStations.Count; i++)
                 {
-                    if (activeStations[i] != null && activeStations[i].currentState == CraftingState.Crafting)
+                    if (activeStations[i] != null && (activeStations[i].currentState == CraftingState.Crafting||activeStations[i].currentState == CraftingState.ReadyToCollect))
                     {
                         activeStations[i].TickCrafting(0.5f, now);
                     }
@@ -138,7 +138,7 @@ namespace VillaDelChef.Managers
 
                 var entry = new CraftingStationSaveEntry
                 {
-                    stationID = $"craft_station_{i}",
+                    instanceID = s.instanceID, stationID = $"craft_station_{i}",
                     stationType = s.stationType.ToString(),
                     gridX = s.gridPosition.x,
                     gridY = s.gridPosition.y,
@@ -146,6 +146,9 @@ namespace VillaDelChef.Managers
                     remainingTime = s.GetRemainingSeconds(),
                     totalDuration = s.totalCraftTime,
                     isReadyToCollect = (s.currentState == CraftingState.ReadyToCollect),
+                    isBurnt = s.currentState==CraftingState.Burnt,
+                    readyElapsed = s.readyElapsed,
+                    collectionGraceSeconds = s.GraceSeconds,
                     craftStartTimestampSeconds = s.craftStartTimestampUTC,
                     craftFinishTimestampSeconds = s.craftFinishTimestampUTC
                 };
@@ -178,7 +181,7 @@ namespace VillaDelChef.Managers
             var list = SaveManager.Instance.CurrentSave.craftingStations;
             if (list == null || list.Count == 0) return;
 
-            var entry = list.Find(e => e != null && e.gridX == station.gridPosition.x && e.gridY == station.gridPosition.y);
+            var entry = list.Find(e => e != null && (!string.IsNullOrEmpty(e.instanceID)?e.instanceID==station.instanceID:e.gridX == station.gridPosition.x && e.gridY == station.gridPosition.y));
             if (entry == null || string.IsNullOrEmpty(entry.currentCraftID)) return;
 
             var recipe = GetRecipeByID(entry.currentCraftID);
@@ -199,9 +202,11 @@ namespace VillaDelChef.Managers
                 remaining = entry.remainingTime - offlineSecs;
             }
 
-            if (entry.isReadyToCollect || remaining <= 0f)
+            station.savedGraceSeconds=entry.collectionGraceSeconds;
+            station.readyElapsed=entry.isReadyToCollect||entry.isBurnt?entry.readyElapsed+SaveManager.Instance.OfflineSecondsElapsed:Mathf.Max(0,-remaining);
+            if (entry.isBurnt||entry.isReadyToCollect || remaining <= 0f)
             {
-                station.currentState = CraftingState.ReadyToCollect;
+                station.currentState = entry.isBurnt||station.CanSpoil&&station.readyElapsed>=station.GraceSeconds?CraftingState.Burnt:CraftingState.ReadyToCollect;
                 station.currentCraftTimer = station.totalCraftTime;
                 station.craftStartTimestampUTC = 0;
                 station.craftFinishTimestampUTC = 0;
