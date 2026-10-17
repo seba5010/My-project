@@ -26,10 +26,17 @@ namespace VillaDelChef.EditorTools
     public static class KitchenV4IntegrationQA
     {
         private const string Running = "KitchenV4QA.Running";
+        private const string Waiting = "KitchenV4QA.Waiting";
         private const string ExitCode = "KitchenV4QA.ExitCode";
         private static readonly List<string> results = new List<string>();
         private static int failures;
-        static KitchenV4IntegrationQA() { EditorApplication.playModeStateChanged += PlayStateChanged; }
+        private static double readyAfter;
+        static KitchenV4IntegrationQA()
+        {
+            EditorApplication.playModeStateChanged += PlayStateChanged;
+            EditorApplication.update += BeginWhenReady;
+            readyAfter = EditorApplication.timeSinceStartup + 5;
+        }
         private static void RequireIsolated()
         {
             if (Application.productName != "KitchenV4IsolatedQA")
@@ -69,18 +76,6 @@ namespace VillaDelChef.EditorTools
                 BasicKitchenPackValidation.Validate(); Check(true, "V4 imports, tools, equipment and serialized IDs");
                 BasicKitchenPackValidation.ValidateSurface(); Check(true, "Two-place surface capacity and floor ownership");
                 KitchenFlowValidation.Run(); Check(true, "Cooking rules, legacy save and atomic ingredient debit");
-                foreach (var recipe in Resources.LoadAll<RecipeSO>("Recipes").Where(r => !ProductionRecipeValidation.Valid(r)))
-                    Debug.Log("[KitchenV4QA diagnostic] " + recipe.recipeID + " inputs=" + Requirements(recipe.requiredIngredients));
-                foreach (var recipe in Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes").Where(r => !ProductionRecipeValidation.Valid(r)))
-                    Debug.Log("[KitchenV4QA diagnostic] " + recipe.craftID + " kind=" + recipe.outputKind + " result=" +
-                        (recipe.resultDish != null ? recipe.resultDish.recipeID : recipe.resultIngredient != null ? recipe.resultIngredient.ingredientID : "NULL") +
-                        " amount=" + recipe.resultAmount + " inputs=" + Requirements(recipe.requiredIngredients));
-                foreach (string id in new[] { "ing_agua_potable", "ing_cafe_molido", "ing_mezcla_reposteria" })
-                {
-                    var ingredient = Resources.Load<IngredientSO>("Ingredients/" + id);
-                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(ingredient, out string guid, out long localID);
-                    Debug.Log("[KitchenV4QA diagnostic] " + id + " loaded=" + (ingredient != null) + " guid=" + guid + " local=" + localID);
-                }
                 VillaDelChef.Core.Editor.ProductionCatalogAudit.Validate(); Check(true, "Production catalog and exact station filters");
                 Check(Resources.LoadAll<RecipeSO>("Recipes").All(ProductionRecipeValidation.Valid), "All cooking recipes have valid production contracts");
                 var recipes = Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes");
@@ -92,11 +87,19 @@ namespace VillaDelChef.EditorTools
             finally { Application.logMessageReceived -= RecordError; WriteReport("kitchen_v4_data"); }
             EditorApplication.Exit(failures == 0 ? 0 : 1);
         }
-        private static string Requirements(List<IngredientRequirement> items) => items == null ? "NULL LIST" :
-            string.Join(",", items.Select(item => item == null ? "NULL ROW" : (item.ingredient == null ? "NULL ING" : item.ingredient.ingredientID) + "*" + item.amount));
         public static void RunPlayBatch()
         {
             RequireIsolated();
+            SessionState.SetBool(Waiting, true);
+            readyAfter = EditorApplication.timeSinceStartup + 5;
+        }
+        private static void BeginWhenReady()
+        {
+            if (!SessionState.GetBool(Waiting, false)) return;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            { readyAfter = EditorApplication.timeSinceStartup + 5; return; }
+            if (EditorApplication.timeSinceStartup < readyAfter) return;
+            SessionState.SetBool(Waiting, false);
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             EditorSceneManager.playModeStartScene = null;
             SessionState.SetBool(Running, true);

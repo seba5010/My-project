@@ -776,7 +776,11 @@ namespace VillaDelChef.Building
                 if (obj != null && obj.playerMovable)
                 {
                     obj.UnregisterFromGrid();
-                    Destroy(obj.gameObject);
+                    // Release active singleton ownership before constructing replacements.
+                    // Destroy is deferred in Play, so the old counter would otherwise reject the new one.
+                    obj.gameObject.SetActive(false);
+                    if (Application.isPlaying) Destroy(obj.gameObject);
+                    else DestroyImmediate(obj.gameObject);
                 }
             }
             activeFurniture.Clear();
