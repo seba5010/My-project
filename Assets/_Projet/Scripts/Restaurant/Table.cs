@@ -82,21 +82,26 @@ namespace VillaDelChef.Restaurant
             return true;
         }
 
-        public void UnregisterChair(Chair chair)
+        public void UnregisterChair(Chair chair, bool reparent = true)
         {
             if (chair == null) return;
             if (chairs.Contains(chair))
             {
                 chairs.Remove(chair);
                 if (chair.attachedTable == this) chair.attachedTable = null;
-                if (chair.transform.parent == transform)
+
+                // NUNCA intentar reparentar si la silla o la mesa están siendo destruidas, o si la escena se está descargando
+                if (reparent && !chair.IsBeingDestroyed && !this.IsBeingDestroyed && chair.gameObject != null && chair.gameObject.scene.isLoaded)
                 {
-                    chair.transform.SetParent(transform.parent, true);
+                    if (chair.transform != null && chair.transform.parent == transform)
+                    {
+                        chair.transform.SetParent(transform.parent, true);
+                    }
                 }
             }
         }
 
-        public void UnlinkAllChairs()
+        public void UnlinkAllChairs(bool reparent = true)
         {
             foreach (var chair in chairs)
             {
@@ -106,9 +111,14 @@ namespace VillaDelChef.Restaurant
                     {
                         chair.attachedTable = null;
                     }
-                    if (chair.transform.parent == transform)
+
+                    // NUNCA intentar reparentar si la silla o la mesa están siendo destruidas, o si la escena se está descargando
+                    if (reparent && !chair.IsBeingDestroyed && !this.IsBeingDestroyed && chair.gameObject != null && chair.gameObject.scene.isLoaded)
                     {
-                        chair.transform.SetParent(transform.parent, true);
+                        if (chair.transform != null && chair.transform.parent == transform)
+                        {
+                            chair.transform.SetParent(transform.parent, true);
+                        }
                     }
                 }
             }
@@ -568,14 +578,8 @@ namespace VillaDelChef.Restaurant
 
         protected override void OnDestroy()
         {
-            foreach (var chair in chairs)
-            {
-                if (chair != null && chair.attachedTable == this)
-                {
-                    chair.attachedTable = null;
-                }
-            }
-            chairs.Clear();
+            IsBeingDestroyed = true;
+            UnlinkAllChairs(reparent: false);
             base.OnDestroy();
         }
     }

@@ -50,11 +50,15 @@ namespace VillaDelChef.Workers
         private DishInstance currentlyReservedDish;
         private Table currentlyReservedTable;
         private Table.DinerOrderInfo currentlyReservedDinerOrder;
+        private bool kitchenControlled;
+        public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
+        public void SetKitchenControl(bool controlled) => kitchenControlled = controlled;
 
         private void Awake()
         {
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
+            if (GetComponent<VillaDelChef.Cooking.KitchenActor>() == null) gameObject.AddComponent<VillaDelChef.Cooking.KitchenActor>();
         }
 
         private void OnDisable()
@@ -167,6 +171,8 @@ namespace VillaDelChef.Workers
             while (true)
             {
                 yield return new WaitForSeconds(0.4f);
+
+                if (kitchenControlled) continue;
 
                 if (carryingDish != null)
                 {

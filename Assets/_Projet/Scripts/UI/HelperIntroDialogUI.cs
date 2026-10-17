@@ -158,8 +158,8 @@ namespace VillaDelChef.UI
                 GameObject cardGO = null;
                 if (characterCardPrefab != null)
                 {
-                    cardGO = Instantiate(characterCardPrefab, characterGridContainer);
-                    var cardUI = cardGO.GetComponent<CharacterCardUI>() ?? cardGO.AddComponent<CharacterCardUI>();
+                    var cardUI = cardGO.GetComponent<CharacterCardUI>();
+                    if (cardUI == null) cardUI = cardGO.AddComponent<CharacterCardUI>();
                     bool bound = cardUI.Bind(ch, isVisiting, SelectCharacter);
                     if (!bound)
                     {

@@ -36,7 +36,8 @@ namespace VillaDelChef.Restaurant
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
-            _juice = GetComponent<WorldObjectJuice>() ?? gameObject.AddComponent<WorldObjectJuice>();
+            _juice = GetComponent<WorldObjectJuice>();
+            if (_juice == null) _juice = gameObject.AddComponent<WorldObjectJuice>();
 
             _audioSource = GetComponent<AudioSource>();
             if (_audioSource == null)

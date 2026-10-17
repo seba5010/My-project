@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Core;
@@ -11,16 +12,21 @@ using VillaDelChef.Utilities;
 
 namespace VillaDelChef.Cooking
 {
+    // Compatible con valores serializados 0..2
     public enum StationState
     {
-        Idle,
-        Cooking,
-        DishReady
+        Idle = 0,
+        Cooking = 1,
+        DishReady = 2,
+        Preparing = 3,
+        Burnt = 4,
+        Cleaning = 5
     }
 
     public class CookingStation : GridObject, IInteractable
     {
-        public string InteractionPrompt => currentState == StationState.DishReady ? "Recoger Plato" : "Cocinar";
+        public string InteractionPrompt => currentState == StationState.DishReady ? "Retirar al mesón" :
+            currentState == StationState.Burnt ? "Limpiar estación" : "Cocinar";
         public bool CanInteract => true;
         public void Interact() => OnInteract();
 
@@ -31,8 +37,9 @@ namespace VillaDelChef.Cooking
         [Header("Runtime State")]
         public StationState currentState = StationState.Idle;
         public RecipeSO currentRecipe;
-        public float currentCookTimer = 0f;
-        public float totalCookTime = 0f;
+        public float currentCookTimer;
+        public float totalCookTime;
+        public float readyElapsed;
 
         [Header("Visual Indicators")]
         public Transform dishSpawnPoint;
@@ -47,15 +54,28 @@ namespace VillaDelChef.Cooking
         private WorldObjectJuice juice;
         private float baseFlameAlpha = 0.88f;
 
+        public KitchenActor TaskOwner { get; private set; }
+        public int PreparationStep { get; private set; }
+        public bool IsPreparingAtStation { get; private set; }
+        public int PreparationStepCount => (currentRecipe != null && currentRecipe.requiredIngredients != null
+            ? currentRecipe.requiredIngredients.Count : 0) + 1;
+        public float GraceSeconds => savedGraceSeconds > 0 ? savedGraceSeconds : CookingRules.GracePeriod(totalCookTime, currentRecipe != null ? currentRecipe.collectionGraceSeconds : 0f);
+
+        public static List<CookingStation> allActiveStations = new List<CookingStation>();
+        public static List<CookingStation> activeStations => allActiveStations;
+
         private DishInstance finishedDish;
         private GameObject cookingFoodVisualGO;
+        private float nextPrepTime;
+        private float savedGraceSeconds;
 
-        public static System.Collections.Generic.List<CookingStation> allActiveStations = new System.Collections.Generic.List<CookingStation>();
-        public static System.Collections.Generic.List<CookingStation> activeStations => allActiveStations;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => allActiveStations.Clear();
 
         private void Awake()
         {
-            juice = GetComponent<WorldObjectJuice>() ?? gameObject.AddComponent<WorldObjectJuice>();
+            juice = GetComponent<WorldObjectJuice>();
+            if (juice == null) juice = gameObject.AddComponent<WorldObjectJuice>();
             SetupStationAudio();
             SetupFireGlow();
         }
@@ -64,7 +84,8 @@ namespace VillaDelChef.Cooking
         {
             if (stationAudioSource == null)
             {
-                stationAudioSource = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+                stationAudioSource = GetComponent<AudioSource>();
+                if (stationAudioSource == null) stationAudioSource = gameObject.AddComponent<AudioSource>();
                 stationAudioSource.playOnAwake = false;
                 stationAudioSource.loop = true;
                 stationAudioSource.spatialBlend = 0f;
@@ -104,21 +125,15 @@ namespace VillaDelChef.Cooking
                     bool isOven = (stationType == StationType.Horno || stationType == StationType.HornoIndustrial);
                     bool isFryer = (stationType == StationType.Freidora);
 
-                    if (isOven)
-                    {
-                        fireGlowGO.transform.localPosition = new Vector3(0f, -0.05f, 0f);
-                    }
-                    else
-                    {
-                        fireGlowGO.transform.localPosition = new Vector3(0f, 0.16f, 0f);
-                    }
+                    if (isOven) fireGlowGO.transform.localPosition = new Vector3(0f, -0.05f, 0f);
+                    else fireGlowGO.transform.localPosition = new Vector3(0f, 0.16f, 0f);
 
                     fireGlowRenderer = fireGlowGO.AddComponent<SpriteRenderer>();
                     var baseSr = GetComponentInChildren<SpriteRenderer>();
                     int baseOrder = (baseSr != null) ? baseSr.sortingOrder : 2;
                     fireGlowRenderer.sortingOrder = baseOrder + 2;
 
-                    string spriteName = isFryer ? "fx_station_glow" : (isOven ? "fx_oven_fire" : "fx_oven_fire");
+                    string spriteName = isFryer ? "fx_station_glow" : "fx_oven_fire";
                     Sprite glowSprite = Resources.Load<Sprite>($"Furniture/Kitchen/Stations/{spriteName}");
 #if UNITY_EDITOR
                     if (glowSprite == null)
@@ -127,434 +142,404 @@ namespace VillaDelChef.Cooking
                                    ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/fx_station_glow.png");
                     }
 #endif
-                    if (glowSprite != null)
-                    {
-                        fireGlowRenderer.sprite = glowSprite;
-                    }
+                    if (glowSprite != null) fireGlowRenderer.sprite = glowSprite;
 
-                    if (isOven)
-                    {
-                        fireGlowRenderer.color = new Color(1f, 0.65f, 0.18f, baseFlameAlpha);
-                    }
-                    else if (isFryer)
-                    {
-                        fireGlowRenderer.color = new Color(1f, 0.85f, 0.25f, baseFlameAlpha);
-                    }
-                    else
-                    {
-                        fireGlowRenderer.color = new Color(1f, 0.52f, 0.12f, baseFlameAlpha);
-                    }
+                    if (isOven) fireGlowRenderer.color = new Color(1f, 0.65f, 0.18f, baseFlameAlpha);
+                    else if (isFryer) fireGlowRenderer.color = new Color(1f, 0.85f, 0.25f, baseFlameAlpha);
+                    else fireGlowRenderer.color = new Color(1f, 0.52f, 0.12f, baseFlameAlpha);
                 }
             }
 
-            if (fireGlowGO != null)
-            {
-                fireGlowGO.SetActive(false);
-            }
+            if (fireGlowGO != null) fireGlowGO.SetActive(false);
         }
 
         private void OnEnable()
         {
-            if (!allActiveStations.Contains(this))
-            {
-                allActiveStations.Add(this);
-            }
+            if (!allActiveStations.Contains(this)) allActiveStations.Add(this);
+            if (GetComponent<KitchenStationView>() == null) gameObject.AddComponent<KitchenStationView>();
         }
 
         private void OnDisable()
         {
+            TaskOwner?.CancelTask();
             allActiveStations.Remove(this);
-            if (cookingFoodVisualGO != null)
-            {
-                Destroy(cookingFoodVisualGO);
-                cookingFoodVisualGO = null;
-            }
-            if (stationAudioSource != null && stationAudioSource.isPlaying)
-            {
-                stationAudioSource.Stop();
-            }
-            if (juice != null)
-            {
-                juice.SetVibration(false);
-            }
+            if (fireGlowGO != null) fireGlowGO.SetActive(false);
+            if (stationAudioSource != null && stationAudioSource.isPlaying) stationAudioSource.Stop();
         }
 
         private void Start()
         {
-            if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
-            {
-                RestoreStationState(Save.SaveManager.Instance.CurrentSave);
-            }
+            if (Save.SaveManager.Instance != null) RestoreStationState(Save.SaveManager.Instance.CurrentSave);
         }
 
-        public static void PopulateAllStationsSaveData(Save.SaveData data)
-        {
-            if (data == null) return;
-            if (data.activeCookingStations == null)
-            {
-                data.activeCookingStations = new System.Collections.Generic.List<Save.CookingStationSaveEntry>();
-            }
+        private void Changed() => Save.SaveManager.Instance?.MarkDirty();
 
-            // Distinguir un subsistema ausente de un mundo cargado realmente vacío:
-            // Si no hay estaciones activas en memoria, verificar si la escena del restaurante está cargada.
-            // Si estamos en 00_Boot o 01_MainMenu, NO sobreescribir ni vaciar el snapshot guardado.
-            UnityEngine.SceneManagement.Scene activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            if (allActiveStations.Count == 0 && (activeScene.name != "02_Restaurant" && activeScene.name != "Restaurant"))
-            {
-                return;
-            }
-
-            data.activeCookingStations.Clear();
-
-            long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-
-            var candidateStations = new System.Collections.Generic.List<CookingStation>(allActiveStations);
-            if (VillaDelChef.Building.BuildManager.Instance != null && VillaDelChef.Building.BuildManager.Instance.MovingObject is CookingStation movingStation)
-            {
-                if (!candidateStations.Contains(movingStation))
-                {
-                    candidateStations.Add(movingStation);
-                }
-            }
-
-            for (int i = 0; i < candidateStations.Count; i++)
-            {
-                var s = candidateStations[i];
-                if (s != null && s.currentState != StationState.Idle && s.currentRecipe != null)
-                {
-                    long elapsedSec = (long)Mathf.Floor(s.currentCookTimer);
-                    long remainingSec = (long)Mathf.Ceil(Mathf.Max(0f, s.totalCookTime - s.currentCookTimer));
-
-                    data.activeCookingStations.Add(new Save.CookingStationSaveEntry
-                    {
-                        stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}",
-                        gridX = s.gridPosition.x,
-                        gridY = s.gridPosition.y,
-                        currentRecipeID = s.currentRecipe.recipeID,
-                        currentTimer = s.currentCookTimer,
-                        totalTimer = s.totalCookTime,
-                        isCooking = (s.currentState == StationState.Cooking),
-                        isReadyToCollect = (s.currentState == StationState.DishReady),
-                        startTimestampSeconds = now - elapsedSec,
-                        finishTimestampSeconds = now + remainingSec
-                    });
-                }
-            }
-        }
-
-        public void RestoreStationState(Save.SaveData data)
-        {
-            if (data == null || data.activeCookingStations == null) return;
-            var entry = data.activeCookingStations.Find(e => e != null && e.gridX == gridPosition.x && e.gridY == gridPosition.y);
-            if (entry != null && !string.IsNullOrEmpty(entry.currentRecipeID))
-            {
-                RecipeSO recipe = Resources.Load<RecipeSO>($"Recipes/{entry.currentRecipeID}");
-                if (recipe != null)
-                {
-                    currentRecipe = recipe;
-                    totalCookTime = recipe.cookTimeSeconds > 0 ? recipe.cookTimeSeconds : entry.totalTimer;
-
-                    long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    bool isFinished = entry.isReadyToCollect;
-                    float effectiveTimer = entry.currentTimer;
-
-                    // A12: Evaluación temporal por timestamp UTC absoluto para inmunidad a recargas desde menú
-                    if (entry.finishTimestampSeconds > 0)
-                    {
-                        if (now >= entry.finishTimestampSeconds)
-                        {
-                            isFinished = true;
-                            effectiveTimer = totalCookTime;
-                        }
-                        else
-                        {
-                            float remaining = entry.finishTimestampSeconds - now;
-                            effectiveTimer = Mathf.Clamp(totalCookTime - remaining, 0f, totalCookTime);
-                        }
-                    }
-                    else
-                    {
-                        long offlineSec = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
-                        effectiveTimer = entry.currentTimer + (entry.isCooking ? offlineSec : 0);
-                        if (effectiveTimer >= totalCookTime) isFinished = true;
-                    }
-
-                    if (isFinished)
-                    {
-                        currentCookTimer = totalCookTime;
-                        RestoreReadyDish(recipe);
-                    }
-                    else
-                    {
-                        currentCookTimer = Mathf.Clamp(effectiveTimer, 0f, totalCookTime);
-                        currentState = StationState.Cooking;
-                        if (cookingFX != null) cookingFX.SetActive(true);
-                        if (fireGlowGO != null) fireGlowGO.SetActive(true);
-                        if (stationAudioSource != null && stationCookingAudio != null)
-                        {
-                            stationAudioSource.clip = stationCookingAudio;
-                            stationAudioSource.Play();
-                        }
-                        if (juice != null) juice.SetVibration(true, 0.012f, 16f);
-                        SpawnCookingPhaseVisual(recipe);
-                    }
-                }
-            }
-        }
-
-        private void RestoreReadyDish(RecipeSO recipe)
-        {
-            currentState = StationState.DishReady;
-            if (cookingFX != null) cookingFX.SetActive(false);
-            if (fireGlowGO != null) fireGlowGO.SetActive(false);
-            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
-
-            if (stationAudioSource != null && stationAudioSource.isPlaying)
-            {
-                stationAudioSource.Stop();
-            }
-            if (juice != null)
-            {
-                juice.SetVibration(false);
-            }
-
-            if (cookingFoodVisualGO != null)
-            {
-                Destroy(cookingFoodVisualGO);
-                cookingFoodVisualGO = null;
-            }
-
-            if (finishedDish == null)
-            {
-                GameObject dishGO = new GameObject($"Dish_{recipe.recipeName}");
-                dishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
-                finishedDish = dishGO.AddComponent<DishInstance>();
-                finishedDish.Setup(recipe);
-            }
-        }
-
-        private void SpawnCookingPhaseVisual(RecipeSO recipe)
+        private void ClearFoodVisual()
         {
             if (cookingFoodVisualGO != null) Destroy(cookingFoodVisualGO);
-            cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
-            Vector3 spawnPos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.25f, 0f);
-            cookingFoodVisualGO.transform.position = spawnPos;
-            var prepSr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
-            prepSr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : (recipe.icon != null ? recipe.icon : recipe.finishedDishSprite);
-            prepSr.sortingOrder = 9;
-            var prepAnim = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
-            prepAnim.SetBaseTransform(spawnPos, Vector3.one);
-            prepAnim.SetState(FoodMotionState.Cooking);
-            prepAnim.SetupSteam(true);
+            cookingFoodVisualGO = null;
         }
 
         private void Update()
         {
             if (currentState == StationState.Cooking)
             {
-                // Parpadeo orgánico sutil de fuego o hervor de cocción
-                if (fireGlowGO != null && fireGlowGO.activeSelf && fireGlowRenderer != null)
-                {
-                    float flicker = (Mathf.PerlinNoise(Time.time * 14f, 0f) - 0.5f) * 0.22f
-                                  + Mathf.Sin(Time.time * 26f) * 0.05f;
-                    Color c = fireGlowRenderer.color;
-                    c.a = Mathf.Clamp01(baseFlameAlpha + flicker);
-                    fireGlowRenderer.color = c;
-                }
+                currentCookTimer += Time.deltaTime * FrenzyManager.CookingSpeedMultiplier;
+                UpdateFireAndAudioEffects(true);
 
-                float speedMult = VillaDelChef.Managers.FrenzyManager.CookingSpeedMultiplier;
-                currentCookTimer += Time.deltaTime * speedMult;
                 if (currentCookTimer >= totalCookTime)
                 {
+                    readyElapsed = Mathf.Max(0f, currentCookTimer - totalCookTime);
                     OnCookingFinished();
+                }
+            }
+            else
+            {
+                UpdateFireAndAudioEffects(false);
+                if (currentState == StationState.DishReady)
+                {
+                    readyElapsed += Time.deltaTime;
+                    if (currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds)
+                    {
+                        BurnDish();
+                    }
                 }
             }
         }
 
-        public void OnInteract()
+        private void UpdateFireAndAudioEffects(bool isActive)
         {
-            if (juice != null)
+            if (fireGlowGO != null)
             {
-                juice.Punch(0.08f, 0.20f);
+                if (fireGlowGO.activeSelf != isActive) fireGlowGO.SetActive(isActive);
+                if (isActive && fireGlowRenderer != null)
+                {
+                    float flicker = Mathf.PingPong(Time.time * 6.5f, 0.22f);
+                    Color c = fireGlowRenderer.color;
+                    c.a = Mathf.Clamp01(baseFlameAlpha - flicker);
+                    fireGlowRenderer.color = c;
+                }
             }
 
-            switch (currentState)
+            if (stationAudioSource != null && stationCookingAudio != null)
             {
-                case StationState.Idle:
-                    // Open recipe book filtered to this station
-                    CookStationUI.Instance?.OpenForStation(this);
-                    break;
+                if (isActive && !stationAudioSource.isPlaying)
+                {
+                    stationAudioSource.clip = stationCookingAudio;
+                    stationAudioSource.Play();
+                }
+                else if (!isActive && stationAudioSource.isPlaying)
+                {
+                    stationAudioSource.Stop();
+                }
+            }
+        }
 
-                case StationState.Cooking:
-                    int remaining = Mathf.CeilToInt(Mathf.Max(0f, totalCookTime - currentCookTimer));
-                    string dishName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
-                    Debug.Log($"[CookingStation] Cooking in progress... ({remaining}s remaining)");
-                    FloatingTextManager.Instance?.Show($"🍳 Cocinando {dishName} ({remaining}s)", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.2f));
-                    break;
+        public void AdvanceSuspendedTime(float seconds)
+        {
+            if (seconds <= 0) return;
+            if (currentState == StationState.Cooking)
+            {
+                currentCookTimer += seconds;
+                if (currentCookTimer >= totalCookTime)
+                {
+                    readyElapsed = currentCookTimer - totalCookTime;
+                    OnCookingFinished();
+                }
+            }
+            else if (currentState == StationState.DishReady)
+            {
+                readyElapsed += seconds;
+            }
 
-                case StationState.DishReady:
-                    CollectFinishedDish();
-                    break;
+            if (currentState == StationState.DishReady && currentRecipe != null && currentRecipe.canSpoilOnStation && readyElapsed >= GraceSeconds)
+            {
+                BurnDish();
+            }
+            Changed();
+        }
+
+        public void OnInteract()
+        {
+            if (currentState == StationState.Idle)
+            {
+                CookStationUI.Instance?.OpenForStation(this);
+            }
+            else if (currentState == StationState.DishReady)
+            {
+                CollectFinishedDish();
+            }
+            else if (currentState == StationState.Burnt)
+            {
+                KitchenActor.DefaultActor?.RequestClean(this);
+            }
+            else if (currentState == StationState.Cooking)
+            {
+                FloatingTextManager.Instance?.Show($"{currentRecipe?.recipeName}: {Mathf.CeilToInt(totalCookTime - currentCookTimer)} s", transform.position + Vector3.up, Color.yellow);
             }
         }
 
         public override void ApplyRotationVisuals(int rotation)
         {
-            this.rotationDegrees = rotation;
-            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
-
+            rotationDegrees = rotation;
+            var sr = GetComponentInChildren<SpriteRenderer>();
             if (stationData != null)
             {
-                bool flipX;
-                Sprite dirSprite = stationData.GetDirectionalSprite(rotation, out flipX);
-                if (dirSprite != null && sr != null)
+                Sprite sprite = stationData.GetDirectionalSprite(rotation, out bool flip);
+                if (sprite != null && sr != null)
                 {
-                    sr.sprite = dirSprite;
-                    sr.flipX = flipX;
+                    sr.sprite = sprite;
+                    sr.flipX = flip;
                     transform.rotation = Quaternion.identity;
                     return;
                 }
             }
-
             base.ApplyRotationVisuals(rotation);
+        }
+
+        public bool CanCook(RecipeSO recipe, out string reason)
+        {
+            reason = "";
+            if (recipe == null || currentState != StationState.Idle) reason = "Estación ocupada";
+            else if (recipe.requiredStation != stationType) reason = "Esta receta necesita otra estación";
+            else if (RecipeManager.Instance == null || !RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID)) reason = "Receta bloqueada";
+            else if (InventoryManager.Instance == null || !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients)) reason = "Faltan ingredientes";
+            return reason.Length == 0;
         }
 
         public bool StartCooking(RecipeSO recipe)
         {
-            if (currentState != StationState.Idle || recipe == null) return false;
+            var actor = KitchenActor.DefaultActor;
+            if (actor != null) return actor.RequestCook(this, recipe);
+            FloatingTextManager.Instance?.ShowWarning("Selecciona un chef o ayudante disponible", transform.position + Vector3.up);
+            return false;
+        }
 
-            // Verify and consume ingredients
-            if (InventoryManager.Instance != null && !InventoryManager.Instance.HasIngredients(recipe.requiredIngredients))
-            {
-                Debug.Log("[CookingStation] Missing ingredients in inventory!");
-                FloatingTextManager.Instance?.ShowWarning("Faltan ingredientes", transform.position + Vector3.up * 1.0f);
-                return false;
-            }
-
-            if (InventoryManager.Instance != null)
-            {
-                InventoryManager.Instance.ConsumeIngredients(recipe.requiredIngredients);
-            }
-
+        public bool ReservePreparation(KitchenActor actor, RecipeSO recipe)
+        {
+            if (actor == null || !CanCook(recipe, out _)) return false;
             currentRecipe = recipe;
-            totalCookTime = recipe.cookTimeSeconds;
-
-            // Bonificación de Maestría Culinaria ★★☆☆☆ (Conocedor): -5% tiempo de cocción
-            if (RecipeMasteryManager.Instance != null && RecipeMasteryManager.Instance.GetStars(recipe.recipeID) >= 2)
-            {
-                totalCookTime = Mathf.Max(1f, totalCookTime * RecipeMasteryManager.Instance.GetCookTimeMultiplier(recipe.recipeID));
-            }
-
-            currentCookTimer = 0f;
-            currentState = StationState.Cooking;
-
-            if (cookingFX != null) cookingFX.SetActive(true);
-            if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
-            if (fireGlowGO != null) fireGlowGO.SetActive(true);
-
-            if (stationAudioSource != null && stationCookingAudio != null)
-            {
-                stationAudioSource.clip = stationCookingAudio;
-                stationAudioSource.pitch = Random.Range(0.96f, 1.04f);
-                stationAudioSource.Play();
-            }
-
-            if (juice != null)
-            {
-                juice.Punch(0.10f, 0.25f);
-                juice.SetVibration(true, 0.012f, 16f);
-            }
-
-            SpawnCookingPhaseVisual(recipe);
-
-            GameEvents.TriggerCookingStarted(this, recipe);
+            TaskOwner = actor;
+            PreparationStep = 0;
+            IsPreparingAtStation = false;
+            currentState = StationState.Preparing;
+            Changed();
             return true;
         }
 
-        private void OnCookingFinished()
+        public void ArriveForPreparation(KitchenActor actor)
         {
-            currentState = StationState.DishReady;
+            if (TaskOwner == actor && currentState == StationState.Preparing) IsPreparingAtStation = true;
+        }
+
+        public void AdvancePreparation(int step)
+        {
+            if (!IsPreparingAtStation || currentState != StationState.Preparing || step != PreparationStep || Time.time < nextPrepTime) return;
+            PreparationStep++;
+            nextPrepTime = Time.time + 0.4f;
+            juice?.PlayPunch(0.08f);
+        }
+
+        public bool CommitCooking(KitchenActor actor)
+        {
+            if (actor != TaskOwner || currentState != StationState.Preparing || PreparationStep < PreparationStepCount) return false;
+            if (currentRecipe == null || currentRecipe.requiredStation != stationType || RecipeManager.Instance == null ||
+                !RecipeManager.Instance.IsRecipeUnlocked(currentRecipe.recipeID) || InventoryManager.Instance == null ||
+                !InventoryManager.Instance.ConsumeIngredients(currentRecipe.requiredIngredients)) return false;
+
+            totalCookTime = CookingRules.EffectiveCookTime(currentRecipe.cookTimeSeconds, RecipeManager.Instance.GetMasteryStars(currentRecipe.recipeID));
+            currentCookTimer = 0f;
+            readyElapsed = 0f;
+            savedGraceSeconds = CookingRules.GracePeriod(totalCookTime, currentRecipe.collectionGraceSeconds);
+            currentState = StationState.Cooking;
+            TaskOwner = null;
+            IsPreparingAtStation = false;
+
+            if (cookingFX != null) cookingFX.SetActive(true);
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
+            SpawnCookingPhaseVisual(currentRecipe);
+            Changed();
+            GameEvents.TriggerCookingStarted(this, currentRecipe);
+            return true;
+        }
+
+        public bool ReservePickup(KitchenActor actor)
+        {
+            if (actor == null || TaskOwner != null || currentState != StationState.DishReady || finishedDish == null) return false;
+            TaskOwner = actor;
+            return true;
+        }
+
+        public DishInstance TakeFinishedDish(KitchenActor actor)
+        {
+            if (TaskOwner != actor || currentState != StationState.DishReady || finishedDish == null) return null;
+            var dish = finishedDish;
+            finishedDish = null;
+            dish.transform.SetParent(null, true);
+            ResetStation();
+            return dish;
+        }
+
+        public bool ReserveCleaning(KitchenActor actor)
+        {
+            if (actor == null || TaskOwner != null || currentState != StationState.Burnt) return false;
+            TaskOwner = actor;
+            currentState = StationState.Cleaning;
+            Changed();
+            return true;
+        }
+
+        public bool FinishCleaning(KitchenActor actor)
+        {
+            if (TaskOwner != actor || currentState != StationState.Cleaning) return false;
+            if (finishedDish != null) Destroy(finishedDish.gameObject);
+            finishedDish = null;
+            ResetStation();
+            return true;
+        }
+
+        public void ReleaseTask(KitchenActor actor)
+        {
+            if (TaskOwner != actor) return;
+            TaskOwner = null;
+            IsPreparingAtStation = false;
+            if (currentState == StationState.Preparing) ResetStation();
+            else if (currentState == StationState.Cleaning) { currentState = StationState.Burnt; Changed(); }
+        }
+
+        private void ResetStation()
+        {
+            currentState = StationState.Idle;
+            currentRecipe = null;
+            TaskOwner = null;
+            IsPreparingAtStation = false;
+            PreparationStep = 0;
+            currentCookTimer = 0;
+            readyElapsed = 0;
+            savedGraceSeconds = 0;
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
             if (cookingFX != null) cookingFX.SetActive(false);
-            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
-            if (fireGlowGO != null) fireGlowGO.SetActive(false);
-
-            if (stationAudioSource != null && stationAudioSource.isPlaying)
-            {
-                stationAudioSource.Stop();
-            }
-
-            if (juice != null)
-            {
-                juice.SetVibration(false);
-                juice.Punch(0.14f, 0.35f);
-            }
-
-            // Clean up cooking phase visual
-            if (cookingFoodVisualGO != null)
-            {
-                Destroy(cookingFoodVisualGO);
-                cookingFoodVisualGO = null;
-            }
-
-            // Instantiate finished dish visual on station with juicy spawn bounce
-            GameObject dishGO = new GameObject($"Dish_{currentRecipe.recipeName}");
-            dishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
-            finishedDish = dishGO.AddComponent<DishInstance>();
-            finishedDish.Setup(currentRecipe);
-
-            AudioManager.Instance?.PlayDishReady();
-
-            GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1);
-            FloatingTextManager.Instance?.ShowSuccess($"✨ ¡{currentRecipe.recipeName} Listo!", transform.position + Vector3.up * 1.2f);
-            Debug.Log($"[CookingStation] {currentRecipe.recipeName} is ready!");
+            ClearFoodVisual();
+            UpdateFireAndAudioEffects(false);
+            Changed();
         }
 
         public void CollectFinishedDish()
         {
-            if (currentState != StationState.DishReady || finishedDish == null) return;
+            if (KitchenActor.DefaultActor == null) return;
+            if (!KitchenActor.DefaultActor.RequestCollect(this))
+                FloatingTextManager.Instance?.ShowWarning("Chef ocupado, sin ruta o mesón lleno", transform.position + Vector3.up);
+        }
 
-            if (juice != null)
+        private void OnCookingFinished()
+        {
+            currentCookTimer = totalCookTime;
+            RestoreReadyDish(currentRecipe);
+            GameEvents.TriggerQuestProgressMade(QuestType.CookDishes, currentRecipe.recipeID, 1);
+            FloatingTextManager.Instance?.ShowSuccess($"¡{currentRecipe.recipeName} listo! Retíralo al mesón", transform.position + Vector3.up);
+            Changed();
+        }
+
+        private void RestoreReadyDish(RecipeSO recipe)
+        {
+            currentState = StationState.DishReady;
+            ClearFoodVisual();
+            if (cookingFX != null) cookingFX.SetActive(false);
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(true);
+            UpdateFireAndAudioEffects(false);
+
+            if (finishedDish == null)
             {
-                juice.Punch(0.08f, 0.22f);
+                var go = new GameObject($"Dish_{recipe.recipeName}");
+                go.transform.SetParent(transform, true);
+                go.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.3f, 0);
+                finishedDish = go.AddComponent<DishInstance>();
+                finishedDish.Setup(recipe);
             }
+        }
 
-            if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
+        private void BurnDish()
+        {
+            currentState = StationState.Burnt;
+            if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
+            if (finishedDish != null)
             {
-                string finishedName = currentRecipe != null ? currentRecipe.recipeName : "Plato";
-                RecipeSO collectedRecipe = currentRecipe;
+                finishedDish.isCooked = false;
+                if (finishedDish.dishRenderer != null) finishedDish.dishRenderer.color = new Color(0.22f, 0.16f, 0.12f);
+                finishedDish.motionAnimator?.SetupSteam(false);
+            }
+            Changed();
+        }
 
-                // Entrega del plato principal al mostrador
-                DeliveryCounter.Instance.AddDish(finishedDish);
-                finishedDish = null;
+        private void SpawnCookingPhaseVisual(RecipeSO recipe)
+        {
+            ClearFoodVisual();
+            cookingFoodVisualGO = new GameObject($"Cooking_{recipe.recipeName}");
+            cookingFoodVisualGO.transform.SetParent(transform, true);
+            Vector3 pos = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0, 0.25f, 0);
+            cookingFoodVisualGO.transform.position = pos;
+            var sr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
+            sr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : recipe.icon;
+            sr.sortingOrder = 9;
+            var motion = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
+            motion.SetBaseTransform(cookingFoodVisualGO.transform.localPosition, Vector3.one);
+            motion.SetState(FoodMotionState.Cooking);
+            motion.SetupSteam(true);
+        }
 
-                // Bonificación de Maestría Culinaria ★★★☆☆ (Experimentado): Porción adicional si hay capacidad en el mostrador
-                if (collectedRecipe != null && RecipeMasteryManager.Instance != null && RecipeMasteryManager.Instance.HasBonusPortion(collectedRecipe.recipeID))
+        public static void PopulateAllStationsSaveData(Save.SaveData data)
+        {
+            if (data == null) return;
+            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (allActiveStations.Count == 0 && scene != "02_Restaurant" && scene != "Restaurant") return;
+            if (data.activeCookingStations == null) data.activeCookingStations = new List<Save.CookingStationSaveEntry>();
+            data.activeCookingStations.Clear();
+            long now = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            foreach (var s in allActiveStations)
+            {
+                if (s == null || s.currentRecipe == null || s.currentState == StationState.Idle || s.currentState == StationState.Preparing) continue;
+                data.activeCookingStations.Add(new Save.CookingStationSaveEntry
                 {
-                    if (DeliveryCounter.Instance.HasSpace())
-                    {
-                        GameObject bonusDishGO = new GameObject($"Dish_{collectedRecipe.recipeName}_Bonus");
-                        bonusDishGO.transform.position = dishSpawnPoint != null ? dishSpawnPoint.position : transform.position + new Vector3(0f, 0.3f, 0f);
-                        DishInstance bonusDish = bonusDishGO.AddComponent<DishInstance>();
-                        bonusDish.Setup(collectedRecipe);
-                        DeliveryCounter.Instance.AddDish(bonusDish);
-                        FloatingTextManager.Instance?.ShowSuccess("⭐ ¡Porción Extra de Maestría!", transform.position + Vector3.up * 1.5f);
-                    }
-                    else
-                    {
-                        FloatingTextManager.Instance?.ShowWarning("⚠️ Mostrador sin espacio para porción extra de maestría", transform.position + Vector3.up * 1.5f);
-                    }
-                }
+                    stationID = $"cooking_station_{s.gridPosition.x}_{s.gridPosition.y}",
+                    gridX = s.gridPosition.x,
+                    gridY = s.gridPosition.y,
+                    currentRecipeID = s.currentRecipe.recipeID,
+                    currentTimer = s.currentCookTimer,
+                    totalTimer = s.totalCookTime,
+                    isCooking = s.currentState == StationState.Cooking,
+                    isReadyToCollect = s.currentState == StationState.DishReady,
+                    isBurnt = s.currentState == StationState.Burnt || s.currentState == StationState.Cleaning,
+                    readyElapsed = s.readyElapsed,
+                    collectionGraceSeconds = s.GraceSeconds,
+                    startTimestampSeconds = now - (long)s.currentCookTimer,
+                    finishTimestampSeconds = now + (long)Mathf.Ceil(Mathf.Max(0, s.totalCookTime - s.currentCookTimer))
+                });
+            }
+        }
 
-                currentState = StationState.Idle;
-                currentRecipe = null;
-                if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
-                FloatingTextManager.Instance?.ShowSuccess($"✨ {finishedName} al mostrador", transform.position + Vector3.up * 1.0f);
-                Debug.Log("[CookingStation] Dish sent to Delivery Counter!");
+        public void RestoreStationState(Save.SaveData data)
+        {
+            if (data?.activeCookingStations == null || currentState != StationState.Idle) return;
+            var e = data.activeCookingStations.Find(x => x != null && x.gridX == gridPosition.x && x.gridY == gridPosition.y);
+            if (e == null || string.IsNullOrEmpty(e.currentRecipeID)) return;
+            var recipe = Resources.Load<RecipeSO>($"Recipes/{e.currentRecipeID}");
+            if (recipe == null) return;
+            savedGraceSeconds = e.collectionGraceSeconds;
+            currentRecipe = recipe;
+            totalCookTime = e.totalTimer > 0 ? e.totalTimer : Mathf.Max(0.1f, recipe.cookTimeSeconds);
+            float offline = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.OfflineSecondsElapsed : 0;
+            readyElapsed = CookingRules.ReadyAgeAfterOffline(e.currentTimer, totalCookTime, e.readyElapsed, e.isCooking, offline);
+            currentCookTimer = Mathf.Clamp(e.currentTimer + (e.isCooking ? offline : 0), 0, totalCookTime);
+            if (e.isBurnt || e.isReadyToCollect || currentCookTimer >= totalCookTime)
+            {
+                RestoreReadyDish(recipe);
+                if (e.isBurnt || (recipe.canSpoilOnStation && readyElapsed >= GraceSeconds)) BurnDish();
             }
             else
             {
-                FloatingTextManager.Instance?.ShowWarning("⚠️ Mostrador de entrega lleno", transform.position + Vector3.up * 1.0f);
-                Debug.Log("[CookingStation] Delivery counter is full! Wait for helper to serve dishes.");
+                currentState = StationState.Cooking;
+                if (cookingFX != null) cookingFX.SetActive(true);
+                SpawnCookingPhaseVisual(recipe);
             }
         }
     }

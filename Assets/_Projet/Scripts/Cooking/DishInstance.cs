@@ -9,6 +9,7 @@ namespace VillaDelChef.Cooking
         public RecipeSO recipeData;
         public RecipeSO recipe { get => recipeData; set => recipeData = value; }
         public bool isCooked = true;
+        public bool kitchenMasteryCredited = false;
         [System.NonSerialized] public object targetCustomer;
         [System.NonSerialized] public object targetTable;
         [System.NonSerialized] public object targetDinerOrder;
@@ -84,7 +85,8 @@ namespace VillaDelChef.Cooking
         {
             if (motionAnimator == null)
             {
-                motionAnimator = GetComponent<FoodMotionAnimator>() ?? gameObject.AddComponent<FoodMotionAnimator>();
+                motionAnimator = GetComponent<FoodMotionAnimator>();
+                if (motionAnimator == null) motionAnimator = gameObject.AddComponent<FoodMotionAnimator>();
             }
             motionAnimator.SetState(state);
         }

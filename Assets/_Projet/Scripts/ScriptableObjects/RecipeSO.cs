@@ -43,6 +43,9 @@ namespace VillaDelChef.ScriptableObjects
         public StationType requiredStation = StationType.Cocina;
         public List<IngredientRequirement> requiredIngredients = new List<IngredientRequirement>();
         public float cookTimeSeconds = 15f;
+        [Tooltip("Tiempo para retirar el plato. 0 = máximo entre 60 s y el doble de la cocción.")]
+        public float collectionGraceSeconds = 0f;
+        public bool canSpoilOnStation = true;
 
         [Header("Rewards & Progression")]
         public int sellPrice = 50;

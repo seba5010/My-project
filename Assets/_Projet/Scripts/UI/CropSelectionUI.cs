@@ -52,6 +52,8 @@ namespace VillaDelChef.UI
         private CropPlot targetPlot;
         private List<CropSO> cachedCrops = new List<CropSO>();
 
+        public bool IsOpen => (panelRoot != null && panelRoot.activeSelf) || (panelRoot == null && gameObject.activeSelf);
+
         private void Awake()
         {
             if (_instance == null)
@@ -73,6 +75,16 @@ namespace VillaDelChef.UI
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+            }
+            Close();
+        }
+
+        private void Update()
+        {
+            if (!IsOpen) return;
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Close();
             }
         }
 

@@ -63,6 +63,7 @@ namespace VillaDelChef.Characters
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
             if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
+            if (GetComponent<VillaDelChef.Cooking.KitchenActor>() == null) gameObject.AddComponent<VillaDelChef.Cooking.KitchenActor>();
 
             // Configurar Rigidbody2D para movimiento top-down suave sin rotación física
             if (rb == null) rb = GetComponent<Rigidbody2D>();

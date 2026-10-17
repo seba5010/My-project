@@ -64,6 +64,36 @@ namespace VillaDelChef.EditorTools
             }
         }
 
+        [MenuItem("Tools/Villa del Chef/UI/Dock Clock Widget in TopBar", false, 15)]
+        public static void DockClockWidgetInTopBarMenu()
+        {
+            var topBarGO = GameObject.Find("TopBar");
+            if (topBarGO == null)
+            {
+                Debug.LogWarning("[RestaurantSceneSetupEditor] No se encontró el objeto 'TopBar' en la escena activa.");
+                return;
+            }
+
+            Transform existingClock = topBarGO.transform.Find("ClockWidget_TopRight");
+            GameObject clockGO;
+            if (existingClock != null)
+            {
+                clockGO = existingClock.gameObject;
+            }
+            else
+            {
+                clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
+                clockGO.transform.SetParent(topBarGO.transform, false);
+                Undo.RegisterCreatedObjectUndo(clockGO, "Dock Clock Widget in TopBar");
+            }
+
+            var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
+            clockUI.EnsureLayoutIntegrity();
+            EditorUtility.SetDirty(clockGO);
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log("[RestaurantSceneSetupEditor] ¡ClockWidget_TopRight anclado con éxito a la derecha del TopBar!");
+        }
+
         [MenuItem("Tools/Villa del Chef/Setup ALL Scenes (Boot, Menu, Restaurant, Prologue)", false, 0)]
         public static void SetupAllScenes()
         {
@@ -125,7 +155,8 @@ namespace VillaDelChef.EditorTools
             var horno = GameObject.Find("Station_Horno a la Piedra");
             if (horno != null)
             {
-                var cs = horno.GetComponent<CookingStation>() ?? horno.AddComponent<CookingStation>();
+                var cs = horno.GetComponent<CookingStation>();
+                if (cs == null) cs = horno.AddComponent<CookingStation>();
                 cs.stationType = StationType.Horno;
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_horno");
@@ -136,7 +167,8 @@ namespace VillaDelChef.EditorTools
             var hornoInd = GameObject.Find("Station_Horno Industrial");
             if (hornoInd != null)
             {
-                var cs = hornoInd.GetComponent<CookingStation>() ?? hornoInd.AddComponent<CookingStation>();
+                var cs = hornoInd.GetComponent<CookingStation>();
+                if (cs == null) cs = hornoInd.AddComponent<CookingStation>();
                 cs.stationType = StationType.HornoIndustrial;
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_horno_industrial");
@@ -154,7 +186,8 @@ namespace VillaDelChef.EditorTools
                     pos = oldCS.gridPosition;
                     Object.DestroyImmediate(oldCS);
                 }
-                var mw = micro.GetComponent<MicrowaveStation>() ?? micro.AddComponent<MicrowaveStation>();
+                var mw = micro.GetComponent<MicrowaveStation>();
+                if (mw == null) mw = micro.AddComponent<MicrowaveStation>();
                 mw.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(19, 2);
                 mw.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_microondas");
                 mw.stationData = Resources.Load<StationSO>("Stations/station_microondas");
@@ -173,7 +206,8 @@ namespace VillaDelChef.EditorTools
                     pos = oldCS.gridPosition;
                     Object.DestroyImmediate(oldCS);
                 }
-                var cold = refri.GetComponent<ColdStorageStation>() ?? refri.AddComponent<ColdStorageStation>();
+                var cold = refri.GetComponent<ColdStorageStation>();
+                if (cold == null) cold = refri.AddComponent<ColdStorageStation>();
                 cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 2);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_refrigerador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_refrigerador");
@@ -192,7 +226,8 @@ namespace VillaDelChef.EditorTools
                     pos = oldCS.gridPosition;
                     Object.DestroyImmediate(oldCS);
                 }
-                var cold = congelador.GetComponent<ColdStorageStation>() ?? congelador.AddComponent<ColdStorageStation>();
+                var cold = congelador.GetComponent<ColdStorageStation>();
+                if (cold == null) cold = congelador.AddComponent<ColdStorageStation>();
                 cold.gridPosition = (pos != Vector2Int.zero) ? pos : new Vector2Int(22, 4);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_congelador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_congelador");
@@ -357,9 +392,9 @@ namespace VillaDelChef.EditorTools
             // 6. Staff / Personal Button docked in TopBar
             hud.staffButton = CreateButton(topBarGO, "Btn_StaffMenu", "👨‍🍳 PERSONAL", new Vector2(735f, 0f), new Vector2(135f, 44f), new Color(0.24f, 0.45f, 0.72f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
 
-            // 7. Day / Night Clock Widget docked at top right
+            // 7. Day / Night Clock Widget docked at top right inside TopBar
             GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
-            clockGO.transform.SetParent(hudGO.transform, false);
+            clockGO.transform.SetParent(topBarGO.transform, false);
             var clockUI = clockGO.GetComponent<VillaDelChef.UI.DayNightClockUI>();
             clockUI.EnsureLayoutIntegrity();
 
@@ -1323,7 +1358,8 @@ namespace VillaDelChef.EditorTools
                 dCtrl.sfxDoorOpen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_open.wav");
                 dCtrl.sfxDoorClose = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_close.wav");
 
-                var dCol = kDoor.GetComponent<BoxCollider2D>() ?? kDoor.AddComponent<BoxCollider2D>();
+                var dCol = kDoor.GetComponent<BoxCollider2D>();
+                if (dCol == null) dCol = kDoor.AddComponent<BoxCollider2D>();
                 dCol.isTrigger = true;
                 dCol.size = new Vector2(1.4f, 2.0f);
             }

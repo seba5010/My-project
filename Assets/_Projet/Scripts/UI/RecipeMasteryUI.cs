@@ -50,6 +50,8 @@ namespace VillaDelChef.UI
             }
         }
 
+        public bool IsOpen => (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
+
         private void Start()
         {
             EnsureLayoutIntegrity();
@@ -58,6 +60,16 @@ namespace VillaDelChef.UI
             {
                 closeButton.onClick.RemoveListener(Close);
                 closeButton.onClick.AddListener(Close);
+            }
+            Close();
+        }
+
+        private void Update()
+        {
+            if (!IsOpen) return;
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Close();
             }
         }
 

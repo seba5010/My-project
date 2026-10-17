@@ -116,6 +116,24 @@ namespace VillaDelChef.UI
             {
                 UpdateXP(Progression.ProgressionManager.Instance.CurrentExperience, Progression.ProgressionManager.Instance.CurrentLevel);
             }
+
+            // Asegurar reloj de ciclo día/noche en la barra superior (TopBar)
+            if (DayNightClockUI.Instance == null)
+            {
+                Transform topBar = transform.Find("TopBar");
+                if (topBar != null)
+                {
+                    GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(DayNightClockUI));
+                    clockGO.transform.SetParent(topBar, false);
+                    var clockUI = clockGO.GetComponent<DayNightClockUI>();
+                    clockUI.EnsureLayoutIntegrity();
+                }
+            }
+            else
+            {
+                DayNightClockUI.Instance.EnsureCorrectParent();
+                DayNightClockUI.Instance.EnsureLayoutIntegrity();
+            }
         }
 
         private void RegisterEvents()

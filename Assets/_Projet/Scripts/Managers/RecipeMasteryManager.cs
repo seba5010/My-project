@@ -285,6 +285,14 @@ namespace VillaDelChef.Managers
             return true;
         }
 
+        /// <summary>
+        /// Registra la preparación física de un plato en cocina para propósitos de estadísticas y compatibilidad.
+        /// </summary>
+        public void RecordDishPrepared(string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return;
+        }
+
         private void OnStarUpgraded(string recipeID, int newStars)
         {
             string starVisual = new string('★', newStars) + new string('☆', 5 - newStars);

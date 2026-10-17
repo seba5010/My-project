@@ -5,404 +5,380 @@ using VillaDelChef.Cooking;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
+using K = VillaDelChef.UI.KitchenReferenceLayout;
 
 namespace VillaDelChef.UI
 {
     public class CookStationUI : MonoBehaviour
     {
         private static CookStationUI _instance;
-        public static CookStationUI Instance
-        {
-            get
-            {
-                if (_instance == null)
-                {
-                    _instance = Object.FindAnyObjectByType<CookStationUI>(FindObjectsInactive.Include);
-                }
-                return _instance;
-            }
-            private set => _instance = value;
-        }
+        public static CookStationUI Instance { get { if(_instance==null)_instance=Object.FindAnyObjectByType<CookStationUI>(FindObjectsInactive.Include);return _instance;} }
+        public bool IsOpen => view != null && view.activeSelf;
 
-        [Header("UI Root")]
+        // Preserve serialized fields used by existing scenes/editor tooling. Runtime view replaces their old layout.
         public GameObject panelRoot;
         public Text stationTitleText;
         public Transform recipeListContainer;
         public GameObject recipeCardPrefab;
         public Button closeButton;
-
+        private GameObject view;
+        private RectTransform artboard;
+        private Transform ingredients;
+        private Transform recipeDetail;
+        private Transform guide;
+        private Text guideText;
+        private Transform stripContent;
+        private ScrollRect strip;
+        private Button start;
+        private Text startLabel;
+        private Text clock;
+        private Text selectionText;
+        private Image stationImage;
+        private Image dishImage;
+        private Image portrait;
+        private Transform portraitFallback;
         private CookingStation targetStation;
+        private RecipeSO selectedRecipe;
+        private readonly List<RecipeSO> recipes=new List<RecipeSO>();
+        private int selectedIndex;
+        private bool refreshPending;
+        private readonly List<KitchenReferenceGraphic> recipeHalos=new List<KitchenReferenceGraphic>();
 
         private void Awake()
         {
-            if (_instance == null)
-            {
-                _instance = this;
-            }
-            else if (_instance != this)
-            {
-                Destroy(gameObject);
-            }
+            if (_instance == null) _instance = this;
+            else if (_instance != this) { Destroy(this); return; }
+            Close();
         }
 
         private void Start()
         {
-            EnsureLayoutIntegrity();
-
-            if (closeButton != null)
-            {
-                closeButton.onClick.RemoveListener(Close);
-                closeButton.onClick.AddListener(Close);
-            }
-
-            if (panelRoot != null)
-            {
-                var img = panelRoot.GetComponent<Image>();
-                if (img != null && (img.sprite == null || img.sprite.name == "Background"))
-                {
-                    Sprite menuSp = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
-                    if (menuSp != null)
-                    {
-                        img.sprite = menuSp;
-                        img.type = Image.Type.Sliced;
-                        img.color = Color.white;
-                    }
-                }
-            }
+            Close();
         }
+
+        private void OnEnable()
+        {
+            Core.GameEvents.OnInventoryUpdated += StockChanged;
+            Core.GameEvents.OnLevelUp += LevelChanged;
+        }
+
+        private void OnDisable()
+        {
+            Core.GameEvents.OnInventoryUpdated -= StockChanged;
+            Core.GameEvents.OnLevelUp -= LevelChanged;
+            if (view != null) view.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (view != null) Destroy(view);
+            if (_instance == this) _instance = null;
+        }
+
+        private void StockChanged(string id, int amount) => refreshPending = true;
+        private void LevelChanged(int level) => refreshPending = true;
 
         public void EnsureLayoutIntegrity()
         {
-            Transform root = panelRoot != null ? panelRoot.transform : transform;
-
-            // 1. Close Button top-right anchor
-            if (closeButton == null)
+            if (Application.isPlaying && view == null)
             {
-                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
-            }
-
-            if (closeButton == null)
-            {
-                GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
-                closeBtnObj.transform.SetParent(root, false);
-                closeButton = closeBtnObj.GetComponent<Button>();
-                closeButton.onClick.AddListener(Close);
-            }
-
-            if (closeButton != null)
-            {
-                RectTransform closeRt = closeButton.GetComponent<RectTransform>();
-                if (closeRt != null)
-                {
-                    closeRt.anchorMin = new Vector2(1f, 1f);
-                    closeRt.anchorMax = new Vector2(1f, 1f);
-                    closeRt.pivot = new Vector2(1f, 1f);
-                    closeRt.sizeDelta = new Vector2(46f, 46f);
-                    closeRt.anchoredPosition = new Vector2(-14f, -14f);
-                }
-
-                Image img = closeButton.GetComponent<Image>();
-                if (img != null)
-                {
-                    if (img.sprite == null)
-                    {
-                        img.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice")
-                                  ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
-                    }
-                    if (img.sprite != null) img.type = Image.Type.Sliced;
-                    img.color = new Color(0.92f, 0.25f, 0.25f, 1f);
-                }
-
-                Text txt = closeButton.GetComponentInChildren<Text>();
-                if (txt == null)
-                {
-                    GameObject tObj = new GameObject("Text", typeof(RectTransform), typeof(Text), typeof(Shadow));
-                    tObj.transform.SetParent(closeButton.transform, false);
-                    RectTransform trt = tObj.GetComponent<RectTransform>();
-                    trt.anchorMin = Vector2.zero;
-                    trt.anchorMax = Vector2.one;
-                    trt.offsetMin = Vector2.zero;
-                    trt.offsetMax = Vector2.zero;
-                    txt = tObj.GetComponent<Text>();
-                    Shadow sh = tObj.GetComponent<Shadow>();
-                    sh.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
-                    sh.effectDistance = new Vector2(1.5f, -1.5f);
-                }
-
-                if (txt != null)
-                {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
-                    txt.alignment = TextAnchor.MiddleCenter;
-                    txt.raycastTarget = false;
-                }
-            }
-
-            // 2. Title top-center
-            if (stationTitleText != null)
-            {
-                RectTransform tRt = stationTitleText.rectTransform;
-                tRt.anchorMin = new Vector2(0.5f, 1f);
-                tRt.anchorMax = new Vector2(0.5f, 1f);
-                tRt.pivot = new Vector2(0.5f, 1f);
-                tRt.sizeDelta = new Vector2(500f, 44f);
-                tRt.anchoredPosition = new Vector2(0f, -36f);
-                stationTitleText.alignment = TextAnchor.MiddleCenter;
+                BuildReferenceView();
             }
         }
+
+        private void BuildReferenceView()
+        {
+            var legacy = panelRoot;
+            view = new GameObject("CookingReferenceOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            view.SetActive(false);
+
+            try
+            {
+                var canvas = view.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 250;
+
+                var scaler = view.GetComponent<CanvasScaler>();
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1350, 727);
+                scaler.matchWidthOrHeight = 0.5f;
+
+                // Shade backdrop - clicking it closes the modal!
+                var shade = K.Shape(view.transform, "RestaurantDim", 0, 0, 1350, 727, KitchenGlyph.Rounded, new Color(0, 0, 0, 0.65f));
+                var shadeRect = shade.rectTransform;
+                shadeRect.anchorMin = Vector2.zero;
+                shadeRect.anchorMax = Vector2.one;
+                shadeRect.offsetMin = shadeRect.offsetMax = Vector2.zero;
+                shade.raycastTarget = true;
+                shade.radius = 0;
+                var shadeBtn = shade.gameObject.AddComponent<Button>();
+                shadeBtn.transition = Selectable.Transition.None;
+                shadeBtn.onClick.AddListener(Close);
+
+                // Centered artboard
+                artboard = K.Rect(view.transform, "ReferenceComposition", 0, 0, 1350, 727);
+                artboard.anchorMin = new Vector2(0.5f, 0.5f);
+                artboard.anchorMax = new Vector2(0.5f, 0.5f);
+                artboard.pivot = new Vector2(0.5f, 0.5f);
+                artboard.anchoredPosition = Vector2.zero;
+                var artboardBlocker = artboard.gameObject.AddComponent<Image>();
+                artboardBlocker.color = Color.clear;
+                artboardBlocker.raycastTarget = true;
+
+                BuildHeader();
+                BuildGuide();
+                ingredients = K.Rect(artboard, "IngredientsLeft", 675, 363.5f, 1350, 727);
+
+                // Appliance shadow and sprites
+                K.Shape(artboard, "ApplianceShadow", 660, 466, 350, 58, KitchenGlyph.Disc, new Color(0, 0, 0, 0.3f));
+                stationImage = K.Image(artboard, "SelectedAppliance", 667, 395, 385, 290, null);
+                dishImage = K.Image(artboard, "LargeFinishedDish", 652, 327, 370, 225, null);
+                var output = K.Shape(artboard, "OutputArrow", 888, 375, 90, 54, KitchenGlyph.Arrow, new Color(0.67f, 0.86f, 0.94f), new Color(0.33f, 0.57f, 0.7f));
+                output.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -3);
+
+                recipeDetail = K.Rect(artboard, "MasteryAndRewardsRight", 675, 363.5f, 1350, 727);
+                var down = K.Shape(artboard, "StartArrow", 710, 446, 94, 48, KitchenGlyph.Arrow, K.Gold, new Color(1, 0.67f, 0.12f));
+                down.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+
+                K.Shape(artboard, "ClockDarkRim", 496, 516, 86, 86, KitchenGlyph.Disc, new Color(0.16f, 0.19f, 0.2f));
+                K.Shape(artboard, "ClockSilverRim", 496, 516, 76, 76, KitchenGlyph.Disc, new Color(0.94f, 0.98f, 0.97f));
+                K.Shape(artboard, "ClockFace", 496, 516, 65, 65, KitchenGlyph.Disc, new Color(0.23f, 0.52f, 0.68f), new Color(0.03f, 0.17f, 0.31f));
+                var hand = K.Shape(artboard, "ClockHand1", 496, 504, 3, 25, KitchenGlyph.Rounded, Color.white); hand.radius = 0;
+                K.Shape(artboard, "ClockHand2", 504, 516, 18, 3, KitchenGlyph.Rounded, Color.white).radius = 0;
+                clock = K.Text(artboard, "CookDuration", 496, 550, 132, 30, "", 22, new Color(0.76f, 0.92f, 1));
+
+                K.Shape(artboard, "StartGoldRim", 718, 516, 361, 83, KitchenGlyph.Rounded, K.Gold, new Color(0.92f, 0.65f, 0.12f)).radius = 22;
+                K.Shape(artboard, "StartLightRim", 718, 513, 344, 66, KitchenGlyph.Rounded, new Color(0.93f, 1, 0.57f)).radius = 17;
+                start = K.Button(artboard, "StartRecipe", 718, 514, 332, 58, "", BeginSelected, new Color(0.77f, 0.94f, 0.4f), new Color(0.52f, 0.76f, 0.25f));
+                startLabel = K.Text(start.transform, "StartLabel", 166, 29, 316, 54, "¡Comenzar!", 38, new Color(0.25f, 0.39f, 0.1f), false);
+
+                K.Button(artboard, "ChooseChef", 610, 583, 175, 33, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
+                K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
+                selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, K.Cream);
+
+                BuildRecipeStrip();
+
+                if (legacy != null)
+                {
+                    if (legacy == gameObject || transform.IsChildOf(legacy.transform))
+                    {
+                        var group = legacy.GetComponent<CanvasGroup>();
+                        if (group == null) group = legacy.AddComponent<CanvasGroup>();
+                        group.alpha = 0; group.blocksRaycasts = false; group.interactable = false;
+                    }
+                    else legacy.SetActive(false);
+                }
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError($"[CookStationUI] Error en BuildReferenceView: {ex}");
+            }
+            finally
+            {
+                panelRoot = view;
+                if (view != null) view.SetActive(false);
+            }
+        }
+
+        private void BuildHeader()
+        {
+            K.Shape(artboard, "GrillHeaderShadow", 654, 65, 746, 110, KitchenGlyph.Rounded, new Color(0.12f, 0.1f, 0.09f)).radius = 8;
+            K.Shape(artboard, "CopperHeaderFrame", 650, 57, 740, 103, KitchenGlyph.Rounded, new Color(0.8f, 0.59f, 0.43f), new Color(0.36f, 0.23f, 0.17f)).radius = 7;
+            K.Shape(artboard, "DarkGrillInterior", 650, 57, 708, 78, KitchenGlyph.Rounded, new Color(0.19f, 0.18f, 0.17f), new Color(0.36f, 0.33f, 0.29f)).radius = 0;
+            for (int i = 0; i < 14; i++) K.Shape(artboard, "GrillBar_" + i, 312 + i * 51, 57, 18, 81, KitchenGlyph.Rounded, new Color(0.7f, 0.71f, 0.66f), new Color(0.25f, 0.26f, 0.25f)).radius = 0;
+            stationTitleText = K.Text(artboard, "StationName", 650, 61, 670, 70, "", 46, K.Cream);
+
+            // Prominent close button with clear red accent
+            closeButton = K.CircleButton(artboard, "CloseRecipeBook", 1025, 40, 58, Close, new Color(0.85f, 0.25f, 0.22f));
+            var closeTxt = K.Text(closeButton.transform, "CloseX", 29, 29, 44, 44, "×", 36, Color.white, false);
+            closeTxt.raycastTarget = false;
+        }
+
+        private void BuildGuide()
+        {
+            guide = K.Rect(artboard, "Guide", 675, 363.5f, 1350, 727);
+            K.Shape(guide, "SpeechShadow", 1070, 178, 490, 137, KitchenGlyph.Rounded, new Color(0.13f, 0.24f, 0.27f)).radius = 22;
+            K.Shape(guide, "SpeechPaper", 1067, 172, 485, 132, KitchenGlyph.Rounded, new Color(0.94f, 0.99f, 1), new Color(0.8f, 0.91f, 0.93f)).radius = 20;
+            var tail = K.Shape(guide, "SpeechTail", 809, 193, 44, 39, KitchenGlyph.Arrow, new Color(0.86f, 0.94f, 0.95f)); tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 180);
+            guideText = K.Text(guide, "GuideWords", 1067, 172, 445, 104, "Elige una receta. Luego prepara sus ingredientes sobre la estación.", 23, new Color(0.18f, 0.34f, 0.39f), false);
+            K.Shape(guide, "PortraitRim", 755, 162, 117, 117, KitchenGlyph.Disc, new Color(0.99f, 0.95f, 0.77f));
+            var disc = K.Shape(guide, "PortraitMask", 755, 162, 102, 102, KitchenGlyph.Disc, new Color(0.3f, 0.46f, 0.44f));
+            if (disc.GetComponent<CanvasRenderer>() == null) disc.gameObject.AddComponent<CanvasRenderer>();
+            var mask = disc.gameObject.AddComponent<Mask>(); mask.showMaskGraphic = true;
+            portrait = K.Image(disc.transform, "Portrait", 51, 51, 102, 102, null);
+            portraitFallback = K.Text(disc.transform, "PortraitFallback", 51, 51, 96, 72, "Chef", 22, K.Cream).transform;
+        }
+
+        private void BuildRecipeStrip()
+        {
+            var viewport = K.Rect(artboard, "DishCarousel", 675, 671, 1190, 112);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            var catcher = viewport.gameObject.AddComponent<Image>(); catcher.color = new Color(0, 0, 0, 0.001f);
+            strip = viewport.gameObject.AddComponent<ScrollRect>(); strip.horizontal = true; strip.vertical = false; strip.movementType = ScrollRect.MovementType.Clamped;
+            var content = K.Rect(viewport, "Content", 0, 0, 1190, 112); content.anchorMin = content.anchorMax = new Vector2(0, 1); content.pivot = new Vector2(0, 1); content.anchoredPosition = Vector2.zero;
+            strip.content = content; strip.viewport = viewport; stripContent = content; recipeListContainer = content;
+            K.Button(artboard, "PreviousRecipes", 35, 672, 50, 64, "‹", () => Page(-1), new Color(0.33f, 0.34f, 0.3f, 0.75f), new Color(0.15f, 0.17f, 0.17f, 0.75f));
+            K.Button(artboard, "NextRecipes", 1315, 672, 50, 64, "›", () => Page(1), new Color(0.33f, 0.34f, 0.3f, 0.75f), new Color(0.15f, 0.17f, 0.17f, 0.75f));
+        }
+
+        private void Page(int direction) { if (strip != null) strip.horizontalNormalizedPosition = Mathf.Clamp01(strip.horizontalNormalizedPosition + direction * 0.35f); }
 
         public void OpenForStation(CookingStation station)
         {
             if (station == null || station.currentState != StationState.Idle) return;
-
             EnsureLayoutIntegrity();
-
             targetStation = station;
             if (stationTitleText != null)
-            {
                 stationTitleText.text = station.stationData != null ? station.stationData.stationName : station.stationType.ToString();
-            }
 
-            gameObject.SetActive(true);
-            if (panelRoot != null) panelRoot.SetActive(true);
-            PopulateRecipes();
+            Sprite appliance = station.stationData != null ? (station.stationData.spriteFront != null ? station.stationData.spriteFront : station.stationData.icon) : null;
+            if (appliance == null) { var renderer = station.GetComponent<SpriteRenderer>(); if (renderer != null) appliance = renderer.sprite; }
+            if (stationImage != null) { stationImage.sprite = appliance; stationImage.enabled = appliance != null; }
+
+            recipes.Clear();
+            if (RecipeManager.Instance != null)
+                recipes.AddRange(RecipeManager.Instance.allRecipes.FindAll(r => r != null && r.requiredStation == station.stationType));
+            selectedIndex = recipes.FindIndex(r => RecipeManager.Instance.IsRecipeUnlocked(r.recipeID));
+            if (selectedIndex < 0) selectedIndex = 0;
+            selectedRecipe = recipes.Count > 0 ? recipes[selectedIndex] : null;
+
+            BuildStripItems(appliance);
+            RenderSelectedRecipe();
+            if (view != null) view.SetActive(true);
+            FitToSafeArea();
+            UpdatePortrait();
         }
 
         public void Close()
         {
-            if (panelRoot != null) panelRoot.SetActive(false);
-            else gameObject.SetActive(false);
+            if (view != null) view.SetActive(false);
+            if (panelRoot != null && panelRoot != view) panelRoot.SetActive(false);
             targetStation = null;
+            selectedRecipe = null;
         }
 
-        private void PopulateRecipes()
+        private void Update()
         {
-            if (recipeListContainer == null || targetStation == null || RecipeManager.Instance == null) return;
+            if (view == null || !view.activeSelf) return;
 
-            // Clear old items
-            foreach (Transform child in recipeListContainer)
+            // Tecla Escape para salir inmediatamente
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                Destroy(child.gameObject);
+                Close();
+                return;
             }
 
-            List<RecipeSO> recipes = RecipeManager.Instance.GetRecipesForStation(targetStation.stationType);
-
-            foreach (var recipe in recipes)
+            if (targetStation == null || targetStation.currentState != StationState.Idle)
             {
-                CreateRecipeCard(recipe);
+                Close();
+                return;
             }
+
+            FitToSafeArea();
+            if (refreshPending) { refreshPending = false; RenderSelectedRecipe(); }
+            var actor = KitchenActor.DefaultActor;
+            if (selectionText != null)
+                selectionText.text = actor != null ? $"{actor.Role} seleccionado · {actor.Status}" : "Selecciona chef o ayudante";
         }
 
-        private void CreateRecipeCard(RecipeSO recipe)
+        private void FitToSafeArea()
         {
-            if (recipe == null) return;
-
-            GameObject card = new GameObject($"Card_{recipe.recipeName}");
-            card.transform.SetParent(recipeListContainer, false);
-
-            RectTransform rt = card.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(660, 120);
-
-            Image bg = card.AddComponent<Image>();
-            bg.color = new Color(0.16f, 0.18f, 0.24f, 0.95f);
-
-            // Visual Culinary Phases: Prep ➔ Finished Dish
-            GameObject iconGO = new GameObject("Icon");
-            iconGO.transform.SetParent(card.transform, false);
-            RectTransform iconRT = iconGO.AddComponent<RectTransform>();
-            Image iconImg = iconGO.AddComponent<Image>();
-            if (recipe.icon != null) iconImg.sprite = recipe.icon;
-            iconGO.AddComponent<FoodUIBounce>();
-
-            if (recipe.cookingPhaseSprite != null && recipe.cookingPhaseSprite != recipe.icon)
-            {
-                // Prep phase miniature
-                GameObject prepGO = new GameObject("PrepPhaseIcon");
-                prepGO.transform.SetParent(card.transform, false);
-                RectTransform prepRT = prepGO.AddComponent<RectTransform>();
-                prepRT.sizeDelta = new Vector2(38, 38);
-                prepRT.anchoredPosition = new Vector2(-295f, 6f);
-                Image prepImg = prepGO.AddComponent<Image>();
-                prepImg.sprite = recipe.cookingPhaseSprite;
-                prepGO.AddComponent<FoodUIBounce>();
-
-                // Flow arrow
-                GameObject arrowGO = new GameObject("PhaseArrow");
-                arrowGO.transform.SetParent(card.transform, false);
-                RectTransform arrowRT = arrowGO.AddComponent<RectTransform>();
-                arrowRT.sizeDelta = new Vector2(20, 20);
-                arrowRT.anchoredPosition = new Vector2(-262f, 6f);
-                Text arrowText = arrowGO.AddComponent<Text>();
-                arrowText.text = "➔";
-                arrowText.fontSize = 16;
-                arrowText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                arrowText.alignment = TextAnchor.MiddleCenter;
-                arrowText.color = new Color(1f, 0.85f, 0.4f);
-
-                // Finished Dish icon
-                iconRT.sizeDelta = new Vector2(46, 46);
-                iconRT.anchoredPosition = new Vector2(-225f, 6f);
-
-                // Subtitle: "Fases Culinarias"
-                GameObject phaseLabelGO = new GameObject("PhaseLabel");
-                phaseLabelGO.transform.SetParent(card.transform, false);
-                RectTransform plRT = phaseLabelGO.AddComponent<RectTransform>();
-                plRT.sizeDelta = new Vector2(130, 18);
-                plRT.anchoredPosition = new Vector2(-260f, -32f);
-                Text plText = phaseLabelGO.AddComponent<Text>();
-                plText.text = "<color=#FFD700>Prep ➔ Servido</color>";
-                plText.fontSize = 11;
-                plText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                plText.alignment = TextAnchor.MiddleCenter;
-                plText.supportRichText = true;
-            }
-            else
-            {
-                iconRT.sizeDelta = new Vector2(60, 60);
-                iconRT.anchoredPosition = new Vector2(-260f, 0f);
-            }
-
-            // Name & Time & Profit & Mastery Stars
-            int stars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipe.recipeID) : 0;
-            int servings = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipe.recipeID) : 0;
-            int nextThreshold = RecipeMasteryManager.GetRequiredServingsForNextStar(stars);
-            string starString = new string('★', stars) + new string('☆', 5 - stars);
-
-            float effectiveCookTime = recipe.cookTimeSeconds;
-            if (RecipeMasteryManager.Instance != null && stars >= 2)
-            {
-                effectiveCookTime = Mathf.Max(1f, effectiveCookTime * RecipeMasteryManager.Instance.GetCookTimeMultiplier(recipe.recipeID));
-            }
-
-            GameObject nameGO = new GameObject("NameText");
-            nameGO.transform.SetParent(card.transform, false);
-            RectTransform nameRT = nameGO.AddComponent<RectTransform>();
-            nameRT.sizeDelta = new Vector2(350, 24);
-            nameRT.anchoredPosition = new Vector2(-25f, 34f);
-            Text nameText = nameGO.AddComponent<Text>();
-            nameText.text = $"<b>{recipe.recipeName}</b>  <color=#FFD700>{starString}</color>  <color=#88CCFF>({effectiveCookTime:0.#}s)</color>  <color=#FFD700>+{recipe.sellPrice} Oro</color>";
-            nameText.fontSize = 16;
-            nameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            nameText.alignment = TextAnchor.MiddleLeft;
-            nameText.color = Color.white;
-            nameText.supportRichText = true;
-
-            // Mastery Info Line
-            GameObject masteryGO = new GameObject("MasteryText");
-            masteryGO.transform.SetParent(card.transform, false);
-            RectTransform masteryRT = masteryGO.AddComponent<RectTransform>();
-            masteryRT.sizeDelta = new Vector2(350, 18);
-            masteryRT.anchoredPosition = new Vector2(-25f, 13f);
-            Text masteryText = masteryGO.AddComponent<Text>();
-            string rankLabel = RecipeMasteryManager.GetRankTitle(stars);
-            string servingsText = stars >= 5 ? "40+ (Máximo)" : $"{servings}/{nextThreshold}";
-            masteryText.text = $"<color=#FFD700>Dominio {stars}★</color> ({servingsText}) • <color=#FFEE88>{rankLabel}</color>";
-            masteryText.fontSize = 11;
-            masteryText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            masteryText.alignment = TextAnchor.MiddleLeft;
-            masteryText.supportRichText = true;
-
-            // Ingredients requirements breakdown
-            bool hasAll = true;
-            IngredientSO firstMissingIng = null;
-
-            System.Text.StringBuilder sb = new System.Text.StringBuilder();
-            if (recipe.requiredIngredients != null)
-            {
-                foreach (var req in recipe.requiredIngredients)
-                {
-                    if (req.ingredient == null) continue;
-                    int count = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID) : 0;
-                    bool ok = count >= req.amount;
-                    if (!ok)
-                    {
-                        hasAll = false;
-                        if (firstMissingIng == null) firstMissingIng = req.ingredient;
-                    }
-
-                    string colorHex = ok ? "#55FF55" : "#FF6666";
-                    string statusPrefix = ok ? "✓ " : "✗ ";
-                    string stageTag = "";
-                    switch (req.ingredient.preparationStage)
-                    {
-                        case PreparationStage.PeladoCortado: stageTag = " [Picado]"; break;
-                        case PreparationStage.MolidoProcesado: stageTag = " [Molido]"; break;
-                        case PreparationStage.CozinadoFinal: stageTag = " [Prep]"; break;
-                    }
-                    sb.Append($"<color={colorHex}>{statusPrefix}{req.ingredient.ingredientName}{stageTag} ({count}/{req.amount})</color>  ");
-                }
-            }
-
-            GameObject reqGO = new GameObject("ReqText");
-            reqGO.transform.SetParent(card.transform, false);
-            RectTransform reqRT = reqGO.AddComponent<RectTransform>();
-            reqRT.sizeDelta = new Vector2(350, 42);
-            reqRT.anchoredPosition = new Vector2(-25f, -14f);
-            Text reqText = reqGO.AddComponent<Text>();
-            reqText.text = sb.ToString();
-            reqText.fontSize = 12;
-            reqText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            reqText.alignment = TextAnchor.MiddleLeft;
-            reqText.supportRichText = true;
-
-            // Action Button: Either "COCINAR" or "COMPRAR INGREDIENTE"
-            GameObject btnGO = new GameObject("ActionButton");
-            btnGO.transform.SetParent(card.transform, false);
-            RectTransform btnRT = btnGO.AddComponent<RectTransform>();
-            btnRT.sizeDelta = new Vector2(140, 48);
-            btnRT.anchoredPosition = new Vector2(240f, 0f);
-
-            Image btnImg = btnGO.AddComponent<Image>();
-            btnImg.color = hasAll ? new Color(0.2f, 0.72f, 0.35f) : new Color(0.9f, 0.55f, 0.2f);
-
-            Button btn = btnGO.AddComponent<Button>();
-
-            GameObject btnTextGO = new GameObject("Text");
-            btnTextGO.transform.SetParent(btnGO.transform, false);
-            RectTransform btRT = btnTextGO.AddComponent<RectTransform>();
-            btRT.anchorMin = Vector2.zero;
-            btRT.anchorMax = Vector2.one;
-            btRT.offsetMin = Vector2.zero;
-            btRT.offsetMax = Vector2.zero;
-            Text btnText = btnTextGO.AddComponent<Text>();
-            btnText.fontSize = 15;
-            btnText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            btnText.alignment = TextAnchor.MiddleCenter;
-            btnText.color = Color.white;
-
-            if (hasAll)
-            {
-                btnText.text = "🍳 COCINAR";
-                btn.onClick.AddListener(() =>
-                {
-                    if (targetStation != null && targetStation.StartCooking(recipe))
-                    {
-                        Close();
-                    }
-                });
-            }
-            else
-            {
-                int price = firstMissingIng != null && firstMissingIng.buyPrice > 0 ? firstMissingIng.buyPrice : 10;
-                btnText.text = $"+ Comprar\n(${price})";
-                btn.onClick.AddListener(() =>
-                {
-                    if (firstMissingIng != null)
-                    {
-                        if (MarketUI.QuickBuy(firstMissingIng, 1))
-                        {
-                            PopulateRecipes();
-                        }
-                        else
-                        {
-                            Debug.LogWarning("[CookStationUI] Monedas insuficientes para comprar este ingrediente.");
-                        }
-                    }
-                });
-            }
+            if (artboard == null || view == null) return;
+            var canvasRect = view.GetComponent<RectTransform>();
+            if (canvasRect == null) return;
+            float scale = Mathf.Min(canvasRect.rect.width / 1350f, canvasRect.rect.height / 727f, 1f);
+            artboard.localScale = Vector3.one * scale;
+            artboard.anchoredPosition = Vector2.zero;
         }
+        private void SelectActor(bool helper)
+        {
+            foreach(var actor in KitchenActor.ActiveActors)
+                if(actor!=null&&(actor.GetComponent<Workers.WorkerController>()!=null)==helper){actor.Select();return;}
+            if(targetStation!=null)FloatingTextManager.Instance?.ShowWarning("No hay ayudante contratado",targetStation.transform.position+Vector3.up);
+        }
+        private void UpdatePortrait()
+        {
+            var save=Save.SaveManager.Instance?.CurrentSave;
+            string id=save!=null?save.selectedHelperCharacterID:"";
+            if(string.IsNullOrEmpty(id)&&save!=null)id=save.selectedPlayerCharacterID;
+            var character=!string.IsNullOrEmpty(id)?Resources.Load<CharacterSO>("Characters/"+id):null;
+            portrait.sprite=character!=null?character.portrait:null;portrait.enabled=portrait.sprite!=null;
+            portraitFallback.gameObject.SetActive(portrait.sprite==null);
+        }
+        private void BuildStripItems(Sprite appliance)
+        {
+            K.Clear(stripContent);recipeHalos.Clear();
+            ((RectTransform)stripContent).sizeDelta=new Vector2(Mathf.Max(1190,recipes.Count*184),112);
+            for(int i=0;i<recipes.Count;i++)
+            {
+                int index=i;var recipe=recipes[i];float x=92+i*184;
+                var tile=K.Rect(stripContent,"Recipe_"+recipe.recipeID,x,56,180,110);
+                var halo=K.Shape(tile,"SelectedHalo",90,55,150,66,KitchenGlyph.Disc,new Color(0.77f,1,0.31f,0.35f));recipeHalos.Add(halo);
+                K.Image(tile,"ApplianceMotif",90,73,60,54,appliance).color=new Color(0.3f,0.3f,0.3f,0.7f);
+                K.Image(tile,"Dish",90,44,138,85,recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon);
+                var hit=tile.gameObject.AddComponent<Image>();hit.color=Color.clear;
+                var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});
+                bool unlocked=RecipeManager.Instance!=null&&RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
+                string duration=K.Duration(CookingRules.EffectiveCookTime(recipe.cookTimeSeconds,RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars(recipe.recipeID):0));
+                K.Shape(tile,"TinyClock",29,96,18,18,KitchenGlyph.Disc,new Color(0.7f,0.88f,0.96f));
+                K.Shape(tile,"TinyClockFace",29,96,13,13,KitchenGlyph.Disc,new Color(0.08f,0.27f,0.4f));
+                K.Shape(tile,"TinyClockHand",29,93,1.6f,7,KitchenGlyph.Rounded,Color.white).radius=0;
+                K.Text(tile,"Duration",102,96,146,26,unlocked?duration:$"Nivel {recipe.unlockLevel}",19,new Color(0.75f,0.91f,0.98f));
+            }
+            strip.horizontalNormalizedPosition=0;
+        }
+        private void RenderSelectedRecipe()
+        {
+            K.Clear(ingredients);K.Clear(recipeDetail);
+            for(int i=0;i<recipeHalos.Count;i++)recipeHalos[i].gameObject.SetActive(i==selectedIndex);
+            if(selectedRecipe==null){dishImage.enabled=false;start.interactable=false;startLabel.text="Sin recetas";clock.text="";return;}
+            var recipe=selectedRecipe;guideText.text=$"Vamos a preparar {recipe.recipeName}. Revisa los ingredientes y toca ¡Comenzar!";dishImage.sprite=recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon;dishImage.enabled=dishImage.sprite!=null;
+            int count=recipe.requiredIngredients!=null?recipe.requiredIngredients.Count:0;
+            // Scroll keeps every ingredient reachable without compressing circles into illegible dots.
+            var viewport=K.Rect(ingredients,"IngredientViewport",245,326,400,330);viewport.gameObject.AddComponent<RectMask2D>();
+            var catcher=viewport.gameObject.AddComponent<Image>();catcher.color=new Color(0,0,0,0.001f);
+            var scroller=viewport.gameObject.AddComponent<ScrollRect>();scroller.horizontal=false;scroller.vertical=true;scroller.movementType=ScrollRect.MovementType.Clamped;
+            var content=K.Rect(viewport,"IngredientContent",0,0,400,Mathf.Max(330,count*154));content.pivot=new Vector2(0,1);content.anchoredPosition=Vector2.zero;scroller.viewport=viewport;scroller.content=content;
+            for(int i=0;i<count;i++)
+            {
+                var req=recipe.requiredIngredients[i];if(req==null||req.ingredient==null)continue;
+                int stock=InventoryManager.Instance!=null?InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID):0;bool enough=stock>=req.amount;
+                float y=80+i*154;
+                var circle=K.CircleButton(content,"Ingredient_"+i,117,y,140,()=>ShowIngredient(req),enough?new Color(0.48f,0.76f,0.18f):new Color(0.85f,0.32f,0.24f));circle.transition=Selectable.Transition.None;
+                K.Image(circle.transform,"IngredientIcon",70,70,112,112,req.ingredient.icon);
+                K.Text(content,"Quantity_"+i,248,y+49,112,45,$"{stock}/{req.amount}",32,enough?new Color(0.59f,0.9f,0.26f):new Color(1,0.58f,0.42f));
+                K.Text(content,"IngredientName_"+i,117,y+80,220,26,req.ingredient.ingredientName,16,K.Cream);
+                if(enough)K.Shape(content,"Check_"+i,188,y+35,51,51,KitchenGlyph.Check,new Color(0.5f,0.85f,0.17f));
+                var arrow=K.Shape(content,"IngredientArrow_"+i,320,y+4,160,47,KitchenGlyph.Arrow,new Color(0.67f,0.84f,0.92f),new Color(0.34f,0.56f,0.68f));
+                arrow.rectTransform.localRotation=Quaternion.Euler(0,0,count<=2?(i==0?-22:12):0);
+            }
+            if(count>2)K.Text(ingredients,"MoreIngredients",220,506,350,27,$"{count} ingredientes · Desliza para ver todos",15,K.Cream);
+            K.Text(recipeDetail,"RecipeName",1100,268,350,60,recipe.recipeName,30,K.Cream);
+            int stars=RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars(recipe.recipeID):0;
+            for(int i=0;i<3;i++)
+            {
+                K.Shape(recipeDetail,"StarRim_"+i,1038+i*62,318,58,58,KitchenGlyph.Star,new Color(0.61f,0.62f,0.58f));
+                K.Shape(recipeDetail,"Star_"+i,1038+i*62,318,45,45,KitchenGlyph.Star,i<stars?K.Gold:new Color(0.2f,0.23f,0.22f));
+            }
+            int batches=RecipeManager.Instance!=null?RecipeManager.Instance.GetCompletedBatches(recipe.recipeID):0;
+            string mastery=stars>=3?"¡Receta dominada!":$"Cocina y lleva {Mathf.Max(0,CookingRules.NextMasteryGoal(batches)-batches)} veces más al mesón para la próxima estrella";
+            K.Text(recipeDetail,"MasteryProgress",1100,374,330,70,mastery,21,new Color(1,0.88f,0.48f));
+            K.Shape(recipeDetail,"ServingsPlate",991,435,37,15,KitchenGlyph.Disc,Color.white);
+            K.Text(recipeDetail,"Servings",1117,435,250,35,"1 plato por tanda",22,K.Cream);
+            K.Shape(recipeDetail,"Coin",990,475,28,28,KitchenGlyph.Disc,K.Gold,new Color(0.85f,0.55f,0.12f));
+            K.Text(recipeDetail,"SaleReward",1117,475,250,35,$"${recipe.sellPrice:N0}",24,new Color(1,0.88f,0.47f));
+            K.Text(recipeDetail,"Efficiency",1100,517,305,30,$"Maestría: cocción −{stars*5}%",17,K.Cream);
+            clock.text=K.Duration(CookingRules.EffectiveCookTime(recipe.cookTimeSeconds,stars));
+            bool canCook=targetStation!=null&&targetStation.CanCook(recipe,out _);start.interactable=canCook;
+            startLabel.text=canCook?"¡Comenzar!":RecipeManager.Instance!=null&&!RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID)?$"Nivel {recipe.unlockLevel}":"Faltan ingredientes";
+            startLabel.fontSize=canCook?38:24;
+        }
+        private void ShowIngredient(IngredientRequirement req)
+        {
+            if(req?.ingredient==null)return;
+            int stock=InventoryManager.Instance!=null?InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID):0;
+            guideText.text=stock>=req.amount?$"{req.ingredient.ingredientName}: tienes {stock} y necesitas {req.amount}. ¡Todo listo!":$"Te faltan {req.amount-stock} de {req.ingredient.ingredientName}. Consíguelos en tus cultivos o proveedores antes de comenzar.";
+        }
+        private void BeginSelected(){if(targetStation!=null&&selectedRecipe!=null&&targetStation.StartCooking(selectedRecipe))Close();}
     }
 }

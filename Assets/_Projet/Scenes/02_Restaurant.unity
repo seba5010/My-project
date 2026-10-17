@@ -148,7 +148,7 @@ Transform:
   m_GameObject: {fileID: 5671579}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.0, y: -7.0, z: 0}
+  m_LocalPosition: {x: 10.5, y: 9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3483,7 +3483,7 @@ Transform:
   m_GameObject: {fileID: 308154052}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -7, z: 0}
+  m_LocalPosition: {x: -0.6, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7574,7 +7574,7 @@ Transform:
   m_GameObject: {fileID: 659082895}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.2, y: 14.5, z: 0}
+  m_LocalPosition: {x: -0.6, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9944,7 +9944,7 @@ Transform:
   m_GameObject: {fileID: 798895117}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6, y: -7, z: 0}
+  m_LocalPosition: {x: -5, y: 1, z: 0}
   m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13484,7 +13484,7 @@ Transform:
   m_GameObject: {fileID: 1225649205}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.5, y: -9, z: 0}
+  m_LocalPosition: {x: 6.5, y: 9, z: 0}
   m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19583,7 +19583,7 @@ Transform:
   m_GameObject: {fileID: 1762492504}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -5.5, z: 0}
+  m_LocalPosition: {x: 15.5, y: 10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24978,7 +24978,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &9223372036854775907
+--- !u!1 &920000907
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -24986,10 +24986,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775908}
-  - component: {fileID: 9223372036854775909}
-  - component: {fileID: 9223372036854775910}
-  - component: {fileID: 9223372036854775911}
+  - component: {fileID: 920000908}
+  - component: {fileID: 920000909}
+  - component: {fileID: 920000910}
+  - component: {fileID: 920000911}
   m_Layer: 0
   m_Name: Tienda_Pescaderia_Lucas
   m_TagString: Untagged
@@ -24997,13 +24997,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775908
+--- !u!4 &920000908
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775907}
+  m_GameObject: {fileID: 920000907}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -13.5, y: 7.5, z: 0}
@@ -25012,13 +25012,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775909
+--- !u!212 &920000909
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775907}
+  m_GameObject: {fileID: 920000907}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25065,13 +25065,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775910
+--- !u!61 &920000910
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775907}
+  m_GameObject: {fileID: 920000907}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -25109,13 +25109,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775911
+--- !u!114 &920000911
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775907}
+  m_GameObject: {fileID: 920000907}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -25128,11 +25128,11 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775909}
+  stallRenderer: {fileID: 920000909}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}
---- !u!1 &9223372036854775917
+--- !u!1 &920000917
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25140,10 +25140,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775918}
-  - component: {fileID: 9223372036854775919}
-  - component: {fileID: 9223372036854775920}
-  - component: {fileID: 9223372036854775921}
+  - component: {fileID: 920000918}
+  - component: {fileID: 920000919}
+  - component: {fileID: 920000920}
+  - component: {fileID: 920000921}
   m_Layer: 0
   m_Name: Tienda_Verduleria_Elena
   m_TagString: Untagged
@@ -25151,13 +25151,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775918
+--- !u!4 &920000918
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775917}
+  m_GameObject: {fileID: 920000917}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.0, y: 7.5, z: 0}
@@ -25166,13 +25166,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775919
+--- !u!212 &920000919
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775917}
+  m_GameObject: {fileID: 920000917}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25219,13 +25219,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775920
+--- !u!61 &920000920
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775917}
+  m_GameObject: {fileID: 920000917}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -25263,13 +25263,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775921
+--- !u!114 &920000921
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775917}
+  m_GameObject: {fileID: 920000917}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -25282,11 +25282,11 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775919}
+  stallRenderer: {fileID: 920000919}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}
---- !u!1 &9223372036854775927
+--- !u!1 &920000927
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25294,10 +25294,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775928}
-  - component: {fileID: 9223372036854775929}
-  - component: {fileID: 9223372036854775930}
-  - component: {fileID: 9223372036854775931}
+  - component: {fileID: 920000928}
+  - component: {fileID: 920000929}
+  - component: {fileID: 920000930}
+  - component: {fileID: 920000931}
   m_Layer: 0
   m_Name: Tienda_Carniceria_Bruno
   m_TagString: Untagged
@@ -25305,13 +25305,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775928
+--- !u!4 &920000928
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775927}
+  m_GameObject: {fileID: 920000927}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.5, y: 7.5, z: 0}
@@ -25320,13 +25320,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775929
+--- !u!212 &920000929
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775927}
+  m_GameObject: {fileID: 920000927}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25373,13 +25373,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775930
+--- !u!61 &920000930
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775927}
+  m_GameObject: {fileID: 920000927}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -25417,13 +25417,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775931
+--- !u!114 &920000931
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775927}
+  m_GameObject: {fileID: 920000927}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -25436,11 +25436,11 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775929}
+  stallRenderer: {fileID: 920000929}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}
---- !u!1 &9223372036854775937
+--- !u!1 &920000937
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25448,10 +25448,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775938}
-  - component: {fileID: 9223372036854775939}
-  - component: {fileID: 9223372036854775940}
-  - component: {fileID: 9223372036854775941}
+  - component: {fileID: 920000938}
+  - component: {fileID: 920000939}
+  - component: {fileID: 920000940}
+  - component: {fileID: 920000941}
   m_Layer: 0
   m_Name: Tienda_Especias_Condimentos
   m_TagString: Untagged
@@ -25459,13 +25459,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775938
+--- !u!4 &920000938
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775937}
+  m_GameObject: {fileID: 920000937}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.5, y: 7.5, z: 0}
@@ -25474,13 +25474,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775939
+--- !u!212 &920000939
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775937}
+  m_GameObject: {fileID: 920000937}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25527,13 +25527,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775940
+--- !u!61 &920000940
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775937}
+  m_GameObject: {fileID: 920000937}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -25571,13 +25571,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775941
+--- !u!114 &920000941
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775937}
+  m_GameObject: {fileID: 920000937}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -25590,11 +25590,11 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775939}
+  stallRenderer: {fileID: 920000939}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}
---- !u!1 &9223372036854775947
+--- !u!1 &920000947
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25602,10 +25602,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775948}
-  - component: {fileID: 9223372036854775949}
-  - component: {fileID: 9223372036854775950}
-  - component: {fileID: 9223372036854775951}
+  - component: {fileID: 920000948}
+  - component: {fileID: 920000949}
+  - component: {fileID: 920000950}
+  - component: {fileID: 920000951}
   m_Layer: 0
   m_Name: Tienda_Panaderia_Tomas
   m_TagString: Untagged
@@ -25613,13 +25613,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775948
+--- !u!4 &920000948
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775947}
+  m_GameObject: {fileID: 920000947}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 9.0, y: 7.5, z: 0}
@@ -25628,13 +25628,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775949
+--- !u!212 &920000949
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775947}
+  m_GameObject: {fileID: 920000947}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25681,13 +25681,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775950
+--- !u!61 &920000950
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775947}
+  m_GameObject: {fileID: 920000947}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -25725,13 +25725,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775951
+--- !u!114 &920000951
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775947}
+  m_GameObject: {fileID: 920000947}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -25744,11 +25744,11 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775949}
+  stallRenderer: {fileID: 920000949}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}
---- !u!1 &9223372036854775957
+--- !u!1 &920000957
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25756,10 +25756,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775958}
-  - component: {fileID: 9223372036854775959}
-  - component: {fileID: 9223372036854775960}
-  - component: {fileID: 9223372036854775961}
+  - component: {fileID: 920000958}
+  - component: {fileID: 920000959}
+  - component: {fileID: 920000960}
+  - component: {fileID: 920000961}
   m_Layer: 0
   m_Name: Tienda_Queseria_Sofia
   m_TagString: Untagged
@@ -25767,13 +25767,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775958
+--- !u!4 &920000958
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775957}
+  m_GameObject: {fileID: 920000957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 13.5, y: 7.5, z: 0}
@@ -25782,13 +25782,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775959
+--- !u!212 &920000959
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775957}
+  m_GameObject: {fileID: 920000957}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25835,13 +25835,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775960
+--- !u!61 &920000960
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775957}
+  m_GameObject: {fileID: 920000957}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -25879,13 +25879,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775961
+--- !u!114 &920000961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775957}
+  m_GameObject: {fileID: 920000957}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -25898,11 +25898,11 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775959}
+  stallRenderer: {fileID: 920000959}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}
---- !u!1 &9223372036854775967
+--- !u!1 &920000967
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25910,10 +25910,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 9223372036854775968}
-  - component: {fileID: 9223372036854775969}
-  - component: {fileID: 9223372036854775970}
-  - component: {fileID: 9223372036854775971}
+  - component: {fileID: 920000968}
+  - component: {fileID: 920000969}
+  - component: {fileID: 920000970}
+  - component: {fileID: 920000971}
   m_Layer: 0
   m_Name: Tienda_Bazar_Amelia
   m_TagString: Untagged
@@ -25921,13 +25921,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &9223372036854775968
+--- !u!4 &920000968
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775967}
+  m_GameObject: {fileID: 920000967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 18.0, y: 7.5, z: 0}
@@ -25936,13 +25936,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &9223372036854775969
+--- !u!212 &920000969
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775967}
+  m_GameObject: {fileID: 920000967}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -25989,13 +25989,13 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
---- !u!61 &9223372036854775970
+--- !u!61 &920000970
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775967}
+  m_GameObject: {fileID: 920000967}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -26033,13 +26033,13 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.8, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &9223372036854775971
+--- !u!114 &920000971
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9223372036854775967}
+  m_GameObject: {fileID: 920000967}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0ea307e54c86e04b8686d11f26484e5, type: 3}
@@ -26052,7 +26052,7 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0}
   sizeX: 4
   sizeY: 3
-  stallRenderer: {fileID: 9223372036854775969}
+  stallRenderer: {fileID: 920000969}
   associatedNPC: {fileID: 0}
   floatingSign: {fileID: 0}
   signTextMesh: {fileID: 0}

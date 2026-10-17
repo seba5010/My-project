@@ -75,7 +75,8 @@ namespace VillaDelChef.NPC
 
             if (npcData.animatorController != null)
             {
-                Animator anim = GetComponent<Animator>() ?? gameObject.AddComponent<Animator>();
+                Animator anim = GetComponent<Animator>();
+                if (anim == null) anim = gameObject.AddComponent<Animator>();
                 anim.runtimeAnimatorController = npcData.animatorController;
                 anim.enabled = true;
             }

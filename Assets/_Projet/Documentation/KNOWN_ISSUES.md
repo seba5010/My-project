@@ -1539,3 +1539,103 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
 - **Estado**: CERRADO Y VERIFICADO.
 - **Fecha**: 2026-10-16.
 
+---
+
+### [RESOLVED] Errores Críticos de Interfaz de Cocina (CookStationUI), Desbordamiento de FileIDs en Escena, Fallo de Null-Coalescing en Unity (??) y Triangulación Vectorial
+- **Causa**:
+  1. **Desbordamiento de FileID en `02_Restaurant.unity`**: 36 GameObjects y componentes correspondientes a tiendas y puestos (`Tienda_Pescaderia_Lucas`, `Tienda_Verduleria_Elena`, etc.) fueron serializados con FileIDs entre `9223372036854775907` y `9223372036854775971`, superando el valor máximo representable por un entero de 64 bits con signo (`long.MaxValue = 9223372036854775807`). Esto provocaba que el parser YAML de Unity rechazara la carga de estos componentes con el error `This number overflows internal type`.
+  2. **Uso erróneo del operador `??` en `UnityEngine.Object`**: En C#, el operador null-coalescing (`??`) realiza una comprobación de referencia pura de C# sin invocar la sobrecarga de `operator ==` implementada por Unity. Por ello, llamadas como `GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>()` o `legacy.GetComponent<CanvasGroup>() ?? legacy.AddComponent<CanvasGroup>()` retornaban un envoltorio pseudo-nulo en lugar de instanciar el componente, provocando `MissingComponentException: There is no 'AudioSource' / 'CanvasGroup' attached...` al intentar configurar sus propiedades en `CookingStation.cs`, `MicrowaveStation.cs`, `CookStationUI.cs`, etc.
+  3. **Falta de `CanvasRenderer` en GameObjects UI procedurales**: `KitchenReferenceLayout.Rect()` instanciaba GameObjects con `typeof(RectTransform)` pero sin `typeof(CanvasRenderer)`. Al adjuntar componentes `Mask` o elementos gráficos en `CookStationUI.BuildGuide()` (`PortraitMask`), Unity 6 arrojaba `MissingComponentException: There is no 'CanvasRenderer' attached to...`.
+  4. **Superposición bloqueante del menú de cocina al inicio**: Como consecuencia de las excepciones arrojadas en `BuildReferenceView()`, el flujo de inicialización abortaba antes de ejecutar `view.SetActive(false)`. Los elementos de texto ya instanciados quedaban huérfanos y visibles en pantalla desde el frame 1, mientras que el telón de fondo semitransparente interceptaba todos los toques/clics sin permitir cerrarlo ni interactuar con otras interfaces (como el Huerto o la Mesa de Amasado).
+  5. **Polígono degenerado en gradiente oro estirado por media pantalla**: El algoritmo de triangulación por `ear-clipping` en `KitchenReferenceGraphic.cs` fallaba al procesar los vértices de la flecha de inicio (`StartArrow`, glifo `Arrow`), produciendo índices de triángulos degenerados con coordenadas desfasadas que extendían un gradiente amarillo masivo a través de la pantalla.
+- **Solución y Acciones Implementadas**:
+  1. **Reenumeración de la Escena `02_Restaurant.unity`**: Se remapearon de forma homogénea los 36 FileIDs desbordados y sus 98 referencias cruzadas al rango seguro `920000907..920000971`, validando la eliminación total de desbordamientos con cero colisiones.
+  2. **Erradicación sistemática de `??` en componentes Unity**: Se sustituyeron todas las ocurrencias de `GetComponent<T>() ?? AddComponent<T>()` en `CookingStation.cs`, `MicrowaveStation.cs`, `CookStationUI.cs`, `DoorController.cs`, `UIScrollHelper.cs`, `HelperIntroDialogUI.cs`, `NPCController.cs`, `VendorBuilding.cs`, `DishInstance.cs`, `BuildUI.cs` y `RestaurantSceneSetupEditor.cs` por comprobaciones explícitas `comp = GetComponent<T>(); if (comp == null) comp = gameObject.AddComponent<T>();`.
+  3. **Inyección de `CanvasRenderer` y robustez vectorial**:
+     - `KitchenReferenceLayout.Rect()` ahora crea los GameObjects con `typeof(RectTransform), typeof(CanvasRenderer)`.
+     - `KitchenReferenceGraphic.cs` cuenta con `[RequireComponent(typeof(CanvasRenderer))]`.
+     - Se reemplazó el `ear-clipping` por triangulación directa determinista (shaft quad + head triangle para `Arrow`, dos quads para `Check` y handle + blade para `Spatula`), eliminando por completo cualquier riesgo de polígonos degenerados.
+  4. **Aislamiento y ciclo de vida de `CookStationUI`**:
+     - `view = new GameObject(...)` se desactiva inmediatamente tras crearse (`view.SetActive(false)`).
+     - La construcción en `BuildReferenceView()` está encapsulada en un bloque `try ... finally` garantizando que el modal permanezca cerrado e invisible ante cualquier imprevisto.
+     - Se dotó al recetario de un botón '×' prominente en rojo, cierre al pulsar fuera en la zona oscurecida, cierre con tecla `Escape` y verificación en `Update()` para auto-cerrarse si no hay estación activa interactuando.
+     - `TouchInputManager.HandleTap()` bloquea toques sobre el mundo cuando hay modales abiertos (`CookStationUI`, `CropSelectionUI`, `CraftingUI`, `RecipeMasteryUI`).
+  5. **Despeje de logs en Spawner**: Se ajustó `AmbientCharacterSpawner.cs` de `Debug.LogWarning` a `Debug.Log` para amigos omitidos intencionalmente por frames insuficientes.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor`, 0 desbordamientos en escena).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Reloj de Franja Horaria (DayNightClockUI) Gigante y Desfasado sobre el Mapa del Mundo
+- **Causa**:
+  1. **Asignación a Canvas Erróneo (World Space)**: Al inicializar el reloj en tiempo de ejecución, `RestaurantBootstrap.cs:EnsureDayNightClockUI` utilizaba `FindAnyObjectByType<Canvas>()`. Si el canvas flotante del mundo (`WorldFloatingCanvas`, con `RenderMode.WorldSpace` y `PPU = 16`, instanciado por `FloatingTextManager`) era encontrado primero, el widget del reloj quedaba emparentado a este Canvas de Mundo.
+  2. **Escala Desmesurada sobre el Mapa**: Al estar en un Canvas WorldSpace, las dimensiones de RectTransform (`175 x 65` unidades) se interpretaban como 175 metros en coordenadas de mundo (más de 10 veces el tamaño de la cámara ortográfica), proyectando un texto de hora gigante (`12:00 PM`) y un sol desmesurado flotando directamente sobre las baldosas y calles del restaurante.
+  3. **Falta de Anclaje al TopBar**: El widget no estaba integrado armónicamente dentro del contenedor `TopBar` del HUD superior (donde conviven Nivel, XP, Monedas, Reputación, Apertura y Personal), dejando un espacio vacío a la derecha de la barra superior.
+- **Solución y Acciones Implementadas**:
+  1. **Helper Seguro `GetScreenCanvas()`**:
+     - Se implementó `RestaurantBootstrap.GetScreenCanvas()`, garantizando que cualquier interfaz o modal de pantalla (`CookStationUI`, `VendorUI`, `CraftingUI`, `ExpansionUI`, etc.) filtre rigurosamente cualquier Canvas en modo `WorldSpace` o de nombres auxiliares ("World"), resolviendo exclusivamente el Canvas de pantalla principal o del HUD.
+  2. **Anclaje Preferente en `TopBar`**:
+     - `DayNightClockUI.FindBestParent()` y `EnsureCorrectParent()` detectan automáticamente el contenedor `TopBar` en la jerarquía del HUD.
+     - Se ancló a la derecha del `TopBar`: `anchorMin = (1f, 0.5f)`, `anchorMax = (1f, 0.5f)`, `pivot = (1f, 0.5f)`, `anchoredPosition = (-16f, 0f)`, `sizeDelta = (165f, 44f)`.
+     - Sus dimensiones (44 px de alto) coinciden milimétricamente con todos los demás botones y placas del `TopBar` (`LevelText`, `CoinsText`, `RepText`, `Btn_StaffMenu`).
+  3. **Auto-Reparación Dinámica (Self-Healing)**:
+     - Si en cualquier momento el widget detecta que su padre es nulo, es `WorldSpace` o no es `TopBar` (existiendo éste), se reemparenta de inmediato al `TopBar` de forma limpia.
+  4. **Micro-Diseño Visual y Tipografía Cuidada**:
+     - `iconText`: Ícono solar/lunar centrado a la izquierda (`☀️`, `🌙`, etc.) con tamaño de fuente 18 en área de `28x28`.
+     - `timeText`: Hora formateada (`12:00 PM`) en tamaño 13, negrita, en tono marfil dorado cálido (`#FFF8DC`) en la mitad superior (`anchoredPosition = (38f, 7f)`).
+     - `dayText`: Día e intervalo culinario (`Día 1 • Almuerzo`) en tamaño 10, tono plateado cálido (`#D9D1BF`) en la mitad inferior (`anchoredPosition = (38f, -9f)`).
+     - Fondo `clockBadgeBg`: Sprite 9-slice `ui_button_secondary_9slice` (madera oscura cálida tradicional con biseles y sombra de oclusión).
+  5. **Integración en `HUDController.cs` y Editor Tool**:
+     - `HUDController.Start()` asegura el docking automático en el `TopBar`.
+     - Se añadió herramienta en menú: `Tools > Villa del Chef > UI > Dock Clock Widget in TopBar`.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en compilación).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Puestos Comerciales de Vendedores (Lucas y Sofía), Mesa de Comedor y Farol Desplazados dentro de la Cocina del Restaurante
+- **Causa**:
+  1. **Coordenadas Negativas Invertidas en `02_Restaurant.unity`**: En la escena serializada, los puestos `Carpintería de Lucas` y `Decoraciones y Paisajismo de Sofía` tenían posiciones locales en `(-5.5, -9, 0)` y `(-6.0, -7.0, 0)` respectivamente (coordenadas negativas pertenecientes a la cocina del restaurante, sobre el suelo ajedrezado azul/blanco y las estaciones de cocción), en vez de sus coordenadas canónicas exteriores a lo largo del boulevard peatonal en `(6.5, 9, 0)` y `(10.5, 9, 0)` correspondientes a `gridPosition (21, 20)` y `(25, 20)`.
+  2. **NPCs y Carteles Arrastrados a la Cocina**: Al ser hijos directos de dichos puestos, `NPC_Lucas`, `NPC_Sofia` y sus letreros de madera colgantes flotaban directamente sobre los electrodomésticos de cocina. Asimismo, `NPC_Elena` tenía un offset local anómalo de `(0, -7, 0)` que la proyectaba hacia la cocina.
+  3. **Farol Torre Bauer y Mesa de Comedor en Zona de Cocina**: `Town_StreetLamp_TorreBauer` estaba posicionado en `(0.5, -5.5, 0)` sobre el `DeliveryCounter`, y la mesa `Table_10_12` estaba en `(6.0, -7.0, 0)` sobre las freidoras, en lugar del comedor en `(-5.0, 1.0, 0)`.
+- **Solución y Acciones Implementadas**:
+  1. **Corrección de Coordenadas en `02_Restaurant.unity`**:
+     - `Carpintería de Lucas`: Reubicado de `(-5.5, -9, 0)` a su coordenada exterior oficial en `(6.5, 9, 0)`.
+     - `Decoraciones y Paisajismo de Sofía`: Reubicado de `(-6.0, -7.0, 0)` a su coordenada exterior oficial en `(10.5, 9, 0)`.
+     - `NPC_Elena`: Offset local corregido de `(0, -7, 0)` a `(-0.6, -0.5, 0)` junto a su puesto agrícola.
+     - `NPC_Marina`: Offset local corregido a `(-0.6, -0.5, 0)` junto a su pescadería.
+     - `Table_10_12`: Reubicado de `(6.0, -7.0, 0)` al salón comedor en `(-5.0, 1.0, 0)` en simetría perfecta con las demás mesas.
+     - `Town_StreetLamp_TorreBauer`: Reubicado de `(0.5, -5.5, 0)` a la calle histórica de Torre Bauer en `(15.5, 10.5, 0)`.
+  2. **Auto-Corrección Defensiva en Runtime (`RestaurantBootstrap.cs`)**:
+     - En `RegisterExistingSceneObjects()`, se añadieron validaciones automáticas: si cualquier `VendorBuilding` se detecta con `position.y < 0` (dentro de la cocina), se traslada dinámicamente mediante `GridToWorld` a su celda canónica en el boulevard (`y = 20 -> WorldY = +9.0`).
+     - Misma validación defensiva para mesas de comedor (`Table_10_12`) y faroles urbanos.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en compilación).
+- **Fecha**: 2026-10-17.
+
+---
+
+### [RESOLVED] Excepción Unity: "Cannot set the parent of the GameObject 'Chair_Right' / 'Chair_Left' while it is being destroyed"
+- **Causa**:
+  1. En `02_Restaurant.unity` y en `RestaurantBootstrap.SpawnTableWithChairs()`, las sillas (`Chair_Left` y `Chair_Right`) se instancian como hijas directas en la jerarquía del transform de la mesa (`tableGO.transform`).
+  2. Al cerrar el modo Play, recargar la escena o destruir una mesa/silla, Unity invoca el ciclo de vida `OnDestroy()` en cada componente `Chair`.
+  3. En `Chair.cs:OnDestroy()`, se llamaba a `attachedTable.UnregisterChair(this)`.
+  4. En `Table.cs:UnregisterChair()`, la línea 94 ejecutaba incondicionalmente:
+     `if (chair.transform.parent == transform) chair.transform.SetParent(transform.parent, true);`
+  5. Unity prohíbe de forma estricta modificar la jerarquía de un `Transform` (`SetParent`) cuando el GameObject ya ha entrado en la fase de destrucción del motor, disparando una excepción en la consola por cada silla hija destruida (8 errores simultáneos en consola).
+- **Solución y Acciones Implementadas**:
+  1. **Propiedad de Estado en `GridObject.cs`**:
+     - Se añadió `public bool IsBeingDestroyed { get; protected set; }`.
+     - En `GridObject.OnDestroy()`, se marca `IsBeingDestroyed = true;` antes de desvincular de la grilla.
+  2. **Sobrecarga y Guardas Defensivas en `Table.cs`**:
+     - `public void UnregisterChair(Chair chair, bool reparent = true)`
+     - `public void UnlinkAllChairs(bool reparent = true)`
+     - Se condicionó el `SetParent` a: `reparent && !chair.IsBeingDestroyed && !this.IsBeingDestroyed && chair.gameObject != null && chair.gameObject.scene.isLoaded`.
+     - En `Table.OnDestroy()`, se ejecuta `UnlinkAllChairs(reparent: false);` para garantizar que la mesa no intente reparentar sillas al ser destruida junto con ellas.
+  3. **Desacoplamiento Limpio en `Chair.cs`**:
+     - En `Chair.OnDestroy()`, se marca `IsBeingDestroyed = true;` y se invoca `attachedTable.UnregisterChair(this, reparent: false);`.
+  4. **Compatibilidad Plena con Modo Construcción (`BuildManager.cs`)**:
+     - Durante el gameplay regular (cuando el jugador desplaza o reorganiza mesas y sillas en el modo construcción), `reparent` permanece en `true` por defecto, preservando la reubicación fluida en la jerarquía sin romper la escena.
+  5. **Registro de Sillas en `RestaurantBootstrap.cs`**:
+     - Se añadieron `BuildManager.Instance?.activeFurniture.Add(chair1);` y `chair2` para que las sillas inicializadas programáticamente queden registradas adecuadamente en la lista de mobiliario activo.
+- **Estado**: CERRADO Y VERIFICADO (0 Errores, 0 Advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor`).
+- **Fecha**: 2026-10-17.

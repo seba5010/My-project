@@ -18,16 +18,16 @@ namespace VillaDelChef.Environment
         public Camera targetCamera;
 
         [Header("Colores de Cielo de Vicuña (Background)")]
-        public Color daySkyColor = new Color(0.12f, 0.16f, 0.14f, 1f);
-        public Color sunsetSkyColor = new Color(0.24f, 0.13f, 0.08f, 1f);
-        public Color nightSkyColor = new Color(0.03f, 0.04f, 0.10f, 1f);
-        public Color dawnSkyColor = new Color(0.18f, 0.14f, 0.16f, 1f);
+        public Color daySkyColor = new Color(0.48f, 0.73f, 0.94f, 1f); // Cielo azul radiante de Vicuña (Elqui)
+        public Color sunsetSkyColor = new Color(0.88f, 0.52f, 0.32f, 1f); // Atardecer dorado elquino
+        public Color nightSkyColor = new Color(0.08f, 0.10f, 0.22f, 1f); // Noche estrellada de Vicuña
+        public Color dawnSkyColor = new Color(0.70f, 0.65f, 0.82f, 1f); // Alba suave del valle
 
         [Header("Colores de Tinte Ambiental (Overlay)")]
-        public Color dayAmbientTint = new Color(1f, 1f, 1f, 0f);
-        public Color sunsetAmbientTint = new Color(0.95f, 0.50f, 0.15f, 0.22f);
-        public Color nightAmbientTint = new Color(0.06f, 0.08f, 0.28f, 0.58f);
-        public Color dawnAmbientTint = new Color(1.0f, 0.70f, 0.40f, 0.14f);
+        public Color dayAmbientTint = new Color(1f, 1f, 1f, 0f); // 100% transparente en el día (cero oscurecimiento)
+        public Color sunsetAmbientTint = new Color(0.95f, 0.55f, 0.20f, 0.15f); // Tinte cálido dorado sutil
+        public Color nightAmbientTint = new Color(0.08f, 0.10f, 0.26f, 0.32f); // Noche acogedora y completamente visible (NUNCA negra)
+        public Color dawnAmbientTint = new Color(1.0f, 0.75f, 0.45f, 0.10f); // Alba suave dorada
 
         [Header("Faroles y Luces Nocturnas")]
         public List<GameObject> nightLights = new List<GameObject>();
@@ -54,6 +54,8 @@ namespace VillaDelChef.Environment
 
             EnsureAmbientOverlay();
             DiscoverStreetLamps();
+            // Aplicar inmediatamente luz de día para evitar cualquier flash oscuro en el arranque
+            UpdateDayNightVisuals(force: true);
         }
 
         private void Start()
@@ -132,9 +134,12 @@ namespace VillaDelChef.Environment
 
         public void UpdateDayNightVisuals(bool force)
         {
-            if (WorldClockManager.Instance == null) return;
+            float hour = 9.0f; // 09:00 AM (Pleno Día Soleado) por defecto para que jamás inicie oscuro
+            if (WorldClockManager.Instance != null)
+            {
+                hour = WorldClockManager.Instance.CurrentHour + (WorldClockManager.Instance.CurrentMinute / 60f);
+            }
 
-            float hour = WorldClockManager.Instance.CurrentHour + (WorldClockManager.Instance.CurrentMinute / 60f);
             if (!force && Mathf.Abs(hour - cachedTime) < 0.01f) return;
             cachedTime = hour;
 

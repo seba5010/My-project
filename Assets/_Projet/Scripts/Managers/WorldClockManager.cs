@@ -31,7 +31,7 @@ namespace VillaDelChef.Managers
         public bool isClockPaused = false;
 
         [Header("Estado Actual del Reloj")]
-        [SerializeField] private int currentMinutesOfDay = 480; // 08:00 AM inicio por defecto
+        [SerializeField] private int currentMinutesOfDay = 540; // 09:00 AM (Pleno Día Soleado) inicio por defecto
         [SerializeField] private int currentDay = 1;
         [SerializeField] private MealTimeInterval currentInterval = MealTimeInterval.Desayuno;
 
@@ -246,6 +246,11 @@ namespace VillaDelChef.Managers
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 var save = SaveManager.Instance.CurrentSave;
+                // Si la partida es nueva o el valor quedó en 0 por deserialización de campo ausente, iniciar a las 09:00 AM (pleno día soleado)
+                if (save.gameTimeMinutes <= 0)
+                {
+                    save.gameTimeMinutes = 540; // 09:00 AM
+                }
                 currentMinutesOfDay = Mathf.Clamp(save.gameTimeMinutes, 0, 1439);
                 currentDay = Mathf.Max(1, save.gameDay);
                 if (save.dailyMenuSpecialRecipeIDs != null && save.dailyMenuSpecialRecipeIDs.Count > 0)

@@ -175,9 +175,50 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private readonly Dictionary<string, int> sessionMastery = new Dictionary<string, int>();
+
+        public int GetCompletedBatches(string recipeID)
+        {
+            if (string.IsNullOrEmpty(recipeID)) return 0;
+            var entries = SaveManager.Instance?.CurrentSave?.recipeMastery;
+            if (entries != null) return entries.Find(e => e != null && e.recipeID == recipeID)?.completedBatches ?? 0;
+            return sessionMastery.TryGetValue(recipeID, out int count) ? count : 0;
+        }
+
+        public void RecordKitchenBatch(Cooking.DishInstance dish)
+        {
+            if (dish == null || dish.recipeData == null || dish.kitchenMasteryCredited || !dish.isCooked) return;
+            dish.kitchenMasteryCredited = true;
+            string id = dish.recipeData.recipeID;
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null)
+            {
+                if (save.recipeMastery == null) save.recipeMastery = new List<RecipeMasteryEntry>();
+                var entry = save.recipeMastery.Find(e => e != null && e.recipeID == id);
+                if (entry == null) { entry = new RecipeMasteryEntry { recipeID = id }; save.recipeMastery.Add(entry); }
+                entry.completedBatches++;
+                entry.preparationCount++;
+                SaveManager.Instance.MarkDirty();
+            }
+            else sessionMastery[id] = GetCompletedBatches(id) + 1;
+
+            if (RecipeMasteryManager.Instance != null)
+            {
+                RecipeMasteryManager.Instance.RecordDishPrepared(id);
+            }
+        }
+
         // Métodos de compatibilidad y delegación directa al RecipeMasteryManager
-        public int GetPreparationCount(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipeID) : 0;
-        public int GetMasteryStars(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipeID) : 0;
+        public int GetPreparationCount(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipeID) : GetCompletedBatches(recipeID);
+        public int GetMasteryStars(string recipeID)
+        {
+            if (RecipeMasteryManager.Instance != null)
+            {
+                int s = RecipeMasteryManager.Instance.GetStars(recipeID);
+                if (s > 0) return s;
+            }
+            return Cooking.CookingRules.MasteryStars(GetCompletedBatches(recipeID));
+        }
         public float GetMasteryTipBonusMultiplier(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTipBonusMultiplier(recipeID) : 0f;
         public float GetMasteryGoldBonusMultiplier(string recipeID) => RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetCoinBonusMultiplier(recipeID) : 0f;
 

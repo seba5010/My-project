@@ -20,5 +20,5 @@ MonoBehaviour:
   worldSprite: {fileID: 0}
   animatorController: {fileID: 0}
   greetingDialogue: "Aromas y sabores tradicionales del Valle de Elqui: comino, oregano y aji de color para tus recetas maestras."
-  vendorData: {fileID: 11400000, guid: 0ddd41a05be04d7bab49fd023e77ae0a, type: 2}
+  vendorData: {fileID: 11400000, guid: d11b00f08eeb4d50a56ba2911e7f48ae, type: 2}
   unlockLevel: 1

@@ -126,7 +126,8 @@ namespace VillaDelChef.NPC
             {
                 if (associatedNPC == null)
                 {
-                    associatedNPC = gameObject.GetComponent<NPCController>() ?? gameObject.AddComponent<NPCController>();
+                    associatedNPC = gameObject.GetComponent<NPCController>();
+                    if (associatedNPC == null) associatedNPC = gameObject.AddComponent<NPCController>();
                     associatedNPC.npcData = npcData;
                 }
                 VendorUI.Instance.OpenForNPC(associatedNPC);

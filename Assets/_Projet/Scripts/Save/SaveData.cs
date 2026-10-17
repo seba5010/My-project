@@ -32,6 +32,9 @@ namespace VillaDelChef.Save
         public float totalTimer;
         public bool isCooking;
         public bool isReadyToCollect;
+        public bool isBurnt;
+        public float readyElapsed;
+        public float collectionGraceSeconds;
         public long startTimestampSeconds;
         public long finishTimestampSeconds;
     }
@@ -44,6 +47,7 @@ namespace VillaDelChef.Save
         public float dressingTipBonus;
         public float heatLevel = 1.0f;
         public int slotIndex;
+        public bool kitchenMasteryCredited;
     }
 
     [Serializable]
@@ -64,6 +68,7 @@ namespace VillaDelChef.Save
         public string recipeID;
         public int successfulServings;
         public int preparationCount;
+        public int completedBatches;
         public int masteryStars;
     }
 
@@ -100,6 +105,9 @@ namespace VillaDelChef.Save
         public string currentCraftID;
         public float remainingTime;
         public bool isReadyToCollect;
+        public bool isBurnt;
+        public float readyElapsed;
+        public float collectionGraceSeconds;
         public long craftFinishTimestampSeconds;
         public long craftStartTimestampSeconds;
     }
@@ -145,7 +153,7 @@ namespace VillaDelChef.Save
 
         // Day / Night Cycle (15 real minutes per full day)
         public int currentDay = 1;
-        public float dayTimeSeconds = 262.5f; // 07:00 AM initial time
+        public float dayTimeSeconds = 337.5f; // 09:00 AM initial time (Pleno Día Soleado)
 
         // Session & Progression State
         public bool hasStartedGame = false;
@@ -178,7 +186,7 @@ namespace VillaDelChef.Save
         public List<RecipeMasteryEntry> recipeMastery = new List<RecipeMasteryEntry>();
 
         // World Clock (Minutes 0..1439, Day 1..N)
-        public int gameTimeMinutes = 480; // 08:00 AM inicial
+        public int gameTimeMinutes = 540; // 09:00 AM inicial (Pleno Día Soleado)
         public int gameDay = 1;
         public List<string> dailyMenuSpecialRecipeIDs = new List<string>();
 
@@ -190,6 +198,7 @@ namespace VillaDelChef.Save
         // Kitchen Live Stations & Delivery Counter
         public List<CookingStationSaveEntry> activeCookingStations = new List<CookingStationSaveEntry>();
         public List<ReadyDishSaveEntry> deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+        public List<ReadyDishSaveEntry> kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
 
         // Crop plots
         public List<CropPlotData> cropPlots = new List<CropPlotData>();

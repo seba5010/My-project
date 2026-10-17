@@ -123,8 +123,11 @@ namespace VillaDelChef.Building
             }
         }
 
+        public bool IsBeingDestroyed { get; protected set; }
+
         protected virtual void OnDestroy()
         {
+            IsBeingDestroyed = true;
             UnregisterFromGrid();
         }
     }

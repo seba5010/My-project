@@ -161,7 +161,7 @@ namespace VillaDelChef.UI.MainMenu
                 }
                 else
                 {
-                    Debug.LogWarning($"[AmbientCharacterSpawner] '{ch.characterID}' excluido del Main Menu: frames insuficientes o no elegible.");
+                    Debug.Log($"[AmbientCharacterSpawner] '{ch.characterID}' omitido del Main Menu: frames insuficientes o no elegible.");
                 }
             }
 

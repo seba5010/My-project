@@ -104,14 +104,16 @@ namespace VillaDelChef.Inventory
         {
             if (requirements == null || requirements.Count == 0) return true;
 
+            var totals = new Dictionary<string, int>();
             foreach (var req in requirements)
             {
-                if (req.ingredient == null) continue;
-                if (GetItemCount(req.ingredient.ingredientID) < req.amount)
-                {
-                    return false;
-                }
+                if (req == null || req.ingredient == null || string.IsNullOrEmpty(req.ingredient.ingredientID) || req.amount <= 0) return false;
+                string id = req.ingredient.ingredientID;
+                int total = totals.TryGetValue(id, out int previous) ? previous : 0;
+                if (req.amount > int.MaxValue - total) return false;
+                totals[id] = total + req.amount;
             }
+            foreach (var pair in totals) if (GetItemCount(pair.Key) < pair.Value) return false;
             return true;
         }
 
@@ -119,11 +121,18 @@ namespace VillaDelChef.Inventory
         {
             if (!HasIngredients(requirements)) return false;
 
+            if (requirements == null) return true;
+            var changed = new HashSet<string>();
             foreach (var req in requirements)
             {
-                if (req.ingredient == null) continue;
-                RemoveItem(req.ingredient.ingredientID, req.amount);
+                string id = req.ingredient.ingredientID;
+                inventory[id] -= req.amount;
+                if (inventory[id] == 0) inventory.Remove(id);
+                changed.Add(id);
             }
+            SyncToSave();
+            // Publish only after the complete transaction, preventing reentrant partial spending.
+            foreach (string id in changed) GameEvents.TriggerInventoryUpdated(id, GetItemCount(id));
             return true;
         }
 

@@ -388,6 +388,7 @@ namespace VillaDelChef.Save
             if (data.pendingFurnitureToPlace == null) data.pendingFurnitureToPlace = new List<string>();
             if (data.activeCookingStations == null) data.activeCookingStations = new List<CookingStationSaveEntry>();
             if (data.deliveryCounterDishes == null) data.deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+            if (data.kitchenCarriedDishes == null) data.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
             if (data.inventory == null) data.inventory = new List<InventoryItemEntry>();
             if (data.cropPlots == null) data.cropPlots = new List<CropPlotData>();
             if (data.quests == null) data.quests = new List<QuestSaveData>();
@@ -397,6 +398,12 @@ namespace VillaDelChef.Save
             if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
             if (data.recipeMastery == null) data.recipeMastery = new List<RecipeMasteryEntry>();
             if (data.dailyMenuSpecialRecipeIDs == null) data.dailyMenuSpecialRecipeIDs = new List<string>();
+
+            // Garantizar que si el reloj no fue inicializado o quedó en 0, inicie siempre de día (09:00 AM)
+            if (data.gameTimeMinutes <= 0) data.gameTimeMinutes = 540;
+            if (data.gameDay <= 0) data.gameDay = 1;
+            if (data.currentDay <= 0) data.currentDay = 1;
+            if (data.dayTimeSeconds <= 0f) data.dayTimeSeconds = 337.5f;
         }
 
         public bool SaveGame()
@@ -420,6 +427,25 @@ namespace VillaDelChef.Save
             if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
             {
                 VillaDelChef.Restaurant.DeliveryCounter.Instance.PopulateSaveData(currentSaveData);
+            }
+
+            // Sincronizar platos transportados activamente por KitchenActor
+            if (currentSaveData.kitchenCarriedDishes == null) currentSaveData.kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+            currentSaveData.kitchenCarriedDishes.Clear();
+            foreach (var a in VillaDelChef.Cooking.KitchenActor.ActiveActors)
+            {
+                if (a != null && a.CarriedDish != null && a.CarriedDish.recipeData != null)
+                {
+                    currentSaveData.kitchenCarriedDishes.Add(new ReadyDishSaveEntry
+                    {
+                        recipeID = a.CarriedDish.recipeData.recipeID,
+                        appliedDressingID = a.CarriedDish.appliedDressing != null ? a.CarriedDish.appliedDressing.ingredientID : "",
+                        dressingTipBonus = a.CarriedDish.dressingTipBonus,
+                        heatLevel = a.CarriedDish.heatLevel,
+                        kitchenMasteryCredited = a.CarriedDish.kitchenMasteryCredited,
+                        slotIndex = currentSaveData.kitchenCarriedDishes.Count
+                    });
+                }
             }
 
             // Sincronizar subsistemas adicionales
@@ -549,6 +575,10 @@ namespace VillaDelChef.Save
                 currentSaveData.hasStartedGame = true;
                 currentSaveData.prologueCompleted = false;
                 currentSaveData.restaurantOpen = false;
+                currentSaveData.gameTimeMinutes = 540; // 09:00 AM (Pleno Día Soleado)
+                currentSaveData.gameDay = 1;
+                currentSaveData.currentDay = 1;
+                currentSaveData.dayTimeSeconds = 337.5f;
                 SaveGame();
             }
         }
@@ -566,6 +596,10 @@ namespace VillaDelChef.Save
                 starterItemsGranted = false,
                 prologueCompleted = false,
                 restaurantOpen = false,
+                gameTimeMinutes = 540, // 09:00 AM (Pleno Día Soleado)
+                gameDay = 1,
+                currentDay = 1,
+                dayTimeSeconds = 337.5f,
                 lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             RestoredFromBackup = false;

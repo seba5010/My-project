@@ -101,11 +101,21 @@ namespace VillaDelChef.UI
                     PopulateRecipes();
                 }
             };
+
+            Close();
         }
 
         private void Update()
         {
-            if (IsOpen() && currentStation != null)
+            if (!IsOpen()) return;
+
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Close();
+                return;
+            }
+
+            if (currentStation != null)
             {
                 if (currentStation.currentState == CraftingState.Crafting)
                 {

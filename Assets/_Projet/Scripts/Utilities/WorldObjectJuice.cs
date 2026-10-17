@@ -63,6 +63,8 @@ namespace VillaDelChef.Utilities
             activePunchRoutine = StartCoroutine(PunchRoutine(punchAmount, duration));
         }
 
+        public void PlayPunch(float punchAmount = 0.14f, float duration = 0.24f) => Punch(punchAmount, duration);
+
         private IEnumerator PunchRoutine(float amount, float duration)
         {
             float elapsed = 0f;

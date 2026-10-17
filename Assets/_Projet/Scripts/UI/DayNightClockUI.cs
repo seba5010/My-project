@@ -26,6 +26,7 @@ namespace VillaDelChef.UI
             if (Instance == null)
             {
                 Instance = this;
+                EnsureCorrectParent();
                 EnsureLayoutIntegrity();
             }
             else if (Instance != this)
@@ -37,6 +38,8 @@ namespace VillaDelChef.UI
 
         private void OnEnable()
         {
+            EnsureCorrectParent();
+            EnsureLayoutIntegrity();
             GameEvents.OnClockTick += HandleClockTick;
             GameEvents.OnMealIntervalChanged += HandleIntervalChanged;
             UpdateDisplay();
@@ -66,11 +69,24 @@ namespace VillaDelChef.UI
 
         public void UpdateDisplay()
         {
-            if (WorldClockManager.Instance == null) return;
+            int hour = 12;
+            int minute = 0;
+            int day = 1;
+            string intervalShort = "Almuerzo";
 
-            int hour = WorldClockManager.Instance.CurrentHour;
-            int minute = WorldClockManager.Instance.CurrentMinute;
-            int day = WorldClockManager.Instance.DayOfPlaythrough;
+            if (WorldClockManager.Instance != null)
+            {
+                hour = WorldClockManager.Instance.CurrentHour;
+                minute = WorldClockManager.Instance.CurrentMinute;
+                day = WorldClockManager.Instance.DayOfPlaythrough;
+
+                string rawName = WorldClockManager.Instance.CurrentIntervalName;
+                if (!string.IsNullOrEmpty(rawName))
+                {
+                    int parenIdx = rawName.IndexOf('(');
+                    intervalShort = parenIdx > 0 ? rawName.Substring(0, parenIdx).Trim() : rawName;
+                }
+            }
 
             // Formato 12 horas con AM / PM
             string period = hour >= 12 ? "PM" : "AM";
@@ -84,7 +100,7 @@ namespace VillaDelChef.UI
 
             if (dayText != null)
             {
-                dayText.text = $"Día {day}";
+                dayText.text = string.IsNullOrEmpty(intervalShort) ? $"Día {day}" : $"Día {day} • {intervalShort}";
             }
 
             // Ícono dinámico según la fase solar
@@ -110,35 +126,98 @@ namespace VillaDelChef.UI
 
             if (phaseText != null)
             {
-                string rawName = WorldClockManager.Instance.CurrentIntervalName;
-                // Extraer nombre corto antes del paréntesis si lo tiene
-                int parenIdx = rawName.IndexOf('(');
-                string shortName = parenIdx > 0 ? rawName.Substring(0, parenIdx).Trim() : rawName;
-                phaseText.text = shortName;
+                phaseText.text = intervalShort;
             }
+        }
+
+        /// <summary>
+        /// Asegura que el widget nunca quede huérfano ni en un Canvas WorldSpace.
+        /// Se ancla preferentemente dentro del TopBar del HUD.
+        /// </summary>
+        public void EnsureCorrectParent()
+        {
+            Canvas currentCanvas = GetComponentInParent<Canvas>();
+            bool isWorldSpace = currentCanvas != null && currentCanvas.renderMode == RenderMode.WorldSpace;
+            bool isInTopBar = transform.parent != null && transform.parent.name == "TopBar";
+
+            if (transform.parent == null || isWorldSpace || !isInTopBar)
+            {
+                Transform bestParent = FindBestParent();
+                if (bestParent != null && bestParent != transform.parent)
+                {
+                    transform.SetParent(bestParent, false);
+                }
+            }
+        }
+
+        public static Transform FindBestParent()
+        {
+            // 1. Buscar TopBar dentro de HUDController
+            if (HUDController.Instance != null)
+            {
+                Transform tb = HUDController.Instance.transform.Find("TopBar");
+                if (tb != null) return tb;
+            }
+
+            // 2. Buscar objeto TopBar en la jerarquía
+            GameObject topBarGO = GameObject.Find("TopBar");
+            if (topBarGO != null) return topBarGO.transform;
+
+            // 3. Buscar HUD
+            GameObject hudGO = GameObject.Find("HUD");
+            if (hudGO != null) return hudGO.transform;
+
+            // 4. Buscar Canvas principal en pantalla (ScreenSpace, NUNCA WorldSpace)
+            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+            foreach (var c in canvases)
+            {
+                if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
+                {
+                    return c.transform;
+                }
+            }
+
+            return null;
         }
 
         public void EnsureLayoutIntegrity()
         {
+            EnsureCorrectParent();
+
             RectTransform rt = GetComponent<RectTransform>();
             if (rt == null) rt = gameObject.AddComponent<RectTransform>();
 
-            // Posicionar en esquina superior derecha
-            rt.anchorMin = new Vector2(1f, 1f);
-            rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = new Vector2(-16f, -10f);
-            rt.sizeDelta = new Vector2(175f, 65f);
+            bool inTopBar = transform.parent != null && transform.parent.name == "TopBar";
+
+            if (inTopBar)
+            {
+                // Anclado a la derecha de la barra superior (TopBar), centrado verticalmente
+                rt.anchorMin = new Vector2(1f, 0.5f);
+                rt.anchorMax = new Vector2(1f, 0.5f);
+                rt.pivot = new Vector2(1f, 0.5f);
+                rt.anchoredPosition = new Vector2(-16f, 0f);
+                rt.sizeDelta = new Vector2(165f, 44f);
+            }
+            else
+            {
+                // Fallback: Esquina superior derecha de pantalla con margen de seguridad
+                rt.anchorMin = new Vector2(1f, 1f);
+                rt.anchorMax = new Vector2(1f, 1f);
+                rt.pivot = new Vector2(1f, 1f);
+                rt.anchoredPosition = new Vector2(-16f, -16f);
+                rt.sizeDelta = new Vector2(165f, 44f);
+            }
 
             clockBadgeBg = GetComponent<Image>();
             if (clockBadgeBg == null) clockBadgeBg = gameObject.AddComponent<Image>();
 
-            Sprite badgeSprite = Resources.Load<Sprite>("UI/HUD/hud_badge_parchment") 
-                              ?? Resources.Load<Sprite>("Art/UI/HUD/hud_badge_parchment");
+            Sprite badgeSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice")
+                              ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
             if (badgeSprite != null)
             {
                 clockBadgeBg.sprite = badgeSprite;
                 clockBadgeBg.type = Image.Type.Sliced;
+                clockBadgeBg.color = Color.white;
             }
             else
             {
@@ -156,22 +235,23 @@ namespace VillaDelChef.UI
                 {
                     GameObject iGO = new GameObject("IconText", typeof(RectTransform), typeof(Text));
                     iGO.transform.SetParent(transform, false);
-                    RectTransform iRT = iGO.GetComponent<RectTransform>();
-                    iRT.anchorMin = new Vector2(0f, 0.5f);
-                    iRT.anchorMax = new Vector2(0f, 0.5f);
-                    iRT.pivot = new Vector2(0f, 0.5f);
-                    iRT.anchoredPosition = new Vector2(10f, 0f);
-                    iRT.sizeDelta = new Vector2(32f, 32f);
-
                     iconText = iGO.GetComponent<Text>();
-                    iconText.font = font;
-                    iconText.fontSize = 22;
-                    iconText.alignment = TextAnchor.MiddleCenter;
-                    iconText.color = Color.white;
                 }
             }
 
-            // 2. Texto de Hora (e.g. 08:30 AM)
+            RectTransform iRT = iconText.GetComponent<RectTransform>();
+            iRT.anchorMin = new Vector2(0f, 0.5f);
+            iRT.anchorMax = new Vector2(0f, 0.5f);
+            iRT.pivot = new Vector2(0f, 0.5f);
+            iRT.anchoredPosition = new Vector2(8f, 0f);
+            iRT.sizeDelta = new Vector2(28f, 28f);
+
+            iconText.font = font;
+            iconText.fontSize = 18;
+            iconText.alignment = TextAnchor.MiddleCenter;
+            iconText.color = Color.white;
+
+            // 2. Texto de Hora (e.g. 12:00 PM)
             if (timeText == null)
             {
                 Transform timeT = transform.Find("TimeText");
@@ -180,21 +260,24 @@ namespace VillaDelChef.UI
                 {
                     GameObject tGO = new GameObject("TimeText", typeof(RectTransform), typeof(Text));
                     tGO.transform.SetParent(transform, false);
-                    RectTransform tRT = tGO.GetComponent<RectTransform>();
-                    tRT.anchorMin = new Vector2(0f, 0.5f);
-                    tRT.anchorMax = new Vector2(1f, 1f);
-                    tRT.pivot = new Vector2(0f, 1f);
-                    tRT.anchoredPosition = new Vector2(46f, -6f);
-                    tRT.sizeDelta = new Vector2(-54f, 26f);
-
                     timeText = tGO.GetComponent<Text>();
-                    timeText.font = font;
-                    timeText.fontSize = 17;
-                    timeText.fontStyle = FontStyle.Bold;
-                    timeText.alignment = TextAnchor.MiddleLeft;
-                    timeText.color = new Color(1f, 0.95f, 0.70f); // Tono marfil dorado
                 }
             }
+
+            RectTransform tRT = timeText.GetComponent<RectTransform>();
+            tRT.anchorMin = new Vector2(0f, 0.5f);
+            tRT.anchorMax = new Vector2(0f, 0.5f);
+            tRT.pivot = new Vector2(0f, 0.5f);
+            tRT.anchoredPosition = new Vector2(38f, 7f);
+            tRT.sizeDelta = new Vector2(120f, 18f);
+
+            timeText.font = font;
+            timeText.fontSize = 13;
+            timeText.fontStyle = FontStyle.Bold;
+            timeText.alignment = TextAnchor.MiddleLeft;
+            timeText.color = new Color(1f, 0.95f, 0.70f); // Tono marfil dorado
+            timeText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            timeText.verticalOverflow = VerticalWrapMode.Overflow;
 
             // 3. Texto de Día e Intervalo (e.g. "Día 1 • Almuerzo")
             if (dayText == null)
@@ -205,20 +288,26 @@ namespace VillaDelChef.UI
                 {
                     GameObject dGO = new GameObject("DayText", typeof(RectTransform), typeof(Text));
                     dGO.transform.SetParent(transform, false);
-                    RectTransform dRT = dGO.GetComponent<RectTransform>();
-                    dRT.anchorMin = new Vector2(0f, 0f);
-                    dRT.anchorMax = new Vector2(1f, 0.5f);
-                    dRT.pivot = new Vector2(0f, 0f);
-                    dRT.anchoredPosition = new Vector2(46f, 6f);
-                    dRT.sizeDelta = new Vector2(-54f, 22f);
-
                     dayText = dGO.GetComponent<Text>();
-                    dayText.font = font;
-                    dayText.fontSize = 13;
-                    dayText.alignment = TextAnchor.MiddleLeft;
-                    dayText.color = new Color(0.85f, 0.85f, 0.90f);
                 }
             }
+
+            RectTransform dRT = dayText.GetComponent<RectTransform>();
+            dRT.anchorMin = new Vector2(0f, 0.5f);
+            dRT.anchorMax = new Vector2(0f, 0.5f);
+            dRT.pivot = new Vector2(0f, 0.5f);
+            dRT.anchoredPosition = new Vector2(38f, -9f);
+            dRT.sizeDelta = new Vector2(120f, 16f);
+
+            dayText.font = font;
+            dayText.fontSize = 10;
+            dayText.fontStyle = FontStyle.Normal;
+            dayText.alignment = TextAnchor.MiddleLeft;
+            dayText.color = new Color(0.85f, 0.82f, 0.75f, 0.90f);
+            dayText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            dayText.verticalOverflow = VerticalWrapMode.Overflow;
+
+            UpdateDisplay();
         }
     }
 }

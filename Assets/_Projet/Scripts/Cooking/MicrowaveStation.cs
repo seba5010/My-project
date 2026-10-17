@@ -47,7 +47,8 @@ namespace VillaDelChef.Cooking
                 stationRenderer = GetComponent<SpriteRenderer>();
             }
 
-            juice = GetComponent<WorldObjectJuice>() ?? gameObject.AddComponent<WorldObjectJuice>();
+            juice = GetComponent<WorldObjectJuice>();
+            if (juice == null) juice = gameObject.AddComponent<WorldObjectJuice>();
             SetupAudioSource();
             SetupInteriorLight();
         }
@@ -56,7 +57,8 @@ namespace VillaDelChef.Cooking
         {
             if (audioSource == null)
             {
-                audioSource = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+                audioSource = GetComponent<AudioSource>();
+                if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
                 audioSource.playOnAwake = false;
                 audioSource.loop = true;
                 audioSource.spatialBlend = 0f; // 2D cozy sound

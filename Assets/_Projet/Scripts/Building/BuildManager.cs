@@ -157,9 +157,10 @@ namespace VillaDelChef.Building
                 VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes mover una silla ocupada.", obj.transform.position + Vector3.up * 0.5f);
                 return;
             }
-            if (obj is VillaDelChef.Cooking.CookingStation cs && (cs.currentState == VillaDelChef.Cooking.StationState.Cooking || cs.currentState == VillaDelChef.Cooking.StationState.DishReady))
+            if (obj is VillaDelChef.Cooking.CookingStation stove && stove.currentState != VillaDelChef.Cooking.StationState.Idle ||
+                obj is VillaDelChef.Restaurant.DeliveryCounter counter && (counter.readyDishes.Count > 0 || counter.HasKitchenReservations))
             {
-                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes mover una cocina en uso.", obj.transform.position + Vector3.up * 0.5f);
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("Termina la cocina y despeja el mesón antes de mover o vender.", obj.transform.position + Vector3.up);
                 return;
             }
 
@@ -349,6 +350,13 @@ namespace VillaDelChef.Building
         public void SellObject(GridObject obj)
         {
             if (obj == null || obj.furnitureData == null) return;
+
+            if (obj is VillaDelChef.Cooking.CookingStation stove && stove.currentState != VillaDelChef.Cooking.StationState.Idle ||
+                obj is VillaDelChef.Restaurant.DeliveryCounter counter && (counter.readyDishes.Count > 0 || counter.HasKitchenReservations))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("Termina la cocina y despeja el mesón antes de mover o vender.", obj.transform.position + Vector3.up);
+                return;
+            }
 
             // F15: No permitir vender mesas o sillas ocupadas
             if (obj is VillaDelChef.Restaurant.Table table && (table.tableState != VillaDelChef.Restaurant.TableState.Available && table.tableState != VillaDelChef.Restaurant.TableState.Dirty))
