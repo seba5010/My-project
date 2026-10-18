@@ -55,13 +55,27 @@ namespace VillaDelChef.UI
         private void Start()
         {
             EnsureUIHierarchy();
-            GameEvents.OnDishStoredInCold += (entry) => RefreshCurrentTab();
-            GameEvents.OnDishReheated += (recipe, frozen) => RefreshCurrentTab();
-            GameEvents.OnFoodDefrostedInMicrowave += (fId, tId) => RefreshCurrentTab();
-            GameEvents.OnColdStorageUpdated += RefreshCurrentTab;
+            GameEvents.OnDishStoredInCold += HandleDishStored;
+            GameEvents.OnDishReheated += HandleDishReheated;
+            GameEvents.OnFoodDefrostedInMicrowave += HandleFoodDefrosted;
+            GameEvents.OnColdStorageUpdated += HandleColdStorageUpdated;
 
             if (panelRoot != null) panelRoot.SetActive(false);
         }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            GameEvents.OnDishStoredInCold -= HandleDishStored;
+            GameEvents.OnDishReheated -= HandleDishReheated;
+            GameEvents.OnFoodDefrostedInMicrowave -= HandleFoodDefrosted;
+            GameEvents.OnColdStorageUpdated -= HandleColdStorageUpdated;
+        }
+
+        private void HandleDishStored(Save.StoredPreparedDishEntry entry) => RefreshCurrentTab();
+        private void HandleDishReheated(RecipeSO recipe, bool frozen) => RefreshCurrentTab();
+        private void HandleFoodDefrosted(string fId, string tId) => RefreshCurrentTab();
+        private void HandleColdStorageUpdated() => RefreshCurrentTab();
 
         public void OpenForMicrowave(MicrowaveStation station, MicrowaveTab tab = MicrowaveTab.Recalentar)
         {
@@ -334,7 +348,7 @@ namespace VillaDelChef.UI
         {
             if (contentContainer == null) return;
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             GameObject card = new GameObject("Card_" + title, typeof(RectTransform), typeof(Image));
             card.transform.SetParent(contentContainer, false);
@@ -428,7 +442,7 @@ namespace VillaDelChef.UI
         private void CreateEmptyMessage(string msg)
         {
             if (contentContainer == null) return;
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             GameObject emptyObj = new GameObject("EmptyMsg", typeof(RectTransform), typeof(Text));
             emptyObj.transform.SetParent(contentContainer, false);
@@ -458,7 +472,7 @@ namespace VillaDelChef.UI
                 scaler.referenceResolution = new Vector2(1080, 1920);
             }
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             // Panel Root
             panelRoot = new GameObject("MicrowaveUIPanel", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));

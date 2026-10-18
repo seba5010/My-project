@@ -168,6 +168,12 @@ namespace VillaDelChef.Core
                 cmObj.AddComponent<CraftingManager>();
             }
 
+            if (FindAnyObjectByType<VillaDelChef.URBAN.VicunaCityWorldManager>() == null)
+            {
+                var cityObj = new GameObject("[City_Vicuna_World]");
+                cityObj.AddComponent<VillaDelChef.URBAN.VicunaCityWorldManager>();
+            }
+
             if (FindAnyObjectByType<ExpansionManager>() == null)
             {
                 var expObj = new GameObject("ExpansionManager");
@@ -197,30 +203,48 @@ namespace VillaDelChef.Core
 
         public static Canvas GetScreenCanvas()
         {
+            Canvas result = null;
             if (VillaDelChef.UI.HUDController.Instance != null)
             {
                 Canvas c = VillaDelChef.UI.HUDController.Instance.GetComponentInParent<Canvas>();
-                if (c != null && c.renderMode != RenderMode.WorldSpace) return c;
+                if (c != null && c.renderMode != RenderMode.WorldSpace) result = c;
             }
 
-            Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
-            foreach (var c in canvases)
+            if (result == null)
             {
-                if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
+                Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+                foreach (var c in canvases)
                 {
-                    return c;
+                    if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
+                    {
+                        result = c;
+                        break;
+                    }
                 }
+
+                if (result == null)
+                {
+                    foreach (var c in canvases)
+                    {
+                        if (c != null && !c.name.Contains("World"))
+                        {
+                            result = c;
+                            break;
+                        }
+                    }
+                }
+
+                if (result == null && canvases.Length > 0) result = canvases[0];
             }
 
-            foreach (var c in canvases)
+            if (result != null && result.renderMode == RenderMode.ScreenSpaceCamera && result.worldCamera == null)
             {
-                if (c != null && !c.name.Contains("World"))
-                {
-                    return c;
-                }
+                result.worldCamera = Camera.main ?? Object.FindAnyObjectByType<Camera>();
+                result.planeDistance = 10f;
+                result.sortingOrder = 100;
             }
 
-            return canvases.Length > 0 ? canvases[0] : null;
+            return result;
         }
 
         private void EnsureCookStationUI()

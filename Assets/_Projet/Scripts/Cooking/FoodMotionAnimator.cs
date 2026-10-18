@@ -290,6 +290,7 @@ namespace VillaDelChef.Cooking
 
         private IEnumerator SpawnBounceRoutine(float peakMultiplier, float duration)
         {
+            duration = Mathf.Max(0.01f, duration);
             float elapsed = 0f;
             transform.localScale = baseLocalScale * 0.15f;
 
@@ -326,6 +327,7 @@ namespace VillaDelChef.Cooking
 
         private IEnumerator ServeSettleRoutine(float dropHeight, float duration)
         {
+            duration = Mathf.Max(0.01f, duration);
             float elapsed = 0f;
             Vector3 startPos = baseLocalPosition + new Vector3(0f, dropHeight, 0f);
 
@@ -363,6 +365,7 @@ namespace VillaDelChef.Cooking
 
         private IEnumerator BiteJiggleRoutine(float intensity, float duration)
         {
+            duration = Mathf.Max(0.01f, duration);
             currentJiggleIntensity = intensity;
             float elapsed = 0f;
 

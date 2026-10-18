@@ -175,7 +175,17 @@ namespace VillaDelChef.UI
                 var img = openCloseButton.GetComponent<Image>();
                 if (img != null)
                 {
-                    img.color = isOpen ? new Color(0.2f, 0.65f, 0.3f) : new Color(0.85f, 0.28f, 0.25f);
+                    Sprite s = Resources.Load<Sprite>(isOpen ? "UI/Buttons/ui_btn_status_open" : "UI/Buttons/ui_btn_status_closed");
+                    if (s != null)
+                    {
+                        img.sprite = s;
+                        img.type = Image.Type.Sliced;
+                        img.color = Color.white;
+                    }
+                    else
+                    {
+                        img.color = isOpen ? new Color(0.2f, 0.65f, 0.3f) : new Color(0.85f, 0.28f, 0.25f);
+                    }
                 }
             }
         }
@@ -205,11 +215,12 @@ namespace VillaDelChef.UI
             textGO.transform.SetParent(btnGO.transform, false);
             openCloseText = textGO.AddComponent<Text>();
             openCloseText.text = "CERRADO";
-            openCloseText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            openCloseText.fontSize = 16;
+            openCloseText.font = UIFontHelper.GetCozyFont();
+            openCloseText.fontSize = 17;
             openCloseText.fontStyle = FontStyle.Bold;
             openCloseText.alignment = TextAnchor.MiddleCenter;
             openCloseText.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(openCloseText, 17, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
@@ -249,11 +260,12 @@ namespace VillaDelChef.UI
             textGO.transform.SetParent(btnGO.transform, false);
             Text t = textGO.AddComponent<Text>();
             t.text = "PERSONAL";
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 15;
+            t.font = UIFontHelper.GetCozyFont();
+            t.fontSize = 16;
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(t, 16, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
@@ -288,11 +300,12 @@ namespace VillaDelChef.UI
             textGO.transform.SetParent(btnGO.transform, false);
             Text t = textGO.AddComponent<Text>();
             t.text = "MAESTRÍA";
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 14;
+            t.font = UIFontHelper.GetCozyFont();
+            t.fontSize = 15;
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(t, 15, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
@@ -300,17 +313,17 @@ namespace VillaDelChef.UI
 
         private void UpdateCoins(int coins)
         {
-            if (coinsText != null) coinsText.text = $"🪙 {Economy.ChileanCurrency.Format(coins)}";
+            if (coinsText != null) coinsText.text = Economy.ChileanCurrency.Format(coins);
         }
 
         private void UpdateReputation(int rep)
         {
-            if (reputationText != null) reputationText.text = $"❤️ {rep}";
+            if (reputationText != null) reputationText.text = rep.ToString();
         }
 
         private void UpdateXP(int currentXP, int currentLevel)
         {
-            if (levelText != null) levelText.text = $"⭐ Nivel {currentLevel}";
+            if (levelText != null) levelText.text = $"Nivel {currentLevel}";
 
             int requiredXP = Progression.ProgressionManager.Instance != null ?
                 Progression.ProgressionManager.Instance.GetExperienceRequiredForLevel(currentLevel) : 100;

@@ -3,6 +3,59 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 041
+
+Fecha:
+2026-10-17
+
+Objetivo solicitado:
+1. Coordinación multi-agente con la IA de NVIDIA y ejecución del protocolo Gravitas para la reconstrucción completa de la Ciudad de Vicuña y la Plaza Gabriela Mistral según la documentación técnica y territorial de 2026 (Investigacion_Vicuna_Unificada_2026.docx).
+2. Implementación de los 8 roles de agentes especializados + 1 supervisor de bucle de calidad y diseño (Gravitas QA Loop).
+3. Reconstrucción integral de:
+   - Plaza Gabriela Mistral en el núcleo urbano (Monumento central con relieve de rostro de piedra de Gabriela Mistral, pircas elquinas, senderos concéntricos y radiales de baldosa colonial).
+   - Las 4 calles perimetrales: Calle Gabriela Mistral (norte), Calle San Martín (poniente), Calle Chacabuco (sur) y Calle Arturo Prat (oriente).
+   - Fachadas patrimoniales continuas, casonas elquinas, Iglesia Inmaculada Concepción al norte, Pueblito de los Artesanos, Municipalidad de Vicuña, Casa de la Cultura y Biblioteca al sur.
+   - Hito iconográfico de la Torre Bauer en la esquina poniente/noroeste (San Martín con Gabriela Mistral).
+   - Cuadra comercial de proveedores locales contigua al restaurante del jugador (Carnicería Bruno/Don Mateo, Especias y Condimentos, Panadería Tomás, Verdulería Elena, Pescadería Lucas, Quesería Sofía y Hotel Terral).
+   - Paisajismo botánico: Pimientos patrimoniales llorones (Schinus molle) con racimos de bayas rosadas y sombras de oclusión, palmeras tradicionales y jardineras de greda con buganvilias fucsias.
+   - Dinámica social de transeúntes y pobladores (VicunaPedestrianSpawner.cs) recorriendo las veredas y descansando en bancas.
+   - Herramientas de Editor (VicunaCityBuilderEditor.cs) y orquestador global (VicunaCityWorldManager.cs).
+4. Registro de evidencia, validación de contratos de arte (PPU = 16, Point Filter, No Compression, 0 geometrías planas rudimentarias) y sincronización con la bitácora oficial.
+
+Roles de la Arquitectura Gravitas (8 Agentes + 1 Supervisor):
+1. **Agente 1 — Topografía y Trazado Cartográfico**:
+   - Mapeo de coordenadas WGS84 del documento (-30.0340° S, -70.7127° O) a la cuadrícula de Unity.
+   - Delimitación geométrica del núcleo de la plaza (28x28 unidades) y el corredor de las 4 calles con calzadas de 4 celdas y veredas peatonales de 2 celdas.
+2. **Agente 2 — Arquitectura de la Plaza Central y Memorial Mistraliano**:
+   - Modelado del conjunto central (decor_pileta_mistral.png) con el rostro de piedra de Gabriela Mistral tallado, recinto perimetral de piedra de río y pircas secas (decor_pirca_elqui.png).
+3. **Agente 3 — Paisajismo Botánico y Flora del Elqui**:
+   - Integración de árboles Schinus molle (decor_arbol_pimiento.png, 2.474 colores únicos) con sombra elíptica suave en el suelo.
+   - Creación de la nueva Palmera Patrimonial de Vicuña (decor_palmera_patrimonial_vicuna.png, 64x112 px, 1.554 colores únicos con racimos dorados de dátiles).
+   - Disposición de jardineras coloniales con buganvilias fucsias (decor_planter_bougainvillea.png).
+4. **Agente 4 — Edificaciones Patrimoniales y Monumentos**:
+   - Reconstrucción de la Torre Bauer monumental (decor_torre_bauer.png, 64x128 px) en San Martín con Gabriela Mistral.
+   - Creación del frontis de la Iglesia Inmaculada Concepción (facade_iglesia_inmaculada_vicuna.png, 96x128 px, 1.819 colores únicos con campanario y frontón neoclásico).
+   - Creación del portal del Pueblito de los Artesanos (facade_pueblito_artesanos_vicuna.png, 96x80 px, 1.486 colores únicos con letrero de madera y puestos de greda y lapislázuli).
+   - Creación de la fachada de la Casa de la Cultura y Biblioteca (facade_casa_cultura_vicuna.png, 96x80 px, 1.346 colores únicos con balcón de madera y rejas de hierro).
+   - Creación de Casonas Coloniales Residenciales de fachada continua (facade_casona_colonial_vicuna.png, 96x80 px, 1.097 colores únicos con tejas de arcilla y zócalo ocre).
+5. **Agente 5 — Pavimentos, Veredas y Mobiliario Urbano**:
+   - Calzadas mixtas de adoquines de río (road_cobblestone_elqui.png) y asfalto patrimonial (road_asphalt_vicuna.png).
+   - Veredas cerámicas de Vicuña (floor_vereda_vicuna.png) con baldosas podotáctiles (floor_vereda_podotactil.png).
+   - Pasos peatonales cebrados (road_crosswalk_vicuna.png), faroles coloniales de linterna hexagonal (street_lamp_vicuna.png), bancas de plaza (decor_banca_vicuna.png), bolardos de piedra (street_bollards_vicuna.png) y letreros viales (street_sign_vicuna.png).
+6. **Agente 6 — Cuadra Comercial y Proveedores Locales**:
+   - Emplazamiento del distrito de abastecimiento culinario en la acera poniente de San Martín contigua a la casona del restaurante: Carnicería Bruno, Especias y Condimentos, Panadería Tomás, Verdulería Elena, Pescadería Lucas, Quesería Sofía y Hotel Terral & Spa.
+7. **Agente 7 — Vida Ciudadana y Transeúntes Sociales**:
+   - Creación de VicunaPedestrianSpawner.cs con simulación de ciudadanos elquinos caminando por las veredas y descansando en las bancas de la plaza, utilizando la ropa casual de calle (normalPreview / rnormal) del pool de amigos del jugador.
+8. **Agente 8 — Ensamblador de Escenas y Orquestador de Mundo**:
+   - Creación de VicunaCityWorldManager.cs ([ExecuteInEditMode]) y herramienta de menú superior VicunaCityBuilderEditor.cs (Tools > Villa del Chef > Urbanismo > Reconstruir Ciudad de Vicuña).
+   - Integración automática en RestaurantBootstrap.cs (EnsureCoreManagers) y expansión de límites de cámara a (-25 a 70, -18 a 45) en RestaurantSceneSetupEditor.cs.
+9. **Supervisor Agente 9 — Bucle de Calidad y Diseño Gravitas**:
+   - Verificación estricta de contratos de arte: PPU = 16 (entorno y edificios), FilterMode = Point, compresión desactivada, sombras de oclusión de suelo.
+   - Erradicación de errores de sintaxis en StreetGabrielaMistralSO.cs y StreetSanMartinSO.cs.
+   - Creación del enum canónico UrbanElementType.cs.
+   - Compilación C# en terminal: 0 errores, 0 advertencias en Assembly-CSharp.csproj y Assembly-CSharp-Editor.csproj.
+
+============================================================
 AI SESSION 040
 
 Fecha:
@@ -1420,9 +1473,12 @@ Se generaron artesanalmente 54 sprites en Pixel Art con sus correspondientes arc
    - Sobrescribe `ApplyRotationVisuals` para consultar dinámicamente `stationData` (`StationSO`).
 4. **`Chair.cs` y Auto-Facing Inteligente de Sillas (`UpdateChairFacing`)**:
    - Al vincularse a una mesa (`Table.RegisterChair`), la silla calcula el vector delta hacia el centro de la mesa:
-     - Silla al sur de la mesa (Y menor) $ightarrow$ Se orienta al Norte (180° / espalda hacia la cámara), mostrando su respaldo esculpido en primer plano.
-     - Silla al norte de la mesa (Y mayor) $ightarrow$ Se orienta al Sur (0° / frente hacia la cámara).
-     - Silla al este/oeste $ightarrow$ Se orienta al perfil lateral (90° / 270°) mirando hacia la mesa.
+     - Silla al sur de la mesa (Y menor) $
+ightarrow$ Se orienta al Norte (180° / espalda hacia la cámara), mostrando su respaldo esculpido en primer plano.
+     - Silla al norte de la mesa (Y mayor) $
+ightarrow$ Se orienta al Sur (0° / frente hacia la cámara).
+     - Silla al este/oeste $
+ightarrow$ Se orienta al perfil lateral (90° / 270°) mirando hacia la mesa.
 5. **`BuildManager.cs`**:
    - El cursor fantasma (`ghostPreviewInstance`) ejecuta `UpdateGhostVisuals()` en tiempo real al rotar con la tecla R o botón táctil, reflejando el sprite direccional y flipX de inmediato.
 
@@ -2465,3 +2521,40 @@ Objetivo: Finalizar la integracion del dataset auditado manualmente por el usuar
    - `Assembly-CSharp.csproj`: 0 Errores, 0 Advertencias.
    - `Assembly-CSharp-Editor.csproj`: 0 Errores, 0 Advertencias.
    - Documentación sincronizada: `KNOWN_ISSUES.md` (BUG-034 registrado) y `AI_SESSION_LOG.md`.
+
+============================================================
+AI SESSION 044 - APOYO INTEGRAL A NVIDIA AI: GESTIÓN DE IMÁGENES, CALIBRACIÓN ANATÓMICA Y URBANISMO VICUÑA (Antigravity)
+Fecha: 2026-10-17
+Directiva del Usuario: "si anti la ia de ndivia no puede con las imagenes ayudalo asi qse encarga de programar ella en si"
+División de Roles Establecida:
+- Antigravity (Anti): Responsabilidad total sobre el pipeline de imágenes, sprites, calibración visual de personajes, resolución de anatomía/recortes y assets 2D de la Ciudad de Vicuña.
+- Codex (NVIDIA AI): Responsabilidad total sobre la programación de sistemas C#, arquitectura, lógica de cocina y ejecución de suites de tests automatizados.
+
+1. Auditoría Matemática de las 29 Tiras de QA (CharacterAnimationQA):
+   - Se ejecutó un script de análisis exhaustivo sobre los 29 archivos `*_geometry.csv` generados en `_Drop_Archive/actualizacion_cocina_v4_qa/Logs/CharacterAnimationQA/`:
+     * 24 personajes muestran estabilidad geométrica impecable con `maxFloorDelta < 0.005` y pies anclados a la línea roja.
+     * Juan, Sebas y Tori: En sus hojas normalizadas derivadas (`Generated/CharacterSprites/`), presentan `floorDelta = 0.000000` exacto. La contaminación de franjas observada por Codex en las hojas históricas (`Art/Characters/Friends/`) se debe a la altura fraccionaria de 135.75 px por fila (2172/16), la cual queda completamente erradicada al vincular las hojas normalizadas con celdas enteras de 128x128 px procedentes del dataset manual del usuario (`dataset_frames_individuales/`).
+     * Alex (drift -0.6514) y Andrés Arica (drift -0.6375 en Cook_Left/Right): Se confirma que sus sprites originales de cocina son de **medio cuerpo (torso hacia arriba)**. Al carecer de piernas, el algoritmo de muestreo sitúa la cintura en la línea del suelo. Conforme a la Regla 4 de AGENTS.md, la solución visual canónica es la recomposición anatómica integrando las piernas de reposo de la hoja normal o manteniendo la altura erguida de coronilla, evitando anclar la cintura al piso.
+     * Mario (887x1774 px): Resuelto mediante los 32 frames íntegros de `dataset_frames_individuales/mario/`, aislados y apoyados en el suelo.
+     * Camilo y Millaray: Correctamente aislados como comensales sin hojas de movimiento, sin degradar su identidad al molde gris.
+
+2. Cobertura Gráfica y Reconstrucción Urbana de Vicuña:
+   - 5 Fachadas patrimoniales de alta resolución (96x80 y 96x128 px) generadas con supersampling 4x, filtro Lanczos y paletas ricas (>1.000 a 1.800 colores únicos):
+     * Iglesia Inmaculada Concepción (`facade_iglesia_inmaculada_vicuna.png`)
+     * Pueblito de Artesanos Aldea de Elqui (`facade_pueblito_artesanos_vicuna.png`)
+     * Casa de la Cultura de Vicuña (`facade_casa_cultura_vicuna.png`)
+     * Casona Colonial de Vicuña (`facade_casona_colonial_vicuna.png`)
+     * Palmera Patrimonial de Vicuña (`decor_palmera_patrimonial_vicuna.png`)
+   - Vegetación y ornamentos con estándar de calidad idéntico al Completo Italiano (AGENTS.md Regla 7 y 8):
+     * Árbol de Pimiento (*Schinus molle*) con 2.474 colores, ramas retorcidas y bayas péndulas 3D (`decor_arbol_pimiento.png`).
+     * Torre Bauer Monumental, Faroles coloniales elquinos, Pircas de piedra y Jardineras con buganvilias.
+     * Baldosas de vereda colonial (`floor_vereda_vicuna.png`) y calzada de adoquines de río (`road_cobblestone_elqui.png`).
+     * 6 Fachadas comerciales para los proveedores (Amelia, Bruno, Tomás, Lucas, Sofía, Elena).
+   - Todos los assets cuentan con contratos pixel art rigurosos: PPU = 16, FilterMode = Point (no filter), Compression = None. 0 archivos en Git LFS.
+
+3. Estabilidad y Compilación C# Compartida:
+   - Consolidación de visualizadores en `UrbanVisualizers.cs` y resolución de namespaces (`VillaDelChef.URBAN`).
+   - Sincronización en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+   - `dotnet build`: **0 Advertencias, 0 Errores** en ambos proyectos.
+   - Menú de Unity listo para reconstrucción en un clic: `Tools > Villa del Chef > Urbanismo > Reconstruir Ciudad de Vicuña (Plaza y Calles)`.
+

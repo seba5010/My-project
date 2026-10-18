@@ -46,14 +46,30 @@ namespace VillaDelChef.UI
         private void Start()
         {
             EnsureUIHierarchy();
-            GameEvents.OnFoodWashed += (r, w, a) => RefreshCurrentTab();
-            GameEvents.OnFoodFrozen += (i, f, a) => RefreshCurrentTab();
-            GameEvents.OnFoodThawed += (f, t, a) => RefreshCurrentTab();
-            GameEvents.OnFoodSpoiled += (i, a) => RefreshCurrentTab();
-            GameEvents.OnColdStorageUpdated += RefreshCurrentTab;
+            GameEvents.OnFoodWashed += HandleFoodWashed;
+            GameEvents.OnFoodFrozen += HandleFoodFrozen;
+            GameEvents.OnFoodThawed += HandleFoodThawed;
+            GameEvents.OnFoodSpoiled += HandleFoodSpoiled;
+            GameEvents.OnColdStorageUpdated += HandleColdStorageUpdated;
 
             if (panelRoot != null) panelRoot.SetActive(false);
         }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            GameEvents.OnFoodWashed -= HandleFoodWashed;
+            GameEvents.OnFoodFrozen -= HandleFoodFrozen;
+            GameEvents.OnFoodThawed -= HandleFoodThawed;
+            GameEvents.OnFoodSpoiled -= HandleFoodSpoiled;
+            GameEvents.OnColdStorageUpdated -= HandleColdStorageUpdated;
+        }
+
+        private void HandleFoodWashed(string rawItemID, string washedItemID, int amount) => RefreshCurrentTab();
+        private void HandleFoodFrozen(string itemID, string frozenItemID, int amount) => RefreshCurrentTab();
+        private void HandleFoodThawed(string frozenItemID, string thawedItemID, int amount) => RefreshCurrentTab();
+        private void HandleFoodSpoiled(string itemID, int amount) => RefreshCurrentTab();
+        private void HandleColdStorageUpdated() => RefreshCurrentTab();
 
         public void OpenTab(PreservationTab tab)
         {
@@ -290,7 +306,7 @@ namespace VillaDelChef.UI
         {
             if (contentContainer == null) return;
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             GameObject card = new GameObject("Card_" + title, typeof(RectTransform), typeof(Image));
             card.transform.SetParent(contentContainer, false);
@@ -379,7 +395,7 @@ namespace VillaDelChef.UI
         private void CreateEmptyMessage(string msg)
         {
             if (contentContainer == null) return;
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             GameObject emptyObj = new GameObject("EmptyMsg", typeof(RectTransform), typeof(Text));
             emptyObj.transform.SetParent(contentContainer, false);
@@ -399,7 +415,7 @@ namespace VillaDelChef.UI
             Canvas canvas = GetComponentInParent<Canvas>() ?? FindAnyObjectByType<Canvas>();
             if (canvas == null) return;
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             panelRoot = new GameObject("PreservationModal_Panel", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
             panelRoot.transform.SetParent(canvas.transform, false);
@@ -509,7 +525,7 @@ namespace VillaDelChef.UI
 
         private Button CreateTabButton(Transform parent, string label, Vector2 pos, System.Action onClick)
         {
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             GameObject btnObj = new GameObject("TabBtn_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
             btnObj.transform.SetParent(parent, false);

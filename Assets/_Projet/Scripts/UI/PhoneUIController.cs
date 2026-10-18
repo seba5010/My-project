@@ -19,15 +19,15 @@ using VillaDelChef.ScriptableObjects;
 namespace VillaDelChef.UI
 {
     /// <summary>
-    /// Interfaz del Teléfono de la Villa — Versión Fidelidad Canónica 2.0 Reparada.
-    /// Diseñada según las maquetas aprobadas ('01_Vista_Interfaces_Telefono.png' y '02_Vista_Hitos_Implementacion.png'):
-    /// 1. Acceso Rápido (HUD con pestaña en esquina inferior derecha y badge de paquetes).
-    /// 2. Inicio del Teléfono (Carcasa con notch, status bar, 5 apps en 2 filas y banner casona).
-    /// 3. Tienda Online (Categorías completas, catálogo con tarjetas proporcionadas, selector de cantidad [1-20], entrega inmediata/paquete y compra segura).
-    /// 4. Paquetes y Entregas (Seguimiento con cuenta regresiva en vivo, aceleración express balanceada y reclamo al inventario).
-    /// 5. Música (Subtabs para Spotify, YouTube Music y Radio Local; contenedores desacoplados sin rectángulos invasivos).
-    /// 6. Chat Social (Subtabs Conversaciones / Directorio de Amigos, mensajes aislados por contacto, reacciones rápidas).
-    /// 7. Mi Perfil (Avatar del protagonista real, título del chef, saldo y nivel).
+    /// Interfaz del Teléfono de la Villa — Versión Fidelidad Canónica 3.0 HD (Basada en Mockups Oficiales).
+    /// Diseñada según las especificaciones exactas de las maquetas 'Plan de Implementación' e 'Interfaz del Teléfono':
+    /// 1. Acceso Rápido (HUD con pestaña cápsula de madera tallada en esquina inferior derecha, icono 3D iluminado y badge).
+    /// 2. Inicio del Teléfono (Smartphone con notch elegante, barra de estado, reloj en tiempo real, 5 apps estilo squircle y banner casona).
+    /// 3. Tienda Online (Catálogo por categorías con pestañas verdes activas, tarjetas de producto 2 columnas con stock y precio en monedas de oro, selector de modo de entrega inmediata 🛵 vs paquete 📦, y compra segura).
+    /// 4. Paquetes y Entregas (Seguimiento en vivo con barra de progreso, camión de entrega 🚚, aceleración express y reclamo al inventario).
+    /// 5. Música (Subtabs para Spotify, YouTube Music y Radio Local; carátula 'Café y Amigos', controles circulares y control de volumen).
+    /// 6. Chat Social (Subtabs Conversaciones / Amigos / Perfil, contactos con avatares y badges rojos, burbujas de diálogo verdes/crema con sombras y respuestas rápidas).
+    /// 7. Mi Perfil (Avatar del protagonista real, título honorífico de chef, saldo y nivel).
     /// </summary>
     public sealed class PhoneUIController : MonoBehaviour
     {
@@ -48,6 +48,8 @@ namespace VillaDelChef.UI
         private RectTransform screenContent;
         private Text heading;
         private Text phoneTabText;
+        private Text phoneTabBadgeText;
+        private GameObject phoneTabBadgeObj;
         private Text statusBarClock;
 
         // Vistas y Navegación
@@ -68,18 +70,19 @@ namespace VillaDelChef.UI
         private bool isShuffleActive = false;
         private bool isRepeatActive = false;
 
-        // Dimensiones Canónicas del Teléfono
-        private const float PanelWidth = 460f;
-        private const float PanelHeight = 900f;
-        private const float ClosedOffset = PanelWidth + 80f;
+        // Dimensiones Canónicas del Smartphone (Proporción Óptima de Pantalla Completa Móvil)
+        private const float PanelWidth = 480f;
+        private const float PanelHeight = 960f;
+        private const float ClosedOffset = PanelWidth + 100f;
         private float openOffset = -24f;
         private float bottomOffset = 36f;
 
-        // Fuentes y Recursos Visuales
+        // Fuentes Vectoriales y Recursos Visuales
         private Font uiFont;
         private Font titleFont;
         private Sprite phoneChassis;
         private Sprite hudTabSprite;
+        private Sprite hudPhoneIcon;
         private Sprite cardSprite;
         private Sprite pillActiveSprite;
         private Sprite pillInactiveSprite;
@@ -91,7 +94,7 @@ namespace VillaDelChef.UI
         private Sprite youtubeLogo;
         private Sprite radioLogo;
 
-        // Sprites de Iconos de Apps
+        // Sprites de Iconos de Apps (Alta Resolución 128x128)
         private Sprite iconShop;
         private Sprite iconParcels;
         private Sprite iconMusic;
@@ -105,18 +108,18 @@ namespace VillaDelChef.UI
         private Sprite avatarLucas;
         private Sprite avatarChef;
 
-        // Paleta Cromática Canónica (Mockup 'Villa del Chef')
-        private static readonly Color PhoneBezelColor = new Color(0.09f, 0.11f, 0.14f, 1f);
-        private static readonly Color ScreenCreamColor = new Color(0.965f, 0.949f, 0.922f, 1f);
-        private static readonly Color CardBgLight = new Color(1f, 1f, 1f, 0.96f);
-        private static readonly Color EmeraldGreen = new Color(0.18f, 0.49f, 0.20f, 1f);
-        private static readonly Color EmeraldGreenHover = new Color(0.22f, 0.58f, 0.24f, 1f);
-        private static readonly Color SageLight = new Color(0.863f, 0.973f, 0.776f, 1f);
-        private static readonly Color WarmAmber = new Color(0.85f, 0.65f, 0.25f, 1f);
-        private static readonly Color GoldenTitle = new Color(0.94f, 0.78f, 0.35f, 1f);
-        private static readonly Color DarkText = new Color(0.13f, 0.15f, 0.18f, 1f);
-        private static readonly Color MutedText = new Color(0.48f, 0.52f, 0.56f, 1f);
-        private static readonly Color SpotifyDark = new Color(0.078f, 0.086f, 0.102f, 1f);
+        // Paleta Cromática Canónica (Mockup Oficial 'Villa del Chef')
+        private static readonly Color PhoneBezelColor = new Color(0.10f, 0.12f, 0.15f, 1f);
+        private static readonly Color ScreenCreamColor = new Color(0.98f, 0.965f, 0.94f, 1f);
+        private static readonly Color CardBgLight = new Color(1f, 1f, 1f, 0.98f);
+        private static readonly Color EmeraldGreen = new Color(0.16f, 0.65f, 0.36f, 1f);
+        private static readonly Color EmeraldGreenHover = new Color(0.19f, 0.73f, 0.40f, 1f);
+        private static readonly Color SageLight = new Color(0.86f, 0.96f, 0.88f, 1f);
+        private static readonly Color WarmAmber = new Color(0.92f, 0.62f, 0.18f, 1f);
+        private static readonly Color GoldenTitle = new Color(0.85f, 0.58f, 0.15f, 1f);
+        private static readonly Color DarkText = new Color(0.16f, 0.14f, 0.13f, 1f);
+        private static readonly Color MutedText = new Color(0.48f, 0.45f, 0.43f, 1f);
+        private static readonly Color SpotifyDark = new Color(0.08f, 0.09f, 0.11f, 1f);
         private static readonly Color SpotifyGreen = new Color(0.12f, 0.84f, 0.38f, 1f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -156,12 +159,13 @@ namespace VillaDelChef.UI
 
         private void LoadResources()
         {
-            uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf")
-                     ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            titleFont = uiFont;
+            uiFont = UIFontHelper.GetCozyFont();
+            titleFont = UIFontHelper.GetCozyFont();
 
             phoneChassis = Resources.Load<Sprite>("UI/Phone/phone_chassis_frame");
-            hudTabSprite = Resources.Load<Sprite>("UI/Phone/phone_hud_tab");
+            hudTabSprite = Resources.Load<Sprite>("UI/Phone/phone_hud_tab") 
+                           ?? Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood");
+            hudPhoneIcon = Resources.Load<Sprite>("UI/Icons/ui_icon_phone_hud_3d");
             cardSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
             pillActiveSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_pill_active_9slice");
             pillInactiveSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_pill_inactive_9slice");
@@ -209,7 +213,7 @@ namespace VillaDelChef.UI
         {
             if (panel == null) return;
 
-            // Animación suave de apertura y cierre (Slide In / Out)
+            // Animación suave y fluida de apertura/cierre
             float targetX = opened ? openOffset : ClosedOffset;
             Vector2 cur = panel.anchoredPosition;
             if (Mathf.Abs(cur.x - targetX) > 0.5f)
@@ -231,7 +235,7 @@ namespace VillaDelChef.UI
                 }
             }
 
-            // Atajo de teclado 'P' (Phone) o Escape para volver / cerrar
+            // Atajos de Teclado: 'P' para alternar teléfono, 'Escape' para retroceder
             if (Input.GetKeyDown(KeyCode.P)) TogglePhone();
             if (opened && Input.GetKeyDown(KeyCode.Escape))
             {
@@ -251,6 +255,16 @@ namespace VillaDelChef.UI
             }
         }
 
+        public void EnsureUIBuilt()
+        {
+            LoadResources();
+            if (phoneCanvas == null || panel == null || phoneTab == null)
+            {
+                BuildUI();
+            }
+            ApplySafeArea();
+        }
+
         // =========================================================================
         // CONSTRUCCIÓN DEL CANVAS Y CARCASA DEL TELÉFONO
         // =========================================================================
@@ -259,15 +273,60 @@ namespace VillaDelChef.UI
             phoneCanvas = FindOrCreatePhoneCanvas();
             if (phoneCanvas == null) return;
 
-            // 1. Acceso Rápido: Pestaña en esquina inferior derecha
+            // 1. Acceso Rápido: Botón Cápsula en esquina inferior derecha (Mockup 2 Panel 1)
             phoneTab = NewUIObject("PhoneTab", phoneCanvas.transform).GetComponent<RectTransform>();
-            AnchorBottomRight(phoneTab, 190f, 56f, new Vector2(-24f, 22f));
-            Button tabBtn = phoneTab.gameObject.AddComponent<Button>();
+            AnchorBottomRight(phoneTab, 215f, 62f, new Vector2(-24f, 22f));
+
             Image tabImg = phoneTab.gameObject.AddComponent<Image>();
-            ApplySprite(tabImg, hudTabSprite, new Color(0.25f, 0.17f, 0.11f, 1f));
+            ApplySprite(tabImg, hudTabSprite, new Color(0.24f, 0.16f, 0.10f, 1f));
+            Button tabBtn = phoneTab.gameObject.AddComponent<Button>();
             tabBtn.targetGraphic = tabImg;
             tabBtn.onClick.AddListener(TogglePhone);
-            phoneTabText = AddFullText(phoneTab, "📱 TELÉFONO", 18, TextAnchor.MiddleCenter, new Color(1f, 0.94f, 0.82f, 1f), true);
+
+            // Contenedor Horizontal para Icono + Texto
+            HorizontalLayoutGroup tabHlg = phoneTab.gameObject.AddComponent<HorizontalLayoutGroup>();
+            tabHlg.childAlignment = TextAnchor.MiddleCenter;
+            tabHlg.childControlWidth = false;
+            tabHlg.childControlHeight = false;
+            tabHlg.childForceExpandWidth = false;
+            tabHlg.childForceExpandHeight = false;
+            tabHlg.spacing = 10f;
+            tabHlg.padding = new RectOffset(16, 16, 8, 8);
+
+            // Icono 3D de Teléfono Iluminado (derecha o izquierda según mockup)
+            if (hudPhoneIcon != null)
+            {
+                RectTransform tabIconRt = NewUIObject("PhoneIcon3D", phoneTab).GetComponent<RectTransform>();
+                tabIconRt.sizeDelta = new Vector2(40, 40);
+                Image tabIconImg = tabIconRt.gameObject.AddComponent<Image>();
+                ApplySprite(tabIconImg, hudPhoneIcon, Color.white);
+                tabIconImg.preserveAspect = true;
+            }
+
+            // Texto "TELÉFONO" en Fredoka-Bold Dorado con Sombra
+            RectTransform tabTxtRt = NewUIObject("TabLabel", phoneTab).GetComponent<RectTransform>();
+            tabTxtRt.sizeDelta = new Vector2(120, 44);
+            phoneTabText = tabTxtRt.gameObject.AddComponent<Text>();
+            phoneTabText.font = uiFont;
+            phoneTabText.text = "TELÉFONO";
+            phoneTabText.fontSize = 20;
+            phoneTabText.alignment = TextAnchor.MiddleLeft;
+            phoneTabText.color = new Color(1f, 0.94f, 0.78f, 1f);
+            phoneTabText.fontStyle = FontStyle.Bold;
+            phoneTabText.raycastTarget = false;
+            AddTextShadow(phoneTabText, new Color(0.12f, 0.06f, 0.02f, 0.9f), new Vector2(1.5f, -1.5f));
+
+            // Badge Numérico Rojo de Notificaciones en esquina superior derecha del botón HUD
+            phoneTabBadgeObj = NewUIObject("BadgeContainer", phoneTab);
+            RectTransform bRt = phoneTabBadgeObj.GetComponent<RectTransform>();
+            bRt.anchorMin = bRt.anchorMax = new Vector2(1f, 1f);
+            bRt.pivot = new Vector2(1f, 1f);
+            bRt.anchoredPosition = new Vector2(8f, 8f);
+            bRt.sizeDelta = new Vector2(26, 26);
+            Image bImg = phoneTabBadgeObj.AddComponent<Image>();
+            bImg.color = new Color(0.92f, 0.18f, 0.18f, 1f);
+            phoneTabBadgeText = AddFullText(bRt, "0", 14, TextAnchor.MiddleCenter, Color.white, true);
+            phoneTabBadgeObj.SetActive(false);
 
             // 2. Chasis del Teléfono (Smartphone Sleek Bezel)
             panel = NewUIObject("SlidingSmartphone", phoneCanvas.transform).GetComponent<RectTransform>();
@@ -278,12 +337,21 @@ namespace VillaDelChef.UI
             Image bezelImg = panel.gameObject.AddComponent<Image>();
             ApplySprite(bezelImg, phoneChassis, PhoneBezelColor);
 
+            // Notch superior elegante (Altavoz y Cámara frontal)
+            RectTransform notch = NewUIObject("SpeakerNotch", panel).GetComponent<RectTransform>();
+            notch.anchorMin = notch.anchorMax = new Vector2(0.5f, 1f);
+            notch.pivot = new Vector2(0.5f, 1f);
+            notch.sizeDelta = new Vector2(120f, 22f);
+            notch.anchoredPosition = new Vector2(0, -6f);
+            Image notchImg = notch.gameObject.AddComponent<Image>();
+            notchImg.color = new Color(0.06f, 0.07f, 0.09f, 1f);
+
             // 3. Pantalla Interior (Screen Area recortada dentro del marco)
             RectTransform screenArea = NewUIObject("ScreenArea", panel).GetComponent<RectTransform>();
             screenArea.anchorMin = Vector2.zero;
             screenArea.anchorMax = Vector2.one;
-            screenArea.offsetMin = new Vector2(16f, 20f);
-            screenArea.offsetMax = new Vector2(-16f, -32f);
+            screenArea.offsetMin = new Vector2(18f, 22f);
+            screenArea.offsetMax = new Vector2(-18f, -28f);
             Image screenBg = screenArea.gameObject.AddComponent<Image>();
             screenBg.color = ScreenCreamColor;
             screenArea.gameObject.AddComponent<RectMask2D>();
@@ -295,13 +363,13 @@ namespace VillaDelChef.UI
             RectTransform viewport = NewUIObject("Viewport", screenArea).GetComponent<RectTransform>();
             viewport.anchorMin = Vector2.zero;
             viewport.anchorMax = Vector2.one;
-            viewport.offsetMin = new Vector2(10f, 12f);
-            viewport.offsetMax = new Vector2(-10f, -76f); // Inicia justo debajo de la barra superior sin superposiciones
+            viewport.offsetMin = new Vector2(12f, 16f);
+            viewport.offsetMax = new Vector2(-12f, -86f);
             viewport.gameObject.AddComponent<RectMask2D>();
             ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.horizontal = false;
             scroll.vertical = true;
-            scroll.scrollSensitivity = 40f;
+            scroll.scrollSensitivity = 45f;
             scroll.movementType = ScrollRect.MovementType.Clamped;
             scroll.viewport = viewport;
 
@@ -318,8 +386,8 @@ namespace VillaDelChef.UI
             vlg.childControlHeight = false;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
-            vlg.spacing = 10f;
-            vlg.padding = new RectOffset(8, 8, 8, 24);
+            vlg.spacing = 12f;
+            vlg.padding = new RectOffset(10, 10, 10, 32);
 
             ContentSizeFitter csf = screenContent.gameObject.AddComponent<ContentSizeFitter>();
             csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -344,8 +412,9 @@ namespace VillaDelChef.UI
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
+            scaler.dynamicPixelsPerUnit = 3f;
+            scaler.referencePixelsPerUnit = 100f;
 
-            // Asegurar que exista un EventSystem en la escena sin duplicar
             if (EventSystem.current == null)
             {
 #if UNITY_2023_1_OR_NEWER
@@ -363,26 +432,26 @@ namespace VillaDelChef.UI
 
         private void BuildTopBar(RectTransform parent)
         {
-            // Barra de Estado (Signal, Hora, Batería)
+            // Barra de Estado (Signal, Reloj, Batería)
             RectTransform statusBar = NewUIObject("StatusBar", parent).GetComponent<RectTransform>();
             statusBar.anchorMin = new Vector2(0, 1);
             statusBar.anchorMax = new Vector2(1, 1);
             statusBar.pivot = new Vector2(0.5f, 1);
-            statusBar.sizeDelta = new Vector2(0, 24f);
+            statusBar.sizeDelta = new Vector2(0, 28f);
             statusBar.anchoredPosition = new Vector2(0, 0);
 
-            Text signal = AddLabel(statusBar, "lll 4G  WiFi", 11, TextAnchor.MiddleLeft, DarkText, false, 24);
+            Text signal = AddLabel(statusBar, "llll 4G  WiFi", 14, TextAnchor.MiddleLeft, DarkText, true, 28);
             signal.rectTransform.anchorMin = new Vector2(0, 0);
             signal.rectTransform.anchorMax = new Vector2(0.35f, 1);
             signal.rectTransform.offsetMin = new Vector2(16, 0);
             signal.rectTransform.offsetMax = Vector2.zero;
 
-            statusBarClock = AddLabel(statusBar, DateTime.Now.ToString("HH:mm"), 12, TextAnchor.MiddleCenter, DarkText, true, 24);
+            statusBarClock = AddLabel(statusBar, DateTime.Now.ToString("HH:mm"), 16, TextAnchor.MiddleCenter, DarkText, true, 28);
             statusBarClock.rectTransform.anchorMin = new Vector2(0.35f, 0);
             statusBarClock.rectTransform.anchorMax = new Vector2(0.65f, 1);
             statusBarClock.rectTransform.offsetMin = statusBarClock.rectTransform.offsetMax = Vector2.zero;
 
-            Text battery = AddLabel(statusBar, "[|||] 100%", 11, TextAnchor.MiddleRight, new Color(0.15f, 0.55f, 0.2f, 1f), false, 24);
+            Text battery = AddLabel(statusBar, "[|||] 100%", 14, TextAnchor.MiddleRight, new Color(0.12f, 0.58f, 0.22f, 1f), true, 28);
             battery.rectTransform.anchorMin = new Vector2(0.65f, 0);
             battery.rectTransform.anchorMax = new Vector2(1, 1);
             battery.rectTransform.offsetMin = Vector2.zero;
@@ -393,38 +462,39 @@ namespace VillaDelChef.UI
             navBar.anchorMin = new Vector2(0, 1);
             navBar.anchorMax = new Vector2(1, 1);
             navBar.pivot = new Vector2(0.5f, 1);
-            navBar.sizeDelta = new Vector2(0, 48f);
-            navBar.anchoredPosition = new Vector2(0, -24f);
+            navBar.sizeDelta = new Vector2(0, 52f);
+            navBar.anchoredPosition = new Vector2(0, -28f);
 
             // Botón Atrás
-            CreateNavButton(navBar, "BackBtn", "◀", new Vector2(24, 0), () =>
+            CreateNavButton(navBar, "BackBtn", "◀", new Vector2(26, 0), () =>
             {
                 if (currentView != View.Inicio) ShowHome();
                 else TogglePhone();
             });
 
             // Título de la Pantalla Activa
-            heading = AddLabel(navBar, "TELÉFONO", 18, TextAnchor.MiddleCenter, DarkText, true, 48);
+            heading = AddLabel(navBar, "TELÉFONO", 22, TextAnchor.MiddleCenter, DarkText, true, 52);
             heading.rectTransform.anchorMin = new Vector2(0.18f, 0);
             heading.rectTransform.anchorMax = new Vector2(0.82f, 1);
             heading.rectTransform.offsetMin = heading.rectTransform.offsetMax = Vector2.zero;
+            AddTextShadow(heading, new Color(0, 0, 0, 0.15f), new Vector2(1f, -1f));
 
             // Botón Cerrar
-            CreateNavButton(navBar, "CloseBtn", "✕", new Vector2(-24, 0), TogglePhone);
+            CreateNavButton(navBar, "CloseBtn", "✕", new Vector2(-26, 0), TogglePhone);
         }
 
         private void CreateNavButton(RectTransform parent, string name, string symbol, Vector2 pos, UnityAction action)
         {
             RectTransform btnObj = NewUIObject(name, parent).GetComponent<RectTransform>();
             btnObj.anchorMin = btnObj.anchorMax = new Vector2(pos.x > 0 ? 0f : 1f, 0.5f);
-            btnObj.sizeDelta = new Vector2(36, 36);
+            btnObj.sizeDelta = new Vector2(40, 40);
             btnObj.anchoredPosition = pos;
             Image img = btnObj.gameObject.AddComponent<Image>();
-            ApplySprite(img, cardSprite, new Color(0.92f, 0.88f, 0.82f, 1f));
+            ApplySprite(img, cardSprite, new Color(0.94f, 0.90f, 0.85f, 1f));
             Button b = btnObj.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             b.onClick.AddListener(action);
-            AddFullText(btnObj, symbol, 18, TextAnchor.MiddleCenter, DarkText, true);
+            AddFullText(btnObj, symbol, 20, TextAnchor.MiddleCenter, DarkText, true);
         }
 
         public void TogglePhone()
@@ -435,9 +505,12 @@ namespace VillaDelChef.UI
 
         private void RefreshBadge()
         {
-            if (phoneTabText == null) return;
             int ready = Shop != null ? Shop.ReadyParcelCount() : 0;
-            phoneTabText.text = ready > 0 ? "📱 TELÉFONO (" + ready + ")" : "📱 TELÉFONO";
+            if (phoneTabBadgeObj != null)
+            {
+                phoneTabBadgeObj.SetActive(ready > 0);
+                if (phoneTabBadgeText != null) phoneTabBadgeText.text = ready.ToString();
+            }
         }
 
         private void ClearContent()
@@ -457,36 +530,37 @@ namespace VillaDelChef.UI
         }
 
         // =========================================================================
-        // PANTALLA 1: INICIO DEL TELÉFONO (Mockup 'Inicio del teléfono')
+        // PANTALLA 1: INICIO DEL TELÉFONO (Mockup 2 Panel 2)
         // =========================================================================
         public void ShowHome()
         {
             BeginScreen(View.Inicio, "TELÉFONO");
 
             // 1. Tarjeta de Bienvenida: Logo 'Villa del Chef' + Subtítulo con alto contraste
-            RectTransform logoCard = AddCard("LogoCard", 68);
+            RectTransform logoCard = AddCard("LogoCard", 86);
             VerticalLayoutGroup lvlg = logoCard.gameObject.AddComponent<VerticalLayoutGroup>();
             lvlg.childAlignment = TextAnchor.MiddleCenter;
             lvlg.childControlWidth = true;
             lvlg.childControlHeight = true;
             lvlg.childForceExpandWidth = true;
             lvlg.childForceExpandHeight = false;
-            lvlg.spacing = 2;
-            lvlg.padding = new RectOffset(10, 10, 8, 8);
+            lvlg.spacing = 3;
+            lvlg.padding = new RectOffset(12, 12, 8, 8);
 
-            AddLabel(logoCard, "👨‍🍳 Villa del Chef", 22, TextAnchor.MiddleCenter, GoldenTitle, true, 30);
-            AddLabel(logoCard, "Tu restaurante, más cerca de ti.", 12, TextAnchor.MiddleCenter, DarkText, false, 20);
+            Text logoTxt = AddLabel(logoCard, "👨‍🍳 Villa del Chef", 26, TextAnchor.MiddleCenter, GoldenTitle, true, 36);
+            AddTextShadow(logoTxt, new Color(0.15f, 0.08f, 0.02f, 0.3f), new Vector2(1.5f, -1.5f));
+            AddLabel(logoCard, "Tu restaurante, más cerca de ti.", 15, TextAnchor.MiddleCenter, DarkText, false, 24);
 
             // 2. Cuadrícula de 5 Apps distribuidas ordenadamente en 2 filas completas
-            RectTransform gridContainer = AddCard("AppGridContainer", 232);
+            RectTransform gridContainer = AddCard("AppGridContainer", 260);
             VerticalLayoutGroup gvlg = gridContainer.gameObject.AddComponent<VerticalLayoutGroup>();
             gvlg.childAlignment = TextAnchor.MiddleCenter;
             gvlg.childControlWidth = true;
             gvlg.childControlHeight = false;
             gvlg.childForceExpandWidth = true;
             gvlg.childForceExpandHeight = false;
-            gvlg.spacing = 10;
-            gvlg.padding = new RectOffset(10, 10, 10, 10);
+            gvlg.spacing = 12;
+            gvlg.padding = new RectOffset(12, 12, 12, 12);
 
             // Fila 1: Tienda, Paquetes, Música (3 columnas)
             RectTransform row1 = NewUIObject("Row1_Apps", gridContainer).GetComponent<RectTransform>();
@@ -496,10 +570,10 @@ namespace VillaDelChef.UI
             r1hlg.childControlHeight = true;
             r1hlg.childForceExpandWidth = true;
             r1hlg.childForceExpandHeight = true;
-            r1hlg.spacing = 10;
+            r1hlg.spacing = 12;
             LayoutElement r1le = row1.gameObject.AddComponent<LayoutElement>();
-            r1le.minHeight = 100;
-            r1le.preferredHeight = 100;
+            r1le.minHeight = 114;
+            r1le.preferredHeight = 114;
 
             int readyParcels = Shop != null ? Shop.ReadyParcelCount() : 0;
             CreateAppTile(row1, "Tienda", iconShop, ShowShop, 0);
@@ -514,16 +588,16 @@ namespace VillaDelChef.UI
             r2hlg.childControlHeight = true;
             r2hlg.childForceExpandWidth = false;
             r2hlg.childForceExpandHeight = true;
-            r2hlg.spacing = 16;
+            r2hlg.spacing = 18;
             LayoutElement r2le = row2.gameObject.AddComponent<LayoutElement>();
-            r2le.minHeight = 100;
-            r2le.preferredHeight = 100;
+            r2le.minHeight = 114;
+            r2le.preferredHeight = 114;
 
-            CreateAppTile(row2, "Chat", iconChat, ShowChat, 0, 120f);
-            CreateAppTile(row2, "Mi perfil", iconProfile, ShowProfile, 0, 120f);
+            CreateAppTile(row2, "Chat", iconChat, ShowChat, 3, 136f);
+            CreateAppTile(row2, "Mi perfil", iconProfile, ShowProfile, 0, 136f);
 
-            // 3. Banner Casona con proporción cuidada y esquinas redondeadas
-            RectTransform bannerRow = AddCard("HomeBanner", 160);
+            // 3. Banner Casona con proporción cuidada y frase inspiradora del mockup
+            RectTransform bannerRow = AddCard("HomeBanner", 185);
             bannerRow.gameObject.AddComponent<RectMask2D>();
             RectTransform bImgObj = NewUIObject("BannerImg", bannerRow).GetComponent<RectTransform>();
             bImgObj.anchorMin = Vector2.zero;
@@ -533,17 +607,32 @@ namespace VillaDelChef.UI
             ApplySprite(bannerImg, homeBannerSprite, Color.white);
             bannerImg.preserveAspect = true;
 
+            // Frase cozy inscrita: "Buena comida, mejores historias"
+            RectTransform quoteObj = NewUIObject("QuoteBox", bannerRow).GetComponent<RectTransform>();
+            quoteObj.anchorMin = new Vector2(0f, 0f);
+            quoteObj.anchorMax = new Vector2(1f, 0.28f);
+            quoteObj.offsetMin = new Vector2(12f, 4f);
+            quoteObj.offsetMax = new Vector2(-12f, -4f);
+            Text quoteTxt = quoteObj.gameObject.AddComponent<Text>();
+            quoteTxt.font = uiFont;
+            quoteTxt.text = "“Buena comida, mejores historias”";
+            quoteTxt.fontSize = 15;
+            quoteTxt.alignment = TextAnchor.MiddleCenter;
+            quoteTxt.color = new Color(0.96f, 0.94f, 0.88f, 1f);
+            quoteTxt.fontStyle = FontStyle.Bold;
+            AddTextShadow(quoteTxt, new Color(0.1f, 0.08f, 0.05f, 0.9f), new Vector2(1.5f, -1.5f));
+
             // 4. Saldo actual en pie de página
             int coins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
-            AddInfoText("🪙 Monedas de la Villa: " + ChileanCurrency.Format(coins), 36);
+            AddInfoText("🪙 Monedas de la Villa: " + ChileanCurrency.Format(coins), 42);
         }
 
         private void CreateAppTile(Transform parent, string caption, Sprite icon, UnityAction click, int badgeCount = 0, float forcedWidth = 0f)
         {
             RectTransform tile = NewUIObject("Tile_" + caption, parent).GetComponent<RectTransform>();
             LayoutElement tle = tile.gameObject.AddComponent<LayoutElement>();
-            tle.minHeight = 98;
-            tle.preferredHeight = 98;
+            tle.minHeight = 112;
+            tle.preferredHeight = 112;
             if (forcedWidth > 0)
             {
                 tle.minWidth = forcedWidth;
@@ -551,29 +640,29 @@ namespace VillaDelChef.UI
             }
 
             Image bg = tile.gameObject.AddComponent<Image>();
-            ApplySprite(bg, cardSprite, new Color(0.99f, 0.97f, 0.94f, 1f));
+            ApplySprite(bg, cardSprite, new Color(0.99f, 0.98f, 0.96f, 1f));
             Button btn = tile.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
             btn.onClick.AddListener(click);
 
-            // Icono central
+            // Icono central (tamaño amplio y nítido)
             RectTransform irt = NewUIObject("Icon", tile).GetComponent<RectTransform>();
-            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.64f);
-            irt.sizeDelta = new Vector2(46, 46);
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.65f);
+            irt.sizeDelta = new Vector2(52, 52);
             Image img = irt.gameObject.AddComponent<Image>();
             ApplySprite(img, icon, Color.white);
             img.preserveAspect = true;
 
-            // Etiqueta de la app (anclada abajo, sin sobreescribir el icono)
+            // Etiqueta de la app (anclada abajo, tipografía legible)
             RectTransform ltr = NewUIObject("Label", tile).GetComponent<RectTransform>();
             ltr.anchorMin = new Vector2(0, 0);
-            ltr.anchorMax = new Vector2(1, 0.34f);
+            ltr.anchorMax = new Vector2(1, 0.35f);
             ltr.offsetMin = new Vector2(4, 4);
             ltr.offsetMax = new Vector2(-4, 0);
             Text label = ltr.gameObject.AddComponent<Text>();
             label.font = uiFont;
             label.text = caption;
-            label.fontSize = 13;
+            label.fontSize = 16;
             label.alignment = TextAnchor.MiddleCenter;
             label.color = DarkText;
             label.fontStyle = FontStyle.Bold;
@@ -584,37 +673,37 @@ namespace VillaDelChef.UI
             {
                 RectTransform badge = NewUIObject("Badge", tile).GetComponent<RectTransform>();
                 badge.anchorMin = badge.anchorMax = new Vector2(1f, 1f);
-                badge.anchoredPosition = new Vector2(-8f, -8f);
-                badge.sizeDelta = new Vector2(22, 22);
+                badge.anchoredPosition = new Vector2(-6f, -6f);
+                badge.sizeDelta = new Vector2(26, 26);
                 Image bImg = badge.gameObject.AddComponent<Image>();
-                bImg.color = new Color(0.9f, 0.18f, 0.18f, 1f);
-                AddFullText(badge, badgeCount.ToString(), 11, TextAnchor.MiddleCenter, Color.white, true);
+                bImg.color = new Color(0.92f, 0.18f, 0.18f, 1f);
+                AddFullText(badge, badgeCount.ToString(), 13, TextAnchor.MiddleCenter, Color.white, true);
             }
         }
 
         // =========================================================================
-        // PANTALLA 2: TIENDA ONLINE (Mockup 'Tienda online')
+        // PANTALLA 2: TIENDA ONLINE (Mockup 2 Panel 3 & Mockup 1 Panel 2)
         // =========================================================================
         public void ShowShop()
         {
-            BeginScreen(View.Tienda, "TIENDA");
+            BeginScreen(View.Tienda, "TIENDA ONLINE");
 
-            // Sección A — Encabezado y Saldo
+            // Sección A — Encabezado y Saldo de Monedas
             int coins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
-            RectTransform coinRow = AddCard("CoinHeader", 42);
-            AddLabel(coinRow, "🛒 Catálogo de Ingredientes", 15, TextAnchor.MiddleLeft, DarkText, true, 42);
+            RectTransform coinRow = AddCard("CoinHeader", 48);
+            AddLabel(coinRow, "🛒 Catálogo de Insumos", 17, TextAnchor.MiddleLeft, DarkText, true, 48);
             RectTransform coinPill = NewUIObject("CoinPill", coinRow).GetComponent<RectTransform>();
             coinPill.anchorMin = coinPill.anchorMax = new Vector2(1f, 0.5f);
-            coinPill.sizeDelta = new Vector2(130, 32);
+            coinPill.sizeDelta = new Vector2(145, 36);
             coinPill.anchoredPosition = new Vector2(-12, 0);
             Image cpImg = coinPill.gameObject.AddComponent<Image>();
             ApplySprite(cpImg, pillInactiveSprite, new Color(0.96f, 0.90f, 0.78f, 1f));
-            AddFullText(coinPill, "🪙 " + ChileanCurrency.Format(coins), 14, TextAnchor.MiddleCenter, DarkText, true);
+            AddFullText(coinPill, "🪙 " + ChileanCurrency.Format(coins), 16, TextAnchor.MiddleCenter, GoldenTitle, true);
 
-            // Sección B — Categorías Desplazables (6 categorías oficiales)
-            RectTransform categoryRow = AddCard("CategoryRow", 40);
+            // Sección B — Categorías Desplazables (6 categorías oficiales con píldora verde activa)
+            RectTransform categoryRow = AddCard("CategoryRow", 46);
             HorizontalLayoutGroup hlg = categoryRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 6;
+            hlg.spacing = 8;
             hlg.childControlWidth = true;
             hlg.childForceExpandWidth = true;
 
@@ -625,18 +714,18 @@ namespace VillaDelChef.UI
             CreateCategoryPill(categoryRow, ShopCategory.Semillas, "Semillas");
             CreateCategoryPill(categoryRow, ShopCategory.Decoracion, "Decoración");
 
-            AddInfoText("❄️ CADENA DE FRÍO: Carnes y verduras frescas se envían congeladas. Descongélalas en el Microondas en 1.4s.", 36);
+            AddInfoText("❄️ CADENA DE FRÍO: Carnes y verduras frescas se envían congeladas. Descongélalas en el Microondas en 1.4s.", 40);
 
-            // Sección C — Catálogo de Productos
+            // Sección C — Catálogo de Productos (2 columnas amplias y cómodas)
             EnsureShop();
             IReadOnlyList<IngredientSO> products = shop != null ? shop.GetCatalog() : Array.Empty<IngredientSO>();
             var filtered = FilterProducts(products, currentCategory);
 
             int rows = Mathf.CeilToInt(filtered.Count / 2f);
-            RectTransform prodGrid = AddCard("ProductGrid", rows * 148f + 16f);
+            RectTransform prodGrid = AddCard("ProductGrid", rows * 178f + 16f);
             GridLayoutGroup pglg = prodGrid.gameObject.AddComponent<GridLayoutGroup>();
-            pglg.cellSize = new Vector2(174, 140);
-            pglg.spacing = new Vector2(10, 8);
+            pglg.cellSize = new Vector2(212, 170);
+            pglg.spacing = new Vector2(12, 10);
             pglg.childAlignment = TextAnchor.UpperCenter;
 
             foreach (IngredientSO item in filtered.Take(24))
@@ -644,24 +733,23 @@ namespace VillaDelChef.UI
                 CreateProductCard(prodGrid, item);
             }
 
-            // Sección E — Modalidad de Entrega (Separada del catálogo)
-            AddInfoText("MODALIDAD DE ENTREGA:", 26);
-            RectTransform deliveryRow = AddCard("DeliveryOptions", 76);
+            // Sección D — Modalidad de Entrega (2 tarjetas de selección clara)
+            AddInfoText("MODO DE ENTREGA:", 30);
+            RectTransform deliveryRow = AddCard("DeliveryOptions", 86);
             HorizontalLayoutGroup dhlg = deliveryRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            dhlg.spacing = 10;
+            dhlg.spacing = 12;
             dhlg.childControlWidth = true;
             dhlg.childForceExpandWidth = true;
 
-            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Directo, "🛵 Entrega inmediata", "Al inventario (+25%)");
-            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Paquete, "📦 Enviar como paquete", "Llega en 120s (+5 🪙)");
+            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Directo, "🛵 Entrega inmediata", "Recibe los productos al instante (+25%)");
+            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Paquete, "📦 Enviar como paquete", "Llega al buzón de tu restaurante (120s)");
 
-            // Sección D — Compra y Selector de Cantidad
+            // Sección E — Compra y Selector de Cantidad
             if (selectedItem != null)
             {
-                // Selector de cantidad clamped entre 1 y MaxQuantity (20)
-                RectTransform qtyRow = AddCard("QtySelectorRow", 40);
+                RectTransform qtyRow = AddCard("QtySelectorRow", 46);
                 HorizontalLayoutGroup qhlg = qtyRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                qhlg.spacing = 6;
+                qhlg.spacing = 8;
                 qhlg.childControlWidth = true;
                 qhlg.childForceExpandWidth = true;
 
@@ -669,24 +757,24 @@ namespace VillaDelChef.UI
                 {
                     quantity = Mathf.Max(1, quantity - 1);
                     ShowShop();
-                }, new Color(0.85f, 0.4f, 0.35f, 1f));
+                }, new Color(0.85f, 0.38f, 0.32f, 1f), 38f);
 
-                CreateSmallPillButton(qtyRow, "1 un.", () => { quantity = 1; ShowShop(); }, quantity == 1 ? EmeraldGreen : MutedText);
-                CreateSmallPillButton(qtyRow, "5 un.", () => { quantity = 5; ShowShop(); }, quantity == 5 ? EmeraldGreen : MutedText);
-                CreateSmallPillButton(qtyRow, "10 un.", () => { quantity = 10; ShowShop(); }, quantity == 10 ? EmeraldGreen : MutedText);
+                CreateSmallPillButton(qtyRow, "1 un.", () => { quantity = 1; ShowShop(); }, quantity == 1 ? EmeraldGreen : MutedText, 38f);
+                CreateSmallPillButton(qtyRow, "5 un.", () => { quantity = 5; ShowShop(); }, quantity == 5 ? EmeraldGreen : MutedText, 38f);
+                CreateSmallPillButton(qtyRow, "10 un.", () => { quantity = 10; ShowShop(); }, quantity == 10 ? EmeraldGreen : MutedText, 38f);
 
                 CreateSmallPillButton(qtyRow, "+", () =>
                 {
                     quantity = Mathf.Min(PhoneShopPricing.MaxQuantity, quantity + 1);
                     ShowShop();
-                }, EmeraldGreen);
+                }, EmeraldGreen, 38f);
 
                 CreateSmallPillButton(qtyRow, "✕ Quitar", () =>
                 {
                     selectedItem = null;
                     quantity = 1;
                     ShowShop();
-                }, new Color(0.5f, 0.5f, 0.55f, 1f));
+                }, new Color(0.5f, 0.5f, 0.55f, 1f), 38f);
 
                 int total = CalculateTotal(selectedItem.buyPrice, quantity, currentDeliveryMode);
                 IngredientSO fVar = Shop != null ? Shop.GetFrozenDeliveryVariant(selectedItem) : null;
@@ -698,11 +786,11 @@ namespace VillaDelChef.UI
                 CreateButton(btnLabel, EmeraldGreen, () =>
                 {
                     ExecutePurchase(selectedItem, quantity, currentDeliveryMode);
-                }, 52);
+                }, 56);
             }
             else
             {
-                AddInfoText("Toca un ingrediente del catálogo para seleccionarlo y comprarlo.", 36);
+                AddInfoText("Toca un ingrediente del catálogo para seleccionarlo y comprarlo.", 40);
             }
         }
 
@@ -719,7 +807,8 @@ namespace VillaDelChef.UI
                 currentCategory = cat;
                 ShowShop();
             });
-            AddFullText(pill, caption, 12, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            Text pTxt = AddFullText(pill, caption, 15, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            if (active) AddTextShadow(pTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
 
         private void CreateProductCard(Transform parent, IngredientSO item)
@@ -727,7 +816,7 @@ namespace VillaDelChef.UI
             RectTransform card = NewUIObject("ProdCard_" + item.ingredientID, parent).GetComponent<RectTransform>();
             Image bg = card.gameObject.AddComponent<Image>();
             bool isSelected = selectedItem == item;
-            ApplySprite(bg, cardSprite, isSelected ? new Color(0.92f, 0.98f, 0.92f, 1f) : Color.white);
+            ApplySprite(bg, cardSprite, isSelected ? new Color(0.90f, 0.98f, 0.90f, 1f) : Color.white);
 
             Button cardBtn = card.gameObject.AddComponent<Button>();
             cardBtn.targetGraphic = bg;
@@ -740,8 +829,8 @@ namespace VillaDelChef.UI
 
             // Sprite del ingrediente
             RectTransform irt = NewUIObject("Icon", card).GetComponent<RectTransform>();
-            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.72f);
-            irt.sizeDelta = new Vector2(44, 44);
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.74f);
+            irt.sizeDelta = new Vector2(54, 54);
             Image img = irt.gameObject.AddComponent<Image>();
             ApplySprite(img, item.icon, Color.white);
             img.preserveAspect = true;
@@ -752,46 +841,47 @@ namespace VillaDelChef.UI
             {
                 RectTransform fBadge = NewUIObject("FrozenBadge", card).GetComponent<RectTransform>();
                 fBadge.anchorMin = fBadge.anchorMax = new Vector2(0.85f, 0.88f);
-                fBadge.sizeDelta = new Vector2(20, 20);
+                fBadge.sizeDelta = new Vector2(24, 24);
                 Image fbImg = fBadge.gameObject.AddComponent<Image>();
                 ApplySprite(fbImg, pillActiveSprite, new Color(0.18f, 0.65f, 0.95f, 0.95f));
-                AddFullText(fBadge, "❄️", 11, TextAnchor.MiddleCenter, Color.white);
+                AddFullText(fBadge, "❄️", 13, TextAnchor.MiddleCenter, Color.white);
             }
 
             // Nombre del producto
             RectTransform ntr = NewUIObject("Name", card).GetComponent<RectTransform>();
-            ntr.anchorMin = new Vector2(0.04f, 0.36f);
+            ntr.anchorMin = new Vector2(0.04f, 0.38f);
             ntr.anchorMax = new Vector2(0.96f, 0.54f);
             ntr.offsetMin = ntr.offsetMax = Vector2.zero;
             Text nameTxt = ntr.gameObject.AddComponent<Text>();
             nameTxt.font = uiFont;
             nameTxt.text = item.ingredientName;
-            nameTxt.fontSize = 12;
+            nameTxt.fontSize = 16;
             nameTxt.alignment = TextAnchor.MiddleCenter;
             nameTxt.color = DarkText;
             nameTxt.fontStyle = FontStyle.Bold;
 
             // Precio unitario
             RectTransform ptr = NewUIObject("Price", card).GetComponent<RectTransform>();
-            ptr.anchorMin = new Vector2(0.04f, 0.20f);
-            ptr.anchorMax = new Vector2(0.96f, 0.36f);
+            ptr.anchorMin = new Vector2(0.04f, 0.22f);
+            ptr.anchorMax = new Vector2(0.96f, 0.38f);
             ptr.offsetMin = ptr.offsetMax = Vector2.zero;
             Text priceTxt = ptr.gameObject.AddComponent<Text>();
             priceTxt.font = uiFont;
             priceTxt.text = "🪙 " + ChileanCurrency.Format(item.buyPrice);
-            priceTxt.fontSize = 11;
+            priceTxt.fontSize = 15;
             priceTxt.alignment = TextAnchor.MiddleCenter;
-            priceTxt.color = new Color(0.72f, 0.45f, 0.12f, 1f);
+            priceTxt.color = GoldenTitle;
             priceTxt.fontStyle = FontStyle.Bold;
 
-            // Botón inferior Agregar/Seleccionado
+            // Botón inferior Agregar / Seleccionado
             RectTransform addBtnObj = NewUIObject("AddBtn", card).GetComponent<RectTransform>();
-            addBtnObj.anchorMin = new Vector2(0.10f, 0.05f);
-            addBtnObj.anchorMax = new Vector2(0.90f, 0.20f);
+            addBtnObj.anchorMin = new Vector2(0.08f, 0.05f);
+            addBtnObj.anchorMax = new Vector2(0.92f, 0.20f);
             addBtnObj.offsetMin = addBtnObj.offsetMax = Vector2.zero;
             Image addImg = addBtnObj.gameObject.AddComponent<Image>();
             ApplySprite(addImg, pillActiveSprite, isSelected ? EmeraldGreenHover : EmeraldGreen);
-            AddFullText(addBtnObj, isSelected ? "✓ Seleccionado" : "+ Agregar", 11, TextAnchor.MiddleCenter, Color.white, true);
+            Text addTxt = AddFullText(addBtnObj, isSelected ? "✓ Seleccionado" : "+ Agregar", 14, TextAnchor.MiddleCenter, Color.white, true);
+            AddTextShadow(addTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
 
         private void CreateDeliveryOptionCard(Transform parent, PhoneDeliveryMode mode, string title, string sub)
@@ -799,7 +889,7 @@ namespace VillaDelChef.UI
             RectTransform card = NewUIObject("DelivCard_" + mode, parent).GetComponent<RectTransform>();
             Image bg = card.gameObject.AddComponent<Image>();
             bool active = currentDeliveryMode == mode;
-            ApplySprite(bg, cardSprite, active ? new Color(0.88f, 0.97f, 0.88f, 1f) : Color.white);
+            ApplySprite(bg, cardSprite, active ? new Color(0.88f, 0.98f, 0.90f, 1f) : Color.white);
             Button b = card.gameObject.AddComponent<Button>();
             b.targetGraphic = bg;
             b.onClick.AddListener(() =>
@@ -814,11 +904,11 @@ namespace VillaDelChef.UI
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
-            vlg.padding = new RectOffset(10, 10, 8, 8);
-            vlg.spacing = 2;
+            vlg.padding = new RectOffset(12, 12, 8, 8);
+            vlg.spacing = 3;
 
-            AddLabel(card, title, 13, TextAnchor.MiddleLeft, active ? EmeraldGreen : DarkText, true, 24);
-            AddLabel(card, sub, 11, TextAnchor.MiddleLeft, MutedText, false, 18);
+            AddLabel(card, title, 16, TextAnchor.MiddleLeft, active ? EmeraldGreen : DarkText, true, 26);
+            AddLabel(card, sub, 13, TextAnchor.MiddleLeft, MutedText, false, 20);
         }
 
         private List<IngredientSO> FilterProducts(IReadOnlyList<IngredientSO> list, ShopCategory cat)
@@ -849,7 +939,7 @@ namespace VillaDelChef.UI
         }
 
         // =========================================================================
-        // PANTALLA 3: PAQUETES Y ENTREGAS (Mockup 'Paquetes')
+        // PANTALLA 3: PAQUETES Y ENTREGAS (Mockup 1 Panel 3)
         // =========================================================================
         public void ShowPaquetes()
         {
@@ -861,7 +951,7 @@ namespace VillaDelChef.UI
 
             if (activeOrders.Count == 0)
             {
-                RectTransform emptyCard = AddCard("EmptyParcelsCard", 120);
+                RectTransform emptyCard = AddCard("EmptyParcelsCard", 140);
                 VerticalLayoutGroup evlg = emptyCard.gameObject.AddComponent<VerticalLayoutGroup>();
                 evlg.childAlignment = TextAnchor.MiddleCenter;
                 evlg.childControlWidth = true;
@@ -869,12 +959,12 @@ namespace VillaDelChef.UI
                 evlg.childForceExpandWidth = true;
                 evlg.childForceExpandHeight = false;
                 evlg.spacing = 8;
-                evlg.padding = new RectOffset(14, 14, 14, 14);
+                evlg.padding = new RectOffset(16, 16, 16, 16);
 
-                AddLabel(emptyCard, "📦 No tienes pedidos en camino.", 15, TextAnchor.MiddleCenter, DarkText, true, 26);
-                AddLabel(emptyCard, "Compra en la Tienda Online y tus ingredientes llegarán en paquete.", 12, TextAnchor.MiddleCenter, MutedText, false, 20);
+                AddLabel(emptyCard, "📦 No tienes pedidos en camino.", 17, TextAnchor.MiddleCenter, DarkText, true, 28);
+                AddLabel(emptyCard, "Compra en la Tienda Online y tus ingredientes llegarán en paquete.", 14, TextAnchor.MiddleCenter, MutedText, false, 22);
 
-                CreateButton("🛒 Ir a la Tienda Online", EmeraldGreen, ShowShop, 44);
+                CreateButton("🛒 Ir a la Tienda Online", EmeraldGreen, ShowShop, 48);
             }
             else
             {
@@ -889,44 +979,44 @@ namespace VillaDelChef.UI
             var delivered = orders.Where(o => o != null && o.status == PhoneOrderStatus.Entregado).Take(4).ToList();
             if (delivered.Count > 0)
             {
-                AddInfoText("HISTORIAL DE PEDIDOS ENTREGADOS:", 26);
+                AddInfoText("HISTORIAL DE PEDIDOS ENTREGADOS:", 28);
                 foreach (PhoneShopOrder done in delivered)
                 {
-                    RectTransform hCard = AddCard("Delivered_" + done.orderID, 44);
-                    AddLabel(hCard, $"✓ {done.quantity}x {done.itemName} (Recibido)", 12, TextAnchor.MiddleLeft, new Color(0.2f, 0.5f, 0.25f, 1f), false, 44);
+                    RectTransform hCard = AddCard("Delivered_" + done.orderID, 48);
+                    AddLabel(hCard, $"✓ {done.quantity}x {done.itemName} (Recibido)", 14, TextAnchor.MiddleLeft, new Color(0.2f, 0.5f, 0.25f, 1f), false, 48);
                 }
             }
         }
 
         private void CreateOrderCard(PhoneShopOrder order, long now)
         {
-            RectTransform card = AddCard("OrderCard_" + order.orderID, 100);
+            RectTransform card = AddCard("OrderCard_" + order.orderID, 115);
             VerticalLayoutGroup cvlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
             cvlg.childAlignment = TextAnchor.MiddleLeft;
             cvlg.childControlWidth = true;
             cvlg.childControlHeight = false;
             cvlg.childForceExpandWidth = true;
             cvlg.childForceExpandHeight = false;
-            cvlg.spacing = 4;
-            cvlg.padding = new RectOffset(12, 12, 10, 10);
+            cvlg.spacing = 6;
+            cvlg.padding = new RectOffset(14, 14, 12, 12);
 
             long remaining = Math.Max(0, order.availableAtUtc - now);
             bool isReady = remaining == 0;
 
             string title = $"📦 {order.quantity}x {order.itemName}";
-            AddLabel(card, title, 15, TextAnchor.MiddleLeft, DarkText, true, 24);
+            AddLabel(card, title, 17, TextAnchor.MiddleLeft, DarkText, true, 26);
 
             string statusText = isReady ? "✨ ¡Listo para retirar!" : $"⏳ Llegada estimada en: {remaining / 60:D2}:{remaining % 60:D2}";
-            AddLabel(card, statusText, 12, TextAnchor.MiddleLeft, isReady ? EmeraldGreen : WarmAmber, true, 20);
+            AddLabel(card, statusText, 14, TextAnchor.MiddleLeft, isReady ? EmeraldGreen : WarmAmber, true, 22);
 
             RectTransform actionsRow = NewUIObject("ActionsRow", card).GetComponent<RectTransform>();
             HorizontalLayoutGroup ahlg = actionsRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            ahlg.spacing = 8;
+            ahlg.spacing = 10;
             ahlg.childControlWidth = true;
             ahlg.childForceExpandWidth = true;
             LayoutElement ale = actionsRow.gameObject.AddComponent<LayoutElement>();
-            ale.minHeight = 36;
-            ale.preferredHeight = 36;
+            ale.minHeight = 40;
+            ale.preferredHeight = 40;
 
             if (isReady)
             {
@@ -938,7 +1028,7 @@ namespace VillaDelChef.UI
                         RefreshBadge();
                         ShowPaquetes();
                     }
-                }, EmeraldGreen);
+                }, EmeraldGreen, 40f);
             }
             else
             {
@@ -949,19 +1039,19 @@ namespace VillaDelChef.UI
                         SetStatus(msg);
                         ShowPaquetes();
                     }
-                }, new Color(0.92f, 0.55f, 0.2f, 1f));
+                }, new Color(0.92f, 0.55f, 0.2f, 1f), 40f);
             }
         }
 
         // =========================================================================
-        // PANTALLA 4: MÚSICA (Mockup 'Música' — Reconstrucción Limpia y Desacoplada)
+        // PANTALLA 4: MÚSICA (Mockup 2 Panel 4 & Mockup 1 Panel 4)
         // =========================================================================
         public void ShowMusic()
         {
             BeginScreen(View.Musica, "MÚSICA");
 
             // Selector de Proveedores de Música (Pills Superiores)
-            RectTransform tabRow = AddCard("MusicTabRow", 40);
+            RectTransform tabRow = AddCard("MusicTabRow", 46);
             HorizontalLayoutGroup hlg = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 8;
             hlg.childControlWidth = true;
@@ -974,15 +1064,15 @@ namespace VillaDelChef.UI
             if (currentMusicTab == MusicTab.Spotify)
             {
                 SpotifyRemoteBridge bridge = SpotifyRemoteBridge.Instance;
-                RectTransform playerCard = AddCard("SpotifyPlayerCard", 295, SpotifyDark);
+                RectTransform playerCard = AddCard("SpotifyPlayerCard", 330, SpotifyDark);
                 VerticalLayoutGroup pvlg = playerCard.gameObject.AddComponent<VerticalLayoutGroup>();
                 pvlg.childAlignment = TextAnchor.UpperCenter;
                 pvlg.childControlWidth = true;
                 pvlg.childControlHeight = false;
                 pvlg.childForceExpandWidth = true;
                 pvlg.childForceExpandHeight = false;
-                pvlg.spacing = 8;
-                pvlg.padding = new RectOffset(16, 16, 14, 14);
+                pvlg.spacing = 10;
+                pvlg.padding = new RectOffset(16, 16, 16, 16);
 
                 // 1. Cabecera del reproductor: Logo + Nombre + Estado Real
                 RectTransform spHeader = NewUIObject("SpHeader", playerCard).GetComponent<RectTransform>();
@@ -992,24 +1082,24 @@ namespace VillaDelChef.UI
                 shlg.childForceExpandWidth = false;
                 shlg.spacing = 10;
                 LayoutElement shle = spHeader.gameObject.AddComponent<LayoutElement>();
-                shle.minHeight = 32;
-                shle.preferredHeight = 32;
+                shle.minHeight = 34;
+                shle.preferredHeight = 34;
 
                 RectTransform logoObj = NewUIObject("Logo", spHeader).GetComponent<RectTransform>();
-                logoObj.sizeDelta = new Vector2(26, 26);
+                logoObj.sizeDelta = new Vector2(28, 28);
                 Image lImg = logoObj.gameObject.AddComponent<Image>();
                 ApplySprite(lImg, spotifyLogo, Color.white);
                 lImg.preserveAspect = true;
 
-                Text spTitle = AddLabel(spHeader, "Spotify", 16, TextAnchor.MiddleLeft, Color.white, true, 32);
-                spTitle.rectTransform.sizeDelta = new Vector2(160, 32);
+                Text spTitle = AddLabel(spHeader, "Spotify", 18, TextAnchor.MiddleLeft, Color.white, true, 34);
+                spTitle.rectTransform.sizeDelta = new Vector2(160, 34);
 
                 bool isConnected = bridge != null && bridge.State == SpotifyRemoteState.ActivoRemoto;
                 RectTransform badge = NewUIObject("Badge", spHeader).GetComponent<RectTransform>();
-                badge.sizeDelta = new Vector2(120, 24);
+                badge.sizeDelta = new Vector2(130, 26);
                 Image bImg = badge.gameObject.AddComponent<Image>();
-                ApplySprite(bImg, pillActiveSprite, isConnected ? new Color(0.12f, 0.55f, 0.25f, 0.9f) : new Color(0.55f, 0.45f, 0.15f, 0.9f));
-                AddFullText(badge, isConnected ? "Conectado ✓" : "Control Remoto", 11, TextAnchor.MiddleCenter, Color.white, true);
+                ApplySprite(bImg, pillActiveSprite, isConnected ? new Color(0.12f, 0.65f, 0.28f, 0.95f) : new Color(0.65f, 0.50f, 0.15f, 0.95f));
+                AddFullText(badge, isConnected ? "Vinculada ✓" : "Control Remoto", 13, TextAnchor.MiddleCenter, Color.white, true);
 
                 // 2. Metadata del Álbum y Título (Contenedor horizontal limpio)
                 RectTransform metaRow = NewUIObject("MetaRow", playerCard).GetComponent<RectTransform>();
@@ -1019,11 +1109,11 @@ namespace VillaDelChef.UI
                 mhlg.childForceExpandWidth = false;
                 mhlg.spacing = 14;
                 LayoutElement mle = metaRow.gameObject.AddComponent<LayoutElement>();
-                mle.minHeight = 72;
-                mle.preferredHeight = 72;
+                mle.minHeight = 80;
+                mle.preferredHeight = 80;
 
                 RectTransform albumObj = NewUIObject("AlbumCover", metaRow).GetComponent<RectTransform>();
-                albumObj.sizeDelta = new Vector2(70, 70);
+                albumObj.sizeDelta = new Vector2(76, 76);
                 Image aImg = albumObj.gameObject.AddComponent<Image>();
                 ApplySprite(aImg, albumCafeSprite, Color.white);
                 aImg.preserveAspect = true;
@@ -1035,19 +1125,19 @@ namespace VillaDelChef.UI
                 tvlg.childControlHeight = true;
                 tvlg.childForceExpandWidth = true;
                 tvlg.childForceExpandHeight = false;
-                tvlg.spacing = 2;
-                titlesCol.sizeDelta = new Vector2(230, 70);
+                tvlg.spacing = 3;
+                titlesCol.sizeDelta = new Vector2(230, 76);
 
-                AddLabel(titlesCol, "Café y Amigos", 16, TextAnchor.MiddleLeft, Color.white, true, 26);
-                AddLabel(titlesCol, "Banda de la Villa · Lista Oficial", 12, TextAnchor.MiddleLeft, new Color(0.8f, 0.82f, 0.85f, 1f), false, 20);
+                AddLabel(titlesCol, "Café y Amigos", 20, TextAnchor.MiddleLeft, Color.white, true, 28);
+                AddLabel(titlesCol, "Lista de restaurante Villa del Chef", 14, TextAnchor.MiddleLeft, new Color(0.8f, 0.82f, 0.85f, 1f), false, 22);
 
                 // 3. Barra de Progreso y Tiempos
                 RectTransform progBar = NewUIObject("ProgressBar", playerCard).GetComponent<RectTransform>();
                 Image pBg = progBar.gameObject.AddComponent<Image>();
                 pBg.color = new Color(0.25f, 0.28f, 0.32f, 1f);
                 LayoutElement pble = progBar.gameObject.AddComponent<LayoutElement>();
-                pble.minHeight = 6;
-                pble.preferredHeight = 6;
+                pble.minHeight = 8;
+                pble.preferredHeight = 8;
 
                 RectTransform fill = NewUIObject("Fill", progBar).GetComponent<RectTransform>();
                 fill.anchorMin = Vector2.zero;
@@ -1062,11 +1152,11 @@ namespace VillaDelChef.UI
                 thlg.childControlWidth = true;
                 thlg.childForceExpandWidth = true;
                 LayoutElement tle = timesRow.gameObject.AddComponent<LayoutElement>();
-                tle.minHeight = 18;
-                tle.preferredHeight = 18;
+                tle.minHeight = 20;
+                tle.preferredHeight = 20;
 
-                AddLabel(timesRow, "1:24", 11, TextAnchor.MiddleLeft, MutedText, false, 18);
-                AddLabel(timesRow, "3:52", 11, TextAnchor.MiddleRight, MutedText, false, 18);
+                AddLabel(timesRow, "1:24", 13, TextAnchor.MiddleLeft, MutedText, false, 20);
+                AddLabel(timesRow, "3:52", 13, TextAnchor.MiddleRight, MutedText, false, 20);
 
                 // 4. Fila de Controles Circulares de Reproducción
                 RectTransform controlsRow = NewUIObject("ControlsRow", playerCard).GetComponent<RectTransform>();
@@ -1074,37 +1164,37 @@ namespace VillaDelChef.UI
                 chlg.childAlignment = TextAnchor.MiddleCenter;
                 chlg.childControlWidth = false;
                 chlg.childForceExpandWidth = false;
-                chlg.spacing = 16;
+                chlg.spacing = 18;
                 LayoutElement cle = controlsRow.gameObject.AddComponent<LayoutElement>();
-                cle.minHeight = 54;
-                cle.preferredHeight = 54;
+                cle.minHeight = 58;
+                cle.preferredHeight = 58;
 
-                MakeCircleControl(controlsRow, "🔀", 34, () =>
+                MakeCircleControl(controlsRow, "🔀", 38, () =>
                 {
                     isShuffleActive = !isShuffleActive;
                     SetStatus(isShuffleActive ? "🔀 Modo aleatorio activado." : "🔀 Modo aleatorio desactivado.");
                     ShowMusic();
                 }, isShuffleActive);
 
-                MakeCircleControl(controlsRow, "⏮", 38, () =>
+                MakeCircleControl(controlsRow, "⏮", 42, () =>
                 {
                     bridge?.PreviousTrackRemote();
                     SetStatus("⏮ Pista anterior solicitada a Spotify.");
                 });
 
-                MakeCircleControl(controlsRow, bridge != null && bridge.IsPlaying ? "❚❚" : "▶", 50, () =>
+                MakeCircleControl(controlsRow, bridge != null && bridge.IsPlaying ? "❚❚" : "▶", 56, () =>
                 {
                     bridge?.TogglePlayPauseRemote();
                     ShowMusic();
                 }, true);
 
-                MakeCircleControl(controlsRow, "⏭", 38, () =>
+                MakeCircleControl(controlsRow, "⏭", 42, () =>
                 {
                     bridge?.NextTrackRemote();
                     SetStatus("⏭ Siguiente pista solicitada a Spotify.");
                 });
 
-                MakeCircleControl(controlsRow, "🔁", 34, () =>
+                MakeCircleControl(controlsRow, "🔁", 38, () =>
                 {
                     isRepeatActive = !isRepeatActive;
                     SetStatus(isRepeatActive ? "🔁 Modo repetición activado." : "🔁 Modo repetición desactivado.");
@@ -1112,109 +1202,109 @@ namespace VillaDelChef.UI
                 }, isRepeatActive);
 
                 // 5. Barra de Volumen
-                RectTransform volRow = AddCard("VolumeRow", 40);
+                RectTransform volRow = AddCard("VolumeRow", 46);
                 HorizontalLayoutGroup vhlg = volRow.gameObject.AddComponent<HorizontalLayoutGroup>();
                 vhlg.childAlignment = TextAnchor.MiddleCenter;
-                vhlg.spacing = 8;
-                vhlg.padding = new RectOffset(8, 8, 4, 4);
+                vhlg.spacing = 10;
+                vhlg.padding = new RectOffset(10, 10, 6, 6);
 
                 CreateSmallPillButton(volRow, "🔉 −", () =>
                 {
                     localVolume = Mathf.Max(0f, localVolume - 0.1f);
                     AudioListener.volume = localVolume;
                     ShowMusic();
-                }, EmeraldGreen);
+                }, EmeraldGreen, 36f);
 
                 int volPct = Mathf.RoundToInt(localVolume * 100f);
-                AddLabel(volRow, "Volumen: " + volPct + "%", 12, TextAnchor.MiddleCenter, DarkText, true, 32);
+                AddLabel(volRow, "Volumen: " + volPct + "%", 15, TextAnchor.MiddleCenter, DarkText, true, 36);
 
                 CreateSmallPillButton(volRow, "🔊 +", () =>
                 {
                     localVolume = Mathf.Min(1f, localVolume + 0.1f);
                     AudioListener.volume = localVolume;
                     ShowMusic();
-                }, EmeraldGreen);
+                }, EmeraldGreen, 36f);
 
-                CreateButton("📱 Abrir App Oficial de Spotify", SpotifyGreen, () => bridge?.LaunchSpotifyApp(), 46);
+                CreateButton("📱 Abrir App Oficial de Spotify", SpotifyGreen, () => bridge?.LaunchSpotifyApp(), 50);
             }
             else if (currentMusicTab == MusicTab.YouTube)
             {
-                RectTransform ytCard = AddCard("YouTubeCard", 170, new Color(0.12f, 0.12f, 0.14f, 1f));
+                RectTransform ytCard = AddCard("YouTubeCard", 190, new Color(0.12f, 0.12f, 0.14f, 1f));
                 VerticalLayoutGroup yvlg = ytCard.gameObject.AddComponent<VerticalLayoutGroup>();
                 yvlg.childAlignment = TextAnchor.MiddleCenter;
                 yvlg.childControlWidth = true;
                 yvlg.childControlHeight = false;
                 yvlg.childForceExpandWidth = true;
                 yvlg.childForceExpandHeight = false;
-                yvlg.spacing = 8;
-                yvlg.padding = new RectOffset(14, 14, 12, 12);
+                yvlg.spacing = 10;
+                yvlg.padding = new RectOffset(16, 16, 14, 14);
 
-                AddLabel(ytCard, "🔴 YouTube Music", 18, TextAnchor.MiddleCenter, Color.white, true, 28);
-                AddLabel(ytCard, "Acceso a listas de reproducción oficiales en YouTube Music.", 12, TextAnchor.MiddleCenter, new Color(0.85f, 0.85f, 0.85f, 1f), false, 24);
+                AddLabel(ytCard, "🔴 YouTube Music", 20, TextAnchor.MiddleCenter, Color.white, true, 32);
+                AddLabel(ytCard, "Acceso a listas de reproducción oficiales en YouTube Music.", 14, TextAnchor.MiddleCenter, new Color(0.85f, 0.85f, 0.85f, 1f), false, 24);
 
                 CreateButton("🔗 Abrir YouTube Music Oficial", new Color(0.85f, 0.15f, 0.15f, 1f), () =>
                 {
                     Application.OpenURL("https://music.youtube.com/");
-                }, 46);
+                }, 50);
             }
             else if (currentMusicTab == MusicTab.RadioLocal)
             {
                 CustomRadioManager radio = CustomRadioManager.Instance;
-                RectTransform rCard = AddCard("RadioCard", 200, CardBgLight);
+                RectTransform rCard = AddCard("RadioCard", 220, CardBgLight);
                 VerticalLayoutGroup rvlg = rCard.gameObject.AddComponent<VerticalLayoutGroup>();
                 rvlg.childAlignment = TextAnchor.MiddleCenter;
                 rvlg.childControlWidth = true;
                 rvlg.childControlHeight = false;
                 rvlg.childForceExpandWidth = true;
                 rvlg.childForceExpandHeight = false;
-                rvlg.spacing = 6;
-                rvlg.padding = new RectOffset(12, 12, 10, 10);
+                rvlg.spacing = 8;
+                rvlg.padding = new RectOffset(14, 14, 12, 12);
 
-                AddLabel(rCard, "📻 Radio Local (Archivos Propios)", 16, TextAnchor.MiddleCenter, DarkText, true, 26);
+                AddLabel(rCard, "📻 Radio Local (Archivos Propios)", 18, TextAnchor.MiddleCenter, DarkText, true, 28);
 
                 string status = radio != null && radio.IsPlaying
                     ? "▶ Sonando: " + radio.CurrentTrackTitle
                     : (radio != null && radio.TrackCount > 0 ? "Pistas listas: " + radio.TrackCount : "Carpeta vacía (0 canciones)");
-                AddLabel(rCard, status, 12, TextAnchor.MiddleCenter, EmeraldGreen, true, 22);
+                AddLabel(rCard, status, 14, TextAnchor.MiddleCenter, EmeraldGreen, true, 24);
 
                 RectTransform rCtrlRow = NewUIObject("RadioCtrlRow", rCard).GetComponent<RectTransform>();
                 HorizontalLayoutGroup rhlg = rCtrlRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                rhlg.spacing = 8;
+                rhlg.spacing = 10;
                 rhlg.childControlWidth = true;
                 rhlg.childForceExpandWidth = true;
                 LayoutElement rcle = rCtrlRow.gameObject.AddComponent<LayoutElement>();
-                rcle.minHeight = 36;
-                rcle.preferredHeight = 36;
+                rcle.minHeight = 40;
+                rcle.preferredHeight = 40;
 
                 CreateSmallPillButton(rCtrlRow, "⏮ Anterior", () =>
                 {
                     radio?.PreviousTrack();
                     ShowMusic();
-                }, new Color(0.25f, 0.35f, 0.45f, 1f));
+                }, new Color(0.25f, 0.35f, 0.45f, 1f), 38f);
 
                 CreateSmallPillButton(rCtrlRow, radio != null && radio.IsPlaying ? "❚❚ Pausar" : "▶ Play", () =>
                 {
                     radio?.TogglePlayPause();
                     ShowMusic();
-                }, EmeraldGreen);
+                }, EmeraldGreen, 38f);
 
                 CreateSmallPillButton(rCtrlRow, "⏭ Siguiente", () =>
                 {
                     radio?.NextTrack();
                     ShowMusic();
-                }, new Color(0.25f, 0.35f, 0.45f, 1f));
+                }, new Color(0.25f, 0.35f, 0.45f, 1f), 38f);
 
                 CreateButton("📂 Abrir Carpeta de Música (Pegar MP3/WAV)", WarmAmber, () =>
                 {
                     radio?.OpenMusicFolder();
                     SetStatus("Carpeta abierta en el explorador de Windows.");
-                }, 40);
+                }, 44);
 
                 CreateButton("🔄 Reescanear Archivos", new Color(0.4f, 0.5f, 0.6f, 1f), () =>
                 {
                     radio?.ScanTracks();
                     ShowMusic();
-                }, 38);
+                }, 42);
             }
         }
 
@@ -1231,7 +1321,8 @@ namespace VillaDelChef.UI
                 currentMusicTab = tab;
                 ShowMusic();
             });
-            AddFullText(pill, title, 13, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            Text tabTxt = AddFullText(pill, title, 15, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            if (active) AddTextShadow(tabTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
 
         private void MakeCircleControl(Transform parent, string sym, float size, UnityAction click, bool isHighlighted = false)
@@ -1251,14 +1342,14 @@ namespace VillaDelChef.UI
         }
 
         // =========================================================================
-        // PANTALLA 5: CHAT SOCIAL (Mockup 'Chat social')
+        // PANTALLA 5: CHAT SOCIAL (Mockup 2 Panel 5 & Mockup 1 Panel 5)
         // =========================================================================
         public void ShowChat()
         {
             BeginScreen(View.Chat, "CHAT SOCIAL");
 
             // Pestañas Superiores de Navegación Social
-            RectTransform subtabs = AddCard("SocialSubtabs", 38);
+            RectTransform subtabs = AddCard("SocialSubtabs", 44);
             HorizontalLayoutGroup hlg = subtabs.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 8;
             hlg.childControlWidth = true;
@@ -1279,9 +1370,9 @@ namespace VillaDelChef.UI
             if (currentChatSubtab == ChatSubtab.Conversaciones)
             {
                 // Barra Horizontal de Selección de Contactos
-                RectTransform contactsRow = AddCard("ContactsRow", 48);
+                RectTransform contactsRow = AddCard("ContactsRow", 52);
                 HorizontalLayoutGroup chlg = contactsRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                chlg.spacing = 6;
+                chlg.spacing = 8;
                 chlg.childControlWidth = true;
                 chlg.childForceExpandWidth = true;
 
@@ -1291,22 +1382,22 @@ namespace VillaDelChef.UI
                 CreateContactSelectorPill(contactsRow, "Don Mateo");
 
                 // Cabecera del Contacto Activo
-                RectTransform chatHeader = AddCard("ActiveChatHeader", 50);
+                RectTransform chatHeader = AddCard("ActiveChatHeader", 56);
                 HorizontalLayoutGroup hhlg = chatHeader.gameObject.AddComponent<HorizontalLayoutGroup>();
                 hhlg.childAlignment = TextAnchor.MiddleLeft;
                 hhlg.childControlWidth = false;
                 hhlg.childForceExpandWidth = false;
-                hhlg.spacing = 10;
-                hhlg.padding = new RectOffset(10, 10, 6, 6);
+                hhlg.spacing = 12;
+                hhlg.padding = new RectOffset(12, 12, 6, 6);
 
                 RectTransform avObj = NewUIObject("AvContact", chatHeader).GetComponent<RectTransform>();
-                avObj.sizeDelta = new Vector2(36, 36);
+                avObj.sizeDelta = new Vector2(42, 42);
                 Image asImg = avObj.gameObject.AddComponent<Image>();
                 ApplySprite(asImg, GetContactAvatar(activeChatContact), Color.white);
                 asImg.preserveAspect = true;
 
                 RectTransform infoCol = NewUIObject("InfoCol", chatHeader).GetComponent<RectTransform>();
-                infoCol.sizeDelta = new Vector2(240, 36);
+                infoCol.sizeDelta = new Vector2(250, 42);
                 VerticalLayoutGroup ivlg = infoCol.gameObject.AddComponent<VerticalLayoutGroup>();
                 ivlg.childAlignment = TextAnchor.MiddleLeft;
                 ivlg.childControlWidth = true;
@@ -1314,8 +1405,8 @@ namespace VillaDelChef.UI
                 ivlg.childForceExpandWidth = true;
                 ivlg.childForceExpandHeight = false;
 
-                AddLabel(infoCol, activeChatContact, 14, TextAnchor.MiddleLeft, DarkText, true, 20);
-                AddLabel(infoCol, "● En línea · Valle de Elqui", 11, TextAnchor.MiddleLeft, EmeraldGreen, false, 16);
+                AddLabel(infoCol, activeChatContact, 17, TextAnchor.MiddleLeft, DarkText, true, 22);
+                AddLabel(infoCol, "● En línea · Valle de Elqui", 13, TextAnchor.MiddleLeft, EmeraldGreen, false, 18);
 
                 // Mensajes Predeterminados del Contacto
                 ShowContactDefaultGreeting(activeChatContact);
@@ -1332,9 +1423,9 @@ namespace VillaDelChef.UI
                 }
 
                 // Fila de Reacciones Rápidas Interactivas
-                RectTransform quickRow = AddCard("QuickReactionsRow", 36);
+                RectTransform quickRow = AddCard("QuickReactionsRow", 42);
                 HorizontalLayoutGroup qhlg = quickRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                qhlg.spacing = 6;
+                qhlg.spacing = 8;
                 qhlg.childControlWidth = true;
                 qhlg.childForceExpandWidth = true;
 
@@ -1342,22 +1433,22 @@ namespace VillaDelChef.UI
                 {
                     Shop?.SaveLocalMessage("¡Hola " + activeChatContact + "! Qué bueno saber de ti.", activeChatContact, out _);
                     ShowChat();
-                }, SageLight);
+                }, SageLight, 36f);
 
                 CreateSmallPillButton(quickRow, "🍲 ¡Menú!", () =>
                 {
                     Shop?.SaveLocalMessage("¡Acabo de preparar un nuevo plato especial en la cocina!", activeChatContact, out _);
                     ShowChat();
-                }, SageLight);
+                }, SageLight, 36f);
 
                 CreateSmallPillButton(quickRow, "❤️ ¡Gracias!", () =>
                 {
                     Shop?.SaveLocalMessage("¡Muchas gracias por visitar Villa del Chef! Siempre bienvenido/a.", activeChatContact, out _);
                     ShowChat();
-                }, SageLight);
+                }, SageLight, 36f);
 
                 // Barra de Escritura de Mensajes (Composer)
-                RectTransform composer = AddCard("MessageComposer", 48);
+                RectTransform composer = AddCard("MessageComposer", 54);
                 InputField input = AddInputField(composer, "Escribe un mensaje...");
 
                 input.onEndEdit.AddListener((val) =>
@@ -1371,8 +1462,8 @@ namespace VillaDelChef.UI
 
                 RectTransform sendBtn = NewUIObject("SendBtn", composer).GetComponent<RectTransform>();
                 sendBtn.anchorMin = sendBtn.anchorMax = new Vector2(1f, 0.5f);
-                sendBtn.sizeDelta = new Vector2(40, 36);
-                sendBtn.anchoredPosition = new Vector2(-20, 0);
+                sendBtn.sizeDelta = new Vector2(44, 40);
+                sendBtn.anchoredPosition = new Vector2(-22, 0);
                 Image sImg = sendBtn.gameObject.AddComponent<Image>();
                 ApplySprite(sImg, pillActiveSprite, EmeraldGreen);
                 Button sb = sendBtn.gameObject.AddComponent<Button>();
@@ -1385,7 +1476,7 @@ namespace VillaDelChef.UI
                         ShowChat();
                     }
                 });
-                AddFullText(sendBtn, "➤", 16, TextAnchor.MiddleCenter, Color.white, true);
+                AddFullText(sendBtn, "➤", 18, TextAnchor.MiddleCenter, Color.white, true);
             }
             else
             {
@@ -1410,7 +1501,8 @@ namespace VillaDelChef.UI
                 activeChatContact = contact;
                 ShowChat();
             });
-            AddFullText(pill, contact, 11, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            Text cTxt = AddFullText(pill, contact, 14, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            if (active) AddTextShadow(cTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
 
         private Sprite GetContactAvatar(string contact)
@@ -1445,15 +1537,15 @@ namespace VillaDelChef.UI
 
         private void CreateChatBubble(string text, bool incoming)
         {
-            RectTransform row = AddCard(incoming ? "BubbleIn" : "BubbleOut", 52, incoming ? ScreenCreamColor : SageLight, incoming ? bubbleInSprite : bubbleOutSprite);
+            RectTransform row = AddCard(incoming ? "BubbleIn" : "BubbleOut", 58, incoming ? ScreenCreamColor : SageLight, incoming ? bubbleInSprite : bubbleOutSprite);
             HorizontalLayoutGroup hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = incoming ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
             hlg.childControlWidth = false;
             hlg.childForceExpandWidth = false;
-            hlg.padding = new RectOffset(12, 12, 6, 6);
+            hlg.padding = new RectOffset(14, 14, 8, 8);
 
-            Text label = AddLabel(row, text, 12, incoming ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight, DarkText, false, 40);
-            label.rectTransform.sizeDelta = new Vector2(320, 40);
+            Text label = AddLabel(row, text, 15, incoming ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight, DarkText, false, 44);
+            label.rectTransform.sizeDelta = new Vector2(340, 44);
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
@@ -1465,27 +1557,28 @@ namespace VillaDelChef.UI
             Button b = pill.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             b.onClick.AddListener(click);
-            AddFullText(pill, title, 13, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            Text sTxt = AddFullText(pill, title, 15, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            if (active) AddTextShadow(sTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
 
         private void CreateFriendDirectoryCard(string name, string role, string location, Sprite avatar)
         {
-            RectTransform card = AddCard("Friend_" + name, 64);
+            RectTransform card = AddCard("Friend_" + name, 72);
             HorizontalLayoutGroup hlg = card.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleLeft;
             hlg.childControlWidth = false;
             hlg.childForceExpandWidth = false;
-            hlg.spacing = 10;
-            hlg.padding = new RectOffset(10, 10, 6, 6);
+            hlg.spacing = 12;
+            hlg.padding = new RectOffset(12, 12, 8, 8);
 
             RectTransform av = NewUIObject("Avatar", card).GetComponent<RectTransform>();
-            av.sizeDelta = new Vector2(44, 44);
+            av.sizeDelta = new Vector2(48, 48);
             Image avImg = av.gameObject.AddComponent<Image>();
             ApplySprite(avImg, avatar, Color.white);
             avImg.preserveAspect = true;
 
             RectTransform col = NewUIObject("Col", card).GetComponent<RectTransform>();
-            col.sizeDelta = new Vector2(200, 48);
+            col.sizeDelta = new Vector2(210, 52);
             VerticalLayoutGroup vlg = col.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.MiddleLeft;
             vlg.childControlWidth = true;
@@ -1494,15 +1587,15 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.spacing = 2;
 
-            AddLabel(col, name, 14, TextAnchor.MiddleLeft, DarkText, true, 22);
-            AddLabel(col, role + " · " + location, 11, TextAnchor.MiddleLeft, MutedText, false, 18);
+            AddLabel(col, name, 16, TextAnchor.MiddleLeft, DarkText, true, 24);
+            AddLabel(col, role + " · " + location, 13, TextAnchor.MiddleLeft, MutedText, false, 20);
 
             CreateSmallPillButton(card, "💬 Chat", () =>
             {
                 activeChatContact = name;
                 currentChatSubtab = ChatSubtab.Conversaciones;
                 ShowChat();
-            }, EmeraldGreen, 34);
+            }, EmeraldGreen, 38f);
         }
 
         // =========================================================================
@@ -1517,16 +1610,16 @@ namespace VillaDelChef.UI
             CharacterSO playerSO = !string.IsNullOrEmpty(charId) ? Resources.Load<CharacterSO>("Characters/" + charId) : null;
             string playerName = playerSO != null ? playerSO.displayName : (SaveManager.Instance?.SaveData?.playerName ?? "Chef Principal");
 
-            RectTransform profCard = AddCard("ProfileHeroCard", 110, CardBgLight);
+            RectTransform profCard = AddCard("ProfileHeroCard", 120, CardBgLight);
             HorizontalLayoutGroup hlg = profCard.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.childAlignment = TextAnchor.MiddleLeft;
             hlg.childControlWidth = false;
             hlg.childForceExpandWidth = false;
-            hlg.spacing = 14;
-            hlg.padding = new RectOffset(14, 14, 10, 10);
+            hlg.spacing = 16;
+            hlg.padding = new RectOffset(16, 16, 12, 12);
 
             RectTransform avObj = NewUIObject("ChefAvatar", profCard).GetComponent<RectTransform>();
-            avObj.sizeDelta = new Vector2(76, 76);
+            avObj.sizeDelta = new Vector2(82, 82);
             Image aImg = avObj.gameObject.AddComponent<Image>();
             Sprite profSprite = (playerSO != null && playerSO.normalMovementSprites != null && playerSO.normalMovementSprites.Length > 0)
                 ? playerSO.normalMovementSprites[0]
@@ -1535,20 +1628,20 @@ namespace VillaDelChef.UI
             aImg.preserveAspect = true;
 
             RectTransform col = NewUIObject("MetaCol", profCard).GetComponent<RectTransform>();
-            col.sizeDelta = new Vector2(230, 80);
+            col.sizeDelta = new Vector2(240, 84);
             VerticalLayoutGroup vlg = col.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.MiddleLeft;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
-            vlg.spacing = 2;
+            vlg.spacing = 3;
 
-            AddLabel(col, playerName, 18, TextAnchor.MiddleLeft, DarkText, true, 26);
-            AddLabel(col, activeChefTitle, 12, TextAnchor.MiddleLeft, WarmAmber, true, 20);
+            AddLabel(col, playerName, 20, TextAnchor.MiddleLeft, DarkText, true, 28);
+            AddLabel(col, activeChefTitle, 14, TextAnchor.MiddleLeft, WarmAmber, true, 22);
 
             int level = ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentLevel : 1;
-            AddLabel(col, $"Restaurante Nivel {level} · Vicuña, Chile", 11, TextAnchor.MiddleLeft, MutedText, false, 18);
+            AddLabel(col, $"Restaurante Nivel {level} · Vicuña, Chile", 13, TextAnchor.MiddleLeft, MutedText, false, 20);
 
             // Botón interactivo para alternar títulos de chef
             CreateButton("🎖️ Cambiar Título Honorífico", WarmAmber, () =>
@@ -1564,12 +1657,12 @@ namespace VillaDelChef.UI
                 activeChefTitle = titles[(idx + 1) % titles.Length];
                 SetStatus("Nuevo título adoptado: " + activeChefTitle);
                 ShowProfile();
-            }, 38);
+            }, 44);
 
             // Accesos directos a otras aplicaciones
-            CreateButton("📦 Ver Mis Pedidos en Camino", new Color(0.25f, 0.45f, 0.65f, 1f), ShowPaquetes, 40);
-            CreateButton("🎵 Administrar Música del Restaurante", SpotifyGreen, ShowMusic, 40);
-            CreateButton("🛒 Abastecerse en la Tienda Online", EmeraldGreen, ShowShop, 40);
+            CreateButton("📦 Ver Mis Pedidos en Camino", new Color(0.25f, 0.45f, 0.65f, 1f), ShowPaquetes, 46);
+            CreateButton("🎵 Administrar Música del Restaurante", SpotifyGreen, ShowMusic, 46);
+            CreateButton("🛒 Abastecerse en la Tienda Online", EmeraldGreen, ShowShop, 46);
         }
 
         // =========================================================================
@@ -1631,9 +1724,9 @@ namespace VillaDelChef.UI
             RectTransform row = AddCard("InfoText", height);
             VerticalLayoutGroup vlg = row.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.MiddleCenter;
-            vlg.padding = new RectOffset(10, 10, 4, 4);
+            vlg.padding = new RectOffset(12, 12, 4, 4);
 
-            Text label = AddLabel(row, text, 12, TextAnchor.MiddleCenter, MutedText, false, height - 8);
+            Text label = AddLabel(row, text, 14, TextAnchor.MiddleCenter, MutedText, false, height - 8);
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
@@ -1645,10 +1738,11 @@ namespace VillaDelChef.UI
             Button b = btnCard.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             b.onClick.AddListener(click);
-            AddFullText(btnCard, caption, 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text bTxt = AddFullText(btnCard, caption, 17, TextAnchor.MiddleCenter, Color.white, true);
+            AddTextShadow(bTxt, new Color(0.08f, 0.16f, 0.08f, 0.65f), new Vector2(1.2f, -1.2f));
         }
 
-        private void CreateSmallPillButton(Transform parent, string label, UnityAction action, Color color, float height = 34f)
+        private void CreateSmallPillButton(Transform parent, string label, UnityAction action, Color color, float height = 38f)
         {
             RectTransform pill = NewUIObject("PillBtn_" + label, parent).GetComponent<RectTransform>();
             LayoutElement le = pill.gameObject.AddComponent<LayoutElement>();
@@ -1660,7 +1754,8 @@ namespace VillaDelChef.UI
             Button b = pill.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             b.onClick.AddListener(action);
-            AddFullText(pill, label, 12, TextAnchor.MiddleCenter, Color.white, true);
+            Text pTxt = AddFullText(pill, label, 14, TextAnchor.MiddleCenter, Color.white, true);
+            AddTextShadow(pTxt, new Color(0.08f, 0.16f, 0.08f, 0.65f), new Vector2(1f, -1f));
         }
 
         private InputField AddInputField(RectTransform parent, string placeholder)
@@ -1674,18 +1769,27 @@ namespace VillaDelChef.UI
             ApplySprite(bg, cardSprite, Color.white);
 
             InputField input = row.gameObject.AddComponent<InputField>();
-            Text text = AddFullText(row, "", 13, TextAnchor.MiddleLeft, DarkText);
-            text.rectTransform.offsetMin = new Vector2(10, 0);
-            text.rectTransform.offsetMax = new Vector2(-10, 0);
+            Text text = AddFullText(row, "", 15, TextAnchor.MiddleLeft, DarkText);
+            text.rectTransform.offsetMin = new Vector2(12, 0);
+            text.rectTransform.offsetMax = new Vector2(-12, 0);
 
-            Text hint = AddFullText(row, placeholder, 12, TextAnchor.MiddleLeft, MutedText);
-            hint.rectTransform.offsetMin = new Vector2(10, 0);
-            hint.rectTransform.offsetMax = new Vector2(-10, 0);
+            Text hint = AddFullText(row, placeholder, 14, TextAnchor.MiddleLeft, MutedText);
+            hint.rectTransform.offsetMin = new Vector2(12, 0);
+            hint.rectTransform.offsetMax = new Vector2(-12, 0);
 
             input.textComponent = text;
             input.placeholder = hint;
             input.characterLimit = 160;
             return input;
+        }
+
+        private static void AddTextShadow(Text text, Color shadowColor, Vector2 distance)
+        {
+            if (text == null) return;
+            Shadow s = text.gameObject.GetComponent<Shadow>() ?? text.gameObject.AddComponent<Shadow>();
+            s.effectColor = shadowColor;
+            s.effectDistance = distance;
+            s.useGraphicAlpha = true;
         }
 
         private static GameObject NewUIObject(string name, Transform parent)

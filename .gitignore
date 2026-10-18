@@ -120,6 +120,7 @@ __pycache__/
 
 # Agent runtime cache and scratch archives
 .gravitas/
+.agents/
 _Drop_Archive/
 *.zip
 *.zip.meta

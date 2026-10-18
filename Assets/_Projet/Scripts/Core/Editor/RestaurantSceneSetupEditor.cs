@@ -94,6 +94,212 @@ namespace VillaDelChef.EditorTools
             Debug.Log("[RestaurantSceneSetupEditor] ¡ClockWidget_TopRight anclado con éxito a la derecha del TopBar!");
         }
 
+        [MenuItem("Tools/Villa del Chef/Abrir Escena del Restaurante (02_Restaurant)", false, -10)]
+        public static void OpenRestaurantSceneInEditor()
+        {
+            string scenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                var sceneView = SceneView.lastActiveSceneView;
+                if (sceneView != null) sceneView.Focus();
+                Debug.Log("<color=green><b>[Villa del Chef] ¡Escena 02_Restaurant abierta en el Editor con éxito!</b></color>");
+            }
+        }
+
+        [MenuItem("Tools/Villa del Chef/UI/Adaptar Canvas a Cámara (Screen Space Camera)", false, 50)]
+        public static void AdaptCanvasToCameraInActiveScene()
+        {
+            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            if (canvas == null)
+            {
+                Debug.LogWarning("[RestaurantSceneSetupEditor] No se encontró ningún Canvas en la escena activa.");
+                return;
+            }
+
+            Camera mainCam = Camera.main ?? Object.FindAnyObjectByType<Camera>();
+            if (mainCam == null)
+            {
+                Debug.LogWarning("[RestaurantSceneSetupEditor] No se encontró ninguna Cámara en la escena activa.");
+                return;
+            }
+
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = mainCam;
+            canvas.planeDistance = 10f;
+            canvas.sortingOrder = 100;
+            EditorUtility.SetDirty(canvas);
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log("<color=green><b>[Villa del Chef] ¡Canvas adaptado exitosamente a ScreenSpaceCamera! Ahora la UI enmarca directamente la cámara y el restaurante en la vista de Escena.</b></color>");
+        }
+
+        [MenuItem("Tools/Villa del Chef/UI/Actualizar y Embellecer Interfaz (HD 3D)", false, 40)]
+        public static void UpgradeAndBeautifyHUD()
+        {
+            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            if (canvas == null)
+            {
+                Debug.LogWarning("[RestaurantSceneSetupEditor] No se encontró Canvas en la escena activa.");
+                return;
+            }
+
+            // 1. Asegurar ScreenSpaceCamera y 3x DPI de fuentes
+            Camera mainCam = Camera.main ?? Object.FindAnyObjectByType<Camera>();
+            if (mainCam != null)
+            {
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = mainCam;
+                canvas.planeDistance = 10f;
+                canvas.sortingOrder = 100;
+            }
+
+            CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
+            if (scaler != null)
+            {
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1920, 1080);
+                scaler.matchWidthOrHeight = 0.5f;
+                scaler.dynamicPixelsPerUnit = 3f;
+                scaler.referencePixelsPerUnit = 100f;
+            }
+
+            // 2. Sprites HD 3D
+            Sprite topBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_topbar_wood_plaque.png");
+            Sprite pillSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_badge_pill_wood.png");
+            Sprite starIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Icons/ui_icon_star_3d.png");
+            Sprite coinIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Icons/ui_icon_coin_3d.png");
+            Sprite heartIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Icons/ui_icon_heart_3d.png");
+            Sprite btnClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_status_closed.png");
+            Sprite btnStaffSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_staff_crest.png");
+            Sprite sideBtnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_action_sidebar.png");
+
+            // 3. Reconstruir TopBar
+            Transform topBarTr = canvas.transform.Find("SafeAreaContainer/HUD/TopBar") ?? canvas.transform.Find("HUD/TopBar");
+            HUDController hud = Object.FindAnyObjectByType<HUDController>();
+            if (topBarTr != null && hud != null)
+            {
+                Image topBarImg = topBarTr.GetComponent<Image>();
+                if (topBarImg != null && topBarSprite != null)
+                {
+                    topBarImg.sprite = topBarSprite;
+                    topBarImg.type = Image.Type.Sliced;
+                    topBarImg.color = Color.white;
+                }
+
+                // Destruir badges antiguos para recrearlos en HD
+                Transform oldLevel = topBarTr.Find("LevelBadge") ?? topBarTr.Find("LevelText");
+                if (oldLevel != null) Object.DestroyImmediate(oldLevel.gameObject);
+
+                Transform oldCoins = topBarTr.Find("CoinsBadge") ?? topBarTr.Find("CoinsText");
+                if (oldCoins != null) Object.DestroyImmediate(oldCoins.gameObject);
+
+                Transform oldRep = topBarTr.Find("RepBadge") ?? topBarTr.Find("RepText");
+                if (oldRep != null) Object.DestroyImmediate(oldRep.gameObject);
+
+                var levelBadge = CreatePillBadge(topBarTr.gameObject, "LevelBadge", starIcon, "Nivel 1", new Vector2(16f, 0f), new Vector2(150f, 48f), new Color(1f, 0.94f, 0.65f), pillSprite);
+                hud.levelText = levelBadge.labelText;
+
+                var coinsBadge = CreatePillBadge(topBarTr.gameObject, "CoinsBadge", coinIcon, "$ 250", new Vector2(372f, 0f), new Vector2(160f, 48f), new Color(1f, 0.92f, 0.55f), pillSprite);
+                hud.coinsText = coinsBadge.labelText;
+
+                var repBadge = CreatePillBadge(topBarTr.gameObject, "RepBadge", heartIcon, "10", new Vector2(544f, 0f), new Vector2(115f, 48f), new Color(1f, 0.65f, 0.72f), pillSprite);
+                hud.reputationText = repBadge.labelText;
+
+                // Botón CERRADO / ABIERTO
+                if (hud.openCloseButton != null)
+                {
+                    var img = hud.openCloseButton.GetComponent<Image>();
+                    if (img != null && btnClosedSprite != null) { img.sprite = btnClosedSprite; img.type = Image.Type.Sliced; img.color = Color.white; }
+                    var rt = hud.openCloseButton.GetComponent<RectTransform>();
+                    rt.sizeDelta = new Vector2(135f, 46f);
+                    rt.anchoredPosition = new Vector2(675f, 0f);
+                    if (hud.openCloseText != null) { hud.openCloseText.text = "CERRADO"; hud.openCloseText.fontSize = 18; hud.openCloseText.font = UIFontHelper.GetCozyFont(); }
+                }
+
+                // Botón PERSONAL
+                if (hud.staffButton != null)
+                {
+                    var img = hud.staffButton.GetComponent<Image>();
+                    if (img != null && btnStaffSprite != null) { img.sprite = btnStaffSprite; img.type = Image.Type.Sliced; img.color = Color.white; }
+                    var rt = hud.staffButton.GetComponent<RectTransform>();
+                    rt.sizeDelta = new Vector2(140f, 46f);
+                    rt.anchoredPosition = new Vector2(825f, 0f);
+                    var txt = hud.staffButton.GetComponentInChildren<Text>();
+                    if (txt != null) { txt.text = "PERSONAL"; txt.fontSize = 17; txt.font = UIFontHelper.GetCozyFont(); }
+                }
+
+                // Slider XP HD
+                Transform sliderTr = topBarTr.Find("XPSlider");
+                if (sliderTr != null)
+                {
+                    Sprite xpBg = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_xp_bar_bg.png");
+                    Sprite xpFill = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_xp_bar_fill.png");
+                    Image bg = sliderTr.Find("Background")?.GetComponent<Image>();
+                    if (bg != null && xpBg != null) { bg.sprite = xpBg; bg.type = Image.Type.Sliced; bg.color = Color.white; }
+                    Image fill = sliderTr.Find("Fill Area/Fill")?.GetComponent<Image>();
+                    if (fill != null && xpFill != null) { fill.sprite = xpFill; fill.type = Image.Type.Sliced; fill.color = Color.white; }
+                    Text xpT = sliderTr.Find("XPText")?.GetComponent<Text>();
+                    if (xpT != null) { xpT.font = UIFontHelper.GetCozyFont(); xpT.fontSize = 13; }
+                }
+
+                // Botones SideBar
+                Transform sideBarTr = canvas.transform.Find("SafeAreaContainer/HUD/SideBar") ?? canvas.transform.Find("HUD/SideBar");
+                if (sideBarTr != null && sideBtnSprite != null)
+                {
+                    foreach (var btn in sideBarTr.GetComponentsInChildren<Button>(true))
+                    {
+                        var img = btn.GetComponent<Image>();
+                        if (img != null) { img.sprite = sideBtnSprite; img.type = Image.Type.Sliced; img.color = Color.white; }
+                        var txt = btn.GetComponentInChildren<Text>();
+                        if (txt != null) { txt.font = UIFontHelper.GetCozyFont(); txt.fontSize = 18; txt.color = new Color(1f, 0.96f, 0.88f); }
+                    }
+                }
+            }
+
+            // 4. Actualizar todos los Text de la escena completa a Fredoka-Bold con sombras
+            Font cozy = UIFontHelper.GetCozyFont();
+            Text[] allTexts = Object.FindObjectsByType<Text>(FindObjectsInactive.Include);
+            foreach (var t in allTexts)
+            {
+                if (t != null)
+                {
+                    t.font = cozy;
+                    if (t.GetComponent<Shadow>() == null)
+                    {
+                        var s = t.gameObject.AddComponent<Shadow>();
+                        s.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+                        s.effectDistance = new Vector2(1.5f, -1.5f);
+                        s.useGraphicAlpha = true;
+                    }
+                }
+            }
+
+            // 5. Inicializar o Embellecer Teléfono Móvil en la Escena
+            SetupPhoneInSceneMenu();
+
+            EditorUtility.SetDirty(canvas);
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log($"<color=green><b>[Villa del Chef] ¡Interfaz embellecida a HD 3D con éxito! {allTexts.Length} textos actualizados con Fredoka-Bold y sombras direccionales.</b></color>");
+        }
+
+        [MenuItem("Tools/Villa del Chef/UI/Instanciar o Previsualizar Teléfono en Escena", false, 42)]
+        public static void SetupPhoneInSceneMenu()
+        {
+            var existingPhone = Object.FindAnyObjectByType<PhoneUIController>();
+            if (existingPhone == null)
+            {
+                var phoneGO = new GameObject("VillaPhone_Runtime");
+                phoneGO.AddComponent<VillaDelChef.Phone.PhoneShopService>();
+                phoneGO.AddComponent<VillaDelChef.Phone.CustomRadioManager>();
+                phoneGO.AddComponent<VillaDelChef.Phone.SpotifyRemoteBridge>();
+                existingPhone = phoneGO.AddComponent<PhoneUIController>();
+                Undo.RegisterCreatedObjectUndo(phoneGO, "Instantiate VillaPhone");
+            }
+            existingPhone.EnsureUIBuilt();
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Debug.Log("<color=green><b>[Villa del Chef] ¡Teléfono de la Villa instanciado en la escena! Ahora puedes previsualizar y editar el Teléfono directamente en el Editor.</b></color>");
+        }
+
         [MenuItem("Tools/Villa del Chef/Setup ALL Scenes (Boot, Menu, Restaurant, Prologue)", false, 0)]
         public static void SetupAllScenes()
         {
@@ -303,26 +509,31 @@ namespace VillaDelChef.EditorTools
             camGO.AddComponent<AudioListener>();
             CameraController2D camCtrl = camGO.AddComponent<CameraController2D>();
             camCtrl.targetCamera = cam;
-            camCtrl.defaultZoom = 8.5f;
             camCtrl.minBounds = new Vector2(-25f, -18f);
-            camCtrl.maxBounds = new Vector2(25f, 25f);
+            camCtrl.maxBounds = new Vector2(70f, 45f);
 
-            // 3. Setup World Scenery Background
+            // 3. Setup World Scenery Background & Complete City of Vicuña
             SetupWorldBackground();
+            VicunaCityBuilderEditor.ReconstructCityInScene();
 
             // 4. Setup EventSystem
             GameObject eventSystemGO = new GameObject("EventSystem");
             eventSystemGO.AddComponent<EventSystem>();
             eventSystemGO.AddComponent<StandaloneInputModule>();
 
-            // 5. Setup Canvas
+            // 5. Setup Canvas (ScreenSpaceCamera vinculada a la cámara para que en la vista Scene enmarque el restaurante y no sea una caja gigante de 1920)
             GameObject canvasGO = new GameObject("Canvas");
             Canvas canvas = canvasGO.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 10f;
+            canvas.sortingOrder = 100;
             CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
+            scaler.dynamicPixelsPerUnit = 3f; // 300% DPI en rasterizado de texto: nitidez cristalina
+            scaler.referencePixelsPerUnit = 100f;
             canvasGO.AddComponent<GraphicRaycaster>();
 
             // Safe Area Root
@@ -345,10 +556,19 @@ namespace VillaDelChef.EditorTools
             hudRT.offsetMax = Vector2.zero;
             HUDController hud = hudGO.AddComponent<HUDController>();
 
-            // Sprites for Modern HUD Theme
-            Sprite topBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_topbar_plaque.png");
-            Sprite woodBtnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_btn_wood.png");
-            Sprite badgeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_badge_parchment.png");
+            // Sprites for HD 3D Cozy Theme
+            Sprite topBarSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_topbar_wood_plaque.png")
+                               ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_topbar_plaque.png");
+            Sprite pillSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_badge_pill_wood.png");
+            Sprite starIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Icons/ui_icon_star_3d.png");
+            Sprite coinIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Icons/ui_icon_coin_3d.png");
+            Sprite heartIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Icons/ui_icon_heart_3d.png");
+            Sprite btnClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_status_closed.png");
+            Sprite btnStaffSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_staff_crest.png");
+            Sprite sideBtnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_action_sidebar.png")
+                                ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/hud_btn_wood.png");
+            Sprite badgeSprite = pillSprite;
+            Sprite woodBtnSprite = sideBtnSprite;
 
             // Top Bar
             GameObject topBarGO = new GameObject("TopBar");
@@ -357,7 +577,7 @@ namespace VillaDelChef.EditorTools
             topBarRT.anchorMin = new Vector2(0f, 1f);
             topBarRT.anchorMax = new Vector2(1f, 1f);
             topBarRT.pivot = new Vector2(0.5f, 1f);
-            topBarRT.sizeDelta = new Vector2(0f, 85f);
+            topBarRT.sizeDelta = new Vector2(0f, 75f);
             Image topBarBg = topBarGO.AddComponent<Image>();
             if (topBarSprite != null)
             {
@@ -369,28 +589,28 @@ namespace VillaDelChef.EditorTools
                 topBarBg.color = new Color(0.16f, 0.11f, 0.08f, 0.95f);
             }
 
-            // Top Bar Badges & Displays (ChefVille Photo 4 aesthetic)
-            // 1. Star Level Badge
-            hud.levelText = CreateTextElement(topBarGO, "LevelText", "⭐ Nivel 1", 18, new Vector2(16f, 0f), new Vector2(130f, 44f), new Color(1f, 0.88f, 0.35f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.levelText.fontStyle = FontStyle.Bold;
+            // Top Bar Badges & Displays (HD 3D Cozy aesthetic)
+            // 1. Star Level Badge Pill
+            var levelBadge = CreatePillBadge(topBarGO, "LevelBadge", starIcon, "Nivel 1", new Vector2(16f, 0f), new Vector2(150f, 48f), new Color(1f, 0.94f, 0.65f), pillSprite);
+            hud.levelText = levelBadge.labelText;
 
-            // 2. Interactive XP Slider
-            (hud.xpSlider, hud.xpText) = CreateXPSlider(topBarGO, new Vector2(155f, 0f), new Vector2(170f, 26f));
+            // 2. Interactive XP Slider with glowing gradient and recessed groove
+            (hud.xpSlider, hud.xpText) = CreateXPSlider(topBarGO, new Vector2(178f, 0f), new Vector2(180f, 28f));
 
             // 3. Coins Badge Pill
-            hud.coinsText = CreateTextElement(topBarGO, "CoinsText", "🪙 $ 250", 18, new Vector2(340f, 0f), new Vector2(140f, 44f), new Color(1f, 0.95f, 0.60f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.coinsText.fontStyle = FontStyle.Bold;
+            var coinsBadge = CreatePillBadge(topBarGO, "CoinsBadge", coinIcon, "$ 250", new Vector2(372f, 0f), new Vector2(160f, 48f), new Color(1f, 0.92f, 0.55f), pillSprite);
+            hud.coinsText = coinsBadge.labelText;
 
             // 4. Reputation / Hearts Badge Pill
-            hud.reputationText = CreateTextElement(topBarGO, "RepText", "❤️ 10", 18, new Vector2(490f, 0f), new Vector2(95f, 44f), new Color(1f, 0.55f, 0.55f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
-            hud.reputationText.fontStyle = FontStyle.Bold;
+            var repBadge = CreatePillBadge(topBarGO, "RepBadge", heartIcon, "10", new Vector2(544f, 0f), new Vector2(115f, 48f), new Color(1f, 0.65f, 0.72f), pillSprite);
+            hud.reputationText = repBadge.labelText;
 
             // 5. Open / Close Restaurant Button docked in TopBar
-            hud.openCloseButton = CreateButton(topBarGO, "Btn_OpenCloseRestaurant", "CERRADO", new Vector2(600f, 0f), new Vector2(125f, 44f), new Color(0.85f, 0.28f, 0.25f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.openCloseButton = CreateButton(topBarGO, "Btn_OpenCloseRestaurant", "CERRADO", new Vector2(675f, 0f), new Vector2(135f, 46f), Color.white, btnClosedSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
             hud.openCloseText = hud.openCloseButton.GetComponentInChildren<Text>();
 
             // 6. Staff / Personal Button docked in TopBar
-            hud.staffButton = CreateButton(topBarGO, "Btn_StaffMenu", "👨‍🍳 PERSONAL", new Vector2(735f, 0f), new Vector2(135f, 44f), new Color(0.24f, 0.45f, 0.72f), woodBtnSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            hud.staffButton = CreateButton(topBarGO, "Btn_StaffMenu", "PERSONAL", new Vector2(825f, 0f), new Vector2(140f, 46f), Color.white, btnStaffSprite, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
 
             // 7. Day / Night Clock Widget docked at top right inside TopBar
             GameObject clockGO = new GameObject("ClockWidget_TopRight", typeof(RectTransform), typeof(VillaDelChef.UI.DayNightClockUI));
@@ -405,13 +625,13 @@ namespace VillaDelChef.EditorTools
             sideBarRT.anchorMin = new Vector2(1f, 0.5f);
             sideBarRT.anchorMax = new Vector2(1f, 0.5f);
             sideBarRT.pivot = new Vector2(1f, 0.5f);
-            sideBarRT.sizeDelta = new Vector2(155f, 440f);
+            sideBarRT.sizeDelta = new Vector2(160f, 440f);
             sideBarRT.anchoredPosition = new Vector2(-12f, 0f);
 
-            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "🔨 CONSTRUIR", new Vector2(0f, 135f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
-            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "🎒 INVENTARIO", new Vector2(0f, 45f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
-            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "📜 MISIONES", new Vector2(0f, -45f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
-            hud.marketButton = CreateButton(sideBarGO, "MarketBtn", "🏪 TIENDA", new Vector2(0f, -135f), new Vector2(148f, 68f), Color.white, woodBtnSprite);
+            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 135f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, 45f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -45f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.marketButton = CreateButton(sideBarGO, "MarketBtn", "TIENDA", new Vector2(0f, -135f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
 
 
             // Build Mode Bottom Panel
@@ -2533,7 +2753,7 @@ namespace VillaDelChef.EditorTools
             slider.maxValue = 100;
             slider.value = 0;
 
-            // Background
+            // Background (Carved trough)
             GameObject bgGO = new GameObject("Background");
             bgGO.transform.SetParent(sliderGO.transform, false);
             RectTransform bgRT = bgGO.AddComponent<RectTransform>();
@@ -2542,24 +2762,44 @@ namespace VillaDelChef.EditorTools
             bgRT.offsetMin = Vector2.zero;
             bgRT.offsetMax = Vector2.zero;
             Image bgImg = bgGO.AddComponent<Image>();
-            bgImg.color = new Color(0.12f, 0.14f, 0.18f, 0.95f);
+            Sprite xpBgSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_xp_bar_bg.png");
+            if (xpBgSprite != null)
+            {
+                bgImg.sprite = xpBgSprite;
+                bgImg.type = Image.Type.Sliced;
+                bgImg.color = Color.white;
+            }
+            else
+            {
+                bgImg.color = new Color(0.12f, 0.14f, 0.18f, 0.95f);
+            }
 
             // Fill Area
             GameObject fillAreaGO = new GameObject("Fill Area");
             fillAreaGO.transform.SetParent(sliderGO.transform, false);
             RectTransform faRT = fillAreaGO.AddComponent<RectTransform>();
-            faRT.anchorMin = new Vector2(0f, 0.15f);
-            faRT.anchorMax = new Vector2(1f, 0.85f);
-            faRT.offsetMin = new Vector2(4f, 0f);
-            faRT.offsetMax = new Vector2(-4f, 0f);
+            faRT.anchorMin = new Vector2(0f, 0f);
+            faRT.anchorMax = new Vector2(1f, 1f);
+            faRT.offsetMin = new Vector2(4f, 3f);
+            faRT.offsetMax = new Vector2(-4f, -3f);
 
-            // Fill
+            // Fill (Glowing sapphire/cyan gradient)
             GameObject fillGO = new GameObject("Fill");
             fillGO.transform.SetParent(fillAreaGO.transform, false);
             RectTransform fRT = fillGO.AddComponent<RectTransform>();
             fRT.sizeDelta = Vector2.zero;
             Image fillImg = fillGO.AddComponent<Image>();
-            fillImg.color = new Color(0.32f, 0.72f, 0.35f, 1f); // Vibrant green XP fill
+            Sprite xpFillSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/HUD/ui_xp_bar_fill.png");
+            if (xpFillSprite != null)
+            {
+                fillImg.sprite = xpFillSprite;
+                fillImg.type = Image.Type.Sliced;
+                fillImg.color = Color.white;
+            }
+            else
+            {
+                fillImg.color = new Color(0.0f, 0.65f, 0.95f, 1f);
+            }
             slider.fillRect = fRT;
 
             // XP Text centered over bar
@@ -2572,14 +2812,86 @@ namespace VillaDelChef.EditorTools
             tRT.offsetMax = Vector2.zero;
             Text xpTxt = textGO.AddComponent<Text>();
             xpTxt.text = "0 / 100 XP";
-            xpTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            xpTxt.fontSize = 12;
-            xpTxt.fontStyle = FontStyle.Bold;
+            xpTxt.font = UIFontHelper.GetCozyFont();
+            xpTxt.fontSize = 13;
+            xpTxt.fontStyle = FontStyle.Normal;
             xpTxt.alignment = TextAnchor.MiddleCenter;
             xpTxt.color = Color.white;
             xpTxt.raycastTarget = false;
 
+            Shadow shadow = textGO.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.08f, 0.04f, 0.02f, 0.90f);
+            shadow.effectDistance = new Vector2(1.2f, -1.2f);
+            shadow.useGraphicAlpha = true;
+
             return (slider, xpTxt);
+        }
+
+        private static (GameObject container, Text labelText) CreatePillBadge(GameObject parent, string name, Sprite iconSprite, string initialText, Vector2 pos, Vector2 size, Color textColor, Sprite pillSprite)
+        {
+            GameObject pillGO = new GameObject(name);
+            pillGO.transform.SetParent(parent.transform, false);
+            RectTransform pillRT = pillGO.AddComponent<RectTransform>();
+            pillRT.anchorMin = new Vector2(0f, 0.5f);
+            pillRT.anchorMax = new Vector2(0f, 0.5f);
+            pillRT.pivot = new Vector2(0f, 0.5f);
+            pillRT.anchoredPosition = pos;
+            pillRT.sizeDelta = size;
+
+            Image pillImg = pillGO.AddComponent<Image>();
+            if (pillSprite != null)
+            {
+                pillImg.sprite = pillSprite;
+                pillImg.type = Image.Type.Sliced;
+                pillImg.color = Color.white;
+            }
+            else
+            {
+                pillImg.color = new Color(0.18f, 0.11f, 0.07f, 0.95f);
+            }
+
+            // Dedicated 3D Icon on Left
+            if (iconSprite != null)
+            {
+                GameObject iconGO = new GameObject("Icon");
+                iconGO.transform.SetParent(pillGO.transform, false);
+                RectTransform iconRT = iconGO.AddComponent<RectTransform>();
+                iconRT.anchorMin = new Vector2(0f, 0.5f);
+                iconRT.anchorMax = new Vector2(0f, 0.5f);
+                iconRT.pivot = new Vector2(0f, 0.5f);
+                iconRT.anchoredPosition = new Vector2(8f, 0f);
+                float iconSize = size.y - 12f;
+                iconRT.sizeDelta = new Vector2(iconSize, iconSize);
+                Image iconImg = iconGO.AddComponent<Image>();
+                iconImg.sprite = iconSprite;
+                iconImg.raycastTarget = false;
+            }
+
+            // Label Text on Right
+            GameObject textGO = new GameObject("Text");
+            textGO.transform.SetParent(pillGO.transform, false);
+            RectTransform textRT = textGO.AddComponent<RectTransform>();
+            float textOffsetLeft = (iconSprite != null) ? (size.y + 2f) : 10f;
+            textRT.anchorMin = Vector2.zero;
+            textRT.anchorMax = Vector2.one;
+            textRT.offsetMin = new Vector2(textOffsetLeft, 0f);
+            textRT.offsetMax = new Vector2(-12f, 0f);
+
+            Text label = textGO.AddComponent<Text>();
+            label.text = initialText;
+            label.font = UIFontHelper.GetCozyFont();
+            label.fontSize = 19;
+            label.fontStyle = FontStyle.Normal;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = textColor;
+            label.raycastTarget = false;
+
+            Shadow shadow = textGO.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.10f, 0.05f, 0.02f, 0.95f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            shadow.useGraphicAlpha = true;
+
+            return (pillGO, label);
         }
 
         private static Text CreateTextElement(GameObject parent, string name, string initialText, int fontSize, Vector2 anchoredPos, Vector2 size, Color? color = null, Vector2? anchorMin = null, Vector2? anchorMax = null, Vector2? pivot = null)
@@ -2596,10 +2908,16 @@ namespace VillaDelChef.EditorTools
             Text t = textGO.AddComponent<Text>();
             t.text = initialText;
             t.fontSize = fontSize;
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.font = UIFontHelper.GetCozyFont();
             t.alignment = TextAnchor.MiddleCenter;
             t.color = color.HasValue ? color.Value : Color.white;
             t.raycastTarget = false;
+
+            Shadow shadow = textGO.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            shadow.useGraphicAlpha = true;
+
             return t;
         }
 
@@ -2617,7 +2935,8 @@ namespace VillaDelChef.EditorTools
             Image img = btnGO.AddComponent<Image>();
             if (btnSprite == null)
             {
-                btnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_primary.png");
+                btnSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_action_sidebar.png")
+                         ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_btn_kitchen_primary.png");
             }
 
             if (btnSprite != null)
@@ -2634,8 +2953,8 @@ namespace VillaDelChef.EditorTools
             Button btn = btnGO.AddComponent<Button>();
             ColorBlock cb = btn.colors;
             cb.normalColor = Color.white;
-            cb.highlightedColor = new Color(1.15f, 1.15f, 1.15f, 1f);
-            cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+            cb.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
+            cb.pressedColor = new Color(0.88f, 0.88f, 0.88f, 1f);
             cb.selectedColor = Color.white;
             cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
             btn.colors = cb;
@@ -2651,18 +2970,19 @@ namespace VillaDelChef.EditorTools
             Text t = textGO.AddComponent<Text>();
             t.text = label;
             t.fontSize = 18;
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.font = UIFontHelper.GetCozyFont();
             t.alignment = TextAnchor.MiddleCenter;
             t.color = Color.white;
             t.resizeTextForBestFit = true;
             t.resizeTextMinSize = 11;
             t.resizeTextMaxSize = 22;
-            t.fontStyle = FontStyle.Bold;
+            t.fontStyle = FontStyle.Normal;
             t.raycastTarget = false;
 
             Shadow shadow = textGO.AddComponent<Shadow>();
-            shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
+            shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.90f);
             shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            shadow.useGraphicAlpha = true;
 
             return btn;
         }

@@ -67,6 +67,7 @@ namespace VillaDelChef.Utilities
 
         private IEnumerator PunchRoutine(float amount, float duration)
         {
+            duration = Mathf.Max(0.01f, duration);
             float elapsed = 0f;
             Vector3 startScale = baseLocalScale;
 

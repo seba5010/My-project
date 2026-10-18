@@ -52,7 +52,8 @@ namespace VillaDelChef.UI
 
             if (textComponent != null)
             {
-                float alpha = Mathf.Lerp(1f, 0f, timer / duration);
+                float progress = duration > 0.001f ? timer / duration : 1f;
+                float alpha = Mathf.Lerp(1f, 0f, progress);
                 textComponent.color = new Color(initialColor.r, initialColor.g, initialColor.b, alpha);
             }
 

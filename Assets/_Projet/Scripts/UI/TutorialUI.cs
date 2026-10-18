@@ -79,6 +79,15 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnDestroy()
+        {
+            if (TutorialManager.Instance != null)
+            {
+                TutorialManager.Instance.OnTutorialStepChanged -= HandleStepChanged;
+                TutorialManager.Instance.OnTutorialFinished -= HandleTutorialFinished;
+            }
+        }
+
         private void HandleStepChanged(TutorialStep step, string message)
         {
             if (panelRoot != null) panelRoot.SetActive(true);
