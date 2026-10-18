@@ -1,0 +1,149 @@
+{
+  "runId": "20261018T225955Z-52828e",
+  "captures": [
+    {
+      "file": "phone-home-desktop.png",
+      "utc": "2026-10-18T23:00:29.8163410Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "52a14344fb521f864de7a98c4462bf0fedf63036e6312a8f9ae573077c30a09c"
+    },
+    {
+      "file": "phone-shop-desktop.png",
+      "utc": "2026-10-18T23:00:30.2820413Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "b39cb635d2fca75d8ebf87b488c8c7dcfd222c1c0317e17b89cdbb1e884530b3"
+    },
+    {
+      "file": "phone-music-desktop.png",
+      "utc": "2026-10-18T23:00:30.7229697Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e443e44e61401b04dcea4f6f8bc2e287fff482e72a9935ab676017118123a8b4"
+    },
+    {
+      "file": "phone-dish-menu-desktop.png",
+      "utc": "2026-10-18T23:00:31.4688178Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6a33a2741159def47395a6b20224550a6f12a7f444eeb2d1a5643d64faee35b1"
+    },
+    {
+      "file": "phone-dish-detail-desktop.png",
+      "utc": "2026-10-18T23:00:31.8036449Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "39044cedc12f5828f9d2dfca49c58d19da77913382b79eeec998c77e7f68dc38"
+    },
+    {
+      "file": "phone-home-portrait.png",
+      "utc": "2026-10-18T23:00:33.0334426Z",
+      "scene": "02_Restaurant",
+      "width": 540,
+      "height": 960,
+      "sha256": "bd17f4bc46330460937eaf3d42aa62d343aa3a888ed9b8ffe8db1efb7ff219b6"
+    },
+    {
+      "file": "restaurant-inventory-desktop.png",
+      "utc": "2026-10-18T23:00:34.6878826Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e41d60bfd73b5bea82e8e37103b6886bc962d6bb5b4581ef606cc89b1fdb1339"
+    },
+    {
+      "file": "restaurant-quests-desktop.png",
+      "utc": "2026-10-18T23:00:35.4287987Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "e5f2f38d3438088b64f9a64e0c3cefa36cb3b342549dc636ccb287bf1440c252"
+    },
+    {
+      "file": "restaurant-market-desktop.png",
+      "utc": "2026-10-18T23:00:36.2511617Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "86d4d6db4db6cfb54ec41ce62f9d8d5a7449bbce560b66cd66cc6674b1c0c383"
+    },
+    {
+      "file": "restaurant-staff-desktop.png",
+      "utc": "2026-10-18T23:00:36.9900308Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "539debfc9ede50aa5c8c2601b93c975da2b8b23c74e87b52e6b23ae8123808eb"
+    },
+    {
+      "file": "restaurant-staff-selection-desktop.png",
+      "utc": "2026-10-18T23:00:37.4638309Z",
+      "scene": "02_Restaurant",
+      "width": 1600,
+      "height": 900,
+      "sha256": "cee40d3d13a5d4c21333169bfa5d3d076af407a5dc8bb5eca679136534bd034b"
+    },
+    {
+      "file": "restaurant-staff-selection-portrait.png",
+      "utc": "2026-10-18T23:00:38.0436458Z",
+      "scene": "02_Restaurant",
+      "width": 540,
+      "height": 960,
+      "sha256": "498d1849228716ea9064e5fc50a05e3c9793670b1751eb1cdb49c314786b3280"
+    },
+    {
+      "file": "main-menu-initial-desktop.png",
+      "utc": "2026-10-18T23:00:39.9577075Z",
+      "scene": "01_MainMenu",
+      "width": 1600,
+      "height": 900,
+      "sha256": "51ee4742efaaafb2f0e1474e73368e39b86a4017dabc87a030998fb6dd202fe9"
+    },
+    {
+      "file": "main-menu-desktop.png",
+      "utc": "2026-10-18T23:00:40.9455156Z",
+      "scene": "01_MainMenu",
+      "width": 1600,
+      "height": 900,
+      "sha256": "feb072d4ad488d539daf2f28cd0cdfeb6d0769380457231984ff18529c187aa0"
+    },
+    {
+      "file": "main-menu-options-desktop.png",
+      "utc": "2026-10-18T23:00:41.7281758Z",
+      "scene": "01_MainMenu",
+      "width": 1600,
+      "height": 900,
+      "sha256": "6bddf4531b86fc33d04d92b30ed47093439f06853723fc4302ec9929965b8943"
+    },
+    {
+      "file": "main-menu-portrait.png",
+      "utc": "2026-10-18T23:00:43.2352214Z",
+      "scene": "01_MainMenu",
+      "width": 540,
+      "height": 960,
+      "sha256": "ac081fb5d3e7de6eb3b952859f1f5499aab6447bd3f1b4e275dbfb061db394ca"
+    },
+    {
+      "file": "main-menu-options-portrait.png",
+      "utc": "2026-10-18T23:00:43.8256674Z",
+      "scene": "01_MainMenu",
+      "width": 540,
+      "height": 960,
+      "sha256": "949cef58900e4658ac1a0dc4bb252d14b71b493b5a4f7334913de3c2afdf746e"
+    },
+    {
+      "file": "main-menu-credits-portrait.png",
+      "utc": "2026-10-18T23:00:44.7415905Z",
+      "scene": "01_MainMenu",
+      "width": 540,
+      "height": 960,
+      "sha256": "b643ba85e988a59550169b3730ebb284f682d55ceceb7cfdb2144aa66e4857e8"
+    }
+  ]
+}

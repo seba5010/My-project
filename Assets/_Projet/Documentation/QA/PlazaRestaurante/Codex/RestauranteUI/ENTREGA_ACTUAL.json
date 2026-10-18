@@ -1,0 +1,17 @@
+{
+  "runId": "20261018T230536Z-4545a0",
+  "functionalVerdict": "PASS",
+  "checks": 57,
+  "captures": 18,
+  "runtimeErrors": 0,
+  "nativeExitCode": 0,
+  "visualReview": "Footer PASS; Carta/Personal reviewed in previous run, only location color changed between runs",
+  "result": "Runs/20261018T230536Z-4545a0/unity-ui-result.json",
+  "catalog": "Runs/20261018T230536Z-4545a0/CAPTURAS.md",
+  "knownPending": [
+    "Belial full-sheet preview and cut ambient Friends",
+    "Patrimonial city candidates FAIL visual; real plaza-service route not tested",
+    "Physical mobile and full gameplay/save regression not tested"
+  ],
+  "publishedUtc": "2026-10-18T23:08:48.966106+00:00"
+}

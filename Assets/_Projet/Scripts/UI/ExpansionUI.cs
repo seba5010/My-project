@@ -99,13 +99,11 @@ namespace VillaDelChef.UI
                     sh.effectDistance = new Vector2(1.5f, -1.5f);
                 }
 
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 if (txt != null)
                 {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -121,6 +119,7 @@ namespace VillaDelChef.UI
                 tRt.sizeDelta = new Vector2(500f, 40f);
                 tRt.anchoredPosition = new Vector2(0f, -36f);
                 titleText.alignment = TextAnchor.MiddleCenter;
+                UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(1f, 0.90f, 0.40f), true);
             }
         }
 
@@ -151,11 +150,13 @@ namespace VillaDelChef.UI
             if (titleText != null)
             {
                 titleText.text = currentExpansion.displayName;
+                UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(1f, 0.90f, 0.40f), true);
             }
 
             if (descriptionText != null)
             {
                 descriptionText.text = currentExpansion.description;
+                UIFontHelper.ApplyCozyStyle(descriptionText, 14, new Color(0.88f, 0.90f, 0.94f), true);
             }
 
             if (expansionIcon != null)
@@ -186,6 +187,7 @@ namespace VillaDelChef.UI
                     reqText += $"\n⭐ Maestría Culinaria: <color={starColor}>{currentExpansion.requiredMasteryStars}★</color> (Tienes {totalStars}★)";
                 }
                 levelRequirementText.text = reqText;
+                UIFontHelper.ApplyCozyStyle(levelRequirementText, 13, Color.white, true);
             }
 
             int currentCoins = (EconomyManager.Instance != null) ? EconomyManager.Instance.Coins : 0;
@@ -194,17 +196,20 @@ namespace VillaDelChef.UI
             {
                 string statusColor = coinsMet ? "#FFDD44" : "#FF5555";
                 costText.text = $"Costo: <color={statusColor}>{Economy.ChileanCurrency.Format(currentExpansion.costGold)}</color>";
+                UIFontHelper.ApplyCozyStyle(costText, 16, new Color(1f, 0.88f, 0.2f), true);
             }
 
             if (xpRewardText != null)
             {
                 xpRewardText.text = $"+{currentExpansion.rewardXP} XP de Villa";
+                UIFontHelper.ApplyCozyStyle(xpRewardText, 13, new Color(0.7f, 0.9f, 1f), true);
             }
 
             bool canUnlock = levelMet && coinsMet && starsMet;
             if (unlockButton != null)
             {
                 unlockButton.interactable = canUnlock;
+                UIFontHelper.SetupButton(unlockButton, 1.06f, 0.94f);
             }
 
             if (unlockButtonText != null)
@@ -225,6 +230,8 @@ namespace VillaDelChef.UI
                 {
                     unlockButtonText.text = "✨ ¡Desbloquear Zona!";
                 }
+                UIFontHelper.ApplyCozyStyle(unlockButtonText, 16, Color.white, true);
+                unlockButtonText.raycastTarget = false;
             }
         }
 

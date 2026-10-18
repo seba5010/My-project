@@ -27,6 +27,30 @@ namespace VillaDelChef.Cooking
         [Header("Visuals & Animation")]
         public SpriteRenderer dishRenderer;
         public FoodMotionAnimator motionAnimator;
+        private const float ServingWorldSize = 0.55f;
+
+        // Sprite import density varies by family. A serving retains its size on counters, trays and tables.
+        public void RefreshPresentationScale()
+        {
+            if (dishRenderer == null || dishRenderer.sprite == null) return;
+            Vector3 localScale = ServingLocalScale(dishRenderer.sprite, transform.parent);
+            transform.localScale = localScale;
+            motionAnimator?.SetBaseTransform(transform.localPosition, localScale);
+        }
+
+        public static Vector3 ServingLocalScale(Sprite sprite, Transform parent, float worldSize = ServingWorldSize)
+        {
+            if (sprite == null) return Vector3.one;
+            Vector2 size = sprite.bounds.size;
+            float nativeSize = Mathf.Max(size.x, size.y);
+            if (nativeSize <= 0f) return Vector3.one;
+            float scale = worldSize / nativeSize;
+            Vector3 parentScale = parent != null ? parent.lossyScale : Vector3.one;
+            return new Vector3(scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
+                scale / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
+        }
+
+        private void OnTransformParentChanged() => RefreshPresentationScale();
 
         public void Setup(RecipeSO recipe, object customer = null, object table = null)
         {
@@ -74,7 +98,7 @@ namespace VillaDelChef.Cooking
                                  recipe.recipeID.Contains("roscas") ||
                                  recipe.recipeID.Contains("burger");
 
-                motionAnimator.SetBaseTransform(transform.localPosition, Vector3.one);
+                RefreshPresentationScale();
                 motionAnimator.SetupSteam(isHotDish);
                 motionAnimator.SetState(FoodMotionState.IdleFloating);
                 motionAnimator.TriggerSpawnBounce();
@@ -164,6 +188,12 @@ namespace VillaDelChef.Cooking
             motionAnimator?.SetupSteam(isHotDish);
             TriggerSpawnBounce(1.3f, 0.35f);
         }
+
+#if UNITY_6000_6_OR_NEWER
+        public new string GetEntityId() => gameObject.GetEntityId().ToString();
+#else
+        public string GetEntityId() => gameObject.GetInstanceID().ToString();
+#endif
     }
 }
 

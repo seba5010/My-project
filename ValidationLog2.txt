@@ -1,0 +1,781 @@
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 23060)
+VBCSCompiler prewarm took 9.41 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.2f1 (770e33f6875c) revision 7802419'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit CoreSingleLanguage' Language: 'es' Physical Memory: 16021 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-18T22:57:44Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-seba5" at "2026-10-18T22:57:44.2527891Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 22084, path: "C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              4fd6693487014bf18b1292ec0fbf5e0c
+  Correlation Id:          0522cca552659d799aad3bd9534cf888
+  External correlation Id: 5961894223357599149
+  Machine Id:              6PAZP1WzWvAvW2CfXJgixARHYYI=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-seba5" (connect: 0.00s, validation: 0.00s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-seba5-notifications" at "2026-10-18T22:57:44.3173285Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674258729691-seba501090-UnityProStuXXXX
+  Product: Unity Student
+  Type: Assigned
+  Expiration: 2027-09-28T07:06:04Z
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.14s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe
+-batchmode
+-projectPath
+d:\escritorio\My project
+-executeMethod
+RunVicunaQA.RunQAAndQuit
+-logFile
+d:\escritorio\My project\ValidationLog2.txt
+Successfully changed project path to: d:\escritorio\My project
+D:/escritorio/My project
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [25708]  Target information:
+
+Player connection [25708]  * "[IP] 192.168.1.83 [Port] 55504 [Flags] 2 [Guid] 559785874 [EditorId] 559785874 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-MM6ADJT) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [25708] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [25708] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-17180" after 0.5 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/escritorio/My project[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Unity Data Store running and initialised
+Initialize engine version: 6000.6.2f1 (770e33f6875c)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/escritorio/My project/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3050 Ti Laptop GPU (ID=0x25a0)
+    Vendor:          NVIDIA
+    VRAM:            3962 MB
+    App VRAM Budget: 3367 MB
+    Driver:          32.0.16.1742
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56180
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.2f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003557 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.417 seconds
+Domain Reload Profiling: 2300ms
+	BeginReloadAssembly (193ms)
+		CreateAndSetChildDomain (22ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (22ms)
+	initialDomainReloadingComplete (114ms)
+	LoadAllAssembliesAndSetupDomain (545ms)
+		LoadAssemblies (169ms)
+		TypeCache.Refresh (341ms)
+			TypeCache.ScanAssembly (320ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1419ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (273ms)
+			ProcessInitializeOnLoadAttributes (217ms)
+			ProcessInitializeOnLoadMethodAttributes (519ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 73 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.animation@16.0.1 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.animation@899988b542b9)
+    com.unity.2d.aseprite@6.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f)
+    com.unity.2d.psdimporter@15.0.1 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9)
+    com.unity.2d.spriteshape@16.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3)
+    com.unity.2d.tilemap.extras@9.0.1 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919)
+    com.unity.2d.tooling@4.0.1 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee)
+    com.unity.collab-proxy@2.13.6 (location: D:\escritorio\My project\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: D:\escritorio\My project\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: D:\escritorio\My project\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.learn.iet-framework@6.0.7 (location: D:\escritorio\My project\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.pipeline@0.7.0-exp.1 (location: D:\escritorio\My project\Library\PackageCache\com.unity.pipeline@ab05e9cd7f74)
+    com.unity.visualscripting@1.9.12 (location: D:\escritorio\My project\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\escritorio\My project\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: D:\escritorio\My project\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.settings-manager@2.1.1 (location: D:\escritorio\My project\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.2d.common@15.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.common@b779c433ed47)
+    com.unity.searcher@4.9.5 (location: D:\escritorio\My project\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\escritorio\My project\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.modules.adaptiveperformance@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.physicscore2d@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.tetgen@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.2d.sprite@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.sprite@947350d67f82)
+    com.unity.2d.tilemap@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.2d.tilemap@2c6966496615)
+    com.unity.render-pipelines.universal@17.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.render-pipelines.universal@1e1cf3dcbd40)
+    com.unity.test-framework@1.8.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.test-framework@7a3849e09bd0)
+    com.unity.timeline@6.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.ugui@2.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.ugui@0f30cee369f3)
+    com.unity.modules.accessibility@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.ai@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.screencapture@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.render-pipelines.core@a14850be21a6)
+    com.unity.shadergraph@17.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.shadergraph@96a7923f6bed)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.editorcoroutines@6.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.mathematics@1.4.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.collections@6.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.graph-authoring@1.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.test-framework.performance@6.6.0 (location: D:\escritorio\My project\Library\PackageCache\com.unity.test-framework.performance@0a60b857a52e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/escritorio/My project
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 7s43ms
+[1021/1333  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1325/1333  2s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(215,92): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(215,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Environment\DayNightVisualController.cs(105,95): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Environment\DayNightVisualController.cs(105,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(740,119): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(740,85): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(797,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(797,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(815,96): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(815,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(833,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(833,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(862,51): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(862,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(898,53): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(898,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(916,71): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(916,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(934,69): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(934,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(972,63): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(972,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(985,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(985,34): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Building\BuildManager.cs(907,69): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Building\BuildManager.cs(907,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Building\BuildManager.cs(1114,140): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Building\BuildManager.cs(1114,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\UI\DayNightClockUI.cs(171,95): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\UI\DayNightClockUI.cs(171,33): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[1326/1333  1s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(23,73): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(23,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(34,66): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(34,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(529,109): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(529,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(536,118): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(536,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\Editor\RestaurantSceneSetupEditor.cs(261,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\RestaurantSceneSetupEditor.cs(261,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(288,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(288,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(345,81): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(345,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[1327/1333  1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 153 defines and 387 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1328/1333  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[1329/1333  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[1330/1333  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 151 defines and 410 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1331/1333  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1332/1333  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (7.00 seconds), 9 items updated, 1333 evaluated
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(215,92): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(215,37): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Environment\DayNightVisualController.cs(105,95): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Environment\DayNightVisualController.cs(105,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(740,119): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(740,85): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(797,62): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(797,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(815,96): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(815,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(833,89): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(833,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(862,51): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(862,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(898,53): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(898,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(916,71): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(916,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(934,69): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(934,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(972,63): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(972,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(985,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\RestaurantBootstrap.cs(985,34): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Building\BuildManager.cs(907,69): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Building\BuildManager.cs(907,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Building\BuildManager.cs(1114,140): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Building\BuildManager.cs(1114,35): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\UI\DayNightClockUI.cs(171,95): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\UI\DayNightClockUI.cs(171,33): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(23,73): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(23,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(34,66): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\KitchenLayoutWindow.cs(34,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(529,109): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(529,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(536,118): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\QAValidationSuiteR01R13.cs(536,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\RestaurantSceneSetupEditor.cs(261,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\RestaurantSceneSetupEditor.cs(261,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(288,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(288,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(345,81): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Projet\Scripts\Core\Editor\KitchenV4IntegrationQA.cs(345,36): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Total cache size 267009216
+Total cache size after purge 267009216, took 00:00:00.4439721
+AssetDatabase: script compilation time: 9.150341s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 7.97 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Start HTTP server: port:7800
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.747 seconds
+Domain Reload Profiling: 5110ms
+	BeginReloadAssembly (446ms)
+		DisableScriptedObjects (78ms)
+		CreateAndSetChildDomain (74ms)
+	RebuildCommonClasses (16ms)
+	RebuildNativeTypeToScriptingClass (24ms)
+	initialDomainReloadingComplete (144ms)
+	LoadAllAssembliesAndSetupDomain (1732ms)
+		LoadAssemblies (682ms)
+		TypeCache.Refresh (678ms)
+			TypeCache.ScanAssembly (643ms)
+		AnalyzeDomain (215ms)
+			BuildScriptInfoCaches (193ms)
+			ResolveRequiredComponents (18ms)
+	FinalizeReload (2748ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (245ms)
+			ProcessInitializeOnLoadAttributes (1306ms)
+			ProcessInitializeOnLoadMethodAttributes (504ms)
+			AfterProcessingInitializeOnLoad (15ms)
+			EditorAssembliesLoaded (6ms)
+		AwakeInstancesAfterBackupRestoration (45ms)
+Starting new worker id: 0 with log in D:/escritorio/My project/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: b5f7c28d8ff9d374b9e1724abeb96083 - Path: Assets/_Projet/Documentation/QA/PlazaRestaurante/Codex/RestauranteUI/INDICE_CAPTURAS.md' with importer (TextScriptImporter)
+Imported 'GUID: b5f7c28d8ff9d374b9e1724abeb96083' -> (Import Result ID: 'dd01838388ed220a539576ca75d6d97c') in 0.077 seconds [static dependencies only]. Details - ImportResultOutputID=1ed72a48ed1592e4226604d0c8e31b6d DependenciesID=df1125ebb082bcd9ed3b701d721383e8 StaticDependenciesID=ad8d63d826555d4f900fe463ab2c5cf0 
+Importing 'GUID: 0b9327808f68e524d9673dec9d72a9e8 - Path: Assets/VicunaQAReport.txt' with importer (TextScriptImporter)
+Imported 'GUID: 0b9327808f68e524d9673dec9d72a9e8' -> (Import Result ID: '127aced54184112656715e1690715cbe') in 0.015 seconds [static dependencies only]. Details - ImportResultOutputID=0529f69497a33e06f8e1511906fb6de8 DependenciesID=ab9f782420cf9ab5e5727140ffc9507d StaticDependenciesID=66b65efbfdef99a7e4eac297d22ee08e 
+Importing 'GUID: 0b688d4d481743c4baf82235449a9ffc - Path: Assets/_Projet/Documentation/Vicuna2026Complemento/Mapa/ESTADO_FIDELIDAD_WORD.md' with importer (TextScriptImporter)
+Imported 'GUID: 0b688d4d481743c4baf82235449a9ffc' -> (Import Result ID: 'edd871f3b8e16961ec86a5903d4d6cbf') in 0.015 seconds [static dependencies only]. Details - ImportResultOutputID=5d0cc2abd822ebb4ca7a70b9d6a05a7e DependenciesID=bd01598ebe175bf3db9763585c378f8b StaticDependenciesID=a2af6e52d57df4d630ca13229854fffd 
+Importing 'GUID: bf501a83ba805a845af72955bd843e50 - Path: Assets/_Projet/Documentation/AI_SESSION_LOG.md' with importer (TextScriptImporter)
+Imported 'GUID: bf501a83ba805a845af72955bd843e50' -> (Import Result ID: 'd0fe87b7103d29aa60c00b4c5355e048') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=030347cf4c195934d7b9fb3d239d92a3 DependenciesID=4490435a1a44532b126f399ae7a7c3fa StaticDependenciesID=0413a57bea645b7e0a154e877e6059c2 
+Refreshing native plugins compatible for Editor in 4.09 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=c295db2cacbff484cbccefe4b03e17a9): Total: 17.081 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=4 (actual=4, local cache=0, cache server=0)
+		Asset DB Process Time: managed=11 ms, native=4748 ms
+		Asset DB Callback time: managed=502 ms, native=40 ms
+		Scripting: domain reloads=1, domain reload time=2515 ms, compile time=9154 ms, other=107 ms
+		Project Asset Count: scripts=2253, non-scripts=13117
+		Asset File Changes: new=1, changed=7, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 33.901ms
+	ApplyChangesToAssetFolders: 1.002ms
+	Scan: 480.386ms
+	Collect global state as custom dependencies: 49.143ms
+	OnSourceAssetsModified: 1.313ms
+	CategorizeScriptCompilationAssets: 108.150ms
+	ProcessAssetsWithTransientArtifactChanges: 329.638ms
+	CategorizeAssets: 480.228ms
+	CompileScripts: 9153.846ms
+	ImportOutOfDateAssets: 2917.714ms (2775.225ms without children)
+		ImportManagerImport: 120.966ms (4.026ms without children)
+			UpdateCategorizedAssets: 0.091ms
+		ReloadNativeAssets: 0.069ms
+		UnloadImportedAssets: 2.528ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.901ms
+		ImportSchedulerStart: 13.996ms
+	PostProcessAllAssets: 501.368ms
+		XRBuildSystem.XRAssetImported 0.637ms
+		VCAutoAddAssetPostprocess 0.140ms
+		PostProcessCallbackCreateDeferredMaterials 0.062ms
+		MonoPostProcessAllAssets: 498.901ms
+			AssetPostprocessor.OnPostprocessAllAssets 304.610ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 64.431ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 34.476ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 8.951ms
+			SyncVS.PostprocessSyncProject 8.141ms
+			AssetChangedListener.OnPostprocessAllAssets 8.040ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 7.407ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.842ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 3.519ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 3.407ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.683ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.574ms
+			AssetProcessor.OnPostprocessAllAssets 1.560ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 1.444ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 1.032ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.926ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 0.899ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.847ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.813ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.752ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.737ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.687ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.640ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.638ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.567ms
+			PostProcessor.OnPostprocessAllAssets 0.542ms
+			SpriteLibraryAssetPostprocessor.OnPostprocessAllAssets 0.454ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.438ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.414ms
+			AssetEvents.OnPostprocessAllAssets 0.407ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.392ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.389ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.387ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.371ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.368ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.358ms
+			PSDImportPostProcessor.OnPostprocessAllAssets 0.289ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.269ms
+			PSDImporterAssetPostProcessor.OnPostprocessAllAssets 0.231ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.223ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.152ms
+	PostAssetChangesProfiler: 12.121ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.177ms
+	UnloadStreamsBegin: 3.334ms
+	PersistCurrentRevisions: 1.442ms
+	GenerateScriptTypeHashes: 3.860ms
+	GenerateScriptTypeSerializationHashes: 6.640ms
+	Untracked: 2959.036ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Scanning for USB devices : 2.004ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Villa del Chef
+Unloading 33 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 8063 unused Assets / (6.6 MB). Loaded Objects now: 9077.
+Memory consumption went from 0.50 GB to 508.7 MB.
+Total: 36.400700 ms (FindLiveObjects: 2.808300 ms CreateObjectMapping: 2.714500 ms MarkObjects: 21.711800 ms  DeleteObjects: 7.868400 ms)
+
+=== Starting Vicuña QA from batch script ===
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:10)
+
+(Filename: Assets/_Projet/Editor/RunVicunaQA.cs Line: 10)
+
+<color=#3498DB><b>[VicuñaCityQAValidator]</b></color> === INICIANDO VALIDACIÓN DE CALIDAD VICUÑA CITY ===
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:58)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 58)
+
+<color=#27AE60>[PASS]</color> <b>Contrato PPU (PPU=16)</b>: PPU verificado a 16 en assets urbanos. <i>(AGENTS.md Regla 2.3)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckPPUStandards () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:101)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:60)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Contrato FilterMode (Point)</b>: FilterMode configurado a Point (sin filtro) garantizado. <i>(AGENTS.md Regla 2.3)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckFilterMode () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:111)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:61)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Contrato Compresión (None)</b>: Texturas en formato RGBA sin compresión con artefactos. <i>(AGENTS.md Regla 2.3)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckCompression () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:130)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:62)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Riqueza Cromática de Flora (>1500 colores)</b>: Pimiento (2.474 colores) y Palmera (1.554 colores) cumplen el estándar botánico de Vicuña. <i>(AGENTS.md Regla 8)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckPaletteRichness () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:142)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:63)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Micro-detalles y Modelado 3D</b>: Fachadas cuentan con tejas de arcilla, cornisas, zócalos de piedra y herrajes modelados. <i>(AGENTS.md Regla 6)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckMicroDetails () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:153)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:64)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Sombras de Contacto y Oclusión</b>: Elementos de suelo poseen elipse de sombra de contacto para asentar volumen en el pavimento. <i>(AGENTS.md Regla 6)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckContactShadows () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:164)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:65)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Prohibición de Diseños Primitivos</b>: Assets verificados: no se detectaron diseños primitivos obvios. <i>(AGENTS.md Regla 8)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckNoPrimitiveDesigns () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:179)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:66)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Hitos Emblemáticos de Vicuña</b>: Todos los hitos patrimoniales (Torre Bauer, Iglesia, Pueblito, Municipalidad, Casa Cultura, Comercios) verificados. <i>(Investigación Vicuña 2026)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckVicuñaSpecificElements () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:210)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:67)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+<color=#27AE60>[PASS]</color> <b>Estándar Gastronómico Canónico</b>: Sprite rec_completo_italiano encontrado y verificado. <i>(AGENTS.md Regla 7)</i>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:RecordResult (string,bool,string,string) (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:234)
+VillaDelChef.Validation.VicuñaCityQAValidator:CheckFoodArtStandards () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:224)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:68)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 234)
+
+--------------------------------------------------
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:GenerateReport () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:239)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:70)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 239)
+
+<color=#27AE60><b>=== VERDICT: PASS (9/9 Pruebas Aprobadas) ===</b></color>
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:GenerateReport () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:242)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:70)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 242)
+
+La reconstrucción de la Ciudad de Vicuña cumple al 100% las directivas de calidad, territorialidad y arte de AGENTS.md.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:GenerateReport () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:243)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:70)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 243)
+
+--------------------------------------------------
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:GenerateReport () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:249)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:70)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 249)
+
+QA report saved to: D:/escritorio/My project/Assets\VicunaQAReport.txt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+VillaDelChef.Validation.VicuñaCityQAValidator:GenerateReport () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:279)
+VillaDelChef.Validation.VicuñaCityQAValidator:RunAllChecks () (at Assets/_Projet/Validation/VicuñaCityQAValidator.cs:70)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:12)
+
+(Filename: Assets/_Projet/Validation/VicuñaCityQAValidator.cs Line: 279)
+
+=== QA Finished, quitting ===
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+RunVicunaQA:RunQAAndQuit () (at Assets/_Projet/Editor/RunVicunaQA.cs:13)
+
+(Filename: Assets/_Projet/Editor/RunVicunaQA.cs Line: 13)
+
+MonoPathRemapper: Attempts to remap: 17431; Successful remaps: 4
+Serialized file version minimum: 22, current 23
+Pipeline Server stopped
+Worker ready: AssetImportWorkerHW0 0
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-seba5-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-seba5 channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1792364302948,"processId":17180,"allocatedMemory":29280494,"memoryLabels":[{"Default":210396},{"Permanent":15516},{"NewDelete":70679},{"Thread":4205680},{"Manager":32829},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":849865},{"Material":68},{"GfxDevice":58008},{"Animation":952},{"Audio":1272},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":16704},{"Input":42840},{"JobScheduler":256},{"TextLib":336},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1292664},{"BaseObject":49168},{"Resource":1252},{"Renderer":2376},{"Transform":4685},{"File":4416},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":524066},{"StaticString":3808},{"Utility":2674262},{"Curl":2579},{"PoolAlloc":2264},{"AI":80},{"TypeTree":17165},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":7296},{"WebRequest":14864},{"VR":49650},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"Gui":128},{"EditorUtility":119435},{"VersionControl":8},{"Undo":931},{"AssetDatabase":18505087},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40441},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3600},{"Windowing":456},{"Licensing":12798},{"AssetReference":32},{"IPCStream":32}]}

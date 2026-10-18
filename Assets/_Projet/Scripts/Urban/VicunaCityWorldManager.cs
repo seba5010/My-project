@@ -1,14 +1,12 @@
 using UnityEngine;
 using System.Collections.Generic;
-using VillaDelChef.Building;
-using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.URBAN
 {
     /// <summary>
-    /// Master World Manager for the complete reconstruction of the City of Vicuña
-    /// Orchestrates Plaza Gabriela Mistral, the 4 perimeter streets, colonial facades,
-    /// pepper trees, street lamps, local suppliers, and pedestrian life.
+    /// Maintains the legacy restaurant's illustrative urban surroundings.
+    /// This authored layout is not a surveyed reconstruction of Vicu?a 2026.
+    /// Geographic reference data and its evidence belong in the separate documentary scene.
     /// </summary>
     [ExecuteInEditMode]
     public class VicunaCityWorldManager : MonoBehaviour
@@ -19,7 +17,13 @@ namespace VillaDelChef.URBAN
         public bool buildOnStart = true;
         public Vector2Int plazaCenterGrid = new Vector2Int(42, 14);
         public Vector2Int plazaSize = new Vector2Int(28, 28);
-        public float gridUnit = 1f;
+        [Min(0.01f)] public float gridUnit = 1f;
+
+        [Header("Reviewed plaza memorial")]
+        [Tooltip("Assign only reviewed art of the actual reclining stone memorial. No fountain or bust fallback is used.")]
+        public Sprite memorialPlazaOverride;
+
+        private readonly HashSet<string> missingSprites = new HashSet<string>();
 
         [Header("Hierarchy Roots")]
         public Transform streetsRoot;
@@ -28,6 +32,11 @@ namespace VillaDelChef.URBAN
         public Transform vegetationRoot;
         public Transform streetFurnitureRoot;
         public Transform pedestriansRoot;
+        public Transform widerCityMapRoot;
+
+        [Header("Wider City 45 POI Complement")]
+        public bool build45POIMap = false;
+        public VicunaGeoCityMapManager cityMapManager;
 
         [Header("Lighting & Atmosphere")]
         public Color warmNightColonialColor = new Color(1f, 0.95f, 0.78f, 1f);
@@ -35,7 +44,11 @@ namespace VillaDelChef.URBAN
         private void Awake()
         {
             if (Instance == null) Instance = this;
-            else if (Instance != this && Application.isPlaying) Destroy(gameObject);
+            else if (Instance != this && Application.isPlaying)
+            {
+                Destroy(gameObject);
+                return;
+            }
 
             if (Application.isPlaying && buildOnStart)
             {
@@ -48,12 +61,11 @@ namespace VillaDelChef.URBAN
         /// </summary>
         public void BuildOrRebuildCity(bool clearPrevious = true)
         {
-            if (clearPrevious)
-            {
-                ClearCity();
-            }
-
+            // Keep the legacy parameter for callers, but never append generated content.
+            // In particular Awake(false) must replace the city baked into the scene.
             EnsureRoots();
+            ClearCity();
+            missingSprites.Clear();
 
             // 1. Reconstruct Streets and Sidewalks (The 4 Perimeter Avenues)
             BuildPerimeterStreets();
@@ -70,23 +82,42 @@ namespace VillaDelChef.URBAN
             // 5. Reconstruct Street Furniture, Lamps, Benches, Bollards & Signs
             BuildStreetFurniture();
 
+            PreserveRestaurantEntrance();
+
             // 6. Setup Citizens & Pedestrian Life System
             SetupPedestrianLife();
 
-            Debug.Log("<color=#27AE60><b>[VicunaCityWorldManager]</b></color> ¡Ciudad de Vicuña y Plaza Gabriela Mistral reconstruidas con éxito con calidad patrimonial!");
+            if (missingSprites.Count > 0)
+                Debug.LogWarning($"[VicunaCityWorldManager] Missing {missingSprites.Count} sprites: {string.Join(", ", missingSprites)}", this);
+            Debug.Log($"[VicunaCityWorldManager] Urban layout rebuilt; missing sprites: {missingSprites.Count}. Visual and walkability review is still required.", this);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         public void ClearCity()
         {
+            EnsureRoots();
+            var spawner = pedestriansRoot.GetComponent<VicunaPedestrianSpawner>();
+            if (spawner != null) spawner.enabled = false;
             Transform[] roots = { streetsRoot, plazaRoot, buildingsRoot, vegetationRoot, streetFurnitureRoot, pedestriansRoot };
             foreach (Transform r in roots)
             {
                 if (r != null)
                 {
-                    while (r.childCount > 0)
+                    // Destroy is deferred in Play Mode; do not wait for childCount to shrink.
+                    for (int i = r.childCount - 1; i >= 0; i--)
                     {
-                        Transform child = r.GetChild(0);
-                        if (Application.isPlaying) Destroy(child.gameObject);
+                        Transform child = r.GetChild(i);
+                        if (Application.isPlaying)
+                        {
+                            // A same-frame rebuild must not retain old colliders or children.
+                            child.gameObject.SetActive(false);
+                            child.SetParent(null, true);
+                            Destroy(child.gameObject);
+                        }
                         else DestroyImmediate(child.gameObject);
                     }
                 }
@@ -109,8 +140,7 @@ namespace VillaDelChef.URBAN
             if (t == null)
             {
                 GameObject go = new GameObject(name);
-                go.transform.parent = transform;
-                go.transform.localPosition = Vector3.zero;
+                go.transform.SetParent(transform, false);
                 t = go.transform;
             }
             return t;
@@ -121,9 +151,7 @@ namespace VillaDelChef.URBAN
         private void BuildPerimeterStreets()
         {
             Sprite cobblestone = LoadSprite("Floor/road_cobblestone_elqui");
-            Sprite asphalt = LoadSprite("Floor/road_asphalt_vicuna");
             Sprite vereda = LoadSprite("Floor/floor_vereda_vicuna");
-            Sprite crosswalk = LoadSprite("Floor/road_crosswalk_vicuna");
 
             // Calle San Martín (West: X: 20 to 26, Y: -6 to 36)
             for (int y = -6; y <= 36; y += 2)
@@ -144,7 +172,7 @@ namespace VillaDelChef.URBAN
             // Calle Chacabuco (South: X: 20 to 64, Y: -6 to 0)
             for (int x = 20; x <= 64; x += 2)
             {
-                CreateTile("Chacabuco_Road", asphalt, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("Chacabuco_Road", cobblestone, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot);
                 CreateTile("Chacabuco_Sidewalk_South", vereda, new Vector3(x, -6f, 0f), 2f, 2f, -5, streetsRoot);
                 CreateTile("Chacabuco_Sidewalk_North", vereda, new Vector3(x, 0f, 0f), 2f, 2f, -5, streetsRoot);
             }
@@ -170,7 +198,8 @@ namespace VillaDelChef.URBAN
             if (s == null) return;
             GameObject go = new GameObject("Crosswalk");
             go.transform.parent = streetsRoot;
-            go.transform.position = pos;
+            go.transform.position = CityToWorld(pos);
+            go.transform.localScale = Vector3.one * EffectiveGridUnit;
             go.transform.rotation = Quaternion.Euler(0, 0, rotZ);
             SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = s;
@@ -184,7 +213,6 @@ namespace VillaDelChef.URBAN
         private void BuildCentralPlaza()
         {
             Sprite vereda = LoadSprite("Floor/floor_vereda_vicuna");
-            Sprite piletaMistral = LoadSprite("Decorations/decor_pileta_mistral");
             Sprite pirca = LoadSprite("Decorations/decor_pirca_elqui");
 
             // Plaza Floor paving (X: 27 to 53, Y: 2 to 26)
@@ -196,19 +224,40 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Central Monument to Gabriela Mistral (Center of the plaza at X: 40, Y: 14)
-            Vector3 centerPos = new Vector3(40f, 14f, 0f);
-            if (piletaMistral != null)
+            // ZIP documentation 02/08 forbids replacing the real stone face memorial
+            // with an invented blue fountain or a conventional bust. Keep original art
+            // in the repository, but require an explicitly reviewed sprite here.
+            if (memorialPlazaOverride != null)
             {
-                GameObject monument = new GameObject("Monument_Gabriela_Mistral");
-                monument.transform.parent = plazaRoot;
-                monument.transform.position = centerPos;
-                SpriteRenderer sr = monument.AddComponent<SpriteRenderer>();
-                sr.sprite = piletaMistral;
-                sr.sortingOrder = 8;
+                GameObject memorial = new GameObject("Memorial_Plaza_Reviewed_Override");
+                memorial.transform.SetParent(plazaRoot, false);
+                memorial.transform.position = CityToWorld(new Vector3(40f, 14f, 0f));
+                memorial.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer sr = memorial.AddComponent<SpriteRenderer>();
+                sr.sprite = memorialPlazaOverride;
+                sr.sortingOrder = 9;
+                // No collider: the real footprint has not been validated.
+            }
+            else
+            {
+                Debug.LogWarning("[VicunaCityWorldManager] Plaza memorial omitted: assign reviewed art of the actual reclining stone face to memorialPlazaOverride. The legacy plaza layout is illustrative and has not passed geographic fidelity QA.", this);
+            }
 
-                CircleCollider2D col = monument.AddComponent<CircleCollider2D>();
-                col.radius = 1.4f;
+            // Traditional Artisan & Papaya Market Cart (East promenade at X: 48, Y: 14)
+            Sprite cartSprite = LoadSprite("Decorations/decor_carrito_feria_elqui");
+            if (cartSprite != null)
+            {
+                GameObject cart = new GameObject("Street_Cart_Feria_Artesanal");
+                cart.transform.parent = plazaRoot;
+                cart.transform.position = CityToWorld(new Vector3(48f, 14f, 0f));
+                cart.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer sr = cart.AddComponent<SpriteRenderer>();
+                sr.sprite = cartSprite;
+                sr.sortingOrder = 7;
+
+                BoxCollider2D col = cart.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(1.8f, 1.4f);
+                col.offset = new Vector2(0f, -0.2f);
             }
 
             // Perimeter Pircas (Dry stone walls around garden patches)
@@ -222,7 +271,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject p = new GameObject("Pirca_Elqui");
                     p.transform.parent = plazaRoot;
-                    p.transform.position = pos;
+                    p.transform.position = CityToWorld(pos);
+                    p.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = p.AddComponent<SpriteRenderer>();
                     sr.sprite = pirca;
                     sr.sortingOrder = 4;
@@ -244,7 +294,8 @@ namespace VillaDelChef.URBAN
             {
                 GameObject go = new GameObject("Landmark_Torre_Bauer");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = new Vector3(21f, 32f, 0f);
+                go.transform.position = CityToWorld(new Vector3(21f, 32f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = bauer;
                 sr.sortingOrder = 14;
@@ -259,7 +310,8 @@ namespace VillaDelChef.URBAN
             {
                 GameObject go = new GameObject("Landmark_Iglesia_Inmaculada_Concepcion");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = new Vector3(34f, 38f, 0f);
+                go.transform.position = CityToWorld(new Vector3(34f, 38f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = iglesia;
                 sr.sortingOrder = 15;
@@ -274,7 +326,8 @@ namespace VillaDelChef.URBAN
             {
                 GameObject go = new GameObject("Landmark_Pueblito_de_los_Artesanos");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = new Vector3(44f, 37f, 0f);
+                go.transform.position = CityToWorld(new Vector3(44f, 37f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = pueblito;
                 sr.sortingOrder = 13;
@@ -289,7 +342,8 @@ namespace VillaDelChef.URBAN
             {
                 GameObject go = new GameObject("Landmark_Municipalidad_Vicuna");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = new Vector3(15.5f, 22f, 0f);
+                go.transform.position = CityToWorld(new Vector3(15.5f, 22f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = mun;
                 sr.sortingOrder = 12;
@@ -304,7 +358,8 @@ namespace VillaDelChef.URBAN
             {
                 GameObject go = new GameObject("Landmark_Casa_de_la_Cultura");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = new Vector3(38f, -9f, 0f);
+                go.transform.position = CityToWorld(new Vector3(38f, -9f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = cultura;
                 sr.sortingOrder = 12;
@@ -332,7 +387,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject store = new GameObject($"Store_{s.name}");
                     store.transform.parent = buildingsRoot;
-                    store.transform.position = new Vector3(16f, startY - (i * 3.8f), 0f);
+                    store.transform.position = CityToWorld(new Vector3(16f, startY - (i * 3.8f), 0f));
+                    store.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = store.AddComponent<SpriteRenderer>();
                     sr.sprite = s;
                     sr.sortingOrder = 10;
@@ -349,7 +405,8 @@ namespace VillaDelChef.URBAN
             {
                 GameObject go = new GameObject("Hotel_Terral_and_Spa");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = new Vector3(15f, 28f, 0f);
+                go.transform.position = CityToWorld(new Vector3(15f, 28f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = hotel;
                 sr.sortingOrder = 12;
@@ -360,7 +417,8 @@ namespace VillaDelChef.URBAN
 
             // 8. Heritage Residential Casonas along East (Arturo Prat) and North
             Sprite casona = LoadSprite("Exterior/facade_casona_colonial_vicuna");
-            if (casona != null)
+            Sprite casonaBlanca = LoadSprite("Exterior/facade_casona_colonial_blanca");
+            if (casona != null || casonaBlanca != null)
             {
                 Vector3[] casonaPositions = {
                     new Vector3(54f, 37f, 0f),
@@ -374,9 +432,10 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject c = new GameObject($"Casona_Colonial_{i + 1}");
                     c.transform.parent = buildingsRoot;
-                    c.transform.position = casonaPositions[i];
+                    c.transform.position = CityToWorld(casonaPositions[i]);
+                    c.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = c.AddComponent<SpriteRenderer>();
-                    sr.sprite = casona;
+                    sr.sprite = (i % 2 == 1 && casonaBlanca != null) ? casonaBlanca : (casona != null ? casona : casonaBlanca);
                     sr.sortingOrder = 11;
                     BoxCollider2D col = c.AddComponent<BoxCollider2D>();
                     col.size = new Vector2(5.5f, 2.5f);
@@ -407,7 +466,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject tree = new GameObject("Arbol_Pimiento_Elqui");
                     tree.transform.parent = vegetationRoot;
-                    tree.transform.position = pos;
+                    tree.transform.position = CityToWorld(pos);
+                    tree.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = tree.AddComponent<SpriteRenderer>();
                     sr.sprite = pimiento;
                     sr.sortingOrder = 13;
@@ -429,7 +489,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject palm = new GameObject("Palmera_Patrimonial_Vicuna");
                     palm.transform.parent = vegetationRoot;
-                    palm.transform.position = pos;
+                    palm.transform.position = CityToWorld(pos);
+                    palm.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = palm.AddComponent<SpriteRenderer>();
                     sr.sprite = palmera;
                     sr.sortingOrder = 14;
@@ -452,7 +513,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject pl = new GameObject("Planter_Bougainvillea");
                     pl.transform.parent = vegetationRoot;
-                    pl.transform.position = pos;
+                    pl.transform.position = CityToWorld(pos);
+                    pl.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = pl.AddComponent<SpriteRenderer>();
                     sr.sprite = planter;
                     sr.sortingOrder = 5;
@@ -486,7 +548,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject l = new GameObject("StreetLamp_Vicuna");
                     l.transform.parent = streetFurnitureRoot;
-                    l.transform.position = pos;
+                    l.transform.position = CityToWorld(pos);
+                    l.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = l.AddComponent<SpriteRenderer>();
                     sr.sprite = lamp;
                     sr.sortingOrder = 9;
@@ -509,7 +572,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject b = new GameObject("Banca_Colonial_Vicuna");
                     b.transform.parent = streetFurnitureRoot;
-                    b.transform.position = pos;
+                    b.transform.position = CityToWorld(pos);
+                    b.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = b.AddComponent<SpriteRenderer>();
                     sr.sprite = bench;
                     sr.sortingOrder = 6;
@@ -531,7 +595,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject s = new GameObject("StreetSign_Vicuna");
                     s.transform.parent = streetFurnitureRoot;
-                    s.transform.position = pos;
+                    s.transform.position = CityToWorld(pos);
+                    s.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = s.AddComponent<SpriteRenderer>();
                     sr.sprite = sign;
                     sr.sortingOrder = 7;
@@ -545,7 +610,8 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject bol = new GameObject("Bollard");
                     bol.transform.parent = streetFurnitureRoot;
-                    bol.transform.position = new Vector3(24.8f, y, 0f);
+                    bol.transform.position = CityToWorld(new Vector3(24.8f, y, 0f));
+                    bol.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
                     sr.sprite = bollards;
                     sr.sortingOrder = 5;
@@ -567,36 +633,119 @@ namespace VillaDelChef.URBAN
 
             spawner.maxActivePedestrians = 10;
             spawner.spawnInterval = 4f;
-            spawner.walkSpeed = 1.5f;
+            spawner.walkSpeed = 1.5f * EffectiveGridUnit;
+            spawner.enabled = true;
 
             // Define sidewalk walking routes
             spawner.sidewalkWaypointsWest.Clear();
-            spawner.sidewalkWaypointsWest.Add(new Vector3(24.5f, 32f, 0f));
-            spawner.sidewalkWaypointsWest.Add(new Vector3(24.5f, 20f, 0f));
-            spawner.sidewalkWaypointsWest.Add(new Vector3(24.5f, 10f, 0f));
-            spawner.sidewalkWaypointsWest.Add(new Vector3(24.5f, -2f, 0f));
+            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 32f, 0f)));
+            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 20f, 0f)));
+            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 10f, 0f)));
+            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, -2f, 0f)));
 
             spawner.sidewalkWaypointsNorth.Clear();
-            spawner.sidewalkWaypointsNorth.Add(new Vector3(20f, 29.5f, 0f));
-            spawner.sidewalkWaypointsNorth.Add(new Vector3(34f, 29.5f, 0f));
-            spawner.sidewalkWaypointsNorth.Add(new Vector3(46f, 29.5f, 0f));
-            spawner.sidewalkWaypointsNorth.Add(new Vector3(58f, 29.5f, 0f));
+            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(20f, 29.5f, 0f)));
+            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(34f, 29.5f, 0f)));
+            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(46f, 29.5f, 0f)));
+            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(58f, 29.5f, 0f)));
         }
 
         #endregion
 
         #region Helper Utilities
 
+        private float EffectiveGridUnit => Mathf.Max(0.01f, gridUnit);
+
+        private Vector2 LayoutScale => new Vector2(
+            Mathf.Max(1, plazaSize.x) / 28f, Mathf.Max(1, plazaSize.y) / 28f);
+
+        // The authored layout's actual plaza bounds are x=26..54, y=0..28.
+        // All positions, roads, and routes share this reference instead of separate offsets.
+        private Vector3 CityToWorld(Vector3 referencePosition)
+        {
+            Vector2 scale = LayoutScale;
+            return transform.TransformPoint(new Vector3(
+                (plazaCenterGrid.x + (referencePosition.x - 40f) * scale.x) * EffectiveGridUnit,
+                (plazaCenterGrid.y + (referencePosition.y - 14f) * scale.y) * EffectiveGridUnit,
+                referencePosition.z));
+        }
+
+        private void PreserveRestaurantEntrance()
+        {
+            // Read only the entrance in this scene, never another loaded city's restaurant.
+            SpriteRenderer walkway = null;
+            SpriteRenderer doors = null;
+            foreach (GameObject sceneRoot in gameObject.scene.GetRootGameObjects())
+            {
+                foreach (SpriteRenderer renderer in sceneRoot.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    if (renderer.gameObject.name == "Entrance_Cobblestone_Walkway") walkway = renderer;
+                    if (renderer.gameObject.name == "Entrance_DoubleDoors") doors = renderer;
+                }
+            }
+            if (walkway == null && doors == null) return;
+
+            Bounds corridor = walkway != null ? walkway.bounds : doors.bounds;
+            if (doors != null) corridor.Encapsulate(doors.bounds);
+            corridor.Expand(new Vector3(0.5f, 0.5f, 0f));
+            Rect entrance = new Rect(corridor.min.x, corridor.min.y, corridor.size.x, corridor.size.y);
+            Transform[] propRoots = { plazaRoot, buildingsRoot, vegetationRoot, streetFurnitureRoot };
+            foreach (Transform root in propRoots)
+            {
+                for (int i = root.childCount - 1; i >= 0; i--)
+                {
+                    GameObject prop = root.GetChild(i).gameObject;
+                    SpriteRenderer renderer = prop.GetComponent<SpriteRenderer>();
+                    if (renderer == null || renderer.sortingOrder < 0) continue;
+                    Bounds bounds = renderer.bounds;
+                    Rect footprint = new Rect(bounds.min.x, bounds.min.y, bounds.size.x, bounds.size.y);
+                    if (!entrance.Overlaps(footprint)) continue;
+                    // Only this manager's generated props are removed, never existing scene art.
+                    prop.SetActive(false);
+                    if (Application.isPlaying)
+                    {
+                        prop.transform.SetParent(null, true);
+                        Destroy(prop);
+                    }
+                    else DestroyImmediate(prop);
+                }
+            }
+        }
+
         private void CreateTile(string tileName, Sprite sprite, Vector3 pos, float width, float height, int sortingOrder, Transform parent)
         {
             if (sprite == null) return;
-            GameObject go = new GameObject(tileName);
-            go.transform.parent = parent;
-            go.transform.position = pos;
-            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = sprite;
-            sr.sortingOrder = sortingOrder;
-            sr.color = Color.white;
+            Vector2 naturalSize = sprite.bounds.size;
+            if (naturalSize.x <= 0f || naturalSize.y <= 0f) return;
+            float totalWidth = width * LayoutScale.x;
+            float totalHeight = height * LayoutScale.y;
+            Vector3 center = CityToWorld(pos);
+            // Imported floor sprites use Tight meshes. Repeat ordinary renderers instead
+            // of SpriteDrawMode.Tiled, which requires Full Rect import settings.
+            // Full-size pieces keep the existing texture density; edge pieces fit exactly.
+            int columns = Mathf.CeilToInt(totalWidth / naturalSize.x);
+            int rows = Mathf.CeilToInt(totalHeight / naturalSize.y);
+            for (int x = 0; x < columns; x++)
+            {
+                float pieceWidth = Mathf.Min(naturalSize.x, totalWidth - x * naturalSize.x);
+                for (int y = 0; y < rows; y++)
+                {
+                    float pieceHeight = Mathf.Min(naturalSize.y, totalHeight - y * naturalSize.y);
+                    GameObject go = new GameObject(tileName);
+                    go.transform.SetParent(parent, false);
+                    go.transform.localScale = new Vector3(pieceWidth / naturalSize.x,
+                        pieceHeight / naturalSize.y, 1f) * EffectiveGridUnit;
+                    Vector3 offset = new Vector3(-totalWidth * 0.5f + x * naturalSize.x + pieceWidth * 0.5f,
+                        -totalHeight * 0.5f + y * naturalSize.y + pieceHeight * 0.5f, 0f) * EffectiveGridUnit;
+                    go.transform.position = center + transform.TransformVector(offset);
+                    // Compensate the imported pivot so all pieces meet at their edges.
+                    go.transform.position -= go.transform.TransformVector(sprite.bounds.center);
+                    SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = sprite;
+                    sr.sortingOrder = sortingOrder;
+                    sr.color = Color.white;
+                }
+            }
         }
 
         private Sprite LoadSprite(string resourcePath)
@@ -608,6 +757,7 @@ namespace VillaDelChef.URBAN
             s = Resources.Load<Sprite>($"Art/{resourcePath}");
             if (s != null) return s;
 
+            missingSprites.Add(resourcePath);
             return null;
         }
 

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 2}
+  m_Name: PlazaGabrielaMistralSO
+  m_EditorClassIdentifier: PlazaGabrielaMistralSO
+--- !u!114 &2
+MonoScript:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlazaGabrielaMistralSO.cs
+  m_AssemblyName: Assembly-CSharp.dll
+  m_ClassName: PlazaGabrielaMistralSO
+  m_Namespace: VillaDelChef.ScriptableObjects
+  m_GetterSetterInstances: []
+  m_ExecutionOrder: 0
+  m_Hash128: {a: 0, b: 0, c: 0, d: 0}
+  serializedVersion: 2
+  m_SourceFileName: PlazaGabrielaMistralSO.cs
+PlazaGabrielaMistralSO:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  plazaName: Plaza Gabriela Mistral
+  plazaSize:
+    x: 16
+    y: 16
+  plazaElements: []
+  plazaFloorSprite: {fileID: 0}
+  centralFountainSprite: {fileID: 0}
+  centralStatue:
+    m_ObjectHideFlags: 0
+    m_CorrespondingSourceObject: {fileID: 0}
+    m_PrefabInstance: {fileID: 0}
+    m_PrefabAsset: {fileID: 0}
+    statueName: Estatua Central
+    statueSprite: {fileID: 0}
+    gridPosition:
+      x: 0
+      y: 0
+    rotation: 0
+    isFocalPoint: 1
+  streetLights: []
+  vendorStands: []
+  trees: []
+  benches: []
+  ppu: 16
+  floorTexturePath: Floor/road_cobblestone_elqui
+  ambientLightColor: {r: 0.85, g: 0.75, b: 0.65, a: 1}

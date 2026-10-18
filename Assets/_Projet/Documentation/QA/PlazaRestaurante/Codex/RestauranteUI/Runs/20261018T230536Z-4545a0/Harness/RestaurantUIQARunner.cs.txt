@@ -1,0 +1,297 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using VillaDelChef.UI;
+using VillaDelChef.UI.MainMenu;
+
+public class RestaurantUIQARunner : MonoBehaviour
+{
+    [Serializable] public class Result
+    {
+        public string verdict = "RUNNING", unityVersion, persistentDataPath, error;
+        public string runId, startedUtc;
+        public List<string> checks = new List<string>();
+        public List<string> runtimeErrors = new List<string>();
+        public List<string> captures = new List<string>();
+        public List<CaptureRecord> captureMetadata = new List<CaptureRecord>();
+    }
+    [Serializable] public class CaptureRecord { public string file, utc, scene; public int width, height; }
+    [Serializable] public class RunIndex { public string runId, folder, verdict, startedUtc; }
+    private readonly Result report = new Result();
+    private string folder;
+    private string sessionFolder;
+    private bool finished;
+    private double started;
+    private IEnumerator Start()
+    {
+        DontDestroyOnLoad(gameObject);
+        sessionFolder = Path.GetFullPath(Path.Combine(Application.dataPath, "../../"));
+        report.runId = SessionState.GetString("Codex.RestaurantUIQA.Active.RunId", DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ"));
+        report.startedUtc = DateTime.UtcNow.ToString("O");
+        folder = Path.Combine(sessionFolder, "runs", report.runId);
+        Directory.CreateDirectory(folder);
+        report.unityVersion = Application.unityVersion;
+        report.persistentDataPath = Application.persistentDataPath;
+        SaveProgress();
+        Application.logMessageReceived += Log;
+        started = EditorApplication.timeSinceStartup;
+        IEnumerator run = Steps();
+        while (true)
+        {
+            bool more;
+            try { more = run.MoveNext(); }
+            catch (Exception error) { Fail(error); yield break; }
+            if (!more) break;
+            yield return run.Current;
+        }
+        if (!finished)
+        {
+            report.verdict = report.runtimeErrors.Count == 0 ? "PASS" : "PASS_UI_WITH_RUNTIME_ERRORS";
+            Finish(0);
+        }
+    }
+    private IEnumerator Steps()
+    {
+        Check(Application.persistentDataPath.Contains("RestaurantUIQA"), "Player save and preferences isolated from the real game");
+        SceneManager.LoadScene("02_Restaurant");
+        yield return new WaitForSecondsRealtime(2);
+        SetSize(1600, 900);
+        yield return new WaitForSecondsRealtime(2);
+        PhoneUIController phone = UnityEngine.Object.FindAnyObjectByType<PhoneUIController>();
+        Check(phone != null, "Restaurant scene actually creates the phone controller");
+        phone.EnsureUIBuilt(); phone.ShowHome();
+        RectTransform panel = Field<RectTransform>(phone, "panel");
+        Check(panel != null, "Runtime phone panel exists");
+        CanvasGroup group = panel.GetComponent<CanvasGroup>();
+        Check(group != null && !group.blocksRaycasts && !group.interactable, "Closed phone cannot intercept gameplay input");
+        Time.timeScale = 0; phone.TogglePhone();
+        yield return new WaitForSecondsRealtime(0.7f);
+        Check(group.alpha > 0.95f && group.interactable && group.blocksRaycasts, "Phone opens and becomes interactive while time is paused");
+        Image frameImage = panel.Find("AuthoredBezel")?.GetComponent<Image>();
+        Check(frameImage != null && frameImage.sprite != null && !frameImage.fillCenter && !frameImage.raycastTarget,
+            "Authored phone frame overlays its edges without covering content or intercepting input");
+        Canvas.ForceUpdateCanvases();
+        CheckPanel(panel, "Desktop");
+        Check(panel.GetComponentsInChildren<Button>().Count(b => b.name.StartsWith("Tile_")) == 6, "All six home apps, including the dish menu, exist");
+        yield return Capture("phone-home-desktop.png");
+        Action[] pages = { phone.ShowShop, phone.ShowPaquetes, phone.ShowMusic, phone.ShowChat, phone.ShowProfile };
+        string[] titles = { "shop", "parcels", "music", "chat", "profile" };
+        for (int i = 0; i < pages.Length; i++)
+        {
+            pages[i](); yield return new WaitForSecondsRealtime(0.15f);
+            Check(panel.GetComponentsInChildren<Text>().Any(t => !string.IsNullOrWhiteSpace(t.text)), "Page " + titles[i] + " renders real content");
+            if (i == 0 || i == 2) yield return Capture("phone-" + titles[i] + "-desktop.png");
+        }
+        phone.ShowDishMenu(); yield return new WaitForSecondsRealtime(0.2f);
+        Button[] dishes = panel.GetComponentsInChildren<Button>().Where(b => b.name.StartsWith("MenuDish_")).ToArray();
+        Check(dishes.Length > 0, "Dish menu lists actual recipe assets");
+        yield return Capture("phone-dish-menu-desktop.png");
+        dishes[0].onClick.Invoke(); yield return new WaitForSecondsRealtime(0.2f);
+        Check(panel.GetComponentsInChildren<Text>().Any(t => t.text.Contains("INGREDIENTES DE LA RECETA")), "Dish detail exposes real ingredient requirements");
+        yield return Capture("phone-dish-detail-desktop.png");
+        phone.ShowHome();
+        yield return null;
+        SetSize(540, 960);
+        yield return new WaitForSecondsRealtime(0.7f);
+        phone.EnsureUIBuilt(); Canvas.ForceUpdateCanvases();
+        yield return new WaitForSecondsRealtime(0.4f);
+        CheckPanel(panel, "Portrait");
+        Check(panel.GetComponentsInChildren<Button>().Count(b => b.name.StartsWith("Tile_")) == 6, "Portrait retains all six home apps");
+        yield return Capture("phone-home-portrait.png");
+        phone.TogglePhone(); yield return new WaitForSecondsRealtime(0.7f);
+        Check(!group.blocksRaycasts && !group.interactable && group.alpha < 0.02f, "Phone closes cleanly and releases input while paused");
+        Time.timeScale = 1;
+        SetSize(1600, 900);
+        yield return new WaitForSecondsRealtime(0.4f);
+        HUDController hud = UnityEngine.Object.FindAnyObjectByType<HUDController>();
+        Check(hud != null, "Gameplay HUD exists in the actual restaurant scene");
+        Button[] hudButtons = { hud.inventoryButton, hud.questButton, hud.marketButton, hud.staffButton };
+        string[] hudPages = { "inventory", "quests", "market", "staff" };
+        for (int i = 0; i < hudButtons.Length; i++)
+        {
+            if (hudButtons[i] == null) continue;
+            GameObject distractor = null;
+            if (i == 3) distractor = new GameObject("QA_Unrelated_World_Canvas", typeof(Canvas));
+            if (distractor != null) distractor.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            hudButtons[i].onClick.Invoke(); yield return new WaitForSecondsRealtime(0.4f);
+            StaffMenuUI staff = i == 3 ? StaffMenuUI.Instance : null;
+            if (staff != null)
+            {
+                GameObject staffRoot = Field<GameObject>(staff, "menuRoot");
+                Check(staffRoot != null && staffRoot.GetComponentInParent<Canvas>().rootCanvas.renderMode != RenderMode.WorldSpace,
+                    "Staff fallback chooses a screen interface canvas despite unrelated world canvases");
+                CheckPanel(staffRoot.transform as RectTransform, "Desktop staff");
+            }
+            yield return Capture("restaurant-" + hudPages[i] + "-desktop.png");
+            if (staff != null)
+            {
+                string helperBefore = VillaDelChef.Save.SaveManager.Instance?.SaveData?.selectedHelperCharacterID;
+                staff.OpenHelperSelection(); yield return new WaitForSecondsRealtime(0.3f);
+                Check(!Field<Image>(staff, "selectionPreviewImage").enabled,
+                    "Unselected staff preview hides the empty image rather than drawing a white placeholder");
+                Transform friends = Field<Transform>(staff, "friendsGridContainer");
+                ScrollRect friendScroll = friends != null ? friends.GetComponentInParent<ScrollRect>() : null;
+                Check(friendScroll != null && friendScroll.vertical && friendScroll.viewport.GetComponent<RectMask2D>() != null,
+                    "Staff friend directory is scrollable and clipped to its viewport");
+                yield return Capture("restaurant-staff-selection-desktop.png");
+                SetSize(540, 960); yield return new WaitForSecondsRealtime(0.5f);
+                CheckPanel(Field<GameObject>(staff, "menuRoot").transform as RectTransform, "Portrait staff");
+                yield return Capture("restaurant-staff-selection-portrait.png");
+                Check(helperBefore == VillaDelChef.Save.SaveManager.Instance?.SaveData?.selectedHelperCharacterID,
+                    "Browsing staff does not hire or replace a helper");
+                staff.Close(); SetSize(1600, 900);
+                if (distractor != null) Destroy(distractor);
+            }
+            else hudButtons[i].onClick.Invoke();
+            yield return new WaitForSecondsRealtime(0.2f);
+        }
+        SceneManager.LoadScene("01_MainMenu");
+        yield return new WaitForSecondsRealtime(1.5f);
+        MainMenuController menu = UnityEngine.Object.FindAnyObjectByType<MainMenuController>();
+        Check(menu != null, "Actual main menu scene creates its controller");
+        MainMenuVisualController visual = UnityEngine.Object.FindAnyObjectByType<MainMenuVisualController>();
+        Check(visual != null, "Actual main menu visual controller exists");
+        yield return Capture("main-menu-initial-desktop.png");
+        if (!visual.IsMenuRevealed && visual.startPromptButton != null) visual.startPromptButton.onClick.Invoke();
+        yield return new WaitForSecondsRealtime(0.8f);
+        Check(visual.IsMenuRevealed, "Start prompt reveals the menu");
+        RectTransform ribbon = Field<RectTransform>(visual, "locationRibbon");
+        Check(ribbon != null && ribbon.gameObject.activeInHierarchy, "Revealed menu replaces the baked start instruction with its location ribbon");
+        Text locationText = ribbon != null ? ribbon.GetComponentInChildren<Text>() : null;
+        Check(locationText != null && locationText.color.grayscale < 0.4f, "Location ribbon uses contrasting dark text on parchment");
+        yield return Capture("main-menu-desktop.png");
+        Button options = Field<Button>(menu, "optionsButton");
+        Button back = Field<Button>(menu, "closeOptionsButton");
+        Check(options != null && back != null, "Menu options and back controls are wired");
+        options.onClick.Invoke(); options.onClick.Invoke();
+        yield return new WaitForSecondsRealtime(0.6f);
+        Check(visual.menuButtonsCanvasGroup.alpha < 0.01f, "Options hides underlying menu buttons instead of leaving Quit visible");
+        yield return Capture("main-menu-options-desktop.png");
+        back.onClick.Invoke();
+        yield return new WaitForSecondsRealtime(0.6f);
+        Check(visual.menuButtonsCanvasGroup == null || visual.menuButtonsCanvasGroup.interactable, "Back restores menu interaction after repeated options input");
+        SetSize(540, 960); yield return new WaitForSecondsRealtime(0.8f);
+        var playCorners = new Vector3[4]; ((RectTransform)menu.playButton.transform).GetWorldCorners(playCorners);
+        float playHeight = RectTransformUtility.WorldToScreenPoint(null, playCorners[2]).y - RectTransformUtility.WorldToScreenPoint(null, playCorners[0]).y;
+        Check(playHeight >= 44f, "Portrait main menu buttons retain a usable touch height");
+        yield return Capture("main-menu-portrait.png");
+        options.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.5f);
+        CheckPanel(menu.optionsPanel.transform as RectTransform, "Portrait options");
+        yield return Capture("main-menu-options-portrait.png");
+        back.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.3f);
+        menu.creditsButton.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.5f);
+        Check(menu.creditsPanel.activeInHierarchy, "Credits subpanel opens from the real menu");
+        Check(visual.menuButtonsCanvasGroup.alpha < 0.01f, "Credits hides underlying menu buttons");
+        CheckPanel(menu.creditsPanel.transform as RectTransform, "Portrait credits");
+        yield return Capture("main-menu-credits-portrait.png");
+        menu.closeCreditsButton.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.3f);
+        Check(!menu.creditsPanel.activeSelf, "Credits back button releases its subpanel");
+    }
+    private static T Field<T>(object target, string name) where T : class
+    {
+        return target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(target) as T;
+    }
+    private void CheckPanel(RectTransform panel, string label)
+    {
+        var corners = new Vector3[4]; panel.GetWorldCorners(corners);
+        Rect safe = Screen.safeArea;
+        Canvas canvas = panel.GetComponentInParent<Canvas>().rootCanvas;
+        Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        foreach (Vector3 corner in corners)
+        {
+            Vector2 p = RectTransformUtility.WorldToScreenPoint(uiCamera, corner);
+            Check(p.x >= safe.xMin - 3 && p.x <= safe.xMax + 3 && p.y >= safe.yMin - 3 && p.y <= safe.yMax + 3,
+                label + " panel corner stays within the actual safe area: " + p + " in " + safe);
+        }
+    }
+    private IEnumerator Capture(string file)
+    {
+        int width = Mathf.Max(1, Screen.width), height = Mathf.Max(1, Screen.height);
+        Camera camera = Camera.main;
+        if (camera == null) camera = UnityEngine.Object.FindAnyObjectByType<Camera>();
+        if (camera == null) camera = new GameObject("QA_Render_Camera").AddComponent<Camera>();
+        RenderTexture previousTarget = camera.targetTexture;
+        var target = new RenderTexture(width, height, 24); target.Create(); camera.targetTexture = target;
+        Canvas[] canvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+        var states = new List<(Canvas canvas, RenderMode mode, Camera camera, float distance)>();
+        foreach (Canvas canvas in canvases)
+        {
+            if (!canvas.isRootCanvas || canvas.renderMode != RenderMode.ScreenSpaceOverlay) continue;
+            states.Add((canvas, canvas.renderMode, canvas.worldCamera, canvas.planeDistance));
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1;
+        }
+        Canvas.ForceUpdateCanvases();
+        yield return null; yield return null; yield return null;
+        RenderTexture old = RenderTexture.active; RenderTexture.active = target;
+        var texture = new Texture2D(width, height, TextureFormat.RGB24, false);
+        texture.ReadPixels(new Rect(0, 0, width, height), 0, 0); texture.Apply();
+        File.WriteAllBytes(Path.Combine(folder, file), texture.EncodeToPNG());
+        RenderTexture.active = old; camera.targetTexture = previousTarget;
+        foreach (var state in states)
+        {
+            if (state.canvas == null) continue;
+            state.canvas.renderMode = state.mode; state.canvas.worldCamera = state.camera; state.canvas.planeDistance = state.distance;
+        }
+        Destroy(texture); Destroy(target); report.captures.Add(file);
+        report.captureMetadata.Add(new CaptureRecord { file = file, utc = DateTime.UtcNow.ToString("O"),
+            scene = SceneManager.GetActiveScene().name, width = width, height = height });
+        SaveProgress();
+    }
+    private static void SetSize(int width, int height)
+    {
+        Type sizesType = typeof(Editor).Assembly.GetType("UnityEditor.GameViewSizes");
+        Type singleton = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
+        object sizes = singleton.GetProperty("instance", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy).GetValue(null);
+        object group = sizesType.GetMethod("GetGroup").Invoke(sizes, new object[] { 0 });
+        Type sizeType = typeof(Editor).Assembly.GetType("UnityEditor.GameViewSize");
+        Type enumType = typeof(Editor).Assembly.GetType("UnityEditor.GameViewSizeType");
+        object size = Activator.CreateInstance(sizeType, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null,
+            new object[] { Enum.ToObject(enumType, 1), width, height, "Codex UI " + width + "x" + height }, null);
+        group.GetType().GetMethod("AddCustomSize").Invoke(group, new[] { size });
+        int count = (int)group.GetType().GetMethod("GetTotalCount").Invoke(group, null);
+        Type gameViewType = typeof(Editor).Assembly.GetType("UnityEditor.GameView");
+        EditorWindow view = EditorWindow.GetWindow(gameViewType);
+        gameViewType.GetProperty("selectedSizeIndex", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance).SetValue(view, count - 1);
+        view.Show(); view.Repaint(); Screen.SetResolution(width, height, false);
+    }
+    private void Check(bool condition, string description)
+    {
+        if (!condition) throw new Exception(description);
+        report.checks.Add(description); Debug.Log("[RestaurantUIQA] PASS " + description);
+    }
+    private void SaveProgress()
+    {
+        File.WriteAllText(Path.Combine(folder, "unity-ui-result.json"), JsonUtility.ToJson(report, true));
+        var index = new RunIndex { runId = report.runId, folder = folder, verdict = report.verdict, startedUtc = report.startedUtc };
+        string json = JsonUtility.ToJson(index, true);
+        File.WriteAllText(Path.Combine(sessionFolder, "latest-run.json"), json);
+        if (report.verdict == "PASS") File.WriteAllText(Path.Combine(sessionFolder, "latest-passing-run.json"), json);
+    }
+    private void Log(string condition, string stack, LogType type)
+    {
+        if (finished || (type != LogType.Error && type != LogType.Exception && type != LogType.Assert)) return;
+        report.runtimeErrors.Add(condition);
+        if (stack.Contains("RestaurantUIQARunner")) Fail(new Exception(condition));
+    }
+    private void Update()
+    {
+        if (!finished && started > 0 && EditorApplication.timeSinceStartup - started > 150) Fail(new Exception("UI test watchdog expired"));
+    }
+    private void Fail(Exception error) { report.verdict = "FAIL"; report.error = error.ToString(); Finish(1); }
+    private void Finish(int code)
+    {
+        if (finished) return; finished = true; Time.timeScale = 1;
+        Application.logMessageReceived -= Log;
+        SaveProgress();
+        EditorApplication.Exit(code);
+    }
+}
+#endif

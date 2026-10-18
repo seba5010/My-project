@@ -1,0 +1,216 @@
+{
+    "verdict": "PASS",
+    "unityVersion": "6000.6.2f1",
+    "persistentDataPath": "C:/Users/seba5/AppData/LocalLow/VillaDelChefQA/RestaurantUIQA",
+    "error": "",
+    "runId": "20261018T230536Z-4545a0",
+    "startedUtc": "2026-10-18T23:05:50.3496194Z",
+    "checks": [
+        "Player save and preferences isolated from the real game",
+        "Restaurant scene actually creates the phone controller",
+        "Runtime phone panel exists",
+        "Closed phone cannot intercept gameplay input",
+        "Phone opens and becomes interactive while time is paused",
+        "Authored phone frame overlays its edges without covering content or intercepting input",
+        "Desktop panel corner stays within the actual safe area: (1185.83, 91.67) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Desktop panel corner stays within the actual safe area: (1185.83, 880.00) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Desktop panel corner stays within the actual safe area: (1580.00, 880.00) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Desktop panel corner stays within the actual safe area: (1580.00, 91.67) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "All six home apps, including the dish menu, exist",
+        "Page shop renders real content",
+        "Page parcels renders real content",
+        "Page music renders real content",
+        "Page chat renders real content",
+        "Page profile renders real content",
+        "Dish menu lists actual recipe assets",
+        "Dish detail exposes real ingredient requirements",
+        "Portrait panel corner stays within the actual safe area: (85.50, 63.00) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait panel corner stays within the actual safe area: (85.50, 948.00) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait panel corner stays within the actual safe area: (528.00, 948.00) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait panel corner stays within the actual safe area: (528.00, 63.00) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait retains all six home apps",
+        "Phone closes cleanly and releases input while paused",
+        "Gameplay HUD exists in the actual restaurant scene",
+        "Staff fallback chooses a screen interface canvas despite unrelated world canvases",
+        "Desktop staff panel corner stays within the actual safe area: (541.67, 275.00) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Desktop staff panel corner stays within the actual safe area: (541.67, 625.00) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Desktop staff panel corner stays within the actual safe area: (1058.33, 625.00) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Desktop staff panel corner stays within the actual safe area: (1058.33, 275.00) in (x:0.00, y:0.00, width:1600.00, height:900.00)",
+        "Unselected staff preview hides the empty image rather than drawing a white placeholder",
+        "Staff friend directory is scrollable and clipped to its viewport",
+        "Portrait staff panel corner stays within the actual safe area: (10.00, 303.87) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait staff panel corner stays within the actual safe area: (10.00, 656.13) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait staff panel corner stays within the actual safe area: (530.00, 656.13) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait staff panel corner stays within the actual safe area: (530.00, 303.87) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Browsing staff does not hire or replace a helper",
+        "Actual main menu scene creates its controller",
+        "Actual main menu visual controller exists",
+        "Start prompt reveals the menu",
+        "Revealed menu replaces the baked start instruction with its location ribbon",
+        "Location ribbon uses contrasting dark text on parchment",
+        "Menu options and back controls are wired",
+        "Options hides underlying menu buttons instead of leaving Quit visible",
+        "Back restores menu interaction after repeated options input",
+        "Portrait main menu buttons retain a usable touch height",
+        "Portrait options panel corner stays within the actual safe area: (32.64, 285.80) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait options panel corner stays within the actual safe area: (32.64, 674.20) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait options panel corner stays within the actual safe area: (507.36, 674.20) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait options panel corner stays within the actual safe area: (507.36, 285.80) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Credits subpanel opens from the real menu",
+        "Credits hides underlying menu buttons",
+        "Portrait credits panel corner stays within the actual safe area: (32.64, 300.18) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait credits panel corner stays within the actual safe area: (32.64, 659.82) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait credits panel corner stays within the actual safe area: (507.36, 659.82) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Portrait credits panel corner stays within the actual safe area: (507.36, 300.18) in (x:0.00, y:0.00, width:540.00, height:960.00)",
+        "Credits back button releases its subpanel"
+    ],
+    "runtimeErrors": [],
+    "captures": [
+        "phone-home-desktop.png",
+        "phone-shop-desktop.png",
+        "phone-music-desktop.png",
+        "phone-dish-menu-desktop.png",
+        "phone-dish-detail-desktop.png",
+        "phone-home-portrait.png",
+        "restaurant-inventory-desktop.png",
+        "restaurant-quests-desktop.png",
+        "restaurant-market-desktop.png",
+        "restaurant-staff-desktop.png",
+        "restaurant-staff-selection-desktop.png",
+        "restaurant-staff-selection-portrait.png",
+        "main-menu-initial-desktop.png",
+        "main-menu-desktop.png",
+        "main-menu-options-desktop.png",
+        "main-menu-portrait.png",
+        "main-menu-options-portrait.png",
+        "main-menu-credits-portrait.png"
+    ],
+    "captureMetadata": [
+        {
+            "file": "phone-home-desktop.png",
+            "utc": "2026-10-18T23:06:04.8353108Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "phone-shop-desktop.png",
+            "utc": "2026-10-18T23:06:05.2363537Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "phone-music-desktop.png",
+            "utc": "2026-10-18T23:06:05.6672716Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "phone-dish-menu-desktop.png",
+            "utc": "2026-10-18T23:06:06.3977185Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "phone-dish-detail-desktop.png",
+            "utc": "2026-10-18T23:06:06.7223990Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "phone-home-portrait.png",
+            "utc": "2026-10-18T23:06:07.9211563Z",
+            "scene": "02_Restaurant",
+            "width": 540,
+            "height": 960
+        },
+        {
+            "file": "restaurant-inventory-desktop.png",
+            "utc": "2026-10-18T23:06:09.5615435Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "restaurant-quests-desktop.png",
+            "utc": "2026-10-18T23:06:10.2842078Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "restaurant-market-desktop.png",
+            "utc": "2026-10-18T23:06:11.0852605Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "restaurant-staff-desktop.png",
+            "utc": "2026-10-18T23:06:11.8178775Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "restaurant-staff-selection-desktop.png",
+            "utc": "2026-10-18T23:06:12.2770112Z",
+            "scene": "02_Restaurant",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "restaurant-staff-selection-portrait.png",
+            "utc": "2026-10-18T23:06:12.8631778Z",
+            "scene": "02_Restaurant",
+            "width": 540,
+            "height": 960
+        },
+        {
+            "file": "main-menu-initial-desktop.png",
+            "utc": "2026-10-18T23:06:14.7629550Z",
+            "scene": "01_MainMenu",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "main-menu-desktop.png",
+            "utc": "2026-10-18T23:06:15.7507278Z",
+            "scene": "01_MainMenu",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "main-menu-options-desktop.png",
+            "utc": "2026-10-18T23:06:16.5395121Z",
+            "scene": "01_MainMenu",
+            "width": 1600,
+            "height": 900
+        },
+        {
+            "file": "main-menu-portrait.png",
+            "utc": "2026-10-18T23:06:18.0460528Z",
+            "scene": "01_MainMenu",
+            "width": 540,
+            "height": 960
+        },
+        {
+            "file": "main-menu-options-portrait.png",
+            "utc": "2026-10-18T23:06:18.6372532Z",
+            "scene": "01_MainMenu",
+            "width": 540,
+            "height": 960
+        },
+        {
+            "file": "main-menu-credits-portrait.png",
+            "utc": "2026-10-18T23:06:19.5234533Z",
+            "scene": "01_MainMenu",
+            "width": 540,
+            "height": 960
+        }
+    ]
+}

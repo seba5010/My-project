@@ -64,13 +64,11 @@ namespace VillaDelChef.UI
             rt.sizeDelta = new Vector2(3f, 1f);
 
             Text txt = go.AddComponent<Text>();
-            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (txt.font == null) txt.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            txt.fontSize = 18;
+            UIFontHelper.ApplyCozyStyle(txt, 20, Color.white, true);
             txt.alignment = TextAnchor.MiddleCenter;
-            txt.color = Color.white;
             txt.horizontalOverflow = HorizontalWrapMode.Overflow;
             txt.verticalOverflow = VerticalWrapMode.Overflow;
+            txt.raycastTarget = false;
 
             FloatingText ft = go.AddComponent<FloatingText>();
             ft.textComponent = txt;

@@ -497,7 +497,7 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
             // 7. Leaving
-            currentState = CustomerState.Leaving;
+            // LeaveRestaurantRoutine must observe Paying before changing state to mark the table dirty.
             if (isParty && partyController != null)
             {
                 partyController.NotifyMemberFinishedEating(this);

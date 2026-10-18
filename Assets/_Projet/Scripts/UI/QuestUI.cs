@@ -125,13 +125,11 @@ namespace VillaDelChef.UI
                     sh.effectDistance = new Vector2(1.5f, -1.5f);
                 }
 
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 if (txt != null)
                 {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -154,6 +152,7 @@ namespace VillaDelChef.UI
                 if (titleText != null)
                 {
                     titleText.alignment = TextAnchor.MiddleCenter;
+                    UIFontHelper.ApplyCozyStyle(titleText, 24, new Color(1f, 0.90f, 0.40f), true);
                 }
             }
 
@@ -251,10 +250,10 @@ namespace VillaDelChef.UI
             titleRT.anchoredPosition = new Vector2(-40f, 25f);
             Text titleText = titleGO.AddComponent<Text>();
             titleText.text = aq.questData.title;
-            titleText.fontSize = 20;
-            titleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Color titleColor = aq.isCompleted ? new Color(0.4f, 1f, 0.4f) : Color.white;
+            UIFontHelper.ApplyCozyStyle(titleText, 18, titleColor, true);
             titleText.alignment = TextAnchor.MiddleLeft;
-            titleText.color = aq.isCompleted ? new Color(0.4f, 1f, 0.4f) : Color.white;
+            titleText.raycastTarget = false;
 
             // Description & Reward
             GameObject descGO = new GameObject("Description");
@@ -264,11 +263,10 @@ namespace VillaDelChef.UI
             descRT.anchoredPosition = new Vector2(-40f, -12f);
             Text descText = descGO.AddComponent<Text>();
             descText.text = $"{aq.questData.description}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
-            descText.fontSize = 13;
-            descText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(descText, 13, new Color(0.85f, 0.85f, 0.9f), true);
             descText.alignment = TextAnchor.MiddleLeft;
-            descText.color = new Color(0.85f, 0.85f, 0.9f);
             descText.supportRichText = true;
+            descText.raycastTarget = false;
 
             // Progress / Status Badge
             GameObject statusGO = new GameObject("StatusBadge");
@@ -289,10 +287,9 @@ namespace VillaDelChef.UI
             stRT.offsetMax = Vector2.zero;
             Text stText = statusTextGO.AddComponent<Text>();
             stText.text = aq.isCompleted ? "¡LISTA!" : $"{aq.currentProgress}/{aq.questData.requiredAmount}";
-            stText.fontSize = 16;
-            stText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(stText, 16, Color.white, true);
             stText.alignment = TextAnchor.MiddleCenter;
-            stText.color = Color.white;
+            stText.raycastTarget = false;
         }
     }
 }

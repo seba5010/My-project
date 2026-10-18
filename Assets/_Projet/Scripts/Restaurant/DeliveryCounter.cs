@@ -289,7 +289,7 @@ namespace VillaDelChef.Restaurant
                     targetLocalPos = new Vector3((i - (GetEffectiveCapacity() / 2f) + 0.5f) * 0.35f, 0.2f, 0f);
                 }
                 readyDishes[i].transform.localPosition = targetLocalPos;
-                readyDishes[i].transform.localScale = new Vector3(1f / Mathf.Max(0.001f, Mathf.Abs(readyDishes[i].transform.parent.lossyScale.x)), 1f / Mathf.Max(0.001f, Mathf.Abs(readyDishes[i].transform.parent.lossyScale.y)), 1f);
+                readyDishes[i].RefreshPresentationScale();
                 readyDishes[i].SetMotionState(FoodMotionState.IdleFloating);
                 readyDishes[i].motionAnimator?.RecalibrateOrigin(targetLocalPos);
             }

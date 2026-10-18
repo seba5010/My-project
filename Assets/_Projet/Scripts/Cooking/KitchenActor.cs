@@ -225,7 +225,7 @@ namespace VillaDelChef.Cooking
         private void ShowIngredientCarry(Sprite icon)
         {
             ingredientCarryVisual=new GameObject("CollectedIngredient");ingredientCarryVisual.transform.SetParent(transform,false);
-            float scale=Mathf.Max(0.001f,Mathf.Abs(transform.lossyScale.x));ingredientCarryVisual.transform.localPosition=new Vector3(0,0.4f/scale,0);ingredientCarryVisual.transform.localScale=Vector3.one/scale;
+            float scale=Mathf.Max(0.001f,Mathf.Abs(transform.lossyScale.x));ingredientCarryVisual.transform.localPosition=new Vector3(0,0.4f/scale,0);ingredientCarryVisual.transform.localScale=DishInstance.ServingLocalScale(icon,transform,0.34f);
             var sr=ingredientCarryVisual.AddComponent<SpriteRenderer>();sr.sprite=icon;sr.sortingOrder=30;
         }
         private void ShowTool(RecipeSO recipe,ProductionAction action,int direction,int index=0)
@@ -338,7 +338,7 @@ namespace VillaDelChef.Cooking
             CarriedDish.transform.SetParent(worker != null && worker.carrySocket != null ? worker.carrySocket : transform, true);
             float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
             CarriedDish.transform.localPosition = worker != null && worker.carrySocket != null ? Vector3.zero : new Vector3(0, 0.45f / scale, 0);
-            CarriedDish.transform.localScale = Vector3.one / scale;
+            CarriedDish.RefreshPresentationScale();
             CarriedDish.motionAnimator?.RecalibrateOrigin(CarriedDish.transform.localPosition);
             CarriedDish.SetMotionState(FoodMotionState.Carried); SetBool("IsCarrying", true); SaveManager.Instance?.MarkDirty();
         }

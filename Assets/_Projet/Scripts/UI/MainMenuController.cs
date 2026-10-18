@@ -41,6 +41,9 @@ namespace VillaDelChef.UI
         [Header("Visual Controller Integration")]
         public VillaDelChef.UI.MainMenu.MainMenuVisualController visualController;
 
+        private bool sceneTransitionRunning;
+        private static readonly Vector3[] panelCorners = new Vector3[4];
+
         private void Start()
         {
 #if UNITY_2023_1_OR_NEWER
@@ -49,6 +52,16 @@ namespace VillaDelChef.UI
             if (visualController == null) visualController = FindObjectOfType<VillaDelChef.UI.MainMenu.MainMenuVisualController>();
 #endif
 
+            Button[] buttons = { playButton, continueButton, optionsButton, creditsButton, quitButton,
+                confirmNewGameBtn, cancelNewGameBtn, closeOptionsButton, closeCreditsButton,
+                fpsToggle30Button, fpsToggle60Button };
+            foreach (Button button in buttons)
+            {
+                if (button == null) continue;
+                var feedback = button.GetComponent<MainMenu.JuicyButton>() ?? button.gameObject.AddComponent<MainMenu.JuicyButton>();
+                feedback.playClickSound = false; // The callbacks already play one click.
+            }
+            StartCoroutine(CleanLabelsAfterStyling(buttons));
             if (playButton != null) playButton.onClick.AddListener(OnPlayClicked);
 
             if (continueButton != null)
@@ -134,8 +147,11 @@ namespace VillaDelChef.UI
 
         private void OnPlayClicked()
         {
+            if (sceneTransitionRunning) return;
             AudioManager.Instance?.PlayButtonClick();
-            bool canContinue = VillaDelChef.Save.SaveManager.Instance != null && VillaDelChef.Save.SaveManager.Instance.CanContinueGame();
+            bool canContinue = VillaDelChef.Save.SaveManager.Instance != null
+                ? VillaDelChef.Save.SaveManager.Instance.CanContinueGame()
+                : VillaDelChef.Save.SaveManager.HasSaveFile();
 
             if (canContinue)
             {
@@ -157,19 +173,13 @@ namespace VillaDelChef.UI
 
         private void OnContinueClicked()
         {
+            if (sceneTransitionRunning || (continueButton != null && !continueButton.IsInteractable())) return;
             AudioManager.Instance?.PlayButtonClick();
             string targetScene = VillaDelChef.Save.SaveManager.Instance != null 
                 ? VillaDelChef.Save.SaveManager.Instance.GetTargetGameplayScene() 
                 : restaurantSceneName;
             
-            if (visualController != null)
-            {
-                StartCoroutine(TransitionAndLoad(targetScene));
-            }
-            else
-            {
-                SceneManager.LoadScene(targetScene);
-            }
+            RequestScene(targetScene);
         }
 
         public void ConfirmNewGame()
@@ -186,31 +196,119 @@ namespace VillaDelChef.UI
 
         private void StartNewGameAndLoad()
         {
+            if (sceneTransitionRunning || !CanLoadScene("03_Prologue")) return;
             VillaDelChef.Save.SaveManager.Instance?.StartNewGame();
-            if (visualController != null)
-            {
-                StartCoroutine(TransitionAndLoad("03_Prologue"));
-            }
-            else
-            {
-                SceneManager.LoadScene("03_Prologue");
-            }
+            RequestScene("03_Prologue");
+        }
+
+        private bool CanLoadScene(string sceneName)
+        {
+            if (Application.CanStreamedLevelBeLoaded(sceneName)) return true;
+            Debug.LogError($"[MainMenuController] Scene '{sceneName}' is unavailable. Check Build Settings before starting a game.", this);
+            return false;
+        }
+
+        private void RequestScene(string targetScene)
+        {
+            if (sceneTransitionRunning || !CanLoadScene(targetScene)) return;
+            sceneTransitionRunning = true;
+            StartCoroutine(TransitionAndLoad(targetScene));
         }
 
         private System.Collections.IEnumerator TransitionAndLoad(string targetScene)
         {
-            if (visualController != null)
+            if (visualController != null) yield return visualController.FadeToBlackRoutine();
+            AsyncOperation operation = null;
+            try { operation = SceneManager.LoadSceneAsync(targetScene); }
+            catch (System.Exception error)
             {
-                yield return visualController.FadeToBlackRoutine();
+                Debug.LogException(error, this);
             }
-            SceneManager.LoadScene(targetScene);
+            if (operation != null) yield return operation;
+            else
+            {
+                sceneTransitionRunning = false;
+                if (visualController != null) yield return visualController.FadeFromBlackRoutine();
+            }
+        }
+
+        private bool menuHiddenForModal;
+
+        private void LateUpdate()
+        {
+            FitModal(optionsPanel);
+            FitModal(creditsPanel);
+            FitModal(confirmNewGamePanel);
+            if (visualController != null && visualController.menuButtonsCanvasGroup != null)
+            {
+                bool modalOpen = (optionsPanel != null && optionsPanel.activeSelf) ||
+                    (creditsPanel != null && creditsPanel.activeSelf) ||
+                    (confirmNewGamePanel != null && confirmNewGamePanel.activeSelf);
+                if (modalOpen)
+                {
+                    visualController.menuButtonsCanvasGroup.alpha = 0;
+                    menuHiddenForModal = true;
+                }
+                else if (menuHiddenForModal)
+                {
+                    visualController.menuButtonsCanvasGroup.alpha = 1;
+                    menuHiddenForModal = false;
+                }
+                bool interactive = !sceneTransitionRunning && !modalOpen && visualController.IsMenuRevealed &&
+                    visualController.menuButtonsCanvasGroup.alpha >= 0.99f;
+                visualController.menuButtonsCanvasGroup.interactable = interactive;
+                visualController.menuButtonsCanvasGroup.blocksRaycasts = interactive;
+            }
+        }
+
+        private static void FitModal(GameObject panel)
+        {
+            if (panel == null || !panel.activeInHierarchy) return;
+            var rect = panel.transform as RectTransform;
+            var parent = rect != null ? rect.parent as RectTransform : null;
+            if (parent == null) return;
+            bool portrait = Screen.height > Screen.width;
+            float fit = Mathf.Min(portrait ? float.PositiveInfinity : 1f,
+                Mathf.Max(1f, parent.rect.width - 48f) * (portrait ? 0.92f : 1f) / Mathf.Max(1f, rect.rect.width),
+                Mathf.Max(1f, parent.rect.height - 48f) * (portrait ? 0.85f : 1f) / Mathf.Max(1f, rect.rect.height));
+            rect.localScale = Vector3.one * fit;
+            ClampPanelToParent(rect, 24f);
+        }
+
+        internal static void ClampPanelToParent(RectTransform panel, float padding)
+        {
+            var parent = panel.parent as RectTransform;
+            if (parent == null) return;
+            panel.GetWorldCorners(panelCorners);
+            Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            foreach (Vector3 corner in panelCorners)
+            {
+                Vector2 local = parent.InverseTransformPoint(corner);
+                min = Vector2.Min(min, local);
+                max = Vector2.Max(max, local);
+            }
+            Rect bounds = parent.rect;
+            Vector2 delta = Vector2.zero;
+            if (min.x < bounds.xMin + padding) delta.x += bounds.xMin + padding - min.x;
+            if (max.x + delta.x > bounds.xMax - padding) delta.x += bounds.xMax - padding - max.x - delta.x;
+            if (min.y < bounds.yMin + padding) delta.y += bounds.yMin + padding - min.y;
+            if (max.y + delta.y > bounds.yMax - padding) delta.y += bounds.yMax - padding - max.y - delta.y;
+            panel.anchoredPosition += delta;
         }
 
         private void ShowFallbackConfirmationModal()
         {
+            if (confirmNewGamePanel != null) { confirmNewGamePanel.SetActive(true); return; }
             GameObject modalGO = new GameObject("Fallback_ConfirmModal");
+            confirmNewGamePanel = modalGO;
             Canvas canvas = GetComponentInParent<Canvas>();
-            if (canvas != null) modalGO.transform.SetParent(canvas.transform, false);
+            if (canvas == null && visualController != null && visualController.menuButtonsPanel != null)
+                canvas = visualController.menuButtonsPanel.GetComponentInParent<Canvas>();
+            if (canvas == null) { Destroy(modalGO); return; }
+            Transform modalParent = visualController != null && visualController.menuButtonsPanel != null
+                ? visualController.menuButtonsPanel.parent : canvas.transform;
+            modalGO.transform.SetParent(modalParent, false);
 
             RectTransform rt = modalGO.AddComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 0.5f);
@@ -225,10 +323,8 @@ namespace VillaDelChef.UI
             textGO.transform.SetParent(modalGO.transform, false);
             Text t = textGO.AddComponent<Text>();
             t.text = "¿Comenzar una nueva partida?\nSe perderá el progreso guardado actual.";
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 24;
+            UIFontHelper.ApplyCozyStyle(t, 22, UIDesignTheme.ColorTextDark, false);
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = UIDesignTheme.ColorTextDark;
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.anchoredPosition = new Vector2(0f, 40f);
             trt.sizeDelta = new Vector2(560, 120);
@@ -239,6 +335,7 @@ namespace VillaDelChef.UI
             Image cfmBg = cfmGO.AddComponent<Image>();
             cfmBg.color = UIDesignTheme.ColorDanger;
             Button cfmBtn = cfmGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(cfmBtn, 1.06f, 0.94f);
             RectTransform cfmRT = cfmGO.GetComponent<RectTransform>();
             cfmRT.anchoredPosition = new Vector2(130f, -80f);
             cfmRT.sizeDelta = new Vector2(180, 55);
@@ -246,9 +343,9 @@ namespace VillaDelChef.UI
             cfmTextGO.transform.SetParent(cfmGO.transform, false);
             Text cfmT = cfmTextGO.AddComponent<Text>();
             cfmT.text = "CONFIRMAR";
-            cfmT.font = t.font;
+            UIFontHelper.ApplyCozyStyle(cfmT, 18, UIDesignTheme.ColorTextLight, true);
             cfmT.alignment = TextAnchor.MiddleCenter;
-            cfmT.color = UIDesignTheme.ColorTextLight;
+            StretchLabel(cfmT);
             cfmBtn.onClick.AddListener(() =>
             {
                 Destroy(modalGO);
@@ -261,6 +358,7 @@ namespace VillaDelChef.UI
             Image cclBg = cclGO.AddComponent<Image>();
             cclBg.color = UIDesignTheme.ColorWoodBase;
             Button cclBtn = cclGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(cclBtn, 1.06f, 0.94f);
             RectTransform cclRT = cclGO.GetComponent<RectTransform>();
             cclRT.anchoredPosition = new Vector2(-130f, -80f);
             cclRT.sizeDelta = new Vector2(180, 55);
@@ -268,10 +366,34 @@ namespace VillaDelChef.UI
             cclTextGO.transform.SetParent(cclGO.transform, false);
             Text cclT = cclTextGO.AddComponent<Text>();
             cclT.text = "CANCELAR";
-            cclT.font = t.font;
+            UIFontHelper.ApplyCozyStyle(cclT, 18, UIDesignTheme.ColorTextLight, true);
             cclT.alignment = TextAnchor.MiddleCenter;
-            cclT.color = UIDesignTheme.ColorTextLight;
+            StretchLabel(cclT);
             cclBtn.onClick.AddListener(() => Destroy(modalGO));
+        }
+
+        private static void StretchLabel(Text label)
+        {
+            label.fontSize = 18;
+            label.raycastTarget = false;
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = new Vector2(8, 4);
+            label.rectTransform.offsetMax = new Vector2(-8, -4);
+        }
+
+        private System.Collections.IEnumerator CleanLabelsAfterStyling(Button[] buttons)
+        {
+            // The existing juice controller applies its labels during Start, which may
+            // run after this controller. Clean once after that styling has completed.
+            yield return null;
+            foreach (Button button in buttons)
+            {
+                if (button == null) continue;
+                foreach (Text label in button.GetComponentsInChildren<Text>(true))
+                    label.text = System.Text.RegularExpressions.Regex.Replace(label.text,
+                        @"[\p{Cs}\p{So}\uFE0F]", "").Trim();
+            }
         }
 
         private void OnOptionsClicked()

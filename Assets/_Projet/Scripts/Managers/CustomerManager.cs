@@ -32,6 +32,18 @@ namespace VillaDelChef.Managers
 
         public List<CustomerController> activeCustomers = new List<CustomerController>();
         private Coroutine spawnRoutine;
+        private bool admittingCustomers;
+
+        public int ActiveCustomerCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (var customer in activeCustomers)
+                    if (customer != null && customer.gameObject.activeInHierarchy) count++;
+                return count;
+            }
+        }
 
         private void Awake()
         {
@@ -102,8 +114,8 @@ namespace VillaDelChef.Managers
             if (string.IsNullOrEmpty(charID)) return false;
             foreach (var active in activeCustomers)
             {
-                if (active != null && active.characterAppearance != null &&
-                    active.characterAppearance.characterID.Equals(charID, System.StringComparison.OrdinalIgnoreCase))
+                if (active != null && active.gameObject.activeInHierarchy && active.characterAppearance != null &&
+                    string.Equals(active.characterAppearance.characterID, charID, System.StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
@@ -130,14 +142,14 @@ namespace VillaDelChef.Managers
                 {
                     Debug.LogWarning("[CustomerManager] RestaurantOperatingManager.Instance no encontrado. El restaurante permanece cerrado por seguridad.");
                 }
-                if (isOpen && activeCustomers.Count < maxSimultaneousCustomers && HasAvailableTables())
+                if (isOpen && ActiveCustomerCount < maxSimultaneousCustomers && HasAvailableTables())
                 {
                     // Probabilidad de grupo (Customer Party)
                     float partyChance = FrenzyManager.IsFrenzyActive ? 0.60f : 0.35f;
                     if (Random.value < partyChance && HasAvailableTableForParty(2))
                     {
                         int pSize = Random.value < 0.65f ? 2 : (Random.value < 0.70f ? 3 : 4);
-                        SpawnCustomerParty(pSize);
+                        if (!TrySpawnCustomerParty(pSize)) SpawnCustomer();
                     }
                     else
                     {
@@ -171,70 +183,75 @@ namespace VillaDelChef.Managers
 
         public CharacterSO SelectEligibleFriendAppearance()
         {
+            var eligible = GetEligibleFriends();
+            return eligible.Count > 0 ? eligible[Random.Range(0, eligible.Count)] : null;
+        }
+
+        private List<CharacterSO> GetEligibleFriends()
+        {
             if (availableFriends == null || availableFriends.Count == 0)
             {
                 availableFriends = new List<CharacterSO>(Resources.LoadAll<CharacterSO>("Characters"));
             }
 
-            if (availableFriends == null || availableFriends.Count == 0) return null;
+            var eligible = new List<CharacterSO>();
+            if (availableFriends == null || availableFriends.Count == 0) return eligible;
 
             string playerID = (Save.SaveManager.Instance != null && Save.SaveManager.Instance.SaveData != null)
                 ? Save.SaveManager.Instance.SaveData.selectedPlayerCharacterID : "";
             string helperID = (Save.SaveManager.Instance != null && Save.SaveManager.Instance.SaveData != null)
                 ? Save.SaveManager.Instance.SaveData.selectedHelperCharacterID : "";
 
-            List<CharacterSO> eligible = new List<CharacterSO>();
+            var identities = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
             foreach (var c in availableFriends)
             {
-                if (c == null) continue;
+                if (c == null || string.IsNullOrEmpty(c.characterID)) continue;
                 if (!c.canAppearAsCustomer) continue;
                 // A generic mold controller does not provide this Friend's appearance.
                 if (!c.HasValidWalkAndIdle() || c.GetAnimator(CharacterOutfit.Normal, false) == null) continue;
-                if (!string.IsNullOrEmpty(playerID) && c.characterID.Equals(playerID, System.StringComparison.OrdinalIgnoreCase)) continue;
-                if (!string.IsNullOrEmpty(helperID) && c.characterID.Equals(helperID, System.StringComparison.OrdinalIgnoreCase)) continue;
+                if (string.Equals(c.characterID, playerID, System.StringComparison.OrdinalIgnoreCase)) continue;
+                if (string.Equals(c.characterID, helperID, System.StringComparison.OrdinalIgnoreCase)) continue;
+                if (IsFriendCurrentlyCustomer(c.characterID) || !identities.Add(c.characterID)) continue;
                 eligible.Add(c);
             }
-
-            if (eligible.Count == 0) return null;
-
-            // Priorizar personajes que no se encuentren actualmente dentro del restaurante
-            List<CharacterSO> notInRestaurant = new List<CharacterSO>();
-            foreach (var c in eligible)
-            {
-                bool isInside = false;
-                foreach (var active in activeCustomers)
-                {
-                    if (active != null && active.characterAppearance != null &&
-                        active.characterAppearance.characterID.Equals(c.characterID, System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        isInside = true;
-                        break;
-                    }
-                }
-                if (!isInside) notInRestaurant.Add(c);
-            }
-
-            if (notInRestaurant.Count == 0)
-            {
-                return null;
-            }
-
-            return notInRestaurant[Random.Range(0, notInRestaurant.Count)];
+            return eligible;
         }
 
         public CustomerController CreateSingleCustomerInstance(bool asPartyMember = false)
         {
-            if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
+            // A party must be admitted through TrySpawnCustomerParty, never as orphan members.
+            if (asPartyMember || !CanAdmitCustomers(1) || !EnsureCustomerTypes()) return null;
+            CharacterSO friend = SelectEligibleFriendAppearance();
+            CustomerSO type = SelectCustomerType();
+            if (friend == null || type == null) return null;
+
+            admittingCustomers = true;
+            try
             {
-                availableCustomerTypes = new List<CustomerSO>(Resources.LoadAll<CustomerSO>("Customers"));
-                if (availableCustomerTypes.Count == 0) return null;
+                CustomerController customer = InstantiateCustomer(type, friend, false);
+                if (customer != null) GameEvents.TriggerCustomerArrived(customer);
+                return customer;
             }
+            finally { admittingCustomers = false; }
+        }
 
-            CustomerSO selectedType = SelectCustomerType();
-            if (selectedType == null) return null;
+        private bool CanAdmitCustomers(int count)
+        {
+            if (admittingCustomers || count < 1 || RestaurantOperatingManager.Instance == null ||
+                !RestaurantOperatingManager.Instance.IsOpen || count > maxSimultaneousCustomers - ActiveCustomerCount)
+                return false;
+            return count == 1 ? HasAvailableTables() : HasAvailableTableForParty(count);
+        }
 
-            CharacterSO selectedFriend = SelectEligibleFriendAppearance();
+        private bool EnsureCustomerTypes()
+        {
+            if (availableCustomerTypes == null || availableCustomerTypes.Count == 0)
+                availableCustomerTypes = new List<CustomerSO>(Resources.LoadAll<CustomerSO>("Customers"));
+            return availableCustomerTypes.Count > 0;
+        }
 
+        private CustomerController InstantiateCustomer(CustomerSO selectedType, CharacterSO selectedFriend, bool asPartyMember)
+        {
             Vector3 spawnPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(entranceGridPos) : (Vector3)(Vector2)entranceGridPos;
             GameObject cObj = null;
 
@@ -268,8 +285,16 @@ namespace VillaDelChef.Managers
 
             activeCustomers.Add(controller);
             // F07: Pasar asPartyMember para suprimir CustomerLifecycleRoutine individual
-            controller.Setup(selectedType, selectedFriend, entranceGridPos, exitGridPos, asPartyMember);
-            GameEvents.TriggerCustomerArrived(controller);
+            try
+            {
+                controller.Setup(selectedType, selectedFriend, entranceGridPos, exitGridPos, asPartyMember);
+            }
+            catch
+            {
+                activeCustomers.Remove(controller);
+                controller.DespawnCustomer();
+                throw;
+            }
             return controller;
         }
 
@@ -280,28 +305,59 @@ namespace VillaDelChef.Managers
 
         public void SpawnCustomerParty(int partySize)
         {
-            GameObject partyObj = new GameObject($"CustomerParty_Size{partySize}");
-            var partyCtrl = partyObj.AddComponent<Customers.CustomerPartyController>();
+            TrySpawnCustomerParty(partySize);
+        }
 
-            List<CustomerController> partyMembers = new List<CustomerController>();
+        public bool TrySpawnCustomerParty(int partySize)
+        {
+            if (partySize < 2 || partySize > 4 || !CanAdmitCustomers(partySize) || !EnsureCustomerTypes()) return false;
+            var friends = GetEligibleFriends();
+            if (friends.Count < partySize) return false;
+
+            var selectedFriends = new List<CharacterSO>();
+            var selectedTypes = new List<CustomerSO>();
             for (int i = 0; i < partySize; i++)
             {
-                // F07: Los miembros del party se crean explícitamente con asPartyMember = true
-                CustomerController c = CreateSingleCustomerInstance(asPartyMember: true);
-                if (c != null)
-                {
-                    partyMembers.Add(c);
-                }
+                int index = Random.Range(0, friends.Count);
+                selectedFriends.Add(friends[index]);
+                friends.RemoveAt(index);
+                var type = SelectCustomerType();
+                if (type == null) return false;
+                selectedTypes.Add(type);
             }
 
-            if (partyMembers.Count > 0)
+            admittingCustomers = true;
+            GameObject partyObj = null;
+            var partyMembers = new List<CustomerController>();
+            bool admitted = false;
+            try
             {
-                Customers.PartyType pType = partySize == 2 ? Customers.PartyType.Pareja : (partySize == 3 ? Customers.PartyType.Familia : Customers.PartyType.GrupoAmigos);
-                partyCtrl.Setup(pType, partyMembers);
+                partyObj = new GameObject($"CustomerParty_Size{partySize}");
+                var partyCtrl = partyObj.AddComponent<CustomerPartyController>();
+                for (int i = 0; i < partySize; i++)
+                {
+                    var member = InstantiateCustomer(selectedTypes[i], selectedFriends[i], true);
+                    if (member == null) return false;
+                    partyMembers.Add(member);
+                }
+                partyCtrl.Setup((PartyType)partySize, partyMembers);
+                admitted = true;
+                // Publish only after every identity is registered: listeners cannot admit a partial group.
+                foreach (var member in partyMembers) GameEvents.TriggerCustomerArrived(member);
+                return true;
             }
-            else
+            finally
             {
-                Destroy(partyObj);
+                if (!admitted)
+                {
+                    foreach (var member in partyMembers)
+                    {
+                        activeCustomers.Remove(member);
+                        if (member != null) member.DespawnCustomer();
+                    }
+                    if (partyObj != null) Destroy(partyObj);
+                }
+                admittingCustomers = false;
             }
         }
 

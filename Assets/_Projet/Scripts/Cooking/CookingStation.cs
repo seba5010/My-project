@@ -285,7 +285,9 @@ namespace VillaDelChef.Cooking
             sr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : recipe.icon;
             sr.sortingOrder = 9;
             var motion = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
-            motion.SetBaseTransform(cookingFoodVisualGO.transform.localPosition, Vector3.one);
+            Vector3 servingScale = DishInstance.ServingLocalScale(sr.sprite, cookingFoodVisualGO.transform.parent);
+            cookingFoodVisualGO.transform.localScale = servingScale;
+            motion.SetBaseTransform(cookingFoodVisualGO.transform.localPosition, servingScale);
             motion.SetState(FoodMotionState.Cooking); motion.SetupSteam(ProductionProfiles.IsHot(Action));
         }
         public static void PopulateAllStationsSaveData(Save.SaveData data)

@@ -20,6 +20,12 @@ namespace VillaDelChef.UI
         public Text phaseText;
         public Text iconText;
         public Image clockBadgeBg;
+        public bool IsResponsiveLayoutManaged { get; private set; }
+
+        public void SetResponsiveLayoutManaged(bool managed)
+        {
+            IsResponsiveLayoutManaged = managed;
+        }
 
         private void Awake()
         {
@@ -51,9 +57,8 @@ namespace VillaDelChef.UI
             GameEvents.OnMealIntervalChanged -= HandleIntervalChanged;
         }
 
-        private void Update()
+        private void Start()
         {
-            // Actualización suave en cada fotograma
             UpdateDisplay();
         }
 
@@ -168,7 +173,7 @@ namespace VillaDelChef.UI
             if (hudGO != null) return hudGO.transform;
 
             // 4. Buscar Canvas principal en pantalla (ScreenSpace, NUNCA WorldSpace)
-            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (var c in canvases)
             {
                 if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
@@ -183,6 +188,7 @@ namespace VillaDelChef.UI
         public void EnsureLayoutIntegrity()
         {
             EnsureCorrectParent();
+            if (IsResponsiveLayoutManaged) return;
 
             RectTransform rt = GetComponent<RectTransform>();
             if (rt == null) rt = gameObject.AddComponent<RectTransform>();
@@ -224,7 +230,7 @@ namespace VillaDelChef.UI
                 clockBadgeBg.color = new Color(0.18f, 0.12f, 0.08f, 0.92f);
             }
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             // 1. Ícono Sol / Luna
             if (iconText == null)
@@ -250,6 +256,7 @@ namespace VillaDelChef.UI
             iconText.fontSize = 18;
             iconText.alignment = TextAnchor.MiddleCenter;
             iconText.color = Color.white;
+            iconText.raycastTarget = false;
 
             // 2. Texto de Hora (e.g. 12:00 PM)
             if (timeText == null)
@@ -271,13 +278,12 @@ namespace VillaDelChef.UI
             tRT.anchoredPosition = new Vector2(38f, 7f);
             tRT.sizeDelta = new Vector2(120f, 18f);
 
-            timeText.font = font;
-            timeText.fontSize = 13;
-            timeText.fontStyle = FontStyle.Bold;
+            timeText.text = "12:00 PM";
+            UIFontHelper.ApplyCozyStyle(timeText, 14, new Color(1f, 0.95f, 0.70f), true);
             timeText.alignment = TextAnchor.MiddleLeft;
-            timeText.color = new Color(1f, 0.95f, 0.70f); // Tono marfil dorado
             timeText.horizontalOverflow = HorizontalWrapMode.Overflow;
             timeText.verticalOverflow = VerticalWrapMode.Overflow;
+            timeText.raycastTarget = false;
 
             // 3. Texto de Día e Intervalo (e.g. "Día 1 • Almuerzo")
             if (dayText == null)
@@ -299,13 +305,12 @@ namespace VillaDelChef.UI
             dRT.anchoredPosition = new Vector2(38f, -9f);
             dRT.sizeDelta = new Vector2(120f, 16f);
 
-            dayText.font = font;
-            dayText.fontSize = 10;
-            dayText.fontStyle = FontStyle.Normal;
+            dayText.text = "Día 1";
+            UIFontHelper.ApplyCozyStyle(dayText, 11, new Color(0.88f, 0.85f, 0.80f), true);
             dayText.alignment = TextAnchor.MiddleLeft;
-            dayText.color = new Color(0.85f, 0.82f, 0.75f, 0.90f);
             dayText.horizontalOverflow = HorizontalWrapMode.Overflow;
             dayText.verticalOverflow = VerticalWrapMode.Overflow;
+            dayText.raycastTarget = false;
 
             UpdateDisplay();
         }

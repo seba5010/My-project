@@ -19,9 +19,11 @@ namespace VillaDelChef.UI
             if (textComponent == null) textComponent = GetComponentInChildren<Text>();
             if (textComponent != null)
             {
+                UIFontHelper.ApplyCozyStyle(textComponent, 0, color, true);
                 textComponent.text = text;
                 textComponent.color = color;
                 initialColor = color;
+                textComponent.raycastTarget = false;
             }
             timer = 0f;
         }

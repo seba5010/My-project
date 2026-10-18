@@ -230,7 +230,7 @@ namespace VillaDelChef.Cooking
             if(state==StationState.Preparing){state=StationState.Idle;pending=null;PreparationStep=0;}
         }
         private void Reset(){state=StationState.Idle;pending=null;TaskOwner=null;IsPreparingAtStation=false;PreparationStep=0;elapsed=duration=0;finishUtc=0;preparedSnapshot=null;if(outputVisual!=null)Destroy(outputVisual);SaveManager.Instance?.MarkDirty();}
-        private void ShowOutput(){if(outputVisual!=null||CurrentOperation?.Icon==null)return;outputVisual=new GameObject("ApplianceOutput");outputVisual.transform.SetParent(transform,true);outputVisual.transform.position=transform.position+Vector3.up*0.4f;var sr=outputVisual.AddComponent<SpriteRenderer>();sr.sprite=CurrentOperation.Icon;sr.sortingOrder=20;}
+        private void ShowOutput(){if(outputVisual!=null||CurrentOperation?.Icon==null)return;outputVisual=new GameObject("ApplianceOutput");outputVisual.transform.SetParent(transform,true);outputVisual.transform.position=transform.position+Vector3.up*0.4f;var sr=outputVisual.AddComponent<SpriteRenderer>();sr.sprite=CurrentOperation.Icon;sr.sortingOrder=20;outputVisual.transform.localScale=DishInstance.ServingLocalScale(sr.sprite,outputVisual.transform.parent);}
         public static void PopulateSaveData(SaveData data)
         {
             if(data==null)return;string scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;if(Active.Count==0&&scene!="Restaurant"&&scene!="02_Restaurant")return;

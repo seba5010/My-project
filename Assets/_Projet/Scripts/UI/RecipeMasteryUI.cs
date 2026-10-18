@@ -106,13 +106,15 @@ namespace VillaDelChef.UI
                 trt.anchorMax = Vector2.one;
                 trt.offsetMin = Vector2.zero;
                 trt.offsetMax = Vector2.zero;
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 Text txt = tObj.GetComponent<Text>();
-                txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                txt.text = "X";
-                txt.fontSize = 22;
-                txt.fontStyle = FontStyle.Bold;
-                txt.color = Color.white;
-                txt.alignment = TextAnchor.MiddleCenter;
+                if (txt != null)
+                {
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
+                    txt.alignment = TextAnchor.MiddleCenter;
+                    txt.raycastTarget = false;
+                }
             }
         }
 
@@ -215,14 +217,12 @@ namespace VillaDelChef.UI
             titleRt.sizeDelta = new Vector2(400, 26);
             titleRt.anchoredPosition = new Vector2(-15f, 24f);
             Text titleText = titleGO.AddComponent<Text>();
-            titleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            titleText.fontSize = 16;
-            titleText.fontStyle = FontStyle.Bold;
             string starString = new string('★', stars) + new string('☆', 5 - stars);
             string lockTag = isUnlocked ? "" : " <color=#FF6666>[Bloqueado]</color>";
             titleText.text = $"<b>{recipe.recipeName}</b>{lockTag}  <color=#FFD700>{starString}</color>";
-            titleText.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(titleText, 16, Color.white, true);
             titleText.alignment = TextAnchor.MiddleLeft;
+            titleText.raycastTarget = false;
 
             // Barra de progreso y servicios
             GameObject detailGO = new GameObject("Detail");
@@ -231,18 +231,16 @@ namespace VillaDelChef.UI
             detailRt.sizeDelta = new Vector2(400, 38);
             detailRt.anchoredPosition = new Vector2(-15f, -12f);
             Text detailText = detailGO.AddComponent<Text>();
-            detailText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            detailText.fontSize = 12;
-            detailText.supportRichText = true;
-
             string progressInfo = stars >= 5 
                 ? "<color=#55FF55>★ Nivel Máximo Alcanzado (40+ servidos)</color>" 
                 : $"Servicios: <color=#88CCFF>{servings}</color> / {nextThreshold} para la próxima estrella";
 
             string rankTitle = RecipeMasteryManager.GetRankTitle(stars);
             detailText.text = $"{progressInfo}\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
-            detailText.color = new Color(0.85f, 0.85f, 0.85f);
+            UIFontHelper.ApplyCozyStyle(detailText, 12, new Color(0.85f, 0.85f, 0.85f), true);
             detailText.alignment = TextAnchor.MiddleLeft;
+            detailText.supportRichText = true;
+            detailText.raycastTarget = false;
         }
 
         /// <summary>
@@ -278,12 +276,9 @@ namespace VillaDelChef.UI
             hRt.sizeDelta = new Vector2(500, 40);
             hRt.anchoredPosition = new Vector2(0, -15);
             Text hText = headerGO.AddComponent<Text>();
-            hText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            hText.fontSize = 20;
-            hText.fontStyle = FontStyle.Bold;
             hText.text = "⭐ MAESTRÍA CULINARIA DE LA VILLA";
+            UIFontHelper.ApplyCozyStyle(hText, 20, new Color(1f, 0.88f, 0.2f), true);
             hText.alignment = TextAnchor.MiddleCenter;
-            hText.color = new Color(1f, 0.88f, 0.2f);
 
             // Resumen de estrellas
             GameObject summaryGO = new GameObject("Summary");
@@ -295,10 +290,9 @@ namespace VillaDelChef.UI
             sRt.sizeDelta = new Vector2(600, 26);
             sRt.anchoredPosition = new Vector2(0, -56);
             Text sText = summaryGO.AddComponent<Text>();
-            sText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            sText.fontSize = 14;
+            sText.text = "";
+            UIFontHelper.ApplyCozyStyle(sText, 14, Color.white, true);
             sText.alignment = TextAnchor.MiddleCenter;
-            sText.color = Color.white;
             sText.supportRichText = true;
             ui.totalStarsText = sText;
 

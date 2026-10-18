@@ -119,13 +119,11 @@ namespace VillaDelChef.UI
                     sh.effectDistance = new Vector2(1.5f, -1.5f);
                 }
 
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 if (txt != null)
                 {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -148,6 +146,7 @@ namespace VillaDelChef.UI
                 if (titleText != null)
                 {
                     titleText.alignment = TextAnchor.MiddleCenter;
+                    UIFontHelper.ApplyCozyStyle(titleText, 24, new Color(1f, 0.90f, 0.40f), true);
                 }
             }
 
@@ -160,6 +159,7 @@ namespace VillaDelChef.UI
                 emRt.pivot = new Vector2(0.5f, 0.5f);
                 emRt.anchoredPosition = Vector2.zero;
                 emptyMessageText.alignment = TextAnchor.MiddleCenter;
+                UIFontHelper.ApplyCozyStyle(emptyMessageText, 18, new Color(0.85f, 0.85f, 0.85f, 0.9f), true);
             }
 
             // 4. Inventory Scroll
@@ -269,10 +269,9 @@ namespace VillaDelChef.UI
             nameRT.anchoredPosition = new Vector2(0f, -25f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = ing.ingredientName;
-            nameText.fontSize = 15;
-            nameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(nameText, 15, Color.white, true);
             nameText.alignment = TextAnchor.MiddleCenter;
-            nameText.color = Color.white;
+            nameText.raycastTarget = false;
 
             // Count badge
             GameObject badgeGO = new GameObject("CountBadge");
@@ -282,10 +281,9 @@ namespace VillaDelChef.UI
             badgeRT.anchoredPosition = new Vector2(0f, -55f);
             Text countText = badgeGO.AddComponent<Text>();
             countText.text = $"x{count}";
-            countText.fontSize = 18;
-            countText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(countText, 18, new Color(1f, 0.88f, 0.25f), true);
             countText.alignment = TextAnchor.MiddleCenter;
-            countText.color = new Color(1f, 0.85f, 0.2f);
+            countText.raycastTarget = false;
         }
     }
 }

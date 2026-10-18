@@ -1,0 +1,5715 @@
+{
+  "schema": 1,
+  "referenceLat": -30.03396,
+  "referenceLon": -70.71273,
+  "metersPerUnit": 1.5,
+  "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+  "poiSource": "Investigacion_Vicuna_Unificada_2026.docx (indice 45) + fuentes publicas complementarias, no nueva descarga GIS",
+  "warnings": [
+    "Los puntos NO son puertas medidas ni geometria de edificios",
+    "Las coordenadas del Word tienen evidencia desigual; verificar antes de ubicar sprites definitivos",
+    "Este JSON NO contiene calles oficiales vectoriales; las guias visuales no son para navegacion",
+    "Road geometry is a separate OSM supplement; road widths are schematic, not surveyed.",
+    "No generic facades, measured doors, building volumes or gameplay colliders are inferred from these reference points."
+  ],
+  "pois": [
+    {
+      "id": "VIC-001",
+      "name": "Torre Bauer San Martín / Gabriela Mistral",
+      "category": "patrimonio",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -50.091508,
+      "y": 35.325154
+    },
+    {
+      "id": "VIC-002",
+      "name": "Municipalidad de Vicuña San Martín 275",
+      "category": "patrimonio",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -53.628135,
+      "y": 26.826425
+    },
+    {
+      "id": "VIC-003",
+      "name": "Iglesia Inmaculada Concepción Frente al costado norte de la plaza",
+      "category": "patrimonio",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -24.306277,
+      "y": 63.112305
+    },
+    {
+      "id": "VIC-004",
+      "name": "Museo de Arte Sacro Junto a la iglesia",
+      "category": "patrimonio",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -11.63872,
+      "y": 49.58824
+    },
+    {
+      "id": "VIC-005",
+      "name": "Pueblito de los Artesanos Gabriela Mistral 365 · junto a la iglesia",
+      "category": "patrimonio",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 0.707326,
+      "y": 46.63216
+    },
+    {
+      "id": "VIC-006",
+      "name": "Casa de la Cultura y Biblioteca Chacabuco 334",
+      "category": "patrimonio",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -18.904882,
+      "y": -48.1102
+    },
+    {
+      "id": "VIC-007",
+      "name": "Teatro Municipal San Martín, frente a la plaza",
+      "category": "patrimonio",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -56.650345,
+      "y": -2.808276
+    },
+    {
+      "id": "VIC-008",
+      "name": "Museo Gabriela Mistral Gabriela Mistral 759",
+      "category": "patrimonio",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 394.494738,
+      "y": 29.191289
+    },
+    {
+      "id": "VIC-009",
+      "name": "Museo Entomológico Chacabuco 334 · junto a Casa de la Cultura",
+      "category": "patrimonio",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 0.771628,
+      "y": -50.992378
+    },
+    {
+      "id": "VIC-010",
+      "name": "Heladería La Bilbaína Gabriela Mistral 383",
+      "category": "gastronomia",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 27.457091,
+      "y": 38.576842
+    },
+    {
+      "id": "VIC-011",
+      "name": "Restaurante Halley Gabriela Mistral 404",
+      "category": "gastronomia",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 51.699066,
+      "y": 28.526171
+    },
+    {
+      "id": "VIC-012",
+      "name": "Café Zamora Gabriela Mistral, frente a la plaza",
+      "category": "gastronomia",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 21.927091,
+      "y": 39.98098
+    },
+    {
+      "id": "VIC-013",
+      "name": "Club Social de Elqui Gabriela Mistral",
+      "category": "otros",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 79.606273,
+      "y": 41.163412
+    },
+    {
+      "id": "VIC-014",
+      "name": "Panadería Hornos del Valle Gabriela Mistral",
+      "category": "gastronomia",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 93.817086,
+      "y": 36.581488
+    },
+    {
+      "id": "VIC-015",
+      "name": "Fuente de Soda El Cobre Gabriela Mistral 507",
+      "category": "gastronomia",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 145.001733,
+      "y": 28.304465
+    },
+    {
+      "id": "VIC-016",
+      "name": "Restaurante Tupananchis Gabriela Mistral 529",
+      "category": "gastronomia",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 158.312314,
+      "y": 26.900327
+    },
+    {
+      "id": "VIC-017",
+      "name": "Cafetería Antuan Gabriela Mistral",
+      "category": "gastronomia",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 166.350104,
+      "y": 26.604719
+    },
+    {
+      "id": "VIC-018",
+      "name": "Farmacias del Dr. Simi Gabriela Mistral 514",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 138.893013,
+      "y": 17.810381
+    },
+    {
+      "id": "VIC-019",
+      "name": "Farmacia Cruz Verde Chacabuco 302",
+      "category": "comercio_servicios",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -26.685463,
+      "y": -52.100908
+    },
+    {
+      "id": "VIC-020",
+      "name": "Supermercado Unimarc Chacabuco 302",
+      "category": "comercio_servicios",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -32.086858,
+      "y": -70.650309
+    },
+    {
+      "id": "VIC-021",
+      "name": "BancoEstado Chacabuco 384",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 7.587674,
+      "y": -60.008421
+    },
+    {
+      "id": "VIC-022",
+      "name": "Bata Arturo Prat, junto a Chacabuco",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 41.989415,
+      "y": -45.52363
+    },
+    {
+      "id": "VIC-023",
+      "name": "SuperBodega aCuenta Arturo Prat / Yungay",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 41.024881,
+      "y": 126.520218
+    },
+    {
+      "id": "VIC-024",
+      "name": "Terral Hotel & Spa San Martín 387",
+      "category": "alojamiento",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -41.989415,
+      "y": 108.709837
+    },
+    {
+      "id": "VIC-025",
+      "name": "Hotel Halley Gabriela Mistral 542",
+      "category": "alojamiento",
+      "evidence": "Contrastado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 161.848941,
+      "y": 19.879637
+    },
+    {
+      "id": "VIC-026",
+      "name": "Solar Madariaga Hotel Gabriela Mistral 683",
+      "category": "alojamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 279.972304,
+      "y": 34.290526
+    },
+    {
+      "id": "VIC-027",
+      "name": "Hostel Michel Gabriela Mistral 573",
+      "category": "alojamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 187.698474,
+      "y": 29.412995
+    },
+    {
+      "id": "VIC-028",
+      "name": "Aloe Restorán Gabriela Mistral 697",
+      "category": "otros",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 288.846025,
+      "y": 14.558693
+    },
+    {
+      "id": "VIC-029",
+      "name": "Hostal Bayti Gabriela Mistral 718",
+      "category": "alojamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 319.19672,
+      "y": 3.177786
+    },
+    {
+      "id": "VIC-030",
+      "name": "Correos de Chile Gabriela Mistral 270",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -69.060692,
+      "y": 36.729292
+    },
+    {
+      "id": "VIC-031",
+      "name": "Cuerpo de Bomberos San Martín",
+      "category": "equipamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -59.672554,
+      "y": -82.991942
+    },
+    {
+      "id": "VIC-032",
+      "name": "Terminal de Buses Arturo Prat / O’Higgins",
+      "category": "equipamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 18.969185,
+      "y": -104.645227
+    },
+    {
+      "id": "VIC-033",
+      "name": "Registro Civil San Martín 275",
+      "category": "equipamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -68.739181,
+      "y": 22.687913
+    },
+    {
+      "id": "VIC-034",
+      "name": "Plaza Población Gabriela Mistral Sector Pedro Contreras / Carrera Pinto",
+      "category": "espacio_publico",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 102.626504,
+      "y": 273.437388
+    },
+    {
+      "id": "VIC-035",
+      "name": "Óptica Valle del Elqui Gabriela Mistral",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 122.045805,
+      "y": 13.671869
+    },
+    {
+      "id": "VIC-036",
+      "name": "Restaurante La Torre Gabriela Mistral / San Martín",
+      "category": "gastronomia",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -62.951972,
+      "y": 50.179456
+    },
+    {
+      "id": "VIC-037",
+      "name": "Antawara Hostel Freire 384",
+      "category": "alojamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -197.472427,
+      "y": 97.32893
+    },
+    {
+      "id": "VIC-038",
+      "name": "Antawara Bar de Pisco Gabriela Mistral / Freire",
+      "category": "gastronomia",
+      "evidence": "Aproximado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -198.629869,
+      "y": 68.950563
+    },
+    {
+      "id": "VIC-039",
+      "name": "Hostal Donde Rita Condell 443",
+      "category": "alojamiento",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 208.982542,
+      "y": 131.619456
+    },
+    {
+      "id": "VIC-040",
+      "name": "Liceo Carlos R. Mondaca Cortés Gabriela Mistral 617",
+      "category": "educacion",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 238.368703,
+      "y": 38.946352
+    },
+    {
+      "id": "VIC-041",
+      "name": "Colegio Antonio Varas Baquedano 392",
+      "category": "educacion",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 351.219276,
+      "y": 82.622432
+    },
+    {
+      "id": "VIC-042",
+      "name": "Colegio Domingo Santa María Baquedano 493",
+      "category": "educacion",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 295.662071,
+      "y": 240.772705
+    },
+    {
+      "id": "VIC-043",
+      "name": "Elki Magic San Martín 472",
+      "category": "comercio_servicios",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -34.08023,
+      "y": 197.909547
+    },
+    {
+      "id": "VIC-044",
+      "name": "Escuela de Lenguaje San Guillermo Baquedano 488",
+      "category": "educacion",
+      "evidence": "OSM",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": 325.112534,
+      "y": 225.7706
+    },
+    {
+      "id": "VIC-045",
+      "name": "Carnicería Corralero Elquino Sector Freire / Sargento Aldea",
+      "category": "gastronomia",
+      "evidence": "Aproximado",
+      "status": "punto_documental_NO_huella_edificio",
+      "x": -283.573234,
+      "y": 271.589838
+    }
+  ],
+  "roads": [
+    {
+      "id": "31876362",
+      "name": "Gabriela Mistral",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -302.953952,
+            "y": 68.817537
+          },
+          "b": {
+            "x": -295.33413,
+            "y": 68.019394
+          }
+        },
+        {
+          "a": {
+            "x": -295.33413,
+            "y": 68.019394
+          },
+          "b": {
+            "x": -207.149924,
+            "y": 58.766869
+          }
+        },
+        {
+          "a": {
+            "x": -207.149924,
+            "y": 58.766869
+          },
+          "b": {
+            "x": -122.444484,
+            "y": 49.883848
+          }
+        },
+        {
+          "a": {
+            "x": -122.444484,
+            "y": 49.883848
+          },
+          "b": {
+            "x": -44.998765,
+            "y": 41.762016
+          }
+        },
+        {
+          "a": {
+            "x": -44.998765,
+            "y": 41.762016
+          },
+          "b": {
+            "x": -39.237274,
+            "y": 41.156025
+          }
+        },
+        {
+          "a": {
+            "x": -39.237274,
+            "y": 41.156025
+          },
+          "b": {
+            "x": 44.13068,
+            "y": 32.41342
+          }
+        },
+        {
+          "a": {
+            "x": 44.13068,
+            "y": 32.41342
+          },
+          "b": {
+            "x": 127.633677,
+            "y": 23.656033
+          }
+        },
+        {
+          "a": {
+            "x": 127.633677,
+            "y": 23.656033
+          },
+          "b": {
+            "x": 202.925267,
+            "y": 15.755907
+          }
+        },
+        {
+          "a": {
+            "x": 202.925267,
+            "y": 15.755907
+          },
+          "b": {
+            "x": 209.754169,
+            "y": 15.039053
+          }
+        },
+        {
+          "a": {
+            "x": 209.754169,
+            "y": 15.039053
+          },
+          "b": {
+            "x": 216.396595,
+            "y": 14.344382
+          }
+        },
+        {
+          "a": {
+            "x": 216.396595,
+            "y": 14.344382
+          },
+          "b": {
+            "x": 251.280604,
+            "y": 10.686233
+          }
+        },
+        {
+          "a": {
+            "x": 251.280604,
+            "y": 10.686233
+          },
+          "b": {
+            "x": 260.643022,
+            "y": 9.703327
+          }
+        },
+        {
+          "a": {
+            "x": 260.643022,
+            "y": 9.703327
+          },
+          "b": {
+            "x": 293.662264,
+            "y": 6.244722
+          }
+        }
+      ],
+      "wordAxis": "Gabriela Mistral"
+    },
+    {
+      "id": "85773867",
+      "name": "O'Higgins",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": -318.347927,
+            "y": -104.054008
+          },
+          "b": {
+            "x": -312.541428,
+            "y": -104.578719
+          }
+        },
+        {
+          "a": {
+            "x": -312.541428,
+            "y": -104.578719
+          },
+          "b": {
+            "x": -291.76535,
+            "y": -106.470611
+          }
+        },
+        {
+          "a": {
+            "x": -291.76535,
+            "y": -106.470611
+          },
+          "b": {
+            "x": -269.272398,
+            "y": -108.525082
+          }
+        },
+        {
+          "a": {
+            "x": -269.272398,
+            "y": -108.525082
+          },
+          "b": {
+            "x": -267.452638,
+            "y": -108.687671
+          }
+        },
+        {
+          "a": {
+            "x": -267.452638,
+            "y": -108.687671
+          },
+          "b": {
+            "x": -257.588672,
+            "y": -109.589267
+          }
+        },
+        {
+          "a": {
+            "x": -257.588672,
+            "y": -109.589267
+          },
+          "b": {
+            "x": -222.936146,
+            "y": -112.744887
+          }
+        },
+        {
+          "a": {
+            "x": -222.936146,
+            "y": -112.744887
+          },
+          "b": {
+            "x": -138.082802,
+            "y": -120.475033
+          }
+        },
+        {
+          "a": {
+            "x": -138.082802,
+            "y": -120.475033
+          },
+          "b": {
+            "x": -54.772716,
+            "y": -128.064773
+          }
+        },
+        {
+          "a": {
+            "x": -54.772716,
+            "y": -128.064773
+          },
+          "b": {
+            "x": -12.256024,
+            "y": -131.937237
+          }
+        },
+        {
+          "a": {
+            "x": -12.256024,
+            "y": -131.937237
+          },
+          "b": {
+            "x": 7.131125,
+            "y": -133.703494
+          }
+        },
+        {
+          "a": {
+            "x": 7.131125,
+            "y": -133.703494
+          },
+          "b": {
+            "x": 31.025867,
+            "y": -135.898381
+          }
+        },
+        {
+          "a": {
+            "x": 31.025867,
+            "y": -135.898381
+          },
+          "b": {
+            "x": 112.168973,
+            "y": -143.266415
+          }
+        },
+        {
+          "a": {
+            "x": 112.168973,
+            "y": -143.266415
+          },
+          "b": {
+            "x": 193.434241,
+            "y": -150.671393
+          }
+        },
+        {
+          "a": {
+            "x": 193.434241,
+            "y": -150.671393
+          },
+          "b": {
+            "x": 194.407804,
+            "y": -150.760073
+          }
+        }
+      ],
+      "wordAxis": "O’Higgins"
+    },
+    {
+      "id": "85773872",
+      "name": "Calle Nueva",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 308.207449,
+            "y": 154.211298
+          },
+          "b": {
+            "x": 313.049422,
+            "y": 154.070881
+          }
+        },
+        {
+          "a": {
+            "x": 313.049422,
+            "y": 154.070881
+          },
+          "b": {
+            "x": 370.580702,
+            "y": 152.408086
+          }
+        },
+        {
+          "a": {
+            "x": 370.580702,
+            "y": 152.408086
+          },
+          "b": {
+            "x": 386.450514,
+            "y": 151.949893
+          }
+        },
+        {
+          "a": {
+            "x": 386.450514,
+            "y": 151.949893
+          },
+          "b": {
+            "x": 407.470946,
+            "y": 151.336511
+          }
+        },
+        {
+          "a": {
+            "x": 407.470946,
+            "y": 151.336511
+          },
+          "b": {
+            "x": 414.640653,
+            "y": 151.129587
+          }
+        },
+        {
+          "a": {
+            "x": 414.640653,
+            "y": 151.129587
+          },
+          "b": {
+            "x": 430.542621,
+            "y": 150.671393
+          }
+        },
+        {
+          "a": {
+            "x": 430.542621,
+            "y": 150.671393
+          },
+          "b": {
+            "x": 438.567552,
+            "y": 150.442296
+          }
+        },
+        {
+          "a": {
+            "x": 438.567552,
+            "y": 150.442296
+          },
+          "b": {
+            "x": 452.02602,
+            "y": 150.05061
+          }
+        },
+        {
+          "a": {
+            "x": 452.02602,
+            "y": 150.05061
+          },
+          "b": {
+            "x": 463.549002,
+            "y": 149.718051
+          }
+        },
+        {
+          "a": {
+            "x": 463.549002,
+            "y": 149.718051
+          },
+          "b": {
+            "x": 475.161999,
+            "y": 149.378101
+          }
+        },
+        {
+          "a": {
+            "x": 475.161999,
+            "y": 149.378101
+          },
+          "b": {
+            "x": 497.056942,
+            "y": 148.742988
+          }
+        }
+      ]
+    },
+    {
+      "id": "85773873",
+      "name": "Yungay",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 302.214475,
+            "y": 91.35765
+          },
+          "b": {
+            "x": 297.462537,
+            "y": 91.838016
+          }
+        },
+        {
+          "a": {
+            "x": 297.462537,
+            "y": 91.838016
+          },
+          "b": {
+            "x": 218.235651,
+            "y": 99.826812
+          }
+        },
+        {
+          "a": {
+            "x": 218.235651,
+            "y": 99.826812
+          },
+          "b": {
+            "x": 176.754223,
+            "y": 104.009673
+          }
+        },
+        {
+          "a": {
+            "x": 176.754223,
+            "y": 104.009673
+          },
+          "b": {
+            "x": 133.272986,
+            "y": 108.392057
+          }
+        },
+        {
+          "a": {
+            "x": 133.272986,
+            "y": 108.392057
+          },
+          "b": {
+            "x": 64.328045,
+            "y": 115.346232
+          }
+        },
+        {
+          "a": {
+            "x": 64.328045,
+            "y": 115.346232
+          },
+          "b": {
+            "x": 50.856706,
+            "y": 116.69864
+          }
+        },
+        {
+          "a": {
+            "x": 50.856706,
+            "y": 116.69864
+          },
+          "b": {
+            "x": 20.467431,
+            "y": 119.76558
+          }
+        },
+        {
+          "a": {
+            "x": 20.467431,
+            "y": 119.76558
+          },
+          "b": {
+            "x": 4.308257,
+            "y": 121.39142
+          }
+        },
+        {
+          "a": {
+            "x": 4.308257,
+            "y": 121.39142
+          },
+          "b": {
+            "x": -11.130734,
+            "y": 122.950753
+          }
+        },
+        {
+          "a": {
+            "x": -11.130734,
+            "y": 122.950753
+          },
+          "b": {
+            "x": -29.662659,
+            "y": 124.820472
+          }
+        },
+        {
+          "a": {
+            "x": -29.662659,
+            "y": 124.820472
+          },
+          "b": {
+            "x": -33.880891,
+            "y": 125.241712
+          }
+        },
+        {
+          "a": {
+            "x": -33.880891,
+            "y": 125.241712
+          },
+          "b": {
+            "x": -114.741061,
+            "y": 133.400498
+          }
+        },
+        {
+          "a": {
+            "x": -114.741061,
+            "y": 133.400498
+          },
+          "b": {
+            "x": -155.483011,
+            "y": 137.50945
+          }
+        },
+        {
+          "a": {
+            "x": -155.483011,
+            "y": 137.50945
+          },
+          "b": {
+            "x": -199.50438,
+            "y": 141.94357
+          }
+        },
+        {
+          "a": {
+            "x": -199.50438,
+            "y": 141.94357
+          },
+          "b": {
+            "x": -290.620764,
+            "y": 151.129587
+          }
+        },
+        {
+          "a": {
+            "x": -290.620764,
+            "y": 151.129587
+          },
+          "b": {
+            "x": -298.150572,
+            "y": 151.890776
+          }
+        }
+      ],
+      "wordAxis": "Yungay"
+    },
+    {
+      "id": "85773875",
+      "name": "Infante",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -114.741061,
+            "y": 133.400498
+          },
+          "b": {
+            "x": -122.444484,
+            "y": 49.883848
+          }
+        },
+        {
+          "a": {
+            "x": -122.444484,
+            "y": 49.883848
+          },
+          "b": {
+            "x": -130.327946,
+            "y": -36.152858
+          }
+        },
+        {
+          "a": {
+            "x": -130.327946,
+            "y": -36.152858
+          },
+          "b": {
+            "x": -138.082802,
+            "y": -120.475033
+          }
+        },
+        {
+          "a": {
+            "x": -138.082802,
+            "y": -120.475033
+          },
+          "b": {
+            "x": -140.870029,
+            "y": -150.760073
+          }
+        }
+      ],
+      "wordAxis": "Infante"
+    },
+    {
+      "id": "85773876",
+      "name": "Freire",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -226.434797,
+            "y": -150.760073
+          },
+          "b": {
+            "x": -222.936146,
+            "y": -112.744887
+          }
+        },
+        {
+          "a": {
+            "x": -222.936146,
+            "y": -112.744887
+          },
+          "b": {
+            "x": -219.187326,
+            "y": -72.010102
+          }
+        },
+        {
+          "a": {
+            "x": -219.187326,
+            "y": -72.010102
+          },
+          "b": {
+            "x": -215.129848,
+            "y": -27.971909
+          }
+        },
+        {
+          "a": {
+            "x": -215.129848,
+            "y": -27.971909
+          },
+          "b": {
+            "x": -207.149924,
+            "y": 58.766869
+          }
+        },
+        {
+          "a": {
+            "x": -207.149924,
+            "y": 58.766869
+          },
+          "b": {
+            "x": -199.50438,
+            "y": 141.94357
+          }
+        }
+      ],
+      "wordAxis": "Freire"
+    },
+    {
+      "id": "85773880",
+      "name": "Independencia",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 322.804078,
+            "y": 347.598038
+          },
+          "b": {
+            "x": 319.428209,
+            "y": 349.024345
+          }
+        },
+        {
+          "a": {
+            "x": 319.428209,
+            "y": 349.024345
+          },
+          "b": {
+            "x": 296.870953,
+            "y": 351.596137
+          }
+        },
+        {
+          "a": {
+            "x": 296.870953,
+            "y": 351.596137
+          },
+          "b": {
+            "x": 236.728993,
+            "y": 357.656107
+          }
+        }
+      ]
+    },
+    {
+      "id": "85773883",
+      "name": "Río Elqui",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -338.873226,
+            "y": 193.445456
+          },
+          "b": {
+            "x": -323.594998,
+            "y": 192.315165
+          }
+        },
+        {
+          "a": {
+            "x": -323.594998,
+            "y": 192.315165
+          },
+          "b": {
+            "x": -296.170058,
+            "y": 190.290247
+          }
+        }
+      ]
+    },
+    {
+      "id": "85773886",
+      "name": "Cerro Las Tórtolas",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -199.176436,
+            "y": 307.506208
+          },
+          "b": {
+            "x": -218.891529,
+            "y": 308.437377
+          }
+        },
+        {
+          "a": {
+            "x": -218.891529,
+            "y": 308.437377
+          },
+          "b": {
+            "x": -240.432806,
+            "y": 309.449826
+          }
+        },
+        {
+          "a": {
+            "x": -240.432806,
+            "y": 309.449826
+          },
+          "b": {
+            "x": -261.459664,
+            "y": 310.440122
+          }
+        },
+        {
+          "a": {
+            "x": -261.459664,
+            "y": 310.440122
+          },
+          "b": {
+            "x": -290.016329,
+            "y": 311.78513
+          }
+        }
+      ]
+    },
+    {
+      "id": "85773887",
+      "name": "Condell",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 237.462115,
+            "y": 366.5539
+          },
+          "b": {
+            "x": 236.728993,
+            "y": 357.656107
+          }
+        }
+      ],
+      "wordAxis": "Condell"
+    },
+    {
+      "id": "85773888",
+      "name": "Chacabuco",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 437.885943,
+            "y": -90.965964
+          },
+          "b": {
+            "x": 287.142009,
+            "y": -76.422059
+          }
+        },
+        {
+          "a": {
+            "x": 287.142009,
+            "y": -76.422059
+          },
+          "b": {
+            "x": 201.028343,
+            "y": -68.115475
+          }
+        },
+        {
+          "a": {
+            "x": 201.028343,
+            "y": -68.115475
+          },
+          "b": {
+            "x": 119.801657,
+            "y": -60.281857
+          }
+        },
+        {
+          "a": {
+            "x": 119.801657,
+            "y": -60.281857
+          },
+          "b": {
+            "x": 41.526435,
+            "y": -52.729071
+          }
+        },
+        {
+          "a": {
+            "x": 41.526435,
+            "y": -52.729071
+          },
+          "b": {
+            "x": 37.591139,
+            "y": -52.352177
+          }
+        },
+        {
+          "a": {
+            "x": 37.591139,
+            "y": -52.352177
+          },
+          "b": {
+            "x": -47.577288,
+            "y": -44.134274
+          }
+        },
+        {
+          "a": {
+            "x": -47.577288,
+            "y": -44.134274
+          },
+          "b": {
+            "x": -53.718156,
+            "y": -43.543054
+          }
+        },
+        {
+          "a": {
+            "x": -53.718156,
+            "y": -43.543054
+          },
+          "b": {
+            "x": -130.327946,
+            "y": -36.152858
+          }
+        },
+        {
+          "a": {
+            "x": -130.327946,
+            "y": -36.152858
+          },
+          "b": {
+            "x": -215.129848,
+            "y": -27.971909
+          }
+        },
+        {
+          "a": {
+            "x": -215.129848,
+            "y": -27.971909
+          },
+          "b": {
+            "x": -304.092103,
+            "y": -19.391883
+          }
+        },
+        {
+          "a": {
+            "x": -304.092103,
+            "y": -19.391883
+          },
+          "b": {
+            "x": -311.146073,
+            "y": -18.711984
+          }
+        }
+      ],
+      "wordAxis": "Chacabuco"
+    },
+    {
+      "id": "85773893",
+      "name": "Arturo Prat",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 63.877259,
+            "y": 366.5539
+          },
+          "b": {
+            "x": 60.077656,
+            "y": 274.42028
+          }
+        },
+        {
+          "a": {
+            "x": 60.077656,
+            "y": 274.42028
+          },
+          "b": {
+            "x": 51.171789,
+            "y": 121.805269
+          }
+        },
+        {
+          "a": {
+            "x": 51.171789,
+            "y": 121.805269
+          },
+          "b": {
+            "x": 50.856706,
+            "y": 116.69864
+          }
+        }
+      ],
+      "wordAxis": "Arturo Prat"
+    },
+    {
+      "id": "85773894",
+      "name": "Pasaje Ildefonso Rivera",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 150.776081,
+            "y": 288.195614
+          },
+          "b": {
+            "x": 118.181234,
+            "y": 290.087506
+          }
+        },
+        {
+          "a": {
+            "x": 118.181234,
+            "y": 290.087506
+          },
+          "b": {
+            "x": 89.901079,
+            "y": 292.068078
+          }
+        }
+      ]
+    },
+    {
+      "id": "85773895",
+      "name": "Capitán Ignacio Carrera Pinto",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -24.049071,
+            "y": 279.696888
+          },
+          "b": {
+            "x": 15.490425,
+            "y": 277.213777
+          }
+        },
+        {
+          "a": {
+            "x": 15.490425,
+            "y": 277.213777
+          },
+          "b": {
+            "x": 60.077656,
+            "y": 274.42028
+          }
+        }
+      ],
+      "wordAxis": "Carrera Pinto"
+    },
+    {
+      "id": "85773896",
+      "name": "José Miguel Carrera",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 133.272986,
+            "y": 108.392057
+          },
+          "b": {
+            "x": 143.9729,
+            "y": 218.29172
+          }
+        },
+        {
+          "a": {
+            "x": 143.9729,
+            "y": 218.29172
+          },
+          "b": {
+            "x": 146.744324,
+            "y": 246.773549
+          }
+        },
+        {
+          "a": {
+            "x": 146.744324,
+            "y": 246.773549
+          },
+          "b": {
+            "x": 147.027261,
+            "y": 249.663117
+          }
+        },
+        {
+          "a": {
+            "x": 147.027261,
+            "y": 249.663117
+          },
+          "b": {
+            "x": 149.605784,
+            "y": 276.171765
+          }
+        },
+        {
+          "a": {
+            "x": 149.605784,
+            "y": 276.171765
+          },
+          "b": {
+            "x": 150.776081,
+            "y": 288.195614
+          }
+        },
+        {
+          "a": {
+            "x": 150.776081,
+            "y": 288.195614
+          },
+          "b": {
+            "x": 155.232232,
+            "y": 333.926175
+          }
+        },
+        {
+          "a": {
+            "x": 155.232232,
+            "y": 333.926175
+          },
+          "b": {
+            "x": 158.395904,
+            "y": 366.450438
+          }
+        }
+      ],
+      "wordAxis": "Carrera"
+    },
+    {
+      "id": "134047156",
+      "name": "San Martín",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": -56.862011,
+            "y": -150.760073
+          },
+          "b": {
+            "x": -54.772716,
+            "y": -128.064773
+          }
+        },
+        {
+          "a": {
+            "x": -54.772716,
+            "y": -128.064773
+          },
+          "b": {
+            "x": -53.583123,
+            "y": -115.146698
+          }
+        },
+        {
+          "a": {
+            "x": -53.583123,
+            "y": -115.146698
+          },
+          "b": {
+            "x": -52.367808,
+            "y": -101.888684
+          }
+        },
+        {
+          "a": {
+            "x": -52.367808,
+            "y": -101.888684
+          },
+          "b": {
+            "x": -47.416534,
+            "y": -48.147154
+          }
+        },
+        {
+          "a": {
+            "x": -47.416534,
+            "y": -48.147154
+          },
+          "b": {
+            "x": -47.249344,
+            "y": -46.351334
+          }
+        },
+        {
+          "a": {
+            "x": -47.249344,
+            "y": -46.351334
+          },
+          "b": {
+            "x": -47.577288,
+            "y": -44.134274
+          }
+        },
+        {
+          "a": {
+            "x": -47.577288,
+            "y": -44.134274
+          },
+          "b": {
+            "x": -39.237274,
+            "y": 41.156025
+          }
+        },
+        {
+          "a": {
+            "x": -39.237274,
+            "y": 41.156025
+          },
+          "b": {
+            "x": -33.880891,
+            "y": 125.241712
+          }
+        }
+      ],
+      "wordAxis": "San Martín"
+    },
+    {
+      "id": "134049873",
+      "name": "General René Schneider",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -154.100507,
+            "y": 279.194349
+          },
+          "b": {
+            "x": -152.428651,
+            "y": 306.981507
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049875",
+      "name": "Condell",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 236.728993,
+            "y": 357.656107
+          },
+          "b": {
+            "x": 234.652029,
+            "y": 325.893024
+          }
+        },
+        {
+          "a": {
+            "x": 234.652029,
+            "y": 325.893024
+          },
+          "b": {
+            "x": 232.530057,
+            "y": 297.100808
+          }
+        },
+        {
+          "a": {
+            "x": 232.530057,
+            "y": 297.100808
+          },
+          "b": {
+            "x": 230.440222,
+            "y": 268.338147
+          }
+        },
+        {
+          "a": {
+            "x": 230.440222,
+            "y": 268.338147
+          },
+          "b": {
+            "x": 228.144635,
+            "y": 236.678535
+          }
+        },
+        {
+          "a": {
+            "x": 228.144635,
+            "y": 236.678535
+          },
+          "b": {
+            "x": 226.080532,
+            "y": 208.307559
+          }
+        },
+        {
+          "a": {
+            "x": 226.080532,
+            "y": 208.307559
+          },
+          "b": {
+            "x": 218.47357,
+            "y": 103.617987
+          }
+        },
+        {
+          "a": {
+            "x": 218.47357,
+            "y": 103.617987
+          },
+          "b": {
+            "x": 218.235651,
+            "y": 99.826812
+          }
+        }
+      ],
+      "wordAxis": "Condell"
+    },
+    {
+      "id": "134049880",
+      "name": "Sargento Aldea",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": -298.150572,
+            "y": 151.890776
+          },
+          "b": {
+            "x": -302.953952,
+            "y": 68.817537
+          }
+        },
+        {
+          "a": {
+            "x": -302.953952,
+            "y": 68.817537
+          },
+          "b": {
+            "x": -306.342682,
+            "y": 29.841628
+          }
+        },
+        {
+          "a": {
+            "x": -306.342682,
+            "y": 29.841628
+          },
+          "b": {
+            "x": -311.146073,
+            "y": -18.711984
+          }
+        },
+        {
+          "a": {
+            "x": -311.146073,
+            "y": -18.711984
+          },
+          "b": {
+            "x": -318.347927,
+            "y": -104.054008
+          }
+        },
+        {
+          "a": {
+            "x": -318.347927,
+            "y": -104.054008
+          },
+          "b": {
+            "x": -322.3753,
+            "y": -150.760073
+          }
+        }
+      ],
+      "wordAxis": "Sargento Aldea"
+    },
+    {
+      "id": "134049884",
+      "name": "Cerro Doña Ana",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -218.891529,
+            "y": 308.437377
+          },
+          "b": {
+            "x": -220.299755,
+            "y": 282.202162
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049885",
+      "name": "Sargento Aldea",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": -287.847428,
+            "y": 366.5539
+          },
+          "b": {
+            "x": -289.038933,
+            "y": 329.063425
+          }
+        },
+        {
+          "a": {
+            "x": -289.038933,
+            "y": 329.063425
+          },
+          "b": {
+            "x": -290.016329,
+            "y": 311.78513
+          }
+        },
+        {
+          "a": {
+            "x": -290.016329,
+            "y": 311.78513
+          },
+          "b": {
+            "x": -291.836079,
+            "y": 275.203641
+          }
+        },
+        {
+          "a": {
+            "x": -291.836079,
+            "y": 275.203641
+          },
+          "b": {
+            "x": -296.170058,
+            "y": 190.290247
+          }
+        },
+        {
+          "a": {
+            "x": -296.170058,
+            "y": 190.290247
+          },
+          "b": {
+            "x": -297.829063,
+            "y": 156.975232
+          }
+        },
+        {
+          "a": {
+            "x": -297.829063,
+            "y": 156.975232
+          },
+          "b": {
+            "x": -298.150572,
+            "y": 151.890776
+          }
+        }
+      ],
+      "wordAxis": "Sargento Aldea"
+    },
+    {
+      "id": "134049886",
+      "name": "Cerro El Porongo",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -226.061236,
+            "y": 336.852688
+          },
+          "b": {
+            "x": -239.391106,
+            "y": 337.148303
+          }
+        },
+        {
+          "a": {
+            "x": -239.391106,
+            "y": 337.148303
+          },
+          "b": {
+            "x": -240.432806,
+            "y": 309.449826
+          }
+        },
+        {
+          "a": {
+            "x": -240.432806,
+            "y": 309.449826
+          },
+          "b": {
+            "x": -241.808875,
+            "y": 282.874671
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049891",
+      "name": "Cerro El Toro",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -260.147899,
+            "y": 342.617044
+          },
+          "b": {
+            "x": -261.459664,
+            "y": 310.440122
+          }
+        },
+        {
+          "a": {
+            "x": -261.459664,
+            "y": 310.440122
+          },
+          "b": {
+            "x": -262.572093,
+            "y": 284.278815
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049895",
+      "name": "Pedro Contreras",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 91.598657,
+            "y": 321.983605
+          },
+          "b": {
+            "x": 89.901079,
+            "y": 292.068078
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049896",
+      "name": "Teniente Mery",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -111.435921,
+            "y": 303.93674
+          },
+          "b": {
+            "x": -130.006428,
+            "y": 305.318712
+          }
+        },
+        {
+          "a": {
+            "x": -130.006428,
+            "y": 305.318712
+          },
+          "b": {
+            "x": -152.428651,
+            "y": 306.981507
+          }
+        },
+        {
+          "a": {
+            "x": -152.428651,
+            "y": 306.981507
+          },
+          "b": {
+            "x": -173.48123,
+            "y": 308.54823
+          }
+        },
+        {
+          "a": {
+            "x": -173.48123,
+            "y": 308.54823
+          },
+          "b": {
+            "x": -199.124993,
+            "y": 311.511698
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049899",
+      "name": "Pasaje Edmundo Pérez Zujovic",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -132.366328,
+            "y": 278.167119
+          },
+          "b": {
+            "x": -130.006428,
+            "y": 305.318712
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049900",
+      "name": "Sergio Pinto",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 120.013854,
+            "y": 320.372546
+          },
+          "b": {
+            "x": 118.181234,
+            "y": 290.087506
+          }
+        },
+        {
+          "a": {
+            "x": 118.181234,
+            "y": 290.087506
+          },
+          "b": {
+            "x": 115.85349,
+            "y": 251.584563
+          }
+        },
+        {
+          "a": {
+            "x": 115.85349,
+            "y": 251.584563
+          },
+          "b": {
+            "x": 113.197802,
+            "y": 207.760685
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049901",
+      "name": "Adolfo Bauer Kallhaadt",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 87.200374,
+            "y": 254.11941
+          },
+          "b": {
+            "x": 115.85349,
+            "y": 251.584563
+          }
+        },
+        {
+          "a": {
+            "x": 115.85349,
+            "y": 251.584563
+          },
+          "b": {
+            "x": 147.027261,
+            "y": 249.663117
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049904",
+      "name": "Pasaje Doctor David Tagle",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -175.487465,
+            "y": 280.56893
+          },
+          "b": {
+            "x": -173.48123,
+            "y": 308.54823
+          }
+        }
+      ]
+    },
+    {
+      "id": "134049905",
+      "name": "Serrano",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 12.680418,
+            "y": 225.009407
+          },
+          "b": {
+            "x": 15.490425,
+            "y": 277.213777
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052359",
+      "name": "Pasaje Ramón Herrera",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 259.408421,
+            "y": 271.974133
+          },
+          "b": {
+            "x": 261.440378,
+            "y": 296.68696
+          }
+        },
+        {
+          "a": {
+            "x": 261.440378,
+            "y": 296.68696
+          },
+          "b": {
+            "x": 263.555924,
+            "y": 322.966511
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052362",
+      "name": "Idelfonso Rivera",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 230.440222,
+            "y": 268.338147
+          },
+          "b": {
+            "x": 182.753623,
+            "y": 272.957028
+          }
+        },
+        {
+          "a": {
+            "x": 182.753623,
+            "y": 272.957028
+          },
+          "b": {
+            "x": 149.605784,
+            "y": 276.171765
+          }
+        }
+      ],
+      "wordAxis": "Ildefonso Rivera"
+    },
+    {
+      "id": "134052365",
+      "name": "Regidor Luis Vásquez",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -333.176048,
+            "y": 317.143028
+          },
+          "b": {
+            "x": -336.146809,
+            "y": 278.329698
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052378",
+      "name": "José Ossa",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 201.729238,
+            "y": 186.98683
+          },
+          "b": {
+            "x": 203.606866,
+            "y": 211.071493
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052382",
+      "name": "Juan Pérez de Arce",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 180.136517,
+            "y": 191.953042
+          },
+          "b": {
+            "x": 182.200621,
+            "y": 213.739356
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052385",
+      "name": "Joaquín Vicuña Larraín",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 226.080532,
+            "y": 208.307559
+          },
+          "b": {
+            "x": 203.606866,
+            "y": 211.071493
+          }
+        },
+        {
+          "a": {
+            "x": 203.606866,
+            "y": 211.071493
+          },
+          "b": {
+            "x": 182.200621,
+            "y": 213.739356
+          }
+        },
+        {
+          "a": {
+            "x": 182.200621,
+            "y": 213.739356
+          },
+          "b": {
+            "x": 143.9729,
+            "y": 218.29172
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052391",
+      "name": "Bombero José Araya",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 290.363559,
+            "y": 293.834335
+          },
+          "b": {
+            "x": 261.440378,
+            "y": 296.68696
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052394",
+      "name": "Bombero José Araya",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 318.997379,
+            "y": 281.751359
+          },
+          "b": {
+            "x": 293.385773,
+            "y": 283.813231
+          }
+        },
+        {
+          "a": {
+            "x": 293.385773,
+            "y": 283.813231
+          },
+          "b": {
+            "x": 290.884404,
+            "y": 285.099121
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052396",
+      "name": "Luis Armando Martínez",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 179.969338,
+            "y": 242.649815
+          },
+          "b": {
+            "x": 182.753623,
+            "y": 272.957028
+          }
+        },
+        {
+          "a": {
+            "x": 182.753623,
+            "y": 272.957028
+          },
+          "b": {
+            "x": 185.415746,
+            "y": 301.926604
+          }
+        },
+        {
+          "a": {
+            "x": 185.415746,
+            "y": 301.926604
+          },
+          "b": {
+            "x": 188.064998,
+            "y": 330.600585
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052398",
+      "name": "Pasaje Antonio Varas",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 290.884404,
+            "y": 285.099121
+          },
+          "b": {
+            "x": 289.591935,
+            "y": 288.106934
+          }
+        },
+        {
+          "a": {
+            "x": 289.591935,
+            "y": 288.106934
+          },
+          "b": {
+            "x": 290.363559,
+            "y": 293.834335
+          }
+        },
+        {
+          "a": {
+            "x": 290.363559,
+            "y": 293.834335
+          },
+          "b": {
+            "x": 293.212148,
+            "y": 319.966089
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052403",
+      "name": "Maipú",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -338.873226,
+            "y": 278.496649
+          },
+          "b": {
+            "x": -336.146809,
+            "y": 278.329698
+          }
+        },
+        {
+          "a": {
+            "x": -336.146809,
+            "y": 278.329698
+          },
+          "b": {
+            "x": -316.515316,
+            "y": 277.169442
+          }
+        },
+        {
+          "a": {
+            "x": -316.515316,
+            "y": 277.169442
+          },
+          "b": {
+            "x": -291.836079,
+            "y": 275.203641
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052407",
+      "name": "Manuel Rodríguez",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 293.212148,
+            "y": 319.966089
+          },
+          "b": {
+            "x": 263.555924,
+            "y": 322.966511
+          }
+        },
+        {
+          "a": {
+            "x": 263.555924,
+            "y": 322.966511
+          },
+          "b": {
+            "x": 234.652029,
+            "y": 325.893024
+          }
+        },
+        {
+          "a": {
+            "x": 234.652029,
+            "y": 325.893024
+          },
+          "b": {
+            "x": 188.064998,
+            "y": 330.600585
+          }
+        },
+        {
+          "a": {
+            "x": 188.064998,
+            "y": 330.600585
+          },
+          "b": {
+            "x": 155.232232,
+            "y": 333.926175
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052409",
+      "name": "Casiano Rodríguez",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 232.530057,
+            "y": 297.100808
+          },
+          "b": {
+            "x": 185.415746,
+            "y": 301.926604
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052412",
+      "name": "Río Laguna",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -321.910281,
+            "y": 222.910591
+          },
+          "b": {
+            "x": -323.594998,
+            "y": 192.315165
+          }
+        },
+        {
+          "a": {
+            "x": -323.594998,
+            "y": 192.315165
+          },
+          "b": {
+            "x": -325.305436,
+            "y": 161.401961
+          }
+        }
+      ]
+    },
+    {
+      "id": "134052414",
+      "name": "Orlando Rivera",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -314.168277,
+            "y": 315.975381
+          },
+          "b": {
+            "x": -316.515316,
+            "y": 277.169442
+          }
+        }
+      ]
+    },
+    {
+      "id": "134054816",
+      "name": "Zoilo Puerta",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -315.518624,
+            "y": 330.777946
+          },
+          "b": {
+            "x": -313.029496,
+            "y": 366.5539
+          }
+        }
+      ]
+    },
+    {
+      "id": "186360163",
+      "name": "Arturo Prat",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 50.856706,
+            "y": 116.69864
+          },
+          "b": {
+            "x": 44.567935,
+            "y": 36.611052
+          }
+        },
+        {
+          "a": {
+            "x": 44.567935,
+            "y": 36.611052
+          },
+          "b": {
+            "x": 44.13068,
+            "y": 32.41342
+          }
+        },
+        {
+          "a": {
+            "x": 44.13068,
+            "y": 32.41342
+          },
+          "b": {
+            "x": 37.591139,
+            "y": -52.352177
+          }
+        },
+        {
+          "a": {
+            "x": 37.591139,
+            "y": -52.352177
+          },
+          "b": {
+            "x": 32.755602,
+            "y": -113.860808
+          }
+        },
+        {
+          "a": {
+            "x": 32.755602,
+            "y": -113.860808
+          },
+          "b": {
+            "x": 31.025867,
+            "y": -135.898381
+          }
+        },
+        {
+          "a": {
+            "x": 31.025867,
+            "y": -135.898381
+          },
+          "b": {
+            "x": 29.858222,
+            "y": -150.760073
+          }
+        }
+      ],
+      "wordAxis": "Arturo Prat"
+    },
+    {
+      "id": "186360164",
+      "name": "San Martín",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": -33.880891,
+            "y": 125.241712
+          },
+          "b": {
+            "x": -27.502105,
+            "y": 193.549329
+          }
+        },
+        {
+          "a": {
+            "x": -27.502105,
+            "y": 193.549329
+          },
+          "b": {
+            "x": -26.63402,
+            "y": 208.130189
+          }
+        },
+        {
+          "a": {
+            "x": -26.63402,
+            "y": 208.130189
+          },
+          "b": {
+            "x": -25.431566,
+            "y": 226.664811
+          }
+        },
+        {
+          "a": {
+            "x": -25.431566,
+            "y": 226.664811
+          },
+          "b": {
+            "x": -24.049071,
+            "y": 279.696888
+          }
+        },
+        {
+          "a": {
+            "x": -24.049071,
+            "y": 279.696888
+          },
+          "b": {
+            "x": -21.608073,
+            "y": 366.5539
+          }
+        }
+      ],
+      "wordAxis": "San Martín"
+    },
+    {
+      "id": "242074380",
+      "name": "José Donoso",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 497.056942,
+            "y": 94.079013
+          },
+          "b": {
+            "x": 495.475101,
+            "y": 94.742356
+          }
+        },
+        {
+          "a": {
+            "x": 495.475101,
+            "y": 94.742356
+          },
+          "b": {
+            "x": 493.732506,
+            "y": 97.136787
+          }
+        },
+        {
+          "a": {
+            "x": 493.732506,
+            "y": 97.136787
+          },
+          "b": {
+            "x": 493.674638,
+            "y": 102.213852
+          }
+        },
+        {
+          "a": {
+            "x": 493.674638,
+            "y": 102.213852
+          },
+          "b": {
+            "x": 494.864231,
+            "y": 119.979895
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074381",
+      "name": "Braulio Arenas",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 359.282788,
+            "y": 274.161629
+          },
+          "b": {
+            "x": 383.846269,
+            "y": 274.028604
+          }
+        },
+        {
+          "a": {
+            "x": 383.846269,
+            "y": 274.028604
+          },
+          "b": {
+            "x": 387.839443,
+            "y": 272.114539
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074382",
+      "name": "Ángel Cruchaga Santa María",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 370.580702,
+            "y": 152.408086
+          },
+          "b": {
+            "x": 370.497112,
+            "y": 128.375159
+          }
+        },
+        {
+          "a": {
+            "x": 370.497112,
+            "y": 128.375159
+          },
+          "b": {
+            "x": 372.008214,
+            "y": 125.374737
+          }
+        },
+        {
+          "a": {
+            "x": 372.008214,
+            "y": 125.374737
+          },
+          "b": {
+            "x": 375.210468,
+            "y": 123.874531
+          }
+        },
+        {
+          "a": {
+            "x": 375.210468,
+            "y": 123.874531
+          },
+          "b": {
+            "x": 381.711436,
+            "y": 123.34982
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074383",
+      "name": "Rodolfo Oroz",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 424.356736,
+            "y": 91.623691
+          },
+          "b": {
+            "x": 425.321272,
+            "y": 122.049147
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074384",
+      "name": "Daniel de la Vega",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 387.42791,
+            "y": 225.792769
+          },
+          "b": {
+            "x": 441.718363,
+            "y": 224.69163
+          }
+        },
+        {
+          "a": {
+            "x": 441.718363,
+            "y": 224.69163
+          },
+          "b": {
+            "x": 446.322408,
+            "y": 225.482383
+          }
+        },
+        {
+          "a": {
+            "x": 446.322408,
+            "y": 225.482383
+          },
+          "b": {
+            "x": 452.238218,
+            "y": 228.431068
+          }
+        },
+        {
+          "a": {
+            "x": 452.238218,
+            "y": 228.431068
+          },
+          "b": {
+            "x": 460.713265,
+            "y": 238.688671
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074385",
+      "name": "Nueva Independencia",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 422.427665,
+            "y": 271.678518
+          },
+          "b": {
+            "x": 427.649015,
+            "y": 270.599552
+          }
+        },
+        {
+          "a": {
+            "x": 427.649015,
+            "y": 270.599552
+          },
+          "b": {
+            "x": 434.793001,
+            "y": 265.426415
+          }
+        },
+        {
+          "a": {
+            "x": 434.793001,
+            "y": 265.426415
+          },
+          "b": {
+            "x": 451.106503,
+            "y": 248.229419
+          }
+        },
+        {
+          "a": {
+            "x": 451.106503,
+            "y": 248.229419
+          },
+          "b": {
+            "x": 460.713265,
+            "y": 238.688671
+          }
+        },
+        {
+          "a": {
+            "x": 460.713265,
+            "y": 238.688671
+          },
+          "b": {
+            "x": 465.632392,
+            "y": 234.003282
+          }
+        },
+        {
+          "a": {
+            "x": 465.632392,
+            "y": 234.003282
+          },
+          "b": {
+            "x": 481.392892,
+            "y": 218.106958
+          }
+        },
+        {
+          "a": {
+            "x": 481.392892,
+            "y": 218.106958
+          },
+          "b": {
+            "x": 497.056942,
+            "y": 202.920629
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074386",
+      "name": "Diego Dublé Urrutia",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 350.274036,
+            "y": 253.469063
+          },
+          "b": {
+            "x": 387.665828,
+            "y": 252.552686
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074387",
+      "name": "Pablo de Rokha",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 446.315982,
+            "y": 63.592665
+          },
+          "b": {
+            "x": 448.245043,
+            "y": 121.369248
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074388",
+      "name": "Miguel Arteche",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 437.628738,
+            "y": 121.687025
+          },
+          "b": {
+            "x": 438.567552,
+            "y": 150.442296
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074389",
+      "name": "Eduardo Barrios",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 348.100611,
+            "y": 212.335222
+          },
+          "b": {
+            "x": 387.292877,
+            "y": 211.374489
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074390",
+      "name": "Manuel Rojas",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 466.577641,
+            "y": 265.707238
+          },
+          "b": {
+            "x": 451.106503,
+            "y": 248.229419
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074391",
+      "name": "Augusto Dhalmar",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 407.470946,
+            "y": 151.336511
+          },
+          "b": {
+            "x": 409.033491,
+            "y": 203.178758
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074392",
+      "name": "Roque Esteban Scarpa",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 497.056942,
+            "y": 233.598188
+          },
+          "b": {
+            "x": 481.392892,
+            "y": 218.106958
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074393",
+      "name": "Hernán del Solar",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 381.994363,
+            "y": 106.263677
+          },
+          "b": {
+            "x": 381.711436,
+            "y": 123.34982
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074395",
+      "name": "Carlos Droguett",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 406.242771,
+            "y": 101.814785
+          },
+          "b": {
+            "x": 407.200881,
+            "y": 122.588631
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074396",
+      "name": "Juan G. Cruchaga",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 465.632392,
+            "y": 234.003282
+          },
+          "b": {
+            "x": 493.520309,
+            "y": 261.664804
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074397",
+      "name": "Víctor Domingo Silva",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 386.450514,
+            "y": 151.949893
+          },
+          "b": {
+            "x": 386.919926,
+            "y": 169.967205
+          }
+        },
+        {
+          "a": {
+            "x": 386.919926,
+            "y": 169.967205
+          },
+          "b": {
+            "x": 387.106401,
+            "y": 190.223739
+          }
+        },
+        {
+          "a": {
+            "x": 387.106401,
+            "y": 190.223739
+          },
+          "b": {
+            "x": 387.215713,
+            "y": 203.370901
+          }
+        },
+        {
+          "a": {
+            "x": 387.215713,
+            "y": 203.370901
+          },
+          "b": {
+            "x": 387.292877,
+            "y": 211.374489
+          }
+        },
+        {
+          "a": {
+            "x": 387.292877,
+            "y": 211.374489
+          },
+          "b": {
+            "x": 387.42791,
+            "y": 225.792769
+          }
+        },
+        {
+          "a": {
+            "x": 387.42791,
+            "y": 225.792769
+          },
+          "b": {
+            "x": 387.479353,
+            "y": 231.874902
+          }
+        },
+        {
+          "a": {
+            "x": 387.479353,
+            "y": 231.874902
+          },
+          "b": {
+            "x": 387.627246,
+            "y": 248.199856
+          }
+        },
+        {
+          "a": {
+            "x": 387.627246,
+            "y": 248.199856
+          },
+          "b": {
+            "x": 387.665828,
+            "y": 252.552686
+          }
+        },
+        {
+          "a": {
+            "x": 387.665828,
+            "y": 252.552686
+          },
+          "b": {
+            "x": 387.839443,
+            "y": 272.114539
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074398",
+      "name": "Pedro Prado",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 451.106503,
+            "y": 248.229419
+          },
+          "b": {
+            "x": 387.627246,
+            "y": 248.199856
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074399",
+      "name": "Eduardo Anguita",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 471.612516,
+            "y": 91.424157
+          },
+          "b": {
+            "x": 472.422722,
+            "y": 120.645013
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074400",
+      "name": "Francisco Coloane",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 452.02602,
+            "y": 150.05061
+          },
+          "b": {
+            "x": 452.437554,
+            "y": 202.048056
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074401",
+      "name": "Marta Brunet",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 475.161999,
+            "y": 149.378101
+          },
+          "b": {
+            "x": 477.00748,
+            "y": 202.077619
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074402",
+      "name": "Joaquín Edwards Bello",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 430.542621,
+            "y": 150.671393
+          },
+          "b": {
+            "x": 430.806262,
+            "y": 202.314107
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074404",
+      "name": "Arturo Aldunate Phillips",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 357.958162,
+            "y": 232.414385
+          },
+          "b": {
+            "x": 387.479353,
+            "y": 231.874902
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074405",
+      "name": "Antonio Encina",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 387.215713,
+            "y": 203.370901
+          },
+          "b": {
+            "x": 409.033491,
+            "y": 203.178758
+          }
+        },
+        {
+          "a": {
+            "x": 409.033491,
+            "y": 203.178758
+          },
+          "b": {
+            "x": 430.806262,
+            "y": 202.314107
+          }
+        },
+        {
+          "a": {
+            "x": 430.806262,
+            "y": 202.314107
+          },
+          "b": {
+            "x": 452.437554,
+            "y": 202.048056
+          }
+        },
+        {
+          "a": {
+            "x": 452.437554,
+            "y": 202.048056
+          },
+          "b": {
+            "x": 477.00748,
+            "y": 202.077619
+          }
+        },
+        {
+          "a": {
+            "x": 477.00748,
+            "y": 202.077619
+          },
+          "b": {
+            "x": 497.056942,
+            "y": 202.16299
+          }
+        }
+      ]
+    },
+    {
+      "id": "242074406",
+      "name": "Jose Miguel Varas",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 462.873829,
+            "y": 120.933227
+          },
+          "b": {
+            "x": 463.549002,
+            "y": 149.718051
+          }
+        }
+      ]
+    },
+    {
+      "id": "244061323",
+      "name": "Sabino Varela",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -256.349817,
+            "y": 366.5539
+          },
+          "b": {
+            "x": -256.836333,
+            "y": 349.48993
+          }
+        }
+      ]
+    },
+    {
+      "id": "244061324",
+      "name": "Federico Molina",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -234.191805,
+            "y": 366.5539
+          },
+          "b": {
+            "x": -234.632743,
+            "y": 348.543989
+          }
+        }
+      ]
+    },
+    {
+      "id": "244061326",
+      "name": "Humberto Varela",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -214.441813,
+            "y": 347.627601
+          },
+          "b": {
+            "x": -213.404107,
+            "y": 366.5539
+          }
+        }
+      ]
+    },
+    {
+      "id": "244061328",
+      "name": "Pasaje Cruz Del Sur",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -112.085373,
+            "y": 331.051388
+          },
+          "b": {
+            "x": -141.600139,
+            "y": 333.667515
+          }
+        },
+        {
+          "a": {
+            "x": -141.600139,
+            "y": 333.667515
+          },
+          "b": {
+            "x": -167.681157,
+            "y": 335.175112
+          }
+        },
+        {
+          "a": {
+            "x": -167.681157,
+            "y": 335.175112
+          },
+          "b": {
+            "x": -198.256918,
+            "y": 337.495634
+          }
+        }
+      ]
+    },
+    {
+      "id": "286345015",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": -3.009353,
+            "y": -1.285891
+          },
+          "b": {
+            "x": -1.163872,
+            "y": 0.709463
+          }
+        },
+        {
+          "a": {
+            "x": -1.163872,
+            "y": 0.709463
+          },
+          "b": {
+            "x": 1.260322,
+            "y": 1.96579
+          }
+        },
+        {
+          "a": {
+            "x": 1.260322,
+            "y": 1.96579
+          },
+          "b": {
+            "x": 3.845281,
+            "y": 2.320522
+          }
+        },
+        {
+          "a": {
+            "x": 3.845281,
+            "y": 2.320522
+          },
+          "b": {
+            "x": 6.513829,
+            "y": 1.766257
+          }
+        },
+        {
+          "a": {
+            "x": 6.513829,
+            "y": 1.766257
+          },
+          "b": {
+            "x": 9.439582,
+            "y": -0.251269
+          }
+        },
+        {
+          "a": {
+            "x": 9.439582,
+            "y": -0.251269
+          },
+          "b": {
+            "x": 10.892816,
+            "y": -2.549619
+          }
+        },
+        {
+          "a": {
+            "x": 10.892816,
+            "y": -2.549619
+          },
+          "b": {
+            "x": 11.452243,
+            "y": -5.040121
+          }
+        },
+        {
+          "a": {
+            "x": 11.452243,
+            "y": -5.040121
+          },
+          "b": {
+            "x": 11.13716,
+            "y": -7.737537
+          }
+        },
+        {
+          "a": {
+            "x": 11.13716,
+            "y": -7.737537
+          },
+          "b": {
+            "x": 10.397682,
+            "y": -9.429895
+          }
+        },
+        {
+          "a": {
+            "x": 10.397682,
+            "y": -9.429895
+          },
+          "b": {
+            "x": 8.635801,
+            "y": -11.506539
+          }
+        },
+        {
+          "a": {
+            "x": 8.635801,
+            "y": -11.506539
+          },
+          "b": {
+            "x": 7.279018,
+            "y": -12.408145
+          }
+        },
+        {
+          "a": {
+            "x": 7.279018,
+            "y": -12.408145
+          },
+          "b": {
+            "x": 4.687634,
+            "y": -13.235852
+          }
+        },
+        {
+          "a": {
+            "x": 4.687634,
+            "y": -13.235852
+          },
+          "b": {
+            "x": 3.195829,
+            "y": -13.302359
+          }
+        },
+        {
+          "a": {
+            "x": 3.195829,
+            "y": -13.302359
+          },
+          "b": {
+            "x": 0.540141,
+            "y": -12.688978
+          }
+        },
+        {
+          "a": {
+            "x": 0.540141,
+            "y": -12.688978
+          },
+          "b": {
+            "x": -1.48538,
+            "y": -11.137036
+          }
+        },
+        {
+          "a": {
+            "x": -1.48538,
+            "y": -11.137036
+          },
+          "b": {
+            "x": -2.597809,
+            "y": -10.279765
+          }
+        },
+        {
+          "a": {
+            "x": -2.597809,
+            "y": -10.279765
+          },
+          "b": {
+            "x": -3.871002,
+            "y": -7.877954
+          }
+        },
+        {
+          "a": {
+            "x": -3.871002,
+            "y": -7.877954
+          },
+          "b": {
+            "x": -4.237518,
+            "y": -5.845645
+          }
+        },
+        {
+          "a": {
+            "x": -4.237518,
+            "y": -5.845645
+          },
+          "b": {
+            "x": -3.883863,
+            "y": -3.15562
+          }
+        },
+        {
+          "a": {
+            "x": -3.883863,
+            "y": -3.15562
+          },
+          "b": {
+            "x": -3.009353,
+            "y": -1.285891
+          }
+        }
+      ]
+    },
+    {
+      "id": "360149285",
+      "name": "Presbítero Waldo Alcalde R.",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -316.515316,
+            "y": 277.169442
+          },
+          "b": {
+            "x": -318.862346,
+            "y": 243.241035
+          }
+        }
+      ]
+    },
+    {
+      "id": "360149287",
+      "name": "Hermanos Mujica",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -338.873226,
+            "y": 332.40836
+          },
+          "b": {
+            "x": -336.899147,
+            "y": 332.270771
+          }
+        },
+        {
+          "a": {
+            "x": -336.899147,
+            "y": 332.270771
+          },
+          "b": {
+            "x": -315.518624,
+            "y": 330.777946
+          }
+        },
+        {
+          "a": {
+            "x": -315.518624,
+            "y": 330.777946
+          },
+          "b": {
+            "x": -289.038933,
+            "y": 329.063425
+          }
+        }
+      ]
+    },
+    {
+      "id": "360149288",
+      "name": "Pedro Abdala",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -335.110814,
+            "y": 366.5539
+          },
+          "b": {
+            "x": -336.899147,
+            "y": 332.270771
+          }
+        }
+      ]
+    },
+    {
+      "id": "360149810",
+      "name": "Pasaje Orión",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -167.681157,
+            "y": 335.175112
+          },
+          "b": {
+            "x": -166.60731,
+            "y": 350.17722
+          }
+        }
+      ]
+    },
+    {
+      "id": "360149811",
+      "name": "Pasaje Andrómeda",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -141.600139,
+            "y": 333.667515
+          },
+          "b": {
+            "x": -140.732064,
+            "y": 346.437782
+          }
+        }
+      ]
+    },
+    {
+      "id": "360150819",
+      "name": "Pedro Contreras",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 89.901079,
+            "y": 292.068078
+          },
+          "b": {
+            "x": 88.479993,
+            "y": 272.077595
+          }
+        },
+        {
+          "a": {
+            "x": 88.479993,
+            "y": 272.077595
+          },
+          "b": {
+            "x": 87.200374,
+            "y": 254.11941
+          }
+        }
+      ]
+    },
+    {
+      "id": "360150820",
+      "name": "Pedro Contreras",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 87.200374,
+            "y": 254.11941
+          },
+          "b": {
+            "x": 84.641147,
+            "y": 215.409542
+          }
+        }
+      ]
+    },
+    {
+      "id": "360150821",
+      "name": "Adolfo Bauer Kallhaadt",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 146.744324,
+            "y": 246.773549
+          },
+          "b": {
+            "x": 179.969338,
+            "y": 242.649815
+          }
+        },
+        {
+          "a": {
+            "x": 179.969338,
+            "y": 242.649815
+          },
+          "b": {
+            "x": 228.144635,
+            "y": 236.678535
+          }
+        }
+      ]
+    },
+    {
+      "id": "360212765",
+      "name": "Riquelme",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 497.056942,
+            "y": 48.42533
+          },
+          "b": {
+            "x": 479.399518,
+            "y": 52.655173
+          }
+        },
+        {
+          "a": {
+            "x": 479.399518,
+            "y": 52.655173
+          },
+          "b": {
+            "x": 474.146021,
+            "y": 53.120757
+          }
+        },
+        {
+          "a": {
+            "x": 474.146021,
+            "y": 53.120757
+          },
+          "b": {
+            "x": 471.464612,
+            "y": 49.226121
+          }
+        },
+        {
+          "a": {
+            "x": 471.464612,
+            "y": 49.226121
+          },
+          "b": {
+            "x": 457.105912,
+            "y": -10.900548
+          }
+        },
+        {
+          "a": {
+            "x": 457.105912,
+            "y": -10.900548
+          },
+          "b": {
+            "x": 438.638281,
+            "y": -87.810354
+          }
+        },
+        {
+          "a": {
+            "x": 438.638281,
+            "y": -87.810354
+          },
+          "b": {
+            "x": 437.885943,
+            "y": -90.965964
+          }
+        },
+        {
+          "a": {
+            "x": 437.885943,
+            "y": -90.965964
+          },
+          "b": {
+            "x": 437.191483,
+            "y": -94.505869
+          }
+        },
+        {
+          "a": {
+            "x": 437.191483,
+            "y": -94.505869
+          },
+          "b": {
+            "x": 426.194941,
+            "y": -150.760073
+          }
+        }
+      ]
+    },
+    {
+      "id": "360368974",
+      "name": "Los Naranjos",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 297.745463,
+            "y": 44.777219
+          },
+          "b": {
+            "x": 330.822583,
+            "y": 41.082116
+          }
+        }
+      ]
+    },
+    {
+      "id": "361220484",
+      "name": "Baquedano",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 279.7895,
+            "y": -150.760073
+          },
+          "b": {
+            "x": 286.89123,
+            "y": -78.964287
+          }
+        },
+        {
+          "a": {
+            "x": 286.89123,
+            "y": -78.964287
+          },
+          "b": {
+            "x": 287.142009,
+            "y": -76.422059
+          }
+        },
+        {
+          "a": {
+            "x": 287.142009,
+            "y": -76.422059
+          },
+          "b": {
+            "x": 293.308608,
+            "y": 1.721912
+          }
+        },
+        {
+          "a": {
+            "x": 293.308608,
+            "y": 1.721912
+          },
+          "b": {
+            "x": 293.662264,
+            "y": 6.244722
+          }
+        },
+        {
+          "a": {
+            "x": 293.662264,
+            "y": 6.244722
+          },
+          "b": {
+            "x": 297.745463,
+            "y": 44.777219
+          }
+        },
+        {
+          "a": {
+            "x": 297.745463,
+            "y": 44.777219
+          },
+          "b": {
+            "x": 299.095811,
+            "y": 58.848159
+          }
+        },
+        {
+          "a": {
+            "x": 299.095811,
+            "y": 58.848159
+          },
+          "b": {
+            "x": 301.635752,
+            "y": 85.349415
+          }
+        },
+        {
+          "a": {
+            "x": 301.635752,
+            "y": 85.349415
+          },
+          "b": {
+            "x": 302.214475,
+            "y": 91.35765
+          }
+        }
+      ],
+      "wordAxis": "Baquedano"
+    },
+    {
+      "id": "480291011",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": 44.13068,
+            "y": 32.41342
+          },
+          "b": {
+            "x": 42.368799,
+            "y": 27.077694
+          }
+        },
+        {
+          "a": {
+            "x": 42.368799,
+            "y": 27.077694
+          },
+          "b": {
+            "x": 35.990012,
+            "y": 20.98078
+          }
+        },
+        {
+          "a": {
+            "x": 35.990012,
+            "y": 20.98078
+          },
+          "b": {
+            "x": 18.724836,
+            "y": 7.449323
+          }
+        },
+        {
+          "a": {
+            "x": 18.724836,
+            "y": 7.449323
+          },
+          "b": {
+            "x": 9.439582,
+            "y": -0.251269
+          }
+        }
+      ]
+    },
+    {
+      "id": "480291012",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": -39.237274,
+            "y": 41.156025
+          },
+          "b": {
+            "x": -25.984568,
+            "y": 27.491543
+          }
+        },
+        {
+          "a": {
+            "x": -25.984568,
+            "y": 27.491543
+          },
+          "b": {
+            "x": -9.716083,
+            "y": 10.612324
+          }
+        },
+        {
+          "a": {
+            "x": -9.716083,
+            "y": 10.612324
+          },
+          "b": {
+            "x": -1.163872,
+            "y": 0.709463
+          }
+        }
+      ]
+    },
+    {
+      "id": "480291013",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": -47.577288,
+            "y": -44.134274
+          },
+          "b": {
+            "x": -31.874656,
+            "y": -31.718738
+          }
+        },
+        {
+          "a": {
+            "x": -31.874656,
+            "y": -31.718738
+          },
+          "b": {
+            "x": -11.342932,
+            "y": -18.468105
+          }
+        },
+        {
+          "a": {
+            "x": -11.342932,
+            "y": -18.468105
+          },
+          "b": {
+            "x": -1.48538,
+            "y": -11.137036
+          }
+        }
+      ]
+    },
+    {
+      "id": "480291014",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": 37.591139,
+            "y": -52.352177
+          },
+          "b": {
+            "x": 31.900377,
+            "y": -38.998082
+          }
+        },
+        {
+          "a": {
+            "x": 31.900377,
+            "y": -38.998082
+          },
+          "b": {
+            "x": 15.278228,
+            "y": -20.241753
+          }
+        },
+        {
+          "a": {
+            "x": 15.278228,
+            "y": -20.241753
+          },
+          "b": {
+            "x": 8.635801,
+            "y": -11.506539
+          }
+        }
+      ]
+    },
+    {
+      "id": "480291015",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": -15.824804,
+            "y": -11.676519
+          },
+          "b": {
+            "x": -17.014397,
+            "y": -6.562499
+          }
+        },
+        {
+          "a": {
+            "x": -17.014397,
+            "y": -6.562499
+          },
+          "b": {
+            "x": -16.821486,
+            "y": -1.315454
+          }
+        },
+        {
+          "a": {
+            "x": -16.821486,
+            "y": -1.315454
+          },
+          "b": {
+            "x": -15.265367,
+            "y": 3.702494
+          }
+        },
+        {
+          "a": {
+            "x": -15.265367,
+            "y": 3.702494
+          },
+          "b": {
+            "x": -12.4425,
+            "y": 8.136614
+          }
+        },
+        {
+          "a": {
+            "x": -12.4425,
+            "y": 8.136614
+          },
+          "b": {
+            "x": -9.716083,
+            "y": 10.612324
+          }
+        },
+        {
+          "a": {
+            "x": -9.716083,
+            "y": 10.612324
+          },
+          "b": {
+            "x": -8.378596,
+            "y": 11.816925
+          }
+        },
+        {
+          "a": {
+            "x": -8.378596,
+            "y": 11.816925
+          },
+          "b": {
+            "x": -3.465894,
+            "y": 14.263082
+          }
+        },
+        {
+          "a": {
+            "x": -3.465894,
+            "y": 14.263082
+          },
+          "b": {
+            "x": 1.929071,
+            "y": 15.290322
+          }
+        },
+        {
+          "a": {
+            "x": 1.929071,
+            "y": 15.290322
+          },
+          "b": {
+            "x": 7.4012,
+            "y": 14.832129
+          }
+        },
+        {
+          "a": {
+            "x": 7.4012,
+            "y": 14.832129
+          },
+          "b": {
+            "x": 12.545386,
+            "y": 12.910683
+          }
+        },
+        {
+          "a": {
+            "x": 12.545386,
+            "y": 12.910683
+          },
+          "b": {
+            "x": 16.975815,
+            "y": 9.666383
+          }
+        },
+        {
+          "a": {
+            "x": 16.975815,
+            "y": 9.666383
+          },
+          "b": {
+            "x": 18.724836,
+            "y": 7.449323
+          }
+        },
+        {
+          "a": {
+            "x": 18.724836,
+            "y": 7.449323
+          },
+          "b": {
+            "x": 20.27452,
+            "y": 5.490914
+          }
+        },
+        {
+          "a": {
+            "x": 20.27452,
+            "y": 5.490914
+          },
+          "b": {
+            "x": 22.351484,
+            "y": 0.591219
+          }
+        },
+        {
+          "a": {
+            "x": 22.351484,
+            "y": 0.591219
+          },
+          "b": {
+            "x": 23.058815,
+            "y": -4.677998
+          }
+        },
+        {
+          "a": {
+            "x": 23.058815,
+            "y": -4.677998
+          },
+          "b": {
+            "x": 22.345059,
+            "y": -9.947206
+          }
+        },
+        {
+          "a": {
+            "x": 22.345059,
+            "y": -9.947206
+          },
+          "b": {
+            "x": 20.255234,
+            "y": -14.83952
+          }
+        },
+        {
+          "a": {
+            "x": 20.255234,
+            "y": -14.83952
+          },
+          "b": {
+            "x": 16.950094,
+            "y": -19.014979
+          }
+        },
+        {
+          "a": {
+            "x": 16.950094,
+            "y": -19.014979
+          },
+          "b": {
+            "x": 15.278228,
+            "y": -20.241753
+          }
+        },
+        {
+          "a": {
+            "x": 15.278228,
+            "y": -20.241753
+          },
+          "b": {
+            "x": 12.648262,
+            "y": -22.170599
+          }
+        },
+        {
+          "a": {
+            "x": 12.648262,
+            "y": -22.170599
+          },
+          "b": {
+            "x": 8.153538,
+            "y": -23.96642
+          }
+        },
+        {
+          "a": {
+            "x": 8.153538,
+            "y": -23.96642
+          },
+          "b": {
+            "x": 3.356583,
+            "y": -24.638928
+          }
+        },
+        {
+          "a": {
+            "x": 3.356583,
+            "y": -24.638928
+          },
+          "b": {
+            "x": -1.466094,
+            "y": -24.14378
+          }
+        },
+        {
+          "a": {
+            "x": -1.466094,
+            "y": -24.14378
+          },
+          "b": {
+            "x": -6.025131,
+            "y": -22.51794
+          }
+        },
+        {
+          "a": {
+            "x": -6.025131,
+            "y": -22.51794
+          },
+          "b": {
+            "x": -10.063313,
+            "y": -19.857468
+          }
+        },
+        {
+          "a": {
+            "x": -10.063313,
+            "y": -19.857468
+          },
+          "b": {
+            "x": -11.342932,
+            "y": -18.468105
+          }
+        },
+        {
+          "a": {
+            "x": -11.342932,
+            "y": -18.468105
+          },
+          "b": {
+            "x": -13.342731,
+            "y": -16.310172
+          }
+        },
+        {
+          "a": {
+            "x": -13.342731,
+            "y": -16.310172
+          },
+          "b": {
+            "x": -15.824804,
+            "y": -11.676519
+          }
+        }
+      ]
+    },
+    {
+      "id": "480291016",
+      "name": "",
+      "kind": "footway",
+      "segments": [
+        {
+          "a": {
+            "x": -25.984568,
+            "y": 27.491543
+          },
+          "b": {
+            "x": 35.990012,
+            "y": 20.98078
+          }
+        },
+        {
+          "a": {
+            "x": 35.990012,
+            "y": 20.98078
+          },
+          "b": {
+            "x": 31.900377,
+            "y": -38.998082
+          }
+        },
+        {
+          "a": {
+            "x": 31.900377,
+            "y": -38.998082
+          },
+          "b": {
+            "x": -31.874656,
+            "y": -31.718738
+          }
+        },
+        {
+          "a": {
+            "x": -31.874656,
+            "y": -31.718738
+          },
+          "b": {
+            "x": -25.984568,
+            "y": 27.491543
+          }
+        }
+      ]
+    },
+    {
+      "id": "533503861",
+      "name": "Sargento Aldea",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": -317.204602,
+            "y": -150.760073
+          },
+          "b": {
+            "x": -312.541428,
+            "y": -104.578719
+          }
+        },
+        {
+          "a": {
+            "x": -312.541428,
+            "y": -104.578719
+          },
+          "b": {
+            "x": -304.092103,
+            "y": -19.391883
+          }
+        },
+        {
+          "a": {
+            "x": -304.092103,
+            "y": -19.391883
+          },
+          "b": {
+            "x": -298.510662,
+            "y": 36.381955
+          }
+        },
+        {
+          "a": {
+            "x": -298.510662,
+            "y": 36.381955
+          },
+          "b": {
+            "x": -295.33413,
+            "y": 68.019394
+          }
+        },
+        {
+          "a": {
+            "x": -295.33413,
+            "y": 68.019394
+          },
+          "b": {
+            "x": -290.620764,
+            "y": 151.129587
+          }
+        },
+        {
+          "a": {
+            "x": -290.620764,
+            "y": 151.129587
+          },
+          "b": {
+            "x": -297.829063,
+            "y": 156.975232
+          }
+        }
+      ],
+      "wordAxis": "Sargento Aldea"
+    },
+    {
+      "id": "533503863",
+      "name": "Independencia",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 236.728993,
+            "y": 357.656107
+          },
+          "b": {
+            "x": 158.395904,
+            "y": 366.450438
+          }
+        },
+        {
+          "a": {
+            "x": 158.395904,
+            "y": 366.450438
+          },
+          "b": {
+            "x": 157.350751,
+            "y": 366.5539
+          }
+        }
+      ]
+    },
+    {
+      "id": "586937546",
+      "name": "Hosteria",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -316.161651,
+            "y": 30.595427
+          },
+          "b": {
+            "x": -306.342682,
+            "y": 29.841628
+          }
+        }
+      ]
+    },
+    {
+      "id": "661561787",
+      "name": "Condominio Montaña de la Luna",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -39.365881,
+            "y": 336.94876
+          },
+          "b": {
+            "x": -40.529753,
+            "y": 317.519932
+          }
+        },
+        {
+          "a": {
+            "x": -40.529753,
+            "y": 317.519932
+          },
+          "b": {
+            "x": -41.147059,
+            "y": 306.183363
+          }
+        }
+      ]
+    },
+    {
+      "id": "661561788",
+      "name": "Condominio Montaña de la Luna",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -58.270067,
+            "y": 366.5539
+          },
+          "b": {
+            "x": -58.360782,
+            "y": 355.172996
+          }
+        },
+        {
+          "a": {
+            "x": -58.360782,
+            "y": 355.172996
+          },
+          "b": {
+            "x": -58.064995,
+            "y": 348.529207
+          }
+        },
+        {
+          "a": {
+            "x": -58.064995,
+            "y": 348.529207
+          },
+          "b": {
+            "x": -55.865859,
+            "y": 344.760205
+          }
+        },
+        {
+          "a": {
+            "x": -55.865859,
+            "y": 344.760205
+          },
+          "b": {
+            "x": -50.181533,
+            "y": 340.237405
+          }
+        },
+        {
+          "a": {
+            "x": -50.181533,
+            "y": 340.237405
+          },
+          "b": {
+            "x": -45.860414,
+            "y": 338.190315
+          }
+        },
+        {
+          "a": {
+            "x": -45.860414,
+            "y": 338.190315
+          },
+          "b": {
+            "x": -39.365881,
+            "y": 336.94876
+          }
+        }
+      ]
+    },
+    {
+      "id": "661561789",
+      "name": "Condominio Montaña de la Luna",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -40.529753,
+            "y": 317.519932
+          },
+          "b": {
+            "x": -56.135925,
+            "y": 318.406756
+          }
+        }
+      ]
+    },
+    {
+      "id": "732441578",
+      "name": "Ángel Cruchaga Santa María",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 381.711436,
+            "y": 123.34982
+          },
+          "b": {
+            "x": 407.200881,
+            "y": 122.588631
+          }
+        },
+        {
+          "a": {
+            "x": 407.200881,
+            "y": 122.588631
+          },
+          "b": {
+            "x": 425.321272,
+            "y": 122.049147
+          }
+        },
+        {
+          "a": {
+            "x": 425.321272,
+            "y": 122.049147
+          },
+          "b": {
+            "x": 431.462139,
+            "y": 121.871787
+          }
+        },
+        {
+          "a": {
+            "x": 431.462139,
+            "y": 121.871787
+          },
+          "b": {
+            "x": 437.628738,
+            "y": 121.687025
+          }
+        },
+        {
+          "a": {
+            "x": 437.628738,
+            "y": 121.687025
+          },
+          "b": {
+            "x": 448.245043,
+            "y": 121.369248
+          }
+        },
+        {
+          "a": {
+            "x": 448.245043,
+            "y": 121.369248
+          },
+          "b": {
+            "x": 462.873829,
+            "y": 120.933227
+          }
+        },
+        {
+          "a": {
+            "x": 462.873829,
+            "y": 120.933227
+          },
+          "b": {
+            "x": 472.422722,
+            "y": 120.645013
+          }
+        },
+        {
+          "a": {
+            "x": 472.422722,
+            "y": 120.645013
+          },
+          "b": {
+            "x": 494.864231,
+            "y": 119.979895
+          }
+        },
+        {
+          "a": {
+            "x": 494.864231,
+            "y": 119.979895
+          },
+          "b": {
+            "x": 497.056942,
+            "y": 119.913919
+          }
+        }
+      ]
+    },
+    {
+      "id": "732447571",
+      "name": "Baquedano",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 302.214475,
+            "y": 91.35765
+          },
+          "b": {
+            "x": 302.793198,
+            "y": 97.454564
+          }
+        },
+        {
+          "a": {
+            "x": 302.793198,
+            "y": 97.454564
+          },
+          "b": {
+            "x": 308.207449,
+            "y": 154.211298
+          }
+        },
+        {
+          "a": {
+            "x": 308.207449,
+            "y": 154.211298
+          },
+          "b": {
+            "x": 312.425682,
+            "y": 198.493369
+          }
+        },
+        {
+          "a": {
+            "x": 312.425682,
+            "y": 198.493369
+          },
+          "b": {
+            "x": 318.997379,
+            "y": 281.751359
+          }
+        },
+        {
+          "a": {
+            "x": 318.997379,
+            "y": 281.751359
+          },
+          "b": {
+            "x": 324.257311,
+            "y": 343.962062
+          }
+        },
+        {
+          "a": {
+            "x": 324.257311,
+            "y": 343.962062
+          },
+          "b": {
+            "x": 322.804078,
+            "y": 347.598038
+          }
+        }
+      ],
+      "wordAxis": "Baquedano"
+    },
+    {
+      "id": "768040436",
+      "name": "Sady Zañartu",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 387.106401,
+            "y": 190.223739
+          },
+          "b": {
+            "x": 357.643079,
+            "y": 191.487468
+          }
+        }
+      ]
+    },
+    {
+      "id": "768040437",
+      "name": "Mariano Latorre",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 386.919926,
+            "y": 169.967205
+          },
+          "b": {
+            "x": 356.684969,
+            "y": 170.373662
+          }
+        }
+      ]
+    },
+    {
+      "id": "768040438",
+      "name": "Pasaje Yungay",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 176.754223,
+            "y": 104.009673
+          },
+          "b": {
+            "x": 172.947525,
+            "y": 62.971892
+          }
+        }
+      ]
+    },
+    {
+      "id": "768249589",
+      "name": "Carlos Ansieta",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -298.510662,
+            "y": 36.381955
+          },
+          "b": {
+            "x": -270.076179,
+            "y": 34.371819
+          }
+        }
+      ]
+    },
+    {
+      "id": "792948288",
+      "name": "Condominio Montaña de la Luna",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": -39.365881,
+            "y": 336.94876
+          },
+          "b": {
+            "x": -38.489109,
+            "y": 366.5539
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953195",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 32.755602,
+            "y": -113.860808
+          },
+          "b": {
+            "x": 28.209425,
+            "y": -110.542609
+          }
+        },
+        {
+          "a": {
+            "x": 28.209425,
+            "y": -110.542609
+          },
+          "b": {
+            "x": 15.194638,
+            "y": -109.293662
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953196",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 16.049862,
+            "y": -101.105322
+          },
+          "b": {
+            "x": 15.194638,
+            "y": -109.293662
+          }
+        },
+        {
+          "a": {
+            "x": 15.194638,
+            "y": -109.293662
+          },
+          "b": {
+            "x": 13.979323,
+            "y": -120.925836
+          }
+        },
+        {
+          "a": {
+            "x": 13.979323,
+            "y": -120.925836
+          },
+          "b": {
+            "x": 11.477964,
+            "y": -127.53268
+          }
+        },
+        {
+          "a": {
+            "x": 11.477964,
+            "y": -127.53268
+          },
+          "b": {
+            "x": 7.131125,
+            "y": -133.703494
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953197",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -53.583123,
+            "y": -115.146698
+          },
+          "b": {
+            "x": -44.471485,
+            "y": -113.151344
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953198",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -52.367808,
+            "y": -101.888684
+          },
+          "b": {
+            "x": -43.764164,
+            "y": -105.251228
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953199",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -31.463122,
+            "y": -100.270224
+          },
+          "b": {
+            "x": -33.366472,
+            "y": -120.253327
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953200",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -33.366472,
+            "y": -120.253327
+          },
+          "b": {
+            "x": -45.018051,
+            "y": -119.218706
+          }
+        },
+        {
+          "a": {
+            "x": -45.018051,
+            "y": -119.218706
+          },
+          "b": {
+            "x": -44.471485,
+            "y": -113.151344
+          }
+        },
+        {
+          "a": {
+            "x": -44.471485,
+            "y": -113.151344
+          },
+          "b": {
+            "x": -43.764164,
+            "y": -105.251228
+          }
+        },
+        {
+          "a": {
+            "x": -43.764164,
+            "y": -105.251228
+          },
+          "b": {
+            "x": -43.224023,
+            "y": -99.228212
+          }
+        },
+        {
+          "a": {
+            "x": -43.224023,
+            "y": -99.228212
+          },
+          "b": {
+            "x": -31.463122,
+            "y": -100.270224
+          }
+        }
+      ]
+    },
+    {
+      "id": "792953201",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -12.256024,
+            "y": -131.937237
+          },
+          "b": {
+            "x": -11.979523,
+            "y": -124.266207
+          }
+        },
+        {
+          "a": {
+            "x": -11.979523,
+            "y": -124.266207
+          },
+          "b": {
+            "x": -12.326753,
+            "y": -121.095816
+          }
+        },
+        {
+          "a": {
+            "x": -12.326753,
+            "y": -121.095816
+          },
+          "b": {
+            "x": -13.439182,
+            "y": -119.381285
+          }
+        },
+        {
+          "a": {
+            "x": -13.439182,
+            "y": -119.381285
+          },
+          "b": {
+            "x": -21.277637,
+            "y": -118.191465
+          }
+        }
+      ]
+    },
+    {
+      "id": "793042451",
+      "name": "Freire",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -199.50438,
+            "y": 141.94357
+          },
+          "b": {
+            "x": -199.176436,
+            "y": 307.506208
+          }
+        },
+        {
+          "a": {
+            "x": -199.176436,
+            "y": 307.506208
+          },
+          "b": {
+            "x": -199.124993,
+            "y": 311.511698
+          }
+        },
+        {
+          "a": {
+            "x": -199.124993,
+            "y": 311.511698
+          },
+          "b": {
+            "x": -198.256918,
+            "y": 337.495634
+          }
+        },
+        {
+          "a": {
+            "x": -198.256918,
+            "y": 337.495634
+          },
+          "b": {
+            "x": -197.357818,
+            "y": 366.5539
+          }
+        }
+      ],
+      "wordAxis": "Freire"
+    },
+    {
+      "id": "793043452",
+      "name": "José Miguel Carrera",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 111.479367,
+            "y": -150.760073
+          },
+          "b": {
+            "x": 112.168973,
+            "y": -143.266415
+          }
+        },
+        {
+          "a": {
+            "x": 112.168973,
+            "y": -143.266415
+          },
+          "b": {
+            "x": 115.692736,
+            "y": -104.977786
+          }
+        },
+        {
+          "a": {
+            "x": 115.692736,
+            "y": -104.977786
+          },
+          "b": {
+            "x": 119.525156,
+            "y": -63.356177
+          }
+        },
+        {
+          "a": {
+            "x": 119.525156,
+            "y": -63.356177
+          },
+          "b": {
+            "x": 119.801657,
+            "y": -60.281857
+          }
+        },
+        {
+          "a": {
+            "x": 119.801657,
+            "y": -60.281857
+          },
+          "b": {
+            "x": 126.952067,
+            "y": 17.544337
+          }
+        },
+        {
+          "a": {
+            "x": 126.952067,
+            "y": 17.544337
+          },
+          "b": {
+            "x": 127.633677,
+            "y": 23.656033
+          }
+        },
+        {
+          "a": {
+            "x": 127.633677,
+            "y": 23.656033
+          },
+          "b": {
+            "x": 132.964338,
+            "y": 103.935764
+          }
+        },
+        {
+          "a": {
+            "x": 132.964338,
+            "y": 103.935764
+          },
+          "b": {
+            "x": 133.272986,
+            "y": 108.392057
+          }
+        }
+      ],
+      "wordAxis": "Carrera"
+    },
+    {
+      "id": "793043453",
+      "name": "Capitán Ignacio Carrera Pinto",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 88.479993,
+            "y": 272.077595
+          },
+          "b": {
+            "x": 60.077656,
+            "y": 274.42028
+          }
+        }
+      ],
+      "wordAxis": "Carrera Pinto"
+    },
+    {
+      "id": "921981554",
+      "name": "",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": -110.329918,
+            "y": 172.405971
+          },
+          "b": {
+            "x": -114.741061,
+            "y": 133.400498
+          }
+        }
+      ]
+    },
+    {
+      "id": "1014541763",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -31.463122,
+            "y": -100.270224
+          },
+          "b": {
+            "x": -19.734379,
+            "y": -101.312247
+          }
+        },
+        {
+          "a": {
+            "x": -19.734379,
+            "y": -101.312247
+          },
+          "b": {
+            "x": -21.277637,
+            "y": -118.191465
+          }
+        },
+        {
+          "a": {
+            "x": -21.277637,
+            "y": -118.191465
+          },
+          "b": {
+            "x": -21.528417,
+            "y": -121.310131
+          }
+        },
+        {
+          "a": {
+            "x": -21.528417,
+            "y": -121.310131
+          },
+          "b": {
+            "x": -33.366472,
+            "y": -120.253327
+          }
+        }
+      ]
+    },
+    {
+      "id": "1193924415",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": -155.483011,
+            "y": 137.50945
+          },
+          "b": {
+            "x": -157.3735,
+            "y": 105.857219
+          }
+        }
+      ]
+    },
+    {
+      "id": "1291749462",
+      "name": "Pasaje Antonio Varas",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 296.870953,
+            "y": 351.596137
+          },
+          "b": {
+            "x": 293.212148,
+            "y": 319.966089
+          }
+        }
+      ]
+    },
+    {
+      "id": "1324615762",
+      "name": "Condell",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 218.235651,
+            "y": 99.826812
+          },
+          "b": {
+            "x": 210.654401,
+            "y": 24.032927
+          }
+        },
+        {
+          "a": {
+            "x": 210.654401,
+            "y": 24.032927
+          },
+          "b": {
+            "x": 210.178563,
+            "y": 19.273639
+          }
+        },
+        {
+          "a": {
+            "x": 210.178563,
+            "y": 19.273639
+          },
+          "b": {
+            "x": 209.754169,
+            "y": 15.039053
+          }
+        },
+        {
+          "a": {
+            "x": 209.754169,
+            "y": 15.039053
+          },
+          "b": {
+            "x": 209.239749,
+            "y": 10.191085
+          }
+        },
+        {
+          "a": {
+            "x": 209.239749,
+            "y": 10.191085
+          },
+          "b": {
+            "x": 201.536337,
+            "y": -62.631942
+          }
+        },
+        {
+          "a": {
+            "x": 201.536337,
+            "y": -62.631942
+          },
+          "b": {
+            "x": 201.028343,
+            "y": -68.115475
+          }
+        },
+        {
+          "a": {
+            "x": 201.028343,
+            "y": -68.115475
+          },
+          "b": {
+            "x": 193.434241,
+            "y": -150.671393
+          }
+        },
+        {
+          "a": {
+            "x": 193.434241,
+            "y": -150.671393
+          },
+          "b": {
+            "x": 193.426085,
+            "y": -150.760073
+          }
+        }
+      ],
+      "wordAxis": "Condell"
+    },
+    {
+      "id": "1478671670",
+      "name": "Marcela Paz",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 387.839443,
+            "y": 272.114539
+          },
+          "b": {
+            "x": 422.427665,
+            "y": 271.678518
+          }
+        }
+      ]
+    },
+    {
+      "id": "1478671672",
+      "name": "Condominio Villa Pereira",
+      "kind": "living_street",
+      "segments": [
+        {
+          "a": {
+            "x": 260.643022,
+            "y": 9.703327
+          },
+          "b": {
+            "x": 257.427907,
+            "y": -29.885963
+          }
+        }
+      ]
+    },
+    {
+      "id": "1479447386",
+      "name": "Chacabuco",
+      "kind": "tertiary",
+      "segments": [
+        {
+          "a": {
+            "x": 497.056942,
+            "y": -98.146227
+          },
+          "b": {
+            "x": 437.885943,
+            "y": -90.965964
+          }
+        }
+      ],
+      "wordAxis": "Chacabuco"
+    },
+    {
+      "id": "1482217559",
+      "name": "Gabriela Mistral",
+      "kind": "residential",
+      "segments": [
+        {
+          "a": {
+            "x": 293.662264,
+            "y": 6.244722
+          },
+          "b": {
+            "x": 366.934768,
+            "y": -1.441089
+          }
+        },
+        {
+          "a": {
+            "x": 366.934768,
+            "y": -1.441089
+          },
+          "b": {
+            "x": 452.752637,
+            "y": -10.442354
+          }
+        },
+        {
+          "a": {
+            "x": 452.752637,
+            "y": -10.442354
+          },
+          "b": {
+            "x": 457.105912,
+            "y": -10.900548
+          }
+        }
+      ],
+      "wordAxis": "Gabriela Mistral"
+    },
+    {
+      "id": "1567032116",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 20.467431,
+            "y": 119.76558
+          },
+          "b": {
+            "x": 16.480682,
+            "y": 125.847713
+          }
+        }
+      ]
+    },
+    {
+      "id": "1567032117",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 16.480682,
+            "y": 125.847713
+          },
+          "b": {
+            "x": 12.256024,
+            "y": 132.883178
+          }
+        }
+      ]
+    },
+    {
+      "id": "1567032118",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 12.256024,
+            "y": 132.883178
+          },
+          "b": {
+            "x": 7.774152,
+            "y": 126.535003
+          }
+        }
+      ]
+    },
+    {
+      "id": "1567032119",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 12.256024,
+            "y": 132.883178
+          },
+          "b": {
+            "x": 13.979323,
+            "y": 154.676882
+          }
+        }
+      ]
+    },
+    {
+      "id": "1567032120",
+      "name": "",
+      "kind": "service",
+      "segments": [
+        {
+          "a": {
+            "x": 7.774152,
+            "y": 126.535003
+          },
+          "b": {
+            "x": 4.308257,
+            "y": 121.39142
+          }
+        }
+      ]
+    }
+  ],
+  "polygons": []
+}

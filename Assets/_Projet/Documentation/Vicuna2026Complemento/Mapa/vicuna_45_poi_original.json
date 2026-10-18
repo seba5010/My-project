@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "source": "Investigacion_Vicuna_Unificada_2026.docx (indice 45) + fuentes publicas complementarias, no nueva descarga GIS",
+  "reference_lat": "-30.03396",
+  "reference_lon": "-70.71273",
+  "meters_per_unity_unit": 1.5,
+  "warnings": [
+    "Los puntos NO son puertas medidas ni geometria de edificios",
+    "Las coordenadas del Word tienen evidencia desigual; verificar antes de ubicar sprites definitivos",
+    "Este JSON NO contiene calles oficiales vectoriales; las guias visuales no son para navegacion"
+  ],
+  "poi": [
+    {
+      "id": "VIC-001",
+      "nombre": "Torre Bauer San Martín / Gabriela Mistral",
+      "categoria": "patrimonio",
+      "lat": "-30.033482",
+      "lon": "-70.713509",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-002",
+      "nombre": "Municipalidad de Vicuña San Martín 275",
+      "categoria": "patrimonio",
+      "lat": "-30.033597",
+      "lon": "-70.713564",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-003",
+      "nombre": "Iglesia Inmaculada Concepción Frente al costado norte de la plaza",
+      "categoria": "patrimonio",
+      "lat": "-30.033106",
+      "lon": "-70.713108",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-004",
+      "nombre": "Museo de Arte Sacro Junto a la iglesia",
+      "categoria": "patrimonio",
+      "lat": "-30.033289",
+      "lon": "-70.712911",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-005",
+      "nombre": "Pueblito de los Artesanos Gabriela Mistral 365 · junto a la iglesia",
+      "categoria": "patrimonio",
+      "lat": "-30.033329",
+      "lon": "-70.712719",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-006",
+      "nombre": "Casa de la Cultura y Biblioteca Chacabuco 334",
+      "categoria": "patrimonio",
+      "lat": "-30.034611",
+      "lon": "-70.713024",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-007",
+      "nombre": "Teatro Municipal San Martín, frente a la plaza",
+      "categoria": "patrimonio",
+      "lat": "-30.033998",
+      "lon": "-70.713611",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-008",
+      "nombre": "Museo Gabriela Mistral Gabriela Mistral 759",
+      "categoria": "patrimonio",
+      "lat": "-30.033565",
+      "lon": "-70.706595",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-009",
+      "nombre": "Museo Entomológico Chacabuco 334 · junto a Casa de la Cultura",
+      "categoria": "patrimonio",
+      "lat": "-30.034650",
+      "lon": "-70.712718",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-010",
+      "nombre": "Heladería La Bilbaína Gabriela Mistral 383",
+      "categoria": "gastronomia",
+      "lat": "-30.033438",
+      "lon": "-70.712303",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-011",
+      "nombre": "Restaurante Halley Gabriela Mistral 404",
+      "categoria": "gastronomia",
+      "lat": "-30.033574",
+      "lon": "-70.711926",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-012",
+      "nombre": "Café Zamora Gabriela Mistral, frente a la plaza",
+      "categoria": "gastronomia",
+      "lat": "-30.033419",
+      "lon": "-70.712389",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-013",
+      "nombre": "Club Social de Elqui Gabriela Mistral",
+      "categoria": "otros",
+      "lat": "-30.033403",
+      "lon": "-70.711492",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-014",
+      "nombre": "Panadería Hornos del Valle Gabriela Mistral",
+      "categoria": "gastronomia",
+      "lat": "-30.033465",
+      "lon": "-70.711271",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-015",
+      "nombre": "Fuente de Soda El Cobre Gabriela Mistral 507",
+      "categoria": "gastronomia",
+      "lat": "-30.033577",
+      "lon": "-70.710475",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-016",
+      "nombre": "Restaurante Tupananchis Gabriela Mistral 529",
+      "categoria": "gastronomia",
+      "lat": "-30.033596",
+      "lon": "-70.710268",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-017",
+      "nombre": "Cafetería Antuan Gabriela Mistral",
+      "categoria": "gastronomia",
+      "lat": "-30.033600",
+      "lon": "-70.710143",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-018",
+      "nombre": "Farmacias del Dr. Simi Gabriela Mistral 514",
+      "categoria": "comercio_servicios",
+      "lat": "-30.033719",
+      "lon": "-70.710570",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-019",
+      "nombre": "Farmacia Cruz Verde Chacabuco 302",
+      "categoria": "comercio_servicios",
+      "lat": "-30.034665",
+      "lon": "-70.713145",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-020",
+      "nombre": "Supermercado Unimarc Chacabuco 302",
+      "categoria": "comercio_servicios",
+      "lat": "-30.034916",
+      "lon": "-70.713229",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-021",
+      "nombre": "BancoEstado Chacabuco 384",
+      "categoria": "comercio_servicios",
+      "lat": "-30.034772",
+      "lon": "-70.712612",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-022",
+      "nombre": "Bata Arturo Prat, junto a Chacabuco",
+      "categoria": "comercio_servicios",
+      "lat": "-30.034576",
+      "lon": "-70.712077",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-023",
+      "nombre": "SuperBodega aCuenta Arturo Prat / Yungay",
+      "categoria": "comercio_servicios",
+      "lat": "-30.032248",
+      "lon": "-70.712092",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-024",
+      "nombre": "Terral Hotel & Spa San Martín 387",
+      "categoria": "alojamiento",
+      "lat": "-30.032489",
+      "lon": "-70.713383",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-025",
+      "nombre": "Hotel Halley Gabriela Mistral 542",
+      "categoria": "alojamiento",
+      "lat": "-30.033691",
+      "lon": "-70.710213",
+      "evidencia": "Contrastado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-026",
+      "nombre": "Solar Madariaga Hotel Gabriela Mistral 683",
+      "categoria": "alojamiento",
+      "lat": "-30.033496",
+      "lon": "-70.708376",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-027",
+      "nombre": "Hostel Michel Gabriela Mistral 573",
+      "categoria": "alojamiento",
+      "lat": "-30.033562",
+      "lon": "-70.709811",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-028",
+      "nombre": "Aloe Restorán Gabriela Mistral 697",
+      "categoria": "otros",
+      "lat": "-30.033763",
+      "lon": "-70.708238",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-029",
+      "nombre": "Hostal Bayti Gabriela Mistral 718",
+      "categoria": "alojamiento",
+      "lat": "-30.033917",
+      "lon": "-70.707766",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-030",
+      "nombre": "Correos de Chile Gabriela Mistral 270",
+      "categoria": "comercio_servicios",
+      "lat": "-30.033463",
+      "lon": "-70.713804",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-031",
+      "nombre": "Cuerpo de Bomberos San Martín",
+      "categoria": "equipamiento",
+      "lat": "-30.035083",
+      "lon": "-70.713658",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-032",
+      "nombre": "Terminal de Buses Arturo Prat / O’Higgins",
+      "categoria": "equipamiento",
+      "lat": "-30.035376",
+      "lon": "-70.712435",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-033",
+      "nombre": "Registro Civil San Martín 275",
+      "categoria": "equipamiento",
+      "lat": "-30.033653",
+      "lon": "-70.713799",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-034",
+      "nombre": "Plaza Población Gabriela Mistral Sector Pedro Contreras / Carrera Pinto",
+      "categoria": "espacio_publico",
+      "lat": "-30.030260",
+      "lon": "-70.711134",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-035",
+      "nombre": "Óptica Valle del Elqui Gabriela Mistral",
+      "categoria": "comercio_servicios",
+      "lat": "-30.033775",
+      "lon": "-70.710832",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-036",
+      "nombre": "Restaurante La Torre Gabriela Mistral / San Martín",
+      "categoria": "gastronomia",
+      "lat": "-30.033281",
+      "lon": "-70.713709",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-037",
+      "nombre": "Antawara Hostel Freire 384",
+      "categoria": "alojamiento",
+      "lat": "-30.032643",
+      "lon": "-70.715801",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-038",
+      "nombre": "Antawara Bar de Pisco Gabriela Mistral / Freire",
+      "categoria": "gastronomia",
+      "lat": "-30.033027",
+      "lon": "-70.715819",
+      "evidencia": "Aproximado",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-039",
+      "nombre": "Hostal Donde Rita Condell 443",
+      "categoria": "alojamiento",
+      "lat": "-30.032179",
+      "lon": "-70.709480",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-040",
+      "nombre": "Liceo Carlos R. Mondaca Cortés Gabriela Mistral 617",
+      "categoria": "educacion",
+      "lat": "-30.033433",
+      "lon": "-70.709023",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-041",
+      "nombre": "Colegio Antonio Varas Baquedano 392",
+      "categoria": "educacion",
+      "lat": "-30.032842",
+      "lon": "-70.707268",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-042",
+      "nombre": "Colegio Domingo Santa María Baquedano 493",
+      "categoria": "educacion",
+      "lat": "-30.030702",
+      "lon": "-70.708132",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-043",
+      "nombre": "Elki Magic San Martín 472",
+      "categoria": "comercio_servicios",
+      "lat": "-30.031282",
+      "lon": "-70.713260",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-044",
+      "nombre": "Escuela de Lenguaje San Guillermo Baquedano 488",
+      "categoria": "educacion",
+      "lat": "-30.030905",
+      "lon": "-70.707674",
+      "evidencia": "OSM",
+      "estado": "punto_documental_NO_huella_edificio"
+    },
+    {
+      "id": "VIC-045",
+      "nombre": "Carnicería Corralero Elquino Sector Freire / Sargento Aldea",
+      "categoria": "gastronomia",
+      "lat": "-30.030285",
+      "lon": "-70.717140",
+      "evidencia": "Aproximado",
+      "estado": "punto_documental_NO_huella_edificio"
+    }
+  ]
+}

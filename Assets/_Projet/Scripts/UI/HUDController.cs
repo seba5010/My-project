@@ -102,8 +102,8 @@ namespace VillaDelChef.UI
 
             if (Managers.RestaurantOperatingManager.Instance != null)
             {
-                Managers.RestaurantOperatingManager.Instance.OnOperatingStateChanged += UpdateOperatingStateDisplay;
-                UpdateOperatingStateDisplay(Managers.RestaurantOperatingManager.Instance.IsOpen);
+                Managers.RestaurantOperatingManager.Instance.OnOperatingPhaseChanged += UpdateOperatingStateDisplay;
+                UpdateOperatingStateDisplay(Managers.RestaurantOperatingManager.Instance.State);
             }
 
             // Sync initial states if managers are already up
@@ -116,6 +116,9 @@ namespace VillaDelChef.UI
             {
                 UpdateXP(Progression.ProgressionManager.Instance.CurrentExperience, Progression.ProgressionManager.Instance.CurrentLevel);
             }
+
+            // Sincronizar y embellecer estilo tipográfico y feedback táctil de toda la interfaz superior
+            ApplyCozyHUDStyle();
 
             // Asegurar reloj de ciclo día/noche en la barra superior (TopBar)
             if (DayNightClockUI.Instance == null)
@@ -134,6 +137,26 @@ namespace VillaDelChef.UI
                 DayNightClockUI.Instance.EnsureCorrectParent();
                 DayNightClockUI.Instance.EnsureLayoutIntegrity();
             }
+
+            RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
+            if (presentation == null) presentation = gameObject.AddComponent<RestaurantHUDPresentation>();
+            presentation.Configure(this, DayNightClockUI.Instance);
+        }
+
+        private void ApplyCozyHUDStyle()
+        {
+            if (coinsText != null) UIFontHelper.ApplyCozyStyle(coinsText, 17, new Color(1f, 0.90f, 0.40f), true);
+            if (levelText != null) UIFontHelper.ApplyCozyStyle(levelText, 15, Color.white, true);
+            if (reputationText != null) UIFontHelper.ApplyCozyStyle(reputationText, 16, new Color(1f, 0.85f, 0.50f), true);
+            if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 13, new Color(0.92f, 0.94f, 0.96f), true);
+
+            UIFontHelper.SetupButton(buildModeButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(inventoryButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(questButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(marketButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(openCloseButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(staffButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(masteryButton, 1.06f, 0.94f);
         }
 
         private void RegisterEvents()
@@ -153,7 +176,7 @@ namespace VillaDelChef.UI
 
             if (Managers.RestaurantOperatingManager.Instance != null)
             {
-                Managers.RestaurantOperatingManager.Instance.OnOperatingStateChanged -= UpdateOperatingStateDisplay;
+                Managers.RestaurantOperatingManager.Instance.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
             }
         }
 
@@ -162,12 +185,26 @@ namespace VillaDelChef.UI
             Managers.RestaurantOperatingManager.Instance?.ToggleOperatingState();
         }
 
-        private void UpdateOperatingStateDisplay(bool isOpen)
+        private void UpdateOperatingStateDisplay(Managers.RestaurantOperatingState phase)
         {
+            bool isOpen = phase == Managers.RestaurantOperatingState.Open;
             if (openCloseText != null)
             {
-                openCloseText.text = isOpen ? "ABIERTO" : "CERRADO";
+                switch (phase)
+                {
+                    case Managers.RestaurantOperatingState.Opening: openCloseText.text = "ABRIENDO"; break;
+                    case Managers.RestaurantOperatingState.Open: openCloseText.text = "ABIERTO"; break;
+                    case Managers.RestaurantOperatingState.Closing: openCloseText.text = "CERRANDO"; break;
+                    default: openCloseText.text = "CERRADO"; break;
+                }
                 openCloseText.color = Color.white;
+            }
+
+            RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
+            if (presentation != null && presentation.IsConfigured)
+            {
+                presentation.ApplyOperatingPhase(phase);
+                return;
             }
 
             if (openCloseButton != null)
@@ -210,6 +247,7 @@ namespace VillaDelChef.UI
 
             openCloseButton = btnGO.AddComponent<Button>();
             openCloseButton.onClick.AddListener(OnOpenCloseClicked);
+            UIFontHelper.SetupButton(openCloseButton, 1.06f, 0.94f);
 
             GameObject textGO = new GameObject("Label");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -227,7 +265,7 @@ namespace VillaDelChef.UI
 
             if (Managers.RestaurantOperatingManager.Instance != null)
             {
-                UpdateOperatingStateDisplay(Managers.RestaurantOperatingManager.Instance.IsOpen);
+                UpdateOperatingStateDisplay(Managers.RestaurantOperatingManager.Instance.State);
             }
         }
 
@@ -255,6 +293,7 @@ namespace VillaDelChef.UI
                 if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Toggle();
                 else StaffMenuUI.CreateFallbackModal();
             });
+            UIFontHelper.SetupButton(staffButton, 1.06f, 0.94f);
 
             GameObject textGO = new GameObject("Label");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -295,6 +334,7 @@ namespace VillaDelChef.UI
                 if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
                 else RecipeMasteryUI.CreateFallbackModal();
             });
+            UIFontHelper.SetupButton(masteryButton, 1.06f, 0.94f);
 
             GameObject textGO = new GameObject("Label");
             textGO.transform.SetParent(btnGO.transform, false);

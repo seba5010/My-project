@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Villa del Chef: Auditar con n8n Multiagente",
+      "type": "shell",
+      "command": "powershell.exe -NoProfile -Command \"$body = @{ mensaje = 'Auditar estado de scripts C# y escenas en Assets/_Projet' } | ConvertTo-Json; try { $res = Invoke-RestMethod -Uri 'http://localhost:5678/webhook/villa-audit' -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 120; Write-Output $res } catch { Write-Warning 'Verifica que n8n este ejecutandose en localhost:5678 y el webhook este activo.' }\"",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    }
+  ]
+}

@@ -124,8 +124,12 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private float lastButtonClickTime = -1f;
+
         public void PlayButtonClick()
         {
+            if (Time.unscaledTime - lastButtonClickTime < 0.05f) return;
+            lastButtonClickTime = Time.unscaledTime;
             PlaySFX(buttonClickSFX);
         }
 

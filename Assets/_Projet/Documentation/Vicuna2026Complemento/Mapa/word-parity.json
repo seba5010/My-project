@@ -1,0 +1,187 @@
+{
+  "verdict": "PASS",
+  "compared": 45,
+  "source_word_sha256": "baab126f7abc740a1ba0dbcde717b867f8dbbe8d29518161e5eb30378adacecc",
+  "checks": [
+    {
+      "id": "VIC-001",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-002",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-003",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-004",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-005",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-006",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-007",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-008",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-009",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-010",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-011",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-012",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-013",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-014",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-015",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-016",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-017",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-018",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-019",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-020",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-021",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-022",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-023",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-024",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-025",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-026",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-027",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-028",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-029",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-030",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-031",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-032",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-033",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-034",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-035",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-036",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-037",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-038",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-039",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-040",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-041",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-042",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-043",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-044",
+      "coordinate_and_evidence_match": true
+    },
+    {
+      "id": "VIC-045",
+      "coordinate_and_evidence_match": true
+    }
+  ]
+}

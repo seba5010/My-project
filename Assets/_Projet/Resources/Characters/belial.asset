@@ -17,10 +17,10 @@ MonoBehaviour:
   selectableAsPlayer: 1
   selectableAsHelper: 1
   canAppearAsCustomer: 1
-  normalPreview: {fileID: 21300000, guid: 3ce91d4971177a8f8905e13dadefa00d, type: 3}
+  normalPreview: {fileID: 21300000, guid: f321761b9ea43534995d4ec7aa893640, type: 3}
   blackChefPreview: {fileID: 21300000, guid: e8946a45eedac524481dbfce76630874, type: 3}
   whiteChefPreview: {fileID: 21300000, guid: d2b87fe3b5334c5469d51d5e45e1a99a, type: 3}
-  portrait: {fileID: 21300000, guid: 3ce91d4971177a8f8905e13dadefa00d, type: 3}
+  portrait: {fileID: 21300000, guid: f321761b9ea43534995d4ec7aa893640, type: 3}
   normalMovementSprites:
   - {fileID: -3341464792185613602, guid: f328559d9157fed892d139da1703712f, type: 3}
   - {fileID: 2536337171482009168, guid: f328559d9157fed892d139da1703712f, type: 3}

@@ -1,0 +1,60 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class RestaurantUIQA
+{
+    private const string Active = "Codex.RestaurantUIQA.Active";
+    static RestaurantUIQA()
+    {
+        EditorApplication.playModeStateChanged += OnState;
+        EditorApplication.update += Tick;
+    }
+    public static void Run()
+    {
+        if (!File.Exists(Path.Combine(Application.dataPath, "../.vdc-ui-qa"))) throw new Exception("Isolated QA only");
+        if (Application.productName != "RestaurantUIQA") throw new Exception("Must isolate persistent player data");
+        SessionState.SetBool(Active, true);
+        SessionState.SetString(Active + ".RunId", DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ") + "-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+        SessionState.SetString(Active + ".Started", EditorApplication.timeSinceStartup.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        EditorSettings.enterPlayModeOptionsEnabled = false;
+        Debug.Log("[RestaurantUIQA] Starting empty fixture before loading the actual restaurant");
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        EditorApplication.EnterPlaymode();
+    }
+    private static void OnState(PlayModeStateChange state)
+    {
+        Debug.Log("[RestaurantUIQA] State " + state);
+        if (state != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool(Active, false)) return;
+        Launch();
+    }
+    private static void Launch()
+    {
+        SessionState.SetBool(Active, false);
+        EditorApplication.isPaused = false;
+        Application.runInBackground = true;
+        Debug.Log("[RestaurantUIQA] Launching runtime runner");
+        new GameObject("Codex_Isolated_UI_QA_Runner").AddComponent<RestaurantUIQARunner>();
+    }
+    private static void Tick()
+    {
+        // The copied editor may pause on a Search-indexer exception before Start.
+        // Continue the isolated run while still collecting and reporting errors.
+        if (EditorApplication.isPlaying)
+        {
+            EditorApplication.isPaused = false;
+            EditorApplication.QueuePlayerLoopUpdate();
+        }
+        if (!SessionState.GetBool(Active, false) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        if (EditorApplication.isPlaying) { Launch(); return; }
+        if (double.TryParse(SessionState.GetString(Active + ".Started", "0"), System.Globalization.NumberStyles.Any,
+            System.Globalization.CultureInfo.InvariantCulture, out double started) && EditorApplication.timeSinceStartup - started > 90)
+        {
+            File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "../../unity-ui-startup-failed.txt")), "Play runner did not start within 90 seconds.");
+            EditorApplication.Exit(1);
+        }
+    }
+}

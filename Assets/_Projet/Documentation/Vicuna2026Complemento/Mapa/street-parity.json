@@ -1,0 +1,53 @@
+{
+  "word_axes": 14,
+  "matched": {
+    "Gabriela Mistral": [
+      "Gabriela Mistral"
+    ],
+    "O’Higgins": [
+      "O'Higgins"
+    ],
+    "Yungay": [
+      "Yungay"
+    ],
+    "Infante": [
+      "Infante"
+    ],
+    "Freire": [
+      "Freire"
+    ],
+    "Condell": [
+      "Condell"
+    ],
+    "Chacabuco": [
+      "Chacabuco"
+    ],
+    "Arturo Prat": [
+      "Arturo Prat"
+    ],
+    "Carrera Pinto": [
+      "Capitán Ignacio Carrera Pinto"
+    ],
+    "Carrera": [
+      "José Miguel Carrera"
+    ],
+    "San Martín": [
+      "San Martín"
+    ],
+    "Sargento Aldea": [
+      "Sargento Aldea"
+    ],
+    "Ildefonso Rivera": [
+      "Idelfonso Rivera"
+    ],
+    "Baquedano": [
+      "Baquedano"
+    ]
+  },
+  "alias_notes": [
+    "Ildefonso Rivera in Word, Idelfonso Rivera in returned OSM name; preserve both, do not silently rename source.",
+    "Carrera refers to José Miguel Carrera; Carrera Pinto is a different street."
+  ],
+  "verdict": "PASS_NAMES_ONLY",
+  "not_verified": "Surveyed widths, surfacing, individual doors and current physical changes."
+}

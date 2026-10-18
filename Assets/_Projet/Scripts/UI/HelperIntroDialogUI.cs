@@ -334,10 +334,8 @@ namespace VillaDelChef.UI
             textGO.transform.SetParent(root.transform, false);
             Text t = textGO.AddComponent<Text>();
             t.text = "<b>¡El restaurante se está llenando!</b>\n\nHas atendido a tus primeros comensales.\n¿Te gustaría invitar a un amigo para que te ayude?";
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 20;
+            UIFontHelper.ApplyCozyStyle(t, 18, Color.white, true);
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = Color.white;
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.anchoredPosition = new Vector2(0f, 40f);
             trt.sizeDelta = new Vector2(520, 160);
@@ -348,6 +346,7 @@ namespace VillaDelChef.UI
             Image cBg = chooseGO.AddComponent<Image>();
             cBg.color = new Color(0.2f, 0.65f, 0.35f);
             Button cBtn = chooseGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(cBtn, 1.06f, 0.94f);
             RectTransform cRT = chooseGO.GetComponent<RectTransform>();
             cRT.anchoredPosition = new Vector2(120f, -100f);
             cRT.sizeDelta = new Vector2(200, 50);
@@ -356,10 +355,9 @@ namespace VillaDelChef.UI
             cTextGO.transform.SetParent(chooseGO.transform, false);
             Text cTxt = cTextGO.AddComponent<Text>();
             cTxt.text = "ELEGIR AMIGO";
-            cTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            cTxt.fontSize = 18;
+            UIFontHelper.ApplyCozyStyle(cTxt, 17, Color.white, true);
             cTxt.alignment = TextAnchor.MiddleCenter;
-            cTxt.color = Color.white;
+            cTxt.raycastTarget = false;
             RectTransform ctxtRT = cTextGO.GetComponent<RectTransform>();
             ctxtRT.sizeDelta = cRT.sizeDelta;
 
@@ -369,6 +367,7 @@ namespace VillaDelChef.UI
             Image sBg = skipGO.AddComponent<Image>();
             sBg.color = new Color(0.45f, 0.48f, 0.52f);
             Button sBtn = skipGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(sBtn, 1.06f, 0.94f);
             RectTransform sRT = skipGO.GetComponent<RectTransform>();
             sRT.anchoredPosition = new Vector2(-120f, -100f);
             sRT.sizeDelta = new Vector2(180, 50);
@@ -377,10 +376,9 @@ namespace VillaDelChef.UI
             sTextGO.transform.SetParent(skipGO.transform, false);
             Text sTxt = sTextGO.AddComponent<Text>();
             sTxt.text = "AHORA NO";
-            sTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            sTxt.fontSize = 18;
+            UIFontHelper.ApplyCozyStyle(sTxt, 17, Color.white, true);
             sTxt.alignment = TextAnchor.MiddleCenter;
-            sTxt.color = Color.white;
+            sTxt.raycastTarget = false;
             RectTransform stxtRT = sTextGO.GetComponent<RectTransform>();
             stxtRT.sizeDelta = sRT.sizeDelta;
 

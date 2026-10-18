@@ -62,8 +62,21 @@ namespace VillaDelChef.UI
                 }
             }
 
+            if (speakerNameText != null)
+            {
+                UIFontHelper.ApplyCozyStyle(speakerNameText, 18, new Color(1f, 0.9f, 0.6f), true);
+            }
+            if (instructionText != null)
+            {
+                UIFontHelper.ApplyCozyStyle(instructionText, 15, Color.white, true);
+            }
+
             if (nextButton != null)
             {
+                UIFontHelper.SetupButton(nextButton);
+                var btnTxt = nextButton.GetComponentInChildren<Text>();
+                if (btnTxt != null) UIFontHelper.ApplyCozyStyle(btnTxt, 16, Color.white, true);
+
                 nextButton.onClick.AddListener(() =>
                 {
                     TutorialManager.Instance?.NextStepFromButton();
@@ -72,6 +85,10 @@ namespace VillaDelChef.UI
 
             if (skipButton != null)
             {
+                UIFontHelper.SetupButton(skipButton);
+                var btnTxt = skipButton.GetComponentInChildren<Text>();
+                if (btnTxt != null) UIFontHelper.ApplyCozyStyle(btnTxt, 14, new Color(0.85f, 0.85f, 0.85f), true);
+
                 skipButton.onClick.AddListener(() =>
                 {
                     TutorialManager.Instance?.SkipTutorial();

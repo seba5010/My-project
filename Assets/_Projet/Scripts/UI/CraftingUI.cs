@@ -189,13 +189,11 @@ namespace VillaDelChef.UI
                     sh.effectDistance = new Vector2(1.5f, -1.5f);
                 }
 
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 if (txt != null)
                 {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -211,6 +209,7 @@ namespace VillaDelChef.UI
                 tRt.sizeDelta = new Vector2(600f, 36f);
                 tRt.anchoredPosition = new Vector2(0f, -28f);
                 titleText.alignment = TextAnchor.MiddleCenter;
+                UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(1f, 0.90f, 0.40f), true);
             }
 
             if (subtitleText != null)
@@ -222,6 +221,7 @@ namespace VillaDelChef.UI
                 stRt.sizeDelta = new Vector2(600f, 26f);
                 stRt.anchoredPosition = new Vector2(0f, -60f);
                 subtitleText.alignment = TextAnchor.MiddleCenter;
+                UIFontHelper.ApplyCozyStyle(subtitleText, 13, new Color(0.85f, 0.88f, 0.92f), true);
             }
         }
 
@@ -361,11 +361,9 @@ namespace VillaDelChef.UI
             GameObject nameObj = new GameObject("Name", typeof(RectTransform), typeof(Text));
             nameObj.transform.SetParent(card.transform, false);
             Text nameT = nameObj.GetComponent<Text>();
-            nameT.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            nameT.fontSize = 17;
-            nameT.fontStyle = FontStyle.Bold;
-            nameT.color = Color.white;
             nameT.text = $"{recipe.recipeName} x{recipe.resultAmount}";
+            UIFontHelper.ApplyCozyStyle(nameT, 16, Color.white, true);
+            nameT.raycastTarget = false;
             RectTransform nameRt = nameObj.GetComponent<RectTransform>();
             nameRt.anchorMin = new Vector2(0, 0.5f);
             nameRt.anchorMax = new Vector2(0, 0.5f);
@@ -389,10 +387,10 @@ namespace VillaDelChef.UI
             GameObject reqObj = new GameObject("Reqs", typeof(RectTransform), typeof(Text));
             reqObj.transform.SetParent(card.transform, false);
             Text reqT = reqObj.GetComponent<Text>();
-            reqT.font = nameT.font;
-            reqT.fontSize = 13;
-            reqT.color = hasAll ? new Color(0.4f, 0.95f, 0.45f) : new Color(0.95f, 0.45f, 0.45f);
             reqT.text = reqText;
+            Color reqCol = hasAll ? new Color(0.4f, 0.95f, 0.45f) : new Color(0.95f, 0.45f, 0.45f);
+            UIFontHelper.ApplyCozyStyle(reqT, 12, reqCol, true);
+            reqT.raycastTarget = false;
             RectTransform reqRt = reqObj.GetComponent<RectTransform>();
             reqRt.anchorMin = new Vector2(0, 0.5f);
             reqRt.anchorMax = new Vector2(0, 0.5f);
@@ -403,10 +401,9 @@ namespace VillaDelChef.UI
             GameObject timeObj = new GameObject("Time", typeof(RectTransform), typeof(Text));
             timeObj.transform.SetParent(card.transform, false);
             Text timeT = timeObj.GetComponent<Text>();
-            timeT.font = nameT.font;
-            timeT.fontSize = 14;
-            timeT.color = new Color(0.7f, 0.85f, 1f);
             timeT.text = $"⏱ {recipe.craftTimeSeconds}s";
+            UIFontHelper.ApplyCozyStyle(timeT, 13, new Color(0.7f, 0.85f, 1f), true);
+            timeT.raycastTarget = false;
             RectTransform timeRt = timeObj.GetComponent<RectTransform>();
             timeRt.anchorMin = new Vector2(1, 0.5f);
             timeRt.anchorMax = new Vector2(1, 0.5f);
@@ -427,16 +424,15 @@ namespace VillaDelChef.UI
 
             Button btn = btnObj.GetComponent<Button>();
             btn.interactable = hasAll;
+            UIFontHelper.SetupButton(btn, 1.06f, 0.94f);
 
             GameObject btnTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
             btnTxtObj.transform.SetParent(btnObj.transform, false);
             Text btnT = btnTxtObj.GetComponent<Text>();
-            btnT.font = nameT.font;
-            btnT.fontSize = 15;
-            btnT.fontStyle = FontStyle.Bold;
-            btnT.color = Color.white;
-            btnT.alignment = TextAnchor.MiddleCenter;
             btnT.text = "Elaborar";
+            UIFontHelper.ApplyCozyStyle(btnT, 15, Color.white, true);
+            btnT.alignment = TextAnchor.MiddleCenter;
+            btnT.raycastTarget = false;
             btnTxtObj.GetComponent<RectTransform>().sizeDelta = btnRt.sizeDelta;
 
             btn.onClick.AddListener(() =>

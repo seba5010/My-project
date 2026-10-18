@@ -132,13 +132,11 @@ namespace VillaDelChef.UI
                     sh.effectDistance = new Vector2(1.5f, -1.5f);
                 }
 
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 if (txt != null)
                 {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -161,6 +159,7 @@ namespace VillaDelChef.UI
                 if (titleText != null)
                 {
                     titleText.alignment = TextAnchor.MiddleCenter;
+                    UIFontHelper.ApplyCozyStyle(titleText, 24, new Color(1f, 0.90f, 0.40f), true);
                 }
             }
 
@@ -222,6 +221,7 @@ namespace VillaDelChef.UI
 
             Button btn = btnGO.GetComponent<Button>();
             btn.onClick.AddListener(() => SetFilter(filter));
+            UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
 
             GameObject textGO = new GameObject("Label", typeof(RectTransform), typeof(Text));
             textGO.transform.SetParent(btnGO.transform, false);
@@ -233,11 +233,8 @@ namespace VillaDelChef.UI
 
             Text t = textGO.GetComponent<Text>();
             t.text = label;
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 13;
-            t.fontStyle = FontStyle.Bold;
+            UIFontHelper.ApplyCozyStyle(t, 13, Color.white, true);
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = Color.white;
             t.raycastTarget = false;
         }
 
@@ -353,10 +350,9 @@ namespace VillaDelChef.UI
             nameRT.anchoredPosition = new Vector2(0f, 2f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = ing.ingredientName;
-            nameText.fontSize = 14;
-            nameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(nameText, 14, Color.white, true);
             nameText.alignment = TextAnchor.MiddleCenter;
-            nameText.color = Color.white;
+            nameText.raycastTarget = false;
 
             // Stock badge (current in inventory)
             int currentStock = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(ing.ingredientID) : 0;
@@ -367,10 +363,9 @@ namespace VillaDelChef.UI
             stockRT.anchoredPosition = new Vector2(0f, -22f);
             Text stockText = stockGO.AddComponent<Text>();
             stockText.text = $"Tienes: {currentStock}";
-            stockText.fontSize = 12;
-            stockText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(stockText, 12, new Color(0.75f, 0.85f, 0.95f), true);
             stockText.alignment = TextAnchor.MiddleCenter;
-            stockText.color = new Color(0.7f, 0.8f, 0.9f);
+            stockText.raycastTarget = false;
 
             // Buy Button
             GameObject buyBtnGO = new GameObject("BuyBtn");
@@ -387,6 +382,7 @@ namespace VillaDelChef.UI
 
             Button buyBtn = buyBtnGO.AddComponent<Button>();
             buyBtn.interactable = canAfford;
+            UIFontHelper.SetupButton(buyBtn, 1.05f, 0.95f);
 
             GameObject btnTextGO = new GameObject("Text");
             btnTextGO.transform.SetParent(buyBtnGO.transform, false);
@@ -397,10 +393,9 @@ namespace VillaDelChef.UI
             btRT.offsetMax = Vector2.zero;
             Text btnText = btnTextGO.AddComponent<Text>();
             btnText.text = $"Comprar {ChileanCurrency.FormatCompact(price)}";
-            btnText.fontSize = 14;
-            btnText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
             btnText.alignment = TextAnchor.MiddleCenter;
-            btnText.color = Color.white;
+            btnText.raycastTarget = false;
 
             buyBtn.onClick.AddListener(() =>
             {

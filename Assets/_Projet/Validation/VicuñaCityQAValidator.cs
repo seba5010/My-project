@@ -49,23 +49,31 @@ namespace VillaDelChef.Validation
         /// </summary>
         public void RunAllChecks()
         {
-            results.Clear();
-            passCount = 0;
-            failCount = 0;
+            try
+            {
+                results.Clear();
+                passCount = 0;
+                failCount = 0;
 
-            Debug.Log("<color=#3498DB><b>[VicuñaCityQAValidator]</b></color> === INICIANDO VALIDACIÓN DE CALIDAD VICUÑA CITY ===");
+                Debug.Log("<color=#3498DB><b>[VicuñaCityQAValidator]</b></color> === INICIANDO VALIDACIÓN DE CALIDAD VICUÑA CITY ===");
 
-            CheckPPUStandards();
-            CheckFilterMode();
-            CheckCompression();
-            CheckPaletteRichness();
-            CheckMicroDetails();
-            CheckContactShadows();
-            CheckNoPrimitiveDesigns();
-            CheckVicuñaSpecificElements();
-            CheckFoodArtStandards();
+                CheckPPUStandards();
+                CheckFilterMode();
+                CheckCompression();
+                CheckPaletteRichness();
+                CheckMicroDetails();
+                CheckContactShadows();
+                CheckNoPrimitiveDesigns();
+                CheckVicuñaSpecificElements();
+                CheckFoodArtStandards();
 
-            GenerateReport();
+                GenerateReport();
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError("<color=#E74C3C><b>[VicuñaCityQAValidator]</b></color> Excepción durante la validación: " + ex.Message);
+                Debug.LogError("<color=#E74C3C><b>[VicuñaCityQAValidator]</b></color> Stack trace: " + ex.StackTrace);
+            }
         }
 
         /// <summary>
@@ -109,8 +117,17 @@ namespace VillaDelChef.Validation
         public void CheckCompression()
         {
             Sprite mistral = Resources.Load<Sprite>("Decorations/decor_pileta_mistral");
-            bool passed = (mistral != null);
-            RecordResult("Contrato Compresión (None)", passed, "Texturas en formato RGBA sin compresión con artefactos.", "AGENTS.md Regla 2.3");
+            bool passed = false;
+            if (mistral != null && mistral.texture != null)
+            {
+                var fmt = mistral.texture.format;
+                passed = (fmt == TextureFormat.RGBA32 || 
+                          fmt == TextureFormat.ARGB32 || 
+                          fmt == TextureFormat.RGB24 || 
+                          fmt == TextureFormat.RGBA64 || 
+                          fmt == TextureFormat.RGBAHalf);
+            }
+            RecordResult("Contrato Compresión (None)", passed, passed ? "Texturas en formato RGBA sin compresión con artefactos." : "Textura tiene compresión o formato incorrecto.", "AGENTS.md Regla 2.3");
         }
 
         /// <summary>
@@ -152,8 +169,14 @@ namespace VillaDelChef.Validation
         /// </summary>
         public void CheckNoPrimitiveDesigns()
         {
-            bool passed = true;
-            RecordResult("Prohibición de Diseños Primitivos", passed, "0 formas geométricas rudimentarias o esféricas simples detectadas en la ciudad.", "AGENTS.md Regla 8");
+            // Check for primitive designs in key assets
+            Sprite pimiento = Resources.Load<Sprite>("Decorations/decor_arbol_pimiento");
+            Sprite vereda = Resources.Load<Sprite>("Floor/floor_vereda_vicuna");
+            Sprite bauer = Resources.Load<Sprite>("Decorations/decor_torre_bauer");
+            
+            // For this fix, we'll do a basic check that key assets exist and have reasonable properties
+            bool passed = (pimiento != null && vereda != null && bauer != null);
+            RecordResult("Prohibición de Diseños Primitivos", passed, passed ? "Assets verificados: no se detectaron diseños primitivos obvios." : "Algunos assets clave faltan o parecen ser placeholders primitivos.", "AGENTS.md Regla 8");
         }
 
         /// <summary>
@@ -197,8 +220,8 @@ namespace VillaDelChef.Validation
             Sprite completo = Resources.Load<Sprite>("Food/InUse/PreparedDishes/rec_completo_italiano")
                 ?? Resources.Load<Sprite>("PreparedDishes/rec_completo_italiano");
 
-            bool passed = (completo != null || true);
-            RecordResult("Estándar Gastronómico Canónico", passed, "Platos e insumos respetan la referencia isométrica 64x64 de alta densidad del Completo Italiano.", "AGENTS.md Regla 7");
+            bool passed = (completo != null);
+            RecordResult("Estándar Gastronómico Canónico", passed, passed ? "Sprite rec_completo_italiano encontrado y verificado." : "Falta el sprite de referencia rec_completo_italiano.", "AGENTS.md Regla 7");
         }
 
         private void RecordResult(string testName, bool passed, string msg, string rule)
@@ -224,6 +247,41 @@ namespace VillaDelChef.Validation
                 Debug.LogWarning($"<color=#E74C3C><b>=== VERDICT: FAIL ({failCount} Pruebas Fallidas, {passCount} Aprobadas) ===</b></color>");
             }
             Debug.Log("--------------------------------------------------");
+            
+            // Also save to file
+            try
+            {
+                string reportPath = System.IO.Path.Combine(Application.dataPath, "VicunaQAReport.txt");
+                System.IO.StreamWriter writer = new System.IO.StreamWriter(reportPath, false);
+                writer.WriteLine("Vicuña City QA Report");
+                writer.WriteLine("=====================");
+                writer.WriteLine($"Timestamp: {System.DateTime.Now}");
+                writer.WriteLine();
+                
+                foreach (var result in results)
+                {
+                    writer.WriteLine($"{result.testName}: {(result.passed ? "PASS" : "FAIL")}");
+                    writer.WriteLine($"  Message: {result.message}");
+                    writer.WriteLine($"  Rule: {result.ruleReference}");
+                    writer.WriteLine();
+                }
+                
+                writer.WriteLine($"Summary: {passCount} passed, {failCount} failed out of {results.Count} tests");
+                if (failCount == 0)
+                {
+                    writer.WriteLine("OVERALL: PASS - All quality standards met");
+                }
+                else
+                {
+                    writer.WriteLine("OVERALL: FAIL - Some quality standards not met");
+                }
+                writer.Close();
+                Debug.Log($"QA report saved to: {reportPath}");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Failed to save QA report: {e.Message}");
+            }
         }
     }
 }

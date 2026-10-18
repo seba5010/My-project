@@ -32,7 +32,26 @@ namespace VillaDelChef.UI
         private void Start()
         {
             if (panelRoot != null) panelRoot.SetActive(false);
-            if (claimButton != null) claimButton.onClick.AddListener(Close);
+            if (claimButton != null)
+            {
+                claimButton.onClick.AddListener(Close);
+                UIFontHelper.SetupButton(claimButton);
+                var btnTxt = claimButton.GetComponentInChildren<Text>();
+                if (btnTxt != null) UIFontHelper.ApplyCozyStyle(btnTxt, 20, Color.white, true);
+            }
+
+            if (levelNumberText != null)
+            {
+                UIFontHelper.ApplyCozyStyle(levelNumberText, 32, new Color(1f, 0.9f, 0.4f), true);
+            }
+            if (rewardText != null)
+            {
+                UIFontHelper.ApplyCozyStyle(rewardText, 20, new Color(0.55f, 0.88f, 0.4f), true);
+            }
+            if (descriptionText != null)
+            {
+                UIFontHelper.ApplyCozyStyle(descriptionText, 16, new Color(0.95f, 0.95f, 0.9f), true);
+            }
 
             GameEvents.OnLevelUp += HandleLevelUp;
         }

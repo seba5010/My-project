@@ -81,8 +81,16 @@ namespace VillaDelChef.UI
             {
                 catalogItems = new List<FurnitureSO>(Resources.LoadAll<FurnitureSO>("Furniture"));
             }
-            if (rotateButton != null) rotateButton.onClick.AddListener(OnRotateClicked);
-            if (closeButton != null) closeButton.onClick.AddListener(OnCloseClicked);
+            if (rotateButton != null)
+            {
+                rotateButton.onClick.AddListener(OnRotateClicked);
+                UIFontHelper.SetupButton(rotateButton);
+            }
+            if (closeButton != null)
+            {
+                closeButton.onClick.AddListener(OnCloseClicked);
+                UIFontHelper.SetupButton(closeButton);
+            }
             
             SetupCategoryTabs();
             PopulateCatalog();
@@ -124,16 +132,16 @@ namespace VillaDelChef.UI
 
                 Button btn = tabBtnGO.AddComponent<Button>();
                 btn.targetGraphic = img;
+                UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
 
                 GameObject textGO = new GameObject("Label");
                 textGO.transform.SetParent(tabBtnGO.transform, false);
                 Text t = textGO.AddComponent<Text>();
                 t.text = tabNames[i];
-                t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                t.fontSize = 15;
-                t.fontStyle = FontStyle.Bold;
+                Color tabTextColor = (f == currentFilter) ? new Color(0.15f, 0.10f, 0.05f) : Color.white;
+                UIFontHelper.ApplyCozyStyle(t, 14, tabTextColor, true);
                 t.alignment = TextAnchor.MiddleCenter;
-                t.color = (f == currentFilter) ? new Color(0.15f, 0.10f, 0.05f) : Color.white;
+                t.raycastTarget = false;
 
                 RectTransform trt = textGO.GetComponent<RectTransform>();
                 trt.anchorMin = Vector2.zero;
@@ -223,6 +231,7 @@ namespace VillaDelChef.UI
                     Image iconImg = iconGO.AddComponent<Image>();
                     iconImg.sprite = item.shopIcon;
                     iconImg.preserveAspect = true;
+                    iconImg.raycastTarget = false;
                     if (isLocked) iconImg.color = new Color(0.5f, 0.5f, 0.5f, 0.65f);
 
                     // Name
@@ -235,11 +244,10 @@ namespace VillaDelChef.UI
                     nrt.offsetMax = Vector2.zero;
                     Text nt = nameGO.AddComponent<Text>();
                     nt.text = item.furnitureName;
-                    nt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                    nt.fontSize = 11;
-                    nt.fontStyle = FontStyle.Bold;
+                    Color nameColor = isLocked ? new Color(0.6f, 0.55f, 0.5f) : new Color(0.95f, 0.90f, 0.80f);
+                    UIFontHelper.ApplyCozyStyle(nt, 11, nameColor, true);
                     nt.alignment = TextAnchor.MiddleCenter;
-                    nt.color = isLocked ? new Color(0.6f, 0.55f, 0.5f) : new Color(0.95f, 0.90f, 0.80f);
+                    nt.raycastTarget = false;
 
                     // Price / Lock Level Badge / Pending Badge
                     GameObject priceGO = new GameObject("PriceText");
@@ -250,30 +258,29 @@ namespace VillaDelChef.UI
                     prt.offsetMin = Vector2.zero;
                     prt.offsetMax = Vector2.zero;
                     Text pt = priceGO.AddComponent<Text>();
-                    pt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                    pt.fontSize = 12;
-                    pt.fontStyle = FontStyle.Bold;
                     pt.alignment = TextAnchor.MiddleCenter;
+                    pt.raycastTarget = false;
 
                     if (hasPending && pendingCount > 0)
                     {
                         pt.text = $"x{pendingCount} Pendiente";
-                        pt.color = new Color(0.4f, 0.95f, 0.45f);
+                        UIFontHelper.ApplyCozyStyle(pt, 12, new Color(0.4f, 0.95f, 0.45f), true);
                     }
                     else if (isLocked)
                     {
                         pt.text = $"🔒 Nivel {item.unlockLevel}";
-                        pt.color = new Color(0.9f, 0.35f, 0.35f);
+                        UIFontHelper.ApplyCozyStyle(pt, 12, new Color(0.95f, 0.4f, 0.4f), true);
                     }
                     else
                     {
                         pt.text = Economy.ChileanCurrency.FormatCompact(item.cost);
-                        pt.color = new Color(1f, 0.85f, 0.35f);
+                        UIFontHelper.ApplyCozyStyle(pt, 12, new Color(1f, 0.85f, 0.35f), true);
                     }
                 }
 
                 Button selectBtn = card.GetComponent<Button>();
                 if (selectBtn == null) selectBtn = card.AddComponent<Button>();
+                UIFontHelper.SetupButton(selectBtn, 1.06f, 0.94f);
                 selectBtn.onClick.AddListener(() =>
                 {
                     if (isLocked)

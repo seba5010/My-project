@@ -1,0 +1,10 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:25];way[\"highway\"](-30.036,-70.718,-30.029,-70.705);out geom;",
+  "sha256": "5856910512299e25f5382982f80ea7377d943dbe3bccd00d29b634e8b79d5cee",
+  "retrieved_utc": "2026-10-18T21:41:51.435911+00:00",
+  "osm_timestamp": "2026-10-18T21:40:35Z",
+  "license": "ODbL1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "elements": 132
+}

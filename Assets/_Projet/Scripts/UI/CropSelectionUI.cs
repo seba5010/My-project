@@ -127,17 +127,15 @@ namespace VillaDelChef.UI
                 cRT.anchoredPosition = new Vector2(-12f, -12f);
 
                 Image cImg = closeObj.GetComponent<Image>();
-                cImg.color = UIDesignTheme.ColorDanger;
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
 
                 GameObject cTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
                 cTxtObj.transform.SetParent(closeObj.transform, false);
                 Text cTxt = cTxtObj.GetComponent<Text>();
-                cTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                cTxt.text = "X";
-                cTxt.fontSize = 22;
-                cTxt.fontStyle = FontStyle.Bold;
-                cTxt.color = Color.white;
+                cTxt.text = "✕";
+                UIFontHelper.ApplyCozyStyle(cTxt, 22, Color.white, true);
                 cTxt.alignment = TextAnchor.MiddleCenter;
+                cTxt.raycastTarget = false;
 
                 RectTransform ctRT = cTxtObj.GetComponent<RectTransform>();
                 ctRT.anchorMin = Vector2.zero;
@@ -159,12 +157,9 @@ namespace VillaDelChef.UI
                 GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(Text));
                 titleObj.transform.SetParent(panelRoot.transform, false);
                 titleText = titleObj.GetComponent<Text>();
-                titleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                titleText.fontSize = 24;
-                titleText.fontStyle = FontStyle.Bold;
-                titleText.color = new Color(1f, 0.88f, 0.45f);
-                titleText.alignment = TextAnchor.MiddleCenter;
                 titleText.text = "🌱 Huerto del Valle: ¿Qué deseas cultivar?";
+                UIFontHelper.ApplyCozyStyle(titleText, 22, new Color(1f, 0.90f, 0.40f), true);
+                titleText.alignment = TextAnchor.MiddleCenter;
 
                 RectTransform tRT = titleObj.GetComponent<RectTransform>();
                 tRT.anchorMin = new Vector2(0.5f, 1f);
@@ -186,11 +181,9 @@ namespace VillaDelChef.UI
                 GameObject subObj = new GameObject("Subtitle", typeof(RectTransform), typeof(Text));
                 subObj.transform.SetParent(panelRoot.transform, false);
                 subtitleText = subObj.GetComponent<Text>();
-                subtitleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                subtitleText.fontSize = 13;
-                subtitleText.color = new Color(0.80f, 0.85f, 0.90f);
-                subtitleText.alignment = TextAnchor.MiddleCenter;
                 subtitleText.text = "Selecciona una semilla para plantar en esta parcela y cosechar insumos frescos.";
+                UIFontHelper.ApplyCozyStyle(subtitleText, 13, new Color(0.85f, 0.88f, 0.92f), true);
+                subtitleText.alignment = TextAnchor.MiddleCenter;
 
                 RectTransform sRT = subObj.GetComponent<RectTransform>();
                 sRT.anchorMin = new Vector2(0.5f, 1f);
@@ -298,8 +291,6 @@ namespace VillaDelChef.UI
             int playerLevel = ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentLevel : 1;
             int playerGold = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 999;
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-
             foreach (var crop in cachedCrops)
             {
                 if (crop == null) continue;
@@ -329,6 +320,7 @@ namespace VillaDelChef.UI
                 if (iconSp != null) iconImg.sprite = iconSp;
                 iconImg.preserveAspect = true;
                 iconImg.color = isUnlocked ? Color.white : new Color(0.5f, 0.5f, 0.5f, 0.7f);
+                iconImg.raycastTarget = false;
 
                 // 2. Crop Name Text
                 GameObject nameObj = new GameObject("NameText", typeof(RectTransform), typeof(Text));
@@ -341,12 +333,10 @@ namespace VillaDelChef.UI
                 nameRT.anchoredPosition = new Vector2(0f, -70f);
 
                 Text nameTxt = nameObj.GetComponent<Text>();
-                nameTxt.font = font;
-                nameTxt.fontSize = 12;
-                nameTxt.fontStyle = FontStyle.Bold;
-                nameTxt.alignment = TextAnchor.MiddleCenter;
-                nameTxt.color = isUnlocked ? new Color(1f, 0.92f, 0.65f) : Color.gray;
                 nameTxt.text = crop.cropName;
+                UIFontHelper.ApplyCozyStyle(nameTxt, 13, isUnlocked ? new Color(1f, 0.92f, 0.65f) : Color.gray, true);
+                nameTxt.alignment = TextAnchor.MiddleCenter;
+                nameTxt.raycastTarget = false;
 
                 // 3. Info Text (Harvest + Growth Time)
                 GameObject infoObj = new GameObject("InfoText", typeof(RectTransform), typeof(Text));
@@ -359,12 +349,11 @@ namespace VillaDelChef.UI
                 infoRT.anchoredPosition = new Vector2(0f, -104f);
 
                 Text infoTxt = infoObj.GetComponent<Text>();
-                infoTxt.font = font;
-                infoTxt.fontSize = 10;
-                infoTxt.alignment = TextAnchor.MiddleCenter;
-                infoTxt.color = new Color(0.75f, 0.85f, 0.95f);
                 string ingName = crop.harvestIngredient != null ? crop.harvestIngredient.ingredientName : "Cosecha";
                 infoTxt.text = $"🌾 x{crop.harvestAmount} {ingName}\n⏱ {crop.totalGrowthTimeSeconds:0}s";
+                UIFontHelper.ApplyCozyStyle(infoTxt, 11, new Color(0.80f, 0.88f, 0.95f), true);
+                infoTxt.alignment = TextAnchor.MiddleCenter;
+                infoTxt.raycastTarget = false;
 
                 // 4. Cost Text
                 GameObject costObj = new GameObject("CostText", typeof(RectTransform), typeof(Text));
@@ -377,12 +366,11 @@ namespace VillaDelChef.UI
                 costRT.anchoredPosition = new Vector2(0f, -138f);
 
                 Text costTxt = costObj.GetComponent<Text>();
-                costTxt.font = font;
-                costTxt.fontSize = 11;
-                costTxt.fontStyle = FontStyle.Bold;
-                costTxt.alignment = TextAnchor.MiddleCenter;
-                costTxt.color = isUnlocked ? (canAfford ? new Color(1f, 0.84f, 0.2f) : Color.red) : Color.gray;
                 costTxt.text = isUnlocked ? (crop.seedCost > 0 ? $"🪙 {crop.seedCost} Oro" : "🌱 Gratis") : $"🔒 Nivel {crop.unlockLevel}";
+                Color costCol = isUnlocked ? (canAfford ? new Color(1f, 0.84f, 0.2f) : Color.red) : Color.gray;
+                UIFontHelper.ApplyCozyStyle(costTxt, 11, costCol, true);
+                costTxt.alignment = TextAnchor.MiddleCenter;
+                costTxt.raycastTarget = false;
 
                 // 5. Plant Button
                 GameObject btnObj = new GameObject("PlantButton", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -413,6 +401,8 @@ namespace VillaDelChef.UI
                     btn.interactable = true;
                 }
 
+                UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
+
                 GameObject btnTxtObj = new GameObject("BtnText", typeof(RectTransform), typeof(Text));
                 btnTxtObj.transform.SetParent(btnObj.transform, false);
                 RectTransform btRT = btnTxtObj.GetComponent<RectTransform>();
@@ -421,12 +411,10 @@ namespace VillaDelChef.UI
                 btRT.sizeDelta = Vector2.zero;
 
                 Text btnTxt = btnTxtObj.GetComponent<Text>();
-                btnTxt.font = font;
-                btnTxt.fontSize = 12;
-                btnTxt.fontStyle = FontStyle.Bold;
-                btnTxt.alignment = TextAnchor.MiddleCenter;
-                btnTxt.color = Color.white;
                 btnTxt.text = isUnlocked ? "🌱 Sembrar" : "Bloqueado";
+                UIFontHelper.ApplyCozyStyle(btnTxt, 12, Color.white, true);
+                btnTxt.alignment = TextAnchor.MiddleCenter;
+                btnTxt.raycastTarget = false;
 
                 // Click event
                 var selectedCrop = crop;

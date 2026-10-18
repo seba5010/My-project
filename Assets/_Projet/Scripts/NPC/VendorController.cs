@@ -18,6 +18,7 @@ namespace VillaDelChef.NPC
 
         private Dictionary<string, int> stockMap = new Dictionary<string, int>();
         private bool isInitialized = false;
+        private bool purchaseInProgress = false;
 
         private void Start()
         {
@@ -127,7 +128,39 @@ namespace VillaDelChef.NPC
 
         public bool TryPurchaseItem(VendorItemEntry item, int amount = 1)
         {
-            if (item == null || amount <= 0) return false;
+            // Currency/inventory events are synchronous and may attempt another purchase.
+            if (purchaseInProgress) return false;
+
+            purchaseInProgress = true;
+            try
+            {
+                return TryPurchaseItemInternal(item, amount);
+            }
+            finally
+            {
+                purchaseInProgress = false;
+            }
+        }
+
+        private bool TryPurchaseItemInternal(VendorItemEntry item, int amount)
+        {
+            if (item == null || amount <= 0 || item.buyPrice <= 0) return false;
+
+            EconomyManager economy = EconomyManager.Instance;
+            if (economy == null)
+            {
+                Debug.LogWarning("[VendorController] EconomyManager no disponible. Compra cancelada sin cambios.");
+                return false;
+            }
+
+            long totalCostWide = (long)item.buyPrice * amount;
+            if (totalCostWide > int.MaxValue)
+            {
+                Debug.LogWarning($"[VendorController] Importe fuera de rango para {item.displayName}. Compra cancelada sin cambios.");
+                return false;
+            }
+            int totalCost = (int)totalCostWide;
+
             InitializeStockIfNeeded();
             CheckRestock();
 
@@ -138,8 +171,7 @@ namespace VillaDelChef.NPC
                 return false;
             }
 
-            int totalCost = item.buyPrice * amount;
-            if (EconomyManager.Instance != null && !EconomyManager.Instance.HasCoins(totalCost))
+            if (!economy.HasCoins(totalCost))
             {
                 Debug.LogWarning($"[VendorController] Monedas insuficientes para comprar {item.displayName}. Costo: {totalCost}");
                 return false;
@@ -147,25 +179,30 @@ namespace VillaDelChef.NPC
 
             // Para ítems colocables, resolver el ScriptableObject ANTES de descontar dinero y stock
             FurnitureSO furnToDeliver = null;
+            Save.SaveData placementSave = null;
             if (!item.isInventoryItem)
             {
                 furnToDeliver = ResolvePlaceableFurniture(item.itemID);
-                if (furnToDeliver == null)
+                if (furnToDeliver == null || string.IsNullOrEmpty(furnToDeliver.furnitureID))
                 {
                     Debug.LogError($"[VendorController] No se pudo resolver FurnitureSO para el ítem colocable '{item.itemID}'. Transacción abortada sin cobro.");
+                    return false;
+                }
+
+                placementSave = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
+                if (placementSave == null)
+                {
+                    Debug.LogWarning($"[VendorController] Guardado no disponible para entregar '{item.itemID}'. Compra cancelada sin cobro.");
                     return false;
                 }
             }
 
             // Deducción económica con verificación de éxito
-            if (EconomyManager.Instance != null)
+            bool spendOk = economy.SpendCoins(totalCost);
+            if (!spendOk)
             {
-                bool spendOk = EconomyManager.Instance.SpendCoins(totalCost);
-                if (!spendOk)
-                {
-                    Debug.LogWarning($"[VendorController] Falló la deducción de monedas para {item.displayName}. Transacción cancelada.");
-                    return false;
-                }
+                Debug.LogWarning($"[VendorController] Falló la deducción de monedas para {item.displayName}. Transacción cancelada.");
+                return false;
             }
 
             // Descontar stock exactamente una vez tras validar fondos y destino
@@ -179,7 +216,7 @@ namespace VillaDelChef.NPC
                     bool added = InventoryManager.Instance.AddItem(item.itemID, amount);
                     if (!added)
                     {
-                        if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(totalCost);
+                        economy.AddCoins(totalCost);
                         stockMap[item.itemID] = currentStock;
                         Debug.LogError($"[VendorController] Falló la entrega en inventario para {item.displayName}. Rollback completado.");
                         return false;
@@ -187,7 +224,7 @@ namespace VillaDelChef.NPC
                 }
                 else
                 {
-                    if (EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(totalCost);
+                    economy.AddCoins(totalCost);
                     stockMap[item.itemID] = currentStock;
                     Debug.LogError($"[VendorController] InventoryManager no disponible. Rollback de {totalCost} monedas.");
                     return false;
@@ -197,16 +234,14 @@ namespace VillaDelChef.NPC
             {
                 if (furnToDeliver != null)
                 {
-                    if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
+                    // The pending queue is the durable delivery; immediate selection is optional.
+                    if (placementSave.pendingFurnitureToPlace == null)
                     {
-                        if (Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace == null)
-                        {
-                            Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace = new List<string>();
-                        }
-                        for (int i = 0; i < amount; i++)
-                        {
-                            Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace.Add(furnToDeliver.furnitureID);
-                        }
+                        placementSave.pendingFurnitureToPlace = new List<string>();
+                    }
+                    for (int i = 0; i < amount; i++)
+                    {
+                        placementSave.pendingFurnitureToPlace.Add(furnToDeliver.furnitureID);
                     }
 
                     if (Building.BuildManager.Instance != null)
@@ -219,10 +254,7 @@ namespace VillaDelChef.NPC
                 else
                 {
                     // Reversión total si falló la entrega del objeto colocable
-                    if (EconomyManager.Instance != null)
-                    {
-                        EconomyManager.Instance.AddCoins(totalCost);
-                    }
+                    economy.AddCoins(totalCost);
                     stockMap[item.itemID] = currentStock;
                     Debug.LogError($"[VendorController] Fallo inesperado al entregar objeto colocable {item.itemID}. Compra revertida.");
                     return false;

@@ -132,13 +132,11 @@ namespace VillaDelChef.UI
                     sh.effectDistance = new Vector2(1.5f, -1.5f);
                 }
 
+                UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
                 if (txt != null)
                 {
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-                    txt.text = "X";
-                    txt.fontSize = 22;
-                    txt.fontStyle = FontStyle.Bold;
-                    txt.color = Color.white;
+                    txt.text = "✕";
+                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -409,42 +407,37 @@ namespace VillaDelChef.UI
             GameObject nameObj = new GameObject("Name", typeof(RectTransform), typeof(Text));
             nameObj.transform.SetParent(card.transform, false);
             Text nameT = nameObj.GetComponent<Text>();
-            nameT.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
-            nameT.fontSize = 18;
-            nameT.fontStyle = FontStyle.Bold;
-            nameT.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(nameT, 16, Color.white, true);
             RectTransform nameRt = nameObj.GetComponent<RectTransform>();
             nameRt.anchorMin = new Vector2(0, 0.5f);
             nameRt.anchorMax = new Vector2(0, 0.5f);
             nameRt.sizeDelta = new Vector2(160, 30);
             nameRt.anchoredPosition = new Vector2(150, 10);
+            nameT.raycastTarget = false;
 
             // Stock
             GameObject stockObj = new GameObject("Stock", typeof(RectTransform), typeof(Text));
             stockObj.transform.SetParent(card.transform, false);
             Text stockT = stockObj.GetComponent<Text>();
-            stockT.font = nameT.font;
-            stockT.fontSize = 14;
-            stockT.color = new Color(0.8f, 0.8f, 0.8f, 1f);
+            UIFontHelper.ApplyCozyStyle(stockT, 13, new Color(0.82f, 0.85f, 0.90f), true);
             RectTransform stockRt = stockObj.GetComponent<RectTransform>();
             stockRt.anchorMin = new Vector2(0, 0.5f);
             stockRt.anchorMax = new Vector2(0, 0.5f);
             stockRt.sizeDelta = new Vector2(160, 24);
             stockRt.anchoredPosition = new Vector2(150, -12);
+            stockT.raycastTarget = false;
 
             // Price
             GameObject priceObj = new GameObject("Price", typeof(RectTransform), typeof(Text));
             priceObj.transform.SetParent(card.transform, false);
             Text priceT = priceObj.GetComponent<Text>();
-            priceT.font = nameT.font;
-            priceT.fontSize = 16;
-            priceT.fontStyle = FontStyle.Bold;
-            priceT.color = new Color(1f, 0.85f, 0.2f, 1f);
+            UIFontHelper.ApplyCozyStyle(priceT, 15, new Color(1f, 0.85f, 0.2f), true);
             RectTransform priceRt = priceObj.GetComponent<RectTransform>();
             priceRt.anchorMin = new Vector2(1, 0.5f);
             priceRt.anchorMax = new Vector2(1, 0.5f);
             priceRt.sizeDelta = new Vector2(90, 30);
             priceRt.anchoredPosition = new Vector2(-125, 0);
+            priceT.raycastTarget = false;
 
             // Buy Button
             GameObject btnObj = new GameObject("BuyButton", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -458,15 +451,16 @@ namespace VillaDelChef.UI
             Image btnImg = btnObj.GetComponent<Image>();
             btnImg.color = new Color(0.25f, 0.65f, 0.35f, 1f);
 
+            Button buyButton = btnObj.GetComponent<Button>();
+            UIFontHelper.SetupButton(buyButton, 1.06f, 0.94f);
+
             GameObject btnTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
             btnTxtObj.transform.SetParent(btnObj.transform, false);
             Text btnT = btnTxtObj.GetComponent<Text>();
-            btnT.font = nameT.font;
-            btnT.fontSize = 16;
-            btnT.fontStyle = FontStyle.Bold;
-            btnT.color = Color.white;
-            btnT.alignment = TextAnchor.MiddleCenter;
             btnT.text = "Comprar";
+            UIFontHelper.ApplyCozyStyle(btnT, 15, Color.white, true);
+            btnT.alignment = TextAnchor.MiddleCenter;
+            btnT.raycastTarget = false;
             btnTxtObj.GetComponent<RectTransform>().sizeDelta = btnRt.sizeDelta;
 
             return card;

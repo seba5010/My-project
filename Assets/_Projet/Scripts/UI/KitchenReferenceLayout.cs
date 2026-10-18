@@ -22,7 +22,7 @@ namespace VillaDelChef.UI
         public static KitchenReferenceGraphic Shape(Transform parent,string name,float x,float y,float w,float h,KitchenGlyph glyph,Color tint)=>Shape(parent,name,x,y,w,h,glyph,tint,tint);
         public static Text Text(Transform parent,string name,float x,float y,float w,float h,string value,int size,Color color,bool shadow=true)
         {
-            var r=Rect(parent,name,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.text=value;t.fontSize=size;t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;
+            var r=Rect(parent,name,x,y,w,h);var t=r.gameObject.AddComponent<Text>();t.font=UIFontHelper.GetCozyFont();t.text=value;t.fontSize=size;t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;
             if(shadow){var s=r.gameObject.AddComponent<Shadow>();s.effectColor=new Color(0.08f,0.1f,0.1f,0.85f);s.effectDistance=new Vector2(2,-3);}
             return t;
         }
@@ -35,6 +35,7 @@ namespace VillaDelChef.UI
             var r=Rect(parent,name,x,y,w,h);var g=r.gameObject.AddComponent<KitchenReferenceGraphic>();g.glyph=KitchenGlyph.Rounded;g.color=top;g.lowerColor=bottom;g.raycastTarget=true;
             var b=r.gameObject.AddComponent<Button>();b.targetGraphic=g;b.onClick.AddListener(click);
             if(!string.IsNullOrEmpty(label))Text(r,"Label",w/2,h/2,w-10,h-4,label,24,Ink,false);
+            UIFontHelper.SetupButton(b);
             return b;
         }
         public static Button CircleButton(Transform parent,string name,float x,float y,float diameter,UnityEngine.Events.UnityAction click,Color border)
@@ -43,6 +44,7 @@ namespace VillaDelChef.UI
             var b=rim.gameObject.AddComponent<Button>();b.targetGraphic=rim;b.onClick.AddListener(click);
             Shape(rim.transform,"RimShadow",diameter/2,diameter/2,diameter-8,diameter-8,KitchenGlyph.Disc,new Color(0.2f,0.27f,0.28f));
             Shape(rim.transform,"Plate",diameter/2,diameter/2,diameter-15,diameter-15,KitchenGlyph.Disc,new Color(1,1,0.95f),new Color(0.82f,0.86f,0.78f));
+            UIFontHelper.SetupButton(b);
             return b;
         }
         public static void Clear(Transform root)

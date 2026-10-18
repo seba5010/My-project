@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.UI.MainMenu;
 
 namespace VillaDelChef.UI
 {
@@ -61,13 +62,75 @@ namespace VillaDelChef.UI
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
 
-            if (addShadow && text.GetComponent<Shadow>() == null)
+            if (addShadow)
             {
-                Shadow s = text.gameObject.AddComponent<Shadow>();
-                s.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
-                s.effectDistance = new Vector2(1.5f, -1.5f);
-                s.useGraphicAlpha = true;
+                ApplyShadow(text, new Color(0.12f, 0.06f, 0.02f, 0.85f), new Vector2(1.5f, -1.5f));
+            }
+        }
+
+        public static void ApplyModernStyle(Text text, int fontSize = 0, Color? color = null, bool addShadow = true)
+        {
+            if (text == null) return;
+
+            text.font = GetModernFont();
+            if (fontSize > 0) text.fontSize = fontSize;
+            if (color.HasValue) text.color = color.Value;
+            text.fontStyle = FontStyle.Normal;
+
+            if (addShadow)
+            {
+                ApplyShadow(text, new Color(0.10f, 0.10f, 0.12f, 0.80f), new Vector2(1.2f, -1.2f));
+            }
+        }
+
+        public static void ApplyShadow(Text text, Color? shadowColor = null, Vector2? distance = null)
+        {
+            if (text == null) return;
+            Shadow s = text.GetComponent<Shadow>();
+            if (s == null) s = text.gameObject.AddComponent<Shadow>();
+            s.effectColor = shadowColor ?? new Color(0.12f, 0.06f, 0.02f, 0.85f);
+            s.effectDistance = distance ?? new Vector2(1.5f, -1.5f);
+            s.useGraphicAlpha = true;
+        }
+
+        public static void ApplyButtonColors(Button b)
+        {
+            if (b == null) return;
+            ColorBlock cb = b.colors;
+            cb.normalColor = Color.white;
+            cb.highlightedColor = new Color(1.08f, 1.08f, 1.05f, 1f);
+            cb.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+            cb.selectedColor = new Color(1.04f, 1.04f, 1.02f, 1f);
+            cb.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
+            cb.colorMultiplier = 1f;
+            cb.fadeDuration = 0.08f;
+            b.colors = cb;
+        }
+
+        /// <summary>
+        /// Configura un botón con feedback táctil (JuicyButton), transiciones cromáticas suaves
+        /// y desactiva el raycastTarget en elementos hijos para evitar el bloqueo accidental de clics.
+        /// </summary>
+        public static void SetupButton(Button button, float hoverScale = 1.05f, float pressScale = 0.95f, bool playSound = true)
+        {
+            if (button == null) return;
+
+            ApplyButtonColors(button);
+
+            JuicyButton jb = button.GetComponent<JuicyButton>();
+            if (jb == null) jb = button.gameObject.AddComponent<JuicyButton>();
+            jb.Configure(hoverScale, pressScale, playSound);
+
+            // Desactivar raycastTarget en textos e imágenes hijas para que no intercepten el clic del botón
+            Graphic mainGraphic = button.targetGraphic;
+            foreach (var g in button.GetComponentsInChildren<Graphic>(true))
+            {
+                if (g != mainGraphic && g.transform != button.transform)
+                {
+                    g.raycastTarget = false;
+                }
             }
         }
     }
 }
+

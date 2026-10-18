@@ -258,7 +258,7 @@ namespace VillaDelChef.EditorTools
 
             // 4. Actualizar todos los Text de la escena completa a Fredoka-Bold con sombras
             Font cozy = UIFontHelper.GetCozyFont();
-            Text[] allTexts = Object.FindObjectsByType<Text>(FindObjectsInactive.Include);
+            Text[] allTexts = Object.FindObjectsByType<Text>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             foreach (var t in allTexts)
             {
                 if (t != null)

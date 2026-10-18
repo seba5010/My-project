@@ -526,14 +526,14 @@ namespace VillaDelChef.Core.Editor
             Assert(scene.IsValid(), "R08_SceneLoadedValid");
 
             // Include serialized inactive legacy furniture; visibility is a layout decision.
-            var micro = UnityEngine.Object.FindObjectsByType<MicrowaveStation>(FindObjectsInactive.Include)
+            var micro = UnityEngine.Object.FindObjectsByType<MicrowaveStation>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .FirstOrDefault(item => item.gameObject.scene == scene);
             Assert(micro != null && micro.GetComponent<MicrowaveStation>() != null, "R08_MicrowaveStationInScene");
 
             var refri = GameObject.Find("Station_Refrigerador Alto");
             Assert(refri != null && refri.GetComponent<ColdStorageStation>() != null, "R08_ColdStorageRefrigeradorInScene");
 
-            var coldStations = UnityEngine.Object.FindObjectsByType<ColdStorageStation>(FindObjectsInactive.Include)
+            var coldStations = UnityEngine.Object.FindObjectsByType<ColdStorageStation>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .Where(item => item.gameObject.scene == scene).ToArray();
             Assert(coldStations.Length > 0 && coldStations.All(item => item.stationData != null),
                 "R08_ColdStorageSceneComponentsConfigured", "El congelador comprable se verifica en R03; la escena inicial puede omitirlo.");

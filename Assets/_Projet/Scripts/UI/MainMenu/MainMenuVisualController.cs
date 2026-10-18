@@ -30,8 +30,12 @@ namespace VillaDelChef.UI.MainMenu
         public float fadeDuration = 0.25f;
 
         private Coroutine pulseCoroutine;
+        private Coroutine initialFadeCoroutine;
         private Coroutine panelTransitionCoroutine;
         private bool isMenuRevealed = false;
+        private bool started;
+        private RectTransform locationRibbon;
+        private Text locationLabel;
 
         public bool IsMenuRevealed => isMenuRevealed;
 
@@ -43,6 +47,7 @@ namespace VillaDelChef.UI.MainMenu
 
         private void Start()
         {
+            started = true;
             if (GetComponent<MainMenuJuiceController>() == null)
             {
                 gameObject.AddComponent<MainMenuJuiceController>();
@@ -90,13 +95,20 @@ namespace VillaDelChef.UI.MainMenu
             if (transitionOverlay != null)
             {
                 transitionOverlay.color = new Color(0.071f, 0.035f, 0.016f, 1.0f); // #120904
-                StartCoroutine(FadeFromBlackRoutine());
+                initialFadeCoroutine = StartCoroutine(FadeFromBlackRoutine());
             }
         }
 
         public void ShowStartPrompt()
         {
             isMenuRevealed = false;
+            if (panelTransitionCoroutine != null) StopCoroutine(panelTransitionCoroutine);
+            panelTransitionCoroutine = null;
+            if (startPromptCanvasGroup != null)
+            {
+                startPromptCanvasGroup.interactable = true;
+                startPromptCanvasGroup.blocksRaycasts = true;
+            }
             if (startPromptRoot != null) startPromptRoot.SetActive(true);
             if (menuButtonsPanel != null) menuButtonsPanel.gameObject.SetActive(false);
 
@@ -117,7 +129,7 @@ namespace VillaDelChef.UI.MainMenu
 
             while (!isMenuRevealed)
             {
-                float t = (Mathf.Sin(Time.time * (Mathf.PI * 2f / period)) + 1f) * 0.5f;
+                float t = (Mathf.Sin(Time.unscaledTime * (Mathf.PI * 2f / period)) + 1f) * 0.5f;
 
                 if (startPromptCanvasGroup != null)
                 {
@@ -140,6 +152,11 @@ namespace VillaDelChef.UI.MainMenu
         {
             if (isMenuRevealed) return;
             isMenuRevealed = true;
+            if (startPromptCanvasGroup != null)
+            {
+                startPromptCanvasGroup.interactable = false;
+                startPromptCanvasGroup.blocksRaycasts = false;
+            }
 
             if (pulseCoroutine != null)
             {
@@ -182,33 +199,130 @@ namespace VillaDelChef.UI.MainMenu
                 }
 
                 menuButtonsCanvasGroup.alpha = 0f;
-                menuButtonsPanel.localScale = new Vector3(0.96f, 0.96f, 1f);
+                menuButtonsCanvasGroup.interactable = false;
+                menuButtonsCanvasGroup.blocksRaycasts = false;
+                menuButtonsPanel.localScale = Vector3.one * (MenuFitScale() * 0.96f);
 
                 elapsed = 0f;
                 while (elapsed < duration)
                 {
                     elapsed += Time.unscaledDeltaTime;
-                    float progress = Mathf.Clamp01(elapsed / duration);
+                    float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / Mathf.Max(0.001f, duration)));
                     menuButtonsCanvasGroup.alpha = Mathf.Lerp(0f, 1f, progress);
                     float scale = Mathf.Lerp(0.96f, 1.0f, progress);
-                    menuButtonsPanel.localScale = new Vector3(scale, scale, 1f);
+                    menuButtonsPanel.localScale = Vector3.one * (MenuFitScale() * scale);
                     yield return null;
                 }
 
                 menuButtonsCanvasGroup.alpha = 1f;
-                menuButtonsPanel.localScale = Vector3.one;
+                menuButtonsCanvasGroup.interactable = true;
+                menuButtonsCanvasGroup.blocksRaycasts = true;
+                menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
             }
+            panelTransitionCoroutine = null;
         }
 
         public void RevealMenuInstantly()
         {
             isMenuRevealed = true;
+            if (pulseCoroutine != null) StopCoroutine(pulseCoroutine);
+            if (panelTransitionCoroutine != null) StopCoroutine(panelTransitionCoroutine);
+            pulseCoroutine = null;
+            panelTransitionCoroutine = null;
             if (startPromptRoot != null) startPromptRoot.SetActive(false);
             if (menuButtonsPanel != null)
             {
                 menuButtonsPanel.gameObject.SetActive(true);
-                menuButtonsPanel.localScale = Vector3.one;
-                if (menuButtonsCanvasGroup != null) menuButtonsCanvasGroup.alpha = 1f;
+                menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
+                if (menuButtonsCanvasGroup != null)
+                {
+                    menuButtonsCanvasGroup.alpha = 1f;
+                    menuButtonsCanvasGroup.interactable = true;
+                    menuButtonsCanvasGroup.blocksRaycasts = true;
+                }
+            }
+        }
+
+        private float MenuFitScale()
+        {
+            if (menuButtonsPanel == null) return 1f;
+            var parent = menuButtonsPanel.parent as RectTransform;
+            if (parent == null) return 1f;
+            if (Screen.height > Screen.width)
+                return Mathf.Min(Mathf.Max(1f, parent.rect.width - 48f) * 0.8f / Mathf.Max(1f, menuButtonsPanel.rect.width),
+                    Mathf.Max(1f, parent.rect.height - 48f) * 0.6f / Mathf.Max(1f, menuButtonsPanel.rect.height));
+            return Mathf.Min(1f, Mathf.Max(1f, parent.rect.width - 48f) / Mathf.Max(1f, menuButtonsPanel.rect.width),
+                Mathf.Max(1f, parent.rect.height - 48f) / Mathf.Max(1f, menuButtonsPanel.rect.height));
+        }
+
+        private void OnEnable()
+        {
+            if (!started) return;
+            if (isMenuRevealed) RevealMenuInstantly();
+            else ShowStartPrompt();
+        }
+
+        private void LateUpdate()
+        {
+            UpdateLocationRibbon();
+            if (menuButtonsPanel == null || !menuButtonsPanel.gameObject.activeInHierarchy) return;
+            if (panelTransitionCoroutine == null) menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
+            MainMenuController.ClampPanelToParent(menuButtonsPanel, 24f);
+        }
+
+        private void UpdateLocationRibbon()
+        {
+            if (!isMenuRevealed)
+            {
+                if (locationRibbon != null) locationRibbon.gameObject.SetActive(false);
+                return;
+            }
+            if (locationRibbon == null)
+            {
+                Transform parent = menuButtonsPanel != null ? menuButtonsPanel.parent : transform;
+                GameObject ribbon = new GameObject("MenuLocationRibbon", typeof(RectTransform), typeof(Image));
+                ribbon.transform.SetParent(parent, false);
+                locationRibbon = ribbon.GetComponent<RectTransform>();
+                locationRibbon.anchorMin = locationRibbon.anchorMax = new Vector2(0.5f, 0);
+                locationRibbon.pivot = new Vector2(0.5f, 0);
+                Image background = ribbon.GetComponent<Image>();
+                background.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                background.type = Image.Type.Sliced;
+                background.raycastTarget = false;
+                if (background.sprite == null) background.color = UIDesignTheme.ColorWoodBase;
+                else background.pixelsPerUnitMultiplier = 100f / Mathf.Max(1, background.sprite.pixelsPerUnit);
+                GameObject label = new GameObject("Location", typeof(RectTransform), typeof(Text));
+                label.transform.SetParent(ribbon.transform, false);
+                locationLabel = label.GetComponent<Text>();
+                locationLabel.font = UIFontHelper.GetCozyFont();
+                locationLabel.text = "Vicu\u00f1a \u00b7 Valle del Elqui";
+                locationLabel.color = UIDesignTheme.ColorTextDark;
+                locationLabel.alignment = TextAnchor.MiddleCenter;
+                locationLabel.raycastTarget = false;
+                locationLabel.rectTransform.anchorMin = Vector2.zero;
+                locationLabel.rectTransform.anchorMax = Vector2.one;
+                locationLabel.rectTransform.offsetMin = new Vector2(20, 12);
+                locationLabel.rectTransform.offsetMax = new Vector2(-20, -12);
+            }
+            locationRibbon.gameObject.SetActive(true);
+            Canvas canvas = locationRibbon.GetComponentInParent<Canvas>().rootCanvas;
+            float scale = Mathf.Max(0.01f, canvas.scaleFactor);
+            float width = Mathf.Min(Screen.safeArea.width - 24, 560);
+            locationRibbon.sizeDelta = new Vector2(width / scale, Mathf.Min(100, Screen.height * 0.12f) / scale);
+            locationRibbon.anchoredPosition = new Vector2((Screen.safeArea.center.x - Screen.width * 0.5f) / scale, Screen.safeArea.yMin / scale);
+            locationLabel.fontSize = Mathf.Clamp(Mathf.RoundToInt(20 / scale), 18, 48);
+        }
+
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            pulseCoroutine = null;
+            panelTransitionCoroutine = null;
+            initialFadeCoroutine = null;
+            if (transitionOverlay != null)
+            {
+                transitionOverlay.raycastTarget = false;
+                transitionOverlay.gameObject.SetActive(false);
             }
         }
 
@@ -216,14 +330,20 @@ namespace VillaDelChef.UI.MainMenu
         {
             if (transitionOverlay == null) yield break;
 
+            if (initialFadeCoroutine != null) StopCoroutine(initialFadeCoroutine);
+            initialFadeCoroutine = null;
             transitionOverlay.gameObject.SetActive(true);
+            transitionOverlay.transform.SetAsLastSibling();
+            transitionOverlay.raycastTarget = true;
             float elapsed = 0f;
             Color c = transitionOverlay.color;
+            float startAlpha = c.a;
 
             while (elapsed < fadeDuration)
             {
                 elapsed += Time.unscaledDeltaTime;
-                c.a = Mathf.Clamp01(elapsed / fadeDuration);
+                c.a = Mathf.Lerp(startAlpha, 1f, Mathf.SmoothStep(0f, 1f,
+                    Mathf.Clamp01(elapsed / Mathf.Max(0.001f, fadeDuration))));
                 transitionOverlay.color = c;
                 yield return null;
             }
@@ -251,7 +371,9 @@ namespace VillaDelChef.UI.MainMenu
 
             c.a = 0f;
             transitionOverlay.color = c;
+            transitionOverlay.raycastTarget = false;
             transitionOverlay.gameObject.SetActive(false);
+            initialFadeCoroutine = null;
         }
     }
 }

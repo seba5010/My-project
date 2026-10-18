@@ -1,0 +1,208 @@
+{
+  "review_date": "2026-10-17",
+  "timezone": "America/Santiago",
+  "archive": "Assets/_Drop/Villa_del_Chef_Vicuna_2026_Complemento_Ciudad_Unity.zip",
+  "archive_sha256": "cfe637ab455decc6f461b74a6d3e42f1efecdd752386bd08657e32dc3788d676",
+  "file_count": 100,
+  "uncompressed_bytes": 9925590,
+  "extracted_root": "Temp/Vicuna2026Complemento/Original/Villa_del_Chef_Vicuna_2026_Complemento",
+  "runtime_json_sha256": "a908e60dff0216f0f12e6d4fa1234de8e878d0ace41615cd1a7b8be858b6416a",
+  "checks": [
+    {
+      "check": "ZIP CRC",
+      "passed": true,
+      "detail": "All entries readable"
+    },
+    {
+      "check": "ZIP unique paths",
+      "passed": true,
+      "detail": 100
+    },
+    {
+      "check": "Manifest SHA256",
+      "passed": true,
+      "detail": {
+        "entries": 99,
+        "failures": []
+      }
+    },
+    {
+      "check": "Manifest coverage excluding itself",
+      "passed": true,
+      "detail": {
+        "unlisted": [
+          "MANIFIESTO_SHA256.csv"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "check": "45 unique complete IDs: inventory",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "check": "45 unique complete IDs: geojson",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "check": "45 unique complete IDs: unity_csv",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "check": "45 unique complete IDs: master",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "check": "45 unique complete IDs: runtime",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "check": "45 unique complete IDs: backlog",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "check": "Master equals runtime JSON",
+      "passed": true,
+      "detail": "Parsed complete object equality"
+    },
+    {
+      "check": "45 WGS84 coordinates correspond across formats",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "45 names, categories, evidence correspond",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "All category markers exist",
+      "passed": true,
+      "detail": {
+        "categories": [
+          "alojamiento",
+          "comercio_servicios",
+          "educacion",
+          "equipamiento",
+          "espacio_publico",
+          "gastronomia",
+          "otros",
+          "patrimonio"
+        ],
+        "markers": [
+          "alojamiento",
+          "comercio_servicios",
+          "educacion",
+          "equipamiento",
+          "espacio_publico",
+          "gastronomia",
+          "otros",
+          "patrimonio"
+        ]
+      }
+    },
+    {
+      "check": "Declared count: street_axes",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "check": "Declared count: additional_establishments",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "check": "Declared count: zones",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "check": "Declared count: pack_sprites",
+      "passed": true,
+      "detail": 26
+    },
+    {
+      "check": "Local coordinate CSV matches builder within 0.001 units",
+      "passed": true,
+      "detail": {
+        "max_delta": 0.0004961176722275695,
+        "id": "VIC-034"
+      }
+    },
+    {
+      "check": "Supplied package validator",
+      "passed": true,
+      "detail": "VALIDADO: 45 POI CSV/GeoJSON/JSON, sprites PNG, recursos del Word, escena sin modificacion al restaurante. Compilacion y QA visual Unity siguen pendientes."
+    }
+  ],
+  "counts": {
+    "street_axes": 14,
+    "additional_establishments": 13,
+    "zones": 9,
+    "pack_sprites": 26
+  },
+  "evidence_distribution": {
+    "Contrastado": 12,
+    "OSM": 31,
+    "Aproximado": 2
+  },
+  "unity_reference_observations": {
+    "meters_per_unity_unit": 1.5,
+    "x_bounds": [
+      -283.5732344135468,
+      394.4947376699372
+    ],
+    "y_bounds": [
+      -104.64522728248339,
+      273.4373876735043
+    ],
+    "csv_vs_builder_max_delta_unity_units": 0.0004961176722275695,
+    "csv_vs_builder_max_delta_id": "VIC-034",
+    "ids_outside_fixed_camera_vertical_half_extent_30": [
+      "VIC-001",
+      "VIC-003",
+      "VIC-004",
+      "VIC-005",
+      "VIC-006",
+      "VIC-009",
+      "VIC-010",
+      "VIC-012",
+      "VIC-013",
+      "VIC-014",
+      "VIC-019",
+      "VIC-020",
+      "VIC-021",
+      "VIC-022",
+      "VIC-023",
+      "VIC-024",
+      "VIC-026",
+      "VIC-030",
+      "VIC-031",
+      "VIC-032",
+      "VIC-034",
+      "VIC-036",
+      "VIC-037",
+      "VIC-038",
+      "VIC-039",
+      "VIC-040",
+      "VIC-041",
+      "VIC-042",
+      "VIC-043",
+      "VIC-044",
+      "VIC-045"
+    ]
+  },
+  "limitations": [
+    "Integrity and internal consistency are not field verification or geographic accuracy.",
+    "No Unity compilation, scene generation, Play Mode, or visual approval was performed by this audit.",
+    "The supplied validator counts records and PNG signatures; it does not prove scene isolation or Unity compilation.",
+    "The reference CSV conversion and C# builder conversion are compared as observations, not assumed equivalent."
+  ],
+  "verdict": "PASS"
+}

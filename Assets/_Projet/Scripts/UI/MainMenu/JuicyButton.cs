@@ -18,6 +18,7 @@ namespace VillaDelChef.UI.MainMenu
         [SerializeField] private float hoverScale = 1.04f;
         [SerializeField] private float pressScale = 0.94f;
         [SerializeField] private float springSpeed = 16f;
+        public bool playClickSound = true;
 
         [Header("Glow & Pulse")]
         [SerializeField] private bool enablePulseGlow = false;
@@ -36,7 +37,11 @@ namespace VillaDelChef.UI.MainMenu
         {
             button = GetComponent<Button>();
             rectTransform = GetComponent<RectTransform>();
-            originalScale = rectTransform.localScale;
+            if (rectTransform != null)
+            {
+                originalScale = rectTransform.localScale;
+                if (originalScale.sqrMagnitude <= 0.0001f) originalScale = Vector3.one;
+            }
             targetScale = originalScale;
 
             if (targetGraphic == null)
@@ -50,24 +55,55 @@ namespace VillaDelChef.UI.MainMenu
             }
         }
 
+        public void Configure(float hover, float press, bool playSound = true)
+        {
+            hoverScale = hover;
+            pressScale = press;
+            playClickSound = playSound;
+        }
+
         private void OnEnable()
         {
+            if (rectTransform != null && originalScale.sqrMagnitude <= 0.0001f)
+            {
+                originalScale = rectTransform.localScale.sqrMagnitude > 0.0001f ? rectTransform.localScale : Vector3.one;
+            }
             targetScale = originalScale;
-            rectTransform.localScale = originalScale;
+            if (rectTransform != null) rectTransform.localScale = originalScale;
             isPointerInside = false;
             isPressed = false;
         }
 
+        private bool CanInteract => button != null && button.IsActive() && button.IsInteractable();
+
+        private void OnDisable()
+        {
+            isPressed = false;
+            isPointerInside = false;
+            targetScale = originalScale;
+            if (rectTransform != null) rectTransform.localScale = originalScale;
+            if (enablePulseGlow && targetGraphic != null) targetGraphic.color = originalGraphicColor;
+        }
+
         private void Update()
         {
+            if (!CanInteract)
+            {
+                isPointerInside = false;
+                isPressed = false;
+                targetScale = originalScale;
+                if (rectTransform != null) rectTransform.localScale = originalScale;
+                if (enablePulseGlow && targetGraphic != null) targetGraphic.color = originalGraphicColor;
+                return;
+            }
             // Interpolación elástica suave de escala hacia el target
             if (rectTransform != null)
             {
-                rectTransform.localScale = Vector3.Lerp(rectTransform.localScale, targetScale, Time.unscaledDeltaTime * springSpeed);
+                rectTransform.localScale = Vector3.Lerp(rectTransform.localScale, targetScale, 1f - Mathf.Exp(-springSpeed * Time.unscaledDeltaTime));
             }
 
             // Pulso de resplandor sutil si está habilitado y el botón es interactuable
-            if (enablePulseGlow && targetGraphic != null && button != null && button.interactable)
+            if (enablePulseGlow && targetGraphic != null && CanInteract)
             {
                 float t = (Mathf.Sin(Time.unscaledTime * 3.5f) + 1f) * 0.5f;
                 targetGraphic.color = Color.Lerp(originalGraphicColor, glowColor, t * 0.35f);
@@ -76,6 +112,7 @@ namespace VillaDelChef.UI.MainMenu
 
         public void SetPulseGlow(bool enable, Color? color = null)
         {
+            if (enable && !enablePulseGlow && targetGraphic != null) originalGraphicColor = targetGraphic.color;
             enablePulseGlow = enable;
             if (color.HasValue) glowColor = color.Value;
             if (!enable && targetGraphic != null)
@@ -86,7 +123,7 @@ namespace VillaDelChef.UI.MainMenu
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (button != null && !button.interactable) return;
+            if (!CanInteract) return;
             isPointerInside = true;
             if (!isPressed)
             {
@@ -105,7 +142,7 @@ namespace VillaDelChef.UI.MainMenu
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (button != null && !button.interactable) return;
+            if (!CanInteract || (eventData != null && eventData.button != PointerEventData.InputButton.Left)) return;
             isPressed = true;
             targetScale = originalScale * pressScale;
         }
@@ -113,12 +150,12 @@ namespace VillaDelChef.UI.MainMenu
         public void OnPointerUp(PointerEventData eventData)
         {
             isPressed = false;
-            targetScale = isPointerInside ? (originalScale * hoverScale) : originalScale;
+            targetScale = CanInteract && isPointerInside ? (originalScale * hoverScale) : originalScale;
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (button != null && button.interactable)
+            if (CanInteract && playClickSound)
             {
                 AudioManager.Instance?.PlayButtonClick();
             }

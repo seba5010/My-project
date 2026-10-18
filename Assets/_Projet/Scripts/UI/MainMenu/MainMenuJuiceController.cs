@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.UI.MainMenu
 {
@@ -622,7 +623,7 @@ namespace VillaDelChef.UI.MainMenu
                     txtRt.offsetMax = Vector2.zero;
 
                     var txt = txtObj.GetComponent<Text>();
-                    txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    txt.font = UIFontHelper.GetCozyFont();
                     txt.fontSize = 22;
                     txt.fontStyle = FontStyle.Bold;
                     txt.alignment = TextAnchor.MiddleCenter;
@@ -691,7 +692,7 @@ namespace VillaDelChef.UI.MainMenu
                 innerImg.color = UIDesignTheme.ColorWoodBase;
             }
 
-            Font cozyFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font cozyFont = UIFontHelper.GetCozyFont();
 
             // Texto: VILLA DEL CHEF
             var titleTxtObj = new GameObject("TitleText", typeof(RectTransform), typeof(Text));

@@ -212,7 +212,7 @@ namespace VillaDelChef.Core
 
             if (result == null)
             {
-                Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+                Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
                 foreach (var c in canvases)
                 {
                     if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
@@ -737,7 +737,7 @@ namespace VillaDelChef.Core
             }
 
             // 7. Check if physical scene entities already exist (Option B: Pre-baked scene in Editor)
-            if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>().Length > 0)
+            if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>(FindObjectsSortMode.None).Length > 0)
             {
                 RegisterExistingSceneObjects();
                 if (BuildManager.Instance != null)
@@ -794,7 +794,7 @@ namespace VillaDelChef.Core
         private void RegisterExistingSceneObjects()
         {
             // 1. Cooking Stations (incluye MicrowaveStation)
-            var stations = FindObjectsByType<CookingStation>();
+            var stations = FindObjectsByType<CookingStation>(FindObjectsSortMode.None);
             foreach (var st in stations)
             {
                 if (st != null)
@@ -812,7 +812,7 @@ namespace VillaDelChef.Core
             }
 
             // 1b. Cold Storage Stations (Refrigeradores y Congeladores)
-            var coldStations = FindObjectsByType<VillaDelChef.Preservation.ColdStorageStation>();
+            var coldStations = FindObjectsByType<VillaDelChef.Preservation.ColdStorageStation>(FindObjectsSortMode.None);
             foreach (var cs in coldStations)
             {
                 if (cs != null)
@@ -830,7 +830,7 @@ namespace VillaDelChef.Core
             }
 
             // 1c. Wash Stations (Fregaderos / Estaciones de lavado)
-            var washStations = FindObjectsByType<VillaDelChef.Preservation.WashStation>();
+            var washStations = FindObjectsByType<VillaDelChef.Preservation.WashStation>(FindObjectsSortMode.None);
             foreach (var ws in washStations)
             {
                 if (ws != null)
@@ -859,7 +859,7 @@ namespace VillaDelChef.Core
             }
 
             // 3. Dining Tables and Chairs
-            var tables = FindObjectsByType<Table>();
+            var tables = FindObjectsByType<Table>(FindObjectsSortMode.None);
             foreach (var t in tables)
             {
                 if (t != null)
@@ -895,7 +895,7 @@ namespace VillaDelChef.Core
             }
 
             // 4. Crop Plots
-            var plots = FindObjectsByType<CropPlot>();
+            var plots = FindObjectsByType<CropPlot>(FindObjectsSortMode.None);
             foreach (var p in plots)
             {
                 if (p != null)
@@ -913,7 +913,7 @@ namespace VillaDelChef.Core
             }
 
             // 5. Crafting Stations
-            var craftingStations = FindObjectsByType<CraftingStation>();
+            var craftingStations = FindObjectsByType<CraftingStation>(FindObjectsSortMode.None);
             foreach (var cs in craftingStations)
             {
                 if (cs != null)
@@ -931,7 +931,7 @@ namespace VillaDelChef.Core
             }
 
             // 6. Vendor Buildings (Puestos Comerciales del Boulevard Exterior)
-            var vendorBuildings = FindObjectsByType<VendorBuilding>();
+            var vendorBuildings = FindObjectsByType<VendorBuilding>(FindObjectsSortMode.None);
             foreach (var vb in vendorBuildings)
             {
                 if (vb != null && GridManager.Instance != null)
@@ -969,7 +969,7 @@ namespace VillaDelChef.Core
             }
 
             // Corrección de posición relativa de NPCs vendedores en puestos
-            var vendorNPCs = FindObjectsByType<NPCController>();
+            var vendorNPCs = FindObjectsByType<NPCController>(FindObjectsSortMode.None);
             foreach (var npc in vendorNPCs)
             {
                 if (npc != null && npc.transform.parent != null && npc.transform.parent.GetComponent<VendorBuilding>() != null)
@@ -982,7 +982,7 @@ namespace VillaDelChef.Core
             }
 
             // 7. Expansion Signs
-            var expansionSigns = FindObjectsByType<ExpansionSign>();
+            var expansionSigns = FindObjectsByType<ExpansionSign>(FindObjectsSortMode.None);
             foreach (var es in expansionSigns)
             {
                 if (es != null && ExpansionManager.Instance != null)
@@ -1411,7 +1411,7 @@ namespace VillaDelChef.Core
                     GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(Text));
                     titleObj.transform.SetParent(vModal.transform, false);
                     Text titleT = titleObj.GetComponent<Text>();
-                    titleT.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    titleT.font = UIFontHelper.GetCozyFont();
                     titleT.fontSize = 24;
                     titleT.fontStyle = FontStyle.Bold;
                     titleT.color = new Color(1f, 0.85f, 0.2f);
@@ -1508,7 +1508,7 @@ namespace VillaDelChef.Core
                     GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(Text));
                     titleObj.transform.SetParent(cModal.transform, false);
                     Text titleT = titleObj.GetComponent<Text>();
-                    titleT.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    titleT.font = UIFontHelper.GetCozyFont();
                     titleT.fontSize = 24;
                     titleT.fontStyle = FontStyle.Bold;
                     titleT.color = new Color(1f, 0.85f, 0.2f);
@@ -1631,7 +1631,7 @@ namespace VillaDelChef.Core
                     ExpansionUI expUI = expModal.GetComponent<ExpansionUI>();
                     expUI.panelRoot = expModal;
 
-                    Font defaultFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+                    Font defaultFont = UIFontHelper.GetCozyFont();
 
                     // Title
                     GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(Text));
@@ -1749,18 +1749,21 @@ namespace VillaDelChef.Core
             textRt.offsetMin = Vector2.zero;
             textRt.offsetMax = Vector2.zero;
             Text textT = textObj.GetComponent<Text>();
-            textT.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            textT.font = UIFontHelper.GetCozyFont();
             textT.fontSize = 22;
             textT.fontStyle = FontStyle.Bold;
             textT.color = Color.white;
             textT.alignment = TextAnchor.MiddleCenter;
             textT.text = "X";
+            textT.raycastTarget = false;
 
             Shadow shadow = textObj.GetComponent<Shadow>();
             shadow.effectColor = new Color(0.12f, 0.06f, 0.02f, 0.85f);
             shadow.effectDistance = new Vector2(1.5f, -1.5f);
 
-            return closeBtnObj.GetComponent<Button>();
+            Button btn = closeBtnObj.GetComponent<Button>();
+            UIFontHelper.SetupButton(btn);
+            return btn;
         }
     }
 }

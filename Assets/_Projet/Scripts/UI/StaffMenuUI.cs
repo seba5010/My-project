@@ -84,7 +84,7 @@ namespace VillaDelChef.UI
         {
             if (Instance == null)
             {
-                Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+                Canvas canvas = FindInterfaceCanvas();
                 if (canvas == null) return;
                 GameObject go = new GameObject("StaffMenu_Auto");
                 go.transform.SetParent(canvas.transform, false);
@@ -126,6 +126,38 @@ namespace VillaDelChef.UI
         public void Close()
         {
             if (menuRoot != null) menuRoot.SetActive(false);
+        }
+
+        private static Canvas FindInterfaceCanvas()
+        {
+            HUDController hud = Object.FindAnyObjectByType<HUDController>();
+            Canvas hudCanvas = hud != null ? hud.GetComponentInParent<Canvas>() : null;
+            if (hudCanvas != null && hudCanvas.rootCanvas.renderMode != RenderMode.WorldSpace) return hudCanvas.rootCanvas;
+            foreach (Canvas canvas in Object.FindObjectsByType<Canvas>())
+                if (canvas.isRootCanvas && canvas.renderMode != RenderMode.WorldSpace && canvas.name != "PhoneCanvas_Root") return canvas;
+            GameObject go = new GameObject("StaffCanvas_Root", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            Canvas created = go.GetComponent<Canvas>();
+            created.renderMode = RenderMode.ScreenSpaceOverlay;
+            created.sortingOrder = 520;
+            CanvasScaler scaler = go.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+            return created;
+        }
+
+        private void LateUpdate()
+        {
+            if (menuRoot == null || !menuRoot.activeInHierarchy) return;
+            RectTransform rect = menuRoot.transform as RectTransform;
+            Canvas canvas = menuRoot.GetComponentInParent<Canvas>();
+            if (rect == null || canvas == null || canvas.rootCanvas.renderMode == RenderMode.WorldSpace) return;
+            float scale = Mathf.Max(0.01f, canvas.rootCanvas.scaleFactor);
+            float fit = Mathf.Min(Screen.height > Screen.width ? float.PositiveInfinity : 1f,
+                Mathf.Max(1, Screen.safeArea.width / scale - 40) / Mathf.Max(1, rect.rect.width),
+                Mathf.Max(1, Screen.safeArea.height / scale - 40) / Mathf.Max(1, rect.rect.height));
+            rect.localScale = Vector3.one * fit;
+            MainMenuController.ClampPanelToParent(rect, 20);
         }
 
         private void OpenOverviewPanel()
@@ -181,6 +213,7 @@ namespace VillaDelChef.UI
                     if (btnTxt != null) btnTxt.text = "CONTRATAR AYUDANTE";
                 }
             }
+            if (currentHelperPreview != null) currentHelperPreview.enabled = currentHelperPreview.sprite != null;
         }
 
         private void SetCurrentHelperOutfit(CharacterOutfit outfit)
@@ -270,6 +303,7 @@ namespace VillaDelChef.UI
             // Limpiar hijos previos
             for (int i = friendsGridContainer.childCount - 1; i >= 0; i--)
             {
+                friendsGridContainer.GetChild(i).gameObject.SetActive(false);
                 Destroy(friendsGridContainer.GetChild(i).gameObject);
             }
 
@@ -333,6 +367,7 @@ namespace VillaDelChef.UI
                 if (selectOutfitWhiteBtn != null) selectOutfitWhiteBtn.interactable = false;
                 if (confirmSelectionBtn != null) confirmSelectionBtn.interactable = false;
             }
+            if (selectionPreviewImage != null) selectionPreviewImage.enabled = selectionPreviewImage.sprite != null;
         }
 
         private void OnConfirmSelectionClicked()
@@ -383,7 +418,7 @@ namespace VillaDelChef.UI
 
         private void CreateFallbackMenuUI()
         {
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            Canvas canvas = FindInterfaceCanvas();
             if (canvas == null) return;
 
             GameObject root = new GameObject("StaffMenu_Fallback");
@@ -410,10 +445,8 @@ namespace VillaDelChef.UI
             titleGO.transform.SetParent(overviewPanel.transform, false);
             Text titleTxt = titleGO.AddComponent<Text>();
             titleTxt.text = "<b>PERSONAL Y EQUIPO DE COCINA</b>";
-            titleTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            titleTxt.fontSize = 20;
+            UIFontHelper.ApplyCozyStyle(titleTxt, 20, new Color(1f, 0.85f, 0.3f), true);
             titleTxt.alignment = TextAnchor.MiddleCenter;
-            titleTxt.color = new Color(1f, 0.85f, 0.3f);
             RectTransform titleRT = titleGO.GetComponent<RectTransform>();
             titleRT.anchoredPosition = new Vector2(0f, 170f);
             titleRT.sizeDelta = new Vector2(500, 40);
@@ -431,10 +464,9 @@ namespace VillaDelChef.UI
             GameObject nameGO = new GameObject("Name");
             nameGO.transform.SetParent(overviewPanel.transform, false);
             currentHelperNameText = nameGO.AddComponent<Text>();
-            currentHelperNameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            currentHelperNameText.fontSize = 22;
+            currentHelperNameText.text = "";
+            UIFontHelper.ApplyCozyStyle(currentHelperNameText, 22, Color.white, true);
             currentHelperNameText.alignment = TextAnchor.MiddleLeft;
-            currentHelperNameText.color = Color.white;
             RectTransform nRT = nameGO.GetComponent<RectTransform>();
             nRT.anchoredPosition = new Vector2(80f, 60f);
             nRT.sizeDelta = new Vector2(280, 40);
@@ -443,10 +475,9 @@ namespace VillaDelChef.UI
             GameObject statGO = new GameObject("Status");
             statGO.transform.SetParent(overviewPanel.transform, false);
             currentHelperStatusText = statGO.AddComponent<Text>();
-            currentHelperStatusText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            currentHelperStatusText.fontSize = 15;
+            currentHelperStatusText.text = "";
+            UIFontHelper.ApplyCozyStyle(currentHelperStatusText, 15, new Color(0.85f, 0.88f, 0.92f), true);
             currentHelperStatusText.alignment = TextAnchor.MiddleLeft;
-            currentHelperStatusText.color = new Color(0.8f, 0.8f, 0.8f);
             RectTransform stRT = statGO.GetComponent<RectTransform>();
             stRT.anchoredPosition = new Vector2(80f, 10f);
             stRT.sizeDelta = new Vector2(280, 50);
@@ -464,7 +495,7 @@ namespace VillaDelChef.UI
             dismissHelperBtn = CreateButton(overviewPanel.transform, new Vector2(120f, -120f), new Vector2(160, 45), "RETIRAR", new Color(0.75f, 0.25f, 0.25f));
 
             // Close Btn
-            closeBtn = CreateButton(overviewPanel.transform, new Vector2(260f, 175f), new Vector2(40, 40), "X", new Color(0.4f, 0.4f, 0.4f));
+            closeBtn = CreateButton(overviewPanel.transform, new Vector2(260f, 175f), new Vector2(40, 40), "✕", new Color(0.4f, 0.4f, 0.4f));
 
             // Selection Panel
             selectionPanel = new GameObject("SelectionPanel");
@@ -476,10 +507,8 @@ namespace VillaDelChef.UI
             selTitle.transform.SetParent(selectionPanel.transform, false);
             Text sTitleTxt = selTitle.AddComponent<Text>();
             sTitleTxt.text = "<b>SELECCIONA UN AMIGO DE LA VILLA</b>";
-            sTitleTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            sTitleTxt.fontSize = 18;
+            UIFontHelper.ApplyCozyStyle(sTitleTxt, 18, Color.white, true);
             sTitleTxt.alignment = TextAnchor.MiddleCenter;
-            sTitleTxt.color = Color.white;
             RectTransform sTitleRT = selTitle.GetComponent<RectTransform>();
             sTitleRT.anchoredPosition = new Vector2(0f, 170f);
             sTitleRT.sizeDelta = new Vector2(450, 35);
@@ -491,11 +520,28 @@ namespace VillaDelChef.UI
             RectTransform gridRT = gridGO.AddComponent<RectTransform>();
             gridRT.anchoredPosition = new Vector2(-90f, 10f);
             gridRT.sizeDelta = new Vector2(360, 240);
-            GridLayoutGroup glg = gridGO.AddComponent<GridLayoutGroup>();
+            gridGO.AddComponent<RectMask2D>();
+            ScrollRect friendScroll = gridGO.AddComponent<ScrollRect>();
+            friendScroll.horizontal = false;
+            friendScroll.vertical = true;
+            friendScroll.scrollSensitivity = 30;
+            friendScroll.viewport = gridRT;
+            GameObject gridContent = new GameObject("FriendsContent", typeof(RectTransform));
+            gridContent.transform.SetParent(gridGO.transform, false);
+            RectTransform contentRT = gridContent.GetComponent<RectTransform>();
+            contentRT.anchorMin = new Vector2(0, 1);
+            contentRT.anchorMax = Vector2.one;
+            contentRT.pivot = new Vector2(0.5f, 1);
+            contentRT.sizeDelta = Vector2.zero;
+            friendsGridContainer = contentRT;
+            friendScroll.content = contentRT;
+            GridLayoutGroup glg = gridContent.AddComponent<GridLayoutGroup>();
             glg.cellSize = new Vector2(100, 110);
             glg.spacing = new Vector2(10, 10);
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             glg.constraintCount = 3;
+            ContentSizeFitter fitter = gridContent.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             // Selection Preview & Details
             GameObject sPrevGO = new GameObject("SelPreview");
@@ -509,10 +555,9 @@ namespace VillaDelChef.UI
             GameObject sNameGO = new GameObject("SelName");
             sNameGO.transform.SetParent(selectionPanel.transform, false);
             selectionNameText = sNameGO.AddComponent<Text>();
-            selectionNameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            selectionNameText.fontSize = 16;
+            selectionNameText.text = "";
+            UIFontHelper.ApplyCozyStyle(selectionNameText, 16, Color.white, true);
             selectionNameText.alignment = TextAnchor.MiddleCenter;
-            selectionNameText.color = Color.white;
             RectTransform snRT = sNameGO.GetComponent<RectTransform>();
             snRT.anchoredPosition = new Vector2(180f, -30f);
             snRT.sizeDelta = new Vector2(160, 30);
@@ -525,6 +570,20 @@ namespace VillaDelChef.UI
             confirmSelectionBtn = CreateButton(selectionPanel.transform, new Vector2(170f, -140f), new Vector2(160, 45), "CONFIRMAR", new Color(0.2f, 0.65f, 0.35f));
             cancelSelectionBtn = CreateButton(selectionPanel.transform, new Vector2(-150f, -140f), new Vector2(140, 45), "VOLVER", new Color(0.5f, 0.5f, 0.5f));
 
+            Sprite frameSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            if (frameSprite != null)
+            {
+                GameObject frame = new GameObject("StaffWoodFrame", typeof(RectTransform), typeof(Image));
+                frame.transform.SetParent(root.transform, false);
+                RectTransform frameRT = frame.GetComponent<RectTransform>();
+                frameRT.anchorMin = Vector2.zero; frameRT.anchorMax = Vector2.one;
+                frameRT.offsetMin = frameRT.offsetMax = Vector2.zero;
+                Image frameImage = frame.GetComponent<Image>();
+                frameImage.sprite = frameSprite; frameImage.type = Image.Type.Sliced;
+                frameImage.fillCenter = false; frameImage.raycastTarget = false;
+                frameImage.pixelsPerUnitMultiplier = canvas.referencePixelsPerUnit / Mathf.Max(1, frameSprite.pixelsPerUnit);
+            }
+
             HookButtons();
             OpenOverviewPanel();
         }
@@ -535,22 +594,34 @@ namespace VillaDelChef.UI
             btnGO.transform.SetParent(parent, false);
             Image img = btnGO.AddComponent<Image>();
             img.color = color;
+            string skin = color.g > color.r + 0.1f ? "ui_button_success_9slice" :
+                (color.r > color.g + 0.1f || text.Length <= 2) ? "ui_button_danger_9slice" :
+                color.r > 0.75f ? "ui_button_primary_9slice" : "ui_button_secondary_9slice";
+            Sprite buttonSprite = Resources.Load<Sprite>("UI/Buttons/" + skin);
+            if (buttonSprite != null)
+            {
+                img.sprite = buttonSprite; img.type = Image.Type.Sliced; img.color = Color.white;
+                img.pixelsPerUnitMultiplier = 100f / Mathf.Max(1, buttonSprite.pixelsPerUnit);
+            }
             Button btn = btnGO.AddComponent<Button>();
             RectTransform rt = btnGO.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
-            rt.sizeDelta = size;
+            rt.sizeDelta = new Vector2(size.x, Mathf.Max(56, size.y));
 
             GameObject tGO = new GameObject("Label");
             tGO.transform.SetParent(btnGO.transform, false);
             Text t = tGO.AddComponent<Text>();
             t.text = text;
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            t.fontSize = 14;
+            UIFontHelper.ApplyCozyStyle(t, 14, Color.white, true);
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = Color.white;
+            t.raycastTarget = false;
             RectTransform trt = tGO.GetComponent<RectTransform>();
-            trt.sizeDelta = size;
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = new Vector2(6, 3);
+            trt.offsetMax = new Vector2(-6, -3);
 
+            UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
             return btn;
         }
     }

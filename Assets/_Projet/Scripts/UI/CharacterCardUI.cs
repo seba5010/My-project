@@ -108,9 +108,10 @@ namespace VillaDelChef.UI
             previewImage.color = isUnavailable ? new Color(0.6f, 0.6f, 0.6f, 0.7f) : Color.white;
 
             nameText.text = character.displayName;
-            nameText.color = isUnavailable ? Color.gray : Color.white;
+            UIFontHelper.ApplyCozyStyle(nameText, 12, isUnavailable ? Color.gray : Color.white, true);
 
             statusText.text = isUnavailable ? "En restaurante" : "";
+            UIFontHelper.ApplyCozyStyle(statusText, 10, new Color(1f, 0.75f, 0.25f), true);
             statusText.gameObject.SetActive(isUnavailable);
 
             selectButton.interactable = !isUnavailable;
@@ -119,6 +120,7 @@ namespace VillaDelChef.UI
             {
                 selectButton.onClick.AddListener(() => onSelected(character));
             }
+            UIFontHelper.SetupButton(selectButton, 1.08f, 0.94f);
 
             IsConfigured = true;
             return true;
@@ -145,11 +147,13 @@ namespace VillaDelChef.UI
             cardRT.sizeDelta = new Vector2(100f, 130f);
 
             Button btn = cardGO.AddComponent<Button>();
+            UIFontHelper.SetupButton(btn, 1.08f, 0.94f);
 
             // Imagen preview
             GameObject iconGO = new GameObject("Icon");
             iconGO.transform.SetParent(cardGO.transform, false);
             Image icon = iconGO.AddComponent<Image>();
+            icon.raycastTarget = false;
             var iconRT = iconGO.GetComponent<RectTransform>();
             iconRT.anchorMin = new Vector2(0.5f, 0.6f);
             iconRT.anchorMax = new Vector2(0.5f, 0.6f);
@@ -159,9 +163,10 @@ namespace VillaDelChef.UI
             GameObject nameGO = new GameObject("Name");
             nameGO.transform.SetParent(cardGO.transform, false);
             Text nameTxt = nameGO.AddComponent<Text>();
-            nameTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            nameTxt.fontSize = 11;
+            nameTxt.text = character.displayName;
+            UIFontHelper.ApplyCozyStyle(nameTxt, 12, Color.white, true);
             nameTxt.alignment = TextAnchor.MiddleCenter;
+            nameTxt.raycastTarget = false;
             var nameRT = nameGO.GetComponent<RectTransform>();
             nameRT.anchorMin = new Vector2(0f, 0.15f);
             nameRT.anchorMax = new Vector2(1f, 0.4f);
@@ -171,10 +176,10 @@ namespace VillaDelChef.UI
             GameObject statusGO = new GameObject("Status");
             statusGO.transform.SetParent(cardGO.transform, false);
             Text statusTxt = statusGO.AddComponent<Text>();
-            statusTxt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            statusTxt.fontSize = 9;
+            statusTxt.text = isUnavailable ? "En restaurante" : "";
+            UIFontHelper.ApplyCozyStyle(statusTxt, 10, new Color(1f, 0.75f, 0.25f), true);
             statusTxt.alignment = TextAnchor.MiddleCenter;
-            statusTxt.color = new Color(0.9f, 0.7f, 0.2f);
+            statusTxt.raycastTarget = false;
             var statusRT = statusGO.GetComponent<RectTransform>();
             statusRT.anchorMin = new Vector2(0f, 0f);
             statusRT.anchorMax = new Vector2(1f, 0.15f);

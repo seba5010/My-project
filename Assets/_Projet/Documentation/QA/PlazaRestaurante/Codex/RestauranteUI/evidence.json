@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS_SCOPED",
+  "unity_version": "6000.6.2f1",
+  "checks": 41,
+  "captures": 16,
+  "runtime_errors": 0,
+  "run_log": "ui-portrait-synced-unity.log",
+  "owned_process_exit_code": 0,
+  "save_isolation": "C:/Users/seba5/AppData/LocalLow/VillaDelChefQA/RestaurantUIQA",
+  "post_test_changes": [
+    {
+      "path": "Assets\\_Projet\\Scripts\\UI\\CropSelectionUI.cs",
+      "tested_sha256": "8fce86908edbed6fed84f3297f166138afc7891df8824618e9e58ac340e8c752",
+      "current_sha256": "4ad3e018d6062e9d2b13e1a4baed42490957a555ac2133e92c71172e45448ca4"
+    },
+    {
+      "path": "Assets\\_Projet\\Scripts\\UI\\KitchenReferenceLayout.cs",
+      "tested_sha256": "771eaa704ba233a76e72f6fb25d22b719115341aa0279f73aa579ca740335d02",
+      "current_sha256": "bbfde3b703d649099e2eff99512f3e7def4dd4d0973c2834930a247fd17ec5de"
+    },
+    {
+      "path": "Assets\\_Projet\\Scripts\\UI\\MainMenu\\MainMenuJuiceController.cs",
+      "tested_sha256": "4ec41048681f0f408cb71aa2bed4a5da41e30662755611802d58017ae01ccb14",
+      "current_sha256": "06112e6b688663616f91118bfa96426fe467aeb25ba85576eabc540cd9d6c513"
+    }
+  ],
+  "post_test_review": "Three external changes reviewed statically, without another visual run: CropSelectionUI removes an unused local Font; KitchenReferenceLayout uses existing GetCozyFont/SetupButton; MainMenuJuiceController uses existing GetCozyFont in two places. Full PASS41 applies to the captured snapshot. The four Codex UI files match that snapshot.",
+  "limits": [
+    "Unity Search indexer exception occurs before runtime error collection; not repaired by this task.",
+    "GameView desktop/portrait, not an Android/iOS device build.",
+    "Rendered captures temporarily map overlay canvases to the actual game camera.",
+    "HUD panels opened/captured; no full economy/cooking/save regression.",
+    "Some ambient menu Friends appear cropped; external follow-up assigned."
+  ]
+}

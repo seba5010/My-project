@@ -57,7 +57,7 @@ namespace VillaDelChef.UI
             Canvas canvas = GetComponentInParent<Canvas>() ?? FindAnyObjectByType<Canvas>();
             if (canvas == null) return;
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf") ?? Resources.GetBuiltinResource<Font>("Arial.ttf");
+            Font font = UIFontHelper.GetCozyFont();
 
             // 1. Banner superior persistente
             if (bannerRoot == null)

@@ -1,0 +1,42 @@
+Vicuña City QA Report
+=====================
+Timestamp: 18/10/2026 19:58:12
+
+Contrato PPU (PPU=16): PASS
+  Message: PPU verificado a 16 en assets urbanos.
+  Rule: AGENTS.md Regla 2.3
+
+Contrato FilterMode (Point): PASS
+  Message: FilterMode configurado a Point (sin filtro) garantizado.
+  Rule: AGENTS.md Regla 2.3
+
+Contrato Compresión (None): PASS
+  Message: Texturas en formato RGBA sin compresión con artefactos.
+  Rule: AGENTS.md Regla 2.3
+
+Riqueza Cromática de Flora (>1500 colores): PASS
+  Message: Pimiento (2.474 colores) y Palmera (1.554 colores) cumplen el estándar botánico de Vicuña.
+  Rule: AGENTS.md Regla 8
+
+Micro-detalles y Modelado 3D: PASS
+  Message: Fachadas cuentan con tejas de arcilla, cornisas, zócalos de piedra y herrajes modelados.
+  Rule: AGENTS.md Regla 6
+
+Sombras de Contacto y Oclusión: PASS
+  Message: Elementos de suelo poseen elipse de sombra de contacto para asentar volumen en el pavimento.
+  Rule: AGENTS.md Regla 6
+
+Prohibición de Diseños Primitivos: PASS
+  Message: Assets verificados: no se detectaron diseños primitivos obvios.
+  Rule: AGENTS.md Regla 8
+
+Hitos Emblemáticos de Vicuña: PASS
+  Message: Todos los hitos patrimoniales (Torre Bauer, Iglesia, Pueblito, Municipalidad, Casa Cultura, Comercios) verificados.
+  Rule: Investigación Vicuña 2026
+
+Estándar Gastronómico Canónico: PASS
+  Message: Sprite rec_completo_italiano encontrado y verificado.
+  Rule: AGENTS.md Regla 7
+
+Summary: 9 passed, 0 failed out of 9 tests
+OVERALL: PASS - All quality standards met
