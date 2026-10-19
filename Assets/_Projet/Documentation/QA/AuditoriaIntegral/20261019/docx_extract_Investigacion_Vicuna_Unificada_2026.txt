@@ -1,0 +1,53 @@
+﻿
+Vicuña y la Plaza Gabriela Mistral
+Investigación territorial y desarrollo por etapas para Villa del Chef
+Edición unificada corregida al 16 de octubre de 2026
+Villa del Chef se desarrolla por etapas. La etapa actual se concentra en construir y completar la cocina y el restaurante en una sola cuadra, con proveedores vecinos. El restaurante se plantea frente a la Plaza Gabriela Mistral, con puestos de carne, condimentos y otros insumos a los lados. La investigación y la vista desde arriba de la plaza orientan ese entorno contemporáneo de Vicuña en 2026. El mundo abierto se abordará después de consolidar la cocina. Esta edición retira la distribución de cocina, mesas y colas que se había colocado dentro de la plaza.
+Esta edición unifica los tres documentos aportados, elimina repeticiones e integra el contenido útil con la investigación actual para que una IA de desarrollo pueda construir una escena reconocible. Reúne hechos con referencias, fotografías documentales, mapas geográficos y propuestas de adaptación que se identifican expresamente como diseño de juego.
+Dato de referencia
+Definición para el proyecto
+Lugar
+Plaza Gabriela Mistral de Vicuña, provincia de Elqui, Región de Coquimbo, Chile.
+Centro aproximado
+30.0340° S, 70.7127° O. Referencia WGS84 de la plaza, no punto topográfico de obra. [R10]
+Bordes
+Gabriela Mistral al norte; Arturo Prat al este; Chacabuco al sur; San Martín al oeste.
+Etapa actual
+Restaurante frente a la plaza y proveedores vecinos dentro de una sola cuadra. La fachada y el lado exacto de implantación deben ajustarse al mapa.
+Etapa futura
+Mapa y mundo abierto después de consolidar la cocina. La plaza se documenta en vista cenital como referencia.
+Perspectiva del juego
+Isométrica en 2.5D. Los mapas cenitales sirven para conservar las relaciones espaciales al proyectarlos.
+Alcance temporal
+Información contrastada hasta el 16 de octubre de 2026. Las agendas citadas corresponden a publicaciones de ese año.
+Prioridad de lectura para la IA
+Leer primero el alcance por etapas del capítulo 8 y el encargo del capítulo 9. Para la cocina actual, usar los capítulos 6 y 7. Los capítulos territoriales, sus fotografías y mapas documentan Vicuña para la futura expansión. Las ilustraciones del capítulo 10 sirven para atmósfera y no para ubicar calles o predios.
+
+Cómo usar esta investigación y qué se corrigió
+Los siete capítulos originales se mantienen como base temática. Se corrigen las ubicaciones y las afirmaciones no respaldadas, y se añade un encargo de desarrollo centrado primero en la cocina y después en el futuro mundo abierto. La actualización a 2026 incorpora información publicada ese año; no convierte fotografías históricas ni propuestas gráficas en un levantamiento contemporáneo.
+Tema del original
+Tratamiento en esta actualización
+Juego ubicado en una casona de San Martín
+Se retira la ubicación impuesta. La cocina y el restaurante son el alcance actual, frente a la plaza y con proveedores vecinos. La plaza se documenta en vista cenital y el mundo abierto queda para después.
+Iglesia al sur por Chacabuco
+Se corrige al costado norte, frente a la plaza. El Pueblito de los Artesanos permanece junto a ella en la misma manzana.
+Torre con aguja y veleta
+La fotografía documental guía su silueta, franjas claras y remate almenado. No se conserva una aguja inventada.
+Fuente con surtidores concéntricos
+Se toma como referencia el conjunto de piedra y el rostro de Mistral. El funcionamiento del agua no se presupone.
+Cielos Starlight como norma vigente
+Se distingue el valor del astroturismo de la norma lumínica del Ministerio del Medio Ambiente.
+Asfalto y obras terminadas en 2026
+Se retira la generalización sin un inventario o proyecto que la respalde. Los materiales se definen por sector y referencia.
+PPU y cámara como valores canónicos
+Se reemplazan por un procedimiento de calibración. No se cambia la escala del proyecto sin comprobar sus assets.
+Mapas generados como plano exacto
+La geometría procede de datos cartográficos. La ilustración se conserva únicamente como ambientación.
+Plaza tratada como cocina jugable
+Se elimina la zonificación gastronómica de la plaza. La vista cenital documenta el lugar; el juego actual se concentra en la cocina.
+Tres tipos de contenido
+Hecho documentado: incluye una referencia numerada. Lectura visual: describe lo visible en una fotografía o captura, sin atribuirle medidas o materiales que no demuestra. Propuesta de juego: define una posible adaptación y no afirma que esa instalación o actividad exista realmente en ese punto.
+La plaza principal es distinta de la Plaza Población Gabriela Mistral que aparece más al norte en la cartografía. Tampoco debe confundirse con plazas homónimas de Arica o Santiago. Esta distinción debe conservarse en búsquedas, nombres de escena y documentación.
+
+Documentos integrados y criterio de unificación
+Se compararon los tres archivos completos. Investigacion_Ciudad_de_Vicuna(2).docx e Investigacion_Ciudad_de_Vicuna_Actualizada.docx tienen el mis

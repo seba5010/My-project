@@ -1,0 +1,93 @@
+﻿
+VILLA DEL CHEF
+Documento Maestro de Diseño, Modo de Juego y Metodología Técnica
+Guía exhaustiva para análisis y continuidad con Copilot
+Versión
+1.1
+Fecha
+24-09-2026
+Estado
+Documento de diseño + arquitectura + metodología
+Alcance
+Exhaustivo; sin límite rígido de páginas
+Fuente: decisiones de diseño del propietario + auditoría técnica más reciente del proyecto.
+
+Cómo usar este documento con Copilot
+Regla de uso: este documento debe tratarse como fuente de verdad funcional. Si el código actual contradice una regla de diseño aquí definida, Copilot debe señalar la contradicción antes de modificar, no reinterpretar silenciosamente la intención.
+Índice de contenidos
+1. Propósito y alcance del documento
+2. Resumen ejecutivo del juego
+3. Pilares de diseño
+4. Fantasía del jugador y tono
+5. Flujo de escenas y campaña inicial
+6. Escenario 0: nombre, protagonista y comienzo de la historia
+7. Escenario 1: el primer restaurante
+8. Estado operativo: abrir y cerrar restaurante
+9. Elenco de personajes: principio de identidad única
+10. Convención oficial de vestuario
+11. Regla por rol: Player, Helper y Customer
+12. Pool dinámico de Friends como clientes
+13. CharacterSO frente a CustomerSO
+14. NPC oficiales y comerciantes
+15. Pipeline de arte y spritesheets
+16. Mapeo de animaciones 4×16
+17. Estado técnico actual del sistema de personajes
+18. Escenario intermedio: aparición del primer ayudante
+19. Ciclo de juego principal
+20. Cocina, pedidos y entrega
+21. Mesas, suciedad y servicio
+22. Farming y crafting
+23. Economía, reputación y progresión
+24. Construcción, grid y expansión
+25. UI/UX móvil
+26. Guardado y persistencia
+27. Metodología de arquitectura
+28. Metodología de desarrollo por fases
+29. Metodología de trabajo con Copilot/IA
+30. QA y estrategia de pruebas
+31. Milagros del Chef (Fase futura)
+32. Música, ambiente y personalidades (Fase futura)
+33. Multiplayer, intercambio y Chef VS Chef (Fase futura)
+34. Riesgos principales y decisiones pendientes
+35. Criterios de aceptación de Fase 7
+36. Escenario E2E recomendado para auditoría
+37. Reglas MUST / MUST NOT para Copilot
+38. Estructura de carpetas recomendada
+39. Plantilla de reporte para cada avance
+40. Conclusión y principio rector
+41. Viaje del jugador: de minuto a minuto
+42. Primeros 30 minutos: onboarding progresivo
+43. Máquina de estados del restaurante
+44. Resolución dinámica de roles de CharacterSO
+45. Metodología de spawn de clientes Friends
+46. Metodología de comportamiento de clientes
+47. Sistema de ayudantes y metodología de personal
+48. Pipeline detallado de importación de personajes
+49. Reglas de animación en runtime
+50. Sistema narrativo y datos de diálogo
+51. Metodología de tutoriales y ayudas contextuales
+52. Desbloqueo de recetas y metodología de descubrimiento
+53. Tiendas, abastecimiento e ingredientes
+54. Grafo de crafting y dependencias
+55. Expansión, construcción y progresión espacial
+56. Reputación, satisfacción y feedback
+57. Ritmo de sesión y timers
+58. Accesibilidad y usabilidad
+59. Presupuesto de rendimiento móvil
+60. Save schema, versionado y migraciones
+61. Filosofía de errores y fallbacks
+62. Herramientas Editor y validación de datos
+63. Metodología Git, ramas y commits
+64. Matriz de pruebas funcionales
+65. Definition of Done (DoD) por funcionalidad
+66. Registro de riesgos de producto y tecnología
+67. Roadmap detallado después de Fase 7
+68. Procedimiento operativo recomendado para Copilot
+69. Diccionario de datos funcional
+70. Checklist canónico de reglas no negociables
+1. Propósito y alcance del documento
+Este documento consolida la visión de diseño, el funcionamiento del modo de juego, las reglas de personajes, la arquitectura técnica y la metodología de trabajo de Villa del Chef. Está pensado como fuente de contexto para Copilot u otros agentes de programación, de modo que puedan continuar el proyecto sin reinterpretar reglas ya decididas ni borrar trabajo existente.
+La inspiración emocional es recuperar la sensación de los juegos sociales de restaurante de la infancia, especialmente la idea de construir, cocinar, recibir clientes, progresar y compartir el restaurante con personajes cercanos. Sin embargo, Villa del Chef debe mantener identidad propia: nombres, personajes, arte, interfaces, mapa, sonidos, narrativa, código y sistemas deben ser originales del proyecto.
+La regla central es sencilla: el jugador debe sentir que la historia le pertenece. Elige quién será el protagonista, decide el uniforme con el que trabajará, construye su restaurante, decide cuándo abrir o cerrar, selecciona a un amigo como ayudante y ve al resto de sus amigos visitar el local como clientes con ropa normal. El juego debe crecer desde esa identidad personal hacia progresión, crafting, reputación, expansión, habilidades especiales, ambiente musical y, solo en fases posteriores, funciones sociales o competitivas.
+2. Resumen ejecutivo del juego
+Villa del Chef es un juego 2D móvil de gestión de restaurante, cocina, cultivo, crafting, decoración y progresión social. La 

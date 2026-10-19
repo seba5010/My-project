@@ -1,0 +1,47 @@
+﻿
+VILLA DEL CHEF
+Documento Maestro de Diseño, Narrativa y Sistemas
+Base para desarrollo en Unity, diseño de contenido y asistencia de agentes/copilotos
+Versión ampliada de trabajo — recetas, eventos, diálogos y QA de caja blanca/caja negra
+
+0. Propósito del documento
+Este documento consolida la visión de Villa del Chef para que una persona, un agente de IA, un copiloto de programación o un colaborador pueda comprender el proyecto sin depender de conversaciones previas. Debe interpretarse como una guía de diseño viva: separa las decisiones ya confirmadas de las ideas todavía abiertas y evita que sistemas descartados reaparezcan por accidente.
+La inspiración emocional proviene de juegos de restaurante de la infancia como ChefVille/Chef Town, pero Villa del Chef no busca ser una copia. El objetivo es recuperar la sensación de empezar con un local pequeño, cocinar, atender y crecer, mientras se añaden ideas propias: construcción más libre, personajes seleccionables, vestuario por spritesheet, diálogos chilenos, grupos reales de clientes, Milagros con recarga y fatiga breve, música ambiental vinculada a personalidades, intercambio de recetas, competencias y multijugador futuro.
+La prioridad de cualquier implementación es conservar la identidad propia del proyecto. Cuando exista una duda entre imitar una referencia externa o respetar una regla definida aquí, debe prevalecer la regla de Villa del Chef.
+0.1 Decisiones no negociables actuales
+El jugador comienza con una base simple de restaurante ya construida y funcional; no parte desde un terreno totalmente vacío.
+El restaurante puede abrirse y cerrarse manualmente. Al cerrar, dejan de entrar nuevos clientes, pero quienes ya están dentro terminan su comida, esperan su plato, pagan y se retiran con normalidad.
+Los clientes llegan solos o en grupos. Un grupo reserva la mesa completa aunque queden sillas vacías.
+No existe barra de energía.
+No existen gemas ni tickets como monedas paralelas.
+El dinero es la moneda económica principal. Nivel y prestigio son progresiones, no monedas premium.
+Los Milagros son habilidades temporales con recarga propia y fatiga corta posterior. La recarga depende de cada Milagro.
+El personaje principal elegido al comenzar la partida queda fijo por ahora. Los ayudantes sí pueden cambiarse.
+Las claves de vestuario internas son rnormal, rnchef y rbchef.
+Los diálogos deben sentirse chilenos y naturales, sin convertir cada frase en una caricatura de modismos.
+La claridad visual de la referencia puede inspirar la interfaz, pero el diseño gráfico final debe ser propio y en pixel art.
+1. Visión general de Villa del Chef
+Villa del Chef es un juego 2D de gestión de restaurante, cocina, construcción libre y progresión de personajes, con una capa social y multijugador proyectada para etapas posteriores. El jugador comienza con un local pequeño en una zona relativamente apartada, suficiente para cocinar y recibir a pocos clientes. Desde ahí puede transformar el espacio en un restaurante grande, especializado y personalizado.
+El corazón del juego es la sensación de evolución. El jugador debe recordar claramente cómo era su local cuando tenía dos mesas y una cocina básica, y comparar esa imagen con un restaurante avanzado lleno de estaciones, empleados, decoración, recetas dominadas y clientes especiales. La progresión debe ser visible en el espacio, no solo en números.
+La experiencia pretende ser acogedora y administrable, pero con momentos de presión. Cocinar, atender y construir deben convivir. El jugador puede concentrarse en decorar, aprender recetas, optimizar el servicio o competir, sin que una sola forma de jugar sea obligatoria.
+1.1 Fantasía principal del jugador
+La fantasía central puede resumirse así: “Junté lo suficiente para abrir mi propio restaurante. Empiezo con poco, aprendo a manejarlo, conozco gente, desbloqueo recetas, construyo mi espacio a mi manera y convierto un local humilde en mi propia Villa del Chef.”
+La historia no necesita una trama dramática compleja para funcionar. Debe acompañar la progresión, presentar mecánicas y dar personalidad a los personajes. El juego debe permitir pausas entre capítulos para que el jugador administre libremente su restaurante.
+1.2 Pilares
+Pilar
+Descripción
+Cocinar
+Elegir estaciones, usar ingredientes, preparar recetas, dominar platos y producir comida para el servicio.
+Atender
+Gestionar grupos de clientes, mesas, espera, pedidos, entrega y satisfacción.
+Construir
+Expandir pisos, muros, salas, cocina, comedor y decoración libremente sobre una grilla.
+Progresar
+Ganar nivel, prestigio, recetas, objetos, estaciones, terrenos y Milagros.
+Personajes
+Elegir protagonista, contratar ayudantes, usar uniformes, personalidades y habilidades.
+Socializar
+Intercambiar recetas, visitar, cooperar o competir en etapas futuras.
+2. Inicio de partida y prólogo
+2.1 Portada
+La portada ya existe como concepto principal. Debe mostrar personajes en miniatura realizando pequeñas animaciones: caminar, saludar, festejar, cocin

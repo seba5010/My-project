@@ -1,0 +1,93 @@
+﻿
+VILLA DEL CHEF — MANUAL DE ARQUITECTURA TÉCNICA Y PIPELINE DEL JUEGOGuía Estructural Integral:Imágenes, Scripts, DTOs, DAOs y Ciclo de Vida de Escenas
+Documento Oficial de Referencia para Desarrolladores y Agentes de IAVersión 1.0 — Octubre 2026 — Repositorio: sebastian123431/villa-del-chef
+[PROPÓSITO ARQUITECTÓNICO] "Este documento establece el orden técnico canónico de Villa del Chef, organizando el ecosistema del juego en 5 capas fundamentales: Assets Visuales (Imágenes), Módulos de Código (Scripts), Modelos de Transferencia de Datos (DTOs), Capa de Acceso y Persistencia (DAOs / ScriptableObjects) y el Ciclo de Vida de Escenas en Unity."
+1. Estructura y Pipeline de Assets Visuales (Imágenes)
+Todo el arte gráfico de Villa del Chef reside estrictamente en Assets/_Projet/Art/. Cada archivo debe cumplir con los contratos técnicos de importación: TextureType = Sprite (2D and UI), SpriteMode = Single o Multiple, Filter Mode = Point (no filter) y Compression = None.
+Categoría
+Subcarpeta
+PPU Canónico
+Convención y Estándar
+Personajes (Characters)
+Art/Characters/Friends/Art/Characters/Specialists/
+PPU 100
+Spritesheets 4x16 de 64 frames (Friends) y Especialistas Chibi (7 NPCs).
+Construcción (Construction)
+Art/Construction/Floors/Art/Construction/Walls/
+PPU 16
+Baldosas y parquet modulares 16x16 / 32x32. Muros con volumen y zócalos.
+Entorno Urbano (Environment)
+Art/Environment/Decorations/Art/Environment/Tiles/
+PPU 16
+Hitos de Vicuña: Torre Bauer (64x128), Schinus molle HD (64x96), Adoquines.
+Alimentos y Recetas (Food)
+Art/Food/Ingredients/Art/Food/PreparedDishes/Art/Food/Stages/
+PPU 16
+Estándar Completo Italiano: 64x64 isométrico 3D, vajilla tradicional chilena.
+Mobiliario y Cocina (Furniture)
+Art/Furniture/Kitchen/Art/Furniture/Restaurant/
+Mesas/Sillas: 32Cocina: 16
+Variantes multidireccionales: Frente (0°), Espalda (180°), Perfil (90°/270° flipX).
+Interfaz de Usuario (UI)
+Art/UI/Icons/Art/UI/Frames/Art/UI/Buttons/
+PPU 16/32
+Marcos de madera noble, pergaminos, sellos de cera, sliders criollos y tipografía.
+2. Estructura de Scripts y Dominios de Código (C#)
+El código fuente reside en Assets/_Projet/Scripts/, dividido en 14 módulos de dominio funcional desacoplados:
+Módulo / Namespace
+Clases Principales
+Responsabilidad Arquitectónica
+VillaDelChef.Core
+Bootstrap, GameEvents, BootManager, GameManager
+Punto de entrada, eventos estáticos globales y arranque resiliente sin dependencias.
+VillaDelChef.Building
+GridManager, BuildManager, GridObject, ExpansionSign
+Cuadrícula 2D, colocación, validación de ocupación y rotación visual de muebles.
+VillaDelChef.Cooking
+CookingStation, MicrowaveStation, DishInstance, FoodMotionAnimator
+Ciclo de cocción, fuego vivo, audio térmico, luz de microondas y vapor de platos.
+VillaDelChef.Customers
+CustomerController, CustomerManager, CustomerVisualResolver
+Máquina de estados de comensales: spawn, reserva de mesa, pedido, propina y retirada.
+VillaDelChef.Workers
+WorkerController, WorkerManager
+IA de empleados contratables: transporte de platos al mostrador y servicio en mesas.
+VillaDelChef.Economy
+EconomyManager, MarketUI, FrenzyManager
+Economía de Pesos y Lukas, multiplicadores de hora punta y compras en el mercado.
+VillaDelChef.Farming
+CropPlot, FarmingManager
+Parcelas de cultivo, crecimiento temporal por timestamp UTC, compost y cosecha.
+VillaDelChef.Inventory
+InventoryManager, ItemSlot
+Inventario en memoria, validación de ingredientes y operaciones atómicas Add/Remove.
+VillaDelChef.Progression
+ProgressionManager, RecipeMasteryManager
+Niveles 1-50, curva de XP, estrellas de maestría (1★ a 5★) y bonos de maestría.
+VillaDelChef.Restaurant
+Table, Chair, DeliveryCounter, DoorController
+Lógica de mesas, auto-facing inteligente de sillas, mostrador y puertas vaivén.
+VillaDelChef.PlayerInput
+TouchInputManager, CameraController2D
+Entrada táctil móvil, pinch-to-zoom, paneo y feedback elástico universal.
+VillaDelChef.Save
+SaveManager, SaveData
+DAO de persistencia JSON local, migraciones de versión (v1 a v5) y autosave.
+VillaDelChef.UI
+HUDController, CookStationUI, RecipeBookUI, SafeAreaFitter
+Controladores de interfaz gráfica, modales, alertas y adaptación a notches móviles.
+VillaDelChef.Utilities
+WorldObjectJuice, GridAStarPathfinding
+Juice táctil universal (squash/stretch, vibración) y pathfinding en grilla sin diagonales.
+3. Capa DTO (Data Transfer Objects / Modelos Serializables)
+Los DTOs son estructuras de datos puras [Serializable] ubicadas en SaveData.cs. No contienen lógica de negocio ni dependencias de Unity (MonoBehaviour), permitiendo su serialización a JSON y su transmisión limpia entre subsistemas:
+DTO (Clase Serializable)
+Campos de Datos Principales
+Uso en el Ciclo del Juego
+SaveData (Raíz)
+saveVersion, gold, gems, level, xp, reputation, volumeSettings
+Contenedor global serializado en villadelchef_save.json.
+PlacedFurnitureData
+furnitureID, gridX, gridY, rotationDegrees, isDirty, instanceID
+Transporta muebles y estaciones colocados en la grilla del restaurante.
+CookingStationSaveEntr

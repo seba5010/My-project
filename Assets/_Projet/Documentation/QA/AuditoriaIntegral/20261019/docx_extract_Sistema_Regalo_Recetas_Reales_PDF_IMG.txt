@@ -1,0 +1,47 @@
+﻿
+VILLA DEL CHEF — DOCUMENTO OFICIAL DE DISEÑO Y ARQUITECTURASistema de Regalo Culinario al Jugador:Fichas de Cocina Real en PDF e Imagen al Nivel Máximo de Maestría
+Subtítulo: "De la Pantalla a la Mesa Casera — La Recompensa Tangible que Rompe la Cuarta Pared"Versión: 1.0 — Fecha: Octubre 2026 — Autor: Equipo de Diseño &amp; Antigravity AI
+[DECLARACIÓN DE VISIÓN Y EXPERIENCIA DEL JUGADOR] "Cuando un jugador domina una receta al nivel máximo de 5 estrellas en Villa del Chef, el juego no solo le entrega monedas u oro virtual; le regala una Tarjeta Culinaria Coleccionable en PDF de alta fidelidad o Imagen HD lista para guardar en su teléfono o imprimir, con ingredientes reales, medidas exactas y el paso a paso tradicional chileno para cocinarlo de verdad en su hogar."
+1. Visión y Filosofía de Diseño
+En la gran mayoría de los videojuegos de simulación de restaurantes y agricultura, las recetas culinarias son abstracciones matemáticas: un icono pixel art, una lista de ítems de inventario y un contador numérico de beneficio. Sin embargo, Villa del Chef está profundamente arraigado en la riqueza patrimonial, cultural y gastronómica del Valle del Elqui y de Chile.
+El objetivo de este sistema es transformar el esfuerzo de progresión dentro del juego en un valor tangible para la vida real del comensal-jugador. A través de esta mecánica, el juego premia la dedicación con conocimiento gastronómico real, conectando a la familia y amigos alrededor de una mesa verdadera con platos auténticos chilenos.
+2. Condición de Activación: Maestría Culinaria Nivel 5 (Gran Maestro)
+El sistema de progresión de recetas en Villa del Chef cuenta con 5 estrellas de Maestría Culinaria administradas por RecipeMasteryManager.cs:
+Nivel de Maestría
+Requisito In-Game
+Recompensa del Juego
+★☆☆☆☆ (1 Estrella)
+Cocinar 5 veces el plato
++10% Oro en cada venta del plato.
+★★☆☆☆ (2 Estrellas)
+Cocinar 15 veces el plato
+-5% Tiempo de cocción en estaciones físicas.
+★★★☆☆ (3 Estrellas)
+Cocinar 35 veces el plato
+15% Probabilidad de obtener Porción Extra doble al cocinar.
+★★★★☆ (4 Estrellas)
+Cocinar 75 veces el plato
++20% Reputación y clientes VIP atraídos por la especialidad.
+★★★★★ (5 Estrellas - MÁXIMO)
+Cocinar 150 veces el plato
+GRAN MAESTRO CULINARIO: Desbloqueo del REGALO REAL (Ficha en PDF e Imagen HD).
+3. Estructura Anatómica de la Tarjeta Culinaria Real
+Cada tarjeta generada sigue un estándar estético premium vintage que recuerda a los libros de cocina tradicionales de casona chilena y a las libretas de recetas familiares heredadas entre generaciones, integrando:
+• A. Encabezado Oficial y Sello de Certificación: Rótulo superior con tipografía artesanal 'Villa del Chef — Recetario Patrimonial del Valle de Elqui'. Acompañado de un Sello de Cera Rojo o Medallón Dorado de 'Chef Gran Maestro Certificado', indicando el nombre de la villa del jugador y la fecha exacta del hito.
+• B. Ilustración Pixel Art Canónica HD (64x64 Isométrica 3D): El sprite culinario oficial enmarcado con ribetes de madera noble o filetes dorados, exhibiendo la vajilla criolla tradicional (ej. paila de greda vidriada para cazuelas y pasteles, canastilla con papel mantequilla a cuadros para completos y sándwiches, o tabla artesanal de roble).
+• C. Ficha Técnica de Cocina Doméstica: Tiempo total de preparación en minutos, porciones reales (ej. 4 personas), nivel de dificultad casera (Fácil / Medio / Tradicional) y breve reseña histórica o anécdota cultural elquina.
+• D. Lista de Ingredientes del Mundo Real: Ingredientes de compra cotidiana con medidas domésticas exactas (gramos, tazas, cucharaditas, unidades), eliminando la jerga abstracta del juego para facilitar la compra en cualquier almacén o feria libre.
+• E. Paso a Paso Culinario Ilustrado: Instrucciones numeradas, redactadas en un tono cálido, claro y accesible para todo público, desde cocineros principiantes hasta chefs experimentados.
+• F. 'El Secreto del Chef de Vicuña' (Tips Tradicionales): Consejo culinario clave que eleva la preparación casera al estándar de restaurante tradicional (ej. templar el tomate a temperatura ambiente, tostar suavemente la chancaca, sellar la carne en manteca o incorporar hojas de albahaca fresca en el puré de choclo).
+• G. Código QR Interactivo: Código QR inserto en la esquina inferior que permite escanear la receta para abrir su versión vectorizada, compartirla por redes sociales o visitar el portal de la comunidad de Villa del Chef.
+4. Catálogo Inicial de Recetas Reales Adaptadas al Hogar
+A continuación se presenta el desglose técnico y gastronómico de las 3 primeras recetas insignia del catálogo real:
+4.1 Ficha Insignia: Completo Italiano Tradicional
+Parámetro
+Detalle Gastronómico Real
+Tiempo &amp; Porciones
+20 minutos | 4 porciones (4 completos grandes)
+Dificultad
+Fácil (Apto para toda la familia)
+Ingredientes Reales
+• 4 panes de completo (o marraquetas frescas crujientes)• 4 vienesas tradicionales de buena calidad• 2 paltas Hass maduras molidas con 1 cdta de sal y 1 cdta de aceite vegetal• 2
