@@ -1,0 +1,121 @@
+{
+  "fecha_utc": "2026-10-19T07:01:08Z",
+  "baseline_sha": "91d471121462fa263889e31c4a6cc24ad090fa3b",
+  "alcance": "estatico_sin_unity",
+  "checks": [
+    {
+      "id": "F0-01",
+      "nombre": "JSON valido y compatible (esquema, SHA, 40 historias, campos requeridos)",
+      "estado": "PASS",
+      "detalle": "JSON valido (parser estricto Python + ConvertFrom-Json de PowerShell 5.1; sin claves duplicadas). schema_version='1.0' (string en JSON), repo_main_sha=91d471121462fa263889e31c4a6cc24ad090fa3b (== baseline de mision y == github_baseline_sha del manifiesto; HEAD avanzo a 73947249 durante la auditoria, ver nota_concurrencia). stories=40; chapter_index 1..40; actos I..VIII (5 por acto). 0/40 campos requeridos vacios (story_id, title, recipe.recipe_id, narrative.dialogue_order, narrative.dialogue_success). Observacion para turno Unity: 'schema_version' es string JSON y el DTO C# StoryRecipePack40.schema_version es int; confirmar tolerancia de JsonUtility (TryLoad lanzaria carga fallida si JsonUtility no lo acepta)."
+    },
+    {
+      "id": "F0-02",
+      "nombre": "IDs unicos y formato (40 story_id vdc_story_###, 40 recipe_id, sin reuso de quest_)",
+      "estado": "PASS",
+      "detalle": "40/40 story_id unicos con formato ^vdc_story_\\d{3}$ (0 invalidos); 40/40 recipe_id unicos; 0 solape con los 32 questID reales de Assets/_Projet/Resources/Quests (incluye quest_amelia_01..03, quest_bruno_01..03); ningun ID del paquete usa patron 'quest_'. Grep 'vdc_story_' en Assets/_Projet: al abrir la auditoria NO existia; durante la auditoria otro subagente importo Resources/Narrative/historias_40_datos.json (SHA identico al staging) y es la unica ocurrencia actual (40). No habia IDs vdc_story_ previos en el producto."
+    },
+    {
+      "id": "F0-03",
+      "nombre": "40 recetas existen como RecipeSO en Resources/Recipes",
+      "estado": "PASS",
+      "detalle": "40/40 recetas existen como RecipeSO .asset en Assets/_Projet/Resources/Recipes (busqueda recursiva; 0 faltantes). Cruce positivo con inventario_recetas.json (108 recetas) y con el disco."
+    },
+    {
+      "id": "F0-04",
+      "nombre": "Coherencia de campos por episodio vs RecipeSO real (nivel/tiempo/precio/estacion)",
+      "estado": "PASS",
+      "detalle": "0 discrepancias en unlock_level / base_cook_seconds / sell_price_in_game / required_station para 40/40 contra inventario_recetas.json (fuente primaria). Muestra directa en YAML de 6 .asset (rec_ensalada_chilena, rec_lemon_pie, rec_asado_parrillero, rec_completo_italiano, rec_empanada_pino, rec_empanada_queso): cookTimeSeconds, sellPrice, unlockLevel y requiredStation coinciden 100% con inventario y con el JSON de historias."
+    },
+    {
+      "id": "F0-05",
+      "nombre": "Todas son platos finales (outputIngredient == null)",
+      "estado": "PASS",
+      "detalle": "40/40 son platos finales: inventario con outputFid=0 y outputID=null en los 40; los 40 .asset no contienen la linea 'outputIngredient' (ausente = null en YAML; verificado byte a byte en los 40 archivos). 0 recetas prep_ entre las 40."
+    },
+    {
+      "id": "F0-06",
+      "nombre": "Arte: sprite del SO y dish_art_path existentes; 64x64",
+      "estado": "WARN",
+      "detalle": "0/40 sin sprite: finishedDishSprite e icon resuelven a PNG existentes en 40/40. 1/40 no-64x64 (WARN): vdc_story_030 rec_leche_asada usa rec_leche_asada.png de 32x32 en icon y finishedDishSprite, aunque existe la version 64x64 rec_leche_asada_dish.png (la del manifiesto/CSV) sin referenciar. dish_art_path del JSON/manifiesto: 40/40 existen y son 64x64. Contexto: rec_leche_asada estaba en los 14 no-64x64 globales de la auditoria previa; los otros 13 no estan entre estas 40. Nota informativa: en 30/40 pares el PNG del SO (sin sufijo _dish) y el del manifiesto (_dish) son archivos distintos; en 26 de esos 30 pares el contenido es identico por SHA-256 y en 4 difiere (rec_completo_italiano, rec_mote_huesillos, rec_leche_asada, rec_ramen); ambos archivos existen en todos los casos."
+    },
+    {
+      "id": "F0-07",
+      "nombre": "Caso rec_asado_parrillero: GUID de sprite/icon resueltos contra .meta",
+      "estado": "PASS",
+      "detalle": "Todos los GUID de icon/sprite del asset resuelven a .meta EXISTENTE en Assets/_Projet y sin duplicados: icon + finishedDishSprite = 68ac6fd85905e6822634d77bdfb4053e -> Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_asado_parrillero.png.meta; cookingPhaseSprite = fc74016dc0625ed8a07204691e294e15 -> Assets/_Projet/Art/Food/InUse/CookingPhases/prep_asado_parrillero.png.meta; m_Script = bcc47e58370a07246913a8a2844398a1 -> Assets/_Projet/Scripts/ScriptableObjects/RecipeSO.cs.meta. Los 4 GUID de ingredientes resuelven a ing_vacuno_asado / ing_cerdo_asado / ing_bacon / ing_papa_asada; el GUID de la nota del manifiesto b730c0d45e6f7a8b0c9d8e7f6a5b4c32 resuelve a Assets/_Projet/Resources/Ingredients/ing_pebre.asset.meta (ingredientID ing_pebre, trackeado en git y sin modificaciones). 0 GUID sin meta -> NO se activa BLOQUEADO. La confirmacion de carga en Unity (Missing/no-Missing) queda en PENDIENTE_UNITY."
+    },
+    {
+      "id": "F0-08",
+      "nombre": "Ingredientes de los 40 episodios existen en el catalogo real",
+      "estado": "WARN",
+      "detalle": "141 referencias de ingredientes; 60 IDs unicos; 59/60 existen en el catalogo real (130 .asset en Resources/Ingredients, todos con ingredientID). Unica excepcion (WARN): vdc_story_008 rec_asado_parrillero usa el ID placeholder 'GUID_b730c0d45e6f7a8b0c9d8e7f6a5b4c32' con needs_guid_review=true (es el unico needs_guid_review=true de los 40). Ese GUID corresponde a ing_pebre (Pebre Chileno Tradicional); el RecipeSO referencia exactamente ese GUID, por lo que es la unica diferencia de equivalencia ingredientes JSON-vs-SO (placeholder vs ing_pebre)."
+    },
+    {
+      "id": "F0-09",
+      "nombre": "Consistencia manifiesto / CSV / JSON",
+      "estado": "PASS",
+      "detalle": "Manifiesto 40 filas, CSV 40 filas, JSON 40 entradas; story_id y recipe_id identicos en las 3 fuentes; 0 discrepancias en station/nivel/tiempo/precio/sprite/ingredientes/recipe_so entre manifiesto, CSV y JSON; los 40 rec_ aparecen en la tabla rapida del .md (VILLA_DEL_CHEF_40_HISTORIAS_Y_RECETAS.md)."
+    },
+    {
+      "id": "F0-10",
+      "nombre": "Modulo C# y JSON presentes y coherentes (aditivo, ResourcePath)",
+      "estado": "PASS",
+      "detalle": "Los 3 .cs y el JSON del paquete existen en staging; StoryRecipeCatalog40.cs declara ResourcePath=='Narrative/historias_40_datos'; menu 'Tools/Villa del Chef/Validar 40 historias y recetas' y clase VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests presentes. Codigo aditivo confirmado: sin referencias a SaveData/SaveManager, sin Timer/Coroutine/IEnumerator/InvokeRepeating/Update/Start y sin MonoBehaviour en los 3 .cs. Durante la auditoria otro subagente ya copio el modulo a Assets/_Projet (Scripts/StoryEpisodes, Scripts/Core/Editor, Resources/Narrative) con SHA-256 identicos al staging (4/4 archivos). El subagente S1 reporto compilacion estatica OK (dotnet build de Assembly-CSharp y Assembly-CSharp-Editor, 0 errores/0 advertencias; evidencia en build_runtime.txt y build_editor.txt de esta misma carpeta); la validacion en Unity real (Test Runner, consola, Play Mode) queda en PENDIENTE_UNITY."
+    }
+  ],
+  "resumen": {
+    "pass": 8,
+    "fail": 0,
+    "warn": 2,
+    "bloqueado": 0
+  },
+  "pendiente_unity": [
+    {
+      "id": "U-01",
+      "nombre": "Menu 'Tools > Villa del Chef > Validar 40 historias y recetas' (StoryRecipeCatalog40Validator)",
+      "estado": "BLOQUEADO",
+      "detalle": "Requiere turno Unity. El validador ya esta copiado en Assets/_Projet/Scripts/Core/Editor/. Debe reportar 0 errores y contabilizar sus advertencias internas."
+    },
+    {
+      "id": "U-02",
+      "nombre": "EditMode: VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests (2 tests)",
+      "estado": "BLOQUEADO",
+      "detalle": "Requiere Test Runner en Unity. Cubre 40 IDs unicos y resolucion de las 40 RecipeSO con outputIngredient null."
+    },
+    {
+      "id": "U-03",
+      "nombre": "Play Mode posterior (F1: episodios 001-003 con comanda/paciencia, dialogo, servicio/cobro/abandono)",
+      "estado": "BLOQUEADO",
+      "detalle": "Fuera del alcance F0; no ejecutable sin Unity. Referencia: PROMPT_MAESTRO_AGENTES.md fase F1."
+    },
+    {
+      "id": "U-04",
+      "nombre": "Observacion de compatibilidad JsonUtility: schema_version string '1.0' vs campo C# int",
+      "estado": "BLOQUEADO",
+      "detalle": "No verificable estaticamente. Si JsonUtility no acepta el string, StoryRecipeCatalog40.TryLoad() fallaria y el menu/EditMode lo evidenciarian. No corregido por esta auditoria (prohibido modificar el paquete)."
+    },
+    {
+      "id": "U-05",
+      "nombre": "Confirmacion en Unity de referencia sin Missing: rec_asado_parrillero -> ing_pebre (b730c0d...)",
+      "estado": "BLOQUEADO",
+      "detalle": "Estaticamente el GUID resuelve a ing_pebre.asset.meta; confirmar en Inspector/menu que la carga real de Unity no marca Missing."
+    }
+  ],
+  "veredicto": "PASS_ESTATICO",
+  "veredicto_detalle": "fail=0, bloqueado=0; 2 advertencias no bloqueantes (F0-06 rec_leche_asada 32x32 y F0-08 placeholder GUID_b730...). Quedan exclusivamente los pendientes del turno Unity (U-01..U-05).",
+  "nota_concurrencia": "Auditoria iniciada contra baseline 91d471121462fa263889e31c4a6cc24ad090fa3b. Durante la auditoria otro subagente importo el modulo (JSON + 3 .cs) a Assets/_Projet y la direccion commiteo el paquete _Drop completo en 739472496331be6a42044ddc3294b0fa9d6134ae (HEAD posterior). El staging _Drop no cambio: los 4 archivos importados son byte-identicos al staging (SHA-256), que se uso como autoridad de contenido. Los checks F0 se realizaron sobre el producto existente en el baseline y esta importacion concurrente.",
+  "hashes_fuentes": {
+    "historias_40_datos.json_staging_sha256": "8e23f53e57e5032ae667b0e0cc0aefe1306f0c7a77e3ce8d6fae31519a3f0c8c",
+    "historias_40_datos.json_IMPORTAR_EN_UNITY_sha256": "8e23f53e57e5032ae667b0e0cc0aefe1306f0c7a77e3ce8d6fae31519a3f0c8c",
+    "historias_40_datos.json_Assets_Projet_sha256": "8e23f53e57e5032ae667b0e0cc0aefe1306f0c7a77e3ce8d6fae31519a3f0c8c",
+    "MANIFIESTO_ASSETS_RECETAS_40.json_sha256": "ead80ffb699f6e9aa274e4864ec95f4fb16743262f83fe088cba120b327b2652",
+    "TRAZABILIDAD_40_HISTORIAS.csv_sha256": "9bbcc17243e833fab425c9a6dc36d10381359e2edc30fb35a90bb8b198dd3f8a",
+    "nota": "Las 3 copias del JSON (staging, IMPORTAR_EN_UNITY y Assets/_Projet/Resources/Narrative) son byte-identicas."
+  },
+  "evidencia_auxiliar": {
+    "informe": "Assets/_Projet/Documentation/QA/Story40/OpenCode/20261019/informe_auditoria_estatica_f0.md",
+    "inventario_previo_usado": "Assets/_Projet/Documentation/QA/Data/OpenCode/20261019/inventario_recetas.json",
+    "nota": "Auditoria de solo lectura; el producto (recetas, ingredientes, arte, paquete _Drop) no fue modificado."
+  }
+}

@@ -15,7 +15,7 @@
 - **`DOCUMENTED`**: hecho, flag o flujo verificable en el repositorio (se cita la fuente). Un hecho `DOCUMENTED` puede respaldar un texto `FICTION`; nunca al revés.
 - Todo el contenido es **authored**: se prohíbe generarlo con IA en runtime (§4.1 del documento de pedidos; regla 4 del documento de expansión).
 - Variables entre llaves se reemplazan al mostrar con datos reales de la partida (`{recipeName}`, `{tableLabel}`; `{playerName}` queda `PENDIENTE_CONFIRMAR`). Cada pieza indica su `requirementID` y su condición de disparo.
-- IDs propios con prefijo `vc_`: no se reutilizan `quest_<comerciante>_01..03` ni `vdc_story_###`, no se renombran assets y no se nombres a Friends reales (`worker_helper` / `npc_tomas` quedan fuera de este paquete).
+- IDs propios con prefijo `vc_`: no se reutilizan `quest_<comerciante>_01..03` ni `vdc_story_###`, no se renombran assets y no se usan nombres de Friends reales (`worker_helper` / `npc_tomas` quedan fuera de este paquete).
 - Los clientes ficticios no llevan biografía de Friends ni datos personales: solo conducta de visita, voz corta y condición. Memoria futura solo por servicio pagado y clave de ficción estable (nunca `GetInstanceID`).
 - Toda pieza es **omitible**, no pausa la simulación ni bloquea cocina/servicio (VC-E06, QA-E19, regla 7 del paquete de 40 historias). Los avisos respetan máximo una activación por umbral, pedido o turno.
 - Recompensas: por defecto solo texto/recuerdo. Cualquier moneda o XP requiere aprobación de balance y se marca `[BALANCE_PENDIENTE]`; nada se otorga dos veces.
@@ -166,9 +166,9 @@ Reglas comunes: IDs nuevos `vc_cross_*`; nunca se reutilizan `quest_<comerciante
 
 ## 5. Doce reseñas del barrio (tablón de reseñas)
 
-Reglas comunes: máximo 3 reseñas por turno, derivadas de tickets finales reales (servidos, abandonados, tiempos) y cerradas con el resumen de turno; autores ficticios; 1–2 líneas cada una; **no** modifican economía, reputación ni maestría, y no se duplican al reabrir (VC-E18, MX-10, `VDC-EXP-002-OC/NV`, HU-017). Con cero pedidos el resumen es válido y no divide por cero (QA-E17).
+Reglas comunes: máximo 3 reseñas por turno, derivadas de tickets finales reales (servidos, abandonados, tiempos) y cerradas con el resumen de turno; autores ficticios; 1–2 líneas cada una; **no** modifican economía, reputación ni maestría, y no se duplican al reabrir (VC-E18, MX-10, `VDC-EXP-002-OC/NV`, HU-017). Con cero pedidos el resumen es válido y no divide por cero (QA-E17). Categoría de cada pieza: `FICTION`.
 
-1. `vc_review_01` — *Un pasante del pasaje (ficticio)*: «La cocina estaba abierta y el aroma salía a la calle; pasé de largo nomás.» — **Condición:** turno con 0 pedidos. **requirementID:** `VC-E18`.
+1. `vc_review_01` — *Un pasante del pasaje (ficticio)*: «La cocina estaba abierta y se veía tranquila; pasé de largo nomás.» — **Condición:** turno con 0 pedidos. **requirementID:** `VC-E18`.
 2. `vc_review_02` — *Vecina del barrio (ficticia)*: «Poco movimiento, pero salí con la guata llena. Bien rico el almuerzo.» — **Condición:** turno con 1–3 pedidos servidos y 0 abandonos. **requirementID:** `VC-E18`.
 3. `vc_review_03` — *Trabajador de la esquina (ficticio)*: «Full el local al mediodía y igual me atendieron al tiro.» — **Condición:** turno con 4 o más pedidos servidos y 0 abandonos. **requirementID:** `VC-E18`.
 4. `vc_review_04` — *Cliente de paso (ficticio)*: «La comida llegó bien, aunque alguien se cansó de esperar. Ojo con las horas peak.» — **Condición:** turno con al menos 1 abandono y 1 servido. **requirementID:** `VC-E18`.
@@ -183,7 +183,7 @@ Reglas comunes: máximo 3 reseñas por turno, derivadas de tickets finales reale
 
 ## 6. Seis mensajes de teléfono (cola local, offline)
 
-Reglas comunes: cola local `deliveryMessages` (propuesta, `PENDIENTE_CONFIRMAR`; requiere ADR) sin simular mensajería real, sin usuarios reales, sin notificaciones persistentes duplicadas y sin bloquear el control (VC-E20, `VDC-PHONE-002`). Cada mensaje es idempotente: se entrega una sola vez por partida.
+Reglas comunes: cola local `deliveryMessages` (propuesta, `PENDIENTE_CONFIRMAR`; requiere ADR) sin simular mensajería real, sin usuarios reales, sin notificaciones persistentes duplicadas y sin bloquear el control (VC-E20, `VDC-PHONE-002`). Cada mensaje es idempotente: se entrega una sola vez por partida. Categoría de cada pieza: `FICTION` (texto authored sobre comerciantes reales).
 
 1. `vc_msg_01` — *Elena*: «Hola, chef. Ya tengo la primera carga del huerto lista. / Pase cuando quiera y armamos el pedido. / Un gusto tenerlos en la cuadra. — Elena» — **Condición:** primera compra registrada en `vendor_elena`. **requirementID:** `VC-E20`.
 2. `vc_msg_02` — *Tomás*: «Buenas, chef. La harina está fresca. / Si se animan a armar una once con Elena, yo pongo el pan. / Avísenme y le damos con la prueba. — Tomás» — **Condición:** `vc_cross_01_once_huerta` disponible (compras verificadas en Elena y Tomás). **requirementID:** `VC-E20`, `VC-E12`.
