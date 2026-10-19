@@ -20,9 +20,63 @@ namespace VillaDelChef.NPC
         private bool isInitialized = false;
         private bool purchaseInProgress = false;
 
+        // Merchant relationship tracking (new)
+        private Dictionary<string, int> merchantRelationships = new Dictionary<string, int>();
+
         private void Start()
         {
             InitializeStockIfNeeded();
+            InitializeMerchantRelationshipsIfNeeded();
+        }
+
+        public void InitializeMerchantRelationshipsIfNeeded()
+        {
+            if (merchantRelationships.Count > 0) return;
+            
+            // Initialize relationships for all 7 merchants to default level 0
+            merchantRelationships["elena"] = 0;
+            merchantRelationships["bruno"] = 0;
+            merchantRelationships["tomas"] = 0;
+            merchantRelationships["marina"] = 0;
+            merchantRelationships["amelia"] = 0;
+            merchantRelationships["lucas"] = 0;
+            merchantRelationships["sofia"] = 0;
+        }
+
+        public int GetMerchantRelationship(string merchantID)
+        {
+            if (merchantRelationships.TryGetValue(merchantID, out int level))
+            {
+                return level;
+            }
+            return 0;
+        }
+
+        public void SetMerchantRelationship(string merchantID, int level)
+        {
+            if (merchantRelationships.ContainsKey(merchantID))
+            {
+                merchantRelationships[merchantID] = Mathf.Clamp(level, 0, 10);
+                GameEvents.TriggerMerchantRelationshipChanged(merchantID, merchantRelationships[merchantID]);
+            }
+        }
+
+        // Method to trigger merchant mission start
+        public void TriggerMerchantMissionStart(string merchantID, string missionID)
+        {
+            GameEvents.TriggerMerchantMissionStarted(merchantID, missionID);
+        }
+
+        // Method to trigger merchant mission completion
+        public void TriggerMerchantMissionCompletion(string merchantID, string missionID)
+        {
+            GameEvents.TriggerMerchantMissionCompleted(merchantID, missionID);
+        }
+
+        // Method to trigger merchant mission progress
+        public void TriggerMerchantMissionProgress(string merchantID, string missionID, int progressPercentage)
+        {
+            GameEvents.TriggerMerchantMissionProgress(merchantID, missionID, progressPercentage);
         }
 
         public void InitializeStockIfNeeded()
@@ -52,7 +106,6 @@ namespace VillaDelChef.NPC
                 SaveToCurrentSave();
             }
         }
-
 
         public void CheckRestock()
         {

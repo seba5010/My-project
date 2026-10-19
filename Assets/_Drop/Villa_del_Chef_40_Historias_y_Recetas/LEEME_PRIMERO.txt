@@ -1,0 +1,21 @@
+VILLA DEL CHEF — 40 HISTORIAS / 40 RECETAS — ACTUALIZADO 19/10/2026
+Repositorio auditado: seba5010/My-project, main 91d471121462fa263889e31c4a6cc24ad090fa3b
+Baseline inicial de escritura: 7325830111d509a66e5badfccd8fa135ececd8fe
+
+Incluye:
+- VILLA_DEL_CHEF_40_HISTORIAS_Y_RECETAS.docx (40 historias completas)
+- VILLA_DEL_CHEF_40_HISTORIAS_Y_RECETAS.md (40 historias y mecánicas)
+- historias_40_datos.json (40 historias estructuradas para autoría)
+- MANIFIESTO_ASSETS_RECETAS_40.json (40 RecipeSO + sprites existentes)
+- ACTUALIZACION_GIT_19_OCT_2026.md (cambios del commit y precauciones)
+- PROMPT_MAESTRO_AGENTES.md (tareas y pruebas)
+- IMPORTAR_EN_UNITY/Assets/_Projet/ (módulo C# aditivo, datos JSON y EditMode tests)
+
+ESTADO REAL:
+- Las 40 historias siguen siendo CONTENIDO PROPUESTO, no misiones activadas.
+- El nuevo código está LISTO PARA IMPORTACIÓN CONTROLADA, pero NO compilado ni probado dentro de Unity.
+- 40 RecipeSO originales, ninguna receta/sprite sobreescrita.
+- No se hicieron commits ni pushes. La dirección requiere reserva y revisión visual antes de integrar.
+- Los PNG privados permanecen en el repositorio, no están copiados en este ZIP.
+- Ejecutar auditoría de Unity desde Tools > Villa del Chef > Validar 40 historias y recetas.
+- No activar automáticamente misiones o recompensas sin aprobar progreso/guardado en backlog.

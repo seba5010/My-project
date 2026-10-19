@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UnityEngine.Object>
+  <class name="CharacterSO" extends="ScriptableObject">
+    <property name="characterID" type="String">amelia</property>
+    <property name="displayName" type="String">Amelia</property>
+    <property name="selectableAsPlayer" type="Bool">False</property>
+    <property name="selectableAsHelper" type="Bool">True</property>
+    <property name="canAppearAsCustomer" type="Bool">True</property>
+    <property name="normalPreview" type="Sprite">Assets/_Projet/Art/Characters/Friends/amelia_rnormal.png</property>
+    <property name="blackChefPreview" type="Sprite">Assets/_Projet/Art/Characters/Friends/amelia_rnchef.png</property>
+    <property name="whiteChefPreview" type="Sprite">Assets/_Projet/Art/Characters/Friends/amelia_rbchef.png</property>
+    <property name="portrait" type="Sprite">Assets/_Projet/Art/Characters/Friends/amelia_portrait.png</property>
+    <property name="normalMovementSprites" type="Array">[empty]</property>
+    <property name="enableChibiMoldFallback" type="Bool">True</property>
+    <property name="usesCustomLayout" type="Bool">False</property>
+    <property name="customActionSequences" type="Array">[empty]</property>
+    <property name="extractionProfile" type="CharacterSpriteExtractionProfile">Assets/_Projet/ScriptableObjects/CharacterSpriteExtractionProfile.asset</property>
+    <property name="ReferenceBodyPixelHeight" type="Float">100</property>
+    <property name="VisualOffset" type="Vector2">0,0</property>
+    <property name="normalAnimator" type="RuntimeAnimatorController">Assets/_Projet/Art/Animations/Characters/amelia_normalController.controller</property>
+    <property name="blackChefAnimator" type="RuntimeAnimatorController">Assets/_Projet/Art/Animations/Characters/amelia_blackChefController.controller</property>
+    <property name="whiteChefAnimator" type="RuntimeAnimatorController">Assets/_Projet/Art/Animations/Characters/amelia_whiteChefController.controller</property>
+    <property name="description" type="String">Hotel Terral & Spa - vende servicios de capacidad y cierre de eventos</property>
+    <property name="selectionVoiceClip" type="AudioClip">Assets/_Projet/Audio/SFX/voice_selection.wav</property>
+    <property name="celebrateVoiceClip" type="AudioClip">Assets/_Projet/Audio/SFX/voice_celebrate.wav</property>
+    <property name="hasStoryArc" type="Bool">False</property>
+    <property name="currentStoryChapter" type="Int">0</property>
+    <property name="isMerchant" type="Bool">True</property>
+    <property name="merchantType" type="Enum">MerchantType.Amelia</property>
+    <property name="relationshipLevel" type="Int">0</property>
+    <property name="preferredAttitude" type="Enum">NarrativeAttitude.Acogedor</property>
+    <property name="relatedQuests" type="Array">["merchant_amelia_01", "merchant_amelia_02"]</property>
+    <property name="dialogueModifiers" type="CharacterDialogueModifiers">Assets/_Projet/ScriptableObjects/CharacterDialogueModifiers/amelia_dialogueModifiers.asset</property>
+  </class>
+</UnityEngine.Object>

@@ -1,0 +1,41 @@
+﻿story_id,titulo,receta_id,nivel,estacion,sprite_path,qa_key,estado,dependencia
+vdc_story_001,La primera ensalada,rec_ensalada_chilena,1,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_ensalada_chilena_dish.png,STORY-001,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_002,Un completo para alcanzar la micro,rec_completo_italiano,1,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_completo_italiano_dish.png,STORY-002,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_003,La empanada prometida,rec_empanada_queso,5,Freidora,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_queso_dish.png,STORY-003,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_004,La pausa de media tarde,rec_ave_palta,3,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_ave_palta_dish.png,STORY-004,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_005,Una mesa para conversar,rec_barros_jarpa,3,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_barros_jarpa_dish.png,STORY-005,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_006,El sándwich de Bruno,rec_barros_luco,4,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_barros_luco_dish.png,STORY-006,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_007,La receta escrita a mano,rec_empanada_pino,6,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_pino_dish.png,STORY-007,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_008,El fuego compartido,rec_asado_parrillero,8,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_asado_parrillero_dish.png,STORY-008,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_009,El sábado de los anticuchos,rec_anticuchos,11,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_anticuchos_dish.png,STORY-009,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_010,Una elección italiana,rec_as_italiano,2,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_as_italiano_dish.png,STORY-010,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_011,La olla de la vecina,rec_charquican,7,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_charquican_dish.png,STORY-011,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_012,Una cazuela para descansar,rec_cazuela_pollo,7,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_pollo_dish.png,STORY-012,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_013,Los ingredientes que alcanzan,rec_carbonada,6,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_carbonada_dish.png,STORY-013,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_014,Pantrucas a fuego lento,rec_pantrucas,9,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_pantrucas_dish.png,STORY-014,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_015,El tomate del verano,rec_tomatican,8,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_tomatican_dish.png,STORY-015,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_016,Las hojas de la huerta,rec_humitas,10,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_humitas_dish.png,STORY-016,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_017,La greda en la mesa,rec_pastel_choclo,10,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_pastel_choclo_dish.png,STORY-017,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_018,La caja de porotos,rec_porotos_granados,8,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_porotos_granados_dish.png,STORY-018,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_019,Una once en pleno invierno,rec_porotos_con_riendas,9,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_porotos_con_riendas_dish.png,STORY-019,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_020,Lo que rinde la olla,rec_lentejas_con_longaniza,10,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_lentejas_con_longaniza_dish.png,STORY-020,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_021,Desde la costa al valle,rec_chupe_de_jaiba,15,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_chupe_de_jaiba_dish.png,STORY-021,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_022,El caldillo esperado,rec_caldillo_de_congrio,13,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_caldillo_de_congrio_dish.png,STORY-022,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_023,La empanada de camino,rec_empanada_mariscos,12,Freidora,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_mariscos_dish.png,STORY-023,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_024,Cambio de planes,rec_empanada_camaron_queso,13,Freidora,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_camaron_queso_dish.png,STORY-024,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_025,Una cazuela al regreso,rec_cazuela,8,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_dish.png,STORY-025,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_026,Un vaso frente a la plaza,rec_mote_huesillos,5,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_mote_huesillos_dish.png,STORY-026,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_027,"Cuando llueve, se conversa",rec_sopaipillas_pasadas,3,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_sopaipillas_pasadas_dish.png,STORY-027,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_028,Roscas para celebrar,rec_roscas,6,Freidora,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_roscas_dish.png,STORY-028,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_029,Una página manchada de leche,rec_arroz_con_leche,4,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_arroz_con_leche_dish.png,STORY-029,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_030,El horno y la calma,rec_leche_asada,5,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_leche_asada_dish.png,STORY-030,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_031,La visita de la feria,rec_burger,1,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/16_burger_dish.png,STORY-031,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_032,"Algo sencillo, bien hecho",rec_hotdog,1,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/56_hotdog_dish.png,STORY-032,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_033,Para compartir en la mesa,rec_fries,1,Freidora,Assets/_Projet/Art/Food/InUse/PreparedDishes/45_frenchfries_dish.png,STORY-033,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_034,Noche de pizza en la Villa,rec_pizza,1,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/82_pizza_dish.png,STORY-034,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_035,La reseña del crítico,rec_steak,1,Parrilla,Assets/_Projet/Art/Food/InUse/PreparedDishes/96_steak_dish.png,STORY-035,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_036,Un sabor que llega de lejos,rec_sushi,1,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/98_sushi_dish.png,STORY-036,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_037,El caldo que reúne,rec_ramen,1,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/87_ramen_dish.png,STORY-037,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_038,Desayuno de otra parte,rec_waffle,1,Cocina,Assets/_Projet/Art/Food/InUse/PreparedDishes/102_waffle_dish.png,STORY-038,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_039,El pie y la primera foto,rec_apple_pie,1,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/06_apple_pie_dish.png,STORY-039,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado
+vdc_story_040,La última página no está en blanco,rec_lemon_pie,1,Horno,Assets/_Projet/Art/Food/InUse/PreparedDishes/64_lemonpie_dish.png,STORY-040,PROPUESTA,VDC-ORD P0; VDC-ATR-002; save aprobado

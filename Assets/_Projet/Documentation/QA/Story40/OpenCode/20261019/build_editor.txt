@@ -1,0 +1,29 @@
+# Evidencia de compilacion estatica - Dashboard Story40 (OpenCode S1)
+# Proyecto: Villa del Chef - Archivo: Assembly-CSharp-Editor.csproj (local, gitignored)
+# BASELINE -> dotnet build Assembly-CSharp-Editor.csproj -nologo -v:m
+
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos est├ín actualizados para la restauraci├│n.
+  Unity.2D.Welcome -> D:\escritorio\My project\Temp\bin\Debug\Unity.2D.Welcome.dll
+  Assembly-CSharp -> D:\escritorio\My project\Temp\bin\Debug\Assembly-CSharp.dll
+  Assembly-CSharp-Editor -> D:\escritorio\My project\Temp\bin\Debug\Assembly-CSharp-Editor.dll
+
+Compilaci├│n correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:05.40
+
+# POST (con Validator + EditModeTests agregados; --no-incremental para forzar recompilacion) -> dotnet build Assembly-CSharp-Editor.csproj -nologo -v:m --no-incremental
+
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos est├ín actualizados para la restauraci├│n.
+  Unity.2D.Welcome -> D:\escritorio\My project\Temp\bin\Debug\Unity.2D.Welcome.dll
+  Assembly-CSharp -> D:\escritorio\My project\Temp\bin\Debug\Assembly-CSharp.dll
+  Assembly-CSharp-Editor -> D:\escritorio\My project\Temp\bin\Debug\Assembly-CSharp-Editor.dll
+
+Compilaci├│n correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:03.53

@@ -1,0 +1,793 @@
+{
+  "notes": [
+    "Rutas existentes verificadas por árbol del repositorio. Los PNG originales NO se incluyen para proteger sus .meta y GUID.",
+    "Asignar sprites desde RecipeSO.icon / finishedDishSprite cuando corresponda; no asumir rutas Resources.Load para Art/Food sin copia/importación explícita.",
+    "La receta rec_asado_parrillero contiene una referencia de ingrediente b730c0d... que requiere comprobación en Unity.",
+    "Recetas internacionales usan PNG numerados del paquete existente.",
+    "La auditoría estática del 19/10 confirmó 108 recetas y 0 errores de datos, pero registra 33 advertencias; verificar arte/estaciones antes del Play Mode."
+  ],
+  "assets": [
+    {
+      "story_id": "vdc_story_001",
+      "recipe_id": "rec_ensalada_chilena",
+      "name": "Ensalada Chilena Fresca",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_ensalada_chilena.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_ensalada_chilena_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_ensalada_chilena.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_ensalada_chilena_dish.png",
+      "station": "Cocina",
+      "min_level": 1,
+      "cooking_seconds": 8,
+      "in_game_sell_price": 90,
+      "ingredient_ids": [
+        "ing_tomate_picado",
+        "ing_cebolla_picada"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_002",
+      "recipe_id": "rec_completo_italiano",
+      "name": "Completo Italiano",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_completo_italiano.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_completo_italiano_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_completo_italiano.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_completo_italiano_dish.png",
+      "station": "Parrilla",
+      "min_level": 1,
+      "cooking_seconds": 10,
+      "in_game_sell_price": 140,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_vienesa_cocida",
+        "ing_palta_molida",
+        "ing_tomate_picado",
+        "ing_mayonesa"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_003",
+      "recipe_id": "rec_empanada_queso",
+      "name": "Empanada de Queso Frita",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_empanada_queso.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_queso_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_empanada_queso.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_queso_dish.png",
+      "station": "Freidora",
+      "min_level": 5,
+      "cooking_seconds": 10,
+      "in_game_sell_price": 150,
+      "ingredient_ids": [
+        "ing_masa_amasada",
+        "ing_cheese"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_004",
+      "recipe_id": "rec_ave_palta",
+      "name": "Ave Palta",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_ave_palta.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_ave_palta_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_ave_palta.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_ave_palta_dish.png",
+      "station": "Cocina",
+      "min_level": 3,
+      "cooking_seconds": 9,
+      "in_game_sell_price": 150,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_pollo_desmenuzado",
+        "ing_palta_molida",
+        "ing_mayonesa"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_005",
+      "recipe_id": "rec_barros_jarpa",
+      "name": "Barros Jarpa",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_barros_jarpa.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_barros_jarpa_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_barros_jarpa.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_barros_jarpa_dish.png",
+      "station": "Parrilla",
+      "min_level": 3,
+      "cooking_seconds": 8,
+      "in_game_sell_price": 140,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_cerdo_cocido",
+        "ing_cheese"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_006",
+      "recipe_id": "rec_barros_luco",
+      "name": "Barros Luco",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_barros_luco.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_barros_luco_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_barros_luco.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_barros_luco_dish.png",
+      "station": "Parrilla",
+      "min_level": 4,
+      "cooking_seconds": 10,
+      "in_game_sell_price": 165,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_vacuno_asado",
+        "ing_cheese"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_007",
+      "recipe_id": "rec_empanada_pino",
+      "name": "Empanada de Pino al Horno",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_empanada_pino.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_pino_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_empanada_pino.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_pino_dish.png",
+      "station": "Horno",
+      "min_level": 6,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 190,
+      "ingredient_ids": [
+        "ing_masa_amasada",
+        "ing_pino_carne",
+        "ing_huevo_cocido"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_008",
+      "recipe_id": "rec_asado_parrillero",
+      "name": "Asado Criollo a la Parrilla",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_asado_parrillero.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_asado_parrillero_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_asado_parrillero.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_asado_parrillero_dish.png",
+      "station": "Parrilla",
+      "min_level": 8,
+      "cooking_seconds": 17,
+      "in_game_sell_price": 270,
+      "ingredient_ids": [
+        "ing_vacuno_asado",
+        "ing_cerdo_asado",
+        "ing_bacon",
+        "ing_papa_asada",
+        "GUID_b730c0d45e6f7a8b0c9d8e7f6a5b4c32"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_009",
+      "recipe_id": "rec_anticuchos",
+      "name": "Anticuchos Parrilleros Criollos",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_anticuchos.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_anticuchos_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_anticuchos.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_anticuchos_dish.png",
+      "station": "Parrilla",
+      "min_level": 11,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 250,
+      "ingredient_ids": [
+        "ing_vacuno_asado",
+        "ing_cerdo_asado",
+        "ing_longaniza",
+        "ing_cebolla_asada"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_010",
+      "recipe_id": "rec_as_italiano",
+      "name": "As Italiano",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_as_italiano.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_as_italiano_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_as_italiano.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_as_italiano_dish.png",
+      "station": "Parrilla",
+      "min_level": 2,
+      "cooking_seconds": 11,
+      "in_game_sell_price": 160,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_vacuno_frito",
+        "ing_palta_molida",
+        "ing_tomate_picado",
+        "ing_mayonesa"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_011",
+      "recipe_id": "rec_charquican",
+      "name": "Charquicán Campesino",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_charquican.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_charquican_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_charquican.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_charquican_dish.png",
+      "station": "Cocina",
+      "min_level": 7,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 200,
+      "ingredient_ids": [
+        "ing_vacuno_cocido",
+        "ing_papa_cocida",
+        "ing_zapallo",
+        "ing_cebolla_frita"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_012",
+      "recipe_id": "rec_cazuela_pollo",
+      "name": "Cazuela de Pollo de Campo",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_cazuela_pollo.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_pollo_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_cazuela_pollo.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_pollo_dish.png",
+      "station": "Cocina",
+      "min_level": 7,
+      "cooking_seconds": 17,
+      "in_game_sell_price": 220,
+      "ingredient_ids": [
+        "ing_pollo_cocido",
+        "ing_papa_cocida",
+        "ing_choclo_cocido",
+        "ing_zapallo",
+        "ing_arroz"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_013",
+      "recipe_id": "rec_carbonada",
+      "name": "Carbonada Casera",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_carbonada.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_carbonada_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_carbonada.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_carbonada_dish.png",
+      "station": "Cocina",
+      "min_level": 6,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 210,
+      "ingredient_ids": [
+        "ing_vacuno_picado",
+        "ing_papa_cocida",
+        "ing_zapallo",
+        "ing_arroz",
+        "ing_zanahoria"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_014",
+      "recipe_id": "rec_pantrucas",
+      "name": "Pantrucas Criollas",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_pantrucas.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_pantrucas_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_pantrucas.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_pantrucas_dish.png",
+      "station": "Cocina",
+      "min_level": 9,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 200,
+      "ingredient_ids": [
+        "ing_caldo",
+        "ing_flour",
+        "ing_huevo_cocido",
+        "ing_cebolla_picada"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_015",
+      "recipe_id": "rec_tomatican",
+      "name": "Tomaticán de Campo",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_tomatican.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_tomatican_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_tomatican.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_tomatican_dish.png",
+      "station": "Cocina",
+      "min_level": 8,
+      "cooking_seconds": 14,
+      "in_game_sell_price": 195,
+      "ingredient_ids": [
+        "ing_tomate_picado",
+        "ing_choclo_cocido",
+        "ing_vacuno_picado",
+        "ing_cebolla_picada"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_016",
+      "recipe_id": "rec_humitas",
+      "name": "Humitas Chilenas con Albahaca",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_humitas.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_humitas_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_humitas.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_humitas_dish.png",
+      "station": "Cocina",
+      "min_level": 10,
+      "cooking_seconds": 16,
+      "in_game_sell_price": 210,
+      "ingredient_ids": [
+        "ing_choclo_pastelera",
+        "ing_cebolla_frita",
+        "ing_albahaca"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_017",
+      "recipe_id": "rec_pastel_choclo",
+      "name": "Pastel de Choclo en Greda",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_pastel_choclo.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_pastel_choclo_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_pastel_choclo.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_pastel_choclo_dish.png",
+      "station": "Horno",
+      "min_level": 10,
+      "cooking_seconds": 20,
+      "in_game_sell_price": 280,
+      "ingredient_ids": [
+        "ing_choclo_pastelera",
+        "ing_pino_carne",
+        "ing_huevo_cocido"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_018",
+      "recipe_id": "rec_porotos_granados",
+      "name": "Porotos Granados con Mazamorra",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_porotos_granados.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_porotos_granados_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_porotos_granados.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_porotos_granados_dish.png",
+      "station": "Cocina",
+      "min_level": 8,
+      "cooking_seconds": 19,
+      "in_game_sell_price": 250,
+      "ingredient_ids": [
+        "ing_porotos",
+        "ing_choclo_cocido",
+        "ing_zapallo",
+        "ing_cebolla_frita"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_019",
+      "recipe_id": "rec_porotos_con_riendas",
+      "name": "Porotos con Riendas",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_porotos_con_riendas.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_porotos_con_riendas_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_porotos_con_riendas.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_porotos_con_riendas_dish.png",
+      "station": "Cocina",
+      "min_level": 9,
+      "cooking_seconds": 18,
+      "in_game_sell_price": 240,
+      "ingredient_ids": [
+        "ing_porotos",
+        "ing_fideos_ramen",
+        "ing_zapallo",
+        "ing_longaniza"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_020",
+      "recipe_id": "rec_lentejas_con_longaniza",
+      "name": "Lentejas con Longaniza",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_lentejas_con_longaniza.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_lentejas_con_longaniza_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_lentejas_con_longaniza.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_lentejas_con_longaniza_dish.png",
+      "station": "Cocina",
+      "min_level": 10,
+      "cooking_seconds": 17,
+      "in_game_sell_price": 230,
+      "ingredient_ids": [
+        "ing_lentejas",
+        "ing_longaniza",
+        "ing_arroz",
+        "ing_zapallo"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_021",
+      "recipe_id": "rec_chupe_de_jaiba",
+      "name": "Chupe de Jaiba Gratinado",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_chupe_de_jaiba.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_chupe_de_jaiba_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_chupe_de_jaiba.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_chupe_de_jaiba_dish.png",
+      "station": "Horno",
+      "min_level": 15,
+      "cooking_seconds": 20,
+      "in_game_sell_price": 310,
+      "ingredient_ids": [
+        "ing_jaiba",
+        "ing_bread",
+        "ing_leche",
+        "ing_cheese"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_022",
+      "recipe_id": "rec_caldillo_de_congrio",
+      "name": "Caldillo de Congrio",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_caldillo_de_congrio.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_caldillo_de_congrio_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_caldillo_de_congrio.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_caldillo_de_congrio_dish.png",
+      "station": "Cocina",
+      "min_level": 13,
+      "cooking_seconds": 19,
+      "in_game_sell_price": 270,
+      "ingredient_ids": [
+        "ing_congrio",
+        "ing_tomate_picado",
+        "ing_cebolla_picada",
+        "ing_caldo"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_023",
+      "recipe_id": "rec_empanada_mariscos",
+      "name": "Empanada de Mariscos",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_empanada_mariscos.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_mariscos_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_empanada_mariscos.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_mariscos_dish.png",
+      "station": "Freidora",
+      "min_level": 12,
+      "cooking_seconds": 12,
+      "in_game_sell_price": 210,
+      "ingredient_ids": [
+        "ing_masa_amasada",
+        "ing_mariscos",
+        "ing_cebolla_frita"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_024",
+      "recipe_id": "rec_empanada_camaron_queso",
+      "name": "Empanada Camarón Queso",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_empanada_camaron_queso.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_camaron_queso_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_empanada_camaron_queso.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_empanada_camaron_queso_dish.png",
+      "station": "Freidora",
+      "min_level": 13,
+      "cooking_seconds": 11,
+      "in_game_sell_price": 220,
+      "ingredient_ids": [
+        "ing_masa_amasada",
+        "ing_camaron",
+        "ing_cheese"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_025",
+      "recipe_id": "rec_cazuela",
+      "name": "Cazuela de Campo Tradicional",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_cazuela.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_cazuela.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_cazuela_dish.png",
+      "station": "Cocina",
+      "min_level": 8,
+      "cooking_seconds": 18,
+      "in_game_sell_price": 240,
+      "ingredient_ids": [
+        "ing_vacuno_cocido",
+        "ing_papa_cocida",
+        "ing_choclo_cocido",
+        "ing_zapallo",
+        "ing_arroz"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_026",
+      "recipe_id": "rec_mote_huesillos",
+      "name": "Mote con Huesillos Helado",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_mote_huesillos.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_mote_huesillos_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_mote_huesillos.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_mote_huesillos_dish.png",
+      "station": "Cocina",
+      "min_level": 5,
+      "cooking_seconds": 11,
+      "in_game_sell_price": 160,
+      "ingredient_ids": [
+        "ing_mote",
+        "ing_huesillo"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_027",
+      "recipe_id": "rec_sopaipillas_pasadas",
+      "name": "Sopaipillas Pasadas",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_sopaipillas_pasadas.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_sopaipillas_pasadas_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_sopaipillas_pasadas.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_sopaipillas_pasadas_dish.png",
+      "station": "Cocina",
+      "min_level": 3,
+      "cooking_seconds": 12,
+      "in_game_sell_price": 130,
+      "ingredient_ids": [
+        "ing_flour_con_polvo",
+        "ing_zapallo_lavado",
+        "ing_chancaca"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_028",
+      "recipe_id": "rec_roscas",
+      "name": "Roscas Dulces Tradicionales",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_roscas.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_roscas_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_roscas.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_roscas_dish.png",
+      "station": "Freidora",
+      "min_level": 6,
+      "cooking_seconds": 10,
+      "in_game_sell_price": 155,
+      "ingredient_ids": [
+        "ing_flour_con_polvo",
+        "ing_egg",
+        "ing_leche",
+        "ing_lemon"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_029",
+      "recipe_id": "rec_arroz_con_leche",
+      "name": "Arroz con Leche Cremoso",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_arroz_con_leche.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_arroz_con_leche_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_arroz_con_leche.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_arroz_con_leche_dish.png",
+      "station": "Cocina",
+      "min_level": 4,
+      "cooking_seconds": 12,
+      "in_game_sell_price": 150,
+      "ingredient_ids": [
+        "ing_arroz",
+        "ing_leche",
+        "ing_azucar"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_030",
+      "recipe_id": "rec_leche_asada",
+      "name": "Leche Asada Casera",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_leche_asada.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_leche_asada_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_leche_asada.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/rec_leche_asada_dish.png",
+      "station": "Horno",
+      "min_level": 5,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 180,
+      "ingredient_ids": [
+        "ing_leche",
+        "ing_egg",
+        "ing_azucar"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_031",
+      "recipe_id": "rec_burger",
+      "name": "Hamburguesa Clásica",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_burger.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/16_burger_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_burger.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/16_burger_dish.png",
+      "station": "Parrilla",
+      "min_level": 1,
+      "cooking_seconds": 12,
+      "in_game_sell_price": 130,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_vacuno_asado",
+        "ing_cheese",
+        "ing_lettuce",
+        "ing_mayonesa"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_032",
+      "recipe_id": "rec_hotdog",
+      "name": "Hot Dog Americano",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_hotdog.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/56_hotdog_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_hotdog.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/56_hotdog_dish.png",
+      "station": "Parrilla",
+      "min_level": 1,
+      "cooking_seconds": 10,
+      "in_game_sell_price": 110,
+      "ingredient_ids": [
+        "ing_bread",
+        "ing_vienesa_asada",
+        "ing_sauce"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_033",
+      "recipe_id": "rec_fries",
+      "name": "Papas Fritas Crujientes",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_fries.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/45_frenchfries_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_fries.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/45_frenchfries_dish.png",
+      "station": "Freidora",
+      "min_level": 1,
+      "cooking_seconds": 8,
+      "in_game_sell_price": 80,
+      "ingredient_ids": [
+        "ing_papa_frita",
+        "ing_ketchup"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_034",
+      "recipe_id": "rec_pizza",
+      "name": "Pizza Margarita",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_pizza.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/82_pizza_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_pizza.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/82_pizza_dish.png",
+      "station": "Horno",
+      "min_level": 1,
+      "cooking_seconds": 20,
+      "in_game_sell_price": 190,
+      "ingredient_ids": [
+        "ing_dough",
+        "ing_sauce",
+        "ing_cheese"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_035",
+      "recipe_id": "rec_steak",
+      "name": "Bife de Lomo Jugoso",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_steak.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/96_steak_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_steak.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/96_steak_dish.png",
+      "station": "Parrilla",
+      "min_level": 1,
+      "cooking_seconds": 16,
+      "in_game_sell_price": 220,
+      "ingredient_ids": [
+        "ing_vacuno_asado",
+        "ing_papa_asada"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_036",
+      "recipe_id": "rec_sushi",
+      "name": "Rolls de Salmón",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_sushi.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/98_sushi_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_sushi.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/98_sushi_dish.png",
+      "station": "Cocina",
+      "min_level": 1,
+      "cooking_seconds": 15,
+      "in_game_sell_price": 210,
+      "ingredient_ids": [
+        "ing_salmon",
+        "ing_arroz",
+        "ing_nori"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_037",
+      "recipe_id": "rec_ramen",
+      "name": "Ramen Tradicional",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_ramen.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/87_ramen_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_ramen.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/87_ramen_dish.png",
+      "station": "Cocina",
+      "min_level": 1,
+      "cooking_seconds": 16,
+      "in_game_sell_price": 185,
+      "ingredient_ids": [
+        "ing_cerdo_asado",
+        "ing_huevo_cocido",
+        "ing_fideos_ramen",
+        "ing_caldo"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_038",
+      "recipe_id": "rec_waffle",
+      "name": "Waffles con Frutas",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_waffle.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/102_waffle_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_waffle.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/102_waffle_dish.png",
+      "station": "Cocina",
+      "min_level": 1,
+      "cooking_seconds": 10,
+      "in_game_sell_price": 125,
+      "ingredient_ids": [
+        "ing_dough",
+        "ing_strawberry",
+        "ing_banana",
+        "ing_leche"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_039",
+      "recipe_id": "rec_apple_pie",
+      "name": "Pie de Manzana Horneado",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_apple_pie.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/06_apple_pie_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_apple_pie.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/06_apple_pie_dish.png",
+      "station": "Horno",
+      "min_level": 1,
+      "cooking_seconds": 18,
+      "in_game_sell_price": 175,
+      "ingredient_ids": [
+        "ing_dough",
+        "ing_apple"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    },
+    {
+      "story_id": "vdc_story_040",
+      "recipe_id": "rec_lemon_pie",
+      "name": "Pie de Limón Merengado",
+      "recipe_so": "Assets/_Projet/Resources/Recipes/rec_lemon_pie.asset",
+      "sprite_png": "Assets/_Projet/Art/Food/InUse/PreparedDishes/64_lemonpie_dish.png",
+      "github_recipe_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Resources/Recipes/rec_lemon_pie.asset",
+      "github_sprite_url": "https://github.com/seba5010/My-project/blob/main/Assets/_Projet/Art/Food/InUse/PreparedDishes/64_lemonpie_dish.png",
+      "station": "Horno",
+      "min_level": 1,
+      "cooking_seconds": 16,
+      "in_game_sell_price": 165,
+      "ingredient_ids": [
+        "ing_dough",
+        "ing_lemon",
+        "ing_egg"
+      ],
+      "asset_status": "EXISTING_PATH; actual Unity references to be checked by QA"
+    }
+  ],
+  "github_baseline_sha": "91d471121462fa263889e31c4a6cc24ad090fa3b"
+}
