@@ -55,7 +55,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.2f,
                         greetingAtLevel3 = "¡Qué bueno verte por la verdulería!",
                         greetingAtLevel5 = "¡Hola! Ya tengo esas verduras frescas que te gustan.",
-                        farewellAtLevel8 = "Vuelve pronto, que siempre hay algo nuevo del huerto."
+                        farewellAtLevel8 = "Vuelve pronto, que siempre hay algo nuevo del huerto.",
+                        pragmaticoLine = "¡Buenas! Diga no más qué necesita para el menú de hoy, que tengo verduras fresquitas recién llegadas.",
+                        curiosoLine = "¿Sabía que las verduras de la temporada salen más dulcecitas? Pase a ver el huerto y le cuento el secreto.",
+                        acogedorLine = "¡Hola, mi niño! Siéntase como en casa y elija con calma; le guardé las mejores matas de tomate."
                     },
                     // Arco narrativo de 3 misiones por comerciante (generado por
                     // MerchantQuestArcGenerator; ver Character_Narrative_Vitacora.md §12).
@@ -75,7 +78,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.2f,
                         greetingAtLevel3 = "Buenos días, ¿qué corte necesita hoy?",
                         greetingAtLevel5 = "¡Eh! Traigo carne fresca de primera para tu restaurante.",
-                        farewellAtLevel8 = "Que te vaya bien en la cocina, chef."
+                        farewellAtLevel8 = "Que te vaya bien en la cocina, chef.",
+                        pragmaticoLine = "Al grano, chef: ¿qué corte se lleva hoy? El filete está a punto y el precio es de amigo.",
+                        curiosoLine = "¿Sabe por qué esta carne queda tiernecita? Venga, le muestro cómo la corto y le cuento el truco.",
+                        acogedorLine = "¡Cómo está, vecino! Pase, pase; le guardé un lomo especial para la parrillada del domingo."
                     },
                     relatedQuests = new[] { "quest_bruno_01", "quest_bruno_02", "quest_bruno_03" }
                 },
@@ -93,7 +99,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.5f,
                         greetingAtLevel3 = "¡Hola! Acabo de sacar el pan del horno.",
                         greetingAtLevel5 = "Bienvenido a la panadería, aquí siempre huele rico.",
-                        farewellAtLevel8 = "Vuelve cuando quieras, el horno está siempre caliente."
+                        farewellAtLevel8 = "Vuelve cuando quieras, el horno está siempre caliente.",
+                        pragmaticoLine = "El horno no espera, chef. Dígame cuánto pan necesita y se lo tengo en un dos por tres.",
+                        curiosoLine = "¿Ha visto cómo crece la masa con el frío de la mañana? Venga a la cocina y le enseño el amasijo.",
+                        acogedorLine = "¡Mi chef querido! Llegó justo, aún está calentito el pan. Tome, pruebe mientras conversamos."
                     },
                     relatedQuests = new[] { "quest_tomas_01", "quest_tomas_02", "quest_tomas_03" }
                 },
@@ -111,7 +120,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.2f,
                         greetingAtLevel3 = "Pescado fresco del día, listo para cocinar.",
                         greetingAtLevel5 = "¡Chef! Tengo los mejores mariscos de la costa.",
-                        farewellAtLevel8 = "Cocina con cariño, que el mar te lo devuelve."
+                        farewellAtLevel8 = "Cocina con cariño, que el mar te lo devuelve.",
+                        pragmaticoLine = "Diga no más: ¿venta o encargo? El pescado está saliendo ahora mismo del hielo.",
+                        curiosoLine = "Mire que interesante viene la marea hoy... Venga, le muestro cómo elegir un pescado de verdad.",
+                        acogedorLine = "¡Hola, corazón! Llegué del muelle y me acordé de usted; tengo algo rico para su cocina."
                     },
                     relatedQuests = new[] { "quest_marina_01", "quest_marina_02", "quest_marina_03" }
                 },
@@ -129,7 +141,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.5f,
                         greetingAtLevel3 = "Buenas tardes, ¿en qué puedo ayudar con el servicio?",
                         greetingAtLevel5 = "¡Hola! Aquí tienes todo para que tu restaurante brille.",
-                        farewellAtLevel8 = "Que tenga una excelente noche de servicio."
+                        farewellAtLevel8 = "Que tenga una excelente noche de servicio.",
+                        pragmaticoLine = "Bienvenido al Terral. Cuénteme qué necesita y lo coordinamos sin demoras, chef.",
+                        curiosoLine = "¿Le gustaría conocer los secretos del valle? Pase al spa y le cuento de las aguas termales.",
+                        acogedorLine = "¡Qué gusto verlo! Siéntese, respire hondo; aquí lo esperamos como en casa."
                     },
                     relatedQuests = new[] { "quest_amelia_01", "quest_amelia_02", "quest_amelia_03" }
                 },
@@ -147,7 +162,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.2f,
                         greetingAtLevel3 = "Hola, ¿busca algún mueble o equipo para la cocina?",
                         greetingAtLevel5 = "¡Chef! Tengo justo lo que necesita para su restaurante.",
-                        farewellAtLevel8 = "Todo queda a su disposición, cuando lo necesite."
+                        farewellAtLevel8 = "Todo queda a su disposición, cuando lo necesite.",
+                        pragmaticoLine = "Directo, chef: ¿qué mueble, queso o herramienta necesita? Tengo todo a mano.",
+                        curiosoLine = "Cada queso tiene su tiempo de maduración, ¿sabía? Venga, le muestro la bodega y le cuento.",
+                        acogedorLine = "¡Amigo mío, bienvenido! Pruebe este mantecoso con pan amasado y me cuenta qué tal."
                     },
                     relatedQuests = new[] { "quest_lucas_01", "quest_lucas_02", "quest_lucas_03" }
                 },
@@ -165,7 +183,10 @@ namespace VillaDelChef.Editor
                         acogedorWeight = 0.2f,
                         greetingAtLevel3 = "¡Hola! ¿Qué especias busca hoy?",
                         greetingAtLevel5 = "¡Bienvenido! Tengo nuevas especias que le encantarán.",
-                        farewellAtLevel8 = "Experimente con sabores, chef. La cocina es arte."
+                        farewellAtLevel8 = "Experimente con sabores, chef. La cocina es arte.",
+                        pragmaticoLine = "Rápido y sabroso: dígame qué le falta al plato y le armo el condimento preciso.",
+                        curiosoLine = "¿Sabe qué trae el merkén de verdad, chef? Acérquese, huela esto y le cuento el secreto.",
+                        acogedorLine = "¡Hola, lindo! Le guardé especias fresquitas pensando en su cocina. ¡Pruebe no más!"
                     },
                     relatedQuests = new[] { "quest_sofia_01", "quest_sofia_02", "quest_sofia_03" }
                 }
@@ -190,6 +211,9 @@ namespace VillaDelChef.Editor
                     mod.greetingAtLevel3 = m.dialogueModifiers.greetingAtLevel3;
                     mod.greetingAtLevel5 = m.dialogueModifiers.greetingAtLevel5;
                     mod.farewellAtLevel8 = m.dialogueModifiers.farewellAtLevel8;
+                    mod.pragmaticoLine = m.dialogueModifiers.pragmaticoLine;
+                    mod.curiosoLine = m.dialogueModifiers.curiosoLine;
+                    mod.acogedorLine = m.dialogueModifiers.acogedorLine;
                     AssetDatabase.CreateAsset(mod, modPath);
                     created++;
                     Debug.Log($"[MerchantCharacterSOGenerator] Creado DialogueModifiers: {modPath}");
@@ -204,6 +228,9 @@ namespace VillaDelChef.Editor
                     if (mod.greetingAtLevel3 != m.dialogueModifiers.greetingAtLevel3) { mod.greetingAtLevel3 = m.dialogueModifiers.greetingAtLevel3; dirty = true; }
                     if (mod.greetingAtLevel5 != m.dialogueModifiers.greetingAtLevel5) { mod.greetingAtLevel5 = m.dialogueModifiers.greetingAtLevel5; dirty = true; }
                     if (mod.farewellAtLevel8 != m.dialogueModifiers.farewellAtLevel8) { mod.farewellAtLevel8 = m.dialogueModifiers.farewellAtLevel8; dirty = true; }
+                    if (mod.pragmaticoLine != m.dialogueModifiers.pragmaticoLine) { mod.pragmaticoLine = m.dialogueModifiers.pragmaticoLine; dirty = true; }
+                    if (mod.curiosoLine != m.dialogueModifiers.curiosoLine) { mod.curiosoLine = m.dialogueModifiers.curiosoLine; dirty = true; }
+                    if (mod.acogedorLine != m.dialogueModifiers.acogedorLine) { mod.acogedorLine = m.dialogueModifiers.acogedorLine; dirty = true; }
                     if (dirty) EditorUtility.SetDirty(mod);
                 }
 
@@ -323,6 +350,10 @@ namespace VillaDelChef.Editor
             public string greetingAtLevel3;
             public string greetingAtLevel5;
             public string farewellAtLevel8;
+            // Fase 5 (localización es-CL): líneas de apertura por actitud del jugador.
+            public string pragmaticoLine;
+            public string curiosoLine;
+            public string acogedorLine;
         }
     }
 }

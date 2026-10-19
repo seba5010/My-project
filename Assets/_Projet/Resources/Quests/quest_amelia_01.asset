@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_amelia_01
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_amelia_01
+  title: Listo el espacio
+  description: "Instala 1 mesa redonda sin bloquear los pasillos del sal\xF3n."
+  questType: 4
+  icon: {fileID: 21300000, guid: 501f931011674cf43b96ef4c7c066b87, type: 3}
+  targetID: table_round
+  requiredAmount: 1
+  rewardCoins: 130
+  rewardXP: 40
+  rewardReputation: 3
+  storySpeakerName: Amelia
+  unlockedRecipeReward: {fileID: 11400000, guid: c8ecd253bd47a644da0da7b29b6ee7c7, type: 2}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: amelia
+  relationshipChange: 1
+  isPartOfArc: 1
+  parentArc: 1
+  parentArcID: amelia
+  requiredAttitude: 0

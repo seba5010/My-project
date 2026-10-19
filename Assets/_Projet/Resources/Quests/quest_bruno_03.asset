@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_bruno_03
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_bruno_03
+  title: "El pedido dif\xEDcil"
+  description: Prepara 1 churrasco italiano para el pedido exigente de la hora de almuerzo.
+  questType: 0
+  icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
+  targetID: rec_churrasco_italiano
+  requiredAmount: 1
+  rewardCoins: 260
+  rewardXP: 70
+  rewardReputation: 5
+  storySpeakerName: Bruno
+  unlockedRecipeReward: {fileID: 11400000, guid: 89722e38544619d4c830e5f933f203c0, type: 2}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: bruno
+  relationshipChange: 1
+  isPartOfArc: 1
+  parentArc: 0
+  parentArcID: bruno
+  requiredAttitude: 0
+  requiresSpecificAttitude: 1

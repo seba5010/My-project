@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_lucas_03
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_lucas_03
+  title: Una mejora con sentido
+  description: "Elige una mejora con sentido: desbloquea la expansi\xF3n de cultivos."
+  questType: 7
+  icon: {fileID: 21300000, guid: 286a88dd6b5dd3f428e891c97f6d6b59, type: 3}
+  targetID: exp_crops
+  requiredAmount: 1
+  rewardCoins: 270
+  rewardXP: 75
+  rewardReputation: 5
+  storySpeakerName: Lucas
+  unlockedRecipeReward: {fileID: 11400000, guid: b0c54e38cbfde1f5c7ef8e4a0b4d8ac1, type: 2}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: lucas
+  relationshipChange: 1
+  isPartOfArc: 1
+  parentArc: 0
+  parentArcID: lucas
+  requiredAttitude: 0
+  requiresSpecificAttitude: 1

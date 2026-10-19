@@ -76,5 +76,12 @@ namespace VillaDelChef.ScriptableObjects
         /// Minimum player attitude required to start this quest
         /// </summary>
         public NarrativeAttitude requiredAttitude = NarrativeAttitude.Pragmatico;
+
+        /// <summary>
+        /// Si es true, requiredAttitude bloquea la aceptación de esta misión de arco
+        /// (los capítulos finales piden la actitud preferida del comerciante).
+        /// Una vez aceptada, la actitud ya no se vuelve a evaluar.
+        /// </summary>
+        public bool requiresSpecificAttitude = false;
     }
 }

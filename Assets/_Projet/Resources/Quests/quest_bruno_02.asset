@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_bruno_02
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_bruno_02
+  title: "La cadena de fr\xEDo"
+  description: "Congela 1 porci\xF3n de vacuno: la cadena de fr\xEDo no se rompe."
+  questType: 6
+  icon: {fileID: 21300000, guid: dfc7a2ffad7f6744a94b20189f4fc040, type: 3}
+  targetID: craft_congelar_vacuno
+  requiredAmount: 1
+  rewardCoins: 170
+  rewardXP: 50
+  rewardReputation: 4
+  storySpeakerName: Bruno
+  unlockedRecipeReward: {fileID: 11400000, guid: b6f77969fe1ea77448f3a06b82fbacde, type: 2}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: bruno
+  relationshipChange: 1
+  isPartOfArc: 1
+  parentArc: 0
+  parentArcID: bruno
+  requiredAttitude: 0

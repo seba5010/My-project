@@ -31,6 +31,12 @@ namespace VillaDelChef.Managers
         public int merchantArcProgress = 0;
 
         /// <summary>
+        /// Si el jugador aceptó esta misión de arco desde el puesto del comerciante
+        /// (las misiones laterales se auto-activan y quedan marcadas como aceptadas).
+        /// </summary>
+        public bool isAccepted = false;
+
+        /// <summary>
         /// Whether this quest is part of a merchant's story arc
         /// </summary>
         public bool isPartOfArc => questData != null && questData.isPartOfArc;
@@ -175,6 +181,232 @@ namespace VillaDelChef.Managers
             }
         }
 
+        // ------------------------------------------------------------------
+        // Fase 3-4 (Narrativa): aceptación de misiones de arco, gated por
+        // orden correlativo (_01→_02→_03) y actitud en el capítulo final.
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Nivel de relación actual con un comerciante (0 si no existe la clave).
+        /// </summary>
+        public int GetMerchantRelationship(string merchantID)
+        {
+            if (string.IsNullOrEmpty(merchantID)) return 0;
+            return merchantRelationships.TryGetValue(merchantID.ToLowerInvariant(), out int level) ? level : 0;
+        }
+
+        /// <summary>
+        /// Capítulo de historia actual de un comerciante (0-3).
+        /// </summary>
+        public int GetMerchantStoryChapter(string merchantID)
+        {
+            if (string.IsNullOrEmpty(merchantID)) return 0;
+            return merchantStoryChapters.TryGetValue(merchantID.ToLowerInvariant(), out int chapter) ? chapter : 0;
+        }
+
+        /// <summary>
+        /// Aplica un cambio de relación con un comerciante, con saturación 0-10.
+        /// Dispara GameEvents.OnMerchantRelationshipChanged cuando el nivel cambia.
+        /// </summary>
+        public int AddMerchantRelationship(string merchantID, int delta)
+        {
+            if (string.IsNullOrEmpty(merchantID) || delta == 0) return GetMerchantRelationship(merchantID);
+
+            string key = merchantID.ToLowerInvariant();
+            if (!merchantRelationships.ContainsKey(key))
+            {
+                merchantRelationships[key] = 0;
+            }
+
+            int previous = merchantRelationships[key];
+            merchantRelationships[key] = Mathf.Clamp(previous + delta, 0, 10);
+
+            if (merchantRelationships[key] != previous)
+            {
+                GameEvents.TriggerMerchantRelationshipChanged(key, merchantRelationships[key]);
+                Debug.Log($"[QuestManager] Relación con {key}: {previous} → {merchantRelationships[key]}");
+            }
+
+            return merchantRelationships[key];
+        }
+
+        /// <summary>
+        /// Nombre para mostrar de una actitud narrativa (español chileno).
+        /// </summary>
+        public static string GetAttitudeDisplayName(NarrativeAttitude attitude)
+        {
+            switch (attitude)
+            {
+                case NarrativeAttitude.Curioso: return "Curioso";
+                case NarrativeAttitude.Acogedor: return "Acogedor";
+                case NarrativeAttitude.Pragmatico:
+                default: return "Pragmático";
+            }
+        }
+
+        /// <summary>
+        /// Misiones de arco de un comerciante, ordenadas canónicamente (_01, _02, _03).
+        /// </summary>
+        private List<QuestSO> GetArcQuestsOrdered(string merchantID)
+        {
+            var result = new List<QuestSO>();
+            if (string.IsNullOrEmpty(merchantID) || allQuests == null) return result;
+
+            string key = merchantID.ToLowerInvariant();
+            foreach (var qSO in allQuests)
+            {
+                if (qSO == null || !qSO.isPartOfArc) continue;
+                string parent = string.IsNullOrEmpty(qSO.parentArcID) ? qSO.merchantID : qSO.parentArcID;
+                if (!string.IsNullOrEmpty(parent) && parent.ToLowerInvariant() == key)
+                {
+                    result.Add(qSO);
+                }
+            }
+
+            result.Sort((a, b) => string.CompareOrdinal(a.questID, b.questID));
+            return result;
+        }
+
+        /// <summary>
+        /// ¿La misión indicada ya está en el diario activo (aceptada o completada)?
+        /// </summary>
+        public bool IsArcQuestAccepted(string questID)
+        {
+            if (string.IsNullOrEmpty(questID) || activeQuests == null) return false;
+            foreach (var aq in activeQuests)
+            {
+                if (aq != null && aq.questData != null && aq.questData.questID == questID) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// ¿La misión indicada ya fue completada?
+        /// </summary>
+        public bool IsQuestCompleted(string questID)
+        {
+            if (string.IsNullOrEmpty(questID) || activeQuests == null) return false;
+            foreach (var aq in activeQuests)
+            {
+                if (aq != null && aq.questData != null && aq.questData.questID == questID)
+                {
+                    return aq.isCompleted;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Misión de arco aceptada y aún no completada de un comerciante (null si no hay).
+        /// </summary>
+        public ActiveQuest GetActiveArcQuest(string merchantID)
+        {
+            if (activeQuests == null) return null;
+            var ordered = GetArcQuestsOrdered(merchantID);
+            foreach (var qSO in ordered)
+            {
+                foreach (var aq in activeQuests)
+                {
+                    if (aq != null && aq.questData == qSO && !aq.isCompleted) return aq;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Siguiente misión del arco de un comerciante que aún no se ha completado
+        /// (puede estar ya aceptada). Null si el arco está completo o no existe.
+        /// </summary>
+        public QuestSO GetNextArcQuest(string merchantID)
+        {
+            var ordered = GetArcQuestsOrdered(merchantID);
+            foreach (var qSO in ordered)
+            {
+                if (!IsQuestCompleted(qSO.questID)) return qSO;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Verifica si una misión de arco puede aceptarse ahora: no aceptada aún,
+        /// orden correlativo respetado y actitud del jugador si la misión la exige.
+        /// </summary>
+        public bool CanAcceptArcQuest(QuestSO quest, out string reason)
+        {
+            reason = "";
+            if (quest == null)
+            {
+                reason = "No hay misión disponible.";
+                return false;
+            }
+
+            if (IsArcQuestAccepted(quest.questID))
+            {
+                reason = IsQuestCompleted(quest.questID) ? "Misión ya completada." : "Misión ya aceptada.";
+                return false;
+            }
+
+            // Orden: todas las misiones anteriores del mismo arco deben estar completadas.
+            var ordered = GetArcQuestsOrdered(quest.merchantID);
+            foreach (var qSO in ordered)
+            {
+                if (qSO == quest) break;
+                if (!IsQuestCompleted(qSO.questID))
+                {
+                    reason = $"Primero completa \"{qSO.title}\".";
+                    return false;
+                }
+            }
+
+            // Actitud: solo el capítulo final de cada arco pide la actitud preferida.
+            if (quest.requiresSpecificAttitude && playerAttitude != quest.requiredAttitude)
+            {
+                reason = $"Requiere actitud: {GetAttitudeDisplayName(quest.requiredAttitude)}.";
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Acepta una misión de arco: la agrega al diario activo y la persiste.
+        /// </summary>
+        public bool AcceptArcQuest(QuestSO quest)
+        {
+            if (!CanAcceptArcQuest(quest, out _)) return false;
+
+            var aq = new ActiveQuest
+            {
+                questData = quest,
+                currentProgress = 0,
+                isCompleted = false,
+                merchantID = quest.merchantID,
+                relationshipChange = quest.relationshipChange,
+                isAccepted = true
+            };
+            activeQuests.Add(aq);
+
+            GameEvents.TriggerMerchantMissionStarted(quest.merchantID, quest.questID);
+            SaveMerchantRelationships();
+            SyncToSave();
+
+            Debug.Log($"[QuestManager] Misión aceptada: \"{quest.title}\" ({quest.questID}) de {quest.merchantID}");
+            return true;
+        }
+
+        /// <summary>
+        /// Acepta la siguiente misión disponible del arco de un comerciante.
+        /// </summary>
+        public bool TryAcceptNextArcQuest(string merchantID, out QuestSO acceptedQuest)
+        {
+            acceptedQuest = null;
+            var next = GetNextArcQuest(merchantID);
+            if (next == null) return false;
+            if (!AcceptArcQuest(next)) return false;
+            acceptedQuest = next;
+            return true;
+        }
+
         private void LoadQuests()
         {
             activeQuests.Clear();
@@ -193,16 +425,26 @@ namespace VillaDelChef.Managers
             {
                 if (qSO == null) continue;
 
+                bool hasSave = savedDict.TryGetValue(qSO.questID, out var sData);
+
+                // Fase 3 (narrativa): las misiones de arco ya no se auto-activan.
+                // Solo entran al diario si el jugador las aceptó en el puesto del comerciante.
+                // Migración de partidas previas: una entrada guardada con progreso,
+                // completada o marcada como aceptada implica que la misión estaba activa.
+                bool wasAccepted = hasSave && (sData.isAccepted || sData.isCompleted || sData.currentProgress > 0);
+                if (qSO.isPartOfArc && !wasAccepted) continue;
+
                 ActiveQuest aq = new ActiveQuest
                 {
                     questData = qSO,
                     currentProgress = 0,
                     isCompleted = false,
                     merchantID = qSO.merchantID,
-                    relationshipChange = qSO.relationshipChange
+                    relationshipChange = qSO.relationshipChange,
+                    isAccepted = true
                 };
 
-                if (savedDict.TryGetValue(qSO.questID, out var sData))
+                if (hasSave)
                 {
                     aq.currentProgress = sData.currentProgress;
                     aq.isCompleted = sData.isCompleted;
@@ -255,56 +497,48 @@ namespace VillaDelChef.Managers
             q.isCompleted = true;
             q.currentProgress = q.questData.requiredAmount;
 
-            // Apply merchant relationship changes
+            // Apply merchant relationship changes (saturado 0-10, con evento para UI)
             if (!string.IsNullOrEmpty(q.merchantID) && q.relationshipChange != 0)
             {
-                if (!merchantRelationships.ContainsKey(q.merchantID))
-                {
-                    merchantRelationships[q.merchantID] = 0;
-                }
-
-                merchantRelationships[q.merchantID] = Mathf.Clamp(
-                    merchantRelationships[q.merchantID] + q.relationshipChange,
-                    0, 10);
-
-                Debug.Log($"[QuestManager] Relación con {q.merchantID} actualizada a {merchantRelationships[q.merchantID]}");
+                AddMerchantRelationship(q.merchantID, q.relationshipChange);
             }
 
-            // Apply arc progress
+            // Apply arc progress (Fase 4): recálculo idempotente del capítulo desde las
+            // misiones de arco completadas. El capítulo equivale al número de misiones
+            // cerradas (0-3) y no depende del orden histórico de guardado.
             if (q.isPartOfArc && !string.IsNullOrEmpty(q.parentArcID))
             {
-                // This quest belongs to a merchant's arc (parentArcID = merchant id, ej. "elena")
-                if (!merchantStoryChapters.ContainsKey(q.parentArcID))
+                string arcKey = q.parentArcID.ToLowerInvariant();
+
+                int totalInArc = 0;
+                int completedInArc = 0;
+                foreach (var qSO in allQuests)
                 {
-                    merchantStoryChapters[q.parentArcID] = 0;
+                    if (qSO == null || !qSO.isPartOfArc) continue;
+                    string parent = string.IsNullOrEmpty(qSO.parentArcID) ? qSO.merchantID : qSO.parentArcID;
+                    if (string.IsNullOrEmpty(parent) || parent.ToLowerInvariant() != arcKey) continue;
+
+                    totalInArc++;
+                    if (IsQuestCompleted(qSO.questID)) completedInArc++;
                 }
 
-                merchantStoryChapters[q.parentArcID]++;
+                if (totalInArc == 0) totalInArc = 3; // respaldo si los assets están fuera de allQuests
 
-                // Check if arc is complete (all 3 chapters)
-                bool arcComplete = true;
-                foreach (var quest in activeQuests)
-                {
-                    if (quest.questData != null && quest.questData.isPartOfArc &&
-                        quest.questData.parentArcID == q.parentArcID &&
-                        !quest.isCompleted)
-                    {
-                        arcComplete = false;
-                        break;
-                    }
-                }
+                bool arcComplete = completedInArc >= totalInArc;
+                merchantStoryChapters[arcKey] = arcComplete ? 3 : Mathf.Clamp(completedInArc, 0, 3);
+
+                Debug.Log(arcComplete
+                    ? $"[QuestManager] Arco de historia completado para {arcKey} (bono de relación +2 de cierre)"
+                    : $"[QuestManager] Progreso en arco {arcKey}: {merchantStoryChapters[arcKey]}/3");
 
                 if (arcComplete)
                 {
-                    merchantStoryChapters[q.parentArcID] = 3;
-                    Debug.Log($"[QuestManager] Arco de historia completado para el arco padre {q.parentArcID}");
-                }
-                else
-                {
-                    Debug.Log($"[QuestManager] Progreso en arco: {merchantStoryChapters[q.parentArcID]}/3");
+                    // Bono de cierre de arco: con las 3 misiones (+1 c/u), el comerciante
+                    // cierra en relación 5 y desbloquea el saludo de nivel 5.
+                    AddMerchantRelationship(arcKey, 2);
                 }
 
-                GameEvents.TriggerCharacterStoryProgressed(q.parentArcID, merchantStoryChapters[q.parentArcID]);
+                GameEvents.TriggerCharacterStoryProgressed(arcKey, merchantStoryChapters[arcKey]);
             }
 
             if (EconomyManager.Instance != null)
@@ -344,6 +578,7 @@ namespace VillaDelChef.Managers
                         questID = q.questData.questID,
                         currentProgress = q.currentProgress,
                         isCompleted = q.isCompleted,
+                        isAccepted = q.isAccepted,
 
                         // Save merchant fields
                         merchantID = q.merchantID,

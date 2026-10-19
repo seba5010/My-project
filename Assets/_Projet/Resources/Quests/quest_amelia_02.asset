@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_amelia_02
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_amelia_02
+  title: "Se acab\xF3 el ingrediente"
+  description: Cocina 1 cazuela de pollo sustituyendo ingredientes con criterio.
+  questType: 0
+  icon: {fileID: 21300000, guid: 501f931011674cf43b96ef4c7c066b87, type: 3}
+  targetID: rec_cazuela_pollo
+  requiredAmount: 1
+  rewardCoins: 200
+  rewardXP: 60
+  rewardReputation: 4
+  storySpeakerName: Amelia
+  unlockedRecipeReward: {fileID: 11400000, guid: c5b8f0adbaf482046ac1122075cc962d, type: 2}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: amelia
+  relationshipChange: 1
+  isPartOfArc: 1
+  parentArc: 0
+  parentArcID: amelia
+  requiredAttitude: 0

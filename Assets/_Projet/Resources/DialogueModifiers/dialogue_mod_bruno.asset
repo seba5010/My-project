@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "Buenos d\xEDas, \xBFqu\xE9 corte necesita hoy?"
   greetingAtLevel5: "\xA1Eh! Traigo carne fresca de primera para tu restaurante."
   farewellAtLevel8: Que te vaya bien en la cocina, chef.
+  pragmaticoLine: "Al grano, chef: \xBFqu\xE9 corte se lleva hoy? El filete est\xE1 a punto y el precio es de amigo."
+  curiosoLine: "\xBFSabe por qu\xE9 esta carne queda tiernecita? Venga, le muestro c\xF3mo la corto y le cuento el truco."
+  acogedorLine: "\xA1C\xF3mo est\xE1, vecino! Pase, pase; le guard\xE9 un lomo especial para la parrillada del domingo."

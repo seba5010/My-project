@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "Hola, \xBFbusca alg\xFAn mueble o equipo para la cocina?"
   greetingAtLevel5: "\xA1Chef! Tengo justo lo que necesita para su restaurante."
   farewellAtLevel8: "Todo queda a su disposici\xF3n, cuando lo necesite."
+  pragmaticoLine: "Directo, chef: \xBFqu\xE9 mueble, queso o herramienta necesita? Tengo todo a mano."
+  curiosoLine: "Cada queso tiene su tiempo de maduraci\xF3n, \xBFsab\xEDa? Venga, le muestro la bodega y le cuento."
+  acogedorLine: "\xA1Amigo m\xEDo, bienvenido! Pruebe este mantecoso con pan amasado y me cuenta qu\xE9 tal."

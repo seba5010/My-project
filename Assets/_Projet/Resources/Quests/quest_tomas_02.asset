@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: quest_tomas_02
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: quest_tomas_02
+  title: Una once con horario
+  description: "Prepara 2 infusiones de t\xE9 a la hora de la once."
+  questType: 6
+  icon: {fileID: 21300000, guid: e3a0f4a0f15cc504981670a979c55a64, type: 3}
+  targetID: craft_te
+  requiredAmount: 2
+  rewardCoins: 170
+  rewardXP: 50
+  rewardReputation: 4
+  storySpeakerName: "Tom\xE1s"
+  unlockedRecipeReward: {fileID: 11400000, guid: e1f0a9b8c7d6059e2f1a0b9c8d7e6f54, type: 2}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: tomas
+  relationshipChange: 1
+  isPartOfArc: 1
+  parentArc: 0
+  parentArcID: tomas
+  requiredAttitude: 0

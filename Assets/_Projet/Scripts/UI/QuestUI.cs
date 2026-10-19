@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Characters;
 using VillaDelChef.Core;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
@@ -28,6 +29,23 @@ namespace VillaDelChef.UI
         public Transform questListContainer;
         public Button closeButton;
         public Text emptyMessageText;
+
+        [Header("Attitude Selector (Fase 4)")]
+        [Tooltip("Fila de actitud narrativa (Pragmático/Curioso/Acogedor). Se crea en runtime si falta.")]
+        public RectTransform attitudeRow;
+
+        private readonly Button[] attitudeButtons = new Button[3];
+        private readonly Text[] attitudeButtonLabels = new Text[3];
+
+        private static readonly string[] AttitudeNames = { "Pragmático", "Curioso", "Acogedor" };
+        private static readonly NarrativeAttitude[] AttitudeValues =
+        {
+            NarrativeAttitude.Pragmatico,
+            NarrativeAttitude.Curioso,
+            NarrativeAttitude.Acogedor
+        };
+
+        private static readonly Dictionary<string, string> MerchantNameCache = new Dictionary<string, string>();
 
         private void Awake()
         {
@@ -156,6 +174,22 @@ namespace VillaDelChef.UI
                 }
             }
 
+            // 2b. Ajuste del scroll para dejar espacio a la fila de actitud (Fase 4).
+            // El panel original deja el scroll hasta 84% de alto; se baja a 76% por código
+            // (sin editar la escena) para intercalar la fila bajo el título.
+            Transform questScrollTr = root.Find("QuestScroll");
+            if (questScrollTr != null)
+            {
+                RectTransform qsRT = questScrollTr.GetComponent<RectTransform>();
+                if (qsRT != null && qsRT.anchorMax.y > 0.76f)
+                {
+                    qsRT.anchorMax = new Vector2(qsRT.anchorMax.x, 0.76f);
+                }
+            }
+
+            // 2c. Fila de actitud narrativa del jugador
+            EnsureAttitudeSelector(root);
+
             // 3. Empty message center
             if (emptyMessageText != null)
             {
@@ -184,6 +218,7 @@ namespace VillaDelChef.UI
             EnsureLayoutIntegrity();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
+            RefreshAttitudeSelector();
             RefreshQuests();
         }
 
@@ -228,7 +263,7 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(questListContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(620, 110);
+            rt.sizeDelta = new Vector2(620, 124);
 
             Image bg = cardGO.AddComponent<Image>();
             bg.color = aq.isCompleted ? new Color(0.15f, 0.28f, 0.20f, 0.95f) : new Color(0.18f, 0.20f, 0.26f, 0.95f);
@@ -246,8 +281,8 @@ namespace VillaDelChef.UI
             GameObject titleGO = new GameObject("Title");
             titleGO.transform.SetParent(cardGO.transform, false);
             RectTransform titleRT = titleGO.AddComponent<RectTransform>();
-            titleRT.sizeDelta = new Vector2(360, 30);
-            titleRT.anchoredPosition = new Vector2(-40f, 25f);
+            titleRT.sizeDelta = new Vector2(400, 30);
+            titleRT.anchoredPosition = new Vector2(-30f, 38f);
             Text titleText = titleGO.AddComponent<Text>();
             titleText.text = aq.questData.title;
             Color titleColor = aq.isCompleted ? new Color(0.4f, 1f, 0.4f) : Color.white;
@@ -259,13 +294,22 @@ namespace VillaDelChef.UI
             GameObject descGO = new GameObject("Description");
             descGO.transform.SetParent(cardGO.transform, false);
             RectTransform descRT = descGO.AddComponent<RectTransform>();
-            descRT.sizeDelta = new Vector2(360, 45);
-            descRT.anchoredPosition = new Vector2(-40f, -12f);
+            descRT.sizeDelta = new Vector2(400, 62);
+            descRT.anchoredPosition = new Vector2(-30f, -18f);
             Text descText = descGO.AddComponent<Text>();
-            descText.text = $"{aq.questData.description}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
+            string merchantLine = "";
+            if (!string.IsNullOrEmpty(aq.questData.merchantID) && QuestManager.Instance != null)
+            {
+                string merchantName = GetMerchantDisplayName(aq.questData.merchantID);
+                int chapter = QuestManager.Instance.GetMerchantStoryChapter(aq.questData.parentArcID);
+                merchantLine = $"\n<color=#9FD8FF>{merchantName} · Relación +{aq.relationshipChange} · Historia {chapter}/3</color>";
+            }
+            descText.text = $"{aq.questData.description}{merchantLine}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
             UIFontHelper.ApplyCozyStyle(descText, 13, new Color(0.85f, 0.85f, 0.9f), true);
             descText.alignment = TextAnchor.MiddleLeft;
             descText.supportRichText = true;
+            descText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            descText.verticalOverflow = VerticalWrapMode.Overflow;
             descText.raycastTarget = false;
 
             // Progress / Status Badge
@@ -290,6 +334,138 @@ namespace VillaDelChef.UI
             UIFontHelper.ApplyCozyStyle(stText, 16, Color.white, true);
             stText.alignment = TextAnchor.MiddleCenter;
             stText.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// Nombre para mostrar de un comerciante (CharacterSO en Resources, con caché).
+        /// </summary>
+        private static string GetMerchantDisplayName(string merchantID)
+        {
+            if (string.IsNullOrEmpty(merchantID)) return "";
+
+            string key = merchantID.ToLowerInvariant();
+            if (MerchantNameCache.TryGetValue(key, out string cached) && !string.IsNullOrEmpty(cached))
+            {
+                return cached;
+            }
+
+            string displayName;
+            var so = Resources.Load<CharacterSO>($"Characters/{key}");
+            if (so != null && !string.IsNullOrEmpty(so.displayName))
+            {
+                displayName = so.displayName;
+            }
+            else
+            {
+                displayName = char.ToUpperInvariant(key[0]) + key.Substring(1).ToLowerInvariant();
+            }
+
+            MerchantNameCache[key] = displayName;
+            return displayName;
+        }
+
+        /// <summary>
+        /// Crea (una sola vez) la fila de selección de actitud narrativa bajo el título.
+        /// Fase 4: el jugador elige su voz (Pragmático/Curioso/Acogedor); la elección
+        /// afecta el diálogo de todos los comerciantes y se persiste con la partida.
+        /// </summary>
+        private void EnsureAttitudeSelector(Transform root)
+        {
+            if (attitudeRow == null)
+            {
+                Transform existing = root.Find("AttitudeRow");
+                if (existing != null) attitudeRow = existing.GetComponent<RectTransform>();
+            }
+
+            if (attitudeRow == null)
+            {
+                GameObject rowObj = new GameObject("AttitudeRow", typeof(RectTransform));
+                rowObj.transform.SetParent(root, false);
+                attitudeRow = rowObj.GetComponent<RectTransform>();
+            }
+
+            if (attitudeRow == null) return;
+
+            attitudeRow.anchorMin = new Vector2(0.5f, 1f);
+            attitudeRow.anchorMax = new Vector2(0.5f, 1f);
+            attitudeRow.pivot = new Vector2(0.5f, 1f);
+            attitudeRow.sizeDelta = new Vector2(570f, 34f);
+            attitudeRow.anchoredPosition = new Vector2(0f, -84f);
+
+            if (attitudeRow.childCount == 0)
+            {
+                for (int i = 0; i < AttitudeValues.Length; i++)
+                {
+                    int index = i;
+                    GameObject btnObj = new GameObject($"Attitude_{AttitudeValues[i]}", typeof(RectTransform), typeof(Image), typeof(Button));
+                    btnObj.transform.SetParent(attitudeRow, false);
+
+                    RectTransform brt = btnObj.GetComponent<RectTransform>();
+                    brt.anchorMin = new Vector2(0f, 0.5f);
+                    brt.anchorMax = new Vector2(0f, 0.5f);
+                    brt.pivot = new Vector2(0f, 0.5f);
+                    brt.sizeDelta = new Vector2(182f, 34f);
+                    brt.anchoredPosition = new Vector2(index * 192f, 0f);
+
+                    Image bimg = btnObj.GetComponent<Image>();
+                    bimg.color = new Color(0.25f, 0.30f, 0.40f, 0.95f);
+
+                    Button btn = btnObj.GetComponent<Button>();
+                    UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
+                    btn.onClick.AddListener(() =>
+                    {
+                        if (DialogueManager.Instance != null)
+                        {
+                            DialogueManager.Instance.SetPlayerAttitude(AttitudeValues[index]);
+                        }
+                        RefreshAttitudeSelector();
+                    });
+
+                    GameObject txtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
+                    txtObj.transform.SetParent(btnObj.transform, false);
+                    Text txt = txtObj.GetComponent<Text>();
+                    UIFontHelper.ApplyCozyStyle(txt, 14, Color.white, true);
+                    txt.alignment = TextAnchor.MiddleCenter;
+                    txt.raycastTarget = false;
+                    txt.text = AttitudeNames[index];
+                    txtObj.GetComponent<RectTransform>().sizeDelta = brt.sizeDelta;
+
+                    attitudeButtons[index] = btn;
+                    attitudeButtonLabels[index] = txt;
+                }
+            }
+
+            RefreshAttitudeSelector();
+        }
+
+        /// <summary>
+        /// Resalta la actitud activa del jugador en la fila de selección.
+        /// </summary>
+        private void RefreshAttitudeSelector()
+        {
+            NarrativeAttitude current = DialogueManager.Instance != null
+                ? DialogueManager.Instance.GetPlayerAttitude()
+                : NarrativeAttitude.Pragmatico;
+
+            for (int i = 0; i < attitudeButtons.Length; i++)
+            {
+                if (attitudeButtons[i] == null) continue;
+
+                bool isActive = AttitudeValues[i] == current;
+
+                Image img = attitudeButtons[i].GetComponent<Image>();
+                if (img != null)
+                {
+                    img.color = isActive
+                        ? new Color(0.85f, 0.62f, 0.20f, 1f)
+                        : new Color(0.25f, 0.30f, 0.40f, 0.95f);
+                }
+
+                if (attitudeButtonLabels[i] != null)
+                {
+                    attitudeButtonLabels[i].fontStyle = isActive ? FontStyle.Bold : FontStyle.Normal;
+                }
+            }
         }
     }
 }

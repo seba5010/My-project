@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "\xA1Qu\xE9 bueno verte por la verduler\xEDa!"
   greetingAtLevel5: "\xA1Hola! Ya tengo esas verduras frescas que te gustan."
   farewellAtLevel8: Vuelve pronto, que siempre hay algo nuevo del huerto.
+  pragmaticoLine: "\xA1Buenas! Diga no m\xE1s qu\xE9 necesita para el men\xFA de hoy, que tengo verduras fresquitas reci\xE9n llegadas."
+  curiosoLine: "\xBFSab\xEDa que las verduras de la temporada salen m\xE1s dulcecitas? Pase a ver el huerto y le cuento el secreto."
+  acogedorLine: "\xA1Hola, mi ni\xF1o! Si\xE9ntase como en casa y elija con calma; le guard\xE9 las mejores matas de tomate."

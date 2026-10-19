@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "\xA1Hola! Acabo de sacar el pan del horno."
   greetingAtLevel5: "Bienvenido a la panader\xEDa, aqu\xED siempre huele rico."
   farewellAtLevel8: "Vuelve cuando quieras, el horno est\xE1 siempre caliente."
+  pragmaticoLine: "El horno no espera, chef. D\xEDgame cu\xE1nto pan necesita y se lo tengo en un dos por tres."
+  curiosoLine: "\xBFHa visto c\xF3mo crece la masa con el fr\xEDo de la ma\xF1ana? Venga a la cocina y le ense\xF1o el amasijo."
+  acogedorLine: "\xA1Mi chef querido! Lleg\xF3 justo, a\xFAn est\xE1 calentito el pan. Tome, pruebe mientras conversamos."

@@ -370,35 +370,32 @@ namespace VillaDelChef.Characters
         }
 
         /// <summary>
-        /// Aplica un filtro basado en la atitud narrativa actual al diálogo base.
+        /// Aplica el filtro de actitud narrativa al diálogo base.
+        /// Fase 5 (localización): si el personaje tiene una línea autoral para la actitud
+        /// actual del jugador (CharacterDialogueModifiers.GetAttitudeLine), esa línea
+        /// reemplaza el diálogo base en español chileno. Sin línea autoral se conserva el
+        /// texto original (los antiguos marcadores de depuración [P]/[C]/[A] se eliminaron).
         /// </summary>
         /// <param name="baseDialogue">El diálogo base sin modificar.</param>
+        /// <param name="character">CharacterSO del interlocutor (opcional).</param>
         /// <returns>El diálogo filtrado según la atitud del jugador.</returns>
-        public string GetAttitudeAffectedDialogue(string baseDialogue)
+        public string GetAttitudeAffectedDialogue(string baseDialogue, CharacterSO character = null)
         {
             if (string.IsNullOrEmpty(baseDialogue)) return baseDialogue;
 
-            switch (playerAttitude)
+            if (character != null && character.dialogueModifiers != null)
             {
-                case NarrativeAttitude.Pragmatico:
-                    // Versión pragmática: enfocada en soluciones y eficiencia
-                    return $"[P] {baseDialogue}";
-
-                case NarrativeAttitude.Curioso:
-                    // Versión curiosa: inclinada a aprender y explorar
-                    return $"[C] {baseDialogue}";
-
-                case NarrativeAttitude.Acogedor:
-                    // Versión acogedora: orientada a comunidad y cuidado
-                    return $"[A] {baseDialogue}";
-
-                default:
-                    return baseDialogue;
+                string attitudeLine = character.dialogueModifiers.GetAttitudeLine(playerAttitude);
+                if (!string.IsNullOrEmpty(attitudeLine)) return attitudeLine;
             }
+
+            return baseDialogue;
         }
 
         /// <summary>
-        /// Obtiene el diálogo para un personaje específico, aplicando atitudes y modificadores.
+        /// Obtiene el diálogo para un personaje específico, aplicando la línea autoral de la
+        /// actitud actual (si existe) y los saludos/despedidas por nivel de relación vivo
+        /// (desde QuestManager cuando está disponible; si no, el campo del CharacterSO).
         /// </summary>
         /// <param name="character">El CharacterSO del personaje.</param>
         /// <param name="baseDialogue">El diálogo base sin modificar.</param>
@@ -408,49 +405,33 @@ namespace VillaDelChef.Characters
             if (character == null) return baseDialogue;
             if (string.IsNullOrEmpty(baseDialogue)) return baseDialogue;
 
-            // Empezar con el diálogo base
-            string dialogue = baseDialogue;
+            // Línea autoral de la actitud actual (o el texto base si no hay variante)
+            string dialogue = GetAttitudeAffectedDialogue(baseDialogue, character);
 
-            // Aplicar modificadores del personaje si están disponibles
+            // Saludos/despedidas por relación 3/5/8 con el nivel vivo de QuestManager
             if (character.dialogueModifiers != null)
             {
-                float p = character.dialogueModifiers.pragmaticoWeight;
-                float c = character.dialogueModifiers.curiosoWeight;
-                float a = character.dialogueModifiers.acogedorWeight;
-
-                // Mezclar basándose en pesos
-                float total = p + c + a;
-                if (total > 0)
-                {
-                    p /= total;
-                    c /= total;
-                    a /= total;
-                }
-
-                // Aplicar sabor del personaje basado en pesos
-                // Si el personaje es mercante y tiene nivel de relación, aplicar saludos
-                if (character.isMerchant && character.relationshipLevel >= 5)
-                {
-                    // Aplicar saludo de nivel 5 si está definido
-                    if (!string.IsNullOrEmpty(character.dialogueModifiers.greetingAtLevel5))
-                    {
-                        dialogue = character.dialogueModifiers.greetingAtLevel5 + " " + dialogue;
-                    }
-                }
-                else if (character.isMerchant && character.relationshipLevel >= 3)
-                {
-                    // Aplicar saludo de nivel 3 si está definido
-                    if (!string.IsNullOrEmpty(character.dialogueModifiers.greetingAtLevel3))
-                    {
-                        dialogue = character.dialogueModifiers.greetingAtLevel3 + " " + dialogue;
-                    }
-                }
+                dialogue = ApplyRelationshipFlavor(dialogue, character.dialogueModifiers, GetLiveRelationshipLevel(character));
             }
 
-            // Aplicar filtro de atitud del jugador
-            dialogue = GetAttitudeAffectedDialogue(dialogue);
-
             return dialogue;
+        }
+
+        /// <summary>
+        /// Nivel de relación vivo del personaje: prefiere QuestManager (narrativa de
+        /// comerciantes) y cae al campo estático del CharacterSO si no hay gestor.
+        /// </summary>
+        private static int GetLiveRelationshipLevel(CharacterSO character)
+        {
+            if (character == null) return 0;
+
+            var questManager = VillaDelChef.Managers.QuestManager.Instance;
+            if (questManager != null && !string.IsNullOrEmpty(character.characterID))
+            {
+                return questManager.GetMerchantRelationship(character.characterID);
+            }
+
+            return character.relationshipLevel;
         }
 
         /// <summary>

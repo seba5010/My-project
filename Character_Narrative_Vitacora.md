@@ -54,10 +54,10 @@ This vitacora (log/journal) documents the character narrative integration work f
 - **DialogueManager.cs** — GetMerchantDialogue(), relationship/story chapter lookups and mission hooks.
 
 ### 2.2 Assets Still To Create
-- 7 CharacterSO assets for merchants (elena, bruno, tomas, marina, amelia, lucas, sofia). Generator ready; must be executed once in Unity Editor.
+- ~~7 CharacterSO assets for merchants~~ → **✅ GENERATED** (19/10/2026) in `Resources/Characters/`; verified canonical on disk (`isMerchant: 1`, `relatedQuests = quest_<id>_01..03`, modifiers and previews linked).
 - CharacterSpriteExtractionProfile assets (only if a custom layout is needed).
-- 21 arc quests (`quest_<id>_01..03`): **authored** on 19/10/2026 via the `MerchantQuestArcGenerator` (pending: run it once in Unity Editor). Recipe rewards mapped to 21 existing dishes instead of creating 21 new recipe assets (see §12).
-- Relationship UI and story progress UI elements.
+- ~~21 arc quests (`quest_<id>_01..03`)~~ → **✅ GENERATED** (19/10/2026) in `Resources/Quests/`: 21 created / 0 updated; idempotency rerun 0/0. Recipe rewards mapped to 21 existing dishes instead of creating 21 new recipe assets (see §12).
+- ~~Relationship UI and story progress UI elements~~ → **✅ Implemented 19/10/2026** (§13.2): línea de vínculo + tarjeta de misión en `VendorUI`; selector de actitud y tarjetas enriquecidas en `QuestUI`.
 
 ### 2.3 Current Progress Status
 | Component | Status | Notes |
@@ -73,17 +73,22 @@ This vitacora (log/journal) documents the character narrative integration work f
 | UI integration points identified | ✅ Complete | QuestUI, RelationshipUI, StoryProgressUI |
 | Phase 1 code (CharacterSO, PlayerController, DialogueManager) | ✅ Implemented | Verified on disk 2026-10-18 — see §11 |
 | Phase 2 code (QuestSO, QuestManager, SaveData, GameEvents) | ✅ Implemented | Verified on disk 2026-10-18 — see §11 |
-| 7 merchant CharacterSO generated in Unity | ⏳ Pending | Run `Tools > Villa del Chef > Generar CharacterSO de Comerciantes` (idempotent) |
+| 7 merchant CharacterSO generated in Unity | ✅ Complete | Generated 19/10/2026; verified canonical in Unity batch (idempotent) — see §11 |
 | Duplicate merchant generators | ✅ Resolved | `MerchantCharacterSOGenerator` is canonical; `MerchantCharacterAssetCreator` is now a deprecated wrapper without a menu item (2026-10-18) |
-| 21-mission arcs (QuestSO generator) | ✅ Authored | `MerchantQuestArcGenerator` creates `quest_<id>_01..03` in `Resources/Quests` (19/10/2026; run in Unity pending) — see §12 |
+| 21-mission arcs (QuestSO generator) | ✅ Generated | Unity batch 19/10/2026: 21 created / 0 updated; rerun 0/0 — see §12 |
 | QuestManager narrative persistence | ✅ Fixed | Loads relationships/chapters from save, lowercase ids (`elena`…), robust arc progress (19/10/2026) |
 | Broken side quests | ✅ Repaired | `quest_marina_salmon` → `rec_salmon_grill`; `quest_serve_burgers` → CookDishes (both could never progress before) |
+| Arc gating / acceptance from vendor | ✅ Implemented | Phase 3 (19/10/2026): `CanAcceptArcQuest`/`AcceptArcQuest`, order _01→_02→_03, attitude gate on final chapter, `isAccepted` in `QuestSaveData` — see §13.1 |
+| Vendor narrative UI | ✅ Implemented | Phase 4: `VendorUI` attitude greeting, bond line (relationship/chapter), arc mission card with **Aceptar** — see §13.2 |
+| Attitude selector + quest cards | ✅ Implemented | Phase 4: `QuestUI` attitude row (Pragmático/Curioso/Acogedor) + merchant/chapter line in cards — see §13.2 |
+| Automated narrative QA | ✅ 20/20 | Phase 5: `MerchantNarrativeEditModeTests` (10 tests), full EditMode suite 20/20 in batch — see §13.3 |
+| Chilean-Spanish attitude localization | ✅ Implemented | Phase 5: 21 lines (7 merchants × 3 attitudes); `[P]/[C]/[A]` placeholders removed — see §13.3 |
 
 ## 3. Implementation Roadmap (Summary)
 
 ### Phase 1: Core Infrastructure (Week 1)
 - [x] Extend CharacterSO with narrative fields (hasStoryArc, currentStoryChapter, isMerchant, merchantType, relationshipLevel, preferredAttitude, relatedQuests, dialogueModifiers)
-- [ ] Create 7 merchant CharacterSO assets (generator ready; run it in Unity)
+- [x] Create 7 merchant CharacterSO assets (generated 19/10/2026; verified canonical)
 - [x] Extend PlayerController with playerAttitude tracking and attitude-affected dialogue methods
 - [x] Update DialogueManager to integrate character dialogue modifications
 
@@ -95,25 +100,25 @@ This vitacora (log/journal) documents the character narrative integration work f
 - [x] Create story progression events in GameEvents.cs
 
 ### Phase 3: Vendor Systems (Week 3-4)
-- [ ] Implement vendor interaction for Elena (test case)
-- [ ] Implement vendor interaction for Bruno (test case)
+- [x] Implement vendor interaction for Elena (test case) — generalized to all 7 merchants via `VendorUI` (19/10/2026)
+- [x] Implement vendor interaction for Bruno (test case) — covered by the same implementation
 - [x] Map recipe rewards for all 21 missions (early unlocks of existing dishes; `MerchantQuestArcGenerator`)
 - [x] Build relationship tracking system (0-10 scale per merchant) — tracking + save/load fixed 19/10/2026
 
 ### Phase 4: Story Progression (Week 4-5)
-- [ ] Implement story chapter progression (0→1→2→3) with mission completion
-- [ ] Create character appearance updates based on story state
-- [ ] Build relationship UI display
-- [ ] Build story progress UI display
+- [x] Implement story chapter progression (0→1→2→3) with mission completion — idempotent recompute in `CompleteQuest` + arc-completion bonus (19/10/2026)
+- [ ] Create character appearance updates based on story state — deferred: requires new art (not requested; art golden rule)
+- [x] Build relationship UI display — `VendorUI` bond line (❤ relación x/10) + mission cards in `QuestUI`
+- [x] Build story progress UI display — chapter x/3 in `VendorUI` and quest cards
 
 ### Phase 5: Polish & QA (Week 5-6)
-- [ ] QA all 7 merchant characters
-- [ ] Test attitude effects on all merchant dialogue
-- [ ] Test relationship progression from 0 to 10
-- [ ] Test story chapter progression from 0 to 3
-- [ ] Test save/load preserves all character narrative state
-- [ ] Balance rewards and pacing
-- [ ] Localize dialogue variations for Chilean Spanish
+- [x] QA all 7 merchant characters — automated: `MerchantNarrativeEditModeTests` (7/7 identity + attitude lines); visual Play Mode left to root
+- [x] Test attitude effects on all merchant dialogue — 21 authored variants, verified by test
+- [x] Test relationship progression from 0 to 10 — clamping 0-10 tested; current sources reach 5 (3 missions + bonus); 6-10 reserved for future content (§13.4)
+- [x] Test story chapter progression from 0 to 3 — tested (1, 2, 3 + idempotency)
+- [x] Test save/load preserves all character narrative state — `isAccepted` JSON roundtrip + existing relationships/chapters/attitude persistence (§13.3)
+- [x] Balance rewards and pacing — audited in §13.4 (missions 01→03: ~110→260 coins, +1 relationship each, +2 arc bonus)
+- [x] Localize dialogue variations for Chilean Spanish — 21 Chilean lines; `[P]/[C]/[A]` placeholders removed
 
 ## 4. Key Files and Their Roles
 
@@ -142,6 +147,8 @@ This vitacora (log/journal) documents the character narrative integration work f
 3. **StoryProgressUI.cs** - Show current story chapter, progress bar for completed missions
 
 ## 5. Testing Checklist
+
+> **Automated coverage 19/10/2026:** `MerchantNarrativeEditModeTests` (EditMode, headless) covers asset integrity, gating (order + attitude), relationship/chapter progression and `isAccepted` persistence — **10/10 tests; full EditMode suite 20/20**. Visual/interactive items below remain for Play Mode QA (guide: `Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md`).
 
 ### Functional Testing
 - [ ] All 7 merchant CharacterSO assets load correctly
@@ -189,19 +196,15 @@ This vitacora (log/journal) documents the character narrative integration work f
 ## 7. Next Immediate Steps
 
 ### This Session (Priority 1)
-1. Run the canonical generator once in Unity Editor (`Tools > Villa del Chef > Generar CharacterSO de Comerciantes`) and check the console for 14 created/updated assets.
-2. Play Mode QA: merchants load, dialogue varies by attitude/relationship, save/load persists relationship and chapters.
-3. Do **not** run the deprecated `MerchantCharacterAssetCreator`; it has no menu entry.
+1. ~~Run the canonical generators~~ — **DONE 19/10/2026** (§11).
+2. ~~Implement Phases 3-5~~ — **DONE 19/10/2026**: vendor acceptance flow, relationship/chapter UI, attitude selector, automated QA and Chilean localization (§13).
+3. Play Mode QA (only pending): use `Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md` plus the two existing guides. **← next step (root/NVIDIA)**
+4. Do **not** run the deprecated `MerchantCharacterAssetCreator`; it has no menu entry.
 
-### Next Session (Priority 2)
-1. Run both generators once in Unity Editor (`Generar CharacterSO de Comerciantes`, `Generar Quests de Arcos de Comerciantes`) and run their QA guides (`Documentation/QA/Narrativa/`).
-2. Wire vendor triggers for Elena and Bruno as the first playable cases.
-3. Extend QuestUI and build RelationshipUI / StoryProgressUI.
-
-### Following Sessions
-- Continue through Phase 1-5 implementation roadmap
-- QA at each stage
-- Balance and polish
+### Following Sessions (content backlog)
+1. Additional relationship sources so levels 6-10 are reachable (e.g. shop purchases, events) — §13.4.
+2. Character appearance updates by story state — requires new art (explicit user request needed).
+3. Optional: dedicated per-merchant relationship screen.
 
 ## 8. Agent Reference Notes
 
@@ -276,6 +279,8 @@ For questions about this vitacora or the character narrative integration:
 | 2026-10-18 | Verified Phase 1–2 implementation on disk; updated statuses and added §11 | OpenCode |
 | 2026-10-18 | Consolidated merchant generators: `MerchantCharacterSOGenerator` canonical; `MerchantCharacterAssetCreator` deprecated wrapper without menu | OpenCode |
 | 2026-10-19 | Authored 21-mission arcs (`MerchantQuestArcGenerator`), updated `relatedQuests`, fixed QuestManager narrative persistence/keys, repaired 2 broken side quests, added arcs QA guide and §12 | OpenCode |
+| 2026-10-19 | Executed both generators in Unity batch (headless): 7 merchant CharacterSO verified canonical, 21 arc quests created in `Resources/Quests`; idempotency rerun 0/0 | OpenCode |
+| 2026-10-19 | Implemented Phases 3-5: arc acceptance gating (order + attitude), `isAccepted` persistence, vendor narrative UI (bond + mission card), QuestUI attitude selector + chapter info, 21 Chilean attitude lines, replaced `[P]/[C]/[A]` placeholders, 10 new EditMode tests (full suite 20/20) — see §13 | OpenCode |
 
 ---
 
@@ -291,16 +296,17 @@ Verification done by reading files and building both csproj with `dotnet build` 
 | `GameEvents` | ✅ | Merchant mission / story progressed events |
 | `DialogueManager` | ✅ | GetMerchantDialogue, GetRelationshipWithMerchant, GetStoryChapterForMerchant, mission hooks |
 | `SaveData` | ✅ | merchantRelationships, merchantStoryChapters, playerAttitude |
-| 7 merchant `CharacterSO` assets | ⏳ | Not generated yet; generator ready |
+| 7 merchant `CharacterSO` assets | ✅ | Generated 19/10/2026 (canonical: `isMerchant`, `hasStoryArc`, `relatedQuests` = arc IDs, modifiers/previews linked) |
 | Canonical generator | ✅ | Wires `npc_<id>` / `portrait_<id>`, forces `canAppearAsCustomer=false` and `selectableAs*=false`; `relatedQuests` = the 3-mission arc per merchant: elena→`quest_elena_01..03`, bruno→`quest_bruno_01..03`, tomas→`quest_tomas_01..03`, marina→`quest_marina_01..03`, amelia→`quest_amelia_01..03`, lucas→`quest_lucas_01..03`, sofia→`quest_sofia_01..03` (updated 19/10/2026) |
 | Duplicate generator | ✅ Resolved | `MerchantCharacterAssetCreator` is an obsolete wrapper with no `[MenuItem]`; only one menu entry remains |
-| 21-mission arcs / recipe rewards | ✅ Authored / ⏳ Unity run | `MerchantQuestArcGenerator` → 21 `quest_<id>_01..03`; rewards = 21 existing real dishes (early unlock). See §12 |
+| 21-mission arcs / recipe rewards | ✅ Generated | Unity batch 19/10/2026: 21 created / 0 updated in `Resources/Quests`; rerun 0/0. Rewards = 21 existing real dishes (early unlock). See §12 |
 | QuestManager fix (persistence + keys) | ✅ | `LoadMerchantRelationshipsFromSave()` now called before init; lowercase `elena` keys; robust arc progress |
 | Broken side quests repaired | ✅ | `quest_marina_salmon` → `rec_salmon_grill`; `quest_serve_burgers` → CookDishes |
-| Relationship / Story UI | ⏳ | Not implemented |
-| Run generators + Play Mode QA | ⏳ | Requires Unity; guides in `Documentation/QA/Narrativa/` |
+| Relationship / Story UI | ✅ | Phase 4 (19/10/2026): `VendorUI` bond line (❤ relación x/10, 📖 capítulo x/3) + arc mission card with **Aceptar**; `QuestUI` attitude row + merchant/chapter line in cards (§13.2) |
+| Run generators | ✅ | Unity batch headless: 19/10/2026 1.ª pasada (21 quests) y 2.ª pasada Fases 3-5 (7 modifiers con 21 líneas + 7 quests `_03` con gating) — idempotency verified |
+| Play Mode QA (narrative) | ⏳ | Automated OK (20/20 EditMode, §13.3); visual/interactive verification pending root/NVIDIA; guides in `Documentation/QA/Narrativa/` (new guide for Phases 3-5) |
 
-> Note (19/10/2026): `relatedQuests` now points to the 3-mission arc IDs (`quest_<id>_01..03`), authored by `MerchantQuestArcGenerator`. Run both generators once in Unity and QA them with the guides in `Documentation/QA/Narrativa/`.
+> Note (19/10/2026): `relatedQuests` follows the 3-mission arc IDs (`quest_<id>_01..03`), authored by `MerchantQuestArcGenerator`. Both generators were executed in Unity batch on 19/10/2026 (7 merchants canonical, 21 arcs created). Play Mode QA remains, guides in `Documentation/QA/Narrativa/`.
 
 ---
 
@@ -308,7 +314,7 @@ Verification done by reading files and building both csproj with `dotnet build` 
 
 **Generador canónico:** `Assets/_Projet/Scripts/Core/Editor/MerchantQuestArcGenerator.cs`
 **Menú:** `Tools > Villa del Chef > Generar Quests de Arcos de Comerciantes`
-**Destino:** `Assets/_Projet/Resources/Quests/quest_<id>_01..03.asset` (idempotente; ejecución en Unity pendiente).
+**Destino:** `Assets/_Projet/Resources/Quests/quest_<id>_01..03.asset` (idempotente; **ejecutado 19/10/2026: 21 creados / 0 actualizados**; 2.ª pasada 0/0).
 **Guía de QA:** `Documentation/QA/Narrativa/GUIA_QA_ARCOS_COMERCIANTES_20261018.md`
 
 Los objetivos usan únicamente tipos con disparador real en código (`CollectIngredients`, `CookDishes`, `CraftItems`, `BuyFurniture`, `UnlockExpansion`, `ServeCustomers`, `EarnCoins`) y targets verificados en disco. Las recompensas de receta son **21 platos reales existentes** y se conceden como desbloqueo temprano (`RecipeManager.UnlockRecipe`). Todas las misiones: `merchantID` = comerciante, `relationshipChange = 1`, `isPartOfArc = true`, `parentArcID` = comerciante, `parentArc` solo en `_01`.
@@ -352,8 +358,43 @@ Los objetivos usan únicamente tipos con disparador real en código (`CollectIng
 ### 12.3 Decisiones y pendientes declarados
 
 - **21 recetas nuevas**: no se crearon; las 21 recompensas se mapearon a platos reales existentes (decisión de contenido registrada). Variantes exclusivas por misión = trabajo de contenido futuro.
-- **Gating**: `QuestManager` carga todos los quests como activos al arrancar; actitud/relación/orden de misión aún no bloquean nada (fase futura).
-- **UI**: `QuestUI` lista todas las activas sin filtros (32 tarjetas tras esta entrega).
+- **Gating**: ~~`QuestManager` carga todos los quests como activos al arrancar; actitud/relación/orden de misión aún no bloquean nada (fase futura).~~ → **implementado 19/10/2026** (§13.1): las 21 misiones de arco ya no se auto-activan; se aceptan desde el puesto del comerciante, en orden `_01→_02→_03`, y el capítulo final exige la actitud preferida del comerciante.
+- **UI**: ~~`QuestUI` lista todas las activas sin filtros~~ → `QuestUI` lista las misiones activas (laterales + arcos aceptados) con línea de comerciante/capítulo, y `VendorUI` muestra vínculo + tarjeta de misión (§13.2).
+
+---
+
+## 13. Fases 3-5 implementadas — 19/10/2026
+
+**Alcance:** interacción de vendedor con aceptación de misiones, progresión de historia + UI de relación, pulido/QA. Sin cambios de arte, escenas ni partidas. Sin commits.
+
+### 13.1 Fase 3 — Gating y aceptación de misiones de arco
+
+- `QuestSO.requiresSpecificAttitude` (opt-in): solo el capítulo final `_03` de cada arco exige `requiredAttitude` = actitud preferida del comerciante (Elena/Sofía=Curioso, Bruno/Marina/Lucas=Pragmático, Tomás/Amelia=Acogedor). Las misiones `_01`/`_02` quedan libres.
+- `SaveData.QuestSaveData.isAccepted`: nueva marca; **migración**: entradas guardadas con `isCompleted` o `currentProgress > 0` se consideran aceptadas (las partidas previas no pierden progreso).
+- `QuestManager`: `CanAcceptArcQuest` (orden + actitud), `AcceptArcQuest`, `TryAcceptNextArcQuest`, `GetNextArcQuest`, `GetActiveArcQuest`, `IsArcQuestAccepted`, `IsQuestCompleted`, `GetMerchantRelationship`, `GetMerchantStoryChapter`, `AddMerchantRelationship` (saturado 0-10, dispara `GameEvents.OnMerchantRelationshipChanged`). `LoadQuests` ya no auto-activa los arcos.
+- Interacción en el mundo: los puestos (`NPCController`/`VendorBuilding`/`MerchantStall` → `VendorUI`) — el jugador acepta la misión desde el mostrador de su comerciante.
+
+### 13.2 Fase 4 — Progresión de historia y UI
+
+- `CompleteQuest`: recálculo **idempotente** del capítulo (0-3) desde las misiones completadas (no depende del orden histórico de guardado); el cierre de arco otorga bono de relación +2 (una sola vez). Se corrigió además el chequeo de arco-completo (antes contaba solo misiones activas → falsos positivos con gating).
+- `VendorUI`: saludo autoral por actitud + saludos por relación (3/5/8); línea de vínculo `❤ Relación x/10 · 📖 capítulo x/3`; **tarjeta de misión** en el catálogo con botón `Aceptar`, estado en curso (progreso) o requisito pendiente (orden/actitud). Resolución de `merchantID` desde `characterReference → npcID → vendorID`.
+- `QuestUI`: fila de actitud (Pragmático/Curioso/Acogedor) bajo el título — el jugador cambia su voz narrativa en cualquier momento; tarjetas con `Comerciante · Relación +1 · Historia x/3`; el scroll se ajusta por código (sin editar escena) para alojar la fila.
+- `DialogueManager.LateUpdate`: restaura la actitud guardada en `PlayerController` al arrancar (antes se perdía visualmente al cargar partida; una elección explícita del jugador manda).
+
+### 13.3 Fase 5 — QA automatizado, localización y balance
+
+- **Tests EditMode** (`Scripts/Core/Editor/MerchantNarrativeEditModeTests.cs`, 10 tests): integridad de los 7 CharacterSO + líneas de actitud; canonicalidad de los 21 quests; gating (orden + actitud); `LoadQuests` bloquea arcos sin partida; flujo completo de Elena (aceptar→completar ×3 → relación 5, capítulo 3, idempotencia); saturación 0-10; roundtrip JSON de `isAccepted`.
+- **Ejecución headless** (`-runTests -testPlatform EditMode`): **10/10 APROBADOS**; suite EditMode completa **20/20** (sin regresiones).
+- **Localización es-CL**: 21 líneas por comerciante×actitud en `CharacterDialogueModifiers` (autoradas en `MerchantCharacterSOGenerator`); se eliminaron los marcadores de depuración `[P]/[C]/[A]` de `PlayerController.GetAttitudeAffectedDialogue` (ahora selecciona la línea autoral; sin línea, conserva el texto base).
+- **Balance auditado**: misiones por comerciante ~110/160-240/240-260 monedas, +1 relación por misión, +2 al cerrar el arco. Recompensas de receta ya existentes (desbloqueo temprano).
+
+### 13.4 Decisiones y límites declarados
+
+- **Relación 0-10**: las fuentes actuales suman 5 por comerciante (3 misiones + bono de arco). Los niveles 6-10 quedan reservados a contenido futuro (compras/eventos); los saludos de nivel 3 y 5 ya son alcanzables hoy.
+- **Actitud del capítulo final**: el `_03` exige la actitud preferida; el selector de `QuestUI` permite cambiarla sin costo (diseño intencional: la voz se elige, no se bloquea).
+- **Apariencia por historia**: no implementada (requiere arte nuevo; regla de oro sin solicitud).
+- **QA Play Mode**: pendiente de root/NVIDIA — guía nueva `Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md`.
+- **Persistencia**: `isAccepted` se persiste en el guardado normal de quests; la migración conserva progreso previo. Partidas que ya tenían arcos completados conservan capítulo 3 (sin bono retroactivo).
 
 ---
 

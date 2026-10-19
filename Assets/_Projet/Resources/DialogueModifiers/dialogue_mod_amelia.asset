@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "Buenas tardes, \xBFen qu\xE9 puedo ayudar con el servicio?"
   greetingAtLevel5: "\xA1Hola! Aqu\xED tienes todo para que tu restaurante brille."
   farewellAtLevel8: Que tenga una excelente noche de servicio.
+  pragmaticoLine: "Bienvenido al Terral. Cu\xE9nteme qu\xE9 necesita y lo coordinamos sin demoras, chef."
+  curiosoLine: "\xBFLe gustar\xEDa conocer los secretos del valle? Pase al spa y le cuento de las aguas termales."
+  acogedorLine: "\xA1Qu\xE9 gusto verlo! Si\xE9ntese, respire hondo; aqu\xED lo esperamos como en casa."

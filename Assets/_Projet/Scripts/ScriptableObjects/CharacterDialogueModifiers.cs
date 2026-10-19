@@ -32,6 +32,31 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Despedida personalizada cuando el nivel de relación alcanza 8")]
         public string farewellAtLevel8 = "";
 
+        [Header("Líneas de Apertura por Actitud (español chileno)")]
+        [Tooltip("Línea de apertura cuando el jugador usa la actitud Pragmático. Reemplaza el saludo base del puesto.")]
+        [TextArea(1, 3)] public string pragmaticoLine = "";
+
+        [Tooltip("Línea de apertura cuando el jugador usa la actitud Curioso. Reemplaza el saludo base del puesto.")]
+        [TextArea(1, 3)] public string curiosoLine = "";
+
+        [Tooltip("Línea de apertura cuando el jugador usa la actitud Acogedor. Reemplaza el saludo base del puesto.")]
+        [TextArea(1, 3)] public string acogedorLine = "";
+
+        /// <summary>
+        /// Retorna la línea de apertura específica para la actitud indicada.
+        /// Retorna cadena vacía si el personaje no tiene una variante autorada.
+        /// </summary>
+        public string GetAttitudeLine(NarrativeAttitude attitude)
+        {
+            switch (attitude)
+            {
+                case NarrativeAttitude.Curioso: return curiosoLine;
+                case NarrativeAttitude.Acogedor: return acogedorLine;
+                case NarrativeAttitude.Pragmatico:
+                default: return pragmaticoLine;
+            }
+        }
+
         /// <summary>
         /// Normaliza los pesos para que sumen 1.0.
         /// </summary>

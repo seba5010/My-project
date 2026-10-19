@@ -24,10 +24,22 @@ namespace VillaDelChef.Characters
         [Tooltip("Si es true, se imprime en consola cada línea de diálogo procesada.")]
         public bool debugLogging = false;
 
+        /// <summary>
+        /// Caché de CharacterSO de comerciantes cargados desde Resources.
+        /// </summary>
+        private static readonly Dictionary<string, CharacterSO> MerchantSOCache = new Dictionary<string, CharacterSO>();
+
+        /// <summary>
+        /// Evita re-aplicar la actitud guardada sobre una elección explícita del jugador.
+        /// </summary>
+        private static bool attitudeRestoredFromSave = false;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             Instance = null;
+            MerchantSOCache.Clear();
+            attitudeRestoredFromSave = false;
         }
 
         private void Awake()
@@ -48,6 +60,31 @@ namespace VillaDelChef.Characters
             if (Instance == this)
             {
                 Instance = null;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            EnsureAttitudeRestoredFromSave();
+        }
+
+        /// <summary>
+        /// Restaura la actitud narrativa guardada en PlayerController una vez que ambos
+        /// gestores existen. QuestManager carga la actitud del guardado; PlayerController
+        /// es la fuente de verdad del filtro de diálogo. Una elección explícita del
+        /// jugador (SetPlayerAttitude) nunca es sobreescrita.
+        /// </summary>
+        private void EnsureAttitudeRestoredFromSave()
+        {
+            if (attitudeRestoredFromSave) return;
+            if (PlayerController.Instance == null || QuestManager.Instance == null) return;
+
+            PlayerController.Instance.playerAttitude = QuestManager.Instance.playerAttitude;
+            attitudeRestoredFromSave = true;
+
+            if (debugLogging)
+            {
+                Debug.Log($"[DialogueManager] Actitud restaurada desde guardado: {QuestManager.Instance.playerAttitude}");
             }
         }
 
@@ -76,16 +113,18 @@ namespace VillaDelChef.Characters
 
             string dialogue = baseDialogue;
 
-            // 1. Aplicar saludos/despedidas por nivel de relación si el personaje es comerciante y tiene modificadores
+            // 1. Fase 5 (localización): si el personaje tiene una línea autoral para la
+            // actitud actual del jugador, esa línea reemplaza el saludo base.
+            // 2. Saludos/despedidas por nivel de relación (3/5/8) se aplican encima.
             if (character.dialogueModifiers != null)
             {
-                dialogue = ApplyRelationshipFlavor(dialogue, character.dialogueModifiers, relationshipLevel);
-            }
+                string attitudeLine = character.dialogueModifiers.GetAttitudeLine(GetPlayerAttitude());
+                if (!string.IsNullOrEmpty(attitudeLine))
+                {
+                    dialogue = attitudeLine;
+                }
 
-            // 2. Aplicar filtro de actitud del jugador (si PlayerController existe)
-            if (PlayerController.Instance != null)
-            {
-                dialogue = PlayerController.Instance.GetAttitudeAffectedDialogue(dialogue);
+                dialogue = ApplyRelationshipFlavor(dialogue, character.dialogueModifiers, relationshipLevel);
             }
 
             if (debugLogging)
@@ -151,12 +190,19 @@ namespace VillaDelChef.Characters
                 return baseDialogue;
             }
 
-            // Intentar cargar el CharacterSO del comerciante desde Resources
-            CharacterSO merchantSO = Resources.Load<CharacterSO>($"Characters/{merchantID}");
-            if (merchantSO == null)
+            // Intentar cargar el CharacterSO del comerciante desde Resources (con caché)
+            string cacheKey = merchantID.ToLowerInvariant();
+            if (!MerchantSOCache.TryGetValue(cacheKey, out CharacterSO merchantSO) || merchantSO == null)
             {
-                // Intentar con el merchantID como nombre de archivo
-                merchantSO = Resources.Load<CharacterSO>($"Characters/{merchantID.ToLowerInvariant()}");
+                merchantSO = Resources.Load<CharacterSO>($"Characters/{merchantID}");
+                if (merchantSO == null)
+                {
+                    merchantSO = Resources.Load<CharacterSO>($"Characters/{cacheKey}");
+                }
+                if (merchantSO != null)
+                {
+                    MerchantSOCache[cacheKey] = merchantSO;
+                }
             }
 
             if (merchantSO != null && merchantSO.isMerchant)
@@ -164,12 +210,7 @@ namespace VillaDelChef.Characters
                 return GetDialogueForCharacter(merchantSO, baseDialogue, relationshipLevel);
             }
 
-            // Si no se encuentra el CharacterSO, aplicar solo actitud del jugador
-            if (PlayerController.Instance != null)
-            {
-                return PlayerController.Instance.GetAttitudeAffectedDialogue(baseDialogue);
-            }
-
+            // Si no se encuentra el CharacterSO, conservar el diálogo base.
             return baseDialogue;
         }
 
@@ -263,6 +304,9 @@ namespace VillaDelChef.Characters
         /// </summary>
         public void SetPlayerAttitude(NarrativeAttitude newAttitude)
         {
+            // Una elección explícita del jugador manda sobre la restauración automática.
+            attitudeRestoredFromSave = true;
+
             if (PlayerController.Instance != null)
             {
                 PlayerController.Instance.playerAttitude = newAttitude;

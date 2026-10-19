@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Characters;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.Managers;
 using VillaDelChef.NPC;
 using VillaDelChef.ScriptableObjects;
 
@@ -34,6 +36,12 @@ namespace VillaDelChef.UI
         public Text npcRoleText;
         public Text dialogueText;
         public Text restockTimerText;
+
+        [Header("Merchant Narrative (Fase 3-4)")]
+        [Tooltip("Línea de vínculo: relación actual (0-10) y capítulo de historia (0-3). Se crea en runtime si falta.")]
+        public Text merchantBondText;
+
+        private string currentMerchantID = "";
 
         [Header("Catalog Container")]
         public Transform itemsContainer;
@@ -199,6 +207,32 @@ namespace VillaDelChef.UI
                 restockTimerText.alignment = TextAnchor.MiddleLeft;
             }
 
+            // 4b. Vínculo narrativo (relación + capítulo) bajo el rol del comerciante
+            if (merchantBondText == null)
+            {
+                Transform bondTr = root.Find("MerchantBondText");
+                if (bondTr != null) merchantBondText = bondTr.GetComponent<Text>();
+            }
+            if (merchantBondText == null)
+            {
+                GameObject bondObj = new GameObject("MerchantBondText", typeof(RectTransform), typeof(Text));
+                bondObj.transform.SetParent(root, false);
+                merchantBondText = bondObj.GetComponent<Text>();
+            }
+
+            if (merchantBondText != null)
+            {
+                RectTransform bRT = merchantBondText.rectTransform;
+                bRT.anchorMin = new Vector2(0f, 1f);
+                bRT.anchorMax = new Vector2(0f, 1f);
+                bRT.pivot = new Vector2(0f, 1f);
+                bRT.anchoredPosition = new Vector2(105f, -78f);
+                bRT.sizeDelta = new Vector2(420f, 22f);
+                merchantBondText.alignment = TextAnchor.MiddleLeft;
+                UIFontHelper.ApplyCozyStyle(merchantBondText, 14, new Color(1f, 0.72f, 0.82f), true);
+                merchantBondText.raycastTarget = false;
+            }
+
             // 5. Scroll View below header
             Transform scrollTr = root.Find("VendorScroll");
             if (scrollTr != null)
@@ -262,6 +296,35 @@ namespace VillaDelChef.UI
             else gameObject.SetActive(false);
             currentNPC = null;
             currentVendor = null;
+            currentMerchantID = "";
+        }
+
+        /// <summary>
+        /// Resuelve el merchantID canónico ("elena", "bruno", ...) del NPC abierto:
+        /// characterReference → npcID ("npc_elena") → vendorID ("vendor_elena").
+        /// </summary>
+        private string ResolveMerchantID(NPCSO data)
+        {
+            if (data == null) return "";
+
+            if (data.characterReference != null && !string.IsNullOrEmpty(data.characterReference.characterID))
+            {
+                return data.characterReference.characterID.ToLowerInvariant();
+            }
+
+            string npcID = data.npcID;
+            if (!string.IsNullOrEmpty(npcID))
+            {
+                return (npcID.StartsWith("npc_") ? npcID.Substring(4) : npcID).ToLowerInvariant();
+            }
+
+            if (data.vendorData != null && !string.IsNullOrEmpty(data.vendorData.vendorID))
+            {
+                string vendorID = data.vendorData.vendorID;
+                return (vendorID.StartsWith("vendor_") ? vendorID.Substring(7) : vendorID).ToLowerInvariant();
+            }
+
+            return "";
         }
 
         private void PopulateHeader()
@@ -269,10 +332,41 @@ namespace VillaDelChef.UI
             if (currentNPC == null || currentNPC.npcData == null) return;
 
             var data = currentNPC.npcData;
+            currentMerchantID = ResolveMerchantID(data);
 
             if (npcNameText != null) npcNameText.text = data.npcName;
             if (npcRoleText != null) npcRoleText.text = string.IsNullOrEmpty(data.roleTitle) ? "Comerciante de la Villa" : data.roleTitle;
-            if (dialogueText != null) dialogueText.text = data.greetingDialogue;
+
+            // Fase 3-5: saludo con línea autoral por actitud + saludos por relación (3/5/8)
+            string greeting = data.greetingDialogue;
+            int relationship = 0;
+            int chapter = 0;
+            if (!string.IsNullOrEmpty(currentMerchantID) && QuestManager.Instance != null)
+            {
+                relationship = QuestManager.Instance.GetMerchantRelationship(currentMerchantID);
+                chapter = QuestManager.Instance.GetMerchantStoryChapter(currentMerchantID);
+
+                if (DialogueManager.Instance != null)
+                {
+                    greeting = DialogueManager.Instance.GetMerchantDialogue(currentMerchantID, greeting, relationship);
+                }
+            }
+            if (dialogueText != null) dialogueText.text = greeting;
+
+            // Vínculo narrativo: relación actual y capítulo de historia
+            if (merchantBondText != null)
+            {
+                if (!string.IsNullOrEmpty(currentMerchantID))
+                {
+                    merchantBondText.gameObject.SetActive(true);
+                    string chapterLabel = chapter >= 3 ? "historia completa 💮" : $"capítulo {chapter}/3";
+                    merchantBondText.text = $"❤ Relación {relationship}/10  ·  📖 {chapterLabel}";
+                }
+                else
+                {
+                    merchantBondText.gameObject.SetActive(false);
+                }
+            }
 
             if (npcPortraitImage != null)
             {
@@ -295,13 +389,18 @@ namespace VillaDelChef.UI
 
         public void PopulateCatalog()
         {
-            if (itemsContainer == null || currentVendor == null || currentVendor.vendorData == null) return;
+            if (itemsContainer == null) return;
 
             // Clear previous items
             foreach (Transform child in itemsContainer)
             {
                 Destroy(child.gameObject);
             }
+
+            // Fase 3: tarjeta narrativa del comerciante (primera posición del catálogo)
+            CreateMerchantMissionCard();
+
+            if (currentVendor == null || currentVendor.vendorData == null) return;
 
             var catalog = currentVendor.vendorData.catalog;
             if (catalog == null || catalog.Count == 0) return;
@@ -310,6 +409,117 @@ namespace VillaDelChef.UI
             {
                 if (item == null) continue;
                 CreateItemRow(item);
+            }
+        }
+
+        /// <summary>
+        /// Tarjeta narrativa dentro del catálogo: siguiente misión del arco (con botón
+        /// Aceptar), misión en curso con progreso, o requisito pendiente (orden/actitud).
+        /// No se dibuja nada si el comerciante no tiene arco o ya lo completó.
+        /// </summary>
+        private void CreateMerchantMissionCard()
+        {
+            if (string.IsNullOrEmpty(currentMerchantID) || QuestManager.Instance == null) return;
+
+            var questManager = QuestManager.Instance;
+            var active = questManager.GetActiveArcQuest(currentMerchantID);
+            var next = questManager.GetNextArcQuest(currentMerchantID);
+
+            if (active == null && next == null) return; // arco completo o inexistente
+
+            GameObject card = new GameObject("VendorMissionCard", typeof(RectTransform), typeof(Image));
+            card.transform.SetParent(itemsContainer, false);
+            RectTransform rt = card.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(500, 96);
+
+            Image bg = card.GetComponent<Image>();
+            bg.color = new Color(0.30f, 0.22f, 0.34f, 0.96f);
+
+            QuestSO displayQuest = active != null ? active.questData : next;
+            string prefix = active != null ? "📜 En curso" : "📜 Misión de arco";
+
+            GameObject titleObj = new GameObject("Title", typeof(RectTransform), typeof(Text));
+            titleObj.transform.SetParent(card.transform, false);
+            Text titleT = titleObj.GetComponent<Text>();
+            titleT.text = $"{prefix}: {displayQuest.title}";
+            UIFontHelper.ApplyCozyStyle(titleT, 15, new Color(1f, 0.90f, 0.55f), true);
+            RectTransform titleRt = titleObj.GetComponent<RectTransform>();
+            titleRt.anchorMin = new Vector2(0f, 1f);
+            titleRt.anchorMax = new Vector2(0f, 1f);
+            titleRt.pivot = new Vector2(0f, 1f);
+            titleRt.sizeDelta = new Vector2(350f, 24f);
+            titleRt.anchoredPosition = new Vector2(14f, -8f);
+            titleT.alignment = TextAnchor.MiddleLeft;
+            titleT.raycastTarget = false;
+
+            string detail;
+            bool canAccept = false;
+            if (active != null)
+            {
+                detail = $"{active.currentProgress}/{active.questData.requiredAmount} · Recompensa {ChileanCurrency.Format(active.questData.rewardCoins)} · Relación +{active.relationshipChange}";
+            }
+            else if (questManager.CanAcceptArcQuest(next, out string reason))
+            {
+                canAccept = true;
+                detail = $"Relación +{next.relationshipChange} · {ChileanCurrency.Format(next.rewardCoins)}\n{next.description}";
+            }
+            else
+            {
+                detail = reason;
+            }
+
+            GameObject detailObj = new GameObject("Detail", typeof(RectTransform), typeof(Text));
+            detailObj.transform.SetParent(card.transform, false);
+            Text detailT = detailObj.GetComponent<Text>();
+            detailT.text = detail;
+            UIFontHelper.ApplyCozyStyle(detailT, 12, new Color(0.90f, 0.90f, 0.95f), true);
+            RectTransform detailRt = detailObj.GetComponent<RectTransform>();
+            detailRt.anchorMin = new Vector2(0f, 0f);
+            detailRt.anchorMax = new Vector2(0f, 0f);
+            detailRt.pivot = new Vector2(0f, 0f);
+            detailRt.sizeDelta = new Vector2(350f, 52f);
+            detailRt.anchoredPosition = new Vector2(14f, 8f);
+            detailT.alignment = TextAnchor.UpperLeft;
+            detailT.raycastTarget = false;
+
+            if (canAccept)
+            {
+                GameObject btnObj = new GameObject("AcceptButton", typeof(RectTransform), typeof(Image), typeof(Button));
+                btnObj.transform.SetParent(card.transform, false);
+                RectTransform btnRt = btnObj.GetComponent<RectTransform>();
+                btnRt.anchorMin = new Vector2(1f, 0.5f);
+                btnRt.anchorMax = new Vector2(1f, 0.5f);
+                btnRt.sizeDelta = new Vector2(100f, 48f);
+                btnRt.anchoredPosition = new Vector2(-60f, 0f);
+
+                Image btnImg = btnObj.GetComponent<Image>();
+                btnImg.color = new Color(0.30f, 0.55f, 0.85f, 1f);
+
+                Button acceptButton = btnObj.GetComponent<Button>();
+                UIFontHelper.SetupButton(acceptButton, 1.06f, 0.94f);
+
+                QuestSO questToAccept = next;
+                acceptButton.onClick.AddListener(() =>
+                {
+                    if (QuestManager.Instance != null && QuestManager.Instance.AcceptArcQuest(questToAccept))
+                    {
+                        PopulateHeader();
+                        PopulateCatalog();
+                        if (QuestUI.Instance != null && QuestUI.Instance.IsOpen())
+                        {
+                            QuestUI.Instance.RefreshQuests();
+                        }
+                    }
+                });
+
+                GameObject btnTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
+                btnTxtObj.transform.SetParent(btnObj.transform, false);
+                Text btnT = btnTxtObj.GetComponent<Text>();
+                btnT.text = "Aceptar";
+                UIFontHelper.ApplyCozyStyle(btnT, 15, Color.white, true);
+                btnT.alignment = TextAnchor.MiddleCenter;
+                btnT.raycastTarget = false;
+                btnTxtObj.GetComponent<RectTransform>().sizeDelta = btnRt.sizeDelta;
             }
         }
 
@@ -368,6 +578,9 @@ namespace VillaDelChef.UI
             var catalog = currentVendor.vendorData.catalog;
             foreach (Transform child in itemsContainer)
             {
+                // La tarjeta narrativa (Fase 3) no es un artículo del catálogo
+                if (child.name.StartsWith("VendorMissionCard")) continue;
+
                 if (index < catalog.Count)
                 {
                     var item = catalog[index];

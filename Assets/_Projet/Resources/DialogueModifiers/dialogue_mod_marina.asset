@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "Pescado fresco del d\xEDa, listo para cocinar."
   greetingAtLevel5: "\xA1Chef! Tengo los mejores mariscos de la costa."
   farewellAtLevel8: "Cocina con cari\xF1o, que el mar te lo devuelve."
+  pragmaticoLine: "Diga no m\xE1s: \xBFventa o encargo? El pescado est\xE1 saliendo ahora mismo del hielo."
+  curiosoLine: "Mire que interesante viene la marea hoy... Venga, le muestro c\xF3mo elegir un pescado de verdad."
+  acogedorLine: "\xA1Hola, coraz\xF3n! Llegu\xE9 del muelle y me acord\xE9 de usted; tengo algo rico para su cocina."

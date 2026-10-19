@@ -3726,3 +3726,83 @@ Límites explícitos: esta corrección no valida todo el grafo de origen/procesa
 **Pendiente (root/Unity):** ejecutar en Unity el generador de arcos (esperado 1.ª pasada: 21 creados / 0 actualizados; 2.ª: 0/0) y correr la guía QA (Play Mode por tipo de trigger + persistencia relación/capítulo + regresión de las 2 quests reparadas). El generador de comerciantes también sigue pendiente de su 1.ª ejecución.
 
 **Límites:** sin arte, escenas, partidas reales, commits ni push. La sesión Unity abierta (PID 27896) no se controló; el QA de juego es de root/NVIDIA.
+
+
+### VDC-COCINA-AYUDANTE-01 | OpenCode (apoyo) | RESERVA / IMPLEMENTACIÓN EN CURSO | 2026-10-19
+
+**Encargo del usuario:** el ayudante debe cocinar los pedidos de los clientes cuando el plato no está listo, usando físicamente lo que ya exista en el almacenamiento del restaurante ("que él la cocine en base a lo que esté en el almacenamiento... darle la habilidad de cocinar las cosas y usarlas").
+
+**Estado previo verificado (solo lectura):** el canal físico ya existía: `WorkerController.CheckForWork` (P1 entregar plato listo del mostrador, P2 recoger `DishReady`, P3 limpiar mesas, P4 cocinar pedido en espera vía `KitchenActor.RequestCook`, que exige ingredientes en `InventoryManager`). Faltaba "usar el almacenamiento": retiro físico del refrigerador/congelador, conversiones de variantes (lavar/congelar/descongelar), elaboraciones de electrodomésticos y cocina intermedia (`prep_*` → p. ej. `ing_vacuno_asado` para `rec_steak`), recogida automática de resultados de electrodomésticos y no exigir espacio de mostrador para salidas que van al inventario.
+
+**Reserva exclusiva (esta entrega):** `Assets/_Projet/Scripts/Workers/WorkerController.cs` (SHA256 al reservar `B57A66753ED357AD0B102EF443C312BA8912EA577C5B8F24909E24349E7911AA`) + alta nueva `Assets/_Projet/Scripts/Workers/WorkerProductionPlanner.cs`. Solo se usa la API pública de los archivos congelados/reservados: `KitchenActor` (`RequestCook`, `RequestAppliance`, `RequestApplianceCollect`, `RequestCollect`; hash observado `B5E1286CAF70A99B601A91CF2691F01A605AB1D9F872FF272F150D4B4743DD78`, distinto al entregado por word_city_audit — no se edita), `CookingStation`, `ApplianceWorkstation`, `DeliveryCounter`, `Table`. Sin arte, escenas, partidas ni commits. QA/Unity de root.
+### VDC-COCINA-AYUDANTE-01 | OpenCode (apoyo) | IMPLEMENTADO / COMPILA / QA UNITY PENDIENTE | 2026-10-19
+
+**Entrega (encargo del usuario).** El ayudante contratado ahora puede producir autonomamente lo que piden los comensales usando fisicamente el almacenamiento del restaurante ("que él la cocine en base a lo que esté en el almacenamiento... cocinar las cosas y usarlas"), sin esperar a que el jugador procese todo a mano. Todo paso se ejecuta por el canal fisico compartido KitchenActor (caminar, avanzar preparado, commit transaccional, reservas), sin ediciones a archivos congelados.
+
+**Cambios:**
+1. Assets/_Projet/Scripts/Workers/WorkerProductionPlanner.cs (NUEVO) — planificador de un paso por ciclo: (a) retiro fisico del refrigerador/congelador via op RetrieveIngredient del mismo contrato de ApplianceWorkstation; (b) conversiones de variantes de inventario (lavar/congelar/descongelar) con el mismo perfil de la UI; (c) elaboraciones de electrodomesticos (CraftingRecipeSO -> FromCraft + Check); (d) cocina intermedia prep_* con outputIngredient (p. ej. prep_asar_ing_meat -> ing_vacuno_asado para rec_steak); (e) plato elaborable en electrodomestico (PreparedDish) cuando no es cocinable en estación. Guardas: profundidad 3 con visitados, sin despacho si la salida ya se está produciendo o el plato existe/está en curso, ruta A* validada antes de despachar.
+2. Assets/_Projet/Scripts/Workers/WorkerController.cs — P2: las elaboraciones (outputIngredient) ya no exigen espacio de mostrador (van al inventario); P2b nueva: recoge resultados DishReady de electrodomesticos; P5 nueva: abastecimiento autonomo (max. 1 paso/segundo); CollectWaitingRecipes() extraido y compartido por P4/P5.
+
+**Verificacion:** dotnet build Assembly-CSharp.csproj y Assembly-CSharp-Editor.csproj -> 0 errores / 0 advertencias; simbolo WorkerProductionPlanner presente en Temp\bin\Debug\Assembly-CSharp.dll; git diff --check limpio; archivos congelados intactos (solo API publica). SHA256 finales: WorkerController.cs = 100741E2FDF3FDF868F1B3CC79937EADF8668085C7643AA273D0F7F258033C1B; WorkerProductionPlanner.cs = C08D75BA0CE586176097B4895939EA4EE23F174888ECB3D26BC803F0981919AD.
+
+**Pendiente (root):** ejecucion de la guia Documentation/QA/PlazaRestaurante/OpenCode/GUIA_QA_AYUDANTE_COCINA_AUTONOMA_20261019.md (E1-E8, con E2/E3 obligatorios). Sin commits por parte de este agente; Unity/QA pertenecen a root.
+
+**Seguimiento (misma sesión) — revisión estática pre-QA + guía corregida:** se releyeron los tramos congelados que invoca el planificador (solo lectura) y se validó el contrato: `ApplianceOperation.requirements` por defecto ya es lista vacía (el op de retiro del frío pasa `Check`/`Commit`; `RetrieveIngredient` se resuelve y `Reset()` inmediato), `AppliancePrepareRoutine`/`ApplianceCollectRoutine` auto-avanzan el preparado para IA y recogen (platos → mostrador; elaboraciones → inventario), `ReserveCollection` exige `DishReady`, y `AcceptsCraft` enruta cada `CraftingRecipeSO` a su estación exacta (`CraftingStationType`: Procesador=2, FregaderoLavado=5, etc.). Auditoría de `02_Restaurant.unity`: colocados Parrilla, Cocina, Horno, Horno Industrial, Freidora, Microondas, Fregadero (`WashStation`), Refrigerador, Congelador, Procesador, MesaAmasado y Molino; ausentes Cafetera, Hervidor, Batidora, Juguera, Tostadora, PrensaLáctea y MarmitaDulce. Cadenas verificadas: E2 `rec_steak` ← `prep_asar_ing_meat`/`prep_asar_ing_potato` (Parrilla) y E6 `rec_completo_italiano` ← vienesa (Cocina) + picados/mayonesa (Procesador) + armado (Parrilla): estaciones colocadas. Guía corregida: el escenario E4 usaba `ing_tomate_lavado`/`ing_palta_lavada` (que ningún plato consume directamente); ahora usa `rec_sopaipillas` con `ing_zapallo` crudo → lavado determinista en Fregadero (`ing_zapallo_lavado` no tiene receta productora). Sin cambios de código: SHA256 de entrega vigentes. Sin commits; QA Unity sigue de root.
+
+**Actualización de verificación (misma sesión):** la sesión de Unity recompiló a las 1:06 — el símbolo `WorkerProductionPlanner` ya está presente en `Library\ScriptAssemblies\Assembly-CSharp.dll` y no hay errores CS en `Editor.log`: E1–E8 quedan ejecutables por root sin pasos previos. Se observaron además los 21 `.asset` de arcos de comerciantes generados en `Resources/Quests` (tarea de otro hilo, sin commitear todavía).
+
+### VDC-NARRATIVA-EJECUCION-01 | OpenCode (apoyo) | EJECUTADO / VERIFICADO — QA PLAY MODE PENDIENTE | 2026-10-19
+
+**Encargo:** cierre del paso pendiente de las Fases 1–2 de `Character_Narrative_Vitacora.md`: ejecutar en Unity los dos generadores de assets narrativos y verificar en disco (los 21 `.asset` observados a las 1:06 por la sesión de cocina/ayudante son de esta ejecución).
+
+**Ejecución (Unity 6000.6.2f1, batchmode headless con `-nographics`, Editor gráfico cerrado):**
+1. `MerchantCharacterSOGenerator.Generate` (menú "Generar CharacterSO de Comerciantes"): 1.ª pasada `0 assets creados/actualizados` (los 7 CharacterSO ya existían desde la ejecución previa de las 00:27). Contenido verificado canónico en los 7: `isMerchant: 1`, `hasStoryArc: 1`, `relatedQuests: quest_<id>_01..03`, `dialogueModifiers` y `normalPreview`/`portrait` enlazados.
+2. `MerchantQuestArcGenerator.Generate` (menú "Generar Quests de Arcos de Comerciantes"): **21 creados / 0 actualizados** — ventana de escritura en disco 01:06:47–01:06:51; `Resources/Quests` pasa de 11 a 32 assets.
+3. **Idempotencia (2.ª pasada inmediata):** comerciantes `0 creados` con `elena.asset` intacto (mtime 00:27:59, sin reescritura); quests `0 creados / 0 actualizados`; ningún archivo reescrito. Ambos procesos: `Batchmode quit successfully invoked` + `Exiting without the bug reporter. Application will exit with return code 0`.
+
+**Verificación en disco:** 21/21 arcs con `merchantID`, `parentArcID`, `isPartOfArc: 1` y `relationshipChange: 1` (0 incompletos); 7/7 comerciantes OK; `elena.asset` y `quest_elena_01.asset` inspeccionados línea a línea (YAML completo, recompensa de receta real vinculada).
+
+**Evidencia:** logs en `%TEMP%\opencode\vdc_gen_{characters,quests}.log` y `..._rerun.log`; timestamps de los 21 assets; `dotnet build` de ambos csproj → 0 errores antes y después.
+
+**Pendiente:** QA interactivo en Play Mode (guías `Documentation/QA/Narrativa/GUIA_QA_GENERADOR_COMERCIANTES_20261018.md` y `GUIA_QA_ARCOS_COMERCIANTES_20261018.md`), a cargo de root/NVIDIA. Commit/push requiere autorización del usuario.
+
+**Límites:** sin ediciones de arte, escenas ni partidas; sin archivos reservados de otros agentes tocados; sin commits. La sesión Unity gráfica no fue abierta ni controlada (Editor cerrado al momento de la ejecución).
+
+
+### VDC-NARRATIVA-FASES345-01 | OpenCode (apoyo) | RESERVA / IMPLEMENTACIÓN EN CURSO | 2026-10-19
+
+**Encargo del usuario:** "termina todas las fases nomas" — cierre de las Fases 3–5 de `Character_Narrative_Vitacora.md`: interacción de vendedor con oferta de misiones (Elena y Bruno como casos piloto, generalizado a los 7), progresión de capítulos 0→3, UI de relación/historia, QA automatizado y localización/balance.
+
+**Reservas de esta entrega (archivos propios, sin colisión con reservas vigentes):**
+`Scripts/Managers/QuestManager.cs`, `Scripts/Save/SaveData.cs`, `Scripts/ScriptableObjects/QuestSO.cs`, `Scripts/ScriptableObjects/CharacterDialogueModifiers.cs`, `Scripts/Characters/DialogueManager.cs`, `Scripts/Characters/PlayerController.cs` (solo métodos de diálogo/actitud, sin tocar movimiento), `Scripts/UI/VendorUI.cs`, `Scripts/UI/QuestUI.cs`, `Scripts/Core/Editor/MerchantCharacterSOGenerator.cs`, `Scripts/Core/Editor/MerchantQuestArcGenerator.cs`, nuevo `Scripts/Core/Editor/MerchantNarrativeEditModeTests.cs`, más documentación de narrativa/QA.
+
+**No se tocan:** archivos congelados por QA de Codex (`VendorController`, `CustomerManager`, `RestaurantOperatingManager`, `CustomerController`, `HUDController`, `DayNightClockUI`, `RestaurantHUDPresentation`, `KitchenActor`, `DishInstance`, `CookingStation`, `ApplianceWorkstation`, `DeliveryCounter`, `Table`) ni reservas ajenas (`CookStationUI`, `WorkerController`, `WorkerProductionPlanner`, `PhoneUIController`, `MainMenuController`, etc.). Sin arte, escenas, partidas, commits ni push.
+
+**Alcance previsto:**
+1. Fase 3: gating de arcos (aceptación desde VendorUI/NPC), orden de misiones _01→_02→_03, requisito de actitud en el capítulo final (cada comerciante pide su actitud preferida), persistencia de aceptación.
+2. Fase 4: UI de relación/capítulo en VendorUI, tarjetas de misión con aceptación, selector de actitud en QuestUI, progreso de capítulos robusto (recálculo idempotente + bono de relación al cerrar el arco).
+3. Fase 5: pruebas EditMode automatizadas (NUnit) ejecutables en batchmode (`-runTests`), líneas de diálogo en español chileno por comerciante × actitud (21 variantes), reemplazo de los marcadores de depuración `[P]/[C]/[A]`, auditoría de recompensas.
+
+**Siguiente:** implementar, compilar (`dotnet build` ambos csproj), re-ejecutar generadores en batchmode y correr las pruebas EditMode; QA Play queda para root/NVIDIA.
+
+
+### VDC-NARRATIVA-FASES345-01 | OpenCode (apoyo) | ENTREGADO / VERIFICADO — QA PLAY MODE PENDIENTE | 2026-10-19
+
+**Resultado:** Fases 3, 4 y 5 de `Character_Narrative_Vitacora.md` **completadas** (ver §13 nuevo de la vitácora para el detalle técnico completo). Encargo del usuario: "termina todas las fases nomas".
+
+**Implementación:**
+1. **Fase 3 — Gating/aceptación:** `QuestManager` ya no auto-activa las 21 misiones de arco; `CanAcceptArcQuest`/`AcceptArcQuest`/`TryAcceptNextArcQuest` aplican orden `_01→_02→_03` y actitud en el capítulo final (`QuestSO.requiresSpecificAttitude`; cada comerciante pide su actitud preferida). `QuestSaveData.isAccepted` con migración (progreso/completado previos = aceptada). Interacción real vía `VendorUI` (puestos ya colocados en escena).
+2. **Fase 4 — Progresión/UI:** recálculo idempotente del capítulo 0-3 en `CompleteQuest` + bono de relación +2 al cerrar arco; corregido el chequeo de arco-completo (antes iteraba solo activas → falsos positivos con gating). `VendorUI`: saludo por actitud, línea `❤ Relación x/10 · 📖 capítulo x/3`, tarjeta de misión con botón **Aceptar**/en curso/requisito. `QuestUI`: fila de actitud (Pragmático/Curioso/Acogedor) y tarjetas con `Comerciante · Relación +1 · Historia x/3`. `DialogueManager` restaura la actitud guardada al arrancar.
+3. **Fase 5 — QA/localización:** 21 líneas es-CL (7 comerciantes × 3 actitudes) en `CharacterDialogueModifiers` vía generador; eliminados los marcadores de depuración `[P]/[C]/[A]`; auditoría de recompensas documentada (§13.4 vitácora).
+
+**Ejecución verificada (Unity 6000.6.2f1 batchmode headless):**
+- `MerchantCharacterSOGenerator.Generate` → 7 modifiers actualizados en disco (mtime 19/10 1:39:20) con `pragmaticoLine/curiosoLine/acogedorLine` verificadas por lectura YAML.
+- `MerchantQuestArcGenerator.Generate` → `0 creados / 7 actualizados`: solo los 7 `_03` pasaron a `requiresSpecificAttitude: 1` con `requiredAttitude` = preferida (Elena/Sofía=1 Curioso, Bruno=0 Pragmático, Tomás=2 Acogedor; muestra verificada).
+- **Tests EditMode:** filtrado narrativa **10/10 PASSED**; suite EditMode completa **20/20 PASSED, 0 failed, 0 skipped** (sin regresiones). Evidencia: `%TEMP%\opencode\editmode_narrativa.xml` y `editmode_full.xml`.
+- Compilación: `dotnet build` de ambos csproj → 0 errores / 0 advertencias. Nota: el csproj de Unity no lista archivos nuevos, por lo que la 1.ª pasada verde de `dotnet` no cubría el test nuevo; la compilación nativa de Unity detectó y se corrigió un `using` faltante antes de la ejecución final (ambas siguientes corridas: `exit=0` y trabajo real en disco).
+
+**Documentación:** vitácora actualizada (roadmap 3-5 ✅, §13 nueva, changelog); guía nueva `Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md` (P1-P9 Play Mode); guías previas vigentes.
+
+**Reservas liberadas:** `QuestManager.cs`, `SaveData.cs`, `QuestSO.cs`, `CharacterDialogueModifiers.cs`, `DialogueManager.cs`, `PlayerController.cs` (solo diálogo), `VendorUI.cs`, `QuestUI.cs`, `MerchantCharacterSOGenerator.cs`, `MerchantQuestArcGenerator.cs`, `MerchantNarrativeEditModeTests.cs`, docs de narrativa/QA. Sin colisión con archivos congelados de Codex ni reservas ajenas.
+
+**Límites y pendientes declarados:** relación 0-10 llega hoy a 5 (3 misiones + bono; 6-10 = contenido futuro); apariencia por historia no implementada (requiere arte; no solicitado); **QA Play Mode interactivo queda para root/NVIDIA** con la guía nueva. Sin arte, escenas, partidas ni commits. Commit/push pendiente de autorización expresa del usuario.

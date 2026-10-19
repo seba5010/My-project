@@ -138,5 +138,8 @@ namespace VillaDelChef.Core
 
         public static event Action<string, string> OnMerchantMissionCompleted; // (merchantID, missionID)
         public static void TriggerMerchantMissionCompleted(string merchantID, string missionID) => OnMerchantMissionCompleted?.Invoke(merchantID, missionID);
+
+        public static event Action<string, int> OnMerchantRelationshipChanged; // (merchantID, newLevel)
+        public static void TriggerMerchantRelationshipChanged(string merchantID, int newLevel) => OnMerchantRelationshipChanged?.Invoke(merchantID, newLevel);
     }
 }

@@ -88,6 +88,13 @@ namespace VillaDelChef.Save
         public string merchantID = "";
         public int relationshipChange = 0;
         public int merchantArcProgress = 0;
+
+        /// <summary>
+        /// Si la misión de arco fue aceptada por el jugador (las de arco ya no se
+        /// auto-activan al arrancar; se aceptan desde el puesto del comerciante).
+        /// Las misiones laterales no usan este campo (siempre activas).
+        /// </summary>
+        public bool isAccepted = false;
     }
 
     [Serializable]

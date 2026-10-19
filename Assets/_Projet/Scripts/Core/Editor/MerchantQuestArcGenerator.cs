@@ -28,8 +28,10 @@ namespace VillaDelChef.Editor
     /// Es idempotente: crea los que falten y actualiza los campos canónicos de los existentes
     /// (no sobrescribe iconos ya asignados a mano). No toca campos de runtime/guardado.
     ///
-    /// NOTA (fase futura): QuestManager carga todos los quests como activos al arrancar;
-    /// el bloqueo por actitud/relación/orden de misión aún no está implementado.
+    /// Fase 3-5 (narrativa): el capítulo final de cada arco (_03) requiere la actitud
+    /// preferida del comerciante (requiresSpecificAttitude + requiredAttitude).
+    /// QuestManager ya no auto-activa estos quests: se aceptan desde el puesto del
+    /// comerciante, en orden _01 → _02 → _03 (ver QuestManager.CanAcceptArcQuest).
     /// </summary>
     public class MerchantQuestArcGenerator : EditorWindow
     {
@@ -83,6 +85,12 @@ namespace VillaDelChef.Editor
                     bool shouldBeParent = (i == 0);
                     if (quest.parentArc != shouldBeParent) { quest.parentArc = shouldBeParent; dirty = true; }
                     if (quest.parentArcID != arc.merchantID) { quest.parentArcID = arc.merchantID; dirty = true; }
+
+                    // Fase 3-5 (narrativa): el capítulo final (_03) pide la actitud
+                    // preferida del comerciante; las misiones _01 y _02 quedan libres.
+                    bool requiresAttitude = (i == arc.missions.Length - 1);
+                    if (quest.requiresSpecificAttitude != requiresAttitude) { quest.requiresSpecificAttitude = requiresAttitude; dirty = true; }
+                    if (requiresAttitude && quest.requiredAttitude != arc.preferredAttitude) { quest.requiredAttitude = arc.preferredAttitude; dirty = true; }
 
                     // Icono: solo se asigna si falta (no se sobrescriben ajustes manuales).
                     if (quest.icon == null && iconSource != null && iconSource.icon != null)
@@ -156,6 +164,7 @@ namespace VillaDelChef.Editor
             public string merchantID;
             public string displayName;
             public string iconSourceQuest;
+            public NarrativeAttitude preferredAttitude;
             public MissionDef[] missions;
         }
 
@@ -167,6 +176,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "elena",
                     displayName = "Elena",
+                    preferredAttitude = NarrativeAttitude.Curioso,
                     iconSourceQuest = "quest_elena_garden",
                     missions = new[]
                     {
@@ -209,6 +219,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "bruno",
                     displayName = "Bruno",
+                    preferredAttitude = NarrativeAttitude.Pragmatico,
                     iconSourceQuest = "quest_bruno_grill",
                     missions = new[]
                     {
@@ -251,6 +262,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "tomas",
                     displayName = "Tomás",
+                    preferredAttitude = NarrativeAttitude.Acogedor,
                     iconSourceQuest = "quest_tomas_flour",
                     missions = new[]
                     {
@@ -293,6 +305,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "marina",
                     displayName = "Marina",
+                    preferredAttitude = NarrativeAttitude.Pragmatico,
                     iconSourceQuest = "quest_marina_salmon",
                     missions = new[]
                     {
@@ -335,6 +348,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "amelia",
                     displayName = "Amelia",
+                    preferredAttitude = NarrativeAttitude.Acogedor,
                     iconSourceQuest = "quest_amelia_kitchen",
                     missions = new[]
                     {
@@ -377,6 +391,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "lucas",
                     displayName = "Lucas",
+                    preferredAttitude = NarrativeAttitude.Pragmatico,
                     iconSourceQuest = "quest_lucas_terrace",
                     missions = new[]
                     {
@@ -419,6 +434,7 @@ namespace VillaDelChef.Editor
                 {
                     merchantID = "sofia",
                     displayName = "Sofía",
+                    preferredAttitude = NarrativeAttitude.Curioso,
                     iconSourceQuest = "quest_sofia_prestige",
                     missions = new[]
                     {

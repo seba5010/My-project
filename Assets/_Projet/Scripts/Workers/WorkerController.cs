@@ -51,6 +51,7 @@ namespace VillaDelChef.Workers
         private DishInstance currentlyReservedDish;
         private Table currentlyReservedTable;
         private bool kitchenControlled;
+        private float nextAutonomousProductionTime;
         public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
         public void SetKitchenControl(bool controlled) => kitchenControlled = controlled;
 
@@ -186,14 +187,32 @@ namespace VillaDelChef.Workers
                 }
             }
 
-            // PRIORITY 2: Recoger platillo recién cocinado en la estación para llevarlo al mostrador
+            // PRIORITY 2: Recoger platillo o elaboración recién terminada (platos al mostrador, elaboraciones al inventario)
             CookingStation readyStation = FindStationWithReadyDish();
-            if (readyStation != null && DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
+            if (readyStation != null &&
+                (readyStation.currentRecipe?.outputIngredient != null ||
+                 (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())))
             {
                 var actor = GetComponent<KitchenActor>();
                 if (actor != null && actor.RequestCollect(readyStation))
                 {
                     return;
+                }
+            }
+
+            // PRIORITY 2b: Recoger resultados listos de electrodomésticos (elaboraciones y platos)
+            ApplianceWorkstation readyAppliance = FindApplianceWithReadyOutput();
+            if (readyAppliance != null)
+            {
+                var readyOperation = readyAppliance.CurrentOperation;
+                bool needsCounter = readyOperation != null && readyOperation.IsDish;
+                if (!needsCounter || (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace()))
+                {
+                    var actor = GetComponent<KitchenActor>();
+                    if (actor != null && actor.RequestApplianceCollect(readyAppliance))
+                    {
+                        return;
+                    }
                 }
             }
 
@@ -217,6 +236,21 @@ namespace VillaDelChef.Workers
                     return;
                 }
             }
+
+            // PRIORITY 5: Abastecerse físicamente del almacenamiento para desbloquear pedidos en espera
+            // (retirar del refrigerador/congelador, convertir variantes, elaborar en electrodomésticos
+            // o cocinar preparaciones intermedias). Un solo paso por ciclo para no saturar la cola.
+            if (Time.time >= nextAutonomousProductionTime)
+            {
+                nextAutonomousProductionTime = Time.time + 1f;
+                List<RecipeSO> waitingRecipes = CollectWaitingRecipes();
+                var actor = GetComponent<KitchenActor>();
+                if (waitingRecipes.Count > 0 && actor != null &&
+                    WorkerProductionPlanner.TryAdvanceWaitingOrders(actor, waitingRecipes))
+                {
+                    return;
+                }
+            }
         }
 
         private CookingStation FindStationWithReadyDish()
@@ -232,36 +266,50 @@ namespace VillaDelChef.Workers
             return null;
         }
 
-        private bool FindCustomerOrderToCook(out CookingStation stationToCook, out RecipeSO recipeToCook)
+        private ApplianceWorkstation FindApplianceWithReadyOutput()
         {
-            stationToCook = null;
-            recipeToCook = null;
+            if (ApplianceWorkstation.Active == null) return null;
+            foreach (var ap in ApplianceWorkstation.Active)
+            {
+                if (ap != null && ap.isActiveAndEnabled && ap.Object != null && ap.Object.isActiveAndEnabled &&
+                    ap.State == StationState.DishReady && ap.TaskOwner == null && ap.CurrentOperation != null)
+                {
+                    return ap;
+                }
+            }
+            return null;
+        }
 
-            if (BuildManager.Instance == null || CookingStation.allActiveStations == null || CookingStation.allActiveStations.Count == 0) return false;
-
-            // Encontrar todas las recetas pedidas por comensales esperando comida
+        /// <summary>
+        /// Recetas pedidas por comensales que siguen esperando comida (mesas activas y respaldo de CustomerManager).
+        /// </summary>
+        private List<RecipeSO> CollectWaitingRecipes()
+        {
             List<RecipeSO> waitingRecipes = new List<RecipeSO>();
 
             // 1. A través de muebles / mesas activas
-            foreach (var obj in BuildManager.Instance.activeFurniture)
+            if (BuildManager.Instance != null)
             {
-                Table table = obj as Table;
-                if (table == null || (table.tableState != TableState.WaitingFood && table.tableState != TableState.Occupied && table.tableState != TableState.Eating)) continue;
-
-                if (table.pendingDinerOrders != null && table.pendingDinerOrders.Count > 0)
+                foreach (var obj in BuildManager.Instance.activeFurniture)
                 {
-                    foreach (var diner in table.pendingDinerOrders)
+                    Table table = obj as Table;
+                    if (table == null || (table.tableState != TableState.WaitingFood && table.tableState != TableState.Occupied && table.tableState != TableState.Eating)) continue;
+
+                    if (table.pendingDinerOrders != null && table.pendingDinerOrders.Count > 0)
                     {
-                        if (diner != null && !diner.isServed && !diner.isDeliveryReserved && diner.recipe != null &&
-                            diner.customer != null && diner.customer.currentState == CustomerState.WaitingForFood)
+                        foreach (var diner in table.pendingDinerOrders)
                         {
-                            if (!waitingRecipes.Contains(diner.recipe)) waitingRecipes.Add(diner.recipe);
+                            if (diner != null && !diner.isServed && !diner.isDeliveryReserved && diner.recipe != null &&
+                                diner.customer != null && diner.customer.currentState == CustomerState.WaitingForFood)
+                            {
+                                if (!waitingRecipes.Contains(diner.recipe)) waitingRecipes.Add(diner.recipe);
+                            }
                         }
                     }
-                }
-                else if (table.currentOrder != null && table.servedDish == null)
-                {
-                    if (!waitingRecipes.Contains(table.currentOrder)) waitingRecipes.Add(table.currentOrder);
+                    else if (table.currentOrder != null && table.servedDish == null)
+                    {
+                        if (!waitingRecipes.Contains(table.currentOrder)) waitingRecipes.Add(table.currentOrder);
+                    }
                 }
             }
 
@@ -277,6 +325,17 @@ namespace VillaDelChef.Workers
                 }
             }
 
+            return waitingRecipes;
+        }
+
+        private bool FindCustomerOrderToCook(out CookingStation stationToCook, out RecipeSO recipeToCook)
+        {
+            stationToCook = null;
+            recipeToCook = null;
+
+            if (BuildManager.Instance == null || CookingStation.allActiveStations == null || CookingStation.allActiveStations.Count == 0) return false;
+
+            List<RecipeSO> waitingRecipes = CollectWaitingRecipes();
             if (waitingRecipes.Count == 0) return false;
 
             foreach (var recipe in waitingRecipes)

@@ -19,3 +19,6 @@ MonoBehaviour:
   greetingAtLevel3: "\xA1Hola! \xBFQu\xE9 especias busca hoy?"
   greetingAtLevel5: "\xA1Bienvenido! Tengo nuevas especias que le encantar\xE1n."
   farewellAtLevel8: Experimente con sabores, chef. La cocina es arte.
+  pragmaticoLine: "R\xE1pido y sabroso: d\xEDgame qu\xE9 le falta al plato y le armo el condimento preciso."
+  curiosoLine: "\xBFSabe qu\xE9 trae el merk\xE9n de verdad, chef? Ac\xE9rquese, huela esto y le cuento el secreto."
+  acogedorLine: "\xA1Hola, lindo! Le guard\xE9 especias fresquitas pensando en su cocina. \xA1Pruebe no m\xE1s!"
