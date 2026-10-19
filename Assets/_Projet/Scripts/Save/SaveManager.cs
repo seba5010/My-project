@@ -360,6 +360,7 @@ namespace VillaDelChef.Save
             if (data.unlockedRecipes == null) data.unlockedRecipes = new List<string>();
             if (data.phoneShopOrders == null) data.phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
             if (data.phoneChatMessages == null) data.phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
+            if (data.phoneCartItems == null) data.phoneCartItems = new List<VillaDelChef.Phone.PhoneCartLine>();
         }
 
         public bool SaveGame()

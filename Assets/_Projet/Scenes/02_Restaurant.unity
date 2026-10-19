@@ -11313,7 +11313,7 @@ MonoBehaviour:
   availableWorkerTypes: []
   activeWorkers: []
   workerPrefab: {fileID: 0}
-  initialWorkerGrid: {x: 0, y: 5}
+  initialWorkerGrid: {x: 16, y: 4}
 --- !u!114 &897401152
 MonoBehaviour:
   m_ObjectHideFlags: 0

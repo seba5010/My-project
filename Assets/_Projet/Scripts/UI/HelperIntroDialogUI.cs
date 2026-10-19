@@ -298,7 +298,12 @@ namespace VillaDelChef.UI
                     helperWorkerSO.canCleanTables = true;
                     helperWorkerSO.canCollectDishes = true;
 
-                    WorkerManager.Instance.SpawnWorker(helperWorkerSO, WorkerManager.Instance.initialWorkerGrid);
+                    Vector2Int spawnPos = WorkerManager.Instance.initialWorkerGrid;
+                    if (spawnPos.x < 8 || spawnPos.x > 23 || spawnPos.y < 1 || spawnPos.y > 6)
+                    {
+                        spawnPos = new Vector2Int(16, 4);
+                    }
+                    WorkerManager.Instance.SpawnWorker(helperWorkerSO, spawnPos);
                     if (WorkerManager.Instance.activeWorkers.Count > 0)
                     {
                         var worker = WorkerManager.Instance.activeWorkers[0];

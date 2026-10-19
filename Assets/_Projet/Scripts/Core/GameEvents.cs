@@ -128,5 +128,15 @@ namespace VillaDelChef.Core
         // Farming & Compost Fertilization
         public static event Action<object> OnCropFertilized; // (cropPlot)
         public static void TriggerCropFertilized(object cropPlot) => OnCropFertilized?.Invoke(cropPlot);
+
+        // Character Story & Merchant Missions
+        public static event Action<string, int> OnCharacterStoryProgressed; // (characterID, newChapter)
+        public static void TriggerCharacterStoryProgressed(string characterID, int newChapter) => OnCharacterStoryProgressed?.Invoke(characterID, newChapter);
+
+        public static event Action<string, string> OnMerchantMissionStarted; // (merchantID, missionID)
+        public static void TriggerMerchantMissionStarted(string merchantID, string missionID) => OnMerchantMissionStarted?.Invoke(merchantID, missionID);
+
+        public static event Action<string, string> OnMerchantMissionCompleted; // (merchantID, missionID)
+        public static void TriggerMerchantMissionCompleted(string merchantID, string missionID) => OnMerchantMissionCompleted?.Invoke(merchantID, missionID);
     }
 }

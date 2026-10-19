@@ -43,6 +43,13 @@ namespace VillaDelChef.UI
         private int selectedIndex;
         private bool refreshPending;
         private readonly List<KitchenReferenceGraphic> recipeHalos=new List<KitchenReferenceGraphic>();
+        private RectTransform mobileRoot, mobileViewport, mobileContent;
+        private ScrollRect mobileScroll;
+        private Text mobileStationTitle, mobileActorStatus, mobileStartLabel;
+        private Button mobileClose, mobileChef, mobileHelper, mobileStart;
+        private Sprite mobilePanelSprite, mobileCardSprite, mobileButtonSprite, mobileSuccessSprite;
+        private float mobileWidth, mobileHeight;
+        private string mobileRecipeID;
 
         private void Awake(){if(_instance==null)_instance=this;else if(_instance!=this)Destroy(this);}
         private void OnEnable(){Core.GameEvents.OnInventoryUpdated+=StockChanged;Core.GameEvents.OnLevelUp+=LevelChanged;Core.GameEvents.OnColdStorageUpdated+=ColdChanged;}
@@ -54,7 +61,9 @@ namespace VillaDelChef.UI
         private void Start()
         {
             EnsureLayoutIntegrity();
-            Close();
+            // A scene may keep this component inactive until its first Open call.
+            // Start then runs on the following frame, after that request was accepted.
+            if (targetStation == null && targetAppliance == null) Close();
         }
         public void EnsureLayoutIntegrity()
         {
@@ -96,6 +105,7 @@ namespace VillaDelChef.UI
                 K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
                 selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, K.Cream);
                 BuildRecipeStrip();
+                BuildMobileView();
                 if (legacy != null)
                 {
                     if (legacy == gameObject || transform.IsChildOf(legacy.transform))
@@ -198,12 +208,40 @@ namespace VillaDelChef.UI
                 RenderSelectedRecipe();
             }
             var actor=KitchenActor.DefaultActor;selectionText.text=actor!=null?$"{actor.Role} seleccionado · {actor.Status}":"Selecciona chef o ayudante";
+            if(mobileActorStatus!=null)mobileActorStatus.text=selectionText.text;
         }
         private void FitToSafeArea()
         {
+            Rect safe=Screen.safeArea;
+            bool vertical=safe.height>safe.width;
+            var scaler=view.GetComponent<CanvasScaler>();
+            var canvas=view.GetComponent<Canvas>();
+            // Only this independent overlay changes scale mode. The landscape reference stays intact.
+            if(vertical&&scaler.uiScaleMode!=CanvasScaler.ScaleMode.ConstantPixelSize)
+            {
+                scaler.uiScaleMode=CanvasScaler.ScaleMode.ConstantPixelSize;scaler.scaleFactor=1;
+                canvas.scaleFactor=1;Canvas.ForceUpdateCanvases();
+            }
+            else if(!vertical&&scaler.uiScaleMode!=CanvasScaler.ScaleMode.ScaleWithScreenSize)
+            {
+                scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                canvas.scaleFactor=Mathf.Sqrt(Screen.width/1350f*Screen.height/727f);Canvas.ForceUpdateCanvases();
+            }
+            artboard.gameObject.SetActive(!vertical);
+            mobileRoot.gameObject.SetActive(vertical);
+            if(vertical)
+            {
+                mobileRoot.anchoredPosition=safe.center-new Vector2(Screen.width,Screen.height)*0.5f;
+                float width=Mathf.Max(1,safe.width-16),height=Mathf.Max(1,safe.height-16);
+                if(!Mathf.Approximately(width,mobileWidth)||!Mathf.Approximately(height,mobileHeight))
+                {
+                    mobileWidth=width;mobileHeight=height;LayoutMobileView();RefreshMobileContent();
+                }
+                return;
+            }
             var canvasRect=view.GetComponent<RectTransform>();
             float pixelsPerUnit=Screen.height/Mathf.Max(1,canvasRect.rect.height);
-            Rect safe=Screen.safeArea;float w=safe.width/Mathf.Max(0.001f,pixelsPerUnit),h=safe.height/Mathf.Max(0.001f,pixelsPerUnit);
+            float w=safe.width/Mathf.Max(0.001f,pixelsPerUnit),h=safe.height/Mathf.Max(0.001f,pixelsPerUnit);
             float scale=Mathf.Min(w/1350f,h/727f);artboard.localScale=Vector3.one*scale;
             artboard.anchoredPosition=(safe.center-new Vector2(Screen.width,Screen.height)*0.5f)/Mathf.Max(0.001f,pixelsPerUnit);
         }
@@ -248,7 +286,7 @@ namespace VillaDelChef.UI
         {
             K.Clear(ingredients);K.Clear(recipeDetail);
             for(int i=0;i<recipeHalos.Count;i++)recipeHalos[i].gameObject.SetActive(i==selectedIndex);
-            if(selectedRecipe==null){dishImage.enabled=false;start.interactable=false;startLabel.text="Sin recetas";clock.text="";return;}
+            if(selectedRecipe==null){dishImage.enabled=false;start.interactable=false;startLabel.text="Sin recetas";clock.text="";RefreshMobileContent();return;}
             var recipe=selectedRecipe;guideText.text=$"Vamos a preparar {recipe.recipeName}. Revisa los ingredientes y toca ¡Comenzar!";dishImage.sprite=recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon;dishImage.enabled=dishImage.sprite!=null;
             int count=recipe.requiredIngredients!=null?recipe.requiredIngredients.Count:0;
             // Scroll keeps every ingredient reachable without compressing circles into illegible dots.
@@ -292,13 +330,207 @@ namespace VillaDelChef.UI
             bool canCook=targetAppliance!=null?selectedOperation!=null&&targetAppliance.Check(selectedOperation,out reason):targetStation!=null&&targetStation.CanCook(recipe,out reason);start.interactable=canCook;
             startLabel.text=canCook?"¡Comenzar!":!Unlocked(recipe)?$"Nivel {recipe.unlockLevel}":reason;
             startLabel.fontSize=canCook?38:24;
+            RefreshMobileContent();
         }
         private void ShowIngredient(IngredientRequirement req)
         {
             if(req?.ingredient==null)return;
             int stock=InventoryManager.Instance!=null?InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID):0;
             guideText.text=stock>=req.amount?$"{req.ingredient.ingredientName}: tienes {stock} y necesitas {req.amount}. ¡Todo listo!":$"Te faltan {req.amount-stock} de {req.ingredient.ingredientName}. Consíguelos en tus cultivos o proveedores antes de comenzar.";
+            if(mobileRoot!=null&&mobileRoot.gameObject.activeSelf)RefreshMobileContent();
         }
         private void BeginSelected(){if(selectedRecipe==null)return;if(targetAppliance!=null){if(operations.TryGetValue(selectedRecipe,out var op)&&targetAppliance.RequestStart(op))Close();}else if(targetStation!=null&&targetStation.StartCooking(selectedRecipe))Close();}
+
+        private void BuildMobileView()
+        {
+            mobilePanelSprite=Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            mobileCardSprite=Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
+            mobileButtonSprite=Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            mobileSuccessSprite=Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
+            mobileRoot=MobileRect(view.transform,"PortraitCooking",0,0,1,1);
+            mobileRoot.anchorMin=mobileRoot.anchorMax=mobileRoot.pivot=new Vector2(0.5f,0.5f);
+            MobileSkin(mobileRoot,mobilePanelSprite,true);
+            mobileStationTitle=MobileText(mobileRoot,"Station",20,true);
+            mobileClose=MobileButton(mobileRoot,"CloseCooking","Cerrar",Close,Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice"));
+            mobileActorStatus=MobileText(mobileRoot,"ActorStatus",14);
+            mobileChef=MobileButton(mobileRoot,"ChooseChef","Chef",()=>SelectActor(false),mobileButtonSprite);
+            mobileHelper=MobileButton(mobileRoot,"ChooseHelper","Ayudante",()=>SelectActor(true),mobileButtonSprite);
+            mobileStart=MobileButton(mobileRoot,"StartCooking","¡Comenzar!",BeginSelected,mobileSuccessSprite);
+            mobileStartLabel=mobileStart.GetComponentInChildren<Text>();
+            mobileViewport=MobileRect(mobileRoot,"BodyViewport",0,0,1,1);
+            var hit=mobileViewport.gameObject.AddComponent<Image>();hit.color=new Color(1,1,1,0.001f);
+            mobileViewport.gameObject.AddComponent<RectMask2D>();
+            mobileScroll=mobileViewport.gameObject.AddComponent<ScrollRect>();mobileScroll.horizontal=false;mobileScroll.vertical=true;
+            mobileScroll.movementType=ScrollRect.MovementType.Clamped;mobileScroll.scrollSensitivity=36;
+            mobileContent=MobileRect(mobileViewport,"BodyContent",0,0,1,1);
+            mobileContent.anchorMin=new Vector2(0,1);mobileContent.anchorMax=new Vector2(1,1);mobileContent.pivot=new Vector2(0,1);
+            var layout=mobileContent.gameObject.AddComponent<VerticalLayoutGroup>();layout.spacing=10;
+            layout.childControlWidth=layout.childControlHeight=true;layout.childForceExpandWidth=true;layout.childForceExpandHeight=false;
+            layout.padding=new RectOffset(0,0,0,12);
+            mobileContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
+            mobileScroll.content=mobileContent;mobileScroll.viewport=mobileViewport;
+            mobileRoot.gameObject.SetActive(false);
+        }
+
+        private void LayoutMobileView()
+        {
+            mobileRoot.sizeDelta=new Vector2(mobileWidth,mobileHeight);
+            MobilePlace(mobileStationTitle.rectTransform,16,12,mobileWidth-120,56);
+            MobilePlace(mobileClose.transform as RectTransform,mobileWidth-96,16,80,48);
+            MobilePlace(mobileViewport,16,82,mobileWidth-32,Mathf.Max(48,mobileHeight-260));
+            mobileContent.sizeDelta=new Vector2(0,mobileContent.sizeDelta.y);
+            MobilePlace(mobileActorStatus.rectTransform,16,mobileHeight-166,mobileWidth-32,34);
+            float actorWidth=(mobileWidth-40)/2;
+            MobilePlace(mobileChef.transform as RectTransform,16,mobileHeight-124,actorWidth,48);
+            MobilePlace(mobileHelper.transform as RectTransform,24+actorWidth,mobileHeight-124,actorWidth,48);
+            MobilePlace(mobileStart.transform as RectTransform,16,mobileHeight-68,mobileWidth-32,52);
+        }
+
+        private void RefreshMobileContent()
+        {
+            if(mobileContent==null||mobileWidth<=0)return;
+            float position=mobileScroll.verticalNormalizedPosition;
+            string id=selectedRecipe!=null?selectedRecipe.recipeID:"";
+            bool changed=mobileRecipeID!=id;mobileRecipeID=id;
+            K.Clear(mobileContent);
+            mobileStationTitle.text=stationTitleText.text;
+            mobileActorStatus.text=selectionText.text;
+            mobileStart.interactable=start.interactable;
+            mobileStartLabel.text=start.interactable?"¡Comenzar!":selectedRecipe==null?"Sin recetas":"No disponible";
+            float width=mobileWidth-32;
+            if(selectedRecipe==null){MobileTextCard("EmptyRecipes","No hay recetas disponibles para esta estación.",16,64);return;}
+
+            var recipe=selectedRecipe;
+            var hero=MobileCard("SelectedRecipe",132);
+            MobileImage(hero,"Dish",12,14,104,104,dishImage.sprite);
+            MobileImage(hero,"Appliance",124,22,80,88,stationImage.sprite);
+            var name=MobileText(hero,"RecipeName",20,true);name.text=recipe.recipeName;
+            float nameWidth=Mathf.Max(80,width-226);
+            MobilePlace(name.rectTransform,214,12,nameWidth,56);
+            float nameHeight=Mathf.Max(50,Mathf.Ceil(name.preferredHeight)+4);
+            MobilePlace(name.rectTransform,214,12,nameWidth,nameHeight);
+            var duration=MobileText(hero,"Duration",16);duration.text="Tiempo: "+clock.text;
+            MobilePlace(duration.rectTransform,214,18+nameHeight,nameWidth,46);
+            hero.GetComponent<LayoutElement>().preferredHeight=Mathf.Max(132,nameHeight+76);
+            MobileTextCard("RecipeGuide",guideText.text,16,64);
+            if(!start.interactable)MobileTextCard("RecipeBlock","No disponible: "+startLabel.text,16,56);
+
+            MobileTextCard("IngredientsHeading","Ingredientes · disponible / necesario",18,42,true);
+            int count=0;
+            if(recipe.requiredIngredients!=null)foreach(var requirement in recipe.requiredIngredients)
+            {
+                if(requirement==null||requirement.ingredient==null)continue;
+                var req=requirement;
+                int stock=InventoryManager.Instance!=null?InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID):0;
+                var row=MobileCard("Ingredient_"+count,76);
+                MobileImage(row,"Icon",10,10,56,56,req.ingredient.icon);
+                var caption=MobileText(row,"IngredientName",17,true);caption.text=req.ingredient.ingredientName;
+                MobilePlace(caption.rectTransform,80,10,width-216,56);
+                float rowHeight=Mathf.Max(76,Mathf.Ceil(caption.preferredHeight)+20);
+                row.GetComponent<LayoutElement>().preferredHeight=rowHeight;
+                MobilePlace(caption.rectTransform,80,10,width-216,rowHeight-20);
+                var quantity=MobileText(row,"Stock",18,true);quantity.text=$"{stock} / {req.amount}";
+                quantity.color=stock>=req.amount?new Color(0.17f,0.35f,0.10f):new Color(0.64f,0.13f,0.09f);
+                MobilePlace(quantity.rectTransform,width-126,10,114,rowHeight-20);quantity.alignment=TextAnchor.MiddleCenter;
+                var button=row.gameObject.AddComponent<Button>();button.targetGraphic=row.GetComponent<Image>();
+                button.onClick.AddListener(()=>ShowIngredient(req));UIFontHelper.SetupButton(button);count++;
+            }
+            if(count==0)MobileTextCard("NoIngredients","Esta operación no registra ingredientes adicionales.",16,56);
+
+            int stars=Stars(recipe);
+            ApplianceOperation op=null;if(targetAppliance!=null)operations.TryGetValue(recipe,out op);
+            bool mastery=op==null||op.kind==ApplianceOperationKind.Craft;
+            int batches=mastery&&RecipeManager.Instance!=null?RecipeManager.Instance.GetCompletedBatches(recipe.recipeID):0;
+            string progress=!mastery?ProductionProfiles.Verb(op.action):stars>=3?"¡Receta dominada!":$"Faltan {Mathf.Max(0,CookingRules.NextMasteryGoal(batches)-batches)} tandas para la próxima estrella.";
+            string serving=op!=null?$"{op.amount} · {op.Destination}":recipe.outputIngredient!=null?$"{recipe.outputAmount} · Inventario de insumos":"1 plato por tanda";
+            string reward=op!=null?(op.craft!=null?$"{op.craft.experienceReward} XP":"Transferencia sin energía"):recipe.outputIngredient!=null?$"{recipe.experienceReward} XP":VillaDelChef.Economy.ChileanCurrency.Format(recipe.sellPrice);
+            MobileTextCard("MasteryAndOutput",(mastery?$"Maestría: {stars} estrellas\n":"")+progress+"\n"+serving+"\nRecompensa: "+reward+(mastery?$"\nElaboración: −{stars*5}%":""),16,104);
+            MobileTextCard("RecipesHeading","Recetas · desliza para elegir",18,42,true);
+            BuildMobileRecipes(width);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(mobileContent);
+            mobileScroll.StopMovement();mobileScroll.verticalNormalizedPosition=changed?1:position;
+        }
+
+        private void BuildMobileRecipes(float width)
+        {
+            var viewport=MobileCard("RecipeCarousel",158);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            var scroll=viewport.gameObject.AddComponent<ScrollRect>();scroll.horizontal=true;scroll.vertical=false;
+            scroll.movementType=ScrollRect.MovementType.Clamped;
+            var content=MobileRect(viewport,"Recipes",0,0,Mathf.Max(width,recipes.Count*156f-8),158);
+            scroll.viewport=viewport;scroll.content=content;
+            float tileHeight=158;
+            for(int i=0;i<recipes.Count;i++)
+            {
+                int index=i;var recipe=recipes[i];
+                var tile=MobileRect(content,"Recipe_"+recipe.recipeID,i*156,0,148,158);
+                MobileSkin(tile,i==selectedIndex?Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice"):mobileCardSprite,true);
+                MobileImage(tile,"Dish",30,8,88,76,recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon);
+                var name=MobileText(tile,"Name",14,true);name.text=recipe.recipeName;
+                MobilePlace(name.rectTransform,8,88,132,44);name.alignment=TextAnchor.MiddleCenter;
+                float titleHeight=Mathf.Max(44,Mathf.Ceil(name.preferredHeight)+4);
+                MobilePlace(name.rectTransform,8,88,132,titleHeight);
+                var time=MobileText(tile,"TimeOrLevel",14);time.text=Unlocked(recipe)?K.Duration(TimeFor(recipe)):$"Nivel {recipe.unlockLevel}";
+                MobilePlace(time.rectTransform,8,92+titleHeight,132,22);time.alignment=TextAnchor.MiddleCenter;
+                tileHeight=Mathf.Max(tileHeight,122+titleHeight);
+                var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=tile.GetComponent<Image>();
+                button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});UIFontHelper.SetupButton(button);
+            }
+            viewport.GetComponent<LayoutElement>().preferredHeight=tileHeight;
+            content.sizeDelta=new Vector2(content.sizeDelta.x,tileHeight);
+            foreach(Transform child in content){var tile=child as RectTransform;tile.sizeDelta=new Vector2(tile.sizeDelta.x,tileHeight);}
+            scroll.horizontalNormalizedPosition=recipes.Count>1?(float)selectedIndex/(recipes.Count-1):0;
+        }
+
+        private RectTransform MobileCard(string name,float height)
+        {
+            var rect=MobileRect(mobileContent,name,0,0,mobileWidth-32,height);MobileSkin(rect,mobileCardSprite,true);
+            var size=rect.gameObject.AddComponent<LayoutElement>();size.layoutPriority=1;size.minHeight=height;size.preferredHeight=height;size.flexibleHeight=0;
+            return rect;
+        }
+        private Text MobileTextCard(string name,string caption,int size,float minHeight,bool title=false)
+        {
+            var card=MobileCard(name,minHeight);var text=MobileText(card,"Label",size,title);text.text=caption;
+            MobilePlace(text.rectTransform,12,8,mobileWidth-56,minHeight-16);
+            float height=Mathf.Max(minHeight,Mathf.Ceil(text.preferredHeight)+16);
+            card.GetComponent<LayoutElement>().preferredHeight=height;MobilePlace(text.rectTransform,12,8,mobileWidth-56,height-16);
+            return text;
+        }
+        private Button MobileButton(Transform parent,string name,string caption,UnityEngine.Events.UnityAction action,Sprite sprite)
+        {
+            var rect=MobileRect(parent,name,0,0,100,48);var image=MobileSkin(rect,sprite,true);
+            var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
+            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=UIDesignTheme.ColorTextLight;text.alignment=TextAnchor.MiddleCenter;
+            text.rectTransform.anchorMin=Vector2.zero;text.rectTransform.anchorMax=Vector2.one;
+            text.rectTransform.offsetMin=new Vector2(10,6);text.rectTransform.offsetMax=new Vector2(-10,-6);
+            UIFontHelper.SetupButton(button);return button;
+        }
+        private static RectTransform MobileRect(Transform parent,string name,float x,float y,float width,float height)
+        {
+            var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);
+            var rect=go.GetComponent<RectTransform>();MobilePlace(rect,x,y,width,height);return rect;
+        }
+        private static void MobilePlace(RectTransform rect,float x,float y,float width,float height)
+        {
+            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(0,1);rect.anchoredPosition=new Vector2(x,-y);rect.sizeDelta=new Vector2(width,height);
+        }
+        private static Text MobileText(Transform parent,string name,int size,bool title=false)
+        {
+            var text=MobileRect(parent,name,0,0,100,30).gameObject.AddComponent<Text>();
+            text.font=title?UIFontHelper.GetCozyFont():UIFontHelper.GetModernFont();text.fontSize=Mathf.Max(14,size);
+            text.color=UIDesignTheme.ColorTextDark;text.alignment=TextAnchor.MiddleLeft;text.raycastTarget=false;
+            text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Truncate;
+            return text;
+        }
+        private static Image MobileSkin(RectTransform rect,Sprite sprite,bool hit)
+        {
+            var image=rect.gameObject.AddComponent<Image>();image.sprite=sprite;image.type=Image.Type.Sliced;image.raycastTarget=hit;
+            if(sprite!=null)image.pixelsPerUnitMultiplier=100f/Mathf.Max(1,sprite.pixelsPerUnit);return image;
+        }
+        private static void MobileImage(Transform parent,string name,float x,float y,float width,float height,Sprite sprite)
+        {
+            var image=MobileRect(parent,name,x,y,width,height).gameObject.AddComponent<Image>();image.sprite=sprite;
+            image.preserveAspect=true;image.raycastTarget=false;image.enabled=sprite!=null;
+        }
     }
 }

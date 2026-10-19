@@ -5,6 +5,7 @@ using VillaDelChef.Building;
 using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Customers;
+using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Utilities;
@@ -185,7 +186,18 @@ namespace VillaDelChef.Workers
                 }
             }
 
-            // PRIORITY 2: Find a dirty table that needs cleaning
+            // PRIORITY 2: Recoger platillo recién cocinado en la estación para llevarlo al mostrador
+            CookingStation readyStation = FindStationWithReadyDish();
+            if (readyStation != null && DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())
+            {
+                var actor = GetComponent<KitchenActor>();
+                if (actor != null && actor.RequestCollect(readyStation))
+                {
+                    return;
+                }
+            }
+
+            // PRIORITY 3: Limpiar mesa sucia
             Table dirtyTable = FindDirtyTable();
             if (dirtyTable != null)
             {
@@ -195,6 +207,116 @@ namespace VillaDelChef.Workers
                 activeTaskRoutine = StartCoroutine(CleaningTaskRoutine(dirtyTable));
                 return;
             }
+
+            // PRIORITY 4: Cocinar platillo para cliente que espera si no está ya preparado
+            if (FindCustomerOrderToCook(out CookingStation stationToCook, out RecipeSO recipeToCook))
+            {
+                var actor = GetComponent<KitchenActor>();
+                if (actor != null && actor.RequestCook(stationToCook, recipeToCook))
+                {
+                    return;
+                }
+            }
+        }
+
+        private CookingStation FindStationWithReadyDish()
+        {
+            if (CookingStation.allActiveStations == null) return null;
+            foreach (var st in CookingStation.allActiveStations)
+            {
+                if (st != null && st.isActiveAndEnabled && st.currentState == StationState.DishReady && st.TaskOwner == null && st.finishedDish != null)
+                {
+                    return st;
+                }
+            }
+            return null;
+        }
+
+        private bool FindCustomerOrderToCook(out CookingStation stationToCook, out RecipeSO recipeToCook)
+        {
+            stationToCook = null;
+            recipeToCook = null;
+
+            if (BuildManager.Instance == null || CookingStation.allActiveStations == null || CookingStation.allActiveStations.Count == 0) return false;
+
+            // Encontrar todas las recetas pedidas por comensales esperando comida
+            List<RecipeSO> waitingRecipes = new List<RecipeSO>();
+
+            // 1. A través de muebles / mesas activas
+            foreach (var obj in BuildManager.Instance.activeFurniture)
+            {
+                Table table = obj as Table;
+                if (table == null || (table.tableState != TableState.WaitingFood && table.tableState != TableState.Occupied && table.tableState != TableState.Eating)) continue;
+
+                if (table.pendingDinerOrders != null && table.pendingDinerOrders.Count > 0)
+                {
+                    foreach (var diner in table.pendingDinerOrders)
+                    {
+                        if (diner != null && !diner.isServed && !diner.isDeliveryReserved && diner.recipe != null &&
+                            diner.customer != null && diner.customer.currentState == CustomerState.WaitingForFood)
+                        {
+                            if (!waitingRecipes.Contains(diner.recipe)) waitingRecipes.Add(diner.recipe);
+                        }
+                    }
+                }
+                else if (table.currentOrder != null && table.servedDish == null)
+                {
+                    if (!waitingRecipes.Contains(table.currentOrder)) waitingRecipes.Add(table.currentOrder);
+                }
+            }
+
+            // 2. A través de CustomerManager por respaldo
+            if (CustomerManager.Instance != null && CustomerManager.Instance.activeCustomers != null)
+            {
+                foreach (var cust in CustomerManager.Instance.activeCustomers)
+                {
+                    if (cust != null && cust.currentState == CustomerState.WaitingForFood && cust.orderedDish != null)
+                    {
+                        if (!waitingRecipes.Contains(cust.orderedDish)) waitingRecipes.Add(cust.orderedDish);
+                    }
+                }
+            }
+
+            if (waitingRecipes.Count == 0) return false;
+
+            foreach (var recipe in waitingRecipes)
+            {
+                if (recipe == null) continue;
+
+                // Si ya está listo en el mostrador, no es necesario volver a cocinarlo
+                if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.FindMatchingDish(recipe) != null) continue;
+
+                // Si ya se está cocinando o preparando en alguna estación, esperar a que termine
+                bool alreadyCooking = false;
+                foreach (var st in CookingStation.allActiveStations)
+                {
+                    if (st != null && (st.currentState == StationState.Cooking || st.currentState == StationState.Preparing || st.currentState == StationState.DishReady))
+                    {
+                        if (st.currentRecipe != null && st.currentRecipe.recipeID == recipe.recipeID)
+                        {
+                            alreadyCooking = true;
+                            break;
+                        }
+                    }
+                }
+                if (alreadyCooking) continue;
+
+                // Buscar una estación libre que pueda cocinar esta receta
+                foreach (var st in CookingStation.allActiveStations)
+                {
+                    if (st != null && st.isActiveAndEnabled && st.currentState == StationState.Idle && st.TaskOwner == null && !st.AwaitingSurface)
+                    {
+                        if (st.CanCook(recipe, out _))
+                        {
+                            stationToCook = st;
+                            recipeToCook = recipe;
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            return false;
         }
 
         private bool FindMatchingOrderAndDish(out Table matchingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner)
@@ -205,7 +327,6 @@ namespace VillaDelChef.Workers
 
             if (BuildManager.Instance == null || DeliveryCounter.Instance == null) return false;
 
-            // Search all tables waiting for food (including tables where some members are eating but others are still waiting)
             foreach (var obj in BuildManager.Instance.activeFurniture)
             {
                 Table table = obj as Table;
@@ -215,7 +336,8 @@ namespace VillaDelChef.Workers
                     {
                         foreach (var dinerOrder in table.pendingDinerOrders)
                         {
-                            if (dinerOrder != null && !dinerOrder.isServed && !dinerOrder.isDeliveryReserved && dinerOrder.recipe != null && dinerOrder.customer != null && dinerOrder.customer.currentState == CustomerState.WaitingForFood)
+                            if (dinerOrder != null && !dinerOrder.isServed && !dinerOrder.isDeliveryReserved && dinerOrder.recipe != null &&
+                                dinerOrder.customer != null && dinerOrder.customer.currentState == CustomerState.WaitingForFood)
                             {
                                 DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(dinerOrder.recipe);
                                 if (readyDish != null && !readyDish.isReserved)

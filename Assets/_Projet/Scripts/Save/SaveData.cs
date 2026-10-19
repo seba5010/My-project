@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Save
 {
@@ -81,6 +83,11 @@ namespace VillaDelChef.Save
         public string questID;
         public int currentProgress;
         public bool isCompleted;
+
+        // Merchant fields (Phase 2+)
+        public string merchantID = "";
+        public int relationshipChange = 0;
+        public int merchantArcProgress = 0;
     }
 
     [Serializable]
@@ -198,12 +205,19 @@ namespace VillaDelChef.Save
         public int customersServedTotal = 0;
         public bool restaurantOpen = false;
 
+        // Phase 2+: Merchant relationship tracking
+        [SerializeField] public Dictionary<string, int> merchantRelationships = new Dictionary<string, int>();
+        [SerializeField] public Dictionary<string, int> merchantStoryChapters = new Dictionary<string, int>();
+        public NarrativeAttitude playerAttitude = NarrativeAttitude.Pragmatico;
+
         // Inventory
         public List<InventoryItemEntry> inventory = new List<InventoryItemEntry>();
 
         // Phone / VillaPhone
         public List<VillaDelChef.Phone.PhoneShopOrder> phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
         public List<VillaDelChef.Phone.PhoneChatMessage> phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
+        // M4 Manual del Telefono: carrito de compras multi-producto (se cobra una sola vez al confirmar).
+        public List<VillaDelChef.Phone.PhoneCartLine> phoneCartItems = new List<VillaDelChef.Phone.PhoneCartLine>();
 
         // Food Preservation & Cold Storage
         public List<ColdStorageItemEntry> coldStorageInventory = new List<ColdStorageItemEntry>();

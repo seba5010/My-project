@@ -25,7 +25,7 @@ namespace VillaDelChef.Customers
         Leaving
     }
 
-    public class CustomerController : MonoBehaviour, IPoolable
+    public class CustomerController : MonoBehaviour, IPoolable, VillaDelChef.Interaction.IInteractable
     {
         [Header("Data")]
         public CustomerSO customerData;
@@ -49,6 +49,8 @@ namespace VillaDelChef.Customers
         public GameObject orderBubble;
         public SpriteRenderer orderIconRenderer;
         public GameObject patienceBar;
+        public SpriteRenderer patienceBarFillRenderer;
+        public Transform patienceBarFillTransform;
 
         [Header("Social Identity (Friends Integration)")]
         public CharacterSO characterAppearance;
@@ -64,6 +66,183 @@ namespace VillaDelChef.Customers
         private int currentPathIndex = 0;
         private float moveSpeed = 2.5f;
 
+        public string InteractionPrompt => (orderedDish != null) ? $"Pedido: {orderedDish.recipeName}" : "Comensal";
+        public bool CanInteract => currentState == CustomerState.WaitingForFood;
+
+        public void Interact()
+        {
+            if (currentState != CustomerState.WaitingForFood) return;
+
+            var actor = KitchenActor.DefaultActor;
+            // 1. Si el chef o el ayudante lleva el plato en sus manos, entregarlo directamente
+            if (actor != null && actor.CarriedDish != null && actor.CarriedDish.recipeData != null && orderedDish != null)
+            {
+                if (actor.CarriedDish.recipeData.recipeID == orderedDish.recipeID)
+                {
+                    DishInstance dish = actor.CarriedDish;
+                    if (ReceiveDish(dish))
+                    {
+                        if (assignedTable != null)
+                        {
+                            var matchingOrder = assignedTable.FindUnreservedOrderForRecipe(dish.recipeData) 
+                                             ?? assignedTable.FindPendingOrderForRecipe(dish.recipeData);
+                            if (matchingOrder != null) assignedTable.FulfillDinerOrder(matchingOrder, dish);
+                        }
+                        FloatingTextManager.Instance?.ShowSuccess($"¡Servido: {orderedDish.recipeName}!", transform.position + Vector3.up * 1.2f);
+                        return;
+                    }
+                }
+            }
+
+            // 2. Si el mostrador tiene el plato listo, despachar al personal para que lo sirva a la mesa
+            if (assignedTable != null && DeliveryCounter.Instance != null && orderedDish != null)
+            {
+                var readyDish = DeliveryCounter.Instance.FindMatchingDish(orderedDish);
+                if (readyDish != null && !readyDish.isReserved)
+                {
+                    if (actor != null && actor.RequestServeTable(assignedTable))
+                    {
+                        return;
+                    }
+                }
+            }
+
+            // 3. Recordatorio flotante si el plato aún no está cocinado
+            FloatingTextManager.Instance?.Show($"💭 ¡Quiere: {orderedDish?.recipeName}!", transform.position + Vector3.up * 1.5f, new Color(1f, 0.9f, 0.4f));
+        }
+
+        private void Awake()
+        {
+            if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
+            if (animator == null) animator = GetComponent<Animator>();
+            EnsureOrderBubbleVisual();
+        }
+
+        private void Update()
+        {
+            if (orderBubble != null && orderBubble.activeSelf)
+            {
+                // Mantener escala vertical y orientación sin voltear el bocadillo
+                float lossyX = transform.lossyScale.x;
+                float signX = (lossyX < 0f) ? -1f : 1f;
+                orderBubble.transform.localScale = new Vector3(signX * 1.0f, 1.0f, 1.0f);
+                orderBubble.transform.rotation = Quaternion.identity;
+
+                // Suave balanceo vertical (bobbing)
+                float bob = Mathf.Sin(Time.time * 2.8f) * 0.04f;
+                orderBubble.transform.localPosition = new Vector3(0f, 1.35f + bob, 0f);
+
+                // Actualizar barra de paciencia
+                if (currentState == CustomerState.WaitingForFood && maxPatience > 0f)
+                {
+                    float ratio = Mathf.Clamp01(currentPatience / maxPatience);
+                    if (patienceBarFillTransform != null)
+                    {
+                        patienceBarFillTransform.localScale = new Vector3(ratio, 1f, 1f);
+                    }
+                    if (patienceBarFillRenderer != null)
+                    {
+                        Color c = (ratio > 0.5f)
+                            ? Color.Lerp(Color.yellow, new Color(0.2f, 0.85f, 0.35f), (ratio - 0.5f) * 2f)
+                            : Color.Lerp(new Color(0.95f, 0.25f, 0.2f), Color.yellow, ratio * 2f);
+                        patienceBarFillRenderer.color = c;
+                    }
+                }
+            }
+        }
+
+        public void EnsureOrderBubbleVisual()
+        {
+            if (orderBubble == null)
+            {
+                Transform existingBubble = transform.Find("OrderBubbleRoot");
+                if (existingBubble != null)
+                {
+                    orderBubble = existingBubble.gameObject;
+                }
+            }
+
+            if (orderBubble == null)
+            {
+                orderBubble = new GameObject("OrderBubbleRoot");
+                orderBubble.transform.SetParent(transform, false);
+                orderBubble.transform.localPosition = new Vector3(0f, 1.35f, 0f);
+
+                // Fondo de bocadillo de pensamiento pixel art
+                GameObject bgGO = new GameObject("BubbleBG");
+                bgGO.transform.SetParent(orderBubble.transform, false);
+                bgGO.transform.localPosition = Vector3.zero;
+                SpriteRenderer bgSR = bgGO.AddComponent<SpriteRenderer>();
+                Sprite bubbleSprite = Resources.Load<Sprite>("UI/HUD/bubble_thought_customer") 
+                                   ?? Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice");
+                bgSR.sprite = bubbleSprite;
+                bgSR.sortingOrder = 20;
+
+                // Icono del platillo ordenado
+                GameObject iconGO = new GameObject("OrderIcon");
+                iconGO.transform.SetParent(orderBubble.transform, false);
+                iconGO.transform.localPosition = new Vector3(0f, 0.22f, 0f);
+                orderIconRenderer = iconGO.AddComponent<SpriteRenderer>();
+                orderIconRenderer.sortingOrder = 22;
+
+                // Barra de paciencia compacta debajo del bocadillo
+                GameObject pBarGO = new GameObject("PatienceBarRoot");
+                pBarGO.transform.SetParent(orderBubble.transform, false);
+                pBarGO.transform.localPosition = new Vector3(0f, -0.18f, 0f);
+                patienceBar = pBarGO;
+
+                GameObject pBarBG = new GameObject("PBarBG");
+                pBarBG.transform.SetParent(pBarGO.transform, false);
+                pBarBG.transform.localPosition = Vector3.zero;
+                SpriteRenderer pBarBgSR = pBarBG.AddComponent<SpriteRenderer>();
+                pBarBgSR.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_bg");
+                pBarBgSR.sortingOrder = 21;
+
+                GameObject pBarFill = new GameObject("PBarFill");
+                pBarFill.transform.SetParent(pBarGO.transform, false);
+                pBarFill.transform.localPosition = new Vector3(-0.625f, 0f, 0f);
+                patienceBarFillRenderer = pBarFill.AddComponent<SpriteRenderer>();
+                patienceBarFillRenderer.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_fill");
+                patienceBarFillRenderer.sortingOrder = 23;
+                patienceBarFillRenderer.color = new Color(0.2f, 0.85f, 0.35f);
+                patienceBarFillTransform = pBarFill.transform;
+
+                // Collider para interacción al tocar
+                CircleCollider2D col = GetComponent<CircleCollider2D>();
+                if (col == null)
+                {
+                    col = gameObject.AddComponent<CircleCollider2D>();
+                    col.radius = 0.6f;
+                    col.offset = new Vector2(0f, 0.6f);
+                }
+            }
+
+            if (orderBubble != null && orderIconRenderer == null)
+            {
+                Transform iconT = orderBubble.transform.Find("OrderIcon");
+                if (iconT != null) orderIconRenderer = iconT.GetComponent<SpriteRenderer>();
+            }
+
+            if (orderBubble != null && patienceBarFillRenderer == null)
+            {
+                Transform fillT = orderBubble.transform.Find("PatienceBarRoot/PBarFill");
+                if (fillT != null)
+                {
+                    patienceBarFillRenderer = fillT.GetComponent<SpriteRenderer>();
+                    patienceBarFillTransform = fillT;
+                }
+            }
+        }
+
+        private void NormalizeIconScale(SpriteRenderer iconRenderer, Sprite iconSprite)
+        {
+            if (iconRenderer == null || iconSprite == null) return;
+            float maxDim = Mathf.Max(iconSprite.bounds.size.x, iconSprite.bounds.size.y);
+            float targetWorldSize = 0.65f;
+            float factor = (maxDim > 0.001f) ? (targetWorldSize / maxDim) : 1f;
+            iconRenderer.transform.localScale = new Vector3(factor, factor, 1f);
+        }
+
         public void OnSpawnFromPool()
         {
             currentState = CustomerState.Entering;
@@ -76,9 +255,11 @@ namespace VillaDelChef.Customers
             partyController = null;
             transform.SetParent(null);
 
+            EnsureOrderBubbleVisual();
             if (characterRenderer != null) characterRenderer.color = Color.white;
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
+            if (orderIconRenderer != null) orderIconRenderer.enabled = false;
             if (animator != null && animator.enabled)
             {
                 animator.SetFloat("Speed", 0f);
@@ -105,6 +286,7 @@ namespace VillaDelChef.Customers
 
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
+            if (orderIconRenderer != null) orderIconRenderer.enabled = false;
             if (animator != null && animator.enabled)
             {
                 animator.SetFloat("Speed", 0f);
@@ -294,7 +476,14 @@ namespace VillaDelChef.Customers
         {
             // 3. Deciding Order
             currentState = CustomerState.DecidingOrder;
-            yield return new WaitForSeconds(2.5f);
+            EnsureOrderBubbleVisual();
+            if (orderBubble != null)
+            {
+                orderBubble.SetActive(true);
+                if (orderIconRenderer != null) orderIconRenderer.enabled = false;
+                if (patienceBar != null) patienceBar.SetActive(false);
+            }
+            yield return new WaitForSeconds(2.0f);
 
             orderedDish = SelectDishFromMenu();
             if (orderedDish == null)
@@ -304,6 +493,7 @@ namespace VillaDelChef.Customers
 
             if (orderedDish == null)
             {
+                if (orderBubble != null) orderBubble.SetActive(false);
                 yield return StartCoroutine(LeaveRestaurantRoutine());
                 yield break;
             }
@@ -316,11 +506,15 @@ namespace VillaDelChef.Customers
             // 4. Waiting for Food
             currentState = CustomerState.WaitingForFood;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
+            EnsureOrderBubbleVisual();
             if (orderBubble != null) orderBubble.SetActive(true);
             if (orderIconRenderer != null && orderedDish != null)
             {
                 orderIconRenderer.sprite = orderedDish.icon;
+                orderIconRenderer.enabled = true;
+                NormalizeIconScale(orderIconRenderer, orderedDish.icon);
             }
+            if (patienceBar != null) patienceBar.SetActive(true);
             GameEvents.TriggerCustomerOrdered(this);
 
             // Patience countdown
@@ -334,6 +528,7 @@ namespace VillaDelChef.Customers
                         assignedTable.RemoveDinerOrder(this);
                     }
                     if (orderBubble != null) orderBubble.SetActive(false);
+                    if (patienceBar != null) patienceBar.SetActive(false);
                     if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
                     int repPenalty = (customerData != null) ? customerData.reputationPenalty : 2;
                     if (EconomyManager.Instance != null)
@@ -355,6 +550,7 @@ namespace VillaDelChef.Customers
             currentState = CustomerState.Eating;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
             if (orderBubble != null) orderBubble.SetActive(false);
+            if (patienceBar != null) patienceBar.SetActive(false);
             if (isParty && partyController != null) partyController.NotifyMemberServed();
 
             DishInstance activeDish = personalDish != null ? personalDish : (assignedTable != null ? assignedTable.servedDish : null);
@@ -507,13 +703,16 @@ namespace VillaDelChef.Customers
 
         private RecipeSO SelectDishFromMenu()
         {
-            // 1. Prioridad Culinaria: Platos que el jugador ya preparó/cocinó en el restaurante (Mostrador de Entrega)
+            var recipes = RecipeManager.Instance;
+            if (recipes == null) return null;
+
+            // 1. PRIORIDAD MÁXIMA: Platos ya preparados que esperan en el Mostrador de Entrega (90% probabilidad)
             if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes != null && DeliveryCounter.Instance.readyDishes.Count > 0)
             {
                 List<RecipeSO> counterRecipes = new List<RecipeSO>();
                 foreach (var dish in DeliveryCounter.Instance.readyDishes)
                 {
-                    if (dish != null && dish.recipeData != null && !dish.isReserved)
+                    if (dish != null && dish.isCooked && !dish.isReserved && recipes.IsRecipeOrderable(dish.recipeData))
                     {
                         if (!counterRecipes.Contains(dish.recipeData))
                         {
@@ -522,42 +721,51 @@ namespace VillaDelChef.Customers
                     }
                 }
 
-                // 70% de probabilidad de pedir uno de los platos frescos recién preparados por el chef
-                if (counterRecipes.Count > 0 && Random.value < 0.70f)
+                if (counterRecipes.Count > 0 && Random.value < 0.90f)
                 {
-                    return counterRecipes[Random.Range(0, counterRecipes.Count)];
+                    return recipes.ChooseOrderRecipe(counterRecipes);
                 }
             }
 
-            // 2. Preferencias del comensal (SOLO si están desbloqueadas en el menú activo del jugador)
+            // 2. PRIORIDAD DISPONIBILIDAD: Recetas cuyos ingredientes el jugador TIENE actualmente en el inventario
+            var inv = Inventory.InventoryManager.Instance;
+            if (inv != null)
+            {
+                List<RecipeSO> availableToCookRecipes = new List<RecipeSO>();
+                var menuRecipes = recipes.GetAvailableMenuRecipes();
+                foreach (var r in menuRecipes)
+                {
+                    if (r != null && inv.HasIngredients(r.requiredIngredients))
+                    {
+                        availableToCookRecipes.Add(r);
+                    }
+                }
+
+                if (availableToCookRecipes.Count > 0)
+                {
+                    return recipes.ChooseOrderRecipe(availableToCookRecipes);
+                }
+            }
+
+            // 3. PREFERENCIAS DEL CLIENTE
             if (customerData != null && customerData.preferredFoods != null && customerData.preferredFoods.Count > 0)
             {
                 List<RecipeSO> validPreferences = new List<RecipeSO>();
                 foreach (var pref in customerData.preferredFoods)
                 {
-                    if (pref != null && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(pref.recipeID))
+                    if (recipes.IsRecipeOrderable(pref))
                     {
                         validPreferences.Add(pref);
                     }
                 }
                 if (validPreferences.Count > 0)
                 {
-                    return validPreferences[Random.Range(0, validPreferences.Count)];
+                    return recipes.ChooseOrderRecipe(validPreferences);
                 }
             }
 
-            // 3. Menú desbloqueado del restaurante
-            if (RecipeManager.Instance != null)
-            {
-                var unlockedMenu = RecipeManager.Instance.GetAvailableMenuRecipes();
-                if (unlockedMenu != null && unlockedMenu.Count > 0)
-                {
-                    return unlockedMenu[Random.Range(0, unlockedMenu.Count)];
-                }
-            }
-
-            // 4. Fallback seguro garantizado
-            return RecipeManager.Instance != null ? RecipeManager.Instance.GetRandomUnlockedRecipe() : null;
+            // 4. FALLBACK: Cualquier receta desbloqueada del menú
+            return recipes.GetRandomUnlockedRecipe();
         }
 
         public bool ReceiveDish(DishInstance dish)
@@ -599,6 +807,8 @@ namespace VillaDelChef.Customers
 
                 assignedTable.PlaceDish(dish, this);
             }
+            if (orderBubble != null) orderBubble.SetActive(false);
+            if (patienceBar != null) patienceBar.SetActive(false);
             currentState = CustomerState.Eating;
             return true;
         }
@@ -613,6 +823,8 @@ namespace VillaDelChef.Customers
         {
             bool hadEaten = (currentState == CustomerState.Paying || currentState == CustomerState.Eating);
             currentState = CustomerState.Leaving;
+            if (orderBubble != null) orderBubble.SetActive(false);
+            if (patienceBar != null) patienceBar.SetActive(false);
 
             if (personalDish != null)
             {

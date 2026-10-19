@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEditor;
 using System.Collections;
+using VillaDelChef.UI;
 
 public class PhoneTest
 {
@@ -17,25 +18,37 @@ public class PhoneTest
     private static void WaitForPhoneInit()
     {
         // Check if PhoneUIController instance exists and is initialized
-        var controller = Object.FindObjectOfType<PhoneUIController>();
-        if (controller != null && controller.phoneCanvas != null)
+        var controller = Object.FindAnyObjectByType<PhoneUIController>();
+        if (controller != null)
         {
-            // Log some info
-            Debug.Log("Phone UI Test: PhoneUIController found.");
-            Debug.Log("Phone UI Test: Panel scale: " + controller.panel.localScale);
-            Debug.Log("Phone UI Test: Panel position: " + controller.panel.anchoredPosition);
-            Debug.Log("Phone UI Test: Opened: " + controller.opened);
-            
-            // Try to open the phone if not already opened
-            if (!controller.opened)
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var canvas = typeof(PhoneUIController).GetField("phoneCanvas", flags)?.GetValue(controller) as Canvas;
+            var panel = typeof(PhoneUIController).GetField("panel", flags)?.GetValue(controller) as RectTransform;
+            var openedField = typeof(PhoneUIController).GetField("opened", flags);
+            bool opened = openedField != null && (bool)openedField.GetValue(controller);
+
+            if (canvas != null)
             {
-                controller.TogglePhone();
-                Debug.Log("Phone UI Test: Toggled phone to open.");
+                // Log some info
+                Debug.Log("Phone UI Test: PhoneUIController found.");
+                if (panel != null)
+                {
+                    Debug.Log("Phone UI Test: Panel scale: " + panel.localScale);
+                    Debug.Log("Phone UI Test: Panel position: " + panel.anchoredPosition);
+                }
+                Debug.Log("Phone UI Test: Opened: " + opened);
+                
+                // Try to open the phone if not already opened
+                if (!opened)
+                {
+                    controller.TogglePhone();
+                    Debug.Log("Phone UI Test: Toggled phone to open.");
+                }
+                
+                // Wait a bit more to let UI settle
+                EditorApplication.update -= WaitForPhoneInit;
+                EditorApplication.update += WaitForUIUpdate;
             }
-            
-            // Wait a bit more to let UI settle
-            EditorApplication.update -= WaitForPhoneInit;
-            EditorApplication.update += WaitForUIUpdate;
         }
     }
 

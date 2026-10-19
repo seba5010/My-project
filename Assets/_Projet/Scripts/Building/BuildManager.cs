@@ -904,7 +904,7 @@ namespace VillaDelChef.Building
         {
             BindLegacyJobs(SaveManager.Instance?.CurrentSave);
             if (activeFurniture == null) activeFurniture = new List<GridObject>();
-            var sceneObjects = Object.FindObjectsByType<GridObject>(FindObjectsSortMode.None);
+            var sceneObjects = Object.FindObjectsByType<GridObject>();
             foreach (var obj in sceneObjects)
             {
                 if (obj != null && !activeFurniture.Contains(obj))
@@ -1111,7 +1111,7 @@ namespace VillaDelChef.Building
                 if (isSafe && VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
                 {
                     var counter = VillaDelChef.Restaurant.DeliveryCounter.Instance;
-                    var workers = UnityEngine.Object.FindObjectsByType<VillaDelChef.Workers.WorkerController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                    var workers = UnityEngine.Object.FindObjectsByType<VillaDelChef.Workers.WorkerController>(FindObjectsInactive.Exclude);
                     if (workers != null && workers.Length > 0)
                     {
                         foreach (var w in workers)

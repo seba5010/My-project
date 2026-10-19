@@ -17,7 +17,7 @@ MonoBehaviour:
   m_Name: prep_asar_ing_carne_pollo
   m_EditorClassIdentifier: ''
   recipeID: prep_asar_ing_carne_pollo
-  recipeName: Preparar Presa de Pollo Asada / Dorada
+  recipeName: Asar Presa de Pollo Asada / Dorada
   icon: {fileID: 21300000, guid: e2a75c5579604b1994db8f7b51cc8047, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: a91811ff240a42d0bec8c2e51114d97c, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: e2a75c5579604b1994db8f7b51cc8047, type: 3}

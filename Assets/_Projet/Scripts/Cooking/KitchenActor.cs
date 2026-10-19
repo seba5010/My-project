@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Characters;
+using VillaDelChef.Customers;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
@@ -35,6 +36,11 @@ namespace VillaDelChef.Cooking
         private GameObject ingredientCarryVisual;
         private GameObject toolVisual;
         private DeliveryCounter reservedCounter;
+        private Table servingTable;
+        private Table.DinerOrderInfo servingOrder;
+        private CustomerController servingCustomer;
+        private DishInstance servingReservedDish;
+        private string servingRecipeID;
         private bool playerWasEnabled;
         private bool walkSucceeded;
 
@@ -98,8 +104,20 @@ namespace VillaDelChef.Cooking
                 while (station != null && station.currentState == StationState.Preparing && station.PreparationStep < station.PreparationStepCount)
                 {
                     idleTimeout += Time.deltaTime;
-                    if (idleTimeout >= 90f || BuildManager.Instance != null && BuildManager.Instance.isBuildMode) yield break;
+                    if (idleTimeout >= 90f || (BuildManager.Instance != null && BuildManager.Instance.isBuildMode)) yield break;
                     if (!AtInteractionPoint(station)) { Warn("La estación se movió. Vuelve a iniciar"); yield break; }
+                    
+                    // Si el actor es el ayudante (IA), avanza los pasos automáticamente de forma natural
+                    if (worker != null && station.IsPreparingAtStation)
+                    {
+                        yield return new WaitForSeconds(0.45f);
+                        if (station != null && station.currentState == StationState.Preparing)
+                        {
+                            station.AdvancePreparation(station.PreparationStep);
+                        }
+                        continue;
+                    }
+
                     yield return null;
                 }
                 if (station != null && !station.CommitCooking(this)) Warn("Los ingredientes cambiaron; vuelve a elegir la receta");
@@ -146,6 +164,97 @@ namespace VillaDelChef.Cooking
             }
             finally { FinishTask(); }
         }
+
+        public bool RequestServeTable(Table table)
+        {
+            var counter = DeliveryCounter.Instance;
+            if (!Available) { Warn("Personaje ocupado o con un plato: toca el mesón para devolverlo"); return false; }
+            if (table == null || !table.isActiveAndEnabled || counter == null ||
+                !CanReach(counter) || !CanReach(table))
+            { Warn("Sin acceso al mesón o a la mesa"); return false; }
+
+            Table.DinerOrderInfo order = null;
+            DishInstance dish = null;
+            if (table.pendingDinerOrders != null)
+            {
+                foreach (var candidate in table.pendingDinerOrders)
+                {
+                    if (candidate == null || candidate.isServed || candidate.isDeliveryReserved || candidate.recipe == null ||
+                        candidate.customer == null || !candidate.customer.isActiveAndEnabled ||
+                        candidate.customer.assignedTable != table || candidate.customer.currentState != CustomerState.WaitingForFood ||
+                        candidate.customer.orderedDish == null || candidate.customer.orderedDish.recipeID != candidate.recipe.recipeID) continue;
+                    var matchingDish = counter.FindMatchingDish(candidate.recipe);
+                    if (matchingDish == null || !matchingDish.isCooked || matchingDish.isReserved) continue;
+                    order = candidate; dish = matchingDish; break;
+                }
+            }
+            if (order == null) { Warn("No hay un plato listo para un pedido libre de esta mesa"); return false; }
+            if (!Begin(null)) return false;
+
+            // Shared with waiter AI: acquire both reservations synchronously before walking.
+            servingTable = table; servingOrder = order; servingCustomer = order.customer;
+            servingRecipeID = order.recipe.recipeID; servingReservedDish = dish;
+            order.isDeliveryReserved = true; dish.isReserved = true;
+            routine = StartCoroutine(ServeTableRoutine(counter));
+            return true;
+        }
+
+        private bool ServingOrderIsValid()
+        {
+            return servingTable != null && servingTable.isActiveAndEnabled && servingOrder != null &&
+                servingTable.pendingDinerOrders != null && servingTable.pendingDinerOrders.Contains(servingOrder) &&
+                !servingOrder.isServed && servingOrder.isDeliveryReserved && servingOrder.customer == servingCustomer &&
+                servingOrder.recipe != null && servingOrder.recipe.recipeID == servingRecipeID &&
+                servingCustomer != null && servingCustomer.isActiveAndEnabled && servingCustomer.assignedTable == servingTable &&
+                servingCustomer.currentState == CustomerState.WaitingForFood && servingCustomer.orderedDish != null &&
+                servingCustomer.orderedDish.recipeID == servingRecipeID;
+        }
+
+        private IEnumerator ServeTableRoutine(DeliveryCounter counter)
+        {
+            try
+            {
+                Status = "Retirando pedido del mesón"; yield return WalkTo(counter);
+                if (!walkSucceeded || counter == null || !ServingOrderIsValid() || servingReservedDish == null ||
+                    !servingReservedDish.isReserved || !servingReservedDish.isCooked ||
+                    servingReservedDish.recipeData == null || servingReservedDish.recipeData.recipeID != servingRecipeID ||
+                    !counter.readyDishes.Contains(servingReservedDish)) yield break;
+
+                CarriedDish = counter.TakeSpecificDish(servingReservedDish);
+                if (CarriedDish == null) yield break;
+                servingReservedDish = null;
+                CarriedDish.targetCustomer = servingCustomer; CarriedDish.targetTable = servingTable;
+                CarriedDish.targetDinerOrder = servingOrder;
+                AttachDish(); Trigger("Pickup");
+
+                Status = "Llevando pedido a la mesa"; yield return WalkTo(servingTable);
+                if (!walkSucceeded || !ServingOrderIsValid() || CarriedDish == null || !CarriedDish.isCooked ||
+                    CarriedDish.recipeData == null || CarriedDish.recipeData.recipeID != servingRecipeID)
+                { Warn("No se pudo entregar. Conservas el plato: toca el mesón para devolverlo"); yield break; }
+
+                var deliveredDish = CarriedDish;
+                if (!servingCustomer.ReceiveDish(deliveredDish))
+                { Warn("El cliente ya no espera este plato. Toca el mesón para devolverlo"); yield break; }
+
+                servingTable.FulfillDinerOrder(servingOrder, deliveredDish);
+                CarriedDish = null; SetBool("IsCarrying", false); Trigger("Serve");
+                VillaDelChef.Core.GameEvents.TriggerDishDelivered(deliveredDish, servingTable);
+            }
+            finally { FinishTask(); }
+        }
+
+        private void ReleaseServingReservations()
+        {
+            if (servingReservedDish != null) servingReservedDish.isReserved = false;
+            if (servingOrder != null) servingOrder.isDeliveryReserved = false;
+            if (CarriedDish != null && servingOrder != null && CarriedDish.targetDinerOrder == servingOrder)
+            {
+                CarriedDish.targetCustomer = null; CarriedDish.targetTable = null; CarriedDish.targetDinerOrder = null;
+            }
+            servingReservedDish = null; servingOrder = null; servingTable = null;
+            servingCustomer = null; servingRecipeID = null;
+        }
+
         public bool RequestAppliance(ApplianceWorkstation target,ApplianceOperation op)
         {
             if(target==null||!target.Check(op,out string reason)||!CanReach(target.Object)){Warn("Estación incompatible, faltan recursos o ruta bloqueada");return false;}
@@ -173,7 +282,14 @@ namespace VillaDelChef.Cooking
                 while(appliance!=null&&appliance.State==StationState.Preparing&&appliance.PreparationStep<appliance.PreparationStepCount)
                 {
                     idle+=Time.deltaTime;
-                    if(idle>90||!AtInteractionPoint(appliance.Object)||BuildManager.Instance!=null&&BuildManager.Instance.isBuildMode)yield break;
+                    if(idle>90||!AtInteractionPoint(appliance.Object)||(BuildManager.Instance!=null&&BuildManager.Instance.isBuildMode))yield break;
+                    if(worker!=null)
+                    {
+                        yield return new WaitForSeconds(0.45f);
+                        if(appliance!=null&&appliance.State==StationState.Preparing)
+                            appliance.AdvancePreparation(appliance.PreparationStep);
+                        continue;
+                    }
                     Status="Toca los pasos de "+ProductionProfiles.Verb(op.action);yield return null;
                 }
                 if(appliance!=null&&!appliance.Commit(this))Warn("La operación ya no tiene los recursos necesarios");
@@ -320,6 +436,7 @@ namespace VillaDelChef.Cooking
         }
         private void FinishTask()
         {
+            ReleaseServingReservations();
             if(toolVisual!=null)Destroy(toolVisual);toolVisual=null;
             station?.ReleaseTask(this); station = null;
             appliance?.ReleaseTask(this);appliance=null;

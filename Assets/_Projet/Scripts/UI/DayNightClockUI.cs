@@ -173,7 +173,7 @@ namespace VillaDelChef.UI
             if (hudGO != null) return hudGO.transform;
 
             // 4. Buscar Canvas principal en pantalla (ScreenSpace, NUNCA WorldSpace)
-            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
             foreach (var c in canvases)
             {
                 if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: lucas
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: lucas
+  displayName: Lucas
+  selectableAsPlayer: 0
+  selectableAsHelper: 0
+  canAppearAsCustomer: 0
+  normalPreview: {fileID: 21300000, guid: e7564550a73522a4e8693fce57ea0396, type: 3}
+  blackChefPreview: {fileID: 0}
+  whiteChefPreview: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 01d252447feec984fb2d9351afc40312, type: 3}
+  normalMovementSprites: []
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 0}
+  normalAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 0}
+  whiteChefAnimator: {fileID: 0}
+  description: "Quesero y carpintero. Especialista en organizaci\xF3n, orientaci\xF3n y decisiones no irrevocables."
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 1
+  currentStoryChapter: 0
+  isMerchant: 1
+  merchantType: 6
+  relationshipLevel: 0
+  preferredAttitude: 0
+  relatedQuests:
+  - quest_lucas_01
+  - quest_lucas_02
+  - quest_lucas_03
+  dialogueModifiers: {fileID: 11400000, guid: 88f1a22898de876499e4016c67452b8e, type: 2}

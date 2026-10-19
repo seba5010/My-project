@@ -54,7 +54,8 @@ namespace VillaDelChef.Cooking
         public float GraceSeconds => savedGraceSeconds > 0 ? savedGraceSeconds : CookingRules.GracePeriod(totalCookTime, currentRecipe != null ? currentRecipe.collectionGraceSeconds : 0f);
         public static List<CookingStation> allActiveStations = new List<CookingStation>();
         public static List<CookingStation> activeStations => allActiveStations;
-        private DishInstance finishedDish;
+        public DishInstance finishedDish;
+        public DishInstance FinishedDish => finishedDish;
         private GameObject cookingFoodVisualGO;
         private float nextPrepTime;
         private float savedGraceSeconds;

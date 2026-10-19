@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Save;
+using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Managers
@@ -12,6 +14,7 @@ namespace VillaDelChef.Managers
 
         [Header("Recipe Database")]
         public List<RecipeSO> allRecipes = new List<RecipeSO>();
+        public bool IsInitialized { get; private set; }
 
         private HashSet<string> unlockedRecipeIDs = new HashSet<string>();
 
@@ -33,6 +36,7 @@ namespace VillaDelChef.Managers
             foreach(var r in Resources.LoadAll<RecipeSO>("Recipes"))
                 if(r!=null&&!allRecipes.Exists(old=>old!=null&&old.recipeID==r.recipeID))allRecipes.Add(r);
             LoadUnlockedRecipes();
+            IsInitialized = true;
             GameEvents.OnLevelUp += OnPlayerLevelUp;
         }
 
@@ -227,7 +231,7 @@ namespace VillaDelChef.Managers
             List<RecipeSO> list = new List<RecipeSO>();
             foreach (var r in allRecipes)
             {
-                if (r != null && r.outputIngredient == null && IsRecipeUnlocked(r.recipeID))
+                if (IsRecipeOrderable(r))
                 {
                     list.Add(r);
                 }
@@ -235,14 +239,62 @@ namespace VillaDelChef.Managers
             return list;
         }
 
+        // Order eligibility differs from CanCook: occupied equipment and missing ingredients
+        // do not remove a recipe that the player can prepare or buy supplies for later.
+        public bool IsRecipeOrderable(RecipeSO recipe, bool includePreparedCounter = true)
+        {
+            if (recipe == null || string.IsNullOrEmpty(recipe.recipeID) || recipe.outputIngredient != null || !IsRecipeUnlocked(recipe.recipeID)) return false;
+            var counter = DeliveryCounter.Instance;
+            if (includePreparedCounter && counter != null && counter.isActiveAndEnabled && counter.readyDishes != null)
+                foreach (var dish in counter.readyDishes)
+                    if (dish != null && dish.isCooked && !dish.isReserved && dish.recipeData != null && dish.recipeData.recipeID == recipe.recipeID) return true;
+
+            foreach (var station in CookingStation.allActiveStations)
+                if (station != null && station.isActiveAndEnabled && !station.AwaitingSurface && ProductionProfiles.CanCook(station.stationType, recipe.requiredStation)) return true;
+
+            // Craft appliances produce their authored resultDish, not every RecipeSO whose
+            // station enum resembles theirs. A microwave alone cannot produce a fresh meal.
+            if (ApplianceWorkstation.Active.Count == 0) return false;
+            var manager = CraftingManager.Instance;
+            IEnumerable<CraftingRecipeSO> crafts = manager != null ? manager.allCraftRecipes : Resources.LoadAll<CraftingRecipeSO>("CraftingRecipes");
+            if (crafts == null) return false;
+            int level = Progression.ProgressionManager.Instance != null ? Progression.ProgressionManager.Instance.CurrentLevel : SaveManager.Instance?.CurrentSave?.level ?? 1;
+            foreach (var craft in crafts)
+            {
+                if (craft == null || !craft.availableInRecipeBook || craft.outputKind != CraftOutputKind.PreparedDish ||
+                    craft.resultDish == null || craft.resultDish.recipeID != recipe.recipeID || craft.requiredPlayerLevel > level || !ProductionRecipeValidation.Valid(craft)) continue;
+                foreach (var appliance in ApplianceWorkstation.Active)
+                    if (appliance != null && appliance.isActiveAndEnabled && appliance.Object != null && appliance.Object.isActiveAndEnabled && !appliance.Object.AwaitingSurface &&
+                        (appliance.Craft == null || appliance.Craft.isActiveAndEnabled) && appliance.AcceptsCraft(craft)) return true;
+            }
+            return false;
+        }
+
+        public RecipeSO ChooseOrderRecipe(IList<RecipeSO> candidates)
+        {
+            if (candidates == null) return null;
+            var clock = WorldClockManager.Instance;
+            clock?.EnsureDailyMenuSpecials();
+            var recommended = clock != null ? clock.GetRecommendedRecipesForCurrentInterval() : null;
+            var valid = new List<RecipeSO>(); var weights = new List<float>(); var ids = new HashSet<string>();
+            float total = 0f;
+            foreach (var recipe in candidates)
+            {
+                if (!IsRecipeOrderable(recipe) || !ids.Add(recipe.recipeID)) continue;
+                float weight = 1f;
+                if (recommended != null && recommended.Contains(recipe.recipeID)) weight += 1f;
+                if (clock != null && clock.CurrentInterval == MealTimeInterval.Almuerzo && clock.IsDailySpecial(recipe.recipeID)) weight += 1f;
+                valid.Add(recipe); weights.Add(weight); total += weight;
+            }
+            if (valid.Count == 0) return null;
+            float pick = Random.value * total;
+            for (int i = 0; i < valid.Count; i++) { pick -= weights[i]; if (pick < 0f) return valid[i]; }
+            return valid[valid.Count - 1];
+        }
+
         public RecipeSO GetRandomUnlockedRecipe()
         {
-            List<RecipeSO> unlocked = GetAvailableMenuRecipes();
-            if (unlocked.Count > 0)
-            {
-                return unlocked[Random.Range(0, unlocked.Count)];
-            }
-            return null;
+            return ChooseOrderRecipe(GetAvailableMenuRecipes());
         }
 
         private void SyncToSave()

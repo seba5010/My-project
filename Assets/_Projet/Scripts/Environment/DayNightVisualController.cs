@@ -102,7 +102,7 @@ namespace VillaDelChef.Environment
         public void DiscoverStreetLamps()
         {
             nightLights.Clear();
-            var allRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var allRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
             foreach (var sr in allRenderers)
             {
                 if (sr == null || sr.gameObject == null) continue;

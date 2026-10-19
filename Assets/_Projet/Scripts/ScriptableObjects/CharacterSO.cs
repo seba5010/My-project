@@ -126,6 +126,86 @@ namespace VillaDelChef.ScriptableObjects
         public AudioClip selectionVoiceClip;
         public AudioClip celebrateVoiceClip;
 
+        [Header("Narrative & Story")]
+        [Tooltip("Indica si este personaje tiene una historia arc activa")]
+        public bool hasStoryArc = false;
+
+        [Tooltip("Capítulo actual de la historia de este personaje (0 = no hay arc activa)")]
+        public int currentStoryChapter = 0;
+
+        [Tooltip("Indica si este personaje es un comerciante NPC")]
+        public bool isMerchant = false;
+
+        [Tooltip("Tipo de comerciante si este es un NPC mercante")]
+        public MerchantType merchantType = MerchantType.None;
+
+        [Tooltip("Nivel de relación con este personaje (0-10)")]
+        public int relationshipLevel = 0;
+
+        [Tooltip("Atitud narrativa preferida de este personaje")]
+        public NarrativeAttitude preferredAttitude = NarrativeAttitude.Pragmatico;
+
+        [Tooltip("IDs de misiones relacionadas con la historia de este personaje")]
+        public List<string> relatedQuests = new List<string>();
+
+        [Tooltip("Modificadores de diálogo específicos para este personaje")]
+        public CharacterDialogueModifiers dialogueModifiers;
+
+        /// <summary>
+        /// Enum for merchant types, used when isMerchant is true.
+        /// </summary>
+        public enum MerchantType
+        {
+            None,
+            Elena,      // Verdulería - vegetales y postres
+            Bruno,      // Carnicería - carne y higiene
+            Tomas,      // Panadería - pan y tiempo
+            Marina,     // Pescadería - pescado y preparación
+            Amelia,     // Hotel Terral & Spa - capacidad y cierre
+            Lucas,      // Quesería - organización y muebles
+            Sofia       // Especias y condimentos - pedidos y feedback
+        }
+
+        /// <summary>
+        /// Returns whether this character has an active story arc.
+        /// </summary>
+        public bool HasActiveStoryArc() => hasStoryArc && currentStoryChapter > 0;
+
+        /// <summary>
+        /// Returns whether this character is a merchant NPC.
+        /// </summary>
+        public bool IsMerchant() => isMerchant;
+
+        /// <summary>
+        /// Returns the merchant type if this character is a merchant.
+        /// </summary>
+        public MerchantType GetMerchantType() => merchantType;
+
+        /// <summary>
+        /// Returns the current relationship level with this character.
+        /// </summary>
+        public int GetRelationshipLevel() => relationshipLevel;
+
+        /// <summary>
+        /// Returns the current story chapter for this character.
+        /// </summary>
+        public int GetStoryChapter() => currentStoryChapter;
+
+        /// <summary>
+        /// Returns whether the player's attitude affects dialogue for this character.
+        /// </summary>
+        public bool AffectsDialogueByAttitude() => hasStoryArc || isMerchant;
+
+        /// <summary>
+        /// Returns the related quest IDs for this character's story.
+        /// </summary>
+        public List<string> GetRelatedQuests() => relatedQuests;
+
+        /// <summary>
+        /// Returns the dialogue modifiers for this character.
+        /// </summary>
+        public CharacterDialogueModifiers GetDialogueModifiers() => dialogueModifiers;
+
         public bool HasValidWalkAndIdle() => HasValidWalkAndIdle(out _);
 
         /// <summary>

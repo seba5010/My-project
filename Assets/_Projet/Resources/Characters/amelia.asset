@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: amelia
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: amelia
+  displayName: Amelia
+  selectableAsPlayer: 0
+  selectableAsHelper: 0
+  canAppearAsCustomer: 0
+  normalPreview: {fileID: 21300000, guid: 323a9a4b31b29e846a0e593444c27579, type: 3}
+  blackChefPreview: {fileID: 0}
+  whiteChefPreview: {fileID: 0}
+  portrait: {fileID: 21300000, guid: fcb9be81322262a41a63e05501e01b29, type: 3}
+  normalMovementSprites: []
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 0}
+  normalAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 0}
+  whiteChefAnimator: {fileID: 0}
+  description: "Hotel Terral & Spa. Gestiona capacidad, sustituci\xF3n de ingredientes y rituales de cierre."
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 1
+  currentStoryChapter: 0
+  isMerchant: 1
+  merchantType: 5
+  relationshipLevel: 0
+  preferredAttitude: 2
+  relatedQuests:
+  - quest_amelia_01
+  - quest_amelia_02
+  - quest_amelia_03
+  dialogueModifiers: {fileID: 11400000, guid: e7bbed5c9d526e84bb1cc7ce11698649, type: 2}

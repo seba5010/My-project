@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: tomas
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: tomas
+  displayName: "Tom\xE1s"
+  selectableAsPlayer: 0
+  selectableAsHelper: 0
+  canAppearAsCustomer: 0
+  normalPreview: {fileID: 21300000, guid: 0fa509097157f8e42b2d20eb64b1e998, type: 3}
+  blackChefPreview: {fileID: 0}
+  whiteChefPreview: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 926b1759a334ff04abfcf961f0370f42, type: 3}
+  normalMovementSprites: []
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 0}
+  normalAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 0}
+  whiteChefAnimator: {fileID: 0}
+  description: "Maestro panadero. Domina el tiempo de cocci\xF3n, lotes y estimaci\xF3n de cantidades."
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 1
+  currentStoryChapter: 0
+  isMerchant: 1
+  merchantType: 3
+  relationshipLevel: 0
+  preferredAttitude: 2
+  relatedQuests:
+  - quest_tomas_01
+  - quest_tomas_02
+  - quest_tomas_03
+  dialogueModifiers: {fileID: 11400000, guid: 1dd7958210e13014a8f6f00a70c38ce7, type: 2}

@@ -285,7 +285,7 @@ namespace VillaDelChef.EditorTools
             yield return Until(() => !chef.IsBusy, "Actor physically uses waste bin");
             Check(saves.CurrentSave.kitchenWasteCount == 0, "Waste bin removes only accumulated waste");
             VillaDelChef.UI.KitchenEquipmentView.Open(true);
-            var buyButtons = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None)
+            var buyButtons = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>()
                 .Where(button => button.name == "Buy").ToArray();
             Check(buyButtons.Length == 3, "Supply sheet exposes water, ground coffee and tea purchases");
             int coinsBefore = EconomyManager.Instance.Coins;
@@ -342,7 +342,7 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator CaptureVisuals()
         {
-            foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None)) canvas.enabled = false;
+            foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>()) canvas.enabled = false;
             var surfaces = new List<KitchenWorkSurface>();
             var appliances = new List<GridObject>();
             string[] ids = { "station_batidora", "station_juguera", "station_tostadora", "station_cafetera", "station_hervidor" };

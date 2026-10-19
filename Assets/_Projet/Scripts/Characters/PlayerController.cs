@@ -33,6 +33,9 @@ namespace VillaDelChef.Characters
         public Vector2 touchMoveInput = Vector2.zero;
         private Vector2 lastFacingDir = Vector2.down;
         private bool isMoving;
+        [Header("Narrative Attitude")]
+        [Tooltip("La atitud narrativa actual del jugador que afecta todo el diálogo")]
+        public NarrativeAttitude playerAttitude = NarrativeAttitude.Pragmatico;
 
         public bool IsMoving => isMoving;
         public Vector2 FacingDirection => lastFacingDir;
@@ -364,6 +367,115 @@ namespace VillaDelChef.Characters
                 (walkBoundsMin + walkBoundsMax) * 0.5f,
                 new Vector3(walkBoundsMax.x - walkBoundsMin.x, walkBoundsMax.y - walkBoundsMin.y, 0f)
             );
+        }
+
+        /// <summary>
+        /// Aplica un filtro basado en la atitud narrativa actual al diálogo base.
+        /// </summary>
+        /// <param name="baseDialogue">El diálogo base sin modificar.</param>
+        /// <returns>El diálogo filtrado según la atitud del jugador.</returns>
+        public string GetAttitudeAffectedDialogue(string baseDialogue)
+        {
+            if (string.IsNullOrEmpty(baseDialogue)) return baseDialogue;
+
+            switch (playerAttitude)
+            {
+                case NarrativeAttitude.Pragmatico:
+                    // Versión pragmática: enfocada en soluciones y eficiencia
+                    return $"[P] {baseDialogue}";
+
+                case NarrativeAttitude.Curioso:
+                    // Versión curiosa: inclinada a aprender y explorar
+                    return $"[C] {baseDialogue}";
+
+                case NarrativeAttitude.Acogedor:
+                    // Versión acogedora: orientada a comunidad y cuidado
+                    return $"[A] {baseDialogue}";
+
+                default:
+                    return baseDialogue;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el diálogo para un personaje específico, aplicando atitudes y modificadores.
+        /// </summary>
+        /// <param name="character">El CharacterSO del personaje.</param>
+        /// <param name="baseDialogue">El diálogo base sin modificar.</param>
+        /// <returns>El diálogo aplicado con atitudes y modificadores del personaje.</returns>
+        public string GetCharacterDialogue(CharacterSO character, string baseDialogue)
+        {
+            if (character == null) return baseDialogue;
+            if (string.IsNullOrEmpty(baseDialogue)) return baseDialogue;
+
+            // Empezar con el diálogo base
+            string dialogue = baseDialogue;
+
+            // Aplicar modificadores del personaje si están disponibles
+            if (character.dialogueModifiers != null)
+            {
+                float p = character.dialogueModifiers.pragmaticoWeight;
+                float c = character.dialogueModifiers.curiosoWeight;
+                float a = character.dialogueModifiers.acogedorWeight;
+
+                // Mezclar basándose en pesos
+                float total = p + c + a;
+                if (total > 0)
+                {
+                    p /= total;
+                    c /= total;
+                    a /= total;
+                }
+
+                // Aplicar sabor del personaje basado en pesos
+                // Si el personaje es mercante y tiene nivel de relación, aplicar saludos
+                if (character.isMerchant && character.relationshipLevel >= 5)
+                {
+                    // Aplicar saludo de nivel 5 si está definido
+                    if (!string.IsNullOrEmpty(character.dialogueModifiers.greetingAtLevel5))
+                    {
+                        dialogue = character.dialogueModifiers.greetingAtLevel5 + " " + dialogue;
+                    }
+                }
+                else if (character.isMerchant && character.relationshipLevel >= 3)
+                {
+                    // Aplicar saludo de nivel 3 si está definido
+                    if (!string.IsNullOrEmpty(character.dialogueModifiers.greetingAtLevel3))
+                    {
+                        dialogue = character.dialogueModifiers.greetingAtLevel3 + " " + dialogue;
+                    }
+                }
+            }
+
+            // Aplicar filtro de atitud del jugador
+            dialogue = GetAttitudeAffectedDialogue(dialogue);
+
+            return dialogue;
+        }
+
+        /// <summary>
+        /// Aplica modificadores de relación al diálogo.
+        /// </summary>
+        /// <param name="dialogue">El diálogo actual.</param>
+        /// <param name="relationshipLevel">Nivel de relación (0-10).</param>
+        /// <returns>El diálogo con modificadores de relación.</returns>
+        private string ApplyRelationshipFlavor(string dialogue, CharacterDialogueModifiers modifiers, int relationshipLevel)
+        {
+            if (modifiers == null) return dialogue;
+            if (relationshipLevel >= 8 && !string.IsNullOrEmpty(modifiers.farewellAtLevel8))
+            {
+                dialogue = dialogue + " " + modifiers.farewellAtLevel8;
+            }
+            else if (relationshipLevel >= 5 && !string.IsNullOrEmpty(modifiers.greetingAtLevel5))
+            {
+                dialogue = modifiers.greetingAtLevel5 + " " + dialogue;
+            }
+            else if (relationshipLevel >= 3 && !string.IsNullOrEmpty(modifiers.greetingAtLevel3))
+            {
+                dialogue = dialogue + " " + modifiers.greetingAtLevel3;
+            }
+
+            return dialogue;
         }
     }
 }

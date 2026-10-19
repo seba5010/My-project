@@ -171,6 +171,139 @@ namespace VillaDelChef.Phone
             return true;
         }
 
+        /// <summary>
+        /// Cobra y ejecuta el carrito completo (M4 del Manual del Telefono) como UNA sola transaccion:
+        /// un unico cobro por el total, un pedido por linea (misma modalidad) y reversion completa de
+        /// monedas, inventario y pedidos si cualquier paso falla.
+        /// Directo: entrega al inventario con cadena de frio si corresponde.
+        /// Paquete: crea los pedidos con el mismo temporizador UTC de 120 s.
+        /// </summary>
+        public bool TryCheckoutCart(PhoneDeliveryMode mode, out string message, out List<PhoneShopOrder> createdOrders)
+        {
+            createdOrders = new List<PhoneShopOrder>();
+            if (!EnsureData(out message)) return false;
+
+            List<PhoneCartLine> lines = PhoneCartService.GetLines();
+            if (lines.Count == 0)
+            {
+                message = "El carrito esta vacio. Agrega productos desde la tienda.";
+                return false;
+            }
+
+            IReadOnlyList<IngredientSO> catalog = GetCatalog();
+            var specs = new List<CheckoutSpec>();
+            long total = 0;
+            foreach (PhoneCartLine line in lines)
+            {
+                IngredientSO requested = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
+                if (requested == null)
+                {
+                    message = "Hay un producto del carrito que ya no esta en el catalogo.";
+                    return false;
+                }
+                if (Data.level < requested.unlockLevel)
+                {
+                    message = "«" + requested.ingredientName + "» se desbloquea en el nivel " + requested.unlockLevel + ". Quitalo del carrito para continuar.";
+                    return false;
+                }
+                if (!PhoneShopPricing.TryGetTotal(requested.buyPrice, line.quantity, mode, out int cost))
+                {
+                    message = "Cantidad o precio no valido en «" + requested.ingredientName + "».";
+                    return false;
+                }
+                total += cost;
+                if (total > int.MaxValue)
+                {
+                    message = "El total del pedido es demasiado alto.";
+                    return false;
+                }
+                IngredientSO delivered = GetFrozenDeliveryVariant(requested);
+                specs.Add(new CheckoutSpec
+                {
+                    delivered = delivered != null ? delivered : requested,
+                    quantity = line.quantity,
+                    cost = cost
+                });
+            }
+
+            if (!EconomyManager.Instance.HasCoins((int)total))
+            {
+                message = "No te alcanzan las lukas. Necesitas " + ChileanCurrency.Format((int)total) + ".";
+                return false;
+            }
+            if (!EconomyManager.Instance.SpendCoins((int)total))
+            {
+                message = "El cobro no se pudo completar.";
+                return false;
+            }
+
+            SaveManager save = SaveManager.Instance;
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            foreach (CheckoutSpec spec in specs)
+            {
+                var order = new PhoneShopOrder
+                {
+                    orderID = Guid.NewGuid().ToString("N"),
+                    itemID = spec.delivered.ingredientID,
+                    itemName = spec.delivered.ingredientName,
+                    quantity = spec.quantity,
+                    totalPaid = spec.cost,
+                    orderedAtUtc = now,
+                    deliveryMode = mode,
+                    availableAtUtc = mode == PhoneDeliveryMode.Paquete ? now + PhoneShopPricing.DeliverySeconds : now,
+                    status = mode == PhoneDeliveryMode.Directo ? PhoneOrderStatus.Entregado : PhoneOrderStatus.EnCamino
+                };
+
+                if (mode == PhoneDeliveryMode.Directo && !InventoryManager.Instance.AddItem(order.itemID, order.quantity))
+                {
+                    RollbackCheckout(createdOrders, (int)total);
+                    createdOrders.Clear();
+                    message = "No se pudo entregar «" + order.itemName + "» al inventario. Compra revertida por completo.";
+                    return false;
+                }
+
+                Data.phoneShopOrders.Add(order);
+                createdOrders.Add(order);
+            }
+
+            // Respaldo del carrito por si el guardado falla.
+            var cartBackup = lines.Select(l => new PhoneCartLine(l.itemID, l.quantity)).ToList();
+            PhoneCartService.Clear();
+            save.MarkDirty();
+            if (!save.SaveGame())
+            {
+                RollbackCheckout(createdOrders, (int)total);
+                createdOrders.Clear();
+                foreach (PhoneCartLine line in cartBackup) lines.Add(line);
+                save.MarkDirty();
+                message = "Fallo el guardado. Se revirtio la compra completa en memoria; comprueba el archivo de partida.";
+                return false;
+            }
+
+            int units = specs.Sum(s => s.quantity);
+            message = mode == PhoneDeliveryMode.Directo
+                ? $"Compra confirmada: {specs.Count} producto(s), {units} unidad(es) por {ChileanCurrency.Format((int)total)}. Ya estan en tu inventario."
+                : $"Pedido confirmado: {specs.Count} producto(s), {units} unidad(es) por {ChileanCurrency.Format((int)total)}. Llegaran al buzon en 2 minutos reales.";
+            return true;
+        }
+
+        private void RollbackCheckout(List<PhoneShopOrder> createdOrders, int total)
+        {
+            foreach (PhoneShopOrder order in createdOrders)
+            {
+                if (order == null) continue;
+                if (order.deliveryMode == PhoneDeliveryMode.Directo
+                    && order.status == PhoneOrderStatus.Entregado
+                    && InventoryManager.Instance != null)
+                {
+                    InventoryManager.Instance.RemoveItem(order.itemID, order.quantity);
+                }
+                Data.phoneShopOrders.Remove(order);
+            }
+            if (total > 0 && EconomyManager.Instance != null) EconomyManager.Instance.AddCoins(total);
+            if (SaveManager.Instance != null) SaveManager.Instance.MarkDirty();
+        }
+
         public List<PhoneShopOrder> GetOrders()
         {
             if (!EnsureData(out _)) return new List<PhoneShopOrder>();
@@ -356,6 +489,13 @@ namespace VillaDelChef.Phone
             }
             message = "Mensaje guardado en la conversación.";
             return true;
+        }
+
+        private sealed class CheckoutSpec
+        {
+            public IngredientSO delivered;
+            public int quantity;
+            public int cost;
         }
     }
 }

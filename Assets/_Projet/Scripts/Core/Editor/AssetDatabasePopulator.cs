@@ -65,8 +65,8 @@ namespace VillaDelChef.EditorTools
             ingVacunoCongelado.thawedVariant = ingVacuno;
             ingVacuno.nextStage = ingVacunoPicado;
             ingVacunoPicado.previousStage = ingVacuno;
-            ingVacunoPicado.nextStage = ingVacunoAsado;
-            ingVacunoAsado.previousStage = ingVacunoPicado;
+            ingVacunoPicado.nextStage = null;
+            ingVacunoAsado.previousStage = ingVacuno;
             ingVacuno.roastedVariant = ingVacunoAsado;
             ingVacuno.boiledVariant = ingVacunoCocido;
             ingVacuno.friedVariant = ingVacunoFrito;
@@ -83,8 +83,8 @@ namespace VillaDelChef.EditorTools
             ingCerdoCongelado.thawedVariant = ingCerdo;
             ingCerdo.nextStage = ingCerdoTrozado;
             ingCerdoTrozado.previousStage = ingCerdo;
-            ingCerdoTrozado.nextStage = ingCerdoAsado;
-            ingCerdoAsado.previousStage = ingCerdoTrozado;
+            ingCerdoTrozado.nextStage = null;
+            ingCerdoAsado.previousStage = ingCerdo;
             ingCerdo.roastedVariant = ingCerdoAsado;
             ingCerdo.boiledVariant = ingCerdoCocido;
             ingCerdo.friedVariant = ingCerdoFrito;
@@ -101,8 +101,8 @@ namespace VillaDelChef.EditorTools
             ingPolloCongelado.thawedVariant = ingPollo;
             ingPollo.nextStage = ingPolloDesmenuzado;
             ingPolloDesmenuzado.previousStage = ingPollo;
-            ingPolloDesmenuzado.nextStage = ingPolloDorado;
-            ingPolloDorado.previousStage = ingPolloDesmenuzado;
+            ingPolloDesmenuzado.nextStage = null;
+            ingPolloDorado.previousStage = ingPollo;
             ingPollo.roastedVariant = ingPolloDorado;
             ingPollo.boiledVariant = ingPolloCocido;
             ingPollo.friedVariant = ingPolloFrito;

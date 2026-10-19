@@ -68,6 +68,12 @@ namespace VillaDelChef.Managers
         {
             LoadClockFromSave();
             EvaluateInterval(suppressEvents: true);
+            StartCoroutine(InitializeMenuSpecials());
+        }
+
+        private IEnumerator InitializeMenuSpecials()
+        {
+            while (RecipeManager.Instance == null || !RecipeManager.Instance.IsInitialized) yield return null;
             EnsureDailyMenuSpecials();
         }
 
@@ -200,25 +206,32 @@ namespace VillaDelChef.Managers
 
         public void EnsureDailyMenuSpecials(bool forceRefresh = false)
         {
-            if (forceRefresh || dailyMenuSpecials == null || dailyMenuSpecials.Count == 0)
+            var recipes = RecipeManager.Instance;
+            if (recipes == null || !recipes.IsInitialized) return;
+            var selected = new List<string>();
+            if (!forceRefresh && dailyMenuSpecials != null)
             {
-                dailyMenuSpecials = new List<string>();
-                var candidates = GetRecommendedRecipesForCurrentInterval();
-                if (candidates != null && candidates.Count > 0)
-                {
-                    int count = Mathf.Min(3, candidates.Count);
-                    for (int i = 0; i < count; i++)
-                    {
-                        dailyMenuSpecials.Add(candidates[i]);
-                    }
-                }
-                SyncToSave();
+                foreach (string id in dailyMenuSpecials)
+                    if (selected.Count < 3 && !selected.Contains(id) && recipes.IsRecipeOrderable(recipes.GetRecipeByID(id), false)) selected.Add(id);
             }
+            if (selected.Count == 0)
+                foreach (string id in GetRecommendedRecipesForCurrentInterval())
+                    if (selected.Count < 3 && !selected.Contains(id) && recipes.IsRecipeOrderable(recipes.GetRecipeByID(id), false)) selected.Add(id);
+            if (selected.Count == 0)
+                foreach (var recipe in recipes.GetAvailableMenuRecipes())
+                    if (selected.Count < 3 && recipes.IsRecipeOrderable(recipe, false) && !selected.Contains(recipe.recipeID)) selected.Add(recipe.recipeID);
+
+            bool changed = dailyMenuSpecials == null || dailyMenuSpecials.Count != selected.Count;
+            if (!changed) for (int i = 0; i < selected.Count; i++) if (dailyMenuSpecials[i] != selected[i]) { changed = true; break; }
+            if (!changed) return;
+            dailyMenuSpecials = selected;
+            SyncToSave();
         }
 
         public bool IsDailySpecial(string recipeID)
         {
-            return dailyMenuSpecials != null && dailyMenuSpecials.Contains(recipeID);
+            var recipes = RecipeManager.Instance;
+            return dailyMenuSpecials != null && dailyMenuSpecials.Contains(recipeID) && recipes != null && recipes.IsRecipeOrderable(recipes.GetRecipeByID(recipeID), false);
         }
 
         public static string GetIntervalDisplayName(MealTimeInterval interval)

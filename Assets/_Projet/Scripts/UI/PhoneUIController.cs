@@ -32,7 +32,7 @@ namespace VillaDelChef.UI
     /// </summary>
     public sealed class PhoneUIController : MonoBehaviour
     {
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado }
         public enum MusicTab { Spotify, YouTube, RadioLocal }
         public enum ShopCategory { Todos, Verduras, Carnes, Despensa, Semillas, Decoracion }
         public enum ChatSubtab { Conversaciones, Amigos }
@@ -71,10 +71,22 @@ namespace VillaDelChef.UI
         private MusicTab currentMusicTab = MusicTab.Spotify;
         private ShopCategory currentCategory = ShopCategory.Todos;
         private PhoneDeliveryMode currentDeliveryMode = PhoneDeliveryMode.Directo;
+        // Carrito (M4 del Manual del Teléfono): última compra confirmada, para la boleta de resultado.
+        private readonly List<PhoneShopOrder> lastCheckoutOrders = new List<PhoneShopOrder>();
+        private int lastCheckoutTotal;
+        private PhoneDeliveryMode lastCheckoutMode = PhoneDeliveryMode.Directo;
         private RecipeCategory? currentDishCategory;
         private ChatSubtab currentChatSubtab = ChatSubtab.Conversaciones;
         private string activeChatContact = "Sofía";
         private string activeChefTitle = "Chef Artesanal del Elqui";
+        private static readonly string[] ChefPrestigeTitles =
+        {
+            "Chef Artesanal del Elqui",
+            "Maestro del Fuego de Vicuña",
+            "Soberano de la Casona Gastronómica",
+            "Embajador Culinario Gabriela Mistral",
+            "Guardián de Tradiciones Elquinas"
+        };
 
         // Parámetros de Estado
         private IngredientSO selectedItem;
@@ -629,7 +641,8 @@ namespace VillaDelChef.UI
 
         private void NavigateBack()
         {
-            if (currentView == View.CartaDetalle) ShowDishMenu();
+            if (currentView == View.Carrito || currentView == View.CarritoResultado) ShowShop();
+            else if (currentView == View.CartaDetalle) ShowDishMenu();
             else if (currentView != View.Inicio) ShowHome();
             else TogglePhone();
         }
@@ -1075,6 +1088,13 @@ namespace VillaDelChef.UI
             ApplySprite(cpImg, pillInactiveSprite, new Color(0.96f, 0.90f, 0.78f, 1f));
             AddFullText(coinPill, ChileanCurrency.Format(coins), 16, TextAnchor.MiddleCenter, GoldenTitle, true);
 
+            // Sección A2 — Carrito (M4 del Manual del Teléfono): acceso rápido con contador de productos
+            int cartLineCount = PhoneCartService.Count();
+            CreateButton(cartLineCount > 0
+                ? "Ver Carrito de Compras (" + cartLineCount + " producto" + (cartLineCount == 1 ? "" : "s") + ")"
+                : "Ver Carrito de Compras (vacío)",
+                WarmAmber, ShowCart, 46);
+
             // Sección B — Categorías Desplazables (6 categorías oficiales con píldora verde activa)
             RectTransform categoryRow = AddCard("CategoryRow", 100);
             GridLayoutGroup hlg = categoryRow.gameObject.AddComponent<GridLayoutGroup>();
@@ -1167,6 +1187,13 @@ namespace VillaDelChef.UI
                 {
                     ExecutePurchase(selectedItem, quantity, currentDeliveryMode);
                 }, 56);
+
+                CreateButton("Añadir al carrito: " + quantity + "x " + selectedItem.ingredientName, WarmAmber, () =>
+                {
+                    PhoneCartService.Add(selectedItem, quantity, out string cartMessage);
+                    SetStatus(cartMessage);
+                    ShowShop();
+                }, 48);
             }
             else
             {
@@ -1278,7 +1305,7 @@ namespace VillaDelChef.UI
             AddTextShadow(addTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
 
-        private void CreateDeliveryOptionCard(Transform parent, PhoneDeliveryMode mode, string title, string sub)
+        private void CreateDeliveryOptionCard(Transform parent, PhoneDeliveryMode mode, string title, string sub, UnityAction onSelected = null)
         {
             RectTransform card = NewUIObject("DelivCard_" + mode, parent).GetComponent<RectTransform>();
             Image bg = card.gameObject.AddComponent<Image>();
@@ -1290,7 +1317,8 @@ namespace VillaDelChef.UI
             b.onClick.AddListener(() =>
             {
                 currentDeliveryMode = mode;
-                ShowShop();
+                if (onSelected != null) onSelected.Invoke();
+                else ShowShop();
             });
             JuicyButton jb = card.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.03f, 0.96f, true);
@@ -1335,6 +1363,248 @@ namespace VillaDelChef.UI
                 if (mode == PhoneDeliveryMode.Paquete) ShowPaquetes();
                 else ShowShop();
             }
+        }
+
+        // =========================================================================
+        // PANTALLA DE CARRITO (M4 del Manual del Teléfono): multi-producto, cobro único
+        // =========================================================================
+        public void ShowCart()
+        {
+            BeginScreen(View.Carrito, "CARRITO DE COMPRAS");
+            EnsureShop();
+
+            List<PhoneCartLine> lines = PhoneCartService.GetLines();
+            if (lines.Count == 0)
+            {
+                AddInfoText("Tu carrito está vacío. Agrega productos desde la Tienda Online.", 44);
+                CreateButton("Ir a la Tienda Online", EmeraldGreen, ShowShop, 52);
+                CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
+                return;
+            }
+
+            IReadOnlyList<IngredientSO> catalog = shop != null ? shop.GetCatalog() : Array.Empty<IngredientSO>();
+
+            AddInfoText("Productos en el carrito: " + lines.Count + ". Ajusta cantidades o quita lo que no vayas a llevar.", 40);
+            foreach (PhoneCartLine line in lines.ToList())
+            {
+                IngredientSO item = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
+                if (item != null) CreateCartLineCard(item, line);
+            }
+
+            // Modalidad de entrega para TODO el carrito (misma regla de recargo por línea que la compra directa)
+            AddInfoText("MODO DE ENTREGA PARA TODO EL CARRITO:", 30);
+            RectTransform deliveryRow = AddCard("CartDeliveryOptions", 112);
+            HorizontalLayoutGroup dhlg = deliveryRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            dhlg.spacing = 12;
+            dhlg.childControlWidth = true;
+            dhlg.childForceExpandWidth = true;
+
+            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Directo, "Entrega inmediata", "Recibe todo al instante (+25%)", ShowCart);
+            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Paquete, "Enviar como paquetes", "Llegan al buzón en 120s", ShowCart);
+
+            if (PhoneCartService.TryGetTotals(currentDeliveryMode, out int total, out string reason))
+            {
+                long subtotal = 0;
+                foreach (PhoneCartLine line in lines)
+                {
+                    IngredientSO item = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
+                    if (item != null) subtotal += (long)item.buyPrice * line.quantity;
+                }
+                int surcharge = total - (int)subtotal;
+                string surchargeLabel = currentDeliveryMode == PhoneDeliveryMode.Directo
+                    ? "Recargo entrega inmediata (25%): "
+                    : "Envío en paquete (" + PhoneShopPricing.ParcelFlatFee + " por producto): ";
+
+                RectTransform payCard = AddCard("CartPayment", 96);
+                VerticalLayoutGroup pvlg = payCard.gameObject.AddComponent<VerticalLayoutGroup>();
+                pvlg.childAlignment = TextAnchor.MiddleLeft;
+                pvlg.childControlWidth = true;
+                pvlg.childControlHeight = true;
+                pvlg.childForceExpandWidth = true;
+                pvlg.childForceExpandHeight = false;
+                pvlg.spacing = 2;
+                pvlg.padding = new RectOffset(12, 12, 8, 8);
+                AddLabel(payCard, "Subtotal: " + ChileanCurrency.Format((int)subtotal), 15, TextAnchor.MiddleLeft, DarkText, false, 22);
+                AddLabel(payCard, surchargeLabel + ChileanCurrency.Format(surcharge), 15, TextAnchor.MiddleLeft, MutedText, false, 22);
+                AddLabel(payCard, "Total a pagar: " + ChileanCurrency.Format(total), 17, TextAnchor.MiddleLeft, EmeraldGreen, true, 28);
+
+                int availableCoins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
+                if (availableCoins < total)
+                {
+                    AddInfoText("Te faltan " + ChileanCurrency.Format(total - availableCoins) + " para completar este pedido.", 38);
+                }
+                CreateButton("Confirmar compra del carrito (" + ChileanCurrency.Format(total) + ")",
+                    availableCoins >= total ? EmeraldGreen : MutedText, ExecuteCartCheckout, 56);
+            }
+            else
+            {
+                AddInfoText("Revisa tu carrito: " + reason, 40);
+            }
+
+            CreateButton("Seguir comprando", new Color(0.25f, 0.45f, 0.65f, 1f), ShowShop, 48);
+        }
+
+        private void CreateCartLineCard(IngredientSO item, PhoneCartLine line)
+        {
+            RectTransform card = AddCard("CartLine_" + item.ingredientID, 132);
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 4;
+            vlg.padding = new RectOffset(12, 12, 8, 8);
+
+            RectTransform infoRow = NewUIObject("InfoRow", card).GetComponent<RectTransform>();
+            LayoutElement irLe = infoRow.gameObject.AddComponent<LayoutElement>();
+            irLe.preferredHeight = 44;
+            irLe.minHeight = 44;
+            irLe.flexibleWidth = 1f;
+            HorizontalLayoutGroup irhlg = infoRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            irhlg.childAlignment = TextAnchor.MiddleLeft;
+            irhlg.childControlWidth = true;
+            irhlg.childControlHeight = true;
+            irhlg.childForceExpandWidth = false;
+            irhlg.childForceExpandHeight = true;
+            irhlg.spacing = 8;
+
+            RectTransform icon = NewUIObject("Icon", infoRow).GetComponent<RectTransform>();
+            LayoutElement iconLe = icon.gameObject.AddComponent<LayoutElement>();
+            iconLe.preferredWidth = 40;
+            iconLe.minWidth = 40;
+            iconLe.preferredHeight = 40;
+            iconLe.minHeight = 40;
+            Image iconImg = icon.gameObject.AddComponent<Image>();
+            ApplySprite(iconImg, item.icon, Color.white);
+            iconImg.preserveAspect = true;
+            iconImg.raycastTarget = false;
+
+            RectTransform nameCol = NewUIObject("NameCol", infoRow).GetComponent<RectTransform>();
+            LayoutElement ncLe = nameCol.gameObject.AddComponent<LayoutElement>();
+            ncLe.flexibleWidth = 1f;
+            ncLe.minHeight = 40;
+            ncLe.preferredHeight = 40;
+            VerticalLayoutGroup ncVlg = nameCol.gameObject.AddComponent<VerticalLayoutGroup>();
+            ncVlg.childAlignment = TextAnchor.MiddleLeft;
+            ncVlg.childControlWidth = true;
+            ncVlg.childControlHeight = true;
+            ncVlg.childForceExpandWidth = true;
+            ncVlg.childForceExpandHeight = false;
+            ncVlg.spacing = 0;
+            AddLabel(nameCol, item.ingredientName, 16, TextAnchor.MiddleLeft, DarkText, true, 22);
+            AddLabel(nameCol, ChileanCurrency.Format(item.buyPrice) + " c/u", 15, TextAnchor.MiddleLeft, MutedText, false, 16);
+
+            int lineTotal = CalculateTotal(item.buyPrice, line.quantity, currentDeliveryMode);
+            RectTransform lineTotalRt = NewUIObject("LineTotal", infoRow).GetComponent<RectTransform>();
+            LayoutElement ltLe = lineTotalRt.gameObject.AddComponent<LayoutElement>();
+            ltLe.preferredWidth = 96;
+            ltLe.minWidth = 96;
+            ltLe.preferredHeight = 40;
+            ltLe.minHeight = 40;
+            Text ltText = lineTotalRt.gameObject.AddComponent<Text>();
+            ltText.font = uiFont;
+            ltText.text = ChileanCurrency.Format(lineTotal);
+            ltText.fontSize = 15;
+            ltText.fontStyle = FontStyle.Bold;
+            ltText.alignment = TextAnchor.MiddleRight;
+            ltText.color = GoldenTitle;
+            ltText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            ltText.verticalOverflow = VerticalWrapMode.Truncate;
+            ltText.raycastTarget = false;
+
+            RectTransform qtyRow = NewUIObject("QtyRow", card).GetComponent<RectTransform>();
+            LayoutElement qrLe = qtyRow.gameObject.AddComponent<LayoutElement>();
+            qrLe.preferredHeight = 40;
+            qrLe.minHeight = 40;
+            qrLe.flexibleWidth = 1f;
+            HorizontalLayoutGroup qhlg = qtyRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            qhlg.childAlignment = TextAnchor.MiddleCenter;
+            qhlg.childControlWidth = true;
+            qhlg.childControlHeight = true;
+            qhlg.childForceExpandWidth = true;
+            qhlg.childForceExpandHeight = true;
+            qhlg.spacing = 8;
+
+            CreateSmallPillButton(qtyRow, "-", () =>
+            {
+                PhoneCartService.SetQuantity(item.ingredientID, line.quantity - 1, out _);
+                ShowCart();
+            }, new Color(0.85f, 0.38f, 0.32f, 1f), 36f);
+
+            CreateSmallPillButton(qtyRow, line.quantity + " un.", () => ShowCart(), MutedText, 36f);
+
+            CreateSmallPillButton(qtyRow, "+", () =>
+            {
+                PhoneCartService.SetQuantity(item.ingredientID, line.quantity + 1, out _);
+                ShowCart();
+            }, EmeraldGreen, 36f);
+
+            CreateSmallPillButton(qtyRow, "✕ Quitar", () =>
+            {
+                PhoneCartService.Remove(item.ingredientID, out _);
+                ShowCart();
+            }, new Color(0.5f, 0.5f, 0.55f, 1f), 36f);
+        }
+
+        private void ExecuteCartCheckout()
+        {
+            if (Shop == null) return;
+            bool ok = Shop.TryCheckoutCart(currentDeliveryMode, out string result, out List<PhoneShopOrder> created);
+            SetStatus(result);
+            RefreshBadge();
+            if (!ok || created == null || created.Count == 0)
+            {
+                ShowCart();
+                return;
+            }
+            lastCheckoutOrders.Clear();
+            int sum = 0;
+            foreach (PhoneShopOrder order in created)
+            {
+                lastCheckoutOrders.Add(order);
+                sum += order.totalPaid;
+            }
+            lastCheckoutTotal = sum;
+            lastCheckoutMode = currentDeliveryMode;
+            ShowOrderResult();
+        }
+
+        // =========================================================================
+        // PANTALLA DE RESULTADO DE COMPRA (boleta del carrito)
+        // =========================================================================
+        public void ShowOrderResult()
+        {
+            BeginScreen(View.CarritoResultado, "PEDIDO CONFIRMADO");
+            EnsureShop();
+
+            AddInfoText(lastCheckoutMode == PhoneDeliveryMode.Paquete
+                ? "Tu pedido quedó confirmado. Los paquetes viajan al buzón del restaurante: sigue su estado en Paquetes."
+                : "Tu compra quedó confirmada. Los productos ya están en tu inventario (revisa la cadena de frío).", 52);
+
+            RectTransform receipt = AddCard("ReceiptCard", 78 + lastCheckoutOrders.Count * 24);
+            VerticalLayoutGroup rvlg = receipt.gameObject.AddComponent<VerticalLayoutGroup>();
+            rvlg.childAlignment = TextAnchor.UpperLeft;
+            rvlg.childControlWidth = true;
+            rvlg.childControlHeight = true;
+            rvlg.childForceExpandWidth = true;
+            rvlg.childForceExpandHeight = false;
+            rvlg.spacing = 2;
+            rvlg.padding = new RectOffset(12, 12, 8, 8);
+
+            AddLabel(receipt, "BOLETA DEL TELÉFONO · " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"), 15, TextAnchor.MiddleLeft, MutedText, false, 22);
+            foreach (PhoneShopOrder order in lastCheckoutOrders)
+            {
+                AddLabel(receipt, order.quantity + "x " + order.itemName + "  —  " + ChileanCurrency.Format(order.totalPaid), 15, TextAnchor.MiddleLeft, DarkText, false, 24);
+            }
+            AddLabel(receipt, "Total pagado: " + ChileanCurrency.Format(lastCheckoutTotal), 17, TextAnchor.MiddleLeft, EmeraldGreen, true, 28);
+
+            if (lastCheckoutMode == PhoneDeliveryMode.Paquete)
+            {
+                CreateButton("Ver Mis Pedidos en Camino", new Color(0.25f, 0.45f, 0.65f, 1f), ShowPaquetes, 50);
+            }
+            CreateButton("Volver a la Tienda Online", EmeraldGreen, ShowShop, 50);
+            CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
         }
 
         // =========================================================================
@@ -1725,31 +1995,44 @@ namespace VillaDelChef.UI
                 CreateContactSelectorPill(contactsRow, "Don Mateo");
 
                 // Cabecera del Contacto Activo
-                RectTransform chatHeader = AddCard("ActiveChatHeader", 56);
+                RectTransform chatHeader = AddCard("ActiveChatHeader", 72);
                 HorizontalLayoutGroup hhlg = chatHeader.gameObject.AddComponent<HorizontalLayoutGroup>();
                 hhlg.childAlignment = TextAnchor.MiddleLeft;
                 hhlg.childControlWidth = false;
                 hhlg.childForceExpandWidth = false;
-                hhlg.spacing = 12;
-                hhlg.padding = new RectOffset(12, 12, 6, 6);
+                hhlg.spacing = 16;
+                hhlg.padding = new RectOffset(16, 16, 12, 12);
 
                 RectTransform avObj = NewUIObject("AvContact", chatHeader).GetComponent<RectTransform>();
-                avObj.sizeDelta = new Vector2(42, 42);
+                avObj.sizeDelta = new Vector2(56, 56);
                 Image asImg = avObj.gameObject.AddComponent<Image>();
-                ApplySprite(asImg, GetContactAvatar(activeChatContact), Color.white);
+                Sprite contactAvatar = GetContactAvatar(activeChatContact);
+                ApplySprite(asImg, contactAvatar, Color.white);
                 asImg.preserveAspect = true;
+                asImg.type = Image.Type.Sliced;
+                // Agregar círculo decorativo alrededor del avatar
+                RectTransform avBorder = NewUIObject("AvBorder", avObj).GetComponent<RectTransform>();
+                avBorder.anchorMin = avBorder.anchorMax = new Vector2(0.5f, 0.5f);
+                avBorder.pivot = new Vector2(0.5f, 0.5f);
+                avBorder.sizeDelta = new Vector2(68, 68);
+                avBorder.anchoredPosition = Vector2.zero;
+                Image borderImg = avBorder.gameObject.AddComponent<Image>();
+                borderImg.color = new Color(0.2f, 0.5f, 0.35f, 0.4f);
+                borderImg.type = Image.Type.Sliced;
 
                 RectTransform infoCol = NewUIObject("InfoCol", chatHeader).GetComponent<RectTransform>();
-                infoCol.sizeDelta = new Vector2(250, 42);
+                infoCol.sizeDelta = new Vector2(280, 56);
                 VerticalLayoutGroup ivlg = infoCol.gameObject.AddComponent<VerticalLayoutGroup>();
                 ivlg.childAlignment = TextAnchor.MiddleLeft;
                 ivlg.childControlWidth = true;
                 ivlg.childControlHeight = true;
                 ivlg.childForceExpandWidth = true;
                 ivlg.childForceExpandHeight = false;
+                ivlg.spacing = 4;
+                ivlg.padding = new RectOffset(8, 8, 4, 4);
 
-                AddLabel(infoCol, activeChatContact, 17, TextAnchor.MiddleLeft, DarkText, true, 22);
-                AddLabel(infoCol, "Conversaci\u00f3n local guardada", 14, TextAnchor.MiddleLeft, MutedText, false, 18);
+                AddLabel(infoCol, activeChatContact, 20, TextAnchor.MiddleLeft, EmeraldGreen, true, 28);
+                AddLabel(infoCol, "Conversación local guardada", 14, TextAnchor.MiddleLeft, MutedText, false, 18);
 
                 // Mensajes Predeterminados del Contacto
                 ShowContactDefaultGreeting(activeChatContact);
@@ -1757,16 +2040,22 @@ namespace VillaDelChef.UI
                 // Mensajes de este hilo específico (Aislamiento por threadID)
                 EnsureShop();
                 var threadMsgs = shop != null ? shop.GetMessagesForThread(activeChatContact) : new List<PhoneChatMessage>();
-                foreach (PhoneChatMessage msg in threadMsgs.TakeLast(10))
+                foreach (PhoneChatMessage msg in threadMsgs.TakeLast(12))
                 {
                     if (msg != null && !string.IsNullOrWhiteSpace(msg.body))
                     {
-                        CreateChatBubble(msg.body, false);
+                        CreateChatBubble(msg.body, msg.isPlayerMessage);
                     }
                 }
 
+                // Indicador de mensajes adicionales
+                if (threadMsgs.Count > 12)
+                {
+                    AddLabel(infoCol, $"+ {threadMsgs.Count - 12} más", 12, TextAnchor.MiddleLeft, MutedText, false, 14);
+                }
+
                 // Fila de Reacciones Rápidas Interactivas
-                RectTransform quickRow = AddCard("QuickReactionsRow", 42);
+                RectTransform quickRow = AddCard("QuickReactionsRow", 48);
                 HorizontalLayoutGroup qhlg = quickRow.gameObject.AddComponent<HorizontalLayoutGroup>();
                 qhlg.spacing = 8;
                 qhlg.childControlWidth = true;
@@ -1776,22 +2065,30 @@ namespace VillaDelChef.UI
                 {
                     Shop?.SaveLocalMessage("¡Hola " + activeChatContact + "! Qué bueno saber de ti.", activeChatContact, out _);
                     ShowChat();
-                }, SageLight, 36f);
+                }, SageLight, 38f);
 
                 CreateSmallPillButton(quickRow, "¡Menú!", () =>
                 {
                     Shop?.SaveLocalMessage("¡Acabo de preparar un nuevo plato especial en la cocina!", activeChatContact, out _);
                     ShowChat();
-                }, SageLight, 36f);
+                }, SageLight, 38f);
 
                 CreateSmallPillButton(quickRow, "¡Gracias!", () =>
                 {
                     Shop?.SaveLocalMessage("¡Muchas gracias por visitar Villa del Chef! Siempre bienvenido/a.", activeChatContact, out _);
                     ShowChat();
-                }, SageLight, 36f);
+                }, SageLight, 38f);
+
+                // Indicador de cantidad de mensajes
+                RectTransform statusRow = AddCard("MessageStatusRow", 24);
+                HorizontalLayoutGroup shlg = statusRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+                shlg.spacing = 4;
+                shlg.childControlWidth = true;
+                shlg.childForceExpandWidth = true;
+                Text statusText = AddLabel(statusRow, $" {threadMsgs.Count} mensajes", 12, TextAnchor.MiddleLeft, MutedText, false, 16);
 
                 // Barra de Escritura de Mensajes (Composer)
-                RectTransform composer = AddCard("MessageComposer", 54);
+                RectTransform composer = AddCard("MessageComposer", 64);
                 InputField input = AddInputField(composer, "Escribe un mensaje...");
 
                 input.onEndEdit.AddListener((val) =>
@@ -1805,10 +2102,16 @@ namespace VillaDelChef.UI
 
                 RectTransform sendBtn = NewUIObject("SendBtn", composer).GetComponent<RectTransform>();
                 sendBtn.anchorMin = sendBtn.anchorMax = new Vector2(1f, 0.5f);
-                sendBtn.sizeDelta = new Vector2(64, 40);
-                sendBtn.anchoredPosition = new Vector2(-12, 0);
+                sendBtn.sizeDelta = new Vector2(56, 44);
+                sendBtn.anchoredPosition = new Vector2(-16, 0);
                 Image sImg = sendBtn.gameObject.AddComponent<Image>();
-                ApplySprite(sImg, pillActiveSprite, EmeraldGreen);
+                ApplySprite(sImg, pillActiveSprite, EmeraldGreenHover);
+                sImg.type = Image.Type.Sliced;
+                Text sendTxt = AddFullText(sendBtn, "Enviar", 16, TextAnchor.MiddleCenter, Color.white, true);
+                sendTxt.font = uiFont;
+                sendTxt.fontStyle = FontStyle.Bold;
+                sendTxt.raycastTarget = false;
+                AddTextShadow(sendTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
                 Button sb = sendBtn.gameObject.AddComponent<Button>();
                 sb.targetGraphic = sImg;
                 ApplyButtonColors(sb);
@@ -1822,8 +2125,6 @@ namespace VillaDelChef.UI
                 });
                 JuicyButton sjb = sendBtn.gameObject.AddComponent<JuicyButton>();
                 sjb.Configure(1.06f, 0.94f, true);
-                Text sendTxt = AddFullText(sendBtn, "Enviar ►", 14, TextAnchor.MiddleCenter, Color.white, true);
-                sendTxt.raycastTarget = false;
             }
             else
             {
@@ -1963,66 +2264,365 @@ namespace VillaDelChef.UI
         {
             BeginScreen(View.Perfil, "MI PERFIL");
 
-            // Obtener datos reales del protagonista desde SaveManager / Friends
+            // 1. Obtener datos del jugador y su personaje activo
             string charId = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID;
-            CharacterSO playerSO = !string.IsNullOrEmpty(charId) ? Resources.Load<CharacterSO>("Characters/" + charId) : null;
+            if (string.IsNullOrEmpty(charId)) charId = "alex";
+            CharacterSO playerSO = Resources.Load<CharacterSO>("Characters/" + charId);
             string playerName = playerSO != null ? playerSO.displayName : (SaveManager.Instance?.SaveData?.playerName ?? "Chef Principal");
 
-            RectTransform profCard = AddCard("ProfileHeroCard", 120, CardBgLight);
-            HorizontalLayoutGroup hlg = profCard.gameObject.AddComponent<HorizontalLayoutGroup>();
-            hlg.childAlignment = TextAnchor.MiddleLeft;
-            hlg.childControlWidth = false;
-            hlg.childForceExpandWidth = false;
-            hlg.spacing = 16;
-            hlg.padding = new RectOffset(16, 16, 12, 12);
+            CharacterOutfit currentOutfit = SaveManager.Instance?.SaveData?.selectedChefOutfit ?? CharacterOutfit.ChefBlack;
 
-            RectTransform avObj = NewUIObject("ChefAvatar", profCard).GetComponent<RectTransform>();
-            avObj.sizeDelta = new Vector2(82, 82);
+            int level = ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentLevel : 1;
+            int currExp = ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentExperience : 0;
+            int reqExp = ProgressionManager.Instance != null ? ProgressionManager.Instance.GetExperienceRequiredForLevel(level) : 100;
+            if (reqExp <= 0) reqExp = 100;
+            float xpFraction = Mathf.Clamp01((float)currExp / reqExp);
+
+            // Sprite del avatar según el atuendo activo
+            Sprite profSprite = null;
+            if (playerSO != null)
+            {
+                if (currentOutfit == CharacterOutfit.ChefBlack && playerSO.blackChefPreview != null)
+                    profSprite = playerSO.blackChefPreview;
+                else if (currentOutfit == CharacterOutfit.ChefWhite && playerSO.whiteChefPreview != null)
+                    profSprite = playerSO.whiteChefPreview;
+                else if (currentOutfit == CharacterOutfit.Normal && playerSO.normalPreview != null)
+                    profSprite = playerSO.normalPreview;
+                else if (playerSO.portrait != null)
+                    profSprite = playerSO.portrait;
+                else if (playerSO.normalMovementSprites != null && playerSO.normalMovementSprites.Length > 0)
+                    profSprite = playerSO.normalMovementSprites[0];
+            }
+            if (profSprite == null) profSprite = avatarChef;
+
+            // =========================================================================
+            // TARJETA 1: HERO CARD (Identidad del Chef & Progreso de Nivel)
+            // =========================================================================
+            RectTransform heroCard = AddCard("ProfileHeroCard", 132, CardBgLight);
+            HorizontalLayoutGroup hlg = heroCard.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.childAlignment = TextAnchor.MiddleLeft;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
+            hlg.spacing = 14;
+            hlg.padding = new RectOffset(12, 12, 10, 10);
+
+            // Marco del Avatar (86x86)
+            RectTransform avFrame = NewUIObject("AvatarFrame", heroCard).GetComponent<RectTransform>();
+            LayoutElement avLe = avFrame.gameObject.AddComponent<LayoutElement>();
+            avLe.minWidth = 86;
+            avLe.preferredWidth = 86;
+            avLe.minHeight = 86;
+            avLe.preferredHeight = 86;
+            avLe.flexibleWidth = 0;
+            avLe.flexibleHeight = 0;
+
+            Image avFrameImg = avFrame.gameObject.AddComponent<Image>();
+            ApplySprite(avFrameImg, pillInactiveSprite, new Color(0.92f, 0.89f, 0.84f, 1f));
+            avFrameImg.type = Image.Type.Sliced;
+
+            // Imagen interior del Avatar
+            RectTransform avObj = NewUIObject("ChefAvatar", avFrame).GetComponent<RectTransform>();
+            avObj.anchorMin = new Vector2(0.06f, 0.06f);
+            avObj.anchorMax = new Vector2(0.94f, 0.94f);
+            avObj.offsetMin = Vector2.zero;
+            avObj.offsetMax = Vector2.zero;
             Image aImg = avObj.gameObject.AddComponent<Image>();
-            Sprite profSprite = playerSO != null && playerSO.portrait != null ? playerSO.portrait :
-                (playerSO != null && playerSO.normalMovementSprites != null && playerSO.normalMovementSprites.Length > 0)
-                ? playerSO.normalMovementSprites[0]
-                : avatarChef;
             ApplySprite(aImg, profSprite, Color.white);
             aImg.preserveAspect = true;
             aImg.raycastTarget = false;
 
-            RectTransform col = NewUIObject("MetaCol", profCard).GetComponent<RectTransform>();
-            col.sizeDelta = new Vector2(240, 84);
+            // Badge de Nivel en la esquina del avatar
+            RectTransform lvlBadge = NewUIObject("LevelBadge", avFrame).GetComponent<RectTransform>();
+            lvlBadge.anchorMin = new Vector2(0.48f, 0f);
+            lvlBadge.anchorMax = new Vector2(1f, 0.32f);
+            lvlBadge.offsetMin = Vector2.zero;
+            lvlBadge.offsetMax = Vector2.zero;
+            Image badgeImg = lvlBadge.gameObject.AddComponent<Image>();
+            ApplySprite(badgeImg, pillActiveSprite, GoldenTitle);
+            badgeImg.type = Image.Type.Sliced;
+            Text badgeTxt = AddFullText(lvlBadge, $"Nv.{level}", 11, TextAnchor.MiddleCenter, Color.white, true);
+            AddTextShadow(badgeTxt, new Color(0.2f, 0.1f, 0f, 0.6f), new Vector2(0.5f, -0.5f));
+
+            // Columna de Metadatos
+            RectTransform col = NewUIObject("MetaCol", heroCard).GetComponent<RectTransform>();
+            LayoutElement colLe = col.gameObject.AddComponent<LayoutElement>();
+            colLe.flexibleWidth = 1f;
+            colLe.minHeight = 100;
+            colLe.preferredHeight = 100;
+
             VerticalLayoutGroup vlg = col.gameObject.AddComponent<VerticalLayoutGroup>();
             vlg.childAlignment = TextAnchor.MiddleLeft;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
-            vlg.spacing = 3;
+            vlg.spacing = 2;
 
-            AddLabel(col, playerName, 20, TextAnchor.MiddleLeft, DarkText, true, 28);
-            AddLabel(col, activeChefTitle, 14, TextAnchor.MiddleLeft, WarmAmber, true, 22);
+            Text nameLabel = AddLabel(col, playerName, 19, TextAnchor.MiddleLeft, DarkText, true, 24);
+            nameLabel.font = titleFont;
+            AddLabel(col, activeChefTitle, 13, TextAnchor.MiddleLeft, WarmAmber, true, 18);
+            AddLabel(col, "Vicuña · Valle de Elqui, Chile", 11, TextAnchor.MiddleLeft, MutedText, false, 15);
+            AddLabel(col, $"Restaurante Nivel {level}  ({currExp}/{reqExp} XP)", 11, TextAnchor.MiddleLeft, DarkText, true, 15);
+            AddProgressBar(col, xpFraction, EmeraldGreen, 10f);
 
-            int level = ProgressionManager.Instance != null ? ProgressionManager.Instance.CurrentLevel : 1;
-            AddLabel(col, $"Restaurante Nivel {level} · Vicuña, Chile", 13, TextAnchor.MiddleLeft, MutedText, false, 20);
+            // =========================================================================
+            // TARJETA 2: ARMARIO DE UNIFORMES EN VIVO (WardrobeCard)
+            // =========================================================================
+            RectTransform wardrobeCard = AddCard("WardrobeCard", 108, CardBgLight);
+            VerticalLayoutGroup wvlg = wardrobeCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            wvlg.childAlignment = TextAnchor.UpperLeft;
+            wvlg.childControlWidth = true;
+            wvlg.childControlHeight = true;
+            wvlg.childForceExpandWidth = true;
+            wvlg.childForceExpandHeight = false;
+            wvlg.spacing = 6;
+            wvlg.padding = new RectOffset(12, 12, 8, 8);
 
-            // Botón interactivo para alternar títulos de chef
+            AddLabel(wardrobeCard, "Armario del Chef (Uniforme en Vivo)", 14, TextAnchor.MiddleLeft, DarkText, true, 18);
+            AddLabel(wardrobeCard, "Viste a tu chef para atender la casona:", 11, TextAnchor.MiddleLeft, MutedText, false, 15);
+
+            RectTransform rowOutfits = NewUIObject("OutfitRow", wardrobeCard).GetComponent<RectTransform>();
+            LayoutElement orLe = rowOutfits.gameObject.AddComponent<LayoutElement>();
+            orLe.preferredHeight = 40;
+            orLe.minHeight = 40;
+            orLe.flexibleWidth = 1f;
+            HorizontalLayoutGroup ohlg = rowOutfits.gameObject.AddComponent<HorizontalLayoutGroup>();
+            ohlg.childAlignment = TextAnchor.MiddleCenter;
+            ohlg.childControlWidth = true;
+            ohlg.childControlHeight = true;
+            ohlg.childForceExpandWidth = true;
+            ohlg.childForceExpandHeight = true;
+            ohlg.spacing = 8;
+
+            AddWardrobeButton(rowOutfits, "Chef Negro", CharacterOutfit.ChefBlack, currentOutfit);
+            AddWardrobeButton(rowOutfits, "Chef Blanco", CharacterOutfit.ChefWhite, currentOutfit);
+            AddWardrobeButton(rowOutfits, "Casual", CharacterOutfit.Normal, currentOutfit);
+
+            // =========================================================================
+            // TARJETA 3: TRAYECTORIA Y RENDIMIENTO (StatsCard)
+            // =========================================================================
+            RectTransform statsCard = AddCard("StatsCard", 148, CardBgLight);
+            VerticalLayoutGroup svlg = statsCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            svlg.childAlignment = TextAnchor.UpperLeft;
+            svlg.childControlWidth = true;
+            svlg.childControlHeight = true;
+            svlg.childForceExpandWidth = true;
+            svlg.childForceExpandHeight = false;
+            svlg.spacing = 6;
+            svlg.padding = new RectOffset(12, 12, 8, 8);
+
+            AddLabel(statsCard, "Trayectoria y Rendimiento", 14, TextAnchor.MiddleLeft, DarkText, true, 18);
+
+            string currentGoldStr = EconomyManager.Instance != null ? EconomyManager.Instance.FormattedCoins : ("$" + (SaveManager.Instance?.SaveData?.coins ?? 0).ToString("N0"));
+            int reputation = EconomyManager.Instance != null ? EconomyManager.Instance.Reputation : (SaveManager.Instance?.SaveData?.reputation ?? 0);
+            int customersTotal = SaveManager.Instance?.SaveData?.customersServedTotal ?? 0;
+            int dayNum = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : (SaveManager.Instance?.SaveData?.currentDay ?? 1);
+            string interval = WorldClockManager.Instance != null ? WorldClockManager.Instance.CurrentIntervalName : "Servicio";
+
+            RectTransform sRow1 = NewUIObject("StatsRow1", statsCard).GetComponent<RectTransform>();
+            LayoutElement sr1Le = sRow1.gameObject.AddComponent<LayoutElement>();
+            sr1Le.preferredHeight = 48;
+            sr1Le.minHeight = 48;
+            sr1Le.flexibleWidth = 1f;
+            HorizontalLayoutGroup shlg1 = sRow1.gameObject.AddComponent<HorizontalLayoutGroup>();
+            shlg1.childAlignment = TextAnchor.MiddleCenter;
+            shlg1.childControlWidth = true;
+            shlg1.childControlHeight = true;
+            shlg1.childForceExpandWidth = true;
+            shlg1.childForceExpandHeight = true;
+            shlg1.spacing = 8;
+
+            AddStatItem(sRow1, "Capital (Monedas)", currentGoldStr, EmeraldGreen);
+            AddStatItem(sRow1, "Prestigio Culinario", reputation + " pts", WarmAmber);
+
+            RectTransform sRow2 = NewUIObject("StatsRow2", statsCard).GetComponent<RectTransform>();
+            LayoutElement sr2Le = sRow2.gameObject.AddComponent<LayoutElement>();
+            sr2Le.preferredHeight = 48;
+            sr2Le.minHeight = 48;
+            sr2Le.flexibleWidth = 1f;
+            HorizontalLayoutGroup shlg2 = sRow2.gameObject.AddComponent<HorizontalLayoutGroup>();
+            shlg2.childAlignment = TextAnchor.MiddleCenter;
+            shlg2.childControlWidth = true;
+            shlg2.childControlHeight = true;
+            shlg2.childForceExpandWidth = true;
+            shlg2.childForceExpandHeight = true;
+            shlg2.spacing = 8;
+
+            AddStatItem(sRow2, "Comensales Atendidos", customersTotal.ToString("N0"), new Color(0.22f, 0.44f, 0.65f, 1f));
+            AddStatItem(sRow2, "Jornada en Vicuña", $"Día {dayNum} · {interval}", GoldenTitle);
+
+            // =========================================================================
+            // TARJETA 4: MAESTRÍA CULINARIA DEL VALLE (MasteryCard)
+            // =========================================================================
+            RectTransform masteryCard = AddCard("MasteryCard", 112, CardBgLight);
+            VerticalLayoutGroup mvlg = masteryCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            mvlg.childAlignment = TextAnchor.UpperLeft;
+            mvlg.childControlWidth = true;
+            mvlg.childControlHeight = true;
+            mvlg.childForceExpandWidth = true;
+            mvlg.childForceExpandHeight = false;
+            mvlg.spacing = 6;
+            mvlg.padding = new RectOffset(12, 12, 8, 8);
+
+            AddLabel(masteryCard, "Maestría Culinaria del Valle", 14, TextAnchor.MiddleLeft, DarkText, true, 18);
+
+            int totalStars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetTotalMasteryStars() : 0;
+            int masteredCount = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetMasteredRecipesCount() : 0;
+
+            RectTransform mRow = NewUIObject("MasteryRow", masteryCard).GetComponent<RectTransform>();
+            LayoutElement mrLe = mRow.gameObject.AddComponent<LayoutElement>();
+            mrLe.preferredHeight = 48;
+            mrLe.minHeight = 48;
+            mrLe.flexibleWidth = 1f;
+            HorizontalLayoutGroup mhlg = mRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            mhlg.childAlignment = TextAnchor.MiddleCenter;
+            mhlg.childControlWidth = true;
+            mhlg.childControlHeight = true;
+            mhlg.childForceExpandWidth = true;
+            mhlg.childForceExpandHeight = true;
+            mhlg.spacing = 8;
+
+            AddStatItem(mRow, "Platos Perfeccionados", masteredCount + " recetas", GoldenTitle);
+            AddStatItem(mRow, "Estrellas Acumuladas", "★ " + totalStars, WarmAmber);
+
+            // =========================================================================
+            // TARJETA 5: LEMA REGIONAL (QuoteCard)
+            // =========================================================================
+            RectTransform quoteCard = AddCard("QuoteCard", 76, new Color(0.95f, 0.93f, 0.88f, 1f));
+            VerticalLayoutGroup qvlg = quoteCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            qvlg.childAlignment = TextAnchor.MiddleCenter;
+            qvlg.childControlWidth = true;
+            qvlg.childControlHeight = true;
+            qvlg.childForceExpandWidth = true;
+            qvlg.childForceExpandHeight = false;
+            qvlg.spacing = 3;
+            qvlg.padding = new RectOffset(14, 14, 8, 8);
+
+            Text quoteText = AddLabel(quoteCard, "“Bajo el cielo más limpio del mundo, cada sabor cuenta la historia del Elqui.”", 12, TextAnchor.MiddleCenter, DarkText, false, 32);
+            quoteText.fontStyle = FontStyle.Italic;
+            AddLabel(quoteCard, "— Casona Gastronómica de Vicuña", 11, TextAnchor.MiddleCenter, WarmAmber, true, 16);
+
+            // =========================================================================
+            // ACCIONES INTERACTIVAS Y ACCESOS DIRECTOS
+            // =========================================================================
             CreateButton("Cambiar Título Honorífico", WarmAmber, () =>
             {
-                string[] titles =
-                {
-                    "Chef Artesanal del Elqui",
-                    "Maestro del Fuego de Vicuña",
-                    "Soberano de la Casona Gastronómica",
-                    "Embajador Culinario Gabriela Mistral"
-                };
-                int idx = Array.IndexOf(titles, activeChefTitle);
-                activeChefTitle = titles[(idx + 1) % titles.Length];
+                int idx = Array.IndexOf(ChefPrestigeTitles, activeChefTitle);
+                activeChefTitle = ChefPrestigeTitles[(idx + 1) % ChefPrestigeTitles.Length];
                 SetStatus("Nuevo título adoptado: " + activeChefTitle);
                 ShowProfile();
             }, 44);
 
-            // Accesos directos a otras aplicaciones
-            CreateButton("Ver Mis Pedidos en Camino", new Color(0.25f, 0.45f, 0.65f, 1f), ShowPaquetes, 46);
-            CreateButton("Administrar Música del Restaurante", SpotifyGreen, ShowMusic, 46);
-            CreateButton("Abastecerse en la Tienda Online", EmeraldGreen, ShowShop, 46);
+            CreateButton("Consultar Carta y Recetas de la Casona", GoldenTitle, ShowDishMenu, 44);
+            CreateButton("Ver Mis Pedidos en Camino", new Color(0.25f, 0.45f, 0.65f, 1f), ShowPaquetes, 44);
+            CreateButton("Administrar Música del Restaurante", SpotifyGreen, ShowMusic, 44);
+            CreateButton("Abastecerse en la Tienda Online", EmeraldGreen, ShowShop, 44);
+            CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
+        private RectTransform AddProgressBar(RectTransform parent, float fillNormalized, Color fillColor, float height = 12f)
+        {
+            RectTransform bg = NewUIObject("ProgressBarBg", parent).GetComponent<RectTransform>();
+            LayoutElement le = bg.gameObject.AddComponent<LayoutElement>();
+            le.preferredHeight = height;
+            le.minHeight = height;
+            le.flexibleWidth = 1f;
+            Image bgImg = bg.gameObject.AddComponent<Image>();
+            ApplySprite(bgImg, pillInactiveSprite, new Color(0.2f, 0.16f, 0.12f, 0.15f));
+            bgImg.type = Image.Type.Sliced;
+
+            RectTransform fill = NewUIObject("ProgressFill", bg).GetComponent<RectTransform>();
+            fill.anchorMin = new Vector2(0f, 0f);
+            fill.anchorMax = new Vector2(Mathf.Clamp01(fillNormalized), 1f);
+            fill.offsetMin = Vector2.zero;
+            fill.offsetMax = Vector2.zero;
+            Image fillImg = fill.gameObject.AddComponent<Image>();
+            ApplySprite(fillImg, pillActiveSprite, fillColor);
+            fillImg.type = Image.Type.Sliced;
+
+            return bg;
+        }
+
+        private void AddStatItem(RectTransform parent, string label, string value, Color valColor)
+        {
+            RectTransform box = NewUIObject("StatBox_" + label, parent).GetComponent<RectTransform>();
+            LayoutElement le = box.gameObject.AddComponent<LayoutElement>();
+            le.flexibleWidth = 1f;
+            le.minHeight = 44f;
+            le.preferredHeight = 44f;
+
+            Image img = box.gameObject.AddComponent<Image>();
+            ApplySprite(img, pillInactiveSprite, new Color(0.96f, 0.94f, 0.90f, 0.95f));
+            img.type = Image.Type.Sliced;
+
+            VerticalLayoutGroup vlg = box.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.MiddleCenter;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.padding = new RectOffset(6, 6, 2, 2);
+            vlg.spacing = 1;
+
+            Text valTxt = AddLabel(box, value, 16, TextAnchor.MiddleCenter, valColor, true, 20);
+            AddTextShadow(valTxt, new Color(0f, 0f, 0f, 0.12f), new Vector2(0.5f, -0.5f));
+            AddLabel(box, label, 11, TextAnchor.MiddleCenter, MutedText, false, 14);
+        }
+
+        private void AddWardrobeButton(RectTransform parent, string title, CharacterOutfit outfit, CharacterOutfit currentOutfit)
+        {
+            bool isActive = outfit == currentOutfit;
+            RectTransform btnObj = NewUIObject("BtnOutfit_" + outfit, parent).GetComponent<RectTransform>();
+            LayoutElement le = btnObj.gameObject.AddComponent<LayoutElement>();
+            le.flexibleWidth = 1f;
+            le.minHeight = 36f;
+            le.preferredHeight = 36f;
+
+            Image img = btnObj.gameObject.AddComponent<Image>();
+            Color bgColor = isActive ? EmeraldGreen : new Color(0.92f, 0.90f, 0.86f, 1f);
+            ApplySprite(img, isActive ? pillActiveSprite : pillInactiveSprite, bgColor);
+            img.type = Image.Type.Sliced;
+
+            Button btn = btnObj.gameObject.AddComponent<Button>();
+            btn.targetGraphic = img;
+            ApplyButtonColors(btn);
+            btn.onClick.AddListener(() => SwitchOutfit(outfit, title));
+
+            JuicyButton jb = btnObj.gameObject.AddComponent<JuicyButton>();
+            jb.Configure(1.05f, 0.95f, true);
+
+            string caption = (isActive ? "✓ " : "") + title;
+            Color txtColor = isActive ? Color.white : DarkText;
+            Text label = AddFullText(btnObj, caption, 12, TextAnchor.MiddleCenter, txtColor, true);
+            label.raycastTarget = false;
+            if (isActive)
+            {
+                AddTextShadow(label, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(0.5f, -0.5f));
+            }
+        }
+
+        private void SwitchOutfit(CharacterOutfit newOutfit, string outfitName)
+        {
+            if (SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
+            {
+                SaveManager.Instance.SaveData.selectedChefOutfit = newOutfit;
+                SaveManager.Instance.SaveGame();
+            }
+
+            PlayerController player = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
+            if (player != null)
+            {
+                var appearance = player.GetComponent<CharacterAppearanceController>();
+                if (appearance != null)
+                {
+                    appearance.SetOutfit(newOutfit);
+                }
+            }
+
+            SetStatus("Uniforme cambiado: " + outfitName);
+            ShowProfile();
         }
 
         // =========================================================================
@@ -2034,7 +2634,8 @@ namespace VillaDelChef.UI
             LayoutElement le = row.gameObject.AddComponent<LayoutElement>();
             le.preferredHeight = height;
             le.minHeight = height;
-            le.layoutPriority = 0;
+            le.flexibleHeight = 0;
+            le.layoutPriority = 1;
 
             Image img = row.gameObject.AddComponent<Image>();
             ApplySprite(img, customSprite != null ? customSprite : cardSprite, bgColor ?? CardBgLight);

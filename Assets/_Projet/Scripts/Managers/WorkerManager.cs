@@ -16,13 +16,14 @@ namespace VillaDelChef.Managers
         public GameObject workerPrefab;
 
         [Header("Default Helper Position")]
-        public Vector2Int initialWorkerGrid = new Vector2Int(0, 5);
+        public Vector2Int initialWorkerGrid = new Vector2Int(16, 4);
 
         private void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
+                ValidateHelperPosition();
             }
             else
             {
@@ -30,8 +31,21 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private void ValidateHelperPosition()
+        {
+            // La cocina se ubica en x: 8..23, y: 1..6. Cualquier valor fuera se corrige a (16, 4)
+            if (initialWorkerGrid.x < 8 || initialWorkerGrid.x > 23 || initialWorkerGrid.y < 1 || initialWorkerGrid.y > 6)
+            {
+                initialWorkerGrid = new Vector2Int(16, 4);
+            }
+        }
+
         public void SpawnWorker(WorkerSO workerData, Vector2Int gridPos)
         {
+            if (gridPos.x < 8 || gridPos.x > 23 || gridPos.y < 1 || gridPos.y > 6)
+            {
+                gridPos = new Vector2Int(16, 4);
+            }
             GameObject wObj;
             if (workerPrefab != null)
             {

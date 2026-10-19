@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, type: 3}
+  m_Name: sofia
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
+  characterID: sofia
+  displayName: "Sof\xEDa"
+  selectableAsPlayer: 0
+  selectableAsHelper: 0
+  canAppearAsCustomer: 0
+  normalPreview: {fileID: 21300000, guid: c5e10b7af8f1b974f95349567abb5095, type: 3}
+  blackChefPreview: {fileID: 0}
+  whiteChefPreview: {fileID: 0}
+  portrait: {fileID: 21300000, guid: ca0db3f1680a0a047abc1e8d6b2bd00c, type: 3}
+  normalMovementSprites: []
+  enableChibiMoldFallback: 1
+  usesCustomLayout: 0
+  customActionSequences: []
+  extractionProfile: {fileID: 0}
+  normalAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 0}
+  whiteChefAnimator: {fileID: 0}
+  description: "Especialista en especias y condimentos. Gestiona asignaci\xF3n de pedidos, recuperaci\xF3n de errores y retroalimentaci\xF3n."
+  selectionVoiceClip: {fileID: 0}
+  celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 1
+  currentStoryChapter: 0
+  isMerchant: 1
+  merchantType: 7
+  relationshipLevel: 0
+  preferredAttitude: 1
+  relatedQuests:
+  - quest_sofia_01
+  - quest_sofia_02
+  - quest_sofia_03
+  dialogueModifiers: {fileID: 11400000, guid: 400e5bafe44fd294ea71875ef3d4bb7b, type: 2}

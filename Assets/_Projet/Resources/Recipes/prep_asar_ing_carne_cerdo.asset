@@ -17,7 +17,7 @@ MonoBehaviour:
   m_Name: prep_asar_ing_carne_cerdo
   m_EditorClassIdentifier: ''
   recipeID: prep_asar_ing_carne_cerdo
-  recipeName: Preparar Costillar de Cerdo Asado
+  recipeName: Asar Costillar de Cerdo Asado
   icon: {fileID: 21300000, guid: f49f3671273c475abca80f8039b03d99, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: 0a194a3b136d4c06a2f855abdd8332ee, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: f49f3671273c475abca80f8039b03d99, type: 3}

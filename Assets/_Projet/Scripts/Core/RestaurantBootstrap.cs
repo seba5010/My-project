@@ -155,6 +155,13 @@ namespace VillaDelChef.Core
                 wcObj.AddComponent<VillaDelChef.Managers.WorldClockManager>();
             }
 
+            // Ensure DialogueManager for merchant narrative system (Phase 1-2)
+            if (FindAnyObjectByType<VillaDelChef.Characters.DialogueManager>() == null)
+            {
+                var dlgObj = new GameObject("DialogueManager");
+                dlgObj.AddComponent<VillaDelChef.Characters.DialogueManager>();
+            }
+
             // Ensure camera has CameraController2D
             Camera mainCam = Camera.main;
             if (mainCam != null && mainCam.GetComponent<CameraController2D>() == null)
@@ -199,6 +206,20 @@ namespace VillaDelChef.Core
             EnsureDayNightClockUI();
             EnsureCookStationUI();
             EnsurePlayerAvatarAndHelper();
+            EnsurePhoneUI();
+        }
+
+        private void EnsurePhoneUI()
+        {
+            if (FindAnyObjectByType<VillaDelChef.UI.PhoneUIController>() == null)
+            {
+                var phoneGO = new GameObject("VillaPhone_Runtime");
+                phoneGO.AddComponent<VillaDelChef.Phone.PhoneShopService>();
+                phoneGO.AddComponent<VillaDelChef.Phone.CustomRadioManager>();
+                phoneGO.AddComponent<VillaDelChef.Phone.SpotifyRemoteBridge>();
+                var phone = phoneGO.AddComponent<VillaDelChef.UI.PhoneUIController>();
+                phone.EnsureUIBuilt();
+            }
         }
 
         public static Canvas GetScreenCanvas()
@@ -212,7 +233,7 @@ namespace VillaDelChef.Core
 
             if (result == null)
             {
-                Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
                 foreach (var c in canvases)
                 {
                     if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
@@ -403,14 +424,18 @@ namespace VillaDelChef.Core
                 else
                 {
                     workerObj.SetActive(true);
-                    if (workerObj.transform.position.y < -11.0f || workerObj.transform.position.y > 15.0f || Mathf.Abs(workerObj.transform.position.y - (-6.2f)) < 0.2f)
+                    if (workerObj.transform.position.y < -11.0f || workerObj.transform.position.y > 15.0f || Mathf.Abs(workerObj.transform.position.y - (-6.2f)) < 0.2f || workerObj.transform.position.x < -8.0f)
                     {
-                        workerObj.transform.position = new Vector3(1.5f, -8.0f, 0f);
+                        workerObj.transform.position = new Vector3(0.5f, -8.0f, 0f); // Grid (16, 4) en cocina
                         var wc = workerObj.GetComponent<Workers.WorkerController>();
                         if (wc != null && Building.GridManager.Instance != null)
                         {
-                            wc.idleGridPos = Building.GridManager.Instance.WorldToGrid(workerObj.transform.position);
+                            wc.idleGridPos = new Vector2Int(16, 4);
                         }
+                    }
+                    if (WorkerManager.Instance != null)
+                    {
+                        WorkerManager.Instance.initialWorkerGrid = new Vector2Int(16, 4);
                     }
                 }
             }
@@ -737,7 +762,7 @@ namespace VillaDelChef.Core
             }
 
             // 7. Check if physical scene entities already exist (Option B: Pre-baked scene in Editor)
-            if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>(FindObjectsSortMode.None).Length > 0)
+            if (GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---") != null || FindObjectsByType<CookingStation>().Length > 0)
             {
                 RegisterExistingSceneObjects();
                 if (BuildManager.Instance != null)
@@ -794,7 +819,7 @@ namespace VillaDelChef.Core
         private void RegisterExistingSceneObjects()
         {
             // 1. Cooking Stations (incluye MicrowaveStation)
-            var stations = FindObjectsByType<CookingStation>(FindObjectsSortMode.None);
+            var stations = FindObjectsByType<CookingStation>();
             foreach (var st in stations)
             {
                 if (st != null)
@@ -812,7 +837,7 @@ namespace VillaDelChef.Core
             }
 
             // 1b. Cold Storage Stations (Refrigeradores y Congeladores)
-            var coldStations = FindObjectsByType<VillaDelChef.Preservation.ColdStorageStation>(FindObjectsSortMode.None);
+            var coldStations = FindObjectsByType<VillaDelChef.Preservation.ColdStorageStation>();
             foreach (var cs in coldStations)
             {
                 if (cs != null)
@@ -830,7 +855,7 @@ namespace VillaDelChef.Core
             }
 
             // 1c. Wash Stations (Fregaderos / Estaciones de lavado)
-            var washStations = FindObjectsByType<VillaDelChef.Preservation.WashStation>(FindObjectsSortMode.None);
+            var washStations = FindObjectsByType<VillaDelChef.Preservation.WashStation>();
             foreach (var ws in washStations)
             {
                 if (ws != null)
@@ -859,7 +884,7 @@ namespace VillaDelChef.Core
             }
 
             // 3. Dining Tables and Chairs
-            var tables = FindObjectsByType<Table>(FindObjectsSortMode.None);
+            var tables = FindObjectsByType<Table>();
             foreach (var t in tables)
             {
                 if (t != null)
@@ -895,7 +920,7 @@ namespace VillaDelChef.Core
             }
 
             // 4. Crop Plots
-            var plots = FindObjectsByType<CropPlot>(FindObjectsSortMode.None);
+            var plots = FindObjectsByType<CropPlot>();
             foreach (var p in plots)
             {
                 if (p != null)
@@ -913,7 +938,7 @@ namespace VillaDelChef.Core
             }
 
             // 5. Crafting Stations
-            var craftingStations = FindObjectsByType<CraftingStation>(FindObjectsSortMode.None);
+            var craftingStations = FindObjectsByType<CraftingStation>();
             foreach (var cs in craftingStations)
             {
                 if (cs != null)
@@ -931,7 +956,7 @@ namespace VillaDelChef.Core
             }
 
             // 6. Vendor Buildings (Puestos Comerciales del Boulevard Exterior)
-            var vendorBuildings = FindObjectsByType<VendorBuilding>(FindObjectsSortMode.None);
+            var vendorBuildings = FindObjectsByType<VendorBuilding>();
             foreach (var vb in vendorBuildings)
             {
                 if (vb != null && GridManager.Instance != null)
@@ -969,7 +994,7 @@ namespace VillaDelChef.Core
             }
 
             // Corrección de posición relativa de NPCs vendedores en puestos
-            var vendorNPCs = FindObjectsByType<NPCController>(FindObjectsSortMode.None);
+            var vendorNPCs = FindObjectsByType<NPCController>();
             foreach (var npc in vendorNPCs)
             {
                 if (npc != null && npc.transform.parent != null && npc.transform.parent.GetComponent<VendorBuilding>() != null)
@@ -982,7 +1007,7 @@ namespace VillaDelChef.Core
             }
 
             // 7. Expansion Signs
-            var expansionSigns = FindObjectsByType<ExpansionSign>(FindObjectsSortMode.None);
+            var expansionSigns = FindObjectsByType<ExpansionSign>();
             foreach (var es in expansionSigns)
             {
                 if (es != null && ExpansionManager.Instance != null)

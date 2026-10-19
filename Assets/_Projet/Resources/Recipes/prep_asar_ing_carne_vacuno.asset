@@ -17,7 +17,7 @@ MonoBehaviour:
   m_Name: prep_asar_ing_carne_vacuno
   m_EditorClassIdentifier: ''
   recipeID: prep_asar_ing_carne_vacuno
-  recipeName: Preparar Bife de Vacuno Asado
+  recipeName: Asar Bife de Vacuno Asado
   icon: {fileID: 21300000, guid: 8f1cfc55523c470fae6a86ce98fe0096, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: a163c9cf5c3f4ebbbf35bec24ee44fa1, type: 3}
   finishedDishSprite: {fileID: 21300000, guid: 8f1cfc55523c470fae6a86ce98fe0096, type: 3}

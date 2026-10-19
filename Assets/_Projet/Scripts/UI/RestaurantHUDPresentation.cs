@@ -24,6 +24,10 @@ namespace VillaDelChef.UI
         private Image reputationIcon;
         private Sprite wood;
         private Sprite pill;
+        private Sprite buttonWood;
+        private Sprite buttonSuccess;
+        private Sprite buttonDanger;
+        private Sprite buttonPrimary;
         private Rect lastSafeArea;
         private Vector2Int lastSize;
         private float lastScale;
@@ -41,6 +45,10 @@ namespace VillaDelChef.UI
             wood = Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque");
             pill = Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood")
                 ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            buttonWood = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            buttonSuccess = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
+            buttonDanger = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
+            buttonPrimary = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice");
             topBar = transform.Find("TopBar") as RectTransform;
             if (topBar == null) topBar = NewRect("TopBar", root);
             levelPanel = NewRect("LevelProgress", topBar);
@@ -113,7 +121,7 @@ namespace VillaDelChef.UI
             LayoutButton(hud.openCloseButton, controlsX, controlsY, statusWidth, 48, 16);
             LayoutButton(hud.staffButton, controlsX + statusWidth + gap, controlsY, staffWidth, 48, 15);
             LayoutButton(hud.masteryButton, controlsX + statusWidth + staffWidth + gap * 2, controlsY, masteryWidth, 48, 15);
-            LayoutClock(stacked ? width - margin - clockWidth : width - margin - clockWidth, 8, clockWidth);
+            LayoutClock(width - margin - clockWidth, 8, clockWidth);
 
             Button[] actions = { hud.buildModeButton, hud.inventoryButton, hud.questButton, hud.marketButton };
             if (stacked)
@@ -184,26 +192,21 @@ namespace VillaDelChef.UI
         public void ApplyOperatingPhase(RestaurantOperatingState phase)
         {
             if (!IsConfigured || hud.openCloseButton == null) return;
-            Color tint = phase == RestaurantOperatingState.Open ? new Color(0.88f, 1f, 0.82f)
-                : phase == RestaurantOperatingState.Closing || phase == RestaurantOperatingState.Opening
-                    ? new Color(1f, 0.94f, 0.72f) : new Color(1f, 0.85f, 0.78f);
-            Image image = hud.openCloseButton.GetComponent<Image>();
-            if (image != null) SetSkin(image, pill, tint);
-            if (hud.openCloseText != null) hud.openCloseText.color = UIDesignTheme.ColorTextLight;
+            bool transitioning = phase == RestaurantOperatingState.Closing || phase == RestaurantOperatingState.Opening;
+            Sprite skin = phase == RestaurantOperatingState.Open ? buttonSuccess : transitioning ? buttonPrimary : buttonDanger;
+            ApplyButtonSkin(hud.openCloseButton, skin,
+                transitioning ? UIDesignTheme.ColorTextDark : UIDesignTheme.ColorTextLight);
         }
 
         private void LayoutButton(Button button, float x, float y, float width, float height, int textPixels)
         {
             if (button == null) return;
             Place(button.transform as RectTransform, x, y, width, height);
-            Image image = button.GetComponent<Image>();
-            if (image != null)
-            {
-                SetSkin(image, pill, Color.white);
-                image.raycastTarget = true;
-            }
+            ApplyButtonSkin(button, buttonWood, UIDesignTheme.ColorTextLight);
             foreach (Text label in button.GetComponentsInChildren<Text>(true))
             {
+                if (button == hud.staffButton) label.text = "PERSONAL";
+                if (button == hud.masteryButton) label.text = "MAESTRÍA";
                 Style(label, textPixels, UIDesignTheme.ColorTextLight, true, TextAnchor.MiddleCenter);
                 RectTransform rect = label.rectTransform;
                 rect.anchorMin = Vector2.zero;
@@ -211,6 +214,26 @@ namespace VillaDelChef.UI
                 rect.offsetMin = new Vector2(10, 5) * unitsPerPixel;
                 rect.offsetMax = new Vector2(-10, -5) * unitsPerPixel;
             }
+        }
+
+        private void ApplyButtonSkin(Button button, Sprite sprite, Color textColor)
+        {
+            Image image = button.GetComponent<Image>();
+            if (image != null)
+            {
+                SetSkin(image, sprite, Color.white);
+                // Preserve the authored bevels, grain and rivets at their physical pixel size.
+                if (sprite != null)
+                    image.pixelsPerUnitMultiplier = canvas.referencePixelsPerUnit / Mathf.Max(1f, sprite.pixelsPerUnit)
+                        * Mathf.Max(0.01f, canvas.scaleFactor);
+                image.raycastTarget = true;
+                Shadow shadow = image.GetComponent<Shadow>();
+                if (shadow == null) shadow = image.gameObject.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0.08f, 0.04f, 0.02f, 0.32f);
+                shadow.effectDistance = new Vector2(0, -2f) * unitsPerPixel;
+                shadow.useGraphicAlpha = true;
+            }
+            foreach (Text label in button.GetComponentsInChildren<Text>(true)) label.color = textColor;
         }
 
         private void Style(Text text, int pixels, Color color, bool cozy, TextAnchor alignment)

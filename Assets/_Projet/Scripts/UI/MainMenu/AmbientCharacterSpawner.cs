@@ -77,17 +77,21 @@ namespace VillaDelChef.UI.MainMenu
             if (obstacleZones != null && obstacleZones.Count > 0) return;
             if (obstacleZones == null) obstacleZones = new List<AmbientObstacleZone>();
 
-            // 1. Fuente Central (Base de piedra, agua y monumento escultórico)
-            // X: [-340, 340], Y: [-425, 10]
-            obstacleZones.Add(new AmbientObstacleZone("Fountain_Water_And_Statue", new Rect(-340f, -425f, 680f, 435f)));
+            // 1. Fuente Memorial Gabriela Mistral (Pileta circular con agua y rostro pétreo reclinado en sector inferior derecho)
+            // X: [140, 920], Y: [-540, -180]
+            obstacleZones.Add(new AmbientObstacleZone("Fountain_Water_And_Statue", new Rect(140f, -540f, 780f, 360f)));
 
             // 2. Kiosco Cocina Chilena (Lateral Izquierdo)
-            // X: [-960, -550], Y: [-240, 240]
-            obstacleZones.Add(new AmbientObstacleZone("Left_Kiosk_Cocina_Chilena", new Rect(-960f, -240f, 410f, 480f)));
+            // X: [-960, -580], Y: [-350, 100]
+            obstacleZones.Add(new AmbientObstacleZone("Left_Kiosk_Cocina_Chilena", new Rect(-960f, -350f, 380f, 450f)));
 
-            // 3. Puesto de Mercado / Mote con Huesillos (Lateral Derecho)
-            // X: [550, 960], Y: [-240, 220]
-            obstacleZones.Add(new AmbientObstacleZone("Right_Kiosk_Market", new Rect(550f, -240f, 410f, 460f)));
+            // 3. Puesto de Mercado / Mote con Huesillos (Lateral Derecho Fondo)
+            // X: [650, 960], Y: [-200, 150]
+            obstacleZones.Add(new AmbientObstacleZone("Right_Kiosk_Market", new Rect(650f, -200f, 310f, 350f)));
+
+            // 4. Monumento Central Mistral (Pedestal con busto en fondo plaza)
+            // X: [-100, 100], Y: [-160, 40]
+            obstacleZones.Add(new AmbientObstacleZone("Central_Mistral_Bust", new Rect(-100f, -160f, 200f, 200f)));
         }
 
         public void InitializeDefaultPathsIfEmpty()
@@ -95,40 +99,41 @@ namespace VillaDelChef.UI.MainMenu
             if (predefinedPaths != null && predefinedPaths.Count > 0) return;
             if (predefinedPaths == null) predefinedPaths = new List<AmbientPath>();
 
-            // Ruta 1: Front Promenade Left-to-Right (Paseo frontal amplio frente a la fuente)
+            // Ruta 1: Front Promenade Left-to-Right (Paseo frontal por pavimento abierto frente a la fuente)
             var p1 = new AmbientPath { pathName = "Front_Promenade_LtoR", defaultSpeed = 48f, maxConcurrentActors = 2 };
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -450f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-400f, -450f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(0f, -455f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle)); // Mirador frontal
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(400f, -450f), AmbientWaypointType.Transit));
-            p1.waypoints.Add(new AmbientWaypoint(new Vector2(750f, -450f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -460f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-400f, -460f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(-150f, -460f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(0f, -460f), AmbientWaypointType.Stop, 1.2f, AmbientAction.Idle)); // Mirador hacia la plaza y pileta
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(50f, -410f), AmbientWaypointType.Transit));
+            p1.waypoints.Add(new AmbientWaypoint(new Vector2(70f, -280f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p1);
 
             // Ruta 2: Front Promenade Right-to-Left (Paseo frontal en sentido inverso)
             var p2 = new AmbientPath { pathName = "Front_Promenade_RtoL", defaultSpeed = 46f, maxConcurrentActors = 2 };
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(750f, -440f), AmbientWaypointType.Transit));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(350f, -440f), AmbientWaypointType.Transit));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-250f, -440f), AmbientWaypointType.Stop, 1.0f, AmbientAction.Idle)); // Pausa de paseo
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-500f, -440f), AmbientWaypointType.Transit));
-            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -440f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(70f, -280f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(50f, -410f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-50f, -460f), AmbientWaypointType.Stop, 1.0f, AmbientAction.Idle));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-350f, -460f), AmbientWaypointType.Transit));
+            p2.waypoints.Add(new AmbientWaypoint(new Vector2(-750f, -460f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p2);
 
-            // Ruta 3: Cocina Chilena hacia la Plaza (bordeando el lateral izquierdo de la fuente)
+            // Ruta 3: Cocina Chilena hacia la Plaza (bordeando el sector izquierdo)
             var p3 = new AmbientPath { pathName = "Cocina_Chilena_To_Plaza", defaultSpeed = 50f, maxConcurrentActors = 1 };
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-650f, -250f), AmbientWaypointType.Transit));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-450f, -290f), AmbientWaypointType.Transit));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-420f, -360f), AmbientWaypointType.Stop, 1.4f, AmbientAction.Idle)); // Mirador lateral izq
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-400f, -430f), AmbientWaypointType.Transit));
-            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-550f, -470f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-560f, -370f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-380f, -390f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-220f, -410f), AmbientWaypointType.Stop, 1.4f, AmbientAction.Idle));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-150f, -460f), AmbientWaypointType.Transit));
+            p3.waypoints.Add(new AmbientWaypoint(new Vector2(-550f, -480f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p3);
 
-            // Ruta 4: Mercado hacia la Plaza (bordeando el lateral derecho de la fuente)
-            var p4 = new AmbientPath { pathName = "Market_To_Plaza", defaultSpeed = 50f, maxConcurrentActors = 1 };
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(650f, -250f), AmbientWaypointType.Transit));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(460f, -290f), AmbientWaypointType.Transit));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(420f, -360f), AmbientWaypointType.Stop, 1.1f, AmbientAction.Idle)); // Mirador lateral der
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(400f, -430f), AmbientWaypointType.Transit));
-            p4.waypoints.Add(new AmbientWaypoint(new Vector2(550f, -470f), AmbientWaypointType.Transit));
+            // Ruta 4: Paseo Central de la Plaza (plaza abierta y despejada)
+            var p4 = new AmbientPath { pathName = "Central_Plaza_Stroll", defaultSpeed = 50f, maxConcurrentActors = 1 };
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-300f, -280f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-180f, -330f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-80f, -390f), AmbientWaypointType.Stop, 1.1f, AmbientAction.Idle));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(20f, -440f), AmbientWaypointType.Transit));
+            p4.waypoints.Add(new AmbientWaypoint(new Vector2(-250f, -470f), AmbientWaypointType.Transit));
             predefinedPaths.Add(p4);
         }
 

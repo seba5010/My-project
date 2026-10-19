@@ -2,6 +2,15 @@
 
 Actualizado: 18 de octubre de 2026. Encargo del usuario: restaurante, interfaces y plaza primero; ciudad fiel al Word. Reglas: AGENTS.md. Pasos y reservas: [AI_SESSION_LOG.md](AI_SESSION_LOG.md).
 
+## Prioridad inmediata — restaurante (trabajo en curso)
+
+18/10/2026: el usuario reitera restaurante como prioridad1 y encarga estética. Codex integra F02 (admisión/cierre), entrega física del chef sin ayudante, escala de porciones, compras seguras y HUD responsive con arte existente. No presentar la ciudad o el restaurante completo como terminados aún.
+
+- Reservas de implementación ya entregadas por agentes; Codex mantiene congelados CustomerManager, RestaurantOperatingManager, CustomerController, HUDController, DayNightClockUI, RestaurantHUDPresentation, VendorController, KitchenActor, DishInstance, CookingStation, ApplianceWorkstation, DeliveryCounter y Table durante QA.
+- `capturas_ui_audit`: revisión de fixtures/capturas. `word_city_audit`: sólo arnés aislado de cocina/10servicios, sin cambios adicionales al producto. Root controla arranque Unity; no iniciar ni cerrar otra sesión sobre el clon UnityUIQA.
+- Checkpoints reales: F02 PASS65 y foco PASS67; HUD responsive PASS57 con piel inicial, revisión posterior de textura pendiente. La nueva escala/servicio físico/Vendor se compilarán y probarán juntos después de guardar los arneses.
+- Evidencia nueva en `.gravitas/sessions/vicuna2026-restaurante-turno` y `vicuna2026-restaurante-acabado`, siempre por runId; publicación final pendiente. El código del snapshot anterior de UI queda diferenciado de los cambios nuevos.
+
 ## Estado comprobado
 
 - Teléfono, menú/subpantallas, carta y corrección de Personal: **PASS57**, 18 capturas, salida 0 en copia aislada de Unity 6000.6.2f1. Run `20261018T230536Z-4545a0`. Revisión independiente del pie corregido: PASS; Friends/Belial siguen pendientes.

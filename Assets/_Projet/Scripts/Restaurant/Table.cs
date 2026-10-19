@@ -31,6 +31,10 @@ namespace VillaDelChef.Restaurant
                 VillaDelChef.UI.FloatingTextManager.Instance?.Show("✨ ¡Mesa limpia!", transform.position + Vector3.up * 0.5f, Color.green);
                 VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
             }
+            else if (HasUnservedOrders())
+            {
+                KitchenActor.DefaultActor?.RequestServeTable(this);
+            }
         }
 
         [Header("Chairs & Capacity")]

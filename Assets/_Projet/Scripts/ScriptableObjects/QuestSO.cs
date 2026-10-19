@@ -14,7 +14,12 @@ namespace VillaDelChef.ScriptableObjects
         UnlockExpansion,
         MasterRecipe,
         ReachTotalMasteryStars,
-        ReachRecipeStars
+        ReachRecipeStars,
+        // Merchant-related quest types
+        StartMerchantMission,
+        CompleteMerchantMission,
+        UnlockMerchantRecipe,
+        ImproveMerchantRelationship
     }
 
     [CreateAssetMenu(fileName = "NewQuest", menuName = "VillaDelChef/Quest")]
@@ -40,5 +45,36 @@ namespace VillaDelChef.ScriptableObjects
         public string storySpeakerName = "";
         public RecipeSO unlockedRecipeReward;
         public FurnitureSO unlockedFurnitureReward;
+
+        [Header("Merchant Fields (Phase 2+)")]
+        /// <summary>
+        /// ID of the merchant associated with this quest (empty if not merchant-related)
+        /// </summary>
+        public string merchantID = "";
+
+        /// <summary>
+        /// Relationship change applied when quest completes (positive = increase, negative = decrease)
+        /// </summary>
+        public int relationshipChange = 0;
+
+        /// <summary>
+        /// Whether this quest is part of a merchant's story arc
+        /// </summary>
+        public bool isPartOfArc = false;
+
+        /// <summary>
+        /// If true, this is the parent arc quest; child quests have parentArcID set
+        /// </summary>
+        public bool parentArc = false;
+
+        /// <summary>
+        /// ID of the parent arc quest, if this is a child quest in an arc
+        /// </summary>
+        public string parentArcID = "";
+
+        /// <summary>
+        /// Minimum player attitude required to start this quest
+        /// </summary>
+        public NarrativeAttitude requiredAttitude = NarrativeAttitude.Pragmatico;
     }
 }

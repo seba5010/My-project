@@ -27,8 +27,30 @@ namespace VillaDelChef.Phone
         public string senderID;
         public string body;
         public long createdAtUtc;
+        // Indica si el mensaje fue enviado por el jugador (true) o por el contacto (false).
+        public bool isPlayerMessage = false;
         // El mensaje permanece local. Nunca indica "enviado" a otro jugador.
         public bool localOnly = true;
+    }
+
+    /// <summary>
+    /// Linea del carrito de compras del telefono (M4 del Manual del Telefono).
+    /// Solo guarda la intencion de compra; el cobro y la entrega los ejecuta
+    /// PhoneShopService.TryCheckoutCart como una unica transaccion.
+    /// </summary>
+    [Serializable]
+    public sealed class PhoneCartLine
+    {
+        public string itemID;
+        public int quantity;
+
+        public PhoneCartLine() { }
+
+        public PhoneCartLine(string itemID, int quantity)
+        {
+            this.itemID = itemID;
+            this.quantity = quantity;
+        }
     }
 
     public static class PhoneShopPricing

@@ -17,7 +17,7 @@ MonoBehaviour:
   description: "Sirve 2 platos de salm\xF3n fresco a los visitantes del restaurante."
   questType: 0
   icon: {fileID: 21300000, guid: ee6c73322811186489feada1fee4e065, type: 3}
-  targetID: rec_salmon
+  targetID: rec_salmon_grill
   requiredAmount: 2
   rewardCoins: 280
   rewardXP: 60

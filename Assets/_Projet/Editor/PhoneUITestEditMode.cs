@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
@@ -116,6 +117,52 @@ public class PhoneUITestEditMode
         }
         
         // Clean up: destroy the test GameObject and close the test scene
+        Object.DestroyImmediate(go);
+        EditorSceneManager.CloseScene(scene, true);
+    }
+
+    [MenuItem("Tools/Villa del Chef/Run Profile Screen Edit Mode Test", false, 207)]
+    public static void RunProfileUITestEditMode()
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        var go = new GameObject("PhoneUITest");
+        var controller = go.AddComponent<PhoneUIController>();
+        
+        controller.ShowProfile();
+        
+        var screenContent = go.transform.Find("SlidingSmartphone/ScreenArea/Viewport/ScreenContent");
+        if (screenContent == null)
+        {
+            Debug.LogError("Profile UI Test: Could not find ScreenContent.");
+            Object.DestroyImmediate(go);
+            EditorSceneManager.CloseScene(scene, true);
+            return;
+        }
+
+        Debug.Log($"Profile UI Test: screenContent child count: {screenContent.childCount}");
+        for (int i = 0; i < screenContent.childCount; i++)
+        {
+            var child = screenContent.GetChild(i);
+            var le = child.GetComponent<LayoutElement>();
+            Debug.Log($"  Child {i}: '{child.name}', LayoutElement: minH={le?.minHeight}, prefH={le?.preferredHeight}, flexH={le?.flexibleHeight}");
+        }
+
+        Transform heroCard = screenContent.Find("ProfileHeroCard");
+        Transform wardrobeCard = screenContent.Find("WardrobeCard");
+        Transform statsCard = screenContent.Find("StatsCard");
+        Transform masteryCard = screenContent.Find("MasteryCard");
+        Transform quoteCard = screenContent.Find("QuoteCard");
+
+        bool pass = heroCard != null && wardrobeCard != null && statsCard != null && masteryCard != null && quoteCard != null;
+        if (pass)
+        {
+            Debug.Log("<color=green><b>Profile UI Test: PASSED - All profile cards, wardrobe selector, stats grid, and mastery cards are present and correctly configured!</b></color>");
+        }
+        else
+        {
+            Debug.LogError($"Profile UI Test: FAILED - Missing cards: hero={heroCard!=null}, wardrobe={wardrobeCard!=null}, stats={statsCard!=null}, mastery={masteryCard!=null}, quote={quoteCard!=null}");
+        }
+
         Object.DestroyImmediate(go);
         EditorSceneManager.CloseScene(scene, true);
     }

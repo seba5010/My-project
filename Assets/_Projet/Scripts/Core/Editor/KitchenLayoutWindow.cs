@@ -20,7 +20,7 @@ namespace VillaDelChef.Core.Editor
             preview=EditorGUILayout.Toggle("Mostrar plano en Scene",preview);SceneView.RepaintAll();
             if(GUILayout.Button("Ajustar proporciones de los módulos existentes"))
             {
-                foreach(var obj in Object.FindObjectsByType<GridObject>(FindObjectsSortMode.None))
+                foreach(var obj in Object.FindObjectsByType<GridObject>())
                     if(KitchenModuleRules.IsKitchen(obj.furnitureData))
                     {
                         Undo.RecordObject(obj,"Proporciones de cocina");Undo.RecordObject(obj.transform,"Proporciones de cocina");
@@ -31,7 +31,7 @@ namespace VillaDelChef.Core.Editor
             }
             if(GUILayout.Button("Ordenar los módulos existentes según el plano"))
             {
-                var objects=Object.FindObjectsByType<GridObject>(FindObjectsSortMode.None);
+                var objects=Object.FindObjectsByType<GridObject>();
                 Undo.RecordObjects(objects.Cast<Object>().Concat(objects.Select(o=>(Object)o.transform)).ToArray(),"Ordenar cocina");
                 bool ok=KitchenLayoutPlan.TryArrange(objects,out string result);Debug.Log(result);
                 if(ok)EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
