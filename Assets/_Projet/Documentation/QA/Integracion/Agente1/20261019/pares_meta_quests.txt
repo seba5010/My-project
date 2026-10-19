@@ -1,0 +1,4 @@
+Resources/Quests: total .asset = 32 (.meta presentes = 32, faltantes = 0)
+arcos 21: encontrados = 21; con .meta = 21
+metas huérfanos (sin asset) = 0 
+faltantes: ninguno

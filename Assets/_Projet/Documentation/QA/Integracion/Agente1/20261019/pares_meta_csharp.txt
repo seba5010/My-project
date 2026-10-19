@@ -1,0 +1,3 @@
+C# bajo _Projet = 202; sin .meta = 0
+faltantes:
+  (ninguno)

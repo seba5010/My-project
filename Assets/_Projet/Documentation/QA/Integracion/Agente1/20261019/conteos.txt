@@ -1,0 +1,6 @@
+HEAD = 7325830111d509a66e5badfccd8fa135ececd8fe 2026-10-19 02:11:50 -0300 feat: add character quest assets, dialogue modifiers, and related narrative and editor systems
+total archivos en diff 58d56227..73258301 = 73
+A(altas) = 51
+M(modificados) = 22
+D(borrados) = 0
+git status actual = 13 entradas

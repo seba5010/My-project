@@ -1,0 +1,4 @@
+temporales detectados (*.tmp/*.bak/*.orig/*~) = 1
+  Assets\_Projet\Scenes\02_Restaurant.unity.bak
+nombres C# duplicados = 1
+  TestVicunaQA.cs -> Assets\_Projet\TestVicunaQA.cs | Assets\_Projet\Scripts\Validation\TestVicunaQA.cs

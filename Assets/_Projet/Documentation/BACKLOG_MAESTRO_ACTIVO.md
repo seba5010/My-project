@@ -1,0 +1,161 @@
+# Backlog maestro activo de Villa del Chef
+
+**Corte:** 19 de octubre de 2026  
+**Autoridad de estado:** director del proyecto  
+**Regla:** ningún agente cambia el estado de una tarjeta por su cuenta; entrega evidencia en `AI_SESSION_LOG.md` y el director acepta, devuelve o bloquea.
+
+## Estados permitidos
+
+`POR_TOMAR`, `RESERVADA`, `EN_IMPLEMENTACION`, `ENTREGADA_PARA_REVISION`, `DEVUELTA`, `ACEPTADA`, `BLOQUEADA`, `DESCARTADA_DE_1_0`.
+
+## Ola 0 — Integración y verdad del repositorio
+
+Estas tareas bloquean nuevas modificaciones sobre narrativa, guardado, helper y tests ambientales.
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-INT-QA-001` | P0 | `ACEPTADA` | integrador/QA Unity | — | Auditoría entregada por OpenCode y repetida por dirección sobre el worktree posterior a `VDC-BUG-CUST-001`: runtime/editor 0/0 y EditMode 22/22 PASS. Evidencia en bitácora y `Documentation/QA/Integracion/Agente1/20261019/`. |
+| `VDC-NV-REG-001` | P0 | `POR_TOMAR` | NVIDIA | — | Regularizar la finalización declarada por el propietario: IDs ejecutados, archivos, baseline, pasos, logs y capturas persistentes. No rehacer ni modificar producto; primero documentar lo ya realizado. |
+| `VDC-QA-AMBIENT-001` | P0 | `POR_TOMAR` | QA personajes | `VDC-INT-QA-001` | Ejecutar las 59 pruebas ambientales y revisar Belial/Friends con tiras QA. Aceptación: 59/59 o fallos exactos; pies, identidad, orientación y línea de suelo documentados. |
+| `VDC-DOC-001` | P0 | `POR_TOMAR` | archivista | `VDC-INT-QA-001` | Reconciliar `ROADMAP`, `PROJECT_ALIGNMENT`, `KNOWN_ISSUES` y trazabilidad con evidencia actual. Sin borrar historia ni mantener falsos “completo”. |
+| `VDC-CLEAN-001` | P0 | `POR_TOMAR` | integrador | `VDC-INT-QA-001` | Clasificar artefactos temporales, QA durable y assets nuevos. Aceptación: 0 temporales accidentales dentro de Assets, 0 GUID faltantes y `git status` totalmente explicado. No eliminar sin revisión. |
+
+## Ola 1 — Puerta G1 Primer servicio completo
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-NAR-QA-001` | P0 | `POR_TOMAR` | QA Unity | `VDC-INT-QA-001` | Ejecutar P1–P9 de la guía narrativa con 7 comerciantes: orden 01→02→03, actitud, relación, capítulo, cierre, save/load y cero recompensa duplicada. |
+| `VDC-WRK-QA-001` | P0 | `RESERVADA` | QA gameplay | `VDC-INT-QA-001` | Plan C0–C12 aprobado; ejecución Play en standby hasta liberación NVIDIA. Validar `WorkerProductionPlanner` con helper Friend real y ningún dummy, recetas viables y liberación al cancelar/despedir. |
+| `VDC-PHONE-QA-001` | P0 | `POR_TOMAR` | QA UI/Unity | `VDC-INT-QA-001` | Probar carrito multiítem, cantidades, stock, saldo, rollback, paquete UTC, navegación y save/load. Cobro único y entrega íntegra o reversión total. |
+| `VDC-BUG-CUST-001` | P0 | `ENTREGADA_PARA_REVISION` | Codex + QA visual | — | Corregir bocadillo de pedido: anclaje sobre cabeza, escala estable, plato terminado, nombre del cliente y receta. Runtime/Editor 0/0 y EditMode focal 2/2 PASS; falta inspección visual en `02_Restaurant`. |
+| `VDC-SAVE-001` | P0 | `POR_TOMAR` | programador + QA | `VDC-INT-QA-001` | Crear fixtures de versiones compatibles y probar migración al esquema actual: backup, JSON truncado, carrito, quests, helper, muebles y progreso. |
+| `VDC-COOK-001` | P0 | `POR_TOMAR` | QA cocina | `VDC-INT-QA-001` | Revalidar primera apertura de CookStationUI y 10 ciclos reales. Ingredientes, timer, recoger, mostrador lleno, portrait/landscape y cero doble consumo. |
+| `VDC-SERVICE-001` | P0 | `POR_TOMAR` | QA restaurante | `VDC-COOK-001`, `VDC-WRK-QA-001` | Ejecutar 10 servicios manuales y 100 ciclos automatizados de grupos 1–4. Pedido por identidad, pago único, salida y Dirty→Cleaning→Available. |
+| `VDC-G1-001` | P0 | `BLOQUEADA` | director + QA | tareas anteriores de Ola 1 | Boot→prólogo→abrir→comprar→cocinar→servir→cobrar→limpiar→cerrar→guardar→continuar, en proyecto real. Video, consola, save antes/después y cero C0/C1. |
+| `VDC-ANDROID-001` | P0 | `BLOQUEADA` | build/mobile | `VDC-G1-001` | APK development reproducible e instalado en dispositivo físico. Hash, modelo/OS, touch, pinch, pausa, back, safe area, save y G1 ejecutados. |
+
+## Épica P0 — Pedidos narrativos, comandas y paciencia
+
+Fuente y distribución completa: `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIENCIA_20261019.md`. Las tareas no reemplazan reservas actuales: NVIDIA termina regularización/QA visual y OpenCode termina QA del helper antes de tomar implementación nueva.
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-ORD-001` | P0 | `POR_TOMAR` | propietario + dirección | — | Aprobar o reemplazar ADR de persistencia, grupo, helper, paciencia y ubicación UI. |
+| `VDC-ORD-002-OC` | P0 | `BLOQUEADA` | OpenCode tests | `VDC-WRK-QA-001` | Baseline/test lifecycle: orden única, pausa, timeout, plato correcto/incorrecto, grupo y pool. |
+| `VDC-ORD-003-OC` | P0 | `BLOQUEADA` | OpenCode arquitectura | `VDC-ORD-002-OC` | Proyección `OrderTicketView`/servicio con IDs de sesión y sin segunda autoridad. |
+| `VDC-ORD-004-NV` | P0 | `BLOQUEADA` | NVIDIA gameplay | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Pedido legal, evento/ticket único, timeout y consecuencias idempotentes. |
+| `VDC-ORD-005-NV` | P0 | `BLOQUEADA` | NVIDIA UI cliente | `VDC-ORD-004-NV` | `mm:ss` desde `currentPatience`, pausa, limpieza de pool y ocultación al servir. |
+| `VDC-ORD-006-DEL` | P0 | `POR_TOMAR` | delegado narrativo NVIDIA | registro de delegación | Corpus es-CL authored por evento/arquetipo/receta/franja, sin tocar producto. |
+| `VDC-ORD-007-OC` | P1 | `BLOQUEADA` | OpenCode datos/runtime | `VDC-ORD-006-DEL` | SO/presentador contextual, receta exacta, anti-repeat y umbrales una vez. |
+| `VDC-ORD-008-DEL` | P0 | `POR_TOMAR` | delegado UX NVIDIA | registro de delegación | Mockups burbuja/pizarra desktop+portrait, accesibles y sin integración. |
+| `VDC-ORD-009-OC` | P0 | `BLOQUEADA` | OpenCode estado/tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados y eventos idempotentes sin suscripciones duplicadas. |
+| `VDC-ORD-010-NV` | P0 | `BLOQUEADA` | NVIDIA UI/Unity | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Pizarra responsive, contador, urgencia, grupos y selección de mesa. |
+| `VDC-ORD-011-NV` | P0 | `BLOQUEADA` | NVIDIA parties | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Cuatro subpedidos; retirada grupal y reservas canceladas atómicamente. |
+| `VDC-ORD-012-OC` | P1 | `BLOQUEADA` | OpenCode workers | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking por ticket urgente/viable sin doble cocina, starvation ni zombies. |
+| `VDC-ORD-013-OC` | P0 | `BLOQUEADA` | OpenCode save | `VDC-ORD-001`, `VDC-SAVE-001` | Política de carga y legacy sin duplicar clientes, tickets, platos o pagos. |
+| `VDC-ORD-014-NV` | P1 | `BLOQUEADA` | NVIDIA tutorial | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Primera visita guiada y dos mesas manejables sin alterar reglas reales. |
+| `VDC-ORD-015-OC` | P2 | `BLOQUEADA` | OpenCode resumen | `VDC-ORD-009-OC` | Historial diario derivado, sin datos personales ni mezclar tickets activos. |
+| `VDC-ORD-016` | P0 | `BLOQUEADA` | OpenCode tests + NVIDIA Play | implementación aplicable | QA-01..18, Play Mode, capturas desktop/portrait, XML/log y PASS/FAIL/NOT_RUN. |
+
+## Expansión 2026 — brechas netas distribuidas
+
+La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_20261019.md`. Las historias duplicadas reutilizan tarjetas `VDC-ORD`, `VDC-ATR` o `VDC-PHONE`; solo se añaden estas siete brechas.
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-EXP-001-NV` | P0/P1 | `BLOQUEADA` | NVIDIA gameplay | `VDC-ORD` P0 + ADR rescate | Cambio/cancelación transaccional, reserva única, sin paciencia/recompensa duplicada. |
+| `VDC-EXP-002-OC/NV` | P0/P1 | `BLOQUEADA` | OpenCode modelo + NVIDIA UI | `VDC-ORD-015-OC` | Resumen y máximo tres reseñas desde tickets reales, sin alterar economía. |
+| `VDC-EXP-003-OC/NV` | P2 | `BLOQUEADA` | OpenCode quest + NVIDIA Play | farming/save + especial | Cadena huerta→cosecha→once realizable, UTC y premio único. |
+| `VDC-EXP-004-OC/NV` | P2 | `BLOQUEADA` | OpenCode reglas + NVIDIA escena | NPC arte/roles | Visita autorizada sin duplicar NPC ni convertirlo en CustomerSO. |
+| `VDC-EXP-005-OC/NV` | P2 | `BLOQUEADA` | OpenCode flags + NVIDIA UI/audio | resumen/quests/audio | Titulares ficticios offline respaldados por flags y sin streaming. |
+| `VDC-EXP-006-DEL` | P1 | `POR_TOMAR` | delegado narrativo NVIDIA | registro delegación | Corpus narrativo de expansión, requirements/condiciones y seguridad editorial. |
+| `VDC-EXP-007-DEL` | P1 | `POR_TOMAR` | delegado UX NVIDIA | registro delegación | Mockups compactos 16:9/20:9, safe area y arte original preservado. |
+
+## Ola 2 — Restaurante y cuadra alpha G2
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-CITY-001` | P0 | `POR_TOMAR` | Unity/NVIDIA | `VDC-G1-001` | Ejecutar CW-01: implantación de la cuadra, norte, frente y acceso según Word; mantener `build45POIMap=false`. |
+| `VDC-ART-CW02-001` | P0 | `POR_TOMAR` | arte/Antigravity | — | Corregir torre y memorial en variantes nuevas con comparativas. Evidencia y prompt en `TAREAS_INMEDIATAS_20261019.md`. |
+| `VDC-CITY-002` | P0 | `BLOQUEADA` | Unity + QA + arte | `VDC-CITY-001`, `VDC-ART-CW02-001` | Ejecutar CW-03 plaza→puerta→mesa→pedido→servicio→salida con sistemas reales; capturas, video, consola y resultado por criterio. |
+| `VDC-BUILD-001` | P1 | `POR_TOMAR` | programador Unity | `VDC-G1-001` | Mover, rotar por sprites, cancelar, vender, guardar/cargar y preservar rutas/estaciones activas. Probar 100 muebles y cuatro orientaciones. |
+| `VDC-VENDOR-001` | P1 | `POR_TOMAR` | QA economía | `VDC-G1-001` | Probar 7 catálogos, restock UTC, nivel, doble tap, stock 0, fondos insuficientes y compra de mueble. Transacciones idempotentes. |
+| `VDC-UI-001` | P1 | `POR_TOMAR` | UI/QA visual | `VDC-G1-001` | Snapshots de menú, prólogo, HUD, cocina, mercado, personal, misiones, teléfono y construcción en 16:9 y 20:9; safe area, contraste y textos. |
+| `VDC-NPC-ART-001` | P1 | `POR_TOMAR` | arte | `VDC-ART-CW02-001` | Resolver arte oficial de 7 comerciantes sin Friends ni dummies. Revisión individual, mundo/retrato coherentes y originales preservados. |
+| `VDC-G2-001` | P1 | `BLOQUEADA` | director + QA | toda Ola 2 | Certificar alpha con 30 minutos de cocina, grupos, helper, vendors, construcción, narrativa y guardado sin C0/C1. |
+
+## Ola 3 — Contenido y sistemas para beta G3
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-RECIPES-001` | P1 | `POR_TOMAR` | diseño de sistemas | `VDC-G2-001` | Auditar 108 RecipeSO contra catálogo canónico: duplicados, variantes, origen, estación, arte, precio y desbloqueo. Grafo acíclico y 10 cadenas jugadas. |
+| `VDC-BALANCE-001` | P1 | `POR_TOMAR` | game designer | `VDC-RECIPES-001` | Simular economía a 10/30/60 minutos, costos, porciones, XP, reputación y maestría; corregir o registrar exploits. |
+| `VDC-MIRACLES-001` | P1 | `POR_TOMAR` | diseño + Unity | `VDC-G2-001` | Resolver ausencia del sistema Milagros frente al GDD: implementar alcance aprobado o retirar afirmaciones. Cooldown, fatiga, persistencia, Frenesí y tests. |
+| `VDC-SEASONS-001` | P1 | `POR_TOMAR` | diseño + Unity | `VDC-G2-001` | Implementar o recortar formalmente calendario, feriados y eventos. Datos offline, UTC, restaurante cerrado y premios no duplicados. |
+| `VDC-NARRATIVE-002` | P1 | `POR_TOMAR` | narrativa + Unity | `VDC-NAR-QA-001` | Definir campaña 1.0 más allá de arcos mercantes: capítulos aprobados, objetivos jugables, flags, recompensas únicas, final y sandbox. |
+| `VDC-PHONE-002` | P1 | `POR_TOMAR` | UI/Unity | `VDC-PHONE-QA-001` | Reauditar M4–M8 y completar solo alcance 1.0 aprobado: paquetes, notificaciones y perfil/social offline o recorte explícito; sin OAuth falso. |
+| `VDC-RECIPE-GIFT-001` | P2 | `POR_TOMAR` | producto + Unity | `VDC-RECIPES-001` | Implementar o diferir formalmente ficha culinaria a 150 preparaciones. Si entra a 1.0: datos aprobados, PNG/PDF, permisos y exportación probada. |
+| `VDC-AUDIO-001` | P1 | `POR_TOMAR` | audio/QA | `VDC-G2-001` | Auditar cobertura de 1 música y 11 SFX y completar ambientes esenciales autorizados. Licencia, loops, volumen, pausa y dispositivo. |
+| `VDC-CONTENT-QA-001` | P1 | `BLOQUEADA` | QA independiente | tareas de Ola 3 | Ejecutar campaña/contenido durante 60 minutos: onboarding ≤10 min, sin bloqueo y con misiones/recetas accesibles. |
+
+## Ola 4 — Hardening y release G4
+
+| ID | P | Estado | Rol | Depende | Entregable y aceptación |
+|---|---|---|---|---|---|
+| `VDC-PERF-001` | P1 | `POR_TOMAR` | performance QA | `VDC-G2-001` | Perfilar gama baja/media con 30 NPC, 10 estaciones y escena densa. FPS p50/p5, CPU, memoria, GC, draw calls y carga. |
+| `VDC-SAVE-002` | P1 | `POR_TOMAR` | QA adversarial | `VDC-SAVE-001` | Corte durante guardado, backup, almacenamiento limitado, pausa/reanudar y actualización. Sin pérdida no recuperable. |
+| `VDC-BUILD-002` | P1 | `POR_TOMAR` | build engineer | `VDC-ANDROID-001` | Completar `companyName`, identificadores, versión, iconos y build desde clon limpio. Log, hash y cero dependencia Editor-only. |
+| `VDC-LEGAL-001` | P1 | `POR_TOMAR` | archivista | `VDC-G2-001` | Manifiesto de licencias, atribuciones, consentimiento de personajes, créditos y privacidad offline; cada asset trazado o retirado. |
+| `VDC-QA-BETA-001` | P1 | `BLOQUEADA` | QA independiente | Ola 3 y hardening | Regresión completa PC + Android, nueva partida y save migrado. Cero C0/C1; C2/C3 aceptados o corregidos. |
+| `VDC-RC-001` | P2 | `BLOQUEADA` | director/build | `VDC-QA-BETA-001` | Congelar candidata 1.0 con versión, changelog, manual, hashes y respaldo; después solo bugs. |
+| `VDC-OWNER-001` | P2 | `BLOQUEADA` | propietario + director | `VDC-RC-001` | Aprobación escrita de arte, UI, campaña y build candidata. |
+| `VDC-RELEASE-001` | P2 | `BLOQUEADA` | director | `VDC-OWNER-001` | Entrega 1.0 single player. Commit/push y publicación solo con autorización expresa. |
+
+## Cartera de atractivo — 30 tareas nuevas de historia y mecánicas
+
+Las siguientes tarjetas están detalladas en `CARTERA_HISTORIA_MECANICAS_20261019.md`. Permanecen `PROPUESTA_ENCOLADA`: no autorizan escritura sobre producto hasta que dirección las mueva a `LISTA_AHORA` y asigne rutas exactas.
+
+| ID | P | Estado | Foco | Dependencia principal |
+|---|---|---|---|---|
+| `VDC-ATR-001` | P0 | `PROPUESTA_ENCOLADA` | Contrato canónico de campaña | aprobación propietario |
+| `VDC-ATR-002` | P0 | `PROPUESTA_ENCOLADA` | Director de historia reanudable | `VDC-ATR-001`, `VDC-SAVE-001` |
+| `VDC-ATR-003` | P1 | `PROPUESTA_ENCOLADA` | CH01–CH02: primer fuego | `VDC-ATR-002`, `VDC-G1-001` |
+| `VDC-ATR-004` | P1 | `PROPUESTA_ENCOLADA` | CH03: ingrediente faltante | `VDC-ATR-003`, `VDC-VENDOR-001` |
+| `VDC-ATR-005` | P1 | `PROPUESTA_ENCOLADA` | CH04: helper Friend | `VDC-ATR-003`, `VDC-WRK-QA-001` |
+| `VDC-ATR-006` | P1 | `PROPUESTA_ENCOLADA` | CH05–CH06: memoria/Frenesí | cocina y servicio estables |
+| `VDC-ATR-007` | P1 | `PROPUESTA_ENCOLADA` | CH07–CH08: local/Valle | construcción y recetas |
+| `VDC-ATR-008` | P1 | `PROPUESTA_ENCOLADA` | CH09–CH10: fiesta/maestría | temporadas y balance |
+| `VDC-ATR-009` | P1 | `PROPUESTA_ENCOLADA` | CH11: elección de crecimiento | construcción y balance |
+| `VDC-ATR-010` | P1 | `PROPUESTA_ENCOLADA` | CH12: final y sandbox | `VDC-ATR-008`, `VDC-ATR-009` |
+| `VDC-ATR-011` | P1 | `PROPUESTA_ENCOLADA` | Libro de la Villa | historia persistente |
+| `VDC-ATR-012` | P1 | `PROPUESTA_ENCOLADA` | Historias cruzadas | QA narrativa mercante |
+| `VDC-ATR-013` | P1 | `PROPUESTA_ENCOLADA` | Clientes habituales | servicio estable |
+| `VDC-ATR-014` | P1 | `PROPUESTA_ENCOLADA` | Microarco del helper | helper validado |
+| `VDC-ATR-015` | P1 | `PROPUESTA_ENCOLADA` | Actitudes con consecuencias | QA narrativa |
+| `VDC-ATR-016` | P1 | `PROPUESTA_ENCOLADA` | Confianza 4–10 | relaciones y balance |
+| `VDC-ATR-017` | P1 | `PROPUESTA_ENCOLADA` | Identidad del restaurante | capítulos 11–12 |
+| `VDC-ATR-018` | P1 | `PROPUESTA_ENCOLADA` | Recuperación de errores | servicio estable |
+| `VDC-ATR-019` | P1 | `PROPUESTA_ENCOLADA` | Especial del día | recetas y balance |
+| `VDC-ATR-020` | P1 | `PROPUESTA_ENCOLADA` | Frescura/aprovechamiento | recetas y conservación |
+| `VDC-ATR-021` | P1 | `PROPUESTA_ENCOLADA` | Mise en place previa | cocina y despensa |
+| `VDC-ATR-022` | P1 | `PROPUESTA_ENCOLADA` | Calidad consistente | maestría y balance |
+| `VDC-ATR-023` | P2 | `PROPUESTA_ENCOLADA` | QTE Estrella Dorada opcional | calidad y UI |
+| `VDC-ATR-024` | P1 | `PROPUESTA_ENCOLADA` | Ambiente/comodidad | construcción y balance |
+| `VDC-ATR-025` | P1 | `PROPUESTA_ENCOLADA` | Prioridades del equipo | helper validado |
+| `VDC-ATR-026` | P1 | `PROPUESTA_ENCOLADA` | Reservas del barrio | servicio y teléfono |
+| `VDC-ATR-027` | P1 | `PROPUESTA_ENCOLADA` | Ritmos/arquetipos de demanda | reloj y clientes |
+| `VDC-ATR-028` | P1 | `PROPUESTA_ENCOLADA` | Calendario vecinal | temporadas y menú |
+| `VDC-ATR-029` | P1 | `PROPUESTA_ENCOLADA` | Milagros cotidianos | Milagros y balance |
+| `VDC-ATR-030` | P1 | `PROPUESTA_ENCOLADA` | Encargos de modo libre | final y balance |
+
+## Poslanzamiento no bloqueante
+
+| ID | Estado | Alcance |
+|---|---|---|
+| `VDC-WORLD-POST-001` | `DESCARTADA_DE_1_0` | Vicuña completa, barrios y 45 POI como mundo jugable. |
+| `VDC-MP-POST-001` | `DESCARTADA_DE_1_0` | Autoridad de red, cooperativo, visitas y Chef VS Chef. |
+| `VDC-SOCIAL-POST-001` | `DESCARTADA_DE_1_0` | Amigos online, chat real, OAuth y servicios conectados. |
+
+## Criterio para mover una tarjeta a ACEPTADA
+
+Debe existir entrada de entrega en bitácora, evidencia posterior al último cambio, revisión independiente proporcional al riesgo, lista exacta de archivos y ausencia de regresión no declarada. Arte/UI exige revisión visual; Android exige dispositivo; release exige aprobación del propietario.

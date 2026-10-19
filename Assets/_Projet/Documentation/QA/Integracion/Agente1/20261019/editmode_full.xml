@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1,5252597">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1.525260" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1024" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1.506489" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11052" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1025" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1.505228" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1026" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1.504454" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="MerchantNarrativeEditModeTests" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1.482251" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1007" name="AcceptArcQuest_EnforcesOrderAndAttitude" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.AcceptArcQuest_EnforcesOrderAndAttitude" methodname="AcceptArcQuest_EnforcesOrderAndAttitude" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="1630970465" result="Passed" start-time="2026-10-19 05:19:07Z" end-time="2026-10-19 05:19:08Z" duration="1.300805" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[QuestManager] Misión aceptada: "La caja justa" (quest_elena_01) de elena
+[QuestManager] Misión aceptada: "La caja justa" (quest_elena_01) de elena
+[QuestManager] Relación con elena: 0 → 1
+[QuestManager] Relación con elena: 0 → 1
+[QuestManager] Progreso en arco elena: 1/3
+[QuestManager] Progreso en arco elena: 1/3
+[QuestManager] ¡Misión completada: La caja justa!
+[QuestManager] ¡Misión completada: La caja justa!
+[QuestManager] Misión aceptada: "Antes de que se eche a perder" (quest_elena_02) de elena
+[QuestManager] Misión aceptada: "Antes de que se eche a perder" (quest_elena_02) de elena
+[QuestManager] Relación con elena: 1 → 2
+[QuestManager] Relación con elena: 1 → 2
+[QuestManager] Progreso en arco elena: 2/3
+[QuestManager] Progreso en arco elena: 2/3
+[QuestManager] ¡Misión completada: Antes de que se eche a perder!
+[QuestManager] ¡Misión completada: Antes de que se eche a perder!
+]]></output>
+            </test-case>
+            <test-case id="1009" name="AddMerchantRelationship_ClampsBetween0And10" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.AddMerchantRelationship_ClampsBetween0And10" methodname="AddMerchantRelationship_ClampsBetween0And10" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="1436688590" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.003407" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[QuestManager] Relación con bruno: 0 → 7
+[QuestManager] Relación con bruno: 0 → 7
+[QuestManager] Relación con bruno: 7 → 10
+[QuestManager] Relación con bruno: 7 → 10
+[QuestManager] Relación con bruno: 10 → 0
+[QuestManager] Relación con bruno: 10 → 0
+[QuestManager] Relación con bruno: 0 → 2
+[QuestManager] Relación con bruno: 0 → 2
+]]></output>
+            </test-case>
+            <test-case id="1004" name="GetAttitudeDisplayName_ReturnsSpanishLabels" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.GetAttitudeDisplayName_ReturnsSpanishLabels" methodname="GetAttitudeDisplayName_ReturnsSpanishLabels" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="854807315" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000319" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="GetAttitudeLine_MapsEachAttitude" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.GetAttitudeLine_MapsEachAttitude" methodname="GetAttitudeLine_MapsEachAttitude" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="683639002" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000730" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="LoadQuests_ArcQuestsStartLocked_LateralQuestsStayActive" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.LoadQuests_ArcQuestsStartLocked_LateralQuestsStayActive" methodname="LoadQuests_ArcQuestsStartLocked_LateralQuestsStayActive" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="2003841117" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.005436" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="MerchantArcQuests_AreCanonical_WithAttitudeGateOnFinalChapter" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.MerchantArcQuests_AreCanonical_WithAttitudeGateOnFinalChapter" methodname="MerchantArcQuests_AreCanonical_WithAttitudeGateOnFinalChapter" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="736941328" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.005716" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="MerchantCharacters_HaveIdentityAndAttitudeLines" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.MerchantCharacters_HaveIdentityAndAttitudeLines" methodname="MerchantCharacters_HaveIdentityAndAttitudeLines" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="1442393563" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.117045" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="QuestProgress_AdvancesRelationshipAndChapter_WithArcCompletionBonus" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.QuestProgress_AdvancesRelationshipAndChapter_WithArcCompletionBonus" methodname="QuestProgress_AdvancesRelationshipAndChapter_WithArcCompletionBonus" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="1316538553" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.017416" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[QuestManager] Misión aceptada: "La caja justa" (quest_elena_01) de elena
+[QuestManager] Misión aceptada: "La caja justa" (quest_elena_01) de elena
+[QuestManager] Relación con elena: 0 → 1
+[QuestManager] Relación con elena: 0 → 1
+[QuestManager] Progreso en arco elena: 1/3
+[QuestManager] Progreso en arco elena: 1/3
+[QuestManager] ¡Misión completada: La caja justa!
+[QuestManager] ¡Misión completada: La caja justa!
+[QuestManager] Misión aceptada: "Antes de que se eche a perder" (quest_elena_02) de elena
+[QuestManager] Misión aceptada: "Antes de que se eche a perder" (quest_elena_02) de elena
+[QuestManager] Relación con elena: 1 → 2
+[QuestManager] Relación con elena: 1 → 2
+[QuestManager] Progreso en arco elena: 2/3
+[QuestManager] Progreso en arco elena: 2/3
+[QuestManager] ¡Misión completada: Antes de que se eche a perder!
+[QuestManager] ¡Misión completada: Antes de que se eche a perder!
+[QuestManager] Misión aceptada: "La lista compartida" (quest_elena_03) de elena
+[QuestManager] Misión aceptada: "La lista compartida" (quest_elena_03) de elena
+[QuestManager] Relación con elena: 2 → 3
+[QuestManager] Relación con elena: 2 → 3
+[QuestManager] Arco de historia completado para elena (bono de relación +2 de cierre)
+[QuestManager] Arco de historia completado para elena (bono de relación +2 de cierre)
+[QuestManager] Relación con elena: 3 → 5
+[QuestManager] Relación con elena: 3 → 5
+[QuestManager] ¡Misión completada: La lista compartida!
+[QuestManager] ¡Misión completada: La lista compartida!
+]]></output>
+            </test-case>
+            <test-case id="1010" name="QuestSaveData_RoundTripsIsAccepted_ThroughJson" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.QuestSaveData_RoundTripsIsAccepted_ThroughJson" methodname="QuestSaveData_RoundTripsIsAccepted_ThroughJson" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="608507708" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000901" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="QuestSO_RequiresAttitudeDefaultsToFalse" fullname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.QuestSO_RequiresAttitudeDefaultsToFalse" methodname="QuestSO_RequiresAttitudeDefaultsToFalse" classname="VillaDelChef.EditorTests.MerchantNarrativeEditModeTests" runstate="Runnable" seed="206423019" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000531" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="PhoneMusicTests" fullname="VillaDelChef.EditorTests.PhoneMusicTests" classname="VillaDelChef.EditorTests.PhoneMusicTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.010127" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1014" name="CustomRadioInitializesCleanlyWithoutCrashing" fullname="VillaDelChef.EditorTests.PhoneMusicTests.CustomRadioInitializesCleanlyWithoutCrashing" methodname="CustomRadioInitializesCleanlyWithoutCrashing" classname="VillaDelChef.EditorTests.PhoneMusicTests" runstate="Runnable" seed="1403311592" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.007462" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="SpotifyRemoteInitialStateIsDisconnected" fullname="VillaDelChef.EditorTests.PhoneMusicTests.SpotifyRemoteInitialStateIsDisconnected" methodname="SpotifyRemoteInitialStateIsDisconnected" classname="VillaDelChef.EditorTests.PhoneMusicTests" runstate="Runnable" seed="594786389" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000910" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="PhoneShopTests" fullname="VillaDelChef.EditorTests.PhoneShopTests" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.009185" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="ChatMessagesAreIsolatedByThread" fullname="VillaDelChef.EditorTests.PhoneShopTests.ChatMessagesAreIsolatedByThread" methodname="ChatMessagesAreIsolatedByThread" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="1669985672" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.001581" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="DeliveredOrdersStayDelivered" fullname="VillaDelChef.EditorTests.PhoneShopTests.DeliveredOrdersStayDelivered" methodname="DeliveredOrdersStayDelivered" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="1888360305" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000595" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="DirectDeliveryHasPercentSurcharge" fullname="VillaDelChef.EditorTests.PhoneShopTests.DirectDeliveryHasPercentSurcharge" methodname="DirectDeliveryHasPercentSurcharge" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="932279596" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000585" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="OrderAccelerationReducesTimeRemaining" fullname="VillaDelChef.EditorTests.PhoneShopTests.OrderAccelerationReducesTimeRemaining" methodname="OrderAccelerationReducesTimeRemaining" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="364910996" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.001086" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="OverflowAndInvalidQuantitiesAreRejected" fullname="VillaDelChef.EditorTests.PhoneShopTests.OverflowAndInvalidQuantitiesAreRejected" methodname="OverflowAndInvalidQuantitiesAreRejected" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="1622697673" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000323" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="ParcelHasFlatFee" fullname="VillaDelChef.EditorTests.PhoneShopTests.ParcelHasFlatFee" methodname="ParcelHasFlatFee" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="840674161" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000261" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ParcelsOnlyBecomeReadyAtUtcDeadline" fullname="VillaDelChef.EditorTests.PhoneShopTests.ParcelsOnlyBecomeReadyAtUtcDeadline" methodname="ParcelsOnlyBecomeReadyAtUtcDeadline" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="785472530" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.000280" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="PerishableFoodsArriveFrozenForMicrowaveDefrosting" fullname="VillaDelChef.EditorTests.PhoneShopTests.PerishableFoodsArriveFrozenForMicrowaveDefrosting" methodname="PerishableFoodsArriveFrozenForMicrowaveDefrosting" classname="VillaDelChef.EditorTests.PhoneShopTests" runstate="Runnable" seed="812248706" result="Passed" start-time="2026-10-19 05:19:08Z" end-time="2026-10-19 05:19:08Z" duration="0.001439" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

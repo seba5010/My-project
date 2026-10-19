@@ -1,0 +1,614 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEngine;
+using VillaDelChef.Phone;
+using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.EditorTests
+{
+    /// <summary>
+    /// VDC-SAVE-FIXTURE-001-OC (19/10/2026).
+    ///
+    /// Fixtures EditMode de migración, backup y roundtrip de SaveManager (v1..v7).
+    /// Alcance estricto: SOLO LECTURA sobre el save real del jugador. Todas las
+    /// escrituras se realizan en un directorio temporal exclusivo por test; SetUp
+    /// fotografía los bytes del save/backup reales y TearDown verifica que sigan
+    /// intactos (misma existencia, tamaño y contenido).
+    ///
+    /// Esta suite NO corrige producto: si un caso falla se reporta como hallazgo
+    /// para una tarjeta FIX de dirección.
+    /// </summary>
+    [Category("VDC-SAVE-FIXTURE-001-OC")]
+    public class SaveMigrationEditModeTests
+    {
+        private const string SaveFileName = "villadelchef_save.json";
+        private static readonly string RealSavePath = Path.Combine(Application.persistentDataPath, SaveFileName);
+        private static readonly string RealBackupPath = RealSavePath + ".bak";
+
+        private GameObject managerObject;
+        private SaveManager manager;
+        private string tempDirectory;
+        private string savePath;
+        private string backupPath;
+        private string tempPath;
+
+        private bool realSaveExisted;
+        private byte[] realSaveBytes;
+        private bool realBackupExisted;
+        private byte[] realBackupBytes;
+
+        [SetUp]
+        public void SetUp()
+        {
+            SnapshotRealFiles();
+
+            tempDirectory = Path.Combine(
+                Path.GetTempPath(),
+                "VDC_SaveMigrationTests_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tempDirectory);
+
+            savePath = Path.Combine(tempDirectory, SaveFileName);
+            backupPath = savePath + ".bak";
+            tempPath = savePath + ".tmp";
+
+            CreateManager();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            DestroyManager();
+
+            try
+            {
+                if (Directory.Exists(tempDirectory))
+                {
+                    Directory.Delete(tempDirectory, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveMigrationTests] No se pudo limpiar {tempDirectory}: {ex.Message}");
+            }
+
+            // Invariante global: ningún test puede tocar el save real del jugador.
+            AssertRealFilesUntouched();
+        }
+
+        // ------------------------------------------------------------------
+        // T1 — Save de la versión actual: carga sin reescribir el archivo.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T1_CurrentVersionSave_LoadsWithoutRewritingFile()
+        {
+            SaveData rich = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 1234);
+            WriteSave(rich);
+            byte[] before = File.ReadAllBytes(savePath);
+
+            manager.LoadOrCreateData();
+            SaveData loaded = manager.CurrentSave;
+
+            Assert.IsNotNull(loaded);
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, loaded.saveVersion);
+            Assert.AreEqual(1234, loaded.coins);
+            Assert.AreEqual("alex", loaded.selectedHelperCharacterID);
+            Assert.AreEqual(2, loaded.quests.Count);
+
+            QuestSaveData quest = loaded.quests.Find(q => q.questID == "quest_linea_01");
+            Assert.IsNotNull(quest);
+            Assert.AreEqual("don_ramon", quest.merchantID);
+            Assert.AreEqual(2, quest.merchantArcProgress);
+            Assert.IsTrue(quest.isAccepted);
+
+            Assert.AreEqual(2, loaded.phoneCartItems.Count);
+            Assert.AreEqual("ing_tomate", loaded.phoneCartItems[0].itemID);
+            Assert.AreEqual(4, loaded.phoneCartItems[0].quantity);
+
+            Assert.AreEqual(2, loaded.placedFurniture.Count);
+            PlacedFurnitureData chair = loaded.placedFurniture.Find(f => f.instanceID == "furn_002");
+            Assert.IsNotNull(chair);
+            Assert.AreEqual("furn_001", chair.surfaceHostID);
+            Assert.AreEqual(2, chair.surfaceSlot);
+
+            Assert.GreaterOrEqual(manager.OfflineSecondsElapsed, 30);
+            Assert.LessOrEqual(manager.OfflineSecondsElapsed, 180);
+            Assert.IsFalse(manager.RestoredFromBackup);
+
+            CollectionAssert.AreEqual(
+                before,
+                File.ReadAllBytes(savePath),
+                "Cargar un save de la versión actual no debe reescribir el archivo.");
+        }
+
+        // ------------------------------------------------------------------
+        // T2 — Versión anterior (v6 -> v7): migra y conserva quests,
+        //      helper, carrito y muebles; rota el save anterior a .bak.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T2_PreviousVersion_MigratesToCurrent_AndKeepsFeatureData()
+        {
+            WriteSave(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION - 1, 888));
+
+            manager.LoadOrCreateData();
+
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
+            Assert.AreEqual(888, manager.CurrentSave.coins);
+            Assert.AreEqual("alex", manager.CurrentSave.selectedHelperCharacterID);
+            Assert.AreEqual(2, manager.CurrentSave.quests.Count);
+            Assert.AreEqual(2, manager.CurrentSave.phoneCartItems.Count);
+            Assert.AreEqual(2, manager.CurrentSave.placedFurniture.Count);
+            Assert.IsFalse(manager.RestoredFromBackup);
+
+            SaveData onDisk = ReadSave();
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, onDisk.saveVersion);
+
+            Assert.IsTrue(File.Exists(backupPath), "La migración debe rotar el save anterior a .bak.");
+            Assert.AreEqual(
+                SaveManager.CURRENT_SAVE_VERSION - 1,
+                ReadSave(backupPath).saveVersion,
+                "El backup debe conservar el contenido anterior a la migración.");
+        }
+
+        // ------------------------------------------------------------------
+        // T3 — Save legado v1 con progreso: migra v1 -> v2 -> v3 -> v7.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T3_LegacyV1WithProgress_MigratesThroughAllSteps()
+        {
+            SaveData legacy = new SaveData
+            {
+                saveVersion = 1,
+                coins = 500,
+                level = 3,
+                experience = 120,
+                reputation = 14
+            };
+            legacy.inventory.Add(new InventoryItemEntry { itemID = "ing_tomate", amount = 2 });
+            WriteSave(legacy);
+
+            manager.LoadOrCreateData();
+            SaveData loaded = manager.CurrentSave;
+
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, loaded.saveVersion);
+            Assert.IsTrue(loaded.hasStartedGame, "Un save v1 con progreso debe continuar la partida, no reiniciarla.");
+            Assert.IsTrue(loaded.starterItemsGranted);
+            Assert.IsTrue(loaded.prologueCompleted);
+            Assert.AreEqual("Chef", loaded.playerName);
+            Assert.AreEqual("alex", loaded.selectedPlayerCharacterID);
+            Assert.IsTrue(loaded.playerCharacterLocked);
+            Assert.IsTrue(loaded.restaurantOpen);
+            Assert.AreEqual(500, loaded.coins);
+            Assert.AreEqual(2, loaded.inventory.Count);
+        }
+
+        // ------------------------------------------------------------------
+        // T3b — Save legado v1 sin progreso: NO debe fabricar progreso.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T3b_LegacyV1FreshState_DoesNotFakeProgress()
+        {
+            WriteSave(new SaveData
+            {
+                saveVersion = 1,
+                coins = 250,
+                level = 1,
+                experience = 0,
+                reputation = 10
+            });
+
+            manager.LoadOrCreateData();
+            SaveData loaded = manager.CurrentSave;
+
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, loaded.saveVersion);
+            Assert.IsFalse(loaded.hasStartedGame, "Un save v1 sin progreso no debe marcar la partida como iniciada.");
+            Assert.IsFalse(loaded.prologueCompleted);
+            Assert.IsFalse(loaded.restaurantOpen);
+            Assert.AreEqual(string.Empty, loaded.playerName);
+        }
+
+        // ------------------------------------------------------------------
+        // T4 — Principal truncado + backup válido: restaura el backup y,
+        //      al autoguardar, NO sobrescribe ese backup con el corrupto.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T4_TruncatedPrimaryWithValidBackup_RestoresBackup_AndPreservesIt()
+        {
+            WriteSave(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 777), backupPath);
+
+            string validJson = ToJson(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 111));
+            File.WriteAllText(savePath, validJson.Substring(0, Math.Max(10, validJson.Length / 3)));
+
+            manager.LoadOrCreateData();
+
+            Assert.IsTrue(manager.RestoredFromBackup, "Con el principal truncado debe restaurarse el backup.");
+            Assert.AreEqual(777, manager.CurrentSave.coins);
+            Assert.AreEqual("alex", manager.CurrentSave.selectedHelperCharacterID);
+
+            byte[] backupBeforeAutosave = File.ReadAllBytes(backupPath);
+            Assert.IsTrue(manager.SaveGame(), "El autoguardado posterior a una restauración debe completarse.");
+            Assert.IsFalse(manager.RestoredFromBackup);
+
+            CollectionAssert.AreEqual(
+                backupBeforeAutosave,
+                File.ReadAllBytes(backupPath),
+                "Tras restaurar, el backup válido no debe sobrescribirse con el principal corrupto.");
+            Assert.AreEqual(777, ReadSave().coins, "El principal reescrito debe conservar los datos restaurados.");
+        }
+
+        // ------------------------------------------------------------------
+        // T5 — Principal truncado sin backup: crea partida por defecto.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T5_TruncatedPrimaryWithoutBackup_CreatesFreshDefault()
+        {
+            string validJson = ToJson(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 555));
+            File.WriteAllText(savePath, validJson.Substring(0, Math.Max(10, validJson.Length / 4)));
+
+            manager.LoadOrCreateData();
+
+            Assert.IsFalse(manager.RestoredFromBackup);
+            Assert.IsNotNull(manager.CurrentSave);
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
+            Assert.AreEqual(200, manager.CurrentSave.coins, "La partida por defecto usa 200 monedas.");
+            Assert.IsFalse(manager.CurrentSave.hasStartedGame);
+
+            SaveData onDisk = ReadSave();
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, onDisk.saveVersion);
+            Assert.AreEqual(200, onDisk.coins);
+        }
+
+        // ------------------------------------------------------------------
+        // T6 — Principal y backup truncados: crea partida por defecto.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T6_TruncatedPrimaryAndBackup_CreatesFreshDefault()
+        {
+            string validJson = ToJson(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 999));
+            string truncated = validJson.Substring(0, Math.Max(10, validJson.Length / 5));
+            File.WriteAllText(savePath, truncated);
+            File.WriteAllText(backupPath, truncated);
+
+            manager.LoadOrCreateData();
+
+            Assert.IsFalse(manager.RestoredFromBackup);
+            Assert.AreEqual(200, manager.CurrentSave.coins);
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
+        }
+
+        // ------------------------------------------------------------------
+        // T7 — Rotación de backup en guardados sucesivos y limpieza del .tmp.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T7_SaveGame_RotatesBackup_AndLeavesNoTempFile()
+        {
+            manager.LoadOrCreateData(); // Sin archivos: partida por defecto (200).
+            Assert.AreEqual(200, manager.CurrentSave.coins);
+            Assert.IsTrue(File.Exists(savePath));
+            Assert.IsFalse(File.Exists(backupPath), "El primer guardado no tiene un 'anterior' que respaldar.");
+
+            manager.CurrentSave.coins = 999;
+            Assert.IsTrue(manager.SaveGame());
+            Assert.AreEqual(999, ReadSave().coins);
+            Assert.IsTrue(File.Exists(backupPath), "El segundo guardado debe crear el backup con el estado anterior.");
+            Assert.AreEqual(200, ReadSave(backupPath).coins);
+
+            manager.CurrentSave.coins = 1000;
+            Assert.IsTrue(manager.SaveGame());
+            Assert.AreEqual(1000, ReadSave().coins);
+            Assert.AreEqual(999, ReadSave(backupPath).coins, "El backup debe contener el guardado inmediatamente anterior.");
+            Assert.IsFalse(File.Exists(tempPath), "No debe quedar un .tmp tras guardar.");
+            Assert.IsFalse(manager.isSaveDirty);
+        }
+
+        // ------------------------------------------------------------------
+        // T8 — Roundtrip: guardar y recargar quests, helper, carrito y muebles.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T8_SaveAndReload_RoundTripsQuestsHelperCartAndFurniture()
+        {
+            manager.LoadOrCreateData(); // Partida por defecto.
+            SaveData data = manager.CurrentSave;
+
+            data.coins = 4321;
+            data.selectedHelperCharacterID = "dafne";
+            data.helperChefOutfit = CharacterOutfit.ChefBlack;
+            data.quests.Add(new QuestSaveData
+            {
+                questID = "quest_roundtrip",
+                currentProgress = 3,
+                isCompleted = false,
+                merchantID = "don_ramon",
+                relationshipChange = 2,
+                merchantArcProgress = 1,
+                isAccepted = true
+            });
+            data.phoneCartItems.Add(new PhoneCartLine("ing_palta", 5));
+            data.placedFurniture.Add(new PlacedFurnitureData
+            {
+                furnitureID = "table_2x2",
+                gridX = 8,
+                gridY = 2,
+                rotationDegrees = 270,
+                instanceID = "furn_rt"
+            });
+
+            Assert.IsTrue(manager.SaveGame());
+
+            SaveData reloaded = Reload();
+            Assert.AreEqual(4321, reloaded.coins);
+            Assert.AreEqual("dafne", reloaded.selectedHelperCharacterID);
+            Assert.AreEqual(CharacterOutfit.ChefBlack, reloaded.helperChefOutfit);
+
+            QuestSaveData quest = reloaded.quests.Find(q => q.questID == "quest_roundtrip");
+            Assert.IsNotNull(quest);
+            Assert.AreEqual("don_ramon", quest.merchantID);
+            Assert.AreEqual(2, quest.relationshipChange);
+            Assert.AreEqual(1, quest.merchantArcProgress);
+            Assert.IsTrue(quest.isAccepted);
+
+            Assert.AreEqual(1, reloaded.phoneCartItems.Count);
+            Assert.AreEqual("ing_palta", reloaded.phoneCartItems[0].itemID);
+            Assert.AreEqual(5, reloaded.phoneCartItems[0].quantity);
+
+            PlacedFurnitureData furniture = reloaded.placedFurniture.Find(f => f.instanceID == "furn_rt");
+            Assert.IsNotNull(furniture);
+            Assert.AreEqual(270, furniture.rotationDegrees);
+            Assert.AreEqual(8, furniture.gridX);
+        }
+
+        // ------------------------------------------------------------------
+        // T9 — JSON mínimo sin listas: normaliza colecciones sin excepción.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections()
+        {
+            File.WriteAllText(savePath, "{\"saveVersion\":7,\"coins\":321,\"level\":2}");
+
+            manager.LoadOrCreateData();
+            SaveData loaded = manager.CurrentSave;
+
+            Assert.IsNotNull(loaded);
+            Assert.AreEqual(321, loaded.coins);
+            Assert.AreEqual(2, loaded.level);
+            Assert.IsNotNull(loaded.inventory);
+            Assert.IsNotNull(loaded.quests);
+            Assert.IsNotNull(loaded.phoneCartItems);
+            Assert.IsNotNull(loaded.placedFurniture);
+            Assert.IsNotNull(loaded.deliveryCounterDishes);
+            Assert.IsNotNull(loaded.activeCookingStations);
+        }
+
+        // ------------------------------------------------------------------
+        // T10 — Verificación explícita del invariante de aislamiento.
+        // ------------------------------------------------------------------
+        [Test]
+        public void T10_TestHarness_NeverTouchesRealPlayerSave()
+        {
+            Assert.AreEqual(realSaveExisted, File.Exists(RealSavePath));
+            Assert.AreEqual(realBackupExisted, File.Exists(RealBackupPath));
+
+            manager.LoadOrCreateData();
+            manager.CurrentSave.coins = 987654;
+            Assert.IsTrue(manager.SaveGame());
+            Assert.AreEqual(987654, ReadSave().coins);
+
+            AssertRealFilesUntouched();
+        }
+
+        // ------------------------------------------------------------------
+        // Helpers
+        // ------------------------------------------------------------------
+        private void CreateManager()
+        {
+            managerObject = new GameObject("SaveManager_MigrationTest");
+            manager = managerObject.AddComponent<SaveManager>();
+
+            FieldInfo pathField = typeof(SaveManager).GetField(
+                "saveFilePath", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(pathField, "No se encontró saveFilePath (contrato interno de SaveManager).");
+            pathField.SetValue(manager, savePath);
+
+            FieldInfo instanceField = typeof(SaveManager).GetField(
+                "_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(instanceField, "No se encontró _instance (contrato interno de SaveManager).");
+            instanceField.SetValue(null, manager);
+        }
+
+        private void DestroyManager()
+        {
+            if (managerObject != null)
+            {
+                UnityEngine.Object.DestroyImmediate(managerObject);
+            }
+
+            managerObject = null;
+            manager = null;
+
+            FieldInfo instanceField = typeof(SaveManager).GetField(
+                "_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            if (instanceField != null)
+            {
+                instanceField.SetValue(null, null);
+            }
+        }
+
+        private SaveData Reload()
+        {
+            DestroyManager();
+            CreateManager();
+            manager.LoadOrCreateData();
+            return manager.CurrentSave;
+        }
+
+        private static SaveData CreateRichSave(int version, int coins)
+        {
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            SaveData data = new SaveData
+            {
+                saveVersion = version,
+                coins = coins,
+                experience = 130,
+                level = 6,
+                reputation = 24,
+                currentDay = 3,
+                gameDay = 3,
+                gameTimeMinutes = 615,
+                hasStartedGame = true,
+                starterItemsGranted = true,
+                playerName = "Sebas",
+                selectedPlayerCharacterID = "dafne",
+                selectedChefOutfit = CharacterOutfit.ChefBlack,
+                playerCharacterLocked = true,
+                prologueCompleted = true,
+                selectedHelperCharacterID = "alex",
+                helperChefOutfit = CharacterOutfit.ChefWhite,
+                helperIntroTriggered = true,
+                restaurantOpen = true,
+                lastSaveTimestampSeconds = now - 35
+            };
+
+            data.inventory.Add(new InventoryItemEntry { itemID = "ing_tomate", amount = 7 });
+            data.inventory.Add(new InventoryItemEntry { itemID = "ing_palta", amount = 3 });
+            data.unlockedRecipes.Add("rec_completo_italiano");
+            data.unlockedRecipes.Add("rec_steak");
+
+            data.quests.Add(new QuestSaveData
+            {
+                questID = "quest_linea_01",
+                currentProgress = 2,
+                isCompleted = false,
+                merchantID = "don_ramon",
+                relationshipChange = 1,
+                merchantArcProgress = 2,
+                isAccepted = true
+            });
+            data.quests.Add(new QuestSaveData
+            {
+                questID = "quest_linea_02",
+                currentProgress = 5,
+                isCompleted = true,
+                merchantID = "dona_rosa",
+                relationshipChange = 2,
+                merchantArcProgress = 3,
+                isAccepted = true
+            });
+
+            data.phoneCartItems.Add(new PhoneCartLine("ing_tomate", 4));
+            data.phoneCartItems.Add(new PhoneCartLine("ing_queso", 2));
+            data.phoneShopOrders.Add(new PhoneShopOrder
+            {
+                orderID = "order_001",
+                itemID = "ing_tomate",
+                itemName = "Tomate",
+                quantity = 4,
+                totalPaid = 44,
+                orderedAtUtc = now - 90,
+                availableAtUtc = now + 30,
+                deliveryMode = PhoneDeliveryMode.Paquete,
+                status = PhoneOrderStatus.EnCamino
+            });
+
+            data.placedFurniture.Add(new PlacedFurnitureData
+            {
+                furnitureID = "table_2x2",
+                gridX = 4,
+                gridY = 6,
+                rotationDegrees = 90,
+                instanceID = "furn_001"
+            });
+            data.placedFurniture.Add(new PlacedFurnitureData
+            {
+                furnitureID = "chair",
+                gridX = 5,
+                gridY = 7,
+                rotationDegrees = 180,
+                isDirty = true,
+                instanceID = "furn_002",
+                surfaceHostID = "furn_001",
+                surfaceSlot = 2
+            });
+            data.hasSavedFurnitureLayout = true;
+            data.pendingFurnitureToPlace.Add("chair");
+
+            data.coldStorageInventory.Add(new ColdStorageItemEntry
+            {
+                itemID = "ing_palta",
+                amount = 2,
+                isFrozen = false,
+                storedTimestampSeconds = now - 120
+            });
+            data.deliveryCounterDishes.Add(new ReadyDishSaveEntry
+            {
+                recipeID = "rec_completo_italiano",
+                appliedDressingID = "ing_mayo",
+                dressingTipBonus = 0.1f,
+                heatLevel = 0.8f,
+                slotIndex = 0
+            });
+            data.recipeMastery.Add(new RecipeMasteryEntry
+            {
+                recipeID = "rec_completo_italiano",
+                completedBatches = 3,
+                successfulServings = 9,
+                preparationCount = 4,
+                masteryStars = 2
+            });
+
+            return data;
+        }
+
+        private static string ToJson(SaveData data)
+        {
+            return JsonUtility.ToJson(data, true);
+        }
+
+        private void WriteSave(SaveData data, string path = null)
+        {
+            File.WriteAllText(path ?? savePath, ToJson(data), new System.Text.UTF8Encoding(false));
+        }
+
+        private SaveData ReadSave(string path = null)
+        {
+            return JsonUtility.FromJson<SaveData>(File.ReadAllText(path ?? savePath));
+        }
+
+        private void SnapshotRealFiles()
+        {
+            realSaveExisted = File.Exists(RealSavePath);
+            realSaveBytes = realSaveExisted ? File.ReadAllBytes(RealSavePath) : null;
+            realBackupExisted = File.Exists(RealBackupPath);
+            realBackupBytes = realBackupExisted ? File.ReadAllBytes(RealBackupPath) : null;
+        }
+
+        private void AssertRealFilesUntouched()
+        {
+            AssertFileUnchanged(RealSavePath, realSaveExisted, realSaveBytes, "Save principal real");
+            AssertFileUnchanged(RealBackupPath, realBackupExisted, realBackupBytes, "Backup real");
+        }
+
+        private static void AssertFileUnchanged(string path, bool existed, byte[] snapshot, string label)
+        {
+            bool existsNow = File.Exists(path);
+            Assert.AreEqual(existed, existsNow, $"{label}: cambió la existencia del archivo real del jugador.");
+            if (!existed)
+            {
+                return;
+            }
+
+            byte[] current = File.ReadAllBytes(path);
+            Assert.AreEqual(snapshot.Length, current.Length, $"{label}: cambió el tamaño del archivo real.");
+            for (int i = 0; i < snapshot.Length; i++)
+            {
+                if (snapshot[i] != current[i])
+                {
+                    Assert.Fail($"{label}: el byte {i} del archivo real fue modificado.");
+                }
+            }
+        }
+    }
+}
+#endif

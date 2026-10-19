@@ -281,6 +281,7 @@ For questions about this vitacora or the character narrative integration:
 | 2026-10-19 | Authored 21-mission arcs (`MerchantQuestArcGenerator`), updated `relatedQuests`, fixed QuestManager narrative persistence/keys, repaired 2 broken side quests, added arcs QA guide and §12 | OpenCode |
 | 2026-10-19 | Executed both generators in Unity batch (headless): 7 merchant CharacterSO verified canonical, 21 arc quests created in `Resources/Quests`; idempotency rerun 0/0 | OpenCode |
 | 2026-10-19 | Implemented Phases 3-5: arc acceptance gating (order + attitude), `isAccepted` persistence, vendor narrative UI (bond + mission card), QuestUI attitude selector + chapter info, 21 Chilean attitude lines, replaced `[P]/[C]/[A]` placeholders, 10 new EditMode tests (full suite 20/20) — see §13 | OpenCode |
+| 2026-10-19 | Integration audit `VDC-INT-QA-001` delivered and **ACCEPTED by direction** (Codex 05:28Z: builds 0/0, full EditMode 22/22) — evidence in `Documentation/QA/Integracion/Agente1/20261019/`, see §14 | OpenCode |
 
 ---
 
@@ -395,6 +396,27 @@ Los objetivos usan únicamente tipos con disparador real en código (`CollectIng
 - **Apariencia por historia**: no implementada (requiere arte nuevo; regla de oro sin solicitud).
 - **QA Play Mode**: pendiente de root/NVIDIA — guía nueva `Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md`.
 - **Persistencia**: `isAccepted` se persiste en el guardado normal de quests; la migración conserva progreso previo. Partidas que ya tenían arcos completados conservan capítulo 3 (sin bono retroactivo).
+
+---
+
+## 14. Estado de integración — Auditoría VDC-INT-QA-001 (19/10/2026)
+
+**Ejecutó:** OpenCode (integrador/QA Unity). **Estado:** ✅ **`ACEPTADA`** por dirección — `VDC-INT-QA-001 | CODEX DIRECCION/QA | REVISION` del 19/10 05:28:10Z (evidencia repetida: builds 0/0; EditMode **22/22** PASS, exit 0; sin regresiones dentro del alcance automatizado). Commit/push: NO realizado.
+
+| Criterio | Resultado |
+|---|---|
+| Lote auditado `58d56227..73258301` | 73 archivos (22 M + 51 A + 0 D), 100 % clasificados con propietario/propósito |
+| Compilación `dotnet build` runtime/editor | **0 errores / 0 advertencias** (exit 0, ambos) |
+| Unity EditMode completa (6000.6.2f1, headless, este worktree) | **20/20 PASS** (0 failed, 0 skipped); incluye roundtrip JSON de `isAccepted` |
+| Congelados ajenos / escenas / prefabs / arte en el lote | 0 intersecciones / 0 cambios |
+| Pares `.asset`/`.meta` | `Resources/Quests` 32/32 (21/21 arcos); 202/202 C# con meta |
+| Fallos bloqueantes | **Ninguno** |
+
+- **Hallazgos C3** (ajenos al lote; propuestos a `VDC-CLEAN-001`): `02_Restaurant.unity.bak` trackeado en `Scenes/`; duplicación funcional `TestVicunaQA.cs`; `AmbientCharacterSystemTest.cs` (+143/−96) sin atribución reciente en bitácora.
+- **Alerta (protocolo §7):** al cierre se detectaron cambios externos ajenos al lote, posteriores a la corrida 20/20 y sin reserva visible: `Scripts/Customers/CustomerController.cs` (271+/71−) y `Scripts/Core/Editor/CustomerOrderBubbleTests.cs` (+`.meta`), guardados 19/10 02:25:06 local. Dirección debe confirmar autor y exigir su verificación propia antes de integrarlos.
+- **Evidencia:** `Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/` — `manifiesto_archivos.md`, `hallazgos.md` (H-01…H-05 + Anexo A), `resultado_editmode.md`, `editmode_full.xml`, `unity_editmode_full.log`, `compilacion_*.log` + verificaciones de estructura. Bitácora: entradas `VDC-INT-QA-001` RESERVA / ENTREGA_PARA_REVISION / NOTA_DE_CIERRE en `AI_SESSION_LOG.md`.
+- **Límites:** Play Mode, 59 pruebas ambientales (→ `VDC-QA-AMBIENT-001`), Android y migración de save real: NOT_RUN.
+- **Despacho vigente (`VDC-DIR-20261019-02`, Codex 05:29Z):** Agente 1 → `VDC-BUG-CUST-001-VISUAL` (QA visual del bocadillo de pedido: 3 Friends caminando/sentados, capturas 16:9 y 20:9, sin cambios de producto); Agente 2 → `VDC-WRK-QA-001` (diagnóstico del ayudante real). Compilación base reutilizable `VDC-COMP-20261019-01` (0/0 y 22/22). Un solo proceso Unity por clon. La QA Play Mode de narrativa (guía `GUIA_QA_NARRATIVA_FASES345_20261019.md`) sigue para root/NVIDIA.
 
 ---
 

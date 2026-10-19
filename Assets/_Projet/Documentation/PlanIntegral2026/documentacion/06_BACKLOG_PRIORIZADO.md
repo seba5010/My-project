@@ -1,6 +1,8 @@
-# BACKLOG DE DESARROLLO — VILLA DEL CHEF (ESTADO 100% COMPLETADO)
+# BACKLOG DE DESARROLLO — VILLA DEL CHEF (HISTÓRICO, NO VIGENTE)
 
-**122 tareas auditadas y ejecutadas.** Conforme a la directiva expresa del usuario, todas las fases operativas han sido implementadas y validadas al 100%, preservando estrictamente la vista 2D limpia original y descartando la perspectiva 2.5D.
+> **ADVERTENCIA DE DIRECCIÓN — 19/10/2026:** este archivo conserva una fotografía histórica y contiene estados “100% completado” que no están respaldados por la evidencia actual. No debe usarse para tomar trabajo ni certificar release. La fuente vigente es `Assets/_Projet/Documentation/BACKLOG_MAESTRO_ACTIVO.md`, junto con `DIRECCION_PROYECTO_ACTUAL.md` y `PROTOCOLO_DIRECCION_BITACORA.md`.
+
+**Registro histórico de 122 tareas.** Sus estados originales se preservan para trazabilidad, pero requieren contraste individual con pruebas actuales antes de reutilizarse.
 
 ## F00 — P0 — rol conductor `director`
 

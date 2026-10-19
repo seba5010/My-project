@@ -1,5 +1,19 @@
 # Coordinación vigente — Villa del Chef
 
+> **DIRECCIÓN INTERINA — 19/10/2026:** por instrucción del propietario, OpenCode asume la dirección hasta el regreso de Codex. Despacho vigente para NVIDIA en `AI_SESSION_LOG.md` (`VDC-DIR-INTERINA-01`): 1) regularizar `VDC-NV-REG-001` en `ESTADO_NVIDIA.md` con evidencia copiada a `QA/PlazaRestaurante/NVIDIA/20261019/`; 2) reservar Unity y ejecutar `VDC-BUG-CUST-001-VISUAL` (3 Friends caminando/sentados, capturas 16:9 y 20:9, PASS/FAIL y liberación). Mientras NVIDIA tenga Unity, OpenCode no lo usa: avanza sin Unity en el test de migración de save y la auditoría de 108 recetas. Reglas anti-colisión y prohibición de commit/push se mantienen.
+
+> **REVISIÓN DE AGENTES — 19/10/2026 05:58Z:** NVIDIA sí dejó avance local en `AI_SESSION_LOG.md` como `VIC26-NVIDIA-OPERACION-01`: diagnóstico del aviso de privilegios y del `-projectPath` sin comillas. Se reconoce como avance parcial, no como entrega cerrada; debe regularizar baseline, comandos, resultados, evidencia y liberación. OpenCode tiene aprobado el plan C0–C12 del helper, queda en standby de Play y puede cerrar en paralelo la auditoría de 108 recetas sin Unity. Ver `REVISION_ENTREGAS_NVIDIA_OPENCODE_20261019.md`.
+
+> **EXPANSIÓN MECÁNICAS 2026 — 19/10/2026:** el archivo de `_Drop` con `MX-01..14` y `VC-E01..24` fue reconciliado en `DISTRIBUCION_EXPANSION_MECANICAS_2026_20261019.md`. Se reutilizan tareas `VDC-ORD/VDC-ATR`; solo se crean siete brechas `VDC-EXP-001..007`. Trabajo directo comienza después de comandas P0. NVIDIA puede subdelegar ya los dossiers documentales `006-DEL` y `007-DEL` sin tocar Unity/producto.
+
+> **ÉPICA PEDIDOS/PACIENCIA — 19/10/2026:** se analizó `Assets/_Drop/Villa_del_Chef_Historias_de_Usuario_Pedidos_Narrativa_Paciencia.md` y se distribuyeron 16 tarjetas `VDC-ORD-001..016` en `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIENCIA_20261019.md`. No desplaza reservas activas: NVIDIA termina `VDC-NV-REG-001`→`VDC-BUG-CUST-001-VISUAL`; OpenCode termina `VDC-WRK-QA-001`. Los siguientes directos son `VDC-ORD-004-NV` y `VDC-ORD-002-OC`; diseño/narrativa pueden subdelegarse como `VDC-ORD-006-DEL` y `VDC-ORD-008-DEL` sin Unity ni producto.
+
+> **ACTUALIZACIÓN DE DIRECCIÓN — 19/10/2026:** la coordinación operativa pasa a `DIRECCION_PROYECTO_ACTUAL.md`, `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md` y `TAREAS_INMEDIATAS_20261019.md`. El contenido fechado 18/10/2026 se conserva debajo como contexto histórico. `VDC-INT-QA-001` queda `ACEPTADA`: compilación runtime/editor 0/0 y suite EditMode vigente 22/22 PASS. Se liberan las tareas de Ola 1 dependientes; cada agente debe reservar una sola antes de escribir.
+
+> **COORDINACIÓN DE COMPILACIÓN — 19/10/2026:** rige un solo compilador Unity por turno y por clon. La reserva, comandos, esperas, consulta de PID y reutilización de evidencia están en `PROTOCOLO_DIRECCION_BITACORA.md` §11. Los agentes no deben iniciar Unity simultáneamente ni pedir al director una recompilación si ya existe evidencia posterior al último cambio de su scope.
+
+> **REPARTO NVIDIA/OPENCODE — 19/10/2026:** la revisión vigente está en `REVISION_ENTREGAS_NVIDIA_OPENCODE_20261019.md` y las 24 tarjetas secuenciales en `COLAS_NVIDIA_OPENCODE_20261019.md`. NVIDIA escribe solo su estado/evidencia y controla Unity cuando tenga el turno; OpenCode escribe solo su estado/evidencia y sus tests/datos asignados. Ninguno modifica backlog, coordinación, bitácora central ni archivos de la otra cola.
+
 Actualizado: 18 de octubre de 2026. Encargo del usuario: restaurante, interfaces y plaza primero; ciudad fiel al Word. Reglas: AGENTS.md. Pasos y reservas: [AI_SESSION_LOG.md](AI_SESSION_LOG.md).
 
 ## Prioridad inmediata — restaurante (trabajo en curso)

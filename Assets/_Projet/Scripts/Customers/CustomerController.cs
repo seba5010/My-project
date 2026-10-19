@@ -51,6 +51,8 @@ namespace VillaDelChef.Customers
         public GameObject patienceBar;
         public SpriteRenderer patienceBarFillRenderer;
         public Transform patienceBarFillTransform;
+        public TextMesh customerNameText;
+        public TextMesh recipeNameText;
 
         [Header("Social Identity (Friends Integration)")]
         public CharacterSO characterAppearance;
@@ -65,6 +67,10 @@ namespace VillaDelChef.Customers
         private List<Vector2Int> currentPath;
         private int currentPathIndex = 0;
         private float moveSpeed = 2.5f;
+
+        private const float OrderBubbleWorldScale = 0.48f;
+        private const float OrderIconWorldSize = 0.46f;
+        private const float OrderBubbleHeadPadding = 0.12f;
 
         public string InteractionPrompt => (orderedDish != null) ? $"Pedido: {orderedDish.recipeName}" : "Comensal";
         public bool CanInteract => currentState == CustomerState.WaitingForFood;
@@ -122,15 +128,9 @@ namespace VillaDelChef.Customers
         {
             if (orderBubble != null && orderBubble.activeSelf)
             {
-                // Mantener escala vertical y orientación sin voltear el bocadillo
-                float lossyX = transform.lossyScale.x;
-                float signX = (lossyX < 0f) ? -1f : 1f;
-                orderBubble.transform.localScale = new Vector3(signX * 1.0f, 1.0f, 1.0f);
-                orderBubble.transform.rotation = Quaternion.identity;
-
                 // Suave balanceo vertical (bobbing)
                 float bob = Mathf.Sin(Time.time * 2.8f) * 0.04f;
-                orderBubble.transform.localPosition = new Vector3(0f, 1.35f + bob, 0f);
+                UpdateOrderBubbleLayout(bob);
 
                 // Actualizar barra de paciencia
                 if (currentState == CustomerState.WaitingForFood && maxPatience > 0f)
@@ -166,81 +166,276 @@ namespace VillaDelChef.Customers
             {
                 orderBubble = new GameObject("OrderBubbleRoot");
                 orderBubble.transform.SetParent(transform, false);
-                orderBubble.transform.localPosition = new Vector3(0f, 1.35f, 0f);
+            }
 
-                // Fondo de bocadillo de pensamiento pixel art
+            Transform bgTransform = orderBubble.transform.Find("BubbleBG");
+            if (bgTransform == null)
+            {
                 GameObject bgGO = new GameObject("BubbleBG");
                 bgGO.transform.SetParent(orderBubble.transform, false);
-                bgGO.transform.localPosition = Vector3.zero;
-                SpriteRenderer bgSR = bgGO.AddComponent<SpriteRenderer>();
-                Sprite bubbleSprite = Resources.Load<Sprite>("UI/HUD/bubble_thought_customer") 
-                                   ?? Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice");
-                bgSR.sprite = bubbleSprite;
-                bgSR.sortingOrder = 20;
+                bgTransform = bgGO.transform;
+            }
+            bgTransform.localPosition = Vector3.zero;
+            SpriteRenderer bgSR = bgTransform.GetComponent<SpriteRenderer>();
+            if (bgSR == null)
+            {
+                bgSR = bgTransform.gameObject.AddComponent<SpriteRenderer>();
+            }
+            if (bgSR.sprite == null)
+            {
+                bgSR.sprite = Resources.Load<Sprite>("UI/HUD/bubble_thought_customer")
+                           ?? Resources.Load<Sprite>("UI/Phone/ui_chat_bubble_in_9slice");
+            }
+            ConfigureBubbleRenderer(bgSR, 20);
 
-                // Icono del platillo ordenado
+            Transform iconTransform = orderBubble.transform.Find("OrderIcon");
+            if (iconTransform == null)
+            {
                 GameObject iconGO = new GameObject("OrderIcon");
                 iconGO.transform.SetParent(orderBubble.transform, false);
-                iconGO.transform.localPosition = new Vector3(0f, 0.22f, 0f);
-                orderIconRenderer = iconGO.AddComponent<SpriteRenderer>();
-                orderIconRenderer.sortingOrder = 22;
+                iconTransform = iconGO.transform;
+            }
+            iconTransform.localPosition = new Vector3(0f, 0.78f, 0f);
+            orderIconRenderer = iconTransform.GetComponent<SpriteRenderer>();
+            if (orderIconRenderer == null)
+            {
+                orderIconRenderer = iconTransform.gameObject.AddComponent<SpriteRenderer>();
+            }
+            ConfigureBubbleRenderer(orderIconRenderer, 22);
 
-                // Barra de paciencia compacta debajo del bocadillo
-                GameObject pBarGO = new GameObject("PatienceBarRoot");
-                pBarGO.transform.SetParent(orderBubble.transform, false);
-                pBarGO.transform.localPosition = new Vector3(0f, -0.18f, 0f);
-                patienceBar = pBarGO;
+            Transform patienceTransform = orderBubble.transform.Find("PatienceBarRoot");
+            if (patienceTransform == null)
+            {
+                GameObject patienceGO = new GameObject("PatienceBarRoot");
+                patienceGO.transform.SetParent(orderBubble.transform, false);
+                patienceTransform = patienceGO.transform;
+            }
+            patienceTransform.localPosition = new Vector3(0f, -0.18f, 0f);
+            patienceBar = patienceTransform.gameObject;
 
-                GameObject pBarBG = new GameObject("PBarBG");
-                pBarBG.transform.SetParent(pBarGO.transform, false);
-                pBarBG.transform.localPosition = Vector3.zero;
-                SpriteRenderer pBarBgSR = pBarBG.AddComponent<SpriteRenderer>();
-                pBarBgSR.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_bg");
-                pBarBgSR.sortingOrder = 21;
+            Transform patienceBgTransform = patienceTransform.Find("PBarBG");
+            if (patienceBgTransform == null)
+            {
+                GameObject patienceBgGO = new GameObject("PBarBG");
+                patienceBgGO.transform.SetParent(patienceTransform, false);
+                patienceBgTransform = patienceBgGO.transform;
+            }
+            patienceBgTransform.localPosition = Vector3.zero;
+            SpriteRenderer patienceBgRenderer = patienceBgTransform.GetComponent<SpriteRenderer>();
+            if (patienceBgRenderer == null)
+            {
+                patienceBgRenderer = patienceBgTransform.gameObject.AddComponent<SpriteRenderer>();
+            }
+            if (patienceBgRenderer.sprite == null)
+            {
+                patienceBgRenderer.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_bg");
+            }
+            ConfigureBubbleRenderer(patienceBgRenderer, 21);
 
-                GameObject pBarFill = new GameObject("PBarFill");
-                pBarFill.transform.SetParent(pBarGO.transform, false);
-                pBarFill.transform.localPosition = new Vector3(-0.625f, 0f, 0f);
-                patienceBarFillRenderer = pBarFill.AddComponent<SpriteRenderer>();
+            Transform fillTransform = patienceTransform.Find("PBarFill");
+            if (fillTransform == null)
+            {
+                GameObject fillGO = new GameObject("PBarFill");
+                fillGO.transform.SetParent(patienceTransform, false);
+                fillTransform = fillGO.transform;
+            }
+            fillTransform.localPosition = new Vector3(-0.625f, 0f, 0f);
+            patienceBarFillRenderer = fillTransform.GetComponent<SpriteRenderer>();
+            if (patienceBarFillRenderer == null)
+            {
+                patienceBarFillRenderer = fillTransform.gameObject.AddComponent<SpriteRenderer>();
+            }
+            if (patienceBarFillRenderer.sprite == null)
+            {
                 patienceBarFillRenderer.sprite = Resources.Load<Sprite>("UI/HUD/bubble_patience_fill");
-                patienceBarFillRenderer.sortingOrder = 23;
-                patienceBarFillRenderer.color = new Color(0.2f, 0.85f, 0.35f);
-                patienceBarFillTransform = pBarFill.transform;
-
-                // Collider para interacción al tocar
-                CircleCollider2D col = GetComponent<CircleCollider2D>();
-                if (col == null)
-                {
-                    col = gameObject.AddComponent<CircleCollider2D>();
-                    col.radius = 0.6f;
-                    col.offset = new Vector2(0f, 0.6f);
-                }
             }
+            patienceBarFillRenderer.color = new Color(0.2f, 0.85f, 0.35f);
+            patienceBarFillTransform = fillTransform;
+            ConfigureBubbleRenderer(patienceBarFillRenderer, 23);
 
-            if (orderBubble != null && orderIconRenderer == null)
+            customerNameText = EnsureBubbleText(
+                "CustomerNameText",
+                new Vector3(0f, 2.12f, 0f),
+                0.075f,
+                new Color(1f, 0.91f, 0.48f),
+                25);
+            recipeNameText = EnsureBubbleText(
+                "RecipeNameText",
+                new Vector3(0f, 1.48f, 0f),
+                0.052f,
+                new Color(0.22f, 0.12f, 0.08f),
+                24);
+
+            CircleCollider2D col = GetComponent<CircleCollider2D>();
+            if (col == null)
             {
-                Transform iconT = orderBubble.transform.Find("OrderIcon");
-                if (iconT != null) orderIconRenderer = iconT.GetComponent<SpriteRenderer>();
+                col = gameObject.AddComponent<CircleCollider2D>();
+                col.radius = 0.6f;
+                col.offset = new Vector2(0f, 0.6f);
             }
 
-            if (orderBubble != null && patienceBarFillRenderer == null)
-            {
-                Transform fillT = orderBubble.transform.Find("PatienceBarRoot/PBarFill");
-                if (fillT != null)
-                {
-                    patienceBarFillRenderer = fillT.GetComponent<SpriteRenderer>();
-                    patienceBarFillTransform = fillT;
-                }
-            }
+            UpdateOrderBubbleText();
+            UpdateOrderBubbleLayout(0f);
         }
 
         private void NormalizeIconScale(SpriteRenderer iconRenderer, Sprite iconSprite)
         {
             if (iconRenderer == null || iconSprite == null) return;
             float maxDim = Mathf.Max(iconSprite.bounds.size.x, iconSprite.bounds.size.y);
-            float targetWorldSize = 0.65f;
-            float factor = (maxDim > 0.001f) ? (targetWorldSize / maxDim) : 1f;
+            float parentScale = orderBubble != null
+                ? Mathf.Max(Mathf.Abs(orderBubble.transform.lossyScale.x), Mathf.Abs(orderBubble.transform.lossyScale.y))
+                : 1f;
+            float factor = (maxDim > 0.001f && parentScale > 0.001f)
+                ? OrderIconWorldSize / (maxDim * parentScale)
+                : 1f;
             iconRenderer.transform.localScale = new Vector3(factor, factor, 1f);
+        }
+
+        public void RefreshOrderBubblePresentation()
+        {
+            EnsureOrderBubbleVisual();
+            UpdateOrderBubbleLayout(0f);
+            UpdateOrderBubbleText();
+
+            if (orderIconRenderer == null) return;
+
+            Sprite dishSprite = GetOrderDisplaySprite();
+            orderIconRenderer.sprite = dishSprite;
+            orderIconRenderer.enabled = dishSprite != null;
+            if (dishSprite != null)
+            {
+                NormalizeIconScale(orderIconRenderer, dishSprite);
+            }
+        }
+
+        private void UpdateOrderBubbleLayout(float bobOffset)
+        {
+            if (orderBubble == null) return;
+
+            float parentScaleX = Mathf.Abs(transform.lossyScale.x) > 0.0001f ? transform.lossyScale.x : 1f;
+            float parentScaleY = Mathf.Abs(transform.lossyScale.y) > 0.0001f ? transform.lossyScale.y : 1f;
+            orderBubble.transform.localScale = new Vector3(
+                OrderBubbleWorldScale / parentScaleX,
+                OrderBubbleWorldScale / parentScaleY,
+                1f);
+            orderBubble.transform.rotation = Quaternion.identity;
+
+            SpriteRenderer visualRenderer = ResolveCharacterRenderer();
+            Vector3 worldAnchor = transform.position + Vector3.up * (Characters.CharacterAppearanceController.TargetWorldHeight + OrderBubbleHeadPadding + bobOffset);
+            if (visualRenderer != null && visualRenderer.enabled && visualRenderer.sprite != null)
+            {
+                worldAnchor.x = visualRenderer.bounds.center.x;
+                worldAnchor.y = visualRenderer.bounds.max.y + OrderBubbleHeadPadding + bobOffset;
+            }
+            worldAnchor.z = transform.position.z;
+            orderBubble.transform.localPosition = transform.InverseTransformPoint(worldAnchor);
+        }
+
+        private SpriteRenderer ResolveCharacterRenderer()
+        {
+            if (characterRenderer != null &&
+                (orderBubble == null || !characterRenderer.transform.IsChildOf(orderBubble.transform)))
+            {
+                return characterRenderer;
+            }
+
+            SpriteRenderer rootRenderer = GetComponent<SpriteRenderer>();
+            if (rootRenderer != null)
+            {
+                characterRenderer = rootRenderer;
+                return characterRenderer;
+            }
+
+            SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>(true);
+            foreach (SpriteRenderer candidate in renderers)
+            {
+                if (candidate != null &&
+                    (orderBubble == null || !candidate.transform.IsChildOf(orderBubble.transform)))
+                {
+                    characterRenderer = candidate;
+                    return characterRenderer;
+                }
+            }
+
+            characterRenderer = null;
+            return null;
+        }
+
+        private Sprite GetOrderDisplaySprite()
+        {
+            if (orderedDish == null) return null;
+            return orderedDish.finishedDishSprite != null ? orderedDish.finishedDishSprite : orderedDish.icon;
+        }
+
+        private void UpdateOrderBubbleText()
+        {
+            if (customerNameText != null)
+            {
+                customerNameText.text = GetCustomerDisplayName();
+            }
+            if (recipeNameText != null)
+            {
+                recipeNameText.text = orderedDish != null ? orderedDish.recipeName : string.Empty;
+            }
+        }
+
+        private string GetCustomerDisplayName()
+        {
+            if (characterAppearance != null && !string.IsNullOrWhiteSpace(characterAppearance.displayName))
+            {
+                return characterAppearance.displayName;
+            }
+            if (customerData != null && !string.IsNullOrWhiteSpace(customerData.customerTitle))
+            {
+                return customerData.customerTitle;
+            }
+            return gameObject.name.StartsWith("Customer_")
+                ? gameObject.name.Substring("Customer_".Length)
+                : "Comensal";
+        }
+
+        private TextMesh EnsureBubbleText(string childName, Vector3 localPosition, float characterSize, Color color, int sortingOrder)
+        {
+            Transform textTransform = orderBubble.transform.Find(childName);
+            if (textTransform == null)
+            {
+                GameObject textGO = new GameObject(childName);
+                textGO.transform.SetParent(orderBubble.transform, false);
+                textTransform = textGO.transform;
+            }
+
+            textTransform.localPosition = localPosition;
+            TextMesh textMesh = textTransform.GetComponent<TextMesh>();
+            if (textMesh == null)
+            {
+                textMesh = textTransform.gameObject.AddComponent<TextMesh>();
+            }
+            textMesh.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            textMesh.fontSize = 32;
+            textMesh.characterSize = characterSize;
+            textMesh.fontStyle = FontStyle.Bold;
+            textMesh.alignment = TextAlignment.Center;
+            textMesh.anchor = TextAnchor.MiddleCenter;
+            textMesh.color = color;
+            textMesh.richText = false;
+
+            MeshRenderer meshRenderer = textTransform.GetComponent<MeshRenderer>();
+            if (meshRenderer != null)
+            {
+                ConfigureBubbleRenderer(meshRenderer, sortingOrder);
+            }
+            return textMesh;
+        }
+
+        private void ConfigureBubbleRenderer(Renderer renderer, int sortingOrder)
+        {
+            if (renderer == null) return;
+            SpriteRenderer visualRenderer = ResolveCharacterRenderer();
+            if (visualRenderer != null)
+            {
+                renderer.sortingLayerID = visualRenderer.sortingLayerID;
+            }
+            renderer.sortingOrder = sortingOrder;
         }
 
         public void OnSpawnFromPool()
@@ -259,7 +454,12 @@ namespace VillaDelChef.Customers
             if (characterRenderer != null) characterRenderer.color = Color.white;
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
-            if (orderIconRenderer != null) orderIconRenderer.enabled = false;
+            if (orderIconRenderer != null)
+            {
+                orderIconRenderer.sprite = null;
+                orderIconRenderer.enabled = false;
+            }
+            UpdateOrderBubbleText();
             if (animator != null && animator.enabled)
             {
                 animator.SetFloat("Speed", 0f);
@@ -286,7 +486,12 @@ namespace VillaDelChef.Customers
 
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
-            if (orderIconRenderer != null) orderIconRenderer.enabled = false;
+            if (orderIconRenderer != null)
+            {
+                orderIconRenderer.sprite = null;
+                orderIconRenderer.enabled = false;
+            }
+            UpdateOrderBubbleText();
             if (animator != null && animator.enabled)
             {
                 animator.SetFloat("Speed", 0f);
@@ -359,6 +564,7 @@ namespace VillaDelChef.Customers
 
             // Calibrar escala universal canónica (1.20 unidades de mundo)
             CalibrateScale();
+            RefreshOrderBubblePresentation();
 
             moveSpeed = customerData != null ? customerData.movementSpeed : 2.5f;
             maxPatience = customerData != null ? customerData.basePatienceSeconds : 60f;
@@ -506,14 +712,8 @@ namespace VillaDelChef.Customers
             // 4. Waiting for Food
             currentState = CustomerState.WaitingForFood;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
-            EnsureOrderBubbleVisual();
+            RefreshOrderBubblePresentation();
             if (orderBubble != null) orderBubble.SetActive(true);
-            if (orderIconRenderer != null && orderedDish != null)
-            {
-                orderIconRenderer.sprite = orderedDish.icon;
-                orderIconRenderer.enabled = true;
-                NormalizeIconScale(orderIconRenderer, orderedDish.icon);
-            }
             if (patienceBar != null) patienceBar.SetActive(true);
             GameEvents.TriggerCustomerOrdered(this);
 

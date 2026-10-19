@@ -1,0 +1,4 @@
+check v2 (nombre de archivo, case-sensitive): archivos congelados consultados = 18
+sin intersecciones con el lote
+nota: el check v1 tenia 2 falsos positivos por el patron 'Table' contra 'ScriptableObjects' en la ruta; corregido en v2.
+escenas en el lote = 0; prefabs = 0; binarios de arte/audio = 0

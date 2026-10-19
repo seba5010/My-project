@@ -1,0 +1,13 @@
+ M Assets/_Projet/Documentation/AI_SESSION_LOG.md
+ M Assets/_Projet/Documentation/COORDINACION_ACTUAL.md
+ M Assets/_Projet/Documentation/PlanIntegral2026/INSTRUCCIONES_PARA_EMPEZAR.md
+ M Assets/_Projet/Documentation/PlanIntegral2026/documentacion/06_BACKLOG_PRIORIZADO.md
+?? Assets/_Projet/Documentation/BACKLOG_MAESTRO_ACTIVO.md
+?? Assets/_Projet/Documentation/BACKLOG_MAESTRO_ACTIVO.md.meta
+?? Assets/_Projet/Documentation/DIRECCION_PROYECTO_ACTUAL.md
+?? Assets/_Projet/Documentation/DIRECCION_PROYECTO_ACTUAL.md.meta
+?? Assets/_Projet/Documentation/PROTOCOLO_DIRECCION_BITACORA.md
+?? Assets/_Projet/Documentation/PROTOCOLO_DIRECCION_BITACORA.md.meta
+?? Assets/_Projet/Documentation/QA/Integracion/
+?? Assets/_Projet/Documentation/TAREAS_INMEDIATAS_20261019.md
+?? Assets/_Projet/Documentation/TAREAS_INMEDIATAS_20261019.md.meta

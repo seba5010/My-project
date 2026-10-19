@@ -8,7 +8,7 @@ Plan de implementación y documentación de diseño a partir de seis documentos 
 2. `00_LEEME_Y_DIAGNOSTICO.md`: evidencias verificadas, contradicciones, grado de certeza.
 3. `documentacion/11_SPRINT_DE_ARRANQUE_PASO_A_PASO.md`: cuál es el primer trabajo ejecutable de los agentes.
 4. `documentacion/01_PLAN_MAESTRO_DE_DESARROLLO.md`: 15 fases con dependencias y puertas de calidad.
-5. `documentacion/06_BACKLOG_PRIORIZADO.md` y `datos/BACKLOG_TRAZABILIDAD.csv`: 122 tareas programables y aceptación.
+5. `Assets/_Projet/Documentation/BACKLOG_MAESTRO_ACTIVO.md`: backlog vigente. `documentacion/06_BACKLOG_PRIORIZADO.md` y `datos/BACKLOG_TRAZABILIDAD.csv` son registros históricos y no certifican estados actuales.
 6. `documentacion/03_ESPECIFICACION_DE_SISTEMAS.md`: arquitectura y contratos de juego.
 7. `documentacion/02_BIBLIA_NARRATIVA_Y_MISIONES.md` y `documentacion/10_BIBLIA_DE_HISTORIAS_PROFUNDAS.md`: campaña y trasfondo propuestos; requieren canonizar.
 8. `documentacion/05_PLAN_QA_Y_PRUEBAS.md`: casos de prueba de caja negra/blanca, PlayMode y dispositivo.

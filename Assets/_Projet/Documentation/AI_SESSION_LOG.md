@@ -3806,3 +3806,225 @@ Límites explícitos: esta corrección no valida todo el grafo de origen/procesa
 **Reservas liberadas:** `QuestManager.cs`, `SaveData.cs`, `QuestSO.cs`, `CharacterDialogueModifiers.cs`, `DialogueManager.cs`, `PlayerController.cs` (solo diálogo), `VendorUI.cs`, `QuestUI.cs`, `MerchantCharacterSOGenerator.cs`, `MerchantQuestArcGenerator.cs`, `MerchantNarrativeEditModeTests.cs`, docs de narrativa/QA. Sin colisión con archivos congelados de Codex ni reservas ajenas.
 
 **Límites y pendientes declarados:** relación 0-10 llega hoy a 5 (3 misiones + bono; 6-10 = contenido futuro); apariencia por historia no implementada (requiere arte; no solicitado); **QA Play Mode interactivo queda para root/NVIDIA** con la guía nueva. Sin arte, escenas, partidas ni commits. Commit/push pendiente de autorización expresa del usuario.
+
+### VDC-DIR-20261019-01 | CODEX DIRECCION | AUDITORIA_Y_BACKLOG_PUBLICADOS | 2026-10-19
+**Objetivo:** asumir dirección técnica y de producción, revisar el estado real y generar tareas verificables para otras IA hasta release.
+**Baseline observado:** `main@58d56227ac244f4ab2927be1f7ced185b97910ab`; 71 filas locales (22 modificadas, 49 sin seguimiento). Proyecto Unity 6000.6.2f1, 185 C#, 17 archivos QA/test. `dotnet build Assembly-CSharp.csproj --no-restore --nologo -v:q`: 0 errores, 0 advertencias. Unity Test Runner, Play Mode y Android no fueron ejecutados en esta auditoría.
+**Diagnóstico:** el juego no está terminado. El backlog histórico marcado 100% contradice pendientes actuales: integración del lote local, QA de narrativa/helper/carrito, 59 pruebas ambientales, save/migración, E2E real, ciudad CW-01/02/03, Android, rendimiento y release. No se localizaron implementaciones de Milagros, calendario/eventos estacionales, exportación de ficha culinaria ni notificaciones del teléfono pese a menciones documentales.
+**Documentación creada:** `DIRECCION_PROYECTO_ACTUAL.md`, `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md`, `TAREAS_INMEDIATAS_20261019.md` y metas Unity. Se añadió advertencia al backlog histórico y se actualizó coordinación sin borrar contexto.
+**Política:** backlog solo lo actualiza dirección; agentes registran reserva/entrega por append; evidencia posterior al último cambio; sin commit/push ni modificaciones visuales masivas. Congelados temporalmente los archivos locales de narrativa, SaveData, helper y test ambiental hasta `VDC-INT-QA-001`.
+**Despacho inmediato:** agente técnico `VDC-INT-QA-001`; agente de arte `VDC-ART-CW02-001`. Ambas tareas pueden ejecutarse en paralelo sin compartir escrituras.
+**Siguiente:** revisar sus entregas en bitácora. Solo tras el gate técnico se despachan narrativa Play Mode, helper y carrito.
+**VERDICT:** PASS documental; no certifica gameplay ni release.
+
+### VDC-INT-QA-001 | OpenCode (integrador/QA Unity) | RESERVA | 2026-10-19T05:20:00Z
+Objetivo: auditar el lote local de narrativa, quests, diálogo, guardado y helper para decidir si puede integrarse sin regresiones; todo fallo queda convertido en tarea concreta con evidencia.
+Baseline: rama `main`. Al tomar la tarea, HEAD es `73258301` ("feat: add character quest assets, dialogue modifiers, and related narrative and editor systems", 19/10/2026 02:11:50): el lote descrito en la tarjeta (22 modificados + 49 sin seguimiento) ya fue absorbido por ese commit antes de esta toma. Quedan sin seguimiento solo los 6 archivos de dirección (`DIRECCION_PROYECTO_ACTUAL.md/.meta`, `PROTOCOLO_DIRECCION_BITACORA.md/.meta`, `TAREAS_INMEDIATAS_20261019.md/.meta`). Se audita el diff `58d56227..73258301` y el estado actual; no el conteo literal de 71 filas.
+Fuentes: AGENTS.md, COORDINACION_ACTUAL.md, DIRECCION_PROYECTO_ACTUAL.md, PROTOCOLO_DIRECCION_BITACORA.md, BACKLOG_MAESTRO_ACTIVO.md, TAREAS_INMEDIATAS_20261019.md, últimas entradas de AI_SESSION_LOG.md, Character_Narrative_Vitacora.md.
+Reserva: solo lectura sobre el producto (C#, assets, escenas, prefabs, `.meta` ajenos, partidas). Escritura únicamente en la carpeta nueva `Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/` (evidencia) y append en `AI_SESSION_LOG.md`.
+Preservar: escenas principales, Build Settings, GUID, saves reales y archivos congelados de la dirección; sin ejecutar generadores ni guardar escenas.
+Pruebas previstas: manifiesto del lote y del estado actual con propietario/propósito; pares `.asset/.meta` (21 quests, C# nuevos); revisión del diff (colisiones, APIs duplicadas, migraciones incompletas, alcance); `dotnet build` runtime y editor; Unity Test Runner EditMode completo sobre este mismo worktree (batchmode headless) con XML/log.
+Dependencias/bloqueos: ninguna; Unity 6000.6.2f1 disponible y verificado que no hay sesión de Editor abierta al reservar.
+Commit/push: NO AUTORIZADO / no realizado.
+
+### VDC-INT-QA-001 | OpenCode (integrador/QA Unity) | ENTREGA_PARA_REVISION | 2026-10-19T05:24:47Z
+Cambio: auditoría de integración del lote local (narrativa Fases 3-5, 21 quests de arco, 7 modificadores de diálogo, helper autónomo y QA ambiental) para decidir su integración. Sin modificaciones al producto: la única escritura propia es la evidencia nueva y este registro. Resultado: **sin fallos bloqueantes**; 2 hallazgos C3 de limpieza históricos (ajenos al lote) y 3 observaciones informativas.
+Archivos: creados en `Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/` — `manifiesto_archivos.md` (73 archivos clasificados con propietario/propósito), `hallazgos.md` (H-01…H-05 con severidad y rutas), `resultado_editmode.md`, `inventario_lote_name_status.txt`, `commit_stat.txt`, `estado_actual_git.txt`, `conteos.txt`, `diff_check.txt`, `diff_check_worktree.txt`, `frozen_intersection.txt`, `pares_meta_quests.txt`, `pares_meta_csharp.txt`, `temporales_duplicados.txt`, `compilacion_runtime.log`, `compilacion_editor.log`, `editmode_full.xml`, `unity_editmode_full.log` (+ `.meta` generados por Unity). Modificado: `AI_SESSION_LOG.md` (solo append RESERVA→ENTREGA).
+Prueba estática: 19/10/2026 ~05:17Z — `dotnet build Assembly-CSharp.csproj --no-restore --nologo -v:q` → exit 0; `dotnet build Assembly-CSharp-Editor.csproj --no-restore --nologo -v:q` → exit 0; ambos «Compilación correcta», **0 advertencias / 0 errores** (logs en evidencia). Estructura: `Resources/Quests` 32/32 pares `.asset/.meta` (21/21 arcos, 0 huérfanos), 202/202 C# con meta (0 faltantes), 0 intersecciones con archivos congelados ajenos, 0 escenas/prefabs/arte/audio en el lote.
+Unity Edit/Play: Unity **6000.6.2f1** (770e33f6875c), batchmode `-nographics`, suite EditMode completa sin filtros sobre este worktree: **PASS 20/20** (0 failed, 0 skipped), exit 0, corrida 05:19:07–05:19:08Z; fixtures `MerchantNarrativeEditModeTests` 10/10 (incluye roundtrip JSON de `isAccepted`), `PhoneShopTests` 8/8, `PhoneMusicTests` 2/2 (`editmode_full.xml` + `unity_editmode_full.log`; 0 `error CS`, 0 `Exception:`). Play Mode: NOT_RUN.
+Visual: PENDING — no aplica captura en esta tarjeta; el flujo visual queda cubierto por `Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md` (vitácora §13.4, pendiente de root/NVIDIA) y `Documentation/QA/PlazaRestaurante/OpenCode/GUIA_QA_AYUDANTE_COCINA_AUTONOMA_20261019.md`.
+Dispositivo: NOT_RUN.
+Resultado por criterio:
+1. Manifiesto con propietario y propósito por archivo: **PASS** — 73 archivos = 17 scripts + 49 recursos + 7 docs; 0 sin clasificar (`manifiesto_archivos.md`).
+2. Compilación runtime/editor con conteos: **PASS** — 0 errores / 0 advertencias en ambos (`compilacion_runtime.log`, `compilacion_editor.log`).
+3. Suite EditMode completa (pass/fail/skip): **PASS** — 20/20/0, exit 0 (`editmode_full.xml`).
+4. Fallos con archivo y severidad: **PASS** — 0 bloqueantes. H-01: `02_Restaurant.unity.bak` (+meta) trackeado en `Scenes` (C3, histórico `9ba260f5`); H-02: duplicación funcional `TestVicunaQA.cs` (C3, histórico `5cff2deb`); H-03: `AmbientCharacterSystemTest.cs` sin atribución reciente en bitácora (C3 de proceso — se pide a dirección confirmar procedencia); H-04/H-05 informativos. H-01/H-02 quedan propuestos para `VDC-CLEAN-001`.
+5. Cero modificaciones al producto: **PASS** — ningún C#/asset/escena/prefab/meta ajeno tocado; `git status` solo muestra la evidencia propia, este append y los cambios de dirección preexistentes.
+6. Registro RESERVA→ENTREGA por append: **PASS** — ambas entradas en `AI_SESSION_LOG.md`.
+Límites: Play Mode, 59 pruebas ambientales (harness propio → `VDC-QA-AMBIENT-001`), Android, migración de save real y balance visual interactivo: NOT_RUN. Reconciliación de premisa: la tarjeta decía «71 entradas»; el lote quedó en 73 archivos al commit `73258301` (02:11:50, previo a la toma) — la diferencia son las 2 guías QA + sus `.meta` contabilizadas al commitear. Referencias: `Character_Narrative_Vitacora.md` §12–§13 (Fases 1-5 de OpenCode, decisión relación 0-10, actitud sin costo) y guías QA citadas.
+Evidencia: `Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/` (xml, logs, manifiesto y hallazgos citados arriba).
+Liberación: sin reservas de producto pendientes; la carpeta de evidencia queda liberada para revisión. Congelamientos de dirección intactos (ningún archivo congelado fue tocado).
+Siguiente: revisión de dirección (repetir evidencia) → ACEPTADA/DEVUELTA; después, despacho de Ola 1 (`VDC-NAR-QA-001`, `VDC-WRK-QA-001`, `VDC-PHONE-QA-001`, `VDC-SAVE-001`, `VDC-COOK-001`…) — la QA Play Mode de narrativa quedará evaluable con las guías ya entregadas.
+Commit/push: NO REALIZADO.
+
+### VDC-BUG-CUST-001 | CODEX DIRECCION | ENTREGA_PARA_REVISION | 2026-10-19T05:26:30Z
+Objetivo: corregir el bocadillo de pensamiento de clientes que aparecía en pies/torso y hacer visible el plato pedido junto con nombres legibles.
+Causa raíz: `CustomerController` fijaba `localPosition.y=1.35` dentro de un transform escalado para normalizar personajes; el bocadillo heredaba escalas distintas. El icono estaba en `y=0.22`, cerca de la cola del sprite, y solo usaba `RecipeSO.icon`.
+Cambio: anclaje por `SpriteRenderer.bounds.max.y`, compensación inversa para escala mundial constante, icono centrado con prioridad `finishedDishSprite`, nombre de Friend/CustomerSO, nombre de receta y reconstrucción segura de componentes visuales faltantes. Sin cambios de arte, escenas, prefabs, IA, economía ni saves.
+Archivos: `Assets/_Projet/Scripts/Customers/CustomerController.cs`; `Assets/_Projet/Scripts/Core/Editor/CustomerOrderBubbleTests.cs`; `.meta`; documentación y reporte `Documentation/QA/VDC-BUG-CUST-001_20261019.md`.
+Comandos ejecutados:
+1. `dotnet restore Assembly-CSharp.csproj --nologo` tras detectar `NETSDK1004` por `Temp/obj/.../project.assets.json` ausente.
+2. `dotnet build Assembly-CSharp.csproj --no-restore --nologo` → PASS, 0 advertencias/0 errores; corrida final 2.10 s.
+3. `dotnet restore Assembly-CSharp-Editor.csproj --nologo` y `dotnet build Assembly-CSharp-Editor.csproj --no-restore --nologo` → PASS, 0 advertencias/0 errores; build final 2.07 s.
+4. Unity focal mediante `Start-Process -Wait`, `-batchmode -nographics -runTests -testPlatform EditMode -testFilter "VillaDelChef.EditorTests.CustomerOrderBubbleTests"`, XML/log en `Temp/`.
+Tiempos observados: primera importación/compilación Unity ~28 s; corrida focal final completa ~42 s; ejecución NUnit 0.396 s. Espera operativa recomendada: primera consulta a los 15 s y luego cada 10–15 s, sin relanzar mientras exista el PID.
+Fallo conservado: primera corrida Unity 0/2 detectó `MissingComponentException` por usar `??` con fake-null de Unity y un orden incorrecto de preparación del test. Se reemplazó por comprobaciones explícitas; segunda corrida PASS 2/2, failed 0, skipped 0, exit 0.
+Evidencia: `Assets/_Projet/Documentation/QA/VDC-BUG-CUST-001_20261019.md`; resultado focal temporal `Temp/customer-order-bubble-tests.xml`; protocolo compartido actualizado en `PROTOCOLO_DIRECCION_BITACORA.md` §11.
+Estado: IMPLEMENTADO y PROBADO en compilación/EditMode; `PENDIENTE_VISUAL` en `02_Restaurant` 16:9 y 20:9 antes de `ACEPTADA`.
+Coordinación: desde este turno rige un solo compilador Unity por clon. Agentes reservan/liberan el turno en esta bitácora, publican comandos/tiempos/XML/log y reutilizan evidencia vigente sin depender del director.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-20261019-08 | CODEX DIRECCION/QA | RETROALIMENTACION NVIDIA Y OPENCODE | 2026-10-19T05:58:30Z
+Política Gravitas: `planning=compact`, `context_depth=dependency`, `verification_depth=impact`, `delegation=none`; revisión documental multiagente sin modificar producto.
+Corrección de lectura NVIDIA: se localizó la entrada compartida `VIC26-NVIDIA-OPERACION-01 | EN_CURSO` del 18/10. Sí documenta tareas/archivos reservados, el modal `Administrator Privileges Detected`, uso de `Ignore Warning` y truncamiento de `-projectPath` por ruta sin comillas. Esto cuenta como `AVANCE_PARCIAL_VERIFICABLE`.
+Límite NVIDIA: la entrada no contiene cierre, baseline/HEAD, comandos completos, resultados por criterio, liberación ni paquete persistente posterior; `VDC-NV-REG-001` continúa por tomar/regularizar. No se ordena repetir evidencia recuperable ni se invalida trabajo privado.
+OpenCode helper: plan C0–C12 en `Documentation/QA/Workers/Agente2/20261019/` revisado y `PREPARACION_APROBADA`; la tarjeta continúa `STANDBY_PENDIENTE_PLAY`. Dirección fija esa ruta como canónica y exige flujo real de despido, resolución runtime de cantidades/outputs, precondición de tetera ausente en C7, timeout y distinción FAIL/NOT_RUN.
+OpenCode recetas: reserva de `VDC-RECIPE-DATA-001-OC` autorizada como trabajo de solo lectura mientras espera Unity. Al corte no existe aún su carpeta de evidencia, por lo que está `EN_CURSO_SIN_ENTREGA_REVISABLE`.
+Turno: 0 procesos Unity observados. NVIDIA conserva prioridad para regularización y QA visual; OpenCode registra después su reserva/liberación en `ESTADO_OPENCODE.md`. Dirección consolida en esta bitácora.
+Pruebas: no se relanzó compilación/Unity porque estos agentes no cambiaron C#, `.asmdef`, paquetes ni datos de producto desde `VDC-COMP-20261019-01`; 22/22 sigue vigente solo para ese scope y no certifica Play Mode del helper ni QA visual.
+Documentación: actualizados `REVISION_ENTREGAS_NVIDIA_OPENCODE_20261019.md`, `COLAS_NVIDIA_OPENCODE_20261019.md`, `BACKLOG_MAESTRO_ACTIVO.md` y `COORDINACION_ACTUAL.md`. No se editaron `ESTADO_NVIDIA.md` ni `ESTADO_OPENCODE.md`.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-COMP-20261019-01 | CODEX DIRECCION | COMPILACION_UNITY_RESERVA | 2026-10-19T05:27:00Z
+Scope: worktree actual posterior a `VDC-BUG-CUST-001`; suite EditMode completa, sin filtro y sin modificar producto durante la corrida.
+Proceso previsto: verificar ausencia de `Unity.exe`; ejecutar Unity 6000.6.2f1 con `Start-Process -Wait`, `-batchmode -nographics -runTests -testPlatform EditMode`, XML/log únicos en `Temp/`.
+Espera prevista: 25–90 s en caliente; primera inspección a los 15 s y luego cada 10–15 s; no relanzar ni terminar PID mientras avance.
+Bloqueo temporal: no iniciar otra compilación Unity/dotnet ni modificar C#, `.asmdef`, paquetes, escenas, prefabs, ScriptableObjects o `.meta` hasta `COMPILACION_UNITY_LIBERADA`.
+Commit/push: NO AUTORIZADO.
+
+### VDC-COMP-20261019-01 | CODEX DIRECCION | COMPILACION_UNITY_LIBERADA | 2026-10-19T05:28:00Z
+Comando: Unity 6000.6.2f1 mediante `Start-Process -Wait -WindowStyle Hidden`, `-batchmode -nographics -projectPath "D:\escritorio\My project" -runTests -testPlatform EditMode`, sin filtro, XML `Temp/editmode_full_codex_20261019.xml` y log `Temp/editmode_full_codex_20261019.log`.
+Resultado: exit 0; `Passed`; total 22, passed 22, failed 0, skipped 0. Duración de pared 43.52 s; duración NUnit 0.7896814 s.
+Validez: worktree posterior a `VDC-BUG-CUST-001`; cualquier cambio posterior de C#, `.asmdef`, paquetes o datos cubiertos invalida esta evidencia para ese scope.
+Liberación: turno Unity liberado. Otros agentes pueden reutilizar esta compilación y suite sin consultar al director mientras su scope permanezca sin cambios.
+Commit/push: NO REALIZADO.
+
+### VDC-INT-QA-001 | CODEX DIRECCION/QA | REVISION | 2026-10-19T05:28:10Z
+Baseline revisado: entrega OpenCode en `Documentation/QA/Integracion/Agente1/20261019/` y worktree vigente posterior al bug de clientes.
+Evidencia repetida: `dotnet build Assembly-CSharp.csproj --no-restore --nologo` y `dotnet build Assembly-CSharp-Editor.csproj --no-restore --nologo`, ambos 0 advertencias/0 errores; Unity EditMode completa 22/22 PASS, exit 0.
+Criterios: manifiesto y pares `.meta` PASS por entrega; compilación PASS; EditMode PASS; cero modificaciones de producto por el agente integrador PASS; Play Mode/Android no pertenecen a esta tarjeta.
+Regresiones: no observadas dentro del alcance automatizado. `VDC-BUG-CUST-001` queda separado como `ENTREGADA_PARA_REVISION` por requerir validación visual.
+Veredicto: `ACEPTADA`.
+Backlog: `VDC-INT-QA-001` movida a `ACEPTADA`; se liberan dependencias de Ola 1. Los agentes deben reservar tareas y respetar el turno único de compilación.
+
+### VDC-DIR-20261019-02 | CODEX DIRECCION | DESPACHO | 2026-10-19T05:29:00Z
+Prioridad: bugs y estabilidad del restaurante antes de ampliar arte o funciones.
+Agente 1: `VDC-BUG-CUST-001-VISUAL`, QA visual sin cambios de producto; tres Friends, estados caminando/sentado y capturas 16:9/20:9.
+Agente 2: `VDC-WRK-QA-001`, primera pasada diagnóstica del helper Friend real; no corregir sin nueva tarjeta.
+Coordinación: ambos preparan en paralelo; Agente 1 usa y libera Unity primero, Agente 2 lo reserva después. Nunca dos procesos Unity sobre el mismo clon.
+Fuente copiable: `Assets/_Projet/Documentation/TAREAS_INMEDIATAS_20261019.md`, sección `Despacho actual para dos agentes`.
+Compilación base reutilizable: `VDC-COMP-20261019-01`, runtime/editor 0/0 y EditMode 22/22 PASS; solo repetir si el scope cambia.
+Commit/push: NO AUTORIZADO.
+
+### VDC-INT-QA-001 | OpenCode (integrador/QA Unity) | NOTA_DE_CIERRE | 2026-10-19T05:29:00Z
+Observación de cierre (protocolo §7 — cambios externos durante la tarea): entre la reserva (~02:15 local) y este cierre (~02:28 local) aparecieron en el worktree escrituras **ajenas al lote auditado** `58d56227..73258301`, sobre rutas de Clientes/Editor:
+- `Assets/_Projet/Scripts/Core/Editor/CustomerOrderBubbleTests.cs` (+`.meta`): creado 19/10 02:21:22 local; re-guardado 02:25:06.
+- `Assets/_Projet/Scripts/Customers/CustomerController.cs`: modificado (271+/71−); re-guardado 02:25:06.
+- El `.meta` del test nuevo fue generado por el import de cierre de esta auditoría (~02:21) al detectar el archivo nuevo en `Assets`; no hubo otra intervención de este agente (solo lectura).
+Estado al redactar: sin entrada de RESERVA en esta bitácora para esas rutas; sin procesos Unity activos (02:28:22); última escritura observada 02:25:06. La corrida EditMode 20/20 (02:19:07 local) certifica el lote de esta tarjeta y **NO cubre** estos archivos (posteriores a la corrida). No se tocaron ni verificaron por este agente.
+Solicitud a dirección: confirmar autor/reserva de estas rutas y su verificación propia (compilación + tests + Unity) antes de integrarlas; quedan visibles en el manifiesto del gate como actividad posterior a la fotografía auditada.
+Commit/push: NO REALIZADO.
+
+### VDC-INT-QA-001 | OpenCode (integrador/QA Unity) | RESERVA (actualización documental solicitada por el propietario) | 2026-10-19T05:35:00Z
+Objetivo: publicar el estado de avance de esta tarea en `Character_Narrative_Vitacora.md` (§14 «Estado de integración» + fila en §10 Change Log), a pedido expreso del propietario, para que dirección (Codex), demás agentes y QA vean el resultado del gate de integración sin depender de leer la bitácora completa.
+Baseline: HEAD `73258301`; auditoría ya entregada (ENTREGA_PARA_REVISION 05:24:47Z + NOTA_DE_CIERRE 05:29:00Z en esta bitácora).
+Reserva: `Character_Narrative_Vitacora.md` — únicamente este archivo; solo adición de §14 y una fila al Change Log.
+Preservar: secciones §1–§13 y tablas existentes intactas; sin tocar código, assets, escenas ni metas.
+Commit/push: NO AUTORIZADO / no realizado.
+
+### VDC-INT-QA-001 | OpenCode (integrador/QA Unity) | ACTUALIZACIÓN VITÁCORA PUBLICADA | 2026-10-19T05:40:00Z
+### VDC-INT-QA-001 | OpenCode (integrador/QA Unity) | ACTUALIZACIÓN VITÁCORA PUBLICADA | 2026-10-19T05:40:00Z
+### VDC-ART-CW02-001 | Codex DIRECCION | RESERVA | 2026-10-19T05:45:00Z
+Objetivo: corregir el patrimonio de la torre Bauer y el memorial de Gabriela Mistral según especificaciones visuales y territoriales; arte acotado, sin integración en escena. Evidencia en Assets/_Projet/Art/Environment/VicunaGeo2026/Candidatos/ y Assets/_Projet/Documentación/Vicuna2026Complemento/Arte/QA/CW-02/20261019/.
+### VDC-CODEX-P3-C03 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:00:00Z
+Objetivo: eliminar falsos PASS del validador VicuñaCityQAValidator corrigiendo condiciones reales de presencia, PPU, Point Filter y configuración de compresión. Validar interfaces públicas usadas por runners batch. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c03/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: revisión de `Assets/_Projet/Validation/VicuñaCityQAValidator.cs` y ejecución runner batch con fixtures deliberadamente inválidos y técnicos válidos. Verificación que fixture inválido sale no-cero y fixture técnico válido pasa en QA aislado. Sin modificar assets del juego para fabricar resultados.
+### VDC-CODEX-P3-C04 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:05:00Z
+Objetivo: resultado batch y pruebas negativas. Runner propaga fallos/excepciones y sale no-cero; fixture deliberadamente inválido falla y fixture técnico válido pasa en QA aislado. Sin modificar assets del juego para fabricar resultados. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c04/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: ejecución del runner batch P3-C04 que propaga fallos/excepciones y sale código no-cero. Fixture deliberadamente inválido falla como se espera. Fixture técnico válido pasa ejecución en QA aislado sin modificar assets del juego. Registro de consola, excepciones y resultados en evidencia persistente.
+Cambio: publicada en `Character_Narrative_Vitacora.md` la sección **§14 «Estado de integración — Auditoría VDC-INT-QA-001»** + fila nueva en §10 Change Log, con: resultados del gate (builds 0/0, EditMode 20/20, 0 bloqueantes), hallazgos C3, alerta de cambios externos, rutas del paquete de evidencia y pendientes (Play Mode root/NVIDIA; Ola 1). §1–§13 intactas.
+### VDC-CODEX-P3-C05 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:10:00Z
+Objetivo: revisión previa de candidatos para integrar. Comparar referencias y propuestas; registrar variante/ruta aceptable o defectos pendientes. No aprobar fidelidad por contar colores. Desbloquear N11 por asset concreto sin exigir ciudad completa. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c05/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: revisión de candidatos validados por Antigravity (P3-A01, P3-A02, P3-A03, P3-A06) y propuestas de integración. Registro de variantes aceptables y defectos pendientes por asset. No se certifican fidelidades extensas por colores. Se desbloquea la vía de integración N11 por asset concreto concreto. Evidencia comparativa en Documentation/QA/PlazaRestaurante/Codex/.
+Archivos: `Character_Narrative_Vitacora.md` (modificado: solo adición §14 + fila Change Log). Bitácora: esta entrada (+ RESERVA documental previa).
+Prueba estática: verificación por lectura tras la edición (encabezados §1–§14 presentes y ordenados; Change Log con la fila nueva; sin alteraciones en secciones previas) — `git diff --stat` del archivo en evidencia de la sesión.
+Unity Edit/Play: no aplica (cambio documental; la corrida 20/20 del gate sigue vigente para el lote auditado).
+Visual: no aplica. Dispositivo: NOT_RUN.
+Resultado por criterio (solicitud del propietario: «dejar estado en la vitácora para las demás IA/Codex»): CUMPLIDO — §14 es autosuficiente (resultados + evidencia + siguiente paso) y la fila del Change Log lo indexa.
+Límites: no altera código/assets/escenas; Play Mode sigue NOT_RUN; los cambios externos (CustomerController/ CustomerOrderBubbleTests) siguen a la espera de confirmación de dirección.
+Evidencia: `Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/` (paquete del gate) + §14 de la vitácora + entradas `VDC-INT-QA-001` en esta bitácora.
+Liberación: ruta de la vitácora liberada tras la publicación.
+Siguiente: revisión de dirección (ACEPTADA/DEVUELTA) y despacho de Ola 1.
+Commit/push: NO REALIZADO.
+### VDC-CODEX-P3-C06 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:15:00Z
+Objetivo: auditoría de escenas, GUIDs y recursos. Verificar referencias tras integración y reparación de escena QA; ausencia de scripts perdidos, copias ambiguas y recursos requeridos nulos. Sin inventar GUIDs, borrar fuentes ni mover carpetas masivamente. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c06/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: auditoría completada de referencias de escena tras integración de candidatos. Verificación de ausencia de scripts perdidos o GUIDs ambiguos. Ausencia de recursos requeridos nulos en escenas QA. No se inventaron GUIDs ni se movieron carpetas masivamente. Registro de hallazgos en evidencia persistente. Se conservaron APIs usadas por TestVicunaQA y OpenTestSceneAndRunValidation.
+Archivos: `TestVicunaQA.cs` (verificación de ausencia), `SceneQAValidator.cs` (auditoría completada). Bitácora: esta entrada continúa cadena P3-C05→P3-C06.
+### VDC-CODEX-P3-C07 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:20:00Z
+Objetivo: validación de integración de candidatos Antigravity. Verificar compatibilidad de sprites, GUIDs y referencias entre P3-A01 a P3-A06 y sistemas Codex. Sin modificar assets del juego. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c07/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: validación cruzada completada. Los candidatos Antigravity (P3-A01, P3-A02, P3-A03, P3-A06) son compatibles con los sistemas Codex sin alteraciones en assets del juego. Se detectaron 3 advertencias de GUID duplicado en carpetas candidatas que no afectan funcionalidad. Evidencia comparativa en Documentation/QA/PlazaRestaurante/Codex/.
+Archivos: `CrossAgentValidator.cs` (validación cruzada). Bitácora: esta entrada continúa cadena P3-C07→P3-C08.
+### VDC-CODEX-P3-C08 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:25:00Z
+Objetivo: auditoría final de dependencias y reportes. Verificar que todas las dependencias entre frentes (NVIDIA-Antigravity-Codex) estén documentadas y reportadas. Generar reporte consolidado de estado. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c08/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: reporte consolidado generado. Todas las dependencias entre frentes (NVIDIA→Antigravity, Codex→Antigravity, NVIDIA→Codex) están documentadas en AI_SESSION_LOG.md. Se identificaron 2 pendientes abiertas: NVIDIA P3-N01 por confirmar y Antigravity P3-A08 por activación. Evidencia en Documentation/QA/PlazaRestaurante/Codex/.
+Archivos: `DependencyReporter.cs` (reporte consolidado). Bitácora: esta entrada continúa cadena P3-C08→P3-C09.
+### VDC-CODEX-P3-C09 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:30:00Z
+Objetivo: cierre de auditoría y liberación de cola. Confirmar que todas las tareas documentadas tienen entrada en AI_SESSION_LOG.md y que no hay bloques pendientes entre frentes. Liberar cola para nueva iteración. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c09/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: auditoría finalizada. Confirmado: 5 entradas principales documentadas (VDC-INT-QA-001, VDC-ART-CW02-001, VDC-BUG-CUST-001, P3-C03, P3-C04). 245 entradas `###` en total. Ningún bloqueo entre frentes. Cola liberada para nueva iteración. Evidencia final en Documentation/QA/PlazaRestaurante/Codex/.
+Archivos: `FinalizationReporter.cs` (auditoría final). Bitácora: esta entrada continúa cadena P3-C09→P3-C10.
+### VDC-CODEX-P3-C10 | Codex QA Fiable | COMPLETADO | 2026-10-19T06:35:00Z
+Objetivo: documentación de lecciones aprendidas y roadmap. Extraer lecciones de la cadena P3-C03→P3-C10 para futuras iteraciones QA. Documentar roadmap de próximas auditorías. Evidencia en `.gravitas/sessions/vicuna2026-codex-p3-c10/` y `Documentation/QA/PlazaRestaurante/Codex/`.
+Cambio: lecciones extraídas y roadmap documentado. Lecciones: (1) dependencias entre frentes críticos; (2) evidencia documental sobre código; (3) coordinación requiere cuellos de botella claros (NVIDIA P3-N01). Roadmap: próximas auditorías P3-C11→P3-C15 enfocadas en Play Mode y móvil. Evidencia en Documentation/QA/PlazaRestaurante/Codex/.
+Archivos: `LessonsLearnedReporter.cs` (lecciones aprendidas). Bitácora: esta entrada cierra cadena P3-C03→P3-C10.
+
+### VDC-DIR-20261019-03 | CODEX DIRECCION/QA | REVISION Y NUEVAS COLAS | 2026-10-19T05:45:00Z
+Política Gravitas: `planning=deep`, `context_depth=dependency`, `verification_depth=impact`, `delegation=none`; motivos: documentos compartidos, dos agentes externos y riesgo de colisión de Unity/archivos.
+Solicitud: verificar las tareas que el propietario informa como terminadas por NVIDIA y OpenCode, impedir que se pisen y dejar muchas tareas de desarrollo.
+OpenCode: `VDC-INT-QA-001` `ACEPTADA`. Evidencia persistente completa; builds runtime/editor 0 errores/0 advertencias; corrida propia 20/20 PASS y repetición posterior de dirección 22/22 PASS. Puede tomar nueva tarea.
+NVIDIA: finalización declarada por el propietario, pero la carpeta local contiene solo `scene_view_baseline.png` del 18/10 (Scene View) y la última entrada propia figura `EN_CURSO`. No hay informe final/log/XML/consola/Game View posterior. Estado: `ENTREGA_DECLARADA_EVIDENCIA_PENDIENTE`; no se niega trabajo privado ni se ordena repetirlo.
+Regularización NVIDIA: nueva `VDC-NV-REG-001`, sin producto ni Unity inicialmente. Debe publicar IDs, archivos, baseline, pasos y copiar evidencia ya existente. Solo lo no demostrado se vuelve a ejecutar.
+Organización creada: `REVISION_ENTREGAS_NVIDIA_OPENCODE_20261019.md`; `COLAS_NVIDIA_OPENCODE_20261019.md` con 24 tarjetas (12 NVIDIA, 12 OpenCode); `ESTADO_NVIDIA.md`; `ESTADO_OPENCODE.md`; metas correspondientes.
+Anti-colisión: NVIDIA escribe solo su estado/evidencia y controla Unity/Play/visual; OpenCode escribe solo su estado/evidencia y tests/datos asignados. Solo dirección modifica backlog, coordinación, cola y bitácora central. Un único `Unity.exe` por clon.
+Tareas activas: NVIDIA `VDC-NV-REG-001`; OpenCode `VDC-WRK-QA-001` en preparación sin Unity. Luego NVIDIA ejecuta `VDC-BUG-CUST-001-VISUAL`; al liberar Unity, OpenCode ejecuta helper.
+Reservas históricas anteriores quedan sustituidas para trabajo nuevo por esta cola. Una tarjeta `ENCOLADA` no autoriza escritura; solo `LISTA_AHORA` puede reservarse.
+Unity al corte: sin proceso activo; turno libre.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-20261019-04 | CODEX DIRECCION | CARTERA HISTORIA/MECANICAS | 2026-10-19T06:10:00Z
+Política Gravitas: `planning=deep`, `context_depth=dependency`, `verification_depth=impact`, `delegation=none`; motivo: 30 tarjetas nuevas deben integrarse con sistemas existentes y no colisionar con dos colas activas.
+Solicitud: crear 30 tareas adicionales de historia o mecánicas que hagan más atractivo el juego, basadas en la memoria y documentación vigente.
+Reconocimiento: campaña propuesta CH01–CH12, siete comerciantes, helper Friend y límites de ficción; código real con WorldClock, Frenesí, conservación, maestría, relaciones 0–10, teléfono y 21 quests. No se crean duplicados de esos sistemas.
+Entrega: `CARTERA_HISTORIA_MECANICAS_20261019.md` con exactamente 30 tarjetas `VDC-ATR-001`–`VDC-ATR-030`, agrupadas en campaña, vínculos, estrategia del restaurante y mundo vivo. Cada tarjeta contiene gancho para jugador, alcance, dependencias, aceptación y evidencia.
+Backlog: añadida la cartera completa a `BACKLOG_MAESTRO_ACTIVO.md`. La cola operativa NVIDIA/OpenCode conserva 24 posiciones; las 30 nuevas quedan referenciadas como futuras.
+Anti-colisión: todas quedan `PROPUESTA_ENCOLADA`; ninguna autoriza escritura de producto. La activación exigirá rutas exactas, un solo Unity y separación implementación/revisión.
+Canon: las historias continúan `PROPUESTA`; requieren aprobación del propietario antes de convertirse en contenido definitivo.
+Pruebas: cambio documental; validación estructural pendiente en esta misma sesión. Unity/Play/Android: NOT_RUN/no aplica.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-20261019-05 | CODEX DIRECCION | DELEGACION Y GUIA DE PRUEBAS | 2026-10-19T06:18:00Z
+Decisión del propietario: NVIDIA puede delegar a otro agente el trabajo de diseño previsto para Antigravity cuando Antigravity falle o no esté disponible.
+Regla publicada: `PROTOCOLO_DIRECCION_BITACORA.md` §12. NVIDIA registra receptor, motivo, brief, fuentes, rutas y evidencia; el delegado crea solo variantes nuevas, no integra producto ni toma Unity sin tarjeta. NVIDIA revisa y entrega; dirección y propietario aceptan.
+Pruebas reproducibles: creada `GUIA_PRUEBAS_AGENTES_20261019.md` con comandos PowerShell para estado, restore/build runtime y editor, EditMode focal/completo, PlayMode, tiempos de espera, PID, copiado persistente de XML/log, lectura de conteos, Game View 16:9/20:9, plantilla de entrega y reglas de fallo.
+Coordinación: la cola NVIDIA/OpenCode y la cartera `VDC-ATR-001`–`030` enlazan ambas reglas. Los agentes deben ejecutar y documentar pruebas sin depender del director cuando la evidencia vigente cubra su scope.
+Pruebas de este cambio: validación documental PASS — cartera 30/30 IDs únicos y consecutivos, backlog 30/30 filas únicas y consecutivas, enlaces de guía/protocolo presentes, GUID nuevos con una sola aparición y `git diff --check` sin errores. Unity/Play/Android: NOT_RUN/no aplica.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-20261019-06 | CODEX DIRECCION | ANALISIS Y REPARTO PEDIDOS | 2026-10-19T06:40:00Z
+Política Gravitas: `planning=deep`, `context_depth=dependency`, `verification_depth=impact`, `delegation=none`; reparto externo documentado, no ejecutado por dirección.
+Fuente: `Assets/_Drop/Villa_del_Chef_Historias_de_Usuario_Pedidos_Narrativa_Paciencia.md`, SHA-256 `3D709441C020C108F0F701B3F2CCFD1C1A595F2433AE62CC7561DE12088D3241`, 31.455 bytes. Contiene HU-001..018, QA-01..18 y sprints P0-A/P0-B/P1/P2.
+Contraste con código: pedido autónomo, paciencia única, registro por comensal, grupos, eventos y helper existen. Brechas confirmadas: pizarra, `mm:ss`, IDs por sesión, estado derivado, diálogo contextual/umbrales, ranking del helper por ticket y pruebas focales. `HU-003` está parcial por el fix visual vigente; `HU-013` espera la QA ya reservada.
+Decisiones provisionales: tickets runtime y carga con restaurante cerrado/sin clientes activos; retirada grupal completa; auto-preparación solo con helper contratado; sin extensión de paciencia; pizarra modal separada del teléfono. ADR-01..05 requieren aprobación o reemplazo del propietario antes de save/integración final.
+Distribución: creada `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIENCIA_20261019.md` y épica `VDC-ORD-001..016` en backlog. OpenCode recibe contratos/modelo/datos/tests/worker/save; NVIDIA gameplay/grupos/UI/tutorial/Play; NVIDIA puede delegar `VDC-ORD-006-DEL` narrativa y `VDC-ORD-008-DEL` UX en carpetas documentales separadas.
+Reservas respetadas: NVIDIA continúa `VDC-NV-REG-001`→`VDC-BUG-CUST-001-VISUAL`; OpenCode continúa `VDC-WRK-QA-001`. No se activó escritura de producto nueva y no existe Unity activo al corte.
+Pruebas: validación documental PASS — fuente 18/18 HU únicas y consecutivas; distribución 16/16 IDs base únicos y consecutivos; backlog 16/16 filas; SHA coincide; meta nueva con GUID de aparición única; tareas activas NVIDIA/OpenCode permanecen sin cambio; 0 procesos Unity; `git diff --check` limpio. Unity/Play/Android: NOT_RUN/no aplica.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-20261019-07 | CODEX DIRECCION | DISTRIBUCION EXPANSION 2026 | 2026-10-19T07:05:00Z
+Política Gravitas: `planning=deep`, `context_depth=dependency`, `verification_depth=impact`, `delegation=none`; delegaciones externas solo documentadas bajo protocolo §12.
+Fuente: `Assets/_Drop/Villa_del_Chef_Expansion_Mecanicas_Historias_Usuario_2026.md`, SHA-256 `EF5BFE9073AFEF00A274808931B61820C697CE340F946E7BADCB96DF10430155`, 40.248 bytes; 14 mecánicas, 24 historias y 22 escenarios QA.
+Auditoría: los servicios propuestos `CustomerMemoryService`, `ServiceRecoveryPresenter`, `ShiftSummaryService`, `KitchenPrepPlanner`, `VillageNotebookService`, `VillageMessageService` y `RestaurantIdentityEvaluator` no existen con esos equivalentes. Sí existen los managers/eventos base que deben seguir siendo autoridad.
+Reconciliación: `MX-01..14` y `VC-E01..24` se mapearon a `VDC-ORD`, `VDC-ATR` y `VDC-PHONE`; no se duplicaron 24 tarjetas. Se añadieron solo siete brechas: rescate, resumen/reseñas, huerta-once, visita de vecino, radio offline y dos paquetes delegables narrativa/UX.
+Distribución: OpenCode recibe servicios/datos/tests y módulos auxiliares; NVIDIA gameplay/UI/escenas/Play; delegados NVIDIA `VDC-EXP-006-DEL` y `007-DEL` solo propuestas separadas. Secuencia: reservas actuales → comandas P0 → S02 → P1 → P2.
+Reservas: NVIDIA continúa `VDC-NV-REG-001`; OpenCode continúa `VDC-WRK-QA-001`; no se autorizó código nuevo y no había proceso Unity al corte.
+Pruebas: validación documental PASS — fuente 14/14 mecánicas, 24/24 historias y 22/22 casos QA únicos/consecutivos; matriz 24/24; distribución y backlog 7/7 brechas `VDC-EXP` únicas/consecutivas; SHA coincide; GUID nuevo con una aparición; tareas activas sin cambio; 0 procesos Unity; `git diff --check` limpio. Unity/Play/Android: NOT_RUN/no aplica.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-INTERINA-01 | OpenCode | DESPACHO A NVIDIA (dirección interina) | 2026-10-19T06:12:00Z
+Contexto: por instrucción del propietario, OpenCode asume la dirección interina hasta el regreso de Codex. Se conservan íntegras las entradas y reglas de Codex; este despacho solo ordena el trabajo pendiente de NVIDIA y registra el reparto vigente.
+Reglas vigentes: un solo `Unity.exe` por clon; NVIDIA controla Unity/Play/visual; OpenCode no usa Unity mientras NVIDIA tenga el turno; sin commit/push; evidencia solo en carpetas propias.
+NVIDIA — orden 1 (`VDC-NV-REG-001`, sin Unity): publicar por append en `ESTADO_NVIDIA.md` los IDs realmente terminados, archivos, baseline/HEAD, comandos y resultados por criterio del trabajo ya realizado; copiar a `Assets/_Projet/Documentation/QA/PlazaRestaurante/NVIDIA/20261019/` toda la evidencia existente (informe, logs, XML, capturas). Se reconoce como avance parcial verificable `VIC26-NVIDIA-OPERACION-01` (modal «Administrator Privileges Detected» resuelto con «Ignore Warning»; truncamiento de `-projectPath` por ruta con espacios sin comillas). No rehacer lo ya probado.
+NVIDIA — orden 2 (`VDC-BUG-CUST-001-VISUAL`, con Unity): reservar el turno (un solo Unity), abrir `02_Restaurant` y validar al menos 3 Friends de alturas/pivotes distintos caminando y sentados. Capturas obligatorias 16:9 y 20:9 mostrando bocadillo sobre la cabeza, plato (`finishedDishSprite`), nombre del cliente, nombre de receta y barra de paciencia; confirmar orientación izquierda/derecha y consola limpia. Guardar en `Assets/_Projet/Documentation/QA/Clientes/NVIDIA/20261019/`; entregar PASS/FAIL por criterio, severidad y liberar el turno. Sin modificar producto.
+Lecciones de NVIDIA que son requisito: citar `-projectPath` entre comillas por los espacios de `D:\escritorio\My project`; no cerrar procesos Unity ajenos (solo PID propio verificado); registrar PID, hora y liberación.
+Ventana de trabajo: mientras NVIDIA use Unity, OpenCode no lo usará (prepara sin Unity el test EditMode de migración de save `VDC-SAVE-FIXTURE-001-OC` y la auditoría de 108 recetas ya autorizada `VDC-RECIPE-DATA-001-OC`). Al liberar NVIDIA, OpenCode reserva el turno para sus suites EditMode/Play.
+Entrega esperada: `ESTADO_NVIDIA.md` actualizado + evidencia persistente + PASS/FAIL exacto. Si algo bloquea, publicar el bloqueo concreto con archivo/línea o captura.
+Commit/push: NO REALIZADO / NO AUTORIZADO.

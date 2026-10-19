@@ -1,0 +1,150 @@
+Assets/_Projet/Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md.meta:5: trailing whitespace.
++  userData: 
+Assets/_Projet/Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md.meta:6: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Documentation/QA/Narrativa/GUIA_QA_NARRATIVA_FASES345_20261019.md.meta:7: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Documentation/QA/PlazaRestaurante/OpenCode.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Documentation/QA/PlazaRestaurante/OpenCode.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Documentation/QA/PlazaRestaurante/OpenCode.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Documentation/QA/PlazaRestaurante/OpenCode/GUIA_QA_AYUDANTE_COCINA_AUTONOMA_20261019.md.meta:5: trailing whitespace.
++  userData: 
+Assets/_Projet/Documentation/QA/PlazaRestaurante/OpenCode/GUIA_QA_AYUDANTE_COCINA_AUTONOMA_20261019.md.meta:6: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Documentation/QA/PlazaRestaurante/OpenCode/GUIA_QA_AYUDANTE_COCINA_AUTONOMA_20261019.md.meta:7: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_amelia_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_amelia_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_amelia_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_amelia_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_amelia_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_amelia_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_amelia_03.asset:20: trailing whitespace.
++  targetID: 
+Assets/_Projet/Resources/Quests/quest_amelia_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_amelia_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_amelia_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_bruno_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_bruno_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_bruno_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_bruno_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_bruno_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_bruno_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_bruno_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_bruno_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_bruno_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_elena_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_elena_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_elena_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_elena_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_elena_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_elena_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_elena_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_elena_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_elena_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_lucas_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_lucas_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_lucas_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_lucas_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_lucas_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_lucas_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_lucas_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_lucas_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_lucas_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_marina_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_marina_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_marina_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_marina_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_marina_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_marina_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_marina_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_marina_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_marina_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_sofia_01.asset:20: trailing whitespace.
++  targetID: 
+Assets/_Projet/Resources/Quests/quest_sofia_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_sofia_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_sofia_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_sofia_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_sofia_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_sofia_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_sofia_03.asset:20: trailing whitespace.
++  targetID: 
+Assets/_Projet/Resources/Quests/quest_sofia_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_sofia_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_sofia_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_tomas_01.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_tomas_01.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_tomas_01.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_tomas_02.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_tomas_02.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_tomas_02.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
+Assets/_Projet/Resources/Quests/quest_tomas_03.asset.meta:6: trailing whitespace.
++  userData: 
+Assets/_Projet/Resources/Quests/quest_tomas_03.asset.meta:7: trailing whitespace.
++  assetBundleName: 
+Assets/_Projet/Resources/Quests/quest_tomas_03.asset.meta:8: trailing whitespace.
++  assetBundleVariant: 
