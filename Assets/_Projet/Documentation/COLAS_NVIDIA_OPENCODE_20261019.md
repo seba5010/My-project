@@ -63,9 +63,9 @@
 4. La pizarra de `VDC-ORD-010-NV` queda aceptada técnicamente; su revisión visual se integra en `VDC-ORD-016` para evitar otra implementación paralela.
 5. NVIDIA completa `VDC-NV-REG-001` documentalmente; su revisión informada sigue sin evidencia local visible.
 6. Dirección revisa cada entrega antes de activar correcciones o integración adicional.
-7. Auditorías `VDC-CLEAN-AUDIT-001-OC` y `VDC-RELEASE-CONFIG-001-OC` aceptadas; `VDC-CLEAN-001` y `VDC-BUILD-002` siguen abiertos porque auditar no equivale a limpiar ni configurar release.
-7. Los diseños `VDC-ORD-006-DEL` y `VDC-ORD-008-DEL` siguen pendientes de revisión de dirección/propietario, sin tocar producto.
-8. Tras la cadena P0 de pedidos se retoman cocina, servicio, grupos y construcción según la cola principal.
+7. Auditorías `VDC-CLEAN-AUDIT-001-OC` y `VDC-RELEASE-CONFIG-001-OC` aceptadas. `VDC-CLEAN-001` cierra como `ACEPTADA_TECNICA` por autorización del propietario (2026-10-20); la limpieza física queda separada en `VDC-CLEAN-002` `POR_TOMAR`. `VDC-BUILD-002` sigue abierto: auditar no equivale a configurar release.
+8. Los diseños `VDC-ORD-006-DEL` y `VDC-ORD-008-DEL` siguen pendientes de revisión de dirección/propietario, sin tocar producto.
+9. Tras la cadena P0 de pedidos se retoman cocina, servicio, grupos y construcción según la cola principal.
 
 ### Cierres directos de dirección — comandas
 

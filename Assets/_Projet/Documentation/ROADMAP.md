@@ -59,7 +59,7 @@ Leyenda:
 >
 > ### Pendientes reales que este roadmap no puede cerrar
 >
-> `VDC-G1-001` (E2E real), `VDC-ANDROID-001` (dispositivo físico), `VDC-CITY-001/002` (cuadra y plaza), `VDC-ART-CW02-001` (arte patrimonial), `VDC-QA-AMBIENT-001` (59 pruebas ambientales), `VDC-UI-001` (snapshots 16:9/20:9), `VDC-BUILD-001`, `VDC-VENDOR-001`, `VDC-ORD-016`, `VDC-CLEAN-001` y el resto de la Ola 2–4 del backlog. `VDC-DOC-001`, `VDC-ORD-005` y `VDC-ORD-010` tienen cierre técnico, pero no sustituyen las validaciones visuales/E2E citadas.
+> `VDC-G1-001` (E2E real), `VDC-ANDROID-001` (dispositivo físico), `VDC-CITY-001/002` (cuadra y plaza), `VDC-ART-CW02-001` (arte patrimonial), `VDC-QA-AMBIENT-001` (59 pruebas ambientales), `VDC-UI-001` (snapshots 16:9/20:9), `VDC-BUILD-001`, `VDC-VENDOR-001`, `VDC-ORD-016`, `VDC-CLEAN-002` (limpieza) y el resto de la Ola 2–4 del backlog. `VDC-DOC-001`, `VDC-ORD-005` y `VDC-ORD-010` tienen cierre técnico, pero no sustituyen las validaciones visuales/E2E citadas.
 >
 > **Veredicto documental:** `IMPLEMENTADO` amplio y `PROBADO` en compilación + EditMode; `NOT_RUN` en Play Mode E2E, Android y pruebas ambientales; `PENDIENTE_VISUAL` en UI y patrimonio. **No es un release ni un juego terminado.**
 

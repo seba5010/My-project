@@ -73,7 +73,7 @@ La congelación no impide lectura o QA. Toda ampliación de scope se registra an
 
 - Un agente toma una sola tarjeta ejecutable a la vez.
 - El agente registra reserva antes de escribir y entrega después de probar.
-- Solo el director cambia estados en el backlog maestro.
+- Solo el director cambia estados en el backlog maestro por defecto. Un agente puede hacerlo si el director/propietario lo autoriza expresamente y la autorización queda registrada en `AI_SESSION_LOG.md`; la autorización no permite autoaceptar release 1.0.
 - `IMPLEMENTADO` no equivale a `PROBADO`; `PLAYMODE_PASS` no equivale a `DEVICE_PASS`.
 - Toda prueba debe corresponder al código posterior al último cambio relevante.
 - Arte nuevo o corregido requiere comparación visual; no se aprueba por conteo de colores ni por compilación.

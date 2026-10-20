@@ -4,7 +4,7 @@ Este protocolo gobierna el trabajo de Codex, NVIDIA, Antigravity, OpenCode y cua
 
 ## 1. Propiedad de los documentos
 
-- El director es el único que modifica `BACKLOG_MAESTRO_ACTIVO.md` y el resumen de `COORDINACION_ACTUAL.md`.
+- El director es el único que modifica por defecto `BACKLOG_MAESTRO_ACTIVO.md` y el resumen de `COORDINACION_ACTUAL.md`. Un agente puede actualizar el estado de una tarjeta si el director/propietario lo autoriza expresamente y la autorización queda registrada en `AI_SESSION_LOG.md`.
 - En trabajo paralelo, NVIDIA registra solo en `ESTADO_NVIDIA.md` y OpenCode solo en `ESTADO_OPENCODE.md`; el director consolida revisiones y estados en `AI_SESSION_LOG.md`.
 - Un agente sin bitácora exclusiva asignada usa append en `AI_SESSION_LOG.md`, nunca reescritura.
 - Ningún agente reescribe o elimina entradas ajenas de bitácora.
@@ -21,18 +21,24 @@ Este protocolo gobierna el trabajo de Codex, NVIDIA, Antigravity, OpenCode y cua
 7. Verificar de menor a mayor: estructura, compilación, tests focales, regresión vecina, Play Mode, visual y dispositivo si aplica.
 8. Añadir entrada `ENTREGA_PARA_REVISION`, liberar rutas y señalar todo límite.
 9. El director o QA independiente repite la evidencia y decide `ACEPTADA`, `DEVUELTA` o `BLOQUEADA`.
-10. Commit/push solo después de revisión visual y autorización expresa del propietario.
+10. **Continuidad por caída de IA:** si el agente original se cae o no puede cerrar, y el director/propietario lo autoriza expresamente, el agente de relevo puede actualizar el estado a `ENTREGADA_PARA_REVISION`, `ACEPTADA_TECNICA` o al estado autorizado, dejando evidencia y límites en `AI_SESSION_LOG.md`. No puede declarar `ACEPTADA` plena ni cerrar release 1.0 sin revisión del director.
+11. Commit/push solo después de revisión visual y autorización expresa del propietario.
 
 ## 3. Estados y significado
 
 | Estado | Uso |
 |---|---|
-| `RESERVA` | El agente tomó la tarea y declara rutas antes de escribir. |
+| `POR_TOMAR` | Tarjeta disponible, sin reserva vigente. |
+| `RESERVADA` | El agente tomó la tarea y declara rutas antes de escribir. |
 | `EN_IMPLEMENTACION` | Existe trabajo en curso; las rutas continúan bloqueadas para otros agentes. |
-| `ENTREGA_PARA_REVISION` | El agente terminó su alcance, adjuntó evidencia y liberó rutas. No significa aceptada. |
+| `ENTREGADA_PARA_REVISION` | El agente terminó su alcance, adjuntó evidencia y liberó rutas. No significa aceptada. |
+| `ACEPTADA_TECNICA` | El director aceptó la evidencia técnica de una tarjeta, pero puede quedar un alcance separado pendiente (visual, dispositivo o release). No equivale a `ACEPTADA` plena. |
 | `ACEPTADA` | El director verificó criterios con evidencia posterior al cambio. |
 | `DEVUELTA` | Falla concreta; se indica criterio y evidencia que debe corregirse. |
 | `BLOQUEADA` | Dependencia externa o decisión del propietario impide avanzar. |
+| `DESCARTADA_DE_1_0` | Excluida explícitamente del alcance de 1.0 por decisión del director. |
+
+> `ENTREGA_PARA_REVISION` se usa como nombre del acto de entrega en la bitácora; el estado canónico es `ENTREGADA_PARA_REVISION`.
 
 Quedan prohibidos como estado final aislado: `LISTO`, `COMPLETO`, `100%`, `FUNCIONA` o `VERIFICADO` sin contexto de prueba.
 
@@ -78,7 +84,7 @@ Criterios: PASS/FAIL/NOT_RUN por cada aceptación.
 Regresiones: encontradas o no observadas dentro del alcance.
 Veredicto: ACEPTADA / DEVUELTA / BLOQUEADA.
 Motivo: evidencia concreta.
-Backlog: cambio de estado realizado por dirección.
+Backlog: cambio de estado realizado por dirección o por agente con autorización expresa registrada.
 ```
 
 ## 7. Reservas y concurrencia

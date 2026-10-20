@@ -4196,3 +4196,14 @@ Deriva posterior al corte de limpieza: apareció `creado/`, build Windows fuera 
 Estado técnico UI previo también consolidado: `VDC-ORD-005-NV` y `VDC-ORD-010-NV` pasan a `ACEPTADA_TECNICA` por sus pruebas de contador/pool/presentación/responsive; snapshots finales y recorrido Play siguen en `VDC-UI-001`/`VDC-ORD-016`.
 
 Git: dirección no ejecutó commit ni push. Se observó `HEAD == origin/main == b4a370d4`; los commits ya existían antes de esta revisión y no se atribuyen a Codex.
+
+### VDC-BACKLOG-STATUS-001 | OpenCode | AUTORIZACION_DIRECTOR | 2026-10-20T04:40:00Z
+Autorización: el propietario/director autorizó expresamente a OpenCode a actualizar los estados del backlog cuando una IA se caiga o no pueda cerrar su entrega, para evitar tarjetas huérfanas. La regla absoluta anterior queda reemplazada por la regla de continuidad registrada en `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md` y `DIRECCION_PROYECTO_ACTUAL.md`.
+
+Cambios: `VDC-CLEAN-001` pasa a `ACEPTADA_TECNICA` (auditoría cerrada); la limpieza física, los 10 temporales, las dos escenas TestVicuna rotas y `creado/` se separan en `VDC-CLEAN-002` `POR_TOMAR`. No se borró ni movió ningún archivo. Se verifican sin degradación `VDC-DOC-001` `ACEPTADA_TECNICA`, `VDC-RELEASE-CONFIG-001-OC` `ACEPTADA` y `VDC-BUILD-WIN64-001` `ACEPTADA_TECNICA`.
+
+Límites: la autorización cubre estados y documentación; no autoriza limpieza física, commit/push ni declarar release 1.0. `VDC-CLEAN-002` requiere autorización expresa y commit selectivo. No se tocaron código, escenas, prefabs, ScriptableObjects ni arte.
+
+Evidencia: `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md`, `DIRECCION_PROYECTO_ACTUAL.md`, `COLAS_NVIDIA_OPENCODE_20261019.md`, `ROADMAP.md` y el consolidado existente `TAREAS_PENDIENTES_CONSOLIDADAS_20261020.md` (sin seguimiento al corte).
+
+Git: HEAD `c2e8412d`, commit y `creado/` del propietario, no de esta sesión. Sin commit/push.

@@ -1,12 +1,18 @@
 # Backlog maestro activo de Villa del Chef
 
-**Corte:** 19 de octubre de 2026  
-**Autoridad de estado:** director del proyecto  
-**Regla:** ningún agente cambia el estado de una tarjeta por su cuenta; entrega evidencia en `AI_SESSION_LOG.md` y el director acepta, devuelve o bloquea.
+**Corte:** 19 de octubre de 2026 (norma de continuidad actualizada el 20 de octubre de 2026)
+
+**Autoridad de estado:** director del proyecto
+
+**Regla vigente:** la regla absoluta “ningún agente cambia el estado por su cuenta” queda reemplazada por una regla de continuidad. Un agente puede actualizar el estado de una tarjeta cuando exista evidencia de cierre en `AI_SESSION_LOG.md` y la tarjeta haya quedado huérfana por la caída de otra IA o el director/propietario lo autorice expresamente. El cambio debe registrar alcance, límites y evidencia. `ACEPTADA` plena y el cierre de release 1.0 siguen requiriendo revisión del director.
+
+> **Autorización registrada (2026-10-20):** el propietario/director autorizó a OpenCode a actualizar los estados del backlog cuando una IA se caiga o no pueda cerrar su entrega, para evitar tarjetas huérfanas. Evidencia: `AI_SESSION_LOG.md` → `VDC-BACKLOG-STATUS-001`. Esta autorización no permite autoaceptar release 1.0, hacer commit/push ni borrar evidencia.
 
 ## Estados permitidos
 
-`POR_TOMAR`, `RESERVADA`, `EN_IMPLEMENTACION`, `ENTREGADA_PARA_REVISION`, `DEVUELTA`, `ACEPTADA`, `BLOQUEADA`, `DESCARTADA_DE_1_0`.
+`POR_TOMAR`, `RESERVADA`, `EN_IMPLEMENTACION`, `ENTREGADA_PARA_REVISION`, `ACEPTADA_TECNICA`, `DEVUELTA`, `ACEPTADA`, `BLOQUEADA`, `DESCARTADA_DE_1_0`.
+
+> `ENTREGA_PARA_REVISION` se usa en la bitácora como nombre del acto de entrega; el estado canónico del backlog es `ENTREGADA_PARA_REVISION`.
 
 ## Ola 0 — Integración y verdad del repositorio
 
@@ -18,7 +24,8 @@ Estas tareas bloquean nuevas modificaciones sobre narrativa, guardado, helper y 
 | `VDC-NV-REG-001` | P0 | `POR_TOMAR` | NVIDIA | — | Regularizar la finalización declarada por el propietario: IDs ejecutados, archivos, baseline, pasos, logs y capturas persistentes. No rehacer ni modificar producto; primero documentar lo ya realizado. |
 | `VDC-QA-AMBIENT-001` | P0 | `POR_TOMAR` | QA personajes | `VDC-INT-QA-001` | Ejecutar las 59 pruebas ambientales y revisar Belial/Friends con tiras QA. Aceptación: 59/59 o fallos exactos; pies, identidad, orientación y línea de suelo documentados. |
 | `VDC-DOC-001` | P0 | `ACEPTADA_TECNICA` | archivista | `VDC-INT-QA-001` | Reconciliación aditiva verificada: cuatro documentos, +215/−0, evidencia vigente y afirmaciones históricas acotadas. E2E, Android, ambiental y visual siguen explícitamente `NOT_RUN`/pendientes. Evidencia en `Documentation/QA/Docs/Agente-DOC/20261020/`. |
-| `VDC-CLEAN-001` | P0 | `ENTREGADA_PARA_REVISION` | integrador | `VDC-INT-QA-001` | Auditoría aceptada, limpieza real pendiente: al corte 10.878 `.meta`, 0 faltantes/huérfanos/duplicados/malformados y 10 temporales clasificados, pero `CustomerController_snippet.txt`, `02_Restaurant.unity.bak` y dos escenas TestVicuna rotas aún requieren decisión. Después del corte apareció `creado/` con otro build de 426 archivos no ignorado. No eliminar sin revisión. |
+| `VDC-CLEAN-001` | P0 | `ACEPTADA_TECNICA` | integrador | `VDC-INT-QA-001` | Auditoría cerrada por autorización del propietario (2026-10-20): 10.878 `.meta`, 0 faltantes/huérfanos/duplicados/malformados y 10 temporales clasificados. La limpieza física, la decisión sobre `CustomerController_snippet.txt`, `02_Restaurant.unity.bak`, las dos escenas TestVicuna rotas y `creado/` (263 archivos de build ya versionados en `c2e8412d`) se separan en `VDC-CLEAN-002`. No se borró nada. |
+| `VDC-CLEAN-002` | P1 | `POR_TOMAR` | integrador | `VDC-CLEAN-001` | Limpieza reversible autorizada: decidir y ejecutar en lotes con commit selectivo los 10 temporales, las dos escenas TestVicuna rotas y `creado/`; preservar `.meta`, GUIDs y evidencia. No borrar sin autorización expresa. |
 
 ## Ola 1 — Puerta G1 Primer servicio completo
 
