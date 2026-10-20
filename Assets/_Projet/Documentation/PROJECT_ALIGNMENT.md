@@ -9,6 +9,50 @@
 
 ---
 
+> ## Corte 2026-10-20 — Addendum de reconciliación (VDC-DOC-001)
+>
+> **Naturaleza:** addendum aditivo. La matriz y el resumen de calidad siguientes son fotografías históricas de Fase 7.0.4 / 7.UI; no se borraron ni reescribieron. Este bloque fija la lectura vigente y señala las filas que ya no describen el repositorio.
+>
+> **Baseline:** `main`, HEAD `b4a370d4` (2026-10-20 00:17 -03), worktree con evidencia de build/QA sin commitear al abrir la tarjeta.
+>
+> ### Evidencia vigente
+>
+> | Hecho | Resultado | Fuente |
+> |---|---|---|
+> | Build Windows x64 | `Succeeded`; 0 errores; 7 warnings; 426 archivos; 841.267.346 bytes; `Development Build` | `Logs/QA_Build_20261020/Build_Status_Final.json`; `QA/Build/Windows_20261020/build_summary.json` |
+> | EditMode completo | 117/117 PASS; 0 failed; 0 skipped | `Logs/QA_Build_20261020/EditMode_Status.json` |
+> | Arranque del `.exe` | `00_Boot` → `01_MainMenu` PASS; `Player.log` sin excepciones | `QA/Build/Windows_20261020/` |
+> | Play Mode E2E | `NOT_RUN` | `VDC-G1-001` |
+> | Android físico | `NOT_RUN` | `VDC-ANDROID-001` |
+> | 59 pruebas ambientales | `NOT_RUN` | `VDC-QA-AMBIENT-001` |
+>
+> ### Correcciones a filas y totales de este documento
+>
+> | Fila / sección | Afirmación histórica | Estado verificado 2026-10-20 | Disposición |
+> |---|---|---|---|
+> | Elenco Social (fila 1) | "19 Friends" | 29 carpetas en `Art/Characters/Friends` y 36 `CharacterSO` en `Resources/Characters`; la elegibilidad no está certificada | No fijar 19 como total vigente; el conteo lo certifica `VDC-QA-AMBIENT-001` |
+> | Customer Parties | `[DESIGN FUTURE]` | `CustomerPartyController` y `Table.maxDinersCapacity` implementados; 10 pruebas de grupo dentro de los 117; `VDC-ORD-011-NV` `ACEPTADA_TECNICA` | Leer como `IMPLEMENTADO`; Play visual en `VDC-ORD-016` |
+> | Catálogo de 50 recetas | `[DESIGN FUTURE]` con "12 recetas base" | 108 `RecipeSO` auditados (0 errores, 33 advertencias, 31 informativos) | 50 y 12 son históricos; el catálogo vigente es 108 |
+> | Dominio de recetas | `[DESIGN FUTURE]` | `RecipeMasteryManager` existe y la maestría está integrada | `IMPLEMENTADO`; no `DESIGN FUTURE` |
+> | Milagros del Chef | `[DESIGN FUTURE]` | Correcto: no existe `MiraclesManager` ni archivo `*Miracles*` | Se mantiene `NO IMPLEMENTADO` (`VDC-MIRACLES-001`) |
+> | Reloj y franjas | `[DESIGN FUTURE]` | `WorldClockManager` existe y las 7 franjas están integradas | `IMPLEMENTADO`; no `DESIGN FUTURE` |
+> | Eventos estacionales & calendario | `[DESIGN FUTURE]` | Correcto: sin calendario, feriados ni eventos | Se mantiene pendiente (`VDC-SEASONS-001`) |
+> | Multijugador | `[DESIGN FUTURE]` | Correcto como alcance | Poslanzamiento; `DESCARTADA_DE_1_0`, no bloquea 1.0 |
+> | Resumen de calidad | "82/88", "53/59", "61/61", "100%" | Totales de suites históricas. La suite global vigente es 117/117 EditMode; la suite ambiental de 59 pruebas **no** está incluida y sigue `NOT_RUN` | No usar esos totales como estado actual |
+> | Resumen de calidad | "0 advertencias" | Los builds `dotnet` históricos daban 0/0; el build Unity 2026-10-20 reporta **7 warnings**, uno con riesgo runtime (`System.Windows.Forms.dll`) y otro de serialización (`UAC1015`) | Acotar "0 advertencias" a `dotnet build`; registrar los 7 warnings como deuda |
+>
+> ### Estados vigentes para leer esta matriz
+>
+> - `[OK — STATIC]` histórico = implementado y validado en su baseline `cd2cf893`; no equivale a prueba vigente.
+> - `IMPLEMENTADO` = el código/asset existe hoy.
+> - `PROBADO` = existe evidencia posterior al último cambio relevante (EditMode, Play Mode o dispositivo, indicando cuál).
+> - `PENDIENTE_VISUAL` = requiere captura y aprobación; no se acepta por compilación.
+> - `NOT_RUN` = no ejecutado; no se infiere PASS.
+>
+> **No se declara el juego terminado ni listo para release.** El detalle de pendientes vive en `BACKLOG_MAESTRO_ACTIVO.md` (Olas 1–4).
+
+---
+
 ### Estados Permitidos
 - `[OK — STATIC]`: Implementado en código y validado formalmente mediante compilación, pruebas estáticas o suite de tests en Editor.
 - `[OK — PLAYMODE]`: Probado y validado en sesión activa de Play Mode.
@@ -62,9 +106,12 @@
 | **Eventos Estacionales & Calendario** | GDD | N/A | `[DESIGN FUTURE]` | Asignado a **FASE 9**. |
 | **Multiplayer Cooperativo / Versus** | GDD | N/A | `[DESIGN FUTURE]` | Asignado a **FASE 10 — MULTIPLAYER & FUNCIONES SOCIALES**. |
 
+> **Nota 2026-10-20:** las filas de Customer Parties, catálogo de recetas, dominio, reloj/franjas y los totales de tests quedaron desactualizadas; ver la tabla de correcciones del addendum "Corte 2026-10-20". Milagros, calendario estacional y multijugador siguen correctamente como no implementados / poslanzamiento.
+
 ---
 
 ## 2. Resumen de Calidad de Fase 7.0.4 / 7.UI
+> **Nota 2026-10-20:** los conteos de esta sección (9/9, 20/20, 53/59, 82/88, 61/61) son snapshots de sus suites y fechas. La suite global vigente es **117/117 EditMode PASS** (`Logs/QA_Build_20261020/EditMode_Status.json`); la suite ambiental de 59 pruebas no forma parte de esa corrida y sigue `NOT_RUN` (`VDC-QA-AMBIENT-001`).
 - **Compilación C#**: 0 errores, 0 advertencias en `Assembly-CSharp` y `Assembly-CSharp-Editor` (`dotnet build`).
 - **Suite de Prólogo Dedicada (`PrologueIntegrationTest.cs`)**: 100% PASS (9/9 pruebas especializadas ejecutadas en Unity Batchmode).
 - **Suite de Integración Social (`SocialCastIntegrationTest.cs`)**: 100% PASS (20/20 suites verificadas en Unity Batchmode con Test 20 integrado a `CanEnterRestaurant`).

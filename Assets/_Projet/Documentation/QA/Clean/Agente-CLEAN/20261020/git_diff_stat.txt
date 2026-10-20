@@ -1,0 +1,9 @@
+warning: in the working copy of 'Assets/_Projet/Documentation/AI_SESSION_LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/_Projet/Documentation/DIRECCION_PROYECTO_ACTUAL.md', LF will be replaced by CRLF the next time Git touches it
+ Assets/_Projet/Documentation/AI_SESSION_LOG.md     | 30 +++++++++++
+ .../Documentation/DIRECCION_PROYECTO_ACTUAL.md     |  2 +-
+ Assets/_Projet/Documentation/KNOWN_ISSUES.md       | 55 +++++++++++++++++++
+ .../Documentation/MATRIZ_TRAZABILIDAD_GRAVITAS.md  | 52 ++++++++++++++++++
+ Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md  | 47 +++++++++++++++++
+ Assets/_Projet/Documentation/ROADMAP.md            | 61 ++++++++++++++++++++++
+ 6 files changed, 246 insertions(+), 1 deletion(-)

@@ -7,6 +7,52 @@
 
 ---
 
+> ## Corte 2026-10-20 — Addendum de trazabilidad (VDC-DOC-001)
+>
+> **Naturaleza:** addendum aditivo. El baseline `cd2cf893` / `feature/gravitas-full-integration` y las matrices A01–A20, C01–C60 y T01–T33 son históricos; no se borraron ni reescribieron. Este bloque fija qué sigue siendo válido, qué quedó obsoleto y qué no se re-ejecutó.
+>
+> **Baseline vigente:** `main`, HEAD `b4a370d4` (2026-10-20 00:17 -03), worktree con evidencia de build/QA sin commitear al abrir la tarjeta.
+>
+> ### Evidencia observada
+>
+> | Hecho | Resultado | Evidencia |
+> |---|---|---|
+> | Build Windows x64 | `Succeeded`; 0 errores; 7 warnings; 426 archivos; 841.267.346 bytes; `Development Build` | `Logs/QA_Build_20261020/Build_Status_Final.json`; `QA/Build/Windows_20261020/build_summary.json` |
+> | EditMode completo | 117/117 PASS; 0 failed; 0 skipped; 15 fixtures | `Logs/QA_Build_20261020/EditMode_Status.json` |
+> | Arranque del `.exe` | `00_Boot` → `01_MainMenu` PASS; `Player.log` sin excepciones | `QA/Build/Windows_20261020/` |
+> | Play Mode E2E | `NOT_RUN` | `VDC-G1-001` |
+> | Android físico | `NOT_RUN` | `VDC-ANDROID-001` |
+> | 59 pruebas ambientales | `NOT_RUN` | `VDC-QA-AMBIENT-001` |
+> | Auditoría de GUID | `VDC-CLEAN-001` (2026-10-20): `10.878` `.meta`, 0 faltantes, 0 huérfanos, 0 GUID duplicados, 0 malformados | `QA/Clean/Agente-CLEAN/20261020/verificacion_metas.json` |
+>
+> ### Correcciones por sección
+>
+> | Sección | Afirmación histórica | Estado verificado 2026-10-20 | Disposición |
+> |---|---|---|---|
+> | Encabezado | Baseline `cd2cf893`, rama `feature/gravitas-full-integration` | El repositorio está en `main`, HEAD `b4a370d4` | Baseline histórico; no usar para certificar el árbol actual |
+> | A01–A20 | Todos "Verificado" | No re-ejecutados en bloque. Cobertura parcial vigente: grupos 10, servicio 10, cocina 6, guardado 11, construcción 7, órdenes 9+9, teléfono 8 | "Verificado" = en su baseline; indicar suite y fecha al citarlos |
+> | Sección 3 | "Biblioteca de 50 preparaciones" | 108 `RecipeSO`; auditoría `VDC-RECIPE-DATA-001-OC`: 0 errores, 33 advertencias, 31 informativos | 50 es histórico; el catálogo vigente es 108 |
+> | C36–C40 | Clientes y grupos "Verificado" | Implementado; 10 pruebas de grupo dentro de los 117 y `VDC-ORD-011-NV` `ACEPTADA_TECNICA` | Válido como EditMode; Play visual en `VDC-ORD-016` |
+> | C51–C55 | Reloj de mundo y 7 franjas "Verificado" | `WorldClockManager` existe; **no** hay fixture de reloj en los 117 | `IMPLEMENTADO`, no re-verificado en este corte |
+> | C56–C58 | "Frenesí & Milagros ... `FrenzyManager.cs`, `MiraclesManager.cs`" | `FrenzyManager` existe. **`MiraclesManager` no existe** (0 coincidencias en código/assets) | Frenesí: implementado. Milagros: `NO IMPLEMENTADO` (`VDC-MIRACLES-001`) |
+> | C59–C60 | Versionado "v1→v2→v3" | `SaveManager.CURRENT_SAVE_VERSION = 11`; `SaveData.saveVersion = 8` por defecto | Versión obsoleta |
+> | Sección 5 | "100% de Pruebas Ejecutadas Aprobadas" | Cierto solo para EditMode vigente: 117/117. Play Mode, Android y las 59 ambientales siguen `NOT_RUN` | Acotar a "EditMode 117/117" |
+> | A20 / T31 | "59/59 suites de QA" y regresión 59/59 | Snapshots históricos. **No** son las 59 pruebas ambientales de `VDC-QA-AMBIENT-001` | No conflacionar ambos "59" |
+> | T26–T27 | `saveVersion = 5`; migración v4→v5 | Versión vigente 11; la suite `SaveMigrationEditModeTests` cubre actual/v6/v1, backup, JSON truncado y roundtrip (11/11) | 5 y v4→v5 son históricos |
+> | T33 | Integridad de GUID "total" | No re-auditada en este corte | `NOT_RUN` para el árbol actual |
+>
+> ### Regla de lectura
+>
+> - `Verificado` histórico = existía evidencia en el baseline indicado; no certifica el código posterior.
+> - `IMPLEMENTADO` = el código/asset existe hoy, sin prueba nueva.
+> - `PROBADO` = hay evidencia posterior al último cambio, indicando plataforma (EditMode, Play Mode, dispositivo).
+> - `NOT_RUN` = no ejecutado; nunca se infiere PASS.
+> - Un `Succeeded` de build no implica assets sin errores de deserialización (ver `KI-2026-10-20-13` en `KNOWN_ISSUES.md`).
+>
+> **Pendientes que esta matriz no puede cerrar:** `VDC-G1-001`, `VDC-ANDROID-001`, `VDC-QA-AMBIENT-001`, `VDC-CITY-001/002`, `VDC-ART-CW02-001`, `VDC-UI-001`, `VDC-MIRACLES-001`, `VDC-SEASONS-001`, `VDC-BUILD-002`, `VDC-LEGAL-001`, `VDC-PERF-001`, `VDC-SAVE-002`.
+
+---
+
 ## 1. Convenciones y Estados de Requisitos
 
 | Estado | Significado Técnico |
@@ -124,6 +170,8 @@ Todas las recetas implementadas en `Resources/Recipes/` con estación, ingredien
 | **C56–C58** | **Frenesí & Milagros** | Modo Frenzy gastronómico (doble velocidad y propinas) y Milagros del Chef (Enfoque, Manos Rápidas, Tiempo Lento, Servicio). | `FrenzyManager.cs`, `MiraclesManager.cs`, `HUDController.cs` | **Verificado** |
 | **C59–C60** | **Persistencia & Atomicidad** | Guardado JSON atómico `.tmp` -> validación -> backup `.bak` -> swap seguro. Versionado v1->v2->v3 y migraciones automáticas. | `SaveManager.cs`, `SaveData.cs` | **Verificado** |
 
+> **Nota 2026-10-20:** C56–C58 mezcla Frenesí (implementado) con Milagros (no implementado) y C59–C60 cita un versionado obsoleto. Ver la tabla de correcciones del addendum "Corte 2026-10-20".
+
 ---
 
 ## 5. Casos de Prueba Ejecutados y Evidencias de QA
@@ -131,6 +179,8 @@ Todas las recetas implementadas en `Resources/Recipes/` con estación, ingredien
 - **Ambiente de Pruebas**: Unity Batchmode Standalone Windows 64-bit (`-batchmode -nographics`).
 - **Suites Ejecutadas**: `QAValidationSuiteR01R13.RunAllTestsBatch` (59 tests), `SocialCastSystemTest` (20 tests), `DataValidationTool` (26 tests).
 - **Tasa de Aprobación**: **100% de Pruebas Ejecutadas Aprobadas**.
+
+> **Nota 2026-10-20:** esa tasa corresponde a las suites históricas listadas arriba. La evidencia vigente es **117/117 EditMode PASS**; Play Mode, Android y las 59 pruebas ambientales no se ejecutaron en este corte.
 
 
 ---
@@ -172,3 +222,5 @@ Todas las recetas implementadas en `Resources/Recipes/` con estación, ingredien
 | **T31** | Regresión Cero | La suite de regresión `QAValidationSuiteR01R13` mantiene 59/59 pruebas aprobadas sin conflicto. | 59/59 PASS | **Verificado** |
 | **T32** | Documentos Word | `Villa_del_Chef_GDD.docx` y `Documento Maestro` actualizados y con estructura OOXML íntegra. | Integridad validada | **Verificado** |
 | **T33** | Integridad Escenas | Escenas, prefabs y ScriptableObjects mantienen GUIDs y referencias válidas sin `Missing Scripts`.| Integridad total | **Verificado** |
+
+> **Nota 2026-10-20:** T26–T27 citan `saveVersion = 5` y la migración v4→v5, obsoletos (versión vigente 11). T31 cita la regresión histórica de 59 suites, que no equivale a las 59 pruebas ambientales pendientes. T33 no fue re-auditado en este corte. Ver addendum.

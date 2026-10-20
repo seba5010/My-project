@@ -17,8 +17,8 @@ Estas tareas bloquean nuevas modificaciones sobre narrativa, guardado, helper y 
 | `VDC-INT-QA-001` | P0 | `ACEPTADA` | integrador/QA Unity | — | Auditoría entregada por OpenCode y repetida por dirección sobre el worktree posterior a `VDC-BUG-CUST-001`: runtime/editor 0/0 y EditMode 22/22 PASS. Evidencia en bitácora y `Documentation/QA/Integracion/Agente1/20261019/`. |
 | `VDC-NV-REG-001` | P0 | `POR_TOMAR` | NVIDIA | — | Regularizar la finalización declarada por el propietario: IDs ejecutados, archivos, baseline, pasos, logs y capturas persistentes. No rehacer ni modificar producto; primero documentar lo ya realizado. |
 | `VDC-QA-AMBIENT-001` | P0 | `POR_TOMAR` | QA personajes | `VDC-INT-QA-001` | Ejecutar las 59 pruebas ambientales y revisar Belial/Friends con tiras QA. Aceptación: 59/59 o fallos exactos; pies, identidad, orientación y línea de suelo documentados. |
-| `VDC-DOC-001` | P0 | `POR_TOMAR` | archivista | `VDC-INT-QA-001` | Reconciliar `ROADMAP`, `PROJECT_ALIGNMENT`, `KNOWN_ISSUES` y trazabilidad con evidencia actual. Sin borrar historia ni mantener falsos “completo”. |
-| `VDC-CLEAN-001` | P0 | `POR_TOMAR` | integrador | `VDC-INT-QA-001` | Clasificar artefactos temporales, QA durable y assets nuevos. Aceptación: 0 temporales accidentales dentro de Assets, 0 GUID faltantes y `git status` totalmente explicado. No eliminar sin revisión. |
+| `VDC-DOC-001` | P0 | `ACEPTADA_TECNICA` | archivista | `VDC-INT-QA-001` | Reconciliación aditiva verificada: cuatro documentos, +215/−0, evidencia vigente y afirmaciones históricas acotadas. E2E, Android, ambiental y visual siguen explícitamente `NOT_RUN`/pendientes. Evidencia en `Documentation/QA/Docs/Agente-DOC/20261020/`. |
+| `VDC-CLEAN-001` | P0 | `ENTREGADA_PARA_REVISION` | integrador | `VDC-INT-QA-001` | Auditoría aceptada, limpieza real pendiente: al corte 10.878 `.meta`, 0 faltantes/huérfanos/duplicados/malformados y 10 temporales clasificados, pero `CustomerController_snippet.txt`, `02_Restaurant.unity.bak` y dos escenas TestVicuna rotas aún requieren decisión. Después del corte apareció `creado/` con otro build de 426 archivos no ignorado. No eliminar sin revisión. |
 
 ## Ola 1 — Puerta G1 Primer servicio completo
 
@@ -44,12 +44,12 @@ Fuente y distribución completa: `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIEN
 | `VDC-ORD-002-OC` | P0 | `ACEPTADA` | Codex tests | `VDC-WRK-QA-001` | Lifecycle 9/9 PASS: orden/evento únicos, pausa, timeout, plato exacto, grupo y pool. |
 | `VDC-ORD-003-OC` | P0 | `ACEPTADA` | Codex arquitectura | `VDC-ORD-002-OC` | Proyección con IDs de sesión, paciencia viva y sin persistencia/segunda autoridad; focal compartida 9/9 PASS. |
 | `VDC-ORD-004-NV` | P0 | `ACEPTADA_TECNICA` | Codex gameplay | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Pedido legal, evento/ticket único, timeout y entrega/cancelación idempotentes; Play final queda en `VDC-ORD-016`. |
-| `VDC-ORD-005-NV` | P0 | `POR_TOMAR` | NVIDIA UI cliente | `VDC-ORD-004-NV` | `mm:ss` desde `currentPatience`, pausa, limpieza de pool y ocultación al servir. |
+| `VDC-ORD-005-NV` | P0 | `ACEPTADA_TECNICA` | Codex UI cliente | `VDC-ORD-004-NV` | Contador `mm:ss`, pausa, ocultación terminal y reinicio de pool cubiertos por pruebas de presentación/narrativa. La aprobación visual final permanece en `VDC-UI-001`/`VDC-ORD-016`. |
 | `VDC-ORD-006-DEL` | P0 | `POR_TOMAR` | delegado narrativo NVIDIA | registro de delegación | Corpus es-CL authored por evento/arquetipo/receta/franja, sin tocar producto. |
 | `VDC-ORD-007-OC` | P1 | `BLOQUEADA` | OpenCode datos/runtime | `VDC-ORD-006-DEL` | SO/presentador contextual, receta exacta, anti-repeat y umbrales una vez. |
 | `VDC-ORD-008-DEL` | P0 | `POR_TOMAR` | delegado UX NVIDIA | registro de delegación | Mockups burbuja/pizarra desktop+portrait, accesibles y sin integración. |
 | `VDC-ORD-009-OC` | P0 | `ACEPTADA` | Codex estado/tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados, terminales idempotentes, paciencia refrescada y listener único; focal compartida 9/9 PASS. |
-| `VDC-ORD-010-NV` | P0 | `BLOQUEADA` | NVIDIA UI/Unity | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Pizarra responsive, contador, urgencia, grupos y selección de mesa. |
+| `VDC-ORD-010-NV` | P0 | `ACEPTADA_TECNICA` | Codex UI/Unity | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Proyección, listener único, sizing responsive, safe area, urgencia y grupos cubiertos por 12/12 pruebas de presentación; snapshots 16:9/20:9 y selección visual quedan en `VDC-UI-001`/`VDC-ORD-016`. |
 | `VDC-ORD-011-NV` | P0 | `ACEPTADA_TECNICA` | Codex parties | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Cuatro subpedidos y 100 ciclos grupos 1–4; cancelación/liberación atómica y sin tickets huérfanos. |
 | `VDC-ORD-012-OC` | P1 | `POR_TOMAR` | OpenCode workers | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking por ticket urgente/viable sin doble cocina, starvation ni zombies. |
 | `VDC-ORD-013-OC` | P0 | `BLOQUEADA` | OpenCode save | `VDC-ORD-001`, `VDC-SAVE-001` | Política de carga y legacy sin duplicar clientes, tickets, platos o pagos. |
@@ -104,6 +104,8 @@ La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_
 |---|---|---|---|---|---|
 | `VDC-PERF-001` | P1 | `POR_TOMAR` | performance QA | `VDC-G2-001` | Perfilar gama baja/media con 30 NPC, 10 estaciones y escena densa. FPS p50/p5, CPU, memoria, GC, draw calls y carga. |
 | `VDC-SAVE-002` | P1 | `POR_TOMAR` | QA adversarial | `VDC-SAVE-001` | Corte durante guardado, backup, almacenamiento limitado, pausa/reanudar y actualización. Sin pérdida no recuperable. |
+| `VDC-BUILD-WIN64-001` | P1 | `ACEPTADA_TECNICA` | build engineer | — | Build Windows x64 Development reproducible: `Succeeded`, 0 errores, 7 warnings, 426 archivos, 841.267.346 bytes; 117/117 EditMode y smoke `00_Boot`→`01_MainMenu`. No sustituye G1 ni un build Release. |
+| `VDC-RELEASE-CONFIG-001-OC` | P1 | `ACEPTADA` | auditor release | `VDC-BUILD-WIN64-001` | Auditoría de solo lectura aceptada: 28 hallazgos, identidad/IDs/iconos/firma/build Release pendientes y 1.0 correctamente declarado `NO LISTO`. |
 | `VDC-BUILD-002` | P1 | `POR_TOMAR` | build engineer | `VDC-ANDROID-001` | Completar `companyName`, identificadores, versión, iconos y build desde clon limpio. Log, hash y cero dependencia Editor-only. |
 | `VDC-LEGAL-001` | P1 | `POR_TOMAR` | archivista | `VDC-G2-001` | Manifiesto de licencias, atribuciones, consentimiento de personajes, créditos y privacidad offline; cada asset trazado o retirado. |
 | `VDC-QA-BETA-001` | P1 | `BLOQUEADA` | QA independiente | Ola 3 y hardening | Regresión completa PC + Android, nueva partida y save migrado. Cero C0/C1; C2/C3 aceptados o corregidos. |
@@ -171,12 +173,12 @@ Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída a
 | `VDC-ORD-002-OC` | Lifecycle orden (tests) | I | P0 | `ACEPTADA` | `VDC-WRK-QA-001` | 9/9 focal PASS; evidencia `QA/Orders/Codex/20261019/` |
 | `VDC-ORD-003-OC` | `OrderTicketView` / `OrderBoardService` | I | P0 | `ACEPTADA` | `VDC-ORD-002-OC` | Proyección sin 2ª autoridad, IDs de sesión y paciencia viva; 9/9 focal compartida |
 | `VDC-ORD-004-NV` | Pedido legal, evento/ticket único, timeout | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Lifecycle y consecuencias idempotentes; falta Play final `VDC-ORD-016` |
-| `VDC-ORD-005-NV` | `CustomerPatienceCountdownUI` mm:ss | I | P0 | `LISTA_PARA_TOMAR` | `VDC-ORD-004-NV` | Pausa real, sin negativos, oculta al servir, limpieza pool |
+| `VDC-ORD-005-NV` | `CustomerPatienceCountdownUI` mm:ss | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-004-NV` | Pausa real, sin negativos, oculta al servir y limpieza de pool probadas; visual final en `VDC-ORD-016` |
 | `VDC-ORD-006-DEL` | Corpus narrativo es-CL (evento/arquetipo/receta/franja) | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin tocar producto |
 | `VDC-ORD-007-OC` | Presentador diálogo contextual + anti-repeat | I | P0 | `ENCOLADA` | `VDC-ORD-006-DEL` | Receta exacta, prioridad historia→arquetipo→general, umbrales 60/30/10 1 vez |
 | `VDC-ORD-008-DEL` | Mockups burbuja/pizarra desktop+portrait accesibles | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin integración |
 | `VDC-ORD-009-OC` | Estados derivados, eventos idempotentes | I | P0 | `ACEPTADA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 9/9 focal compartida: terminales, derivación real y listener único |
-| `VDC-ORD-010-NV` | `OrderBoardUI` responsive, contador, urgencia, grupos | I | P0 | `ENCOLADA` | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Modal compacto 540×960 / 1600×900; mesa resaltable |
+| `VDC-ORD-010-NV` | `OrderBoardUI` responsive, contador, urgencia, grupos | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Responsive/proyección/listeners probados; snapshots y mesa visual en `VDC-ORD-016` |
 | `VDC-ORD-011-NV` | Grupos: 4 subpedidos, retirada atómica | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 100 ciclos 1–4 PASS; cancelación y liberación sin referencias huérfanas |
 | `VDC-ORD-012-OC` | Ranking helper por ticket urgente/viable | I | P1 | `LISTA_PARA_TOMAR` | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Sin doble cocina, starvation ni zombies |
 | `VDC-ORD-013-OC` | Política save/load tickets (ADR-01) | I | P0 | `BLOQUEADA_ADR` | `VDC-ORD-001`, `VDC-SAVE-001` | Cero duplicados clientes/tickets/platos/pagos; migración segura |

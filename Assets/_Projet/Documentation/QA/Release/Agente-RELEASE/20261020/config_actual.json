@@ -1,0 +1,456 @@
+{
+  "audit": {
+    "id": "VDC-RELEASE-CONFIG-001-OC",
+    "date": "2026-10-20",
+    "agent": "OpenCode",
+    "mode": "read-only",
+    "repoRoot": "D:/escritorio/My project",
+    "branch": "main",
+    "commit": "b4a370d4",
+    "unityVersion": "6000.6.2f1",
+    "unityRevision": "770e33f6875c",
+    "notes": [
+      "No se ejecutaron builds ni Unity.",
+      "No se modificaron ProjectSettings, Packages, codigo, escenas ni assets.",
+      "El arreglo files de Build_Status_Final.json contiene 426 entradas, no 390; la suma coincide con totalSizeBytes."
+    ]
+  },
+  "windowsBuildUnderAudit": {
+    "result": "Succeeded",
+    "platform": "StandaloneWindows64",
+    "outputPath": "D:/escritorio/My project/Builds/Windows/VillaDelChef/VillaDelChef.exe",
+    "totalSizeBytes": 841267346,
+    "totalSizeMiB": 802.28,
+    "buildTimeMs": 102967,
+    "startedAt": "2026-10-20T03:14:53.7862852Z",
+    "endedAt": "2026-10-20T03:16:36.7534187Z",
+    "warnings": 7,
+    "errors": 0,
+    "fileEntriesInReport": 426,
+    "fileEntriesInOutputTree": 426,
+    "pdbFiles": 163,
+    "pdbSizeBytes": 15246696,
+    "dllFiles": 217,
+    "dllSizeBytes": 220976536,
+    "developmentBuild": true,
+    "developmentEvidence": "Assets/_Projet/Editor/BuildWindows.cs:69 BuildOptions.Development",
+    "runtimeBackendObserved": "Mono",
+    "runtimeGraphicsApiObserved": "Direct3D 12",
+    "runtimeGraphicsApiEvidence": "Logs/QA_Build_20261020/Player.log:1,14,27",
+    "largestFiles": [
+      {
+        "path": "Builds/Windows/VillaDelChef/VillaDelChef_Data/resources.assets.resS",
+        "sizeBytes": 451172704
+      },
+      {
+        "path": "Builds/Windows/VillaDelChef/VillaDelChef_Data/resources.assets",
+        "sizeBytes": 125273164
+      },
+      {
+        "path": "Builds/Windows/VillaDelChef/UnityPlayer.dll",
+        "sizeBytes": 91162536
+      },
+      {
+        "path": "Builds/Windows/VillaDelChef/nvngx_dlss.dll",
+        "sizeBytes": 54779504
+      }
+    ]
+  },
+  "playerSettings": {
+    "companyName": "DefaultCompany",
+    "productName": "Villa del Chef",
+    "bundleVersion": "0.1.0",
+    "productGUID": "e9393016f460fba47b7054dfa26a14ef",
+    "applicationIdentifier": {
+      "Standalone": "com.DefaultCompany.2D-URP",
+      "Android": null,
+      "iPhone": null,
+      "iOS": null,
+      "effectiveAndroid": "NO_VERIFICABLE: no declarado; Unity lo derivara al compilar",
+      "effectiveIOS": "NO_VERIFICABLE: no declarado; no hay build iOS"
+    },
+    "overrideDefaultApplicationIdentifier": 1,
+    "buildNumber": {
+      "Standalone": 0,
+      "VisionOS": 0,
+      "iPhone": 0,
+      "tvOS": 0
+    },
+    "androidBundleVersionCode": 1,
+    "androidMinSdkVersion": 26,
+    "androidTargetSdkVersion": 0,
+    "androidTargetSdkVersionInterpretation": "Automatico; valor efectivo NO_VERIFICABLE sin build",
+    "androidTargetArchitectures": 2,
+    "androidTargetArchitecturesInterpretation": "ARM64",
+    "androidBuildApkPerCpuArchitecture": 0,
+    "androidMinifyRelease": 0,
+    "androidMinifyDebug": 0,
+    "androidValidateAppBundleSize": 1,
+    "androidAppBundleSizeToValidateMb": 150,
+    "androidUseCustomKeystore": 0,
+    "androidKeystoreName": "",
+    "androidKeyaliasName": "",
+    "androidForceInternetPermission": 0,
+    "androidForceSdCardPermission": 0,
+    "useCustomMainManifest": 0,
+    "useCustomLauncherManifest": 0,
+    "androidIsGame": 1,
+    "androidAppCategory": 3,
+    "androidRenderOutsideSafeArea": 1,
+    "androidPredictiveBackSupport": 0,
+    "defaultScreenOrientation": 4,
+    "allowedAutorotate": {
+      "portrait": 0,
+      "portraitUpsideDown": 0,
+      "landscapeRight": 1,
+      "landscapeLeft": 1,
+      "interpretation": "Landscape-only"
+    },
+    "iOSTargetOSVersionString": "15.0",
+    "appleDeveloperTeamID": "",
+    "appleEnableAutomaticSigning": 0,
+    "defaultScreenWidth": 1920,
+    "defaultScreenHeight": 1080,
+    "defaultIsNativeResolution": 1,
+    "fullscreenMode": 1,
+    "resizableWindow": 0,
+    "runInBackground": 0,
+    "forceSingleInstance": 0,
+    "usePlayerLog": 1,
+    "insecureHttpOption": 0,
+    "colorSpace": {
+      "value": 1,
+      "interpretation": "Linear"
+    },
+    "scriptingBackend": {
+      "raw": {
+        "Android": 1
+      },
+      "standaloneInterpretation": "Mono; sin override en scriptingBackend",
+      "androidInterpretation": "IL2CPP"
+    },
+    "apiCompatibilityLevel": 6,
+    "apiCompatibilityLevelInterpretation": ".NET Standard 2.1",
+    "apiCompatibilityLevelPerPlatform": {},
+    "managedStrippingLevel": {},
+    "managedStrippingEffective": "NO_VERIFICABLE: sin override; depende del backend y defaults de Unity",
+    "allowUnsafeCode": 0,
+    "stripEngineCode": 1,
+    "useDeterministicCompilation": 1,
+    "gcIncremental": 1,
+    "activeInputHandler": 2,
+    "activeInputHandlerInterpretation": "Both (Input Manager legacy + Input System)",
+    "preloadedAssets": [
+      {
+        "guid": "2bcd2660ca9b64942af0de543d8d7100",
+        "assetPath": "Assets/Settings/InputSystem_Actions.inputactions",
+        "type": 3
+      }
+    ],
+    "scriptingDefineSymbols": {
+      "Standalone": "SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY"
+    },
+    "projectName": "My project",
+    "templatePackageId": "com.unity.template.universal-2d@7.0.0",
+    "cloudProjectId": "57ac97a1-fcec-4e9c-98cb-9bd5d1ca5230",
+    "organizationId": "seba501090"
+  },
+  "iconsAndSplash": {
+    "defaultIcons": [],
+    "buildTargetPlatformIcons": [
+      {
+        "buildTarget": "iPhone",
+        "slots": 19,
+        "allTexturesEmpty": true
+      },
+      {
+        "buildTarget": "Android",
+        "slots": 18,
+        "allTexturesEmpty": true
+      }
+    ],
+    "androidBannerAssigned": false,
+    "showUnitySplashScreen": 1,
+    "showUnitySplashLogo": 1,
+    "splashScreenLogos": [],
+    "splashBackgroundLandscape": null,
+    "splashBackgroundPortrait": null,
+    "androidSplashScreen": null,
+    "interpretation": "Sin iconos asignados; splash Unity por defecto; sin branding propio"
+  },
+  "rendering": {
+    "graphicsApisRaw": [],
+    "graphicsApisInterpretation": "Automatico; sin lista explicita por plataforma",
+    "graphicsApiObserved": "Direct3D 12 en la maquina de QA",
+    "graphicsApiObservedEvidence": "Logs/QA_Build_20261020/Player.log:17-27",
+    "globalCustomRenderPipeline": null,
+    "urpAsset": {
+      "path": "Assets/Settings/UniversalRP.asset",
+      "guid": "681886c5eb7344803b6206f758bf0b1c",
+      "assignedInQualityLevels": [
+        "Very Low",
+        "Low",
+        "Medium",
+        "High",
+        "Very High",
+        "Ultra"
+      ]
+    },
+    "urpRenderer": {
+      "path": "Assets/Settings/Renderer2D.asset",
+      "guid": "424799608f7334c24bf367e4bbfa7f9a"
+    },
+    "urpGlobalSettings": {
+      "path": "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+      "guid": "93b439a37f63240aca3dd4e01d978a9f"
+    },
+    "urpAssetSettings": {
+      "supportsHDR": 1,
+      "msaa": 1,
+      "renderScale": 1,
+      "mainLightShadowmapResolution": 2048,
+      "shadowDistance": 50,
+      "additionalLightsPerObjectLimit": 4,
+      "useSRPBatcher": 1,
+      "supportsDynamicBatching": 0,
+      "gpuResidentDrawerMode": 0
+    }
+  },
+  "qualitySettings": {
+    "currentQualityIndex": 5,
+    "currentQualityName": "Ultra",
+    "levels": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High",
+      "Ultra"
+    ],
+    "perPlatformDefault": {
+      "Android": 2,
+      "iPhone": 2,
+      "Standalone": 5,
+      "WebGL": 3
+    },
+    "ultraHighlights": {
+      "pixelLightCount": 4,
+      "shadows": 2,
+      "shadowResolution": 2,
+      "shadowCascades": 4,
+      "antiAliasing": 0,
+      "vSyncCount": 1,
+      "lodBias": 2
+    }
+  },
+  "scenes": {
+    "editorBuildSettingsPath": "ProjectSettings/EditorBuildSettings.asset",
+    "enabledCount": 4,
+    "ordered": [
+      {
+        "index": 0,
+        "path": "Assets/_Projet/Scenes/00_Boot.unity",
+        "guid": "5b01ffa4d3f89b2499d5ae414815eb8a"
+      },
+      {
+        "index": 1,
+        "path": "Assets/_Projet/Scenes/01_MainMenu.unity",
+        "guid": "c93a5bd3738489845acf5de33c155c34"
+      },
+      {
+        "index": 2,
+        "path": "Assets/_Projet/Scenes/02_Restaurant.unity",
+        "guid": "7e8863eefe74a86489418a66fb7b3b6e"
+      },
+      {
+        "index": 3,
+        "path": "Assets/_Projet/Scenes/03_Prologue.unity",
+        "guid": "9afc514fb5f371e418dbf3219e955a15"
+      }
+    ],
+    "scriptRequiredScenes": [
+      "Assets/_Projet/Scenes/00_Boot.unity",
+      "Assets/_Projet/Scenes/01_MainMenu.unity",
+      "Assets/_Projet/Scenes/02_Restaurant.unity",
+      "Assets/_Projet/Scenes/03_Prologue.unity"
+    ],
+    "buildScript": {
+      "path": "Assets/_Projet/Editor/BuildWindows.cs",
+      "target": "StandaloneWindows64",
+      "targetGroup": "Standalone",
+      "options": "BuildOptions.Development",
+      "output": "Builds/Windows/VillaDelChef/VillaDelChef.exe",
+      "usesBuildProfiles": false
+    }
+  },
+  "buildProfiles": [
+    {
+      "path": "Assets/Settings/Build Profiles/villa chef .exe.asset",
+      "name": "villa chef .exe",
+      "buildTarget": 19,
+      "buildTargetInterpretation": "StandaloneWindows64",
+      "subtarget": 2,
+      "development": 1,
+      "connectProfiler": 0,
+      "buildWithDeepProfilingSupport": 0,
+      "buildWithCodeCoverage": 0,
+      "allowDebugging": 1,
+      "waitForManagedDebugger": 0,
+      "copyPDBFiles": 0,
+      "overrideGlobalSceneList": 0,
+      "scenes": []
+    },
+    {
+      "path": "Assets/Settings/Build Profiles/iOS.asset",
+      "name": "iOS",
+      "buildTarget": 9,
+      "buildTargetInterpretation": "iOS",
+      "subtarget": 0,
+      "development": 0,
+      "connectProfiler": 0,
+      "buildWithDeepProfilingSupport": 0,
+      "buildWithCodeCoverage": 0,
+      "allowDebugging": 0,
+      "iosXcodeBuildConfig": 1,
+      "overrideGlobalSceneList": 0,
+      "scenes": []
+    }
+  ],
+  "packages": {
+    "manifestPath": "Packages/manifest.json",
+    "packagesLockPath": "Packages/packages-lock.json",
+    "directDependencies": 60,
+    "lockedPackages": 82,
+    "experimentalOrUnstable": [
+      {
+        "name": "com.unity.pipeline",
+        "version": "0.7.0-exp.1",
+        "risk": "Experimental; sin RuntimePipelineConfig; pipeline deshabilitado en Player"
+      }
+    ],
+    "notableDirectDependencies": {
+      "com.unity.render-pipelines.universal": "17.6.0",
+      "com.unity.inputsystem": "1.20.0",
+      "com.unity.microsoft.gdk": "1.7.0",
+      "com.unity.microsoft.gdk.tools": "1.7.0",
+      "com.unity.purchasing": "5.4.4",
+      "com.unity.services.cloud-build": "2.1.0",
+      "com.unity.visualscripting": "1.9.12",
+      "com.unity.learn.iet-framework": "6.0.7",
+      "com.unity.collab-proxy": "2.13.6"
+    },
+    "usageInAssetsCode": {
+      "Unity.Services": 0,
+      "UnityEngine.Purchasing": 0,
+      "Unity.VisualScripting": 0,
+      "Unity.Microsoft": 0,
+      "Unity.Pipeline": 0,
+      "note": "Busqueda simple en Assets/**/*.cs y en escenas/prefabs; verificar antes de retirar paquetes"
+    }
+  },
+  "runtimePipeline": {
+    "configAssetFound": false,
+    "warning": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.",
+    "package": "com.unity.pipeline 0.7.0-exp.1",
+    "blocking": false
+  },
+  "warnings": [
+    {
+      "id": "W-01",
+      "code": "Pipeline",
+      "message": "No RuntimePipelineConfig asset found; pipeline disabled in Player builds",
+      "file": null,
+      "blocking": false,
+      "classification": "Paquete/config experimental"
+    },
+    {
+      "id": "W-02",
+      "code": "CS0219",
+      "message": "The variable 'interval' is assigned but its value is never used",
+      "file": "Assets/_Projet/Scripts/Cooking/MiseEnPlacePlanner.cs",
+      "line": 249,
+      "column": 34,
+      "blocking": false,
+      "classification": "Compilador/codigo muerto"
+    },
+    {
+      "id": "W-03",
+      "code": "CS0618",
+      "message": "Object.FindObjectOfType<T>() is obsolete; use FindAnyObjectByType",
+      "file": "Assets/_Projet/Scripts/UI/OrderBoardInitializer.cs",
+      "line": 24,
+      "column": 33,
+      "blocking": false,
+      "classification": "Compilador/API obsoleta"
+    },
+    {
+      "id": "W-04",
+      "code": "CS0414",
+      "message": "The field 'ChefSpecialService._hydrated' is assigned but its value is never used",
+      "file": "Assets/_Projet/Scripts/Restaurant/ChefSpecialService.cs",
+      "line": 43,
+      "column": 22,
+      "blocking": false,
+      "classification": "Compilador/campo muerto"
+    },
+    {
+      "id": "W-05",
+      "code": "CS0414",
+      "message": "The field 'RegularCustomerService._hydrated' is assigned but its value is never used",
+      "file": "Assets/_Projet/Scripts/Customers/RegularCustomerService.cs",
+      "line": 96,
+      "column": 22,
+      "blocking": false,
+      "classification": "Compilador/campo muerto"
+    },
+    {
+      "id": "W-06",
+      "code": "UAC1015",
+      "message": "Field 'metrics' is a Dictionary<string,float> but is missing [SerializeField]",
+      "file": "Assets/_Projet/Scripts/Restaurant/RestaurantIdentityEvaluator.cs",
+      "line": 34,
+      "column": 42,
+      "blocking": false,
+      "classification": "Analyzer de serializacion; riesgo de persistencia"
+    },
+    {
+      "id": "W-07",
+      "code": "Bee/PlatformSupport",
+      "message": "System.Windows.Forms.dll assembly is referenced by user code, but is not supported on current platform",
+      "file": "Library/Bee/artifacts/WinPlayerBuildProgram/ManagedStripped/System.Windows.Forms.dll",
+      "blocking": false,
+      "classification": "Plataforma/dependencia no soportada; alto riesgo Android/release"
+    }
+  ],
+  "securityAndSecrets": {
+    "keystoreFilesFound": 0,
+    "certificateFilesFound": 0,
+    "secretPatternsFoundInProjectSettings": 0,
+    "androidReleaseSigningConfigured": false,
+    "iosSigningConfigured": false,
+    "gitignoreCoversKeystore": false,
+    "cloudProjectIdIsSecret": false,
+    "organizationIdIsSecret": false,
+    "note": "No se encontraron secretos; la ausencia de keystore impide release Android. .gitignore no cubre material de firma."
+  },
+  "releaseReadiness": {
+    "windowsX64CurrentBuild": "Succeeded; Development Build; valido para QA interno, no para release",
+    "releaseOnePointZero": "NO LISTO; brechas bloqueantes de identidad, IDs, iconos, build release y Android",
+    "androidPhysical": "NO CONSTRUIDO NI PROBADO; sin APK/AAB, sin keystore, sin ID Android",
+    "backlogStatusesChanged": false
+  },
+  "notVerifiable": [
+    "ID efectivo Android/iOS: no declarado; se deriva al compilar",
+    "Permisos Android efectivos: no hay APK/AAB ni manifest fusionado",
+    "Target SDK Android efectivo: valor 0 = automatico",
+    "Nivel de managed stripping efectivo: sin override; depende del backend/defaults",
+    "API grafica en otras maquinas: lista automatica; solo D3D12 observado",
+    "Icono por defecto exacto del .exe: no extraido",
+    "Origen exacto de System.Windows.Forms: sin referencia directa en Assets/**/*.cs",
+    "Tamano AAB Android: no hay build Android",
+    "Build/firma iOS: no hay Mac/Xcode ni build",
+    "Build desde clon limpio: no hay evidencia",
+    "Uso efectivo de Build Profiles en batchmode: el script no los referencia",
+    "Aceptacion de tiendas: no hay publicacion/revision"
+  ]
+}

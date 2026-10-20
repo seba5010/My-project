@@ -1,0 +1,392 @@
+{
+  "schema": "vdc.docs.reconciliation/1.0",
+  "card": "VDC-DOC-001",
+  "title": "Reconciliación documental con evidencia 2026-10-20",
+  "generatedAt": "2026-10-20T00:36:32-03:00",
+  "status": "POR_TOMAR",
+  "baseline": {
+    "branch": "main",
+    "head": "b4a370d48c33704fe8ed43e35ea6f4b95a80e664",
+    "headShort": "b4a370d4",
+    "headDate": "2026-10-20T00:17:13-03:00",
+    "worktreeAtStart": "clean",
+    "note": "El árbol estaba limpio al abrir la tarjeta; después aparecieron cambios externos (ver externalChanges)."
+  },
+  "scope": {
+    "modifiedDocuments": [
+      "Assets/_Projet/Documentation/ROADMAP.md",
+      "Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md",
+      "Assets/_Projet/Documentation/KNOWN_ISSUES.md",
+      "Assets/_Projet/Documentation/MATRIZ_TRAZABILIDAD_GRAVITAS.md"
+    ],
+    "writeRoots": [
+      "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/"
+    ],
+    "notTouched": [
+      "código C#",
+      "escenas",
+      "prefabs",
+      "ScriptableObjects",
+      "arte",
+      "ProjectSettings",
+      "Packages",
+      "AI_SESSION_LOG.md",
+      "BACKLOG_MAESTRO_ACTIVO.md",
+      "otros documentos"
+    ],
+    "gitMutations": "none (sin add, commit, push, checkout, restore ni borrados)"
+  },
+  "evidence": {
+    "build": {
+      "buildId": "build_6e75931116e9",
+      "generatedAtUtc": "2026-10-20T03:20:31Z",
+      "unityVersion": "6000.6.2f1",
+      "target": "StandaloneWindows64",
+      "configuration": "Development + DetailedBuildReport",
+      "result": "Succeeded",
+      "totalErrors": 0,
+      "totalWarnings": 7,
+      "generatedFileCount": 426,
+      "totalSizeBytes": 841267346,
+      "buildTimeMs": 102967,
+      "executableBytes": 667136,
+      "executableLastWriteTime": "2026-10-19T23:55:20.9757891-03:00",
+      "scenes": ["00_Boot", "01_MainMenu", "02_Restaurant", "03_Prologue"],
+      "sources": [
+        "Logs/QA_Build_20261020/Build_Status_Final.json",
+        "Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json"
+      ],
+      "warnings": [
+        "Pipeline: No RuntimePipelineConfig asset found",
+        "CS0219: variable 'interval' asignada y no usada",
+        "CS0618: FindObjectOfType<T>() obsoleto",
+        "CS0414: ChefSpecialService._hydrated asignado y no usado",
+        "CS0414: RegularCustomerService._hydrated asignado y no usado",
+        "UAC1015: Dictionary<string,float> 'metrics' sin [SerializeField] en RestaurantIdentityEvaluator",
+        "System.Windows.Forms.dll referenciado por código de usuario; no soportado en Windows Player"
+      ],
+      "processRisk": "El primer build del 2026-10-20 reportó 13 errores de deserialización de assets y aun así Succeeded; se corrigieron 5 assets y el build final quedó en 0 errores."
+    },
+    "editMode": {
+      "total": 117,
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "durationSeconds": 6.52,
+      "fixtures": 15,
+      "source": "Logs/QA_Build_20261020/EditMode_Status.json",
+      "note": "No incluye las 59 pruebas ambientales de VDC-QA-AMBIENT-001."
+    },
+    "runtimeSmoke": {
+      "bootToMainMenu": "PASS",
+      "clickResult": "menu revealed",
+      "playerLogExceptions": 0,
+      "fullE2E": "PENDIENTE",
+      "p2Finding": "StartPrompt activo pero su texto no visible; el clic en pantalla revela el menú. No bloquea el build.",
+      "sources": [
+        "Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json",
+        "Logs/QA_Build_20261020/Player.log"
+      ]
+    },
+    "staticAudit": {
+      "recipeSO": 108,
+      "characterSO": 36,
+      "friendsDirectories": 29,
+      "miraclesManagerOccurrences": 0,
+      "saveManagerCURRENT_SAVE_VERSION": 11,
+      "saveDataDefaultSaveVersion": 8,
+      "friendsCountDocumented": 19,
+      "note": "El conteo de Friends elegibles no está certificado; lo debe fijar VDC-QA-AMBIENT-001."
+    }
+  },
+  "contradictions": [
+    {
+      "id": "C-01",
+      "claim": "MiraclesManager implementado y verificado",
+      "verified": "No existe MiraclesManager ni archivo *Miracles*; 0 coincidencias en código/assets (*.cs, *.asset, *.prefab, *.unity)",
+      "documents": ["ROADMAP.md#FASE-8", "MATRIZ_TRAZABILIDAD_GRAVITAS.md#C56-C58"],
+      "resolution": "NO IMPLEMENTADO; VDC-MIRACLES-001 POR_TOMAR"
+    },
+    {
+      "id": "C-02",
+      "claim": "FASE 9 completa con calendario y eventos estacionales",
+      "verified": "WorldClockManager y 7 franjas existen; calendario, feriados y eventos no",
+      "documents": ["ROADMAP.md#FASE-9"],
+      "resolution": "Reloj implementado; estaciones pendientes en VDC-SEASONS-001"
+    },
+    {
+      "id": "C-03",
+      "claim": "saveVersion 5 / CURRENT_SAVE_VERSION 4",
+      "verified": "CURRENT_SAVE_VERSION = 11; SaveData.saveVersion = 8 por defecto",
+      "documents": ["ROADMAP.md#FASE-7.2", "ROADMAP.md#FASE-8.1", "MATRIZ_TRAZABILIDAD_GRAVITAS.md#C59-C60", "MATRIZ_TRAZABILIDAD_GRAVITAS.md#T26-T27"],
+      "resolution": "Versión vigente 11; 4 y 5 históricos"
+    },
+    {
+      "id": "C-04",
+      "claim": "Catálogo de 50 recetas y 12 recetas base",
+      "verified": "108 RecipeSO en Resources/Recipes (0 errores, 33 advertencias, 31 informativos)",
+      "documents": ["ROADMAP.md#FASE-8", "PROJECT_ALIGNMENT.md", "MATRIZ_TRAZABILIDAD_GRAVITAS.md#seccion-3"],
+      "resolution": "Catálogo vigente 108; 50/12 históricos"
+    },
+    {
+      "id": "C-05",
+      "claim": "Parties, dominio de recetas y reloj como DESIGN FUTURE",
+      "verified": "CustomerPartyController, RecipeMasteryManager y WorldClockManager existen; 10 pruebas de grupo dentro de los 117",
+      "documents": ["PROJECT_ALIGNMENT.md"],
+      "resolution": "IMPLEMENTADO; Play visual en VDC-ORD-016"
+    },
+    {
+      "id": "C-06",
+      "claim": "19 Friends",
+      "verified": "29 carpetas en Art/Characters/Friends; 36 CharacterSO; elegibilidad no certificada",
+      "documents": ["ROADMAP.md#FASE-7", "PROJECT_ALIGNMENT.md"],
+      "resolution": "No fijar 19; VDC-QA-AMBIENT-001 debe certificar el roster"
+    },
+    {
+      "id": "C-07",
+      "claim": "0 advertencias",
+      "verified": "Build Unity con 7 warnings (incluye System.Windows.Forms.dll y UAC1015)",
+      "documents": ["PROJECT_ALIGNMENT.md", "KNOWN_ISSUES.md"],
+      "resolution": "Acotar a dotnet build; deuda registrada"
+    },
+    {
+      "id": "C-08",
+      "claim": "Succeeded implica build sano",
+      "verified": "El primer build tuvo 13 errores de deserialización con Succeeded",
+      "documents": ["KNOWN_ISSUES.md"],
+      "resolution": "KI-2026-10-20-13: revisar errors[]"
+    },
+    {
+      "id": "C-09",
+      "claim": "100% / 82/88 / 53/59 / 61/61 como estado actual",
+      "verified": "Snapshots históricos; suite vigente 117/117 EditMode; 59 ambientales NOT_RUN",
+      "documents": ["ROADMAP.md", "PROJECT_ALIGNMENT.md", "MATRIZ_TRAZABILIDAD_GRAVITAS.md#seccion-5"],
+      "resolution": "No usar como estado actual"
+    },
+    {
+      "id": "C-10",
+      "claim": "Baseline cd2cf893 / feature/gravitas-full-integration",
+      "verified": "main, HEAD b4a370d4",
+      "documents": ["MATRIZ_TRAZABILIDAD_GRAVITAS.md#encabezado"],
+      "resolution": "Baseline histórico; no certifica el árbol actual"
+    },
+    {
+      "id": "C-11",
+      "claim": "T33 integridad total de GUIDs",
+      "verified": "No re-auditado en este corte; última referencia 10.784 GUID únicos / 0 duplicados (2026-10-19)",
+      "documents": ["MATRIZ_TRAZABILIDAD_GRAVITAS.md#T33"],
+      "resolution": "NOT_RUN para el árbol actual"
+    },
+    {
+      "id": "C-12",
+      "claim": "Android y E2E pendientes genéricos",
+      "verified": "Siguen NOT_RUN; sin APK ni recorrido completo",
+      "documents": ["todos"],
+      "resolution": "Mantener NOT_RUN; no inferir PASS"
+    }
+  ],
+  "documents": [
+    {
+      "path": "Assets/_Projet/Documentation/ROADMAP.md",
+      "before": {
+        "sha256": "6225AB3DD6DFE9F1A027052056DAFF768356AD5C0C6F479496B3DE11E72D93E0",
+        "lines": 332,
+        "bytes": 41805,
+        "encoding": "UTF-8 sin BOM",
+        "eol": "CRLF (working tree)"
+      },
+      "after": {
+        "sha256": "6875DFE1FFB3C1DC27B54803070712444C77E39665104A93859EF238D2C372C2",
+        "lines": 393,
+        "bytes": 48849
+      },
+      "delta": { "added": 61, "removed": 0 },
+      "changes": [
+        "Addendum Corte 2026-10-20 al inicio",
+        "Nota FASE 6.2 (E2E pendiente; runtime parcial)",
+        "Nota FASE 7 (98–99% sin métrica)",
+        "Corrección FASE 8 (MiraclesManager no existe)",
+        "Corrección FASE 8.1 (saveVersion 11)",
+        "Corrección FASE 9 (calendario/eventos no implementados)",
+        "Nota FASE 10 (multijugador poslanzamiento)"
+      ]
+    },
+    {
+      "path": "Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md",
+      "before": {
+        "sha256": "DA9A3F2AAD044580AB1717F84E10CE723EA0056DCFE018F8D54796971DD068A4",
+        "lines": 100,
+        "bytes": 21410,
+        "encoding": "UTF-8 sin BOM",
+        "eol": "CRLF (working tree)"
+      },
+      "after": {
+        "sha256": "A86EEDD23FA1BC9B0D05934D5E7E45559962FEBB49CF1E1701ECFEE4E59C3DE4",
+        "lines": 147,
+        "bytes": 26090
+      },
+      "delta": { "added": 47, "removed": 0 },
+      "changes": [
+        "Addendum Corte 2026-10-20 al inicio",
+        "Tabla de correcciones de filas (Friends, parties, catálogo, dominio, reloj, Milagros, estaciones, multijugador)",
+        "Nota bajo la tabla de sistemas",
+        "Nota bajo el resumen de calidad (117/117 y 59 ambientales)"
+      ]
+    },
+    {
+      "path": "Assets/_Projet/Documentation/KNOWN_ISSUES.md",
+      "before": {
+        "sha256": "74149234D32C84AB145B53BD7768F496FA42714EA7965169FC73382DD7B333A9",
+        "lines": 1924,
+        "bytes": 178350,
+        "encoding": "UTF-8 sin BOM",
+        "eol": "mixto (CRLF mayoritario; 21 líneas LF)",
+        "note": "El archivo está marcado i/-text en Git; las 55 líneas insertadas se normalizaron a LF para evitar falsos trailing whitespace."
+      },
+      "after": {
+        "sha256": "1307AAA6030881223D2BC71F038F769E72546F204E75A23C3CB832868F8D33D6",
+        "lines": 1979,
+        "bytes": 184348
+      },
+      "delta": { "added": 55, "removed": 0 },
+      "changes": [
+        "Addendum Corte 2026-10-20 antes del historial append-only",
+        "Evidencia vigente",
+        "Registro KI-2026-10-20-01 a KI-2026-10-20-15",
+        "Frases históricas que no deben citarse como estado actual",
+        "Lista de no re-verificado",
+        "Sin edición de entradas históricas"
+      ]
+    },
+    {
+      "path": "Assets/_Projet/Documentation/MATRIZ_TRAZABILIDAD_GRAVITAS.md",
+      "before": {
+        "sha256": "98804E755E4483104C0CC47A7F3C8AD88438D8819833118A3C45A7C2AEAB099A",
+        "lines": 174,
+        "bytes": 27964,
+        "encoding": "UTF-8 sin BOM",
+        "eol": "CRLF (working tree)"
+      },
+      "after": {
+        "sha256": "5A7AD28555B5EA74B4466D086908572C2A57168FBD19B505A517B1DC637EEF98",
+        "lines": 226,
+        "bytes": 33213
+      },
+      "delta": { "added": 52, "removed": 0 },
+      "changes": [
+        "Addendum Corte 2026-10-20 al inicio",
+        "Correcciones por sección (baseline, A01–A20, sección 3, C36–C40, C51–C55, C56–C58, C59–C60, sección 5, A20/T31, T26–T27, T33)",
+        "Nota C56–C58",
+        "Nota sección 5",
+        "Nota de cierre T26–T33",
+        "Corrección de conteo: 15 fixtures EditMode (no 16)"
+      ]
+    }
+  ],
+  "checks": {
+    "gitDiffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "result": "PASS",
+      "note": "Solo aparece un warning externo de AI_SESSION_LOG.md (LF→CRLF), no relacionado con esta tarjeta."
+    },
+    "gitDiffNumstat": {
+      "command": "git diff --numstat",
+      "documents": {
+        "ROADMAP.md": { "added": 61, "removed": 0 },
+        "PROJECT_ALIGNMENT.md": { "added": 47, "removed": 0 },
+        "KNOWN_ISSUES.md": { "added": 55, "removed": 0 },
+        "MATRIZ_TRAZABILIDAD_GRAVITAS.md": { "added": 52, "removed": 0 }
+      },
+      "totalAdded": 215,
+      "totalRemoved": 0
+    },
+    "guidAudit": {
+      "metasScanned": 10878,
+      "uniqueGuids": 10878,
+      "newGuids": [
+        "894df8a0533e424f9dc8a0e4cd308853",
+        "6c9ba3fd040f489b901912076bdf4fa7",
+        "820da6e244aa4ca59079ef73634e85d4",
+        "5d7699fa14c2465ba305169ee759680c",
+        "63f0efdf9daa43b3b766f61006f51892"
+      ],
+      "newGuidMatches": 1,
+      "collisions": 0,
+      "note": "Cada GUID nuevo aparece una sola vez (su propio .meta). El total de .meta incluye artefactos de sesiones concurrentes y puede seguir creciendo."
+    },
+    "unityExecuted": false,
+    "codeChanged": false,
+    "assetsChanged": false
+  },
+  "pending": [
+    { "id": "VDC-G1-001", "state": "BLOQUEADA / NOT_RUN", "reason": "E2E real no ejecutado" },
+    { "id": "VDC-ANDROID-001", "state": "BLOQUEADA / NOT_RUN", "reason": "Sin APK ni dispositivo físico" },
+    { "id": "VDC-QA-AMBIENT-001", "state": "POR_TOMAR / NOT_RUN", "reason": "59 pruebas ambientales fuera de los 117 EditMode" },
+    { "id": "VDC-CITY-001", "state": "POR_TOMAR", "reason": "Cuadra sin certificación" },
+    { "id": "VDC-CITY-002", "state": "BLOQUEADA", "reason": "Plaza sin certificación" },
+    { "id": "VDC-ART-CW02-001", "state": "POR_TOMAR", "reason": "Torre/memorial sin aprobación" },
+    { "id": "VDC-UI-001", "state": "POR_TOMAR", "reason": "Sin snapshots 16:9/20:9 ni safe area" },
+    { "id": "VDC-MIRACLES-001", "state": "POR_TOMAR", "reason": "Sistema inexistente" },
+    { "id": "VDC-SEASONS-001", "state": "POR_TOMAR", "reason": "Calendario/eventos inexistentes" },
+    { "id": "VDC-BUILD-002", "state": "POR_TOMAR", "reason": "Configuración de release incompleta" },
+    { "id": "VDC-PERF-001", "state": "POR_TOMAR / NOT_RUN", "reason": "Sin perfilado" },
+    { "id": "VDC-SAVE-002", "state": "POR_TOMAR / NOT_RUN", "reason": "Sin pruebas adversariales de guardado" },
+    { "id": "VDC-LEGAL-001", "state": "POR_TOMAR / NOT_RUN", "reason": "Sin manifiesto de licencias" },
+    { "id": "OWNER-VISUAL", "state": "PENDIENTE", "reason": "Aprobación visual humana" }
+  ],
+  "externalChanges": [
+    { "path": "Assets/_Projet/Documentation/AI_SESSION_LOG.md", "status": "M", "note": "Entrada de otra sesión/agente; no editada ni revertida; +22 líneas al último chequeo" },
+    { "path": "Assets/_Projet/Documentation/QA/Build.meta", "status": "??", "note": "Generado por la sesión de build" },
+    { "path": "Assets/_Projet/Documentation/QA/Build/", "status": "??", "note": "Evidencia del build Windows 2026-10-20" },
+    { "path": "Assets/_Projet/Documentation/QA/Clean.meta", "status": "??", "note": "Generado por la sesión de limpieza" },
+    { "path": "Assets/_Projet/Documentation/QA/Clean/", "status": "??", "note": "Evidencia de limpieza" },
+    { "path": "Assets/_Projet/Documentation/QA/Release.meta", "status": "??", "note": "Generado por la sesión de release" },
+    { "path": "Assets/_Projet/Documentation/QA/Release/", "status": "??", "note": "Evidencia de release" }
+  ],
+  "deliverables": [
+    {
+      "path": "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/informe_reconciliacion.md",
+      "type": "document",
+      "guid": "5d7699fa14c2465ba305169ee759680c"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/evidencia.json",
+      "type": "machine-evidence",
+      "guid": "63f0efdf9daa43b3b766f61006f51892"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/QA/Docs/",
+      "type": "folder",
+      "guid": "894df8a0533e424f9dc8a0e4cd308853"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/",
+      "type": "folder",
+      "guid": "6c9ba3fd040f489b901912076bdf4fa7"
+    },
+    {
+      "path": "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/",
+      "type": "folder",
+      "guid": "820da6e244aa4ca59079ef73634e85d4"
+    }
+  ],
+  "limitations": [
+    "Build Development, no release candidate.",
+    "El .exe conserva timestamp 2026-10-19T23:55:20-03 y UnityPlayer.dll 23:55:22 por build incremental; los archivos de datos se escribieron el 2026-10-20 a las 00:16:21.",
+    "El primer build reportó 13 errores de deserialización con Succeeded; proceso mitigado, no automatizado.",
+    "Los 117 EditMode no cubren las 59 pruebas ambientales.",
+    "No se ejecutó Play Mode E2E ni Android físico.",
+    "No se re-auditó T33 (GUID del árbol completo).",
+    "No se modificaron estados del backlog; VDC-DOC-001 sigue POR_TOMAR."
+  ],
+  "verdict": {
+    "implemented": "amplio",
+    "tested": ["build Windows x64", "117/117 EditMode", "arranque 00_Boot → 01_MainMenu"],
+    "notRun": ["Play Mode E2E", "Android físico", "59 pruebas ambientales", "rendimiento", "guardado adversarial", "licencias"],
+    "pendingVisual": ["UI 16:9/20:9", "cuadra/plaza", "torre/memorial", "aprobación del propietario"],
+    "releaseReady": false,
+    "gameComplete": false
+  }
+}

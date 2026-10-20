@@ -1,0 +1,63 @@
+﻿{
+    "buildId":  "build_6e75931116e9",
+    "generatedAtUtc":  "2026-10-20T03:20:31Z",
+    "unityVersion":  "6000.6.2f1",
+    "target":  "StandaloneWindows64",
+    "configuration":  "Development + DetailedBuildReport",
+    "outputPath":  "D:/escritorio/My project/Builds/Windows/VillaDelChef/VillaDelChef.exe",
+    "status":  "completed",
+    "result":  "Succeeded",
+    "totalErrors":  0,
+    "totalWarnings":  7,
+    "totalSizeBytes":  841267346,
+    "buildTimeMs":  102967,
+    "generatedFileCount":  426,
+    "executableBytes":  667136,
+    "executableLastWriteTime":  "2026-10-19T23:55:20.9757891-03:00",
+    "warnings":  [
+                     "Pipeline: No RuntimePipelineConfig asset found (Project Settings \u003e Pipeline \u003e Runtime). Pipeline will be disabled in Player builds.",
+                     "warning CS0219: The variable \u0027interval\u0027 is assigned but its value is never used",
+                     "warning CS0618: \u0027Object.FindObjectOfType\u003cT\u003e()\u0027 is obsolete: \u0027Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.\u0027",
+                     "warning CS0414: The field \u0027ChefSpecialService._hydrated\u0027 is assigned but its value is never used",
+                     "warning CS0414: The field \u0027RegularCustomerService._hydrated\u0027 is assigned but its value is never used",
+                     "warning UAC1015: Field \u0027metrics\u0027 is a dictionary type \u0027System.Collections.Generic.Dictionary\u003cstring, float\u003e\u0027 but is missing [SerializeField]. Unity\u0027s dictionary serialization backend skips dictionary fields without [SerializeField], even when the field is public. Add [SerializeField] to serialize this field, or [NonSerialized] to make the intent explicit. Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/Manual/script-serialization-analyzer.html#uac1015)",
+                     "warning: Library/Bee/artifacts/WinPlayerBuildProgram/ManagedStripped/System.Windows.Forms.dll assembly is referenced by user code, but is not supported on current platform. Various failures might follow."
+                 ],
+    "errors":  [
+
+               ],
+    "editMode":  {
+                     "total":  117,
+                     "passed":  117,
+                     "failed":  0,
+                     "skipped":  0,
+                     "duration":  6.52
+                 },
+    "scenes":  [
+                   "00_Boot",
+                   "01_MainMenu",
+                   "02_Restaurant",
+                   "03_Prologue"
+               ],
+    "smokeTest":  {
+                      "bootToMainMenu":  "PASS",
+                      "screenshot":  "main_menu_front.png",
+                      "playerLog":  "Player.log",
+                      "fullE2E":  "PENDIENTE"
+                  },
+    "clickTest":  {
+                      "initialPromptVisible":  false,
+                      "clickResult":  "menu revealed",
+                      "menuButtons":  [
+                                          "CONTINUAR",
+                                          "NUEVA PARTIDA",
+                                          "OPCIONES",
+                                          "CRÉDITOS",
+                                          "SALIR"
+                                      ],
+                      "continueInteractable":  true,
+                      "evidence":  "main_menu_click_qa.png",
+                      "finding":  "P2: StartPrompt activo pero su texto no se ve; el clic en pantalla igual revela el menú. No bloquea el build.",
+                      "fullE2E":  "PENDIENTE"
+                  }
+}

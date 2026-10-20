@@ -10,6 +10,61 @@ Leyenda:
 
 ---
 
+> ## Corte 2026-10-20 — Reconciliación documental (VDC-DOC-001)
+>
+> **Naturaleza:** addendum aditivo. Las fases y marcas `[x]` de abajo son historia de implementación y **no** certifican el estado actual ni un release. No se borró ni se reescribió ninguna entrada histórica.
+>
+> **Baseline:** rama `main`, HEAD `b4a370d4` (2026-10-20 00:17 -03), worktree con evidencia de build/QA sin commitear al abrir esta tarjeta.
+> **Autoridad de estado vigente:** `BACKLOG_MAESTRO_ACTIVO.md`, `DIRECCION_PROYECTO_ACTUAL.md` y `PROTOCOLO_DIRECCION_BITACORA.md`. Este roadmap no cambia estados de tarjetas.
+>
+> ### Evidencia observada al corte
+>
+> | Hecho | Resultado | Evidencia |
+> |---|---|---|
+> | Build Windows x64 | `Succeeded`, 0 errores, 7 warnings, **426 archivos**, 841.267.346 bytes, 102.967 ms; `Development Build` + `DetailedBuildReport` | `Logs/QA_Build_20261020/Build_Status_Final.json`; `Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json` |
+> | EditMode completo | 117/117 PASS, 0 failed, 0 skipped, 0 inconclusive (6,52 s) | `Logs/QA_Build_20261020/EditMode_Status.json` |
+> | Arranque real del `.exe` | `00_Boot` → `01_MainMenu` correcto; 0 excepciones; solo aviso benigno D3D12 | `Logs/QA_Build_20261020/main_menu_front.png`, `Player.log` |
+> | Recorrido E2E completo | `NOT_RUN` | `VDC-G1-001` |
+> | Android en dispositivo físico | `NOT_RUN` | `VDC-ANDROID-001` |
+> | 59 pruebas ambientales | `NOT_RUN` | `VDC-QA-AMBIENT-001` |
+> | Revisión visual UI 16:9 / 20:9 | `PENDIENTE` | `VDC-UI-001` |
+> | Ciudad, cuadra y plaza | `PENDIENTE` | `VDC-CITY-001`, `VDC-CITY-002` |
+> | Arte patrimonial CW-02 (torre Bauer / memorial) | `PENDIENTE` | `VDC-ART-CW02-001` |
+>
+> El build es **Development**, no una candidata de release. El `.exe` conserva fecha 2026-10-19 23:55:20 (-03) y `UnityPlayer.dll` 23:55:22 porque el build incremental no reescribió los binarios sin cambios; los archivos de datos del Player sí se escribieron a las 00:16:21. El timestamp del `.exe` está registrado en `build_summary.json` (`executableLastWriteTime`).
+>
+> ### Lectura correcta de las marcas
+>
+> | Marca o frase histórica | Lectura al 2026-10-20 |
+> |---|---|
+> | `[x] Terminado` | Implementado en el corte de esa fase. No implica prueba vigente, aprobación visual ni release. |
+> | `[COMPLETO Y VERIFICADO]` (Fases 8 y 9) | Verificado entonces para el alcance de esas suites. **No** cubre Milagros, calendario estacional, Play Mode E2E ni release. |
+> | `100%` / `98–99%` | Porcentajes históricos sin métrica reproducible. No usar como estado de release. |
+> | `Android` | Sigue `NOT_RUN` en dispositivo físico; no hay APK instalada ni evidencia de touch/pausa/save. |
+>
+> ### Correcciones puntuales sobre afirmaciones ya obsoletas
+>
+> | Sección | Afirmación histórica | Estado verificado 2026-10-20 | Disposición |
+> |---|---|---|---|
+> | FASE 6.2 | "Play Mode en runtime y Android Build físico pendientes" | El E2E completo sigue `NOT_RUN`; existe evidencia parcial de runtime (helper 6/6 y arranque del build). Android físico sigue `NOT_RUN`. | Se mantiene el pendiente; se acota a "parcial". |
+> | FASE 7 (encabezado) | "98–99% — Cierre Técnico Completo" | No existe métrica que sostenga 98–99%. E2E real y validación visual siguen pendientes. | Se retira el porcentaje como estado; usar `IMPLEMENTADO` + `PENDIENTE` por criterio. |
+> | FASE 7 (tests) | "29/29 PASSED (100%)" | Suite histórica de prólogo/elenco. La suite global vigente es 117/117 EditMode. | Snapshot histórico; no es el total actual. |
+> | FASE 7.UI.F | "53/59 PASSED" en `AmbientCharacterSystemTest` | Esa suite ambiental **no** forma parte de los 117 casos ejecutados; sus 59 pruebas siguen `NOT_RUN` en `VDC-QA-AMBIENT-001`. | No declarar 59/59. |
+> | FASE 8 | "Catálogo de 50 recetas" | El repositorio contiene **108 `RecipeSO`** auditados (0 errores, 33 advertencias, 31 informativos) en `VDC-RECIPE-DATA-001-OC`. | 50 es histórico; el catálogo vigente es 108. |
+> | FASE 8 | "`MiraclesManager.cs` — Enfoque, Manos Rápidas, Tiempo Lento, Servicio Impecable" | **No existe** `MiraclesManager` ni archivo `*Miracles*` en `Assets/_Projet`. La tarjeta `VDC-MIRACLES-001` sigue `POR_TOMAR`. | Milagros: `NO IMPLEMENTADO`. |
+> | FASE 8.1 | "`saveVersion = 5`" | `SaveManager.CURRENT_SAVE_VERSION = 11`; `SaveData.saveVersion = 8` por defecto. | Versión obsoleta; no citar 5. |
+> | FASE 7.2 / F26 | "`CURRENT_SAVE_VERSION = 4`" | Igual que arriba: 11. | Obsoleto. |
+> | FASE 9 | "[COMPLETO Y VERIFICADO]" incluyendo eventos estacionales | `WorldClockManager` y las 7 franjas existen; **no** hay calendario, feriados ni eventos estacionales implementados (`VDC-SEASONS-001` `POR_TOMAR`). | Separar "reloj/franjas: implementado" de "calendario/eventos: no implementado". |
+> | FASE 10 | Multijugador pendiente | Correcto como alcance, pero es **poslanzamiento** y está `DESCARTADA_DE_1_0` en el backlog. | No bloquea 1.0. |
+>
+> ### Pendientes reales que este roadmap no puede cerrar
+>
+> `VDC-G1-001` (E2E real), `VDC-ANDROID-001` (dispositivo físico), `VDC-CITY-001/002` (cuadra y plaza), `VDC-ART-CW02-001` (arte patrimonial), `VDC-QA-AMBIENT-001` (59 pruebas ambientales), `VDC-UI-001` (snapshots 16:9/20:9), `VDC-BUILD-001`, `VDC-VENDOR-001`, `VDC-ORD-016`, `VDC-CLEAN-001` y el resto de la Ola 2–4 del backlog. `VDC-DOC-001`, `VDC-ORD-005` y `VDC-ORD-010` tienen cierre técnico, pero no sustituyen las validaciones visuales/E2E citadas.
+>
+> **Veredicto documental:** `IMPLEMENTADO` amplio y `PROBADO` en compilación + EditMode; `NOT_RUN` en Play Mode E2E, Android y pruebas ambientales; `PENDIENTE_VISUAL` en UI y patrimonio. **No es un release ni un juego terminado.**
+
+---
+
 ## FASE 1 — Auditoría & Core Refactor Seguro
 - [x] Grid 2D y sistema de colocación de muebles
 - [x] Cocina y estaciones básicas
@@ -91,6 +146,7 @@ Leyenda:
 
 ## FASE 6.2 — Cierre de Integración & Robustez de Sistemas
 - [~] Estado actual de la fase: PARCIAL / EN CIERRE TÉCNICO (Compilación C# 100% limpia sin errores; Play Mode en runtime y Android Build físico pendientes de ejecución en el entorno del propietario).
+  > **Nota 2026-10-20:** el E2E completo sigue pendiente; hay evidencia parcial de runtime (helper 6/6 y arranque del build). Android físico sigue `NOT_RUN`. Ver addendum.
 - [x] New Input System táctil: Corregido bug donde `touch.press.isPressed == false` impedía procesar `wasReleasedThisFrame`.
 - [x] Gestos móviles New Input: Tap, Drag de cámara, Drag de ghost en Build Mode, Pinch-to-Zoom con sensibilidad configurable (`pinchZoomSensitivity = 0.05f`), Long Press (`longPressDuration = 0.5f`) y rotación mediante UI (`RotateBuildSelection`).
 - [x] Tiendas de NPCs: Gating de nivel real implementado (`CanInteract` evalúa `ProgressionManager.CurrentLevel >= unlockLevelRequirement`), feedback visual con color atenuado al estar bloqueadas y mensaje flotante informativo (`🔒 Se desbloquea en Nivel X`).
@@ -117,6 +173,7 @@ Leyenda:
 ---
 
 ## FASE 7 — Identidad, Prólogo, Elenco Social, Helper y Apertura del Restaurante [~] (98–99% — Cierre Técnico Completo / PlayMode E2E Pendiente)
+> **Nota 2026-10-20:** el porcentaje "98–99%" no tiene métrica reproducible. El E2E real sigue `NOT_RUN`; ver addendum "Corte 2026-10-20".
 - [x] Unificación del elenco social: Los 19 Friends de `Assets/_Projet/Art/Characters/Friends/` constituyen el pool dinámico único de personajes del juego.
 - [x] Roles dinámicos por partida: 1 Friend como Protagonista (`selectedPlayerCharacterID`), 1 Friend como Ayudante (`selectedHelperCharacterID`) y el resto como Comensales elegibles.
 - [x] Regla estricta de vestuario: Los Comensales (Customers) utilizan estrictamente ropa normal casual (`rnormal` y `movimientos_rnormal`). Se bloquea cualquier fallback cruzado hacia atuendos de chef (`allowCrossOutfitFallback: false`).
@@ -298,6 +355,7 @@ Leyenda:
 - [x] Sistema de dominio de recetas por repetición (`RecipeMastery` en `SaveData.cs`, `RecipeManager.cs` y `GameEvents.cs`) con estrellas 1-3 y bonos de propina/oro.
 - [x] Comerciante de recetas especiales y regionales integrado en `VendorController.cs`.
 - [x] Sistema de Milagros del Chef (`MiraclesManager.cs` - Enfoque, Manos Rápidas, Tiempo Lento, Servicio Impecable) sin energía ni monedas premium.
+  > **Corrección 2026-10-20:** `MiraclesManager.cs` no existe en el repositorio (0 coincidencias en código o assets: `*.cs`, `*.asset`, `*.prefab`, `*.unity`). Milagros está `NO IMPLEMENTADO`; ver `VDC-MIRACLES-001` (`POR_TOMAR`) y el addendum.
 
 ---
 
@@ -312,11 +370,13 @@ Leyenda:
 - [x] Expansión territorial vinculada a estrellas permanentes acumulativas en `ExpansionSO` y `ExpansionManager` (estrellas nunca se consumen ni descuentan).
 - [x] Misiones de maestría en `QuestSO` y `QuestManager` (`MasterRecipe`, `ReachTotalMasteryStars`, `ReachRecipeStars`).
 - [x] Persistencia y migración de guardado a `saveVersion = 5` en `SaveData.cs` y `SaveManager.cs`.
+  > **Corrección 2026-10-20:** la versión vigente es `SaveManager.CURRENT_SAVE_VERSION = 11`; `SaveData.saveVersion` inicia en 8. El 5 es histórico.
 - [x] Interfaz gráfica de maestría: estrellas en `CookStationUI`, catálogo en `RecipeMasteryUI` y botón en `HUDController`.
 - [x] Suite de QA determinista `QAMasteryProgressionSuite.cs` (33/33 APROBADAS) y regresión `QAValidationSuiteR01R13` (59/59 APROBADAS).
 - [x] Actualización de documentos oficiales `Villa_del_Chef_GDD.docx` y `Villa_del_Chef_Documento_Maestro_Diseno_Metodologia_v1.docx`.
 
 ## FASE 9 — Reloj del Restaurante, Franjas Horarias y Eventos Estacionales [COMPLETO Y VERIFICADO]
+> **Corrección 2026-10-20:** `WorldClockManager` y las 7 franjas existen, pero **no** hay calendario, feriados ni eventos estacionales implementados (`VDC-SEASONS-001` `POR_TOMAR`). El título de la fase mezcla alcance implementado y no implementado; ver addendum.
 - [x] `WorldClockManager.cs` con las 7 franjas del GDD: Madrugada, Desayuno, Prealmuerzo, Almuerzo, Once, Cena, Noche.
 - [x] Modificadores dinámicos de demanda, afluencia (0.3x a 1.5x) integrados en el spawn de clientes en `CustomerManager.cs`.
 - [x] Menú del día especial con 1 a 3 recetas destacadas y bonificación en oro/reputación.
@@ -326,6 +386,7 @@ Leyenda:
 ---
 
 ## FASE 10 — Multijugador & Funciones Sociales [FUTURO / ESPECIFICACIÓN TÉCNICA]
+> **Nota 2026-10-20:** alcance poslanzamiento, `DESCARTADA_DE_1_0` en el backlog. No bloquea 1.0.
 - [ ] Modelo de autoridad de red y arquitectura de sincronización.
 - [ ] Modos cooperativo, visitas de restaurantes, Chef VS Chef (competencia normalizada de 3 min) e intercambio de recetas.
 

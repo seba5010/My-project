@@ -48,21 +48,22 @@
 | 4 | `VDC-RECIPE-DATA-001-OC` | `ACEPTADA_DIRECCION` | informe `QA/Data/OpenCode/20261019/` | No | Repetición independiente: 108 recetas, 0 errores, 33 advertencias y 31 informativos; coincide con OpenCode. |
 | 5 | `VDC-ECON-TXN-001-OC` | `ENCOLADA` | nuevo test focal Economy/Vendor, evidencia | Sí | Fondos, stock 0, doble tap, overflow, restock UTC e idempotencia. |
 | 6 | `VDC-NAR-QA-001-OC` | `ENCOLADA` | evidencia `QA/Narrativa/OpenCode/Play/` | Sí | P1–P9: 7 comerciantes, orden 01→02→03, actitud, relación, save/load y recompensa única. |
-| 7 | `VDC-CLEAN-AUDIT-001-OC` | `ENCOLADA` | informe, sin borrar | No | Clasificar `.bak`, duplicados TestVicuna, temporales, metas huérfanas y propuesta reversible. |
+| 7 | `VDC-CLEAN-AUDIT-001-OC` | `ACEPTADA_DIRECCION` | informe, sin borrar | Completado | Auditoría reproducible aceptada: 10 temporales clasificados, 10.878 metas sin faltantes/huérfanos/duplicados y propuesta reversible. No cierra `VDC-CLEAN-001`; no se autorizó borrar. |
 | 8 | `VDC-AUDIO-AUDIT-001-OC` | `ENCOLADA` | informe `QA/Audio/OpenCode/` | No | Inventario, licencias, loops, referencias rotas y cobertura de eventos esenciales. |
 | 9 | `VDC-LEGAL-001-OC` | `ENCOLADA` | manifiesto documental | No | Fuente/licencia/consentimiento por asset o estado pendiente; sin inventar permisos. |
-| 10 | `VDC-RELEASE-CONFIG-001-OC` | `ENCOLADA` | informe, ProjectSettings lectura | No | company, bundle IDs, versión, iconos, escenas, arquitecturas y secretos; no modificar aún. |
+| 10 | `VDC-RELEASE-CONFIG-001-OC` | `ACEPTADA_DIRECCION` | informe, ProjectSettings lectura | Completado | 28 hallazgos verificables; release 1.0 `NO LISTO`, sin alterar configuración. Identidad, IDs, iconos, firma, backend y Android quedan en `VDC-BUILD-002`/`VDC-ANDROID-001`. |
 | 11 | `VDC-COVERAGE-001-OC` | `ENCOLADA` | matriz documental | No | Sistemas→tests→evidencia→huecos; priorizar C0/C1 y eliminar afirmaciones 100% sin respaldo. |
 | 12 | `VDC-FIX-BATCH-OC` | `BLOQUEADA_DIRECCION` | solo rutas listadas por futuros FAIL | Según bug | Correcciones de save/datos/transacciones una por una con regresión nueva. |
 
 ## Secuencia inmediata
 
 1. Dirección cerró `VDC-ORD-002-OC`, `VDC-ORD-003-OC`, `VDC-ORD-004-NV` técnico y `VDC-ORD-009-OC`; evidencia en `QA/Orders/Codex/20261019/` y global 76/76 PASS.
-2. NVIDIA puede tomar `VDC-ORD-005-NV` o `VDC-ORD-010-NV`, una sola tarjeta y un solo turno Unity; `VDC-ORD-011-NV` ya tiene cierre técnico y `VDC-ORD-016` conserva el Play/visual final.
+2. `VDC-ORD-005-NV`, `VDC-ORD-010-NV` y `VDC-ORD-011-NV` tienen cierre técnico por dirección; NVIDIA no debe retomarlas. `VDC-ORD-016` conserva el Play/visual final y `VDC-UI-001-NV` los snapshots amplios.
 3. OpenCode puede tomar `VDC-ORD-012-OC`; sus dependencias worker y proyección ya están aceptadas.
-4. `VDC-ORD-010-NV` queda desbloqueada técnicamente por grupos; requiere revisión visual antes de integración final.
+4. La pizarra de `VDC-ORD-010-NV` queda aceptada técnicamente; su revisión visual se integra en `VDC-ORD-016` para evitar otra implementación paralela.
 5. NVIDIA completa `VDC-NV-REG-001` documentalmente; su revisión informada sigue sin evidencia local visible.
 6. Dirección revisa cada entrega antes de activar correcciones o integración adicional.
+7. Auditorías `VDC-CLEAN-AUDIT-001-OC` y `VDC-RELEASE-CONFIG-001-OC` aceptadas; `VDC-CLEAN-001` y `VDC-BUILD-002` siguen abiertos porque auditar no equivale a limpiar ni configurar release.
 7. Los diseños `VDC-ORD-006-DEL` y `VDC-ORD-008-DEL` siguen pendientes de revisión de dirección/propietario, sin tocar producto.
 8. Tras la cadena P0 de pedidos se retoman cocina, servicio, grupos y construcción según la cola principal.
 

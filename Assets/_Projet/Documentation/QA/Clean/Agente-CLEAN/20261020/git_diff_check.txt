@@ -1,0 +1,2 @@
+warning: in the working copy of 'Assets/_Projet/Documentation/AI_SESSION_LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/_Projet/Documentation/DIRECCION_PROYECTO_ACTUAL.md', LF will be replaced by CRLF the next time Git touches it

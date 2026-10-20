@@ -2,6 +2,62 @@
 
 Historial y registro consolidado de problemas técnicos detectados, estado de resolución (F01–F28, R01–R13) y notas de QA.
 
+---
+
+## Estado consolidado al 2026-10-20 (addendum VDC-DOC-001)
+
+> **Este archivo es un historial append-only de sesiones (001–024, 2026-09-22 a 2026-10-17).** Las frases "COMPLETADA CON ÉXITO", "RESUELTO Y VERIFICADO", "100%" y "ROADMAP COMPLETO AL 100%" describen el cierre de su sesión, no el estado del repositorio al 2026-10-20. No se borró ni reescribió ninguna entrada histórica. El registro de problemas **abiertos** es el siguiente.
+
+**Baseline:** `main`, HEAD `b4a370d4` (2026-10-20 00:17 -03), worktree con evidencia de build/QA sin commitear al abrir la tarjeta.
+
+### Evidencia vigente
+
+| Hecho | Resultado | Fuente |
+|---|---|---|
+| Build Windows x64 | `Succeeded`; 0 errores; 7 warnings; 426 archivos; 841.267.346 bytes; `Development Build` | `Logs/QA_Build_20261020/Build_Status_Final.json`; `QA/Build/Windows_20261020/build_summary.json` |
+| EditMode completo | 117/117 PASS; 0 failed; 0 skipped | `Logs/QA_Build_20261020/EditMode_Status.json` |
+| Arranque real | `00_Boot` → `01_MainMenu` PASS; `Player.log` sin excepciones; aviso benigno D3D12 | `QA/Build/Windows_20261020/` |
+| Play Mode E2E | `NOT_RUN` | `VDC-G1-001` |
+| Android físico | `NOT_RUN` | `VDC-ANDROID-001` |
+| 59 pruebas ambientales | `NOT_RUN` | `VDC-QA-AMBIENT-001` |
+
+### Problemas abiertos al corte
+
+Los IDs `KI-2026-10-20-NN` son un registro local de este addendum, **no** tarjetas del backlog.
+
+| ID | Problema | Impacto | Estado | Acción / tarjeta |
+|---|---|---|---|---|
+| `KI-2026-10-20-01` | `System.Windows.Forms.dll` referenciado por código de usuario; no soportado en Windows Player | **Release-blocker potencial**: el build termina, pero la dependencia puede fallar en runtime si se usa | ABIERTO | Rastrear y retirar o aislar antes de release; sin tarjeta dedicada, candidato a dirección |
+| `KI-2026-10-20-02` | `UAC1015`: `RestaurantIdentityEvaluator.metrics` es `Dictionary<string,float>` sin `[SerializeField]` | Medio: el backend de serialización omite el campo; posible pérdida de datos si debe persistir | ABIERTO | Añadir `[SerializeField]` o `[NonSerialized]` según intención; candidato a limpieza |
+| `KI-2026-10-20-03` | Warnings de higiene: `CS0219` (`MiseEnPlacePlanner`), `CS0618` (`OrderBoardInitializer`), `CS0414` x2 (`ChefSpecialService`, `RegularCustomerService`) | Bajo | ABIERTO | Limpieza acotada; no bloquea |
+| `KI-2026-10-20-04` | `Pipeline: No RuntimePipelineConfig asset found` (paquete experimental `com.unity.pipeline`) | Informativo: el servidor runtime queda deshabilitado en el Player | ABIERTO / ACEPTADO | No fabricar un asset vacío para ocultarlo |
+| `KI-2026-10-20-05` | Milagros del Chef ausentes: no existe `MiraclesManager` ni archivo `*Miracles*` | Funcional: el GDD los promete; ROADMAP y matriz los daban por verificados | ABIERTO | `VDC-MIRACLES-001` (`POR_TOMAR`): implementar alcance aprobado o retirar la afirmación |
+| `KI-2026-10-20-06` | Calendario, feriados y eventos estacionales ausentes | Funcional: FASE 9 los declaraba completos | ABIERTO | `VDC-SEASONS-001` (`POR_TOMAR`) |
+| `KI-2026-10-20-07` | Recorrido E2E real no ejecutado (Boot → prólogo → servicio → guardado → carga) | Alto: G1 no certificable | `NOT_RUN` | `VDC-G1-001` (`BLOQUEADA`) |
+| `KI-2026-10-20-08` | Android en dispositivo físico no ejecutado | Alto: G3 no certificable | `NOT_RUN` | `VDC-ANDROID-001` (`BLOQUEADA`) |
+| `KI-2026-10-20-09` | 59 pruebas ambientales y revisión Belial/Friends no ejecutadas | Alto para arte/identidad | `NOT_RUN` | `VDC-QA-AMBIENT-001` (`POR_TOMAR`) |
+| `KI-2026-10-20-10` | Cuadra, plaza y arte patrimonial CW-02 sin certificar | Alto para G2/G3 | PENDIENTE | `VDC-CITY-001`, `VDC-CITY-002`, `VDC-ART-CW02-001` |
+| `KI-2026-10-20-11` | Sin snapshots UI 16:9 / 20:9 ni revisión de safe area/contraste | Medio | PENDIENTE_VISUAL | `VDC-UI-001` |
+| `KI-2026-10-20-12` | Configuración de release incompleta: `companyName: DefaultCompany`, `bundleVersion: 0.1.0`, `AndroidBundleVersionCode: 1`; `applicationIdentifier` solo declara Standalone `com.DefaultCompany.2D-URP` y Android/iOS están ausentes | Alto para release | ABIERTO | `VDC-BUILD-002` |
+| `KI-2026-10-20-13` | Un build puede reportar `Succeeded` y aun así contener errores de deserialización de assets: ocurrió con 13 assets en el primer build del 2026-10-20 | Riesgo de proceso | MITIGADO en ese build (0 errores finales) | Revisar siempre `errors[]` del reporte, no solo `result`; no existe test automatizado que lo garantice |
+| `KI-2026-10-20-14` | Deriva documental: conteos y versiones obsoletos (50 vs 108 recetas; `saveVersion` 5/4 vs 11; "100%"; "19 Friends") | Medio: decisiones basadas en datos falsos | MITIGADO PARCIALMENTE | Addendum en `ROADMAP`, `PROJECT_ALIGNMENT`, `KNOWN_ISSUES` y `MATRIZ`; este historial no se reescribe |
+| `KI-2026-10-20-15` | Conteo de Friends elegibles no certificado: 29 carpetas en `Art/Characters/Friends` y 36 `CharacterSO`, frente al "19" documentado | Medio | PENDIENTE | `VDC-QA-AMBIENT-001` debe fijar el roster real |
+| `KI-2026-10-20-16` | `01_MainMenu`: el prompt `TOCA PARA COMENZAR` no se ve; `StartPrompt` está activo, `PromptTextContainer` en `anchoredPosition.y=-380` y el botón no tiene `Image` de raycast propio. Un clic en pantalla revela el menú con 5 botones. | Bajo/Medio UX: el menú es usable pero la llamada a la acción es invisible; no bloquea el build ni el arranque | ABIERTO | `VDC-UI-001` o tarjeta UI específica; no se modificó la escena en esta intervención |
+
+### Frases históricas que no deben citarse como estado actual
+
+- "FASE 6 FINALIZADA — ROADMAP COMPLETO AL 100%" (sesión 006): histórico; el proyecto no está terminado.
+- "100% PASS" de `SocialCastIntegrationTest`, `PrologueIntegrationTest` o `AmbientCharacterSystemTest`: snapshots por suite; la suite global vigente es 117/117 EditMode y la ambiental de 59 pruebas no está incluida.
+- "0 errores / 0 advertencias": válido para los `dotnet build` de esas sesiones; el build Unity del 2026-10-20 reporta 7 warnings.
+- "RESUELTO Y VERIFICADO" en BUG-028 a BUG-034 (2026-10-17): cerrados en su fecha; **no re-verificados** en este corte.
+- "Android Build: NOT RUN — Module unavailable": sigue sin evidencia de dispositivo físico; el build del 2026-10-20 fue solo Windows x64.
+
+### No re-verificado en este corte
+
+Play Mode E2E, Android, pruebas ambientales, rendimiento en gama baja (`VDC-PERF-001`), guardado adversarial (`VDC-SAVE-002`), licencias (`VDC-LEGAL-001`) y aprobación visual del propietario. Se registran como `NOT_RUN` / `PENDIENTE`, no como PASS.
+
+---
+
 ============================================================
 AI SESSION 001
 

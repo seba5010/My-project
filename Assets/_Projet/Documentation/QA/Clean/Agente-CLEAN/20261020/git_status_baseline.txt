@@ -1,0 +1,39 @@
+# VDC-CLEAN-001 — Captura inicial de Git (transcripción)
+
+**Fecha local:** 2026-10-20, approx. 00:18–00:20 -03
+**HEAD:** `b4a370d48c33704fe8ed43e35ea6f4b95a80e664`
+**Rama:** `main` (up to date with `origin/main`)
+
+Salida observada antes de que comenzaran los trabajos concurrentes de otros agentes:
+
+```text
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git status --short
+(sin líneas)
+
+$ git diff --stat
+(sin líneas)
+
+$ git diff --check
+(sin líneas)
+```
+
+## Nota de trazabilidad
+
+Esta captura no es re-ejecutable: durante la auditoría otros agentes comenzaron
+`VDC-BUILD-WIN64-001` (carpeta `Documentation/QA/Build/Windows_20261020/` y
+entradas en `AI_SESSION_LOG.md`) y `VDC-DOC-001` (addenda en `ROADMAP.md`,
+`PROJECT_ALIGNMENT.md`, `KNOWN_ISSUES.md`, `MATRIZ_TRAZABILIDAD_GRAVITAS.md`).
+La captura final de `git status` y la clasificación de cada entrada están en
+`git_status_short.txt` e `inventario_git_status.csv`.
+
+El worktree limpio no significa que los artefactos no existan: el commit
+`b4a370d4` ya incorporó 236 archivos, incluidos el snippet, `QA/`,
+`Assets/_Recovery/`, los Build Profiles y el `.bak`. Por eso la limpieza
+propuesta requiere un commit autorizado, no un simple borrado de archivos
+sin seguimiento.

@@ -1,0 +1,64 @@
+ M Assets/_Projet/Documentation/AI_SESSION_LOG.md
+ M Assets/_Projet/Documentation/DIRECCION_PROYECTO_ACTUAL.md
+ M Assets/_Projet/Documentation/KNOWN_ISSUES.md
+ M Assets/_Projet/Documentation/MATRIZ_TRAZABILIDAD_GRAVITAS.md
+ M Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md
+ M Assets/_Projet/Documentation/ROADMAP.md
+?? Assets/_Projet/Documentation/QA/Build.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/EditMode_Status.json
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/EditMode_Status.json.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/INFORME_BUILD_WINDOWS.md
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/INFORME_BUILD_WINDOWS.md.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/Player.log.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_click_qa.png
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_click_qa.png.meta
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_front.png
+?? Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_front.png.meta
+?? Assets/_Projet/Documentation/QA/Clean.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/audit_repo.ps1
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/audit_repo.ps1.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/generar_metas_evidencia.ps1
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/generar_metas_evidencia.ps1.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_cached_stat.txt
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_cached_stat.txt.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_check.txt
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_check.txt.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_stat.txt
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_stat.txt.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_baseline.txt
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_baseline.txt.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_ignored.txt
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_ignored.txt.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_short.txt
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_short.txt.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/informe_limpieza.md
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/informe_limpieza.md.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/inventario_git_status.csv
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/inventario_git_status.csv.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/propuesta_limpieza.md
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/propuesta_limpieza.md.meta
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/verificacion_metas.json
+?? Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/verificacion_metas.json.meta
+?? Assets/_Projet/Documentation/QA/Docs.meta
+?? Assets/_Projet/Documentation/QA/Docs/Agente-DOC.meta
+?? Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020.meta
+?? Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/evidencia.json
+?? Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/evidencia.json.meta
+?? Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/informe_reconciliacion.md
+?? Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/informe_reconciliacion.md.meta
+?? Assets/_Projet/Documentation/QA/Release.meta
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE.meta
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020.meta
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/build_warnings.md
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/build_warnings.md.meta
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/config_actual.json
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/config_actual.json.meta
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/hallazgos.csv
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/hallazgos.csv.meta
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/informe_config_release.md
+?? Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/informe_config_release.md.meta

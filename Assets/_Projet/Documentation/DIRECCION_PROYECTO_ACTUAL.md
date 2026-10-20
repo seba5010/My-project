@@ -29,7 +29,7 @@ Multijugador, Chef VS Chef y expansión de ciudad pertenecen al poslanzamiento y
 - Escenas de build presentes: `00_Boot`, `01_MainMenu`, `02_Restaurant`, `03_Prologue`.
 - Datos presentes: 108 recetas, 130 ingredientes, 48 recetas de crafting, 36 CharacterSO, 8 NPCSO, 32 quests, 71 muebles y 10 estaciones.
 - Audio localizado: 1 pista musical y 11 SFX; requiere auditoría de cobertura antes de release.
-- Configuración de release incompleta: `companyName: DefaultCompany`, `bundleVersion: 0.1.0`, código Android 1 e identificador de aplicación sin valor visible en la inspección.
+- Configuración de release incompleta: `companyName: DefaultCompany`, `bundleVersion: 0.1.0`, código Android 1; `applicationIdentifier` solo declara Standalone `com.DefaultCompany.2D-URP` y Android/iOS están ausentes.
 - No se localizaron implementaciones de `MiraclesManager`, calendario/eventos estacionales, `RecipeExportService`, `RealRecipeDataSO` ni `PhoneNotificationService`, pese a aparecer en documentos de diseño o roadmap.
 - La evidencia reciente registra 20/20 pruebas EditMode de narrativa y compilación limpia, pero esta auditoría no reejecutó Unity Test Runner ni Play Mode.
 - Siguen pendientes QA interactivo de narrativa, ayudante autónomo, carrito del teléfono, migración de guardado, cuadra real, Android físico y aprobación visual.

@@ -1,0 +1,765 @@
+{
+    "generadoUtc":  "2026-10-20T03:59:04Z",
+    "proyecto":  "D:\\escritorio\\My project",
+    "git":  {
+                "rama":  "main",
+                "head":  "b4a370d48c33704fe8ed43e35ea6f4b95a80e664\t2026-10-20 00:17:13 -0300\tfeat: add core game mechanics, story episodes, and QA documentation for Villa del Chef",
+                "aheadBehind":  "0\t0",
+                "statusShortLineas":  64,
+                "diffStatLineas":  9,
+                "diffCheckLineas":  2,
+                "diffCachedStatLineas":  0,
+                "worktreeLimpio":  false,
+                "ignoradosTotal":  69,
+                "ignoradosPorTopLevel":  [
+                                             {
+                                                 "topLevel":  "Assets",
+                                                 "cantidad":  14
+                                             },
+                                             {
+                                                 "topLevel":  ".agents",
+                                                 "cantidad":  6
+                                             },
+                                             {
+                                                 "topLevel":  "_Drop_Archive",
+                                                 "cantidad":  5
+                                             },
+                                             {
+                                                 "topLevel":  "unity_batch.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_mastery_qa.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_mainmenu_setup.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_batchmode.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_ambient_test.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "test_social_phase704.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "test_prologue_sanitize.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "test_social_sanitize.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "test_prologue_phase704.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_ambient_run.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_prologue_test.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_test_mastery.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_test.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_test_r01r13.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "validate_characters.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "validate_all_data.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_socialcast_test.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_refresh.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_r01r13_qa.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_setup.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_social_run.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "unity_setup_restaurant.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Logs",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Library",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "My project.slnx",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Unity.2D.Welcome.csproj",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Temp",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Builds",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  ".tmp",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  ".gravitas",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  ".vs",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Assembly-CSharp.csproj",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Assembly-CSharp-Editor.csproj",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "compilation_check.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "build_animators.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "run_ambient_tests.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "test_assets.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "scratch",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "build.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "UnityPhoneTest.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "Unity.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "UnityPhoneTest2.log",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "UserSettings",
+                                                 "cantidad":  1
+                                             },
+                                             {
+                                                 "topLevel":  "UnityPhoneTest3.log",
+                                                 "cantidad":  1
+                                             }
+                                         ]
+            },
+    "conteos":  {
+                    "archivosAssets":  10291,
+                    "carpetasAssets":  587,
+                    "metas":  10878,
+                    "metaFaltantes":  0,
+                    "metaHuerfanos":  0,
+                    "guidsLeidos":  10878,
+                    "guidsInvalidos":  0,
+                    "guidsDuplicadosGrupos":  0,
+                    "guidsDuplicadosMetas":  0,
+                    "temporalesDetectados":  10,
+                    "testVicunaArchivos":  8,
+                    "testVicunaDuplicadosExactos":  0
+                },
+    "metaFaltantes":  [
+
+                      ],
+    "metaHuerfanos":  [
+
+                      ],
+    "guidsInvalidos":  [
+
+                       ],
+    "guidsDuplicados":  [
+
+                        ],
+    "temporales":  [
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/Player.log",
+                           "tipo":  "log",
+                           "bytes":  22251,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-20 00:25:32"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/compilacion_editor.log",
+                           "tipo":  "log",
+                           "bytes":  107,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-19 02:17:56"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/compilacion_runtime.log",
+                           "tipo":  "log",
+                           "bytes":  107,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-19 02:17:53"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/unity_editmode_full.log",
+                           "tipo":  "log",
+                           "bytes":  315239,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-19 02:19:11"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/PlazaRestaurante/Codex/RestauranteUI/Runs/20261018T225955Z-52828e/ui-isolated-run-unity.log",
+                           "tipo":  "log",
+                           "bytes":  168483,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-18 20:00:48"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/PlazaRestaurante/Codex/RestauranteUI/Runs/20261018T230536Z-4545a0/ui-isolated-run-unity.log",
+                           "tipo":  "log",
+                           "bytes":  158674,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-18 20:06:23"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/Story40/OpenCode/20261019/editmode_save.log",
+                           "tipo":  "log",
+                           "bytes":  431173,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-19 15:54:57"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Documentation/QA/Story40/OpenCode/20261019/editmode_story40.log",
+                           "tipo":  "log",
+                           "bytes":  65827,
+                           "trackeado":  false,
+                           "ultimaEscritura":  "2026-10-19 15:53:55"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Scenes/02_Restaurant.unity.bak",
+                           "tipo":  "backup .bak",
+                           "bytes":  719799,
+                           "trackeado":  true,
+                           "ultimaEscritura":  "2026-10-17 18:25:55"
+                       },
+                       {
+                           "ruta":  "Assets/_Projet/Scripts/Customers/CustomerController_snippet.txt",
+                           "tipo":  "fragmento de codigo (snippet)",
+                           "bytes":  1529,
+                           "trackeado":  true,
+                           "ultimaEscritura":  "2026-10-19 16:28:18"
+                       }
+                   ],
+    "testVicuna":  {
+                       "archivos":  [
+                                        {
+                                            "ruta":  "Assets/_Projet/TestVicunaQA.cs",
+                                            "bytes":  360,
+                                            "sha256":  "6f08e7677d69ac2d8805b261afaa0e65f8e4ab2c84ab10eba3204009b0ea437f"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Editor/TestVicunaCitySetup.cs",
+                                            "bytes":  1462,
+                                            "sha256":  "941332dd97106c5ecafd492f57fdef7b97bc1413ab5f335571e6d98268d12b07"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Scenes/TestVicunaCity.unity",
+                                            "bytes":  3486,
+                                            "sha256":  "2e74991080b5588c3b75e611f8056849a47f46885347614ea80729089da79f85"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Scenes/TestVicunaQA.unity",
+                                            "bytes":  5160,
+                                            "sha256":  "5e0af1cb27fead8c947068d78d702543b6e2d8c893be0285685bf5c9c6fb4926"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Scenes/Testing/TestVicunaQA.unity",
+                                            "bytes":  1867,
+                                            "sha256":  "73ed87717bc5b342dc268035186daf604df98e075461036dcbdc7fe629fa757e"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Scripts/Validation/TestVicunaQA.cs",
+                                            "bytes":  482,
+                                            "sha256":  "51ac0037bd870380e04cb1a962c98935bc0d810738692764a4009f31467f50e8"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Scripts/Validation/TestVicunaQARunner.cs",
+                                            "bytes":  619,
+                                            "sha256":  "64821dac452d0be883b2b0c4fc2f530e8c928d05bfdf377249104f65546b4212"
+                                        },
+                                        {
+                                            "ruta":  "Assets/_Projet/Validation/Editor/TestVicunaCity.cs",
+                                            "bytes":  2457,
+                                            "sha256":  "2c42e8ab70194073a6dbedc197eaab332aeae3cb2cc95421e5662812cb36c9ce"
+                                        }
+                                    ],
+                       "duplicadosExactos":  [
+
+                                             ],
+                       "mismosNombres":  [
+                                             {
+                                                 "nombre":  "TestVicunaQA.cs",
+                                                 "archivos":  [
+                                                                  "Assets/_Projet/TestVicunaQA.cs",
+                                                                  "Assets/_Projet/Scripts/Validation/TestVicunaQA.cs"
+                                                              ],
+                                                 "hashesDistintos":  true
+                                             },
+                                             {
+                                                 "nombre":  "TestVicunaQA.unity",
+                                                 "archivos":  [
+                                                                  "Assets/_Projet/Scenes/TestVicunaQA.unity",
+                                                                  "Assets/_Projet/Scenes/Testing/TestVicunaQA.unity"
+                                                              ],
+                                                 "hashesDistintos":  true
+                                             }
+                                         ]
+                   },
+    "inventario":  {
+                       "filas":  343,
+                       "porClasificacion":  [
+                                                {
+                                                    "clasificacion":  "soporte .meta",
+                                                    "cantidad":  157
+                                                },
+                                                {
+                                                    "clasificacion":  "QA durable",
+                                                    "cantidad":  67
+                                                },
+                                                {
+                                                    "clasificacion":  "producto C#/editor",
+                                                    "cantidad":  47
+                                                },
+                                                {
+                                                    "clasificacion":  "documentacion",
+                                                    "cantidad":  13
+                                                },
+                                                {
+                                                    "clasificacion":  "borrado intencional",
+                                                    "cantidad":  11
+                                                },
+                                                {
+                                                    "clasificacion":  "asset de proyecto",
+                                                    "cantidad":  8
+                                                },
+                                                {
+                                                    "clasificacion":  "configuracion del proyecto",
+                                                    "cantidad":  6
+                                                },
+                                                {
+                                                    "clasificacion":  "QA durable (arnes de prueba)",
+                                                    "cantidad":  5
+                                                },
+                                                {
+                                                    "clasificacion":  "configuracion de build (Unity 6)",
+                                                    "cantidad":  4
+                                                },
+                                                {
+                                                    "clasificacion":  "QA durable (escena de prueba)",
+                                                    "cantidad":  4
+                                                },
+                                                {
+                                                    "clasificacion":  "temporal accidental",
+                                                    "cantidad":  4
+                                                },
+                                                {
+                                                    "clasificacion":  "asset de entrada / paquete",
+                                                    "cantidad":  4
+                                                },
+                                                {
+                                                    "clasificacion":  "arte nuevo mal ubicado",
+                                                    "cantidad":  3
+                                                },
+                                                {
+                                                    "clasificacion":  "temporal accidental (script suelto)",
+                                                    "cantidad":  2
+                                                },
+                                                {
+                                                    "clasificacion":  "recuperacion",
+                                                    "cantidad":  2
+                                                },
+                                                {
+                                                    "clasificacion":  "generado por paquete (IAP)",
+                                                    "cantidad":  2
+                                                },
+                                                {
+                                                    "clasificacion":  "backup/generado",
+                                                    "cantidad":  2
+                                                },
+                                                {
+                                                    "clasificacion":  "producto/escena",
+                                                    "cantidad":  1
+                                                },
+                                                {
+                                                    "clasificacion":  "QA generado en raiz de Assets",
+                                                    "cantidad":  1
+                                                }
+                                            ],
+                       "porEstado":  [
+                                         {
+                                             "estado":  "A",
+                                             "cantidad":  181
+                                         },
+                                         {
+                                             "estado":  "??",
+                                             "cantidad":  58
+                                         },
+                                         {
+                                             "estado":  "M",
+                                             "cantidad":  46
+                                         },
+                                         {
+                                             "estado":  "TRACKED",
+                                             "cantidad":  32
+                                         },
+                                         {
+                                             "estado":  "D",
+                                             "cantidad":  12
+                                         },
+                                         {
+                                             "estado":  "IGNORADO/UNTRACKED",
+                                             "cantidad":  8
+                                         },
+                                         {
+                                             "estado":  "R077",
+                                             "cantidad":  2
+                                         },
+                                         {
+                                             "estado":  "R060",
+                                             "cantidad":  2
+                                         },
+                                         {
+                                             "estado":  "R100",
+                                             "cantidad":  1
+                                         },
+                                         {
+                                             "estado":  "R075",
+                                             "cantidad":  1
+                                         }
+                                     ]
+                   },
+    "gitStatus":  [
+                      {
+                          "codigo":  " M",
+                          "ruta":  "Assets/_Projet/Documentation/AI_SESSION_LOG.md"
+                      },
+                      {
+                          "codigo":  " M",
+                          "ruta":  "Assets/_Projet/Documentation/DIRECCION_PROYECTO_ACTUAL.md"
+                      },
+                      {
+                          "codigo":  " M",
+                          "ruta":  "Assets/_Projet/Documentation/KNOWN_ISSUES.md"
+                      },
+                      {
+                          "codigo":  " M",
+                          "ruta":  "Assets/_Projet/Documentation/MATRIZ_TRAZABILIDAD_GRAVITAS.md"
+                      },
+                      {
+                          "codigo":  " M",
+                          "ruta":  "Assets/_Projet/Documentation/PROJECT_ALIGNMENT.md"
+                      },
+                      {
+                          "codigo":  " M",
+                          "ruta":  "Assets/_Projet/Documentation/ROADMAP.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/EditMode_Status.json"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/EditMode_Status.json.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/INFORME_BUILD_WINDOWS.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/INFORME_BUILD_WINDOWS.md.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/Player.log.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/build_summary.json.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_click_qa.png"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_click_qa.png.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_front.png"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_front.png.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/audit_repo.ps1"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/audit_repo.ps1.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/generar_metas_evidencia.ps1"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/generar_metas_evidencia.ps1.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_cached_stat.txt"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_cached_stat.txt.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_check.txt"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_check.txt.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_stat.txt"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_diff_stat.txt.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_baseline.txt"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_baseline.txt.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_ignored.txt"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_ignored.txt.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_short.txt"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/git_status_short.txt.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/informe_limpieza.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/informe_limpieza.md.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/inventario_git_status.csv"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/inventario_git_status.csv.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/propuesta_limpieza.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/propuesta_limpieza.md.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/verificacion_metas.json"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/verificacion_metas.json.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs/Agente-DOC.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/evidencia.json"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/evidencia.json.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/informe_reconciliacion.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/informe_reconciliacion.md.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/build_warnings.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/build_warnings.md.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/config_actual.json"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/config_actual.json.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/hallazgos.csv"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/hallazgos.csv.meta"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/informe_config_release.md"
+                      },
+                      {
+                          "codigo":  "??",
+                          "ruta":  "Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/informe_config_release.md.meta"
+                      }
+                  ],
+    "gitIgnoradosAssets":  [
+                               "Assets/_Drop/Villa_del_Chef_40_Historias_Recetas_Git_Actualizado_2026.zip",
+                               "Assets/_Drop/Villa_del_Chef_40_Historias_Recetas_Git_Actualizado_2026.zip.meta",
+                               "Assets/_Drop/Villa_del_Chef_Vicuna_2026_Complemento_Ciudad_Unity.zip",
+                               "Assets/_Drop/Villa_del_Chef_Vicuna_2026_Complemento_Ciudad_Unity.zip.meta",
+                               "Assets/_Drop/actualizacion cocina.zip",
+                               "Assets/_Drop/actualizacion cocina.zip.meta",
+                               "Assets/_Projet/Documentation/QA/Build/Windows_20261020/Player.log",
+                               "Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/compilacion_editor.log",
+                               "Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/compilacion_runtime.log",
+                               "Assets/_Projet/Documentation/QA/Integracion/Agente1/20261019/unity_editmode_full.log",
+                               "Assets/_Projet/Documentation/QA/PlazaRestaurante/Codex/RestauranteUI/Runs/20261018T225955Z-52828e/ui-isolated-run-unity.log",
+                               "Assets/_Projet/Documentation/QA/PlazaRestaurante/Codex/RestauranteUI/Runs/20261018T230536Z-4545a0/ui-isolated-run-unity.log",
+                               "Assets/_Projet/Documentation/QA/Story40/OpenCode/20261019/editmode_save.log",
+                               "Assets/_Projet/Documentation/QA/Story40/OpenCode/20261019/editmode_story40.log"
+                           ]
+}

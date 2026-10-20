@@ -4138,3 +4138,61 @@ Contexto: Todos los entregables de documentación/planificación sin dependencia
 **Estado global:** Documentación y planificación 100% completas para iniciar integración Play Mode. Siguiente paso requiere turno Unity (NVIDIA tiene prioridad actual).
 
 Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-BUILD-WIN64-001 | OpenCode | ENTREGA_PARA_REVISION | 2026-10-20T03:20:00Z
+Objetivo: reparar la compilación Unity y generar un build Windows x64 funcional sin alterar mecánicas, escenas ni recursos.
+Causa raíz: `TestVicunaCity.cs` (EditorWindow/MenuItem) estaba en un ensamblado runtime y producía CS0246; además, el build inicial reportó 13 errores de deserialización por `PlazaGabrielaMistralSO.asset` malformado y 4 ingredientes con GUID de script incorrecto.
+Cambios:
+- `Assets/_Projet/Validation/TestVicunaCity.cs` y su `.meta` movidos a `Assets/_Projet/Validation/Editor/` con `git mv`; GUID `0382d439fc559594bb1a17b4d9606991` preservado.
+- Nuevo `Assets/_Projet/Editor/BuildWindows.cs` (+`.meta`) con `BuildFromMenu()`/`BuildFromBatch()`, validación de las 4 escenas, `StandaloneWindows64` y `Development`.
+- `PlazaGabrielaMistralSO.asset` reescrito con `m_Script` guid `ca316e0745fe4d669a7093fb48cb68f2`; `plazaName`, `plazaSize`, `centralStatue`, `ppu`, `floorTexturePath` y `ambientLightColor` preservados.
+- 4 ingredientes corregidos de `d193160a2b5349544bc5f2e1a3bc3d45` a `4d2fd015f6fc96f4a9a2fc8371504a07`: `ing_aji_color`, `ing_comino_molido`, `ing_oregano_elqui`, `ing_sal_mar`.
+Build: Unity 6000.6.2f1, target `StandaloneWindows64`, Development + DetailedBuildReport, buildId `build_6e75931116e9`, result `Succeeded`, 0 errores, 7 warnings, 426 archivos, 841.267.346 bytes, 102.967 ms, salida `Builds/Windows/VillaDelChef/VillaDelChef.exe`.
+Warnings: `RuntimePipelineConfig` (paquete `com.unity.pipeline`, benigno); CS0219 variable `interval`; CS0618 `FindObjectOfType`; CS0414 `_hydrated` en `ChefSpecialService` y `RegularCustomerService`; UAC1015 `metrics` sin `[SerializeField]`; `System.Windows.Forms.dll` no soportado en Windows Player (riesgo potencial). No se corrigieron para no ampliar el alcance.
+Pruebas: EditMode 117/117 PASS, 0 failed, 0 skipped, 6,52 s (`Logs/QA_Build_20261020/EditMode_Status.json`). Smoke test real: `00_Boot` → `01_MainMenu`, captura válida `main_menu_front.png`, `Player.log` sin excepciones (solo aviso benigno D3D12) y cierre limpio. El recorrido E2E completo `MainMenu → 03_Prologue → 02_Restaurant → servicio → guardado → carga` queda PENDIENTE (`VDC-G1-001`/`VDC-ORD-016`); Android físico sigue PENDIENTE.
+Evidencia: `Assets/_Projet/Documentation/QA/Build/Windows_20261020/INFORME_BUILD_WINDOWS.md`, `build_summary.json`, `EditMode_Status.json`, `main_menu_front.png` y `Player.log`; reporte completo en `Logs/QA_Build_20261020/Build_Status_Final.json` (6,2 MB, ignorado por Git).
+Investigación `RuntimePipelineConfig`: proviene de `com.unity.pipeline@0.7.0-exp.1` (`Unity.Pipeline.Editor.BuildProcessors.PipelineRuntimeBuildProcessor`), no de URP; no requiere asset para el build Windows. No se fabricó un asset vacío ni se ocultó la advertencia.
+Git: sin commit ni push. `Builds/` ya está ignorado por `.gitignore`. El rename de `TestVicunaCity.cs` está en el índice por `git mv`. Worktree con cambios previos del usuario y otros agentes preservados. 10.850 `.meta`, 0 GUID duplicados. Falta revisión de dirección/propietario y commit autorizado.
+Siguiente: revisión de diff/metas, commit selectivo cuando el propietario autorice; completar E2E, QA ambiental, auditoría de release, Android y arte/ciudad.
+
+### VDC-BUILD-WIN64-001 | OpenCode | NOTA DE ESTADO GIT | 2026-10-20T03:25:00Z
+Aclaración de cierre: esta sesión **no ejecutó** `git commit` ni `git push`. Durante el trabajo, el propietario/automatización publicó los commits `71a777cb` (movimiento `TestVicunaCity.cs → Validation/Editor/`) y `b4a370d4` (`BuildWindows.cs`, correcciones de assets y lote de trabajo). `origin/main` apunta a `b4a370d4`. Quedan sin commitear `AI_SESSION_LOG.md` y `Assets/_Projet/Documentation/QA/Build/Windows_20261020/`; no se hará un commit adicional sin autorización expresa.
+
+### VDC-BUILD-WIN64-001 | OpenCode | QA MENÚ | 2026-10-20T03:35:00Z
+Prueba de clic real sobre el build final: la pantalla inicial no muestra el prompt "TOCA PARA COMENZAR"; `StartPrompt` está activo, `PromptTextContainer` en `anchoredPosition.y=-380` y el botón no tiene `Image` de raycast propio. Un clic central revela el menú con `CONTINUAR`, `NUEVA PARTIDA`, `OPCIONES`, `CRÉDITOS` y `SALIR`; `CONTINUAR` está habilitado. Hallazgo **P2 no bloqueante**: el clic funciona, pero la llamada a la acción es invisible. Evidencia: `Assets/_Projet/Documentation/QA/Build/Windows_20261020/main_menu_click_qa.png` y `main_menu_front.png`. El recorrido E2E completo sigue **PENDIENTE** (`VDC-G1-001`/`VDC-ORD-016`).
+
+### VDC-RELEASE-CONFIG-001-OC | OpenCode | ENTREGA_PARA_REVISION | 2026-10-20T03:46:23Z
+Modo: auditoría de solo lectura; no se ejecutó Unity ni build. Fuente principal: ProjectSettings, Packages, BuildWindows.cs y Logs/QA_Build_20261020/Build_Status_Final.json.
+Hallazgos clave: companyName=DefaultCompany; bundleVersion=0.1.0; AndroidBundleVersionCode=1; applicationIdentifier solo declara Standalone com.DefaultCompany.2D-URP (Android/iOS ausentes); sin iconos ni splash propio; build actual Development + Mono + PDB; sin perfil Android ni keystore; 4 escenas correctas; URP 2D asignado; Input Both.
+Release 1.0: **NO LISTO**. Bloqueos: identidad/IDs, iconos, build Release sin Development/PDB, decisión Mono/IL2CPP + stripping, Android (keystore, target SDK, manifest, AAB, dispositivo) y versión/changelog.
+Warnings: 7 clasificados; RuntimePipelineConfig benigno; System.Windows.Forms.dll riesgo alto para Android/release; UAC1015 metrics riesgo de persistencia con JsonUtility.
+Evidencia: Assets/_Projet/Documentation/QA/Release/Agente-RELEASE/20261020/informe_config_release.md, config_actual.json, hallazgos.csv (28 filas), build_warnings.md. 426 archivos verificados; reemplaza el valor 390 del brief.
+Límites: no se modificaron ProjectSettings, Packages, código, escenas ni assets. No commit/push.
+
+### VDC-DOC-001 | OpenCode | ENTREGA_PARA_REVISION | 2026-10-20T04:07:35Z
+Modo: reconciliación documental aditiva; sin cambios de producto.
+Documentos: `ROADMAP.md` (+61), `PROJECT_ALIGNMENT.md` (+47), `KNOWN_ISSUES.md` (+55), `MATRIZ_TRAZABILIDAD_GRAVITAS.md` (+52); 215 inserciones, 0 borrados históricos.
+Correcciones: `MiraclesManager` no existe; calendario/eventos estacionales no implementados; `SaveManager.CURRENT_SAVE_VERSION=11`; 108 `RecipeSO`; 29 Friends/36 `CharacterSO`; parties/dominio/reloj implementados; 7 warnings del build; 117/117 EditMode no incluye las 59 ambientales; primer build con 13 errores de deserialización aun `Succeeded`.
+Evidencia: `Assets/_Projet/Documentation/QA/Docs/Agente-DOC/20261020/informe_reconciliacion.md` y `evidencia.json`.
+Estado: entregado para revisión; la tarjeta sigue `POR_TOMAR` hasta aceptación del director. No commit/push.
+
+### VDC-CLEAN-001 | OpenCode | ENTREGA_PARA_REVISION | 2026-10-20T04:07:35Z
+Modo: auditoría de solo lectura; no Unity/build; sin borrar, mover, renombrar, stage, commit ni push.
+`git status --short --untracked-files=all`: 64 entradas = 6 documentos modificados + 58 archivos nuevos, todas explicadas; sin cambios de código, escenas, prefabs o ScriptableObjects.
+Assets: 10.291 archivos, 587 carpetas, 10.878 `.meta`; 0 faltantes, 0 huérfanos, 0 GUID duplicados, 0 malformados.
+Temporales: 10/10 clasificados (`CustomerController_snippet.txt`, `02_Restaurant.unity.bak`, 8 logs QA); no se eliminó ninguno. TestVicuna: 8 archivos, 0 duplicados exactos; 2 escenas rotas por GUIDs de script inexistentes, fuera de Build Settings.
+Evidencia: `Assets/_Projet/Documentation/QA/Clean/Agente-CLEAN/20261020/informe_limpieza.md`, `propuesta_limpieza.md`, `inventario_git_status.csv` (343 filas) y `verificacion_metas.json`.
+Estado: entregado para revisión; la tarjeta sigue `POR_TOMAR`; la limpieza real requiere autorización y commit selectivo. No commit/push.
+
+### VDC-DIR-20261020-01 | CODEX DIRECCIÓN | REVISIÓN DE ENTREGAS OPENCODE | 2026-10-20T01:31:00-03:00
+Alcance: revisión independiente de `VDC-BUILD-WIN64-001`, `VDC-RELEASE-CONFIG-001-OC`, `VDC-DOC-001` y `VDC-CLEAN-AUDIT-001-OC`, sin iniciar otra instancia de Unity y sin tocar código, escenas, prefabs, ScriptableObjects ni arte.
+
+Evidencia confirmada: `build_summary.json` reporta `Succeeded`, 0 errores, 7 warnings, 426 archivos, 841.267.346 bytes y build Development; `EditMode_Status.json` contiene 117/117 PASS, 0 fallos y 0 omitidos; `Player.log` no contiene excepciones de juego y solo registra el aviso D3D12 ya clasificado. Las capturas verifican `00_Boot`→`01_MainMenu`, menú revelado tras clic y el bug P2 real de prompt inicial invisible. El E2E completo no fue ejecutado.
+
+Decisión: `VDC-BUILD-WIN64-001` `ACEPTADA_TECNICA`; no cierra `VDC-G1-001`, `VDC-BUILD-002`, Android ni release. `VDC-RELEASE-CONFIG-001-OC` `ACEPTADA`: sus 28 hallazgos y el veredicto 1.0 `NO LISTO` coinciden con ProjectSettings/evidencia. `VDC-DOC-001` `ACEPTADA_TECNICA`: reconciliación aditiva de cuatro documentos, +215/−0, sin ocultar pendientes. `VDC-CLEAN-AUDIT-001-OC` `ACEPTADA`, pero `VDC-CLEAN-001` queda `ENTREGADA_PARA_REVISION`: se clasificaron temporales, no se eliminaron los accidentales ni se repararon las dos escenas TestVicuna rotas.
+
+Deriva posterior al corte de limpieza: apareció `creado/`, build Windows fuera de `Assets` con 426 archivos y 843.327.460 bytes, no cubierto por `.gitignore`; eleva los untracked actuales a 321 archivos y requiere decisión reversible (mover a `Builds/`, ignorar o eliminar con autorización). `ProjectSettings/ProjectSettings.asset` muestra además una serialización automática `cloudServicesEnabled.Purchasing: 0`; no se atribuye ni revierte mientras el Editor PID 28176 continúa abierto.
+
+Estado técnico UI previo también consolidado: `VDC-ORD-005-NV` y `VDC-ORD-010-NV` pasan a `ACEPTADA_TECNICA` por sus pruebas de contador/pool/presentación/responsive; snapshots finales y recorrido Play siguen en `VDC-UI-001`/`VDC-ORD-016`.
+
+Git: dirección no ejecutó commit ni push. Se observó `HEAD == origin/main == b4a370d4`; los commits ya existían antes de esta revisión y no se atribuyen a Codex.

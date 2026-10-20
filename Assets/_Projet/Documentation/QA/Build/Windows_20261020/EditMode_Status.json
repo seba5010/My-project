@@ -1,0 +1,832 @@
+{
+  "status": "completed",
+  "duration": 6.52,
+  "summary": {
+    "total": 117,
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_01_UniqueIDs_40EpisodiosUnicos",
+      "Status": "Passed",
+      "Duration": 0.0408449,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_02_RecipesResolve_TodasLasRecetasResuelven",
+      "Status": "Passed",
+      "Duration": 0.9082651,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_03_StatePersists_SerializacionDeserializacionCorrecta",
+      "Status": "Passed",
+      "Duration": 0.0160871,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_04_VersionMigration_V7AV8InicializaStoryEpisodes",
+      "Status": "Passed",
+      "Duration": 0.0011367,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_05_AntiDuplicateKey_ClaveCompuestaUnica",
+      "Status": "Passed",
+      "Duration": 0.0102088,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_06_RewardAntiDuplicate_RegisterRewardClaimedIdempotente",
+      "Status": "Passed",
+      "Duration": 0.0004108,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_07_DialogueMoments_TodosLosMomentosTienenDialogo",
+      "Status": "Passed",
+      "Duration": 0.008444,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_08_ChapterIndex_Secuencia1a40",
+      "Status": "Passed",
+      "Duration": 0.0051599,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_09_Acts_Estructura8Actos",
+      "Status": "Passed",
+      "Duration": 0.0069435,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_10_Priority_DistribucionP0P1P2",
+      "Status": "Passed",
+      "Duration": 0.0123006,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_11_ActivationByRecipe_RecetaYArquetipoCompatible",
+      "Status": "Passed",
+      "Duration": 0.0036536,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_12_PriorityOrdering_P0MayorQueP1MayorQueP2",
+      "Status": "Passed",
+      "Duration": 0.0057319,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_13_IsRecipeOrderableFilter_EpisodiosConRecetaNoOrdenable",
+      "Status": "Passed",
+      "Duration": 0.6634198,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_14_ActStructure_ActIndexOrdering",
+      "Status": "Passed",
+      "Duration": 0.0076682,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.Core.Editor.Tests.StoryEpisodeServiceEditModeTests.StoryService_15_LoaderIndexes_RecipeIdYActIndicesFuncionan",
+      "Status": "Passed",
+      "Duration": 0.0117481,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T1_Setup_RegistersCompleteFootprintAndWorldCenter",
+      "Status": "Passed",
+      "Duration": 0.0110391,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T2_TryRotate_SwapsFootprintAndClearsOldCells",
+      "Status": "Passed",
+      "Duration": 0.0028571,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T3_BlockedRotation_RollsBackRotationAndOriginalOccupancy",
+      "Status": "Passed",
+      "Duration": 0.0010589,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T4_ClearOccupancy_OnlyClearsExpectedOwner",
+      "Status": "Passed",
+      "Duration": 0.0007345,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T5_FloorPlacement_RemainsWalkable",
+      "Status": "Passed",
+      "Duration": 0.0008803,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T6_MoveThenCancel_RestoresObjectAndGridReservation",
+      "Status": "Passed",
+      "Duration": 0.0068993,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T7_Sell_RemovesTrackingAndReleasesEveryCell",
+      "Status": "Passed",
+      "Duration": 0.0018514,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CookingTransactionEditModeTests.T1_TenCycles_ConsumeExactlyOnceAndProduceTenDishes",
+      "Status": "Passed",
+      "Duration": 0.3759437,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CookingTransactionEditModeTests.T2_DuplicateCommit_NeverConsumesIngredientsTwice",
+      "Status": "Passed",
+      "Duration": 0.0014083,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CookingTransactionEditModeTests.T3_StockChangedDuringPreparation_FailsWithoutPartialConsumptionAndCanRelease",
+      "Status": "Passed",
+      "Duration": 0.0012745,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CookingTransactionEditModeTests.T4_FinishAndAdditionalTime_KeepSingleDishInstance",
+      "Status": "Passed",
+      "Duration": 0.0027168,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CookingTransactionEditModeTests.T5_PickupReservation_IsExclusiveAndTakeResetsStation",
+      "Status": "Passed",
+      "Duration": 0.0018841,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CookingTransactionEditModeTests.T6_DeliveryCounter_RespectsCapacityReservationsAndDuplicateDish",
+      "Status": "Passed",
+      "Duration": 0.0046023,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CustomerOrderBubbleTests.OrderBubble_IsAboveCharacter_WithStableWorldScale",
+      "Status": "Passed",
+      "Duration": 0.2405789,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.CustomerOrderBubbleTests.OrderBubble_ShowsCanonicalNames_AndFinishedDishSprite",
+      "Status": "Passed",
+      "Duration": 0.0086105,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.AcceptArcQuest_EnforcesOrderAndAttitude",
+      "Status": "Passed",
+      "Duration": 0.2753988,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.AddMerchantRelationship_ClampsBetween0And10",
+      "Status": "Passed",
+      "Duration": 0.0038179,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.GetAttitudeDisplayName_ReturnsSpanishLabels",
+      "Status": "Passed",
+      "Duration": 0.0002971,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.GetAttitudeLine_MapsEachAttitude",
+      "Status": "Passed",
+      "Duration": 0.0008523,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.LoadQuests_ArcQuestsStartLocked_LateralQuestsStayActive",
+      "Status": "Passed",
+      "Duration": 0.001799,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.MerchantArcQuests_AreCanonical_WithAttitudeGateOnFinalChapter",
+      "Status": "Passed",
+      "Duration": 0.001223,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.MerchantCharacters_HaveIdentityAndAttitudeLines",
+      "Status": "Passed",
+      "Duration": 0.1245233,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.QuestProgress_AdvancesRelationshipAndChapter_WithArcCompletionBonus",
+      "Status": "Passed",
+      "Duration": 0.0131026,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.QuestSaveData_RoundTripsIsAccepted_ThroughJson",
+      "Status": "Passed",
+      "Duration": 0.000699,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.MerchantNarrativeEditModeTests.QuestSO_RequiresAttitudeDefaultsToFalse",
+      "Status": "Passed",
+      "Duration": 0.0005301,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T1_InitialPool_HasConfiguredUniqueBubble",
+      "Status": "Passed",
+      "Duration": 0.0071177,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T2_ExhaustedPool_CreatesDistinctBubbleNotStillQueued",
+      "Status": "Passed",
+      "Duration": 0.0020722,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T3_ReturnToPool_IsIdempotent",
+      "Status": "Passed",
+      "Duration": 0.0023128,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T4_VisualAlpha_UpdatesSpriteAndTextMesh",
+      "Status": "Passed",
+      "Duration": 0.0010092,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T5_Duration_IsClampedAndProportional(\"Breve\",2.0f)",
+      "Status": "Passed",
+      "Duration": 0.0018977,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.NarrativeBubbleUIEditModeTests.T5_Duration_IsClampedAndProportional(\"Este texto tiene una longitud intermedia para lectura\",3.4f)",
+      "Status": "Passed",
+      "Duration": 0.0006238,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T1_OrderEvent_CreatesOneProjectionWithStableSessionIdentity",
+      "Status": "Passed",
+      "Duration": 0.01528,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T2_DuplicateOrderEvent_UpdatesProjectionWithoutDuplicatingIt",
+      "Status": "Passed",
+      "Duration": 0.0024687,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T3_IdenticalRecipesForTwoCustomers_KeepIndependentOrderIds",
+      "Status": "Passed",
+      "Duration": 0.005483,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T4_Query_RefreshesPatienceAndSortsMostUrgentFirst",
+      "Status": "Passed",
+      "Duration": 0.0043024,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T5_FailedOrder_IsCancelledEvenAfterTableTicketWasRemoved",
+      "Status": "Passed",
+      "Duration": 0.0042781,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T6_CustomerLeftThenPoolReuse_CreatesANewNonCollidingOrder",
+      "Status": "Passed",
+      "Duration": 0.0115142,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T7_SuccessEvent_IsIdempotentAndRemovesOrderFromActiveView",
+      "Status": "Passed",
+      "Duration": 0.0023063,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T8_Projection_DerivesCookingAndDeliveredStatesFromTableOrder",
+      "Status": "Passed",
+      "Duration": 0.0013057,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderBoardServiceEditModeTests.T9_ReenablingService_DoesNotDuplicateEventSubscriptions",
+      "Status": "Passed",
+      "Duration": 0.002099,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T1_RegisteringSameCustomerTwice_KeepsExactlyOneActiveOrder",
+      "Status": "Passed",
+      "Duration": 0.001441,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T2_OrderEvent_IsPublishedOnlyOncePerPoolAppearance",
+      "Status": "Passed",
+      "Duration": 0.0045302,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T3_Patience_UsesScaledDeltaClampsAtZeroAndTimesOutOnce",
+      "Status": "Passed",
+      "Duration": 0.0007162,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T4_WrongDish_IsRejectedWithoutServingOrChangingTheOrder",
+      "Status": "Passed",
+      "Duration": 0.0035296,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T5_ExplicitCustomerTarget_NeverRedirectsWrongDishToAnotherDiner",
+      "Status": "Passed",
+      "Duration": 0.0024246,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T6_IdenticalRecipes_AreResolvedByExactCustomerIdentity",
+      "Status": "Passed",
+      "Duration": 0.0023563,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T7_GroupOfFour_KeepsIndependentSubordersAfterOneServing",
+      "Status": "Passed",
+      "Duration": 0.0042008,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T8_PoolReuse_RemovesOldTicketAndResetsTransientOrderState",
+      "Status": "Passed",
+      "Duration": 0.0047729,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderLifecycleEditModeTests.T9_FulfillOrder_RejectsWrongDishAndDuplicateCommit",
+      "Status": "Passed",
+      "Duration": 0.0013386,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T1_CountdownFormat_ClampsAndUsesMinutesSeconds(-10.0f,\"00:00\")",
+      "Status": "Passed",
+      "Duration": 0.00144,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T1_CountdownFormat_ClampsAndUsesMinutesSeconds(0.0f,\"00:00\")",
+      "Status": "Passed",
+      "Duration": 0.0011192,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T1_CountdownFormat_ClampsAndUsesMinutesSeconds(5.9f,\"00:05\")",
+      "Status": "Passed",
+      "Duration": 0.0002588,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T1_CountdownFormat_ClampsAndUsesMinutesSeconds(65.0f,\"01:05\")",
+      "Status": "Passed",
+      "Duration": 0.0001683,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T2_Countdown_BindsToLiveCustomerPatience",
+      "Status": "Passed",
+      "Duration": 0.0016927,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T3_CustomerPoolLifecycle_HidesCountdownWithPatienceRoot",
+      "Status": "Passed",
+      "Duration": 0.001803,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T4_RepeatedSubscribe_KeepsOneOrderAndOneWorkerListener",
+      "Status": "Passed",
+      "Duration": 0.0051839,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T5_OpenClose_DoesNotPauseSimulationAndUpdatesInteractionState",
+      "Status": "Passed",
+      "Duration": 0.0082764,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T6_ResponsivePanelSize_FitsPortraitLandscapeAndSmallScreens(540.0f,960.0f,516.0f,720.0f)",
+      "Status": "Passed",
+      "Duration": 0.0006901,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T6_ResponsivePanelSize_FitsPortraitLandscapeAndSmallScreens(1600.0f,900.0f,520.0f,720.0f)",
+      "Status": "Passed",
+      "Duration": 0.0001113,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T6_ResponsivePanelSize_FitsPortraitLandscapeAndSmallScreens(320.0f,480.0f,296.0f,456.0f)",
+      "Status": "Passed",
+      "Duration": 8.06E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.OrderPresentationEditModeTests.T7_SafeArea_IsAppliedToCanvasWithoutStretchingCompactPanel",
+      "Status": "Passed",
+      "Duration": 0.0049918,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T1_DirectMultiItemCheckout_ChargesOnceAndDeliversExactQuantities",
+      "Status": "Passed",
+      "Duration": 0.0892479,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T2_InsufficientBalance_PreservesCartOrdersAndInventory",
+      "Status": "Passed",
+      "Duration": 0.0390833,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T3_UnavailableCatalogLine_PreservesEntireTransaction",
+      "Status": "Passed",
+      "Duration": 0.0500001,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T4_ReentrantDoubleConfirmation_ProducesOneChargeAndOneOrder",
+      "Status": "Passed",
+      "Duration": 0.0516691,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T5_SaveFailure_RollsBackCoinsInventoryOrdersAndCart",
+      "Status": "Passed",
+      "Duration": 0.0515353,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T6_ParcelCheckout_UsesOneUtcDeadlineAndNoImmediateInventory",
+      "Status": "Passed",
+      "Duration": 0.0561049,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T7_PendingCart_SaveRoundTripPreservesLinesAndQuantities",
+      "Status": "Passed",
+      "Duration": 0.0654024,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T8_PhoneNavigation_BackPreservesCartAndClosesFromHome",
+      "Status": "Passed",
+      "Duration": 1.5826785,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneMusicTests.CustomRadioInitializesCleanlyWithoutCrashing",
+      "Status": "Passed",
+      "Duration": 0.0155461,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneMusicTests.SpotifyRemoteInitialStateIsDisconnected",
+      "Status": "Passed",
+      "Duration": 0.0019782,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.ChatMessagesAreIsolatedByThread",
+      "Status": "Passed",
+      "Duration": 0.0024561,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.DeliveredOrdersStayDelivered",
+      "Status": "Passed",
+      "Duration": 0.0005621,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.DirectDeliveryHasPercentSurcharge",
+      "Status": "Passed",
+      "Duration": 0.0004894,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.OrderAccelerationReducesTimeRemaining",
+      "Status": "Passed",
+      "Duration": 0.0009651,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.OverflowAndInvalidQuantitiesAreRejected",
+      "Status": "Passed",
+      "Duration": 0.0002933,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.ParcelHasFlatFee",
+      "Status": "Passed",
+      "Duration": 0.000272,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.ParcelsOnlyBecomeReadyAtUtcDeadline",
+      "Status": "Passed",
+      "Duration": 0.0008219,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.PhoneShopTests.PerishableFoodsArriveFrozenForMicrowaveDefrosting",
+      "Status": "Passed",
+      "Duration": 0.0014884,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T1_InsufficientChairs_RejectsReservationWithoutPartialMutation",
+      "Status": "Passed",
+      "Duration": 0.0100947,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce",
+      "Status": "Passed",
+      "Duration": 0.0395157,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T2_ValidReservation_ClaimsExactlyRequestedChairs",
+      "Status": "Passed",
+      "Duration": 0.0022631,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T3_DuplicateServedNotification_CountsEachMemberOnce",
+      "Status": "Passed",
+      "Duration": 0.0050495,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets",
+      "Status": "Passed",
+      "Duration": 0.0087921,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T5_CancellingReservation_NeverReopensDirtyTable",
+      "Status": "Passed",
+      "Duration": 0.0033372,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T6_AllMembersFinished_MarksTableDirtyExactlyOnce",
+      "Status": "Passed",
+      "Duration": 0.0057077,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable",
+      "Status": "Passed",
+      "Duration": 0.0018452,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T8_PaymentCommit_AllowsOneCommitPerPoolAppearance",
+      "Status": "Passed",
+      "Duration": 0.0015919,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets",
+      "Status": "Passed",
+      "Duration": 0.2804397,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T1_CurrentVersionSave_LoadsWithoutRewritingFile",
+      "Status": "Passed",
+      "Duration": 0.0233903,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T10_TestHarness_NeverTouchesRealPlayerSave",
+      "Status": "Passed",
+      "Duration": 0.035018,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T2_PreviousVersion_MigratesToCurrent_AndKeepsFeatureData",
+      "Status": "Passed",
+      "Duration": 0.0384397,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T3_LegacyV1WithProgress_MigratesThroughAllSteps",
+      "Status": "Passed",
+      "Duration": 0.0424281,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T3b_LegacyV1FreshState_DoesNotFakeProgress",
+      "Status": "Passed",
+      "Duration": 0.0736117,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T4_TruncatedPrimaryWithValidBackup_RestoresBackup_AndPreservesIt",
+      "Status": "Passed",
+      "Duration": 0.0403817,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T5_TruncatedPrimaryWithoutBackup_CreatesFreshDefault",
+      "Status": "Passed",
+      "Duration": 0.0200649,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T6_TruncatedPrimaryAndBackup_CreatesFreshDefault",
+      "Status": "Passed",
+      "Duration": 0.0195065,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T7_SaveGame_RotatesBackup_AndLeavesNoTempFile",
+      "Status": "Passed",
+      "Duration": 0.051115,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T8_SaveAndReload_RoundTripsQuestsHelperCartAndFurniture",
+      "Status": "Passed",
+      "Duration": 0.025245,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.SaveMigrationEditModeTests.T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections",
+      "Status": "Passed",
+      "Duration": 0.0298861,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests.Catalog_HasFortyUniqueStoryAndRecipeIds",
+      "Status": "Passed",
+      "Duration": 0.007382,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests.Catalog_RecipesResolveToExistingScriptableObjects",
+      "Status": "Passed",
+      "Duration": 0.0020154,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}
