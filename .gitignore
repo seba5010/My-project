@@ -124,3 +124,8 @@ __pycache__/
 _Drop_Archive/
 *.zip
 *.zip.meta
+
+# Build output / executables (no subir builds al repositorio)
+creado/
+[Bb]uild/
+[Bb]uilds/
