@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.ScriptableObjects;
@@ -94,7 +94,7 @@ namespace VillaDelChef.Save
         public int merchantArcProgress = 0;
 
         /// <summary>
-        /// Si la misión de arco fue aceptada por el jugador (las de arco ya no se
+        /// Si la misiÃ³n de arco fue aceptada por el jugador (las de arco ya no se
         /// auto-activan al arrancar; se aceptan desde el puesto del comerciante).
         /// Las misiones laterales no usan este campo (siempre activas).
         /// </summary>
@@ -152,7 +152,7 @@ namespace VillaDelChef.Save
         public string appliedDressingID;
         public float dressingTipBonus;
         public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
-        public float heatLevel; // 1.0 = recién hecho caliente, 0.0 = frío
+        public float heatLevel; // 1.0 = reciÃ©n hecho caliente, 0.0 = frÃ­o
         public long storedTimestampSeconds;
     }
 
@@ -191,10 +191,10 @@ namespace VillaDelChef.Save
 
         // Day / Night Cycle (15 real minutes per full day)
         public int currentDay = 1;
-        public float dayTimeSeconds = 337.5f; // 09:00 AM initial time (Pleno Día Soleado)
+        public float dayTimeSeconds = 337.5f; // 09:00 AM initial time (Pleno DÃ­a Soleado)
 
         // World Clock (Minutes 0..1439, Day 1..N)
-        public int gameTimeMinutes = 540; // 09:00 AM inicial (Pleno Día Soleado)
+        public int gameTimeMinutes = 540; // 09:00 AM inicial (Pleno DÃ­a Soleado)
         public int gameDay = 1;
         public List<string> dailyMenuSpecialRecipeIDs = new List<string>();
 
@@ -289,11 +289,15 @@ namespace VillaDelChef.Save
         public Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState> storyEpisodes = new Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState>();
 
         /// <summary>
-        /// Versión del esquema del servicio narrativo (migración independiente de saveVersion general).
+        /// VersiÃ³n del esquema del servicio narrativo (migraciÃ³n independiente de saveVersion general).
         /// </summary>
         public int storyServiceSchemaVersion = 1;
 
-        // NUEVO: Clientes Habituales (Fase 7 - Mecánicas Complementarias)
+        // Milagros (VDC-MIRACLES-001)
+        public List<string> unlockedMiracles = new List<string>();
+        public int miraclePoints = 0;
+
+        // NUEVO: Clientes Habituales (Fase 7 - MecÃ¡nicas Complementarias)
         /// <summary>
         /// Perfiles de clientes habituales persistentes.
         /// Clave = fictionalCustomerId (ej. "vc_ficticio_alex")
@@ -301,44 +305,44 @@ namespace VillaDelChef.Save
         [SerializeField]
         public Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile> regularCustomers = new Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile>();
 
-        // NUEVO: Especial del Chef (Fase 7 - Mecánicas Complementarias)
+        // NUEVO: Especial del Chef (Fase 7 - MecÃ¡nicas Complementarias)
         /// <summary>
         /// Estado persistente del Especial del Chef.
         /// </summary>
         [SerializeField]
         public ChefSpecialState chefSpecialState = new ChefSpecialState();
 
-        // NUEVO: Plan de Mise en Place (Fase 7 - Mecánicas Complementarias)
+        // NUEVO: Plan de Mise en Place (Fase 7 - MecÃ¡nicas Complementarias)
         /// <summary>
         /// Plan de mise en place persistente para el turno actual.
         /// </summary>
         [SerializeField]
         public PrepPlan miseEnPlacePlan = new PrepPlan();
 
-        // NUEVO: Cuaderno Narrativo (Fase 7 - Cuaderno sin portada + Reseñas + Memoria)
+        // NUEVO: Cuaderno Narrativo (Fase 7 - Cuaderno sin portada + ReseÃ±as + Memoria)
         /// <summary>
-        /// Páginas del cuaderno narrativo del jugador.
+        /// PÃ¡ginas del cuaderno narrativo del jugador.
         /// Clave = pageId (ej. "vc_nota_01")
         /// </summary>
         [SerializeField]
         public Dictionary<string, NotebookPage> notebookPages = new Dictionary<string, NotebookPage>();
 
         /// <summary>
-        /// Reseñas de clientes ficticios generadas por ReviewService.
-        /// Máximo 10 almacenadas, 3 por turno.
+        /// ReseÃ±as de clientes ficticios generadas por ReviewService.
+        /// MÃ¡ximo 10 almacenadas, 3 por turno.
         /// </summary>
         [SerializeField]
         public List<Review> reviews = new List<Review>();
 
         /// <summary>
-        /// Perfil de identidad del restaurante evaluado dinámicamente.
+        /// Perfil de identidad del restaurante evaluado dinÃ¡micamente.
         /// </summary>
         [SerializeField]
         public IdentityProfile restaurantIdentity = new IdentityProfile();
 
-        // NUEVO: Políticas de Ayudantes (Fase 8 - Ayudantes Inteligentes)
+        // NUEVO: PolÃ­ticas de Ayudantes (Fase 8 - Ayudantes Inteligentes)
         /// <summary>
-        /// Políticas asignadas a cada ayudante (workerID -> policyName).
+        /// PolÃ­ticas asignadas a cada ayudante (workerID -> policyName).
         /// </summary>
         [SerializeField]
         public Dictionary<string, string> workerPolicies = new Dictionary<string, string>();
@@ -351,23 +355,23 @@ namespace VillaDelChef.Save
 
         // Campos auxiliares para tracking de turno comunitario (vc_nota_04)
         /// <summary>
-        /// Día en que se contaron clientes habituales para el turno comunitario.
+        /// DÃ­a en que se contaron clientes habituales para el turno comunitario.
         /// </summary>
         public long communityShiftCountDay = 0;
 
         /// <summary>
-        /// Número de clientes habituales servidos en el día actual.
+        /// NÃºmero de clientes habituales servidos en el dÃ­a actual.
         /// </summary>
         public int communityShiftServedToday = 0;
 
         /// <summary>
-        /// Día en que se completó el turno comunitario (5+ habituales).
+        /// DÃ­a en que se completÃ³ el turno comunitario (5+ habituales).
         /// </summary>
         public long communityShiftCompletedDay = 0;
 
         /// <summary>
-        /// Normaliza todas las colecciones nulas a vacías y objetos nulos a defaults.
-        /// Llamar tras deserialización y antes de usar cualquier dato.
+        /// Normaliza todas las colecciones nulas a vacÃ­as y objetos nulos a defaults.
+        /// Llamar tras deserializaciÃ³n y antes de usar cualquier dato.
         /// </summary>
         public void NormalizeCollections()
         {
