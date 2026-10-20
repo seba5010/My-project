@@ -138,10 +138,35 @@ namespace VillaDelChef.Building
 
         public virtual void Rotate()
         {
-            rotationDegrees = (rotationDegrees + 90) % 360;
-            ApplyRotationVisuals(rotationDegrees);
+            TryRotate();
+        }
+
+        public bool TryRotate()
+        {
+            int previousRotation = rotationDegrees;
+            if (SurfaceHost == null && !AwaitingSurface) UnregisterFromGrid();
+            int nextRotation = (rotationDegrees + 90) % 360;
+            rotationDegrees = nextRotation;
+
+            if (GridManager.Instance != null && SurfaceHost == null && !AwaitingSurface)
+            {
+                bool available = GridManager.Instance.IsAreaAvailable(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this);
+                bool unlocked = GridManager.Instance.IsAreaUnlocked(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY);
+                bool allowed = furnitureData == null || GridManager.Instance.IsAreaInAllowedZones(
+                    gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, furnitureData.allowedZones);
+                if (!available || !unlocked || !allowed)
+                {
+                    rotationDegrees = previousRotation;
+                    RegisterWithGrid();
+                    return false;
+                }
+            }
+
+            ApplyRotationVisuals(nextRotation);
             UpdateWorldPosition();
+            RegisterWithGrid();
             KitchenFurniturePresentation.Ensure(this);
+            return true;
         }
 
         protected virtual void OnDestroy()

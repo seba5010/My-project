@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0,1924701">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.192470" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1061" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.181522" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25764" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1062" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.179308" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1063" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.177521" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1058" name="StoryRecipeCatalog40EditModeTests" fullname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" classname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.174670" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1059" name="Catalog_HasFortyUniqueStoryAndRecipeIds" fullname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests.Catalog_HasFortyUniqueStoryAndRecipeIds" methodname="Catalog_HasFortyUniqueStoryAndRecipeIds" classname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" runstate="Runnable" seed="386484876" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.043763" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="Catalog_RecipesResolveToExistingScriptableObjects" fullname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests.Catalog_RecipesResolveToExistingScriptableObjects" methodname="Catalog_RecipesResolveToExistingScriptableObjects" classname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" runstate="Runnable" seed="1323106820" result="Passed" start-time="2026-10-19 18:53:53Z" end-time="2026-10-19 18:53:53Z" duration="0.111306" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

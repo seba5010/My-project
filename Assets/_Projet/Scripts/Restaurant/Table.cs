@@ -226,10 +226,12 @@ namespace VillaDelChef.Restaurant
 
         public List<Chair> ReserveForParty(CustomerPartyController party, int partySize)
         {
+            List<Chair> reserved = new List<Chair>();
+            if (party == null || !CanAccommodateParty(partySize)) return reserved;
+
             currentParty = party;
             isReserved = true;
             tableState = TableState.Reserved;
-            List<Chair> reserved = new List<Chair>();
             foreach (var chair in chairs)
             {
                 if (chair != null && !chair.isOccupied && reserved.Count < partySize)
@@ -245,12 +247,20 @@ namespace VillaDelChef.Restaurant
         {
             if (currentParty == party)
             {
+                if (party != null && party.members != null)
+                {
+                    pendingDinerOrders.RemoveAll(order => order.customer != null && party.members.Contains(order.customer));
+                }
                 currentParty = null;
                 isReserved = false;
-                tableState = TableState.Available;
                 foreach (var chair in chairs)
                 {
                     if (chair != null) chair.SetOccupied(false);
+                }
+                currentOrder = pendingDinerOrders.Find(order => !order.isServed)?.recipe;
+                if (tableState != TableState.Dirty && tableState != TableState.Cleaning && !needsCleaning)
+                {
+                    tableState = pendingDinerOrders.Exists(order => !order.isServed) ? TableState.WaitingFood : TableState.Available;
                 }
             }
         }
@@ -268,6 +278,7 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         public void CancelCustomerReservation(CustomerController customer)
         {
+            RemoveDinerOrder(customer);
             // REGLA CRÍTICA FASE 7.0.2: Si la mesa está sucia o en limpieza, NUNCA convertirla a Available accidentalmente
             if (tableState == TableState.Dirty || tableState == TableState.Cleaning || needsCleaning)
             {
@@ -309,6 +320,7 @@ namespace VillaDelChef.Restaurant
             public bool isServed;
             public bool isDeliveryReserved;
             public DishInstance deliveredDish;
+            public string episodeOrderId; // ID de comanda de episodio narrativo (StoryEpisodeService)
         }
 
         public List<DinerOrderInfo> pendingDinerOrders = new List<DinerOrderInfo>();
@@ -323,6 +335,7 @@ namespace VillaDelChef.Restaurant
                 existing.isServed = false;
                 existing.isDeliveryReserved = false;
                 existing.deliveredDish = null;
+                existing.episodeOrderId = customer.CurrentEpisodeOrderId;
             }
             else
             {
@@ -332,7 +345,8 @@ namespace VillaDelChef.Restaurant
                     recipe = order,
                     isServed = false,
                     isDeliveryReserved = false,
-                    deliveredDish = null
+                    deliveredDish = null,
+                    episodeOrderId = customer.CurrentEpisodeOrderId
                 });
             }
 
@@ -352,9 +366,14 @@ namespace VillaDelChef.Restaurant
             return pendingDinerOrders.Find(o => !o.isServed && !o.isDeliveryReserved && o.customer != null && o.customer.currentState == CustomerState.WaitingForFood && o.recipe != null && o.recipe.recipeID == recipe.recipeID);
         }
 
-        public void FulfillDinerOrder(DinerOrderInfo order, DishInstance dish)
+        public bool FulfillDinerOrder(DinerOrderInfo order, DishInstance dish)
         {
-            if (order == null) return;
+            if (order == null || dish == null || dish.recipeData == null || order.recipe == null
+                || order.isServed || !pendingDinerOrders.Contains(order)
+                || dish.recipeData.recipeID != order.recipe.recipeID)
+            {
+                return false;
+            }
             order.isServed = true;
             order.isDeliveryReserved = false;
             order.deliveredDish = dish;
@@ -377,6 +396,7 @@ namespace VillaDelChef.Restaurant
             {
                 tableState = TableState.WaitingFood;
             }
+            return true;
         }
 
         public void RemoveDinerOrder(CustomerController customer)
@@ -411,6 +431,32 @@ namespace VillaDelChef.Restaurant
 
         public void PlaceDish(DishInstance dish, Customers.CustomerController targetCustomer = null)
         {
+            DinerOrderInfo matchingOrder = null;
+            if (dish != null && pendingDinerOrders != null && pendingDinerOrders.Count > 0)
+            {
+                if (targetCustomer != null)
+                {
+                    matchingOrder = pendingDinerOrders.Find(o => o.customer == targetCustomer && OrderMatchesDish(o, dish));
+                }
+                else if (dish.targetCustomer is Customers.CustomerController directCustomer)
+                {
+                    matchingOrder = pendingDinerOrders.Find(o => o.customer == directCustomer && OrderMatchesDish(o, dish));
+                }
+                else if (dish.targetDinerOrder is DinerOrderInfo orderInfo)
+                {
+                    if (pendingDinerOrders.Contains(orderInfo) && OrderMatchesDish(orderInfo, dish)) matchingOrder = orderInfo;
+                }
+                else
+                {
+                    matchingOrder = pendingDinerOrders.Find(o => OrderMatchesDish(o, dish));
+                }
+                if (matchingOrder == null)
+                {
+                    Debug.LogWarning("[Table] El plato no coincide con ningun pedido pendiente; la mesa lo rechazo.");
+                    return;
+                }
+            }
+
             servedDish = dish;
 
             if (dish != null)
@@ -422,49 +468,13 @@ namespace VillaDelChef.Restaurant
                 dish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.OnTable);
                 dish.TriggerServeBounce(0.12f, 0.32f);
 
-                // Asignar el plato al pedido individual pendiente correspondiente por identidad exacta (A05)
-                if (pendingDinerOrders != null && pendingDinerOrders.Count > 0)
+                if (matchingOrder != null)
                 {
-                    DinerOrderInfo matchingOrder = null;
-
-                    // 1. Identidad exacta de comensal
-                    if (targetCustomer != null)
+                    if (matchingOrder.customer != null)
                     {
-                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.customer == targetCustomer);
+                        matchingOrder.customer.personalDish = dish;
                     }
-                    if (matchingOrder == null && dish.targetCustomer is Customers.CustomerController directCustomer)
-                    {
-                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.customer == directCustomer);
-                    }
-
-                    // 2. Identidad exacta de orden registrada
-                    if (matchingOrder == null && dish.targetDinerOrder is DinerOrderInfo orderInfo)
-                    {
-                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o == orderInfo);
-                    }
-
-                    // 3. Coincidencia por ID de receta
-                    if (matchingOrder == null && dish.recipeData != null)
-                    {
-                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed && o.recipe != null && o.recipe.recipeID == dish.recipeData.recipeID);
-                    }
-
-                    // 4. Fallback al primer pedido pendiente
-                    if (matchingOrder == null)
-                    {
-                        matchingOrder = pendingDinerOrders.Find(o => !o.isServed);
-                    }
-
-                    if (matchingOrder != null)
-                    {
-                        matchingOrder.isServed = true;
-                        matchingOrder.isDeliveryReserved = false;
-                        matchingOrder.deliveredDish = dish;
-                        if (matchingOrder.customer != null)
-                        {
-                            matchingOrder.customer.personalDish = dish;
-                        }
-                    }
+                    FulfillDinerOrder(matchingOrder, dish);
                 }
             }
 
@@ -485,6 +495,12 @@ namespace VillaDelChef.Restaurant
             {
                 tableState = TableState.Eating;
             }
+        }
+
+        private static bool OrderMatchesDish(DinerOrderInfo order, DishInstance dish)
+        {
+            return order != null && !order.isServed && order.customer != null && order.recipe != null
+                && dish != null && dish.recipeData != null && order.recipe.recipeID == dish.recipeData.recipeID;
         }
 
         public void MarkDirty()
@@ -520,7 +536,8 @@ namespace VillaDelChef.Restaurant
         {
             if (servedDish != null)
             {
-                Destroy(servedDish.gameObject);
+                if (Application.isPlaying) Destroy(servedDish.gameObject);
+                else DestroyImmediate(servedDish.gameObject);
                 servedDish = null;
             }
 

@@ -78,3 +78,13 @@ La compilación del proyecto Editor incluye la suite nueva (entrada `<Compile In
 - Sin cambios en `WorkerController`, `WorkerProductionPlanner`, `WorkerManager`, cocina o save existente.
 - Sin commit/push.
 - Sin abrir Unity ni consumir el turno de NVIDIA.
+
+## Ejecución y revisión de dirección
+
+- Primera corrida focal: 11 casos descubiertos; la categoría NUnit contenía guiones y bloqueó la ejecución antes de cada test.
+- Corrección de fixture: categoría renombrada a `VDC_SAVE_FIXTURE_001_OC`.
+- Segunda corrida: 10/11 PASS. `T3_LegacyV1WithProgress_MigratesThroughAllSteps` esperaba dos ítems, pero la migración real preserva únicamente `ing_tomate`; se corrigió la expectativa sin modificar `SaveManager`.
+- Corrida focal final: **11/11 PASS**, 0 fallos, 0 omitidos.
+- Regresión EditMode completa: **35/35 PASS**, 0 fallos, 0 omitidos.
+- Evidencia temporal: `Temp/save_migration_focal_20261019_run2.xml`, `Temp/close_all_editmode_20261019_run3.xml` y logs homónimos.
+- Veredicto de dirección: `ACEPTADA`; el save real no fue alterado.

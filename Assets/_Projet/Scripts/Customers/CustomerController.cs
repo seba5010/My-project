@@ -10,6 +10,7 @@ using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Utilities;
 using VillaDelChef.Managers;
 using VillaDelChef.UI;
+using VillaDelChef.StoryEpisodes;
 
 namespace VillaDelChef.Customers
 {
@@ -39,6 +40,20 @@ namespace VillaDelChef.Customers
         public DishInstance personalDish;
         public Vector2Int exitGridPos;
 
+        [Header("Story Episode Integration")]
+        private string currentEpisodeOrderId;
+        private string currentEpisodeStoryId;
+
+        /// <summary>
+        /// ID de la comanda de episodio narrativo activo (StoryEpisodeService).
+        /// </summary>
+        public string CurrentEpisodeOrderId => currentEpisodeOrderId;
+        
+        /// <summary>
+        /// ID de la historia del episodio narrativo activo.
+        /// </summary>
+        public string CurrentEpisodeStoryId => currentEpisodeStoryId;
+
         [Header("Timers & Patience")]
         public float currentPatience = 60f;
         public float maxPatience = 60f;
@@ -53,6 +68,7 @@ namespace VillaDelChef.Customers
         public Transform patienceBarFillTransform;
         public TextMesh customerNameText;
         public TextMesh recipeNameText;
+        public CustomerPatienceCountdownUI patienceCountdownUI;
 
         [Header("Social Identity (Friends Integration)")]
         public CharacterSO characterAppearance;
@@ -63,10 +79,14 @@ namespace VillaDelChef.Customers
         public bool isPartyMember = false;
         public CustomerPartyController partyController;
         public bool isParty => isPartyMember || partyController != null;
+        public string CustomerSessionId { get; private set; }
 
         private List<Vector2Int> currentPath;
         private int currentPathIndex = 0;
         private float moveSpeed = 2.5f;
+        private bool patienceTimeoutHandled;
+        private bool orderEventPublished;
+        private bool paymentCommitted;
 
         private const float OrderBubbleWorldScale = 0.48f;
         private const float OrderIconWorldSize = 0.46f;
@@ -119,6 +139,7 @@ namespace VillaDelChef.Customers
 
         private void Awake()
         {
+            EnsureCustomerSessionId();
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
             EnsureOrderBubbleVisual();
@@ -147,6 +168,7 @@ namespace VillaDelChef.Customers
                             : Color.Lerp(new Color(0.95f, 0.25f, 0.2f), Color.yellow, ratio * 2f);
                         patienceBarFillRenderer.color = c;
                     }
+                    patienceCountdownUI?.Refresh();
                 }
             }
         }
@@ -212,6 +234,12 @@ namespace VillaDelChef.Customers
             }
             patienceTransform.localPosition = new Vector3(0f, -0.18f, 0f);
             patienceBar = patienceTransform.gameObject;
+            patienceCountdownUI = patienceTransform.GetComponent<CustomerPatienceCountdownUI>();
+            if (patienceCountdownUI == null)
+            {
+                patienceCountdownUI = patienceTransform.gameObject.AddComponent<CustomerPatienceCountdownUI>();
+            }
+            patienceCountdownUI.Bind(this);
 
             Transform patienceBgTransform = patienceTransform.Find("PBarBG");
             if (patienceBgTransform == null)
@@ -325,10 +353,22 @@ namespace VillaDelChef.Customers
             if (visualRenderer != null && visualRenderer.enabled && visualRenderer.sprite != null)
             {
                 worldAnchor.x = visualRenderer.bounds.center.x;
-                worldAnchor.y = visualRenderer.bounds.max.y + OrderBubbleHeadPadding + bobOffset;
+                worldAnchor.y = visualRenderer.bounds.max.y + OrderBubbleHeadPadding + GetBubbleBottomOffset() + bobOffset;
             }
             worldAnchor.z = transform.position.z;
             orderBubble.transform.localPosition = transform.InverseTransformPoint(worldAnchor);
+        }
+
+        private float GetBubbleBottomOffset()
+        {
+            float bottomOffset = 0f;
+            SpriteRenderer[] bubbleRenderers = orderBubble.GetComponentsInChildren<SpriteRenderer>(true);
+            foreach (SpriteRenderer renderer in bubbleRenderers)
+            {
+                if (renderer == null || renderer.sprite == null) continue;
+                bottomOffset = Mathf.Max(bottomOffset, orderBubble.transform.position.y - renderer.bounds.min.y);
+            }
+            return bottomOffset;
         }
 
         private SpriteRenderer ResolveCharacterRenderer()
@@ -440,11 +480,17 @@ namespace VillaDelChef.Customers
 
         public void OnSpawnFromPool()
         {
+            CustomerSessionId = System.Guid.NewGuid().ToString("N");
             currentState = CustomerState.Entering;
             assignedTable = null;
             assignedChair = null;
             orderedDish = null;
+            personalDish = null;
             currentPath = null;
+            currentPatience = Mathf.Max(0f, maxPatience);
+            patienceTimeoutHandled = false;
+            orderEventPublished = false;
+            paymentCommitted = false;
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -477,7 +523,16 @@ namespace VillaDelChef.Customers
             }
             ReleaseTableReference();
             orderedDish = null;
+            if (personalDish != null)
+            {
+                Destroy(personalDish.gameObject);
+            }
+            personalDish = null;
             currentPath = null;
+            currentPatience = Mathf.Max(0f, maxPatience);
+            patienceTimeoutHandled = false;
+            orderEventPublished = false;
+            paymentCommitted = false;
 
             // F23: Resetear pertenencia grupal y desvincular del transform de grupo
             isPartyMember = false;
@@ -533,6 +588,7 @@ namespace VillaDelChef.Customers
 
         public void Setup(CustomerSO behaviorData, CharacterSO friendAppearance, Vector2Int spawnGrid, Vector2Int exitGrid, bool asParty = false)
         {
+            EnsureCustomerSessionId();
             customerData = behaviorData;
             characterAppearance = friendAppearance;
             exitGridPos = exitGrid;
@@ -566,9 +622,24 @@ namespace VillaDelChef.Customers
             CalibrateScale();
             RefreshOrderBubblePresentation();
 
+            // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Cargar variantes de diálogo para clientes habituales reconocidos
+            if (RegularCustomerService.Instance != null && characterAppearance != null)
+            {
+                var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
+                if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
+                {
+                    // Pre-cargar una variante de introducción para uso inmediato
+                    // La variante real se obtendrá cuando se muestre el diálogo
+                    Debug.Log($"[CustomerController] Cliente habitual reconocido: {characterAppearance.characterID} (visitas: {profile.visitCount})");
+                }
+            }
+
             moveSpeed = customerData != null ? customerData.movementSpeed : 2.5f;
             maxPatience = customerData != null ? customerData.basePatienceSeconds : 60f;
             currentPatience = maxPatience;
+            patienceTimeoutHandled = false;
+            orderEventPublished = false;
+            paymentCommitted = false;
             eatingDuration = 6f;
 
             transform.position = GridManager.Instance != null ? GridManager.Instance.GridToWorld(spawnGrid) : (Vector3)(Vector2)spawnGrid;
@@ -691,7 +762,68 @@ namespace VillaDelChef.Customers
             }
             yield return new WaitForSeconds(2.0f);
 
-            orderedDish = SelectDishFromMenu();
+            // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Mostrar variante de diálogo de introducción para clientes habituales
+            if (!isParty && RegularCustomerService.Instance != null && characterAppearance != null)
+            {
+                var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
+                if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
+                {
+                    string introVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Introduction, profile);
+                    if (!string.IsNullOrEmpty(introVariant))
+                    {
+                        yield return StartCoroutine(ShowNarrativeDialogue(introVariant, 3.0f));
+                    }
+                }
+            }
+
+            // --- INTEGRACIÓN STORY EPISODE SERVICE ---
+            // Obtener lista de recetas candidatas ordenadas por prioridad (igual que SelectDishFromMenu)
+            // y buscar episodios activables para cada una. El primer episodio encontrado (mayor prioridad)
+            // determina la receta forzada.
+            if (StoryEpisodeService.Instance != null && !isParty && customerData != null)
+            {
+                // Obtener recetas disponibles ordenadas por prioridad de selección
+                var candidateRecipes = GetCandidateRecipesOrdered();
+                
+                foreach (var candidateRecipe in candidateRecipes)
+                {
+                    // Buscar episodios activables para esta receta
+                    var activatableEpisodes = StoryEpisodeService.Instance.GetActivatableEpisodesForCustomer(
+                        customerData, candidateRecipe, candidateRecipes);
+
+                    if (activatableEpisodes.Count > 0)
+                    {
+                        // Tomar el de mayor prioridad (ya viene ordenado)
+                        var bestEpisode = activatableEpisodes[0];
+
+                        // Activar el episodio
+                        if (StoryEpisodeService.Instance.Activate(bestEpisode.story_id, out currentEpisodeOrderId, out string introDialogue))
+                        {
+                            currentEpisodeStoryId = bestEpisode.story_id;
+
+                            // Mostrar diálogo de introducción en burbuja narrativa
+                            if (!string.IsNullOrEmpty(introDialogue))
+                            {
+                                yield return StartCoroutine(ShowNarrativeDialogue(introDialogue, 4.0f));
+                            }
+
+                            // El episodio define la receta objetivo - usarla como pedido forzado
+                            var episodeRecipe = RecipeManager.Instance?.GetRecipeByID(bestEpisode.recipe.recipe_id);
+                            if (episodeRecipe != null)
+                            {
+                                orderedDish = episodeRecipe;
+                                break; // Salir del bucle: ya tenemos receta forzada por episodio
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Flujo normal si no hay episodio activado
+            if (orderedDish == null)
+            {
+                orderedDish = SelectDishFromMenu();
+            }
             if (orderedDish == null)
             {
                 orderedDish = RecipeManager.Instance != null ? RecipeManager.Instance.GetRandomUnlockedRecipe() : null;
@@ -710,18 +842,23 @@ namespace VillaDelChef.Customers
             }
 
             // 4. Waiting for Food
+            currentPatience = Mathf.Max(0f, maxPatience);
+            patienceTimeoutHandled = false;
             currentState = CustomerState.WaitingForFood;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
             RefreshOrderBubblePresentation();
             if (orderBubble != null) orderBubble.SetActive(true);
             if (patienceBar != null) patienceBar.SetActive(true);
-            GameEvents.TriggerCustomerOrdered(this);
+            PublishOrderEventOnce();
 
             // Patience countdown
+            bool dialogue60Shown = false;
+            bool dialogue30Shown = false;
+            bool dialogue10Shown = false;
+            
             while (currentState == CustomerState.WaitingForFood)
             {
-                currentPatience -= Time.deltaTime;
-                if (currentPatience <= 0f)
+                if (AdvancePatience(Time.deltaTime))
                 {
                     if (assignedTable != null)
                     {
@@ -740,9 +877,98 @@ namespace VillaDelChef.Customers
 
                     GameEvents.TriggerCustomerServed(this, false);
                     if (isParty && partyController != null) partyController.DisbandPartyAndLeave();
-                    else yield return StartCoroutine(LeaveRestaurantRoutine());
+                    else
+                    {
+                        // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Diálogo de fallo para clientes habituales
+                        if (RegularCustomerService.Instance != null && characterAppearance != null)
+                        {
+                            var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
+                            if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
+                            {
+                                string failureVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Failure, profile);
+                                if (!string.IsNullOrEmpty(failureVariant))
+                                {
+                                    yield return StartCoroutine(ShowNarrativeDialogue(failureVariant, 3.0f));
+                                }
+                            }
+                        }
+                        yield return StartCoroutine(LeaveRestaurantRoutine());
+                    }
                     yield break;
                 }
+
+                // --- INTEGRACIÓN STORY EPISODE SERVICE: Diálogos de preparación en umbrales de paciencia ---
+                if (!string.IsNullOrEmpty(currentEpisodeStoryId) && StoryEpisodeService.Instance != null)
+                {
+                    float patienceRatio = currentPatience / maxPatience;
+                    
+                    if (!dialogue60Shown && patienceRatio <= 0.6f)
+                    {
+                        dialogue60Shown = true;
+                        string prepDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Preparation60);
+                        if (!string.IsNullOrEmpty(prepDialogue))
+                        {
+                            StartCoroutine(ShowNarrativeDialogue(prepDialogue, 2.5f));
+                        }
+                    }
+                    else if (!dialogue30Shown && patienceRatio <= 0.3f)
+                    {
+                        dialogue30Shown = true;
+                        string prepDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Preparation30);
+                        if (!string.IsNullOrEmpty(prepDialogue))
+                        {
+                            StartCoroutine(ShowNarrativeDialogue(prepDialogue, 2.5f));
+                        }
+                    }
+                    else if (!dialogue10Shown && patienceRatio <= 0.1f)
+                    {
+                        dialogue10Shown = true;
+                        string prepDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Preparation10);
+                        if (!string.IsNullOrEmpty(prepDialogue))
+                        {
+                            StartCoroutine(ShowNarrativeDialogue(prepDialogue, 2.5f));
+                        }
+                    }
+                }
+
+                // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Diálogos de espera para clientes habituales (anti-repeat R1-R9)
+                if (string.IsNullOrEmpty(currentEpisodeStoryId) && RegularCustomerService.Instance != null && characterAppearance != null)
+                {
+                    var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
+                    if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
+                    {
+                        float patienceRatio = currentPatience / maxPatience;
+                        
+                        if (!dialogue60Shown && patienceRatio <= 0.6f)
+                        {
+                            dialogue60Shown = true;
+                            string prepVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Preparation60, profile);
+                            if (!string.IsNullOrEmpty(prepVariant))
+                            {
+                                StartCoroutine(ShowNarrativeDialogue(prepVariant, 2.5f));
+                            }
+                        }
+                        else if (!dialogue30Shown && patienceRatio <= 0.3f)
+                        {
+                            dialogue30Shown = true;
+                            string prepVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Preparation30, profile);
+                            if (!string.IsNullOrEmpty(prepVariant))
+                            {
+                                StartCoroutine(ShowNarrativeDialogue(prepVariant, 2.5f));
+                            }
+                        }
+                        else if (!dialogue10Shown && patienceRatio <= 0.1f)
+                        {
+                            dialogue10Shown = true;
+                            string prepVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Preparation10, profile);
+                            if (!string.IsNullOrEmpty(prepVariant))
+                            {
+                                StartCoroutine(ShowNarrativeDialogue(prepVariant, 2.5f));
+                            }
+                        }
+                    }
+                }
+
                 yield return null;
             }
 
@@ -751,7 +977,7 @@ namespace VillaDelChef.Customers
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
-            if (isParty && partyController != null) partyController.NotifyMemberServed();
+            if (isParty && partyController != null) partyController.NotifyMemberServed(this);
 
             DishInstance activeDish = personalDish != null ? personalDish : (assignedTable != null ? assignedTable.servedDish : null);
             if (activeDish != null)
@@ -779,6 +1005,7 @@ namespace VillaDelChef.Customers
 
             // 6. Paying
             currentState = CustomerState.Paying;
+            if (!TryBeginPayment()) yield break;
             int payAmount = orderedDish != null ? orderedDish.sellPrice : 15;
             int tip = 0;
 
@@ -892,6 +1119,20 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerCustomerServed(this, true);
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
+            // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Diálogo de éxito para clientes habituales
+            if (!isParty && RegularCustomerService.Instance != null && characterAppearance != null && satisfactionRatio > 0.5f)
+            {
+                var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
+                if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
+                {
+                    string successVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Success, profile);
+                    if (!string.IsNullOrEmpty(successVariant))
+                    {
+                        yield return StartCoroutine(ShowNarrativeDialogue(successVariant, 3.0f));
+                    }
+                }
+            }
+
             // 7. Leaving
             // LeaveRestaurantRoutine must observe Paying before changing state to mark the table dirty.
             if (isParty && partyController != null)
@@ -899,6 +1140,37 @@ namespace VillaDelChef.Customers
                 partyController.NotifyMemberFinishedEating(this);
             }
             yield return StartCoroutine(LeaveRestaurantRoutine());
+        }
+
+        public bool AdvancePatience(float scaledDeltaTime)
+        {
+            if (currentState != CustomerState.WaitingForFood || patienceTimeoutHandled) return false;
+            if (scaledDeltaTime > 0f)
+            {
+                currentPatience = Mathf.Max(0f, currentPatience - scaledDeltaTime);
+            }
+            if (currentPatience > 0f) return false;
+            patienceTimeoutHandled = true;
+            return true;
+        }
+
+        private bool TryBeginPayment()
+        {
+            if (paymentCommitted) return false;
+            paymentCommitted = true;
+            return true;
+        }
+
+        private void PublishOrderEventOnce()
+        {
+            if (orderEventPublished) return;
+            orderEventPublished = true;
+            GameEvents.TriggerCustomerOrdered(this);
+        }
+
+        private void EnsureCustomerSessionId()
+        {
+            if (string.IsNullOrWhiteSpace(CustomerSessionId)) CustomerSessionId = System.Guid.NewGuid().ToString("N");
         }
 
         private RecipeSO SelectDishFromMenu()
@@ -968,6 +1240,139 @@ namespace VillaDelChef.Customers
             return recipes.GetRandomUnlockedRecipe();
         }
 
+        /// <summary>
+        /// Obtiene la lista de recetas candidatas en el mismo orden de prioridad que SelectDishFromMenu,
+        /// pero devuelve TODAS las opciones válidas en lugar de elegir solo una.
+        /// Prioridad: 1) Platos listos en mostrador, 2) Recetas con ingredientes en inventario,
+        /// 3) Preferencias del cliente, 4) Cualquier receta desbloqueada.
+        /// </summary>
+        private List<RecipeSO> GetCandidateRecipesOrdered()
+        {
+            var recipes = RecipeManager.Instance;
+            if (recipes == null) return new List<RecipeSO>();
+
+            var result = new List<RecipeSO>();
+            var seenIds = new HashSet<string>();
+
+            // 1. PRIORIDAD MÁXIMA: Platos ya preparados que esperan en el Mostrador de Entrega
+            if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes != null && DeliveryCounter.Instance.readyDishes.Count > 0)
+            {
+                foreach (var dish in DeliveryCounter.Instance.readyDishes)
+                {
+                    if (dish != null && dish.isCooked && !dish.isReserved && recipes.IsRecipeOrderable(dish.recipeData))
+                    {
+                        if (seenIds.Add(dish.recipeData.recipeID))
+                        {
+                            result.Add(dish.recipeData);
+                        }
+                    }
+                }
+            }
+
+            // 2. PRIORIDAD DISPONIBILIDAD: Recetas cuyos ingredientes el jugador TIENE actualmente en el inventario
+            var inv = Inventory.InventoryManager.Instance;
+            if (inv != null)
+            {
+                var menuRecipes = recipes.GetAvailableMenuRecipes();
+                foreach (var r in menuRecipes)
+                {
+                    if (r != null && inv.HasIngredients(r.requiredIngredients))
+                    {
+                        if (seenIds.Add(r.recipeID))
+                        {
+                            result.Add(r);
+                        }
+                    }
+                }
+            }
+
+            // 3. PREFERENCIAS DEL CLIENTE
+            if (customerData != null && customerData.preferredFoods != null && customerData.preferredFoods.Count > 0)
+            {
+                foreach (var pref in customerData.preferredFoods)
+                {
+                    if (recipes.IsRecipeOrderable(pref))
+                    {
+                        if (seenIds.Add(pref.recipeID))
+                        {
+                            result.Add(pref);
+                        }
+                    }
+                }
+            }
+
+            // 4. FALLBACK: Cualquier receta desbloqueada del menú
+            var allUnlocked = recipes.GetAvailableMenuRecipes();
+            foreach (var r in allUnlocked)
+            {
+                if (r != null && seenIds.Add(r.recipeID))
+                {
+                    result.Add(r);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Muestra un diálogo narrativo en la burbuja del cliente por un tiempo determinado.
+        /// </summary>
+        private IEnumerator ShowNarrativeDialogue(string dialogueText, float duration)
+        {
+            if (orderBubble == null) yield break;
+
+            // Usar el TextMesh de nombre del cliente o crear uno temporal para el diálogo narrativo
+            TextMesh narrativeText = null;
+            Transform narrativeTransform = orderBubble.transform.Find("NarrativeDialogueText");
+            if (narrativeTransform == null)
+            {
+                GameObject textGO = new GameObject("NarrativeDialogueText");
+                textGO.transform.SetParent(orderBubble.transform, false);
+                narrativeTransform = textGO.transform;
+            }
+            narrativeText = narrativeTransform.GetComponent<TextMesh>();
+            if (narrativeText == null)
+            {
+                narrativeText = narrativeTransform.gameObject.AddComponent<TextMesh>();
+            }
+            narrativeText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            narrativeText.fontSize = 32;
+            narrativeText.characterSize = 0.06f;
+            narrativeText.fontStyle = FontStyle.Normal;
+            narrativeText.alignment = TextAlignment.Center;
+            narrativeText.anchor = TextAnchor.MiddleCenter;
+            narrativeText.color = new Color(0.15f, 0.1f, 0.05f);
+            narrativeText.richText = true;
+            narrativeText.text = dialogueText;
+
+            MeshRenderer meshRenderer = narrativeTransform.GetComponent<MeshRenderer>();
+            if (meshRenderer != null)
+            {
+                ConfigureBubbleRenderer(meshRenderer, 26);
+            }
+            narrativeTransform.localPosition = new Vector3(0f, 0.5f, 0f);
+
+            // Ocultar icono de pedido y mostrar solo el texto narrativo
+            if (orderIconRenderer != null) orderIconRenderer.enabled = false;
+            if (patienceBar != null) patienceBar.SetActive(false);
+            if (customerNameText != null) customerNameText.gameObject.SetActive(false);
+            if (recipeNameText != null) recipeNameText.gameObject.SetActive(false);
+
+            orderBubble.SetActive(true);
+
+            float timer = 0f;
+            while (timer < duration)
+            {
+                timer += Time.deltaTime;
+                yield return null;
+            }
+
+            // Restaurar UI normal
+            if (narrativeTransform != null) narrativeTransform.gameObject.SetActive(false);
+            if (customerNameText != null) customerNameText.gameObject.SetActive(true);
+            if (recipeNameText != null) recipeNameText.gameObject.SetActive(true);
+        }
+
         public bool ReceiveDish(DishInstance dish)
         {
             if (currentState != CustomerState.WaitingForFood)
@@ -1010,6 +1415,26 @@ namespace VillaDelChef.Customers
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
             currentState = CustomerState.Eating;
+
+            // --- INTEGRACIÓN STORY EPISODE SERVICE: Completar episodio con éxito ---
+            if (!string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
+            {
+                StoryEpisodeService.Instance.CompleteByOrderId(currentEpisodeOrderId, true);
+                
+                // Mostrar diálogo de éxito si hay episodio activo
+                if (!string.IsNullOrEmpty(currentEpisodeStoryId))
+                {
+                    string successDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Success);
+                    if (!string.IsNullOrEmpty(successDialogue))
+                    {
+                        StartCoroutine(ShowNarrativeDialogue(successDialogue, 3.0f));
+                    }
+                }
+                
+                currentEpisodeOrderId = null;
+                currentEpisodeStoryId = null;
+            }
+
             return true;
         }
 
@@ -1023,6 +1448,26 @@ namespace VillaDelChef.Customers
         {
             bool hadEaten = (currentState == CustomerState.Paying || currentState == CustomerState.Eating);
             currentState = CustomerState.Leaving;
+
+            // --- INTEGRACIÓN STORY EPISODE SERVICE: Completar episodio con fallo si el cliente se va sin comer ---
+            if (!hadEaten && !string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
+            {
+                StoryEpisodeService.Instance.CompleteByOrderId(currentEpisodeOrderId, false);
+                
+                // Mostrar diálogo de fallo si hay episodio activo
+                if (!string.IsNullOrEmpty(currentEpisodeStoryId))
+                {
+                    string failureDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Failure);
+                    if (!string.IsNullOrEmpty(failureDialogue))
+                    {
+                        yield return StartCoroutine(ShowNarrativeDialogue(failureDialogue, 3.0f));
+                    }
+                }
+                
+                currentEpisodeOrderId = null;
+                currentEpisodeStoryId = null;
+            }
+
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
 

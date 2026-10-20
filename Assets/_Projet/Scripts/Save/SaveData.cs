@@ -2,6 +2,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Restaurant;
+using VillaDelChef.Cooking;
+using VillaDelChef.Customers;
+using VillaDelChef.Narrative;
 
 namespace VillaDelChef.Save
 {
@@ -172,9 +176,9 @@ namespace VillaDelChef.Save
     }
 
     [Serializable]
-    public class SaveData
+    public partial class SaveData
     {
-        public int saveVersion = 7;
+        public int saveVersion = 8;
         public List<string> kitchenToolsOwned = new List<string>();
         public List<InventoryItemEntry> kitchenToolUses = new List<InventoryItemEntry>();
         public int kitchenWasteCount;
@@ -270,6 +274,137 @@ namespace VillaDelChef.Save
         public int targetFrameRate = 60;
         public float musicVolume = 1f;
         public float sfxVolume = 1f;
+
+        // NUEVO: Servicio Narrativo (Fase 6)
+        /// <summary>
+        /// Estados persistentes de todos los episodios narrativos.
+        /// Clave = story_id (ej. "vdc_story_001")
+        /// </summary>
+        [SerializeField]
+        public Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState> storyEpisodes = new Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState>();
+
+        /// <summary>
+        /// Versión del esquema del servicio narrativo (migración independiente de saveVersion general).
+        /// </summary>
+        public int storyServiceSchemaVersion = 1;
+
+        // NUEVO: Clientes Habituales (Fase 7 - Mecánicas Complementarias)
+        /// <summary>
+        /// Perfiles de clientes habituales persistentes.
+        /// Clave = fictionalCustomerId (ej. "vc_ficticio_alex")
+        /// </summary>
+        [SerializeField]
+        public Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile> regularCustomers = new Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile>();
+
+        // NUEVO: Especial del Chef (Fase 7 - Mecánicas Complementarias)
+        /// <summary>
+        /// Estado persistente del Especial del Chef.
+        /// </summary>
+        [SerializeField]
+        public ChefSpecialState chefSpecialState = new ChefSpecialState();
+
+        // NUEVO: Plan de Mise en Place (Fase 7 - Mecánicas Complementarias)
+        /// <summary>
+        /// Plan de mise en place persistente para el turno actual.
+        /// </summary>
+        [SerializeField]
+        public PrepPlan miseEnPlacePlan = new PrepPlan();
+
+        // NUEVO: Cuaderno Narrativo (Fase 7 - Cuaderno sin portada + Reseñas + Memoria)
+        /// <summary>
+        /// Páginas del cuaderno narrativo del jugador.
+        /// Clave = pageId (ej. "vc_nota_01")
+        /// </summary>
+        [SerializeField]
+        public Dictionary<string, NotebookPage> notebookPages = new Dictionary<string, NotebookPage>();
+
+        /// <summary>
+        /// Reseñas de clientes ficticios generadas por ReviewService.
+        /// Máximo 10 almacenadas, 3 por turno.
+        /// </summary>
+        [SerializeField]
+        public List<Review> reviews = new List<Review>();
+
+        /// <summary>
+        /// Perfil de identidad del restaurante evaluado dinámicamente.
+        /// </summary>
+        [SerializeField]
+        public IdentityProfile restaurantIdentity = new IdentityProfile();
+
+        // NUEVO: Políticas de Ayudantes (Fase 8 - Ayudantes Inteligentes)
+        /// <summary>
+        /// Políticas asignadas a cada ayudante (workerID -> policyName).
+        /// </summary>
+        [SerializeField]
+        public Dictionary<string, string> workerPolicies = new Dictionary<string, string>();
+
+        /// <summary>
+        /// Razones de bloqueo persistentes por ayudante para UI (workerID -> BlockReason int).
+        /// </summary>
+        [SerializeField]
+        public Dictionary<string, int> workerBlockReasons = new Dictionary<string, int>();
+
+        // Campos auxiliares para tracking de turno comunitario (vc_nota_04)
+        /// <summary>
+        /// Día en que se contaron clientes habituales para el turno comunitario.
+        /// </summary>
+        public long communityShiftCountDay = 0;
+
+        /// <summary>
+        /// Número de clientes habituales servidos en el día actual.
+        /// </summary>
+        public int communityShiftServedToday = 0;
+
+        /// <summary>
+        /// Día en que se completó el turno comunitario (5+ habituales).
+        /// </summary>
+        public long communityShiftCompletedDay = 0;
+
+        /// <summary>
+        /// Normaliza todas las colecciones nulas a vacías y objetos nulos a defaults.
+        /// Llamar tras deserialización y antes de usar cualquier dato.
+        /// </summary>
+        public void NormalizeCollections()
+        {
+            if (kitchenToolsOwned == null) kitchenToolsOwned = new List<string>();
+            if (kitchenToolUses == null) kitchenToolUses = new List<InventoryItemEntry>();
+            if (placedFurniture == null) placedFurniture = new List<PlacedFurnitureData>();
+            if (pendingFurnitureToPlace == null) pendingFurnitureToPlace = new List<string>();
+            if (kitchenCarriedDishes == null) kitchenCarriedDishes = new List<ReadyDishSaveEntry>();
+            if (applianceJobs == null) applianceJobs = new List<ApplianceJobSaveEntry>();
+            if (recipeMastery == null) recipeMastery = new List<RecipeMasteryEntry>();
+            if (activeCookingStations == null) activeCookingStations = new List<CookingStationSaveEntry>();
+            if (deliveryCounterDishes == null) deliveryCounterDishes = new List<ReadyDishSaveEntry>();
+            if (inventory == null) inventory = new List<InventoryItemEntry>();
+            if (cropPlots == null) cropPlots = new List<CropPlotData>();
+            if (quests == null) quests = new List<QuestSaveData>();
+            if (vendors == null) vendors = new List<VendorSaveData>();
+            if (craftingStations == null) craftingStations = new List<CraftingStationSaveEntry>();
+            if (unlockedExpansions == null) unlockedExpansions = new List<string>();
+            if (unlockedRecipes == null) unlockedRecipes = new List<string>();
+            if (phoneShopOrders == null) phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
+            if (phoneChatMessages == null) phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
+            if (phoneCartItems == null) phoneCartItems = new List<VillaDelChef.Phone.PhoneCartLine>();
+            if (coldStorageInventory == null) coldStorageInventory = new List<ColdStorageItemEntry>();
+            if (storedPreparedDishes == null) storedPreparedDishes = new List<StoredPreparedDishEntry>();
+            if (perishableTrackers == null) perishableTrackers = new List<PerishableTrackerEntry>();
+            if (dailyMenuSpecialRecipeIDs == null) dailyMenuSpecialRecipeIDs = new List<string>();
+            
+            // Diccionarios
+            if (merchantRelationships == null) merchantRelationships = new Dictionary<string, int>();
+            if (merchantStoryChapters == null) merchantStoryChapters = new Dictionary<string, int>();
+            if (storyEpisodes == null) storyEpisodes = new Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState>();
+            if (regularCustomers == null) regularCustomers = new Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile>();
+            if (notebookPages == null) notebookPages = new Dictionary<string, NotebookPage>();
+            if (workerPolicies == null) workerPolicies = new Dictionary<string, string>();
+            if (workerBlockReasons == null) workerBlockReasons = new Dictionary<string, int>();
+
+            // Objetos
+            if (chefSpecialState == null) chefSpecialState = new VillaDelChef.Restaurant.ChefSpecialState();
+            if (miseEnPlacePlan == null) miseEnPlacePlan = new VillaDelChef.Cooking.PrepPlan();
+            if (restaurantIdentity == null) restaurantIdentity = new IdentityProfile();
+            if (reviews == null) reviews = new List<Review>();
+        }
     }
 }
 

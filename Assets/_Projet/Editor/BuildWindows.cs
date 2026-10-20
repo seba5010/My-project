@@ -1,0 +1,108 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace VillaDelChef.EditorTools
+{
+    /// <summary>
+    /// Punto de entrada reproducible para compilar Villa del Chef en Windows x64.
+    /// Se puede ejecutar desde el menú de Unity o en batchmode con
+    /// -executeMethod VillaDelChef.EditorTools.BuildWindows.BuildFromBatch.
+    /// </summary>
+    public static class BuildWindows
+    {
+        private const string OutputDirectory = "Builds/Windows/VillaDelChef";
+        private const string ExecutableName = "VillaDelChef.exe";
+
+        private static readonly string[] RequiredScenes =
+        {
+            "Assets/_Projet/Scenes/00_Boot.unity",
+            "Assets/_Projet/Scenes/01_MainMenu.unity",
+            "Assets/_Projet/Scenes/02_Restaurant.unity",
+            "Assets/_Projet/Scenes/03_Prologue.unity"
+        };
+
+        [MenuItem("Tools/Villa del Chef/Build/Windows x64 (Development)")]
+        public static void BuildFromMenu()
+        {
+            Build(false);
+        }
+
+        public static void BuildFromBatch()
+        {
+            Build(true);
+        }
+
+        private static void Build(bool exitAfterBuild)
+        {
+            string[] enabledScenes = EditorBuildSettings.scenes
+                .Where(scene => scene.enabled)
+                .Select(scene => scene.path)
+                .ToArray();
+
+            string missingScene = RequiredScenes.FirstOrDefault(
+                required => !enabledScenes.Contains(required));
+
+            if (missingScene != null)
+            {
+                Debug.LogError($"[BuildWindows] Falta una escena obligatoria en Build Settings: {missingScene}");
+                Exit(exitAfterBuild, 1);
+                return;
+            }
+
+            string projectRoot = Directory.GetParent(Application.dataPath).FullName;
+            string outputDirectory = Path.Combine(projectRoot, OutputDirectory);
+            string executablePath = Path.Combine(outputDirectory, ExecutableName);
+
+            Directory.CreateDirectory(outputDirectory);
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = enabledScenes,
+                locationPathName = executablePath,
+                target = BuildTarget.StandaloneWindows64,
+                targetGroup = BuildTargetGroup.Standalone,
+                options = BuildOptions.Development
+            };
+
+            Debug.Log($"[BuildWindows] Compilando Windows x64 (Development) en: {executablePath}");
+            Debug.Log($"[BuildWindows] Escenas ({enabledScenes.Length}): {string.Join(", ", enabledScenes)}");
+
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            BuildSummary summary = report.summary;
+
+            Debug.Log(
+                $"[BuildWindows] Resultado: {summary.result} | " +
+                $"Errores: {summary.totalErrors} | Advertencias: {summary.totalWarnings} | " +
+                $"Tamaño: {summary.totalSize / (1024f * 1024f):F1} MB | " +
+                $"Duración: {summary.totalTime}");
+
+            if (summary.result == BuildResult.Succeeded && File.Exists(executablePath))
+            {
+                Debug.Log($"[BuildWindows] BUILD OK: {executablePath}");
+                Exit(exitAfterBuild, 0);
+            }
+            else
+            {
+                Debug.LogError($"[BuildWindows] BUILD FAILED: {summary.result}");
+                Exit(exitAfterBuild, 1);
+            }
+        }
+
+        private static void Exit(bool exitAfterBuild, int exitCode)
+        {
+            if (exitAfterBuild && Application.isBatchMode)
+            {
+                EditorApplication.Exit(exitCode);
+            }
+            else if (exitCode != 0)
+            {
+                throw new BuildFailedException("[BuildWindows] La compilación de Windows x64 falló.");
+            }
+        }
+    }
+}

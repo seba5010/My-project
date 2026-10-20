@@ -1,0 +1,30 @@
+            PublishOrderEventOnce();
+
+            // Patience countdown
+            while (currentState == CustomerState.WaitingForFood)
+            {
+                if (AdvancePatience(Time.deltaTime))
+                {
+                    if (assignedTable != null)
+                    {
+                        assignedTable.RemoveDinerOrder(this);
+                    }
+                    if (orderBubble != null) orderBubble.SetActive(false);
+                    if (patienceBar != null) patienceBar.SetActive(false);
+                    if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
+                    int repPenalty = (customerData != null) ? customerData.reputationPenalty : 2;
+                    if (EconomyManager.Instance != null)
+                    {
+                        EconomyManager.Instance.ModifyReputation(-repPenalty);
+                    }
+                    FloatingTextManager.Instance?.ShowReputation(-repPenalty, transform.position + Vector3.up * 0.4f);
+                    FloatingTextManager.Instance?.ShowWarning("¡Paciencia agotada!", transform.position + Vector3.up * 0.7f);
+
+                    GameEvents.TriggerCustomerServed(this, false);
+                    if (isParty && partyController != null) partyController.DisbandPartyAndLeave();
+                    else yield return StartCoroutine(LeaveRestaurantRoutine());
+                    yield break;
+                }
+                yield return null;
+            }
+

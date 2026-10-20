@@ -47,6 +47,11 @@ namespace VillaDelChef.Building
             }
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         private void Start()
         {
             if (Save.SaveManager.Instance != null && Save.SaveManager.Instance.CurrentSave != null)
@@ -405,7 +410,7 @@ namespace VillaDelChef.Building
             activeFurniture.Remove(obj);
             obj.UnregisterFromGrid();
             GameEvents.TriggerFurnitureSold(obj.furnitureData);
-            Destroy(obj.gameObject);
+            DestroyBuildObject(obj.gameObject);
         }
 
         public void CancelSelection()
@@ -431,9 +436,16 @@ namespace VillaDelChef.Building
             selectedFurniture = null;
             if (ghostPreviewInstance != null)
             {
-                Destroy(ghostPreviewInstance);
+                DestroyBuildObject(ghostPreviewInstance);
                 ghostPreviewInstance = null;
             }
+        }
+
+        private static void DestroyBuildObject(Object target)
+        {
+            if (target == null) return;
+            if (Application.isPlaying) Destroy(target);
+            else DestroyImmediate(target);
         }
 
         /// <summary>

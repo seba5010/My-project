@@ -63,6 +63,11 @@ namespace VillaDelChef.Building
             }
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         public void InitializeGrid()
         {
             cells = new GridCell[gridWidth, gridHeight];

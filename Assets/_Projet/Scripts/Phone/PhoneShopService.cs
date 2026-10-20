@@ -18,6 +18,7 @@ namespace VillaDelChef.Phone
         public static PhoneShopService Instance { get; private set; }
         private readonly List<IngredientSO> catalog = new List<IngredientSO>();
         private bool catalogLoaded;
+        private bool checkoutInProgress;
 
         private void Awake()
         {
@@ -181,6 +182,25 @@ namespace VillaDelChef.Phone
         public bool TryCheckoutCart(PhoneDeliveryMode mode, out string message, out List<PhoneShopOrder> createdOrders)
         {
             createdOrders = new List<PhoneShopOrder>();
+            if (checkoutInProgress)
+            {
+                message = "Ya se esta procesando el carrito.";
+                return false;
+            }
+
+            checkoutInProgress = true;
+            try
+            {
+                return ExecuteCheckoutCart(mode, out message, createdOrders);
+            }
+            finally
+            {
+                checkoutInProgress = false;
+            }
+        }
+
+        private bool ExecuteCheckoutCart(PhoneDeliveryMode mode, out string message, List<PhoneShopOrder> createdOrders)
+        {
             if (!EnsureData(out message)) return false;
 
             List<PhoneCartLine> lines = PhoneCartService.GetLines();

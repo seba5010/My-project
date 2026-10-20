@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Workers;
+using VillaDelChef.Save;
 
 namespace VillaDelChef.Managers
 {
@@ -18,17 +20,34 @@ namespace VillaDelChef.Managers
         [Header("Default Helper Position")]
         public Vector2Int initialWorkerGrid = new Vector2Int(16, 4);
 
+        public static event Action OnWorkersChanged;
+
         private void Awake()
         {
             if (Instance == null)
             {
                 Instance = this;
                 ValidateHelperPosition();
+                
+                // Registrar callbacks de guardado/carga
+                if (SaveManager.Instance != null)
+                {
+                    SaveManager.Instance.OnLoadGame += OnLoadGame;
+                }
             }
             else
             {
                 Destroy(gameObject);
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (SaveManager.Instance != null)
+            {
+                SaveManager.Instance.OnLoadGame -= OnLoadGame;
+            }
+            if (Instance == this) Instance = null;
         }
 
         private void ValidateHelperPosition()
@@ -71,7 +90,11 @@ namespace VillaDelChef.Managers
                 wObj.transform.position = GridManager.Instance.GridToWorld(gridPos);
             }
 
+            // Aplicar política guardada si existe
+            ApplySavedPolicy(controller);
+
             activeWorkers.Add(controller);
+            OnWorkersChanged?.Invoke();
         }
 
         public void DespawnWorker(WorkerController worker)
@@ -85,6 +108,54 @@ namespace VillaDelChef.Managers
             else
             {
                 DestroyImmediate(worker.gameObject);
+            }
+            OnWorkersChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// Aplica la política guardada en SaveData al trabajador.
+        /// </summary>
+        private void ApplySavedPolicy(WorkerController worker)
+        {
+            if (worker?.workerData == null) return;
+            
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null && save.workerPolicies != null && save.workerPolicies.TryGetValue(worker.workerData.workerID, out string policyName))
+            {
+                var policy = FindPolicyByName(policyName);
+                if (policy != null)
+                {
+                    worker.ApplyPolicy(policy);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Busca una WorkerPolicySO por nombre en Resources.
+        /// </summary>
+        private WorkerPolicySO FindPolicyByName(string policyName)
+        {
+            if (string.IsNullOrEmpty(policyName)) return null;
+            
+            var policies = Resources.LoadAll<WorkerPolicySO>("Policies");
+            foreach (var p in policies)
+            {
+                if (p.policyName == policyName || p.name == policyName)
+                    return p;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Restaura políticas para todos los trabajadores activos (llamado tras carga).
+        /// </summary>
+        private void OnLoadGame(SaveData data)
+        {
+            if (data == null) return;
+            
+            foreach (var worker in activeWorkers)
+            {
+                ApplySavedPolicy(worker);
             }
         }
     }

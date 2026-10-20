@@ -43,8 +43,9 @@ namespace VillaDelChef.EditorTests
             controller.orderBubble.SetActive(true);
 
             float headY = controller.characterRenderer.bounds.max.y;
-            Assert.Greater(controller.orderBubble.transform.position.y, headY);
-            Assert.AreEqual(0.12f, controller.orderBubble.transform.position.y - headY, 0.001f);
+            float bubbleBottomY = GetBubbleBottomY(controller);
+            Assert.Greater(bubbleBottomY, headY);
+            Assert.AreEqual(0.12f, bubbleBottomY - headY, 0.001f);
             Assert.AreEqual(0.48f, Mathf.Abs(controller.orderBubble.transform.lossyScale.x), 0.001f);
             Assert.AreEqual(0.48f, Mathf.Abs(controller.orderBubble.transform.lossyScale.y), 0.001f);
         }
@@ -92,6 +93,19 @@ namespace VillaDelChef.EditorTests
                 Object.DestroyImmediate(iconTexture);
                 Object.DestroyImmediate(dishTexture);
             }
+        }
+
+        private static float GetBubbleBottomY(CustomerController controller)
+        {
+            float bottomY = float.PositiveInfinity;
+            foreach (SpriteRenderer renderer in controller.orderBubble.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (renderer != null && renderer.sprite != null)
+                {
+                    bottomY = Mathf.Min(bottomY, renderer.bounds.min.y);
+                }
+            }
+            return bottomY;
         }
     }
 }

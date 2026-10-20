@@ -135,6 +135,7 @@
 - **Alcance:** colección no vendible de fragmentos, capítulos vistos, fichas culinarias, hitos y galería; distinguir `FICTION`, `DOCUMENTED` y `RECIPE`.
 - **Aceptación:** entradas desbloqueadas una sola vez; lectura offline y accesible; ninguna cita patrimonial inventada.
 - **Evidencia:** catálogo, UI en 16:9/20:9, persistencia y auditoría editorial.
+- **Estado verificado (2026-10-19):** `CONECTADO A SERVICIO NARRATIVO` — ver `Diseno_Servicio_Narrativo.md` (diseño V2) y `VDC-EXP-006-DEL` (paquete narrativo expansión: 5 páginas cuaderno, flags idempotentes, categorías FICTION/DOCUMENTED/RECIPE).
 
 ### `VDC-ATR-012` — Historias cruzadas de comerciantes
 
@@ -144,6 +145,7 @@
 - **Alcance:** mínimo tres cruces aprobados: Elena–Tomás, Bruno–Elena y Amelia–Sofía/Lucas según catálogos reales; cada cruce exige una acción culinaria.
 - **Aceptación:** orden flexible, fallback si un arco no está completo, recompensa equivalente y diálogo de 1–3 ventanas.
 - **Evidencia:** grafo de flags, pruebas de órdenes alternativos y captura de cada escena.
+- **Estado verificado (2026-10-19):** `CONECTADO A SERVICIO NARRATIVO` — ver `Diseno_Servicio_Narrativo.md` (diseño V2) y `VDC-EXP-006-DEL` (2 encargos cruzados, 6 momentos de comanda authored es-CL por evento/arquetipo/receta/franja).
 
 ### `VDC-ATR-013` — Clientes habituales con memoria segura
 
@@ -153,6 +155,7 @@
 - **Alcance:** historial por ID ficticio/arquetipo, receta favorita aprobada, visitas de retorno y líneas por maestría; nunca atribuir biografía real al Friend visual.
 - **Aceptación:** Player/Helper excluidos; memoria limitada y migrable; dos clientes con igual apariencia no comparten estado por accidente.
 - **Evidencia:** 20 visitas simuladas, cambio de helper, save/load y revisión de privacidad narrativa.
+- **Estado verificado (2026-10-19):** `CONECTADO A SERVICIO NARRATIVO` — ver `Diseno_Servicio_Narrativo.md` (diseño V2) y `VDC-EXP-006-DEL` (historial por ID ficticio/arquetipo, receta favorita, visitas retorno, líneas por maestría; sin biografías reales).
 
 ### `VDC-ATR-014` — Microarco del ayudante
 

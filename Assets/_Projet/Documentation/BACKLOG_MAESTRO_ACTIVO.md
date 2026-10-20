@@ -25,12 +25,12 @@ Estas tareas bloquean nuevas modificaciones sobre narrativa, guardado, helper y 
 | ID | P | Estado | Rol | Depende | Entregable y aceptación |
 |---|---|---|---|---|---|
 | `VDC-NAR-QA-001` | P0 | `POR_TOMAR` | QA Unity | `VDC-INT-QA-001` | Ejecutar P1–P9 de la guía narrativa con 7 comerciantes: orden 01→02→03, actitud, relación, capítulo, cierre, save/load y cero recompensa duplicada. |
-| `VDC-WRK-QA-001` | P0 | `RESERVADA` | QA gameplay | `VDC-INT-QA-001` | Plan C0–C12 aprobado; ejecución Play en standby hasta liberación NVIDIA. Validar `WorkerProductionPlanner` con helper Friend real y ningún dummy, recetas viables y liberación al cancelar/despedir. |
-| `VDC-PHONE-QA-001` | P0 | `POR_TOMAR` | QA UI/Unity | `VDC-INT-QA-001` | Probar carrito multiítem, cantidades, stock, saldo, rollback, paquete UTC, navegación y save/load. Cobro único y entrega íntegra o reversión total. |
-| `VDC-BUG-CUST-001` | P0 | `ENTREGADA_PARA_REVISION` | Codex + QA visual | — | Corregir bocadillo de pedido: anclaje sobre cabeza, escala estable, plato terminado, nombre del cliente y receta. Runtime/Editor 0/0 y EditMode focal 2/2 PASS; falta inspección visual en `02_Restaurant`. |
-| `VDC-SAVE-001` | P0 | `POR_TOMAR` | programador + QA | `VDC-INT-QA-001` | Crear fixtures de versiones compatibles y probar migración al esquema actual: backup, JSON truncado, carrito, quests, helper, muebles y progreso. |
-| `VDC-COOK-001` | P0 | `POR_TOMAR` | QA cocina | `VDC-INT-QA-001` | Revalidar primera apertura de CookStationUI y 10 ciclos reales. Ingredientes, timer, recoger, mostrador lleno, portrait/landscape y cero doble consumo. |
-| `VDC-SERVICE-001` | P0 | `POR_TOMAR` | QA restaurante | `VDC-COOK-001`, `VDC-WRK-QA-001` | Ejecutar 10 servicios manuales y 100 ciclos automatizados de grupos 1–4. Pedido por identidad, pago único, salida y Dirty→Cleaning→Available. |
+| `VDC-WRK-QA-001` | P0 | `ACEPTADA` | QA gameplay | `VDC-INT-QA-001` | Dirección ejecutó los obligatorios C0, C1, C2, C3, C7 y C8 en `02_Restaurant`: 6/6 PASS, helper Friend `alex`, 0 errores, receta directa, cadena `rec_steak`, retiro del frío, bloqueo seguro y liberación de reservas. Evidencia JSON/PNG/MD en `Documentation/QA/Workers/Codex/20261019/Runtime/`. |
+| `VDC-PHONE-QA-001` | P0 | `ACEPTADA` | Codex QA UI/Unity | `VDC-INT-QA-001` | Focal 8/8 PASS: multiítem, cantidades, disponibilidad de catálogo, saldo, rollback real de save, paquete UTC, navegación y roundtrip. Se corrigió doble cobro reentrante; global EditMode 43/43 PASS. Evidencia en `Documentation/QA/Phone/Codex/20261019/`. |
+| `VDC-BUG-CUST-001` | P0 | `ACEPTADA` | Codex + QA visual | — | El borde inferior del bocadillo queda 0,12 unidades sobre la cabeza; plato terminado, nombre y receta visibles. EditMode focal 2/2 y capturas 16:9/20:9 con tres Friends y 9 frames por personaje PASS en `Documentation/QA/Customers/Codex/20261019/VisualBubble/`. |
+| `VDC-SAVE-001` | P0 | `ACEPTADA` | programador + QA | `VDC-INT-QA-001` | Suite `SaveMigrationEditModeTests`: 11/11 PASS tras corregir una categoría NUnit inválida y una expectativa legacy que agregaba inventario inexistente. Cubre actual/v6/v1, backup, JSON truncado, quests, helper, carrito, muebles y aislamiento del save real. |
+| `VDC-COOK-001` | P0 | `ACEPTADA_TECNICA` | Codex QA cocina | `VDC-INT-QA-001` | 10 ciclos estación→plato, cero doble consumo, mostrador y Play real PASS; visual CookStationUI queda en `VDC-UI-001`. |
+| `VDC-SERVICE-001` | P0 | `ACEPTADA_TECNICA` | Codex QA restaurante | `VDC-COOK-001`, `VDC-WRK-QA-001` | 10 servicios + 100 ciclos grupos 1–4, pago único y Dirty→Cleaning→Available; Play helper 6/6 PASS. |
 | `VDC-G1-001` | P0 | `BLOQUEADA` | director + QA | tareas anteriores de Ola 1 | Boot→prólogo→abrir→comprar→cocinar→servir→cobrar→limpiar→cerrar→guardar→continuar, en proyecto real. Video, consola, save antes/después y cero C0/C1. |
 | `VDC-ANDROID-001` | P0 | `BLOQUEADA` | build/mobile | `VDC-G1-001` | APK development reproducible e instalado en dispositivo físico. Hash, modelo/OS, touch, pinch, pausa, back, safe area, save y G1 ejecutados. |
 
@@ -41,17 +41,17 @@ Fuente y distribución completa: `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIEN
 | ID | P | Estado | Rol | Depende | Entregable y aceptación |
 |---|---|---|---|---|---|
 | `VDC-ORD-001` | P0 | `POR_TOMAR` | propietario + dirección | — | Aprobar o reemplazar ADR de persistencia, grupo, helper, paciencia y ubicación UI. |
-| `VDC-ORD-002-OC` | P0 | `BLOQUEADA` | OpenCode tests | `VDC-WRK-QA-001` | Baseline/test lifecycle: orden única, pausa, timeout, plato correcto/incorrecto, grupo y pool. |
-| `VDC-ORD-003-OC` | P0 | `BLOQUEADA` | OpenCode arquitectura | `VDC-ORD-002-OC` | Proyección `OrderTicketView`/servicio con IDs de sesión y sin segunda autoridad. |
-| `VDC-ORD-004-NV` | P0 | `BLOQUEADA` | NVIDIA gameplay | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Pedido legal, evento/ticket único, timeout y consecuencias idempotentes. |
-| `VDC-ORD-005-NV` | P0 | `BLOQUEADA` | NVIDIA UI cliente | `VDC-ORD-004-NV` | `mm:ss` desde `currentPatience`, pausa, limpieza de pool y ocultación al servir. |
+| `VDC-ORD-002-OC` | P0 | `ACEPTADA` | Codex tests | `VDC-WRK-QA-001` | Lifecycle 9/9 PASS: orden/evento únicos, pausa, timeout, plato exacto, grupo y pool. |
+| `VDC-ORD-003-OC` | P0 | `ACEPTADA` | Codex arquitectura | `VDC-ORD-002-OC` | Proyección con IDs de sesión, paciencia viva y sin persistencia/segunda autoridad; focal compartida 9/9 PASS. |
+| `VDC-ORD-004-NV` | P0 | `ACEPTADA_TECNICA` | Codex gameplay | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Pedido legal, evento/ticket único, timeout y entrega/cancelación idempotentes; Play final queda en `VDC-ORD-016`. |
+| `VDC-ORD-005-NV` | P0 | `POR_TOMAR` | NVIDIA UI cliente | `VDC-ORD-004-NV` | `mm:ss` desde `currentPatience`, pausa, limpieza de pool y ocultación al servir. |
 | `VDC-ORD-006-DEL` | P0 | `POR_TOMAR` | delegado narrativo NVIDIA | registro de delegación | Corpus es-CL authored por evento/arquetipo/receta/franja, sin tocar producto. |
 | `VDC-ORD-007-OC` | P1 | `BLOQUEADA` | OpenCode datos/runtime | `VDC-ORD-006-DEL` | SO/presentador contextual, receta exacta, anti-repeat y umbrales una vez. |
 | `VDC-ORD-008-DEL` | P0 | `POR_TOMAR` | delegado UX NVIDIA | registro de delegación | Mockups burbuja/pizarra desktop+portrait, accesibles y sin integración. |
-| `VDC-ORD-009-OC` | P0 | `BLOQUEADA` | OpenCode estado/tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados y eventos idempotentes sin suscripciones duplicadas. |
+| `VDC-ORD-009-OC` | P0 | `ACEPTADA` | Codex estado/tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados, terminales idempotentes, paciencia refrescada y listener único; focal compartida 9/9 PASS. |
 | `VDC-ORD-010-NV` | P0 | `BLOQUEADA` | NVIDIA UI/Unity | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Pizarra responsive, contador, urgencia, grupos y selección de mesa. |
-| `VDC-ORD-011-NV` | P0 | `BLOQUEADA` | NVIDIA parties | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Cuatro subpedidos; retirada grupal y reservas canceladas atómicamente. |
-| `VDC-ORD-012-OC` | P1 | `BLOQUEADA` | OpenCode workers | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking por ticket urgente/viable sin doble cocina, starvation ni zombies. |
+| `VDC-ORD-011-NV` | P0 | `ACEPTADA_TECNICA` | Codex parties | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Cuatro subpedidos y 100 ciclos grupos 1–4; cancelación/liberación atómica y sin tickets huérfanos. |
+| `VDC-ORD-012-OC` | P1 | `POR_TOMAR` | OpenCode workers | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking por ticket urgente/viable sin doble cocina, starvation ni zombies. |
 | `VDC-ORD-013-OC` | P0 | `BLOQUEADA` | OpenCode save | `VDC-ORD-001`, `VDC-SAVE-001` | Política de carga y legacy sin duplicar clientes, tickets, platos o pagos. |
 | `VDC-ORD-014-NV` | P1 | `BLOQUEADA` | NVIDIA tutorial | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Primera visita guiada y dos mesas manejables sin alterar reglas reales. |
 | `VDC-ORD-015-OC` | P2 | `BLOQUEADA` | OpenCode resumen | `VDC-ORD-009-OC` | Historial diario derivado, sin datos personales ni mezclar tickets activos. |
@@ -155,6 +155,79 @@ Las siguientes tarjetas están detalladas en `CARTERA_HISTORIA_MECANICAS_2026101
 | `VDC-WORLD-POST-001` | `DESCARTADA_DE_1_0` | Vicuña completa, barrios y 45 POI como mundo jugable. |
 | `VDC-MP-POST-001` | `DESCARTADA_DE_1_0` | Autoridad de red, cooperativo, visitas y Chef VS Chef. |
 | `VDC-SOCIAL-POST-001` | `DESCARTADA_DE_1_0` | Amigos online, chat real, OAuth y servicios conectados. |
+
+---
+
+## ESTADO VERIFICADO 40 HISTORIAS (2026-10-19)
+
+**Fuentes de verificación:** Auditoría F0 PASS_ESTATICO (S2) · Importación Story40 commit `30429937` (S1) · Diseño Servicio Narrativo V2 · Paquetes delegados VDC-EXP-006/007, VDC-ORD-006/008 (S3–S6)
+
+La siguiente tabla consolida las 40 historias (16 `VDC-ORD` + 24 `VC-E` mapeadas a tarjetas canónicas) conectadas al catálogo **RecipeSO** (108 recetas auditadas en `VDC-RECIPE-DATA-001-OC`).  
+Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída al repo · `AUDITADA_F0` = auditoría estática PASS · `DELEGADA_ENTREGADA` = diseño completado, pendiente revisión dirección/propietario.
+
+| story_id | recipe_id / área | acto | prioridad | estado | dependencias | observaciones |
+|---|---|---|---|---|---|---|
+| `VDC-ORD-001` | ADR persistencia/grupo/helper/paciencia/UI | I | P0 | `PROPUESTA` | — | ADR-ORDER-01..05 provisionales; propietario debe aprobar/reemplazar |
+| `VDC-ORD-002-OC` | Lifecycle orden (tests) | I | P0 | `ACEPTADA` | `VDC-WRK-QA-001` | 9/9 focal PASS; evidencia `QA/Orders/Codex/20261019/` |
+| `VDC-ORD-003-OC` | `OrderTicketView` / `OrderBoardService` | I | P0 | `ACEPTADA` | `VDC-ORD-002-OC` | Proyección sin 2ª autoridad, IDs de sesión y paciencia viva; 9/9 focal compartida |
+| `VDC-ORD-004-NV` | Pedido legal, evento/ticket único, timeout | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Lifecycle y consecuencias idempotentes; falta Play final `VDC-ORD-016` |
+| `VDC-ORD-005-NV` | `CustomerPatienceCountdownUI` mm:ss | I | P0 | `LISTA_PARA_TOMAR` | `VDC-ORD-004-NV` | Pausa real, sin negativos, oculta al servir, limpieza pool |
+| `VDC-ORD-006-DEL` | Corpus narrativo es-CL (evento/arquetipo/receta/franja) | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin tocar producto |
+| `VDC-ORD-007-OC` | Presentador diálogo contextual + anti-repeat | I | P0 | `ENCOLADA` | `VDC-ORD-006-DEL` | Receta exacta, prioridad historia→arquetipo→general, umbrales 60/30/10 1 vez |
+| `VDC-ORD-008-DEL` | Mockups burbuja/pizarra desktop+portrait accesibles | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin integración |
+| `VDC-ORD-009-OC` | Estados derivados, eventos idempotentes | I | P0 | `ACEPTADA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 9/9 focal compartida: terminales, derivación real y listener único |
+| `VDC-ORD-010-NV` | `OrderBoardUI` responsive, contador, urgencia, grupos | I | P0 | `ENCOLADA` | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Modal compacto 540×960 / 1600×900; mesa resaltable |
+| `VDC-ORD-011-NV` | Grupos: 4 subpedidos, retirada atómica | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 100 ciclos 1–4 PASS; cancelación y liberación sin referencias huérfanas |
+| `VDC-ORD-012-OC` | Ranking helper por ticket urgente/viable | I | P1 | `LISTA_PARA_TOMAR` | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Sin doble cocina, starvation ni zombies |
+| `VDC-ORD-013-OC` | Política save/load tickets (ADR-01) | I | P0 | `BLOQUEADA_ADR` | `VDC-ORD-001`, `VDC-SAVE-001` | Cero duplicados clientes/tickets/platos/pagos; migración segura |
+| `VDC-ORD-014-NV` | Tutorial primera visita 2 mesas | I | P1 | `ENCOLADA` | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Diálogo no bloquea simulación; reglas reales intactas |
+| `VDC-ORD-015-OC` | Resumen diario derivado (sin datos personales) | I | P2 | `P2_ENCOLADA` | `VDC-ORD-009-OC` | Coincide con tickets concluidos; no mezcla activos |
+| `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `BLOQUEADA_IMPLEMENTACION` | cadena P0/P1 aplicable | XML/log persistente; PASS/FAIL/NOT_RUN por caso |
+| `VC-E01` (bloqueo receta) | `VDC-ORD-009-OC`, `VDC-ORD-010-NV` | I | P0 | `AUDITADA_F0` | `VDC-ORD` P0 | WARN F0-06: fallback puede elegir receta sin estación viable |
+| `VC-E02` (rescate orden) | `VDC-EXP-001-NV` | I | P0/P1 | `PROPUESTA` | `VC-E01` + ADR rescate | Cambio/cancelación transaccional; sin paciencia/recompensa duplicada |
+| `VC-E03` (resumen turno) | `VDC-ORD-015-OC`, `VDC-EXP-002-OC/NV` | I | P0/P1 | `PROPUESTA` | tickets finales confiables | Máx. 3 reseñas; sin alterar economía/reputación |
+| `VC-E04` (3 habituales) | `VDC-ATR-013` | II | P1 | `PROPUESTA` | S02 + migración | Memoria solo IDs ficticios; no biografías reales |
+| `VC-E05` (memoria diálogo) | `VDC-ATR-013`, `VDC-ORD-007-OC` | II | P1 | `PROPUESTA` | `VC-E04` | Historial por arquetipo + receta favorita aprobada |
+| `VC-E06` (momentos comanda) | `VDC-ATR-012`, `VDC-ORD-006-DEL`, `VDC-ORD-007-OC` | II | P1 | `PROPUESTA` | comandas estables | Mín. 3 cruces: Elena–Tomás, Bruno–Elena, Amelia–Sofía/Lucas |
+| `VC-E07` (especial turno) | `VDC-ATR-019` | II | P1 | `PROPUESTA` | recetas auditadas | Selección manual + preview demanda; cocinar fuera horario permitido |
+| `VC-E08` (preparación guiada) | `VDC-ATR-021` | II | P1 | `PROPUESTA` | `VC-E07`, cocina estable | Mise en place derivada del menú; lotes pequeños; cancelación segura |
+| `VC-E09` (plato óptimo/QTE) | `VDC-ATR-023` | III | P2 | `PROPUESTA` | calidad/maestría aprobadas | QTE opcional por familia estación; modo asistido; fallo no arruina plato |
+| `VC-E10` (perecederos) | `VDC-ATR-020` | II | P1 | `PARCIAL` | catálogo/frescura auditados | `PreservationManager`; avisos anticipados; timers offline consistentes |
+| `VC-E11` (huerta→once) | `VDC-EXP-003-OC/NV` | III | P2 | `P2_ENCOLADA` | farming/reloj/save + QA mercante | Ruta realizable; ingrediente/receta reales; reanudación UTC; premio único |
+| `VC-E12` (encargo cruzado) | `VDC-ATR-012` | II | P1 | `PROPUESTA` | QA 7 comerciantes | Quest culinaria cruzada; fallback si arco incompleto |
+| `VC-E13` (encontrar cuaderno) | `VDC-ATR-011` | II | P1 | `PROPUESTA` | campaña CH01–03 | Cinco páginas idempotentes; categorías FICTION/DOCUMENTED/RECIPE |
+| `VC-E14` (cinco páginas) | `VDC-ATR-011` | II | P1 | `PROPUESTA` | `VC-E13` | Flags idempotentes; lectura offline accesible |
+| `VC-E15` (decisión visible) | `VDC-ATR-015`, `VDC-ATR-017` | III | P1 | `PROPUESTA` | ADR narrativa | Actitudes pragmático/curioso/acogedor; consecuencias cosméticas/equivalentes |
+| `VC-E16` (prioridad helper) | `VDC-ORD-012-OC`, `VDC-ATR-025` | II | P1 | `PROPUESTA` | `VDC-WRK-QA-001` | Tres prioridades explícitas; cambio en caliente seguro |
+| `VC-E17` (motivo bloqueo helper) | `VDC-ATR-025` | II | P1 | `PROPUESTA` | `VC-E16` | Causa visible; fallback si tarea no viable |
+| `VC-E18` (reseña servicio) | `VDC-EXP-002-OC/NV` | I | P0/P1 | `PROPUESTA` | `VC-E03` | Derivada de tickets reales; máx. 3; sin 2ª penalización |
+| `VC-E19` (visita vecino) | `VDC-EXP-004-OC/NV` | III | P2 | `P2_ENCOLADA` | NPC autorizados, arte oficial | NPC nunca `CustomerSO` por defecto; visita omisible |
+| `VC-E20` (encargo offline) | `VDC-PHONE-002` | II | P1 | `PROPUESTA` | quests/teléfono estables | Paquetes/notificaciones/perfil offline; sin OAuth falso |
+| `VC-E21` (radio local) | `VDC-EXP-005-OC/NV` | III | P2 | `P2_ENCOLADA` | resumen/quests + audio/legal | Titulares ficticios offline por flags; sin streaming |
+| `VC-E22` (once temática) | `VDC-ATR-028` | III | P1 | `PROPUESTA` | calendario/menu viable | 18 sep/Halloween/Navidad opcionales; UTC + zona local |
+| `VC-E23` (estilo local) | `VDC-ATR-017` | III | P1 | `PROPUESTA` | métricas/save aprobados | Etiquetas transparentes reversibles; sin clase fija ni moneda |
+| `VC-E24` (postal primera/última) | `VDC-ATR-011` | III | P1 | `PROPUESTA` | Build estable | Snapshot liviano; captura/permiso Android opcional |
+| `VDC-EXP-001-NV` | Rescate transaccional servicio | I | P0/P1 | `BLOQUEADA_ORD_P0` | `VDC-ORD` P0 + ADR rescate | Explicar bloqueo real; cancelar solo comensal señalado; liberar reservas 1 vez |
+| `VDC-EXP-002-OC/NV` | Resumen y reseñas turno | I | P0/P1 | `BLOQUEADA_ORD_P0` | `VDC-ORD-015-OC`, `VDC-EXP-006-DEL` | Cero pedidos → resumen válido; máx. 3 reseñas; sin modificar economía |
+| `VDC-EXP-003-OC/NV` | Cadena huerta→cosecha→once | III | P2 | `P2_ENCOLADA` | farming/save, `VDC-ATR-019`, QA mercante | Alternativa inicial sin espera excesiva; premio único |
+| `VDC-EXP-004-OC/NV` | Visita autorizada vecino | III | P2 | `P2_ENCOLADA` | arte oficial, pool/roles, `VDC-EXP-006-DEL` | NPC autorizado; nunca `CustomerSO` por defecto; cero duplicados |
+| `VDC-EXP-005-OC/NV` | Titulares offline Radio Villa | III | P2 | `P2_ENCOLADA` | resumen/quests, audio, `VDC-EXP-006-DEL` | Solo hechos confirmados; texto FICTION etiquetado; sin internet |
+| `VDC-EXP-006-DEL` | Paquete narrativo expansión | I–III | P1 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; 3 clientes ficticios, 6 momentos comanda, 5 páginas cuaderno, 2 encargos cruzados, 12 reseñas, 6 mensajes, 8 titulares radio; es-CL natural, variables reales, categorías FICTION/DOCUMENTED |
+| `VDC-EXP-007-DEL` | Paquete UX expansión | I–III | P1 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; mockups 16:9/20:9, safe area, botones 44–48 px, sin reemplazar arte original |
+
+---
+
+**Nota de integración:** La importación **Story40** (commit `30429937`) y la **auditoría F0** (PASS_ESTATICO) están completas. La integración **Play Mode** queda **bloqueada** hasta turno Unity (NVIDIA tiene prioridad según `COLAS_NVIDIA_OPENCODE_20261019.md`). No se autoriza commit/push sin aprobación expresa del director.
+
+**WARNs F0 relevantes:**
+- **F0-06:** Fallback `SelectDishFromMenu` puede elegir receta desbloqueada sin demostrar estación/cadena viable → mitigación en `VDC-ORD-004-NV` (receta realmente ordenable).
+- **F0-08:** `CollectWaitingRecipes` colapsa recetas iguales y no conserva urgencia por ticket → mitigación en `VDC-ORD-012-OC` (ranking por ticket/urgencia/viabilidad).
+
+**Conflictos S4 (diseño Servicio Narrativo V2 vs. implementación actual):**
+- `VDC-ORD-007-OC` requiere `CustomerDialogueSO` + presentador contextual; hoy no existe catálogo por evento/arquetipo/receta/franja.
+- `VDC-ORD-006-DEL` / `VDC-ORD-008-DEL` entregados como propuestas documentales; integración condicionada a aprobación propietario y gate S01 (épica `VDC-ORD` P0: 10 ciclos, grupos, contador, cancelación, cero doble cobro).
+
+---
 
 ## Criterio para mover una tarjeta a ACEPTADA
 

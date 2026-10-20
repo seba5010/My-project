@@ -5,10 +5,12 @@ using VillaDelChef.Building;
 using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Customers;
+using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Utilities;
+using VillaDelChef.Workers;
 
 namespace VillaDelChef.Workers
 {
@@ -32,6 +34,15 @@ namespace VillaDelChef.Workers
         public WorkerSO workerData;
         public WorkerState currentState = WorkerState.Idle;
 
+        [Header("Policy & Behavior")]
+        public WorkerPolicySO workerPolicy;
+        private Dictionary<string, float> _policyWeights = new Dictionary<string, float>();
+
+        [Header("Block Reason Tracking")]
+        public BlockReason currentBlockReason = BlockReason.None;
+        public string currentBlockContext = "";
+        private WorkerBlockSnapshot _lastBlockSnapshot;
+
         [Header("Positions")]
         public Vector2Int idleGridPos = new Vector2Int(0, 0);
         public Transform carrySocket;
@@ -54,6 +65,66 @@ namespace VillaDelChef.Workers
         private float nextAutonomousProductionTime;
         public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
         public void SetKitchenControl(bool controlled) => kitchenControlled = controlled;
+
+        /// <summary>
+        /// Aplica una política de comportamiento al ayudante.
+        /// </summary>
+        public void ApplyPolicy(WorkerPolicySO policy)
+        {
+            workerPolicy = policy;
+            if (policy != null)
+            {
+                _policyWeights = policy.GetNormalizedWeights();
+                Debug.Log($"[WorkerController] Política aplicada a {workerData?.workerID}: {policy.policyName}");
+            }
+            else
+            {
+                _policyWeights.Clear();
+                Debug.Log($"[WorkerController] Política limpiada para {workerData?.workerID}");
+            }
+            currentBlockReason = BlockReason.None;
+            currentBlockContext = "";
+        }
+
+        /// <summary>
+        /// Reporta una razón de bloqueo para UI/debug.
+        /// </summary>
+        public void ReportBlockReason(BlockReason reason, string context = "")
+        {
+            currentBlockReason = reason;
+            currentBlockContext = context;
+            _lastBlockSnapshot = new WorkerBlockSnapshot(reason, context);
+            
+            // Log solo si es crítico o cambió
+            if (reason != BlockReason.None && (reason.IsCritical() || _lastBlockSnapshot.reason != reason))
+            {
+                Debug.Log($"[WorkerController] {workerData?.workerID} bloqueado: {reason.GetDetailedText(context)}");
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el texto legible de la razón de bloqueo actual.
+        /// </summary>
+        public string GetBlockReasonText()
+        {
+            return currentBlockReason.GetDetailedText(currentBlockContext);
+        }
+
+        /// <summary>
+        /// Obtiene el color para UI según la razón de bloqueo actual.
+        /// </summary>
+        public Color GetBlockReasonColor()
+        {
+            return currentBlockReason.GetBlockReasonColor();
+        }
+
+        /// <summary>
+        /// Verifica si el bloqueo actual es crítico.
+        /// </summary>
+        public bool IsBlockedCritically()
+        {
+            return currentBlockReason.IsCritical();
+        }
 
         private void Awake()
         {
@@ -170,77 +241,170 @@ namespace VillaDelChef.Workers
 
         private void CheckForWork()
         {
-            // PRIORITY 1: Find a ready dish that matches a customer's waiting order
-            if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0)
+            // Reset block reason at start of each check
+            ReportBlockReason(BlockReason.None);
+
+            // PRIORITY 0: Mise en Place Plan - Ejecutar tareas del plan de preparación anticipada
+            // El plan tiene prioridad máxima cuando está activo y hay etapas pendientes
+            if (MiseEnPlacePlanner.Instance != null && MiseEnPlacePlanner.Instance.IsExecuting)
+            {
+                var plan = MiseEnPlacePlanner.Instance.CurrentPlan;
+                if (plan != null && plan.IsValid && plan.preparableStages != null && plan.preparableStages.Count > 0)
+                {
+                    // Verificar si el ayudante asignado coincide con este trabajador
+                    if (string.IsNullOrEmpty(plan.assignedWorkerId) || plan.assignedWorkerId == workerData?.workerID)
+                    {
+                        // Intentar ejecutar la siguiente etapa del plan
+                        if (TryExecuteNextMiseEnPlaceStage())
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            ReportBlockReason(BlockReason.MiseEnPlaceBlocked, "Sin etapas ejecutables");
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Obtener pesos de política (defaults si no hay política)
+            float deliveryWeight = _policyWeights.TryGetValue("Delivery", out float dw) ? dw : 0.33f;
+            float cookingWeight = _policyWeights.TryGetValue("Cooking", out float cw) ? cw : 0.33f;
+            float cleaningWeight = _policyWeights.TryGetValue("Cleaning", out float clw) ? clw : 0.2f;
+            float prepWeight = _policyWeights.TryGetValue("Prep", out float pw) ? pw : 0.14f;
+
+            bool preferReady = workerPolicy?.preferReadyDishes ?? true;
+            bool preferUrgent = workerPolicy?.preferUrgentOrders ?? true;
+
+            // PRIORITY 1: Entregar platos listos (peso deliveryWeight)
+            if (deliveryWeight > 0f && DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0)
             {
                 if (FindMatchingOrderAndDish(out Table waitingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner))
                 {
-                    matchingDish.isReserved = true;
-                    currentlyReservedDish = matchingDish;
-                    if (matchingDiner != null)
+                    // Si preferUrgent, verificar si hay órdenes más urgentes
+                    if (preferUrgent && HasMoreUrgentOrder(waitingTable, matchingDiner))
                     {
-                        matchingDiner.isDeliveryReserved = true;
+                        ReportBlockReason(BlockReason.WaitingForWorker, "Orden más urgente pendiente");
                     }
-                    if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
-                    activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
-                    return;
-                }
-            }
-
-            // PRIORITY 2: Recoger platillo o elaboración recién terminada (platos al mostrador, elaboraciones al inventario)
-            CookingStation readyStation = FindStationWithReadyDish();
-            if (readyStation != null &&
-                (readyStation.currentRecipe?.outputIngredient != null ||
-                 (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())))
-            {
-                var actor = GetComponent<KitchenActor>();
-                if (actor != null && actor.RequestCollect(readyStation))
-                {
-                    return;
-                }
-            }
-
-            // PRIORITY 2b: Recoger resultados listos de electrodomésticos (elaboraciones y platos)
-            ApplianceWorkstation readyAppliance = FindApplianceWithReadyOutput();
-            if (readyAppliance != null)
-            {
-                var readyOperation = readyAppliance.CurrentOperation;
-                bool needsCounter = readyOperation != null && readyOperation.IsDish;
-                if (!needsCounter || (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace()))
-                {
-                    var actor = GetComponent<KitchenActor>();
-                    if (actor != null && actor.RequestApplianceCollect(readyAppliance))
+                    else
                     {
+                        matchingDish.isReserved = true;
+                        currentlyReservedDish = matchingDish;
+                        if (matchingDiner != null)
+                        {
+                            matchingDiner.isDeliveryReserved = true;
+                        }
+                        if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
+                        activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
                         return;
                     }
                 }
-            }
-
-            // PRIORITY 3: Limpiar mesa sucia
-            Table dirtyTable = FindDirtyTable();
-            if (dirtyTable != null)
-            {
-                dirtyTable.isCleaningReserved = true;
-                currentlyReservedTable = dirtyTable;
-                if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
-                activeTaskRoutine = StartCoroutine(CleaningTaskRoutine(dirtyTable));
-                return;
-            }
-
-            // PRIORITY 4: Cocinar platillo para cliente que espera si no está ya preparado
-            if (FindCustomerOrderToCook(out CookingStation stationToCook, out RecipeSO recipeToCook))
-            {
-                var actor = GetComponent<KitchenActor>();
-                if (actor != null && actor.RequestCook(stationToCook, recipeToCook))
+                else if (preferReady)
                 {
-                    return;
+                    // Hay platos listos pero no coinciden con órdenes - reportar
+                    ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
                 }
             }
 
-            // PRIORITY 5: Abastecerse físicamente del almacenamiento para desbloquear pedidos en espera
-            // (retirar del refrigerador/congelador, convertir variantes, elaborar en electrodomésticos
-            // o cocinar preparaciones intermedias). Un solo paso por ciclo para no saturar la cola.
-            if (Time.time >= nextAutonomousProductionTime)
+            // PRIORITY 2: Recoger resultados de estaciones (peso cookingWeight + prepWeight)
+            if ((cookingWeight > 0f || prepWeight > 0f))
+            {
+                CookingStation readyStation = FindStationWithReadyDish();
+                if (readyStation != null &&
+                    (readyStation.currentRecipe?.outputIngredient != null ||
+                     (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace())))
+                {
+                    var actor = GetComponent<KitchenActor>();
+                    if (actor != null && actor.RequestCollect(readyStation))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        ReportBlockReason(BlockReason.NoStationAvailable, "Actor no disponible para recoger");
+                    }
+                }
+
+                // PRIORITY 2b: Recoger resultados de electrodomésticos
+                ApplianceWorkstation readyAppliance = FindApplianceWithReadyOutput();
+                if (readyAppliance != null)
+                {
+                    var readyOperation = readyAppliance.CurrentOperation;
+                    bool needsCounter = readyOperation != null && readyOperation.IsDish;
+                    if (!needsCounter || (DeliveryCounter.Instance != null && DeliveryCounter.Instance.HasSpace()))
+                    {
+                        var actor = GetComponent<KitchenActor>();
+                        if (actor != null && actor.RequestApplianceCollect(readyAppliance))
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            ReportBlockReason(BlockReason.ApplianceBusy, "Actor no disponible para electrodoméstico");
+                        }
+                    }
+                    else
+                    {
+                        ReportBlockReason(BlockReason.CounterFull, "Mostrador lleno para recoger electrodoméstico");
+                    }
+                }
+            }
+
+            // PRIORITY 3: Limpiar mesa sucia (peso cleaningWeight)
+            if (cleaningWeight > 0f)
+            {
+                Table dirtyTable = FindDirtyTable();
+                if (dirtyTable != null)
+                {
+                    dirtyTable.isCleaningReserved = true;
+                    currentlyReservedTable = dirtyTable;
+                    if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
+                    activeTaskRoutine = StartCoroutine(CleaningTaskRoutine(dirtyTable));
+                    return;
+                }
+                else
+                {
+                    ReportBlockReason(BlockReason.NoDirtyTables, "Ninguna mesa sucia encontrada");
+                }
+            }
+
+            // PRIORITY 4: Cocinar para órdenes en espera (peso cookingWeight)
+            if (cookingWeight > 0f)
+            {
+                if (FindCustomerOrderToCook(out CookingStation stationToCook, out RecipeSO recipeToCook))
+                {
+                    var actor = GetComponent<KitchenActor>();
+                    if (actor != null && actor.RequestCook(stationToCook, recipeToCook))
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        // Verificar por qué falló
+                        if (stationToCook != null)
+                        {
+                            if (!InventoryManager.Instance.HasIngredients(recipeToCook.requiredIngredients))
+                                ReportBlockReason(BlockReason.MissingIngredients, GetMissingIngredientsText(recipeToCook));
+                            else if (stationToCook.currentState != StationState.Idle)
+                                ReportBlockReason(BlockReason.NoStationAvailable, $"Estación {stationToCook.stationData?.stationName ?? stationToCook.name} ocupada");
+                            else
+                                ReportBlockReason(BlockReason.PathBlocked, $"Sin ruta a {stationToCook.stationData?.stationName ?? stationToCook.name}");
+                        }
+                        else
+                        {
+                            ReportBlockReason(BlockReason.NoStationAvailable, "Sin estación compatible libre");
+                        }
+                    }
+                }
+                else
+                {
+                    ReportBlockReason(BlockReason.NoWaitingOrders, "Sin pedidos cocinables");
+                }
+            }
+
+            // PRIORITY 5: Producción autónoma (peso prepWeight) - Un paso por ciclo
+            if (prepWeight > 0f && Time.time >= nextAutonomousProductionTime)
             {
                 nextAutonomousProductionTime = Time.time + 1f;
                 List<RecipeSO> waitingRecipes = CollectWaitingRecipes();
@@ -250,8 +414,237 @@ namespace VillaDelChef.Workers
                 {
                     return;
                 }
+                else if (waitingRecipes.Count > 0)
+                {
+                    ReportBlockReason(BlockReason.MissingIngredients, "Producción autónoma bloqueada");
+                }
+            }
+
+            // Si llegamos aquí sin trabajo, reportar estado idle
+            if (currentBlockReason == BlockReason.None)
+            {
+                ReportBlockReason(BlockReason.NoWaitingOrders, "Esperando trabajo");
             }
         }
+
+        /// <summary>
+        /// Verifica si existe una orden más urgente que la actual.
+        /// </summary>
+        private bool HasMoreUrgentOrder(Table currentTable, Table.DinerOrderInfo currentDiner)
+        {
+            if (BuildManager.Instance == null || DeliveryCounter.Instance == null) return false;
+
+            float currentPatience = currentDiner?.customer?.currentPatience ?? float.MaxValue;
+
+            foreach (var obj in BuildManager.Instance.activeFurniture)
+            {
+                Table table = obj as Table;
+                if (table != null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied || table.tableState == TableState.Eating))
+                {
+                    if (table.pendingDinerOrders != null)
+                    {
+                        foreach (var diner in table.pendingDinerOrders)
+                        {
+                            if (diner != null && !diner.isServed && !diner.isDeliveryReserved && diner.customer != null &&
+                                diner.customer.currentState == CustomerState.WaitingForFood)
+                            {
+                                if (diner.customer.currentPatience < currentPatience)
+                                {
+                                    // Verificar si hay plato listo para esta orden más urgente
+                                    DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(diner.recipe);
+                                    if (readyDish != null && !readyDish.isReserved)
+                                        return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Obtiene texto de ingredientes faltantes para una receta.
+        /// </summary>
+        private string GetMissingIngredientsText(RecipeSO recipe)
+        {
+            if (recipe?.requiredIngredients == null) return "desconocidos";
+            var missing = new List<string>();
+            foreach (var req in recipe.requiredIngredients)
+            {
+                if (req?.ingredient == null) continue;
+                int have = InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID);
+                if (have < req.amount)
+                {
+                    missing.Add($"{req.ingredient.ingredientName} ({have}/{req.amount})");
+                }
+            }
+            return missing.Count > 0 ? string.Join(", ", missing) : "ninguno";
+        }
+
+    /// <summary>
+    /// Intenta ejecutar la siguiente etapa del plan de mise en place.
+    /// Retorna true si se inició una tarea, false si no hay etapas pendientes o no se pudo ejecutar.
+    /// </summary>
+    private bool TryExecuteNextMiseEnPlaceStage()
+    {
+        var planner = MiseEnPlacePlanner.Instance;
+        if (planner == null || !planner.IsExecuting) return false;
+
+        var plan = planner.CurrentPlan;
+        if (plan == null || !plan.IsValid || plan.preparableStages == null || plan.preparableStages.Count == 0) return false;
+
+        var actor = GetComponent<KitchenActor>();
+        if (actor == null) return false;
+
+        // Buscar la primera etapa que aún no se haya completado (targetAmount > 0)
+        foreach (var stage in plan.preparableStages)
+        {
+            if (stage == null) continue;
+
+            // Verificar si ya se completó el targetAmount para esta etapa
+            int currentStock = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(stage.outputIngredient?.ingredientID ?? "") : 0;
+            if (currentStock >= stage.targetAmount) continue;
+
+            // Verificar ingredientes disponibles
+            if (!InventoryManager.Instance.HasIngredients(stage.requiredIngredients))
+            {
+                // Intentar obtener ingredientes faltantes
+                if (!TryObtainMissingIngredientsForMiseEnPlace(stage.requiredIngredients))
+                {
+                    continue; // Saltar esta etapa si no se pueden obtener ingredientes
+                }
+            }
+
+            // Ejecutar la etapa según su tipo
+            if (stage.sourceRecipe != null)
+            {
+                // Es una RecipeSO - cocinar en estación
+                if (ExecuteMiseEnPlaceCookingStage(actor, stage))
+                {
+                    return true;
+                }
+            }
+            else
+            {
+                // Es crafting - usar electrodoméstico
+                if (ExecuteMiseEnPlaceCraftingStage(actor, stage))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Intenta obtener ingredientes faltantes para mise en place usando WorkerProductionPlanner.
+    /// </summary>
+    private bool TryObtainMissingIngredientsForMiseEnPlace(List<IngredientRequirement> requirements)
+    {
+        if (requirements == null) return true;
+        
+        var actor = GetComponent<KitchenActor>();
+        if (actor == null) return false;
+
+        foreach (var req in requirements)
+        {
+            if (req?.ingredient == null) continue;
+            int have = InventoryManager.Instance.GetItemCount(req.ingredient.ingredientID);
+            if (have >= req.amount) continue;
+
+            // Intentar avanzar órdenes de espera para producir este ingrediente
+            var waitingRecipes = CollectWaitingRecipes();
+            if (waitingRecipes.Count > 0 && WorkerProductionPlanner.TryAdvanceWaitingOrders(actor, waitingRecipes))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Ejecuta una etapa de cocción para mise en place.
+    /// </summary>
+    private bool ExecuteMiseEnPlaceCookingStage(KitchenActor actor, PreparableStage stage)
+    {
+        var station = FindFreeStationForRecipe(stage.sourceRecipe);
+        if (station == null) return false;
+
+        // Verificar ingredientes una vez más
+        if (!InventoryManager.Instance.HasIngredients(stage.requiredIngredients)) return false;
+
+        // Consumir ingredientes
+        InventoryManager.Instance.ConsumeIngredients(stage.requiredIngredients);
+
+        // Solicitar cocción
+        bool requested = actor.RequestCook(station, stage.sourceRecipe);
+        if (!requested) return false;
+
+        // La cocción continuará en background; el planificador verificará en el siguiente ciclo
+        return true;
+    }
+
+    /// <summary>
+    /// Ejecuta una etapa de crafting para mise en place.
+    /// </summary>
+    private bool ExecuteMiseEnPlaceCraftingStage(KitchenActor actor, PreparableStage stage)
+    {
+        var craftRecipe = MiseEnPlacePlanner.Instance.FindCraftRecipeForOutput(stage.outputIngredient);
+        if (craftRecipe == null) return false;
+
+        var appliance = FindFreeApplianceForCraft(craftRecipe);
+        if (appliance == null) return false;
+
+        var operation = ApplianceWorkstation.FromCraft(craftRecipe);
+        if (operation == null) return false;
+
+        // Verificar ingredientes
+        if (!InventoryManager.Instance.HasIngredients(craftRecipe.requiredIngredients)) return false;
+
+        // Consumir ingredientes
+        InventoryManager.Instance.ConsumeIngredients(craftRecipe.requiredIngredients);
+
+        // Solicitar crafting
+        bool requested = actor.RequestAppliance(appliance, operation);
+        if (!requested) return false;
+
+        return true;
+    }
+
+    /// <summary>
+    /// Busca una estación de cocción libre compatible con la receta.
+    /// </summary>
+    private CookingStation FindFreeStationForRecipe(RecipeSO recipe)
+    {
+        if (CookingStation.allActiveStations == null) return null;
+        foreach (var station in CookingStation.allActiveStations)
+        {
+            if (station == null || !station.isActiveAndEnabled) continue;
+            if (station.currentState == StationState.Idle && station.TaskOwner == null && !station.AwaitingSurface)
+            {
+                if (station.CanCook(recipe, out _))
+                    return station;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Busca un electrodoméstico libre compatible con la receta de crafting.
+    /// </summary>
+    private ApplianceWorkstation FindFreeApplianceForCraft(CraftingRecipeSO craft)
+    {
+        if (ApplianceWorkstation.Active == null) return null;
+        foreach (var appliance in ApplianceWorkstation.Active)
+        {
+            if (appliance == null || !appliance.isActiveAndEnabled || appliance.Object == null) continue;
+            if (appliance.State == StationState.Idle && appliance.AcceptsCraft(craft))
+                return appliance;
+        }
+        return null;
+    }
 
         private CookingStation FindStationWithReadyDish()
         {

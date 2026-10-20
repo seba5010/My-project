@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using VillaDelChef.Core;
+using VillaDelChef.Narrative;
+using VillaDelChef.Restaurant;
 
 namespace VillaDelChef.Save
 {
@@ -33,7 +35,19 @@ namespace VillaDelChef.Save
             private set => _instance = value;
         }
 
-        public const int CURRENT_SAVE_VERSION = 7;
+        /// <summary>
+        /// Evento disparado antes de serializar y guardar la partida.
+        /// Permite a otros sistemas (ej. StoryEpisodeService) escribir sus datos en SaveData.
+        /// </summary>
+        public event Action<SaveData> OnSaveGame;
+
+        /// <summary>
+        /// Evento disparado después de cargar y migrar la partida.
+        /// Permite a otros sistemas hidratar su estado desde SaveData.
+        /// </summary>
+        public event Action<SaveData> OnLoadGame;
+
+        public const int CURRENT_SAVE_VERSION = 11;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -226,6 +240,9 @@ namespace VillaDelChef.Save
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
 
+                    // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
+                    OnLoadGame?.Invoke(currentSaveData);
+
                     Debug.Log($"[SaveManager] Loaded save game (v{currentSaveData.saveVersion}). Offline time: {OfflineSecondsElapsed} seconds.");
                     return;
                 }
@@ -248,6 +265,9 @@ namespace VillaDelChef.Save
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
+
+                    // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
+                    OnLoadGame?.Invoke(currentSaveData);
 
                     Debug.Log($"[SaveManager] Restored save game from backup. Offline time: {OfflineSecondsElapsed} seconds.");
                     return;
@@ -330,8 +350,85 @@ namespace VillaDelChef.Save
 
             if (data.saveVersion < CURRENT_SAVE_VERSION)
             {
-                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 4: Persistencia y Mobiliario)...");
+                Debug.Log($"[SaveManager] Migrando partida guardada de v{data.saveVersion} a v{CURRENT_SAVE_VERSION} (Fase 7: Cuaderno + Reseñas + Memoria)...");
                 NormalizeCollections(data);
+
+                // Migración v7 → v8: Inicializar storyEpisodes y storyServiceSchemaVersion
+                if (data.saveVersion < 8)
+                {
+                    if (data.storyEpisodes == null)
+                    {
+                        data.storyEpisodes = new Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState>();
+                    }
+                    // Migrar estados legacy si existieran
+                    foreach (var kvp in data.storyEpisodes)
+                    {
+                        if (kvp.Value != null && kvp.Value.version < 1)
+                        {
+                            kvp.Value.version = 1;
+                        }
+                    }
+                    data.storyServiceSchemaVersion = 1;
+                    Debug.Log($"[SaveManager] Migración v7→v8 completada: storyEpisodes inicializado con {data.storyEpisodes.Count} entradas.");
+                }
+
+                // Migración v8 → v9: Inicializar ChefSpecialState y PrepPlan (Mecánicas Complementarias)
+                if (data.saveVersion < 9)
+                {
+                    if (data.chefSpecialState == null)
+                    {
+                        data.chefSpecialState = new VillaDelChef.Restaurant.ChefSpecialState();
+                    }
+                    if (data.miseEnPlacePlan == null)
+                    {
+                        data.miseEnPlacePlan = new VillaDelChef.Cooking.PrepPlan();
+                    }
+                    // regularCustomers ya se inicializa en NormalizeCollections
+                    Debug.Log("[SaveManager] Migración v8→v9 completada: chefSpecialState y miseEnPlacePlan inicializados.");
+                }
+
+                // Migración v9 → v10: Inicializar Cuaderno Narrativo, Reseñas e Identidad del Restaurante
+                if (data.saveVersion < 10)
+                {
+                    if (data.notebookPages == null)
+                    {
+                        data.notebookPages = new Dictionary<string, NotebookPage>();
+                    }
+                    if (data.reviews == null)
+                    {
+                        data.reviews = new List<Review>();
+                    }
+                    if (data.restaurantIdentity == null)
+                    {
+                        data.restaurantIdentity = new IdentityProfile();
+                    }
+                    // Campos auxiliares para turno comunitario
+                    if (data.communityShiftCountDay == 0) data.communityShiftCountDay = 0;
+                    if (data.communityShiftServedToday == 0) data.communityShiftServedToday = 0;
+                    if (data.communityShiftCompletedDay == 0) data.communityShiftCompletedDay = 0;
+                    Debug.Log("[SaveManager] Migración v9→v10 completada: notebookPages, reviews, restaurantIdentity inicializados.");
+                }
+
+                // Migración v10 → v11: Inicializar Políticas de Ayudantes y Razones de Bloqueo (Fase 8)
+                if (data.saveVersion < 11)
+                {
+                    try
+                    {
+                        if (data.workerPolicies == null)
+                        {
+                            data.workerPolicies = new Dictionary<string, string>();
+                        }
+                        if (data.workerBlockReasons == null)
+                        {
+                            data.workerBlockReasons = new Dictionary<string, int>();
+                        }
+                        Debug.Log("[SaveManager] Migración v10→v11 completada: workerPolicies, workerBlockReasons inicializados.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[SaveManager] Error en migración v10→v11: {ex.Message}");
+                    }
+                }
 
                 data.saveVersion = CURRENT_SAVE_VERSION;
                 SaveGame();
@@ -361,6 +458,28 @@ namespace VillaDelChef.Save
             if (data.phoneShopOrders == null) data.phoneShopOrders = new List<VillaDelChef.Phone.PhoneShopOrder>();
             if (data.phoneChatMessages == null) data.phoneChatMessages = new List<VillaDelChef.Phone.PhoneChatMessage>();
             if (data.phoneCartItems == null) data.phoneCartItems = new List<VillaDelChef.Phone.PhoneCartLine>();
+            if (data.coldStorageInventory == null) data.coldStorageInventory = new List<ColdStorageItemEntry>();
+            if (data.storedPreparedDishes == null) data.storedPreparedDishes = new List<StoredPreparedDishEntry>();
+            if (data.perishableTrackers == null) data.perishableTrackers = new List<PerishableTrackerEntry>();
+            if (data.dailyMenuSpecialRecipeIDs == null) data.dailyMenuSpecialRecipeIDs = new List<string>();
+            // NUEVO: Servicio Narrativo (Fase 6)
+            if (data.storyEpisodes == null) data.storyEpisodes = new Dictionary<string, VillaDelChef.StoryEpisodes.StoryEpisodeState>();
+            // NUEVO: Clientes Habituales (Fase 7)
+            if (data.regularCustomers == null) data.regularCustomers = new Dictionary<string, VillaDelChef.Customers.RegularCustomerProfile>();
+            // NUEVO: Especial del Chef y Mise en Place (Fase 7 - Mecánicas Complementarias)
+            if (data.chefSpecialState == null) data.chefSpecialState = new VillaDelChef.Restaurant.ChefSpecialState();
+            if (data.miseEnPlacePlan == null) data.miseEnPlacePlan = new VillaDelChef.Cooking.PrepPlan();
+            // NUEVO: Cuaderno Narrativo, Reseñas, Identidad (Fase 7 - Cuaderno + Reseñas + Memoria)
+            if (data.notebookPages == null) data.notebookPages = new Dictionary<string, NotebookPage>();
+            if (data.reviews == null) data.reviews = new List<Review>();
+            if (data.restaurantIdentity == null) data.restaurantIdentity = new IdentityProfile();
+            // NUEVO: Políticas de Ayudantes y Razones de Bloqueo (Fase 8)
+            if (data.workerPolicies == null) data.workerPolicies = new Dictionary<string, string>();
+            if (data.workerBlockReasons == null) data.workerBlockReasons = new Dictionary<string, int>();
+
+            // Diccionarios legacy
+            if (data.merchantRelationships == null) data.merchantRelationships = new Dictionary<string, int>();
+            if (data.merchantStoryChapters == null) data.merchantStoryChapters = new Dictionary<string, int>();
         }
 
         public bool SaveGame()
@@ -402,6 +521,10 @@ namespace VillaDelChef.Save
 
             VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
             VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
+
+            // Disparar evento OnSaveGame para que otros sistemas serialicen sus datos
+            OnSaveGame?.Invoke(currentSaveData);
+
             currentSaveData.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             string tempPath = saveFilePath + ".tmp";
             string backupPath = saveFilePath + ".bak";

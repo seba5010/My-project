@@ -1,5 +1,7 @@
 # Informe de auditoría de recetas — `VDC-RECIPE-DATA-001-OC`
 
+> **Revisión de dirección (19/10/2026): ACEPTADA.** El script se repitió de forma independiente sobre el worktree actual y reprodujo exactamente 108 recetas, 0 errores, 33 advertencias y 31 informativos. Las advertencias permanecen como backlog de calidad/balance, no como corrupción bloqueante de datos.
+
 - **Fecha**: 2026-10-19T06:15:30Z
 - **Autor**: OpenCode (dirección interina)
 - **Alcance**: 108 recetas de `Assets/_Projet/Resources/Recipes/` (77 `rec_*` + 31 `prep_*`).

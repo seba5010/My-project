@@ -1,0 +1,46 @@
+{
+    "passed": true,
+    "scene": "02_Restaurant",
+    "helperCharacterID": "alex",
+    "maxMovementStep": 0.49000120162963867,
+    "errorCount": 0,
+    "errors": [],
+    "cases": [
+        {
+            "id": "C0",
+            "status": "PASS",
+            "durationSeconds": 0.24325180053710938,
+            "detail": "Friend real Alex (alex), outfit ChefBlack, un solo worker y sin dummy."
+        },
+        {
+            "id": "C1",
+            "status": "PASS",
+            "durationSeconds": 8.716789245605469,
+            "detail": "rec_queque_chocolate: cocción, mesón y entrega completados; consumo exacto."
+        },
+        {
+            "id": "C2",
+            "status": "PASS",
+            "durationSeconds": 17.729354858398438,
+            "detail": "rec_steak produjo dos elaboraciones intermedias, las recogió al inventario y sirvió el plato."
+        },
+        {
+            "id": "C3",
+            "status": "PASS",
+            "durationSeconds": 16.50000762939453,
+            "detail": "Retiro físico de ing_mezcla_chocolate desde refrigeración y pedido servido."
+        },
+        {
+            "id": "C7",
+            "status": "PASS",
+            "durationSeconds": 7.149940490722656,
+            "detail": "Pedido imposible permaneció bloqueado sin gasto, reserva, excepción ni despacho fantasma."
+        },
+        {
+            "id": "C8",
+            "status": "PASS",
+            "durationSeconds": 0.0496826171875,
+            "detail": "Despido/deactivación devuelve el plato al mostrador y libera reservas; movimiento continuo (máx. 0,490)."
+        }
+    ]
+}

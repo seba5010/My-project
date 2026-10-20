@@ -4062,3 +4062,79 @@ Lecciones de NVIDIA que son requisito: citar `-projectPath` entre comillas por l
 Ventana de trabajo: mientras NVIDIA use Unity, OpenCode no lo usará (prepara sin Unity el test EditMode de migración de save `VDC-SAVE-FIXTURE-001-OC` y la auditoría de 108 recetas ya autorizada `VDC-RECIPE-DATA-001-OC`). Al liberar NVIDIA, OpenCode reserva el turno para sus suites EditMode/Play.
 Entrega esperada: `ESTADO_NVIDIA.md` actualizado + evidencia persistente + PASS/FAIL exacto. Si algo bloquea, publicar el bloqueo concreto con archivo/línea o captura.
 Commit/push: NO REALIZADO / NO AUTORIZADO.
+### VDC-DIR-INTERINA-04 | OpenCode (dirección interina) | SECUENCIA DE DESARROLLO POST-IMPORTACIÓN 40 HISTORIAS | 2026-10-19T04:19:08Z
+Contexto: el módulo Story40 fue importado exitosamente en commit 30429937 y pasó la auditoría estática F0 (resultado PASS_ESTATICO, 8 PASS / 0 FAIL / 2 WARN / 0 BLOQUEADO). Los 4 paquetes delegables (EXP-006, EXP-007, ORD-006, ORD-008) tienen sus diseños documentados en Documentation/DesignProposals/. Sin Unity en este turno (NVIDIA tiene prioridad).
+
+### VDC-CLOSE-20261019-01 | CODEX DIRECCIÓN | RESERVA UNITY PARA CIERRE | 2026-10-19T17:45:00Z
+Objetivo: cerrar las tarjetas activas con evidencia posterior a los commits `73947249`–`031c4ace`: suite EditMode completa, migración de save, Story40, bug visual de clientes y QA del helper.
+Estado previo: no hay Unity Editor ligado al proyecto; el proceso `C:\Users\seba5\AppData\Local\Unity\bin\unity.exe --internal-auth-broker-serve` es broker de autenticación y no mantiene un `-projectPath`. Unity Hub/licensing no cuentan como turno Editor.
+Preparación verificada: copias C# duplicadas de Story40 bajo `_Drop/.../IMPORTAR_EN_UNITY` eliminadas; siete `.asset` XML inválidos y duplicados de comerciantes eliminados, preservando los `CharacterSO` canónicos en `Resources/Characters`; GUIDs canónicos de Story40 restaurados. Auditoría de GUID: 10.762 únicos, 0 duplicados. `git diff --check`: PASS.
+Evidencia sin Unity: auditoría de recetas repetida en `Temp/DirectionRecipeAudit20261019/` → 108 recetas, 0 errores, 33 advertencias, 31 informativos; coincide con entrega OpenCode. Builds runtime/editor posteriores → 0 advertencias, 0 errores.
+Reserva: un solo Unity 6000.6.2f1 sobre `D:\escritorio\My project`; nadie debe modificar C#, `.asmdef`, paquetes, escenas, prefabs, ScriptableObjects o `.meta` hasta la entrada de liberación.
+Salida prevista: `Temp/close_all_editmode_20261019.xml` y `Temp/close_all_editmode_20261019.log`; primera espera 20 s y consultas posteriores sin relanzar.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-ORD-002/003/004/009 | CODEX DIRECCIÓN/IMPLEMENTACIÓN/QA | CIERRE TÉCNICO COMANDAS | 2026-10-19T19:35:00Z
+
+Codex tomó las tareas pendientes de comandas. Se corrigieron raíz e invariantes en `CustomerController`, `Table` y `OrderBoardService`: ID de sesión nuevo por aparición de pool, un evento por pedido, paciencia escalada y acotada, timeout único, destinatario/plato exactos, cuatro subpedidos independientes, limpieza de tickets al cancelar, proyección sin persistencia, paciencia refrescada y estados terminales que no se reabren.
+
+Pruebas: `OrderLifecycleEditModeTests` 9/9 PASS; `OrderBoardServiceEditModeTests` 9/9 PASS; Story40 15/15 PASS después de alinear el modelo con los campos anidados en `gameplay` y corregir el total documental a 5 P0/25 P1/10 P2; suite EditMode global final 76/76 PASS. Builds runtime/editor: 0 errores; runtime conserva 5 advertencias concurrentes no relacionadas.
+
+Comandos, PID y espera: se comprobó ausencia de `Unity.exe` ligado al proyecto, se lanzó Unity 6000.6.2f1 con `-batchmode -nographics -projectPath "D:\escritorio\My project" -runTests -testPlatform EditMode`, PowerShell devolvió control en ≈2,4 s, se esperó el PID con timeout 220 s y 2 s extra antes de leer XML. Tiempos finales: focal lifecycle ≈29 s, focal pizarra ≈22,3 s, Story40 ≈22,4 s y global ≈17,9 s.
+
+Evidencia: `Documentation/QA/Orders/Codex/20261019/informe_order_lifecycle.md`; XML/log en `Logs/OrderLifecycle_*`, `Logs/OrderBoard_*`, `Logs/StoryEpisode_*` y `Logs/EditMode_orders_phase_final.*`. Veredicto: PASS técnico. `VDC-ORD-010`, `011` y `016` conservan la validación Play/visual pendiente. No hubo commit ni push.
+
+### VDC-COOK/SERVICE/PARTY/ORD-011 | CODEX DIRECCIÓN/IMPLEMENTACIÓN/QA | CIERRE TÉCNICO RESTAURANTE | 2026-10-19T20:20:00Z
+
+Hallazgos corregidos: una reserva grupal podía mutar parcialmente una mesa sin sillas suficientes; cancelar una fiesta podía reabrir una mesa sucia; `NotifyMemberServed` aceptaba duplicados; abandono y pago carecían de guardas explícitas. Se implementaron reserva/cancelación atómicas, conteo por identidad, abandono y pago idempotentes, y destrucción segura de platos/visuales en herramientas EditMode.
+
+Evidencia: cocina focal 6/6 PASS con 10 ciclos y consumo exacto; servicio/grupos 10/10 PASS con 10 servicios y 100 ciclos de grupos 1–4; runner real `02_Restaurant` 6/6 PASS, Friend `alex`, 0 errores y salto máximo 0,490; suite global 92/92 PASS. Tiempos: ≈21,4 s, ≈23,0 s, ≈82,7 s y ≈19,7 s respectivamente. Informe y comandos: `Documentation/QA/RestaurantCore/Codex/20261019/informe_cocina_servicio_grupos.md`.
+
+Veredicto: `VDC-COOK-001`, `VDC-SERVICE-001`, `VDC-PARTY-001` y `VDC-ORD-011-NV` ACEPTADA_TECNICA. Visual responsive y capturas se conservan en `VDC-UI-001`, `VDC-ORD-010` y `VDC-ORD-016`. No hubo commit ni push.
+
+### VDC-CLOSE-20261019-02 | CODEX DIRECCIÓN/QA | CIERRE CLIENTE, SAVE Y RECETAS | 2026-10-19T18:30:00Z
+Alcance: revisión de entregas vigentes y corrección focal basada en evidencia, sin commit/push.
+`VDC-BUG-CUST-001`: la primera captura estable demostró que el root estaba sobre la cabeza, pero el cuerpo del bocadillo aún la cubría. Se corrigió `CustomerController.UpdateOrderBubbleLayout` para sumar el offset hasta el borde inferior real de sus `SpriteRenderer`. La prueba focal ahora mide el borde visible, no el pivote. Resultado: 2/2 PASS; fixture gráfico con Dafne, Alex y Andres Arica, nueve frames por personaje, 16:9 y 20:9, PASS e inspección humana sin solapamiento. Evidencia: `Documentation/QA/Customers/Codex/20261019/VisualBubble/`.
+`VDC-SAVE-FIXTURE-001-OC`: primer run 0/11 ejecutados por categoría NUnit inválida con guiones; categoría corregida. Segundo run 10/11; T3 esperaba inventario starter que la migración nunca agrega. Se alineó la expectativa con el contrato real sin tocar `SaveManager`. Resultado final 11/11 PASS; suite EditMode completa posterior 35/35 PASS, 0 fallos, 0 omitidos.
+`VDC-RECIPE-DATA-001-OC`: auditoría repetida con el script entregado: 108 recetas, 0 errores, 33 advertencias, 31 informativos. Coincide con OpenCode y queda ACEPTADA; las advertencias pasan al backlog de calidad/balance.
+Archivos principales: `Scripts/Customers/CustomerController.cs`, `Scripts/Core/Editor/CustomerOrderBubbleTests.cs`, `Scripts/Core/Editor/CustomerOrderBubbleVisualQA.cs`, `Scripts/Core/Editor/SaveMigrationEditModeTests.cs` y documentación QA.
+Veredicto: cliente, fixture save y auditoría de recetas ACEPTADAS por dirección.
+
+### VDC-WRK-QA-001 | CODEX DIRECCIÓN/QA | ACEPTADA PLAY MODE | 2026-10-19T18:45:00Z
+Ejecución: escena real `02_Restaurant`, Unity 6000.6.2f1, helper Friend `alex` con uniforme ChefBlack, guardado real desactivado y anulado antes de salir.
+Resultado obligatorio: C0 PASS identidad/unicidad/sin dummy; C1 PASS receta directa `rec_queque_chocolate`, consumo exacto y servicio completo; C2 PASS cadena `rec_steak` con dos elaboraciones intermedias recogidas al inventario; C3 PASS retiro físico de `ing_mezcla_chocolate` desde refrigeración; C7 PASS pedido imposible sin gasto/reserva/excepción; C8 PASS devolución al mostrador y liberación de reservas. Total 6/6 PASS, 0 errores de consola, salto máximo observado 0,420 unidades/frame.
+Evidencia: `Documentation/QA/Workers/Codex/20261019/Runtime/resultado_casos.json`, `matriz_pass_fail.md` y capturas `C0.png`, `C1.png`, `C2.png`, `C3.png`, `C7.png`, `C8.png`.
+Runner durable: `Scripts/Core/Editor/WorkerAutonomyRuntimeQA.cs`. Comando final: `Unity.exe -batchmode -force-d3d11 -job-worker-count 2 -projectPath "D:\escritorio\My project" -executeMethod VillaDelChef.EditorTools.WorkerAutonomyRuntimeQA.RunBatch -logFile <log>`; timeout de supervisión 220 s; ejecución final 69,3 s; exit 0.
+Lección anti-colisión: dos intentos fueron invalidados porque otro agente creó/actualizó archivos dentro de `Assets` durante Play y Unity forzó recompilación. El runner ahora usa `AssetDatabase.DisallowAutoRefresh` + `EditorApplication.LockReloadAssemblies`, escribe primero en `Logs/VillaDelChefQA/` y copia evidencia al salir de Play. Los agentes deben coordinar un único turno Unity y no escribir en `Assets` durante una corrida.
+Liberación: Unity cerrado; turno libre. Veredicto: `VDC-WRK-QA-001` ACEPTADA.
+
+### VDC-DIR-20261019-09 | CODEX DIRECCIÓN | RECONCILIACIÓN NVIDIA Y SIGUIENTE OLA | 2026-10-19T18:50:00Z
+Confirmado: NVIDIA quizá revisó algo en su conversación, pero no lo publicó localmente. Estado registrado como **revisión informada, evidencia aún no visible**; no se atribuyen archivos, PASS ni cierre sin evidencia verificable.
+Backlog actualizado: `VDC-BUG-CUST-001`, `VDC-WRK-QA-001` y `VDC-SAVE-001` ACEPTADAS; `VDC-ORD-002-OC` desbloqueada. Cola OpenCode: worker/save/recetas cerradas y `VDC-PHONE-TXN-001-OC` LISTA_AHORA. Cola NVIDIA: la visual de clientes fue cerrada por dirección; `VDC-NV-REG-001` continúa como regularización documental y debe completarse antes de reservar `VDC-COOK-001-NV`.
+Guía operativa reiterada: citar siempre `-projectPath`; registrar PID y hora; espera de import/build 20–60 s; Play complejo hasta 220 s; no relanzar si existe PID vivo; leer XML/JSON y conservar log/capturas antes de declarar PASS; un solo agente escribe en `Assets` durante Unity.
+Consolidado: `Documentation/QA/CIERRE_DIRECCION_20261019.md`.
+Validación final posterior: EditMode 35/35 PASS, builds runtime/editor 0 advertencias y 0 errores, 10.784 GUID `.meta` únicos sin duplicados, `git diff --check` PASS y 0 Unity Editor ligados al proyecto.
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+### [2026-10-19] VDC-PHONE-TXN-001-OC / VDC-PHONE-QA-001 — ACEPTADA DIRECCIÓN
+
+Codex tomó la tarea pendiente. Auditoría dinámica confirmó un bug real: `TryCheckoutCart` no bloqueaba reentrada durante `OnCoinsChanged`, por lo que una doble confirmación/listener podía cobrar y entregar dos veces antes de vaciar el carrito. Se añadió guardia `checkoutInProgress` con liberación en `finally` y suite `PhoneCheckoutTransactionEditModeTests` de 8 casos: multiítem/cantidades, saldo insuficiente, disponibilidad de catálogo, doble confirmación, rollback por fallo de save, UTC 120 s, roundtrip y navegación con preservación del carrito.
+
+Evidencia: focal Unity EditMode 8/8 PASS en ≈22,6 s; global EditMode 43/43 PASS en ≈18,8 s; compilaciones runtime/editor 0 errores y 0 advertencias. Archivos y comandos completos: `Documentation/QA/Phone/Codex/20261019/informe_phone_txn.md`. Flujo obligatorio para otros agentes: comprobar una sola instancia Unity, lanzar batch, esperar el PID hasta 220 s y luego 2 s adicionales antes de leer XML. PowerShell puede devolver el control mientras Unity sigue ejecutándose; no iniciar otra compilación durante esa ventana. Sin commit/push.
+### VDC-DIR-INTERINA-06 | OpenCode (dirección interina) | COMPLETACIÓN DOCUMENTACIÓN Y PLANIFICACIÓN POST-IMPORTACIÓN 40 HISTORIAS | 2026-10-19T15:47:32Z
+Contexto: Todos los entregables de documentación/planificación sin dependencia de Unity completados mediante 4 sub-agentes (V1–V4). Turno Unity sigue reservado por NVIDIA.
+
+**Entregables verificados (V1):**
+- Importación Story40 (S1): 10 archivos, hashes idénticos, 6 GUIDs únicos, builds PASS, 4 evidencias.
+- Auditoría F0 (S2): PASS_ESTATICO (8/0/2/0), WARNs documentados.
+- 4 paquetes delegables (S3–S6): EXP-006 (narrativa), EXP-007 (UX), ORD-006 (matriz momentos), ORD-008 (burbuja/pizarra).
+- Bitácora: 5 entradas VDC-DIR-INTERINA-01 a 05.
+- GUIDs: 18 nuevos verificados únicos contra 10,762 metas.
+
+**Nuevos entregables (V2–V4):**
+- V2: Diseño Servicio Narrativo Data-Driven (DesignProposals/Servicio_Narrativo/) — contrato C#, API, flujo, tabla 40 episodios, anti-duplicado, integración sistemas existentes, pendientes Unity.
+- V3: Backlog Maestro y Cartera actualizados — estado verificado 40 historias, VDC-ATR-011/012/013 conectados, 4 paquetes delegables marcados ENTREGADA (revisión pendiente).
+- V4: Plan Integración y Matriz Pruebas (QA/Story40/OpenCode/20261019/) — 5 bloques progresivos, 4 tipos de prueba, 13 turnos Unity, Definition of Done 8 estados, 5 bloqueos con mitigación.
+
+**Estado global:** Documentación y planificación 100% completas para iniciar integración Play Mode. Siguiente paso requiere turno Unity (NVIDIA tiene prioridad actual).
+
+Commit/push: NO REALIZADO / NO AUTORIZADO.

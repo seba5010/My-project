@@ -4,6 +4,7 @@ namespace VillaDelChef.ScriptableObjects
 {
     public enum StationType
     {
+        None = -1,
         Cocina = 0,
         Parrilla = 1,
         Horno = 2,

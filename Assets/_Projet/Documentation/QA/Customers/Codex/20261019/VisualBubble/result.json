@@ -1,0 +1,30 @@
+{
+    "passed": true,
+    "recipeID": "rec_completo_italiano",
+    "recipeName": "Completo Italiano",
+    "capture16x9": "D:\\escritorio\\My project\\Assets\\_Projet\\Documentation\\QA\\Customers\\Codex\\20261019\\VisualBubble\\customer_bubble_16x9.png",
+    "capture20x9": "D:\\escritorio\\My project\\Assets\\_Projet\\Documentation\\QA\\Customers\\Codex\\20261019\\VisualBubble\\customer_bubble_20x9.png",
+    "characters": [
+        {
+            "characterID": "dafne",
+            "displayName": "Dafne",
+            "framesChecked": 9,
+            "passed": true,
+            "detail": "OK"
+        },
+        {
+            "characterID": "alex",
+            "displayName": "Alex",
+            "framesChecked": 9,
+            "passed": true,
+            "detail": "OK"
+        },
+        {
+            "characterID": "andres_arica",
+            "displayName": "Andres Arica",
+            "framesChecked": 9,
+            "passed": true,
+            "detail": "OK"
+        }
+    ]
+}

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0,374284">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0.374284" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1061" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0.363940" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18760" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1062" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0.362229" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1063" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0.360952" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1046" name="SaveMigrationEditModeTests" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0.354320" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_SAVE_FIXTURE_001_OC" />
+            </properties>
+            <test-case id="1047" name="T1_CurrentVersionSave_LoadsWithoutRewritingFile" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T1_CurrentVersionSave_LoadsWithoutRewritingFile" methodname="T1_CurrentVersionSave_LoadsWithoutRewritingFile" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="1820141569" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.067460" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Loaded save game (v7). Offline time: 35 seconds.
+[SaveManager] Loaded save game (v7). Offline time: 35 seconds.
+]]></output>
+            </test-case>
+            <test-case id="1057" name="T10_TestHarness_NeverTouchesRealPlayerSave" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T10_TestHarness_NeverTouchesRealPlayerSave" methodname="T10_TestHarness_NeverTouchesRealPlayerSave" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="843525293" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.030999" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_673a4bfed72945dc813a9177ec8b84f8\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_673a4bfed72945dc813a9177ec8b84f8\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_673a4bfed72945dc813a9177ec8b84f8\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_673a4bfed72945dc813a9177ec8b84f8\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1048" name="T2_PreviousVersion_MigratesToCurrent_AndKeepsFeatureData" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T2_PreviousVersion_MigratesToCurrent_AndKeepsFeatureData" methodname="T2_PreviousVersion_MigratesToCurrent_AndKeepsFeatureData" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="185490942" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.036492" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Migrando partida guardada de v6 a v7 (Fase 4: Persistencia y Mobiliario)...
+[SaveManager] Migrando partida guardada de v6 a v7 (Fase 4: Persistencia y Mobiliario)...
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_df7953c3bdb4479caf7d293c1213820b\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_df7953c3bdb4479caf7d293c1213820b\villadelchef_save.json
+[SaveManager] Migración a v7 completada con éxito.
+[SaveManager] Migración a v7 completada con éxito.
+[SaveManager] Loaded save game (v7). Offline time: 35 seconds.
+[SaveManager] Loaded save game (v7). Offline time: 35 seconds.
+]]></output>
+            </test-case>
+            <test-case id="1049" name="T3_LegacyV1WithProgress_MigratesThroughAllSteps" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T3_LegacyV1WithProgress_MigratesThroughAllSteps" methodname="T3_LegacyV1WithProgress_MigratesThroughAllSteps" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="133626467" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.033176" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Migrando partida guardada de v1 a v2...
+[SaveManager] Migrando partida guardada de v1 a v2...
+[SaveManager] Migración a v2 completada. hasStartedGame=True
+[SaveManager] Migración a v2 completada. hasStartedGame=True
+[SaveManager] Migrando partida guardada de v2 a v3 (Fase 7: Prólogo e Identidad)...
+[SaveManager] Migrando partida guardada de v2 a v3 (Fase 7: Prólogo e Identidad)...
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_546e3e2517cc4393baa30fa8b2ce0a3e\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_546e3e2517cc4393baa30fa8b2ce0a3e\villadelchef_save.json
+[SaveManager] Migración a v3 completada. prologueCompleted=True, playerName=Chef
+[SaveManager] Migración a v3 completada. prologueCompleted=True, playerName=Chef
+[SaveManager] Migrando partida guardada de v3 a v7 (Fase 4: Persistencia y Mobiliario)...
+[SaveManager] Migrando partida guardada de v3 a v7 (Fase 4: Persistencia y Mobiliario)...
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_546e3e2517cc4393baa30fa8b2ce0a3e\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_546e3e2517cc4393baa30fa8b2ce0a3e\villadelchef_save.json
+[SaveManager] Migración a v7 completada con éxito.
+[SaveManager] Migración a v7 completada con éxito.
+[SaveManager] Loaded save game (v7). Offline time: 1792436095 seconds.
+[SaveManager] Loaded save game (v7). Offline time: 1792436095 seconds.
+]]></output>
+            </test-case>
+            <test-case id="1050" name="T3b_LegacyV1FreshState_DoesNotFakeProgress" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T3b_LegacyV1FreshState_DoesNotFakeProgress" methodname="T3b_LegacyV1FreshState_DoesNotFakeProgress" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="2012505493" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.030718" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Migrando partida guardada de v1 a v2...
+[SaveManager] Migrando partida guardada de v1 a v2...
+[SaveManager] Migración a v2 completada. hasStartedGame=False
+[SaveManager] Migración a v2 completada. hasStartedGame=False
+[SaveManager] Migrando partida guardada de v2 a v3 (Fase 7: Prólogo e Identidad)...
+[SaveManager] Migrando partida guardada de v2 a v3 (Fase 7: Prólogo e Identidad)...
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_cc29a5a2842141edb982a98ce22e0c78\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_cc29a5a2842141edb982a98ce22e0c78\villadelchef_save.json
+[SaveManager] Migración a v3 completada. prologueCompleted=False, playerName=
+[SaveManager] Migración a v3 completada. prologueCompleted=False, playerName=
+[SaveManager] Migrando partida guardada de v3 a v7 (Fase 4: Persistencia y Mobiliario)...
+[SaveManager] Migrando partida guardada de v3 a v7 (Fase 4: Persistencia y Mobiliario)...
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_cc29a5a2842141edb982a98ce22e0c78\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_cc29a5a2842141edb982a98ce22e0c78\villadelchef_save.json
+[SaveManager] Migración a v7 completada con éxito.
+[SaveManager] Migración a v7 completada con éxito.
+[SaveManager] Loaded save game (v7). Offline time: 1792436095 seconds.
+[SaveManager] Loaded save game (v7). Offline time: 1792436095 seconds.
+]]></output>
+            </test-case>
+            <test-case id="1051" name="T4_TruncatedPrimaryWithValidBackup_RestoresBackup_AndPreservesIt" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T4_TruncatedPrimaryWithValidBackup_RestoresBackup_AndPreservesIt" methodname="T4_TruncatedPrimaryWithValidBackup_RestoresBackup_AndPreservesIt" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="2111613135" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.028536" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Error loading primary save data: JSON parse error: Invalid value.. Attempting backup restore.
+[SaveManager] Error loading primary save data: JSON parse error: Invalid value.. Attempting backup restore.
+[SaveManager] Restored save game from backup. Offline time: 35 seconds.
+[SaveManager] Restored save game from backup. Offline time: 35 seconds.
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_55c787ebb5f941ed850fa8ec90cf587b\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_55c787ebb5f941ed850fa8ec90cf587b\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1052" name="T5_TruncatedPrimaryWithoutBackup_CreatesFreshDefault" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T5_TruncatedPrimaryWithoutBackup_CreatesFreshDefault" methodname="T5_TruncatedPrimaryWithoutBackup_CreatesFreshDefault" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="1124416814" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.010659" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Error loading primary save data: JSON parse error: Missing a comma or '}' after an object member.. Attempting backup restore.
+[SaveManager] Error loading primary save data: JSON parse error: Missing a comma or '}' after an object member.. Attempting backup restore.
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_9eef6a3ff44a4aa1895498fb5b39384d\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_9eef6a3ff44a4aa1895498fb5b39384d\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1053" name="T6_TruncatedPrimaryAndBackup_CreatesFreshDefault" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T6_TruncatedPrimaryAndBackup_CreatesFreshDefault" methodname="T6_TruncatedPrimaryAndBackup_CreatesFreshDefault" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="2108846254" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:55Z" duration="0.009693" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Error loading primary save data: JSON parse error: Missing a closing quotation mark in string.. Attempting backup restore.
+[SaveManager] Error loading primary save data: JSON parse error: Missing a closing quotation mark in string.. Attempting backup restore.
+[SaveManager] Error loading backup save data: JSON parse error: Missing a closing quotation mark in string..
+[SaveManager] Error loading backup save data: JSON parse error: Missing a closing quotation mark in string..
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_5940e69d474848b9aa319e3ceb6f05ec\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_5940e69d474848b9aa319e3ceb6f05ec\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1054" name="T7_SaveGame_RotatesBackup_AndLeavesNoTempFile" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T7_SaveGame_RotatesBackup_AndLeavesNoTempFile" methodname="T7_SaveGame_RotatesBackup_AndLeavesNoTempFile" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="644413003" result="Passed" start-time="2026-10-19 18:54:55Z" end-time="2026-10-19 18:54:56Z" duration="0.045954" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_ff7434e43de54118912341462ade65d1\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_ff7434e43de54118912341462ade65d1\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_ff7434e43de54118912341462ade65d1\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_ff7434e43de54118912341462ade65d1\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_ff7434e43de54118912341462ade65d1\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_ff7434e43de54118912341462ade65d1\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1055" name="T8_SaveAndReload_RoundTripsQuestsHelperCartAndFurniture" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T8_SaveAndReload_RoundTripsQuestsHelperCartAndFurniture" methodname="T8_SaveAndReload_RoundTripsQuestsHelperCartAndFurniture" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="1936724485" result="Passed" start-time="2026-10-19 18:54:56Z" end-time="2026-10-19 18:54:56Z" duration="0.026802" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_f74f1c9756894fc18d82db957a118251\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_f74f1c9756894fc18d82db957a118251\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_f74f1c9756894fc18d82db957a118251\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_SaveMigrationTests_f74f1c9756894fc18d82db957a118251\villadelchef_save.json
+[SaveManager] Loaded save game (v7). Offline time: 0 seconds.
+[SaveManager] Loaded save game (v7). Offline time: 0 seconds.
+]]></output>
+            </test-case>
+            <test-case id="1056" name="T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections" fullname="VillaDelChef.EditorTests.SaveMigrationEditModeTests.T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections" methodname="T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections" classname="VillaDelChef.EditorTests.SaveMigrationEditModeTests" runstate="Runnable" seed="1001778706" result="Passed" start-time="2026-10-19 18:54:56Z" end-time="2026-10-19 18:54:56Z" duration="0.010609" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Loaded save game (v7). Offline time: 1792436096 seconds.
+[SaveManager] Loaded save game (v7). Offline time: 1792436096 seconds.
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

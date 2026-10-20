@@ -22,7 +22,7 @@ namespace VillaDelChef.EditorTests
     /// Esta suite NO corrige producto: si un caso falla se reporta como hallazgo
     /// para una tarjeta FIX de dirección.
     /// </summary>
-    [Category("VDC-SAVE-FIXTURE-001-OC")]
+    [Category("VDC_SAVE_FIXTURE_001_OC")]
     public class SaveMigrationEditModeTests
     {
         private const string SaveFileName = "villadelchef_save.json";
@@ -182,7 +182,9 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(loaded.playerCharacterLocked);
             Assert.IsTrue(loaded.restaurantOpen);
             Assert.AreEqual(500, loaded.coins);
-            Assert.AreEqual(2, loaded.inventory.Count);
+            Assert.AreEqual(1, loaded.inventory.Count);
+            Assert.AreEqual("ing_tomate", loaded.inventory[0].itemID);
+            Assert.AreEqual(2, loaded.inventory[0].amount);
         }
 
         // ------------------------------------------------------------------

@@ -38,6 +38,8 @@ namespace VillaDelChef.Customers
         public bool isSeated = false;
         public int dishesServedCount = 0;
         public bool hasFinishedEating = false;
+        private bool isDisbanding;
+        private readonly HashSet<CustomerController> servedMembers = new HashSet<CustomerController>();
 
         public int PartySize => members.Count;
 
@@ -46,6 +48,12 @@ namespace VillaDelChef.Customers
             partyType = type;
             members = partyMembers;
             partyName = $"{type} ({members.Count} comensales)";
+            isSeated = false;
+            dishesServedCount = 0;
+            hasFinishedEating = false;
+            isDisbanding = false;
+            servedMembers.Clear();
+            finishedMembers.Clear();
 
             foreach (var m in members)
             {
@@ -116,9 +124,17 @@ namespace VillaDelChef.Customers
             return null;
         }
 
-        public void NotifyMemberServed()
+        public void NotifyMemberServed(CustomerController member = null)
         {
-            dishesServedCount++;
+            if (member != null)
+            {
+                if (!members.Contains(member) || !servedMembers.Add(member)) return;
+                dishesServedCount = servedMembers.Count;
+            }
+            else
+            {
+                dishesServedCount = Mathf.Min(PartySize, dishesServedCount + 1);
+            }
             if (dishesServedCount >= PartySize)
             {
                 // Todos los miembros del grupo recibieron su comida
@@ -160,12 +176,22 @@ namespace VillaDelChef.Customers
                 }
                 targetTable.CancelPartyReservation(this);
                 targetTable.MarkDirty();
-                Destroy(gameObject, 3f);
+                if (Application.isPlaying) Destroy(gameObject, 3f);
             }
         }
 
         public void DisbandPartyAndLeave()
         {
+            if (isDisbanding) return;
+            isDisbanding = true;
+
+            if (targetTable != null)
+            {
+                targetTable.CancelPartyReservation(this);
+                targetTable = null;
+            }
+            assignedChairs.Clear();
+
             foreach (var m in members)
             {
                 if (m != null && m.currentState != CustomerState.Leaving)
@@ -174,13 +200,7 @@ namespace VillaDelChef.Customers
                 }
             }
 
-            if (targetTable != null)
-            {
-                targetTable.CancelPartyReservation(this);
-                targetTable = null;
-            }
-
-            Destroy(gameObject, 5f);
+            if (Application.isPlaying) Destroy(gameObject, 5f);
         }
     }
 }

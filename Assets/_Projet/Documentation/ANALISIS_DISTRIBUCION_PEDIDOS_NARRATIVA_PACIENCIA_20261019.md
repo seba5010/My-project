@@ -53,11 +53,11 @@ OpenCode mantiene primero `VDC-WRK-QA-001`. Ninguna tarjeta siguiente autoriza t
 
 | Orden | ID | Estado de cola | HU | Escritura permitida al activarse | Depende | Aceptación |
 |---:|---|---|---|---|---|---|
-| 1 | `VDC-ORD-002-OC` | `SIGUIENTE_TRAS_WRK_QA` | 001,004,011,012 | nuevo `OrderLifecycleEditModeTests.cs`, fixtures/evidencia; producto solo lectura | `VDC-WRK-QA-001` entregada | Tests rojos o baseline explícito para orden única, pausa, timeout, plato correcto/incorrecto, grupo y pool |
-| 2 | `VDC-ORD-003-OC` | `ENCOLADA` | 005,007 | nuevos `OrderTicketView.cs`, `OrderBoardService.cs` y tests; no UI ni save | `VDC-ORD-002-OC` | Proyección reconstruible desde fuentes actuales, IDs de sesión únicos, sin autoridad paralela ni referencias persistidas |
+| 1 | `VDC-ORD-002-OC` | `ACEPTADA_DIRECCION` | 001,004,011,012 | `OrderLifecycleEditModeTests.cs`, fixtures/evidencia | `VDC-WRK-QA-001` entregada | 9/9 focal PASS; global 76/76 PASS |
+| 2 | `VDC-ORD-003-OC` | `ACEPTADA_DIRECCION` | 005,007 | `OrderBoardService.cs` y tests; sin persistencia | `VDC-ORD-002-OC` | Proyección reconstruible, IDs de sesión y paciencia viva; 9/9 focal compartida |
 | 3 | `VDC-ORD-007-OC` | `ENCOLADA` | 002,009,010,018 | nuevos `CustomerDialogueSO.cs`, `CustomerOrderDialoguePresenter.cs`, tests y datos aprobados; integración mínima reservada aparte | `VDC-ORD-006-DEL` | Receta exacta, prioridad historia→arquetipo→general, anti-repeat y avisos 60/30/10 una sola vez |
-| 4 | `VDC-ORD-009-OC` | `ENCOLADA` | 005,006,007 | ampliar solo servicio/proyección/eventos y tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados reales, cancelación/servicio idempotentes, refresco sin suscripciones duplicadas |
-| 5 | `VDC-ORD-012-OC` | `BLOQUEADA_DIAGNOSTICO` | 013 | `WorkerController.cs`, `WorkerProductionPlanner.cs` y tests focales solo tras nueva reserva | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking por ticket/urgencia/viabilidad, platos listos primero, sin doble cocina, starvation ni pedido zombie |
+| 4 | `VDC-ORD-009-OC` | `ACEPTADA_DIRECCION` | 005,006,007 | servicio/proyección/eventos y tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados, terminales idempotentes y listener único; 9/9 focal compartida |
+| 5 | `VDC-ORD-012-OC` | `LISTA_PARA_TOMAR` | 013 | `WorkerController.cs`, `WorkerProductionPlanner.cs` y tests focales solo tras nueva reserva | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking por ticket/urgencia/viabilidad, platos listos primero, sin doble cocina, starvation ni pedido zombie |
 | 6 | `VDC-ORD-013-OC` | `BLOQUEADA_ADR` | 014 | fixtures legacy/save y, si se aprueba, schema exacto | `VDC-ORD-001`, `VDC-SAVE-001` | Política de carga demostrada; cero clientes/tickets/pagos duplicados y migración segura |
 | 7 | `VDC-ORD-015-OC` | `P2_ENCOLADA` | 017 | nuevo resumen derivado y tests, sin datos personales | `VDC-ORD-009-OC` | Servidos/cancelados/tiempo medio coinciden con tickets concluidos y no mezclan activos |
 | 8 | `VDC-ORD-016` | `BLOQUEADA_IMPLEMENTACION` | QA-01..18 | tests EditMode/PlayMode nuevos y evidencia OpenCode | `VDC-ORD-004..015` aplicables | Resultado individual PASS/FAIL/NOT_RUN, XML/log persistente y regresión completa |
@@ -68,9 +68,9 @@ NVIDIA mantiene primero `VDC-NV-REG-001`, luego `VDC-BUG-CUST-001-VISUAL`. Las t
 
 | Orden | ID | Estado de cola | HU | Escritura permitida al activarse | Depende | Aceptación |
 |---:|---|---|---|---|---|---|
-| 1 | `VDC-ORD-004-NV` | `SIGUIENTE_TRAS_BUG_VISUAL` | 001,011 | `CustomerController.cs`, `Table.cs`, `GameEvents.cs` bajo reserva exclusiva | `VDC-ORD-002-OC`, bug visual aceptado | Receta realmente ordenable, un evento/ticket, timeout y penalización una vez, plato incorrecto no cobra |
-| 2 | `VDC-ORD-005-NV` | `ENCOLADA` | 003,004 | nuevo `CustomerPatienceCountdownUI.cs` e integración mínima en `CustomerController` | `VDC-ORD-004-NV` | `mm:ss` desde `currentPatience`, pausa real, sin negativos, oculta al servir y limpia al reusar pool |
-| 3 | `VDC-ORD-011-NV` | `ENCOLADA` | 012 | `Table.cs`, `CustomerPartyController.cs`, integración de cliente bajo reserva | `VDC-ORD-004-NV`, `VDC-ORD-003-OC` | Cuatro subpedidos independientes; retirada grupal cancela y libera todo sin referencias huérfanas |
+| 1 | `VDC-ORD-004-NV` | `ACEPTADA_TECNICA_DIRECCION` | 001,011 | `CustomerController.cs`, `Table.cs`, `GameEvents.cs` | `VDC-ORD-002-OC`, bug visual aceptado | Lifecycle 9/9 PASS; Play final permanece en `VDC-ORD-016` |
+| 2 | `VDC-ORD-005-NV` | `LISTA_PARA_TOMAR` | 003,004 | nuevo `CustomerPatienceCountdownUI.cs` e integración mínima en `CustomerController` | `VDC-ORD-004-NV` | `mm:ss` desde `currentPatience`, pausa real, sin negativos, oculta al servir y limpia al reusar pool |
+| 3 | `VDC-ORD-011-NV` | `ACEPTADA_TECNICA_DIRECCION` | 012 | `Table.cs`, `CustomerPartyController.cs`, integración de cliente | `VDC-ORD-004-NV`, `VDC-ORD-003-OC` | 100 ciclos grupos 1–4 PASS; retirada cancela y libera sin referencias huérfanas |
 | 4 | `VDC-ORD-010-NV` | `ENCOLADA` | 005,006,008,015 | nuevo `OrderBoardUI.cs`, HUD/presentación y prefabs/escena expresamente reservados | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Modal compacto, contador, estados/urgencia no solo color, mesa resaltable, 540×960 y 1600×900 |
 | 5 | `VDC-ORD-014-NV` | `ENCOLADA` | 016 | tutorial/HUD únicamente dentro de rutas asignadas | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Primera visita guiada, dos mesas manejables, diálogo no bloquea simulación y reglas reales intactas |
 | 6 | `VDC-ORD-016` | `BLOQUEADA_IMPLEMENTACION` | QA Play/visual | evidencia `QA/Orders/NVIDIA/<fecha>/`; sin corregir durante diagnóstico | implementación P0/P1 | Tres flujos P0-A, cuatro pedidos P0-B, 10 servicios mixtos, capturas 16:9/20:9 y consola |
@@ -81,8 +81,8 @@ Estas dos tarjetas pueden delegarse en paralelo cuando NVIDIA registre `DELEGACI
 
 | ID | Estado | HU | Escritura permitida | Aceptación |
 |---|---|---|---|---|
-| `VDC-ORD-006-DEL` | `DELEGABLE_AHORA` | 002,009,010,018 | `Documentation/DesignProposals/VDC-ORD-006/` | Matriz authored es-CL por seis eventos y arquetipos, variables válidas, tres variantes relevantes, anti-repeat y revisión de ficción/patrimonio |
-| `VDC-ORD-008-DEL` | `DELEGABLE_AHORA` | 003,005,006,008,015 | `Documentation/DesignProposals/VDC-ORD-008/` y mockups nuevos | Burbuja/pizarra desktop+portrait, estados normal/urgente/grupo, safe area, 44–48 px, sin reemplazar originales ni integrar escena |
+| `VDC-ORD-006-DEL` | `ENTREGADA (diseño delegado completado, revisión dirección/propietario pendiente)` | 002,009,010,018 | `Documentation/DesignProposals/VDC-ORD-006/` | Matriz authored es-CL por seis eventos y arquetipos, variables válidas, tres variantes relevantes, anti-repeat y revisión de ficción/patrimonio |
+| `VDC-ORD-008-DEL` | `ENTREGADA (diseño delegado completado, revisión dirección/propietario pendiente)` | 003,005,006,008,015 | `Documentation/DesignProposals/VDC-ORD-008/` y mockups nuevos | Burbuja/pizarra desktop+portrait, estados normal/urgente/grupo, safe area, 44–48 px, sin reemplazar originales ni integrar escena |
 
 ## 5. Cobertura de las 18 historias
 

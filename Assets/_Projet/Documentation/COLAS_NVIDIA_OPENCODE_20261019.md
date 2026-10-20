@@ -26,10 +26,10 @@
 | Orden | ID | Estado | Escritura permitida | Unity | Aceptación |
 |---:|---|---|---|---|---|
 | 1 | `VDC-NV-REG-001` | `LISTA_AHORA_AVANCE_PREVIO` | `ESTADO_NVIDIA.md`, evidencia NVIDIA | No inicialmente | Reutilizar `VIC26-NVIDIA-OPERACION-01`: IDs, archivos, baseline, pasos y evidencia de lo ya terminado; sin rehacer producto. |
-| 2 | `VDC-BUG-CUST-001-VISUAL` | `ENCOLADA` | evidencia `QA/Clientes/NVIDIA/20261019/` | Sí, primero | 3 Friends, caminar/sentarse, 16:9/20:9, plato/nombres/paciencia, consola. |
-| 3 | `VDC-COOK-001-NV` | `ENCOLADA` | evidencia `QA/Cooking/NVIDIA/20261019/` | Sí | Primera apertura, giro, scroll, Chef/Ayudante, 10 ciclos RAW→plato, sin doble consumo. |
-| 4 | `VDC-SERVICE-001-NV` | `ENCOLADA` | evidencia `QA/Service/NVIDIA/20261019/` | Sí | 10 servicios manuales: pedido, entrega, pago único, suciedad, limpieza y salida. |
-| 5 | `VDC-PARTY-001-NV` | `ENCOLADA` | evidencia `QA/Parties/NVIDIA/20261019/` | Sí | Grupos 1–4, capacidades 1x1/2x2/larga, sillas vinculadas, abandono limpio. |
+| 2 | `VDC-BUG-CUST-001-VISUAL` | `CERRADA_POR_DIRECCION` | evidencia `QA/Customers/Codex/20261019/VisualBubble/` | Sí, completado | 3 Friends, 9 frames por personaje, 16:9/20:9, plato/nombres/paciencia y separación real sobre la cabeza: PASS. |
+| 3 | `VDC-COOK-001-NV` | `ACEPTADA_TECNICA_DIRECCION` | evidencia `QA/RestaurantCore/Codex/20261019/` | Completado | 10 ciclos, consumo exacto, mostrador y Play real; visual CookStationUI pasa a `VDC-UI-001-NV`. |
+| 4 | `VDC-SERVICE-001-NV` | `ACEPTADA_TECNICA_DIRECCION` | evidencia `QA/RestaurantCore/Codex/20261019/` | Completado | 10 servicios, pago único, suciedad/limpieza y Play helper 6/6 PASS. |
+| 5 | `VDC-PARTY-001-NV` | `ACEPTADA_TECNICA_DIRECCION` | evidencia `QA/RestaurantCore/Codex/20261019/` | Completado | 100 ciclos grupos 1–4 y cancelación atómica; visual de capacidades queda en Play final. |
 | 6 | `VDC-BUILD-001-NV` | `ENCOLADA` | evidencia `QA/Building/NVIDIA/20261019/` | Sí | Colocar/mover/rotar/vender/cancelar, sprites cardinales, rutas y recarga. |
 | 7 | `VDC-AMBIENT-001-NV` | `ENCOLADA` | evidencia `QA/Characters/NVIDIA/20261019/` | Sí | Harness 59/59 o fallos exactos; Belial/Friends, pies, pivote, orientación y despawn. |
 | 8 | `VDC-UI-001-NV` | `ENCOLADA` | evidencia `QA/UI/NVIDIA/20261019/` | Sí | Snapshots menú/HUD/cocina/mercado/personal/misiones/teléfono en 16:9 y 20:9. |
@@ -42,10 +42,10 @@
 
 | Orden | ID | Estado | Escritura permitida | Unity | Aceptación |
 |---:|---|---|---|---|---|
-| 1 | `VDC-WRK-QA-001` | `STANDBY_PLAN_APROBADO` | `ESTADO_OPENCODE.md`, evidencia `QA/Workers/Agente2/20261019/` | Después de NVIDIA | Friend contratado, receta viable, faltantes, ocupado, lleno, cancelar/despedir y liberar reservas. |
-| 2 | `VDC-SAVE-FIXTURE-001-OC` | `ENCOLADA` | nuevo `SaveMigrationEditModeTests.cs` + fixtures QA | Sí, turno propio | Save actual/anterior, JSON truncado, backup, quests, helper, carrito, muebles; originales intactos. |
-| 3 | `VDC-PHONE-TXN-001-OC` | `ENCOLADA` | nuevo test focal Phone, evidencia | Sí | Multiítem, cantidades, stock, saldo, rollback, UTC, compra única y roundtrip. |
-| 4 | `VDC-RECIPE-DATA-001-OC` | `RESERVADA_EN_CURSO` | informe `QA/Data/OpenCode/20261019/` | No | 108 recetas: IDs, arte, estación, ingredientes, desbloqueo, precio, duplicados y salidas. |
+| 1 | `VDC-WRK-QA-001` | `ACEPTADA_DIRECCION` | evidencia `QA/Workers/Codex/20261019/Runtime/` | Completado | Obligatorios C0/C1/C2/C3/C7/C8: 6/6 PASS, 0 errores, Friend real y reservas liberadas. |
+| 2 | `VDC-SAVE-FIXTURE-001-OC` | `ACEPTADA_DIRECCION` | `SaveMigrationEditModeTests.cs` + evidencia de dirección | Completado | Suite focal 11/11 PASS; suite EditMode completa 35/35 PASS; save real aislado. |
+| 3 | `VDC-PHONE-TXN-001-OC` | `ACEPTADA_DIRECCION` | `PhoneCheckoutTransactionEditModeTests.cs`, bloqueo en `PhoneShopService.cs` y evidencia Codex | Completado | 8/8 focal y 43/43 global PASS; doble confirmación reentrante corregida, rollback total y save real intacto. |
+| 4 | `VDC-RECIPE-DATA-001-OC` | `ACEPTADA_DIRECCION` | informe `QA/Data/OpenCode/20261019/` | No | Repetición independiente: 108 recetas, 0 errores, 33 advertencias y 31 informativos; coincide con OpenCode. |
 | 5 | `VDC-ECON-TXN-001-OC` | `ENCOLADA` | nuevo test focal Economy/Vendor, evidencia | Sí | Fondos, stock 0, doble tap, overflow, restock UTC e idempotencia. |
 | 6 | `VDC-NAR-QA-001-OC` | `ENCOLADA` | evidencia `QA/Narrativa/OpenCode/Play/` | Sí | P1–P9: 7 comerciantes, orden 01→02→03, actitud, relación, save/load y recompensa única. |
 | 7 | `VDC-CLEAN-AUDIT-001-OC` | `ENCOLADA` | informe, sin borrar | No | Clasificar `.bak`, duplicados TestVicuna, temporales, metas huérfanas y propuesta reversible. |
@@ -57,14 +57,23 @@
 
 ## Secuencia inmediata
 
-1. NVIDIA ejecuta `VDC-NV-REG-001` sin Unity ni producto.
-2. OpenCode prepara casos de `VDC-WRK-QA-001` sin modificar C#.
-3. NVIDIA reserva Unity y ejecuta `VDC-BUG-CUST-001-VISUAL`.
-4. NVIDIA libera Unity; OpenCode lo reserva para `VDC-WRK-QA-001`.
-5. Ambos entregan en sus bitácoras exclusivas. Dirección revisa y activa solo la siguiente tarjeta de cada cola.
-6. OpenCode toma después `VDC-ORD-002-OC`; NVIDIA toma `VDC-ORD-004-NV` cuando termine la revisión visual y exista baseline del test.
-7. NVIDIA puede subdelegar desde ahora `VDC-ORD-006-DEL` y `VDC-ORD-008-DEL` a agentes distintos, escribiendo solo `Documentation/DesignProposals/<ID>/`, sin Unity ni producto.
-8. Tras P0 de pedidos se retoma `VDC-COOK-001-NV` / `VDC-SAVE-FIXTURE-001-OC`, salvo FAIL más severo.
+1. Dirección cerró `VDC-ORD-002-OC`, `VDC-ORD-003-OC`, `VDC-ORD-004-NV` técnico y `VDC-ORD-009-OC`; evidencia en `QA/Orders/Codex/20261019/` y global 76/76 PASS.
+2. NVIDIA puede tomar `VDC-ORD-005-NV` o `VDC-ORD-010-NV`, una sola tarjeta y un solo turno Unity; `VDC-ORD-011-NV` ya tiene cierre técnico y `VDC-ORD-016` conserva el Play/visual final.
+3. OpenCode puede tomar `VDC-ORD-012-OC`; sus dependencias worker y proyección ya están aceptadas.
+4. `VDC-ORD-010-NV` queda desbloqueada técnicamente por grupos; requiere revisión visual antes de integración final.
+5. NVIDIA completa `VDC-NV-REG-001` documentalmente; su revisión informada sigue sin evidencia local visible.
+6. Dirección revisa cada entrega antes de activar correcciones o integración adicional.
+7. Los diseños `VDC-ORD-006-DEL` y `VDC-ORD-008-DEL` siguen pendientes de revisión de dirección/propietario, sin tocar producto.
+8. Tras la cadena P0 de pedidos se retoman cocina, servicio, grupos y construcción según la cola principal.
+
+### Cierres directos de dirección — comandas
+
+| ID | Estado | Evidencia |
+|---|---|---|
+| `VDC-ORD-002-OC` | `ACEPTADA_DIRECCION` | Lifecycle 9/9 PASS. |
+| `VDC-ORD-003-OC` | `ACEPTADA_DIRECCION` | Proyección/IDs/paciencia dentro de focal 9/9 PASS. |
+| `VDC-ORD-004-NV` | `ACEPTADA_TECNICA_DIRECCION` | Evento/ticket/timeout/entrega idempotentes; Play final pendiente en `VDC-ORD-016`. |
+| `VDC-ORD-009-OC` | `ACEPTADA_DIRECCION` | Estados derivados, terminales y listener único dentro de focal 9/9 PASS. |
 
 **Revisión de dirección 05:58Z:** NVIDIA tiene avance previo verificable pero no entrega final; OpenCode tiene plan del helper aprobado en standby y puede cerrar `VDC-RECIPE-DATA-001-OC` en solo lectura. Detalle y correcciones en `REVISION_ENTREGAS_NVIDIA_OPENCODE_20261019.md`.
 

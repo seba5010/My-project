@@ -80,8 +80,14 @@ namespace VillaDelChef.Cooking
         private void Changed() => Save.SaveManager.Instance?.MarkDirty();
         private void ClearFoodVisual()
         {
-            if (cookingFoodVisualGO != null) Destroy(cookingFoodVisualGO);
+            DestroyRuntimeObject(cookingFoodVisualGO);
             cookingFoodVisualGO = null;
+        }
+        private static void DestroyRuntimeObject(GameObject target)
+        {
+            if (target == null) return;
+            if (Application.isPlaying) Destroy(target);
+            else DestroyImmediate(target);
         }
         private void Update()
         {
@@ -197,7 +203,7 @@ namespace VillaDelChef.Cooking
         {
             var r=currentRecipe;
             if(TaskOwner!=actor||currentState!=StationState.DishReady||r?.outputIngredient==null||r.outputAmount<=0||finishedDish==null||InventoryManager.Instance==null)return false;
-            var visual=finishedDish;finishedDish=null;ResetStation();Destroy(visual.gameObject);
+            var visual=finishedDish;finishedDish=null;ResetStation();DestroyRuntimeObject(visual.gameObject);
             InventoryManager.Instance.AddItem(r.outputIngredient.ingredientID,r.outputAmount);
             RecipeManager.Instance?.RecordProductionBatch(r.recipeID);
             if(r.experienceReward>0)Progression.ProgressionManager.Instance?.AddExperience(r.experienceReward);
@@ -218,7 +224,7 @@ namespace VillaDelChef.Cooking
         public bool FinishCleaning(KitchenActor actor)
         {
             if (TaskOwner != actor || currentState != StationState.Cleaning) return false;
-            if (finishedDish != null) Destroy(finishedDish.gameObject);
+            if (finishedDish != null) DestroyRuntimeObject(finishedDish.gameObject);
             if(Save.SaveManager.Instance?.CurrentSave!=null)Save.SaveManager.Instance.CurrentSave.kitchenWasteCount++;
             finishedDish = null; ResetStation(); return true;
         }

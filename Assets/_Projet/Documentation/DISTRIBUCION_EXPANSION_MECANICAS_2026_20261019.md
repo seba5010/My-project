@@ -102,14 +102,14 @@ La secuencia obligatoria continúa siendo:
 
 ### `VDC-EXP-006-DEL` — Paquete narrativo de expansión
 
-- **Estado:** `DELEGABLE_AHORA` por NVIDIA; no usa Unity.
+- **Estado:** `ENTREGADA (diseño delegado completado, revisión dirección/propietario pendiente)`; no usa Unity.
 - **Escritura:** únicamente `Documentation/DesignProposals/VDC-EXP-006/`.
 - **Contenido:** tres clientes ficticios seguros, seis momentos de comanda, cinco páginas de cuaderno, dos encargos cruzados, doce reseñas, seis mensajes y ocho titulares de radio.
 - **Aceptación:** es-CL natural, variables reales, categorías `FICTION/DOCUMENTED`, sin biografías de Friends ni hechos patrimoniales inventados; cada línea enlaza requirementID y condición.
 
 ### `VDC-EXP-007-DEL` — Paquete UX de expansión
 
-- **Estado:** `DELEGABLE_AHORA` por NVIDIA; no usa Unity.
+- **Estado:** `ENTREGADA (diseño delegado completado, revisión dirección/propietario pendiente)`; no usa Unity.
 - **Escritura:** únicamente `Documentation/DesignProposals/VDC-EXP-007/` y mockups nuevos.
 - **Contenido:** rescate de pedido, resumen/reseñas, especial del turno, mise en place, cuaderno, mensaje, radio y postal en 16:9/20:9.
 - **Aceptación:** flujo compacto, safe area, botones 44–48 px, texto legible, cierre claro, sin pantalla gigante por mecánica ni reemplazo de arte original.
