@@ -32,7 +32,7 @@ namespace VillaDelChef.UI
     /// </summary>
     public sealed class PhoneUIController : MonoBehaviour
     {
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes }
         public enum MusicTab { Spotify, YouTube, RadioLocal }
         public enum ShopCategory { Todos, Verduras, Carnes, Despensa, Semillas, Decoracion }
         public enum ChatSubtab { Conversaciones, Amigos }
@@ -126,6 +126,7 @@ namespace VillaDelChef.UI
         private Sprite iconMusic;
         private Sprite iconChat;
         private Sprite iconProfile;
+        private Sprite iconMessages;
 
         // Sprites de Avatares
         private Sprite avatarSofia;
@@ -209,6 +210,7 @@ namespace VillaDelChef.UI
             iconMusic = Resources.Load<Sprite>("UI/Phone/icon_app_music");
             iconChat = Resources.Load<Sprite>("UI/Phone/icon_app_chat");
             iconProfile = Resources.Load<Sprite>("UI/Phone/icon_app_profile");
+            iconMessages = Resources.Load<Sprite>("UI/Phone/icon_app_messages");
 
             avatarSofia = Resources.Load<Sprite>("UI/Phone/avatar_sofia");
             avatarMarco = Resources.Load<Sprite>("UI/Phone/avatar_marco");
@@ -733,7 +735,7 @@ namespace VillaDelChef.UI
             CreateAppTile(row1, "Paquetes", iconParcels, ShowPaquetes, readyParcels);
             CreateAppTile(row1, "Música", iconMusic, ShowMusic, 0);
 
-            // Second row: chat, profile and dish catalog.
+            // Second row: chat, messages, profile and dish catalog.
             RectTransform row2 = NewUIObject("Row2_Apps", gridContainer).GetComponent<RectTransform>();
             HorizontalLayoutGroup r2hlg = row2.gameObject.AddComponent<HorizontalLayoutGroup>();
             r2hlg.childAlignment = TextAnchor.MiddleCenter;
@@ -747,6 +749,7 @@ namespace VillaDelChef.UI
             r2le.preferredHeight = 114;
 
             CreateAppTile(row2, "Chat", iconChat, ShowChat, 0);
+            CreateAppTile(row2, "Mensajes", iconMessages, ShowMessages, 0);
             CreateAppTile(row2, "Mi perfil", iconProfile, ShowProfile, 0);
             RecipeSO menuCover = Resources.Load<RecipeSO>("Recipes/rec_completo_italiano");
             Sprite menuIcon = menuCover != null ? (menuCover.finishedDishSprite ?? menuCover.icon) : null;
@@ -2528,6 +2531,34 @@ namespace VillaDelChef.UI
             CreateButton("Administrar Música del Restaurante", SpotifyGreen, ShowMusic, 44);
             CreateButton("Abastecerse en la Tienda Online", EmeraldGreen, ShowShop, 44);
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
+        public void ShowMessages()
+        {
+            BeginScreen(View.Mensajes, "MENSAJES");
+
+            // Crear o reutilizar PhoneMessageUI dentro del screenContent
+            Transform messageUIObj = screenContent.Find("PhoneMessageUI");
+            PhoneMessageUI messageUI;
+            if (messageUIObj != null)
+            {
+                messageUI = messageUIObj.GetComponent<PhoneMessageUI>();
+                if (messageUI == null) messageUI = messageUIObj.gameObject.AddComponent<PhoneMessageUI>();
+            }
+            else
+            {
+                messageUIObj = NewUIObject("PhoneMessageUI", screenContent).transform;
+                messageUI = messageUIObj.gameObject.AddComponent<PhoneMessageUI>();
+                // Hacer que ocupe todo el espacio
+                var rt = messageUIObj.GetComponent<RectTransform>();
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+                var le = messageUIObj.gameObject.AddComponent<LayoutElement>();
+                le.flexibleWidth = le.flexibleHeight = 1;
+            }
+
+            messageUI.OnTabSelected();
         }
 
         private RectTransform AddProgressBar(RectTransform parent, float fillNormalized, Color fillColor, float height = 12f)

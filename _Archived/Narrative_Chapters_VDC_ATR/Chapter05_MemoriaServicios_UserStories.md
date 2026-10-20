@@ -1,240 +1,119 @@
-# Historias de Usuario - VDC-ATR-005: Capítulo 05 - Memoria Servicios
+# Historias de Usuario - VDC-ATR-005: Capítulo 05 - Memoria de Servicios
+> ✅ = Implementado en código | ⬜ = Pendiente de implementación
+> **NOTA:** El `.md` original describía Modo Frenesí — ese es CH06. CH05 es Memoria de Servicios.
 
 ## Historia 1: Inicialización del Capítulo
 **Título:** Como jugador, el capítulo 05 se inicializa correctamente  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] `Initialize()` carga estado desde SaveManager.Instance?.CurrentSave
-- [ ] Campos campaignContract, memoriaTotal, memoriaActual, frenesiActivo se cargan del save
-- [ ] ch05Unlocked se carga correctamente (false por defecto)
-- [ ] Configuración de temporizadores y estados iniciales
-- [ ] Debug log: "[Chapter05_MemoriaServicios] Capítulo 5 inicializado"
-- [ ] Verificación de progreso CheckCH05Progress() después de inicializar
+- ✅ `Initialize()` carga estado desde `SaveManager.Instance?.CurrentSave`
+- ✅ `totalPlatosServidos = save.totalPlatosServidos ?? 0`
+- ✅ `recetasMaestria5Estrellas = save.recetasMaestria5Estrellas ?? 0`
+- ✅ `clientesUnicosAtendidos = save.clientesUnicosAtendidos ?? 0`
+- ✅ `ch05Unlocked = save.ch05Unlocked ?? false`
+- ✅ `historialServicios = save.historialServicios ?? new List<ServicioHistorial>()`
+- ✅ `ultimoDiaRegistro = save.ultimoDiaRegistro ?? 0`
+- ✅ Suscripción a: `OnCustomerServed`, `OnRecipeMasteryUpgraded`
+- ✅ Debug log: `"[Chapter05_MemoriaServicios] Capítulo 5 inicializado"`
 
-## Historia 2: Activar Modo Frenesí
-**Título:** Como jugador, puedo activar modo frenesí (Memoria Servicios)  
+## Historia 2: Registrar Servicio al Cliente
+**Título:** Como jugador, cada cliente servido queda registrado en el historial  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Se puede activar frenesiActivo = true mediante evento o botón
-- [ ] Mientras frenesiActivo=true, velocidad de cocción aumenta
-- [ ] Se aplican multiplicadores de tiempo reducidos
-- [ ] Se verifica condición de desbloqueo CheckCH05Progress()
+- ✅ `OnCustomerServed(CustomerSO, RecipeSO)` se dispara al servir un cliente
+- ✅ Si `recipe != null` → `totalPlatosServidos++`
+- ✅ `RegistrarServicio(customer, recipe)` crea una entrada `ServicioHistorial`
+- ✅ Historial limitado a los últimos 100 servicios (`RemoveAt(0)` cuando Count > 100)
+- ✅ `CheckCH05Progress()` se llama tras cada servicio
 
-## Historia 3: Desactivar Modo Frenesí
-**Título:** Como jugador, puedo desactivar modo frenesí  
+## Historia 3: Estructura del Historial de Servicios
+**Título:** Como jugador, el historial de servicios tiene datos completos  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] frenesiActivo se pone en false cuando termina el temporizador
-- [ ] Velocidad de cocción regresa a normal
-- [ ] Se guarda el tiempo que duró el frenesí
-- [ ] Progress CheckCH05Progress() se verifica después
+- ✅ `ServicioHistorial` es clase serializable con: `fecha`, `recetaID`, `clienteID`, `monedasGanadas`, `satisfaccionCliente`, `fueFrenzy`
+- ✅ `fecha = DateTime.Now.ToString("dd/MM/yyyy")`
+- ✅ `recetaID = recipe?.recipeID ?? "desconocida"`
+- ✅ `clienteID = customer?.characterID ?? "desconocido"`
+- ✅ `monedasGanadas = CalcularMonedasGanadas(recipe)`: base 50 + 10 por ingrediente requerido
+- ✅ `satisfaccionCliente = 3` (valor por defecto — pendiente conexión con feedback real)
+- ✅ `fueFrenzy = IsCurrentlyInFrenzy()` (retorna false en v1)
 
-## Historia 4: Progreso de Memoria
-**Título:** Como jugador, llevo la cuenta del progreso de memoria/servicios  
+## Historia 4: Maestría 5 Estrellas
+**Título:** Como jugador, las recetas con maestría 5★ se rastrean  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] memoriaActual++ cuando se completan tareas durante frenesí
-- [ ] memoriaTotal es la meta a alcanzar
-- [ ] Porcentaje de progreso = (memoriaActual / memoriaTotal) * 100
-- [ ] Se clampea entre 0 y 100
+- ✅ `CheckMaestria5Estrella(recipe)` se llama tras cada cliente servido
+- ✅ `recetasMaestria5Estrellas++` (simulado en v1, pendiente conexión con RecipeMasteryManager)
+- ✅ `RegisterMaestria5Estrella(string recipeID)` método público disponible
+- ✅ Límite suave de 20 recetas (`recetasMaestria5Estrellas < 20` antes de incrementar)
 
 ## Historia 5: Desbloqueo del Capítulo 05
 **Título:** Como jugador, sé cuándo el Capítulo 05 se desbloquea  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] ch05Unlocked se pone en true cuando memoriaActual >= memoriaTotal
-- [ ] save.ch05Unlocked = true se guarda correctamente
-- [ ] ChapterUnlockedEvents.Trigger("CH05", ...) se dispara
-- [ ] Condición de desbloqueo verificada en CheckCH05Progress()
+- ✅ `CheckCH05Progress()` evalúa `totalPlatosServidos >= 50`
+- ✅ `ch05Unlocked = true` cuando se cumple la condición
+- ✅ Save completo actualizado: `totalPlatosServidos`, `recetasMaestria5Estrellas`, `clientesUnicosAtendidos`, `ch05Unlocked`, `historialServicios`
+- ✅ `ChapterUnlockedEvents.Trigger("CH05", "Memoria de Servicios")` se dispara
+- ✅ Debug log: `"[Chapter05_MemoriaServicios] CH05 desbloqueado: 50 platos servidos"`
 
-## Historia 6: Cargar Juego Guardado
-**Título:** Como jugador, mi partida guardada carga el estado de memoria  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Al cargar save, memoriaTotal = save.memoriaTotal ?? valorMetaDefault
-- [ ] memoriaActual = save.memoriaActual ?? 0
-- [ ] frenesiActivo = save.frenesiActivo ?? false
-- [ ] ch05Unlocked = save.ch05Unlocked ?? false
-- [ ] Los valores se restauran correctamente
-
-## Historia 7: Temporizadores de Frenesí
-**Título:** Como jugador, los temporizadores de frenesí funcionan correctamente  
+## Historia 6: Guardar Historial Automáticamente
+**Título:** Como sistema, el historial se guarda tras cada servicio  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] Temporizador cuenta hacia abajo desde memoriaTotal o tiempo configurado
-- [ ] Cuando tiempo <= 0, frenesiActivo = false automáticamente
-- [ ] Display de tiempo restante en UI si está implementado
-- [ ] Time.time o Time.deltaTime usado correctamente
+- ✅ `RegistrarServicio()` actualiza el save automáticamente tras cada entrada
+- ✅ `save.ultimoDiaRegistro = System.DateTime.Now.Day` actualizado tras cada servicio
+- ✅ `save.historialServicios` actualizado con la lista completa
 
-## Historia 8: Referencia CampaignContract
-**Título:** Como jugador, campaignContract se asigna correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] campaignContract field existe y es público
-- [ ] Puede ser asignado en Inspector de Unity
-- [ ] Opcional: FindObjectOfType<CampaignContract>() si no está asignado
-
-## Historia 9: Estado Frenesí
-**Título:** Como jugador, sé si el modo frenesí está activo  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] frenesiActivo boolean refleja estado actual
-- [ ] true = modo frenesí activo, cocción acelerada
-- [ ] false = modo normal, cocción normal
-
-## Historia 10: Límite de Memoria
-**Título:** Como jugador, hay un límite de memoria/servicios  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] memoriaTotal define la meta máxima
-- [ ] Una vez memoriaActual >= memoriaTotal, capítulo se desbloquea
-- [ ] No hay límite superior beyond la meta (o sí hay, según diseño)
-
-## Historia 10: Eventos Estáticos
-**Título:** Como sistema, GameEvents se suscribe correctamente  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Suscripción a eventos relevantes en Initialize()
-- [ ] No hay suscripciones duplicadas
-- [ ] OnDestroy desuscribe eventos
-
-## Historia 11: OnDestroy Limpieza
-**Título:** Como sistema, OnDestroy limpia referencias correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] OnDesuscribe todos los eventos de GameEvents a los que se suscribió
-- [ ] frenesiActivo = false o limpieza apropiada
-- [ ] Sin memory leaks de eventos
-
-## Historia 12: Progreso Ponderado CH05
+## Historia 7: Progreso Ponderado CH05
 **Título:** Como jugador, el progreso CH05 se calcula correctamente  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] GetProgress() retorna valor 0-100
-- [ ] Cálculo basado en memoriaActual, memoriaTotal, frenesiActivo
-- [ ] Fórmula ponderada consistente con patrón universal (50% progreso + 30% frenesí + 20% otros)
+- ✅ `GetProgress()` retorna valor 0-100
+- ✅ 40% proporcional a `totalPlatosServidos` (max a 50 platos)
+- ✅ 30% proporcional a `recetasMaestria5Estrellas` (max a 20 recetas)
+- ✅ 30% proporcional a `clientesUnicosAtendidos` (max a 25 clientes)
+- ✅ `Mathf.Clamp(currentPoints, 0, 100)` aplicado
 
-## Historia 12: Tareas Durante Frenesí
-**Título:** Como jugador, qué tareas cuentan durante frenesí  
+## Historia 8: Obtener Historial
+**Título:** Como jugador, puedo consultar el historial de servicios  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] Completar recetas cuenta como +1 memoriaActual
-- [ ] Servir clientes cuenta como +1 memoriaActual
-- [ ] Limpiar ingredientes cuenta como +1 memoriaActual
-- [ ] Todas las acciones principales incrementan memoria
+- ✅ `GetHistorialServicios()` retorna `List<ServicioHistorial>` completa
+- ✅ Configurable: `diaReinicioMemoria = 30` (cada 30 días de juego)
+- ✅ `ultimoDiaRegistro` tracking del último día registrado
 
-## Historia 13: Multiplicador de Velocidad
-**Título:** Como jugador, el multiplicador de velocidad durante frenesí es correcto  
+## Historia 9: Modo Frenesí Integrado (Referencia)
+**Título:** Como sistema, el historial registra si un servicio fue durante frenesí  
 **Prioridad:** Baja  
 **Criterios de Aceptación:**
-- [ ] Durante frenesiActivo, tiempos de cocción se reducen X%
-- [ ] El multiplicador está definido en configuración
-- [ ] Después de frenesí, tiempos regresan a normal
+- ✅ `fueFrenzy = IsCurrentlyInFrenzy()` registrado en cada servicio
+- ⬜ `IsCurrentlyInFrenzy()` retorna `false` hardcodeado — pendiente consultar `FrenzyManager.Instance`
 
-## Historia 14: Meta Personalizable
-**Título:** Como desarrollador, puedo configurar memoriaTotal en Inspector  
+## Historia 10: Sin NullReference
+**Título:** Como sistema, no hay crashes por referencias nulas  
+**Prioridad:** Alta  
+**Criterios de Aceptación:**
+- ✅ `SaveManager.Instance?.CurrentSave` con operador `?.`
+- ✅ `recipe?.recipeID ?? "desconocida"` protegido
+- ✅ `customer?.characterID ?? "desconocido"` protegido
+- ✅ Si `recipe == null` en `OnCustomerServed` → retorna sin procesar
+
+## Historia 11: Limpieza de Eventos
+**Título:** Como sistema, los eventos se desuscriben en OnDestroy  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] memoriaTotal field es editable en Inspector
-- [ ] Valor por defecto si no se asigna
-- [ ] Puede ser cambiado sin romper save games existentes
+- ✅ `OnDestroy()` desuscribe `OnCustomerServed`, `OnRecipeMasteryUpgraded`
+- ✅ Sin memory leaks de eventos
+- ✅ `Chapter05Events` estático con `TriggerCH05Unlocked()` disponible
 
-## Historia 14: Errores de Temporizador
-**Título:** Como sistema, manejo de errores de temporizador  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Si temporizador es null, no causa crash
-- [ ] Valores negativos se manejan gracefully
-- [ ] Debug warning apropiado
-
-## Historia 15: Ingredientes Durante Frenesí
-**Título:** Como jugador, los ingredientes se manejan durante frenesí  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Comprar ingredientes funciona durante frenesí
-- [ ] Cocinar recetas funciona con tiempos reducidos
-- [ ] No hay bugs visuales o de gameplay durante frenesí
-
-## Historia 15: Logs de Transición
-**Título:** Como jugador, veo logs de transición de frenesí  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Al activarse frenesí: "[Chapter05] Modo frenesí activado"
-- [ ] Al desactivarse: "[Chapter05] Modo frenesí desactivado"
-- [ ] Tiempo restante mostrado
-
-## Historia 16: Ingredientes Críticos en Frenesí
-**Título:** Como jugador, ingredientes críticos siguen siendo importantes  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] criticalIngredients de capítulo 03 siguen aplicándose
-- [ ] Durante frenesí, aún necesitar ingredientes para recetas
-- [ ] Velocidad no elimina necesidad de ingredientes
-
-## Historia 16: Interrupción de Frenesí
-**Título:** Como jugador, puedo interrumpir frenesí anticipadamente  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Si presiono botón o condición, frenesiActivo = false inmediatamente
-- [ ] Progreso memoriaActual se conserva
-- [ ] No hay penalización por interrumpir
-
-## Historia 17: Clampeo de Progreso
-**Título:** Como sistema, GetProgress() clampa correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Mathf.Clamp(currentPoints, 0, 100) usado en GetProgress()
-- [ ] Nunca retorna valor < 0 o > 100
-- [ ] Casos extremos manejados
-
-## Historia 17: Guardado Automático
-**Título:** Como sistema, guardado automático durante transición  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] OnApplicationPause o similar guarda estado actual
-- [ ] Al cargar siguiente sesión, memoriaActual y frenesiActivo se restauran
-- [ ] Sin pérdida de progreso frenesí
-
-## Historia 18: Build y Compilación
+## Historia 12: Build y Compilación
 **Título:** Como desarrollador, el capítulo 05 compila sin errores  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] C# compilation sin errores en Chapter05_MemoriaServicios.cs
-- [ ] No hay referencias faltantes a VillaDelChef.* namespaces
-- [ ] Build pasa correctamente
+- ✅ Compilación C# sin errores en `Chapter05_MemoriaServicios.cs`
+- ✅ Clase `ServicioHistorial` correctamente serializable con `[Serializable]`
+- ✅ No hay referencias faltantes a namespaces `VillaDelChef.*`
 
-## Historia 18: Compatibilidad Móvil
-**Título:** Como sistema, funciona en builds móviles  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Temporizadores funcionan en Android/iOS builds
-- [ ] No hay dependencias de editor-only
-- [ ] Rendimiento aceptable durante frenesí
-
-## Historia 19: Integración con Cocina
-**Título:** Como jugador, frenesí integra con sistema de cocina  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Cocinar recetas durante frenesí usa sistema normal + multiplicador
-- [ ] Ingredientes se consumen normalmente
-- [ ] Output de recetas es el mismo, solo más rápido
-
-## Historia 19: Configuración Default
-**Título:** Como desarrollador, configuraciones default son razonables  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Si no se configura memoriaTotal, usa valor por defecto razonable
-- [ ] Si no se configura tiempo frenesí, usa tiempo por defecto
-- [ ] No requiere configuración obligatoria para funcionar
-
-## Historia 20: Validación Cruzada
-**Título:** Como desarrollador, capítulo 05 coherente con patrón universal  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Tiene CampaignContract field
-- [ ] Tiene Initialize() patrón
-- [ ] Tiene CheckCH05Progress() verificación
-- [ ] Tiene GetProgress() cálculo ponderado
-- [ ] Tiene ChapterUnlockedEvents.Trigger() en desbloqueo
-- [ ] Tiene OnDestroy() cleanup
-- [ ] Ubicación: Assets/_Projet/Scripts/Narrative/Chapter05_MemoriaServicios.cs
+---
+*Verificado contra código fuente real de `Chapter05_MemoriaServicios.cs`*

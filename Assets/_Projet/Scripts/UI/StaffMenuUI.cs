@@ -289,7 +289,12 @@ namespace VillaDelChef.UI
             }
 
             // REGLA CRÍTICA FASE 7.0.2: NO preseleccionar automáticamente al primer amigo (podría ser comensal activo)
-            pendingSelectedFriend = null;
+            // Sin embargo, preservar pendingSelectedFriend si ya hay uno seleccionado y sigue siendo elegible
+            bool friendStillEligible = availableFriends.Exists(f => f.characterID.Equals(pendingSelectedFriend?.characterID, System.StringComparison.OrdinalIgnoreCase));
+            if (!friendStillEligible)
+            {
+                pendingSelectedFriend = null;
+            }
             pendingSelectedOutfit = CharacterOutfit.ChefWhite;
 
             PopulateFriendsGrid();

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using VillaDelChef.Economy;
@@ -27,7 +28,7 @@ namespace VillaDelChef.EditorTests
             // Setup EconomyManager
             var ecoGO = new GameObject("EconomyManager");
             economy = ecoGO.AddComponent<EconomyManager>();
-            typeof(EconomyManager).GetField("coins", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(economy, 500);
+            typeof(EconomyManager).GetField("coins", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.SetValue(economy, 500);
 
             // Setup InventoryManager
             var invGO = new GameObject("InventoryManager");
@@ -67,7 +68,7 @@ namespace VillaDelChef.EditorTests
                 {
                     new IngredientRequirement { ingredient = CreateMockIngredient($"ing_{i}"), amount = UnityEngine.Random.Range(1, 3) }
                 };
-                // Add to resources mock (can't actually add to Resources, but we keep in list)
+                recipes.Add(recipe);
             }
         }
 
@@ -109,7 +110,7 @@ namespace VillaDelChef.EditorTests
         public void NoExploit_InfiniteMoney()
         {
             // Verificar que no hay exploit de dinero infinito
-            int initialCoins = economy.coins;
+            int initialCoins = economy.Coins;
             
             // Simular compra/venta rápida
             for (int i = 0; i < 100; i++)
@@ -126,7 +127,7 @@ namespace VillaDelChef.EditorTests
                 }
             }
 
-            Assert.LessOrEqual(economy.coins, initialCoins + 500, "No debe haber exploit de dinero infinito");
+            Assert.LessOrEqual(economy.Coins, initialCoins + 500, "No debe haber exploit de dinero infinito");
         }
 
         [Test]
@@ -170,7 +171,7 @@ namespace VillaDelChef.EditorTests
 
         private SimulationResult RunSimulation(int minutes)
         {
-            int initialCoins = economy.coins;
+            int initialCoins = economy.Coins;
             int totalRevenue = 0;
             int totalXP = 0;
             int reputationGained = 0;
@@ -218,7 +219,7 @@ namespace VillaDelChef.EditorTests
             return new SimulationResult
             {
                 initialCoins = initialCoins,
-                finalCoins = economy.coins,
+                finalCoins = economy.Coins,
                 totalRevenue = totalRevenue,
                 totalXP = totalXP,
                 reputationGained = reputationGained,

@@ -61,7 +61,16 @@ namespace VillaDelChef.Narrative
             // Sincronizar con otros capítulos
             SincronizarCapitulosDesbloqueados();
 
+            // Suscribir a desbloqueos de capítulos
+            ChapterUnlockedEvents.OnChapterUnlocked += HandleChapterUnlocked;
+
             Debug.Log("[Chapter12_CampanaCompleta] Capítulo 12 inicializado");
+        }
+
+        private void HandleChapterUnlocked(string chapterId, string chapterName)
+        {
+            MarcarCapituloDesbloqueado(chapterId);
+            CalcularPuntuacionFinal();
         }
 
         /// <summary>
@@ -131,12 +140,25 @@ namespace VillaDelChef.Narrative
             // Factor 2: Estrellas finales (30 puntos max)
             puntuacion += Mathf.RoundToInt(30f * estrellasFinales / estrellasMaximas);
 
-            // Factor 3: Calificación de reputación (30 puntos max)
-            // Esto se conectaría con Chapter07_ReputacionReseñas
-            puntuacion += Mathf.RoundToInt(30f * 3f / 5f); // Asumiendo 3★ como base
+            // Factor 3: Calificación de reputación (30 puntos max) conectada dinámicamente
+            float reputacionEstrellas = 3f;
+            var ch07 = FindObjectOfType<Chapter07_ReputacionReseñas>();
+            if (ch07 != null)
+            {
+                reputacionEstrellas = ch07.calificacionPromedio;
+            }
+            else
+            {
+                var save = SaveManager.Instance?.CurrentSave;
+                if (save != null && save.calificacionPromedio.HasValue)
+                {
+                    reputacionEstrellas = save.calificacionPromedio.Value;
+                }
+            }
+            puntuacion += Mathf.RoundToInt(30f * Mathf.Clamp(reputacionEstrellas, 1f, 5f) / 5f);
 
             puntuacionFinalTotal = puntuacion;
-            Debug.Log($"[Chapter12_CampanaCompleta] Puntuación final calculada: {puntuacionFinalTotal}");
+            Debug.Log($"[Chapter12_CampanaCompleta] Puntuación final calculada: {puntuacionFinalTotal} (Reputación: {reputacionEstrellas}★)");
         }
 
         /// <summary>
@@ -189,7 +211,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void OnDestroy()
         {
-            // Cleanup if needed
+            ChapterUnlockedEvents.OnChapterUnlocked -= HandleChapterUnlocked;
         }
     }
 

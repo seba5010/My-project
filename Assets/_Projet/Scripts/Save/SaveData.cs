@@ -178,7 +178,7 @@ namespace VillaDelChef.Save
     [Serializable]
     public partial class SaveData
     {
-        public int saveVersion = 8;
+        public int saveVersion = 12;
         public List<string> kitchenToolsOwned = new List<string>();
         public List<InventoryItemEntry> kitchenToolUses = new List<InventoryItemEntry>();
         public int kitchenWasteCount;
@@ -335,6 +335,14 @@ namespace VillaDelChef.Save
         public List<Review> reviews = new List<Review>();
 
         /// <summary>
+        /// Mensajes ficticios offline del pueblo (VC-E20, MX-10, HU-018).
+        /// Generados por VillageMessageService al cierre de turno.
+        /// MÃ¡ximo 10 almacenados, 3 por dÃ­a, FIFO.
+        /// </summary>
+        [SerializeField]
+        public List<VillaDelChef.Narrative.VillageMessage> villageMessages = new List<VillaDelChef.Narrative.VillageMessage>();
+
+        /// <summary>
         /// Perfil de identidad del restaurante evaluado dinÃ¡micamente.
         /// </summary>
         [SerializeField]
@@ -368,6 +376,32 @@ namespace VillaDelChef.Save
         /// DÃ­a en que se completÃ³ el turno comunitario (5+ habituales).
         /// </summary>
         public long communityShiftCompletedDay = 0;
+
+        // NUEVO: Radio Local (MX-12, VC-E21)
+        /// <summary>
+        /// Titulares de radio generados al cierre de turno.
+        /// </summary>
+        [SerializeField]
+        public List<VillaDelChef.Narrative.RadioHeadline> radioHeadlines = new List<VillaDelChef.Narrative.RadioHeadline>();
+
+        /// <summary>
+        /// Flags de eventos ya notificados en radio (evita duplicados).
+        /// </summary>
+        [SerializeField]
+        public List<string> radioNotifiedFlags = new List<string>();
+
+        // NUEVO: Álbum de Postales (VC-E24, MX-14)
+        /// <summary>
+        /// Postales capturadas por el jugador.
+        /// </summary>
+        [SerializeField]
+        public List<VillaDelChef.Narrative.AlbumPostal> albumPostals = new List<VillaDelChef.Narrative.AlbumPostal>();
+
+        /// <summary>
+        /// Flags de hitos ya notificados para álbum (evita duplicados).
+        /// </summary>
+        [SerializeField]
+        public List<string> albumNotifiedFlags = new List<string>();
 
         /// <summary>
         /// Normaliza todas las colecciones nulas a vacÃ­as y objetos nulos a defaults.
@@ -413,6 +447,13 @@ namespace VillaDelChef.Save
             if (miseEnPlacePlan == null) miseEnPlacePlan = new VillaDelChef.Cooking.PrepPlan();
             if (restaurantIdentity == null) restaurantIdentity = new IdentityProfile();
             if (reviews == null) reviews = new List<Review>();
+            if (villageMessages == null) villageMessages = new List<VillaDelChef.Narrative.VillageMessage>();
+
+            // NUEVO: Radio Local y Álbum (v13)
+            if (radioHeadlines == null) radioHeadlines = new List<VillaDelChef.Narrative.RadioHeadline>();
+            if (radioNotifiedFlags == null) radioNotifiedFlags = new List<string>();
+            if (albumPostals == null) albumPostals = new List<VillaDelChef.Narrative.AlbumPostal>();
+            if (albumNotifiedFlags == null) albumNotifiedFlags = new List<string>();
 
             // Seasons
             if (string.IsNullOrEmpty(currentSeason)) currentSeason = "";

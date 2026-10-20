@@ -1,0 +1,655 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using VillaDelChef.Narrative;
+using VillaDelChef.Managers;
+using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI.MainMenu;
+
+namespace VillaDelChef.UI
+{
+    /// <summary>
+    /// Panel de Mensajes en el Teléfono de la Villa (pestaña "Mensajes").
+    /// Muestra lista de mensajes ficticios offline, permite leer completo,
+    /// marcar como leído, eliminar y aceptar encargos vinculados a misiones.
+    /// Responsive 16:9/20:9, compatible con SafeAreaFitter.
+    /// </summary>
+    public class PhoneMessageUI : MonoBehaviour
+    {
+        public static PhoneMessageUI Instance { get; private set; }
+
+        [Header("Referencias UI (auto-generadas si null)")]
+        [SerializeField] private RectTransform messageListContainer;
+        [SerializeField] private ScrollRect messageListScroll;
+        [SerializeField] private RectTransform detailPanel;
+        [SerializeField] private Text detailSenderText;
+        [SerializeField] private Text detailDayText;
+        [SerializeField] private Text detailFullText;
+        [SerializeField] private Button markReadButton;
+        [SerializeField] private Button deleteButton;
+        [SerializeField] private Button acceptQuestButton;
+        [SerializeField] private RectTransform emptyStatePanel;
+        [SerializeField] private Text emptyStateText;
+
+        private VillageMessageService _messageService;
+        private List<VillageMessage> _currentMessages = new List<VillageMessage>();
+        private VillageMessage? _selectedMessage = null;
+        private Canvas _canvas;
+        private CanvasScaler _canvasScaler;
+
+        // Paleta de colores canónica (consistente con PhoneUIController)
+        private static readonly Color PhoneBezelColor = new Color(0.10f, 0.12f, 0.15f, 1f);
+        private static readonly Color ScreenCreamColor = new Color(0.98f, 0.965f, 0.94f, 1f);
+        private static readonly Color CardBgLight = new Color(1f, 1f, 1f, 0.98f);
+        private static readonly Color EmeraldGreen = new Color(0.08f, 0.43f, 0.24f, 1f);
+        private static readonly Color EmeraldGreenHover = new Color(0.11f, 0.51f, 0.29f, 1f);
+        private static readonly Color SageLight = new Color(0.86f, 0.96f, 0.88f, 1f);
+        private static readonly Color WarmAmber = new Color(0.92f, 0.62f, 0.18f, 1f);
+        private static readonly Color GoldenTitle = new Color(0.48f, 0.28f, 0.09f, 1f);
+        private static readonly Color DarkText = new Color(0.16f, 0.14f, 0.13f, 1f);
+        private static readonly Color MutedText = new Color(0.34f, 0.32f, 0.29f, 1f);
+        private static readonly Color UnreadAccent = new Color(0.08f, 0.43f, 0.24f, 1f);
+        private static readonly Color ReadAccent = new Color(0.50f, 0.48f, 0.45f, 1f);
+        private static readonly Color DeleteRed = new Color(0.85f, 0.25f, 0.25f, 1f);
+
+        private Font _uiFont;
+        private Font _titleFont;
+        private Sprite _cardSprite;
+        private Sprite _pillActiveSprite;
+        private Sprite _pillInactiveSprite;
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                // No DontDestroyOnLoad: este componente vive en el PhoneCanvas que ya es persistente
+            }
+            else if (Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        private void Start()
+        {
+            _messageService = VillageMessageService.Instance;
+            _canvas = GetComponentInParent<Canvas>();
+            if (_canvas != null) _canvasScaler = _canvas.GetComponent<CanvasScaler>();
+
+            LoadResources();
+            BuildUIIfNeeded();
+            RefreshMessageList();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        private void LoadResources()
+        {
+            _uiFont = UIFontHelper.GetModernFont();
+            _titleFont = UIFontHelper.GetCozyFont();
+
+            _cardSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
+            _pillActiveSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_pill_active_9slice");
+            _pillInactiveSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_pill_inactive_9slice");
+        }
+
+        private void BuildUIIfNeeded()
+        {
+            // Si los campos ya están asignados (prefab), no reconstruir
+            if (messageListContainer != null && detailPanel != null) return;
+
+            RectTransform root = GetComponent<RectTransform>();
+            if (root == null) return;
+
+            // Limpiar hijos previos
+            for (int i = root.childCount - 1; i >= 0; i--)
+            {
+                DestroyImmediate(root.GetChild(i).gameObject);
+            }
+
+            // --- CONTENEDOR PRINCIPAL (Split View: Lista | Detalle) ---
+            var mainSplit = NewUIObject("MessageSplitView", root).GetComponent<RectTransform>();
+            mainSplit.anchorMin = Vector2.zero;
+            mainSplit.anchorMax = Vector2.one;
+            mainSplit.offsetMin = Vector2.zero;
+            mainSplit.offsetMax = Vector2.zero;
+
+            var splitHlg = mainSplit.gameObject.AddComponent<HorizontalLayoutGroup>();
+            splitHlg.childAlignment = TextAnchor.UpperLeft;
+            splitHlg.childControlWidth = true;
+            splitHlg.childControlHeight = true;
+            splitHlg.childForceExpandWidth = true;
+            splitHlg.childForceExpandHeight = true;
+            splitHlg.spacing = 8;
+            splitHlg.padding = new RectOffset(8, 8, 8, 8);
+
+            // ===== PANEL IZQUIERDO: LISTA DE MENSAJES (60% ancho) =====
+            var listPanel = CreateCard("MessageListPanel", mainSplit);
+            var listLayout = listPanel.gameObject.AddComponent<VerticalLayoutGroup>();
+            listLayout.childAlignment = TextAnchor.UpperCenter;
+            listLayout.childControlWidth = true;
+            listLayout.childControlHeight = true;
+            listLayout.childForceExpandWidth = true;
+            listLayout.childForceExpandHeight = false;
+            listLayout.spacing = 6;
+            listLayout.padding = new RectOffset(6, 6, 6, 6);
+
+            LayoutElement listSize = listPanel.gameObject.AddComponent<LayoutElement>();
+            listSize.flexibleWidth = 60;
+            listSize.minWidth = 240;
+            listSize.preferredWidth = 300;
+
+            // Header de la lista
+            var listHeader = NewUIObject("ListHeader", listPanel).GetComponent<RectTransform>();
+            listHeader.sizeDelta = new Vector2(0, 40);
+            var headerLayout = listHeader.gameObject.AddComponent<HorizontalLayoutGroup>();
+            headerLayout.childAlignment = TextAnchor.MiddleLeft;
+            headerLayout.childControlWidth = true;
+            headerLayout.childControlHeight = true;
+            headerLayout.childForceExpandWidth = true;
+            headerLayout.childForceExpandHeight = true;
+            headerLayout.spacing = 8;
+            headerLayout.padding = new RectOffset(8, 8, 4, 4);
+
+            AddFullText(listHeader, "MENSAJES", 20, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
+            var unreadBadge = AddFullText(listHeader, "0", 14, TextAnchor.MiddleCenter, Color.white, true);
+            unreadBadge.name = "UnreadBadge";
+            var badgeBg = unreadBadge.transform.parent.gameObject.AddComponent<Image>();
+            ApplySprite(badgeBg, _pillActiveSprite, EmeraldGreen);
+            badgeBg.type = Image.Type.Sliced;
+            var badgeLe = unreadBadge.transform.parent.gameObject.AddComponent<LayoutElement>();
+            badgeLe.minWidth = badgeLe.preferredWidth = 28;
+            badgeLe.minHeight = badgeLe.preferredHeight = 22;
+            unreadBadge.transform.parent.GetComponent<RectTransform>().anchorMin = new Vector2(1, 0.5f);
+            unreadBadge.transform.parent.GetComponent<RectTransform>().anchorMax = new Vector2(1, 0.5f);
+            unreadBadge.transform.parent.GetComponent<RectTransform>().pivot = new Vector2(1, 0.5f);
+
+            // Scroll View para la lista
+            var scrollView = NewUIObject("MessageScrollView", listPanel).GetComponent<RectTransform>();
+            messageListScroll = scrollView.gameObject.AddComponent<ScrollRect>();
+            messageListScroll.horizontal = false;
+            messageListScroll.vertical = true;
+            messageListScroll.movementType = ScrollRect.MovementType.Clamped;
+            messageListScroll.scrollSensitivity = 40f;
+
+            var scrollViewport = NewUIObject("Viewport", scrollView).GetComponent<RectTransform>();
+            scrollViewport.anchorMin = Vector2.zero;
+            scrollViewport.anchorMax = Vector2.one;
+            scrollViewport.offsetMin = Vector2.zero;
+            scrollViewport.offsetMax = Vector2.zero;
+            scrollViewport.gameObject.AddComponent<RectMask2D>();
+            messageListScroll.viewport = scrollViewport;
+
+            messageListContainer = NewUIObject("MessageContainer", scrollViewport).GetComponent<RectTransform>();
+            messageListContainer.anchorMin = new Vector2(0, 1);
+            messageListContainer.anchorMax = new Vector2(1, 1);
+            messageListContainer.pivot = new Vector2(0.5f, 1f);
+            messageListContainer.offsetMin = Vector2.zero;
+            messageListContainer.offsetMax = Vector2.zero;
+
+            var containerVlg = messageListContainer.gameObject.AddComponent<VerticalLayoutGroup>();
+            containerVlg.childAlignment = TextAnchor.UpperCenter;
+            containerVlg.childControlWidth = true;
+            containerVlg.childControlHeight = true;
+            containerVlg.childForceExpandWidth = true;
+            containerVlg.childForceExpandHeight = false;
+            containerVlg.spacing = 4;
+            containerVlg.padding = new RectOffset(4, 4, 4, 4);
+
+            var containerFitter = messageListContainer.gameObject.AddComponent<ContentSizeFitter>();
+            containerFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            messageListScroll.content = messageListContainer;
+
+            // Empty state
+            emptyStatePanel = NewUIObject("EmptyState", listPanel).GetComponent<RectTransform>();
+            emptyStatePanel.anchorMin = Vector2.zero;
+            emptyStatePanel.anchorMax = Vector2.one;
+            emptyStatePanel.offsetMin = new Vector2(16, 16);
+            emptyStatePanel.offsetMax = new Vector2(-16, -16);
+            emptyStatePanel.gameObject.AddComponent<RectMask2D>();
+            var emptyVlg = emptyStatePanel.gameObject.AddComponent<VerticalLayoutGroup>();
+            emptyVlg.childAlignment = TextAnchor.MiddleCenter;
+            emptyVlg.childControlWidth = true;
+            emptyVlg.childControlHeight = true;
+            emptyVlg.childForceExpandWidth = true;
+            emptyVlg.childForceExpandHeight = true;
+            emptyStateText = AddFullText(emptyStatePanel, "No hay mensajes aún.\nLos vecinos y comerciantes\nte escribirán al cierre del turno.", 18, TextAnchor.MiddleCenter, MutedText);
+            emptyStateText.font = _uiFont;
+            emptyStatePanel.gameObject.SetActive(false);
+
+            // ===== PANEL DERECHO: DETALLE DEL MENSAJE (40% ancho) =====
+            detailPanel = CreateCard("MessageDetailPanel", mainSplit);
+            var detailLayout = detailPanel.gameObject.AddComponent<VerticalLayoutGroup>();
+            detailLayout.childAlignment = TextAnchor.UpperLeft;
+            detailLayout.childControlWidth = true;
+            detailLayout.childControlHeight = true;
+            detailLayout.childForceExpandWidth = true;
+            detailLayout.childForceExpandHeight = false;
+            detailLayout.spacing = 10;
+            detailLayout.padding = new RectOffset(12, 12, 12, 12);
+
+            LayoutElement detailSize = detailPanel.gameObject.AddComponent<LayoutElement>();
+            detailSize.flexibleWidth = 40;
+            detailSize.minWidth = 180;
+            detailSize.preferredWidth = 220;
+
+            // Remitente
+            var senderRow = NewUIObject("SenderRow", detailPanel).GetComponent<RectTransform>();
+            senderRow.sizeDelta = new Vector2(0, 36);
+            var senderLayout = senderRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            senderLayout.childAlignment = TextAnchor.MiddleLeft;
+            senderLayout.childControlWidth = true;
+            senderLayout.childControlHeight = true;
+            senderLayout.childForceExpandWidth = true;
+            senderLayout.childForceExpandHeight = true;
+            senderLayout.spacing = 8;
+
+            // Icono de rol
+            var roleIcon = NewUIObject("RoleIcon", senderRow).GetComponent<RectTransform>();
+            roleIcon.sizeDelta = new Vector2(28, 28);
+            var roleIconImg = roleIcon.gameObject.AddComponent<Image>();
+            roleIconImg.color = EmeraldGreen;
+            roleIconImg.raycastTarget = false;
+            roleIcon.name = "RoleIcon";
+
+            detailSenderText = AddFullText(senderRow, "Selecciona un mensaje", 18, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
+            detailSenderText.name = "DetailSenderText";
+
+            // Día
+            detailDayText = AddFullText(detailPanel, "Día 1", 14, TextAnchor.UpperLeft, MutedText, font: _uiFont);
+            detailDayText.name = "DetailDayText";
+
+            // Separador
+            var separator = NewUIObject("Separator", detailPanel).GetComponent<RectTransform>();
+            separator.sizeDelta = new Vector2(0, 1);
+            var sepImg = separator.gameObject.AddComponent<Image>();
+            sepImg.color = new Color(0.7f, 0.65f, 0.6f, 0.5f);
+            sepImg.raycastTarget = false;
+
+            // Texto completo (Scroll interno si es largo)
+            var textScroll = NewUIObject("TextScroll", detailPanel).GetComponent<RectTransform>();
+            var textScrollRect = textScroll.gameObject.AddComponent<ScrollRect>();
+            textScrollRect.horizontal = false;
+            textScrollRect.vertical = true;
+            textScrollRect.movementType = ScrollRect.MovementType.Clamped;
+
+            var textViewport = NewUIObject("TextViewport", textScroll).GetComponent<RectTransform>();
+            textViewport.anchorMin = Vector2.zero;
+            textViewport.anchorMax = Vector2.one;
+            textViewport.offsetMin = Vector2.zero;
+            textViewport.offsetMax = Vector2.zero;
+            textViewport.gameObject.AddComponent<RectMask2D>();
+            textScrollRect.viewport = textViewport;
+
+            var textContainer = NewUIObject("TextContainer", textViewport).GetComponent<RectTransform>();
+            textContainer.anchorMin = new Vector2(0, 1);
+            textContainer.anchorMax = new Vector2(1, 1);
+            textContainer.pivot = new Vector2(0.5f, 1f);
+            textContainer.offsetMin = Vector2.zero;
+            textContainer.offsetMax = Vector2.zero;
+            var textVlg = textContainer.gameObject.AddComponent<VerticalLayoutGroup>();
+            textVlg.childAlignment = TextAnchor.UpperLeft;
+            textVlg.childControlWidth = true;
+            textVlg.childControlHeight = true;
+            textVlg.childForceExpandWidth = true;
+            textVlg.childForceExpandHeight = false;
+            var textFitter = textContainer.gameObject.AddComponent<ContentSizeFitter>();
+            textFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            textScrollRect.content = textContainer;
+
+            detailFullText = AddFullText(textContainer, "El contenido del mensaje aparecerá aquí al seleccionar uno de la lista.", 16, TextAnchor.UpperLeft, DarkText, font: _uiFont);
+            detailFullText.name = "DetailFullText";
+
+            LayoutElement textScrollSize = textScroll.gameObject.AddComponent<LayoutElement>();
+            textScrollSize.flexibleHeight = 1;
+            textScrollSize.minHeight = 120;
+
+            // Botones de acción
+            var buttonRow = NewUIObject("ActionButtons", detailPanel).GetComponent<RectTransform>();
+            buttonRow.sizeDelta = new Vector2(0, 48);
+            var btnLayout = buttonRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            btnLayout.childAlignment = TextAnchor.MiddleCenter;
+            btnLayout.childControlWidth = true;
+            btnLayout.childControlHeight = true;
+            btnLayout.childForceExpandWidth = true;
+            btnLayout.childForceExpandHeight = true;
+            btnLayout.spacing = 8;
+            btnLayout.padding = new RectOffset(4, 4, 4, 4);
+
+            // Botón Marcar Leído
+            markReadButton = CreateActionButton(buttonRow, "Marcar leído", EmeraldGreen, () => OnMarkReadClicked());
+            markReadButton.name = "MarkReadButton";
+
+            // Botón Eliminar
+            deleteButton = CreateActionButton(buttonRow, "Eliminar", DeleteRed, () => OnDeleteClicked());
+            deleteButton.name = "DeleteButton";
+
+            // Botón Aceptar Encargo (inicialmente oculto)
+            acceptQuestButton = CreateActionButton(buttonRow, "Aceptar encargo", WarmAmber, () => OnAcceptQuestClicked());
+            acceptQuestButton.name = "AcceptQuestButton";
+            acceptQuestButton.gameObject.SetActive(false);
+        }
+
+        private RectTransform CreateCard(string name, Transform parent)
+        {
+            var rt = NewUIObject(name, parent).GetComponent<RectTransform>();
+            var img = rt.gameObject.AddComponent<Image>();
+            ApplySprite(img, _cardSprite, CardBgLight);
+            img.type = Image.Type.Sliced;
+            return rt;
+        }
+
+        private Button CreateActionButton(Transform parent, string label, Color color, UnityEngine.Events.UnityAction onClick)
+        {
+            var btnObj = NewUIObject("Btn_" + label.Replace(" ", ""), parent).GetComponent<RectTransform>();
+            var img = btnObj.gameObject.AddComponent<Image>();
+            ApplySprite(img, _pillInactiveSprite, color);
+            img.type = Image.Type.Sliced;
+            var btn = btnObj.gameObject.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(onClick);
+            var juice = btnObj.gameObject.AddComponent<JuicyButton>();
+            juice.Configure(1.04f, 0.95f, true);
+            var txt = AddFullText(btnObj, label, 15, TextAnchor.MiddleCenter, Color.white, true, font: _uiFont);
+            return btn;
+        }
+
+        private void RefreshMessageList()
+        {
+            if (_messageService == null) _messageService = VillageMessageService.Instance;
+            if (_messageService == null) return;
+
+            _currentMessages = _messageService.GetMessagesForPhone();
+
+            // Limpiar lista actual
+            for (int i = messageListContainer.childCount - 1; i >= 0; i--)
+            {
+                DestroyImmediate(messageListContainer.GetChild(i).gameObject);
+            }
+
+            if (_currentMessages.Count == 0)
+            {
+                emptyStatePanel.gameObject.SetActive(true);
+                detailPanel.gameObject.SetActive(false);
+                UpdateUnreadBadge(0);
+                return;
+            }
+
+            emptyStatePanel.gameObject.SetActive(false);
+            detailPanel.gameObject.SetActive(true);
+
+            int unreadCount = 0;
+            foreach (var msg in _currentMessages)
+            {
+                CreateMessageListItem(msg);
+                if (!msg.isRead) unreadCount++;
+            }
+
+            UpdateUnreadBadge(unreadCount);
+
+            // Auto-seleccionar el primer no leído, o el primero
+            VillageMessage? firstUnread = null;
+            foreach (var msg in _currentMessages)
+            {
+                if (!msg.isRead) { firstUnread = msg; break; }
+            }
+            SelectMessage(firstUnread ?? _currentMessages[0]);
+        }
+
+        private void CreateMessageListItem(VillageMessage msg)
+        {
+            var itemObj = NewUIObject("MsgItem_" + msg.messageId, messageListContainer).GetComponent<RectTransform>();
+            itemObj.sizeDelta = new Vector2(0, 72);
+
+            var cardImg = itemObj.gameObject.AddComponent<Image>();
+            ApplySprite(cardImg, _cardSprite, msg.isRead ? CardBgLight : SageLight);
+            cardImg.type = Image.Type.Sliced;
+
+            var btn = itemObj.gameObject.AddComponent<Button>();
+            btn.targetGraphic = cardImg;
+            btn.onClick.AddListener(() => SelectMessage(msg));
+            var juice = itemObj.gameObject.AddComponent<JuicyButton>();
+            juice.Configure(1.02f, 0.98f, true);
+
+            var itemLayout = itemObj.gameObject.AddComponent<HorizontalLayoutGroup>();
+            itemLayout.childAlignment = TextAnchor.MiddleLeft;
+            itemLayout.childControlWidth = true;
+            itemLayout.childControlHeight = true;
+            itemLayout.childForceExpandWidth = true;
+            itemLayout.childForceExpandHeight = true;
+            itemLayout.spacing = 8;
+            itemLayout.padding = new RectOffset(10, 10, 8, 8);
+
+            // Indicador de estado (círculo: verde=no leído, gris=leído)
+            var statusDot = NewUIObject("StatusDot", itemObj).GetComponent<RectTransform>();
+            statusDot.sizeDelta = new Vector2(12, 12);
+            var dotImg = statusDot.gameObject.AddComponent<Image>();
+            dotImg.color = msg.isRead ? ReadAccent : UnreadAccent;
+            dotImg.raycastTarget = false;
+            var dotLe = statusDot.gameObject.AddComponent<LayoutElement>();
+            dotLe.minWidth = dotLe.preferredWidth = 12;
+            dotLe.minHeight = dotLe.preferredHeight = 12;
+
+            // Contenido del mensaje
+            var contentCol = NewUIObject("Content", itemObj).GetComponent<RectTransform>();
+            var contentLayout = contentCol.gameObject.AddComponent<VerticalLayoutGroup>();
+            contentLayout.childAlignment = TextAnchor.MiddleLeft;
+            contentLayout.childControlWidth = true;
+            contentLayout.childControlHeight = true;
+            contentLayout.childForceExpandWidth = true;
+            contentLayout.childForceExpandHeight = true;
+            contentLayout.spacing = 2;
+
+            // Remitente + rol
+            var senderRow = NewUIObject("SenderRow", contentCol).GetComponent<RectTransform>();
+            var senderLayout = senderRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            senderLayout.childAlignment = TextAnchor.MiddleLeft;
+            senderLayout.childControlWidth = true;
+            senderLayout.childControlHeight = true;
+            senderLayout.childForceExpandWidth = true;
+            senderLayout.childForceExpandHeight = true;
+            senderLayout.spacing = 6;
+
+            string roleIconChar = msg.senderRole switch
+            {
+                SenderRole.Merchant => "🏪",
+                SenderRole.Neighbor => "🏠",
+                SenderRole.Friend => "👤",
+                _ => "📩"
+            };
+
+            AddFullText(senderRow, roleIconChar + " " + msg.senderFictionalName, 14, TextAnchor.MiddleLeft, DarkText, true, font: _uiFont);
+            var dayText = AddFullText(senderRow, "Día " + msg.dayGenerated, 12, TextAnchor.MiddleRight, MutedText, font: _uiFont);
+            var dayLe = dayText.transform.parent.gameObject.AddComponent<LayoutElement>();
+            dayLe.flexibleWidth = 1;
+
+            // Preview del texto (1 línea)
+            string preview = msg.text.Length > 50 ? msg.text.Substring(0, 47) + "..." : msg.text;
+            var previewText = AddFullText(contentCol, preview, 13, TextAnchor.UpperLeft, msg.isRead ? MutedText : DarkText, font: _uiFont);
+        }
+
+        private void SelectMessage(VillageMessage msg)
+        {
+            _selectedMessage = msg;
+
+            // Actualizar visual de items en lista
+            foreach (Transform child in messageListContainer)
+            {
+                bool isSelected = child.name == "MsgItem_" + msg.messageId;
+                var img = child.GetComponent<Image>();
+                if (img != null)
+                {
+                    ApplySprite(img, _cardSprite, isSelected ? SageLight : (msg.isRead ? CardBgLight : SageLight));
+                }
+            }
+
+            // Actualizar panel de detalle
+            detailSenderText.text = GetRoleIcon(msg.senderRole) + " " + msg.senderFictionalName;
+            detailDayText.text = "Día " + msg.dayGenerated + (msg.isRead ? "  •  Leído" : "  •  No leído");
+            detailDayText.color = msg.isRead ? MutedText : UnreadAccent;
+            detailFullText.text = msg.text;
+
+            // Mostrar/ocultar botón de encargo
+            bool hasQuest = !string.IsNullOrEmpty(msg.linkedQuestId);
+            acceptQuestButton.gameObject.SetActive(hasQuest && !msg.rewardClaimed);
+
+            // Actualizar textos de botones
+            markReadButton.GetComponentInChildren<Text>().text = msg.isRead ? "Ya leído" : "Marcar leído";
+            markReadButton.interactable = !msg.isRead;
+            deleteButton.interactable = true;
+        }
+
+        private string GetRoleIcon(SenderRole role)
+        {
+            return role switch
+            {
+                SenderRole.Merchant => "🏪",
+                SenderRole.Neighbor => "🏠",
+                SenderRole.Friend => "👤",
+                _ => "📩"
+            };
+        }
+
+        private void UpdateUnreadBadge(int count)
+        {
+            // Buscar el badge en el header
+            Transform header = messageListContainer.parent.Find("ListHeader");
+            if (header != null)
+            {
+                Transform badgeObj = header.Find("UnreadBadge");
+                if (badgeObj != null)
+                {
+                    var badgeText = badgeObj.GetComponent<Text>();
+                    var badgeParent = badgeObj.parent;
+                    if (badgeText != null)
+                    {
+                        badgeText.text = count.ToString();
+                        badgeParent.gameObject.SetActive(count > 0);
+                    }
+                }
+            }
+        }
+
+        private void OnMarkReadClicked()
+        {
+            if (!_selectedMessage.HasValue) return;
+            _messageService.MarkAsRead(_selectedMessage.Value.messageId);
+            RefreshMessageList();
+        }
+
+        private void OnDeleteClicked()
+        {
+            if (!_selectedMessage.HasValue) return;
+            _messageService.DeleteMessage(_selectedMessage.Value.messageId);
+            _selectedMessage = null;
+            RefreshMessageList();
+        }
+
+        private void OnAcceptQuestClicked()
+        {
+            if (!_selectedMessage.HasValue) return;
+
+            var msg = _selectedMessage.Value;
+            if (string.IsNullOrEmpty(msg.linkedQuestId)) return;
+
+            // Aceptar la misión via QuestManager
+            if (QuestManager.Instance != null)
+            {
+                var questSO = Resources.Load<QuestSO>("Quests/" + msg.linkedQuestId);
+                if (questSO != null)
+                {
+                    QuestManager.Instance.AcceptArcQuest(questSO);
+                    ShowToast($"Encargo aceptado: {questSO.title}");
+
+                    // Marcar recompensa como reclamada en el mensaje
+                    // No hay API directa para actualizar un mensaje, así que recargamos.
+                    _messageService.MarkAsRead(msg.messageId); // Al aceptarlo, se marca leído
+                    RefreshMessageList();
+                }
+                else
+                {
+                    ShowToast("No se encontró la misión vinculada.");
+                }
+            }
+        }
+
+        private void ShowToast(string text)
+        {
+            // Usamos FloatingTextManager para mostrar toast
+            VillaDelChef.UI.FloatingTextManager.Instance?.Show(text, Vector3.up * 2f, Color.white);
+        }
+
+        /// <summary>
+        /// Llamado desde PhoneUIController al cambiar a la pestaña Mensajes.
+        /// </summary>
+        public void OnTabSelected()
+        {
+            RefreshMessageList();
+        }
+
+        // ===== HELPERS UI (duplicados de PhoneUIController para independencia) =====
+
+        private GameObject NewUIObject(string name, Transform parent = null)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            if (parent != null) go.transform.SetParent(parent, false);
+            return go;
+        }
+
+        private Text AddLabel(RectTransform parent, string text, int fontSize, TextAnchor alignment, Color color, bool bold = false, int minHeight = 0, Font font = null)
+        {
+            var go = NewUIObject("Label", parent);
+            var txt = go.AddComponent<Text>();
+            txt.font = font ?? _uiFont;
+            txt.text = text;
+            txt.fontSize = fontSize;
+            txt.alignment = alignment;
+            txt.color = color;
+            txt.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            txt.raycastTarget = false;
+            if (minHeight > 0)
+            {
+                var le = go.AddComponent<LayoutElement>();
+                le.minHeight = minHeight;
+            }
+            return txt;
+        }
+
+        private Text AddFullText(RectTransform parent, string text, int fontSize, TextAnchor alignment, Color color, bool bold = false, Font font = null)
+        {
+            var go = NewUIObject("Text", parent);
+            var txt = go.AddComponent<Text>();
+            txt.font = font ?? _uiFont;
+            txt.text = text;
+            txt.fontSize = fontSize;
+            txt.alignment = alignment;
+            txt.color = color;
+            txt.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            txt.raycastTarget = false;
+            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            txt.verticalOverflow = VerticalWrapMode.Overflow;
+            return txt;
+        }
+
+        private void ApplySprite(Image img, Sprite sprite, Color color)
+        {
+            if (sprite != null)
+            {
+                img.sprite = sprite;
+                img.color = color;
+            }
+            else
+            {
+                img.color = color;
+            }
+        }
+    }
+}

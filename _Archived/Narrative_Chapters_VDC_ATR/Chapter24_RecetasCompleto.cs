@@ -130,6 +130,29 @@ namespace VillaDelChef.Narrative
         }
 
         /// <summary>
+        /// Desbloquea recetas festivas estacionales según la estación activa (CH15).
+        /// </summary>
+        /// <param name="estacion">Nombre de la estación actual</param>
+        public void DesbloquearRecetasEstacionales(string estacion)
+        {
+            switch (estacion?.ToLowerInvariant())
+            {
+                case "primavera":
+                    DesbloquearReceta("rec_ensalada_flores_elqui", "entrada", 15, 250, 3);
+                    break;
+                case "verano":
+                    DesbloquearReceta("rec_mote_huesillos_verano", "postre", 20, 350, 3);
+                    break;
+                case "otoño":
+                    DesbloquearReceta("rec_pastel_choclo_cosecha", "plato_fuerte", 45, 600, 5);
+                    break;
+                case "invierno":
+                    DesbloquearReceta("rec_cazuela_pollo_invierno", "plato_fuerte", 50, 700, 6);
+                    break;
+            }
+        }
+
+        /// <summary>
         /// Marca una receta como "Estrella Dorada".
         /// </summary>
         /// <param nombreReceta">Nombre de la receta</param>

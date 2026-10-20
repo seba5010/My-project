@@ -129,6 +129,19 @@ namespace VillaDelChef.Narrative
         }
 
         /// <summary>
+        /// Sincroniza la atención con el servicio de clientes habituales (RegularCustomerService).
+        /// </summary>
+        public void SincronizarConClienteHabitual(string clienteID, string recipeID, int satisfaccion)
+        {
+            var regularService = FindObjectOfType<VillaDelChef.Customers.RegularCustomerService>();
+            if (regularService != null)
+            {
+                regularService.RecordVisit(clienteID, recipeID, satisfaccion);
+                Debug.Log($"[Chapter22_SistemaClientesAvanzado] Visita sincronizada con RegularCustomerService: {clienteID}");
+            }
+        }
+
+        /// <summary>
         /// Verifica y avanza el progreso CH22.
         /// </summary>
         private void CheckCH22Progress()

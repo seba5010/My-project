@@ -1,185 +1,62 @@
-# Historias de Usuario - VDC-ATR-014: Capítulo 14 - UI e Interfaz
+# Historias de Usuario - VDC-ATR-014: Capítulo 14 - Sistema de Logros y Trofeos
+> ✅ = Implementado en código | ⬜ = Pendiente de implementación  
+> **NOTA DE ALINEACIÓN:** El archivo histórico se nombró originalmente `Chapter14_UI_Interfaz`, pero la implementación canónica en código es `Chapter14_LogrosTrofeos.cs` (Sistema de Logros, Trofeos y Recompensas por Hitos).
 
-## Historia 1: Inicialización del Capítulo
-**Título:** Como jugador, el capítulo 14 se inicializa correctamente  
+## Historia 1: Inicialización del Capítulo 14
+**Título:** Como jugador, el capítulo 14 se inicializa correctamente y restaura los logros  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] `Initialize()` carga estado desde SaveManager.Instance?.CurrentSave
-- [ ] Campos canvasReferencia, elementosUI, configuracionIdioma se cargan del save
-- [ ] ch14Unlocked se carga correctamente (false por defecto)
-- [ ] Referencias a Canvas y CanvasGroup verificadas
-- [ ] Debug log: "[Chapter14_UI_Interfaz] Capítulo 14 inicializado"
-- [ ] Verificación de progreso CheckCH14Progress() después de inicializar
+- ✅ `Initialize()` carga estado desde `SaveManager.Instance?.CurrentSave`
+- ✅ `totalLogrosDesbloqueados = save.totalLogrosDesbloqueados ?? 0`
+- ✅ `definicionesLogros = save.definicionesLogros ?? new List<LogroDefinicion>()`
+- ✅ `ch14Unlocked = save.ch14Unlocked ?? false`
+- ✅ `progresoGeneral = save.progresoGeneral ?? 0f`
+- ✅ Si la lista de logros está vacía, llama a `InicializarLogrosPorDefecto()`
+- ✅ Debug log: `"[Chapter14_LogrosTrofeos] Capítulo 14 inicializado"`
 
-## Historia 2: Canvas y Safe Area
-**Título:** Como jugador, la UI se adapta correctamente a la safe area  
+## Historia 2: Catálogo de Logros por Categoría
+**Título:** Como jugador, tengo un conjunto variado de logros por dominios culinarios y de gestión  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] CanvasScaler referencia configurada correctamente
-- [ ] SafeAreaFitter ajusta Canvas a notches e islas dinámicas
-- [ ] UI elementos no se cortan en bordes de dispositivo
-- [ ] Compatibilidad iOS y Android verificadas
-- [ ] Escala UI responsiva a diferentes resoluciones
+- ✅ `InicializarLogrosPorDefecto()` genera 30 logros
+- ✅ Enum `TipoLogro`: `ServirPlatos`, `CocinarRecetas`, `AtenderClientes`, `DineroGanado`, `Niveles`, `Misiones`, `Reseñas`, `Ingredientes`
+- ✅ Cada logro define `nombreLogro`, `descripcionLogro`, `progresoRequerido = 100`, `recompensaOro` y `recompensaXP`
 
-## Historia 3: Menú Principal
-**Título:** Como jugador, menú principal funciona correctamente  
+## Historia 3: Desbloqueo y Avance Incremental de Logros
+**Título:** Como jugador, mis acciones en el restaurante avanzan o desbloquean logros  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Botón "Jugar" carga escena del restaurante
-- [ ] Botón "Opciones" abre menú de configuración
-- [ ] Botón "Créditos" muestra información del equipo
-- [ ] Botón "Salir" cierra la aplicación graceful
-- [ ] Audio se mutea/desmutea al salir
+- ✅ `DesbloquearLogro(string nombreLogro)` marca `desbloqueado = true` y `progresoActual = progresoRequerido`
+- ✅ Incrementa `totalLogrosDesbloqueados++`
+- ✅ `AvanzarProgresoLogro(string nombreLogro, int incremento)` suma al progreso actual y desbloquea automáticamente al llegar a la meta
+- ✅ Actualiza `totalLogrosDesbloqueados` y `definicionesLogros` en el save
+- ✅ Llama a `CheckCH14Progress()`
 
-## Historia 4: HUD de Restaurante
-**Título:** Como jugador, HUD de restaurante muestra información correcta  
+## Historia 4: Desbloqueo del Capítulo 14
+**Título:** Como jugador, sé cuándo el Capítulo 14 se desbloquea  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Oro y gemas mostrados en tiempo real
-- [ ] Nivel actual y experiencia mostrados
-- [ ] Timer de cocina visible cuando hay plato cocinando
-- [ ] Íconos de estado de mesas (ocupado/libre)
-- [ ] Notificaciones de pedidos nuevos
+- ✅ `CheckCH14Progress()` evalúa condición: `totalLogrosDesbloqueados >= 15 && !ch14Unlocked`
+- ✅ Al cumplirse: `ch14Unlocked = true`
+- ✅ Guarda `ch14Unlocked = true` y catálogo completo en el save
+- ✅ Dispara evento: `ChapterUnlockedEvents.Trigger("CH14", "Logros y Trofeos")`
+- ✅ Debug log: `"[Chapter14_LogrosTrofeos] CH14 desbloqueado: 15 logros completados"`
 
-## Historia 5: Menú de Pausa
-**Título:** Como jugador, menú de pausa funciona correctamente  
+## Historia 5: Progreso Ponderado del Capítulo (0-100)
+**Título:** Como jugador, el porcentaje de avance refleja logros y porcentaje acumulado  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Botón "Resume" oculta pausa y reanuda juego
-- [ ] Botón "Configuración" abre menú de opciones pausado
-- [ ] Botón "Reiniciar" reinicia escena actual
-- [ ] Botón "Menú Principal" vuelve al menú principal
-- [ ] Botón "Salir" cierra aplicación desde pausa
+- ✅ `GetProgress()` retorna valor entre 0 y 100
+- ✅ Logros desbloqueados (70% ponderado): `70f * totalLogrosDesbloqueados / totalLogrosDisponibles` (máx 70% a 30 logros)
+- ✅ Progreso acumulado (30% ponderado): `30f * progresoGeneral / 100f`
 
-## Historia 6: Diálogos de Pedido
-**Título:** Como jugador, diálogos de pedido son claros e informativos  
+## Historia 6: Arquitectura y Persistencia
+**Título:** Como desarrollador, el capítulo es modular y desacoplado  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] Al recibir nuevo pedido: diálogo muestra nombre cliente + receta
-- [ ] Información de tiempo límite visible
-- [ ] Botones: "Aceptar", "Cancelar", "Detalles"
-- [ ] Detalles muestran ingredientes requeridos y progreso
-- [ ] Diálogo se cierra al completar/cancelar pedido
+- ✅ Clase estática `Chapter14Events` con `OnCH14Unlocked` y `TriggerCH14Unlocked()`
+- ✅ `CampaignContract campaignContract` asignable desde Inspector
+- ✅ `LogroDefinicion` serializable en JSON
 
-## Historia 7: Notificaciones Toast
-**Título:** Como jugador, notificaciones toast son visibles y desaparecen automáticamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Notificaciones de: "Pedido completado", "Ingrediente añadido", "Nivel subido"
-- [ ] Tiempo de visualización configurable (3-5 segundos)
-- [ ] Desaparecen automáticamente sin acción del jugador
-- [ ] No se superponen múltiples notificaciones
-- [ ] Posición consistente en pantalla
-
-## Historia 8: Referencia CampaignContract
-**Título:** Como jugador, campaignContract se asigna correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] campaignContract field existe y es público
-- [ ] Puede ser asignado en Inspector de Unity
-- [ ] Opcional: FindObjectOfType<CampaignContract>() si no está asignado
-
-## Historia 8: Eventos de UI
-**Título:** Como sistema, GameEvents se suscribe a eventos de UI  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Suscripción a eventos de UI en Initialize()
-- [ ] No hay suscripciones duplicadas (verifica `if` antes de suscribir)
-- [ ] OnDestroy desuscribe eventos
-
-## Historia 9: OnDestroy Limpieza
-**Título:** Como sistema, OnDestroy limpia referencias correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] OnDesuscribe todos los eventos de GameEvents a los que se suscribió
-- [ ] Referencias a Canvas, elementos UI limpieza
-- [ ] Sin memory leaks de eventos
-
-## Historia 10: Progreso Ponderado CH14
-**Título:** Como jugador, el progreso CH14 se calcula correctamente  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] GetProgress() retorna valor 0-100
-- [ ] Cálculo basado en elementosUI configurados, elementos activos, visibilidad
-- [ ] Fórmula: (elementosActivos / elementosTotales) * 100, clampeado 0-100
-- [ ] Consistente con patrón universal de capítulos
-
-## Historia 11: Idiomas y Localización
-**Título:** Como jugador, UI soporta múltiples idiomas  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Idioma por defecto: español (es)
-- [ ] Idiomas adicionales: inglés (en), francés (fr) opcionales
-- [ ] Todos los textos UI son localizables mediante key system
-- [ ] Cambio de idioma en tiempo real afecta UI inmediatamente
-- [ ] Save file guarda preferencia de idioma
-
-## Historia 11: Tooltips y Ayuda
-**Título:** Como jugador, tooltips explican funcionalidades UI  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Hover sobre elementos muestra tooltip con descripción
-- [ ] Tooltips son configurables por elemento
-- [ ] Tiempo de aparición configurable (0.5-2 segundos)
-- [ ] Tooltips no obstruyen elementos importantes
-
-## Historia 12: Build y Compilación
-**Título:** Como desarrollador, el capítulo 14 compila sin errores  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] C# compilation sin errores en Chapter14_UI_Interfaz.cs
-- [ ] No hay referencias faltantes a VillaDelChef.* namespaces
-- [ ] Build pasa correctamente
-
-## Historia 12: Integración con Economía
-**Título:** Como jugador, UI integra con economía  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Oro y gemas se actualizan en UI cuando cambian en EconomyManager
-- [ ] Formato CLP ($XX pesos) mostrado consistentemente
-- [ ] Símbolo de moneda correcto según configuración regional
-
-## Historia 12: Integración con Progresión
-**Título:** Como jugador, UI integra con sistema de nivelación  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Nivel y experiencia mostrados en HUD
-- [ ] Barra de progreso de experiencia visible
-- [ ] Subir de nivel actualiza UI automáticamente
-
-## Historia 13: Validación Cruzada
-**Título:** Como desarrollador, capítulo 14 coherente con patrón universal  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Tiene CampaignContract field
-- [ ] Tiene Initialize() patrón
-- [ ] Tiene CheckCH14Progress() verificación
-- [ ] Tiene GetProgress() cálculo ponderado
-- [ ] Tiene ChapterUnlockedEvents.Trigger() en desbloqueo
-- [ ] Tiene OnDestroy() cleanup
-- [ ] Ubicación: Assets/_Projet/Scripts/Narrative/Chapter14_UI_Interfaz.cs
-
-## Historia 13: Integración con Misiones
-**Título:** Como jugador, UI integra con sistema de misiones  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Progreso de misiones mostrado en UI
-- [ ] Iconos de misión completada/pendiente en HUD
-- [ ] Recompensas de misión reflejadas en oro/experiencia
-
-## Historia 14: Accesibilidad
-**Título:** Como jugador, UI tiene consideraciones de accesibilidad básicas  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Contraste mínimo de colores cumplido
-- [ ] Tamaño de fuente mínimo configurado
-- [ ] Elementos interactivos tienen tamaño táctil mínimo
-- [ ] UI operable con lector de pantalla básico
-
-## Historia 15: Integración con Construcción
-**Título:** Como jugador, UI integra con sistema de construcción  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Menú de construcción accesible desde HUD
-- [ ] Estado de construcción mostrado en UI principal
-- [ ] Recursos disponibles mostrados antes de construir
+---
+*Verificado contra código fuente real de `Chapter14_LogrosTrofeos.cs`*

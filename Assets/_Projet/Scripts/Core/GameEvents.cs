@@ -13,6 +13,9 @@ namespace VillaDelChef.Core
         public static event Action<int, int> OnExperienceChanged;
         public static void TriggerExperienceChanged(int currentXP, int currentLevel) => OnExperienceChanged?.Invoke(currentXP, currentLevel);
 
+        public static event Action<int> OnExperienceGained;
+        public static void TriggerExperienceGained(int amount) => OnExperienceGained?.Invoke(amount);
+
         public static event Action<int> OnLevelUp;
         public static void TriggerLevelUp(int newLevel) => OnLevelUp?.Invoke(newLevel);
 

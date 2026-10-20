@@ -1,40 +1,39 @@
 # Historias de Usuario - VDC-ATR-001/002: Capítulo 01-02 - Primer Fuego
+> ✅ = Implementado en código | ⬜ = Pendiente de implementación
 
 ## Historia 1: Inicialización del Capítulo
 **Título:** Como jugador, el capítulo 01 se inicializa correctamente  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] `Initialize()` carga estado desde SaveManager.Instance?.CurrentSave
-- [ ] Los campos campaignContract, suppliersVisited, ingredientsInStock, ordersCompletedWithIngredients se cargan del save
-- [ ] ch01Unlocked se carga correctamente (false por defecto)
-- [ ] criticalIngredients se inicializa con: ["choclo", "viena", "palta", "tomate", "pan"]
-- [ ] ingredientStockLevels se inicializa con stock por defecto (10 por cada ingrediente)
-- [ ] Se registran eventos: OnIngredientPurchased, OnOrderCompleted, OnInventoryChanged
-- [ ] Debug log: "[Chapter01_02_PrimerFuego] Capítulo 01 inicializado"
-- [ ] Verificación de progreso después de inicializar
+- ✅ `Initialize()` carga estado desde SaveManager.Instance?.CurrentSave
+- ✅ Los campos `ch01ServicesServed`, `ch01CoinsEarned`, `ch02RecipesCooked`, `ch02ClientsServed` se cargan del save
+- ✅ `ch01Completed` se carga correctamente (false por defecto)
+- ✅ `ch02Unlocked` se carga correctamente (false por defecto)
+- ✅ Se registran eventos: `OnCustomerServed`, `OnRecipeCooked`
+- ✅ Debug log: `"[Chapter01_02_PrimerFuego] Capítulos 1 y 2 inicializados"`
 
-## Historia 2: Comprar Ingredientes
-**Título:** Como jugador, puedo comprar ingredientes y actualizar stock  
+## Historia 2: Primer Cliente Servido (CH01)
+**Título:** Como jugador, sirvo mi primer cliente y completo el Capítulo 01  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Evento OnIngredientPurchased(string ingredientID, int amount) se dispara correctamente
-- [ ] Si ingredientID está en criticalIngredients, se actualiza ingredientStockLevels[ingredientID] += amount
-- [ ] suppliersVisited se actualiza a máximo de GetSupplierForIngredient(ingredientID)
-- [ ] Se verifica condición de desbloqueo CheckCH01Progress() después de comprar
-- [ ] Stock inicial: 10 de cada ingrediente crítico
-- [ ] Formato de stock actualizado en logs
+- ✅ `OnCustomerServed(CustomerSO)` se dispara al servir un cliente
+- ✅ Si `!ch01Completed`, `ch01ServicesServed++`
+- ✅ `CheckCH01Progress()` se llama después de cada cliente servido
+- ✅ Cuando `ch01ServicesServed >= 1` y `!ch01Completed` → `ch01Completed = true`
+- ✅ `save.ch01Completed = true` y `save.ch01ServicesServed` se guardan
 
-## Historia 3: Completar Pedidos con Ingredientes
-**Título:** Como jugador, puedo completar pedidos cuando hay ingredientes disponibles  
+## Historia 3: Desbloqueo del Capítulo 02
+**Título:** Como jugador, el Capítulo 02 se desbloquea automáticamente al completar el 01  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Evento OnOrderCompleted() se dispara cuando un pedido termina
-- [ ] Si hay ingredientes en inventario, ordersCompletedWithIngredients++
-- [ ] Se verifica condición de desbloqueo CH01 después de completar pedido
-- [ ] Formato de log: progreso actualizado
+- ✅ `UnlockCH02()` se llama desde `CheckCH01Progress()` al completar CH01
+- ✅ `ch02Unlocked = true` se asigna
+- ✅ `ch02RecipesCooked` y `ch02ClientsServed` se resetean a 0
+- ✅ `save.ch02Unlocked = true` se guarda
+- ✅ Debug log: `"[Chapter01_02_PrimerFuego] CH02 desbloqueado automáticamente después de CH01"`
 
-## Historia 4: Desbloqueo del Capítulo 01
-**Título:** Como jugador, sé cuándo el Capítulo 01 se desbloquea  
+## Historia 4: Primera Receta Cocinada (CH02)
+**Título:** Como jugador, cocino mi primera receta y avanzo el Capítulo 02  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
 - [ ] ch01Unlocked se pone en true cuando se cumplen condiciones
@@ -97,12 +96,12 @@
 **Título:** Como jugador, el progreso CH01 se calcula correctamente  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] GetProgress() retorna valor 0-100
-- [ ] Cálculo basado en suppliersVisited, ingredientsInStock, ordersCompletedWithIngredients
-- [ ] Fórmula ponderada consistente con patrón universal
+- ✅ `ChapterUnlockedEvents` clase estática existe con `Trigger(string, string)`
+- ✅ `OnChapterUnlocked` evento estático `Action<string, string>`
+- ✅ `Trigger("CH02", "Primer Fuego")` invoca el evento correctamente
 
-## Historia 12: Inicialización Sin Save Manager
-**Título:** Como sistema, Initialize() maneja ausencia de SaveManager  
+## Historia 7: Cargar Juego Guardado
+**Título:** Como jugador, mi partida guardada restaura el progreso de CH01 y CH02  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
 - [ ] Si SaveManager.Instance es null, no causa crash
@@ -154,33 +153,32 @@
 **Título:** Como jugador, las habilidades del helper se rastrean  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] currentHelperSkills es del enum HelperSkills: None, Cooking, Serving, Cleaning, All
-- [ ] Se puede establecer en Inspector o mediante código
-- [ ] None = sin habilidades, All = todas las habilidades
+- ✅ `OnDestroy()` desuscribe `GameEvents.OnCustomerServed -= OnCustomerServed`
+- ✅ `OnDestroy()` desuscribe `GameEvents.OnRecipeCooked -= OnRecipeCooked`
+- ✅ Sin memory leaks de eventos
 
-## Historia 18: Verificación de Proveedor
-**Título:** Como sistema, GetSupplierForIngredient() funciona  
+## Historia 10: CampaignContract Asignable
+**Título:** Como desarrollador, campaignContract puede asignarse en el Inspector  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
 - [ ] Método existe que recibe ingredientID
 - [ ] Retorna un número entero (índice o ID de proveedor)
 - [ ] suppliersVisited = Mathf.Max(suppliersVisited, GetSupplierForIngredient(ingredientID))
 
-## Historia 19: Ingredientes Críticos Fijos
-**Título:** Como jugador, los 5 ingredientes críticos son fijos  
+## Historia 11: Ingredientes Críticos
+**Título:** Como jugador, los ingredientes críticos están definidos correctamente  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] criticalIngredients = ["choclo", "viena", "palta", "tomate", "pan"] es constante
-- [ ] Estos 5 ingredientes siempre son los mismos en todo el juego
-- [ ] Cualquier ingrediente adicional no crítico se maneja aparte
+- ⬜ `criticalIngredients` lista fija — **pertenece al CH03** (IngredienteFaltante), no a CH01
+- ⬜ `ingredientStockLevels` Dictionary — **pertenece al CH03**, no a CH01
 
-## Historia 20: Build y Compilación
-**Título:** Como desarrollador, el capítulo 01 compila sin errores  
+## Historia 12: Build y Compilación
+**Título:** Como desarrollador, el capítulo 01-02 compila sin errores  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] C# compilation sin errores en Chapter01_02_PrimerFuego.cs
-- [ ] No hay referencias faltantes a VillaDelChef.* namespaces
-- [ ] Build pasa a escena siguiente
+- ✅ Compilación C# sin errores en `Chapter01_02_PrimerFuego.cs`
+- ✅ No hay referencias faltantes a namespaces `VillaDelChef.*`
+- ✅ `ChapterUnlockedEvents` declarado dentro del mismo archivo correctamente
 
 ---
-*Historias generadas con verificación de lógica existente en Chapter01_02_PrimerFuego.cs*
+*Verificado contra código fuente real de `Chapter01_02_PrimerFuego.cs`*

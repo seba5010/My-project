@@ -47,7 +47,7 @@ namespace VillaDelChef.Save
         /// </summary>
         public event Action<SaveData> OnLoadGame;
 
-        public const int CURRENT_SAVE_VERSION = 11;
+        public const int CURRENT_SAVE_VERSION = 13;
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -438,6 +438,52 @@ namespace VillaDelChef.Save
                     }
                 }
 
+                // Migración v11 → v12: Inicializar Mensajes del Pueblo (VC-E20, MX-10, HU-018)
+                if (data.saveVersion < 12)
+                {
+                    try
+                    {
+                        if (data.villageMessages == null)
+                        {
+                            data.villageMessages = new List<VillaDelChef.Narrative.VillageMessage>();
+                        }
+                        Debug.Log("[SaveManager] Migración v11→v12 completada: villageMessages inicializado.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[SaveManager] Error en migración v11→v12: {ex.Message}");
+                    }
+                }
+
+                // Migración v12 → v13: Inicializar Radio Local (MX-12, VC-E21) y Álbum de Postales (VC-E24, MX-14)
+                if (data.saveVersion < 13)
+                {
+                    try
+                    {
+                        if (data.radioHeadlines == null)
+                        {
+                            data.radioHeadlines = new List<VillaDelChef.Narrative.RadioHeadline>();
+                        }
+                        if (data.radioNotifiedFlags == null)
+                        {
+                            data.radioNotifiedFlags = new List<string>();
+                        }
+                        if (data.albumPostals == null)
+                        {
+                            data.albumPostals = new List<VillaDelChef.Narrative.AlbumPostal>();
+                        }
+                        if (data.albumNotifiedFlags == null)
+                        {
+                            data.albumNotifiedFlags = new List<string>();
+                        }
+                        Debug.Log("[SaveManager] Migración v12→v13 completada: radioHeadlines, radioNotifiedFlags, albumPostals, albumNotifiedFlags inicializados.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[SaveManager] Error en migración v12→v13: {ex.Message}");
+                    }
+                }
+
                 data.saveVersion = CURRENT_SAVE_VERSION;
                 SaveGame();
                 Debug.Log($"[SaveManager] Migración a v{CURRENT_SAVE_VERSION} completada con éxito.");
@@ -484,6 +530,12 @@ namespace VillaDelChef.Save
             // NUEVO: Políticas de Ayudantes y Razones de Bloqueo (Fase 8)
             if (data.workerPolicies == null) data.workerPolicies = new Dictionary<string, string>();
             if (data.workerBlockReasons == null) data.workerBlockReasons = new Dictionary<string, int>();
+
+            // NUEVO: Radio Local y Álbum (v13)
+            if (data.radioHeadlines == null) data.radioHeadlines = new List<VillaDelChef.Narrative.RadioHeadline>();
+            if (data.radioNotifiedFlags == null) data.radioNotifiedFlags = new List<string>();
+            if (data.albumPostals == null) data.albumPostals = new List<VillaDelChef.Narrative.AlbumPostal>();
+            if (data.albumNotifiedFlags == null) data.albumNotifiedFlags = new List<string>();
 
             // Diccionarios legacy
             if (data.merchantRelationships == null) data.merchantRelationships = new Dictionary<string, int>();

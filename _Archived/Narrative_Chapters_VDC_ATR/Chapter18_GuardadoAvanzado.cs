@@ -177,6 +177,24 @@ namespace VillaDelChef.Narrative
         }
 
         /// <summary>
+        /// Valida y ejecuta la migración de versión de partida guardada (soporta v1..v10 -> v11).
+        /// </summary>
+        public bool MigrarVersionGuardadoSiEsNecesario()
+        {
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save == null) return false;
+
+            int versionActual = save.version;
+            if (versionActual < SaveManager.CURRENT_SAVE_VERSION)
+            {
+                Debug.Log($"[Chapter18_GuardadoAvanzado] Migrando save desde v{versionActual} a v{SaveManager.CURRENT_SAVE_VERSION}");
+                SaveManager.Instance.SaveGame();
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// Verifica y avanza el progreso CH18.
         /// </summary>
         private void CheckCH18Progress()

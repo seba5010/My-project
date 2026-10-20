@@ -1,179 +1,76 @@
-# Historias de Usuario - VDC-ATR-015: Capítulo 15 - Sistema Eventos Estacionales
+# Historias de Usuario - VDC-ATR-015: Capítulo 15 - Sistema de Eventos Estacionales
+> ✅ = Implementado en código | ⬜ = Pendiente de implementación
 
-## Historia 1: Inicialización del Capítulo
+## Historia 1: Inicialización del Capítulo 15
 **Título:** Como jugador, el capítulo 15 se inicializa correctamente  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] `Initialize()` carga estado desde SaveManager.Instance?.CurrentSave
-- [ ] Campos campaignContract, estacionActual, eventosEstacionalesActivados, historialEventos se cargan del save
-- [ ] ch15Unlocked se carga correctamente (false por defecto)
-- [ ] Debug log: "[Chapter15_EventosEstacionales] Capítulo 15 inicializado"
-- [ ] Suscripción a GameEvents.OnGameTimeChanged en Initialize()
-- [ ] Verificación de progreso CheckCH15Progress() después de inicializar
+- ✅ `Initialize()` carga estado desde `SaveManager.Instance?.CurrentSave`
+- ✅ `estacionActual = save.estacionActual ?? EstaciónActual.Primavera`
+- ✅ `eventosEstacionalesActivados = save.eventosEstacionalesActivados ?? 0`
+- ✅ `historialEventos = save.historialEventos ?? new List<EventoEstacionalHistorial>()`
+- ✅ `ch15Unlocked = save.ch15Unlocked ?? false`
+- ✅ Si no hay save previo, ejecuta `SincronizarEstacionConFechaReal()`
+- ✅ Suscripción a: `GameEvents.OnGameTimeChanged += OnGameTimeChanged`
+- ✅ Debug log: `"[Chapter15_EventosEstacionales] Capítulo 15 inicializado. Estación: {estacionActual}"`
 
-## Historia 2: Cambio de Estación
-**Título:** Como jugador, el tiempo del juego cambia de estación  
+## Historia 2: Sincronización de Calendario Real
+**Título:** Como jugador, las estaciones se sincronizan con las fechas reales del hemisferio sur (Valle del Elqui)  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] GameEvents.OnGameTimeChanged se dispara cuando cambia la estación
-- [ ] estacionActual se actualiza a la nueva estación
-- [ ] ActivarEventosEstacionales() se llama automáticamente
-- [ ] Se activan eventos específicos por estación (Festival de Flores/Verano/Cosecha/Invierno)
-- [ ] CheckCH15Progress() se verifica después del cambio
+- ✅ `SincronizarEstacionConFechaReal()` mapea el mes y día actual de `System.DateTime.Now`
+- ✅ Verano: 21 de Diciembre a 20 de Marzo
+- ✅ Otoño: 21 de Marzo a 20 de Junio
+- ✅ Invierno: 21 de Junio a 20 de Septiembre
+- ✅ Primavera: 21 de Septiembre a 20 de Diciembre
+- ✅ Activa automáticamente los eventos de la estación calculada
 
-## Historia 3: Activar Evento Estacional
-**Título:** Como jugador, se activan eventos según la estación actual  
+## Historia 3: Cambio de Estación Dinámico y Activación de Eventos
+**Título:** Como jugador, los cambios de estación activan eventos temáticos con recompensas en CLP  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] switch(estacionActual) maneja las 4 estaciones: Primavera, Verano, Otoño, Invierno
-- [ ] Cada estación activa su evento correspondiente con nombre y recompensa de oro
-- [ ] Festival de Flores (Primavera): evento "Festival de Flores", recompensa 100 CLP
-- [ ] Fiesta de Mediodía (Verano): evento "Fiesta de Mediodía", recompensa 150 CLP
-- [ ] Cosecha de Otoño (Otoño): evento "Cosecha de Otoño", recompensa 200 CLP
-- [ ] Festival de Invierno (Invierno): evento "Festival de Invierno", recompensa 250 CLP
+- ✅ `OnGameTimeChanged(EstaciónActual nuevaEstación)` recibe notificación y actualiza `estacionActual`
+- ✅ `ActivarEventosEstacionales()` despacha por switch según `estacionActual`:
+  * Primavera: "Festival de Flores", recompensa 100 CLP
+  * Verano: "Fiesta de Mediodía", recompensa 150 CLP
+  * Otoño: "Cosecha de Otoño", recompensa 200 CLP
+  * Invierno: "Festival de Invierno", recompensa 250 CLP
+- ✅ Llama a `CheckCH15Progress()`
 
-## Historia 4: Historial de Eventos
-**Título:** Como jugador, puedo ver el historial de eventos activados  
+## Historia 4: Historial de Eventos Estacionales
+**Título:** Como sistema, el historial de eventos se persiste y mantiene un tamaño controlado  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] historialEventos mantiene registro de todos los eventos activados
-- [ ] Lista limitada a últimos 20 eventos (remueve el más antiguo si excede)
-- [ ] Cada entrada tiene: fechaActivacion, estacion, eventoNombre, completado, recompensaOro
-- [ ] Se pueden ver eventos pasados y sus recompensas
+- ✅ `ActivarEvento(string eventoNombre, int recompensaOro)` crea `EventoEstacionalHistorial`
+- ✅ Guarda: `fechaActivacion`, `estacion`, `eventoNombre`, `completado = false`, `recompensaOro`
+- ✅ Límite suave de 20 eventos: `if (historialEventos.Count > 20) historialEventos.RemoveAt(0)`
+- ✅ Persiste `estacionActual`, `eventosEstacionalesActivados` e `historialEventos` en el save
 
 ## Historia 5: Desbloqueo del Capítulo 15
 **Título:** Como jugador, sé cuándo el Capítulo 15 se desbloquea  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] ch15Unlocked se pone en true cuando se activan las 4 estaciones
-- [ ] save.ch15Unlocked = true se guarda correctamente
-- [ ] ChapterUnlockedEvents.Trigger("CH15", "Eventos Estacionales") se dispara
-- [ ] Condición: eventosEstacionalesActivados >= totalEstacionesAño (4) y !ch15Unlocked
+- ✅ `CheckCH15Progress()` evalúa condición: `eventosEstacionalesActivados >= totalEstacionesAño && !ch15Unlocked`
+- ✅ Al cumplirse: `ch15Unlocked = true`
+- ✅ Guarda `ch15Unlocked = true` en el save
+- ✅ Dispara evento: `ChapterUnlockedEvents.Trigger("CH15", "Eventos Estacionales")`
+- ✅ Debug log: `"[Chapter15_EventosEstacionales] CH15 desbloqueado: Eventos de las 4 estaciones activados"`
 
-## Historia 6: Cargar Juego Guardado
-**Título:** Como jugador, mi partida guardada carga el estado de eventos estacionales  
+## Historia 6: Progreso Ponderado del Capítulo (0-100)
+**Título:** Como jugador, el porcentaje de avance refleja eventos activados, completados y estación  
 **Prioridad:** Alta  
 **Criterios de Aceptación:**
-- [ ] Al cargar save, estacionActual = save.estacionActual ?? EstaciónActual.Primavera
-- [ ] eventosEstacionalesActivados = save.eventosEstacionalesActivados ?? 0
-- [ ] historialEventos = save.historialEventos ?? nuevo List<EventoEstacionalHistorial>()
-- [ ] ch15Unlocked = save.ch15Unlocked ?? false
-- [ ] Todos los valores de eventos se restauran correctamente
+- ✅ `GetProgress()` retorna valor entre 0 y 100
+- ✅ Eventos activados (50% ponderado): `50f * eventosEstacionalesActivados / totalEstacionesAño` (máx 50% a 4 estaciones)
+- ✅ Porcentaje completados (30% ponderado): `30f * eventosCompletados / historialEventos.Count`
+- ✅ Estación actual (20% ponderado): `20f * (int)estacionActual / 3f`
 
-## Historia 7: Completar Evento
-**Título:** Como jugador, puedo completar un evento activado  
+## Historia 7: Limpieza de Eventos en OnDestroy
+**Título:** Como sistema, los eventos de tiempo se desuscriben al destruir el componente  
 **Prioridad:** Media  
 **Criterios de Aceptación:**
-- [ ] Método CompletarEvento(nombreEvento) busca en historialEventos
-- [ ] Marca evento.completado = true si encuentra evento no completado con ese nombre
-- [ ] Debug.Log: "[Chapter15_EventosEstacionales] Evento completado: {nombreEvento}"
-- [ ] CheckCH15Progress() se verifica después de completar
+- ✅ `OnDestroy()` desuscribe `GameEvents.OnGameTimeChanged -= OnGameTimeChanged`
+- ✅ Sin fugas de memoria
 
-## Historia 8: Referencia CampaignContract
-**Título:** Como jugador, campaignContract se asigna correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] campaignContract field existe y es público
-- [ ] Puede ser asignado en Inspector de Unity
-- [ ] Opcional: FindObjectOfType<CampaignContract>() si no está asignado
-
-## Historia 9: Eventos de Inicialización
-**Título:** Como sistema, GameEvents se suscribe a eventos en Initialize()  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Suscripción a GameEvents.OnGameTimeChanged en Initialize()
-- [ ] No hay suscripciones duplicadas (verifica `if` antes de suscribir)
-- [ ] OnDestroy desuscribe eventos
-
-## Historia 10: OnDestroy Limpieza
-**Título:** Como sistema, OnDestroy limpia referencias correctamente  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] OnDesuscribe GameEvents.OnGameTimeChanged
-- [ ] historialEventos, eventosEstacionalesActivados limpieza
-- [ ] Sin memory leaks de eventos
-
-## Historia 11: Progreso Ponderado CH15
-**Título:** Como jugador, el progreso CH15 se calcula correctamente  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] GetProgress() retorna valor 0-100
-- [ ] Cálculo basado en eventosEstacionalesActivados, totalEstacionesAño, historialEventos
-- [ ] Fórmula: (eventosActivados / totalEstacionesAño) * 100, clampeado 0-100
-- [ ] Consistente con patrón universal de capítulos (50/30/20 distribución)
-
-## Historia 12: Build y Compilación
-**Título:** Como desarrollador, el capítulo 15 compila sin errores  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] C# compilation sin errores en Chapter15_EventosEstacionales.cs
-- [ ] No hay referencias faltantes a VillaDelChef.* namespaces
-- [ ] Build pasa correctamente
-
-## Historia 13: Integración con Economía
-**Título:** Como jugador, eventos otorgan oro en EconomyManager  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Cuando se activa un evento, economyManager.AddCoins(recompensaOro) se llama
-- [ ] Oro agregado en formato CLP ($XX pesos)
-- [ ] Formato consistente con ChileanCurrency.Format()
-
-## Historia 14: Integración con Progresión
-**Título:** Como jugador, eventos integran con sistema de nivelación  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Eventos estacionales pueden otorgar experiencia extra hacia nivel
-- [ ] Completar eventos contribuye a progresión general
-- [ ] No hay conflicto entre sistema de eventos y progresión de niveles
-
-## Historia 15: Validación de Estaciones
-**Título:** Como sistema, validación de estaciones del año  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] EstaciónActual solo puede ser: Primavera, Verano, Otoño, Invierno
-- [ ] Valores inválidos se clampean o manejan gracefully
-- [ ] UI muestra estación actual correctamente
-
-## Historia 16: Frecuencia de Eventos
-**Título:** Como jugador, la frecuencia de eventos es configurable  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] totalEstacionesAño es configurable (default: 4)
-- [ ] Puede ajustarse a 2, 3 o 6 estaciones según necesidad
-- [ ] El progreso se adapta automáticamente al número total
-
-## Historia 17: Formato de Fecha
-**Título:** Como jugador, las fechas de evento tienen formato consistente  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] fechaActivacion formateado como "dd/MM/yyyy HH:mm"
-- [ ] Las fechas son consistentes en todo el historial
-- [ ] Formato locale-aware opcional
-
-## Historia 18: Evento Repetido
-**Título:** Como jugador, si se activa el mismo evento dos veces, se acumula  
-**Prioridad:** Baja  
-**Criterios de Aceptación:**
-- [ ] Si se activa "Festival de Flores" dos veces, eventosEstacionalesActivados incrementa en 2
-- [ ] historialEventos tiene ambas entradas (aunque sean el mismo nombre)
-- [ ] completado = false para ambos hasta que se completen por separado
-
-## Historia 19: Integración con Misiones
-**Título:** Como jugador, eventos estacionales integran con sistema de misiones  
-**Prioridad:** Media  
-**Criterios de Aceptación:**
-- [ ] Misiones pueden requerir activar ciertos eventos estacionales
-- [ ] Progreso de misión contribuye a completado general
-- [ ] Desbloqueo de misiones depende de eventos activados
-
-## Historia 20: Validación Cruzada
-**Título:** Como desarrollador, capítulo 15 coherente con patrón universal  
-**Prioridad:** Alta  
-**Criterios de Aceptación:**
-- [ ] Tiene CampaignContract field
-- [ ] Tiene Initialize() patrón
-- [ ] Tiene CheckCH15Progress() verificación
-- [ ] Tiene GetProgress() cálculo ponderado
-- [ ] Tiene ChapterUnlockedEvents.Trigger() en desbloqueo
-- [ ] Tiene OnDestroy() cleanup
-- [ ] Ubicación: Assets/_Projet/Scripts/Narrative/Chapter15_EventosEstacionales.cs
+---
+*Verificado contra código fuente real de `Chapter15_EventosEstacionales.cs`*

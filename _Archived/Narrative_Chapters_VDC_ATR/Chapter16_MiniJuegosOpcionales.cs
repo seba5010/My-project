@@ -192,6 +192,37 @@ namespace VillaDelChef.Narrative
         }
 
         /// <summary>
+        /// Ejecuta un Quick Time Event (QTE) táctil para cocina de alta calidad.
+        /// Si se acierta en la ventana de tiempo/precisión óptima, otorga calidad "Estrella Dorada".
+        /// </summary>
+        /// <param name="precisionTactil">Precisión del gesto táctil (0.0f a 1.0f)</param>
+        /// <returns>True si obtiene Estrella Dorada</returns>
+        public bool EjecutarQTECocinaTactil(float precisionTactil)
+        {
+            totalMiniJuegosJugados++;
+            bool estrellaDorada = precisionTactil >= 0.85f;
+            if (estrellaDorada)
+            {
+                totalMiniJuegosGanados++;
+                Debug.Log("[Chapter16_MiniJuegosOpcionales] ¡QTE Perfecto! Calidad Estrella Dorada obtenida.");
+            }
+            else
+            {
+                Debug.Log("[Chapter16_MiniJuegosOpcionales] QTE completado con calidad estándar.");
+            }
+
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null)
+            {
+                save.totalMiniJuegosJugados = totalMiniJuegosJugados;
+                save.totalMiniJuegosGanados = totalMiniJuegosGanados;
+            }
+
+            CheckCH16Progress();
+            return estrellaDorada;
+        }
+
+        /// <summary>
         /// Verifica y avanza el progreso CH16.
         /// </summary>
         private void CheckCH16Progress()

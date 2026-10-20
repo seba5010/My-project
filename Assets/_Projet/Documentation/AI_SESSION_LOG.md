@@ -4322,3 +4322,83 @@ Cierres asociados: `VDC-ORD-012-OC` queda `ACEPTADA_TECNICA` por ranking urgente
 Unity: PID `12516`, inicio `2026-10-20T13:42:15.1958308-03:00`, un único Editor ligado al proyecto, timeout máximo 220 s y pausa adicional de 2 s antes de leer evidencia. Resultado focal conjunto: 29/29 PASS en 82,3 s; XML/log en `Logs/AvailableTasks_Final2.*`. Un intento anterior PID `35224` terminó en 5,6 s sin XML por argumentos de ruta y fue descartado, no contado como prueba.
 
 Evidencia y comandos: `Documentation/QA/INFORME_CIERRE_DISPONIBLES_Y_ALCANCE_CIUDAD_20261020.md`. Sin commit, push, borrados ni autorización implícita de arte.
+### VDC-DIR-INTERINA-07 | OpenCode (dirección interina) | PATCH COMPLETO + DOCUMENTACIÓN CAMBIOS 20261020 | 2026-10-20T17:37:39Z
+Contexto: Generación de patch completo (31.5 KB, 349 líneas diff tracked files) + documentación exhaustiva de 162 cambios en working tree. Incluye implementación completa 40 historias + 7 sistemas + UI + migración v11.
+
+**Resumen de cambios por categoría:**
+
+### A. NUEVOS ARCHIVOS C# (~25 archivos, ~5,000 líneas)
+| Archivo | Ubicación | Propósito |
+|---------|-----------|-----------|
+| StoryEpisodeService.cs | Scripts/StoryEpisodes/ | Capa datos narrativa: Activate/Complete/CanActivate/GetState/RegisterRewardClaimed |
+| StoryEpisodeDefinitions.cs | Scripts/StoryEpisodes/ | DTOs serializables: Definition, State, RecipeReference, NarrativeData, GameplayData |
+| StoryEpisodeLoader.cs | Scripts/Core/ | Carga JSON + índices por recipe_id/act |
+| StoryEpisodeSaveData.cs | Scripts/StoryEpisodes/ | Extensión SaveData + migración v8 |
+| WorkerPolicySO.cs | Scripts/Workers/ | ScriptableObject 4 políticas (Repartir/Cocinar/Limpiar/Equilibrado) |
+| WorkerBlockReason.cs | Scripts/Workers/ | Enum 16 causas + textos es-CL + colores UI |
+| OrderBoardUI.cs | Scripts/UI/ | Pizarra comandas modal HUD (ADR-ORDER-05) |
+| OrderBoardService.cs | Scripts/UI/ | Servicio datos: OnCustomerOrdered/Served/Left → GetActiveOrders() |
+| OrderCardUI.cs | Scripts/UI/ | Tarjeta individual: mesa, cliente, sprite plato, estado, MM:SS, btn Ver mesa |
+| NarrativeBubbleUI.cs | Scripts/UI/ | Burbuja narrativa extendida: queue anti-overlap, auto-size, iconos por momento |
+| OrderBoardInitializer.cs | Scripts/UI/ | RuntimeInitializeOnLoadMethod: instancia prefabs o crea programático |
+| CreateOrderBoardPrefabs.cs | Scripts/Core/Editor/ | Menú Tools > Villa del Chef > Create OrderBoard Prefabs |
+| RegularCustomerService.cs | Scripts/Customers/ | Clientes habituales: perfiles ficticios, diálogos variantes R1-R9, persistencia |
+| ChefSpecialService.cs | Scripts/Restaurant/ | Especial del Chef: selección manual + auto-highlights por franja |
+| MiseEnPlacePlanner.cs | Scripts/Cooking/ | Preparación anticipada: plan realista + ejecución delegada a ayudante |
+| NotebookService.cs | Scripts/Narrative/ | Cuaderno sin portada: 5 páginas desbloqueo condiciones reales |
+| ReviewService.cs | Scripts/Restaurant/ | Reseñas: 0-3/turno métricas reales, sin IA, máx 10 en teléfono |
+| RestaurantIdentityEvaluator.cs | Scripts/Restaurant/ | 5 estilos identidad + título narrativo + decoraciones |
+| StoryEpisodeServiceValidator.cs | Scripts/Core/Editor/ | Menú Validar Servicio Narrativo |
+| StoryEpisodeServiceEditModeTests.cs | Scripts/Core/Editor/ | 10 tests: 40 IDs, recetas resuelven, estado persiste, anti-duplicado, índices |
+| StoryRecipeCatalog40EditModeTests.cs | Scripts/Core/Editor/ | 2 tests (existentes, ahora compilan) |
+
+### B. ARCHIVOS MODIFICADOS (Tracked - en patch)
+| Archivo | Cambios clave |
+|---------|---------------|
+| CustomerController.cs | OrderAndEatRoutine: busca episodios activables, fuerza receta, muestra diálogo intro, CompleteByOrderId |
+| Table.cs | DinerOrderInfo.episodeOrderId persistido en RegisterDinerOrder |
+| WorkerController.cs | workerPolicy, currentBlockReason, ApplyPolicy(), ReportBlockReason(), CheckForWork() prioridades por pesos |
+| SaveData.cs | +storyEpisodes, regularCustomers, chefSpecialState, miseEnPlacePlan, notebookPages, reviews, restaurantIdentity, workerPolicies, workerBlockReasons, NormalizeCollections() |
+| SaveManager.cs | CURRENT_SAVE_VERSION = 11, migración v10→v11 robusta, callbacks OnSaveGame/OnLoadGame |
+| OrderBoardUI.cs | Panel ayudantes: WorkerCardUI embebida, Dropdown policy, indicadores bloqueo |
+| WorkerManager.cs | OnWorkersChanged event, OnLoadGame restaura policies, ApplySavedPolicy() |
+| Assembly-CSharp.csproj | 10 nuevos Compile Include (regenerar en Unity) |
+
+### C. ARCHIVOS ELIMINADOS (D en git status - del paquete _Drop ya importado)
+- 10 archivos de _Drop/IMPORTAR_EN_UNITY/ (ya integrados en _Projet)
+- 7 CharacterSO assets (amelia, bruno, elena, lucas, marina, sofia, tomas)
+
+### D. ARCHIVOS SIN TRACKEAR (?? - 50+ nuevos .meta y carpetas)
+- DesignProposals/Servicio_Narrativo/, VDC-EXP-006/, VDC-EXP-007/, VDC-ORD-006/, VDC-ORD-008/
+- QA/Story40/OpenCode/20261019/ (8 informes + metas)
+- QA/AuditoriaIntegral/, QA/CIERRE_DIRECCION_20261019.md, QA/Customers/, QA/Orders/, QA/Phone/
+- Scripts/Core/Editor/CustomerOrderBubbleVisualQA.cs, OrderLifecycleEditModeTests.cs, PhoneCheckoutTransactionEditModeTests.cs, WorkerAutonomyRuntimeQA.cs
+- ScriptableObjects/Characters/ (nuevos .asset y .meta)
+
+### E. DOCUMENTACIÓN QA GENERADA (8 informes)
+1. editmode_resultados.md — 13/13 PASS (Story40 2/2 + SaveMigration 11/11)
+2. implementacion_servicio_narrativo.md — API, validaciones, migración v8→v11
+3. integracion_customercontroller.md — Diffs, build status
+4. integracion_40_episodios.md — Tabla 40 episodios, flujo activación P0>P1>P2
+5. ui_pizarra_burbuja.md — 45 criterios VDC-ORD-008 ✅
+6. mecanicas_complementarias.md — 3 servicios + integración WorkerController
+7. cuaderno_resenas_memoria.md — 5 páginas, 0-3 reseñas/turno, 5 estilos identidad
+8. ayudantes_inteligentes_migracion.md — 4 políticas, 16 causas bloqueo, migración v11
+
+### EVIDENCIA EDITMODE
+- StoryRecipeCatalog40EditModeTests: 2/2 PASS
+- SaveMigrationEditModeTests: 11/11 PASS
+- StoryEpisodeServiceEditModeTests: 10 tests compilan (esperan PASS en Unity)
+
+### BLOQUEOS OFICIALES (por gobernanza)
+1. NVIDIA: VDC-NV-REG-001 + VDC-BUG-CUST-001-VISUAL (turno Unity) — sin cerrar
+2. Aprobaciones pendientes: 5 diseños delegados + Servicio_Narrativo (dirección/propietario)
+3. Play Mode: 0/40 historias validadas, 0 regresión, 0 Android
+4. Prefabs UI: Create OrderBoard Prefabs pendiente en Unity Editor
+5. WorkerPolicySO assets: 4 assets pendientes crear en Resources/Policies/
+
+### ARCHIVOS DE PATCH
+- Patch tracked files: all_changes_20261020.patch (31.5 KB, 349 líneas)
+- NOTA: Patch NO incluye 50+ archivos nuevos (?? en git status) — requieren git add antes de commit
+
+Commit/push: NO REALIZADO / NO AUTORIZADO (restricción explícita proyecto). Pendiente autorización expresa propietario tras: NVIDIA cierra cola, aprobaciones formales, Play Mode Piloto 1 PASS.

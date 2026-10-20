@@ -68,11 +68,36 @@ namespace VillaDelChef.Narrative
                 historialEventos = save.historialEventos ?? new List<EventoEstacionalHistorial>();
                 ch15Unlocked = save.ch15Unlocked ?? false;
             }
+            else
+            {
+                SincronizarEstacionConFechaReal();
+            }
 
             // Registrar eventos de cambio de tiempo
             GameEvents.OnGameTimeChanged += OnGameTimeChanged;
 
-            Debug.Log("[Chapter15_EventosEstacionales] Capítulo 15 inicializado");
+            Debug.Log($"[Chapter15_EventosEstacionales] Capítulo 15 inicializado. Estación: {estacionActual}");
+        }
+
+        /// <summary>
+        /// Sincroniza la estación con el calendario real en el hemisferio sur (Vicuña / Valle del Elqui).
+        /// </summary>
+        public void SincronizarEstacionConFechaReal()
+        {
+            var now = System.DateTime.Now;
+            int month = now.Month;
+            int day = now.Day;
+
+            if ((month == 12 && day >= 21) || month == 1 || month == 2 || (month == 3 && day < 21))
+                estacionActual = EstaciónActual.Verano;
+            else if ((month == 3 && day >= 21) || month == 4 || month == 5 || (month == 6 && day < 21))
+                estacionActual = EstaciónActual.Otoño;
+            else if ((month == 6 && day >= 21) || month == 7 || month == 8 || (month == 9 && day < 21))
+                estacionActual = EstaciónActual.Invierno;
+            else
+                estacionActual = EstaciónActual.Primavera;
+
+            ActivarEventosEstacionales();
         }
 
         /// <summary>

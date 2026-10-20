@@ -68,6 +68,33 @@ namespace VillaDelChef.Narrative
             Debug.Log("[Chapter23_AudioCompleto] Capítulo 23 inicializado");
         }
 
+        [Tooltip("Lista de pistas de música ambiental disponibles")]
+        public List<string> playlistAmbiental = new List<string>
+        {
+            "track_cozy_morning_elqui",
+            "track_restaurant_bustle",
+            "track_vicuna_afternoon",
+            "track_sunset_valle",
+            "track_night_under_stars"
+        };
+
+        /// <summary>
+        /// Reproduce la siguiente pista de la playlist ambiental conectada a AudioManager.
+        /// </summary>
+        public void ReproducirSiguientePistaAmbiental()
+        {
+            if (playlistAmbiental.Count == 0) return;
+            int index = totalPistasMusica % playlistAmbiental.Count;
+            string pista = playlistAmbiental[index];
+            ReproducirMusica(pista, volumenMusica);
+
+            var audioMgr = VillaDelChef.Managers.AudioManager.Instance;
+            if (audioMgr != null)
+            {
+                audioMgr.SetMusicVolume(volumenMusica);
+            }
+        }
+
         /// <summary>
         /// Reproduce una pista de música.
         /// </summary>
