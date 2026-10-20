@@ -11,501 +11,387 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
   m_Name: andres_arica_sprite_profile
+  m_EditorClassIdentifier: 
   characterID: andres_arica
   sourceTexture: {fileID: 0}
   sourceWidth: 608
   sourceHeight: 1920
-  frameCount: 40
   frameRects:
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 0
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 0
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 0
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 0
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 192
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 192
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 192
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 192
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 384
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 384
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 384
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 384
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 576
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 576
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 576
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 576
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 768
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 768
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 768
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 768
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 960
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 960
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 960
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 960
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 1152
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 1152
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 1152
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 1152
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 1344
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 1344
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 1344
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 1344
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 1536
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 1536
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 1536
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 1536
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 0
+  - x: 0
     y: 1728
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 152
+  - x: 152
     y: 1728
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 304
+  - x: 304
     y: 1728
     width: 152
     height: 192
-  - serializedVersion: 2
-    x: 456
+  - x: 456
     y: 1728
     width: 152
     height: 192
   frameContentBounds:
-  - serializedVersion: 2
-    x: 39
+  - x: 39
     y: 49
     width: 73
     height: 135
-  - serializedVersion: 2
-    x: 42
+  - x: 42
     y: 48
     width: 68
     height: 136
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 48
     width: 71
     height: 136
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 49
     width: 71
     height: 135
-  - serializedVersion: 2
-    x: 37
+  - x: 37
     y: 47
     width: 78
     height: 137
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 46
     width: 71
     height: 138
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 47
     width: 72
     height: 137
-  - serializedVersion: 2
-    x: 37
+  - x: 37
     y: 46
     width: 77
     height: 138
-  - serializedVersion: 2
-    x: 42
+  - x: 42
     y: 50
     width: 67
     height: 134
-  - serializedVersion: 2
-    x: 41
+  - x: 41
     y: 50
     width: 69
     height: 134
-  - serializedVersion: 2
-    x: 39
+  - x: 39
     y: 50
     width: 74
     height: 134
-  - serializedVersion: 2
-    x: 41
+  - x: 41
     y: 50
     width: 69
     height: 134
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 49
     width: 71
     height: 135
-  - serializedVersion: 2
-    x: 39
+  - x: 39
     y: 48
     width: 74
     height: 136
-  - serializedVersion: 2
-    x: 37
+  - x: 37
     y: 48
     width: 78
     height: 136
-  - serializedVersion: 2
-    x: 41
+  - x: 41
     y: 49
     width: 69
     height: 135
-  - serializedVersion: 2
-    x: 36
+  - x: 36
     y: 52
     width: 80
     height: 132
-  - serializedVersion: 2
-    x: 34
+  - x: 34
     y: 52
     width: 84
     height: 132
-  - serializedVersion: 2
-    x: 34
+  - x: 34
     y: 51
     width: 83
     height: 133
-  - serializedVersion: 2
-    x: 36
+  - x: 36
     y: 52
     width: 80
     height: 132
-  - serializedVersion: 2
-    x: 38
+  - x: 38
     y: 48
     width: 76
     height: 136
-  - serializedVersion: 2
-    x: 32
+  - x: 32
     y: 50
     width: 87
     height: 134
-  - serializedVersion: 2
-    x: 38
+  - x: 38
     y: 51
     width: 76
     height: 133
-  - serializedVersion: 2
-    x: 36
+  - x: 36
     y: 51
     width: 79
     height: 133
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 46
     width: 72
     height: 138
-  - serializedVersion: 2
-    x: 43
+  - x: 43
     y: 47
     width: 65
     height: 137
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 49
     width: 72
     height: 135
-  - serializedVersion: 2
-    x: 41
+  - x: 41
     y: 47
     width: 70
     height: 137
-  - serializedVersion: 2
-    x: 39
+  - x: 39
     y: 43
     width: 73
     height: 141
-  - serializedVersion: 2
-    x: 32
+  - x: 32
     y: 72
     width: 88
     height: 112
-  - serializedVersion: 2
-    x: 35
+  - x: 35
     y: 47
     width: 81
     height: 137
-  - serializedVersion: 2
-    x: 38
+  - x: 38
     y: 42
     width: 76
     height: 142
-  - serializedVersion: 2
-    x: 40
+  - x: 40
     y: 39
     width: 72
     height: 145
-  - serializedVersion: 2
-    x: 25
+  - x: 25
     y: 34
     width: 101
     height: 150
-  - serializedVersion: 2
-    x: 19
+  - x: 19
     y: 33
     width: 114
     height: 151
-  - serializedVersion: 2
-    x: 22
+  - x: 22
     y: 37
     width: 108
     height: 147
-  - serializedVersion: 2
-    x: 15
+  - x: 15
     y: 11
     width: 122
     height: 173
-  - serializedVersion: 2
-    x: 9
+  - x: 9
     y: 12
     width: 133
     height: 172
-  - serializedVersion: 2
-    x: 11
+  - x: 11
     y: 9
     width: 129
     height: 175
-  - serializedVersion: 2
-    x: 12
+  - x: 12
     y: 9
     width: 127
     height: 175
   frameOffsets:
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
-  - x: 0
-    y: 0
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
   normalizedCanvasWidth: 152
   normalizedCanvasHeight: 192
-  globalVisualOffset: {x: 0, y: 0}
+  rowCuts: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
+  columnCuts: 0000000000000000000000000000000000000000i
   bodyReferenceHeight: 135
   bodyReferenceWidth: 75
   baselineY: 8
   visualScaleCorrection: 1
+  globalVisualOffset: {x: 0, y: 0}
   validationStatus: 0
   ambientEligible: 1
+  walkDownSequence: 
+  walkUpSequence: 
+  walkLeftSequence: 
+  walkRightSequence: 
   manualOverrides: []

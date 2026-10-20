@@ -93,7 +93,6 @@ namespace VillaDelChef.Customers
         public static RegularCustomerService Instance { get; private set; }
 
         private Dictionary<string, RegularCustomerProfile> _profiles = new Dictionary<string, RegularCustomerProfile>();
-        private bool _hydrated = false;
 
         private void Awake()
         {
@@ -144,7 +143,6 @@ namespace VillaDelChef.Customers
         private void HydrateFromSave()
         {
             _profiles.Clear();
-            _hydrated = true;
 
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null && save.regularCustomers != null)

@@ -1,0 +1,483 @@
+fileFormatVersion: 2
+guid: 7175e32f45222e94a9e1f97a92df183b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4884281135497954303
+    second: camilo_frames_50_55_source_0
+  - first:
+      213: -2793859520138778093
+    second: camilo_frames_50_55_source_1
+  - first:
+      213: -417935278599047040
+    second: camilo_frames_50_55_source_2
+  - first:
+      213: -313989199629185339
+    second: camilo_frames_50_55_source_3
+  - first:
+      213: 3241233550719290817
+    second: camilo_frames_50_55_source_4
+  - first:
+      213: -349458814480844210
+    second: camilo_frames_50_55_source_5
+  - first:
+      213: 6933948116113076786
+    second: camilo_frames_50_55_source_6
+  - first:
+      213: 475466335490269717
+    second: camilo_frames_50_55_source_7
+  - first:
+      213: -4390341030400554737
+    second: camilo_frames_50_55_source_8
+  - first:
+      213: 781873039191769883
+    second: camilo_frames_50_55_source_9
+  - first:
+      213: 2983891579260845193
+    second: camilo_frames_50_55_source_10
+  - first:
+      213: 5724988945729578099
+    second: camilo_frames_50_55_source_11
+  - first:
+      213: -4663375244744405911
+    second: camilo_frames_50_55_source_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_0
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 81
+        width: 285
+        height: 621
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10cb08f6f2c873cb0800000000000000
+      internalID: -4884281135497954303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_1
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 620
+        width: 174
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ae8c5a1973a39d0800000000000000
+      internalID: -2793859520138778093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_2
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 683
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088fff31412333af0800000000000000
+      internalID: -417935278599047040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_3
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 87
+        width: 333
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce0bcc8c7c74abf0800000000000000
+      internalID: -313989199629185339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_4
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 87
+        width: 262
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd83b8ddbc2bfc20800000000000000
+      internalID: 3241233550719290817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_5
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 87
+        width: 347
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a7d3b4f09762bf0800000000000000
+      internalID: -349458814480844210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_6
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 627
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232b8efe2155a3060800000000000000
+      internalID: 6933948116113076786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_7
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 87
+        width: 325
+        height: 535
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512ed8dec12399600800000000000000
+      internalID: 475466335490269717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_8
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 81
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09072808106213c0800000000000000
+      internalID: -4390341030400554737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_9
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 81
+        width: 347
+        height: 522
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b130b78f265c9da00800000000000000
+      internalID: 781873039191769883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_10
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 87
+        width: 67
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c3f1ef499e86920800000000000000
+      internalID: 2983891579260845193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_11
+      rect:
+        serializedVersion: 2
+        x: 1919
+        y: 85
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374ef352d1f337f40800000000000000
+      internalID: 5724988945729578099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: camilo_frames_50_55_source_12
+      rect:
+        serializedVersion: 2
+        x: 1942
+        y: 81
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96cc8aa2cec584fb0800000000000000
+      internalID: -4663375244744405911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      camilo_frames_50_55_source_0: -4884281135497954303
+      camilo_frames_50_55_source_1: -2793859520138778093
+      camilo_frames_50_55_source_10: 2983891579260845193
+      camilo_frames_50_55_source_11: 5724988945729578099
+      camilo_frames_50_55_source_12: -4663375244744405911
+      camilo_frames_50_55_source_2: -417935278599047040
+      camilo_frames_50_55_source_3: -313989199629185339
+      camilo_frames_50_55_source_4: 3241233550719290817
+      camilo_frames_50_55_source_5: -349458814480844210
+      camilo_frames_50_55_source_6: 6933948116113076786
+      camilo_frames_50_55_source_7: 475466335490269717
+      camilo_frames_50_55_source_8: -4390341030400554737
+      camilo_frames_50_55_source_9: 781873039191769883
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

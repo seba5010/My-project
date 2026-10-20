@@ -67,58 +67,72 @@ MonoBehaviour:
   customActionSequences:
   - action: 1
     direction: 0
+    outfit: 0
     frameIndices: 00000000010000000200000003000000i
     isValid: 1
   - action: 1
     direction: 1
+    outfit: 0
     frameIndices: 04000000050000000600000007000000i
     isValid: 1
   - action: 1
     direction: 2
+    outfit: 0
     frameIndices: 08000000090000000a0000000b000000i
     isValid: 1
   - action: 1
     direction: 3
+    outfit: 0
     frameIndices: 0c0000000d0000000e0000000f000000i
     isValid: 1
   - action: 0
     direction: 0
+    outfit: 0
     frameIndices: 00000000i
     isValid: 1
   - action: 0
     direction: 1
+    outfit: 0
     frameIndices: 05000000i
     isValid: 1
   - action: 0
     direction: 2
+    outfit: 0
     frameIndices: 08000000i
     isValid: 1
   - action: 0
     direction: 3
+    outfit: 0
     frameIndices: 0c000000i
     isValid: 1
   - action: 2
     direction: 0
+    outfit: 0
     frameIndices: 10000000110000001200000013000000i
     isValid: 1
   - action: 2
     direction: 1
+    outfit: 0
     frameIndices: 14000000150000001600000017000000i
     isValid: 1
   - action: 3
     direction: 0
+    outfit: 0
     frameIndices: 18000000190000001a0000001b000000i
     isValid: 1
   - action: 4
     direction: 0
+    outfit: 0
     frameIndices: 1c0000001d0000001e0000001f000000i
     isValid: 1
   - action: 5
     direction: 0
+    outfit: 0
     frameIndices: 20000000210000002200000023000000i
     isValid: 1
   - action: 6
     direction: 0
+    outfit: 0
     frameIndices: 24000000250000002600000027000000i
     isValid: 1
   extractionProfile: {fileID: 11400000, guid: dcf96236a3c0bffe13a775935a0cc690, type: 2}
@@ -128,3 +142,11 @@ MonoBehaviour:
   description: 'Chef y amigo de la villa: Andres Arica.'
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 0
+  currentStoryChapter: 0
+  isMerchant: 0
+  merchantType: 0
+  relationshipLevel: 0
+  preferredAttitude: 0
+  relatedQuests: []
+  dialogueModifiers: {fileID: 0}

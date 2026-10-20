@@ -195,9 +195,24 @@ namespace VillaDelChef.NPC
             }
         }
 
+        /// <summary>
+        /// Una entrada es comprable si tiene precio válido y, cuando representa un
+        /// ingrediente, ese ingrediente no está descompuesto ni bloqueado. UAT-043.
+        /// </summary>
+        public bool IsCatalogEntryPurchasable(VendorItemEntry item)
+        {
+            if (item == null || item.buyPrice <= 0) return false;
+            if (!item.isInventoryItem) return true;
+
+            IngredientSO ingredient = Resources.Load<IngredientSO>($"Ingredients/{item.itemID}")
+                                      ?? Resources.Load<IngredientSO>(item.itemID);
+            return ingredient == null || ingredient.IsPurchasable;
+        }
+
         private bool TryPurchaseItemInternal(VendorItemEntry item, int amount)
         {
             if (item == null || amount <= 0 || item.buyPrice <= 0) return false;
+            if (!IsCatalogEntryPurchasable(item)) return false;
 
             EconomyManager economy = EconomyManager.Instance;
             if (economy == null)

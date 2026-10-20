@@ -58,6 +58,20 @@ namespace VillaDelChef.Customers
         public float currentPatience = 60f;
         public float maxPatience = 60f;
         public float eatingDuration = 6f;
+        [Tooltip("Margen mínimo para desplazarse, cocinar y entregar sin depender de un ayudante.")]
+        [SerializeField] private float serviceBufferSeconds = 18f;
+
+        /// <summary>
+        /// La paciencia efectiva nunca debe ser menor que el tiempo de cocción más el
+        /// desplazamiento/entrega. Evita que un cliente impaciente pida una receta de 22 s
+        /// con 30 s de paciencia y quede matemáticamente condenado (UAT-018).
+        /// </summary>
+        public static float ComputePatienceForRecipe(float basePatienceSeconds, float cookTimeSeconds, float bufferSeconds)
+        {
+            float basePatience = Mathf.Max(1f, basePatienceSeconds);
+            float required = Mathf.Max(0f, cookTimeSeconds) + Mathf.Max(0f, bufferSeconds);
+            return Mathf.Max(basePatience, required);
+        }
 
         [Header("Visual Components")]
         public SpriteRenderer characterRenderer;
@@ -480,6 +494,7 @@ namespace VillaDelChef.Customers
 
         public void OnSpawnFromPool()
         {
+            CustomerOrderDialoguePresenter.Shared.EndOrder(CustomerSessionId);
             CustomerSessionId = System.Guid.NewGuid().ToString("N");
             currentState = CustomerState.Entering;
             assignedTable = null;
@@ -517,6 +532,7 @@ namespace VillaDelChef.Customers
         public void OnReturnToPool()
         {
             StopAllCoroutines();
+            CustomerOrderDialoguePresenter.Shared.EndOrder(CustomerSessionId);
             if (assignedTable != null)
             {
                 assignedTable.CancelCustomerReservation(this);
@@ -533,6 +549,8 @@ namespace VillaDelChef.Customers
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
+            currentEpisodeOrderId = null;
+            currentEpisodeStoryId = null;
 
             // F23: Resetear pertenencia grupal y desvincular del transform de grupo
             isPartyMember = false;
@@ -762,19 +780,12 @@ namespace VillaDelChef.Customers
             }
             yield return new WaitForSeconds(2.0f);
 
-            // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Mostrar variante de diálogo de introducción para clientes habituales
-            if (!isParty && RegularCustomerService.Instance != null && characterAppearance != null)
+            if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Arrival, null, out string arrivalDialogue))
             {
-                var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
-                if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
-                {
-                    string introVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Introduction, profile);
-                    if (!string.IsNullOrEmpty(introVariant))
-                    {
-                        yield return StartCoroutine(ShowNarrativeDialogue(introVariant, 3.0f));
-                    }
-                }
+                yield return StartCoroutine(ShowNarrativeDialogue(arrivalDialogue, 3.0f));
             }
+
+            string pendingStoryOrderDialogue = null;
 
             // --- INTEGRACIÓN STORY EPISODE SERVICE ---
             // Obtener lista de recetas candidatas ordenadas por prioridad (igual que SelectDishFromMenu)
@@ -801,11 +812,7 @@ namespace VillaDelChef.Customers
                         {
                             currentEpisodeStoryId = bestEpisode.story_id;
 
-                            // Mostrar diálogo de introducción en burbuja narrativa
-                            if (!string.IsNullOrEmpty(introDialogue))
-                            {
-                                yield return StartCoroutine(ShowNarrativeDialogue(introDialogue, 4.0f));
-                            }
+                            pendingStoryOrderDialogue = introDialogue;
 
                             // El episodio define la receta objetivo - usarla como pedido forzado
                             var episodeRecipe = RecipeManager.Instance?.GetRecipeByID(bestEpisode.recipe.recipe_id);
@@ -842,6 +849,10 @@ namespace VillaDelChef.Customers
             }
 
             // 4. Waiting for Food
+            maxPatience = ComputePatienceForRecipe(
+                customerData != null ? customerData.basePatienceSeconds : 60f,
+                orderedDish != null ? orderedDish.cookTimeSeconds : 0f,
+                serviceBufferSeconds);
             currentPatience = Mathf.Max(0f, maxPatience);
             patienceTimeoutHandled = false;
             currentState = CustomerState.WaitingForFood;
@@ -849,12 +860,13 @@ namespace VillaDelChef.Customers
             RefreshOrderBubblePresentation();
             if (orderBubble != null) orderBubble.SetActive(true);
             if (patienceBar != null) patienceBar.SetActive(true);
+            if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Order, pendingStoryOrderDialogue, out string orderDialogue))
+            {
+                yield return StartCoroutine(ShowNarrativeDialogue(orderDialogue, 3.5f));
+            }
             PublishOrderEventOnce();
 
-            // Patience countdown
-            bool dialogue60Shown = false;
-            bool dialogue30Shown = false;
-            bool dialogue10Shown = false;
+            float previousPatienceRatio = 1f;
             
             while (currentState == CustomerState.WaitingForFood)
             {
@@ -877,97 +889,24 @@ namespace VillaDelChef.Customers
 
                     GameEvents.TriggerCustomerServed(this, false);
                     if (isParty && partyController != null) partyController.DisbandPartyAndLeave();
-                    else
-                    {
-                        // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Diálogo de fallo para clientes habituales
-                        if (RegularCustomerService.Instance != null && characterAppearance != null)
-                        {
-                            var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
-                            if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
-                            {
-                                string failureVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Failure, profile);
-                                if (!string.IsNullOrEmpty(failureVariant))
-                                {
-                                    yield return StartCoroutine(ShowNarrativeDialogue(failureVariant, 3.0f));
-                                }
-                            }
-                        }
-                        yield return StartCoroutine(LeaveRestaurantRoutine());
-                    }
+                    else yield return StartCoroutine(LeaveRestaurantRoutine());
                     yield break;
                 }
 
-                // --- INTEGRACIÓN STORY EPISODE SERVICE: Diálogos de preparación en umbrales de paciencia ---
-                if (!string.IsNullOrEmpty(currentEpisodeStoryId) && StoryEpisodeService.Instance != null)
+                float patienceRatio = maxPatience > 0f ? currentPatience / maxPatience : 0f;
+                if (!isParty && CustomerOrderDialoguePresenter.Shared.TryReservePatienceEvent(
+                        CustomerSessionId,
+                        previousPatienceRatio,
+                        patienceRatio,
+                        out CustomerDialogueEvent patienceEvent))
                 {
-                    float patienceRatio = currentPatience / maxPatience;
-                    
-                    if (!dialogue60Shown && patienceRatio <= 0.6f)
+                    string storyPatienceDialogue = GetStoryDialogue(patienceEvent);
+                    if (TryPresentContextualDialogue(patienceEvent, storyPatienceDialogue, out string patienceDialogue))
                     {
-                        dialogue60Shown = true;
-                        string prepDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Preparation60);
-                        if (!string.IsNullOrEmpty(prepDialogue))
-                        {
-                            StartCoroutine(ShowNarrativeDialogue(prepDialogue, 2.5f));
-                        }
-                    }
-                    else if (!dialogue30Shown && patienceRatio <= 0.3f)
-                    {
-                        dialogue30Shown = true;
-                        string prepDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Preparation30);
-                        if (!string.IsNullOrEmpty(prepDialogue))
-                        {
-                            StartCoroutine(ShowNarrativeDialogue(prepDialogue, 2.5f));
-                        }
-                    }
-                    else if (!dialogue10Shown && patienceRatio <= 0.1f)
-                    {
-                        dialogue10Shown = true;
-                        string prepDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Preparation10);
-                        if (!string.IsNullOrEmpty(prepDialogue))
-                        {
-                            StartCoroutine(ShowNarrativeDialogue(prepDialogue, 2.5f));
-                        }
+                        StartCoroutine(ShowNarrativeDialogue(patienceDialogue, 2.5f));
                     }
                 }
-
-                // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Diálogos de espera para clientes habituales (anti-repeat R1-R9)
-                if (string.IsNullOrEmpty(currentEpisodeStoryId) && RegularCustomerService.Instance != null && characterAppearance != null)
-                {
-                    var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
-                    if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
-                    {
-                        float patienceRatio = currentPatience / maxPatience;
-                        
-                        if (!dialogue60Shown && patienceRatio <= 0.6f)
-                        {
-                            dialogue60Shown = true;
-                            string prepVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Preparation60, profile);
-                            if (!string.IsNullOrEmpty(prepVariant))
-                            {
-                                StartCoroutine(ShowNarrativeDialogue(prepVariant, 2.5f));
-                            }
-                        }
-                        else if (!dialogue30Shown && patienceRatio <= 0.3f)
-                        {
-                            dialogue30Shown = true;
-                            string prepVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Preparation30, profile);
-                            if (!string.IsNullOrEmpty(prepVariant))
-                            {
-                                StartCoroutine(ShowNarrativeDialogue(prepVariant, 2.5f));
-                            }
-                        }
-                        else if (!dialogue10Shown && patienceRatio <= 0.1f)
-                        {
-                            dialogue10Shown = true;
-                            string prepVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Preparation10, profile);
-                            if (!string.IsNullOrEmpty(prepVariant))
-                            {
-                                StartCoroutine(ShowNarrativeDialogue(prepVariant, 2.5f));
-                            }
-                        }
-                    }
-                }
+                previousPatienceRatio = patienceRatio;
 
                 yield return null;
             }
@@ -1119,20 +1058,6 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerCustomerServed(this, true);
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
-            // INTEGRACIÓN REGULAR CUSTOMER SERVICE: Diálogo de éxito para clientes habituales
-            if (!isParty && RegularCustomerService.Instance != null && characterAppearance != null && satisfactionRatio > 0.5f)
-            {
-                var profile = RegularCustomerService.Instance.GetOrCreateProfile(this);
-                if (RegularCustomerService.Instance.ShouldRecognizeProfile(profile))
-                {
-                    string successVariant = RegularCustomerService.Instance.GetDialogueVariant(customerData.archetype, DialogueMoment.Success, profile);
-                    if (!string.IsNullOrEmpty(successVariant))
-                    {
-                        yield return StartCoroutine(ShowNarrativeDialogue(successVariant, 3.0f));
-                    }
-                }
-            }
-
             // 7. Leaving
             // LeaveRestaurantRoutine must observe Paying before changing state to mark the table dirty.
             if (isParty && partyController != null)
@@ -1171,6 +1096,58 @@ namespace VillaDelChef.Customers
         private void EnsureCustomerSessionId()
         {
             if (string.IsNullOrWhiteSpace(CustomerSessionId)) CustomerSessionId = System.Guid.NewGuid().ToString("N");
+        }
+
+        private bool TryPresentContextualDialogue(
+            CustomerDialogueEvent dialogueEvent,
+            string authoredStoryText,
+            out string dialogue)
+        {
+            EnsureCustomerSessionId();
+            CustomerArchetype archetype = customerData != null
+                ? customerData.archetype
+                : CustomerArchetype.Normal;
+            return CustomerOrderDialoguePresenter.Shared.TryPresent(
+                CustomerSessionId,
+                dialogueEvent,
+                archetype,
+                orderedDish != null ? orderedDish.recipeName : string.Empty,
+                orderedDish != null ? orderedDish.recipeID : string.Empty,
+                currentEpisodeStoryId,
+                authoredStoryText,
+                Time.time,
+                GetStableDialogueSeed(),
+                out dialogue);
+        }
+
+        private string GetStoryDialogue(CustomerDialogueEvent dialogueEvent)
+        {
+            if (string.IsNullOrEmpty(currentEpisodeStoryId) || StoryEpisodeService.Instance == null)
+            {
+                return string.Empty;
+            }
+
+            DialogueMoment moment = dialogueEvent switch
+            {
+                CustomerDialogueEvent.WaitingSoft => DialogueMoment.Preparation60,
+                CustomerDialogueEvent.WaitingSoft30 => DialogueMoment.Preparation30,
+                CustomerDialogueEvent.WaitingUrgent => DialogueMoment.Preparation10,
+                CustomerDialogueEvent.Served => DialogueMoment.Success,
+                CustomerDialogueEvent.LeavingAngry => DialogueMoment.Failure,
+                _ => DialogueMoment.Introduction
+            };
+            return StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, moment);
+        }
+
+        private int GetStableDialogueSeed()
+        {
+            unchecked
+            {
+                int hash = 17;
+                string value = CustomerSessionId ?? string.Empty;
+                for (int index = 0; index < value.Length; index++) hash = hash * 31 + value[index];
+                return hash;
+            }
         }
 
         private RecipeSO SelectDishFromMenu()
@@ -1416,24 +1393,19 @@ namespace VillaDelChef.Customers
             if (patienceBar != null) patienceBar.SetActive(false);
             currentState = CustomerState.Eating;
 
-            // --- INTEGRACIÓN STORY EPISODE SERVICE: Completar episodio con éxito ---
+            string storySuccessDialogue = GetStoryDialogue(CustomerDialogueEvent.Served);
             if (!string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
             {
                 StoryEpisodeService.Instance.CompleteByOrderId(currentEpisodeOrderId, true);
-                
-                // Mostrar diálogo de éxito si hay episodio activo
-                if (!string.IsNullOrEmpty(currentEpisodeStoryId))
-                {
-                    string successDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Success);
-                    if (!string.IsNullOrEmpty(successDialogue))
-                    {
-                        StartCoroutine(ShowNarrativeDialogue(successDialogue, 3.0f));
-                    }
-                }
-                
-                currentEpisodeOrderId = null;
-                currentEpisodeStoryId = null;
             }
+
+            if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Served, storySuccessDialogue, out string successDialogue))
+            {
+                StartCoroutine(ShowNarrativeDialogue(successDialogue, 3.0f));
+            }
+
+            currentEpisodeOrderId = null;
+            currentEpisodeStoryId = null;
 
             return true;
         }
@@ -1447,26 +1419,27 @@ namespace VillaDelChef.Customers
         private IEnumerator LeaveRestaurantRoutine()
         {
             bool hadEaten = (currentState == CustomerState.Paying || currentState == CustomerState.Eating);
+            bool abandonedOrder = !hadEaten && currentState == CustomerState.WaitingForFood && orderedDish != null;
+            string storyFailureDialogue = abandonedOrder
+                ? GetStoryDialogue(CustomerDialogueEvent.LeavingAngry)
+                : string.Empty;
             currentState = CustomerState.Leaving;
 
-            // --- INTEGRACIÓN STORY EPISODE SERVICE: Completar episodio con fallo si el cliente se va sin comer ---
-            if (!hadEaten && !string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
+            if (abandonedOrder && !string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
             {
                 StoryEpisodeService.Instance.CompleteByOrderId(currentEpisodeOrderId, false);
-                
-                // Mostrar diálogo de fallo si hay episodio activo
-                if (!string.IsNullOrEmpty(currentEpisodeStoryId))
-                {
-                    string failureDialogue = StoryEpisodeService.Instance.GetDialogueForMoment(currentEpisodeStoryId, DialogueMoment.Failure);
-                    if (!string.IsNullOrEmpty(failureDialogue))
-                    {
-                        yield return StartCoroutine(ShowNarrativeDialogue(failureDialogue, 3.0f));
-                    }
-                }
-                
-                currentEpisodeOrderId = null;
-                currentEpisodeStoryId = null;
             }
+
+            if (abandonedOrder && !isParty && TryPresentContextualDialogue(
+                    CustomerDialogueEvent.LeavingAngry,
+                    storyFailureDialogue,
+                    out string failureDialogue))
+            {
+                yield return StartCoroutine(ShowNarrativeDialogue(failureDialogue, 3.0f));
+            }
+
+            currentEpisodeOrderId = null;
+            currentEpisodeStoryId = null;
 
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);

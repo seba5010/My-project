@@ -558,6 +558,7 @@ MonoBehaviour:
   questListContainer: {fileID: 878968648}
   closeButton: {fileID: 1903348092}
   emptyMessageText: {fileID: 1087789708}
+  attitudeRow: {fileID: 0}
 --- !u!114 &19884002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2611,6 +2612,7 @@ MonoBehaviour:
   dishSpawnPoint: {fileID: 0}
   cookingFX: {fileID: 0}
   readyIndicator: {fileID: 0}
+  finishedDish: {fileID: 0}
 --- !u!61 &267090161
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8485,6 +8487,7 @@ Transform:
   - {fileID: 1743216404}
   - {fileID: 359003485}
   - {fileID: 215368986}
+  - {fileID: 2046498357}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &682660148
@@ -10090,6 +10093,7 @@ MonoBehaviour:
   dishSpawnPoint: {fileID: 0}
   cookingFX: {fileID: 0}
   readyIndicator: {fileID: 0}
+  finishedDish: {fileID: 0}
 --- !u!61 &792911691
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10728,6 +10732,7 @@ MonoBehaviour:
   npcRoleText: {fileID: 506695509}
   dialogueText: {fileID: 284417510}
   restockTimerText: {fileID: 483947228}
+  merchantBondText: {fileID: 0}
   itemsContainer: {fileID: 1937749544}
   itemCardPrefab: {fileID: 0}
 --- !u!114 &821375678
@@ -11298,6 +11303,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Managers.QuestManager
   allQuests: []
   activeQuests: []
+  merchantRelationships: []
+  merchantStoryChapters: []
+  playerAttitude: 0
 --- !u!114 &897401151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11334,6 +11342,9 @@ MonoBehaviour:
   minSpawnInterval: 8
   maxSpawnInterval: 18
   maxSimultaneousCustomers: 5
+  openGraceSeconds: 3
+  firstServiceWindowSeconds: 30
+  maxCustomersDuringFirstWindow: 2
   activeCustomers: []
   helperIntroCustomersRequired: 3
 --- !u!114 &897401153
@@ -15275,6 +15286,7 @@ MonoBehaviour:
   dishSpawnPoint: {fileID: 0}
   cookingFX: {fileID: 0}
   readyIndicator: {fileID: 0}
+  finishedDish: {fileID: 0}
 --- !u!61 &1146549966
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -22483,6 +22495,7 @@ MonoBehaviour:
   dishSpawnPoint: {fileID: 0}
   cookingFX: {fileID: 0}
   readyIndicator: {fileID: 0}
+  finishedDish: {fileID: 0}
 --- !u!61 &1764542021
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -24931,6 +24944,177 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &2046498356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2046498357}
+  - component: {fileID: 2046498360}
+  - component: {fileID: 2046498359}
+  - component: {fileID: 2046498358}
+  m_Layer: 0
+  m_Name: Station_Freidora Profesional
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2046498357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046498356}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.5, y: -5.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 682508662}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2046498358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046498356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0c498ccd6c2ce8438bf1e5d6a3d8ef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
+  furnitureData: {fileID: 11400000, guid: b2c3d4e5f6a708192a3b4c5d6e7f8a91, type: 2}
+  gridPosition: {x: 10, y: 4}
+  rotationDegrees: 0
+  instanceID: 
+  blocksWalkability: 1
+  playerMovable: 1
+  overrideSizeX: 1
+  overrideSizeY: 1
+  stationType: 3
+  stationData: {fileID: 11400000, guid: 702a63c9cbfedda438b78ab07d77c2f8, type: 2}
+  currentState: 0
+  currentRecipe: {fileID: 0}
+  currentCookTimer: 0
+  totalCookTime: 0
+  readyElapsed: 0
+  dishSpawnPoint: {fileID: 0}
+  cookingFX: {fileID: 0}
+  readyIndicator: {fileID: 0}
+  finishedDish: {fileID: 0}
+--- !u!61 &2046498359
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046498356}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2, y: 3}
+    newSize: {x: 2, y: 3}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2, y: 2}
+  m_EdgeRadius: 0
+--- !u!212 &2046498360
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046498356}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 7d47a2b6de305c642bc4f2a4b3bd6a7a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2, y: 3}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &2061259507
 GameObject:
   m_ObjectHideFlags: 0
@@ -25026,6 +25210,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   appearanceController: {fileID: 0}
   touchMoveInput: {x: 0, y: 0}
+  playerAttitude: 0
 --- !u!114 &2068881578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25467,6 +25652,7 @@ MonoBehaviour:
   dishSpawnPoint: {fileID: 0}
   cookingFX: {fileID: 0}
   readyIndicator: {fileID: 0}
+  finishedDish: {fileID: 0}
 --- !u!61 &2102910649
 BoxCollider2D:
   m_ObjectHideFlags: 0

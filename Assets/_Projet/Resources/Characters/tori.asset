@@ -85,10 +85,18 @@ MonoBehaviour:
   enableChibiMoldFallback: 1
   usesCustomLayout: 0
   customActionSequences: []
-  extractionProfile: {fileID: 0}
+  extractionProfile: {fileID: 11400000, guid: ce3495383338025408efdd0dcff4643d, type: 2}
   normalAnimator: {fileID: 9100000, guid: 12f05d865bbda964eb95c37f98035a65, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}
   description: Amiga querida de la villa y comensal habitual.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 0
+  currentStoryChapter: 0
+  isMerchant: 0
+  merchantType: 0
+  relationshipLevel: 0
+  preferredAttitude: 0
+  relatedQuests: []
+  dialogueModifiers: {fileID: 0}

@@ -375,10 +375,26 @@ namespace VillaDelChef.UI
 
             if (confirmPromptText != null)
             {
-                confirmPromptText.text = $"¿Elegir a <b>{selectedCharacter.displayName}</b>?\n\nEste será el protagonista de tu historia.\nNo podrás cambiarlo durante esta partida.";
+                confirmPromptText.text = GetCharacterConfirmationMessage(selectedCharacter);
             }
 
             ShowStep(3);
+        }
+
+        public static string GetCharacterConfirmationMessage(CharacterSO character)
+        {
+            if (character == null) return string.Empty;
+
+            if (UsesStreetClothesOnly(character))
+            {
+                return $"¿Elegir a <b>{character.displayName}</b>?\n\n" +
+                       "Este personaje no tiene ropa de chef. ¿Deseas continuar con su ropa de calle?\n\n" +
+                       "No podrás cambiarlo durante esta partida.";
+            }
+
+            return $"¿Elegir a <b>{character.displayName}</b>?\n\n" +
+                   "Este será el protagonista de tu historia.\n" +
+                   "No podrás cambiarlo durante esta partida.";
         }
 
         // ==========================================

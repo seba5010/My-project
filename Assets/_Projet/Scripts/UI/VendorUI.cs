@@ -543,9 +543,11 @@ namespace VillaDelChef.UI
             Text stockTxt = cardObj.transform.Find("Stock")?.GetComponent<Text>();
             Button buyBtn = cardObj.transform.Find("BuyButton")?.GetComponent<Button>();
 
+            bool purchasable = currentVendor != null && currentVendor.IsCatalogEntryPurchasable(item);
+
             if (iconImg != null && item.icon != null) iconImg.sprite = item.icon;
             if (nameTxt != null) nameTxt.text = item.displayName;
-            if (priceTxt != null) priceTxt.text = ChileanCurrency.Format(item.buyPrice);
+            if (priceTxt != null) priceTxt.text = purchasable ? ChileanCurrency.Format(item.buyPrice) : "No disponible";
 
             int stock = currentVendor.GetStock(item.itemID);
             if (stockTxt != null) stockTxt.text = $"Stock: {stock}/{item.maxStock}";
@@ -554,17 +556,19 @@ namespace VillaDelChef.UI
             {
                 bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
                 bool hasStock = stock > 0;
-                buyBtn.interactable = canAfford && hasStock;
+                buyBtn.interactable = purchasable && canAfford && hasStock;
 
                 buyBtn.onClick.RemoveAllListeners();
                 buyBtn.onClick.AddListener(() =>
                 {
-                    if (currentVendor != null && currentVendor.TryPurchaseItem(item, 1))
+                    if (purchasable && currentVendor != null && currentVendor.TryPurchaseItem(item, 1))
                     {
                         // Refresh stock display
                         int updatedStock = currentVendor.GetStock(item.itemID);
                         if (stockTxt != null) stockTxt.text = $"Stock: {updatedStock}/{item.maxStock}";
-                        buyBtn.interactable = (EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice)) && updatedStock > 0;
+                        buyBtn.interactable = purchasable &&
+                            (EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice)) &&
+                            updatedStock > 0;
                     }
                 });
             }
@@ -591,7 +595,9 @@ namespace VillaDelChef.UI
                     if (stockTxt != null) stockTxt.text = $"Stock: {stock}/{item.maxStock}";
                     if (buyBtn != null)
                     {
-                        buyBtn.interactable = (EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice)) && stock > 0;
+                        buyBtn.interactable = currentVendor.IsCatalogEntryPurchasable(item) &&
+                            (EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice)) &&
+                            stock > 0;
                     }
                 }
                 index++;

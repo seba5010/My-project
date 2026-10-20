@@ -2,6 +2,8 @@
 
 > **Advertencia de revisión — 18 de octubre de 2026:** consultar la [auditoría de candidatos actuales](QA/AUDITORIA_CANDIDATOS_ACTUALES_20261018.md). Las recomendaciones, versiones anteriores y afirmaciones de fidelidad de esta ficha no acreditan los PNG actuales de torre v3 y memorial v4; sus diferencias visuales y comparativas desincronizadas siguen pendientes de corrección. Se conserva el cuerpo histórico, sin aprobar ni integrar assets.
 
+> **Actualización CW-02 — 20 de octubre de 2026:** se entregaron como variantes nuevas `cand_torre_bauer_almenada_v4.png` y `cand_memorial_rostro_mistral_v5.png`, con comparativas sincronizadas y hashes en [la revisión patrimonial de Codex](QA/CW-02/20261020-Codex/revision-patrimonial.md). Estado: `REVISADO_PARA_INTEGRACION`, todavía pendiente de aprobación visual del propietario; no sustituye arte en escena.
+
 **Fecha de Auditoría:** 17 de Octubre de 2026  
 **Responsable:** Antigravity (Agente de Arte y Auditoría Visual)  
 **Marco de Coordinación:** `VIC26-COORD-03` / `VIC26-A04` (Cerrar Revisión Visual con Evidencia Fotográfica Real)  

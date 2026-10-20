@@ -246,15 +246,14 @@ namespace VillaDelChef.Cooking
             while (currentMin < endMin)
             {
                 int hour = currentMin / 60;
-                MealTimeInterval interval;
 
-                if (hour >= 0 && hour < 6) interval = MealTimeInterval.Madrugada;
-                else if (hour >= 6 && hour < 11) interval = MealTimeInterval.Desayuno;
-                else if (hour == 11) interval = MealTimeInterval.Prealmuerzo;
-                else if (hour >= 12 && hour < 16) interval = MealTimeInterval.Almuerzo;
-                else if (hour >= 16 && (hour < 19 || (hour == 19 && currentMin % 60 < 30))) interval = MealTimeInterval.Once;
-                else if ((hour == 19 && currentMin % 60 >= 30) || (hour >= 20 && hour < 23)) interval = MealTimeInterval.Cena;
-                else interval = MealTimeInterval.Noche;
+                if (hour >= 0 && hour < 6) { }
+                else if (hour >= 6 && hour < 11) { }
+                else if (hour == 11) { }
+                else if (hour >= 12 && hour < 16) { }
+                else if (hour >= 16 && (hour < 19 || (hour == 19 && currentMin % 60 < 30))) { }
+                else if ((hour == 19 && currentMin % 60 >= 30) || (hour >= 20 && hour < 23)) { }
+                else { }
 
                 // Obtener recetas recomendadas para esta franja
                 var intervalRecipes = clock.GetRecommendedRecipesForCurrentInterval();

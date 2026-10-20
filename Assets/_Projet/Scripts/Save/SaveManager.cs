@@ -239,6 +239,7 @@ namespace VillaDelChef.Save
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
+                    ApplySessionLoadPolicy(currentSaveData);
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
                     OnLoadGame?.Invoke(currentSaveData);
@@ -265,6 +266,7 @@ namespace VillaDelChef.Save
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
+                    ApplySessionLoadPolicy(currentSaveData);
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
                     OnLoadGame?.Invoke(currentSaveData);
@@ -280,6 +282,12 @@ namespace VillaDelChef.Save
 
             RestoredFromBackup = false;
             CreateDefaultSave();
+        }
+
+        private static void ApplySessionLoadPolicy(SaveData data)
+        {
+            if (data == null) return;
+            data.restaurantOpen = false;
         }
 
         private void MigrateSaveIfNeeded(SaveData data)

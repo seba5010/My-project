@@ -1,0 +1,945 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0caa21183ba42464793e1be4655e9119, type: 3}
+  m_Name: customer_dialogue_catalog
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CustomerDialogueSO
+  entries:
+  - dialogueEvent: 0
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, ya me acomod\xE9."
+  - dialogueEvent: 0
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 lindo se ve el local."
+  - dialogueEvent: 0
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: Buenas tardes, vengo a almorzar.
+  - dialogueEvent: 0
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: Buenas, ando con poco tiempo.
+  - dialogueEvent: 0
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Hola, vengo apurado; ati\xE9ndanme cuando puedan."
+  - dialogueEvent: 0
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, llegu\xE9 justo al mediod\xEDa."
+  - dialogueEvent: 0
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, qu\xE9 bien huele por aqu\xED."
+  - dialogueEvent: 0
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Con calma no m\xE1s, yo espero."
+  - dialogueEvent: 0
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 acogedor el lugar; gracias."
+  - dialogueEvent: 0
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, vengo con buena disposici\xF3n."
+  - dialogueEvent: 0
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "\xBFQu\xE9 se est\xE1 cocinando hoy, si se puede saber?"
+  - dialogueEvent: 0
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: Buenas, tengo curiosidad por la carta.
+  - dialogueEvent: 0
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: Buenas; agradezco un lugar tranquilo.
+  - dialogueEvent: 0
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: Buenas tardes; espero no interrumpir.
+  - dialogueEvent: 0
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Hola; me quedo por aqu\xED, gracias."
+  - dialogueEvent: 0
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: Buenas; quiero conocer la carta de hoy.
+  - dialogueEvent: 0
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: Buenas tardes; vengo a ver el servicio.
+  - dialogueEvent: 0
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: Hola; me acomodo donde tenga buena vista a la sala.
+  - dialogueEvent: 0
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Hola, reci\xE9n llegu\xE9 al valle; \xBFhay lugar?"
+  - dialogueEvent: 0
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, vi el local desde el paseo y entr\xE9."
+  - dialogueEvent: 0
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Hola, ando conociendo; me quedo ac\xE1."
+  - dialogueEvent: 0
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, venimos en familia; \xBFhay mesa grande?"
+  - dialogueEvent: 0
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Hola, somos varios; nos acomodamos.
+  - dialogueEvent: 0
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Buenas, llegamos todos juntos.
+  - dialogueEvent: 0
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Buenas, muchas gracias por recibir.
+  - dialogueEvent: 0
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Hola; un momento tranquilo, si se puede.
+  - dialogueEvent: 0
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "Buenas; paso por el sector y me qued\xE9."
+  - dialogueEvent: 1
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, \xBFme preparas un {recipeName}?"
+  - dialogueEvent: 1
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: Quiero un {recipeName}, por favor.
+  - dialogueEvent: 1
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Me tinca un {recipeName}; eso s\xED."
+  - dialogueEvent: 1
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: Un {recipeName}, por favor. Ando con poco tiempo.
+  - dialogueEvent: 1
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Dame un {recipeName} y ojal\xE1 pronto."
+  - dialogueEvent: 1
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Un {recipeName} no m\xE1s; tengo que volver."
+  - dialogueEvent: 1
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Con calma: un {recipeName} para m\xED."
+  - dialogueEvent: 1
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Hoy me antoj\xE9 de un {recipeName}."
+  - dialogueEvent: 1
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: Un {recipeName}; que salga como ustedes saben.
+  - dialogueEvent: 1
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: Hoy quisiera probar tu {recipeName}.
+  - dialogueEvent: 1
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: Me inclino por el {recipeName}; quiero ver el punto.
+  - dialogueEvent: 1
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Un {recipeName}; espero que el producto est\xE9 a la altura."
+  - dialogueEvent: 1
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Para m\xED, un {recipeName}; gracias."
+  - dialogueEvent: 1
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: El {recipeName} me parece bien.
+  - dialogueEvent: 1
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Un {recipeName}, por favor; conf\xEDo en la casa."
+  - dialogueEvent: 1
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Pedir\xE9 un {recipeName}; veremos qu\xE9 tal."
+  - dialogueEvent: 1
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: Un {recipeName}, por favor; es un buen punto de partida.
+  - dialogueEvent: 1
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: Me interesa el {recipeName} de la carta.
+  - dialogueEvent: 1
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Me recomendaron tu {recipeName}; \xBFlo puedo pedir?"
+  - dialogueEvent: 1
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "\xBFMe haces un {recipeName}? Es mi primera vez ac\xE1."
+  - dialogueEvent: 1
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: Un {recipeName}, por favor; quiero probar algo del valle.
+  - dialogueEvent: 1
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Un {recipeName} para m\xED; despu\xE9s pedimos los dem\xE1s."
+  - dialogueEvent: 1
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Yo quiero un {recipeName}; mis acompa\xF1antes piden aparte."
+  - dialogueEvent: 1
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Para empezar, un {recipeName}, por favor.
+  - dialogueEvent: 1
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Un {recipeName}, por favor.
+  - dialogueEvent: 1
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "Me gustar\xEDa un {recipeName}; muchas gracias."
+  - dialogueEvent: 1
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "Ser\xE1 un {recipeName}."
+  - dialogueEvent: 2
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "\xBFLe falta mucho a mi pedido?"
+  - dialogueEvent: 2
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Solo quer\xEDa saber c\xF3mo va lo m\xEDo."
+  - dialogueEvent: 2
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Sin apuro; \xBFc\xF3mo viene todo?"
+  - dialogueEvent: 2
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Disculpa, \xBFc\xF3mo va lo m\xEDo?"
+  - dialogueEvent: 2
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "\xBFYa estar\xE1 pronto, cierto?"
+  - dialogueEvent: 2
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Oye, \xBFfalta mucho todav\xEDa?"
+  - dialogueEvent: 2
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: Cuando puedan, me cuentan si falta mucho.
+  - dialogueEvent: 2
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "S\xE9 que est\xE1n trabajando; era solo por saber."
+  - dialogueEvent: 2
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Sin apuro, \xBFc\xF3mo va todo por all\xE1?"
+  - dialogueEvent: 2
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Ojal\xE1 no se pierda el punto del plato."
+  - dialogueEvent: 2
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "\xBFC\xF3mo viene ese {recipeName}?"
+  - dialogueEvent: 2
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: Me imagino que la cocina se toma su tiempo; quedo atento.
+  - dialogueEvent: 2
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "\xBFAlguna novedad con mi pedido?"
+  - dialogueEvent: 2
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Agradecer\xEDa una se\xF1al de c\xF3mo avanza."
+  - dialogueEvent: 2
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "\xBFFalta mucho? Gracias por responder."
+  - dialogueEvent: 2
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "\xBFC\xF3mo va mi plato? Es una consulta, no una apuraci\xF3n."
+  - dialogueEvent: 2
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: Tengo curiosidad por ver el resultado final.
+  - dialogueEvent: 2
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "\xBFYa sali\xF3 de cocina, o a\xFAn est\xE1 en proceso?"
+  - dialogueEvent: 2
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Huele rico; \xBFestar\xE1 pronto?"
+  - dialogueEvent: 2
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "\xBFFalta mucho? Es que quiero recorrer el valle despu\xE9s."
+  - dialogueEvent: 2
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Se siente bien el olor a cocina; ac\xE1 espero."
+  - dialogueEvent: 2
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "\xBFFalta mucho para los otros platos?"
+  - dialogueEvent: 2
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "\xBFNos avisan cuando salgan los siguientes?"
+  - dialogueEvent: 2
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Seguimos esperando; sin problema.
+  - dialogueEvent: 2
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "\xBFTendr\xEDan idea de cu\xE1nto falta?"
+  - dialogueEvent: 2
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Quedo atento; gracias.
+  - dialogueEvent: 2
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "\xBFMe avisan, por favor?"
+  - dialogueEvent: 4
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Disculpen, \xBFqueda mucho?"
+  - dialogueEvent: 4
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Ya llevo un rato; \xBFpodr\xE1n pronto?"
+  - dialogueEvent: 4
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Perd\xF3n, pero \xBFy mi pedido?"
+  - dialogueEvent: 4
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Ya, en serio, \xBFcu\xE1ndo estar\xE1?"
+  - dialogueEvent: 4
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: Me queda casi nada de tiempo.
+  - dialogueEvent: 4
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "\xBFFalta mucho todav\xEDa? No alcanzo a m\xE1s."
+  - dialogueEvent: 4
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Yo espero, pero \xBFme ayudan con una revisi\xF3n, por favor?"
+  - dialogueEvent: 4
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Se me est\xE1 haciendo largo; me avisan si hay novedades."
+  - dialogueEvent: 4
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Con todo el cari\xF1o: \xBFalcanzar\xE1 a salir?"
+  - dialogueEvent: 4
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Se est\xE1 haciendo tarde; \xBFel plato alcanza a salir bien?"
+  - dialogueEvent: 4
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Pregunto con pena: \xBFya viene lo m\xEDo?"
+  - dialogueEvent: 4
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: Entiendo la cocina, pero necesito saber si alcanzo.
+  - dialogueEvent: 4
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Les pedir\xE9 una respuesta pronta, por favor."
+  - dialogueEvent: 4
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Esto ya no me acomoda; \xBFhay alguien en lo m\xEDo?"
+  - dialogueEvent: 4
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: Necesito claridad ahora, por favor.
+  - dialogueEvent: 4
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Estoy al l\xEDmite de mi tiempo; \xBFel servicio avanza?"
+  - dialogueEvent: 4
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Disculpen, \xBFhay alg\xFAn problema con mi pedido?"
+  - dialogueEvent: 4
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Me queda poco margen; \xBFqu\xE9 puedo esperar?"
+  - dialogueEvent: 4
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Disculpen, \xBFme alcanzar\xE1 a esperar?"
+  - dialogueEvent: 4
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Ay, si falta mucho me tendr\xE9 que ir."
+  - dialogueEvent: 4
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Ya casi me tengo que retirar; \xBFc\xF3mo va el pedido?"
+  - dialogueEvent: 4
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Ya, por favor; los ni\xF1os ya no aguantan."
+  - dialogueEvent: 4
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "\xBFPor qu\xE9 tanta demora? Estamos todos esperando."
+  - dialogueEvent: 4
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Nos vamos a tener que ir si no sale pronto.
+  - dialogueEvent: 4
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "\xBFMe informan, por favor? Ya esper\xE9 bastante."
+  - dialogueEvent: 4
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "Mi tiempo est\xE1 contado; agradezco una respuesta."
+  - dialogueEvent: 4
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Necesito saber si alcanzo a comer.
+  - dialogueEvent: 5
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: Buena, muchas gracias; se ve rico.
+  - dialogueEvent: 5
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: Al fin, gracias; se ve espectacular.
+  - dialogueEvent: 5
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: Bueno, me pongo a comer; gracias.
+  - dialogueEvent: 5
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: Al fin, gracias.
+  - dialogueEvent: 5
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: Justo, justo; buena mano.
+  - dialogueEvent: 5
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: Gracias; alcanzo a comer y me voy.
+  - dialogueEvent: 5
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: Se pasaron; se ve buenazo.
+  - dialogueEvent: 5
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: Muchas gracias; se nota el cuidado.
+  - dialogueEvent: 5
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 bien; gracias de verdad."
+  - dialogueEvent: 5
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Gracias; esta presentaci\xF3n promete."
+  - dialogueEvent: 5
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: Se ve cuidado el emplatado; gracias.
+  - dialogueEvent: 5
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Bien; probemos si el punto acompa\xF1a."
+  - dialogueEvent: 5
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: Gracias; se ve a la altura.
+  - dialogueEvent: 5
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: Muy amable; lo aprecio.
+  - dialogueEvent: 5
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Gracias; espero que el sabor acompa\xF1e la espera."
+  - dialogueEvent: 5
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Gracias; veremos qu\xE9 hay detr\xE1s de esto."
+  - dialogueEvent: 5
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Gracias; observar\xE9 cada detalle."
+  - dialogueEvent: 5
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: De acuerdo; comencemos.
+  - dialogueEvent: 5
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: Gracias; se ve muy bien.
+  - dialogueEvent: 5
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Gracias, esto se ve m\xE1s rico de lo que esperaba."
+  - dialogueEvent: 5
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Gracias; ahora s\xED, a comer."
+  - dialogueEvent: 5
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Bien, gracias; ahora los dem\xE1s."
+  - dialogueEvent: 5
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Gracias; pasamos al siguiente pedido.
+  - dialogueEvent: 5
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Estupendo; muchas gracias.
+  - dialogueEvent: 5
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Gracias; se ve muy bien.
+  - dialogueEvent: 5
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Gracias; se agradece la prontitud.
+  - dialogueEvent: 5
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Maravilloso; gracias.
+  - dialogueEvent: 6
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Pucha, tengo que irme; ser\xE1 para otra."
+  - dialogueEvent: 6
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "No alcanc\xE9 a esperar; vuelvo otro d\xEDa."
+  - dialogueEvent: 6
+    archetype: 0
+    storyId: 
+    isGeneral: 0
+    text: "Me voy, lo siento; qued\xF3 para despu\xE9s."
+  - dialogueEvent: 6
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Ya esper\xE9 bastante; hasta luego."
+  - dialogueEvent: 6
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "No, as\xED no m\xE1s; me voy."
+  - dialogueEvent: 6
+    archetype: 1
+    storyId: 
+    isGeneral: 0
+    text: "Lo siento, pero mi tiempo no da para m\xE1s."
+  - dialogueEvent: 6
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 pena, pero me tengo que ir."
+  - dialogueEvent: 6
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "Otra vez ser\xE1; gracias de todas formas."
+  - dialogueEvent: 6
+    archetype: 2
+    storyId: 
+    isGeneral: 0
+    text: "No alcanzo; ojal\xE1 la pr\xF3xima."
+  - dialogueEvent: 6
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 pena, me qued\xE9 con las ganas."
+  - dialogueEvent: 6
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Una l\xE1stima; no alcanc\xE9 a probarlo."
+  - dialogueEvent: 6
+    archetype: 3
+    storyId: 
+    isGeneral: 0
+    text: "Otra vez ser\xE1; quer\xEDa conocer esa cocina."
+  - dialogueEvent: 6
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: Me retiro; no era lo que esperaba.
+  - dialogueEvent: 6
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Lamentable; tendr\xE9 que irme."
+  - dialogueEvent: 6
+    archetype: 4
+    storyId: 
+    isGeneral: 0
+    text: "Espero que la pr\xF3xima ande mejor; hasta luego."
+  - dialogueEvent: 6
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Me retiro; ser\xE1 en otra ocasi\xF3n."
+  - dialogueEvent: 6
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: No alcanzo el servicio; hasta luego.
+  - dialogueEvent: 6
+    archetype: 5
+    storyId: 
+    isGeneral: 0
+    text: "Una l\xE1stima; me voy sin poder comentar."
+  - dialogueEvent: 6
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Tendr\xE9 que pasar otro d\xEDa."
+  - dialogueEvent: 6
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 pena; me voy con las manos vac\xEDas."
+  - dialogueEvent: 6
+    archetype: 6
+    storyId: 
+    isGeneral: 0
+    text: "Me tengo que ir; ojal\xE1 a la vuelta s\xED."
+  - dialogueEvent: 6
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: Parece que tendremos que seguir camino.
+  - dialogueEvent: 6
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Nos vamos; los ni\xF1os no dan m\xE1s."
+  - dialogueEvent: 6
+    archetype: 7
+    storyId: 
+    isGeneral: 0
+    text: "Otra vez ser\xE1; gracias igual."
+  - dialogueEvent: 6
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Me retiro; no era el momento.
+  - dialogueEvent: 6
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: "Una l\xE1stima; hasta luego."
+  - dialogueEvent: 6
+    archetype: 8
+    storyId: 
+    isGeneral: 0
+    text: Prefiero irme; gracias de todas formas.
+  - dialogueEvent: 0
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, ya me acomod\xE9."
+  - dialogueEvent: 0
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Qu\xE9 lindo se ve el local."
+  - dialogueEvent: 0
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: Buenas tardes, vengo a almorzar.
+  - dialogueEvent: 0
+    archetype: 0
+    storyId: 
+    isGeneral: 1
+    text: "Buenas, ya me acomod\xE9."
+  - dialogueEvent: 1
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Buenas, \xBFme preparas un {recipeName}?"
+  - dialogueEvent: 1
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: Quiero un {recipeName}, por favor.
+  - dialogueEvent: 1
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Me tinca un {recipeName}; eso s\xED."
+  - dialogueEvent: 1
+    archetype: 0
+    storyId: 
+    isGeneral: 1
+    text: "Buenas, \xBFme preparas un {recipeName}?"
+  - dialogueEvent: 2
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "\xBFLe falta mucho a mi pedido?"
+  - dialogueEvent: 2
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Solo quer\xEDa saber c\xF3mo va lo m\xEDo."
+  - dialogueEvent: 2
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Sin apuro; \xBFc\xF3mo viene todo?"
+  - dialogueEvent: 2
+    archetype: 0
+    storyId: 
+    isGeneral: 1
+    text: "\xBFLe falta mucho a mi pedido?"
+  - dialogueEvent: 4
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Disculpen, \xBFqueda mucho?"
+  - dialogueEvent: 4
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Ya llevo un rato; \xBFpodr\xE1n pronto?"
+  - dialogueEvent: 4
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Perd\xF3n, pero \xBFy mi pedido?"
+  - dialogueEvent: 4
+    archetype: 0
+    storyId: 
+    isGeneral: 1
+    text: "Disculpen, \xBFqueda mucho?"
+  - dialogueEvent: 5
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: Buena, muchas gracias; se ve rico.
+  - dialogueEvent: 5
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: Al fin, gracias; se ve espectacular.
+  - dialogueEvent: 5
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: Bueno, me pongo a comer; gracias.
+  - dialogueEvent: 5
+    archetype: 0
+    storyId: 
+    isGeneral: 1
+    text: Buena, muchas gracias; se ve rico.
+  - dialogueEvent: 6
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Pucha, tengo que irme; ser\xE1 para otra."
+  - dialogueEvent: 6
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "No alcanc\xE9 a esperar; vuelvo otro d\xEDa."
+  - dialogueEvent: 6
+    archetype: 9
+    storyId: 
+    isGeneral: 0
+    text: "Me voy, lo siento; qued\xF3 para despu\xE9s."
+  - dialogueEvent: 6
+    archetype: 0
+    storyId: 
+    isGeneral: 1
+    text: "Pucha, tengo que irme; ser\xE1 para otra."

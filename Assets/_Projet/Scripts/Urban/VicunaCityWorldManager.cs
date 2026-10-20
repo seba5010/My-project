@@ -19,6 +19,10 @@ namespace VillaDelChef.URBAN
         public Vector2Int plazaSize = new Vector2Int(28, 28);
         [Min(0.01f)] public float gridUnit = 1f;
 
+        [Header("Scope Control")]
+        [Tooltip("Solo construye la Plaza Gabriela Mistral y preserva la entrada del restaurante. Desactiva calles, hitos, vegetación perimetral y mobiliario urbano fuera de la plaza.")]
+        public bool plazaOnly = true;
+
         [Header("Reviewed plaza memorial")]
         [Tooltip("Assign only reviewed art of the actual reclining stone memorial. No fountain or bust fallback is used.")]
         public Sprite memorialPlazaOverride;
@@ -67,29 +71,40 @@ namespace VillaDelChef.URBAN
             ClearCity();
             missingSprites.Clear();
 
-            // 1. Reconstruct Streets and Sidewalks (The 4 Perimeter Avenues)
-            BuildPerimeterStreets();
+            if (plazaOnly)
+            {
+                // Modo Plaza Only: solo construye la plaza central y preserva el restaurante
+                BuildCentralPlaza();
+                PreserveRestaurantEntrance();
+                SetupPedestrianLife(); // Solo peatones en la plaza
+            }
+            else
+            {
+                // Construcción completa de la ciudad
+                // 1. Reconstruct Streets and Sidewalks (The 4 Perimeter Avenues)
+                BuildPerimeterStreets();
 
-            // 2. Reconstruct Plaza Gabriela Mistral (Heart of the city)
-            BuildCentralPlaza();
+                // 2. Reconstruct Plaza Gabriela Mistral (Heart of the city)
+                BuildCentralPlaza();
 
-            // 3. Reconstruct Landmarks, Churches, Municipalidad, and Heritage Facades
-            BuildLandmarksAndFacades();
+                // 3. Reconstruct Landmarks, Churches, Municipalidad, and Heritage Facades
+                BuildLandmarksAndFacades();
 
-            // 4. Reconstruct Botanical Landscape (Schinus molle weeping trees, palms, bougainvilleas)
-            BuildBotanicalLandscape();
+                // 4. Reconstruct Botanical Landscape (Schinus molle weeping trees, palms, bougainvilleas)
+                BuildBotanicalLandscape();
 
-            // 5. Reconstruct Street Furniture, Lamps, Benches, Bollards & Signs
-            BuildStreetFurniture();
+                // 5. Reconstruct Street Furniture, Lamps, Benches, Bollards & Signs
+                BuildStreetFurniture();
 
-            PreserveRestaurantEntrance();
+                PreserveRestaurantEntrance();
 
-            // 6. Setup Citizens & Pedestrian Life System
-            SetupPedestrianLife();
+                // 6. Setup Citizens & Pedestrian Life System
+                SetupPedestrianLife();
+            }
 
             if (missingSprites.Count > 0)
                 Debug.LogWarning($"[VicunaCityWorldManager] Missing {missingSprites.Count} sprites: {string.Join(", ", missingSprites)}", this);
-            Debug.Log($"[VicunaCityWorldManager] Urban layout rebuilt; missing sprites: {missingSprites.Count}. Visual and walkability review is still required.", this);
+            Debug.Log($"[VicunaCityWorldManager] Urban layout rebuilt (plazaOnly={plazaOnly}); missing sprites: {missingSprites.Count}. Visual and walkability review is still required.", this);
         }
 
         private void OnDestroy()
@@ -214,14 +229,56 @@ namespace VillaDelChef.URBAN
         {
             Sprite vereda = LoadSprite("Floor/floor_vereda_vicuna");
             Sprite pirca = LoadSprite("Decorations/decor_pirca_elqui");
+            Sprite pavimentoCentral = LoadSprite("Floor/floor_vereda_vicuna"); // Usar mismo sprite con variación de patrón
+            Sprite adoquinCentral = LoadSprite("Floor/road_cobblestone_elqui"); // Para bandas centrales
 
-            // Plaza Floor paving (X: 27 to 53, Y: 2 to 26)
+            // Plaza Floor paving - Patrón auténtico: bandas concéntricas + pavimento central
+            // Anillo exterior: vereda terracota (2 celdas de ancho)
+            for (int x = 25; x <= 55; x += 2)
+            {
+                for (int y = 0; y <= 28; y += 2)
+                {
+                    bool esBorde = (x <= 27 || x >= 53 || y <= 2 || y >= 26);
+                    if (esBorde)
+                    {
+                        CreateTile("PlazaTile_Borde", vereda, new Vector3(x, y, 0f), 2f, 2f, -5, plazaRoot);
+                    }
+                }
+            }
+
+            // Área central: patrón de adoquines con bandas diagonales (estilo plaza Mistral)
             for (int x = 27; x <= 53; x += 2)
             {
                 for (int y = 2; y <= 26; y += 2)
                 {
-                    CreateTile("PlazaTile", vereda, new Vector3(x, y, 0f), 2f, 2f, -5, plazaRoot);
+                    // Crear patrón de rombo/espiga en el centro
+                    int relX = x - 40;
+                    int relY = y - 14;
+                    bool esBandaCentral = Mathf.Abs(relX) <= 6 && Mathf.Abs(relY) <= 6;
+                    
+                    if (esBandaCentral)
+                    {
+                        // Patrón de adoquines para zona ceremonial central
+                        CreateTile("PlazaTile_Central", adoquinCentral, new Vector3(x, y, 0f), 2f, 2f, -4, plazaRoot);
+                    }
+                    else
+                    {
+                        // Vereda terracota para resto
+                        CreateTile("PlazaTile_Interior", vereda, new Vector3(x, y, 0f), 2f, 2f, -5, plazaRoot);
+                    }
                 }
+            }
+
+            // Ejes ceremoniales: banda Norte-Sur y Este-Oeste en adoquín
+            for (int y = 0; y <= 28; y += 2)
+            {
+                CreateTile("PlazaTile_EjeNS", adoquinCentral, new Vector3(40f, y, 0f), 2f, 2f, -3, plazaRoot);
+                CreateTile("PlazaTile_EjeNS_2", adoquinCentral, new Vector3(42f, y, 0f), 2f, 2f, -3, plazaRoot);
+            }
+            for (int x = 26; x <= 54; x += 2)
+            {
+                CreateTile("PlazaTile_EjeEO", adoquinCentral, new Vector3(x, 14f, 0f), 2f, 2f, -3, plazaRoot);
+                CreateTile("PlazaTile_EjeEO_2", adoquinCentral, new Vector3(x, 16f, 0f), 2f, 2f, -3, plazaRoot);
             }
 
             // ZIP documentation 02/08 forbids replacing the real stone face memorial
@@ -260,10 +317,18 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -0.2f);
             }
 
-            // Perimeter Pircas (Dry stone walls around garden patches)
+            // Perimeter Pircas (Dry stone walls around garden patches) - EXPANDIDAS
             Vector3[] pircaPositions = {
+                // Esquinas principales
                 new Vector3(32f, 20f, 0f), new Vector3(48f, 20f, 0f),
-                new Vector3(32f, 8f, 0f),  new Vector3(48f, 8f, 0f)
+                new Vector3(32f, 8f, 0f),  new Vector3(48f, 8f, 0f),
+                // Pircas adicionales en zona central
+                new Vector3(38f, 14f, 0f), new Vector3(42f, 14f, 0f),
+                new Vector3(35f, 18f, 0f), new Vector3(45f, 18f, 0f),
+                new Vector3(35f, 10f, 0f), new Vector3(45f, 10f, 0f),
+                // Pircas en eje N-S
+                new Vector3(40f, 22f, 0f), new Vector3(40f, 6f, 0f),
+                new Vector3(41f, 22f, 0f), new Vector3(41f, 6f, 0f),
             };
             foreach (Vector3 pos in pircaPositions)
             {
@@ -278,6 +343,28 @@ namespace VillaDelChef.URBAN
                     sr.sortingOrder = 4;
                     BoxCollider2D bc = p.AddComponent<BoxCollider2D>();
                     bc.size = new Vector2(2f, 0.6f);
+                }
+            }
+
+            // Detalles adicionales: macetas decorativas en esquinas de la zona central
+            Sprite maceta = LoadSprite("Decorations/decor_planter_bougainvillea");
+            if (maceta != null)
+            {
+                Vector3[] macetaPositions = {
+                    new Vector3(34f, 18f, 0f), new Vector3(46f, 18f, 0f),
+                    new Vector3(34f, 10f, 0f), new Vector3(46f, 10f, 0f),
+                };
+                foreach (Vector3 pos in macetaPositions)
+                {
+                    GameObject m = new GameObject("Maceta_Bougainvillea_Plaza");
+                    m.transform.parent = plazaRoot;
+                    m.transform.position = CityToWorld(pos);
+                    m.transform.localScale = Vector3.one * EffectiveGridUnit * 0.8f;
+                    SpriteRenderer sr = m.AddComponent<SpriteRenderer>();
+                    sr.sprite = maceta;
+                    sr.sortingOrder = 5;
+                    CircleCollider2D col = m.AddComponent<CircleCollider2D>();
+                    col.radius = 0.5f;
                 }
             }
         }
@@ -631,23 +718,45 @@ namespace VillaDelChef.URBAN
                 spawner = pedestriansRoot.gameObject.AddComponent<VicunaPedestrianSpawner>();
             }
 
-            spawner.maxActivePedestrians = 10;
-            spawner.spawnInterval = 4f;
+            spawner.maxActivePedestrians = plazaOnly ? 6 : 10;
+            spawner.spawnInterval = plazaOnly ? 5f : 4f;
             spawner.walkSpeed = 1.5f * EffectiveGridUnit;
             spawner.enabled = true;
 
-            // Define sidewalk walking routes
-            spawner.sidewalkWaypointsWest.Clear();
-            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 32f, 0f)));
-            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 20f, 0f)));
-            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 10f, 0f)));
-            spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, -2f, 0f)));
+            if (plazaOnly)
+            {
+                // Modo Plaza Only: solo rutas alrededor de la plaza y hacia la entrada del restaurante
+                spawner.sidewalkWaypointsWest.Clear();
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(30f, 18f, 0f)));  // Lado oeste de la plaza
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(30f, 10f, 0f)));  // Hacia entrada restaurante
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(30f, 4f, 0f)));   // Entrada restaurante
 
-            spawner.sidewalkWaypointsNorth.Clear();
-            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(20f, 29.5f, 0f)));
-            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(34f, 29.5f, 0f)));
-            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(46f, 29.5f, 0f)));
-            spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(58f, 29.5f, 0f)));
+                spawner.sidewalkWaypointsNorth.Clear();
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(40f, 22f, 0f))); // Norte plaza
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(50f, 22f, 0f))); // Noreste plaza
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(54f, 16f, 0f))); // Hacia restaurante
+
+                // Agregar puntos de parada en bancos de la plaza
+                spawner.plazaBenchSpots.Clear();
+                spawner.plazaBenchSpots.Add(CityToWorld(new Vector3(36f, 18f, 0f)));
+                spawner.plazaBenchSpots.Add(CityToWorld(new Vector3(44f, 18f, 0f)));
+                spawner.plazaBenchSpots.Add(CityToWorld(new Vector3(40f, 10f, 0f)));
+            }
+            else
+            {
+                // Rutas completas de la ciudad
+                spawner.sidewalkWaypointsWest.Clear();
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 32f, 0f)));
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 20f, 0f)));
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, 10f, 0f)));
+                spawner.sidewalkWaypointsWest.Add(CityToWorld(new Vector3(24.5f, -2f, 0f)));
+
+                spawner.sidewalkWaypointsNorth.Clear();
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(20f, 29.5f, 0f)));
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(34f, 29.5f, 0f)));
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(46f, 29.5f, 0f)));
+                spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(58f, 29.5f, 0f)));
+            }
         }
 
         #endregion

@@ -6,6 +6,25 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 044 — QA UAT-02 / parches P0
+
+Fecha:
+2026-10-20
+
+Objetivo solicitado:
+Aplicar los parches P0 pendientes de la auditoría humana, compilar, ejecutar la prueba completa posible de las 52 UAT y registrar evidencia sin commit/push.
+
+Trabajo realizado:
+1. Parches P0 aplicados: cierre de cocina y rueda única (001/003), pausa/fullscreen (007), limpieza de Frenesí (016), rampa de clientes (017), paciencia por receta (018), colisiones y evitación (021/037), comida descompuesta (043) y guardias transaccionales del teléfono (049).
+2. Pruebas: compilación 0 errores/5 warnings; EditMode 126/126; smoke PlayMode de 02_Restaurant con PauseMenuUI, 135 colliders, 12/12 props y pausa `timeScale=0`; smoke del ejecutable 00_Boot→01_MainMenu; build Windows Succeeded (0 errores, 8 warnings, 811,4 MB).
+3. Evidencia y checklist de 52 UAT en `Assets/_Projet/Documentation/QA/UAT/20261020/Evidencia/`.
+4. Estados: 10 `PARCIAL_AUTOMATIZADO`, 1 `REQUIERE_REVISION_HUMANA`, 1 `PENDIENTE_APROBACION_ARTE`, 1 `PENDIENTE_RUNTIME`, 39 `NOT_RUN`. Ninguna UAT se declaró PASS.
+5. Hallazgo abierto: `AmbientCharacterSpawner` omite a todos los Friends del Main Menu por “frames insuficientes o no elegible”; requiere revisión de los assets/animaciones de Codex, sin sustitución masiva.
+
+Límites:
+No se hizo commit ni push. No se modificaron sprites, escenas ni prefabs de forma masiva. No se probó Android físico, botones en sesión gráfica, capturas 16:9/20:9 ni release firmado.
+
+============================================================
 AI SESSION 042
 
 Fecha:
@@ -4229,3 +4248,46 @@ Validación: Unity batch import PASS; `Assembly-CSharp` y `Assembly-CSharp-Edito
 Coordinación Unity: se usó un único PID por operación, espera máxima de 220 s y pausa adicional de 2 s antes de leer JSON/XML/log. No iniciar otro Unity mientras el PID siga activo. Los comandos exactos están en `INFORME_REPARACION_FRAMES.md`.
 
 Límites: `VDC-UAT-019` y `VDC-UAT-027` siguen `POR_REPRODUCIR` hasta completar spawn aleatorio/59 pruebas ambientales en Play Mode. Estado de la subtarea: `ENTREGADA_PARA_REVISION`, pendiente de aprobación estética del propietario. Sin commit ni push.
+
+### VDC-CHAR-STREET-001 | CODEX | ENTREGA_PARA_REVISION | 2026-10-20T03:40:00-03:00
+Solicitud del propietario: permitir temporalmente seleccionar con ropa de calle a los Friends sin uniforme de chef, mostrando antes una advertencia explícita.
+
+Implementación: los 29 Friends quedan `selectableAsPlayer`. Para Camilo, Millaray, Nico, Nikol, Rafa, Seba, Sebas, Tori y Zack, el modal de confirmación muestra: “Este personaje no tiene ropa de chef. ¿Deseas continuar con su ropa de calle?”. Solo tras confirmar se omite el paso de uniforme, se guarda `CharacterOutfit.Normal` y `RestaurantBootstrap` respeta ese outfit. Los personajes con uniforme completo conservan el flujo negro/blanco. Los nueve permanecen `selectableAsHelper=false`.
+
+Persistencia: `CharacterPipelineEditor` ahora considera seleccionable como protagonista todo Friend con preview y Animator normal completos; solo habilita ayudantes cuando existe outfit de chef completo. Esto evita que una regeneración de base de datos revierta las banderas.
+
+Validación: `Assembly-CSharp` 0 errores (5 advertencias preexistentes), `Assembly-CSharp-Editor` 0 errores y `StreetClothesPlayerSelectionTests` 3/3 PASS. Se verificó por datos que los 29 IDs Friends están disponibles como protagonistas. Unity PID 15680, espera 46,6 s y pausa de 2 s antes de leer XML. Evidencia en `Logs/StreetClothesSelection/` y en el informe de personajes. Sin commit ni push.
+
+### VDC-CHAR-CAMILO-CUT-001 | CODEX | ENTREGA_PARA_REVISION_USUARIO | 2026-10-20T04:17:10-03:00
+Corrección solicitada por captura del propietario: las poses mostradas como 42–47 corresponden a los frames canónicos 50–55. La auditoría de los 64 frames confirmó baseline común `bottom=119`, pero frames 52–55 medían solo 88–95 px y 50–51 alcanzaban 115–116 px, frente a 107 px de las acciones vecinas.
+
+Se recrearon únicamente 50–55 con cuerpo completo, piernas y zapatos visibles, altura uniforme 107 px, cabeza `top=13` y baseline Unity `y=8`; los otros 58 frames se preservaron. Se reconstruyeron hoja runtime, `CharacterSO` y Animator normal. QA final: 64/64 baseline válido, 64/64 altura mínima válida; frames 48–58 quedan en 106–107 px. Evidencia: `Assets/_Projet/Documentation/QA/Characters/Codex/20261020/Camilo/qa_strip_camilo_repaired.png`, `camilo_frame_metrics.csv` e informe adjunto.
+
+Unity: reparación PID `31140`, salida 0, ~41,7 s + espera post-log 2 s. EditMode focal PID `13436`, salida 0, 2/2 PASS, ~61,8 s + espera post-log 2 s. Se respetó exclusión mutua y se esperó el PID `29768` del agente QA antes de probar. Dos intentos previos quedaron bloqueados por errores de compilación concurrentes en `MerchantCatalogEditModeTests.cs`; se corrigieron únicamente referencias ambiguas de `Object`/tipo de `Track` para recuperar compilación. Sin commit ni push.
+
+### VDC-ART-CW02-001 | CODEX APOYO ARTE | RESERVA | 2026-10-20T04:25:21-03:00
+Objetivo: avanzar la única tarjeta realmente pendiente de `TAREAS_INMEDIATAS_20261019.md` que no requiere Unity ni invade los archivos de gameplay actualmente modificados por otros agentes.
+
+Reserva exclusiva: nuevas variantes `Assets/_Projet/Art/Environment/VicunaGeo2026/Candidatos/cand_torre_bauer_almenada_v4.png` y `cand_memorial_rostro_mistral_v5.png`, sus `.meta`, y nueva evidencia bajo `Assets/_Projet/Documentation/Vicuna2026Complemento/Arte/QA/CW-02/20261020-Codex/`. Los candidatos v2/v3/v4 existentes, escenas, código, mapas y ficha histórica quedan preservados.
+
+Coordinación: se esperó el cierre del Unity ajeno PID `36572` antes de escribir en `Assets`. La tarea producirá variantes y comparativas para revisión; no integrará ni autoaprobará arte. Sin commit/push.
+
+### VDC-ART-CW02-001 | CODEX APOYO ARTE | ENTREGA_PARA_REVISION | 2026-10-20T04:39:00-03:00
+Implementado: nuevas variantes no destructivas `cand_torre_bauer_almenada_v4.png` (64×128) y `cand_memorial_rostro_mistral_v5.png` (96×64). Torre: base ensanchada, cornisas, reloj moderado y corona roja maciza sin pináculo. Memorial: masa horizontal baja con un solo rostro reclinado, textura mineral y sin placa/fuente/panel. Originales v2/v3/v4 preservados.
+
+Prueba estática: torre v4 SHA256 `18DC504A34E82092B4A173E84F5B77AA68D50A7F5D8324A75DE995C231578C59`, 3.509 colores, alfa RGBA; memorial v5 SHA256 `D15DF0B9363E207928FE8911E223292D56A7D311EE14FD72E907CF92A9A84FA8`, 1.978 colores, alfa RGBA. Metas verificadas como Sprite Single, PPU 16, Point, Compression None y pivote `(0.5,0)`; ocho GUID nuevos con una aparición cada uno y 0 GUID duplicados globales.
+
+Evidencia: `Assets/_Projet/Documentation/Vicuna2026Complemento/Arte/QA/CW-02/20261020-Codex/revision-patrimonial.md`, `torre-nueva-vs-referencia.png`, `memorial-nuevo-vs-referencia.png` y fuentes supersampled. Comparativas inspeccionadas visualmente y sincronizadas con los PNG finales.
+
+Estado: `REVISADO_PARA_INTEGRACION`, pendiente de aprobación visual del propietario. Unity/Play: NOT_RUN/no aplica; no se integró escena, no se modificaron colliders/mapas/código. Reserva liberada. Sin commit/push.
+### VDC-DIR-20261020-ALCANCE-CIUDAD | Codex | ENTREGA_PARA_REVISION | 2026-10-20T13:44:00-03:00
+
+Directiva del propietario: para 1.0 el jugador solo debe ver la Plaza Gabriela Mistral y el restaurante; la ciudad completa queda como expansión futura. Se preservaron todos los assets, investigación y soporte de 45 POI, sin integrarlos al mundo jugable actual.
+
+Implementación: `VicunaCityWorldManager.plazaOnly=true` por defecto; `RestaurantBootstrap` configura explícitamente `plazaOnly=true` y `build45POIMap=false`. No se modificó ni reconstruyó `02_Restaurant.unity`. Se añadió `UrbanReleaseScopeEditModeTests` para impedir una reactivación accidental del mapa amplio.
+
+Cierres asociados: `VDC-ORD-012-OC` queda `ACEPTADA_TECNICA` por ranking urgente/viable con 4/4 tests; `VDC-ORD-013-OC` queda `ACEPTADA_TECNICA` por política de carga cerrada y esquema sin tickets runtime con 14/14 tests; `VDC-NAR-QA-001` queda `ENTREGADA_PARA_REVISION` porque sus 10/10 tests pasan, pero P1–P9 visual requiere inspección humana. `VDC-ORD-007-OC` se desbloquea a `POR_TOMAR`. `VDC-SAVE-002` continúa abierta por corte físico/almacenamiento lleno/plataforma.
+
+Unity: PID `12516`, inicio `2026-10-20T13:42:15.1958308-03:00`, un único Editor ligado al proyecto, timeout máximo 220 s y pausa adicional de 2 s antes de leer evidencia. Resultado focal conjunto: 29/29 PASS en 82,3 s; XML/log en `Logs/AvailableTasks_Final2.*`. Un intento anterior PID `35224` terminó en 5,6 s sin XML por argumentos de ruta y fue descartado, no contado como prueba.
+
+Evidencia y comandos: `Documentation/QA/INFORME_CIERRE_DISPONIBLES_Y_ALCANCE_CIUDAD_20261020.md`. Sin commit, push, borrados ni autorización implícita de arte.

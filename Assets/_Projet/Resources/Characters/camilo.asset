@@ -89,7 +89,7 @@ MonoBehaviour:
   enableChibiMoldFallback: 1
   usesCustomLayout: 0
   customActionSequences: []
-  extractionProfile: {fileID: 0}
+  extractionProfile: {fileID: 11400000, guid: 3b42dccc20b73fb4d8768b66f05abc52, type: 2}
   normalAnimator: {fileID: 9100000, guid: 173ba0ba8fe151547a8e577164a0f989, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}

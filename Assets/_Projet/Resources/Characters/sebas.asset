@@ -89,10 +89,18 @@ MonoBehaviour:
   enableChibiMoldFallback: 1
   usesCustomLayout: 0
   customActionSequences: []
-  extractionProfile: {fileID: 0}
+  extractionProfile: {fileID: 11400000, guid: 2e947eed9d7f31e4a83bc12cbb5a5ae8, type: 2}
   normalAnimator: {fileID: 9100000, guid: 73fa90baa9430e241af53f95e6665159, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}
   description: Comensal experto y amigo de la villa.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 0
+  currentStoryChapter: 0
+  isMerchant: 0
+  merchantType: 0
+  relationshipLevel: 0
+  preferredAttitude: 0
+  relatedQuests: []
+  dialogueModifiers: {fileID: 0}

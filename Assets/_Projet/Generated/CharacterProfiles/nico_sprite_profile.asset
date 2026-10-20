@@ -1,0 +1,613 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
+  m_Name: nico_sprite_profile
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSpriteExtractionProfile
+  characterID: nico
+  sourceTexture: {fileID: 8461681695021032956, guid: 7c1137d24915c6a4d80e186d5dc210ee, type: 3}
+  sourceWidth: 2048
+  sourceHeight: 2048
+  frameRects:
+  - x: 0
+    y: 1440
+    width: 256
+    height: 96
+  - x: 256
+    y: 1440
+    width: 256
+    height: 96
+  - x: 512
+    y: 1440
+    width: 256
+    height: 96
+  - x: 768
+    y: 1440
+    width: 256
+    height: 96
+  - x: 0
+    y: 1344
+    width: 256
+    height: 96
+  - x: 256
+    y: 1344
+    width: 256
+    height: 96
+  - x: 512
+    y: 1344
+    width: 256
+    height: 96
+  - x: 768
+    y: 1344
+    width: 256
+    height: 96
+  - x: 0
+    y: 1248
+    width: 256
+    height: 96
+  - x: 256
+    y: 1248
+    width: 256
+    height: 96
+  - x: 512
+    y: 1248
+    width: 256
+    height: 96
+  - x: 768
+    y: 1248
+    width: 256
+    height: 96
+  - x: 0
+    y: 1152
+    width: 256
+    height: 96
+  - x: 256
+    y: 1152
+    width: 256
+    height: 96
+  - x: 512
+    y: 1152
+    width: 256
+    height: 96
+  - x: 768
+    y: 1152
+    width: 256
+    height: 96
+  - x: 0
+    y: 1056
+    width: 256
+    height: 96
+  - x: 256
+    y: 1056
+    width: 256
+    height: 96
+  - x: 512
+    y: 1056
+    width: 256
+    height: 96
+  - x: 768
+    y: 1056
+    width: 256
+    height: 96
+  - x: 0
+    y: 960
+    width: 256
+    height: 96
+  - x: 256
+    y: 960
+    width: 256
+    height: 96
+  - x: 512
+    y: 960
+    width: 256
+    height: 96
+  - x: 768
+    y: 960
+    width: 256
+    height: 96
+  - x: 0
+    y: 864
+    width: 256
+    height: 96
+  - x: 256
+    y: 864
+    width: 256
+    height: 96
+  - x: 512
+    y: 864
+    width: 256
+    height: 96
+  - x: 768
+    y: 864
+    width: 256
+    height: 96
+  - x: 0
+    y: 768
+    width: 256
+    height: 96
+  - x: 256
+    y: 768
+    width: 256
+    height: 96
+  - x: 512
+    y: 768
+    width: 256
+    height: 96
+  - x: 768
+    y: 768
+    width: 256
+    height: 96
+  - x: 0
+    y: 672
+    width: 256
+    height: 96
+  - x: 256
+    y: 672
+    width: 256
+    height: 96
+  - x: 512
+    y: 672
+    width: 256
+    height: 96
+  - x: 768
+    y: 672
+    width: 256
+    height: 96
+  - x: 0
+    y: 576
+    width: 256
+    height: 96
+  - x: 256
+    y: 576
+    width: 256
+    height: 96
+  - x: 512
+    y: 576
+    width: 256
+    height: 96
+  - x: 768
+    y: 576
+    width: 256
+    height: 96
+  - x: 0
+    y: 480
+    width: 256
+    height: 96
+  - x: 256
+    y: 480
+    width: 256
+    height: 96
+  - x: 512
+    y: 480
+    width: 256
+    height: 96
+  - x: 768
+    y: 480
+    width: 256
+    height: 96
+  - x: 0
+    y: 384
+    width: 256
+    height: 96
+  - x: 256
+    y: 384
+    width: 256
+    height: 96
+  - x: 512
+    y: 384
+    width: 256
+    height: 96
+  - x: 768
+    y: 384
+    width: 256
+    height: 96
+  - x: 0
+    y: 288
+    width: 256
+    height: 96
+  - x: 256
+    y: 288
+    width: 256
+    height: 96
+  - x: 512
+    y: 288
+    width: 256
+    height: 96
+  - x: 768
+    y: 288
+    width: 256
+    height: 96
+  - x: 0
+    y: 192
+    width: 256
+    height: 96
+  - x: 256
+    y: 192
+    width: 256
+    height: 96
+  - x: 512
+    y: 192
+    width: 256
+    height: 96
+  - x: 768
+    y: 192
+    width: 256
+    height: 96
+  - x: 0
+    y: 96
+    width: 256
+    height: 96
+  - x: 256
+    y: 96
+    width: 256
+    height: 96
+  - x: 512
+    y: 96
+    width: 256
+    height: 96
+  - x: 768
+    y: 96
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 256
+    y: 0
+    width: 256
+    height: 96
+  - x: 512
+    y: 0
+    width: 256
+    height: 96
+  - x: 768
+    y: 0
+    width: 256
+    height: 96
+  frameContentBounds:
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  - x: 0
+    y: 0
+    width: 256
+    height: 96
+  frameOffsets:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  normalizedCanvasWidth: 128
+  normalizedCanvasHeight: 128
+  rowCuts: 0000000060000000c00000002001000080010000e001000040020000a00200000003000060030000c00300002004000080040000e004000040050000a005000000060000i
+  columnCuts: 0000000000010000000200000003000000040000i
+  bodyReferenceHeight: 96
+  bodyReferenceWidth: 256
+  baselineY: 1
+  visualScaleCorrection: 1
+  globalVisualOffset: {x: 0, y: 0}
+  validationStatus: 1
+  ambientEligible: 1
+  walkDownSequence: 
+  walkUpSequence: 
+  walkLeftSequence: 
+  walkRightSequence: 
+  manualOverrides: []

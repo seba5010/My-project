@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Projet/Scenes/03_Prologue.unity
     guid: 9afc514fb5f371e418dbf3219e955a15
+  - enabled: 1
+    path: Assets/_Projet/Scenes/02_Restaurant_Plaza.unity
+    guid: f165e67f5fc78ef4aa68a3038dafbd51
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

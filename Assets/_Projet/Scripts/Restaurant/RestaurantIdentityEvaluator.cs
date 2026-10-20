@@ -31,7 +31,7 @@ namespace VillaDelChef.Restaurant
     public class IdentityProfile
     {
         public RestaurantStyle dominantStyle = RestaurantStyle.Mixto;
-        public Dictionary<string, float> metrics = new Dictionary<string, float>();
+        [SerializeField] public Dictionary<string, float> metrics = new Dictionary<string, float>();
         public string title = "Casona Gastronómica de Vicuña"; // Título narrativo
         public List<string> unlockedDecorIds = new List<string>(); // IDs de decoraciones desbloqueadas por identidad
 

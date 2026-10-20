@@ -178,7 +178,9 @@ namespace VillaDelChef.Core
             if (FindAnyObjectByType<VillaDelChef.URBAN.VicunaCityWorldManager>() == null)
             {
                 var cityObj = new GameObject("[City_Vicuna_World]");
-                cityObj.AddComponent<VillaDelChef.URBAN.VicunaCityWorldManager>();
+                var cityManager = cityObj.AddComponent<VillaDelChef.URBAN.VicunaCityWorldManager>();
+                cityManager.plazaOnly = true;
+                cityManager.build45POIMap = false;
             }
 
             if (FindAnyObjectByType<ExpansionManager>() == null)

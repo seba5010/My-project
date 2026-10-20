@@ -180,7 +180,7 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual("Chef", loaded.playerName);
             Assert.AreEqual("alex", loaded.selectedPlayerCharacterID);
             Assert.IsTrue(loaded.playerCharacterLocked);
-            Assert.IsTrue(loaded.restaurantOpen);
+            Assert.IsFalse(loaded.restaurantOpen, "ADR-ORDER-01 exige cargar con el restaurante cerrado.");
             Assert.AreEqual(500, loaded.coins);
             Assert.AreEqual(1, loaded.inventory.Count);
             Assert.AreEqual("ing_tomate", loaded.inventory[0].itemID);
@@ -399,6 +399,54 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(987654, ReadSave().coins);
 
             AssertRealFilesUntouched();
+        }
+
+        [Test]
+        public void T11_CurrentSave_LoadsClosedInMemory_WithoutRewritingFile()
+        {
+            SaveData source = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 444);
+            source.restaurantOpen = true;
+            WriteSave(source);
+            byte[] before = File.ReadAllBytes(savePath);
+            bool? openObservedByLoadListener = null;
+            manager.OnLoadGame += data => openObservedByLoadListener = data.restaurantOpen;
+
+            manager.LoadOrCreateData();
+
+            Assert.IsFalse(manager.CurrentSave.restaurantOpen);
+            Assert.AreEqual(false, openObservedByLoadListener);
+            CollectionAssert.AreEqual(before, File.ReadAllBytes(savePath),
+                "Aplicar la política runtime no debe reescribir silenciosamente un save vigente.");
+        }
+
+        [Test]
+        public void T12_BackupRestore_LoadsClosed_AndPreservesBackupBytes()
+        {
+            File.WriteAllText(savePath, "{truncated");
+            SaveData backup = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 555);
+            backup.restaurantOpen = true;
+            WriteSave(backup, backupPath);
+            byte[] backupBefore = File.ReadAllBytes(backupPath);
+
+            manager.LoadOrCreateData();
+
+            Assert.IsTrue(manager.RestoredFromBackup);
+            Assert.IsFalse(manager.CurrentSave.restaurantOpen);
+            Assert.AreEqual(555, manager.CurrentSave.coins);
+            CollectionAssert.AreEqual(backupBefore, File.ReadAllBytes(backupPath));
+        }
+
+        [Test]
+        public void T13_SaveSchema_DoesNotPersistRuntimeServiceTickets()
+        {
+            string json = JsonUtility.ToJson(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 666));
+
+            StringAssert.DoesNotContain("customerSessionId", json);
+            StringAssert.DoesNotContain("pendingDinerOrders", json);
+            StringAssert.DoesNotContain("activeServiceTickets", json);
+            Assert.IsNull(typeof(SaveData).GetField("customerSessionId"));
+            Assert.IsNull(typeof(SaveData).GetField("pendingDinerOrders"));
+            Assert.IsNull(typeof(SaveData).GetField("activeServiceTickets"));
         }
 
         // ------------------------------------------------------------------

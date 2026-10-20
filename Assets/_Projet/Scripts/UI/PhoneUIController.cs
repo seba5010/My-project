@@ -75,6 +75,8 @@ namespace VillaDelChef.UI
         private readonly List<PhoneShopOrder> lastCheckoutOrders = new List<PhoneShopOrder>();
         private int lastCheckoutTotal;
         private PhoneDeliveryMode lastCheckoutMode = PhoneDeliveryMode.Directo;
+        private float purchaseLockUntil;
+        private float checkoutLockUntil;
         private RecipeCategory? currentDishCategory;
         private ChatSubtab currentChatSubtab = ChatSubtab.Conversaciones;
         private string activeChatContact = "Sofía";
@@ -1355,6 +1357,10 @@ namespace VillaDelChef.UI
         private void ExecutePurchase(IngredientSO item, int qty, PhoneDeliveryMode mode)
         {
             if (Shop == null) return;
+            // Un doble clic en el mismo frame o en los 350 ms siguientes no debe
+            // producir dos compras directas (UAT-049).
+            if (Time.unscaledTime < purchaseLockUntil) return;
+            purchaseLockUntil = Time.unscaledTime + 0.35f;
             bool ok = Shop.TryOrder(item, qty, mode, out string result);
             SetStatus(result);
             RefreshBadge();
@@ -1550,6 +1556,8 @@ namespace VillaDelChef.UI
         private void ExecuteCartCheckout()
         {
             if (Shop == null) return;
+            if (Time.unscaledTime < checkoutLockUntil) return;
+            checkoutLockUntil = Time.unscaledTime + 0.5f;
             bool ok = Shop.TryCheckoutCart(currentDeliveryMode, out string result, out List<PhoneShopOrder> created);
             SetStatus(result);
             RefreshBadge();

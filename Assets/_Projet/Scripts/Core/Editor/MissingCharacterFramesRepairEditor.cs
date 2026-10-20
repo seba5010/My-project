@@ -52,6 +52,18 @@ namespace VillaDelChef.Core.Editor
             Debug.Log($"[CharacterFrameRepair] Camilo y Millaray reparados. Evidencia: {ReportPath}");
         }
 
+        public static void RepairCamiloOnly()
+        {
+            CharacterRepairResult result = RepairCharacter("camilo");
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            if (!result.success)
+            {
+                throw new InvalidOperationException($"[CharacterFrameRepair] Falló camilo: {result.message}");
+            }
+            Debug.Log("[CharacterFrameRepair] CAMILO_ONLY_PASS: 64 frames y Animator normal reconstruidos.");
+        }
+
         private static CharacterRepairResult RepairCharacter(string characterId)
         {
             string sheetPath = $"{GeneratedSpritesRoot}/{characterId}/movimientos_rnormal_normalized.png";

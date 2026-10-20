@@ -79,98 +79,122 @@ MonoBehaviour:
   customActionSequences:
   - action: 1
     direction: 0
+    outfit: 0
     frameIndices: 0000000004000000080000000c000000i
     isValid: 1
   - action: 1
     direction: 1
+    outfit: 0
     frameIndices: 02000000060000000a0000000e000000i
     isValid: 1
   - action: 1
     direction: 2
+    outfit: 0
     frameIndices: 090000000d0000001100000015000000i
     isValid: 1
   - action: 1
     direction: 3
+    outfit: 0
     frameIndices: 03000000070000000b0000000f000000i
     isValid: 1
   - action: 0
     direction: 0
+    outfit: 0
     frameIndices: 00000000i
     isValid: 1
   - action: 0
     direction: 1
+    outfit: 0
     frameIndices: 02000000i
     isValid: 1
   - action: 0
     direction: 2
+    outfit: 0
     frameIndices: 09000000i
     isValid: 1
   - action: 0
     direction: 3
+    outfit: 0
     frameIndices: 03000000i
     isValid: 1
   - action: 3
     direction: 0
+    outfit: 0
     frameIndices: 1c000000i
     isValid: 1
   - action: 3
     direction: 1
+    outfit: 0
     frameIndices: 1e000000i
     isValid: 1
   - action: 3
     direction: 2
+    outfit: 0
     frameIndices: 1d000000i
     isValid: 1
   - action: 3
     direction: 3
+    outfit: 0
     frameIndices: 1f000000i
     isValid: 1
   - action: 4
     direction: 0
+    outfit: 0
     frameIndices: 18000000i
     isValid: 0
   - action: 4
     direction: 1
+    outfit: 0
     frameIndices: 1a000000i
     isValid: 0
   - action: 4
     direction: 2
+    outfit: 0
     frameIndices: 19000000i
     isValid: 0
   - action: 4
     direction: 3
+    outfit: 0
     frameIndices: 1b000000i
     isValid: 0
   - action: 5
     direction: 0
+    outfit: 0
     frameIndices: 28000000i
     isValid: 1
   - action: 5
     direction: 1
+    outfit: 0
     frameIndices: 2a000000i
     isValid: 0
   - action: 5
     direction: 2
+    outfit: 0
     frameIndices: 29000000i
     isValid: 0
   - action: 5
     direction: 3
+    outfit: 0
     frameIndices: 2b000000i
     isValid: 0
   - action: 6
     direction: 0
+    outfit: 0
     frameIndices: 30000000i
     isValid: 0
   - action: 6
     direction: 1
+    outfit: 0
     frameIndices: 32000000i
     isValid: 0
   - action: 6
     direction: 2
+    outfit: 0
     frameIndices: 31000000i
     isValid: 0
   - action: 6
     direction: 3
+    outfit: 0
     frameIndices: 33000000i
     isValid: 0
   extractionProfile: {fileID: 11400000, guid: d01ca5f0eeb70bb414f24eb822ab5f6b, type: 2}
@@ -180,3 +204,11 @@ MonoBehaviour:
   description: 'Chef y amigo de la villa: Alex.'
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
+  hasStoryArc: 0
+  currentStoryChapter: 0
+  isMerchant: 0
+  merchantType: 0
+  relationshipLevel: 0
+  preferredAttitude: 0
+  relatedQuests: []
+  dialogueModifiers: {fileID: 0}

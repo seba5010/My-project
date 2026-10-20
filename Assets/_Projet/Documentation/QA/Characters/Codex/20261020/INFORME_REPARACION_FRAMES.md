@@ -74,3 +74,11 @@ No iniciar una segunda compilación mientras el PID anterior siga activo. PowerS
 ## Pendiente para cierre pleno
 
 `VDC-UAT-019` y `VDC-UAT-027` permanecen `POR_REPRODUCIR`: falta ejecutar el spawn aleatorio y las 59 pruebas ambientales en Play Mode para confirmar ausencia de saltos, halos o desplazamientos dentro de la escena real. La aprobación estética final de Camilo y Millaray corresponde al propietario antes de commit/push.
+
+## Selección temporal con ropa de calle
+
+Los 29 Friends quedan disponibles como protagonistas. Camilo, Millaray, Nico, Nikol, Rafa, Seba, Sebas, Tori y Zack no poseen Animator de chef completo, por lo que el modal de confirmación muestra exclusivamente para ellos: **“Este personaje no tiene ropa de chef. ¿Deseas continuar con su ropa de calle?”**.
+
+Si el jugador confirma, el prólogo omite el selector de uniforme, guarda `CharacterOutfit.Normal` y el restaurante conserva el Animator normal. Los personajes que sí tienen uniforme mantienen sin cambios la elección ChefBlack/ChefWhite. Los nueve personajes temporales continúan excluidos como ayudantes hasta disponer de un uniforme de chef animado.
+
+Validación: `Assembly-CSharp` y `Assembly-CSharp-Editor` compilan con 0 errores; `StreetClothesPlayerSelectionTests` 3/3 PASS. Resultado XML: `Logs/StreetClothesSelection/editmode-results.xml`.

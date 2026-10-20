@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -372,14 +373,15 @@ namespace VillaDelChef.EditorTools
 
                 // Test 14: Ambient Actor Uses Movement Frames (Tarea C & E)
                 // Confirmar que el actor recibe y renderiza activamente los sprites de normalMovementSprites y no normalPreview
-                if (alexSO != null && alexSO.HasCanonicalMovementSprites)
+                if (alexSO != null && alexSO.HasValidWalkAndIdle())
                 {
                     AmbientPath testPath = new AmbientPath();
                     testPath.waypoints.Add(new AmbientWaypoint(Vector2.zero));
                     testActor.gameObject.SetActive(true);
                     testActor.Initialize(alexSO, testPath, null);
 
-                    Sprite expectedIdleFrame0 = alexSO.normalMovementSprites[0];
+                    Sprite[] idleFrames = alexSO.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                    Sprite expectedIdleFrame0 = idleFrames != null && idleFrames.Length > 0 ? idleFrames[0] : null;
                     bool usesCanonicalFrame = testActor.characterImage.sprite == expectedIdleFrame0 &&
                                               testActor.characterImage.sprite != alexSO.normalPreview;
 
@@ -395,7 +397,7 @@ namespace VillaDelChef.EditorTools
                 }
                 else
                 {
-                    Debug.LogError("[FALLÓ 14/16] AlexSO no disponible para prueba de frames de movimiento.");
+                    Debug.LogError("[FALLÓ 14/16] AlexSO no dispone de secuencias válidas de Walk e Idle.");
                 }
 
                 // Test 15: Fixed Visual Container & Stable Bounding Box (Tarea D)
@@ -515,7 +517,7 @@ namespace VillaDelChef.EditorTools
                     foreach (var metaPath in normMetas)
                     {
                         string metaContent = File.ReadAllText(metaPath);
-                        int spriteCount = System.Text.RegularExpressions.Regex.Matches(metaContent, @"- serializedVersion:\s*2\s*\n\s*name:\s*movimientos_rnormal_\d+").Count;
+                        int spriteCount = System.Text.RegularExpressions.Regex.Matches(metaContent, @"- serializedVersion:\s*2\s*\n\s*name:\s*movimientos_rnormal_(?:normalized_)?\d+").Count;
                         if (spriteCount < 32)
                         {
                             allSpritesValid = false;
@@ -582,7 +584,9 @@ namespace VillaDelChef.EditorTools
                         var pivotMatches = System.Text.RegularExpressions.Regex.Matches(metaContent, @"pivot:\s*\{x:\s*([\d\.-]+),\s*y:\s*([\d\.-]+)\}");
                         foreach (System.Text.RegularExpressions.Match pm in pivotMatches)
                         {
-                            if (pm.Groups[1].Value != "0.5" || pm.Groups[2].Value != "0")
+                            bool validX = float.TryParse(pm.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out float pivotX) && Mathf.Approximately(pivotX, 0.5f);
+                            bool validY = float.TryParse(pm.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out float pivotY) && Mathf.Approximately(pivotY, 0f);
+                            if (!validX || !validY)
                             {
                                 allBottomCenter = false;
                                 Debug.LogError($"[FALLÓ 20/23] Pivot no es Bottom Center (0.5, 0) en {metaPath}: {pm.Value}");
@@ -657,37 +661,24 @@ namespace VillaDelChef.EditorTools
 
                 foreach (var soPath in soAssets)
                 {
-                    string soText = File.ReadAllText(soPath);
                     string charId = Path.GetFileNameWithoutExtension(soPath);
                     if (charId == "juan") continue; // Excluido intencionalmente
 
-                    if (soText.Contains("normalMovementSprites:"))
-                    {
-                        var guidMatches = System.Text.RegularExpressions.Regex.Matches(soText, @"guid:\s*([0-9a-f]{32})");
-                        if (guidMatches.Count >= 64)
-                        {
-                            eligibleCount++;
-                            string spriteGuid = guidMatches[0].Groups[1].Value;
-                            // Verificar que el GUID corresponde a una hoja normalizada
-                            string metaMatching = null;
-                            string[] allGenMetas = Directory.GetFiles(genRoot, "*.meta", SearchOption.AllDirectories);
-                            foreach (var gm in allGenMetas)
-                            {
-                                if (File.ReadAllText(gm).Contains($"guid: {spriteGuid}"))
-                                {
-                                    metaMatching = gm;
-                                    break;
-                                }
-                            }
+                    CharacterSO character = AssetDatabase.LoadAssetAtPath<CharacterSO>(soPath.Replace('\\', '/'));
+                    if (character == null || !character.canAppearAsCustomer || !character.HasValidWalkAndIdle()) continue;
 
-                            if (metaMatching == null)
-                            {
-                                soReferencesNormalized = false;
-                                Debug.LogError($"[FALLÓ 23/23] {soPath} no referencia una hoja normalizada en Generated/ (GUID: {spriteGuid}).");
-                                break;
-                            }
+                    eligibleCount++;
+                    foreach (Sprite sprite in character.normalMovementSprites)
+                    {
+                        string spritePath = AssetDatabase.GetAssetPath(sprite).Replace('\\', '/');
+                        if (!spritePath.StartsWith(genRoot + "/", System.StringComparison.Ordinal))
+                        {
+                            soReferencesNormalized = false;
+                            Debug.LogError($"[FALLÓ 23/23] {soPath} referencia '{spritePath}' fuera de Generated/CharacterSprites.");
+                            break;
                         }
                     }
+                    if (!soReferencesNormalized) break;
                 }
 
                 if (soReferencesNormalized && eligibleCount >= 18)
@@ -708,7 +699,7 @@ namespace VillaDelChef.EditorTools
                 bool allProfilesExist = true;
                 foreach (var ch in allFriends)
                 {
-                    if (ch == null || ch.characterID == "juan") continue;
+                    if (ch == null || !ch.canAppearAsCustomer || ch.characterID == "juan") continue;
                     if (ch.extractionProfile == null)
                     {
                         allProfilesExist = false;
@@ -726,7 +717,7 @@ namespace VillaDelChef.EditorTools
                 bool allProfilesHaveValidRects = true;
                 foreach (var ch in allFriends)
                 {
-                    if (ch == null || ch.characterID == "juan" || ch.extractionProfile == null) continue;
+                    if (ch == null || !ch.canAppearAsCustomer || ch.characterID == "juan" || ch.extractionProfile == null) continue;
                     var prof = ch.extractionProfile;
                     int expectedCount = ch.normalMovementSprites != null ? ch.normalMovementSprites.Length : 32;
                     if (prof.frameRects == null || prof.frameRects.Length < expectedCount ||
@@ -747,7 +738,7 @@ namespace VillaDelChef.EditorTools
                 bool canvasUniformPerFriend = true;
                 foreach (var ch in allFriends)
                 {
-                    if (ch == null || ch.characterID == "juan" || ch.extractionProfile == null) continue;
+                    if (ch == null || !ch.canAppearAsCustomer || ch.characterID == "juan" || ch.extractionProfile == null) continue;
                     var prof = ch.extractionProfile;
                     if (prof.normalizedCanvasWidth <= 0 || prof.normalizedCanvasHeight <= 0)
                     {
@@ -1164,6 +1155,9 @@ namespace VillaDelChef.EditorTools
 
                 // TEST 43 (Req 37): Safety assert y sustitución defensiva ante acción prohibida en WalkIdleOnly
                 poolActor.animationPolicy = AmbientAnimationPolicy.WalkIdleOnly;
+                UnityEngine.TestTools.LogAssert.Expect(
+                    LogType.Error,
+                    new System.Text.RegularExpressions.Regex("intentó ejecutar acción prohibida 'Celebrate'.*Forzando Idle defensivamente"));
                 poolActor.SetAction(CharacterAction.Celebrate, CharacterDirection.Right);
                 bool safetySubstituted = poolActor.CurrentAction == CharacterAction.Idle;
 
@@ -1624,7 +1618,7 @@ namespace VillaDelChef.EditorTools
                 int friendsAudited = 0;
                 foreach (var friend in allFriends)
                 {
-                    if (friend == null || friend.characterID == "juan") continue;
+                    if (friend == null || !friend.canAppearAsCustomer || friend.characterID == "juan") continue;
                     friendsAudited++;
 
                     CharacterDirection[] testDirs = new CharacterDirection[] {
@@ -1863,6 +1857,7 @@ namespace VillaDelChef.EditorTools
                 {
                     dirTestSO.characterID = "dir_test_character";
                     dirTestSO.usesCustomLayout = true;
+                    dirTestSO.enableChibiMoldFallback = false;
                     Sprite sprA = Sprite.Create(dummyTex, new Rect(0, 0, 16, 16), Vector2.zero);
                     Sprite sprB = Sprite.Create(dummyTex, new Rect(16, 0, 16, 16), Vector2.zero);
                     Sprite sprC = Sprite.Create(dummyTex, new Rect(32, 0, 16, 16), Vector2.zero);

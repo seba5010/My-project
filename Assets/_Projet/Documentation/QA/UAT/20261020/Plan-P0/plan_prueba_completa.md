@@ -101,3 +101,11 @@ Guardar en `Assets/_Projet/Documentation/QA/UAT/20261020/Evidencia/`:
 - La aprobación de arte/UI es del propietario.
 - Varias UAT son visuales o de input y requieren interacción humana; se documentarán como `NOT_RUN` si no pueden automatizarse.
 - Este plan no sustituye la revisión visual ni la firma de release.
+
+## 5. Estado de la ejecución 2026-10-20
+
+Se ejecutaron compilación, EditMode, smoke PlayMode, build Windows y smoke del ejecutable. El detalle está en `Evidencia/resumen_prueba_completa.md`.
+
+- 52 UAT recorridas en el checklist: 10 `PARCIAL_AUTOMATIZADO`, 1 `REQUIERE_REVISION_HUMANA`, 1 `PENDIENTE_APROBACION_ARTE`, 1 `PENDIENTE_RUNTIME` y 39 `NOT_RUN`.
+- El smoke PlayMode abre `02_Restaurant` directamente porque el bucle de `00_Boot` no avanza de forma fiable en batchmode; el ejecutable sí se probó desde `00_Boot` hasta `01_MainMenu`.
+- No se pulsaron botones ni se tomaron capturas gráficas; por eso no se declaró PASS de ninguna UAT.

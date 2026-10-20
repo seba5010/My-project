@@ -40,7 +40,6 @@ namespace VillaDelChef.Restaurant
         public int maxAutoHighlights = 3;
 
         private ChefSpecialState _state = new ChefSpecialState();
-        private bool _hydrated = false;
 
         public ChefSpecialState State => _state;
         public RecipeSO CurrentSpecialRecipe => GetCurrentSpecialRecipe();
@@ -107,7 +106,6 @@ namespace VillaDelChef.Restaurant
 
         private void HydrateFromSave()
         {
-            _hydrated = true;
             var save = SaveManager.Instance?.CurrentSave;
             // El estado se guarda en SaveData vía OnSaveGame callback
             // No hay campo dedicado en SaveData, usamos el evento OnLoadGame para restaurar
@@ -364,7 +362,6 @@ namespace VillaDelChef.Restaurant
         {
             // Restaurar estado desde SaveData si se añade campo dedicado en el futuro
             // Por ahora, el singleton persiste via DontDestroyOnLoad y se rehidrata en Start
-            _hydrated = true;
             RefreshAutoHighlights();
         }
 

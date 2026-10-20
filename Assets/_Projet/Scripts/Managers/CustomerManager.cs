@@ -30,9 +30,18 @@ namespace VillaDelChef.Managers
         public float maxSpawnInterval = 18f;
         public int maxSimultaneousCustomers = 5;
 
+        [Header("Opening Ramp (UAT-017)")]
+        [Tooltip("Espera mínima tras abrir antes de admitir al primer comensal.")]
+        [SerializeField] private float openGraceSeconds = 3f;
+        [Tooltip("Ventana inicial con llegadas controladas para evitar una oleada al abrir.")]
+        [SerializeField] private float firstServiceWindowSeconds = 30f;
+        [Tooltip("Tope de comensales simultáneos durante la ventana inicial; no reemplaza al tope global.")]
+        [SerializeField] private int maxCustomersDuringFirstWindow = 2;
+
         public List<CustomerController> activeCustomers = new List<CustomerController>();
         private Coroutine spawnRoutine;
         private bool admittingCustomers;
+        private float openedAt = float.NegativeInfinity;
 
         public int ActiveCustomerCount
         {
@@ -76,6 +85,34 @@ namespace VillaDelChef.Managers
 
             GameEvents.OnCustomerLeft += HandleCustomerLeft;
             GameEvents.OnCustomerServed += HandleCustomerServed;
+
+            if (RestaurantOperatingManager.Instance != null)
+            {
+                RestaurantOperatingManager.Instance.OnOperatingStateChanged += HandleOperatingStateChanged;
+                if (RestaurantOperatingManager.Instance.IsOpen) openedAt = Time.time;
+            }
+
+            spawnRoutine = StartCoroutine(SpawnLoop());
+        }
+
+        private void Update()
+        {
+            // Fallback si el manager de operación se crea después que este componente.
+            if (float.IsNegativeInfinity(openedAt) && RestaurantOperatingManager.Instance != null &&
+                RestaurantOperatingManager.Instance.IsOpen)
+            {
+                openedAt = Time.time;
+            }
+        }
+
+        private void HandleOperatingStateChanged(bool isOpen)
+        {
+            if (!isOpen) return;
+
+            // Al reabrir, reiniciar la espera para que un temporizador residual no
+            // dispare una llegada inmediata.
+            openedAt = Time.time;
+            if (spawnRoutine != null) StopCoroutine(spawnRoutine);
             spawnRoutine = StartCoroutine(SpawnLoop());
         }
 
@@ -87,6 +124,8 @@ namespace VillaDelChef.Managers
         {
             GameEvents.OnCustomerLeft -= HandleCustomerLeft;
             GameEvents.OnCustomerServed -= HandleCustomerServed;
+            if (RestaurantOperatingManager.Instance != null)
+                RestaurantOperatingManager.Instance.OnOperatingStateChanged -= HandleOperatingStateChanged;
             if (spawnRoutine != null) StopCoroutine(spawnRoutine);
         }
 
@@ -125,7 +164,7 @@ namespace VillaDelChef.Managers
 
         private IEnumerator SpawnLoop()
         {
-            yield return new WaitForSeconds(3f); // Initial delay
+            yield return new WaitForSeconds(Mathf.Max(0.1f, openGraceSeconds));
 
             while (true)
             {
@@ -142,10 +181,17 @@ namespace VillaDelChef.Managers
                 {
                     Debug.LogWarning("[CustomerManager] RestaurantOperatingManager.Instance no encontrado. El restaurante permanece cerrado por seguridad.");
                 }
+                bool inOpeningRamp = Time.time - openedAt < firstServiceWindowSeconds;
+                if (isOpen && inOpeningRamp && ActiveCustomerCount >= maxCustomersDuringFirstWindow)
+                {
+                    continue;
+                }
+
                 if (isOpen && ActiveCustomerCount < maxSimultaneousCustomers && HasAvailableTables())
                 {
-                    // Probabilidad de grupo (Customer Party)
-                    float partyChance = FrenzyManager.IsFrenzyActive ? 0.60f : 0.35f;
+                    // Durante los primeros segundos no se admiten grupos: primero se
+                    // estabiliza el flujo con comensales individuales.
+                    float partyChance = inOpeningRamp ? 0f : (FrenzyManager.IsFrenzyActive ? 0.60f : 0.35f);
                     if (Random.value < partyChance && HasAvailableTableForParty(2))
                     {
                         int pSize = Random.value < 0.65f ? 2 : (Random.value < 0.70f ? 3 : 4);

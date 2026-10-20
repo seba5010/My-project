@@ -21,7 +21,7 @@ namespace VillaDelChef.UI
             if (!IsGameplayScene()) return;
 
             // Verificar si ya existe un OrderBoardUI en la escena
-            var existingBoard = FindObjectOfType<OrderBoardUI>();
+            var existingBoard = FindAnyObjectByType<OrderBoardUI>();
             if (existingBoard != null)
             {
                 Debug.Log("[OrderBoardInitializer] OrderBoardUI ya existe en la escena.");

@@ -44,6 +44,10 @@ namespace VillaDelChef.Core.Editor
                 Assert.That(character, Is.Not.Null, characterId);
                 Assert.That(PrologueController.UsesStreetClothesOnly(character), Is.True, characterId);
                 Assert.That(character.selectableAsHelper, Is.False, characterId);
+                Assert.That(
+                    PrologueController.GetCharacterConfirmationMessage(character),
+                    Does.Contain("Este personaje no tiene ropa de chef"),
+                    characterId);
 
                 var save = new SaveData
                 {
@@ -60,6 +64,17 @@ namespace VillaDelChef.Core.Editor
                     $"{characterId}: {reason}");
                 Assert.That(PrologueController.ResolveResumeStep(save, character), Is.EqualTo(5), characterId);
             }
+        }
+
+        [Test]
+        public void CharacterWithChefOutfit_KeepsStandardConfirmation()
+        {
+            CharacterSO character = Resources.Load<CharacterSO>("Characters/alex");
+            Assert.That(character, Is.Not.Null);
+            Assert.That(PrologueController.HasCompleteChefOutfit(character), Is.True);
+            Assert.That(
+                PrologueController.GetCharacterConfirmationMessage(character),
+                Does.Not.Contain("no tiene ropa de chef"));
         }
     }
 }

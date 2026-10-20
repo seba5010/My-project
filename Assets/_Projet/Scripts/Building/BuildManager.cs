@@ -31,6 +31,7 @@ namespace VillaDelChef.Building
 
         private Vector2Int currentHoverGrid;
         private bool isCurrentPosValid = false;
+        public bool IsCurrentPosValid => isCurrentPosValid;
 
         private System.Collections.IEnumerator MigrateSurfacesNextFrame(){yield return null;EnsureAllCountertopSupports();}
         private void OnEnable(){StartCoroutine(MigrateSurfacesNextFrame());}
@@ -1026,7 +1027,7 @@ namespace VillaDelChef.Building
         {
             if (ghostPreviewInstance != null)
             {
-                Destroy(ghostPreviewInstance);
+                DestroyBuildObject(ghostPreviewInstance);
             }
 
             if (selectedFurniture == null) return;

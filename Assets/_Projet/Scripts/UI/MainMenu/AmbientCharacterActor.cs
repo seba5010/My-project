@@ -37,8 +37,8 @@ namespace VillaDelChef.UI.MainMenu
         [Header("Visual Height & Depth Settings")]
         public float nearY = -450f;
         public float farY = -120f;
-        public float nearVisualHeight = 125f; // Altura objetivo corporal en primer plano (~110–140 px)
-        public float farVisualHeight = 85f;   // Altura objetivo corporal al fondo (~75–95 px)
+        public float nearVisualHeight = 130f; // Altura objetivo corporal en primer plano (~110–140 px)
+        public float farVisualHeight = 80f;   // Altura objetivo corporal al fondo (~75–95 px)
         public float minVisualHeight = 75f;   // Límite inferior duro de legibilidad
         public float maxVisualHeight = 140f;  // Límite superior duro
 
@@ -361,7 +361,8 @@ namespace VillaDelChef.UI.MainMenu
             tY = Mathf.Clamp01(tY);
             float targetHeight = Mathf.Lerp(nearVisualHeight, farVisualHeight, tY);
             targetHeight = Mathf.Clamp(targetHeight, minVisualHeight, maxVisualHeight);
-            float depthScale = targetHeight / Mathf.Max(1f, nearVisualHeight);
+            float baseVisualHeight = Mathf.Max(1f, rectTransform.sizeDelta.y);
+            float depthScale = targetHeight / baseVisualHeight;
             rectTransform.localScale = new Vector3(depthScale, depthScale, 1f);
 
             // Sorting: personajes con menor Y (más adelante) se sitúan al final de la jerarquía de hermanos

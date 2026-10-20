@@ -83,6 +83,10 @@ namespace VillaDelChef.EditorTools
         public void WriteAndDispose()
         {
             string directory = "Logs/CharacterAnimationQA"; Directory.CreateDirectory(directory);
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                camera.Render();
+            }
             var previous = RenderTexture.active; RenderTexture.active = target;
             var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
             pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0); pixels.Apply();

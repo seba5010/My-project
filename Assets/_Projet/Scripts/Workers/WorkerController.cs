@@ -434,8 +434,6 @@ namespace VillaDelChef.Workers
         {
             if (BuildManager.Instance == null || DeliveryCounter.Instance == null) return false;
 
-            float currentPatience = currentDiner?.customer?.currentPatience ?? float.MaxValue;
-
             foreach (var obj in BuildManager.Instance.activeFurniture)
             {
                 Table table = obj as Table;
@@ -445,10 +443,9 @@ namespace VillaDelChef.Workers
                     {
                         foreach (var diner in table.pendingDinerOrders)
                         {
-                            if (diner != null && !diner.isServed && !diner.isDeliveryReserved && diner.customer != null &&
-                                diner.customer.currentState == CustomerState.WaitingForFood)
+                            if (WorkerOrderPriority.IsActionable(diner))
                             {
-                                if (diner.customer.currentPatience < currentPatience)
+                                if (WorkerOrderPriority.Compare(diner, currentDiner) < 0)
                                 {
                                     // Verificar si hay plato listo para esta orden más urgente
                                     DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(diner.recipe);
@@ -679,6 +676,7 @@ namespace VillaDelChef.Workers
         private List<RecipeSO> CollectWaitingRecipes()
         {
             List<RecipeSO> waitingRecipes = new List<RecipeSO>();
+            List<Table.DinerOrderInfo> waitingOrders = new List<Table.DinerOrderInfo>();
 
             // 1. A través de muebles / mesas activas
             if (BuildManager.Instance != null)
@@ -692,11 +690,7 @@ namespace VillaDelChef.Workers
                     {
                         foreach (var diner in table.pendingDinerOrders)
                         {
-                            if (diner != null && !diner.isServed && !diner.isDeliveryReserved && diner.recipe != null &&
-                                diner.customer != null && diner.customer.currentState == CustomerState.WaitingForFood)
-                            {
-                                if (!waitingRecipes.Contains(diner.recipe)) waitingRecipes.Add(diner.recipe);
-                            }
+                            if (WorkerOrderPriority.IsActionable(diner)) waitingOrders.Add(diner);
                         }
                     }
                     else if (table.currentOrder != null && table.servedDish == null)
@@ -707,14 +701,29 @@ namespace VillaDelChef.Workers
             }
 
             // 2. A través de CustomerManager por respaldo
+            WorkerOrderPriority.Sort(waitingOrders);
+            foreach (var order in waitingOrders)
+                if (!waitingRecipes.Contains(order.recipe)) waitingRecipes.Add(order.recipe);
+
             if (CustomerManager.Instance != null && CustomerManager.Instance.activeCustomers != null)
             {
+                var fallbackCustomers = new List<CustomerController>();
                 foreach (var cust in CustomerManager.Instance.activeCustomers)
                 {
                     if (cust != null && cust.currentState == CustomerState.WaitingForFood && cust.orderedDish != null)
-                    {
-                        if (!waitingRecipes.Contains(cust.orderedDish)) waitingRecipes.Add(cust.orderedDish);
-                    }
+                        fallbackCustomers.Add(cust);
+                }
+
+                fallbackCustomers.Sort((left, right) =>
+                {
+                    float leftRatio = left.maxPatience > 0f ? left.currentPatience / left.maxPatience : 0f;
+                    float rightRatio = right.maxPatience > 0f ? right.currentPatience / right.maxPatience : 0f;
+                    return leftRatio.CompareTo(rightRatio);
+                });
+
+                foreach (var customer in fallbackCustomers)
+                {
+                    if (!waitingRecipes.Contains(customer.orderedDish)) waitingRecipes.Add(customer.orderedDish);
                 }
             }
 
@@ -779,6 +788,9 @@ namespace VillaDelChef.Workers
 
             if (BuildManager.Instance == null || DeliveryCounter.Instance == null) return false;
 
+            Table.DinerOrderInfo bestOrder = null;
+            Table bestTable = null;
+            DishInstance bestDish = null;
             foreach (var obj in BuildManager.Instance.activeFurniture)
             {
                 Table table = obj as Table;
@@ -788,34 +800,36 @@ namespace VillaDelChef.Workers
                     {
                         foreach (var dinerOrder in table.pendingDinerOrders)
                         {
-                            if (dinerOrder != null && !dinerOrder.isServed && !dinerOrder.isDeliveryReserved && dinerOrder.recipe != null &&
-                                dinerOrder.customer != null && dinerOrder.customer.currentState == CustomerState.WaitingForFood)
+                            if (WorkerOrderPriority.IsActionable(dinerOrder))
                             {
                                 DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(dinerOrder.recipe);
-                                if (readyDish != null && !readyDish.isReserved)
+                                if (readyDish != null && !readyDish.isReserved &&
+                                    (bestOrder == null || WorkerOrderPriority.Compare(dinerOrder, bestOrder) < 0))
                                 {
-                                    matchingTable = table;
-                                    matchingDish = readyDish;
-                                    matchingDiner = dinerOrder;
-                                    return true;
+                                    bestTable = table;
+                                    bestDish = readyDish;
+                                    bestOrder = dinerOrder;
                                 }
                             }
                         }
                     }
-                    else if (table.currentOrder != null && table.servedDish == null && (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied))
+                    else if (bestOrder == null && table.currentOrder != null && table.servedDish == null &&
+                             (table.tableState == TableState.WaitingFood || table.tableState == TableState.Occupied))
                     {
                         DishInstance readyDish = DeliveryCounter.Instance.FindMatchingDish(table.currentOrder);
                         if (readyDish != null && !readyDish.isReserved)
                         {
-                            matchingTable = table;
-                            matchingDish = readyDish;
-                            return true;
+                            bestTable = table;
+                            bestDish = readyDish;
                         }
                     }
                 }
             }
 
-            return false;
+            matchingTable = bestTable;
+            matchingDish = bestDish;
+            matchingDiner = bestOrder;
+            return bestDish != null;
         }
 
         private Table FindDirtyTable()

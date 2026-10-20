@@ -23,6 +23,7 @@ namespace VillaDelChef.EditorTools
             "Assets/_Projet/Scenes/00_Boot.unity",
             "Assets/_Projet/Scenes/01_MainMenu.unity",
             "Assets/_Projet/Scenes/02_Restaurant.unity",
+            "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity",
             "Assets/_Projet/Scenes/03_Prologue.unity"
         };
 
@@ -102,6 +103,37 @@ namespace VillaDelChef.EditorTools
             else if (exitCode != 0)
             {
                 throw new BuildFailedException("[BuildWindows] La compilación de Windows x64 falló.");
+            }
+        }
+
+        [MenuItem("Tools/Villa del Chef/Build/Add Plaza Scene to Build Settings")]
+        public static void AddPlazaSceneToBuildSettings()
+        {
+            const string plazaScene = "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity";
+            
+            var scenes = EditorBuildSettings.scenes.ToList();
+            if (!scenes.Any(s => s.path == plazaScene))
+            {
+                scenes.Add(new EditorBuildSettingsScene(plazaScene, true));
+                EditorBuildSettings.scenes = scenes.ToArray();
+                AssetDatabase.SaveAssets();
+                Debug.Log($"[BuildWindows] Escena {plazaScene} añadida a Build Settings");
+            }
+            else
+            {
+                // Asegurar que está habilitada
+                var scene = scenes.First(s => s.path == plazaScene);
+                if (!scene.enabled)
+                {
+                    scene.enabled = true;
+                    EditorBuildSettings.scenes = scenes.ToArray();
+                    AssetDatabase.SaveAssets();
+                    Debug.Log($"[BuildWindows] Escena {plazaScene} habilitada en Build Settings");
+                }
+                else
+                {
+                    Debug.Log($"[BuildWindows] Escena {plazaScene} ya está en Build Settings y habilitada");
+                }
             }
         }
     }

@@ -19,7 +19,7 @@ Publicar en `ESTADO_NVIDIA.md` los IDs terminados, archivos exactos, baseline/HE
 
 ### NVIDIA, después de regularizar — VDC-BUG-CUST-001-VISUAL — QA del pedido sobre la cabeza
 
-**Estado:** POR TOMAR.  
+**Estado:** ACEPTADA por dirección el 19/10/2026; QA visual 16:9/20:9 con tres Friends y evidencia en `Documentation/QA/Customers/Codex/20261019/VisualBubble/`. No volver a tomar.
 **Modo:** QA visual, sin modificar producto.
 
 1. Registrar reserva por append; reservar solo una carpeta nueva de evidencia bajo `Assets/_Projet/Documentation/QA/Clientes/Agente1/20261019/`.
@@ -35,7 +35,7 @@ Publicar en `ESTADO_NVIDIA.md` los IDs terminados, archivos exactos, baseline/HE
 
 ### OpenCode — VDC-WRK-QA-001 — QA del ayudante real
 
-**Estado:** POR TOMAR.  
+**Estado:** ACEPTADA PLAY MODE por dirección el 19/10/2026; 6/6 casos PASS con Friend real y evidencia en `Documentation/QA/Workers/Codex/20261019/Runtime/`. No volver a tomar.
 **Modo:** diagnóstico Play Mode, sin corregir durante la primera pasada.
 
 1. Registrar reserva; escribir evidencia solo bajo `Assets/_Projet/Documentation/QA/Workers/Agente2/20261019/`.
@@ -94,7 +94,7 @@ Determinar si el lote local actual de narrativa, quests, diálogo, guardado y he
 
 ## VDC-ART-CW02-001 — Agente 2 — Corrección patrimonial de torre y memorial
 
-**Estado:** POR TOMAR.  
+**Estado:** ENTREGADA_PARA_REVISION el 20/10/2026 por Codex; variantes v4/v5 y comparativas listas, pendientes de aprobación visual del propietario.
 **Rol recomendado:** Antigravity o IA de arte pixel art.  
 **Modo:** arte acotado; no integrar en escena.
 

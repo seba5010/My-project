@@ -19,6 +19,7 @@ namespace VillaDelChef.Phone
         private readonly List<IngredientSO> catalog = new List<IngredientSO>();
         private bool catalogLoaded;
         private bool checkoutInProgress;
+        private bool purchaseInProgress;
 
         private void Awake()
         {
@@ -95,6 +96,27 @@ namespace VillaDelChef.Phone
         }
 
         public bool TryOrder(IngredientSO requested, int quantity, PhoneDeliveryMode mode, out string message)
+        {
+            // La compra directa también es una transacción: evita que un doble clic
+            // ejecute dos cobros/entregas concurrentes (UAT-049).
+            if (purchaseInProgress)
+            {
+                message = "Ya se esta procesando una compra.";
+                return false;
+            }
+
+            purchaseInProgress = true;
+            try
+            {
+                return ExecuteOrder(requested, quantity, mode, out message);
+            }
+            finally
+            {
+                purchaseInProgress = false;
+            }
+        }
+
+        private bool ExecuteOrder(IngredientSO requested, int quantity, PhoneDeliveryMode mode, out string message)
         {
             if (!EnsureData(out message)) return false;
             if (requested == null || !GetCatalog().Contains(requested))

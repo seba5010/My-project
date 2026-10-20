@@ -8,6 +8,7 @@ namespace VillaDelChef.URBAN
 {
     /// <summary>
     /// Spawns and animates ambient townspeople and pedestrians across the streets and plaza of Vicuña
+    /// Enhanced with idle behaviors, bench sitting, natural pauses, and plaza-specific behaviors
     /// </summary>
     public class VicunaPedestrianSpawner : MonoBehaviour
     {
@@ -21,9 +22,22 @@ namespace VillaDelChef.URBAN
         public List<Vector3> sidewalkWaypointsWest = new List<Vector3>();
         public List<Vector3> plazaBenchSpots = new List<Vector3>();
         
+        [Header("Behavior Settings")]
+        [Range(0f, 1f)] public float benchSitChance = 0.3f;
+        [Range(0f, 1f)] public float pauseAtWaypointChance = 0.15f;
+        public float minPauseDuration = 1.5f;
+        public float maxPauseDuration = 4f;
+        public float benchSitDuration = 8f;
+        public float maxPedestrianLifetime = 120f;
+        
+        [Header("Plaza-Specific")]
+        public List<Vector3> plazaWaypoints = new List<Vector3>();
+        public List<Vector3> plazaToRestaurantPath = new List<Vector3>();
+        
         private readonly List<GameObject> _activePedestrians = new List<GameObject>();
         private float _spawnTimer = 0f;
         private List<CharacterSO> _availableCharacters = new List<CharacterSO>();
+        private int _totalSpawned = 0;
         
         private void Awake()
         {
@@ -33,7 +47,6 @@ namespace VillaDelChef.URBAN
         
         private void LoadCharacters()
         {
-            // Load user friends / NPCs from Resources
             CharacterSO[] characters = Resources.LoadAll<CharacterSO>("Characters");
             if (characters != null && characters.Length > 0)
             {
@@ -43,13 +56,18 @@ namespace VillaDelChef.URBAN
                         _availableCharacters.Add(character);
                 }
             }
+            
+            if (_availableCharacters.Count == 0)
+            {
+                Debug.LogWarning("[VicunaPedestrianSpawner] No hay CharacterSO válidos con animaciones Walk/Idle en Resources/Characters");
+            }
         }
         
         private void InitializeDefaultWaypoints()
         {
+            // Rutas de calles (modo ciudad completa)
             if (sidewalkWaypointsNorth.Count == 0)
             {
-                // Calle Gabriela Mistral pedestrian path
                 sidewalkWaypointsNorth.Add(new Vector3(20f, 29.5f, 0f));
                 sidewalkWaypointsNorth.Add(new Vector3(32f, 29.5f, 0f));
                 sidewalkWaypointsNorth.Add(new Vector3(44f, 29.5f, 0f));
@@ -58,11 +76,45 @@ namespace VillaDelChef.URBAN
             
             if (sidewalkWaypointsWest.Count == 0)
             {
-                // Calle San Martín pedestrian path
                 sidewalkWaypointsWest.Add(new Vector3(24.5f, 32f, 0f));
                 sidewalkWaypointsWest.Add(new Vector3(24.5f, 20f, 0f));
                 sidewalkWaypointsWest.Add(new Vector3(24.5f, 10f, 0f));
                 sidewalkWaypointsWest.Add(new Vector3(24.5f, -2f, 0f));
+            }
+            
+            // Rutas de plaza (modo plazaOnly)
+            if (plazaWaypoints.Count == 0)
+            {
+                // Ruta circular alrededor de la plaza
+                plazaWaypoints.Add(new Vector3(30f, 18f, 0f));
+                plazaWaypoints.Add(new Vector3(30f, 10f, 0f));
+                plazaWaypoints.Add(new Vector3(30f, 4f, 0f));
+                plazaWaypoints.Add(new Vector3(54f, 6f, 0f));
+                plazaWaypoints.Add(new Vector3(50f, 18f, 0f));
+                plazaWaypoints.Add(new Vector3(46f, 22f, 0f));
+                plazaWaypoints.Add(new Vector3(40f, 22f, 0f));
+                plazaWaypoints.Add(new Vector3(34f, 18f, 0f));
+                plazaWaypoints.Add(new Vector3(30f, 18f, 0f)); // Cierra el loop
+            }
+            
+            // Ruta plaza -> restaurante
+            if (plazaToRestaurantPath.Count == 0)
+            {
+                plazaToRestaurantPath.Add(new Vector3(40f, 22f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(40f, 16f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(40f, 10f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(40f, 4f, 0f));
+                plazaToRestaurantPath.Add(new Vector3(40f, 0f, 0f)); // Entrada restaurante
+            }
+            
+            // Puntos de banco en plaza
+            if (plazaBenchSpots.Count == 0)
+            {
+                plazaBenchSpots.Add(new Vector3(36f, 18f, 0f));
+                plazaBenchSpots.Add(new Vector3(44f, 18f, 0f));
+                plazaBenchSpots.Add(new Vector3(40f, 10f, 0f));
+                plazaBenchSpots.Add(new Vector3(36f, 10f, 0f));
+                plazaBenchSpots.Add(new Vector3(44f, 10f, 0f));
             }
         }
         
@@ -82,111 +134,394 @@ namespace VillaDelChef.URBAN
         public void SpawnPedestrian()
         {
             if (_availableCharacters.Count == 0) return;
-
-            bool isWestRoute = Random.value > 0.5f;
-            List<Vector3> route = isWestRoute ? sidewalkWaypointsWest : sidewalkWaypointsNorth;
-            if (route.Count < 2) return;
             
-            bool reverse = Random.value > 0.5f;
-            Vector3 startPos = reverse ? route[route.Count - 1] : route[0];
+            // Determinar tipo de ruta según configuración del CityWorldManager
+            var cityManager = UnityEngine.Object.FindAnyObjectByType<VicunaCityWorldManager>();
+            bool plazaOnly = cityManager != null && cityManager.plazaOnly;
             
-            GameObject ped = new GameObject($"Pedestrian_{_activePedestrians.Count + 1}");
+            List<Vector3> route;
+            Vector3 startPos;
+            PedestrianWalker.PedestrianBehaviorType behaviorType;
+            
+            if (plazaOnly)
+            {
+                // Modo plaza: 70% ruta circular plaza, 20% hacia restaurante, 10% bancos
+                float r = Random.value;
+                if (r < 0.7f)
+                {
+                    route = new List<Vector3>(plazaWaypoints);
+                    behaviorType = PedestrianWalker.PedestrianBehaviorType.PlazaCircular;
+                }
+                else if (r < 0.9f)
+                {
+                    route = new List<Vector3>(plazaToRestaurantPath);
+                    behaviorType = PedestrianWalker.PedestrianBehaviorType.ToRestaurant;
+                }
+                else
+                {
+                    // Sentarse en banco
+                    var benchSpot = plazaBenchSpots[Random.Range(0, plazaBenchSpots.Count)];
+                    route = new List<Vector3> { benchSpot };
+                    behaviorType = PedestrianWalker.PedestrianBehaviorType.SitOnBench;
+                }
+                
+                startPos = route[0];
+            }
+            else
+            {
+                // Modo ciudad completa: rutas de calles
+                bool isWestRoute = Random.value > 0.5f;
+                route = isWestRoute ? new List<Vector3>(sidewalkWaypointsWest) : new List<Vector3>(sidewalkWaypointsNorth);
+                behaviorType = PedestrianWalker.PedestrianBehaviorType.StreetWalker;
+                
+                bool reverse = Random.value > 0.5f;
+                startPos = reverse ? route[route.Count - 1] : route[0];
+                if (reverse) route.Reverse();
+            }
+            
+            if (route.Count < 1) return;
+            
+            GameObject ped = new GameObject($"Pedestrian_{++_totalSpawned}");
             ped.transform.parent = transform;
             ped.transform.position = startPos;
             
             SpriteRenderer sr = ped.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 20;
             
-            // Use calibrated movement frames only; portraits belong to UI.
             CharacterSO character = _availableCharacters[Random.Range(0, _availableCharacters.Count)];
             PedestrianWalker walker = ped.AddComponent<PedestrianWalker>();
-            walker.SetCharacter(character);
+            walker.Configure(character, route, behaviorType, this);
             walker.speed = walkSpeed + Random.Range(-0.3f, 0.3f);
-            walker.waypoints = new List<Vector3>(route);
-            if (reverse) walker.waypoints.Reverse();
+            walker.maxLifetime = maxPedestrianLifetime;
             
             _activePedestrians.Add(ped);
+        }
+        
+        public Vector3 GetRandomBenchSpot()
+        {
+            if (plazaBenchSpots.Count == 0) return Vector3.zero;
+            return plazaBenchSpots[Random.Range(0, plazaBenchSpots.Count)];
+        }
+        
+        public void RegisterPedestrianDeath(GameObject ped)
+        {
+            _activePedestrians.Remove(ped);
         }
     }
     
     /// <summary>
-    /// Moves a pedestrian along waypoints and simulates natural walking
+    /// Moves a pedestrian along waypoints with natural behaviors:
+    /// - Walking with animation
+    /// - Pausing at waypoints
+    /// - Sitting on benches
+    /// - Looking around
+    /// - Collision avoidance
     /// </summary>
     public class PedestrianWalker : MonoBehaviour
     {
+        public enum PedestrianBehaviorType
+        {
+            StreetWalker,       // Camina por calles (punto A a B)
+            PlazaCircular,      // Camina en loop por plaza
+            ToRestaurant,       // Va de plaza a restaurante
+            SitOnBench,         // Se sienta en banco
+            IdleWander          // Deambula sin rumbo fijo
+        }
+        
+        [Header("Movement")]
         public float speed = 1.6f;
-        public List<Vector3> waypoints;
-        private int _currentIndex = 0;
+        public float maxLifetime = 120f;
+        
+        [Header("Behavior")]
+        public PedestrianBehaviorType behaviorType = PedestrianBehaviorType.StreetWalker;
+        public float pauseChance = 0.15f;
+        public float minPauseDuration = 1.5f;
+        public float maxPauseDuration = 4f;
+        public float benchSitDuration = 8f;
+        public float turnSpeed = 5f;
+        
+        [Header("Collision Avoidance")]
+        [SerializeField] private LayerMask obstacleMask = ~0;
+        public float avoidanceRadius = 0.6f;
+        public float sideStepDistance = 0.5f;
+        
+        private List<Vector3> _waypoints;
         private SpriteRenderer _sr;
         private readonly Dictionary<CharacterDirection, Sprite[]> _walkFrames = new Dictionary<CharacterDirection, Sprite[]>();
+        private readonly Dictionary<CharacterDirection, Sprite[]> _idleFrames = new Dictionary<CharacterDirection, Sprite[]>();
         private float _animationTime;
         private float _worldScale = 1f;
         private CharacterDirection _direction = CharacterDirection.Down;
-
-        public void SetCharacter(CharacterSO character)
+        private int _currentIndex = 0;
+        private float _lifetimeTimer = 0f;
+        private bool _isPaused = false;
+        private float _pauseTimer = 0f;
+        private bool _isSitting = false;
+        private float _sitTimer = 0f;
+        private Vector3 _lastPosition;
+        private int _stuckCounter = 0;
+        private VicunaPedestrianSpawner _spawner;
+        private PedestrianBehaviorType _behaviorType;
+        
+        public void Configure(CharacterSO character, List<Vector3> waypoints, PedestrianBehaviorType behavior, VicunaPedestrianSpawner spawner)
         {
-            _walkFrames.Clear();
-            _animationTime = 0f;
-            if (character == null) return;
-            foreach (CharacterDirection direction in new[] { CharacterDirection.Down, CharacterDirection.Up, CharacterDirection.Left, CharacterDirection.Right })
+            _waypoints = waypoints;
+            _behaviorType = behavior;
+            _spawner = spawner;
+            _lastPosition = transform.position;
+            
+            // Cargar frames de animación
+            if (character != null)
             {
-                Sprite[] frames = character.GetActionFrames(CharacterAction.Walk, direction);
-                if (frames != null && frames.Length > 0) _walkFrames[direction] = frames;
+                foreach (CharacterDirection direction in new[] { CharacterDirection.Down, CharacterDirection.Up, CharacterDirection.Left, CharacterDirection.Right })
+                {
+                    Sprite[] walkFrames = character.GetActionFrames(CharacterAction.Walk, direction);
+                    if (walkFrames != null && walkFrames.Length > 0) _walkFrames[direction] = walkFrames;
+                    
+                    Sprite[] idleFrames = character.GetActionFrames(CharacterAction.Idle, direction);
+                    if (idleFrames != null && idleFrames.Length > 0) _idleFrames[direction] = idleFrames;
+                }
+                
+                // Escala basada en frame idle
+                Sprite[] idle = character.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
+                if (idle != null && idle.Length > 0 && idle[0] != null)
+                {
+                    Sprite reference = idle[0];
+                    _worldScale = CharacterAppearanceController.TargetWorldHeight * reference.pixelsPerUnit / reference.rect.height;
+                }
             }
-            // One scale per actor preserves the original frame proportions during walking.
-            Sprite[] idle = character.GetActionFrames(CharacterAction.Idle, CharacterDirection.Down);
-            if (idle != null && idle.Length > 0 && idle[0] != null)
-            {
-                Sprite reference = idle[0];
-                _worldScale = CharacterAppearanceController.TargetWorldHeight * reference.pixelsPerUnit / reference.rect.height;
-            }
+            
             transform.localScale = new Vector3(_worldScale, _worldScale, 1f);
-            ApplyWalkFrame(CharacterDirection.Down);
-        }
-
-        private void ApplyWalkFrame(CharacterDirection direction)
-        {
-            if (_sr == null) return;
-            if (direction != _direction) _animationTime = 0f;
-            _direction = direction;
-            if (_walkFrames.TryGetValue(direction, out Sprite[] frames))
-            {
-                _sr.sprite = frames[Mathf.FloorToInt(_animationTime * 8f) % frames.Length];
-                _sr.flipX = false;
-            }
+            ApplyFrame(CharacterDirection.Down, false);
         }
         
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            if (_sr == null) _sr = gameObject.AddComponent<SpriteRenderer>();
+            _sr.sortingOrder = 20;
+        }
+        
+        private bool IsBlocked(Vector3 from, Vector3 to)
+        {
+            RaycastHit2D[] hits = Physics2D.LinecastAll(from, to, obstacleMask);
+            foreach (RaycastHit2D hit in hits)
+            {
+                if (hit.collider != null && !hit.collider.isTrigger && hit.collider.gameObject != gameObject)
+                    return true;
+            }
+            return false;
+        }
+        
+        private Vector3 TryAvoidObstacle(Vector3 current, Vector3 target)
+        {
+            Vector3 dir = (target - current).normalized;
+            if (dir == Vector3.zero) return current;
+            
+            Vector3 side = new Vector3(-dir.y, dir.x, 0f).normalized;
+            Vector3 left = current + side * sideStepDistance;
+            Vector3 right = current - side * sideStepDistance;
+            
+            bool leftBlocked = IsBlocked(current, left) || Physics2D.OverlapCircle(left, avoidanceRadius, obstacleMask);
+            bool rightBlocked = IsBlocked(current, right) || Physics2D.OverlapCircle(right, avoidanceRadius, obstacleMask);
+            
+            if (!leftBlocked) return left;
+            if (!rightBlocked) return right;
+            return current; // Bloqueado totalmente
         }
         
         private void Update()
         {
-            if (waypoints == null || waypoints.Count == 0) return;
-            
-            Vector3 target = waypoints[_currentIndex];
-            Vector3 dir = (target - transform.position);
-            float dist = dir.magnitude;
-            
-            if (dist > 0.05f)
+            _lifetimeTimer += Time.deltaTime;
+            if (_lifetimeTimer >= maxLifetime)
             {
-                transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
-                
-                _animationTime += Time.deltaTime;
-                CharacterDirection facing = Mathf.Abs(dir.x) > Mathf.Abs(dir.y)
-                    ? (dir.x < 0f ? CharacterDirection.Left : CharacterDirection.Right)
-                    : (dir.y < 0f ? CharacterDirection.Down : CharacterDirection.Up);
-                ApplyWalkFrame(facing);
+                Die();
+                return;
+            }
+            
+            // Detectar si está atascado
+            float moved = Vector3.Distance(transform.position, _lastPosition);
+            if (moved < 0.01f)
+            {
+                _stuckCounter++;
+                if (_stuckCounter > 120) // ~2 segundos atascado
+                {
+                    Die();
+                    return;
+                }
             }
             else
             {
-                _currentIndex++;
-                if (_currentIndex >= waypoints.Count)
+                _stuckCounter = 0;
+            }
+            _lastPosition = transform.position;
+            
+            // Comportamiento según tipo
+            switch (_behaviorType)
+            {
+                case PedestrianBehaviorType.SitOnBench:
+                    HandleSitting();
+                    break;
+                case PedestrianBehaviorType.ToRestaurant:
+                    HandleToRestaurant();
+                    break;
+                case PedestrianBehaviorType.PlazaCircular:
+                case PedestrianBehaviorType.StreetWalker:
+                    HandleWalking();
+                    break;
+            }
+        }
+        
+        private void HandleWalking()
+        {
+            if (_waypoints == null || _waypoints.Count == 0) { Die(); return; }
+            
+            if (_isPaused)
+            {
+                _pauseTimer -= Time.deltaTime;
+                ApplyFrame(_direction, true); // Animación idle
+                if (_pauseTimer <= 0f)
                 {
-                    Destroy(gameObject);
+                    _isPaused = false;
+                }
+                return;
+            }
+            
+            if (_isSitting)
+            {
+                _sitTimer -= Time.deltaTime;
+                ApplyFrame(_direction, true);
+                if (_sitTimer <= 0f)
+                {
+                    _isSitting = false;
+                }
+                return;
+            }
+            
+            if (_currentIndex >= _waypoints.Count)
+            {
+                // Comportamiento al final de la ruta
+                if (_behaviorType == PedestrianBehaviorType.PlazaCircular)
+                {
+                    // Loop infinito en plaza
+                    _currentIndex = 0;
+                    return;
+                }
+                else if (_behaviorType == PedestrianBehaviorType.ToRestaurant)
+                {
+                    // Llegó al restaurante - desaparece (entró)
+                    Die();
+                    return;
+                }
+                else
+                {
+                    // Street walker - desaparece al final
+                    Die();
+                    return;
                 }
             }
+            
+            Vector3 target = _waypoints[_currentIndex];
+            Vector3 dir = (target - transform.position);
+            float dist = dir.magnitude;
+            
+            if (dist > 0.08f)
+            {
+                Vector3 next = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+                
+                // Evitación de obstáculos
+                if (IsBlocked(transform.position, next))
+                {
+                    Vector3 avoidPos = TryAvoidObstacle(transform.position, next);
+                    if (avoidPos != transform.position)
+                    {
+                        next = Vector3.MoveTowards(transform.position, avoidPos, speed * Time.deltaTime);
+                    }
+                    else
+                    {
+                        return; // Bloqueado: espera
+                    }
+                }
+                
+                transform.position = next;
+                _animationTime += Time.deltaTime;
+                
+                CharacterDirection facing = Mathf.Abs(dir.x) > Mathf.Abs(dir.y)
+                    ? (dir.x < 0f ? CharacterDirection.Left : CharacterDirection.Right)
+                    : (dir.y < 0f ? CharacterDirection.Down : CharacterDirection.Up);
+                ApplyFrame(facing, false);
+            }
+            else
+            {
+                // Llegó al waypoint
+                _currentIndex++;
+                
+                // Decidir si hacer pausa
+                if (Random.value < 0.15f && _currentIndex < _waypoints.Count)
+                {
+                    _isPaused = true;
+                    _pauseTimer = Random.Range(1.5f, 4f);
+                    
+                    // Girar para "mirar alrededor" durante la pausa
+                    _direction = (CharacterDirection)Random.Range(0, 4);
+                }
+                
+                // Chance de sentarse en banco si está en plaza y cerca de uno
+                if ((_behaviorType == PedestrianBehaviorType.PlazaCircular || _behaviorType == PedestrianBehaviorType.StreetWalker) 
+                    && Random.value < 0.1f)
+                {
+                    var spawner = FindObjectOfType<VicunaPedestrianSpawner>();
+                    if (spawner != null && spawner.plazaBenchSpots.Count > 0)
+                    {
+                        Vector3 benchPos = spawner.GetRandomBenchSpot();
+                        if (Vector3.Distance(transform.position, benchPos) < 3f)
+                        {
+                            _isSitting = true;
+                            _sitTimer = Random.Range(5f, 12f);
+                            // Orientar hacia la plaza
+                            _direction = CharacterDirection.Down;
+                        }
+                    }
+                }
+            }
+        }
+        
+        private void HandleSitting()
+        {
+            _sitTimer -= Time.deltaTime;
+            ApplyFrame(_direction, true); // Animación idle/sentado
+            
+            if (_sitTimer <= 0f)
+            {
+                Die(); // Se levanta y se va
+            }
+        }
+        
+        private void HandleToRestaurant()
+        {
+            // Similar a walking pero sin pausa, camino directo
+            HandleWalking();
+        }
+        
+        private void ApplyFrame(CharacterDirection direction, bool isIdle)
+        {
+            if (_sr == null) return;
+            if (direction != _direction) _animationTime = 0f;
+            _direction = direction;
+            
+            var frames = isIdle ? _idleFrames : _walkFrames;
+            if (frames.TryGetValue(direction, out Sprite[] frameArray) && frameArray.Length > 0)
+            {
+                int frameIndex = Mathf.FloorToInt(_animationTime * (isIdle ? 4f : 8f)) % frameArray.Length;
+                _sr.sprite = frameArray[frameIndex];
+            }
+            _sr.flipX = false;
+        }
+        
+        private void Die()
+        {
+            if (_spawner != null) _spawner.RegisterPedestrianDeath(gameObject);
+            Destroy(gameObject);
         }
     }
 }

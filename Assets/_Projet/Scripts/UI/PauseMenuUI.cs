@@ -44,7 +44,7 @@ namespace VillaDelChef.UI
         private static void TryCreateForScene(Scene scene)
         {
             if (!scene.IsValid() || scene.name != RestaurantSceneName) return;
-            if (FindAnyObjectByType<PauseMenuUI>() != null) return;
+            if (Object.FindAnyObjectByType<PauseMenuUI>() != null) return;
 
             var go = new GameObject("PauseMenuUI");
             go.AddComponent<PauseMenuUI>();
@@ -74,6 +74,13 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
+            // Atajo de escritorio para recuperar la ventana incluso si la pausa está cerrada.
+            if ((Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) &&
+                (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
+            {
+                ToggleFullscreen();
+            }
+
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 // Si la cocina está abierta, CookStationUI consume Escape para cerrarse.
@@ -91,7 +98,7 @@ namespace VillaDelChef.UI
 
         private static void EnsureEventSystem()
         {
-            if (FindAnyObjectByType<EventSystem>() != null) return;
+            if (Object.FindAnyObjectByType<EventSystem>() != null) return;
             new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
         }
 
