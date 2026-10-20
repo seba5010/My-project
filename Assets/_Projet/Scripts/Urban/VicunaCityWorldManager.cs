@@ -588,11 +588,19 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Fuchsia Bougainvilleas in clay planters along walkways
+            // Fuchsia Bougainvilleas in clay planters along walkways - EXPANDIDOS
             Vector3[] planterPositions = {
+                // Plaza
                 new Vector3(34f, 25f, 0f), new Vector3(46f, 25f, 0f),
                 new Vector3(34f, 3f, 0f),  new Vector3(46f, 3f, 0f),
-                new Vector3(26f, 14f, 0f), new Vector3(54f, 14f, 0f)
+                new Vector3(26f, 14f, 0f), new Vector3(54f, 14f, 0f),
+                new Vector3(30f, 18f, 0f), new Vector3(50f, 18f, 0f),
+                new Vector3(30f, 10f, 0f), new Vector3(50f, 10f, 0f),
+                // Calles perimetrales
+                new Vector3(24.5f, 26f, 0f), new Vector3(24.5f, 18f, 0f), new Vector3(24.5f, 10f, 0f),
+                new Vector3(55.5f, 26f, 0f), new Vector3(55.5f, 18f, 0f), new Vector3(55.5f, 10f, 0f),
+                new Vector3(30f, 29.5f, 0f), new Vector3(50f, 29.5f, 0f),
+                new Vector3(30f, 0.5f, 0f), new Vector3(50f, 0.5f, 0f),
             };
             foreach (Vector3 pos in planterPositions)
             {
@@ -609,6 +617,35 @@ namespace VillaDelChef.URBAN
                     col.radius = 0.5f;
                 }
             }
+
+            // Árboles adicionales en calles perimetrales - NUEVOS
+            Sprite arbolCalle = LoadSprite("Decorations/decor_arbol_pimiento");
+            if (arbolCalle != null)
+            {
+                Vector3[] treeStreetPositions = {
+                    // Calle San Martín
+                    new Vector3(23f, 28f, 0f), new Vector3(23f, 20f, 0f), new Vector3(23f, 12f, 0f), new Vector3(23f, 4f, 0f),
+                    // Calle Arturo Prat
+                    new Vector3(57f, 28f, 0f), new Vector3(57f, 20f, 0f), new Vector3(57f, 12f, 0f), new Vector3(57f, 4f, 0f),
+                    // Calle Gabriela Mistral
+                    new Vector3(34f, 31f, 0f), new Vector3(46f, 31f, 0f),
+                    // Calle Chacabuco
+                    new Vector3(34f, -1f, 0f), new Vector3(46f, -1f, 0f),
+                };
+                foreach (Vector3 pos in treeStreetPositions)
+                {
+                    GameObject tree = new GameObject("Arbol_Calle_Elqui");
+                    tree.transform.parent = vegetationRoot;
+                    tree.transform.position = CityToWorld(pos);
+                    tree.transform.localScale = Vector3.one * EffectiveGridUnit * 0.9f;
+                    SpriteRenderer sr = tree.AddComponent<SpriteRenderer>();
+                    sr.sprite = arbolCalle;
+                    sr.sortingOrder = 12;
+                    CircleCollider2D col = tree.AddComponent<CircleCollider2D>();
+                    col.radius = 0.35f;
+                    col.offset = new Vector2(0f, -1.5f);
+                }
+            }
         }
 
         #endregion
@@ -621,13 +658,26 @@ namespace VillaDelChef.URBAN
             Sprite bench = LoadSprite("Decorations/decor_banca_vicuna");
             Sprite sign = LoadSprite("Decorations/street_sign_vicuna");
             Sprite bollards = LoadSprite("Decorations/street_bollards_vicuna");
+            Sprite trashBin = LoadSprite("Decorations/city_trash_bin");
 
-            // Colonial street lamps around the perimeter and plaza center
+            // Colonial street lamps - EXPANDIDOS: más faroles en calles perimetrales
             Vector3[] lampPositions = {
-                new Vector3(24.5f, 28f, 0f), new Vector3(24.5f, 14f, 0f), new Vector3(24.5f, 2f, 0f),
-                new Vector3(55.5f, 28f, 0f), new Vector3(55.5f, 14f, 0f), new Vector3(55.5f, 2f, 0f),
-                new Vector3(35f, 27f, 0f),   new Vector3(45f, 27f, 0f),
-                new Vector3(35f, 1f, 0f),    new Vector3(45f, 1f, 0f)
+                // Calle San Martín (Oeste)
+                new Vector3(24.5f, 30f, 0f), new Vector3(24.5f, 26f, 0f), new Vector3(24.5f, 22f, 0f),
+                new Vector3(24.5f, 18f, 0f), new Vector3(24.5f, 14f, 0f), new Vector3(24.5f, 10f, 0f),
+                new Vector3(24.5f, 6f, 0f), new Vector3(24.5f, 2f, 0f), new Vector3(24.5f, -2f, 0f),
+                // Calle Arturo Prat (Este)
+                new Vector3(55.5f, 30f, 0f), new Vector3(55.5f, 26f, 0f), new Vector3(55.5f, 22f, 0f),
+                new Vector3(55.5f, 18f, 0f), new Vector3(55.5f, 14f, 0f), new Vector3(55.5f, 10f, 0f),
+                new Vector3(55.5f, 6f, 0f), new Vector3(55.5f, 6f, 0f), new Vector3(55.5f, 2f, 0f), new Vector3(55.5f, -2f, 0f),
+                // Calle Gabriela Mistral (Norte)
+                new Vector3(30f, 29.5f, 0f), new Vector3(38f, 29.5f, 0f), new Vector3(46f, 29.5f, 0f), new Vector3(54f, 29.5f, 0f),
+                // Calle Chacabuco (Sur)
+                new Vector3(30f, 0.5f, 0f), new Vector3(38f, 0.5f, 0f), new Vector3(46f, 0.5f, 0f), new Vector3(54f, 0.5f, 0f),
+                // Plaza centro - faroles decorativos
+                new Vector3(35f, 27f, 0f), new Vector3(45f, 27f, 0f),
+                new Vector3(35f, 1f, 0f), new Vector3(45f, 1f, 0f),
+                new Vector3(40f, 22f, 0f), new Vector3(40f, 6f, 0f),
             };
             foreach (Vector3 pos in lampPositions)
             {
@@ -647,11 +697,19 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Colonial benches facing plaza pathways
+            // Colonial benches - EXPANDIDAS: más bancas en plaza y calles
             Vector3[] benchPositions = {
+                // Plaza central
                 new Vector3(35f, 18f, 0f), new Vector3(45f, 18f, 0f),
                 new Vector3(35f, 10f, 0f), new Vector3(45f, 10f, 0f),
-                new Vector3(29f, 14f, 0f), new Vector3(51f, 14f, 0f)
+                new Vector3(29f, 14f, 0f), new Vector3(51f, 14f, 0f),
+                new Vector3(36f, 22f, 0f), new Vector3(44f, 22f, 0f),
+                new Vector3(36f, 6f, 0f), new Vector3(44f, 6f, 0f),
+                // Calles perimetrales
+                new Vector3(24.5f, 20f, 0f), new Vector3(24.5f, 8f, 0f),
+                new Vector3(55.5f, 20f, 0f), new Vector3(55.5f, 8f, 0f),
+                new Vector3(32f, 29.5f, 0f), new Vector3(48f, 29.5f, 0f),
+                new Vector3(32f, 0.5f, 0f), new Vector3(48f, 0.5f, 0f),
             };
             foreach (Vector3 pos in benchPositions)
             {
@@ -669,12 +727,17 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Heritage street signs at main corners
+            // Heritage street signs at main corners - EXPANDIDOS
             Vector3[] signPositions = {
+                // Esquinas principales
                 new Vector3(24.5f, 29.5f, 0f), // San Martín con Gabriela Mistral
                 new Vector3(24.5f, 0.5f, 0f),  // San Martín con Chacabuco
                 new Vector3(55.5f, 29.5f, 0f), // Arturo Prat con Gabriela Mistral
-                new Vector3(55.5f, 0.5f, 0f)   // Arturo Prat con Chacabuco
+                new Vector3(55.5f, 0.5f, 0f),  // Arturo Prat con Chacabuco
+                // Esquinas intermedias
+                new Vector3(38f, 29.5f, 0f), new Vector3(46f, 29.5f, 0f),
+                new Vector3(38f, 0.5f, 0f), new Vector3(46f, 0.5f, 0f),
+                new Vector3(24.5f, 14.5f, 0f), new Vector3(55.5f, 14.5f, 0f),
             };
             foreach (Vector3 pos in signPositions)
             {
@@ -690,18 +753,86 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Protective stone bollards separating sidewalk from calzada
-            for (float y = 4f; y <= 24f; y += 4f)
+            // Protective stone bollards - EXPANDIDOS: más bolardos en todas las calles
+            // Calle San Martín
+            for (float y = -4f; y <= 32f; y += 4f)
             {
                 if (bollards != null)
                 {
-                    GameObject bol = new GameObject("Bollard");
+                    GameObject bol = new GameObject("Bollard_SanMartin");
                     bol.transform.parent = streetFurnitureRoot;
                     bol.transform.position = CityToWorld(new Vector3(24.8f, y, 0f));
                     bol.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
                     sr.sprite = bollards;
                     sr.sortingOrder = 5;
+                }
+            }
+            // Calle Arturo Prat
+            for (float y = -4f; y <= 32f; y += 4f)
+            {
+                if (bollards != null)
+                {
+                    GameObject bol = new GameObject("Bollard_ArturoPrat");
+                    bol.transform.parent = streetFurnitureRoot;
+                    bol.transform.position = CityToWorld(new Vector3(55.8f, y, 0f));
+                    bol.transform.localScale = Vector3.one * EffectiveGridUnit;
+                    SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
+                    sr.sprite = bollards;
+                    sr.sortingOrder = 5;
+                }
+            }
+            // Calle Gabriela Mistral
+            for (float x = 22f; x <= 58f; x += 4f)
+            {
+                if (bollards != null)
+                {
+                    GameObject bol = new GameObject("Bollard_GabrielaMistral_Norte");
+                    bol.transform.parent = streetFurnitureRoot;
+                    bol.transform.position = CityToWorld(new Vector3(x, 29.8f, 0f));
+                    bol.transform.localScale = Vector3.one * EffectiveGridUnit;
+                    SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
+                    sr.sprite = bollards;
+                    sr.sortingOrder = 5;
+                }
+            }
+            // Calle Chacabuco
+            for (float x = 22f; x <= 58f; x += 4f)
+            {
+                if (bollards != null)
+                {
+                    GameObject bol = new GameObject("Bollard_Chacabuco_Sur");
+                    bol.transform.parent = streetFurnitureRoot;
+                    bol.transform.position = CityToWorld(new Vector3(x, -3.8f, 0f));
+                    bol.transform.localScale = Vector3.one * EffectiveGridUnit;
+                    SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
+                    sr.sprite = bollards;
+                    sr.sortingOrder = 5;
+                }
+            }
+
+            // Basureros urbanos - NUEVOS
+            if (trashBin != null)
+            {
+                Vector3[] trashPositions = {
+                    new Vector3(24.5f, 26f, 0f), new Vector3(24.5f, 10f, 0f),
+                    new Vector3(55.5f, 26f, 0f), new Vector3(55.5f, 10f, 0f),
+                    new Vector3(38f, 29.5f, 0f), new Vector3(46f, 29.5f, 0f),
+                    new Vector3(38f, 0.5f, 0f), new Vector3(46f, 0.5f, 0f),
+                    new Vector3(34f, 22f, 0f), new Vector3(46f, 22f, 0f),
+                    new Vector3(34f, 6f, 0f), new Vector3(46f, 6f, 0f),
+                };
+                foreach (Vector3 pos in trashPositions)
+                {
+                    GameObject t = new GameObject("City_TrashBin");
+                    t.transform.parent = streetFurnitureRoot;
+                    t.transform.position = CityToWorld(pos);
+                    t.transform.localScale = Vector3.one * EffectiveGridUnit;
+                    SpriteRenderer sr = t.AddComponent<SpriteRenderer>();
+                    sr.sprite = trashBin;
+                    sr.sortingOrder = 6;
+                    BoxCollider2D col = t.AddComponent<BoxCollider2D>();
+                    col.size = new Vector2(0.8f, 1f);
                 }
             }
         }

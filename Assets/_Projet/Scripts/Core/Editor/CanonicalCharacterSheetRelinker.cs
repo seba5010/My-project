@@ -19,6 +19,8 @@ namespace VillaDelChef.EditorTools
         [MenuItem("Tools/Villa del Chef/Characters/Relink Canonical Normal Sheets", priority = 27)]
         public static void RelinkKnownCharacters()
         {
+            EnsureNicoCanonicalGrid();
+
             foreach (string characterId in CharacterIds)
             {
                 string characterPath = $"Assets/_Projet/Resources/Characters/{characterId}.asset";
@@ -67,6 +69,51 @@ namespace VillaDelChef.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[CanonicalCharacterSheetRelinker] PASS: seis CharacterSO y Animators apuntan a hojas normalizadas.");
+        }
+
+        private static void EnsureNicoCanonicalGrid()
+        {
+            const string sheetPath = "Assets/_Projet/Generated/CharacterSprites/nico/movimientos_rnormal_normalized.png";
+            TextureImporter importer = AssetImporter.GetAtPath(sheetPath) as TextureImporter;
+            if (importer == null)
+            {
+                throw new InvalidOperationException($"No existe importador para {sheetPath}.");
+            }
+
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(sheetPath);
+            if (texture == null || texture.width % CharacterAnimationUtility.Columns != 0 || texture.height % CharacterAnimationUtility.Rows != 0)
+            {
+                throw new InvalidOperationException("La hoja derivada de Nico no tiene dimensiones compatibles con 4x16.");
+            }
+
+            int cellWidth = texture.width / CharacterAnimationUtility.Columns;
+            int cellHeight = texture.height / CharacterAnimationUtility.Rows;
+            SpriteMetaData[] slices = new SpriteMetaData[CharacterAnimationUtility.TotalFrames];
+            for (int row = 0; row < CharacterAnimationUtility.Rows; row++)
+            {
+                for (int column = 0; column < CharacterAnimationUtility.Columns; column++)
+                {
+                    int index = row * CharacterAnimationUtility.Columns + column;
+                    slices[index] = new SpriteMetaData
+                    {
+                        name = $"movimientos_rnormal_normalized_{index}",
+                        rect = new Rect(column * cellWidth, texture.height - ((row + 1) * cellHeight), cellWidth, cellHeight),
+                        alignment = (int)SpriteAlignment.BottomCenter,
+                        pivot = new Vector2(0.5f, 0f)
+                    };
+                }
+            }
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = 16f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+#pragma warning disable CS0618
+            importer.spritesheet = slices;
+#pragma warning restore CS0618
+            importer.SaveAndReimport();
         }
 
         private static void ConfigureLayout(string characterId, CharacterSO character)

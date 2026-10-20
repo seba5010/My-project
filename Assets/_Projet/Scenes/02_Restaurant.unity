@@ -5468,6 +5468,12 @@ MonoBehaviour:
   dishReadySFX: {fileID: 8300000, guid: 5d7f40d94a746b24d8a2b6ec5484fd17, type: 3}
   levelUpSFX: {fileID: 8300000, guid: fc788f2d3697aa24aae9d09c4267ba59, type: 3}
   buttonClickSFX: {fileID: 8300000, guid: 836307cdb7109b24b88de168ef6de7c5, type: 3}
+  dawnChorusClip: {fileID: 0}
+  dayStartClip: {fileID: 0}
+  noonBellsClip: {fileID: 0}
+  sunsetCallClip: {fileID: 0}
+  nightFallClip: {fileID: 0}
+  nightDeepClip: {fileID: 0}
 --- !u!4 &440776253
 Transform:
   m_ObjectHideFlags: 0

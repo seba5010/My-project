@@ -7,7 +7,7 @@ namespace VillaDelChef.EditorTests
 {
     public sealed class CanonicalCharacterSheetRelinkerTests
     {
-        [TestCase("nico", 60, true)]
+        [TestCase("nico", 64, true)]
         [TestCase("zack", 72, true)]
         [TestCase("mauricio", 64, false)]
         [TestCase("rafa", 64, false)]

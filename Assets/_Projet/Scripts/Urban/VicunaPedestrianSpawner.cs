@@ -470,7 +470,7 @@ namespace VillaDelChef.URBAN
                 if ((_behaviorType == PedestrianBehaviorType.PlazaCircular || _behaviorType == PedestrianBehaviorType.StreetWalker) 
                     && Random.value < 0.1f)
                 {
-                    var spawner = FindObjectOfType<VicunaPedestrianSpawner>();
+                    var spawner = UnityEngine.Object.FindAnyObjectByType<VicunaPedestrianSpawner>();
                     if (spawner != null && spawner.plazaBenchSpots.Count > 0)
                     {
                         Vector3 benchPos = spawner.GetRandomBenchSpot();

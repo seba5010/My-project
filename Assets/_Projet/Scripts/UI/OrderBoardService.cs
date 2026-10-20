@@ -26,6 +26,7 @@ namespace VillaDelChef.UI
 
         // Eventos para notificar a la UI
         public static event Action OnOrdersChanged;
+        public static event Action<OrderOutcome> OnOrderFinalized;
 
         private void Awake()
         {
@@ -102,17 +103,23 @@ namespace VillaDelChef.UI
         {
             if (customerObj is CustomerController customer)
             {
+                List<OrderOutcome> outcomes = new List<OrderOutcome>();
                 lock (_lock)
                 {
                     foreach (var orderInfo in _activeOrders.Values)
                     {
-                        if (orderInfo.customer == customer && orderInfo.customerSessionId == customer.CustomerSessionId)
+                        if (orderInfo.customer == customer &&
+                            orderInfo.customerSessionId == customer.CustomerSessionId &&
+                            orderInfo.state != OrderState.Delivered &&
+                            orderInfo.state != OrderState.Cancelled)
                         {
                             orderInfo.state = satisfied ? OrderState.Delivered : OrderState.Cancelled;
                             orderInfo.lastUpdateTime = Time.time;
+                            outcomes.Add(CreateOutcome(orderInfo, satisfied));
                         }
                     }
                 }
+                foreach (OrderOutcome outcome in outcomes) OnOrderFinalized?.Invoke(outcome);
                 NotifyOrdersChanged();
             }
         }
@@ -121,7 +128,7 @@ namespace VillaDelChef.UI
         {
             if (customerObj is CustomerController customer)
             {
-                // Remover órdenes de este cliente
+                List<OrderOutcome> outcomes = new List<OrderOutcome>();
                 lock (_lock)
                 {
                     var keysToRemove = _activeOrders
@@ -131,9 +138,17 @@ namespace VillaDelChef.UI
 
                     foreach (var key in keysToRemove)
                     {
+                        ActiveOrderInfo orderInfo = _activeOrders[key];
+                        if (orderInfo.state != OrderState.Delivered && orderInfo.state != OrderState.Cancelled)
+                        {
+                            orderInfo.state = OrderState.Cancelled;
+                            orderInfo.lastUpdateTime = Time.time;
+                            outcomes.Add(CreateOutcome(orderInfo, false));
+                        }
                         _activeOrders.Remove(key);
                     }
                 }
+                foreach (OrderOutcome outcome in outcomes) OnOrderFinalized?.Invoke(outcome);
                 NotifyOrdersChanged();
             }
         }
@@ -285,6 +300,18 @@ namespace VillaDelChef.UI
             else if (orderInfo.state != OrderState.Ready) orderInfo.state = OrderState.Pending;
         }
 
+        private static OrderOutcome CreateOutcome(ActiveOrderInfo orderInfo, bool served)
+        {
+            return new OrderOutcome
+            {
+                outcomeId = orderInfo.orderId,
+                recipeId = orderInfo.recipe != null ? orderInfo.recipe.recipeID : string.Empty,
+                served = served,
+                waitSeconds = Mathf.Max(0f, orderInfo.lastUpdateTime - orderInfo.orderTime),
+                wasPartyOrder = orderInfo.customer != null && orderInfo.customer.isParty
+            };
+        }
+
         private void NotifyOrdersChanged()
         {
             OnOrdersChanged?.Invoke();
@@ -302,6 +329,16 @@ namespace VillaDelChef.UI
             Ready,      // Listo - plato en mostrador de entrega
             Delivered,  // Entregado - cliente recibió el plato
             Cancelled   // Cancelado - cliente se fue sin comer
+        }
+
+        [Serializable]
+        public sealed class OrderOutcome
+        {
+            public string outcomeId;
+            public string recipeId;
+            public bool served;
+            public float waitSeconds;
+            public bool wasPartyOrder;
         }
 
         /// <summary>

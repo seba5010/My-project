@@ -1,0 +1,281 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using VillaDelChef.Save;
+using VillaDelChef.Progression;
+using VillaDelChef.Managers;
+using VillaDelChef.Customers;
+
+namespace VillaDelChef.Narrative
+{
+    /// <summary>
+    /// Implementación de CH04: Helper Friend.
+    /// Este capítulo define el sistema de contratación, gestión y progreso
+    /// del ayudante Friend en el restaurante.
+    /// </summary>
+    public class Chapter04_HelperFriend : MonoBehaviour
+    {
+        [Header("Configuración CH04")]
+        [Tooltip("Referencia al contrato de campaña")]
+        public CampaignContract campaignContract;
+
+        [Tooltip("Ayudante actual contratado")]
+        public GameObject currentHelper = null;
+
+        [Tooltip("Progreso: Pedidos servidos por el ayudante")]
+        public int helperOrdersServed = 0;
+
+        [Tooltip("Progreso: Tiempo de servicio del ayudante (minutos)")]
+        public float helperServiceTime = 0f;
+
+        [Tooltip("Estado: ¿Helper contratado?")]
+        public bool helperContracted = false;
+
+        [Tooltip("Estado: ¿CH04 desbloqueado?")]
+        public bool ch04Unlocked = false;
+
+        [Tooltip("Historial de ayudantes contratados")]
+        public List<string> helperHistory = new List<string>();
+
+        [Tooltip("Habilidades del ayudante actual")]
+        public HelperSkills currentHelperSkills = HelperSkills.None;
+
+        /// <summary>
+        /// Estados de habilidades del ayudante.
+        /// </summary>
+        [Serializable]
+        public enum HelperSkills
+        {
+            None,
+            Cooking,
+            Serving,
+            Cleaning,
+            All
+        }
+
+        /// <summary>
+        /// Inicializa el capítulo 4.
+        /// </summary>
+        public void Initialize()
+        {
+            // Cargar estado desde save
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null)
+            {
+                helperOrdersServed = save.helperOrdersServed ?? 0;
+                helperServiceTime = save.helperServiceTime ?? 0f;
+                helperContracted = save.helperContracted ?? false;
+                ch04Unlocked = save.ch04Unlocked ?? false;
+                helperHistory = save.helperHistory ?? new List<string>();
+                currentHelperSkills = (HelperSkills)(save.helperSkillsIndex ?? 0);
+            }
+
+            // Registrar eventos
+            GameEvents.OnMerchantHired += OnMerchantHired;
+            GameEvents.OnOrderServed += OnOrderServed;
+            GameEvents.OnGameMinuteChanged += OnGameMinuteChanged;
+
+            Debug.Log("[Chapter04_HelperFriend] Capítulo 4 inicializado");
+        }
+
+        /// <summary>
+        /// Evento cuando se contrata un merchant/ayudante.
+        /// </summary>
+        /// <param name="merchant">Merchant contratado</param>
+        private void OnMerchantHired(VillaDelChef.Customers.CustomerSO merchant)
+        {
+            if (merchant == null) return;
+
+            helperContracted = true;
+            helperHistory.Add(merchant.characterID);
+
+            // Actualizar habilidades basadas en el merchant
+            UpdateHelperSkills(merchant);
+
+            Debug.Log($"[Chapter04_HelperFriend] Ayudante contratado: {merchant.characterID}");
+            Debug.Log($"[Chapter04_HelperFriend] Historial: {string.Join(", ", helperHistory)}");
+
+            // Actualizar save
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null)
+            {
+                save.helperContracted = true;
+                save.helperHistory = helperHistory;
+                save.helperSkillsIndex = (int)currentHelperSkills;
+            }
+
+            // Verificar condición de desbloqueo CH04
+            CheckCH04Progress();
+        }
+
+        /// <summary>
+        /// Actualiza las habilidades del ayudante basado en el merchant.
+        /// </summary>
+        /// <param name="merchant">Merchant contratado</param>
+        private void UpdateHelperSkills(VillaDelChef.Customers.CustomerSO merchant)
+        {
+            currentHelperSkills = HelperSkills.None;
+
+            if (merchant == null) return;
+
+            // Asignar habilidades basadas en el tipo de merchant/character
+            // Esto se conectaría con los datos reales de los personajes
+            if (merchant.characterID.Contains("elena") || merchant.characterID.Contains("andres"))
+            {
+                currentHelperSkills |= HelperSkills.Cooking;
+            }
+            if (merchant.characterID.Contains("conny") || merchant.characterID.Contains("tomás"))
+            {
+                currentHelperSkills |= HelperSkills.Serving;
+            }
+            if (merchant.characterID.Contains("alex") || merchant.characterID.Contains("bruno"))
+            {
+                currentHelperSkills |= HelperSkills.Cleaning;
+            }
+
+            if (currentHelperSkills == HelperSkills.None)
+            {
+                currentHelperSkills = HelperSkills.All; // Por defecto
+            }
+        }
+
+        /// <summary>
+        /// Evento cuando un pedido es servido (por el ayudante o jugador).
+        /// </summary>
+        /// <param name="customer">Cliente servido</param>
+        /// <param name="wasHelper">¿Fue el ayudante quien sirvió?</param>
+        private void OnOrderServed(VillaDelChef.Customers.CustomerSO customer, bool wasHelper)
+        {
+            if (wasHelper && currentHelper != null)
+            {
+                helperOrdersServed++;
+                helperServiceTime += Time.deltaTime / 60f; // Convertir a minutos
+
+                Debug.Log($"[Chapter04_HelperFriend] Pedido servido por ayudante. Total: {helperOrdersServed}");
+
+                // Verificar condición de desbloqueo
+                CheckCH04Progress();
+            }
+        }
+
+        /// <summary>
+        /// Evento cuando pasa un minuto de juego.
+        /// </summary>
+        /// <param name="minute">Número de minuto</param>
+        private void OnGameMinuteChanged(int minute)
+        {
+            helperServiceTime += 1f; // Sumar 1 minuto
+            CheckCH04Progress();
+        }
+
+        /// <summary>
+        /// Verifica y avanza el progreso CH04.
+        /// </summary>
+        private void CheckCH04Progress()
+        {
+            // Condición: Ayudante sirve 10 pedidos
+            if (helperOrdersServed >= 10 && !ch04Unlocked)
+            {
+                ch04Unlocked = true;
+                Debug.Log("[Chapter04_HelperFriend] CH04 desbloqueado: Ayudante sirve 10 pedidos");
+
+                // Actualizar save
+                var save = SaveManager.Instance?.CurrentSave;
+                if (save != null)
+                {
+                    save.helperOrdersServed = helperOrdersServed;
+                    save.helperServiceTime = helperServiceTime;
+                    save.ch04Unlocked = true;
+                    save.helperHistory = helperHistory;
+                    save.helperSkillsIndex = (int)currentHelperSkills;
+                }
+
+                // Disparar evento
+                ChapterUnlockedEvents.Trigger("CH04", "Helper Friend");
+            }
+        }
+
+        /// <summary>
+        /// Contrata un nuevo ayudante.
+        /// </summary>
+        /// <param name="merchantID">ID del merchant a contratar</param>
+        /// <returns>True si el contrato fue exitoso</returns>
+        public bool HireHelper(string merchantID)
+        {
+            // En un proyecto completo, aquí se verificaría:
+            // - Que no haya otro helper contratado
+            // - Que el merchant esté disponible
+            // - Que el jugador tenga suficiente oro
+
+            // Simulación para el capítulo:
+            helperContracted = true;
+            if (!helperHistory.Contains(merchantID))
+            {
+                helperHistory.Add(merchantID);
+            }
+
+            // Actualizar habilidades
+            // En producción, cargaría el merchant SO real
+            UpdateHelperSkills(null); // Placeholder
+
+            CheckCH04Progress();
+            return true;
+        }
+
+        /// <summary>
+        /// Obtiene el ayudante actual.
+        /// </summary>
+        /// <returns>GameObject del helper o null</returns>
+        public GameObject GetCurrentHelper() => currentHelper;
+
+        /// <summary>
+        /// Verifica si el capítulo está desbloqueado.
+        /// </summary>
+        /// <returns>True si CH04 está desbloqueado</returns>
+        public bool IsUnlocked() => ch04Unlocked;
+
+        /// <summary>
+        /// Obtiene el progreso del capítulo (0-100).
+        /// </summary>
+        /// <returns>Progreso porcentual</returns>
+        public int GetProgress()
+        {
+            int totalPoints = 100;
+            int currentPoints = 0;
+
+            // Helper contratado (20% del progreso)
+            currentPoints += helperContracted ? 20 : 0;
+
+            // Pedidos servidos por helper (50% del progreso)
+            currentPoints += Mathf.RoundToInt(50f * helperOrdersServed / 10f); // Max 50% a 10 pedidos
+
+            // Tiempo de servicio (30% del progreso)
+            currentPoints += Mathf.RoundToInt(30f * helperServiceTime / 60f); // Asumir 60 min max
+
+            return Mathf.Clamp(currentPoints, 0, 100);
+        }
+
+        /// <summary>
+        /// OnDestroy - unsubscribir eventos.
+        /// </section>
+        private void OnDestroy()
+        {
+            GameEvents.OnMerchantHired -= OnMerchantHired;
+            GameEvents.OnOrderServed -= OnOrderServed;
+            GameEvents.OnGameMinuteChanged -= OnGameMinuteChanged;
+        }
+    }
+
+    /// <summary>
+    /// Eventos estáticos para desbloqueo de capítulos.
+    /// </summary>
+    public static class Chapter04Events
+    {
+        public static event Action OnCH04Unlocked;
+
+        public static void TriggerCH04Unlocked()
+        {
+            OnCH04Unlocked?.Invoke();
+        }
+    }
+}

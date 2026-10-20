@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using VillaDelChef.Core;
 using VillaDelChef.Save;
 
@@ -33,7 +34,7 @@ namespace VillaDelChef.Managers
         public AudioSource musicSource;
         public AudioSource sfxSource;
 
-        [Header("Audio Clips")]
+        [Header("Audio Clips - Gameplay")]
         public AudioClip backgroundMusic;
         public AudioClip coinSFX;
         public AudioClip cookingSFX;
@@ -41,6 +42,14 @@ namespace VillaDelChef.Managers
         public AudioClip dishReadySFX;
         public AudioClip levelUpSFX;
         public AudioClip buttonClickSFX;
+
+        [Header("Audio Clips - Ambient Events (Día/Noche)")]
+        public AudioClip dawnChorusClip;      // Amanecer: canto de pájaros
+        public AudioClip dayStartClip;         // Inicio día: campanas suaves
+        public AudioClip noonBellsClip;        // Mediodía: campanas
+        public AudioClip sunsetCallClip;       // Atardecer: llamado
+        public AudioClip nightFallClip;        // Caída noche: grillos/buho
+        public AudioClip nightDeepClip;        // Noche profunda: ambiente
 
         private void Awake()
         {
@@ -173,6 +182,45 @@ namespace VillaDelChef.Managers
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 SaveManager.Instance.CurrentSave.sfxVolume = volume;
+            }
+        }
+
+        public void PlayAmbientEvent(string eventName)
+        {
+            AudioClip clip = null;
+            float volume = 0.3f;
+
+            switch (eventName)
+            {
+                case "DawnChorus":
+                    clip = dawnChorusClip;
+                    volume = 0.25f;
+                    break;
+                case "DayStart":
+                    clip = dayStartClip;
+                    volume = 0.2f;
+                    break;
+                case "NoonBells":
+                    clip = noonBellsClip;
+                    volume = 0.3f;
+                    break;
+                case "SunsetCall":
+                    clip = sunsetCallClip;
+                    volume = 0.25f;
+                    break;
+                case "NightFall":
+                    clip = nightFallClip;
+                    volume = 0.3f;
+                    break;
+                case "NightDeep":
+                    clip = nightDeepClip;
+                    volume = 0.2f;
+                    break;
+            }
+
+            if (clip != null && sfxSource != null)
+            {
+                sfxSource.PlayOneShot(clip, volume);
             }
         }
     }

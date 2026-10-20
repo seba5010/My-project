@@ -588,8 +588,37 @@ namespace VillaDelChef.UI.MainMenu
                 if (tr != null) promptGO = tr.gameObject;
             }
 
+            if (promptGO == null && targetCanvas != null)
+            {
+                // Create the StartPrompt GameObject if it doesn't exist
+                promptGO = new GameObject("StartPrompt", typeof(RectTransform));
+                promptGO.transform.SetParent(targetCanvas.transform, false);
+                var rt = promptGO.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.5f, 0f);
+                rt.anchorMax = new Vector2(0.5f, 0f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = new Vector2(0f, 85f); // Proper position, not -380
+                rt.sizeDelta = new Vector2(500f, 80f);
+            }
+
             if (promptGO != null)
             {
+                // Ensure the promptGO has a Button component with Image for raycasting
+                var button = promptGO.GetComponent<Button>();
+                if (button == null)
+                {
+                    button = promptGO.AddComponent<Button>();
+                }
+                // Ensure there's an Image component for raycasting
+                var img = promptGO.GetComponent<Image>();
+                if (img == null)
+                {
+                    img = promptGO.AddComponent<Image>();
+                }
+                img.color = new Color(1f, 1f, 1f, 0.001f); // Nearly transparent but still catches rays
+                img.raycastTarget = true;
+                button.targetGraphic = img;
+
                 // Desactivar cualquier texto flotante huérfano para evitar letras duplicadas encima del cartel
                 var oldContainer = promptGO.transform.Find("PromptTextContainer");
                 if (oldContainer != null) oldContainer.gameObject.SetActive(false);
@@ -605,14 +634,14 @@ namespace VillaDelChef.UI.MainMenu
                     rt.anchorMin = new Vector2(0.5f, 0f);
                     rt.anchorMax = new Vector2(0.5f, 0f);
                     rt.pivot = new Vector2(0.5f, 0.5f);
-                    rt.anchoredPosition = new Vector2(0f, 85f);
+                    rt.anchoredPosition = new Vector2(0f, 0f);
                     rt.sizeDelta = new Vector2(460f, 62f);
 
-                    var img = bannerObj.GetComponent<Image>();
-                    img.sprite = woodPanelSprite;
-                    img.type = Image.Type.Sliced;
-                    img.color = Color.white;
-                    img.raycastTarget = false;
+                    var bannerImg = bannerObj.GetComponent<Image>();
+                    bannerImg.sprite = woodPanelSprite;
+                    bannerImg.type = Image.Type.Sliced;
+                    bannerImg.color = Color.white;
+                    bannerImg.raycastTarget = false;
 
                     var txtObj = new GameObject("PromptText", typeof(RectTransform), typeof(Text), typeof(Outline), typeof(Shadow));
                     txtObj.transform.SetParent(bannerObj.transform, false);
@@ -638,6 +667,24 @@ namespace VillaDelChef.UI.MainMenu
                     var shadow = txtObj.GetComponent<Shadow>();
                     shadow.effectColor = new Color(0.08f, 0.04f, 0.01f, 0.85f);
                     shadow.effectDistance = new Vector2(2f, -2f);
+                }
+
+                // Sync with MainMenuVisualController if present
+                var visualController = UnityEngine.Object.FindAnyObjectByType<MainMenuVisualController>();
+                if (visualController != null)
+                {
+                    var fieldRoot = typeof(MainMenuVisualController).GetField("startPromptRoot", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                    var fieldButton = typeof(MainMenuVisualController).GetField("startPromptButton", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                    var fieldCanvasGroup = typeof(MainMenuVisualController).GetField("startPromptCanvasGroup", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                    
+                    if (fieldRoot != null) fieldRoot.SetValue(visualController, promptGO);
+                    if (fieldButton != null) fieldButton.SetValue(visualController, promptGO.GetComponent<Button>());
+                    if (fieldCanvasGroup != null) 
+                    {
+                        var cg = promptGO.GetComponent<CanvasGroup>();
+                        if (cg == null) cg = promptGO.AddComponent<CanvasGroup>();
+                        fieldCanvasGroup.SetValue(visualController, cg);
+                    }
                 }
             }
         }

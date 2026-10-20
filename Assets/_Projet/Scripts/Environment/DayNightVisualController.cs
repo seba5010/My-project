@@ -210,6 +210,54 @@ namespace VillaDelChef.Environment
                     }
                 }
             }
+
+            // Disparar eventos de audio ambiental
+            TriggerAmbientAudioEvents(hour, force);
+
+            // Actualizar partículas ambientales
+            if (AmbientParticleManager.Instance != null)
+            {
+                AmbientParticleManager.Instance.UpdateParticleState();
+            }
+        }
+
+        private float _lastAudioEventHour = -1f;
+
+        private void TriggerAmbientAudioEvents(float hour, bool force)
+        {
+            if (!force && Mathf.Abs(hour - _lastAudioEventHour) < 0.5f) return;
+
+            // Eventos de transición horaria
+            if (Mathf.Abs(hour - 6.0f) < 0.25f) // Amanecer
+            {
+                AudioManager.Instance?.PlayAmbientEvent("DawnChorus");
+                _lastAudioEventHour = hour;
+            }
+            else if (Mathf.Abs(hour - 8.0f) < 0.25f) // Día pleno
+            {
+                AudioManager.Instance?.PlayAmbientEvent("DayStart");
+                _lastAudioEventHour = hour;
+            }
+            else if (Mathf.Abs(hour - 12.0f) < 0.25f) // Mediodía
+            {
+                AudioManager.Instance?.PlayAmbientEvent("NoonBells");
+                _lastAudioEventHour = hour;
+            }
+            else if (Mathf.Abs(hour - 18.0f) < 0.25f) // Atardecer
+            {
+                AudioManager.Instance?.PlayAmbientEvent("SunsetCall");
+                _lastAudioEventHour = hour;
+            }
+            else if (Mathf.Abs(hour - 20.0f) < 0.25f) // Noche
+            {
+                AudioManager.Instance?.PlayAmbientEvent("NightFall");
+                _lastAudioEventHour = hour;
+            }
+            else if (Mathf.Abs(hour - 22.0f) < 0.25f) // Noche profunda
+            {
+                AudioManager.Instance?.PlayAmbientEvent("NightDeep");
+                _lastAudioEventHour = hour;
+            }
         }
     }
 }

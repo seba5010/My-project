@@ -195,6 +195,12 @@ namespace VillaDelChef.Core
                 romObj.AddComponent<RestaurantOperatingManager>();
             }
 
+            if (FindAnyObjectByType<VillaDelChef.Restaurant.ShiftSummaryService>() == null)
+            {
+                var summaryObj = new GameObject("ShiftSummaryService");
+                summaryObj.AddComponent<VillaDelChef.Restaurant.ShiftSummaryService>();
+            }
+
             if (FindAnyObjectByType<VillaDelChef.Environment.DayNightVisualController>() == null)
             {
                 var dnObj = new GameObject("DayNightVisualController");

@@ -265,6 +265,11 @@ namespace VillaDelChef.Save
         // Villa Expansions Unlocked
         public List<string> unlockedExpansions = new List<string>();
 
+        // Seasons (VDC-SEASONS-001)
+        public string currentSeason = "";
+        public float seasonProgress = 0f;
+        public int dayOfSeason = 0;
+
         // Tutorial
         public bool tutorialCompleted = false;
         public int tutorialStep = 0;
@@ -404,6 +409,11 @@ namespace VillaDelChef.Save
             if (miseEnPlacePlan == null) miseEnPlacePlan = new VillaDelChef.Cooking.PrepPlan();
             if (restaurantIdentity == null) restaurantIdentity = new IdentityProfile();
             if (reviews == null) reviews = new List<Review>();
+
+            // Seasons
+            if (string.IsNullOrEmpty(currentSeason)) currentSeason = "";
+            if (seasonProgress < 0f) seasonProgress = 0f;
+            if (dayOfSeason < 0) dayOfSeason = 0;
         }
     }
 }

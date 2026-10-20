@@ -1,0 +1,325 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Managers;
+using VillaDelChef.Save;
+using VillaDelChef.Economy;
+using VillaDelChef.Core;
+using VillaDelChef.Inventory;
+using VillaDelChef.Environment;
+
+namespace VillaDelChef.Managers
+{
+    /// <summary>
+    /// Gestor de Estaciones y Eventos Estacionales (VDC-SEASONS-001).
+    /// Maneja transiciones de estaciones, eventos, ingredientes de temporada y efectos visuales.
+    /// </summary>
+    public class SeasonManager : MonoBehaviour
+    {
+        public static SeasonManager Instance { get; private set; }
+
+        [Header("Configuración")]
+        [Tooltip("Lista de todas las estaciones")]
+        public List<SeasonSO> allSeasons = new List<SeasonSO>();
+
+        [Header("Estado Actual")]
+        [SerializeField] private SeasonSO currentSeason = null;
+        [SerializeField] private int currentDayOfSeason = 0;
+        [SerializeField] private float seasonProgress = 0f;
+        [SerializeField] private List<SeasonalEvent> activeEvents = new List<SeasonalEvent>();
+
+        public static event Action<SeasonSO> OnSeasonChanged;
+        public static event Action<SeasonalEvent> OnEventStarted;
+        public static event Action<SeasonalEvent> OnEventEnded;
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+                LoadSeasonsFromResources();
+            }
+            else if (Instance != this)
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        private void Start()
+        {
+            InitializeSeason();
+        }
+
+        private void Update()
+        {
+            if (currentSeason == null) return;
+
+            UpdateSeasonProgress();
+            CheckEventTransitions();
+        }
+
+        private void LoadSeasonsFromResources()
+        {
+            var seasons = Resources.LoadAll<SeasonSO>("Seasons");
+            allSeasons.AddRange(seasons);
+            allSeasons.Sort((a, b) => a.startDay.CompareTo(b.startDay));
+        }
+
+        private void InitializeSeason()
+        {
+            // Cargar desde save
+            if (SaveManager.Instance?.CurrentSave != null)
+            {
+                var save = SaveManager.Instance.CurrentSave;
+                int dayOfPlaythrough = save.currentDay;
+                
+                // Determinar estación actual
+                foreach (var season in allSeasons)
+                {
+                    if (season.IsDayInSeason(dayOfPlaythrough))
+                    {
+                        currentSeason = season;
+                        break;
+                    }
+                }
+
+                if (currentSeason == null && allSeasons.Count > 0)
+                    currentSeason = allSeasons[0];
+
+                UpdateSeasonProgress();
+            }
+            else
+            {
+                // Primera vez - empezar con la primera estación
+                if (allSeasons.Count > 0)
+                {
+                    currentSeason = allSeasons[0];
+                    currentDayOfSeason = 0;
+                    seasonProgress = 0f;
+                }
+            }
+
+            UpdateActiveEvents();
+        }
+
+        private void UpdateSeasonProgress()
+        {
+            if (currentSeason == null) return;
+
+            int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
+            currentDayOfSeason = (dayOfPlaythrough - 1) % 360 + 1;
+            
+            if (currentSeason.IsDayInSeason(dayOfPlaythrough))
+            {
+                seasonProgress = currentSeason.GetSeasonProgress(dayOfPlaythrough);
+                currentDayOfSeason = Mathf.RoundToInt(seasonProgress * currentSeason.durationDays);
+            }
+            else
+            {
+                // Cambio de estación
+                ChangeSeason();
+            }
+        }
+
+        private void ChangeSeason()
+        {
+            int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
+            
+            foreach (var season in allSeasons)
+            {
+                if (season.IsDayInSeason(dayOfPlaythrough))
+                {
+                    if (season != currentSeason)
+                    {
+                        var oldSeason = currentSeason;
+                        currentSeason = season;
+                        currentDayOfSeason = 0;
+                        seasonProgress = 0f;
+                        
+                        Debug.Log($"[SeasonManager] Cambio de estación: {oldSeason?.seasonName} -> {currentSeason.seasonName}");
+                        
+                        // Aplicar efectos visuales
+                        ApplySeasonVisuals();
+                        
+                        OnSeasonChanged?.Invoke(currentSeason);
+                        UpdateActiveEvents();
+                        
+                        // Guardar
+                        SaveSeasonData();
+                    }
+                    break;
+                }
+            }
+        }
+
+        private void UpdateActiveEvents()
+        {
+            if (currentSeason == null) return;
+
+            int dayOfPlaythrough = SaveManager.Instance?.CurrentSave?.currentDay ?? 1;
+            int hour = WorldClockManager.Instance?.CurrentHour ?? 12;
+
+            var newActiveEvents = currentSeason.GetActiveEvents(dayOfPlaythrough, WorldClockManager.Instance?.CurrentHour ?? 12);
+            
+            // Detectar nuevos eventos
+            foreach (var evt in newActiveEvents)
+            {
+                if (!activeEvents.Contains(evt))
+                {
+                    activeEvents.Add(evt);
+                    OnEventStarted?.Invoke(evt);
+                    Debug.Log($"[SeasonManager] Evento iniciado: {evt.eventName}");
+                    
+                    // Dar recompensas si es el inicio
+                    GrantEventRewards(evt);
+                }
+            }
+
+            // Detectar eventos terminados
+            var endedEvents = new List<SeasonalEvent>();
+            foreach (var evt in activeEvents)
+            {
+                if (!newActiveEvents.Contains(evt))
+                {
+                    endedEvents.Add(evt);
+                }
+            }
+
+            foreach (var evt in endedEvents)
+            {
+                activeEvents.Remove(evt);
+                OnEventEnded?.Invoke(evt);
+                Debug.Log($"[SeasonManager] Evento finalizado: {evt.eventName}");
+            }
+        }
+
+        private void CheckEventTransitions()
+        {
+            UpdateActiveEvents();
+        }
+
+        private void GrantEventRewards(SeasonalEvent evt)
+        {
+            if (EconomyManager.Instance != null && evt.coinReward > 0)
+                EconomyManager.Instance.AddCoins(evt.coinReward);
+
+            if (evt.xpReward > 0)
+                GameEvents.TriggerExperienceGained(evt.xpReward);
+
+            if (evt.reputationReward > 0)
+                EconomyManager.Instance?.ModifyReputation(evt.reputationReward);
+
+            if (evt.ingredientRewards != null && InventoryManager.Instance != null)
+            {
+                foreach (var ing in evt.ingredientRewards)
+                    InventoryManager.Instance.AddItem(ing.ingredientID, 1);
+            }
+
+            if (evt.miracleRewards != null && MiracleManager.Instance != null)
+            {
+                foreach (var miracle in evt.miracleRewards)
+                    MiracleManager.Instance.TryUnlockMiracle(miracle.miracleID);
+            }
+        }
+
+        private void ApplySeasonVisuals()
+        {
+            if (currentSeason == null) return;
+
+            // Cambiar skybox/color de fondo
+            if (Camera.main != null)
+            {
+                Camera.main.backgroundColor = currentSeason.skyColor;
+            }
+
+            // Configurar luz direccional
+            var sun = FindObjectOfType<UnityEngine.Light>();
+            if (sun != null && sun.type == LightType.Directional)
+            {
+                sun.color = currentSeason.sunlightColor;
+                sun.intensity = currentSeason.sunIntensity;
+            }
+
+            // Configurar niebla
+            RenderSettings.fogColor = currentSeason.fogColor;
+
+            // Activar partículas estacionales
+            if (currentSeason.seasonalParticles != null)
+            {
+                var existing = FindObjectOfType<SeasonalParticleSystem>();
+                if (existing != null) Destroy(existing.gameObject);
+
+                var go = new GameObject("SeasonalParticles");
+                go.transform.position = Camera.main.transform.position;
+                var ps = go.AddComponent<SeasonalParticleSystem>();
+                ps.Initialize(currentSeason);
+            }
+        }
+
+        public void SaveSeasonData()
+        {
+            if (SaveManager.Instance?.CurrentSave != null && currentSeason != null)
+            {
+                var save = SaveManager.Instance.CurrentSave;
+                save.currentSeason = currentSeason.seasonID;
+                save.seasonProgress = seasonProgress;
+                save.dayOfSeason = currentDayOfSeason;
+            }
+        }
+
+        // API Pública
+        public SeasonSO CurrentSeason => currentSeason;
+        public float SeasonProgress => seasonProgress;
+        public int DayOfSeason => currentDayOfSeason;
+        public IReadOnlyList<SeasonSO> AllSeasons => allSeasons;
+        public IReadOnlyList<SeasonalEvent> ActiveEvents => activeEvents;
+        public SeasonSO GetCurrentSeason() => currentSeason;
+
+        public bool IsIngredientInSeason(IngredientSO ingredient)
+        {
+            return currentSeason != null && currentSeason.IsIngredientInSeason(ingredient);
+        }
+
+        public float GetIngredientPriceMultiplier(IngredientSO ingredient)
+        {
+            return currentSeason != null ? currentSeason.GetIngredientPriceMultiplier(ingredient) : 1f;
+        }
+
+        public float GetCropGrowthMultiplier(CropSO crop)
+        {
+            return currentSeason != null ? currentSeason.GetCropGrowthMultiplier(crop) : 1f;
+        }
+
+        public float GetCookSpeedMultiplier()
+        {
+            return currentSeason != null ? currentSeason.cookSpeedMultiplier : 1f;
+        }
+
+        public float GetCustomerSpeedMultiplier()
+        {
+            return currentSeason != null ? currentSeason.customerSpeedMultiplier : 1f;
+        }
+
+        public float GetTipMultiplier()
+        {
+            return currentSeason != null ? currentSeason.tipMultiplier : 1f;
+        }
+
+        public float GetReputationMultiplier()
+        {
+            return currentSeason != null ? currentSeason.reputationMultiplier : 1f;
+        }
+
+        public List<SeasonalEvent> GetActiveEvents()
+        {
+            return new List<SeasonalEvent>(activeEvents);
+        }
+
+        public SeasonSO GetSeasonByID(string id)
+        {
+            return allSeasons.Find(s => s.seasonID == id);
+        }
+    }
+}

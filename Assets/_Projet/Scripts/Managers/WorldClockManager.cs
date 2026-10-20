@@ -41,6 +41,13 @@ namespace VillaDelChef.Managers
         public float NormalizedDayTime => (float)currentMinutesOfDay / 1440f; // 0.0 a 1.0
         public int DayOfPlaythrough => currentDay;
         public DayOfWeek CurrentDayOfWeek => (DayOfWeek)((currentDay - 1) % 7);
+
+        /// <summary>
+        /// Mes actual (1-12) basado en día de juego (30 días por mes aprox, hemisferio sur).
+        /// Día 1 = 1 de Enero (verano).
+        /// </summary>
+        public int CurrentMonth => Mathf.Clamp(((currentDay - 1) / 30) + 1, 1, 12);
+
         public MealTimeInterval CurrentInterval => currentInterval;
         public bool IsNightTime => CurrentHour >= 20 || CurrentHour < 6;
 

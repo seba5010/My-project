@@ -6,6 +6,37 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 045 — Ciudad Vicuña Completa + Afinado Juego
+
+Fecha:
+2026-10-20
+
+Objetivo solicitado:
+Activar ciudad completa de Vicuña (plazaOnly=false), afinar detalles de juego y seguir desarrollando sistemas.
+
+Trabajo realizado:
+1. **Ciudad Vicuña completa activada** (`plazaOnly=false`):
+   - 4 calles perimetrales (San Martín, Gabriela Mistral, Chacabuco, Arturo Prat) con adoquines, veredas, bolardos (20+), basureros (12)
+   - Plaza Gabriela Mistral: pavimento patrón adoquín/vereda, ejes ceremoniales, memorial, 10 pircas, 4 macetas
+   - 17 hitos: Torre Bauer, Iglesia Inmaculada, Pueblito Artesanos, Municipalidad, Casa Cultura, 7 locales (Carnicería, Especias, Panadería, Verdulería, Pescadería, Quesería, Bazar), Hotel Terral, 6 casonas
+   - 16 vegetación: 6 pimientos llorones (plaza), 4 palmeras patrimoniales, 6 pimientos en calles, 18 jardineras buganvilias
+   - 20+ mobiliario: 18 faroles coloniales, 10 bancas, 12 letreros, 20+ bolardos, 12 basureros
+   - Peatones mejorados: rutas plaza circular, plaza→restaurante, sentarse en bancos, pausas, evasión obstáculos
+
+2. **Pavimento plaza refinado**: patrón adoquín central, vereda perimetral, ejes NS/EO ceremoniales
+
+3. **Peatones VicunaPedestrianSpawner v2**: comportamiento por tipo (StreetWalker, PlazaCircular, ToRestaurant, SitOnBench), pausas, sentarse en bancos, evasión lateral, lifetime
+
+4. **CustomerDialogueEvent.cs** creado para fix compilación
+
+5. **Builds**: 2 builds exitosos (837 MB, 0 errores, 3 warnings), 0 warnings compilación
+
+6. **Documentación actualizada**: VDC-CITY-001 estado actualizado, AI_SESSION_LOG
+
+Límites:
+No commit/push. No Android físico. Falta Play visual transitabilidad y validación geográfica exacta (VDC-CITY-002).
+
+============================================================
 AI SESSION 044 — QA UAT-02 / parches P0
 
 Fecha:

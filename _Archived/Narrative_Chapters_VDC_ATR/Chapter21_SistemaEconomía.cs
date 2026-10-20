@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using VillaDelChef.Save;
+using VillaDelChef.Economy;
+
+namespace VillaDelChef.Narrative
+{
+    /// <summary>
+    /// Implementación de VDC-ATR-021: CH21: Integración con Economía CLP.
+    /// Este capítulo se integra con el EconomyManager existente usando Pesos Chilenos (CLP).
+    /// Aprovecha ChileanCurrency para formateo consistente en todo el proyecto.
+    /// </summary>
+    public class Chapter21_SistemaEconomía : MonoBehaviour
+    {
+        [Header("Configuración CH21")]
+        [Tooltip("Referencia al contrato de campaña")]
+        public CampaignContract campaignContract;
+
+        [Tooltip("Referencia al EconomyManager del proyecto (opcional, se buscará automáticamente si no se asigna)")]
+        public EconomyManager economyManager;
+
+        /// <summary>
+        /// Inicializa el capítulo 21.
+        /// </summary>
+        public void Initialize()
+        {
+            // Obtener o referenciar EconomyManager
+            if (economyManager == null)
+            {
+                economyManager = FindObjectOfType<EconomyManager>();
+            }
+
+            if (economyManager != null)
+            {
+                int currentCoins = economyManager.Coins; // Ya está en CLP por diseño
+                Debug.Log($"[Chapter21_SistemaEconomía] Capítulo 21 inicializado con EconomyManager: {currentCoins} CLP");
+            }
+            else
+            {
+                Debug.LogWarning("[Chapter21_SistemaEconomía] EconomyManager no encontrado en la escena");
+            }
+
+            CheckCH21Progress();
+        }
+
+        /// <summary>
+        /// Agrega ingresos en CLP usando EconomyManager.
+        /// </summary>
+        /// <param cantidadCLP">Cantidad en pesos chilenos a agregar</param>
+        /// <param tipo">Tipo de transacción (venta, compra, impuesto)</param>
+        /// <param descripcion">Descripción de la transacción</param>
+        public void AgregarTransaccionCLP(int cantidadCLP, string tipo, string descripcion)
+        {
+            if (economyManager != null)
+            {
+                economyManager.AddCoins(cantidadCLP);
+                Debug.Log($"[Chapter21_SistemaEconomía] Ingresos CLP: +{cantidadCLP} CLP (Total: {economyManager.Coins} CLP)");
+            }
+            else
+            {
+                Debug.LogWarning("[Chapter21_SistemaEconomía] EconomyManager no asignado ni encontrado");
+            }
+
+            CheckCH21Progress();
+        }
+
+        /// <summary>
+        /// Formatea una cantidad en CLP usando ChileanCurrency.
+        /// </summary>
+        public string FormatearCLP(int cantidad)
+        {
+            // ChileanCurrency es una clase estática con métodos de formateo
+            return ChileanCurrency.Format(cantidad);
+        }
+
+        /// <summary>
+        /// Formatea de forma concisa usando ChileanCurrency.
+        /// </summary>
+        public string FormatearCLPCompacto(int cantidad)
+        {
+            // ChileanCurrency es una clase estática con métodos de formateo
+            return ChileanCurrency.FormatCompact(cantidad);
+        }
+
+        /// <summary>
+        /// Verifica y avanza el progreso CH21.
+        /// </summary>
+        private void CheckCH21Progress()
+        {
+            // Condición: Tener 50,000 CLP en EconomyManager
+            if (economyManager != null && economyManager.Coins >= 50000 && !ch21Unlocked)
+            {
+                ch21Unlocked = true;
+                Debug.Log("[Chapter21_SistemaEconomía] CH21 desbloqueado: 50,000 CLP alcanzados");
+
+                // Actualizar save
+                var save = SaveManager.Instance?.CurrentSave;
+                if (save != null)
+                {
+                    save.ch21Unlocked = true;
+                }
+
+                // Disparar evento
+                ChapterUnlockedEvents.Trigger("CH21", "Integración Económica CLP");
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el progreso del capítulo (0-100).
+        /// </summary>
+        /// <return>Progreso porcentual</return>
+        public int GetProgress()
+        {
+            int totalPoints = 100;
+            int currentPoints = 0;
+
+            // Progreso basado en monedas en EconomyManager (50% del progreso)
+            if (economyManager != null)
+            {
+                int meta = 50000; // 50,000 CLP
+                int currentPointsFromEconomy = Mathf.RoundToInt(50f * economyManager.Coins / meta); // Max 50% a meta
+                currentPoints += currentPointsFromEconomy;
+            }
+
+            // Configuración y otros factores (30% del progreso)
+            currentPoints += Mathf.RoundToInt(30f * 100f / 100f); // Max 30%
+
+            // Historial y factores adicionales (20% del progreso)
+            currentPoints += Mathf.RoundToInt(20f * 100f / 100f); // Max 20%
+
+            return Mathf.Clamp(currentPoints, 0, 100);
+        }
+
+        /// <summary>
+        /// OnDestroy - cleanup.
+        /// </summary>
+        private void OnDestroy()
+        {
+            // Cleanup if needed - no unsubscripciones necesarias ya que EconomyManager es singleton
+        }
+    }
+}
