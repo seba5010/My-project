@@ -1,0 +1,439 @@
+{
+  "character_count": 29,
+  "characters": [
+    {
+      "character": "alex",
+      "frame_count": 52,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          116,
+          140
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "amaro",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          132,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "andrea",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          120,
+          164
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "andres_arica",
+      "frame_count": 40,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          152,
+          192
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "bastian",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          116,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "belial",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          124,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "benja_bacaba",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          132,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "camilo",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "carlos",
+      "frame_count": 60,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          116,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "conny",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          116,
+          160
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "dafne",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          120,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "dana",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          112,
+          156
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "diego_serena",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          104,
+          126
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "diego_vallenar",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          112,
+          158
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "duvan",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          116,
+          156
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "erin",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          120,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "jorge",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          116,
+          152
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "juan",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "character": "mario",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          112,
+          130
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "maty_hermano",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          108,
+          132
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "mauricio",
+      "source": "Assets/_Projet/Art/Characters/Friends/mauricio/movimientos_rnormal.png",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          181,
+          135
+        ],
+        [
+          181,
+          136
+        ]
+      ],
+      "bottom_margins": [
+        0,
+        1,
+        13,
+        14
+      ]
+    },
+    {
+      "character": "millaray",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          160,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        8
+      ]
+    },
+    {
+      "character": "nico",
+      "frame_count": 60,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "character": "nikol",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "character": "rafa",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "character": "seba",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "character": "sebas",
+      "frame_count": 64,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "character": "tori",
+      "frame_count": 60,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "character": "zack",
+      "frame_count": 72,
+      "empty_frames": [],
+      "canvas_sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "bottom_margins": [
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

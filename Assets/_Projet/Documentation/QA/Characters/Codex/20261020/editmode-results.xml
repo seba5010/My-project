@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0,1572895">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="119" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.157290" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1140" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="119" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.146381" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3780" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1141" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="119" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.144874" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1143" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.143012" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1144" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.142207" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1120" name="MissingCharacterFramesRepairTests" fullname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests" classname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.140876" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1123" name="RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator" fullname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests.RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator" classname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.134561" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1121" name="RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator(&quot;camilo&quot;,128,128)" fullname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests.RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator(&quot;camilo&quot;,128,128)" methodname="RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator" classname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests" runstate="Runnable" seed="434872563" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.074523" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1122" name="RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator(&quot;millaray&quot;,160,128)" fullname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests.RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator(&quot;millaray&quot;,160,128)" methodname="RepairedCharacter_HasCanonicalPixelArtFramesAndAnimator" classname="VillaDelChef.Core.Editor.MissingCharacterFramesRepairTests" runstate="Runnable" seed="1363092504" result="Passed" start-time="2026-10-20 05:29:39Z" end-time="2026-10-20 05:29:39Z" duration="0.039760" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

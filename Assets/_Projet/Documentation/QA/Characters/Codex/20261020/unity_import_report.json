@@ -1,0 +1,25 @@
+{
+    "generatedAtUtc": "2026-10-20T05:27:24.9113778Z",
+    "characters": [
+        {
+            "characterId": "camilo",
+            "success": true,
+            "importedFrames": 64,
+            "frameWidth": 128,
+            "frameHeight": 128,
+            "sheetPath": "Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rnormal_normalized.png",
+            "animatorPath": "Assets/_Projet/Art/Animations/Characters/camilo/Normal/camilo_Normal_Controller.controller",
+            "message": "64 frames canónicos importados y Animator reconstruido."
+        },
+        {
+            "characterId": "millaray",
+            "success": true,
+            "importedFrames": 64,
+            "frameWidth": 160,
+            "frameHeight": 128,
+            "sheetPath": "Assets/_Projet/Generated/CharacterSprites/millaray/movimientos_rnormal_normalized.png",
+            "animatorPath": "Assets/_Projet/Art/Animations/Characters/millaray/Normal/millaray_Normal_Controller.controller",
+            "message": "64 frames canónicos importados y Animator reconstruido."
+        }
+    ]
+}

@@ -4207,3 +4207,25 @@ Límites: la autorización cubre estados y documentación; no autoriza limpieza 
 Evidencia: `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md`, `DIRECCION_PROYECTO_ACTUAL.md`, `COLAS_NVIDIA_OPENCODE_20261019.md`, `ROADMAP.md` y el consolidado existente `TAREAS_PENDIENTES_CONSOLIDADAS_20261020.md` (sin seguimiento al corte).
 
 Git: HEAD `c2e8412d`, commit y `creado/` del propietario, no de esta sesión. Sin commit/push.
+
+### VDC-UAT-INGEST-001 | CODEX DIRECCIÓN | INGESTA AUDITORÍA HUMANA V2 | 2026-10-20T02:20:00-03:00
+Fuente: `Villa_del_Chef_Auditoria_Prueba_Humana_Correcciones_Confirmadas_v2.docx`, 24 páginas informadas por Word, 52 fichas UAT (12 P0, 33 P1 y 7 P2) y 13 capturas originales incrustadas.
+
+Procedimiento: se extrajo texto completo con `python-docx` a `Temp/WordAudit_ConfirmedV2/extracted.txt`; se extrajeron `word/media/*` con `zipfile`, se verificaron dimensiones con Pillow y se inspeccionaron cuatro hojas de contacto que cubren IMG-01..IMG-13. El render paginado no pudo completarse: `render_docx.py` falló de inmediato por ausencia de `pdf2image`; Word COM confirmó 24 páginas, pero `ExportAsFixedFormat` quedó sin respuesta tanto en exportación completa como por bloque y fue cancelado sin dejar procesos `WINWORD.EXE`. No se declara QA visual de maquetación del DOCX; sí lectura completa del texto e inspección de las 13 evidencias originales.
+
+Reconciliación: `VDC-UAT-001..052` se registran como subtareas `POR_REPRODUCIR`, trazadas a tarjetas padre ya existentes. Esto evita confundir una observación humana con una causa técnica o un arreglo confirmado. `VDC-UAT-049` no invalida retrospectivamente los 8/8 EditMode de `VDC-PHONE-QA-001`; exige una regresión UI/runtime sobre el build actual por tratarse de posible cobro sin entrega. Las 52 tareas y criterios están en `TAREAS_PENDIENTES_CONSOLIDADAS_20261020.md`; el estado canónico quedó en `BACKLOG_MAESTRO_ACTIVO.md`.
+
+Unity: NO EJECUTADO. No se abrió Editor, no se compiló y no se reservó turno; espera Unity = 0 s. Para agentes que reproduzcan estas UAT: registrar PID/hora, esperar 20–60 s para importación/compilación y hasta 220 s para Play complejo; al terminar, esperar 2 s antes de leer XML/JSON/log, conservar capturas y liberar el proceso antes del siguiente agente.
+
+Git: no commit, no push y ninguna modificación de código, escena, prefab, ScriptableObject o arte.
+
+### VDC-CHAR-FRAMES-001 | CODEX | ENTREGA_PARA_REVISION | 2026-10-20T02:30:00-03:00
+Alcance: auditoría de los 29 Friends y reparación de los únicos `CharacterSO` sin movimientos propios: Camilo y Millaray. Se preservaron todos los PNG fuente de `Art/Characters/Friends/`; no se regeneraron los 27 personajes que ya tenían secuencias válidas ni se forzaron layouts heterogéneos a 64 frames.
+
+Resultado: Camilo quedó con 64 frames de 128x128 y Millaray con 64 frames de 160x128; ambos tienen margen de piso uniforme de 8 px, 0 vacíos, 0 contactos de borde y 0 duplicados exactos. Se importaron con PPU 16, Point, sin mipmaps, sin compresión y pivote BottomCenter; sus `CharacterSO` y Animator normales fueron reconstruidos. La inspección visual de las tiras con línea roja confirmó cuerpos completos en locomoción, cocina, pensamiento, recogida, bandeja y celebración. Mauricio, que referencia su hoja fuente ya rebanada, también fue revisado en 64/64.
+
+Validación: Unity batch import PASS; `Assembly-CSharp` y `Assembly-CSharp-Editor` compilan con 0 errores; EditMode focal 2/2 PASS. Evidencia completa en `Documentation/QA/Characters/Codex/20261020/`. Herramienta repetible: `MissingCharacterFramesRepairEditor`; prueba: `MissingCharacterFramesRepairTests`.
+
+Coordinación Unity: se usó un único PID por operación, espera máxima de 220 s y pausa adicional de 2 s antes de leer JSON/XML/log. No iniciar otro Unity mientras el PID siga activo. Los comandos exactos están en `INFORME_REPARACION_FRAMES.md`.
+
+Límites: `VDC-UAT-019` y `VDC-UAT-027` siguen `POR_REPRODUCIR` hasta completar spawn aleatorio/59 pruebas ambientales en Play Mode. Estado de la subtarea: `ENTREGADA_PARA_REVISION`, pendiente de aprobación estética del propietario. Sin commit ni push.

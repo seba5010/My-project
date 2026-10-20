@@ -19,6 +19,7 @@
 | Grupo | Cantidad | Estado general |
 |---|---:|---|
 | Pendientes activas para 1.0 | 47 | Por tomar, bloqueadas o entregadas parcialmente |
+| Subtareas de auditoría humana UAT | 52 | Observadas por el propietario; pendientes de reproducción técnica |
 | Propuestas de atractivo | 30 | `PROPUESTA_ENCOLADA` |
 | Poslanzamiento excluido de 1.0 | 3 | No bloquea la versión 1.0 |
 
@@ -104,44 +105,104 @@
 | 46 | `VDC-OWNER-001` | P2 | `BLOQUEADA` | Obtener aprobación final del propietario. | Aprobación escrita de arte, UI, campaña y build candidata. |
 | 47 | `VDC-RELEASE-001` | P2 | `BLOQUEADA` | Entregar Villa del Chef 1.0. | QA aprobado; commit/push/publicación solo con autorización expresa. |
 
-## 8. Cartera de atractivo — propuestas pendientes
+## 8. Auditoría humana confirmada — subtareas UAT
+
+**Fuente:** `Villa_del_Chef_Auditoria_Prueba_Humana_Correcciones_Confirmadas_v2.docx` (24 páginas, 52 fichas y 13 capturas incrustadas).
+**Regla de estado:** `POR_REPRODUCIR` significa que el propietario observó el problema, pero un agente todavía debe reproducirlo sobre el HEAD y build exactos antes de afirmar causa o corrección. Estas tarjetas son subtareas de los padres indicados, no segundas autoridades de datos ni autorización para rediseños masivos.
+
+| Nº | ID | P | Estado | Hallazgo confirmado por el propietario | Tarjeta padre | Aceptación mínima |
+|---:|---|---:|---|---|---|---|
+| 48 | `VDC-UAT-001` | P1 | `POR_REPRODUCIR` | Falta una X visible y funcional en cocina. | `VDC-UI-001` | X cierra solo el panel; Escape/back válidos; estado preservado. |
+| 49 | `VDC-UAT-002` | P1 | `POR_REPRODUCIR` | Teléfono con baja resolución y poco pulido. | `VDC-UI-001`, `VDC-PHONE-002` | Capturas nítidas PC/20:9, safe area y lógica intacta. |
+| 50 | `VDC-UAT-003` | P0 | `POR_REPRODUCIR` | La rueda desplaza teléfono y también hace zoom al mundo. | `VDC-UI-001` | Scroll sobre teléfono no llega a cámara; fuera conserva zoom. |
+| 51 | `VDC-UAT-004` | P1 | `POR_REPRODUCIR` | Menú de recetas con textos y botones superpuestos. | `VDC-UI-001` | Sin solapamientos en 16:9/20:9 y escalado objetivo. |
+| 52 | `VDC-UAT-005` | P1 | `POR_REPRODUCIR` | Recetas bloqueadas mezcladas con acciones disponibles. | `VDC-RECIPES-001`, `VDC-UI-001` | Operación muestra desbloqueadas; futuras quedan en vista informativa. |
+| 53 | `VDC-UAT-006` | P1 | `POR_REPRODUCIR` | Flujo de cocina poco entendible y saturado. | `VDC-UI-001` | Ingredientes, duración, estado, acción y salida legibles. |
+| 54 | `VDC-UAT-007` | P0 | `POR_REPRODUCIR` | PC fullscreen sin salida clara, menú ni modo ventana. | `VDC-BUILD-002`, `VDC-UI-001` | Pausa permite menú/salir con save; modo ventana usa barra nativa. |
+| 55 | `VDC-UAT-008` | P1 | `POR_REPRODUCIR` | Ventana contextual aparece sobre ayudantes trabajando. | `VDC-UI-001`, `VDC-WRK-QA-001` | Interacción distingue estación, helper libre y tarea incompleta. |
+| 56 | `VDC-UAT-009` | P1 | `POR_REPRODUCIR` | Panel de Frenesí tapa el área de juego. | `VDC-UI-001` | Indicador compacto en safe area sin tapar controles. |
+| 57 | `VDC-UAT-010` | P2 | `POR_REPRODUCIR` | HUD café oscuro requiere propuesta visual más atractiva. | `VDC-UI-001` | Dos o tres variantes comparables antes de sustituir paleta. |
+| 58 | `VDC-UAT-011` | P1 | `POR_REPRODUCIR` | Algunos iconos se muestran invertidos. | `VDC-UI-001`, `VDC-RECIPES-001` | Orientación correcta por ítem sin volteo global. |
+| 59 | `VDC-UAT-012` | P1 | `POR_REPRODUCIR` | Frenesí visible con restaurante cerrado. | `VDC-UI-001`, `VDC-MIRACLES-001` | Estado/HUD inactivos fuera del servicio. |
+| 60 | `VDC-UAT-013` | P1 | `POR_REPRODUCIR` | Hora del teléfono difiere del reloj del mundo. | `VDC-PHONE-002` | Una fuente horaria y coincidencia mañana/tarde/noche. |
+| 61 | `VDC-UAT-014` | P1 | `POR_REPRODUCIR` | Carta con iconos duplicados, invertidos o incorrectos. | `VDC-RECIPES-001`, `VDC-UI-001` | Auditoría receta→GUID→sprite sin duplicados accidentales. |
+| 62 | `VDC-UAT-015` | P2 | `POR_REPRODUCIR` | Música/radio e indicadores de reproducción incompletos. | `VDC-AUDIO-001`, `VDC-PHONE-002` | Controles claros y fallback offline; sin conexión ficticia. |
+| 63 | `VDC-UAT-016` | P0 | `POR_REPRODUCIR` | Icono de Frenesí queda permanentemente visible. | `VDC-UI-001` | Limpieza al expirar, cancelar, cerrar local o cambiar escena. |
+| 64 | `VDC-UAT-017` | P0 | `POR_REPRODUCIR` | Oleada excesiva de clientes al abrir. | `VDC-G1-001`, `VDC-BALANCE-001` | Llegadas graduales según capacidad y progreso. |
+| 65 | `VDC-UAT-018` | P0 | `POR_REPRODUCIR` | Paciencia no alcanza para preparar pedidos iniciales. | `VDC-G1-001`, `VDC-BALANCE-001` | Primeras recetas realizables sin helper obligatorio. |
+| 66 | `VDC-UAT-019` | P1 | `POR_REPRODUCIR` | Personajes aleatorios aparecen recortados o desplazados. | `VDC-QA-AMBIENT-001` | Comparar `_Drop`, cuerpo completo y pies estables por acción. |
+| 67 | `VDC-UAT-020` | P1 | `POR_REPRODUCIR` | Clientes nacen dentro del restaurante. | `VDC-G1-001`, `VDC-CITY-002` | Spawn exterior, entrada y salida caminando. |
+| 68 | `VDC-UAT-021` | P0 | `POR_REPRODUCIR` | NPC atraviesan muros. | `VDC-CITY-002`, `VDC-G1-001` | Rutas respetan colisiones; fallback no teletransporta. |
+| 69 | `VDC-UAT-022` | P1 | `POR_REPRODUCIR` | Assets geométricos o temporales visibles. | `VDC-UI-001`, `VDC-CITY-001` | Inventario con captura/ruta y reemplazo solo aprobado. |
+| 70 | `VDC-UAT-023` | P1 | `POR_REPRODUCIR` | Mayonesa y cebolla picada demasiado simplificadas. | `VDC-RECIPES-001` | Variantes premium aprobables; no sobrescribir canónicos. |
+| 71 | `VDC-UAT-024` | P1 | `POR_REPRODUCIR` | Personajes se ven transparentes. | `VDC-QA-AMBIENT-001` | Alfa, material y sorting opacos salvo efecto explícito. |
+| 72 | `VDC-UAT-025` | P1 | `POR_REPRODUCIR` | Halo blanco alrededor de personajes. | `VDC-QA-AMBIENT-001` | PNG/importación limpios en fondos claro y oscuro. |
+| 73 | `VDC-UAT-026` | P1 | `POR_REPRODUCIR` | Locales exteriores pierden detalle al acercar cámara. | `VDC-ART-CW02-001`, `VDC-CITY-001` | Legibles en zoom normal/máximo sin suavizado borroso. |
+| 74 | `VDC-UAT-027` | P0 | `POR_REPRODUCIR` | Spritesheets tienen recorte, anclaje y secuencias defectuosas. | `VDC-QA-AMBIENT-001` | Tira QA por personaje/acción y runtime sin saltos ni duplicados. |
+| 75 | `VDC-UAT-028` | P2 | `POR_REPRODUCIR` | Estética general de personajes requiere pulido. | `VDC-QA-AMBIENT-001` | Piloto aprobado antes de cualquier rediseño general. |
+| 76 | `VDC-UAT-029` | P1 | `POR_REPRODUCIR` | Utensilios/electrodomésticos mal clasificados. | `VDC-RECIPES-001` | Compatibilidad real `RecipeSO`/`StationSO`, no solo etiqueta. |
+| 77 | `VDC-UAT-030` | P0 | `POR_REPRODUCIR` | Horno deja ver el piso por dentro o detrás. | `VDC-UI-001`, `VDC-BUILD-001` | Opacidad/sorting correctos encendido y apagado. |
+| 78 | `VDC-UAT-031` | P1 | `POR_REPRODUCIR` | Cocina sobredimensionada y sin flujo funcional. | `VDC-BUILD-001` | Escala, footprints y flujo cocina/ayudantes calibrados. |
+| 79 | `VDC-UAT-032` | P0 | `POR_REPRODUCIR` | Objeto cambia de escala al seleccionarlo/construir. | `VDC-BUILD-001` | Inventario, ghost y colocado mantienen escala coherente. |
+| 80 | `VDC-UAT-033` | P1 | `POR_REPRODUCIR` | Mobiliario inicial aparece fuera del restaurante. | `VDC-BUILD-001`, `VDC-G1-001` | Partida limpia inicia con layout válido y persiste al cargar. |
+| 81 | `VDC-UAT-034` | P2 | `POR_REPRODUCIR` | Solicitud de expansión comprando piso y moviendo muros. | `VDC-BUILD-001`, `VDC-BALANCE-001` | Diseño aprobado, compra transaccional, rutas/save y costos crecientes. |
+| 82 | `VDC-UAT-035` | P1 | `POR_REPRODUCIR` | Catálogo mezcla bloqueados, disponibles y poseídos. | `VDC-UI-001`, `VDC-BUILD-001` | Identificar pantalla; filtros Disponibles/Mis objetos y acciones inequívocas. |
+| 83 | `VDC-UAT-036` | P1 | `POR_REPRODUCIR` | Tienda general del letrero duplica comercios. | `VDC-VENDOR-001` | Retirar duplicado sin perder abastecimiento; solo-muebles requiere aprobación. |
+| 84 | `VDC-UAT-037` | P0 | `POR_REPRODUCIR` | Objetos exteriores carecen de colisión. | `VDC-CITY-002` | Collider2D por objeto sin bloquear corredores válidos. |
+| 85 | `VDC-UAT-038` | P1 | `POR_REPRODUCIR` | Lámparas no responden al horario nocturno. | `VDC-CITY-001`, `VDC-UI-001` | Light2D coherente día/noche y rendimiento medido. |
+| 86 | `VDC-UAT-039` | P1 | `POR_REPRODUCIR` | Transiciones horarias sin ambientación nocturna. | `VDC-CITY-001` | Día/atardecer/noche/madrugada graduales y persistentes. |
+| 87 | `VDC-UAT-040` | P1 | `POR_REPRODUCIR` | Dos letreros de pescadería contradicen al propietario. | `VDC-VENDOR-001`, `VDC-CITY-001` | Identidad, rótulo, inventario y NPC únicos por puesto. |
+| 88 | `VDC-UAT-041` | P1 | `POR_REPRODUCIR` | Dinero inicial no cubre un turno. | `VDC-BALANCE-001` | Simulación prueba un turno viable sin progresión gratuita. |
+| 89 | `VDC-UAT-042` | P2 | `POR_REPRODUCIR` | Precios de cocinas/objetos requieren escalado. | `VDC-BALANCE-001` | Tabla inicial/intermedia/avanzada comparada con ingresos. |
+| 90 | `VDC-UAT-043` | P0 | `POR_REPRODUCIR` | Catálogo permite o aparenta comprar comida descompuesta. | `VDC-VENDOR-001` | Ítem inválido no se compra, cobra ni entrega. |
+| 91 | `VDC-UAT-044` | P1 | `POR_REPRODUCIR` | Lechuga, chucrut y té tienen iconos incorrectos/duplicados. | `VDC-RECIPES-001`, `VDC-VENDOR-001` | Mismo ID muestra sprite correcto en tienda, inventario y cocina. |
+| 92 | `VDC-UAT-045` | P1 | `POR_REPRODUCIR` | Salchicha recortada y nombre no localizado a “vienesa”. | `VDC-RECIPES-001` | Sprite completo y etiqueta es-CL sin cambiar IDs de save. |
+| 93 | `VDC-UAT-046` | P1 | `POR_REPRODUCIR` | Mercado muestra múltiples estados del mismo producto. | `VDC-VENDOR-001` | Una entrada comercial canónica; variantes internas preservadas. |
+| 94 | `VDC-UAT-047` | P2 | `POR_REPRODUCIR` | Falta estado fresco de carne de vacuno. | `VDC-RECIPES-001` | Frescura trazable sin duplicar entradas comerciales. |
+| 95 | `VDC-UAT-048` | P1 | `POR_REPRODUCIR` | Niveles suben demasiado rápido. | `VDC-BALANCE-001` | Telemetría XP/nivel a 10/30/60 minutos antes de ajustar. |
+| 96 | `VDC-UAT-049` | P0 | `POR_REPRODUCIR` | Teléfono cobra y no entrega el producto. | `VDC-PHONE-QA-001`, `VDC-PHONE-002` | Recorrido UI real atómico, reinicio y rollback; no basta EditMode. |
+| 97 | `VDC-UAT-050` | P1 | `POR_REPRODUCIR` | Agua potable usa icono de leche. | `VDC-VENDOR-001`, `VDC-RECIPES-001` | Decidir red/embotellada y alinear sprite, nombre e inventario. |
+| 98 | `VDC-UAT-051` | P1 | `POR_REPRODUCIR` | Tutorial insuficiente para completar el primer servicio. | `VDC-ORD-014-NV`, `VDC-CONTENT-QA-001` | Persona nueva termina servicio sin ayuda oral. |
+| 99 | `VDC-UAT-052` | P2 | `POR_REPRODUCIR` | Milagros documentados aún no desarrollados. | `VDC-MIRACLES-001` | Aprobar alcance antes de implementar; ciclo/save sin duplicados. |
+
+## 9. Cartera de atractivo — propuestas pendientes
 
 Estas 30 propuestas no bloquean G1. Se activarán en orden cuando el núcleo y las puertas de calidad correspondientes estén estables.
 
 | Nº | ID | P | Propuesta | Dependencia principal |
 |---:|---|---:|---|---|
-| 48 | `VDC-ATR-001` | P0 | Contrato canónico de campaña | Aprobación del propietario |
-| 49 | `VDC-ATR-002` | P0 | Director de historia reanudable | `VDC-ATR-001`, save |
-| 50 | `VDC-ATR-003` | P1 | CH01–CH02: primer fuego | G1 e historia |
-| 51 | `VDC-ATR-004` | P1 | CH03: ingrediente faltante | Vendedores |
-| 52 | `VDC-ATR-005` | P1 | CH04: helper Friend | Helper validado |
-| 53 | `VDC-ATR-006` | P1 | CH05–CH06: memoria y Frenesí | Cocina/servicio |
-| 54 | `VDC-ATR-007` | P1 | CH07–CH08: local y Valle | Construcción/recetas |
-| 55 | `VDC-ATR-008` | P1 | CH09–CH10: fiesta y maestría | Temporadas/balance |
-| 56 | `VDC-ATR-009` | P1 | CH11: elección de crecimiento | Construcción/balance |
-| 57 | `VDC-ATR-010` | P1 | CH12: final y sandbox | Capítulos anteriores |
-| 58 | `VDC-ATR-011` | P1 | Libro de la Villa | Historia persistente |
-| 59 | `VDC-ATR-012` | P1 | Historias cruzadas | QA narrativa |
-| 60 | `VDC-ATR-013` | P1 | Clientes habituales | Servicio estable |
-| 61 | `VDC-ATR-014` | P1 | Microarco del helper | Helper validado |
-| 62 | `VDC-ATR-015` | P1 | Actitudes con consecuencias | ADR narrativa |
-| 63 | `VDC-ATR-016` | P1 | Confianza 4–10 | Relaciones/balance |
-| 64 | `VDC-ATR-017` | P1 | Identidad del restaurante | Campaña avanzada |
-| 65 | `VDC-ATR-018` | P1 | Recuperación de errores | Servicio estable |
-| 66 | `VDC-ATR-019` | P1 | Especial del día | Recetas/balance |
-| 67 | `VDC-ATR-020` | P1 | Frescura y aprovechamiento | Conservación |
-| 68 | `VDC-ATR-021` | P1 | Mise en place previa | Cocina/despensa |
-| 69 | `VDC-ATR-022` | P1 | Calidad consistente | Maestría/balance |
-| 70 | `VDC-ATR-023` | P2 | QTE Estrella Dorada opcional | Calidad/UI |
-| 71 | `VDC-ATR-024` | P1 | Ambiente y comodidad | Construcción/balance |
-| 72 | `VDC-ATR-025` | P1 | Prioridades del equipo | Helper validado |
-| 73 | `VDC-ATR-026` | P1 | Reservas del barrio | Servicio/teléfono |
-| 74 | `VDC-ATR-027` | P1 | Ritmos y arquetipos de demanda | Reloj/clientes |
-| 75 | `VDC-ATR-028` | P1 | Calendario vecinal | Temporadas/menú |
-| 76 | `VDC-ATR-029` | P1 | Milagros cotidianos | Milagros/balance |
-| 77 | `VDC-ATR-030` | P1 | Encargos de modo libre | Final/balance |
+| 100 | `VDC-ATR-001` | P0 | Contrato canónico de campaña | Aprobación del propietario |
+| 101 | `VDC-ATR-002` | P0 | Director de historia reanudable | `VDC-ATR-001`, save |
+| 102 | `VDC-ATR-003` | P1 | CH01–CH02: primer fuego | G1 e historia |
+| 103 | `VDC-ATR-004` | P1 | CH03: ingrediente faltante | Vendedores |
+| 104 | `VDC-ATR-005` | P1 | CH04: helper Friend | Helper validado |
+| 105 | `VDC-ATR-006` | P1 | CH05–CH06: memoria y Frenesí | Cocina/servicio |
+| 106 | `VDC-ATR-007` | P1 | CH07–CH08: local y Valle | Construcción/recetas |
+| 107 | `VDC-ATR-008` | P1 | CH09–CH10: fiesta y maestría | Temporadas/balance |
+| 108 | `VDC-ATR-009` | P1 | CH11: elección de crecimiento | Construcción/balance |
+| 109 | `VDC-ATR-010` | P1 | CH12: final y sandbox | Capítulos anteriores |
+| 110 | `VDC-ATR-011` | P1 | Libro de la Villa | Historia persistente |
+| 111 | `VDC-ATR-012` | P1 | Historias cruzadas | QA narrativa |
+| 112 | `VDC-ATR-013` | P1 | Clientes habituales | Servicio estable |
+| 113 | `VDC-ATR-014` | P1 | Microarco del helper | Helper validado |
+| 114 | `VDC-ATR-015` | P1 | Actitudes con consecuencias | ADR narrativa |
+| 115 | `VDC-ATR-016` | P1 | Confianza 4–10 | Relaciones/balance |
+| 116 | `VDC-ATR-017` | P1 | Identidad del restaurante | Campaña avanzada |
+| 117 | `VDC-ATR-018` | P1 | Recuperación de errores | Servicio estable |
+| 118 | `VDC-ATR-019` | P1 | Especial del día | Recetas/balance |
+| 119 | `VDC-ATR-020` | P1 | Frescura y aprovechamiento | Conservación |
+| 120 | `VDC-ATR-021` | P1 | Mise en place previa | Cocina/despensa |
+| 121 | `VDC-ATR-022` | P1 | Calidad consistente | Maestría/balance |
+| 122 | `VDC-ATR-023` | P2 | QTE Estrella Dorada opcional | Calidad/UI |
+| 123 | `VDC-ATR-024` | P1 | Ambiente y comodidad | Construcción/balance |
+| 124 | `VDC-ATR-025` | P1 | Prioridades del equipo | Helper validado |
+| 125 | `VDC-ATR-026` | P1 | Reservas del barrio | Servicio/teléfono |
+| 126 | `VDC-ATR-027` | P1 | Ritmos y arquetipos de demanda | Reloj/clientes |
+| 127 | `VDC-ATR-028` | P1 | Calendario vecinal | Temporadas/menú |
+| 128 | `VDC-ATR-029` | P1 | Milagros cotidianos | Milagros/balance |
+| 129 | `VDC-ATR-030` | P1 | Encargos de modo libre | Final/balance |
 
-## 9. Poslanzamiento — no bloquea 1.0
+## 10. Poslanzamiento — no bloquea 1.0
 
 | ID | Estado | Alcance |
 |---|---|---|
@@ -149,9 +210,9 @@ Estas 30 propuestas no bloquean G1. Se activarán en orden cuando el núcleo y l
 | `VDC-MP-POST-001` | `DESCARTADA_DE_1_0` | Cooperativo, visitas y Chef VS Chef. |
 | `VDC-SOCIAL-POST-001` | `DESCARTADA_DE_1_0` | Amigos online, chat, OAuth y servicios conectados. |
 
-## 10. Incorporación del Word de problemas del propietario
+## 11. Incorporación del Word de problemas del propietario
 
-Cuando se adjunte el Word, cada observación se incorporará aquí con el siguiente procedimiento:
+El Word fue recibido y reconciliado en la sección 8. Se conserva este contrato para futuras auditorías:
 
 | Campo | Registro requerido |
 |---|---|
@@ -168,14 +229,13 @@ Cuando se adjunte el Word, cada observación se incorporará aquí con el siguie
 
 | Nº | Página | Hallazgo | Severidad | Tarjeta | Decisión | Estado |
 |---:|---:|---|---|---|---|---|
-| — | — | Pendiente de recibir el documento | — | — | — | `ESPERANDO_WORD` |
+| 1–52 | 1–11 del original | 52 fichas UAT consolidadas en la sección 8 | P0/P1/P2 | `VDC-UAT-001..052` | Subtareas trazadas a tarjetas padre | `POR_REPRODUCIR` |
 
 ## Orden recomendado inmediato
 
-1. Terminar `VDC-G1-001`.
-2. Ejecutar `VDC-QA-AMBIENT-001` y `VDC-NAR-QA-001`.
-3. Cerrar `VDC-CLEAN-002` de forma reversible; `VDC-CLEAN-001` ya está `ACEPTADA_TECNICA`.
-4. Ejecutar `VDC-ORD-016` y `VDC-UI-001`.
-5. Completar vendedores, construcción y ciudad para `VDC-G2-001`.
-6. Cerrar contenido/balance y luego hardening, Android y release.
-
+1. Reproducir primero los 12 P0 UAT: `003`, `007`, `016`–`018`, `021`, `027`, `030`, `032`, `037`, `043` y `049`.
+2. Terminar `VDC-G1-001` incorporando `VDC-UAT-017`, `018`, `020` y `021`.
+3. Ejecutar `VDC-QA-AMBIENT-001` con `VDC-UAT-019`, `024`, `025`, `027` y `028`.
+4. Ejecutar `VDC-UI-001`, `VDC-BUILD-001` y `VDC-VENDOR-001` con sus UAT vinculadas.
+5. Ejecutar `VDC-ORD-016`, `VDC-NAR-QA-001` y el tutorial humano `VDC-UAT-051`.
+6. Completar ciudad, balance y contenido para `VDC-G2-001`; después hardening, Android y release.
