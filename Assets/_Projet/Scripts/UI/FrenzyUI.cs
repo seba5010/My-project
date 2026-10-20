@@ -41,8 +41,19 @@ namespace VillaDelChef.UI
         {
             EnsureUIHierarchy();
             GameEvents.OnFrenzyModeChanged += HandleFrenzyModeChanged;
-            if (bannerRoot != null) bannerRoot.SetActive(false);
-            if (centerAlertRoot != null) centerAlertRoot.SetActive(false);
+
+            // Reconciliación de arranque: si el manager ya está en frenesí cuando la UI
+            // se crea (por ejemplo, tras recargar la escena), el evento ya pasó y el
+            // banner debe reflejar el estado real, no quedarse apagado ni encendido.
+            if (FrenzyManager.IsFrenzyActive)
+            {
+                HandleFrenzyModeChanged(true, FrenzyManager.Instance != null ? FrenzyManager.Instance.RemainingTime : 0f);
+            }
+            else
+            {
+                if (bannerRoot != null) bannerRoot.SetActive(false);
+                if (centerAlertRoot != null) centerAlertRoot.SetActive(false);
+            }
         }
 
         private void OnDestroy()
@@ -229,12 +240,27 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
-            if (FrenzyManager.Instance != null && FrenzyManager.IsFrenzyActive)
+            // Reconciliación defensiva: la UI no debe depender únicamente del evento.
+            // Si el manager terminó el frenesí por cierre de local, expiración o recarga,
+            // el banner y la alerta central se limpian en el siguiente frame.
+            if (!FrenzyManager.IsFrenzyActive)
             {
-                if (progressBarFill != null && FrenzyManager.Instance.TotalDuration > 0f)
-                {
-                    progressBarFill.fillAmount = FrenzyManager.Instance.RemainingTime / FrenzyManager.Instance.TotalDuration;
-                }
+                if (bannerRoot != null && bannerRoot.activeSelf) bannerRoot.SetActive(false);
+                if (centerAlertRoot != null && centerAlertRoot.activeSelf) centerAlertRoot.SetActive(false);
+                if (pulseRoutine != null) { StopCoroutine(pulseRoutine); pulseRoutine = null; }
+                if (centerAlertRoutine != null) { StopCoroutine(centerAlertRoutine); centerAlertRoutine = null; }
+                return;
+            }
+
+            if (bannerRoot != null && !bannerRoot.activeSelf)
+            {
+                bannerRoot.SetActive(true);
+                if (pulseRoutine == null) pulseRoutine = StartCoroutine(FrenzyPulseRoutine());
+            }
+
+            if (FrenzyManager.Instance != null && progressBarFill != null && FrenzyManager.Instance.TotalDuration > 0f)
+            {
+                progressBarFill.fillAmount = FrenzyManager.Instance.RemainingTime / FrenzyManager.Instance.TotalDuration;
             }
         }
 

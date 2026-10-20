@@ -261,6 +261,8 @@ namespace VillaDelChef.UI
 
         private bool MatchesFilter(IngredientSO ing)
         {
+            if (ing == null || !ing.IsPurchasable) return false;
+
             switch (currentFilter)
             {
                 case MarketFilter.Carnes:
@@ -315,7 +317,7 @@ namespace VillaDelChef.UI
             {
                 foreach (var ing in allIngredients)
                 {
-                    if (ing == null) continue;
+                    if (ing == null || !ing.IsPurchasable) continue;
                     if (!MatchesFilter(ing)) continue;
                     CreateMarketCard(ing);
                 }
@@ -374,7 +376,7 @@ namespace VillaDelChef.UI
             btnRT.sizeDelta = new Vector2(140, 36);
             btnRT.anchoredPosition = new Vector2(0f, -58f);
 
-            int price = ing.buyPrice > 0 ? ing.buyPrice : 10;
+            int price = ing.buyPrice;
             bool canAfford = EconomyManager.Instance != null && EconomyManager.Instance.HasCoins(price);
 
             Image btnImg = buyBtnGO.AddComponent<Image>();
@@ -406,6 +408,11 @@ namespace VillaDelChef.UI
         public void BuyItem(IngredientSO ing, int price)
         {
             if (ing == null) return;
+            if (!ing.IsPurchasable)
+            {
+                Debug.LogWarning($"[MarketUI] '{ing.ingredientID}' no es comprable (descompuesto o sin precio).");
+                return;
+            }
             if (EconomyManager.Instance == null || InventoryManager.Instance == null)
             {
                 Debug.LogWarning("[MarketUI] Subsistema de economía o inventario no disponible.");
@@ -439,10 +446,10 @@ namespace VillaDelChef.UI
 
         public static bool QuickBuy(IngredientSO ing, int amount = 1)
         {
-            if (ing == null || amount <= 0) return false;
+            if (ing == null || amount <= 0 || !ing.IsPurchasable) return false;
             if (EconomyManager.Instance == null || InventoryManager.Instance == null) return false;
 
-            int unitPrice = ing.buyPrice > 0 ? ing.buyPrice : 10;
+            int unitPrice = ing.buyPrice;
             int totalPrice = unitPrice * amount;
 
             if (!EconomyManager.Instance.HasCoins(totalPrice)) return false;

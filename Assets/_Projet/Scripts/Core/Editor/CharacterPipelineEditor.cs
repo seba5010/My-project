@@ -392,23 +392,18 @@ namespace VillaDelChef.Core.Editor
                     charSO.description = $"Chef y amigo de la villa: {displayName}.";
                 }
 
+                bool hasNormalOutfit = charSO.normalPreview != null && charSO.normalAnimator != null;
                 bool hasChefOutfit = (charSO.blackChefPreview != null && charSO.blackChefAnimator != null) ||
                                      (charSO.whiteChefPreview != null && charSO.whiteChefAnimator != null);
+                charSO.canAppearAsCustomer = true;
+                charSO.selectableAsPlayer = hasNormalOutfit;
+                charSO.selectableAsHelper = hasChefOutfit;
                 if (isNew)
                 {
-                    charSO.canAppearAsCustomer = true;
-                    charSO.selectableAsPlayer = hasChefOutfit;
-                    charSO.selectableAsHelper = hasChefOutfit;
                     AssetDatabase.CreateAsset(charSO, soPath);
                 }
                 else
                 {
-                    if (!hasChefOutfit)
-                    {
-                        charSO.selectableAsPlayer = false;
-                        charSO.selectableAsHelper = false;
-                        charSO.canAppearAsCustomer = true;
-                    }
                     EditorUtility.SetDirty(charSO);
                 }
 

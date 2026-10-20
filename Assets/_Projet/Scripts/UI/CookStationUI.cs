@@ -135,7 +135,8 @@ namespace VillaDelChef.UI
             for(int i=0;i<14;i++)K.Shape(artboard,"GrillBar_"+i,312+i*51,57,18,81,KitchenGlyph.Rounded,new Color(0.7f,0.71f,0.66f),new Color(0.25f,0.26f,0.25f)).radius=0;
             stationTitleText=K.Text(artboard,"StationName",650,61,670,70,"",46,K.Cream);
             closeButton=K.CircleButton(artboard,"CloseRecipeBook",1018,33,62,Close,new Color(0.62f,0.63f,0.56f));
-            K.Text(closeButton.transform,"CloseX",31,30,50,50,"×",42,new Color(0.4f,0.41f,0.34f),false);
+            // Glifo explícito y de alto contraste; el texto se crea después del disco para quedar encima.
+            K.Text(closeButton.transform,"CloseX",31,30,50,50,"X",42,new Color(0.98f,0.95f,0.82f),false);
         }
         private void BuildGuide()
         {
@@ -192,6 +193,7 @@ namespace VillaDelChef.UI
         public void Close(){if(view!=null)view.SetActive(false);targetStation=null;targetAppliance=null;selectedRecipe=null;operations.Clear();}
         private void Update()
         {
+            if(view!=null&&view.activeSelf&&Input.GetKeyDown(KeyCode.Escape)){Close();return;}
             if(targetStation==null&&targetAppliance==null||view==null||!view.activeSelf)return;
             if(targetAppliance!=null?targetAppliance.State!=StationState.Idle:targetStation.currentState!=StationState.Idle){Close();return;}
             FitToSafeArea();

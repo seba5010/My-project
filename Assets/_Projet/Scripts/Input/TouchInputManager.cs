@@ -184,13 +184,9 @@ namespace VillaDelChef.PlayerInput
             }
             else if (mouse != null)
             {
-                Vector2 scroll = mouse.scroll.ReadValue();
-                if (Mathf.Abs(scroll.y) > 0.01f)
-                {
-                    float delta = Mathf.Abs(scroll.y) > 5f ? Mathf.Sign(scroll.y) * 1.2f : scroll.y * 12f;
-                    CameraController2D.Instance?.Zoom(delta);
-                }
-
+                // La rueda tiene un único dueño: CameraController2D.HandleMouseWheelZoom().
+                // Aquí solo se conserva el paneo táctil/ratón para no aplicar el zoom dos veces
+                // ni antes de comprobar si el puntero está sobre una UI.
                 Vector2 mousePos = mouse.position.ReadValue();
 
                 // Manejo de arrastre de cámara con botón derecho o botón central (rueda)
@@ -372,13 +368,8 @@ namespace VillaDelChef.PlayerInput
 
         private void HandleMouseInput()
         {
-            // Zoom con la rueda del ratón
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
-            if (Mathf.Abs(scroll) > 0.01f)
-            {
-                CameraController2D.Instance?.Zoom(scroll * 15f);
-            }
-
+            // La rueda la procesa únicamente CameraController2D para evitar doble zoom
+            // y para respetar la guarda de UI antes de modificar la cámara.
             // Manejo de paneo de cámara con botón derecho o botón central (rueda)
             bool isRightPan = Input.GetMouseButton(1) && (BuildManager.Instance == null || !BuildManager.Instance.isBuildMode);
             bool isMiddlePan = Input.GetMouseButton(2);

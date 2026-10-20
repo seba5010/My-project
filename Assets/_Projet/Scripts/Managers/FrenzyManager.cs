@@ -71,9 +71,15 @@ namespace VillaDelChef.Managers
 
         private void Update()
         {
-            // Solo avanzar temporizadores si el restaurante está operando
+            // Solo avanzar temporizadores si el restaurante está operando.
+            // Si el local se cierra con el frenesí activo, hay que terminarlo antes de
+            // salir: de lo contrario el timer queda congelado y el banner nunca se oculta.
             bool isOpen = RestaurantOperatingManager.Instance == null || RestaurantOperatingManager.Instance.IsOpen;
-            if (!isOpen) return;
+            if (!isOpen)
+            {
+                if (isFrenzyActive) EndFrenzy();
+                return;
+            }
 
             if (isFrenzyActive)
             {

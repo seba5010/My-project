@@ -1,0 +1,66 @@
+#if UNITY_EDITOR
+using NUnit.Framework;
+using UnityEngine;
+using VillaDelChef.Save;
+using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
+
+namespace VillaDelChef.Core.Editor
+{
+    public sealed class StreetClothesPlayerSelectionTests
+    {
+        private static readonly string[] FriendIds =
+        {
+            "alex", "amaro", "andrea", "andres_arica", "bastian", "belial", "benja_bacaba",
+            "camilo", "carlos", "conny", "dafne", "dana", "diego_serena", "diego_vallenar",
+            "duvan", "erin", "jorge", "juan", "mario", "maty_hermano", "mauricio", "millaray",
+            "nico", "nikol", "rafa", "seba", "sebas", "tori", "zack"
+        };
+
+        private static readonly string[] StreetClothesOnlyIds =
+        {
+            "camilo", "millaray", "nico", "nikol", "rafa", "seba", "sebas", "tori", "zack"
+        };
+
+        [Test]
+        public void AllFriends_AreSelectableAsPlayer()
+        {
+            Assert.That(FriendIds, Has.Length.EqualTo(29));
+            foreach (string characterId in FriendIds)
+            {
+                CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");
+                Assert.That(character, Is.Not.Null, characterId);
+                Assert.That(character.selectableAsPlayer, Is.True, characterId);
+                Assert.That(character.HasCompleteOutfit(CharacterOutfit.Normal), Is.True, characterId);
+            }
+        }
+
+        [Test]
+        public void CharactersWithoutChefAnimator_CanEnterUsingStreetClothes()
+        {
+            foreach (string characterId in StreetClothesOnlyIds)
+            {
+                CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");
+                Assert.That(character, Is.Not.Null, characterId);
+                Assert.That(PrologueController.UsesStreetClothesOnly(character), Is.True, characterId);
+                Assert.That(character.selectableAsHelper, Is.False, characterId);
+
+                var save = new SaveData
+                {
+                    playerName = "Chef Test",
+                    playerCharacterLocked = true,
+                    selectedPlayerCharacterID = characterId,
+                    selectedChefOutfit = CharacterOutfit.Normal,
+                    prologueStep = 5
+                };
+
+                Assert.That(
+                    PrologueController.CanEnterRestaurant(save, character, CharacterOutfit.Normal, out string reason),
+                    Is.True,
+                    $"{characterId}: {reason}");
+                Assert.That(PrologueController.ResolveResumeStep(save, character), Is.EqualTo(5), characterId);
+            }
+        }
+    }
+}
+#endif

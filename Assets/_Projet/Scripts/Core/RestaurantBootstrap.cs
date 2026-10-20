@@ -319,10 +319,7 @@ namespace VillaDelChef.Core
                 {
                     playerCharID = save.selectedPlayerCharacterID;
                 }
-                if (save.selectedChefOutfit != CharacterOutfit.Normal)
-                {
-                    playerOutfit = save.selectedChefOutfit;
-                }
+                playerOutfit = save.selectedChefOutfit;
             }
 
             GameObject playerObj = GameObject.Find("PlayerAvatar") ?? GameObject.Find("PlayerAvatar_Chef") ?? GameObject.FindWithTag("Player");

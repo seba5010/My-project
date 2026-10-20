@@ -1,0 +1,314 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using VillaDelChef.Save;
+
+namespace VillaDelChef.UI
+{
+    /// <summary>
+    /// Menú de pausa mínimo para la escena de gameplay (UAT-007).
+    /// Se autoinstala en 02_Restaurant para no depender de editar la escena ni el bootstrap,
+    /// que pueden estar siendo modificados por otros agentes.
+    /// </summary>
+    public class PauseMenuUI : MonoBehaviour
+    {
+        private const string RestaurantSceneName = "02_Restaurant";
+
+        private static PauseMenuUI instance;
+
+        private Canvas canvas;
+        private GameObject pauseButton;
+        private GameObject modalRoot;
+        private Text fullscreenLabel;
+        private bool isPaused;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void HookSceneLoaded()
+        {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void EnsureForInitialScene()
+        {
+            TryCreateForScene(SceneManager.GetActiveScene());
+        }
+
+        private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            TryCreateForScene(scene);
+        }
+
+        private static void TryCreateForScene(Scene scene)
+        {
+            if (!scene.IsValid() || scene.name != RestaurantSceneName) return;
+            if (FindAnyObjectByType<PauseMenuUI>() != null) return;
+
+            var go = new GameObject("PauseMenuUI");
+            go.AddComponent<PauseMenuUI>();
+        }
+
+        private void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            instance = this;
+        }
+
+        private void Start()
+        {
+            EnsureEventSystem();
+            BuildUI();
+        }
+
+        private void OnDestroy()
+        {
+            if (instance == this) instance = null;
+            if (isPaused) Time.timeScale = 1f;
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                // Si la cocina está abierta, CookStationUI consume Escape para cerrarse.
+                // La pausa se abre en la siguiente pulsación, sin superponer ambos paneles.
+                if (!isPaused && IsKitchenPanelOpen()) return;
+                TogglePause();
+            }
+        }
+
+        private static bool IsKitchenPanelOpen()
+        {
+            CookStationUI kitchen = CookStationUI.Instance;
+            return kitchen != null && kitchen.panelRoot != null && kitchen.panelRoot.activeSelf;
+        }
+
+        private static void EnsureEventSystem()
+        {
+            if (FindAnyObjectByType<EventSystem>() != null) return;
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+        }
+
+        private void BuildUI()
+        {
+            var canvasObj = new GameObject("PauseCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvasObj.transform.SetParent(transform, false);
+            canvas = canvasObj.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 5000;
+
+            var scaler = canvasObj.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            // Botón visible para táctil/ratón. En PC también funciona Escape.
+            pauseButton = CreateButton(canvasObj.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
+                new Vector2(-18f, -18f), new Vector2(108f, 44f), new Color(0.20f, 0.16f, 0.12f, 0.88f),
+                TogglePause, 16);
+
+            modalRoot = new GameObject("PauseModal", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+            modalRoot.transform.SetParent(canvasObj.transform, false);
+            var modalRect = modalRoot.GetComponent<RectTransform>();
+            modalRect.anchorMin = Vector2.zero;
+            modalRect.anchorMax = Vector2.one;
+            modalRect.offsetMin = Vector2.zero;
+            modalRect.offsetMax = Vector2.zero;
+            var blocker = modalRoot.GetComponent<Image>();
+            blocker.color = new Color(0.04f, 0.03f, 0.02f, 0.72f);
+            blocker.raycastTarget = true;
+            var group = modalRoot.GetComponent<CanvasGroup>();
+            group.blocksRaycasts = true;
+            group.interactable = true;
+
+            var card = new GameObject("PauseCard", typeof(RectTransform), typeof(Image));
+            card.transform.SetParent(modalRoot.transform, false);
+            var cardRect = card.GetComponent<RectTransform>();
+            cardRect.anchorMin = new Vector2(0.5f, 0.5f);
+            cardRect.anchorMax = new Vector2(0.5f, 0.5f);
+            cardRect.pivot = new Vector2(0.5f, 0.5f);
+            cardRect.sizeDelta = new Vector2(520f, 470f);
+            cardRect.anchoredPosition = Vector2.zero;
+            var cardImage = card.GetComponent<Image>();
+            cardImage.color = new Color(0.16f, 0.13f, 0.10f, 0.98f);
+
+            var title = CreateText(card.transform, "Title", "PAUSA", 40, TextAnchor.MiddleCenter, new Color(1f, 0.88f, 0.55f));
+            var titleRect = title.rectTransform;
+            titleRect.anchorMin = new Vector2(0f, 1f);
+            titleRect.anchorMax = new Vector2(1f, 1f);
+            titleRect.pivot = new Vector2(0.5f, 1f);
+            titleRect.sizeDelta = new Vector2(0f, 70f);
+            titleRect.anchoredPosition = new Vector2(0f, -24f);
+
+            var subtitle = CreateText(card.transform, "Subtitle", "El servicio queda en pausa", 20, TextAnchor.MiddleCenter, new Color(0.86f, 0.80f, 0.68f));
+            var subtitleRect = subtitle.rectTransform;
+            subtitleRect.anchorMin = new Vector2(0f, 1f);
+            subtitleRect.anchorMax = new Vector2(1f, 1f);
+            subtitleRect.pivot = new Vector2(0.5f, 1f);
+            subtitleRect.sizeDelta = new Vector2(0f, 38f);
+            subtitleRect.anchoredPosition = new Vector2(0f, -96f);
+
+            var content = new GameObject("Buttons", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            content.transform.SetParent(card.transform, false);
+            var contentRect = content.GetComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 0f);
+            contentRect.anchorMax = new Vector2(1f, 1f);
+            contentRect.offsetMin = new Vector2(42f, 32f);
+            contentRect.offsetMax = new Vector2(-42f, -150f);
+            var layout = content.GetComponent<VerticalLayoutGroup>();
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            layout.spacing = 12f;
+            layout.padding = new RectOffset(0, 0, 0, 0);
+
+            CreateLayoutButton(content.transform, "ResumeButton", "Reanudar", new Color(0.23f, 0.55f, 0.33f), TogglePause);
+            CreateLayoutButton(content.transform, "SaveMenuButton", "Guardar y volver al menú", new Color(0.32f, 0.40f, 0.55f), SaveAndReturnToMenu);
+            fullscreenLabel = CreateLayoutButton(content.transform, "FullscreenButton", FullscreenButtonText(), new Color(0.42f, 0.33f, 0.22f), ToggleFullscreen);
+            CreateLayoutButton(content.transform, "QuitButton", "Guardar y salir", new Color(0.55f, 0.24f, 0.20f), QuitGame);
+
+            modalRoot.SetActive(false);
+        }
+
+        private static string FullscreenButtonText()
+        {
+            return Screen.fullScreenMode == FullScreenMode.Windowed ? "Pantalla completa" : "Modo ventana";
+        }
+
+        private static Text CreateText(Transform parent, string name, string text, int size, TextAnchor alignment, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(parent, false);
+            var label = go.GetComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(label, size, color, true);
+            label.text = text;
+            label.alignment = alignment;
+            label.raycastTarget = false;
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
+            return label;
+        }
+
+        private static GameObject CreateButton(Transform parent, string name, string label, Vector2 anchor,
+            Vector2 anchoredPosition, Vector2 size, Color background, UnityEngine.Events.UnityAction onClick, int fontSize)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = anchor;
+            rect.anchorMax = anchor;
+            rect.pivot = new Vector2(1f, 1f);
+            rect.anchoredPosition = anchoredPosition;
+            rect.sizeDelta = size;
+
+            var image = go.GetComponent<Image>();
+            image.color = background;
+
+            var button = go.GetComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(onClick);
+            UIFontHelper.SetupButton(button, 1.04f, 0.96f);
+
+            var text = CreateText(go.transform, "Label", label, fontSize, TextAnchor.MiddleCenter, Color.white);
+            var textRect = text.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(8f, 2f);
+            textRect.offsetMax = new Vector2(-8f, -2f);
+            return go;
+        }
+
+        private static Text CreateLayoutButton(Transform parent, string name, string label, Color background,
+            UnityEngine.Events.UnityAction onClick)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var element = go.GetComponent<LayoutElement>();
+            element.preferredHeight = 54f;
+            element.minHeight = 54f;
+            element.flexibleWidth = 1f;
+
+            var image = go.GetComponent<Image>();
+            image.color = background;
+
+            var button = go.GetComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(onClick);
+            UIFontHelper.SetupButton(button, 1.03f, 0.97f);
+
+            Text text = CreateText(go.transform, "Label", label, 20, TextAnchor.MiddleCenter, Color.white);
+            var textRect = text.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(8f, 2f);
+            textRect.offsetMax = new Vector2(-8f, -2f);
+            return text;
+        }
+
+        private void TogglePause()
+        {
+            if (isPaused) Resume();
+            else Pause();
+        }
+
+        private void Pause()
+        {
+            if (isPaused) return;
+            isPaused = true;
+            Time.timeScale = 0f;
+            if (modalRoot != null) modalRoot.SetActive(true);
+            if (pauseButton != null) pauseButton.SetActive(false);
+        }
+
+        private void Resume()
+        {
+            if (!isPaused) return;
+            isPaused = false;
+            Time.timeScale = 1f;
+            if (modalRoot != null) modalRoot.SetActive(false);
+            if (pauseButton != null) pauseButton.SetActive(true);
+        }
+
+        private void SaveAndReturnToMenu()
+        {
+            SaveManager.Instance?.SaveGame();
+            Time.timeScale = 1f;
+            isPaused = false;
+            SceneManager.LoadScene("01_MainMenu");
+        }
+
+        private void ToggleFullscreen()
+        {
+            if (Screen.fullScreenMode == FullScreenMode.Windowed)
+            {
+                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+            }
+            else
+            {
+                Screen.fullScreenMode = FullScreenMode.Windowed;
+                Screen.SetResolution(1280, 720, false);
+            }
+
+            if (fullscreenLabel != null) fullscreenLabel.text = FullscreenButtonText();
+        }
+
+        private void QuitGame()
+        {
+            SaveManager.Instance?.SaveGame();
+            Time.timeScale = 1f;
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+    }
+}

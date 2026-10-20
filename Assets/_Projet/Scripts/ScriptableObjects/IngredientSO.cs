@@ -109,5 +109,12 @@ namespace VillaDelChef.ScriptableObjects
         public int buyPrice = 5;
         public int sellPrice = 2;
         public int unlockLevel = 1;
+
+        /// <summary>
+        /// Un ingrediente es comprable solo si tiene precio de compra y no está descompuesto.
+        /// La comida descompuesta se conserva para compostaje/venta, pero nunca debe venderse
+        /// en el mercado ni en el teléfono (UAT-043).
+        /// </summary>
+        public bool IsPurchasable => buyPrice > 0 && preservationState != PreservationState.Descompuesto;
     }
 }

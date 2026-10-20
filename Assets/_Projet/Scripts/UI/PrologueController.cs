@@ -107,6 +107,22 @@ namespace VillaDelChef.UI
 
                 selectedOutfit = save.selectedChefOutfit;
 
+                if (selectedCharacter != null && UsesStreetClothesOnly(selectedCharacter))
+                {
+                    bool shouldPersistStreetClothes = save.selectedChefOutfit != CharacterOutfit.Normal ||
+                                                      save.prologueStep == 4;
+                    selectedOutfit = CharacterOutfit.Normal;
+                    save.selectedChefOutfit = CharacterOutfit.Normal;
+                    if (save.prologueStep >= 4)
+                    {
+                        save.prologueStep = 5;
+                    }
+                    if (shouldPersistStreetClothes)
+                    {
+                        SaveManager.Instance.SaveGame();
+                    }
+                }
+
                 // Resolución centralizada y determinista del paso al reanudar (Fase 7.0.4)
                 targetStep = ResolveResumeStep(save, selectedCharacter);
                 Debug.Log($"[PrologueController] Reanudando prólogo en paso resuelto: {targetStep}.");
@@ -197,6 +213,20 @@ namespace VillaDelChef.UI
 
             reason = string.Empty;
             return true;
+        }
+
+        public static bool HasCompleteChefOutfit(CharacterSO character)
+        {
+            return character != null &&
+                   (character.HasCompleteOutfit(CharacterOutfit.ChefBlack) ||
+                    character.HasCompleteOutfit(CharacterOutfit.ChefWhite));
+        }
+
+        public static bool UsesStreetClothesOnly(CharacterSO character)
+        {
+            return character != null &&
+                   character.HasCompleteOutfit(CharacterOutfit.Normal) &&
+                   !HasCompleteChefOutfit(character);
         }
 
         private void LoadAvailableCharacters()
@@ -356,12 +386,26 @@ namespace VillaDelChef.UI
         // ==========================================
         private void OnConfirmCharacter()
         {
+            bool useStreetClothes = UsesStreetClothesOnly(selectedCharacter);
+
             if (selectedCharacter != null && SaveManager.Instance != null && SaveManager.Instance.SaveData != null)
             {
                 SaveManager.Instance.SaveData.selectedPlayerCharacterID = selectedCharacter.characterID;
                 SaveManager.Instance.SaveData.playerCharacterLocked = true;
-                SaveManager.Instance.SaveData.prologueStep = 4;
+                SaveManager.Instance.SaveData.selectedChefOutfit = useStreetClothes
+                    ? CharacterOutfit.Normal
+                    : selectedOutfit;
+                SaveManager.Instance.SaveData.prologueStep = useStreetClothes ? 5 : 4;
                 SaveManager.Instance.SaveGame();
+            }
+
+            if (useStreetClothes)
+            {
+                selectedOutfit = CharacterOutfit.Normal;
+                outfitConfirmedThisSession = true;
+                UpdateWelcomeStoryDisplay();
+                ShowStep(5);
+                return;
             }
 
             ShowStep(4);
@@ -378,6 +422,12 @@ namespace VillaDelChef.UI
         private void UpdateOutfitDisplay()
         {
             if (selectedCharacter == null) return;
+
+            if (UsesStreetClothesOnly(selectedCharacter))
+            {
+                ConfirmOutfitSelection(CharacterOutfit.Normal);
+                return;
+            }
 
             bool blackAvailable = selectedCharacter.HasCompleteOutfit(CharacterOutfit.ChefBlack);
             bool whiteAvailable = selectedCharacter.HasCompleteOutfit(CharacterOutfit.ChefWhite);
@@ -421,6 +471,11 @@ namespace VillaDelChef.UI
                 return;
             }
 
+            ConfirmOutfitSelection(outfit);
+        }
+
+        private void ConfirmOutfitSelection(CharacterOutfit outfit)
+        {
             selectedOutfit = outfit;
             outfitConfirmedThisSession = true;
 
@@ -439,7 +494,19 @@ namespace VillaDelChef.UI
         {
             if (welcomeStoryText != null)
             {
-                string outfitDesc = (selectedOutfit == CharacterOutfit.ChefBlack) ? "elegante uniforme negro" : "inmaculado uniforme blanco";
+                string outfitDesc;
+                switch (selectedOutfit)
+                {
+                    case CharacterOutfit.ChefBlack:
+                        outfitDesc = "elegante uniforme negro";
+                        break;
+                    case CharacterOutfit.ChefWhite:
+                        outfitDesc = "inmaculado uniforme blanco";
+                        break;
+                    default:
+                        outfitDesc = "ropa de calle";
+                        break;
+                }
                 welcomeStoryText.text = $"¡Bienvenido a Villa del Chef, <b>{validatedPlayerName}</b>!\n\nCon tu {outfitDesc}, el restaurante está listo para su preparación.\n\nRevisa la cocina, planifica tus compras y abre cuando lo decidas.";
             }
         }

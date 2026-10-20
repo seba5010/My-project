@@ -54,7 +54,7 @@ namespace VillaDelChef.Phone
                 var ids = new HashSet<string>();
                 foreach (IngredientSO item in Resources.LoadAll<IngredientSO>("Ingredients"))
                 {
-                    if (item != null && item.buyPrice > 0 && !string.IsNullOrWhiteSpace(item.ingredientID)
+                    if (item != null && item.IsPurchasable && !string.IsNullOrWhiteSpace(item.ingredientID)
                         && ids.Add(item.ingredientID)) catalog.Add(item);
                 }
                 catalog.Sort((a, b) => string.Compare(a.ingredientName, b.ingredientName, StringComparison.OrdinalIgnoreCase));

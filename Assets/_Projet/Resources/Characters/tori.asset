@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
   characterID: tori
   displayName: Tori
-  selectableAsPlayer: 0
+  selectableAsPlayer: 1
   selectableAsHelper: 0
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 4143598fa7d319048e2c55df8271b4c0, type: 3}
