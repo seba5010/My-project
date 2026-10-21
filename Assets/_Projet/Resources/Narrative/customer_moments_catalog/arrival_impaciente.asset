@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de5b682c7d3c9548994741a26b72cbf, type: 3}
+  m_Name: arrival_impaciente
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CustomerMomentSO
+  momentId: arrival
+  archetype: 1
+  recipeTags: []
+  timeOfDayTags:
+  - breakfast
+  - lunch
+  - once
+  - dinner
+  storyTags: []
+  dialogueVariants:
+  - variantId: arrival_impaciente_01
+    text: Buenas, ando con poco tiempo.
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: arrival_impaciente_02
+    text: "Hola, vengo apurado; ati\xE9ndanme cuando puedan."
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: arrival_impaciente_03
+    text: "Buenas, llegu\xE9 justo al mediod\xEDa."
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  priority: 10
+  conditions: []

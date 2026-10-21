@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
   characterID: seba
   displayName: Seba
-  selectableAsPlayer: 0
+  selectableAsPlayer: 1
   selectableAsHelper: 0
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 5fceb43eadf473c04c3fddaa70641549, type: 3}

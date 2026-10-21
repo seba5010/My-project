@@ -4,8 +4,10 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Customers;
+using VillaDelChef.Economy;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
@@ -61,7 +63,7 @@ namespace VillaDelChef.EditorTests
             _missingIngredient = Track(ScriptableObject.CreateInstance<IngredientSO>());
             _missingIngredient.ingredientID = "ing_palta";
             _missingIngredient.ingredientName = "Palta";
-            _missingIngredient.category = IngredientCategory.Verdura;
+            _missingIngredient.category = IngredientCategory.Cultivable;
 
             // Crear receta original (requiere palta)
             _recipe = Track(ScriptableObject.CreateInstance<RecipeSO>());
@@ -81,12 +83,12 @@ namespace VillaDelChef.EditorTests
             var ingPan = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingPan.ingredientID = "ing_pan";
             ingPan.ingredientName = "Pan";
-            ingPan.category = IngredientCategory.Despensa;
+            ingPan.category = IngredientCategory.Procesado;
 
             var ingVienesa = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingVienesa.ingredientID = "ing_vienesa";
             ingVienesa.ingredientName = "Vienesa";
-            ingVienesa.category = IngredientCategory.Carne;
+            ingVienesa.category = IngredientCategory.Carnico;
 
             _substituteRecipe = Track(ScriptableObject.CreateInstance<RecipeSO>());
             _substituteRecipe.recipeID = "rec_completo_clasico";
@@ -206,7 +208,7 @@ namespace VillaDelChef.EditorTests
             var ingAzucar = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingAzucar.ingredientID = "ing_azucar";
             ingAzucar.ingredientName = "Azúcar";
-            ingAzucar.category = IngredientCategory.Despensa;
+            ingAzucar.category = IngredientCategory.Comprable;
 
             var postreRecipe = Track(ScriptableObject.CreateInstance<RecipeSO>());
             postreRecipe.recipeID = "rec_postre_test";
@@ -239,7 +241,7 @@ namespace VillaDelChef.EditorTests
             var ingQueso = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingQueso.ingredientID = "ing_queso";
             ingQueso.ingredientName = "Queso";
-            ingQueso.category = IngredientCategory.Lacteo;
+            ingQueso.category = IngredientCategory.Procesado;
 
             var recetaQueso = Track(ScriptableObject.CreateInstance<RecipeSO>());
             recetaQueso.recipeID = "rec_con_queso";
@@ -272,7 +274,7 @@ namespace VillaDelChef.EditorTests
             var ingTomate = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingTomate.ingredientID = "ing_tomate";
             ingTomate.ingredientName = "Tomate";
-            ingTomate.category = IngredientCategory.Verdura;
+            ingTomate.category = IngredientCategory.Cultivable;
             _inventory.AddItem(ingTomate.ingredientID, 5);
 
             var recetaNivel5 = Track(ScriptableObject.CreateInstance<RecipeSO>());
@@ -305,7 +307,7 @@ namespace VillaDelChef.EditorTests
             var ingHarina = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingHarina.ingredientID = "ing_harina";
             ingHarina.ingredientName = "Harina";
-            ingHarina.category = IngredientCategory.Despensa;
+            ingHarina.category = IngredientCategory.Comprable;
             _inventory.AddItem(ingHarina.ingredientID, 5);
 
             var recetaHorno = Track(ScriptableObject.CreateInstance<RecipeSO>());
@@ -436,6 +438,7 @@ namespace VillaDelChef.EditorTests
         {
             // Arrange
             var phoneController = Track(new GameObject("PhoneUIController_Test")).AddComponent<PhoneUIController>();
+            InvokeLifecycle(phoneController, "Awake");
             // PhoneUIController se inicializa en Awake con SceneManager.sceneLoaded hook
             // En test edit-mode no se dispara, así que verificamos que el presenter intente usarlo
 
@@ -457,7 +460,7 @@ namespace VillaDelChef.EditorTests
             var ingLechuga = Track(ScriptableObject.CreateInstance<IngredientSO>());
             ingLechuga.ingredientID = "ing_lechuga";
             ingLechuga.ingredientName = "Lechuga";
-            ingLechuga.category = IngredientCategory.Verdura;
+            ingLechuga.category = IngredientCategory.Cultivable;
             _inventory.AddItem(ingLechuga.ingredientID, 5);
 
             var recetaLenta = Track(ScriptableObject.CreateInstance<RecipeSO>());
@@ -490,15 +493,24 @@ namespace VillaDelChef.EditorTests
             _presenter.ShowRecoveryOptions(_customer, _recipe, _missingIngredient.ingredientID, null);
             
             // Simular episodio activo
-            _storyEpisodeService.Activate("story_test_01", out string orderId, out _);
-            _customer.currentEpisodeOrderId = orderId;
-            _customer.currentEpisodeStoryId = "story_test_01";
+            const string storyId = "vdc_story_001";
+            const string orderId = "order_recovery_test";
+            GetPrivateField<Dictionary<string, StoryEpisodeState>>(_storyEpisodeService, "_states")[storyId] =
+                new StoryEpisodeState
+                {
+                    story_id = storyId,
+                    status = EpisodeStatus.Active,
+                    current_order_id = orderId
+                };
+            GetPrivateField<Dictionary<string, string>>(_storyEpisodeService, "_activeOrderToStory")[orderId] = storyId;
+            SetPrivateField(_customer, "currentEpisodeOrderId", orderId);
+            SetPrivateField(_customer, "currentEpisodeStoryId", storyId);
 
             // Act - Seleccionar opción "Posponer"
             _presenter.OnOptionSelected(2);
 
             // Assert - Debe registrar flag en StoryEpisodeService
-            Assert.IsTrue(_storyEpisodeService.GetState("story_test_01", out var state));
+            Assert.IsTrue(_storyEpisodeService.GetState(storyId, out var state));
             Assert.IsTrue(state.GetFlag("recovery_postpone_order"), "Debe registrar flag de recuperación usada");
         }
 
@@ -560,12 +572,12 @@ namespace VillaDelChef.EditorTests
             };
 
             var optionUI = Track(new GameObject("OptionUI_Test")).AddComponent<ServiceRecoveryOptionUI>();
-            optionUI.iconImage = optionUI.gameObject.AddComponent<Image>();
-            optionUI.titleText = optionUI.gameObject.AddComponent<Text>();
-            optionUI.descriptionText = optionUI.gameObject.AddComponent<Text>();
-            optionUI.selectButton = optionUI.gameObject.AddComponent<Button>();
-            optionUI.buttonBackground = optionUI.gameObject.AddComponent<Image>();
-            optionUI.buttonText = optionUI.gameObject.AddComponent<Text>();
+            optionUI.iconImage = CreateChildComponent<Image>(optionUI.transform, "Icon");
+            optionUI.titleText = CreateChildComponent<Text>(optionUI.transform, "Title");
+            optionUI.descriptionText = CreateChildComponent<Text>(optionUI.transform, "Description");
+            optionUI.buttonBackground = CreateChildComponent<Image>(optionUI.transform, "Button");
+            optionUI.selectButton = optionUI.buttonBackground.gameObject.AddComponent<Button>();
+            optionUI.buttonText = CreateChildComponent<Text>(optionUI.selectButton.transform, "ButtonText");
 
             // Act
             optionUI.Initialize(option, _presenter, 0);
@@ -590,10 +602,10 @@ namespace VillaDelChef.EditorTests
             };
 
             var optionUI = Track(new GameObject("OptionUI_Unavailable")).AddComponent<ServiceRecoveryOptionUI>();
-            optionUI.selectButton = optionUI.gameObject.AddComponent<Button>();
-            optionUI.buttonBackground = optionUI.gameObject.AddComponent<Image>();
-            optionUI.buttonText = optionUI.gameObject.AddComponent<Text>();
-            optionUI.disabledOverlay = optionUI.gameObject.AddComponent<Image>();
+            optionUI.buttonBackground = CreateChildComponent<Image>(optionUI.transform, "Button");
+            optionUI.selectButton = optionUI.buttonBackground.gameObject.AddComponent<Button>();
+            optionUI.buttonText = CreateChildComponent<Text>(optionUI.selectButton.transform, "ButtonText");
+            optionUI.disabledOverlay = CreateChildComponent<Image>(optionUI.transform, "DisabledOverlay");
 
             // Act
             optionUI.Initialize(option, _presenter, 0);
@@ -611,6 +623,13 @@ namespace VillaDelChef.EditorTests
             return obj;
         }
 
+        private T CreateChildComponent<T>(Transform parent, string name) where T : Component
+        {
+            var child = Track(new GameObject(name));
+            child.transform.SetParent(parent, false);
+            return child.AddComponent<T>();
+        }
+
         private static void InvokeLifecycle(object target, string methodName)
         {
             var method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
@@ -625,6 +644,13 @@ namespace VillaDelChef.EditorTests
             var field = obj.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
             Assert.IsNotNull(field, $"Campo privado '{fieldName}' no encontrado en {obj.GetType().Name}");
             return (T)field.GetValue(obj);
+        }
+
+        private static void SetPrivateField(object obj, string fieldName, object value)
+        {
+            var field = obj.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            Assert.IsNotNull(field, $"Campo privado '{fieldName}' no encontrado en {obj.GetType().Name}");
+            field.SetValue(obj, value);
         }
     }
 }

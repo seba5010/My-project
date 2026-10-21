@@ -37,16 +37,22 @@ namespace VillaDelChef.Narrative
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying) DontDestroyOnLoad(gameObject);
                 Initialize();
             }
             else if (Instance != this)
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
             }
         }
 
-        private void Initialize()
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        public void Initialize()
         {
             LoadCatalog();
             BuildIndex();

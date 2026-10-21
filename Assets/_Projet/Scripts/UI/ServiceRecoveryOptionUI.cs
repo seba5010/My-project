@@ -135,6 +135,11 @@ namespace VillaDelChef.UI
 
         private void UpdateAvailabilityVisual()
         {
+            if (selectButton != null)
+            {
+                selectButton.interactable = _option.isAvailable;
+            }
+
             if (buttonBackground != null)
             {
                 buttonBackground.color = _isSelected ? selectedColor : (_option.isAvailable ? availableColor : unavailableColor);

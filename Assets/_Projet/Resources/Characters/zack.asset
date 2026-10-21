@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
   characterID: zack
   displayName: Zack
-  selectableAsPlayer: 0
+  selectableAsPlayer: 1
   selectableAsHelper: 0
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 1b7a67d93161199af9ef3af1cad1bf8a, type: 3}

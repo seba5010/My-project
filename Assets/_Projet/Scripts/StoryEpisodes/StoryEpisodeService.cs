@@ -39,11 +39,12 @@ namespace VillaDelChef.StoryEpisodes
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying) DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
                 return;
             }
         }
@@ -51,12 +52,14 @@ namespace VillaDelChef.StoryEpisodes
         private void Start()
         {
             LoadDefinitions();
+            HydrateFromSave();
             SubscribeToEvents();
         }
 
         private void OnDestroy()
         {
             UnsubscribeFromEvents();
+            if (Instance == this) Instance = null;
         }
 
         private void SubscribeToEvents()
@@ -345,6 +348,20 @@ namespace VillaDelChef.StoryEpisodes
                 return false;
             }
 
+            // Vínculo con la campaña: el capítulo canónico de esta historia debe estar desbloqueado.
+            var campaign = VillaDelChef.Narrative.CampaignContractManager.Instance;
+            if (campaign != null)
+            {
+                string chapterId = VillaDelChef.Narrative.CampaignContractManager.GetChapterIdForAct(def.act);
+                if (!campaign.IsChapterUnlocked(chapterId))
+                {
+                    Debug.Log($"[StoryEpisodeService] {storyId} bloqueada: capítulo {chapterId} aún no desbloqueado.");
+                    orderId = null;
+                    introDialogue = null;
+                    return false;
+                }
+            }
+
             // Generar order_id único
             orderId = GenerateOrderId(storyId);
 
@@ -429,6 +446,13 @@ namespace VillaDelChef.StoryEpisodes
             PersistState(storyId);
             OnStoryEpisodeCompleted?.Invoke(storyId, success);
 
+            // Avanzar el objetivo de campaña asociado (capítulo canónico de esta historia)
+            if (success)
+            {
+                var campaign = VillaDelChef.Narrative.CampaignContractManager.Instance;
+                campaign?.OnStoryCompleted(storyId);
+            }
+
             // Disparar diálogo apropiado
             var moment = success ? DialogueMoment.Success : DialogueMoment.Failure;
             string dialogue = GetDialogueForMomentInternal(storyId, moment, state);
@@ -443,6 +467,18 @@ namespace VillaDelChef.StoryEpisodes
         public bool GetState(string storyId, out StoryEpisodeState state)
         {
             return _states.TryGetValue(storyId, out state);
+        }
+
+        public bool SetEpisodeFlag(string storyId, string flagKey, bool value)
+        {
+            if (string.IsNullOrWhiteSpace(flagKey) || !_states.TryGetValue(storyId, out StoryEpisodeState state))
+            {
+                return false;
+            }
+
+            state.SetFlag(flagKey, value);
+            PersistState(storyId);
+            return true;
         }
 
         /// <summary>

@@ -72,11 +72,12 @@ namespace VillaDelChef.UI
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying) DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
                 return;
             }
 
@@ -401,7 +402,6 @@ namespace VillaDelChef.UI
             if (!selectedOption.isAvailable) return;
 
             ExecuteOptionAction(selectedOption);
-            Close();
 
             // Registrar en StoryEpisodeService si hay episodio activo
             if (!string.IsNullOrEmpty(_currentCustomer?.CurrentEpisodeOrderId) 
@@ -410,15 +410,11 @@ namespace VillaDelChef.UI
                 if (StoryEpisodeService.Instance.TryGetStoryIdByOrderId(_currentCustomer.CurrentEpisodeOrderId, out string storyId))
                 {
                     // Podríamos añadir un flag narrativo aquí
-                    var state = StoryEpisodeService.Instance.GetState(storyId, out var episodeState);
-                    if (state)
-                    {
-                        episodeState.SetFlag($"recovery_{selectedOption.id}", true);
-                        StoryEpisodeService.Instance.PersistState(storyId);
-                    }
+                    StoryEpisodeService.Instance.SetEpisodeFlag(storyId, $"recovery_{selectedOption.id}", true);
                 }
             }
 
+            Close();
             OnOptionSelectedCallback?.Invoke(optionIndex, selectedOption);
         }
 
@@ -535,7 +531,7 @@ namespace VillaDelChef.UI
             _currentCustomer.ReleaseTableReference();
 
             // Despawn limpio
-            _currentCustomer.StartCoroutine(_currentCustomer.LeaveRestaurantRoutine());
+            _currentCustomer.LeaveRestaurant();
         }
 
         /// <summary>

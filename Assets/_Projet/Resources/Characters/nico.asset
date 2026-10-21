@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSO
   characterID: nico
   displayName: Nico
-  selectableAsPlayer: 0
+  selectableAsPlayer: 1
   selectableAsHelper: 0
   canAppearAsCustomer: 1
   normalPreview: {fileID: 21300000, guid: 313dac1c8a486bec1e9fabad7d4987b0, type: 3}

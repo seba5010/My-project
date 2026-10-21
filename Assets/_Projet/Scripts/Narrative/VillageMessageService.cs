@@ -64,11 +64,12 @@ namespace VillaDelChef.Narrative
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying) DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
                 return;
             }
         }
@@ -83,6 +84,7 @@ namespace VillaDelChef.Narrative
         private void OnDestroy()
         {
             UnsubscribeFromEvents();
+            if (Instance == this) Instance = null;
         }
 
         private void InitializeTemplates()
@@ -90,7 +92,7 @@ namespace VillaDelChef.Narrative
             // ---- MERCHANT TEMPLATES (Comerciantes del valle) ----
             _merchantTemplates["recipe_mastery"] = new List<string>
             {
-                "¡Felicitaciones por dominar el {recipeName}! La calidad de tus platos eleva el estándar de todo el valle. Pasa por mi puesto cuando quieras, tengo ingredientes especiales reservados para ti. — Elena",
+                "¡Felicitaciones por dominar el {recipeName} con {stars} estrellas! La calidad de tus platos eleva el estándar de todo el valle. Pasa por mi puesto cuando quieras, tengo ingredientes especiales reservados para ti. — Elena",
                 "He probado tu {recipeName} y está a la altura de los mejores cocineros de la región. Tu maestría ({stars}★) no pasa desapercibida. Te guardaré los mejores productos de la cosecha. — Bruno",
                 "El {recipeName} que preparaste ayer llegó a oídos del mercado. Con {stars}★ de maestría, te ganaste mi respeto y un descuento permanente en semillas premium. — Marina"
             };

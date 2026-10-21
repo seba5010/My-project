@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de5b682c7d3c9548994741a26b72cbf, type: 3}
+  m_Name: order_gourmet
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CustomerMomentSO
+  momentId: order
+  archetype: 3
+  recipeTags: []
+  timeOfDayTags:
+  - breakfast
+  - lunch
+  - once
+  - dinner
+  storyTags: []
+  dialogueVariants:
+  - variantId: order_gourmet_01
+    text: Hoy quisiera probar tu {recipeName}.
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: order_gourmet_02
+    text: Me inclino por el {recipeName}; quiero ver el punto.
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: order_gourmet_03
+    text: "Un {recipeName}; espero que el producto est\xE9 a la altura."
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  priority: 10
+  conditions: []

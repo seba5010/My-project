@@ -228,12 +228,6 @@ namespace VillaDelChef.UI
                 countText.text = $"{count} / 50 postales";
         }
 
-        // Alias kept for legacy callers within this file
-        private void UpdateCaptureButtonState()
-        {
-            // captured by CreateCaptureButton; nothing to do here separately
-        }
-
         private void CreatePostalItem(AlbumPostal postal)
         {
             if (postalItemPrefab == null || gridLayout == null) return;

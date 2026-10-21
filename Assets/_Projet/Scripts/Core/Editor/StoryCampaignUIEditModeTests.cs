@@ -15,6 +15,8 @@ using VillaDelChef.Save;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Progression;
+using VillaDelChef.UI;
+using Type = System.Type;
 
 namespace VillaDelChef.Core.Editor.Tests
 {
@@ -88,7 +90,7 @@ namespace VillaDelChef.Core.Editor.Tests
             _campaignUI.progressContentContainer = Track(new GameObject("ProgressContent")).AddComponent<RectTransform>();
             _campaignUI.progressContentContainer.transform.SetParent(_campaignUI.panelRoot.transform, false);
 
-            _campaignUI.specialsContentContainer = Track(new GameObject specialsContent = new GameObject("SpecialsContent")).AddComponent<RectTransform>();
+            _campaignUI.specialsContentContainer = Track(new GameObject("SpecialsContent")).AddComponent<RectTransform>();
             _campaignUI.specialsContentContainer.transform.SetParent(_campaignUI.panelRoot.transform, false);
 
             // Story list item prefab
@@ -526,7 +528,7 @@ namespace VillaDelChef.Core.Editor.Tests
 
             foreach (string eventName in events)
             {
-                var evt = serviceType.GetField(eventName, BindingFlags.Static | BindingFlags.Public);
+                var evt = serviceType.GetEvent(eventName, BindingFlags.Static | BindingFlags.Public);
                 Assert.IsNotNull(evt, $"StoryEpisodeService debe tener evento estático {eventName}");
             }
         }
@@ -747,8 +749,8 @@ namespace VillaDelChef.Core.Editor.Tests
 
             foreach (string eventName in subscribedEvents)
             {
-                var field = eventsType.GetField(eventName, BindingFlags.Static | BindingFlags.Public);
-                Assert.IsNotNull(field, $"GameEvents debe tener evento {eventName} que StoryEpisodeService suscribe");
+                var evt = eventsType.GetEvent(eventName, BindingFlags.Static | BindingFlags.Public);
+                Assert.IsNotNull(evt, $"GameEvents debe tener evento {eventName} que StoryEpisodeService suscribe");
             }
         }
 

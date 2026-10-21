@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de5b682c7d3c9548994741a26b72cbf, type: 3}
+  m_Name: arrival_turista
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CustomerMomentSO
+  momentId: arrival
+  archetype: 6
+  recipeTags: []
+  timeOfDayTags:
+  - breakfast
+  - lunch
+  - once
+  - dinner
+  storyTags: []
+  dialogueVariants:
+  - variantId: arrival_turista_01
+    text: "Hola, reci\xE9n llegu\xE9 al valle; \xBFhay lugar?"
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: arrival_turista_02
+    text: "Buenas, vi el local desde el paseo y entr\xE9."
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: arrival_turista_03
+    text: "Hola, ando conociendo; me quedo ac\xE1."
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  priority: 10
+  conditions: []

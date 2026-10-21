@@ -257,7 +257,7 @@ namespace VillaDelChef.EditorTools
             CreateOrUpdateStation("station_parrilla", "Parrilla de Carbón Industrial", StationType.Parrilla, FindSpriteByName("station_grill_iron") ?? FindSpriteByName("10_beef"));
             CreateOrUpdateStation("station_horno", "Horno de Piedra y Acero", StationType.Horno, FindSpriteByName("station_oven_stone") ?? FindSpriteByName("81_pizza"));
             CreateOrUpdateStation("station_freidora", "Freidora Profesional", StationType.Freidora, FindSpriteByName("station_fryer_basket") ?? FindSpriteByName("44_frenchfries"));
-            CreateOrUpdateStation("station_cafetera", "Cafetera Espresso", StationType.Cafetera, FindSpriteByName("station_stove_dual") ?? FindSpriteByName("tools"));
+            CreateOrUpdateStation("station_cafetera", "Cafetera Espresso", StationType.Cafetera, FindSpriteByName("coffee_maker_front") ?? FindSpriteByName("tools"));
             CreateOrUpdateStation("station_refrigerador", "Refrigerador Industrial", StationType.Refrigerador, FindSpriteByName("station_refrigerator_tall") ?? FindSpriteByName("tools"));
             CreateOrUpdateStation("station_fregadero", "Fregadero Doble de Acero", StationType.Fregadero, FindSpriteByName("station_sink_double") ?? FindSpriteByName("tools"));
 

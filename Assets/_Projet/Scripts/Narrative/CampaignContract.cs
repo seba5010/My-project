@@ -556,5 +556,86 @@ namespace VillaDelChef.Narrative
                 Debug.Log("[CampaignContractManager] ¡Campaña completada!");
             }
         }
+
+        /// <summary>
+        /// Mapea el acto de una historia narrativa (vdc_story_###) al capítulo canónico CH01-CH12.
+        /// Acto I-VIII → capítulos según la progresión de campaña.
+        /// </summary>
+        public static string GetChapterIdForAct(string act)
+        {
+            switch (act)
+            {
+                case "I": return "CH01";
+                case "II": return "CH03";
+                case "III": return "CH05";
+                case "IV": return "CH06";
+                case "V": return "CH07";
+                case "VI": return "CH09";
+                case "VII": return "CH10";
+                case "VIII": return "CH11";
+                default: return "CH01";
+            }
+        }
+
+        /// <summary>
+        /// Verifica si el capítulo asociado a una historia está desbloqueado.
+        /// Si no hay contrato activo, devuelve true (modo sandbox permisivo).
+        /// </summary>
+        public bool IsChapterUnlocked(string chapterId)
+        {
+            if (activeContract == null) return true;
+            var chapter = activeContract.chapters.Find(c => c.chapterID == chapterId);
+            if (chapter == null) return false;
+            return chapter.IsUnlocked(activeContract.currentState);
+        }
+
+        /// <summary>
+        /// Registra el avance de una historia narrativa completada.
+        /// Busca el objetivo asociado en el capítulo y suma progreso al primer objetivo pendiente.
+        /// </summary>
+        public void OnStoryCompleted(string storyId)
+        {
+            if (activeContract == null) return;
+
+            string chapterId = GetChapterIdForAct(GetActFromStoryId(storyId));
+            var chapter = activeContract.chapters.Find(c => c.chapterID == chapterId);
+            if (chapter == null) return;
+
+            foreach (var objective in chapter.objectives)
+            {
+                if (!objective.IsCompleted)
+                {
+                    objective.AddProgress(1);
+                    Core.ChapterEvents.TriggerChapterProgress(chapterId, Mathf.RoundToInt(chapter.ChapterProgress * 100f));
+                    break;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Extrae el acto (I-VIII) a partir del ID de historia vdc_story_###.
+        /// Distribución oficial: 5 historias por acto.
+        /// </summary>
+        private static string GetActFromStoryId(string storyId)
+        {
+            if (string.IsNullOrEmpty(storyId)) return "I";
+            int storyNumber = 0;
+            for (int i = 0; i < storyId.Length; i++)
+            {
+                if (char.IsDigit(storyId[i]))
+                {
+                    storyNumber = int.Parse(storyId[i].ToString());
+                    break;
+                }
+            }
+            if (storyNumber >= 1 && storyNumber <= 5) return "I";
+            if (storyNumber >= 6 && storyNumber <= 10) return "II";
+            if (storyNumber >= 11 && storyNumber <= 15) return "III";
+            if (storyNumber >= 16 && storyNumber <= 20) return "IV";
+            if (storyNumber >= 21 && storyNumber <= 25) return "V";
+            if (storyNumber >= 26 && storyNumber <= 30) return "VI";
+            if (storyNumber >= 31 && storyNumber <= 35) return "VII";
+            return "VIII";
+        }
     }
 }

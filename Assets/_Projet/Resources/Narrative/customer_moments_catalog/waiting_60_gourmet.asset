@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0de5b682c7d3c9548994741a26b72cbf, type: 3}
+  m_Name: waiting_60_gourmet
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CustomerMomentSO
+  momentId: waiting_60
+  archetype: 3
+  recipeTags: []
+  timeOfDayTags:
+  - breakfast
+  - lunch
+  - once
+  - dinner
+  storyTags: []
+  dialogueVariants:
+  - variantId: waiting_60_gourmet_01
+    text: "Ojal\xE1 no se pierda el punto del plato."
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: waiting_60_gourmet_02
+    text: "\xBFC\xF3mo viene ese {recipeName}?"
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  - variantId: waiting_60_gourmet_03
+    text: Me imagino que la cocina se toma su tiempo; quedo atento.
+    weight: 1
+    requiredFlags: []
+    recipeTags: []
+    timeOfDayTags: []
+    storyTags: []
+  priority: 10
+  conditions: []

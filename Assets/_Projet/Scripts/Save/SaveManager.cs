@@ -47,7 +47,11 @@ namespace VillaDelChef.Save
         /// </summary>
         public event Action<SaveData> OnLoadGame;
 
-        public const int CURRENT_SAVE_VERSION = 13;
+#if VDC_COMPILE_NARRATIVE_CHAPTER_PROTOTYPE_BRIDGE
+        public const int CURRENT_SAVE_VERSION = 14;
+#else
+        public const int CURRENT_SAVE_VERSION = 14;
+#endif
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private string saveFilePath;
         private SaveData currentSaveData;
@@ -481,6 +485,70 @@ namespace VillaDelChef.Save
                     catch (Exception ex)
                     {
                         Debug.LogError($"[SaveManager] Error en migración v12→v13: {ex.Message}");
+                    }
+                }
+
+#if VDC_COMPILE_NARRATIVE_CHAPTER_PROTOTYPE_BRIDGE
+                // Migración v13 → v14: Campaña y Capítulos Narrativos (CH01-CH24, CampaignContract)
+                if (data.saveVersion < 14)
+                {
+                    try
+                    {
+                        // Contadores de capítulos (valores por defecto seguros)
+                        if (data.ch01ServicesServed < 0) data.ch01ServicesServed = 0;
+                        if (data.ch01CoinsEarned < 0) data.ch01CoinsEarned = 0;
+                        data.ch01Completed = false;
+                        data.ch02Unlocked = false;
+                        if (data.ch02RecipesCooked < 0) data.ch02RecipesCooked = 0;
+                        if (data.ch02ClientsServed < 0) data.ch02ClientsServed = 0;
+                        if (data.ch03ProvidersContacted < 0) data.ch03ProvidersContacted = 0;
+                        data.ch04HelperHired = false;
+                        if (data.ch04HelperOrdersServed < 0) data.ch04HelperOrdersServed = 0;
+                        if (data.ch05DishesServed < 0) data.ch05DishesServed = 0;
+                        if (data.ch05FiveStarRecipes < 0) data.ch05FiveStarRecipes = 0;
+                        if (data.ch06FrenzyActivations < 0) data.ch06FrenzyActivations = 0;
+                        if (data.ch07EnvironmentBuilt < 0) data.ch07EnvironmentBuilt = 0;
+                        if (data.ch08ValleyIngredients < 0) data.ch08ValleyIngredients = 0;
+                        if (data.ch09PartiesHosted < 0) data.ch09PartiesHosted = 0;
+                        if (data.ch10MasteredRecipes < 0) data.ch10MasteredRecipes = 0;
+                        data.ch11ExpansionUnlocked = false;
+                        data.campanaGlobalCompletada = false;
+                        if (data.capitulosDesbloqueados < 0) data.capitulosDesbloqueados = 0;
+                        if (data.estrellasFinales < 0) data.estrellasFinales = 0;
+                        if (data.puntuacionFinalTotal < 0) data.puntuacionFinalTotal = 0;
+
+                        if (data.finalesPosibles == null) data.finalesPosibles = new List<string>();
+                        if (data.completedObjectives == null) data.completedObjectives = new List<string>();
+                        if (data.activeMerchants == null) data.activeMerchants = new List<string>();
+
+                        if (string.IsNullOrEmpty(data.campaignState)) data.campaignState = "NotStarted";
+                        if (string.IsNullOrEmpty(data.savedChapter)) data.savedChapter = "CH01";
+                        if (data.savedChapterProgress < 0) data.savedChapterProgress = 0;
+                        if (string.IsNullOrEmpty(data.lastNotebookPage)) data.lastNotebookPage = "";
+                        if (string.IsNullOrEmpty(data.previousStoryState)) data.previousStoryState = "Idle";
+                        if (data.campaignOverallProgress < 0f) data.campaignOverallProgress = 0f;
+
+                        Debug.Log("[SaveManager] Migración v13→v14 completada: estado de campaña y contadores de capítulos CH01-CH12 inicializados.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[SaveManager] Error en migración v13→v14: {ex.Message}");
+                    }
+                }
+#endif
+
+                // Migración v13 → v14: Campaña y Capítulos Narrativos (CH01-CH24, CampaignContract)
+                if (data.saveVersion < 14)
+                {
+                    try
+                    {
+                        // Colecciones narrativas: null en partidas viejas -> vacías
+                        data.NormalizeChapterCollections();
+                        Debug.Log("[SaveManager] Migración v13→v14 completada: estado de campaña y contadores de capítulos inicializados.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogError($"[SaveManager] Error en migración v13→v14: {ex.Message}");
                     }
                 }
 

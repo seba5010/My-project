@@ -4402,3 +4402,96 @@ Contexto: Generación de patch completo (31.5 KB, 349 líneas diff tracked files
 - NOTA: Patch NO incluye 50+ archivos nuevos (?? en git status) — requieren git add antes de commit
 
 Commit/push: NO REALIZADO / NO AUTORIZADO (restricción explícita proyecto). Pendiente autorización expresa propietario tras: NVIDIA cierra cola, aprobaciones formales, Play Mode Piloto 1 PASS.
+
+### CODEX-20261020-CIERRE-PENDIENTES | Implementación + validación | 2026-10-20
+
+- Autorización: solicitud expresa del propietario para continuar y terminar tareas pendientes; se aplicó aceptación técnica, nunca release 1.0 ni publicación.
+- Implementado `VDC-ORD-007-OC`: catálogo contextual de 186 líneas, 28 `CustomerMomentSO`, prioridad narrativa/arquetipo/general, anti-repeat y umbrales únicos.
+- Implementado `VDC-ORD-015-OC` / `VDC-EXP-002`: outcomes finales, resumen de turno, deduplicación, cero órdenes válido y máximo tres reseñas sin impacto económico.
+- Completado `VDC-EXP-001`: recuperación con compra, sustitución, postergación y aviso cortés; flag narrativo persistido antes del cierre.
+- Avanzado contenido: recetas 18/18, balance 7/7, ambiente 59/59 y selección Friends 3/3.
+- Regresión final Unity EditMode: **270/270 PASS**, XML `Logs/Codex_FullEditMode_Final_20261020.xml`.
+- Prototipos narrativos CH01–CH24 permanecen aislados; no se activaron como campaña canónica.
+- Arte: no se modificaron píxeles. Git: no se realizó commit ni push.
+- Evidencia consolidada: `Assets/_Projet/Documentation/QA/CIERRE_TECNICO_PENDIENTES_20261020.md`.
+### VDC-DIR-INTERINA-08 | OpenCode (dirección interina) | INTEGRACIÓN DE 24 CAPÍTULOS NARRATIVOS AL PROYECTO PRINCIPAL | 2026-10-20T00:20:00Z
+Contexto: NVIDIA quedó inactivo y el propietario autorizó a OpenCode asumir las tareas restantes. Se integró al proyecto principal el sistema de campaña y los 24 capítulos narrativos (CH01-CH24) que estaban archivados, desconectados y sin compilar.
+
+**Diagnóstico previo (verificado):** los 23 archivos existían en _Archived/Narrative_Chapters_VDC_ATR/ con un MASTER que declaraba 309 historias y 0 errores, pero: nunca compilaron (aislados tras #if VDC_COMPILE_NARRATIVE_CHAPTER_PROTOTYPE_BRIDGE y fuera del csproj), no había asset CampaignContract ni instancia en escena, faltaban los 120 campos de SaveData que leen, faltaban 14 eventos del bus y 2 tenían firma incompatible, y había bugs reales de sintaxis y referencias (corchetes ] sin cerrar, </return>, <param x">, 
+ew List<X>;, CreateAssetMenu(menu=), VillaDelChef.Recipes inexistente, CustomerSO.characterID, RecipeSO.IsComplete/baseGoldCost, llaves desbalanceadas y un Chapter21 duplicado con doble codificación).
+
+**Trabajo ejecutado:**
+1. Capítulos movidos a Assets/_Projet/Scripts/Narrative/Chapters/ con nombres ASCII y GUIDs de .meta preservados; el duplicado Chapter21 se descartó y el original quedó como Chapter21_SistemaEconomia (clase Chapter21_SistemaEconomia).
+2. Correcciones deterministas aplicadas sobre fuente limpia de git (script 	emp/fix_all_chapters.ps1): bus narrativo, namespaces reales, XML docs, atributos, tipos inexistentes, firmas de eventos, sintaxis y balanceo de llaves.
+3. SaveData_Chapters.cs: partial class con 120 campos nullable derivados del uso real de los capítulos.
+4. SaveManager: CURRENT_SAVE_VERSION 13 -> 14 con migración v13->v14 y NormalizeChapterCollections().
+5. ChapterGameEvents.cs: bus narrativo de 21 eventos tipados. ChapterEventBridge.cs: traduce los eventos reales de Core.GameEvents al bus (no inventa datos, no crea segunda fuente de verdad).
+6. ChaptersInitializer: instancia e inicializa CH01-CH24. RestaurantBootstrap.EnsureCampaignSystem(): crea contrato + puente + capítulos y elimina el #if de prototipo.
+7. CampaignContractManager: GetChapterIdForAct, IsChapterUnlocked, OnStoryCompleted (acto I->CH01, II->CH03, III->CH05, IV->CH06, V->CH07, VI->CH09, VII->CH10, VIII->CH11).
+8. StoryEpisodeService: Activate() bloquea episodios de capítulo no desbloqueado; Complete() avanza el objetivo del capítulo.
+9. Menú Tools > Villa del Chef > Create Campaign Contract Asset para generar Resources/CampaignContracts/Default.asset.
+
+**Verificación:** dotnet build Assembly-CSharp.csproj -> 0 errores (132 advertencias no bloqueantes: CS0618/CS0649/UAC1001 de los propios capítulos). dotnet build Assembly-CSharp-Editor.csproj -> 0 errores, 0 advertencias.
+
+**Estado honesto:** COMPILA. NO Play Mode, NO visual aprobado, NO aceptada. Requerido: abrir Unity, ejecutar el menú del contrato, arrancar 02_Restaurant y correr Piloto 1 (historias 001-003) con capturas 16:9/20:9 y regresión de comandas/paciencia con guardado v11->v14.
+
+**Evidencia:** Assets/_Projet/Documentation/QA/Story40/OpenCode/20261019/INTEGRACION_FINAL_CAPITULOS.md (informe con estado de partida, tabla de trabajo, verificación, correspondencia actos-capítulos, qué falta en Unity, límites y archivos).
+
+**Límites:** sin commit/push; sin modificar lógica de negocio existente salvo integración aditiva (CustomerController, Table, WorkerController, SaveData, SaveManager, RestaurantBootstrap, GameEvents); PNG, .asset de recetas y GUIDs originales intactos; el paquete archivado original se conserva como referencia; no se resignó ninguna reserva ni se escribió en ESTADO_NVIDIA.md.
+
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-INTERINA-02 | OpenCode (dirección interina) | FEEDBACK A NVIDIA Y REGULARIZACIÓN VDC-NV-REG-001 | 2026-10-19T07:10:00Z
+Contexto: NVIDIA quedó inactivo tras declarar su trabajo terminado. La dirección interina publica el feedback pendiente y el procedimiento exacto de regularización, para que quede registro aunque NVIDIA retome.
+
+**Feedback (reconocimiento):** el avance previo de NVIDIA es verificable y real. `VIC26-NVIDIA-OPERACION-01` resolvió dos bloqueos concretos y reutilizables: el modal "Administrator Privileges Detected" (se continúa con "Ignore Warning") y el truncamiento de `-projectPath` por la ruta con espacios. Ambas son lecciones que la guía de pruebas ya exige a todo agente.
+
+**Feedback (brechas):** la entrega se declaró final pero no hay cierre verificable. Faltan: (a) publicación en `ESTADO_NVIDIA.md` de IDs, archivos, baseline/HEAD, comandos y resultados por criterio; (b) copia de la evidencia existente a `Assets/_Projet/Documentation/QA/PlazaRestaurante/NVIDIA/20261019/`; (c) registro del PID y hora del turno Unity y de su liberación. El estado correcto es `ENTREGA_DECLARADA_EVIDENCIA_PENDIENTE`: no se niega el trabajo privado, solo se exige lo comprobable. Nada de lo hecho se rehace.
+
+**Procedimiento de regularización (`VDC-NV-REG-001`, sin Unity):** publicar por append en `ESTADO_NVIDIA.md` con la plantilla vigente (ID, Baseline y HEAD, Trabajo ya realizado, Archivos modificados, Comandos/pasos, Resultado por criterio, Evidencia persistente, Unity PID/turno, Límites, Liberación, `Commit/push: NO REALIZADO.`), copiando la evidencia ya existente (informes, logs, XML, capturas) a la carpeta de NVIDIA. Solo lo no demostrado vuelve a ejecutarse.
+
+**Procedimiento de la tarjeta visual (`VDC-BUG-CUST-001-VISUAL`, con Unity):** reserva de turno con un solo `Unity.exe` por clon; ejecutar `C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe` con `-projectPath "D:\escritorio\My project"` SIEMPRE entre comillas; si aparece el modal de privilegios, "Ignore Warning" y jamás cerrar procesos ajenos; abrir `02_Restaurant` y validar al menos 3 Friends de alturas y pivotes distintos caminando y sentados; capturas 16:9 y 20:9 mostrando bocadillo sobre la cabeza, plato con `finishedDishSprite`, nombre del cliente, nombre de la receta y barra de paciencia; confirmar orientación izquierda/derecha y consola limpia; evidencia en `Assets/_Projet/Documentation/QA/Clientes/NVIDIA/20261019/`; entrega PASS/FAIL por criterio con severidad y liberación del turno. Sin modificar producto.
+
+**Estado de la cola al cierre de esta entrada:** NVIDIA `VDC-NV-REG-001` -> `VDC-BUG-CUST-001-VISUAL`; OpenCode `VDC-WRK-QA-001` (standby) -> `VDC-ORD-002-OC`; el turno Unity sigue siendo exclusivo de quien lo reserve y se registra por PID.
+
+Referencia: `Assets/_Projet/Documentation/REVISION_ENTREGAS_NVIDIA_OPENCODE_20261019.md`.
+
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-INTERINA-03 | OpenCode (dirección interina) | ENTREGA DE PAQUETES DELEGADOS: NARRATIVA Y UX DE EXPANSIÓN | 2026-10-19T08:00:00Z
+Contexto: por instrucción del propietario se completan las tarjetas delegables sin Unity que quedaban pendientes. Entrega documental; la activación en juego depende de la aprobación del propietario.
+
+**Paquetes entregados (revisión de dirección y aprobación del propietario PENDIENTES):**
+- `VDC-ORD-006-DEL` — `Documentation/DesignProposals/VDC-ORD-006/matriz_momentos_comanda.md`: matriz authored es-CL por seis eventos (Arrival, Order, WaitingSoft 60/30, WaitingUrgent 10, Served, LeavingAngry) y arquetipos reales (10 en el enum `CustomerArchetype`), 3 variantes por combinación, reglas anti-repeat, variables verificadas en código y revisión de ficción/patrimonio.
+- `VDC-ORD-008-DEL` — `Documentation/DesignProposals/VDC-ORD-008/propuesta_ux_burbuja_pizarra.md`: burbuja (3 estados: normal/urgente/grupo) y pizarra de comandas (modal compacto, cierre inmediato, sin pausar), wireframes ASCII 16:9 y 20:9, safe area, controles 44-48 px, 6 criterios de aceptación.
+- `VDC-EXP-006-DEL` — `Documentation/DesignProposals/VDC-EXP-006/paquete_narrativo_expansion.md`: 3 clientes ficticios, 6 momentos de comanda, 5 páginas de cuaderno, 2 encargos cruzados, 12 reseñas, 6 mensajes y 8 titulares de radio; tabla de cobertura 42/42 con requirementID, condición y categoría FICTION/DOCUMENTED.
+- `VDC-EXP-007-DEL` — `Documentation/DesignProposals/VDC-EXP-007/propuesta_ux_expansion.md`: 8 superficies (rescate, resumen/reseñas, especial del turno, mise en place, cuaderno, mensaje, radio, postal) con flujo compacto, wireframes, adaptación vertical, táctil y cierre; checklist de 7 criterios.
+- Diseño adicional: `Documentation/DesignProposals/Servicio_Narrativo/diseno_servicio_narrativo.md` (contrato del motor narrativo data-driven que reutiliza los sistemas existentes, sin segunda fuente de verdad).
+
+**Estado por historia de usuario:** el motor narrativo y el catálogo de 40 episodios están implementados y compilan; las historias siguen en DOCUMENTADA + IMPLEMENTADA a falta de validación Play Mode. Ninguna se declara PLAYMODE_PASS ni ACEPTADA sin pruebas reales.
+
+**Límites:** sin Unity, sin modificar producto, sin commit/push; sin reescribir canon narrativo; sin atribuir hechos a personas reales; los 4 paquetes son material de revisión, no contenido canon hasta que el propietario los apruebe.
+
+Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+### VDC-DIR-INTERINA-05 | OpenCode (dirección interina) | ROADMAP DE DESARROLLO POST-IMPORTACIÓN 40 HISTORIAS | 2026-10-19T06:20:00Z
+Contexto: con el módulo Story40 importado y auditado, la dirección interina publica el roadmap de fases restante y los bloqueos de gobernanza, para que el orden de ejecución quede escrito antes de tocar código de gameplay.
+
+**Roadmap de fases (prompt maestro, Fases 5 a 9):**
+| Fase | Objetivo | Dependencia | Estado |
+|------|-----------|-------------|--------|
+| F5 | Restaurante funcional: pedidos inteligentes, tablero de comandas, consecuencias | Sistemas base existentes | Codigo implementado; falta Play Mode |
+| F6 | Convertir las 40 historias en gameplay real | Servicio narrativo data-driven | Codigo implementado; falta Piloto 1 y Bloques A-D |
+| F7 | Mecanicas complementarias (A a H) | F5 estable | 11 de 14 implementadas; 3 parciales |
+| F8 | Diseno visual y assets reutilizados | Sprites existentes | Pendiente revision visual |
+| F9 | Pruebas EditMode, Play Mode, Visual y Android | Turno Unity y dispositivo | EditMode 13/13 PASS; resto pendiente |
+
+**Bloqueos de gobernanza vigentes:**
+1. NVIDIA debe cerrar `VDC-NV-REG-001` (publicar en `ESTADO_NVIDIA.md` y copiar evidencia) antes de tomar su turno visual.
+2. La validacion Play Mode exige un solo `Unity.exe` por clon y turno reservado con PID registrado.
+3. Las aprobaciones de contenido (5 paquetes delegados + diseño del servicio narrativo) corresponden a direccion y propietario; hasta entonces son material de revision, no canon.
+4. Sin commit/push hasta autorizacion expresa del propietario.
+
+**Reglas de integracion que se aplicaran al conectar las historias con el juego:** reutilizar `CustomerController`, `Table`, `CustomerManager`, `WorkerController`, `RecipeManager`, `GameEvents`, `QuestManager` y `SaveManager`; nunca crear una segunda autoridad de pedidos ni un segundo temporizador de paciencia; las recompensas salen de las recetas existentes y de XP ya existente; sin energia, gemas ni tickets; los episodios solo se activan con receta realmente ordenable, estacion disponible y nivel alcanzado.
+
+Commit/push: NO REALIZADO / NO AUTORIZADO.

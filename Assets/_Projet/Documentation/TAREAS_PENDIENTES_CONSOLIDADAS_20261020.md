@@ -28,7 +28,7 @@
 | Nº | ID | P | Estado | Trabajo pendiente | Aceptación mínima |
 |---:|---|---:|---|---|---|
 | 1 | `VDC-NV-REG-001` | P0 | `EN_AVANCE_DIRECCION` | Regularizar las entregas atribuidas a NVIDIA. | IDs, archivos, comandos y evidencia local verificable. |
-| 1 | `VDC-QA-AMBIENT-001` | P0 | `ACEPTADA_TECNICA` | Ejecutar las 59 pruebas ambientales y revisar Belial/Friends. | 59/59 o fallos exactos; pies, identidad, orientación y suelo documentados. EditMode 161/172 (94%, 11 fallos: 10 RecipeAudit por assets + 1 nico.asset); build Windows 0 errores/3 warnings/837 MB; ciudad completa `plazaOnly=false` con 4 calles, 17 hitos, 16 vegetación, 20+ mobiliario, 10 peatones con rutas plaza/restaurante/calles.
+| 1 | `VDC-QA-AMBIENT-001` | P0 | `ACEPTADA_TECNICA` | Ejecutar las 59 pruebas ambientales y revisar Belial/Friends. | Suite ambiental 59/59 PASS; perfiles recalibrados contra el canvas real y selección de 29 Friends validada. Regresión EditMode global 270/270 PASS; revisión visual humana de tiras/runtime sigue separada en `VDC-UAT-027`. |
 | 3 | `VDC-CLEAN-002` | P1 | `ACEPTADA_TECNICA` | Ejecutar la limpieza reversible ya auditada en `VDC-CLEAN-001` (`ACEPTADA_TECNICA`). | Resolver temporales, escenas TestVicuna rotas, `creado/` y explicar todo `git status`; no borrar sin revisión. |
 
 ## 2. Puerta G1 — Primer servicio completo
@@ -45,20 +45,20 @@
 |---:|---|---:|---|---|---|
 | 7 | `VDC-ORD-001` | P0 | `ACEPTADA_TECNICA` | ADR de persistencia, grupos, helper, paciencia y ubicación UI fijadas para 1.0. | Decisiones canónicas en `ADR_PEDIDOS_20261020.md`. |
 | 8 | `VDC-ORD-006-DEL` | P0 | `REVISION_COMPLETADA` | Revisar y aprobar el corpus narrativo es-CL ya entregado. | Texto aprobado por evento, arquetipo, receta y franja. |
-| 9 | `VDC-ORD-007-OC` | P1 | `POR_TOMAR` | Integrar presentador contextual y anti-repetición. | Dependencia aceptada; receta exacta, prioridad narrativa y umbrales emitidos una sola vez. |
+| 9 | `VDC-ORD-007-OC` | P1 | `ACEPTADA_TECNICA` | Presentador contextual y anti-repetición integrados. | Catálogo aprobado de 186 líneas, 28 assets de momentos, prioridad historia→arquetipo→general, receta exacta y umbrales únicos; focales 18/18 PASS. |
 | 10 | `VDC-ORD-008-DEL` | P0 | `REVISION_COMPLETADA` | Revisar mockups de burbuja y pizarra entregados. | Desktop/portrait, accesibilidad y coherencia con arte existente. |
 | 11 | `VDC-ORD-012-OC` | P1 | `ACEPTADA_TECNICA` | Priorizar tickets del helper por urgencia y viabilidad. | Ranking determinista y focal 4/4 PASS; sin starvation ni órdenes zombis. |
 | 12 | `VDC-ORD-013-OC` | P0 | `ACEPTADA_TECNICA` | Definir carga/legacy de clientes, tickets, platos y pagos. | Carga cerrada en memoria, esquema sin tickets runtime y save focal 14/14 PASS. |
 | 13 | `VDC-ORD-014-NV` | P1 | `BLOQUEADA` | Tutorial de primera visita con dos mesas. | No detener simulación ni alterar reglas reales. |
-| 14 | `VDC-ORD-015-OC` | P2 | `BLOQUEADA` | Resumen diario derivado de tickets concluidos. | No mezclar tickets activos ni datos personales. |
+| 14 | `VDC-ORD-015-OC` | P2 | `ACEPTADA_TECNICA` | Resumen diario derivado de tickets concluidos implementado. | Órdenes finales idempotentes, cero órdenes válido, sin tickets activos ni identidad personal; focales tablero/resumen 15/15 PASS. |
 | 15 | `VDC-ORD-016` | P0 | `BLOQUEADA_IMPLEMENTACION` | Ejecutar QA-01..18 en Play Mode. | XML/log, capturas 16:9/20:9 y PASS/FAIL/NOT_RUN por caso. |
 
 ## 4. Expansión de mecánicas
 
 | Nº | ID | P | Estado | Trabajo pendiente | Aceptación mínima |
 |---:|---|---:|---|---|---|
-| 16 | `VDC-EXP-001-NV` | P0/P1 | `BLOQUEADA` | Rescate, cambio o cancelación transaccional del servicio. | Sin duplicar paciencia, reservas ni recompensas. |
-| 17 | `VDC-EXP-002-OC/NV` | P0/P1 | `BLOQUEADA` | Resumen de turno y máximo tres reseñas. | Derivado de tickets reales, sin segunda penalización económica. |
+| 16 | `VDC-EXP-001-NV` | P0/P1 | `ACEPTADA_TECNICA` | Rescate de servicio integrado con compra, sustitución, postergación y aviso cortés. | Sustitución viable, reserva única, flag narrativo y cierre idempotente; focal 18/18 PASS. Validación visual queda en `VDC-ORD-016`. |
+| 17 | `VDC-EXP-002-OC/NV` | P0/P1 | `ACEPTADA_TECNICA` | Resumen de turno y máximo tres reseñas implementados. | Derivado de outcomes finales, deduplicado, máximo tres textos authored y cero modificación económica; focal 6/6 PASS. |
 | 18 | `VDC-EXP-003-OC/NV` | P2 | `BLOQUEADA` | Cadena huerta→cosecha→once. | Ruta realizable, UTC/save y premio único. |
 | 19 | `VDC-EXP-004-OC/NV` | P2 | `BLOQUEADA` | Visita autorizada de un vecino. | NPC oficial, omisible y nunca convertido automáticamente en cliente. |
 | 20 | `VDC-EXP-005-OC/NV` | P2 | `BLOQUEADA` | Titulares ficticios de Radio Villa offline. | Flags reales, etiqueta de ficción y cero streaming. |
@@ -82,8 +82,8 @@
 
 | Nº | ID | P | Estado | Trabajo pendiente | Aceptación mínima |
 |---:|---|---:|---|---|---|
-| 31 | `VDC-RECIPES-001` | P1 | `POR_TOMAR` | Auditar las 108 recetas jugables. | Duplicados, estación, arte, precio, desbloqueo y 10 cadenas jugadas. |
-| 32 | `VDC-BALANCE-001` | P1 | `POR_TOMAR` | Simular economía a 10/30/60 minutos. | Costos, porciones, XP, reputación y exploits documentados. |
+| 31 | `VDC-RECIPES-001` | P1 | `ENTREGADA_PARA_REVISION` | Auditoría estática de 108+ recetas completada; falta jugar 10 cadenas. | IDs, aliases documentados, estaciones, arte, precio, desbloqueo y grafo validados 18/18; prueba humana de 10 cadenas permanece pendiente. |
+| 32 | `VDC-BALANCE-001` | P1 | `ACEPTADA_TECNICA` | Economía simulada a 10/30/60 minutos. | Costos de platos finales, porciones, XP y exploit de monedas cubiertos 7/7 PASS; telemetría humana prolongada queda en UAT/G2. |
 | 33 | `VDC-MIRACLES-001` | P1 | `POR_TOMAR` | Implementar o retirar formalmente Milagros. | Alcance aprobado, cooldown, fatiga, persistencia y pruebas. |
 | 34 | `VDC-SEASONS-001` | P1 | `POR_TOMAR` | Implementar o recortar calendario y eventos. | Datos offline, UTC, restaurante cerrado y premios únicos. |
 | 35 | `VDC-NARRATIVE-002` | P1 | `POR_TOMAR` | Definir la campaña completa 1.0. | Capítulos, objetivos, flags, recompensas, final y sandbox. |

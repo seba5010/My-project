@@ -1036,7 +1036,8 @@ namespace VillaDelChef.UI
                 float progress = tracker != null ? tracker.GetStoryProgress(_episode.story_id) : 0f;
 
                 EpisodeStatus status = EpisodeStatus.NotStarted;
-                if (service != null && service.GetState(_episode.story_id, out var epState))
+                StoryEpisodeState epState = null;
+                if (service != null && service.GetState(_episode.story_id, out epState))
                 {
                     status = epState.status;
                 }
@@ -1071,7 +1072,7 @@ namespace VillaDelChef.UI
                     {
                         EpisodeStatus.NotStarted => unlocked ? "Disponible" : "Bloqueada",
                         EpisodeStatus.Active => "En curso",
-                        EpisodeStatus.Completed => epState.rewardClaimed ? "Completada" : "Completada ★",
+                        EpisodeStatus.Completed => epState != null && epState.rewardClaimed ? "Completada" : "Completada ★",
                         EpisodeStatus.Failed => "Fallida",
                         _ => "Desconocido"
                     };

@@ -59,7 +59,6 @@ namespace VillaDelChef.EditorTests
                 recipe.recipeID = $"recipe_{i}";
                 recipe.recipeName = $"Recipe {i}";
                 recipe.sellPrice = UnityEngine.Random.Range(20, 200);
-                recipe.buyPrice = 0;
                 recipe.unlockLevel = 1;
                 recipe.cookTimeSeconds = UnityEngine.Random.Range(10, 120);
                 recipe.experienceReward = UnityEngine.Random.Range(5, 50);
@@ -135,6 +134,7 @@ namespace VillaDelChef.EditorTests
         {
             foreach (var recipe in recipes)
             {
+                if (recipe.outputIngredient != null) continue;
                 if (recipe.requiredIngredients == null) continue;
                 
                 int totalCost = 0;

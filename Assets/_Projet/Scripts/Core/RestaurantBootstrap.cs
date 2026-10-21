@@ -41,8 +41,43 @@ namespace VillaDelChef.Core
         public void SetupMVP()
         {
             EnsureCoreManagers();
+            EnsureCampaignSystem();
             CreateDefaultDataAndObjects();
             EnsurePlayerAvatarAndHelper();
+        }
+
+        /// <summary>
+        /// Inicializa el sistema de campaña y los 24 capítulos narrativos (CH01-CH24).
+        /// - CampaignContractManager: carga Resources/CampaignContracts/Default y gestiona el estado.
+        /// - ChaptersInitializer: instancia y arranca cada capítulo con su Initialize().
+        /// Ambos sobreviven entre escenas (DontDestroyOnLoad) y son idempotentes.
+        /// </summary>
+        private void EnsureCampaignSystem()
+        {
+            // Contrato de campaña (CH01-CH12 canónicos)
+            if (FindAnyObjectByType<VillaDelChef.Narrative.CampaignContractManager>() == null)
+            {
+                GameObject contractGO = new GameObject("CampaignContractManager");
+                contractGO.AddComponent<VillaDelChef.Narrative.CampaignContractManager>();
+                DontDestroyOnLoad(contractGO);
+            }
+
+            // Puente de eventos reales del juego -> bus narrativo (debe existir antes de los capítulos)
+            if (FindAnyObjectByType<VillaDelChef.Narrative.ChapterEventBridge>() == null)
+            {
+                GameObject bridgeGO = new GameObject("ChapterEventBridge");
+                bridgeGO.AddComponent<VillaDelChef.Narrative.ChapterEventBridge>();
+                DontDestroyOnLoad(bridgeGO);
+            }
+
+            // Los capítulos narrativos (CH01-CH24). El prototipo se integró al proyecto principal:
+            // compilan sin flags, se inicializan aquí y persisten su estado en SaveData v14.
+            if (FindAnyObjectByType<VillaDelChef.Narrative.Chapters.ChaptersInitializer>() == null)
+            {
+                GameObject chaptersGO = new GameObject("ChaptersInitializer");
+                chaptersGO.AddComponent<VillaDelChef.Narrative.Chapters.ChaptersInitializer>();
+                DontDestroyOnLoad(chaptersGO);
+            }
         }
 
         private void EnsureCoreManagers()

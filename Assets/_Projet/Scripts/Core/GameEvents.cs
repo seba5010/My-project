@@ -151,5 +151,20 @@ namespace VillaDelChef.Core
 
         public static event Action<string, int> OnMerchantRelationshipModified; // (merchantID, newLevel) - alias for TriggerMerchantRelationshipChanged
         public static void TriggerMerchantRelationshipModified(string merchantID, int newLevel) => OnMerchantRelationshipModified?.Invoke(merchantID, newLevel);
+
+        // Chapters & Campaign
+        public static event Action<string, string> OnChapterUnlocked; // (chapterID, chapterName)
+        public static void TriggerChapterUnlocked(string chapterID, string chapterName)
+        {
+            OnChapterUnlocked?.Invoke(chapterID, chapterName);
+            ChapterEvents.TriggerChapterUnlocked(chapterID, chapterName);
+        }
+
+        public static event Action<RecipeSO> OnRecipeCooked; // receta cocinada
+        public static void TriggerRecipeCooked(RecipeSO recipe)
+        {
+            OnRecipeCooked?.Invoke(recipe);
+            ChapterEvents.TriggerRecipeCooked(recipe);
+        }
     }
 }

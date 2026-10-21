@@ -559,8 +559,8 @@ MonoBehaviour:
   - {x: 0, y: 0}
   - {x: 0, y: 0}
   - {x: 0, y: 0}
-  normalizedCanvasWidth: 104
-  normalizedCanvasHeight: 136
+  normalizedCanvasWidth: 116
+  normalizedCanvasHeight: 152
   rowCuts: 000000006c000000db00000045010000b60100001f020000940200000103000072030000dd03000047040000b70400002e050000ac0500002e060000ba060000i
   columnCuts: 00000000dd000000bb0100009902000077030000i
   bodyReferenceHeight: 107

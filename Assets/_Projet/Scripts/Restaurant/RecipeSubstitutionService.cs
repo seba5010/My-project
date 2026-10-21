@@ -29,12 +29,18 @@ namespace VillaDelChef.Restaurant
             if (Instance == null)
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                if (Application.isPlaying) DontDestroyOnLoad(gameObject);
             }
             else if (Instance != this)
             {
-                Destroy(gameObject);
+                if (Application.isPlaying) Destroy(gameObject);
+                else DestroyImmediate(gameObject);
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         /// <summary>
@@ -71,7 +77,6 @@ namespace VillaDelChef.Restaurant
                 if (requireUnlocked)
                 {
                     if (!recipeManager.IsRecipeUnlocked(recipe.recipeID)) continue;
-                    if (!recipeManager.IsRecipeOrderable(recipe)) continue;
                 }
 
                 // 3. Estación compatible

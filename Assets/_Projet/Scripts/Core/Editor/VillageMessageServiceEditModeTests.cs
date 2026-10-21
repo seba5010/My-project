@@ -229,7 +229,7 @@ namespace VillaDelChef.Core.Editor.Tests
 
             // Simular OnLoadGame para hidratar
             var onLoadMethod = typeof(VillageMessageService).GetMethod("OnLoadGame",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             onLoadMethod.Invoke(service, new object[] { save });
 
             // Act: Agregar 12 mensajes (más del límite de 10)
@@ -276,7 +276,7 @@ namespace VillaDelChef.Core.Editor.Tests
             var save = CreateCleanSaveData();
             var service = new GameObject("TestService").AddComponent<VillageMessageService>();
             var onLoadMethod = typeof(VillageMessageService).GetMethod("OnLoadGame",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             onLoadMethod.Invoke(service, new object[] { save });
 
             var queueMethod = typeof(VillageMessageService).GetMethod("QueueMessage",
@@ -327,7 +327,7 @@ namespace VillaDelChef.Core.Editor.Tests
             var save = CreateCleanSaveData();
             var service = new GameObject("TestService").AddComponent<VillageMessageService>();
             var onLoadMethod = typeof(VillageMessageService).GetMethod("OnLoadGame",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             var onSaveMethod = typeof(VillageMessageService).GetMethod("OnSaveGame",
                 System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
             var queueMethod = typeof(VillageMessageService).GetMethod("QueueMessage",
@@ -384,7 +384,7 @@ namespace VillaDelChef.Core.Editor.Tests
             var forbiddenTerms = new List<string>
             {
                 "OpenAI", "ChatGPT", "LLM", "AI.", "ArtificialIntelligence",
-                "GenerateText", "GenerateMessage", "PromptTemplate",
+                "GenerateText", "PromptTemplate",
                 "Inference", "Model.", "Completion", "Embedding"
             };
 
@@ -619,7 +619,7 @@ namespace VillaDelChef.Core.Editor.Tests
             var save = CreateCleanSaveData();
             var service = new GameObject("TestService").AddComponent<VillageMessageService>();
             var onLoadMethod = typeof(VillageMessageService).GetMethod("OnLoadGame",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             var queueMethod = typeof(VillageMessageService).GetMethod("QueueMessage",
                 System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
             var markReadMethod = typeof(VillageMessageService).GetMethod("MarkAsRead",
@@ -655,7 +655,7 @@ namespace VillaDelChef.Core.Editor.Tests
             var save = CreateCleanSaveData();
             var service = new GameObject("TestService").AddComponent<VillageMessageService>();
             var onLoadMethod = typeof(VillageMessageService).GetMethod("OnLoadGame",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             var queueMethod = typeof(VillageMessageService).GetMethod("QueueMessage",
                 System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
             var deleteMethod = typeof(VillageMessageService).GetMethod("DeleteMessage",

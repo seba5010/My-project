@@ -32,6 +32,8 @@ namespace VillaDelChef.UI
     /// </summary>
     public sealed class PhoneUIController : MonoBehaviour
     {
+        public static PhoneUIController Instance => active;
+
         public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes }
         public enum MusicTab { Spotify, YouTube, RadioLocal }
         public enum ShopCategory { Todos, Verduras, Carnes, Despensa, Semillas, Decoracion }

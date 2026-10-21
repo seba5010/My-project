@@ -113,7 +113,7 @@ Fuente y distribución completa: `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIEN
 | `VDC-ORD-004-NV` | P0 | `ACEPTADA_TECNICA` | Codex gameplay | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Pedido legal, evento/ticket único, timeout y entrega/cancelación idempotentes; Play final queda en `VDC-ORD-016`. |
 | `VDC-ORD-005-NV` | P0 | `ACEPTADA_TECNICA` | Codex UI cliente | `VDC-ORD-004-NV` | Contador `mm:ss`, pausa, ocultación terminal y reinicio de pool cubiertos por pruebas de presentación/narrativa. La aprobación visual final permanece en `VDC-UI-001`/`VDC-ORD-016`. |
 | `VDC-ORD-006-DEL` | P0 | `ACEPTADA_TECNICA` | delegado narrativo NVIDIA | registro de delegación | Corpus es-CL revisado: seis eventos, diez arquetipos, variables válidas, anti-repeat y seguridad editorial; integración queda en `VDC-ORD-007-OC`. |
-| `VDC-ORD-007-OC` | P1 | `POR_TOMAR` | OpenCode datos/runtime | `VDC-ORD-006-DEL` | Dependencia narrativa aceptada; integrar SO/presentador contextual, receta exacta, anti-repeat y umbrales una vez. |
+| `VDC-ORD-007-OC` | P1 | `ACEPTADA_TECNICA` | OpenCode datos/runtime | `VDC-ORD-006-DEL` | Catálogo contextual integrado: 186 líneas, 28 CustomerMomentSO, prioridad historia→arquetipo→general, receta exacta y umbrales únicos; focales 18/18 PASS. |
 | `VDC-ORD-008-DEL` | P0 | `ACEPTADA_TECNICA` | delegado UX NVIDIA | registro de delegación | Propuesta UX revisada para 16:9/20:9, safe area y controles 44–48 px; pendientes de arte e integración permanecen explícitos. |
 | `VDC-ORD-009-OC` | P0 | `ACEPTADA` | Codex estado/tests | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | Estados derivados, terminales idempotentes, paciencia refrescada y listener único; focal compartida 9/9 PASS. |
 | `VDC-ORD-010-NV` | P0 | `ACEPTADA_TECNICA` | Codex UI/Unity | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Proyección, listener único, sizing responsive, safe area, urgencia y grupos cubiertos por 12/12 pruebas de presentación; snapshots 16:9/20:9 y selección visual quedan en `VDC-UI-001`/`VDC-ORD-016`. |
@@ -121,7 +121,7 @@ Fuente y distribución completa: `ANALISIS_DISTRIBUCION_PEDIDOS_NARRATIVA_PACIEN
 | `VDC-ORD-012-OC` | P1 | `ACEPTADA_TECNICA` | OpenCode workers | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Ranking determinista por paciencia relativa, espera y viabilidad; descarta tickets servidos, reservados, saliendo o zombis. Focal 4/4 PASS. |
 | `VDC-ORD-013-OC` | P0 | `ACEPTADA_TECNICA` | OpenCode save | `VDC-ORD-001`, `VDC-SAVE-001` | Carga primaria/backup fuerza restaurante cerrado solo en memoria y el esquema no persiste tickets de servicio. Save focal 14/14 PASS sin reescribir bytes al cargar. |
 | `VDC-ORD-014-NV` | P1 | `BLOQUEADA` | NVIDIA tutorial | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Primera visita guiada y dos mesas manejables sin alterar reglas reales. |
-| `VDC-ORD-015-OC` | P2 | `BLOQUEADA` | OpenCode resumen | `VDC-ORD-009-OC` | Historial diario derivado, sin datos personales ni mezclar tickets activos. |
+| `VDC-ORD-015-OC` | P2 | `ACEPTADA_TECNICA` | OpenCode resumen | `VDC-ORD-009-OC` | Resumen derivado de outcomes terminales, deduplicado, cero órdenes válido y sin identidad personal; tablero/resumen 15/15 PASS. |
 | `VDC-ORD-016` | P0 | `BLOQUEADA` | OpenCode tests + NVIDIA Play | implementación aplicable | QA-01..18, Play Mode, capturas desktop/portrait, XML/log y PASS/FAIL/NOT_RUN. |
 
 ## Expansión 2026 — brechas netas distribuidas
@@ -130,8 +130,8 @@ La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_
 
 | ID | P | Estado | Rol | Depende | Entregable y aceptación |
 |---|---|---|---|---|---|
-| `VDC-EXP-001-NV` | P0/P1 | `BLOQUEADA` | NVIDIA gameplay | `VDC-ORD` P0 + ADR rescate | Cambio/cancelación transaccional, reserva única, sin paciencia/recompensa duplicada. |
-| `VDC-EXP-002-OC/NV` | P0/P1 | `BLOQUEADA` | OpenCode modelo + NVIDIA UI | `VDC-ORD-015-OC` | Resumen y máximo tres reseñas desde tickets reales, sin alterar economía. |
+| `VDC-EXP-001-NV` | P0/P1 | `ACEPTADA_TECNICA` | OpenCode gameplay | `VDC-ORD` P0 + ADR rescate | Compra, sustitución, postergación y aviso cortés integrados; reservas/flags/cierre sin duplicados, focal 18/18 PASS. |
+| `VDC-EXP-002-OC/NV` | P0/P1 | `ACEPTADA_TECNICA` | OpenCode modelo | `VDC-ORD-015-OC` | Resumen y máximo tres reseñas authored desde tickets finales, sin alterar economía; focal 6/6 PASS. |
 | `VDC-EXP-003-OC/NV` | P2 | `BLOQUEADA` | OpenCode quest + NVIDIA Play | farming/save + especial | Cadena huerta→cosecha→once realizable, UTC y premio único. |
 | `VDC-EXP-004-OC/NV` | P2 | `BLOQUEADA` | OpenCode reglas + NVIDIA escena | NPC arte/roles | Visita autorizada sin duplicar NPC ni convertirlo en CustomerSO. |
 | `VDC-EXP-005-OC/NV` | P2 | `BLOQUEADA` | OpenCode flags + NVIDIA UI/audio | resumen/quests/audio | Titulares ficticios offline respaldados por flags y sin streaming. |
@@ -155,8 +155,8 @@ La matriz completa `VC-E01..24` está en `DISTRIBUCION_EXPANSION_MECANICAS_2026_
 
 | ID | P | Estado | Rol | Depende | Entregable y aceptación |
 |---|---|---|---|---|---|
-| `VDC-RECIPES-001` | P1 | `POR_TOMAR` | diseño de sistemas | `VDC-G2-001` | Auditar 108 RecipeSO contra catálogo canónico: duplicados, variantes, origen, estación, arte, precio y desbloqueo. Grafo acíclico y 10 cadenas jugadas. |
-| `VDC-BALANCE-001` | P1 | `POR_TOMAR` | game designer | `VDC-RECIPES-001` | Simular economía a 10/30/60 minutos, costos, porciones, XP, reputación y maestría; corregir o registrar exploits. |
+| `VDC-RECIPES-001` | P1 | `ENTREGADA_PARA_REVISION` | diseño de sistemas | `VDC-G2-001` | Auditoría estática 18/18 PASS: IDs, aliases intencionales, estación, arte, precios finales, desbloqueo y grafo. Pendiente Play humano de 10 cadenas. |
+| `VDC-BALANCE-001` | P1 | `ACEPTADA_TECNICA` | game designer | `VDC-RECIPES-001` | Simulaciones 10/30/60 min y guardas de costos/exploits 7/7 PASS; regresión global 270/270 PASS. |
 | `VDC-MIRACLES-001` | P1 | `POR_TOMAR` | diseño + Unity | `VDC-G2-001` | Resolver ausencia del sistema Milagros frente al GDD: implementar alcance aprobado o retirar afirmaciones. Cooldown, fatiga, persistencia, Frenesí y tests. |
 | `VDC-SEASONS-001` | P1 | `POR_TOMAR` | diseño + Unity | `VDC-G2-001` | Implementar o recortar formalmente calendario, feriados y eventos. Datos offline, UTC, restaurante cerrado y premios no duplicados. |
 | `VDC-NARRATIVE-002` | P1 | `POR_TOMAR` | narrativa + Unity | `VDC-NAR-QA-001` | Definir campaña 1.0 más allá de arcos mercantes: capítulos aprobados, objetivos jugables, flags, recompensas únicas, final y sandbox. |
@@ -242,7 +242,7 @@ Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída a
 | `VDC-ORD-004-NV` | Pedido legal, evento/ticket único, timeout | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-002-OC`, `VDC-BUG-CUST-001` | Lifecycle y consecuencias idempotentes; falta Play final `VDC-ORD-016` |
 | `VDC-ORD-005-NV` | `CustomerPatienceCountdownUI` mm:ss | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-004-NV` | Pausa real, sin negativos, oculta al servir y limpieza de pool probadas; visual final en `VDC-ORD-016` |
 | `VDC-ORD-006-DEL` | Corpus narrativo es-CL (evento/arquetipo/receta/franja) | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin tocar producto |
-| `VDC-ORD-007-OC` | Presentador diálogo contextual + anti-repeat | I | P0 | `LISTA_PARA_TOMAR` | `VDC-ORD-006-DEL` | Receta exacta, prioridad historia→arquetipo→general, umbrales 60/30/10 1 vez |
+| `VDC-ORD-007-OC` | Presentador diálogo contextual + anti-repeat | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-006-DEL` | Receta exacta, prioridad historia→arquetipo→general y umbrales 60/30/10; focales 18/18 PASS |
 | `VDC-ORD-008-DEL` | Mockups burbuja/pizarra desktop+portrait accesibles | I | P0 | `DELEGADA_ENTREGADA` | registro delegación | **Diseño delegado completado**; revisión dirección/propietario pendiente; sin integración |
 | `VDC-ORD-009-OC` | Estados derivados, eventos idempotentes | I | P0 | `ACEPTADA` | `VDC-ORD-003-OC`, `VDC-ORD-004-NV` | 9/9 focal compartida: terminales, derivación real y listener único |
 | `VDC-ORD-010-NV` | `OrderBoardUI` responsive, contador, urgencia, grupos | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-008-DEL`, `VDC-ORD-009-OC`, `VDC-ORD-011-NV` | Responsive/proyección/listeners probados; snapshots y mesa visual en `VDC-ORD-016` |
@@ -250,7 +250,7 @@ Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída a
 | `VDC-ORD-012-OC` | Ranking helper por ticket urgente/viable | I | P1 | `ACEPTADA_TECNICA` | `VDC-WRK-QA-001`, `VDC-ORD-003-OC` | Sin doble cocina, starvation ni zombies |
 | `VDC-ORD-013-OC` | Política save/load tickets (ADR-01) | I | P0 | `ACEPTADA_TECNICA` | `VDC-ORD-001`, `VDC-SAVE-001` | Cero duplicados clientes/tickets/platos/pagos; migración segura |
 | `VDC-ORD-014-NV` | Tutorial primera visita 2 mesas | I | P1 | `ENCOLADA` | `VDC-ORD-005-NV`, `VDC-ORD-010-NV` | Diálogo no bloquea simulación; reglas reales intactas |
-| `VDC-ORD-015-OC` | Resumen diario derivado (sin datos personales) | I | P2 | `P2_ENCOLADA` | `VDC-ORD-009-OC` | Coincide con tickets concluidos; no mezcla activos |
+| `VDC-ORD-015-OC` | Resumen diario derivado (sin datos personales) | I | P2 | `ACEPTADA_TECNICA` | `VDC-ORD-009-OC` | Coincide con tickets concluidos, deduplica y no mezcla activos; 15/15 PASS |
 | `VDC-ORD-016` | QA-01..18 Play Mode + capturas | I | P0 | `BLOQUEADA_IMPLEMENTACION` | cadena P0/P1 aplicable | XML/log persistente; PASS/FAIL/NOT_RUN por caso |
 | `VC-E01` (bloqueo receta) | `VDC-ORD-009-OC`, `VDC-ORD-010-NV` | I | P0 | `AUDITADA_F0` | `VDC-ORD` P0 | WARN F0-06: fallback puede elegir receta sin estación viable |
 | `VC-E02` (rescate orden) | `VDC-EXP-001-NV` | I | P0/P1 | `PROPUESTA` | `VC-E01` + ADR rescate | Cambio/cancelación transaccional; sin paciencia/recompensa duplicada |
@@ -276,8 +276,8 @@ Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída a
 | `VC-E22` (once temática) | `VDC-ATR-028` | III | P1 | `PROPUESTA` | calendario/menu viable | 18 sep/Halloween/Navidad opcionales; UTC + zona local |
 | `VC-E23` (estilo local) | `VDC-ATR-017` | III | P1 | `PROPUESTA` | métricas/save aprobados | Etiquetas transparentes reversibles; sin clase fija ni moneda |
 | `VC-E24` (postal primera/última) | `VDC-ATR-011` | III | P1 | `PROPUESTA` | Build estable | Snapshot liviano; captura/permiso Android opcional |
-| `VDC-EXP-001-NV` | Rescate transaccional servicio | I | P0/P1 | `BLOQUEADA_ORD_P0` | `VDC-ORD` P0 + ADR rescate | Explicar bloqueo real; cancelar solo comensal señalado; liberar reservas 1 vez |
-| `VDC-EXP-002-OC/NV` | Resumen y reseñas turno | I | P0/P1 | `BLOQUEADA_ORD_P0` | `VDC-ORD-015-OC`, `VDC-EXP-006-DEL` | Cero pedidos → resumen válido; máx. 3 reseñas; sin modificar economía |
+| `VDC-EXP-001-NV` | Rescate transaccional servicio | I | P0/P1 | `ACEPTADA_TECNICA` | `VDC-ORD` P0 + ADR rescate | Rescate y sustitución focal 18/18 PASS; revisión visual en Play pendiente |
+| `VDC-EXP-002-OC/NV` | Resumen y reseñas turno | I | P0/P1 | `ACEPTADA_TECNICA` | `VDC-ORD-015-OC`, `VDC-EXP-006-DEL` | Cero pedidos válido, máx. 3 reseñas y economía intacta; 6/6 PASS |
 | `VDC-EXP-003-OC/NV` | Cadena huerta→cosecha→once | III | P2 | `P2_ENCOLADA` | farming/save, `VDC-ATR-019`, QA mercante | Alternativa inicial sin espera excesiva; premio único |
 | `VDC-EXP-004-OC/NV` | Visita autorizada vecino | III | P2 | `P2_ENCOLADA` | arte oficial, pool/roles, `VDC-EXP-006-DEL` | NPC autorizado; nunca `CustomerSO` por defecto; cero duplicados |
 | `VDC-EXP-005-OC/NV` | Titulares offline Radio Villa | III | P2 | `P2_ENCOLADA` | resumen/quests, audio, `VDC-EXP-006-DEL` | Solo hechos confirmados; texto FICTION etiquetado; sin internet |

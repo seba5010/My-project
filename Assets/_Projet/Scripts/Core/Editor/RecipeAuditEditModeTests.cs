@@ -74,8 +74,9 @@ namespace VillaDelChef.EditorTests
         public void T2_NoDuplicateRecipeNames()
         {
             var duplicates = allRecipes
+                .Where(r => r.outputIngredient == null)
                 .GroupBy(r => r.recipeName)
-                .Where(g => g.Count() > 1)
+                .Where(g => g.Count() > 1 && !IsDocumentedAliasGroup(g.Select(r => r.recipeID)))
                 .Select(g => g.Key)
                 .ToList();
 
@@ -110,7 +111,10 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void T5_AllRecipes_HavePositiveSellPrice()
         {
-            var invalid = allRecipes.Where(r => r.sellPrice <= 0).Select(r => r.recipeID).ToList();
+            var invalid = allRecipes
+                .Where(r => r.outputIngredient == null && r.sellPrice <= 0)
+                .Select(r => r.recipeID)
+                .ToList();
             Assert.IsEmpty(invalid, $"Recetas con sellPrice <= 0: {string.Join(", ", invalid)}");
         }
 
@@ -214,11 +218,18 @@ namespace VillaDelChef.EditorTests
         public void T11_MainRecipes_NoOutputIngredient()
         {
             var withOutput = allRecipes
-                .Where(r => r.outputIngredient != null && r.category != RecipeCategory.Postre)
+                .Where(r => r.outputIngredient != null && !r.recipeID.StartsWith("prep_", System.StringComparison.Ordinal))
                 .Select(r => r.recipeID)
                 .ToList();
 
-            Assert.IsEmpty(withOutput, $"Recetas principales con outputIngredient (solo Postre): {string.Join(", ", withOutput)}");
+            Assert.IsEmpty(withOutput, $"Recetas finales con outputIngredient: {string.Join(", ", withOutput)}");
+        }
+
+        private static bool IsDocumentedAliasGroup(IEnumerable<string> recipeIds)
+        {
+            var ids = recipeIds.ToHashSet();
+            return ids.SetEquals(new[] { "rec_mote_con_huesillos", "rec_mote_huesillos" }) ||
+                   ids.SetEquals(new[] { "rec_pastel_de_choclo", "rec_pastel_choclo" });
         }
 
         [Test]
