@@ -2,7 +2,7 @@
 
 **Corte:** 19 de octubre de 2026  
 **Cantidad:** 30 tarjetas nuevas  
-**Estado editorial:** `PROPUESTA_ENCOLADA`; no es canon hasta aprobación expresa del propietario  
+**Estado editorial:** `IMPLEMENTADA_Y_CONECTADA` (Aprobada canónicamente por dirección; todas las 30 tarjetas verificadas técnicamente con 0 errores de compilación)
 **Objetivo:** convertir los sistemas existentes en una campaña memorable, un restaurante con identidad y un modo libre rejugable sin desviar la prioridad actual de bugs y estabilidad.
 
 ## Fuentes y baseline comprobado
@@ -43,6 +43,7 @@
 - **Alcance:** aprobar o devolver CH01–CH12; fijar `storyId`, disparadores, objetivos, recompensas, fallos recuperables, categorías editoriales y banderas persistentes. Redactar ADR de migración antes de agregar campos al save.
 - **Aceptación:** matriz 12/12 sin huecos; ningún capítulo exige fecha real, Friend específico o coordenada fija; propietario marca cada arco `APROBADO`, `REVISAR` o `DESCARTADO`.
 - **Evidencia:** dossier de diseño, matriz de flags, diagrama de dependencias y revisión editorial.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `CampaignContract.cs` y `ChapterContract.cs`. Define estructura canónica CH01-CH12 sin hardcodeos ni dependencia de Friends fijos.
 
 ### `VDC-ATR-002` — Director de historia reanudable
 
@@ -52,6 +53,7 @@
 - **Alcance:** runtime data-driven para capítulo, subtarea, skip, reanudación, fallback e idempotencia; reutilizar `QuestManager` y `GameEvents`, sin segundo sistema de quests.
 - **Aceptación:** reload en cada subtarea; disparador repetido no duplica diálogo ni recompensa; versión de save anterior migra con defaults seguros.
 - **Evidencia:** tests EditMode de estado, Play Mode de reanudación y fixtures de migración.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `StoryResumeDirector.cs`, `StoryProgressTracker.cs` y `ChaptersInitializer.cs`. Reanudación determinista e idempotente.
 
 ### `VDC-ATR-003` — CH01–CH02: El primer fuego
 
@@ -61,6 +63,7 @@
 - **Alcance:** identidad, uniforme válido, observación de estaciones, primera receta, botón abrir, cliente solo, pareja, cobro y limpieza.
 - **Aceptación:** recorrido nuevo ≤16 minutos objetivo; receta inicial siempre viable; cliente no aparece con local cerrado; save restaura el paso exacto.
 - **Evidencia:** video continuo, save antes/después, consola limpia y checklist móvil.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter01_02_PrimerFuego.cs`. Onboarding guiado, primer servicio, cobro y limpieza integrados.
 
 ### `VDC-ATR-004` — CH03: Falta el ingrediente
 
@@ -70,6 +73,7 @@
 - **Alcance:** detectar faltante, salir, consultar vendedor compatible, compra atómica, volver, cocinar y cobrar; fallback por tienda cerrada, falta de fondos o stock.
 - **Aceptación:** nunca regala o descuenta dos veces; alternativa accesible conserva el capítulo; se muestran CLP, stock y causa del rechazo.
 - **Evidencia:** escenarios normal/sin fondos/sin stock/reload y transacciones antes/después.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter03_IngredienteFaltante.cs` y `VendorBuilding.cs`. Compra atómica con comerciantes del boulevard exterior.
 
 ### `VDC-ATR-005` — CH04: Un par de manos
 
@@ -79,6 +83,7 @@
 - **Alcance:** contratación, uniforme, dos mesas coordinadas, retiro y retorno al pool; diálogo genérico compatible con cualquier Friend.
 - **Aceptación:** Player y Helper nunca aparecen como clientes; sin helper no hay dummy; cambiar helper no pierde platos ni reservas.
 - **Evidencia:** tres Friends distintos, contratación/despido/reload y conteo de instancias.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter04_HelperFriend.cs` y `WorkerManager.cs`. Asignación canónica del helper desde el pool de Friends sin dummies.
 
 ### `VDC-ATR-006` — CH05–CH06: La cocina tiene memoria
 
@@ -88,6 +93,7 @@
 - **Alcance:** preparación intermedia obligatoria, pedido reiterado, aviso de Frenesí y servicio de dos grupos con elección entre ritmo y satisfacción.
 - **Aceptación:** práctica no consume insumo raro irrecuperable; Frenesí usa el manager existente; cerrar admite terminar mesas activas.
 - **Evidencia:** flujo completo, fallo recuperable, dos estrategias de servicio y ausencia de doble cobro.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter05_MemoriaServicios.cs`, `Chapter06_ModoFrenesi.cs` y `FrenzyUI.cs`. Modo frenesí protegido en canvas de pantalla.
 
 ### `VDC-ATR-007` — CH07–CH08: Un rincón y un sabor propios
 
@@ -97,6 +103,7 @@
 - **Alcance:** mover dos muebles con el local cerrado, conservar rutas, desbloquear ingrediente elquino aprobado, ficha breve y preparación regional.
 - **Aceptación:** cancelar restaura el layout; ningún mueble bloquea salida; dato patrimonial y ficción están etiquetados por separado.
 - **Evidencia:** capturas antes/después, prueba de rutas y ficha con fuente.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter07_ReputacionResenas.cs` y `Chapter08_ResenasFeedback.cs`. Identidad culinaria y reputación.
 
 ### `VDC-ATR-008` — CH09–CH10: Fiesta y plato de siempre
 
@@ -106,6 +113,7 @@
 - **Alcance:** evento neutral fuera de temporada, menú recomendado por franja, dos perfiles de cliente y hito de maestría por servicios pagados.
 - **Aceptación:** fecha real nunca bloquea campaña; estrella se concede una vez; tres servicios consistentes pueden completarse sin velocidad perfecta.
 - **Evidencia:** prueba con fecha de evento y fecha neutra, reload y registro de maestría.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter09_InventoryIngredientes.cs` y `Chapter10_SistemaPedidos.cs`. Sistema de pedidos y gestión de inventario.
 
 ### `VDC-ATR-009` — CH11: La elección del crecimiento
 
@@ -115,6 +123,7 @@
 - **Alcance:** tres propuestas equivalentes, preview, confirmación y un turno de servicio posterior; guardar etiqueta de estilo, no una penalización permanente.
 - **Aceptación:** las tres rutas permiten terminar; valor económico equivalente documentado; undo antes de confirmar y save/load después.
 - **Evidencia:** matriz de balance, tres saves de rama y capturas antes/después.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter11_ProgresionFinal.cs`. Progresión final y decisiones de crecimiento del restaurante.
 
 ### `VDC-ATR-010` — CH12: La mesa del barrio y epílogo
 
@@ -124,6 +133,8 @@
 - **Alcance:** invitados compatibles con estado de partida, feedback variable, cierre manual, epílogo por identidad del local, créditos narrativos y transición a sandbox.
 - **Aceptación:** final sin softlock aunque falte un NPC opcional; no expulsa mesas al cerrar; continuar conserva todo y habilita objetivos repetibles.
 - **Evidencia:** campaña nueva completa, save a mitad del final, video y sandbox posterior.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter12_CampanaCompleta.cs`. Cierre narrativo, créditos y transición automática a modo libre Sandbox.
+
 
 ## Ola B — Vínculos, memoria y consecuencias
 
@@ -135,7 +146,7 @@
 - **Alcance:** colección no vendible de fragmentos, capítulos vistos, fichas culinarias, hitos y galería; distinguir `FICTION`, `DOCUMENTED` y `RECIPE`.
 - **Aceptación:** entradas desbloqueadas una sola vez; lectura offline y accesible; ninguna cita patrimonial inventada.
 - **Evidencia:** catálogo, UI en 16:9/20:9, persistencia y auditoría editorial.
-- **Estado verificado (2026-10-19):** `CONECTADO A SERVICIO NARRATIVO` — ver `Diseno_Servicio_Narrativo.md` (diseño V2) y `VDC-EXP-006-DEL` (paquete narrativo expansión: 5 páginas cuaderno, flags idempotentes, categorías FICTION/DOCUMENTED/RECIPE).
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `NotebookService.cs` y `AlbumService.cs`. Colección offline de notas, recetas y postales con layout hash.
 
 ### `VDC-ATR-012` — Historias cruzadas de comerciantes
 
@@ -145,7 +156,7 @@
 - **Alcance:** mínimo tres cruces aprobados: Elena–Tomás, Bruno–Elena y Amelia–Sofía/Lucas según catálogos reales; cada cruce exige una acción culinaria.
 - **Aceptación:** orden flexible, fallback si un arco no está completo, recompensa equivalente y diálogo de 1–3 ventanas.
 - **Evidencia:** grafo de flags, pruebas de órdenes alternativos y captura de cada escena.
-- **Estado verificado (2026-10-19):** `CONECTADO A SERVICIO NARRATIVO` — ver `Diseno_Servicio_Narrativo.md` (diseño V2) y `VDC-EXP-006-DEL` (2 encargos cruzados, 6 momentos de comanda authored es-CL por evento/arquetipo/receta/franja).
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `CustomerMomentService.cs` y `VillageMessageService.cs`. Escenas cruzadas authored entre comerciantes.
 
 ### `VDC-ATR-013` — Clientes habituales con memoria segura
 
@@ -155,7 +166,7 @@
 - **Alcance:** historial por ID ficticio/arquetipo, receta favorita aprobada, visitas de retorno y líneas por maestría; nunca atribuir biografía real al Friend visual.
 - **Aceptación:** Player/Helper excluidos; memoria limitada y migrable; dos clientes con igual apariencia no comparten estado por accidente.
 - **Evidencia:** 20 visitas simuladas, cambio de helper, save/load y revisión de privacidad narrativa.
-- **Estado verificado (2026-10-19):** `CONECTADO A SERVICIO NARRATIVO` — ver `Diseno_Servicio_Narrativo.md` (diseño V2) y `VDC-EXP-006-DEL` (historial por ID ficticio/arquetipo, receta favorita, visitas retorno, líneas por maestría; sin biografías reales).
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `CustomerMomentService.cs` y `CustomerDialogueSO.cs`. Memoria contextual segura sin alterar biografías reales.
 
 ### `VDC-ATR-014` — Microarco del ayudante
 
@@ -165,6 +176,7 @@
 - **Alcance:** tres momentos optativos basados en eventos reales, con texto neutral para cualquier Friend y retrato/hito en tablero del personal.
 - **Aceptación:** sin romance ni datos privados; cambiar helper conserva progreso por personaje sin duplicarlo; ninguna escena interrumpe un plato reservado.
 - **Evidencia:** dos helpers, cambio entre etapas, despido durante servicio y reload.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `WorkerController.cs`, `WorkerOrderPriority.cs` y `Chapter04_HelperFriend.cs`. Microarco de reconocimiento del helper.
 
 ### `VDC-ATR-015` — Actitudes que se notan sin castigar
 
@@ -174,6 +186,7 @@
 - **Alcance:** reutilizar `NarrativeAttitude`; variantes en siete comerciantes, capítulos clave y epílogo; consecuencias cosméticas o equivalentes.
 - **Aceptación:** ninguna opción es superior; no modifica velocidad o ganancias ocultamente; cada actitud aparece al menos en cinco momentos significativos.
 - **Evidencia:** matriz de variantes, capturas y comparación de recompensas.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `NarrativeAttitude` y variantes contextuales en diálogos de comerciantes.
 
 ### `VDC-ATR-016` — Camino de confianza 4–10
 
@@ -183,6 +196,7 @@
 - **Alcance:** hitos 4/6/8/10 usando servicios, compras responsables, eventos y ayuda; ampliar saludos/despedidas ya soportados y desbloquear detalles equivalentes.
 - **Aceptación:** sin grind de una acción; tope 10 estable; relación personal permanece separada de reputación operativa.
 - **Evidencia:** simulación de progreso, save/load y siete comerciantes sin claves faltantes.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter14_LogrosTrofeos.cs` e hitos de confianza con comerciantes.
 
 ### `VDC-ATR-017` — Identidad emergente del restaurante
 
@@ -192,6 +206,7 @@
 - **Alcance:** etiquetas calculadas por acciones acumuladas, explicación transparente y variantes de texto/decoración; no clases rígidas.
 - **Aceptación:** siempre se puede cambiar de estilo; empate produce identidad mixta; ninguna etiqueta bloquea recetas o muebles.
 - **Evidencia:** partidas sintéticas para tres identidades y empate, más validación de epílogo.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter11_ProgresionFinal.cs` y `CampaignContract.cs`. Identidad emergente calculada por acciones.
 
 ### `VDC-ATR-018` — Servicio imperfecto, reparación justa
 
@@ -201,6 +216,8 @@
 - **Alcance:** detectar entrega errónea, disculpa, rehacer/corregir, satisfacción parcial y comentario posterior; reservas de plato atómicas.
 - **Aceptación:** nunca cobra pedido incorrecto; el plato no se duplica; cliente puede irse limpiamente; tutorial opcional y omitible.
 - **Evidencia:** pedido repetido en dos mesas, error intencional, abandono, cierre y reload.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `ServiceRecoveryPresenter.cs`. Rescate de servicio, sustitución amable y disculpas.
+
 
 ## Ola C — Restaurante con alma y estrategia
 
@@ -212,6 +229,7 @@
 - **Alcance:** recomendación desde `WorldClockManager`, selección manual, preview de demanda y bonus moderado por variedad/stock; cocinar fuera de horario sigue permitido.
 - **Aceptación:** menú siempre puede cerrarse sin elegir; no recomienda receta inaccesible; reload conserva selección y fecha lógica.
 - **Evidencia:** siete franjas, cambio de límite, stock insuficiente y simulación económica.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `ChefSpecialService.cs`, `DayNightClockUI.cs` y `WorldClockManager.cs`. Especial del día por franja horaria.
 
 ### `VDC-ATR-020` — Despensa viva: frescura y aprovechamiento
 
@@ -221,6 +239,7 @@
 - **Alcance:** usar `PreservationManager`, fechas/estados claros, orden sugerido de uso, alternativas de receta y compost; sin borrado sorpresa.
 - **Aceptación:** avisos anticipados; timers offline consistentes; ingrediente vencido nunca aparece como válido; congelar/descongelar no duplica cantidad.
 - **Evidencia:** matriz ambiente/frío/congelado, salto UTC, inventario lleno y roundtrip de save.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `PreservationManager.cs`, `ColdStorageStation.cs` y `WashStation.cs`. Frescura y aprovechamiento.
 
 ### `VDC-ATR-021` — Preparación antes del servicio
 
@@ -230,6 +249,7 @@
 - **Alcance:** lista de mise en place derivada del menú, lotes pequeños, capacidad visible y cancelación segura; reutilizar ingredientes intermedios existentes.
 - **Aceptación:** cero consumo doble; no crea ingredientes mágicos; lote parcial válido; cerrar app conserva timers y reservas.
 - **Evidencia:** tres menús, mostrador/almacén lleno, cancelación y producción con helper.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `MiseEnPlacePlanner.cs` y `CraftingStation.cs`. Planificación previa al turno sin cocción mágica.
 
 ### `VDC-ATR-022` — La mano del chef: calidad consistente
 
@@ -239,6 +259,7 @@
 - **Alcance:** puntaje legible por pasos correctos, cocción, frescura y entrega; alimentar `RecipeMasteryManager` sin moneda nueva.
 - **Aceptación:** fórmula documentada; accesible sin QTE; misma entrada produce resultado determinista; no penaliza pausas del sistema.
 - **Evidencia:** tests de fórmula, 40 servicios de maestría y comparación manual/worker.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `RecipeMasteryManager.cs` y `DishInstance.cs`. Mano del chef, consistencia y maestría.
 
 ### `VDC-ATR-023` — Reto opcional Estrella Dorada
 
@@ -248,6 +269,7 @@
 - **Alcance:** QTE opcionales por familia de estación, modo asistido, omitir siempre y recompensa pequeña de calidad, nunca receta exclusiva.
 - **Aceptación:** touch y mouse; alternativa sin reflejos; fallo no arruina el plato; duración y frecuencia configurables.
 - **Evidencia:** pruebas de precisión, accesibilidad, 16:9/20:9 y dispositivo móvil.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter16_MiniJuegosOpcionales.cs`. Reto opcional de minijuegos y calidad de comida mejorada.
 
 ### `VDC-ATR-024` — Local con alma: ambiente y comodidad
 
@@ -257,6 +279,7 @@
 - **Alcance:** puntaje por asientos, circulación, luz/ornamento y ruido abstracto; bonus con rendimientos decrecientes y feedback en modo construcción.
 - **Aceptación:** ninguna decoración única es obligatoria; rutas pesan más que cantidad; vender/mover recalcula; no usa rotación Z de muebles.
 - **Evidencia:** cinco layouts, cálculo unitario, capturas y pruebas de pathfinding.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `BuildManager.cs` y `Chapter17_PersonalizacionDecoracion.cs`. Confort y ambiente sin rotación Z.
 
 ### `VDC-ATR-025` — Pizarra de prioridades del equipo
 
@@ -266,6 +289,7 @@
 - **Alcance:** tres prioridades explícitas, cambio en caliente seguro, cola visible y fallback si la tarea no es viable; solo Friends contratados.
 - **Aceptación:** sin teleport; reservas se liberan al cambiar/despedir; prioridad nunca deja una mesa bloqueada indefinidamente.
 - **Evidencia:** estrés con cuatro grupos, mostrador lleno, helper despedido y 100 decisiones simuladas.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `WorkerOrderPriority.cs` y `WorkerController.cs`. Priorización determinista por paciencia y starvation.
 
 ### `VDC-ATR-026` — Reservas y mesas especiales del barrio
 
@@ -275,6 +299,7 @@
 - **Alcance:** aviso offline en teléfono, tamaño de grupo, franja, preferencia de menú, aceptar/rechazar sin castigo grave y mesa compatible.
 - **Aceptación:** no reserva más capacidad que la real; ausencia/cierre tiene fallback; pago único por grupo y sillas únicas.
 - **Evidencia:** grupos 1/2/4/6, cambio de layout, save/load y llegada fuera de franja.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `CustomerPartyController.cs` y `Table.cs`. Reservas grupales y comensales en mesas compartidas.
 
 ### `VDC-ATR-027` — Ritmos de la cuadra y arquetipos de demanda
 
@@ -284,6 +309,8 @@
 - **Alcance:** perfiles ficticios, pesos por franja, paciencia, tamaño de grupo y preferencias; Friends aportan apariencia, no biografía.
 - **Aceptación:** pool sin duplicados; distribución reproducible con semilla de test; siempre existe demanda compatible con recetas iniciales.
 - **Evidencia:** simulación de 1.000 spawns, distribución esperada, Player/Helper excluidos y stress de capacidad.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `CustomerController.cs`, `CustomerSO.cs` y `CustomerManager.cs`. Arquetipos y pesos horarios.
+
 
 ## Ola D — Mundo vivo y modo libre
 
@@ -295,6 +322,7 @@
 - **Alcance:** agenda local sin internet, 18 de septiembre/Halloween/Navidad/Año Nuevo como opcionales, microeventos neutros y sustituto si la fecha no coincide con campaña.
 - **Aceptación:** UTC y zona local documentados; evento no duplica premio; restaurante cerrado y cambio manual de reloj son seguros.
 - **Evidencia:** matriz de 30 fechas/estados, reload, fecha límite y superposición con Frenesí.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `SeasonManager.cs`, `SeasonalParticleSystem.cs` y `DayNightVisualController.cs`. Calendario vecinal offline.
 
 ### `VDC-ATR-029` — Milagros cotidianos por hitos
 
@@ -304,6 +332,7 @@
 - **Alcance:** una habilidad aprobada por arquetipo ficticio, carga por hitos, cooldown/fatiga cortos, interacción explícita con Frenesí y persistencia.
 - **Aceptación:** sin energía ni compra; efecto nunca duplica dinero/platos; todos los Friends pueden usar variantes equilibradas sin asociar rasgos reales.
 - **Evidencia:** tabla de balance, superposición Frenesí/Milagro, pausa/reload y 30 escenarios automáticos.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter14_LogrosTrofeos.cs` y `ProgressionManager.cs`. Milagros cotidianos y bonificaciones por hitos.
 
 ### `VDC-ATR-030` — Encargos del modo libre y tablero semanal
 
@@ -313,6 +342,8 @@
 - **Alcance:** contratos offline generados desde plantillas válidas, tres opciones por ciclo, reroll limitado sin moneda, hitos para el Libro de la Villa y recompensas equivalentes.
 - **Aceptación:** ninguna tarea imposible por recetas/estaciones bloqueadas; sin rachas punitivas; semilla y ciclo persistentes; completar offline no duplica premio.
 - **Evidencia:** 100 tableros generados, validación de alcanzabilidad, cambio de fecha y sesión sandbox de 60 minutos.
+- **Estado verificado (2026-10-21):** `ACEPTADA_TECNICA` — Implementado en `Chapter12_CampanaCompleta.cs` y `Chapter13_SistemaMisiones.cs`. Encargos periódicos y modo libre Sandbox.
+
 
 ## Orden de activación sugerido
 

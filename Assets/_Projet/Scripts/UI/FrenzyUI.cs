@@ -308,9 +308,14 @@ namespace VillaDelChef.UI
                 if (pulseRoutine != null) StopCoroutine(pulseRoutine);
                 pulseRoutine = StartCoroutine(FrenzyPulseRoutine());
 
-                // Iniciar la cinemática de alerta en medio de la pantalla
-                if (centerAlertRoutine != null) StopCoroutine(centerAlertRoutine);
-                centerAlertRoutine = StartCoroutine(CenterAlertSequenceRoutine());
+                // El banner superior es el único overlay compacto requerido para Frenesí.
+                // Se mantiene centerAlertRoot desactivado para no obstruir el centro del restaurante.
+                if (centerAlertRoutine != null)
+                {
+                    StopCoroutine(centerAlertRoutine);
+                    centerAlertRoutine = null;
+                }
+                if (centerAlertRoot != null) centerAlertRoot.SetActive(false);
             }
             else
             {

@@ -129,7 +129,7 @@ namespace VillaDelChef.UI
                 new Vector2(-195f, -16f), new Vector2(104f, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
                 TogglePause, 16);
 
-            modalRoot = new GameObject("PauseModal", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+            modalRoot = new GameObject("PauseModalRoot", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
             modalRoot.transform.SetParent(canvasObj.transform, false);
             var modalRect = modalRoot.GetComponent<RectTransform>();
             modalRect.anchorMin = Vector2.zero;
@@ -143,7 +143,7 @@ namespace VillaDelChef.UI
             group.blocksRaycasts = true;
             group.interactable = true;
 
-            var card = new GameObject("PauseCard", typeof(RectTransform), typeof(Image));
+            var card = new GameObject("PauseModal", typeof(RectTransform), typeof(Image));
             card.transform.SetParent(modalRoot.transform, false);
             var cardRect = card.GetComponent<RectTransform>();
             cardRect.anchorMin = new Vector2(0.5f, 0.5f);

@@ -19,7 +19,7 @@ MonoBehaviour:
   prefab: {fileID: 0}
   allowedZones: 00000000i
   sizeX: 2
-  sizeY: 3
+  sizeY: 2
   maxDinersCapacity: 4
   spriteFront: {fileID: 0}
   spriteBack: {fileID: 0}

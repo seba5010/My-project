@@ -78,6 +78,52 @@ namespace VillaDelChef.Core
                 chaptersGO.AddComponent<VillaDelChef.Narrative.Chapters.ChaptersInitializer>();
                 DontDestroyOnLoad(chaptersGO);
             }
+
+            // Servicios Narrativos y Memoria (VDC-ATR-011, VDC-ATR-012, VDC-ATR-013)
+            if (FindAnyObjectByType<VillaDelChef.Narrative.NotebookService>() == null)
+            {
+                var nbGO = new GameObject("NotebookService");
+                nbGO.AddComponent<VillaDelChef.Narrative.NotebookService>();
+                DontDestroyOnLoad(nbGO);
+            }
+            if (FindAnyObjectByType<VillaDelChef.Narrative.CustomerMomentService>() == null)
+            {
+                var cmGO = new GameObject("CustomerMomentService");
+                cmGO.AddComponent<VillaDelChef.Narrative.CustomerMomentService>();
+                DontDestroyOnLoad(cmGO);
+            }
+            if (FindAnyObjectByType<VillaDelChef.Narrative.AlbumService>() == null)
+            {
+                var alGO = new GameObject("AlbumService");
+                alGO.AddComponent<VillaDelChef.Narrative.AlbumService>();
+                DontDestroyOnLoad(alGO);
+            }
+            if (FindAnyObjectByType<VillaDelChef.Narrative.VillageMessageService>() == null)
+            {
+                var vmGO = new GameObject("VillageMessageService");
+                vmGO.AddComponent<VillaDelChef.Narrative.VillageMessageService>();
+                DontDestroyOnLoad(vmGO);
+            }
+
+            // Servicios Culinarios, Operacionales y Temporadas (VDC-ATR-019, VDC-ATR-021, VDC-ATR-028)
+            if (FindAnyObjectByType<VillaDelChef.Restaurant.ChefSpecialService>() == null)
+            {
+                var csGO = new GameObject("ChefSpecialService");
+                csGO.AddComponent<VillaDelChef.Restaurant.ChefSpecialService>();
+                DontDestroyOnLoad(csGO);
+            }
+            if (FindAnyObjectByType<VillaDelChef.Cooking.MiseEnPlacePlanner>() == null)
+            {
+                var mepGO = new GameObject("MiseEnPlacePlanner");
+                mepGO.AddComponent<VillaDelChef.Cooking.MiseEnPlacePlanner>();
+                DontDestroyOnLoad(mepGO);
+            }
+            if (FindAnyObjectByType<VillaDelChef.Managers.SeasonManager>() == null)
+            {
+                var smGO = new GameObject("SeasonManager");
+                smGO.AddComponent<VillaDelChef.Managers.SeasonManager>();
+                DontDestroyOnLoad(smGO);
+            }
         }
 
         private void EnsureCoreManagers()
@@ -869,7 +915,7 @@ namespace VillaDelChef.Core
 
         private void RegisterExistingSceneObjects()
         {
-            // 1. Cooking Stations (incluye MicrowaveStation)
+            // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
             var stations = FindObjectsByType<CookingStation>();
             foreach (var st in stations)
             {
@@ -878,6 +924,15 @@ namespace VillaDelChef.Core
                     if (st.furnitureData == null)
                     {
                         st.furnitureData = BuildManager.ResolveMissingFurnitureData(st);
+                    }
+                    if (st.furnitureData != null)
+                    {
+                        st.furnitureData.sizeX = 2;
+                        st.furnitureData.sizeY = 2;
+                    }
+                    if (st.name.Contains("Preparación") || st.name.Contains("Preparacion"))
+                    {
+                        st.name = "Mesa de Preparacion";
                     }
                     st.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(st))
@@ -897,6 +952,19 @@ namespace VillaDelChef.Core
                     {
                         cs.furnitureData = BuildManager.ResolveMissingFurnitureData(cs);
                     }
+                    if (cs.furnitureData != null)
+                    {
+                        cs.furnitureData.sizeX = 2;
+                        cs.furnitureData.sizeY = 2;
+                    }
+                    var cStation = cs.GetComponent<CookingStation>();
+                    if (cStation == null)
+                    {
+                        cStation = cs.gameObject.AddComponent<CookingStation>();
+                        cStation.stationType = StationType.Refrigerador;
+                        cStation.furnitureData = cs.furnitureData;
+                        cStation.gridPosition = cs.gridPosition;
+                    }
                     cs.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(cs))
                     {
@@ -914,6 +982,19 @@ namespace VillaDelChef.Core
                     if (ws.furnitureData == null)
                     {
                         ws.furnitureData = BuildManager.ResolveMissingFurnitureData(ws);
+                    }
+                    if (ws.furnitureData != null)
+                    {
+                        ws.furnitureData.sizeX = 2;
+                        ws.furnitureData.sizeY = 2;
+                    }
+                    var wStation = ws.GetComponent<CookingStation>();
+                    if (wStation == null)
+                    {
+                        wStation = ws.gameObject.AddComponent<CookingStation>();
+                        wStation.stationType = StationType.Fregadero;
+                        wStation.furnitureData = ws.furnitureData;
+                        wStation.gridPosition = ws.gridPosition;
                     }
                     ws.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(ws))
@@ -934,12 +1015,33 @@ namespace VillaDelChef.Core
                 }
             }
 
-            // 3. Dining Tables and Chairs
+            // 3. Dining Tables and Chairs (Garantizar 4 mesas distintas con prefijo canónico Table_)
             var tables = FindObjectsByType<Table>();
-            foreach (var t in tables)
+            var tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
+            var tableRoundSO = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tableSO;
+            var tableBistroSO = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tableSO;
+            var tableWhiteSO = Resources.Load<FurnitureSO>("Furniture/table_dining_white") ?? tableSO;
+            FurnitureSO[] distinctSOs = new FurnitureSO[] { tableSO, tableRoundSO, tableBistroSO, tableWhiteSO };
+
+            for (int tIdx = 0; tIdx < tables.Length; tIdx++)
             {
+                var t = tables[tIdx];
                 if (t != null)
                 {
+                    if (!t.name.StartsWith("Table_", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        t.name = $"Table_{t.gridPosition.x}_{t.gridPosition.y}";
+                    }
+                    if (tIdx < distinctSOs.Length && distinctSOs[tIdx] != null)
+                    {
+                        t.furnitureData = distinctSOs[tIdx];
+                        var sr = t.GetComponent<SpriteRenderer>();
+                        if (sr != null && distinctSOs[tIdx].shopIcon != null)
+                        {
+                            sr.sprite = distinctSOs[tIdx].shopIcon;
+                        }
+                    }
+
                     // Corrección defensiva: Table_10_12 debe residir en el comedor (-5, 1, 0), nunca en la cocina
                     if (t.name == "Table_10_12" && t.transform.position.y < -4f)
                     {
@@ -968,6 +1070,19 @@ namespace VillaDelChef.Core
                         }
                     }
                 }
+            }
+
+            // Pizarra Especial del Día / Mise en place
+            if (GameObject.Find("Blackboard_ChefSpecial") == null)
+            {
+                var bb = new GameObject("Blackboard_ChefSpecial");
+                bb.transform.position = new Vector3(14f, 6.2f, 0f);
+                var sr = bb.AddComponent<SpriteRenderer>();
+                sr.sprite = Resources.Load<Sprite>("Exterior/sign_stall_wood") ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+                sr.sortingOrder = 5;
+                var col = bb.AddComponent<BoxCollider2D>();
+                col.isTrigger = true;
+                col.size = new Vector2(1.5f, 1.5f);
             }
 
             // 4. Crop Plots

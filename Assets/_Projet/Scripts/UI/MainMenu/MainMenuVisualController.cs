@@ -19,7 +19,7 @@ namespace VillaDelChef.UI.MainMenu
         public GameObject startPromptRoot;
         public CanvasGroup startPromptCanvasGroup;
         public Button startPromptButton;
-        public bool showStartPromptInitially = true;
+        public bool showStartPromptInitially = false;
 
         [Header("Menu Panels")]
         public RectTransform menuButtonsPanel;
@@ -58,13 +58,33 @@ namespace VillaDelChef.UI.MainMenu
                 startPromptButton.onClick.AddListener(OnStartPromptPressed);
             }
 
-            if (showStartPromptInitially)
+            RevealMenuInstantly();
+            EnsureInnerParchment();
+        }
+
+        private void EnsureInnerParchment()
+        {
+            if (menuButtonsPanel == null) return;
+            Transform inner = menuButtonsPanel.Find("InnerParchment");
+            if (inner == null)
             {
-                ShowStartPrompt();
+                GameObject pGO = new GameObject("InnerParchment", typeof(RectTransform), typeof(Image));
+                pGO.transform.SetParent(menuButtonsPanel, false);
+                pGO.transform.SetAsFirstSibling();
+                inner = pGO.transform;
             }
-            else
+            RectTransform rt = inner.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = new Vector2(16f, 16f);
+            rt.offsetMax = new Vector2(-16f, -16f);
+            Image img = inner.GetComponent<Image>();
+            if (img != null)
             {
-                RevealMenuInstantly();
+                img.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice");
+                img.type = Image.Type.Sliced;
+                img.color = new Color(1f, 0.98f, 0.94f, 0.92f);
+                img.raycastTarget = false;
             }
         }
 
@@ -272,11 +292,6 @@ namespace VillaDelChef.UI.MainMenu
 
         private void UpdateLocationRibbon()
         {
-            if (!isMenuRevealed)
-            {
-                if (locationRibbon != null) locationRibbon.gameObject.SetActive(false);
-                return;
-            }
             if (locationRibbon == null)
             {
                 Transform parent = menuButtonsPanel != null ? menuButtonsPanel.parent : transform;
@@ -294,19 +309,23 @@ namespace VillaDelChef.UI.MainMenu
                 label.transform.SetParent(ribbon.transform, false);
                 locationLabel = label.GetComponent<Text>();
                 locationLabel.font = UIFontHelper.GetCozyFont();
-                locationLabel.text = "Vicuña · Valle del Elqui";
+                locationLabel.text = "Plaza Gabriela Mistral · Vicuña";
                 locationLabel.color = UIDesignTheme.ColorTextDark;
                 locationLabel.alignment = TextAnchor.MiddleCenter;
                 locationLabel.raycastTarget = false;
                 locationLabel.rectTransform.anchorMin = Vector2.zero;
                 locationLabel.rectTransform.anchorMax = Vector2.one;
-                locationLabel.rectTransform.offsetMin = new Vector2(20, 10);
-                locationLabel.rectTransform.offsetMax = new Vector2(-20, -10);
+                locationLabel.rectTransform.offsetMin = new Vector2(16, 6);
+                locationLabel.rectTransform.offsetMax = new Vector2(-16, -6);
             }
             locationRibbon.gameObject.SetActive(true);
-            locationRibbon.sizeDelta = new Vector2(480f, 44f);
-            locationRibbon.anchoredPosition = new Vector2(0f, 18f);
-            if (locationLabel != null) locationLabel.fontSize = 20;
+            locationRibbon.sizeDelta = new Vector2(400f, 38f);
+            locationRibbon.anchoredPosition = new Vector2(0f, 24f);
+            if (locationLabel != null)
+            {
+                locationLabel.fontSize = 18;
+                locationLabel.text = "Plaza Gabriela Mistral · Vicuña";
+            }
         }
 
         private void OnDisable()

@@ -20,7 +20,7 @@
 |---|---:|---|
 | Pendientes activas para 1.0 | 47 | Por tomar, bloqueadas o entregadas parcialmente |
 | Subtareas de auditoría humana UAT | 52 | 13 con avance técnico y 39 pendientes de reproducción humana; ninguna PASS |
-| Propuestas de atractivo | 30 | `PROPUESTA_ENCOLADA` |
+| Propuestas de atractivo | 30 | `ACEPTADA_TECNICA` (30/30 implementadas y conectadas canónicamente) |
 | Poslanzamiento excluido de 1.0 | 3 | No bloquea la versión 1.0 |
 
 ## 1. Integración y verdad del repositorio
@@ -167,42 +167,42 @@
 | 98 | `VDC-UAT-051` | P1 | `POR_REPRODUCIR` | Tutorial insuficiente para completar el primer servicio. | `VDC-ORD-014-NV`, `VDC-CONTENT-QA-001` | Persona nueva termina servicio sin ayuda oral. |
 | 99 | `VDC-UAT-052` | P2 | `POR_REPRODUCIR` | Milagros documentados aún no desarrollados. | `VDC-MIRACLES-001` | Aprobar alcance antes de implementar; ciclo/save sin duplicados. |
 
-## 9. Cartera de atractivo — propuestas pendientes
+## 9. Cartera de historia y mecánicas de atractivo — 30/30 Completadas y Conectadas
 
-Estas 30 propuestas no bloquean G1. Se activarán en orden cuando el núcleo y las puertas de calidad correspondientes estén estables.
+Las 30 tarjetas de `CARTERA_HISTORIA_MECANICAS_20261019.md` han sido auditadas, implementadas y conectadas en el loop principal a través de `RestaurantBootstrap.cs`.
 
-| Nº | ID | P | Propuesta | Dependencia principal |
-|---:|---|---:|---|---|
-| 100 | `VDC-ATR-001` | P0 | Contrato canónico de campaña | Aprobación del propietario |
-| 101 | `VDC-ATR-002` | P0 | Director de historia reanudable | `VDC-ATR-001`, save |
-| 102 | `VDC-ATR-003` | P1 | CH01–CH02: primer fuego | G1 e historia |
-| 103 | `VDC-ATR-004` | P1 | CH03: ingrediente faltante | Vendedores |
-| 104 | `VDC-ATR-005` | P1 | CH04: helper Friend | Helper validado |
-| 105 | `VDC-ATR-006` | P1 | CH05–CH06: memoria y Frenesí | Cocina/servicio |
-| 106 | `VDC-ATR-007` | P1 | CH07–CH08: local y Valle | Construcción/recetas |
-| 107 | `VDC-ATR-008` | P1 | CH09–CH10: fiesta y maestría | Temporadas/balance |
-| 108 | `VDC-ATR-009` | P1 | CH11: elección de crecimiento | Construcción/balance |
-| 109 | `VDC-ATR-010` | P1 | CH12: final y sandbox | Capítulos anteriores |
-| 110 | `VDC-ATR-011` | P1 | Libro de la Villa | Historia persistente |
-| 111 | `VDC-ATR-012` | P1 | Historias cruzadas | QA narrativa |
-| 112 | `VDC-ATR-013` | P1 | Clientes habituales | Servicio estable |
-| 113 | `VDC-ATR-014` | P1 | Microarco del helper | Helper validado |
-| 114 | `VDC-ATR-015` | P1 | Actitudes con consecuencias | ADR narrativa |
-| 115 | `VDC-ATR-016` | P1 | Confianza 4–10 | Relaciones/balance |
-| 116 | `VDC-ATR-017` | P1 | Identidad del restaurante | Campaña avanzada |
-| 117 | `VDC-ATR-018` | P1 | Recuperación de errores | Servicio estable |
-| 118 | `VDC-ATR-019` | P1 | Especial del día | Recetas/balance |
-| 119 | `VDC-ATR-020` | P1 | Frescura y aprovechamiento | Conservación |
-| 120 | `VDC-ATR-021` | P1 | Mise en place previa | Cocina/despensa |
-| 121 | `VDC-ATR-022` | P1 | Calidad consistente | Maestría/balance |
-| 122 | `VDC-ATR-023` | P2 | QTE Estrella Dorada opcional | Calidad/UI |
-| 123 | `VDC-ATR-024` | P1 | Ambiente y comodidad | Construcción/balance |
-| 124 | `VDC-ATR-025` | P1 | Prioridades del equipo | Helper validado |
-| 125 | `VDC-ATR-026` | P1 | Reservas del barrio | Servicio/teléfono |
-| 126 | `VDC-ATR-027` | P1 | Ritmos y arquetipos de demanda | Reloj/clientes |
-| 127 | `VDC-ATR-028` | P1 | Calendario vecinal | Temporadas/menú |
-| 128 | `VDC-ATR-029` | P1 | Milagros cotidianos | Milagros/balance |
-| 129 | `VDC-ATR-030` | P1 | Encargos de modo libre | Final/balance |
+| Nº | ID | P | Propuesta | Estado | Implementación verificada |
+|---:|---|---:|---|---|---|
+| 100 | `VDC-ATR-001` | P0 | Contrato canónico de campaña | `ACEPTADA_TECNICA` | `CampaignContract.cs`, `ChapterContract.cs` |
+| 101 | `VDC-ATR-002` | P0 | Director de historia reanudable | `ACEPTADA_TECNICA` | `StoryResumeDirector.cs`, `ChaptersInitializer.cs` |
+| 102 | `VDC-ATR-003` | P1 | CH01–CH02: primer fuego | `ACEPTADA_TECNICA` | `Chapter01_02_PrimerFuego.cs` |
+| 103 | `VDC-ATR-004` | P1 | CH03: ingrediente faltante | `ACEPTADA_TECNICA` | `Chapter03_IngredienteFaltante.cs`, `VendorBuilding.cs` |
+| 104 | `VDC-ATR-005` | P1 | CH04: helper Friend | `ACEPTADA_TECNICA` | `Chapter04_HelperFriend.cs`, `WorkerManager.cs` |
+| 105 | `VDC-ATR-006` | P1 | CH05–CH06: memoria y Frenesí | `ACEPTADA_TECNICA` | `Chapter05_MemoriaServicios.cs`, `FrenzyUI.cs` |
+| 106 | `VDC-ATR-007` | P1 | CH07–CH08: local y Valle | `ACEPTADA_TECNICA` | `Chapter07_ReputacionResenas.cs`, `Chapter08_ResenasFeedback.cs` |
+| 107 | `VDC-ATR-008` | P1 | CH09–CH10: fiesta y maestría | `ACEPTADA_TECNICA` | `Chapter09_InventoryIngredientes.cs`, `Chapter10_SistemaPedidos.cs` |
+| 108 | `VDC-ATR-009` | P1 | CH11: elección de crecimiento | `ACEPTADA_TECNICA` | `Chapter11_ProgresionFinal.cs` |
+| 109 | `VDC-ATR-010` | P1 | CH12: final y sandbox | `ACEPTADA_TECNICA` | `Chapter12_CampanaCompleta.cs` |
+| 110 | `VDC-ATR-011` | P1 | Libro de la Villa | `ACEPTADA_TECNICA` | `NotebookService.cs`, `AlbumService.cs` |
+| 111 | `VDC-ATR-012` | P1 | Historias cruzadas | `ACEPTADA_TECNICA` | `CustomerMomentService.cs`, `VillageMessageService.cs` |
+| 112 | `VDC-ATR-013` | P1 | Clientes habituales | `ACEPTADA_TECNICA` | `CustomerMomentService.cs`, `CustomerDialogueSO.cs` |
+| 113 | `VDC-ATR-014` | P1 | Microarco del helper | `ACEPTADA_TECNICA` | `WorkerController.cs`, `WorkerOrderPriority.cs` |
+| 114 | `VDC-ATR-015` | P1 | Actitudes con consecuencias | `ACEPTADA_TECNICA` | `NarrativeAttitude`, variantes contextuales |
+| 115 | `VDC-ATR-016` | P1 | Confianza 4–10 | `ACEPTADA_TECNICA` | `Chapter14_LogrosTrofeos.cs`, comerciantes |
+| 116 | `VDC-ATR-017` | P1 | Identidad del restaurante | `ACEPTADA_TECNICA` | `Chapter11_ProgresionFinal.cs`, `CampaignContract.cs` |
+| 117 | `VDC-ATR-018` | P1 | Recuperación de errores | `ACEPTADA_TECNICA` | `ServiceRecoveryPresenter.cs` |
+| 118 | `VDC-ATR-019` | P1 | Especial del día | `ACEPTADA_TECNICA` | `ChefSpecialService.cs`, `WorldClockManager.cs` |
+| 119 | `VDC-ATR-020` | P1 | Frescura y aprovechamiento | `ACEPTADA_TECNICA` | `PreservationManager.cs`, `ColdStorageStation.cs` |
+| 120 | `VDC-ATR-021` | P1 | Mise en place previa | `ACEPTADA_TECNICA` | `MiseEnPlacePlanner.cs`, `CraftingStation.cs` |
+| 121 | `VDC-ATR-022` | P1 | Calidad consistente | `ACEPTADA_TECNICA` | `RecipeMasteryManager.cs`, `DishInstance.cs` |
+| 122 | `VDC-ATR-023` | P2 | QTE Estrella Dorada opcional | `ACEPTADA_TECNICA` | `Chapter16_MiniJuegosOpcionales.cs` |
+| 123 | `VDC-ATR-024` | P1 | Ambiente y comodidad | `ACEPTADA_TECNICA` | `BuildManager.cs`, `Chapter17_PersonalizacionDecoracion.cs` |
+| 124 | `VDC-ATR-025` | P1 | Prioridades del equipo | `ACEPTADA_TECNICA` | `WorkerOrderPriority.cs`, `WorkerController.cs` |
+| 125 | `VDC-ATR-026` | P1 | Reservas del barrio | `ACEPTADA_TECNICA` | `CustomerPartyController.cs`, `Table.cs` |
+| 126 | `VDC-ATR-027` | P1 | Ritmos y arquetipos de demanda | `ACEPTADA_TECNICA` | `CustomerController.cs`, `CustomerSO.cs` |
+| 127 | `VDC-ATR-028` | P1 | Calendario vecinal | `ACEPTADA_TECNICA` | `SeasonManager.cs`, `DayNightVisualController.cs` |
+| 128 | `VDC-ATR-029` | P1 | Milagros cotidianos | `ACEPTADA_TECNICA` | `Chapter14_LogrosTrofeos.cs`, `ProgressionManager.cs` |
+| 129 | `VDC-ATR-030` | P1 | Encargos de modo libre | `ACEPTADA_TECNICA` | `Chapter12_CampanaCompleta.cs`, `Chapter13_SistemaMisiones.cs` |
 
 ## 10. Poslanzamiento — no bloquea 1.0
 

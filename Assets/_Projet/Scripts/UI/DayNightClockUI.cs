@@ -188,31 +188,16 @@ namespace VillaDelChef.UI
         public void EnsureLayoutIntegrity()
         {
             EnsureCorrectParent();
-            if (IsResponsiveLayoutManaged) return;
 
             RectTransform rt = GetComponent<RectTransform>();
             if (rt == null) rt = gameObject.AddComponent<RectTransform>();
 
-            bool inTopBar = transform.parent != null && transform.parent.name == "TopBar";
-
-            if (inTopBar)
-            {
-                // Anclado a la derecha de la barra superior (TopBar), centrado verticalmente
-                rt.anchorMin = new Vector2(1f, 0.5f);
-                rt.anchorMax = new Vector2(1f, 0.5f);
-                rt.pivot = new Vector2(1f, 0.5f);
-                rt.anchoredPosition = new Vector2(-16f, 0f);
-                rt.sizeDelta = new Vector2(165f, 44f);
-            }
-            else
-            {
-                // Fallback: Esquina superior derecha de pantalla con margen de seguridad
-                rt.anchorMin = new Vector2(1f, 1f);
-                rt.anchorMax = new Vector2(1f, 1f);
-                rt.pivot = new Vector2(1f, 1f);
-                rt.anchoredPosition = new Vector2(-16f, -16f);
-                rt.sizeDelta = new Vector2(165f, 44f);
-            }
+            // Anclaje estandarizado esquina superior derecha
+            rt.anchorMin = new Vector2(1f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-16f, -16f);
+            rt.sizeDelta = new Vector2(165f, 44f);
 
             clockBadgeBg = GetComponent<Image>();
             if (clockBadgeBg == null) clockBadgeBg = gameObject.AddComponent<Image>();

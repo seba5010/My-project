@@ -65,12 +65,20 @@ namespace VillaDelChef.Restaurant
 
         private void Start()
         {
+            if (!gameObject.name.StartsWith("Table_", System.StringComparison.OrdinalIgnoreCase))
+            {
+                gameObject.name = $"Table_{gridPosition.x}_{gridPosition.y}";
+            }
             AutoDetectAdjacentChairs();
         }
 
         public override void Setup(FurnitureSO data, Vector2Int pos, int rotation = 0)
         {
             base.Setup(data, pos, rotation);
+            if (!gameObject.name.StartsWith("Table_", System.StringComparison.OrdinalIgnoreCase))
+            {
+                gameObject.name = $"Table_{pos.x}_{pos.y}";
+            }
             AutoDetectAdjacentChairs();
         }
 

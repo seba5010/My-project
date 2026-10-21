@@ -110,7 +110,7 @@ namespace VillaDelChef.UI
             }
 
             // 1. Marco exterior de madera 9-slice
-            Sprite woodSprite = Resources.Load<Sprite>("UI/ui_wood_panel_9slice");
+            Sprite woodSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice") ?? Resources.Load<Sprite>("UI/ui_wood_panel_9slice");
 #if UNITY_EDITOR
             if (woodSprite == null) woodSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_wood_panel_9slice.png");
 #endif
@@ -143,7 +143,7 @@ namespace VillaDelChef.UI
             parchRT.offsetMax = new Vector2(-10f, -10f);
 
             innerParchment = parchTr.GetComponent<Image>();
-            Sprite parchSprite = Resources.Load<Sprite>("UI/ui_parchment_9slice");
+            Sprite parchSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") ?? Resources.Load<Sprite>("UI/ui_parchment_9slice");
 #if UNITY_EDITOR
             if (parchSprite == null) parchSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_parchment_9slice.png");
 #endif
@@ -175,7 +175,7 @@ namespace VillaDelChef.UI
 
             avatarImage = avTr.GetComponent<Image>();
             avatarImage.preserveAspect = true;
-            Sprite chefSprite = Resources.Load<Sprite>("Characters/Player/chef_mentor_portrait");
+            Sprite chefSprite = Resources.Load<Sprite>("UI/chef_mentor_portrait") ?? Resources.Load<Sprite>("Characters/Player/chef_mentor_portrait");
 #if UNITY_EDITOR
             if (chefSprite == null) chefSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_mentor_portrait.png");
             if (chefSprite == null) chefSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_player.png");
@@ -198,7 +198,7 @@ namespace VillaDelChef.UI
             spkRT.anchoredPosition = new Vector2(124f, -16f);
             spkRT.sizeDelta = new Vector2(340f, 26f);
             speakerNameText.text = "👨‍🍳 Chef Don Mateo (Mentor)";
-            UIFontHelper.ApplyCozyStyle(speakerNameText, 17, new Color(0.48f, 0.22f, 0.08f), true);
+            UIFontHelper.ApplyCozyStyle(speakerNameText, 18, new Color(0.18f, 0.08f, 0.03f), true);
 
             // 5. Etiqueta del Paso Actual (Step Badge)
             Transform stepTr = panelRoot.transform.Find("StepBadge");
@@ -216,7 +216,7 @@ namespace VillaDelChef.UI
             stepRT.anchoredPosition = new Vector2(480f, -16f);
             stepRT.sizeDelta = new Vector2(250f, 24f);
             stepBadgeText.alignment = TextAnchor.MiddleRight;
-            UIFontHelper.ApplyCozyStyle(stepBadgeText, 13, new Color(0.72f, 0.45f, 0.15f), false);
+            UIFontHelper.ApplyCozyStyle(stepBadgeText, 14, new Color(0.50f, 0.22f, 0.05f), true);
 
             // 6. Texto de Instrucción / Diálogo Principal
             Transform insTr = panelRoot.transform.Find("Instruction");
@@ -234,10 +234,10 @@ namespace VillaDelChef.UI
             insRT.offsetMin = new Vector2(124f, 16f);
             insRT.offsetMax = new Vector2(-170f, -44f);
             instructionText.lineSpacing = 1.15f;
-            UIFontHelper.ApplyCozyStyle(instructionText, 15, new Color(0.18f, 0.12f, 0.08f), false);
+            UIFontHelper.ApplyCozyStyle(instructionText, 16, new Color(0.10f, 0.06f, 0.02f), false);
 
             // 7. Botón Siguiente (Next Button)
-            Sprite btnPrimarySprite = Resources.Load<Sprite>("UI/ui_button_primary_9slice");
+            Sprite btnPrimarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") ?? Resources.Load<Sprite>("UI/ui_button_primary_9slice");
 #if UNITY_EDITOR
             if (btnPrimarySprite == null) btnPrimarySprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_button_primary_9slice.png");
 #endif
@@ -302,7 +302,7 @@ namespace VillaDelChef.UI
             }
             skipButton = skipTr.GetComponent<Button>();
             Image skipImg = skipTr.GetComponent<Image>();
-            Sprite btnSecSprite = Resources.Load<Sprite>("UI/ui_button_secondary_9slice");
+            Sprite btnSecSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") ?? Resources.Load<Sprite>("UI/ui_button_secondary_9slice");
 #if UNITY_EDITOR
             if (btnSecSprite == null) btnSecSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_button_secondary_9slice.png");
 #endif

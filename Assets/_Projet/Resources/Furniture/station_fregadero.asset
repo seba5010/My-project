@@ -18,7 +18,7 @@ MonoBehaviour:
   shopIcon: {fileID: 21300000, guid: 7c225309033b02b4bbf5d9c88f80144a, type: 3}
   prefab: {fileID: 0}
   allowedZones: 00000000i
-  sizeX: 3
+  sizeX: 2
   sizeY: 2
   maxDinersCapacity: 4
   spriteFront: {fileID: 0}

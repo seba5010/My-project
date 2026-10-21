@@ -295,7 +295,7 @@ namespace VillaDelChef.UI
                 }
                 if (statusBarClock != null)
                 {
-                    statusBarClock.text = DateTime.Now.ToString("HH:mm");
+                    statusBarClock.text = WorldClockManager.Instance != null ? WorldClockManager.Instance.GetFormattedTimeString() : DateTime.Now.ToString("HH:mm");
                 }
             }
         }
@@ -579,7 +579,8 @@ namespace VillaDelChef.UI
             signal.rectTransform.offsetMin = new Vector2(16, 0);
             signal.rectTransform.offsetMax = Vector2.zero;
 
-            statusBarClock = AddLabel(statusBar, DateTime.Now.ToString("HH:mm"), 16, TextAnchor.MiddleCenter, DarkText, true, 28);
+            string initialClock = WorldClockManager.Instance != null ? WorldClockManager.Instance.GetFormattedTimeString() : DateTime.Now.ToString("HH:mm");
+            statusBarClock = AddLabel(statusBar, initialClock, 16, TextAnchor.MiddleCenter, DarkText, true, 28);
             statusBarClock.rectTransform.anchorMin = new Vector2(0.35f, 0);
             statusBarClock.rectTransform.anchorMax = new Vector2(0.65f, 1);
             statusBarClock.rectTransform.offsetMin = statusBarClock.rectTransform.offsetMax = Vector2.zero;

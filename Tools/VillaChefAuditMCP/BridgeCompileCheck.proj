@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>9.0</LangVersion>
+    <LanguageTargets>$(MSBuildToolsPath)\Microsoft.CSharp.targets</LanguageTargets>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <UnityEditorRoot>C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor</UnityEditorRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Assets\_Projet\Scripts\Core\Editor\VillaChefAuditMcpBridge.cs" Link="VillaChefAuditMcpBridge.cs" />
+    <Reference Include="$(UnityEditorRoot)\Data\Managed\*.dll" />
+    <Reference Include="$(UnityEditorRoot)\Data\Managed\UnityEngine\*.dll" />
+    <Reference Include="..\..\Library\ScriptAssemblies\*.dll" />
+  </ItemGroup>
+</Project>

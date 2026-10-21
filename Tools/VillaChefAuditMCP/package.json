@@ -1,0 +1,12 @@
+{
+  "name": "villa-chef-audit-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor MCP local para dirigir auditorias visuales de Villa del Chef.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node server.mjs --self-test",
+    "check:bridge": "dotnet build BridgeCompileCheck.proj --verbosity:minimal"
+  }
+}

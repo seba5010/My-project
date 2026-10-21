@@ -951,6 +951,11 @@ namespace VillaDelChef.Building
 
                 if (!hasTables && tableSO != null && chairSO != null)
                 {
+                    var tableRoundSO = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tableSO;
+                    var tableBistroSO = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tableSO;
+                    var tableWhiteSO = Resources.Load<FurnitureSO>("Furniture/table_dining_white") ?? tableSO;
+                    FurnitureSO[] starterTableSOs = new FurnitureSO[] { tableSO, tableRoundSO, tableBistroSO, tableWhiteSO };
+
                     Vector2Int[] tablePositions = new Vector2Int[]
                     {
                         new Vector2Int(10, 8),
@@ -959,13 +964,18 @@ namespace VillaDelChef.Building
                         new Vector2Int(18, 12)
                     };
 
-                    foreach (var pos in tablePositions)
+                    for (int tIdx = 0; tIdx < tablePositions.Length; tIdx++)
                     {
-                        var tbl = CreateFunctionalFurniture(tableSO);
+                        var pos = tablePositions[tIdx];
+                        var so = starterTableSOs[tIdx % starterTableSOs.Length];
+                        var tbl = CreateFunctionalFurniture(so);
                         if (tbl != null)
                         {
+                            tbl.gameObject.name = $"Table_{pos.x}_{pos.y}";
                             activeFurniture.Add(tbl);
-                            tbl.Setup(tableSO, pos, 0);
+                            tbl.Setup(so, pos, 0);
+                            var sr = tbl.GetComponent<SpriteRenderer>();
+                            if (sr != null && so.shopIcon != null) sr.sprite = so.shopIcon;
                         }
 
                         // Sillas adyacentes a cada mesa
@@ -986,25 +996,44 @@ namespace VillaDelChef.Building
 
                 if (!hasKitchen)
                 {
+                    var sinkSO = Resources.Load<FurnitureSO>("Furniture/station_fregadero");
+                    var fridgeSO = Resources.Load<FurnitureSO>("Furniture/station_refrigerador");
+                    var prepSO = Resources.Load<FurnitureSO>("Furniture/kitchen_worktop");
+
+                    if (fridgeSO != null)
+                    {
+                        var fr = CreateFunctionalFurniture(fridgeSO);
+                        if (fr != null) { fr.gameObject.name = "Refrigerador"; activeFurniture.Add(fr); fr.Setup(fridgeSO, new Vector2Int(9, 2), 0); }
+                    }
+                    if (sinkSO != null)
+                    {
+                        var sk = CreateFunctionalFurniture(sinkSO);
+                        if (sk != null) { sk.gameObject.name = "Fregadero"; activeFurniture.Add(sk); sk.Setup(sinkSO, new Vector2Int(12, 2), 0); }
+                    }
                     if (stoveSO != null)
                     {
                         var st = CreateFunctionalFurniture(stoveSO);
-                        if (st != null) { activeFurniture.Add(st); st.Setup(stoveSO, new Vector2Int(11, 4), 0); }
+                        if (st != null) { st.gameObject.name = "Cocina a Gas"; activeFurniture.Add(st); st.Setup(stoveSO, new Vector2Int(15, 2), 0); }
                     }
                     if (grillSO != null)
                     {
                         var gr = CreateFunctionalFurniture(grillSO);
-                        if (gr != null) { activeFurniture.Add(gr); gr.Setup(grillSO, new Vector2Int(14, 4), 0); }
+                        if (gr != null) { gr.gameObject.name = "Parrilla de Hierro"; activeFurniture.Add(gr); gr.Setup(grillSO, new Vector2Int(18, 2), 0); }
                     }
                     if (ovenSO != null)
                     {
                         var ov = CreateFunctionalFurniture(ovenSO);
-                        if (ov != null) { activeFurniture.Add(ov); ov.Setup(ovenSO, new Vector2Int(8, 4), 0); }
+                        if (ov != null) { ov.gameObject.name = "Horno"; activeFurniture.Add(ov); ov.Setup(ovenSO, new Vector2Int(21, 2), 0); }
+                    }
+                    if (prepSO != null)
+                    {
+                        var pr = CreateFunctionalFurniture(prepSO);
+                        if (pr != null) { pr.gameObject.name = "Mesa de Preparacion"; activeFurniture.Add(pr); pr.Setup(prepSO, new Vector2Int(15, 4), 0); }
                     }
                     if (counterSO != null)
                     {
                         var cnt = CreateFunctionalFurniture(counterSO);
-                        if (cnt != null) { activeFurniture.Add(cnt); cnt.Setup(counterSO, new Vector2Int(15, 6), 0); }
+                        if (cnt != null) { cnt.gameObject.name = "Mesa de Entrega"; activeFurniture.Add(cnt); cnt.Setup(counterSO, new Vector2Int(15, 6), 0); }
                     }
                 }
             }

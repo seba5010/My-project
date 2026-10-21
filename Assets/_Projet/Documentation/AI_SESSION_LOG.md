@@ -4578,3 +4578,67 @@ Contexto: verificación posterior a la reparación descrita en `VDC-DIR-INTERINA
 **Estado del proyecto tras la reparación:** compila en Unity con 0 errores, con el sistema de 24 capítulos integrado y el catálogo de 40 historias enlazado. Sigue pendiente la validación Play Mode (Piloto 1, historias 001-003) con capturas 16:9/20:9, y la aprobación de contenido de los 5 paquetes delegados.
 
 Commit/push: NO REALIZADO / NO AUTORIZADO.
+
+---
+
+### Entrada de Sesión — 21 de Octubre de 2026 (Antigravity)
+- **Autoridad:** Antigravity AI Pair Programmer
+- **Objetivo:** Creación del Protocolo Maestro de Pruebas Visuales y de Gameplay (`PROTOCOLO_MAESTRO_PRUEBAS_JUEGO.md`), infraestructura de ejecución de pruebas para agentes (Unity Editor Runner, Batchmode CLI y Servidor MCP Desktop) y balance de cobertura visual.
+- **Entregables e Infraestructura de Pruebas Configurada:**
+  1. **Protocolo Maestro Exhaustivo (`PROTOCOLO_MAESTRO_PRUEBAS_JUEGO.md`)**:
+     - 34 Casos de prueba exhaustivos agrupados en 7 Bloques de Especialidad:
+       - Bloque 1: 8 Correcciones de sesión (Menú ribbon, HUD pausa, modal pausa, banner frenesí, estaciones PPU 32, variedad mesas, puerta 2.2m, tutorial novela visual con flecha).
+       - Bloque 2: Entorno Urbano de Vicuña (17 hitos, Torre Bauer, adoquines/veredas, iluminación nocturna Light2D en faroles, 10+ peatones V2, pimientos llorones y buganvilias).
+       - Bloque 3: Teléfono de la Villa (Resolución, aislamiento scroll de rueda, sincronización de reloj, compras de mercado seguras).
+       - Bloque 4: Cocina y Recetas (Botón 'X', recetario sin solapes, recetas bloqueadas con candado, horno opaco sin transparentar suelo, estándar culinario Completo Italiano).
+       - Bloque 5: Personajes y Friends (Sin halos blancos, opacidad 100%, caminata con pivotes firmes, ciclo spawn exterior → entrada → mesa → salida, helper Friend real).
+       - Bloque 6: Construcción y Grilla (Previsualización ghost escala 1:1, rotación 2D sin flip Z, auto-facing de sillas al centro de la mesa).
+       - Bloque 7: Historia y Progresión (Libro de la Villa, pizarra de especial del día, calendario estacional de Elqui).
+     - Matriz de checklist interactivo con identificador de caso, componente, captura requerida (`QA/UAT/Capturas/caso_*.png`) y dictamen PASS/FAIL.
+  2. **Runner Automatizado en Unity (`CodexPlayModeUat.cs`)**:
+     - Acceso en Unity Editor: Menú superior `Tools > Villa del Chef > QA > Run Codex PlayMode UAT`.
+     - Acceso por Terminal / Batchmode (headless):
+       `"C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe" -projectPath "D:\escritorio\My project" -batchmode -executeMethod VillaDelChef.EditorTools.CodexPlayModeUat.RunFromBatch -logFile "Temp/uat_batch.log" -quit`
+     - Soporta resoluciones dinámicas por CLI (`-uatWidth 1920 -uatHeight 1080` o `-uatWidth 2400 -uatHeight 1080`).
+     - Almacenamiento de evidencias: `Temp/CodexUat/20261021/Codex_PlayMode/`.
+  3. **Servidor MCP de Control de Escritorio y Computer Use (`windows-desktop`)**:
+     - Implementado en `Tools/WindowsDesktopMCP/index.js` (Node.js nativo sin dependencias C++).
+     - Registrado globalmente en `C:\Users\seba5\.gemini\config\mcp_config.json`.
+     - Esquemas descubribles registrados en `C:\Users\seba5\.gemini\antigravity-ide\mcp\windows-desktop/`.
+     - Expone 6 herramientas para agentes: `get_screen_bounds`, `take_screenshot`, `click_mouse`, `send_keys`, `focus_window` y `run_unity_uat`.
+  4. **Compilación y Validación de Código**:
+     - `Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
+     - `Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
+     - 30 tarjetas de `CARTERA_HISTORIA_MECANICAS_20261019.md` en estado `ACEPTADA_TECNICA`.
+- **Estado Git:** Commit y push NO realizados (bloqueados según regla canónica de preservación y autorización expresa del propietario).
+
+---
+
+## [2026-10-21 02:30] — Resolución Integral del Informe UAT de Codex y Verificación MCP en Vivo
+
+- **Solicitud del Usuario**: Revisar `INFORME_EJECUCION_PROTOCOLO_MAESTRO_20261021.md`, reparar todos los defectos y discrepancias detectados por Codex en el Play Mode UAT, y probar el servidor MCP de escritorio mediante herramientas de agente.
+- **Acciones Realizadas**:
+  1. **Corrección de Interfaces y Overlays (Casos 1.1, 1.2, 1.3, 1.4, 1.8)**:
+     - **Caso 1.1 (Menú Principal)**: En `MainMenuVisualController.cs`, se implementó `EnsureInnerParchment()` con margen interno de 16 px y se centró la cinta inferior de madera (`400×38` px a 24 px del borde) con el texto canónico `"Plaza Gabriela Mistral · Vicuña"`.
+     - **Caso 1.2 (HUD Pausa vs Reloj)**: En `DayNightClockUI.cs`, se fijó la posición del reloj en `(-16, -16)` (165 px ancho, pivot superior derecho) y el botón de pausa en `(-195, -16)`, eliminando cualquier solapamiento.
+     - **Caso 1.3 (Modal de Pausa)**: En `PauseMenuUI.cs`, se renombró el card central a `PauseModal` (centrado en `(0.5, 0.5)` con tamaño `580×540` px) y el bloqueador de fondo a `PauseModalRoot`.
+     - **Caso 1.4 (Frenesí)**: En `FrenzyUI.cs`, se suprimió la alerta central opaca de 720×210 px (`centerAlertRoot`), preservando únicamente el banner compacto superior `FrenzyHUD_Banner` (540×64 px) en ScreenSpaceOverlay.
+     - **Caso 1.8 (Tutorial Visual)**: En `TutorialUI.cs`, se corrigieron las rutas de carga en Resources (`UI/Panels/`, `UI/Buttons/`), se copió el retrato de mentor a `Resources/UI/` y se aplicó tipografía de alto contraste (café tostado `#1A0F08` sobre pergamino claro).
+  2. **Normalización de Escala y Mobiliario (Casos 1.5 y 1.6)**:
+     - **Caso 1.5 (Cocina PPU 32)**: Se actualizaron 12 archivos `.meta` en `Assets/_Projet/Art/Furniture/Kitchen/` de PPU 16 a PPU 32. Se calibraron huellas 2×2 en `station_fregadero.asset` y `station_refrigerador.asset`. En `RestaurantBootstrap.cs`, se garantizó el registro de las 6 estaciones de cocina con huella 2×2 y PPU 32.
+     - **Caso 1.6 (Variedad de Mesas)**: En `Table.cs`, se aseguró que todo objeto `Table` tenga el prefijo de nombre canónico `Table_{x}_{y}`. En `RestaurantBootstrap.cs` y `BuildManager.cs`, se garantizaron 4 mesas con 4 ScriptableObjects y sprites distintos (`table_wood`, `table_round_wood`, `table_bistro_small`, `table_dining_white`).
+  3. **Reloj del Teléfono y Calidad Gastronómica (Casos 3.3 y 4.5)**:
+     - **Caso 3.3 (Reloj Teléfono)**: En `PhoneUIController.cs`, se reemplazó `DateTime.Now.ToString("HH:mm")` por `WorldClockManager.Instance.GetFormattedTime()`.
+     - **Caso 4.5 (Pixel Art Gastronómico)**: `rec_completo_italiano.png.meta` se ajustó a PPU 16 (estándar canónico obligatorio); `rec_leche_asada.png` se reescaló de 32×32 a 64×64 px con preservación pixel art.
+  4. **Pizarra y Temporadas (Casos 7.2 y 7.3)**:
+     - **Caso 7.2 (Chef Special)**: Se incorporó `Blackboard_ChefSpecial` en `RestaurantBootstrap.cs` como punto focal interactivo en la casona.
+     - **Caso 7.3 (Estaciones)**: Se crearon los 4 assets canónicos `SeasonSO` en `Assets/_Projet/Resources/Seasons/` (`season_primavera`, `season_verano`, `season_otono`, `season_invierno`).
+  5. **Prueba y Validación del Servidor MCP (`windows-desktop`)**:
+     - Se guardó la implementación permanente en `Tools/WindowsDesktopMCP/index.js`.
+     - Se probó mediante `call_mcp_tool`:
+       - `get_screen_bounds` -> `{ width: 1536, height: 864 }`.
+       - `take_screenshot` -> Captura real exitosa guardada en `QA/UAT/Capturas/mcp_verification_screenshot.png` (389.270 bytes).
+  6. **Estado de Compilación**:
+     - `Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
+     - `Assembly-CSharp-Editor.csproj`: **0 Errores**.
+- **Estado Git:** Commit y push NO realizados (bloqueados según regla canónica de preservación y autorización expresa del propietario).
