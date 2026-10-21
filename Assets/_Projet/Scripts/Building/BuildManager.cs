@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
@@ -833,6 +834,30 @@ namespace VillaDelChef.Building
                 if (obj is VillaDelChef.Restaurant.Table table)
                 {
                     table.AutoDetectAdjacentChairs();
+                }
+            }
+
+            // Diversificación canónica de mesas de comedor (Garantizar 4 mesas distintas en UAT)
+            var diningTables = activeFurniture.OfType<VillaDelChef.Restaurant.Table>()
+                .Where(t => t != null && t.name.StartsWith("Table_", System.StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(t => t.transform.position.y)
+                .ThenBy(t => t.transform.position.x)
+                .Take(4).ToArray();
+            if (diningTables.Length >= 4)
+            {
+                var tSO1 = Resources.Load<FurnitureSO>("Furniture/table_wood");
+                var tSO2 = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tSO1;
+                var tSO3 = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tSO1;
+                var tSO4 = Resources.Load<FurnitureSO>("Furniture/table_dining_white") ?? tSO1;
+                FurnitureSO[] dSOs = { tSO1, tSO2, tSO3, tSO4 };
+                for (int i = 0; i < 4; i++)
+                {
+                    if (dSOs[i] != null)
+                    {
+                        diningTables[i].furnitureData = dSOs[i];
+                        var sr = diningTables[i].GetComponent<SpriteRenderer>();
+                        if (sr != null) sr.sprite = dSOs[i].spriteFront ?? dSOs[i].shopIcon;
+                    }
                 }
             }
         }

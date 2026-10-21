@@ -53,7 +53,10 @@ namespace VillaDelChef.EditorTools
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.mipmapEnabled = false;
 
-                if (assetPath.Contains("PreparedDishes") || assetPath.Contains("PreparedFood") || assetPath.Contains("UI") || assetPath.Contains("Furniture/Chairs") || assetPath.Contains("Furniture/Tables"))
+                if (assetPath.Contains("PreparedDishes") || assetPath.Contains("PreparedFood") || assetPath.Contains("UI") || 
+                    assetPath.Contains("Furniture/Chairs") || assetPath.Contains("Furniture/Tables") || 
+                    assetPath.Contains("Furniture/Kitchen") || assetPath.Contains("Furniture/Counters") || 
+                    assetPath.Contains("Furniture/Plants") || assetPath.Contains("Art/Kitchen/"))
                 {
                     importer.spritePixelsPerUnit = 32;
                 }
@@ -92,7 +95,10 @@ namespace VillaDelChef.EditorTools
                         importer.textureCompression = TextureImporterCompression.Uncompressed;
                         importer.mipmapEnabled = false;
 
-                        if (path.Contains("PreparedDishes") || path.Contains("PreparedFood") || path.Contains("UI") || path.Contains("Furniture/Chairs") || path.Contains("Furniture/Tables"))
+                        if (path.Contains("PreparedDishes") || path.Contains("PreparedFood") || path.Contains("UI") || 
+                            path.Contains("Furniture/Chairs") || path.Contains("Furniture/Tables") || 
+                            path.Contains("Furniture/Kitchen") || path.Contains("Furniture/Counters") || 
+                            path.Contains("Furniture/Plants") || path.Contains("Art/Kitchen/"))
                         {
                             importer.spritePixelsPerUnit = 32;
                         }

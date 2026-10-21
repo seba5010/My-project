@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Building;
@@ -297,6 +298,21 @@ namespace VillaDelChef.Core
             EnsurePlayerAvatarAndHelper();
             EnsurePhoneUI();
             EnsureTutorialUI();
+            EnsureStoryCampaignUI();
+        }
+
+        private void EnsureStoryCampaignUI()
+        {
+            if (VillaDelChef.UI.StoryCampaignUI.Instance != null) return;
+            Canvas canvas = GetScreenCanvas();
+            if (canvas == null) return;
+            GameObject storyGO = new GameObject("StoryCampaignUI_Runtime", typeof(RectTransform), typeof(VillaDelChef.UI.StoryCampaignUI));
+            storyGO.transform.SetParent(canvas.transform, false);
+            RectTransform storyRect = storyGO.GetComponent<RectTransform>();
+            storyRect.anchorMin = Vector2.zero;
+            storyRect.anchorMax = Vector2.one;
+            storyRect.offsetMin = Vector2.zero;
+            storyRect.offsetMax = Vector2.zero;
         }
 
         private void EnsurePhoneUI()
@@ -913,8 +929,85 @@ namespace VillaDelChef.Core
             Debug.Log("[RestaurantBootstrap] ¡Restaurante, pisos, tienda física y expansiones configurados con éxito!");
         }
 
+        private void EnsureEssentialCookingStations()
+        {
+            var stationConfigs = new (string expectedName, string resourceID, StationType type, Vector2Int defaultGridPos)[]
+            {
+                ("Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(15, 2)),
+                ("Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(18, 2)),
+                ("Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(21, 2)),
+                ("Fregadero Doble", "station_fregadero", StationType.Fregadero, new Vector2Int(12, 2)),
+                ("Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(9, 2)),
+                ("Mesa de Preparacion", "kitchen_worktop", StationType.MesaPreparacion, new Vector2Int(15, 4))
+            };
+
+            // 1. Limpiar componentes CookingStation espurios en objetos de UI o NPCs
+            foreach (var s in FindObjectsByType<CookingStation>())
+            {
+                if (s != null && (s.GetComponentInParent<Canvas>() != null || s.name.Contains("Player") || s.name.Contains("Customer") || s.name.Contains("Text")))
+                {
+                    Destroy(s);
+                }
+            }
+
+            // 2. Asegurar que las 6 estaciones existan como entidades físicas en el mundo
+            foreach (var cfg in stationConfigs)
+            {
+                CookingStation station = FindObjectsByType<CookingStation>()
+                    .FirstOrDefault(s => s != null && s.GetComponentInParent<Canvas>() == null &&
+                        s.name.IndexOf(cfg.expectedName, System.StringComparison.OrdinalIgnoreCase) >= 0);
+
+                var so = Resources.Load<FurnitureSO>("Furniture/" + cfg.resourceID) 
+                      ?? Resources.Load<FurnitureSO>(cfg.resourceID);
+                if (so != null)
+                {
+                    so.sizeX = 2;
+                    so.sizeY = 2;
+                }
+
+                if (station == null)
+                {
+                    GameObject go = new GameObject(cfg.expectedName);
+                    SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = so != null ? (so.spriteFront ?? so.shopIcon) : null;
+                    sr.sortingOrder = 2;
+                    go.AddComponent<BoxCollider2D>().size = new Vector2(2f, 2f);
+
+                    station = go.AddComponent<CookingStation>();
+                    station.name = cfg.expectedName;
+                    station.stationType = cfg.type;
+                    station.Setup(so, cfg.defaultGridPos, 0);
+                }
+
+                if (station != null)
+                {
+                    station.name = cfg.expectedName;
+                    station.stationType = cfg.type;
+                    station.furnitureData = so;
+                    station.overrideSizeX = 2;
+                    station.overrideSizeY = 2;
+                    station.transform.localScale = Vector3.one;
+
+                    var sr = station.GetComponent<SpriteRenderer>();
+                    if (sr != null && (sr.sprite == null || sr.sprite.pixelsPerUnit < 30f))
+                    {
+                        if (so != null && so.spriteFront != null) sr.sprite = so.spriteFront;
+                        else if (so != null && so.shopIcon != null) sr.sprite = so.shopIcon;
+                    }
+
+                    station.RegisterWithGrid();
+                    if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(station))
+                    {
+                        BuildManager.Instance.activeFurniture.Add(station);
+                    }
+                }
+            }
+        }
+
         private void RegisterExistingSceneObjects()
         {
+            EnsureEssentialCookingStations();
+
             // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
             var stations = FindObjectsByType<CookingStation>();
             foreach (var st in stations)
@@ -1016,7 +1109,11 @@ namespace VillaDelChef.Core
             }
 
             // 3. Dining Tables and Chairs (Garantizar 4 mesas distintas con prefijo canónico Table_)
-            var tables = FindObjectsByType<Table>();
+            var tables = FindObjectsByType<Table>()
+                .Where(tbl => tbl != null)
+                .OrderByDescending(tbl => tbl.transform.position.y)
+                .ThenBy(tbl => tbl.transform.position.x)
+                .ToArray();
             var tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
             var tableRoundSO = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tableSO;
             var tableBistroSO = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tableSO;
@@ -1036,9 +1133,9 @@ namespace VillaDelChef.Core
                     {
                         t.furnitureData = distinctSOs[tIdx];
                         var sr = t.GetComponent<SpriteRenderer>();
-                        if (sr != null && distinctSOs[tIdx].shopIcon != null)
+                        if (sr != null)
                         {
-                            sr.sprite = distinctSOs[tIdx].shopIcon;
+                            sr.sprite = distinctSOs[tIdx].spriteFront ?? distinctSOs[tIdx].shopIcon;
                         }
                     }
 
@@ -1083,6 +1180,20 @@ namespace VillaDelChef.Core
                 var col = bb.AddComponent<BoxCollider2D>();
                 col.isTrigger = true;
                 col.size = new Vector2(1.5f, 1.5f);
+
+                GameObject label = new GameObject("ChefSpecialLabel");
+                label.transform.SetParent(bb.transform, false);
+                label.transform.localPosition = new Vector3(0f, 0.15f, -0.05f);
+                TextMesh text = label.AddComponent<TextMesh>();
+                text.text = "ESPECIAL DEL DIA\nPIE DE MANZANA";
+                text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                text.fontSize = 28;
+                text.characterSize = 0.04f;
+                text.anchor = TextAnchor.MiddleCenter;
+                text.alignment = TextAlignment.Center;
+                text.color = new Color(1f, 0.91f, 0.68f);
+                MeshRenderer textRenderer = label.GetComponent<MeshRenderer>();
+                textRenderer.sortingOrder = 6;
             }
 
             // 4. Crop Plots

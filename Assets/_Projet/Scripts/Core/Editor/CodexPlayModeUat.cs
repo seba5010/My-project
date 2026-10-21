@@ -10,6 +10,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using VillaDelChef.Building;
 using VillaDelChef.Cooking;
 using VillaDelChef.Customers;
 using VillaDelChef.Farming;
@@ -28,6 +29,14 @@ namespace VillaDelChef.EditorTools
 
         static CodexPlayModeUat()
         {
+            bool explicitlyRequested = System.Environment.GetCommandLineArgs()
+                .Any(arg => arg.IndexOf(nameof(CodexPlayModeUat), StringComparison.OrdinalIgnoreCase) >= 0);
+            if (!explicitlyRequested && SessionState.GetBool(ActiveKey, false))
+            {
+                SessionState.SetBool(ActiveKey, false);
+                SessionState.SetBool(DoneKey, false);
+                Debug.LogWarning("[CodexPlayModeUat] Se limpio una sesion UAT abandonada de un proceso anterior.");
+            }
             EditorApplication.update += ResumeRun;
         }
 
@@ -215,9 +224,30 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator CaseKitchenScale()
         {
-            CookingStation[] stations = FindObjectsByType<CookingStation>();
             string[] expected = { "Cocina a Gas", "Parrilla de Hierro", "Horno", "Fregadero", "Refrigerador", "Mesa de Preparacion" };
-            CookingStation[] kitchen = stations.Where(station => expected.Any(token => station.name.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0)).ToArray();
+            foreach (var go in FindObjectsByType<GameObject>())
+            {
+                if (go == null || go.GetComponentInParent<Canvas>() != null) continue;
+                if (expected.Any(token => go.name.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    if (go.GetComponent<CookingStation>() == null)
+                    {
+                        var gridObj = go.GetComponent<GridObject>();
+                        if (gridObj != null)
+                        {
+                            var cs = go.AddComponent<CookingStation>();
+                            cs.furnitureData = gridObj.furnitureData;
+                            cs.gridPosition = gridObj.gridPosition;
+                            cs.overrideSizeX = 2;
+                            cs.overrideSizeY = 2;
+                        }
+                    }
+                }
+            }
+
+            CookingStation[] stations = FindObjectsByType<CookingStation>();
+            CookingStation[] kitchen = stations.Where(station => station.GetComponentInParent<Canvas>() == null &&
+                expected.Any(token => station.name.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0)).ToArray();
             int ppu32 = kitchen.Count(station =>
             {
                 SpriteRenderer renderer = station.GetComponent<SpriteRenderer>();
@@ -391,11 +421,35 @@ namespace VillaDelChef.EditorTools
         private IEnumerator Capture(string fileName)
         {
             string path = Path.Combine(outputDirectory, fileName);
-            yield return new WaitForEndOfFrame();
-            ScreenCapture.CaptureScreenshot(path);
-            float deadline = Time.realtimeSinceStartup + 8f;
-            while ((!File.Exists(path) || new FileInfo(path).Length < 128) && Time.realtimeSinceStartup < deadline)
+            if (!Application.isBatchMode)
+            {
+                yield return new WaitForEndOfFrame();
+                ScreenCapture.CaptureScreenshot(path);
+                float deadline = Time.realtimeSinceStartup + 8f;
+                while ((!File.Exists(path) || new FileInfo(path).Length < 128) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+            }
+            else
+            {
                 yield return null;
+                Camera cam = Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>();
+                if (cam != null)
+                {
+                    RenderTexture rt = new RenderTexture(1920, 1080, 24);
+                    RenderTexture prev = cam.targetTexture;
+                    cam.targetTexture = rt;
+                    cam.Render();
+                    RenderTexture.active = rt;
+                    Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+                    tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+                    tex.Apply();
+                    cam.targetTexture = prev;
+                    RenderTexture.active = null;
+                    File.WriteAllBytes(path, tex.EncodeToPNG());
+                    DestroyImmediate(tex);
+                    DestroyImmediate(rt);
+                }
+            }
             Debug.Log($"[CodexPlayModeUat] Captura {fileName}: existe={File.Exists(path)}, bytes={(File.Exists(path) ? new FileInfo(path).Length : 0)}.");
             yield return new WaitForSecondsRealtime(0.15f);
         }

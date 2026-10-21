@@ -88,7 +88,7 @@ $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
         }
 
         case 'take_screenshot': {
-            const targetPath = args.outputPath || args.filePath || 'd:\\escritorio\\My project\\QA\\UAT\\Capturas\\mcp_screenshot.png';
+            const targetPath = (args && (args.outputPath || args.filePath)) || 'd:\\escritorio\\My project\\Assets\\_Projet\\Documentation\\QA\\UAT\\20261021\\Capturas\\mcp_screenshot.png';
             const dir = path.dirname(targetPath);
             if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
@@ -167,9 +167,9 @@ if ($p -and $p.MainWindowHandle -ne 0) {
             const pPath = args.projectPath || 'd:\\escritorio\\My project';
             const unityExe = 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.2f1\\Editor\\Unity.exe';
             const logPath = path.join(pPath, 'Temp', 'uat_mcp_batch.log');
-            const cmd = `"${unityExe}" -projectPath "${pPath}" -batchmode -executeMethod VillaDelChef.EditorTools.CodexPlayModeUat.RunFromBatch -logFile "${logPath}" -quit`;
+            const cmd = `"${unityExe}" -projectPath "${pPath}" -batchmode -executeMethod VillaDelChef.EditorTools.CodexPlayModeUat.RunFromBatch -logFile "${logPath}"`;
             try {
-                execSync(cmd, { timeout: 180000, encoding: 'utf8' });
+                execSync(cmd, { timeout: 300000, encoding: 'utf8' });
                 return { success: true, logFile: logPath };
             } catch (err) {
                 return { success: false, error: err.message, logFile: logPath };

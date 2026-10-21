@@ -86,6 +86,14 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnDisable()
+        {
+            if (TutorialTargetIndicator.Instance != null)
+            {
+                TutorialTargetIndicator.Instance.Hide();
+            }
+        }
+
         private void EnsureTargetIndicator()
         {
             if (TutorialTargetIndicator.Instance == null)
@@ -157,6 +165,9 @@ namespace VillaDelChef.UI
             {
                 innerParchment.color = new Color(0.96f, 0.92f, 0.84f, 0.95f);
             }
+            // El pergamino es el fondo. En escenas antiguas puede haberse creado después
+            // de los textos serializados y terminaba pintándose encima de ellos.
+            parchTr.SetAsFirstSibling();
 
             // 3. Avatar del Chef Mentor con marco
             Transform avTr = panelRoot.transform.Find("Avatar");
@@ -199,6 +210,7 @@ namespace VillaDelChef.UI
             spkRT.sizeDelta = new Vector2(340f, 26f);
             speakerNameText.text = "👨‍🍳 Chef Don Mateo (Mentor)";
             UIFontHelper.ApplyCozyStyle(speakerNameText, 18, new Color(0.18f, 0.08f, 0.03f), true);
+            spkTr.SetAsLastSibling();
 
             // 5. Etiqueta del Paso Actual (Step Badge)
             Transform stepTr = panelRoot.transform.Find("StepBadge");
@@ -217,6 +229,7 @@ namespace VillaDelChef.UI
             stepRT.sizeDelta = new Vector2(250f, 24f);
             stepBadgeText.alignment = TextAnchor.MiddleRight;
             UIFontHelper.ApplyCozyStyle(stepBadgeText, 14, new Color(0.50f, 0.22f, 0.05f), true);
+            stepTr.SetAsLastSibling();
 
             // 6. Texto de Instrucción / Diálogo Principal
             Transform insTr = panelRoot.transform.Find("Instruction");
@@ -235,6 +248,7 @@ namespace VillaDelChef.UI
             insRT.offsetMax = new Vector2(-170f, -44f);
             instructionText.lineSpacing = 1.15f;
             UIFontHelper.ApplyCozyStyle(instructionText, 16, new Color(0.10f, 0.06f, 0.02f), false);
+            insTr.SetAsLastSibling();
 
             // 7. Botón Siguiente (Next Button)
             Sprite btnPrimarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice") ?? Resources.Load<Sprite>("UI/ui_button_primary_9slice");
@@ -286,6 +300,7 @@ namespace VillaDelChef.UI
             UIFontHelper.ApplyCozyStyle(nextBtnTxt, 15, Color.white, true);
 
             UIFontHelper.SetupButton(nextButton);
+            nextTr.SetAsLastSibling();
             nextButton.onClick.RemoveAllListeners();
             nextButton.onClick.AddListener(() =>
             {
@@ -342,6 +357,7 @@ namespace VillaDelChef.UI
             UIFontHelper.ApplyCozyStyle(skipBtnTxt, 12, new Color(0.92f, 0.9f, 0.85f), true);
 
             UIFontHelper.SetupButton(skipButton);
+            skipTr.SetAsLastSibling();
             skipButton.onClick.RemoveAllListeners();
             skipButton.onClick.AddListener(() =>
             {

@@ -109,6 +109,11 @@ namespace VillaDelChef.UI
                 return;
             }
 
+            if (panelRoot == null)
+            {
+                BuildRuntimeFallback();
+            }
+
             if (panelRoot != null) panelRoot.SetActive(false);
             if (detailPanelRoot != null) detailPanelRoot.SetActive(false);
             if (panelCanvasGroup == null) panelCanvasGroup = panelRoot?.GetComponent<CanvasGroup>();
@@ -116,6 +121,111 @@ namespace VillaDelChef.UI
 
             SetupDetailCloseButton();
             BuildTabBar();
+        }
+
+        private void BuildRuntimeFallback()
+        {
+            panelRoot = new GameObject("StoryBookPanel", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+            panelRoot.transform.SetParent(transform, false);
+            RectTransform panel = panelRoot.GetComponent<RectTransform>();
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.sizeDelta = new Vector2(1080f, 760f);
+            panelRoot.GetComponent<Image>().color = new Color(0.22f, 0.12f, 0.07f, 0.99f);
+            panelCanvasGroup = panelRoot.GetComponent<CanvasGroup>();
+
+            Text title = RuntimeText(panel, "StoryBookTitle", "LIBRO DE LA VILLA", 30, TextAnchor.MiddleCenter,
+                new Color(1f, 0.87f, 0.48f));
+            Place(title.rectTransform, 24f, 18f, -88f, 72f);
+
+            Button close = RuntimeButton(panel, "CloseStoryBook", "X", new Color(0.58f, 0.18f, 0.12f));
+            RectTransform closeRect = close.transform as RectTransform;
+            closeRect.anchorMin = closeRect.anchorMax = closeRect.pivot = new Vector2(1f, 1f);
+            closeRect.anchoredPosition = new Vector2(-18f, -18f);
+            closeRect.sizeDelta = new Vector2(58f, 48f);
+            close.onClick.AddListener(Close);
+
+            tabBarContainer = RuntimeRect(panel, "StoryTabs");
+            Place(tabBarContainer, 30f, 86f, 30f, 60f);
+            HorizontalLayoutGroup tabs = tabBarContainer.gameObject.AddComponent<HorizontalLayoutGroup>();
+            tabs.spacing = 12f;
+            tabs.childControlWidth = true;
+            tabs.childControlHeight = true;
+            tabs.childForceExpandWidth = true;
+
+            AddRuntimeTab("TabActos", "Actos I-VIII", Tab.Acts);
+            AddRuntimeTab("TabProgreso", "Progreso", Tab.Progress);
+            AddRuntimeTab("TabEspeciales", "Calendario y especiales", Tab.Specials);
+
+            actsContentContainer = RuntimeContent(panel, "ActsContent",
+                "CRONICAS DE VILLA DEL CHEF\n\nActo I - La casona frente a la Plaza\nActo II - Sabores del Valle de Elqui\nActo III - Los amigos de la villa\n\nCompleta servicios y misiones para desbloquear cada capitulo.");
+            progressContentContainer = RuntimeContent(panel, "ProgressContent",
+                "PROGRESO DE LA VILLA\n\nCuaderno de viaje, identidad del restaurante, reputacion y recuerdos de tus comensales.");
+            specialsContentContainer = RuntimeContent(panel, "SpecialsContent",
+                "CALENDARIO ESTACIONAL\n\nPrimavera - Festival de la Plaza\nVerano - Cosecha del Valle\nOtono - Semana de la Cocina Chilena\nInvierno - Noches de Cazuela\n\nEspecial del chef: consulta la pizarra diaria del restaurante.");
+        }
+
+        private void AddRuntimeTab(string name, string label, Tab tab)
+        {
+            Button button = RuntimeButton(tabBarContainer, name, label, tab == Tab.Acts ? tabActiveColor : tabInactiveColor);
+            button.onClick.AddListener(() => SwitchTab(tab));
+        }
+
+        private static RectTransform RuntimeContent(RectTransform parent, string name, string message)
+        {
+            RectTransform content = RuntimeRect(parent, name);
+            Place(content, 30f, 162f, 30f, 30f);
+            Image paper = content.gameObject.AddComponent<Image>();
+            paper.color = new Color(0.93f, 0.84f, 0.65f, 1f);
+            Text text = RuntimeText(content, "Overview", message, 21, TextAnchor.UpperLeft, new Color(0.18f, 0.09f, 0.04f));
+            text.lineSpacing = 1.25f;
+            Place(text.rectTransform, 32f, 28f, 32f, 28f);
+            return content;
+        }
+
+        private static Button RuntimeButton(Transform parent, string name, string label, Color color)
+        {
+            RectTransform rect = RuntimeRect(parent, name);
+            Image image = rect.gameObject.AddComponent<Image>();
+            image.color = color;
+            Button button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            Text text = RuntimeText(rect, "Label", label, 17, TextAnchor.MiddleCenter, Color.white);
+            text.rectTransform.anchorMin = Vector2.zero;
+            text.rectTransform.anchorMax = Vector2.one;
+            text.rectTransform.offsetMin = new Vector2(8f, 4f);
+            text.rectTransform.offsetMax = new Vector2(-8f, -4f);
+            UIFontHelper.SetupButton(button);
+            return button;
+        }
+
+        private static Text RuntimeText(Transform parent, string name, string value, int size, TextAnchor alignment, Color color)
+        {
+            RectTransform rect = RuntimeRect(parent, name);
+            Text text = rect.gameObject.AddComponent<Text>();
+            text.text = value;
+            text.font = UIFontHelper.GetCozyFont();
+            text.fontSize = size;
+            text.alignment = alignment;
+            text.color = color;
+            text.raycastTarget = false;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            return text;
+        }
+
+        private static RectTransform RuntimeRect(Transform parent, string name)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            return go.GetComponent<RectTransform>();
+        }
+
+        private static void Place(RectTransform rect, float left, float top, float right, float bottom)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(left, bottom);
+            rect.offsetMax = new Vector2(-right, -top);
         }
 
         private void Start()
@@ -301,9 +411,10 @@ namespace VillaDelChef.UI
         public static Vector2 CalculateResponsivePanelSize(Vector2 availableSize)
         {
             const float margin = 24f;
+            bool portrait = availableSize.y > availableSize.x;
             return new Vector2(
-                Mathf.Max(1f, Mathf.Min(600f, availableSize.x - margin)),
-                Mathf.Max(1f, Mathf.Min(800f, availableSize.y - margin)));
+                Mathf.Max(1f, Mathf.Min(portrait ? 600f : 1080f, availableSize.x - margin)),
+                Mathf.Max(1f, Mathf.Min(portrait ? 800f : 760f, availableSize.y - margin)));
         }
 
         /// <summary>
@@ -334,8 +445,8 @@ namespace VillaDelChef.UI
             SwitchTab(Tab.Acts);
             RefreshCurrentTab();
 
-            // Accesibilidad
-            FloatingTextManager.Instance?.Show("📖 Libro de Historias", transform.position + Vector3.up, Color.white);
+            // El propio panel ya comunica el contexto. No usar FloatingTextManager aquí:
+            // este componente vive bajo un Canvas y su posición no es una coordenada del mundo.
         }
 
         /// <summary>

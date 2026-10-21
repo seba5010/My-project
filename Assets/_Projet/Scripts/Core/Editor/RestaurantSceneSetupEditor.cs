@@ -1804,7 +1804,7 @@ namespace VillaDelChef.EditorTools
             if (sp != null) sr.sprite = sp;
             sr.sortingOrder = 2;
 
-            go.transform.localScale = new Vector3(0.60f, 0.60f, 1f);
+            go.transform.localScale = Vector3.one;
 
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
             col.size = new Vector2(2.2f, 0.9f);

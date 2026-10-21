@@ -179,14 +179,23 @@ namespace VillaDelChef.UI
         private void LayoutClock(float x, float y, float width)
         {
             if (clock == null) return;
-            Place(clock.transform as RectTransform, x, y, width, 64);
-            clock.clockBadgeBg = Skin(clock.transform as RectTransform, pill, Color.white);
+            RectTransform clockRT = clock.transform as RectTransform;
+            if (clockRT != null)
+            {
+                clockRT.anchorMin = Vector2.one;
+                clockRT.anchorMax = Vector2.one;
+                clockRT.pivot = Vector2.one;
+                clockRT.anchoredPosition = new Vector2(-16f, -16f);
+                clockRT.sizeDelta = new Vector2(165f, 44f);
+                clockRT.localScale = Vector3.one;
+            }
+            clock.clockBadgeBg = Skin(clockRT, pill, Color.white);
             Style(clock.iconText, 18, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleCenter);
             PlaceText(clock.iconText, 8, 7, 24, 26);
             Style(clock.timeText, 17, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
-            PlaceText(clock.timeText, 38, 5, width - 48, 28);
+            PlaceText(clock.timeText, 38, 5, 165f - 48f, 28);
             Style(clock.dayText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
-            PlaceText(clock.dayText, 10, 34, width - 20, 24);
+            PlaceText(clock.dayText, 10, 34, 165f - 20f, 24);
         }
 
         public void ApplyOperatingPhase(RestaurantOperatingState phase)

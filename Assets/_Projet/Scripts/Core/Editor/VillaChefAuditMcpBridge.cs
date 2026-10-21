@@ -11,7 +11,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Building;
+using VillaDelChef.Cooking;
 using VillaDelChef.Managers;
+using VillaDelChef.PlayerInput;
+using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
 
 namespace VillaDelChef.EditorTools
@@ -26,15 +29,14 @@ namespace VillaDelChef.EditorTools
         [Serializable]
         private sealed class AuditRequest
         {
-            public string id;
-            public string action;
-            public string scene;
-            public string target;
-            public string text;
-            public float value;
-            public int width;
-            public int height;
-            public string filename;
+            public string id = string.Empty;
+            public string action = string.Empty;
+            public string scene = string.Empty;
+            public string target = string.Empty;
+            public float value = 0f;
+            public int width = 0;
+            public int height = 0;
+            public string filename = string.Empty;
         }
 
         [Serializable]
@@ -70,6 +72,7 @@ namespace VillaDelChef.EditorTools
         private const string PendingSessionWidthKey = "VDC.AuditMcp.PendingSessionWidth";
         private const string PendingSessionHeightKey = "VDC.AuditMcp.PendingSessionHeight";
         private const string PendingSessionResolutionAppliedKey = "VDC.AuditMcp.PendingSessionResolutionApplied";
+        private const string PreviousPlayModeStartSceneKey = "VDC.AuditMcp.PreviousPlayModeStartScene";
         private static readonly string Root = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Library", "VillaChefAuditMcp");
         private static readonly string Requests = Path.Combine(Root, "requests");
         private static readonly string Responses = Path.Combine(Root, "responses");
@@ -143,8 +146,15 @@ namespace VillaDelChef.EditorTools
 
             if (action == "stop_session")
             {
-                if (EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
+                // La respuesta debe escribirse antes de solicitar el cambio de dominio.
+                // Si ExitPlaymode se llama primero, Unity puede recargar scripts y perder
+                // la respuesta, dejando al cliente MCP esperando hasta el timeout.
                 WriteResponse(CreateResponse(request.id, action, true, "Solicitud de salida de Play Mode enviada."));
+                EditorApplication.delayCall += () =>
+                {
+                    RestorePlayModeStartScene();
+                    if (EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
+                };
                 return;
             }
 
@@ -200,6 +210,45 @@ namespace VillaDelChef.EditorTools
                     Require<BuildManager>().ToggleBuildMode();
                     WriteResponse(CreateResponse(request.id, action, true, "Modo construccion alternado."));
                     break;
+                case "trigger_frenzy":
+                    Require<FrenzyManager>().TriggerFrenzy(request.value > 0f ? request.value : 30f);
+                    WriteResponse(CreateResponse(request.id, action, true, "Frenesi activado."));
+                    break;
+                case "end_frenzy":
+                    Require<FrenzyManager>().EndFrenzy();
+                    WriteResponse(CreateResponse(request.id, action, true, "Frenesi finalizado."));
+                    break;
+                case "show_tutorial":
+                    ShowTutorial();
+                    WriteResponse(CreateResponse(request.id, action, true, "Tutorial mostrado en el primer paso."));
+                    break;
+                case "hide_tutorial":
+                    HideTutorial();
+                    WriteResponse(CreateResponse(request.id, action, true, "Tutorial ocultado."));
+                    break;
+                case "open_cooking_station":
+                    OpenCookingStation(request.target);
+                    WriteResponse(CreateResponse(request.id, action, true, "Panel de cocina abierto."));
+                    break;
+                case "close_cooking_station":
+                    Require<CookStationUI>().Close();
+                    WriteResponse(CreateResponse(request.id, action, true, "Panel de cocina cerrado."));
+                    break;
+                case "audit_phone_scroll":
+                    WriteResponse(AuditPhoneScroll(request.id, action));
+                    break;
+                case "prepare_build_ghost":
+                    PrepareBuildGhost(request.target);
+                    WriteResponse(CreateResponse(request.id, action, true, "Fantasma de construccion preparado."));
+                    break;
+                case "rotate_build_selection":
+                    Require<BuildManager>().RotateSelection();
+                    WriteResponse(CreateResponse(request.id, action, true, "Seleccion de construccion rotada 90 grados."));
+                    break;
+                case "close_overlays":
+                    CloseOverlays();
+                    WriteResponse(CreateResponse(request.id, action, true, "Interfaces superpuestas cerradas."));
+                    break;
                 case "open_restaurant":
                     Require<RestaurantOperatingManager>().OpenRestaurant();
                     WriteResponse(CreateResponse(request.id, action, true, "Restaurante abierto."));
@@ -211,6 +260,10 @@ namespace VillaDelChef.EditorTools
                 case "spawn_customer":
                     GameObject customer = Require<CustomerManager>().CreateSingleCustomerInstance(false)?.gameObject;
                     WriteResponse(CreateResponse(request.id, action, customer != null, customer != null ? $"Cliente creado: {customer.name}." : "No fue posible crear un cliente."));
+                    break;
+                case "stage_customer_at_door":
+                    StageCustomerAtDoor();
+                    WriteResponse(CreateResponse(request.id, action, true, "Cliente situado junto a la puerta para validar apertura por proximidad."));
                     break;
                 case "set_world_time":
                     SetWorldTime(request.value);
@@ -246,6 +299,7 @@ namespace VillaDelChef.EditorTools
                 throw new FileNotFoundException($"No existe la escena {scenePath}.");
 
             ConfigureGameView(width, height);
+            OverridePlayModeStartScene();
             SessionState.SetString(PendingSessionIdKey, request.id);
             SessionState.SetString(PendingSessionSceneKey, Path.GetFileNameWithoutExtension(scene));
             SessionState.SetFloat(PendingSessionStartedKey, (float)EditorApplication.timeSinceStartup);
@@ -260,6 +314,28 @@ namespace VillaDelChef.EditorTools
 
             EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             EditorApplication.EnterPlaymode();
+        }
+
+        private static void OverridePlayModeStartScene()
+        {
+            SceneAsset previous = EditorSceneManager.playModeStartScene;
+            if (previous != null && !SessionState.GetBool(PreviousPlayModeStartSceneKey + ".Stored", false))
+            {
+                SessionState.SetString(PreviousPlayModeStartSceneKey, AssetDatabase.GetAssetPath(previous));
+                SessionState.SetBool(PreviousPlayModeStartSceneKey + ".Stored", true);
+            }
+            EditorSceneManager.playModeStartScene = null;
+        }
+
+        private static void RestorePlayModeStartScene()
+        {
+            if (!SessionState.GetBool(PreviousPlayModeStartSceneKey + ".Stored", false)) return;
+            string path = SessionState.GetString(PreviousPlayModeStartSceneKey, string.Empty);
+            EditorSceneManager.playModeStartScene = string.IsNullOrEmpty(path)
+                ? null
+                : AssetDatabase.LoadAssetAtPath<SceneAsset>(path);
+            SessionState.EraseString(PreviousPlayModeStartSceneKey);
+            SessionState.EraseBool(PreviousPlayModeStartSceneKey + ".Stored");
         }
 
         private static void CompletePendingSession()
@@ -349,10 +425,100 @@ namespace VillaDelChef.EditorTools
             evaluate.Invoke(clock, new object[] { false });
         }
 
+        private static void ShowTutorial()
+        {
+            TutorialManager manager = Require<TutorialManager>();
+            TutorialUI ui = Require<TutorialUI>();
+            manager.isTutorialActive = true;
+            manager.currentStep = TutorialStep.HarvestFirstCrop;
+            ui.gameObject.SetActive(true);
+            if (ui.panelRoot != null) ui.panelRoot.SetActive(true);
+            ui.EnsureVisualHierarchy();
+            MethodInfo handleStep = typeof(TutorialUI).GetMethod("HandleStepChanged", BindingFlags.Instance | BindingFlags.NonPublic);
+            handleStep?.Invoke(ui, new object[] { TutorialStep.HarvestFirstCrop,
+                "¡Bienvenido a Villa del Chef! Comencemos cosechando tu primer ingrediente fresco." });
+            manager.TriggerCurrentStepMessage();
+        }
+
+        private static void HideTutorial()
+        {
+            TutorialUI ui = UnityEngine.Object.FindAnyObjectByType<TutorialUI>(FindObjectsInactive.Include);
+            if (ui != null && ui.panelRoot != null) ui.panelRoot.SetActive(false);
+        }
+
+        private static void OpenCookingStation(string target)
+        {
+            CookingStation station = Resources.FindObjectsOfTypeAll<CookingStation>()
+                .Where(item => item.gameObject.scene.IsValid() && item.gameObject.activeInHierarchy)
+                .FirstOrDefault(item => string.IsNullOrWhiteSpace(target) || item.name.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0);
+            if (station == null) throw new InvalidOperationException("No se encontro una estacion de cocina activa.");
+            Require<CookStationUI>().OpenForStation(station);
+        }
+
+        private static AuditResponse AuditPhoneScroll(string id, string action)
+        {
+            PhoneUIController phone = Require<PhoneUIController>();
+            FieldInfo openedField = typeof(PhoneUIController).GetField("opened", BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo scrollField = typeof(PhoneUIController).GetField("contentScroll", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (openedField == null || scrollField == null) throw new MissingMemberException("PhoneUIController no expone el estado de scroll esperado.");
+            if (!(bool)openedField.GetValue(phone)) phone.TogglePhone();
+            ScrollRect scroll = scrollField.GetValue(phone) as ScrollRect;
+            if (scroll == null) throw new InvalidOperationException("El telefono no creo su ScrollRect de contenido.");
+            Camera camera = Camera.main ?? UnityEngine.Object.FindAnyObjectByType<Camera>();
+            float before = camera != null && camera.orthographic ? camera.orthographicSize : float.NaN;
+            scroll.verticalNormalizedPosition = 0f;
+            Canvas.ForceUpdateCanvases();
+            float after = camera != null && camera.orthographic ? camera.orthographicSize : float.NaN;
+            bool unchanged = float.IsNaN(before) || Mathf.Approximately(before, after);
+            AuditResponse response = CreateResponse(id, action, unchanged,
+                unchanged ? "Scroll del telefono ejecutado sin alterar el zoom del mundo." : "El scroll del telefono altero el zoom de la camara.");
+            response.details.Add($"phoneScroll={scroll.verticalNormalizedPosition:0.###}");
+            response.details.Add($"cameraOrthographicSizeBefore={before:0.###}");
+            response.details.Add($"cameraOrthographicSizeAfter={after:0.###}");
+            return response;
+        }
+
+        private static void PrepareBuildGhost(string target)
+        {
+            FurnitureSO[] furniture = Resources.LoadAll<FurnitureSO>("Furniture");
+            FurnitureSO selected = furniture.FirstOrDefault(item => !string.IsNullOrWhiteSpace(target) &&
+                    ((item.furnitureID ?? string.Empty).IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     (item.furnitureName ?? string.Empty).IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0))
+                ?? furniture.FirstOrDefault(item => item.category == FurnitureCategory.Mesa)
+                ?? furniture.FirstOrDefault();
+            if (selected == null) throw new InvalidOperationException("No existen FurnitureSO cargables en Resources/Furniture.");
+            BuildManager build = Require<BuildManager>();
+            build.SelectFurnitureToBuild(selected);
+            Camera camera = Camera.main ?? UnityEngine.Object.FindAnyObjectByType<Camera>();
+            build.UpdateHoverPosition(camera != null ? new Vector3(camera.transform.position.x, camera.transform.position.y, 0f) : Vector3.zero);
+        }
+
+        private static void CloseOverlays()
+        {
+            CookStationUI cook = UnityEngine.Object.FindAnyObjectByType<CookStationUI>(FindObjectsInactive.Include);
+            if (cook != null) cook.Close();
+            MarketUI market = UnityEngine.Object.FindAnyObjectByType<MarketUI>(FindObjectsInactive.Include);
+            if (market != null) market.Close();
+            InventoryUI inventory = UnityEngine.Object.FindAnyObjectByType<InventoryUI>(FindObjectsInactive.Include);
+            if (inventory != null) inventory.Close();
+            StoryCampaignUI story = UnityEngine.Object.FindAnyObjectByType<StoryCampaignUI>(FindObjectsInactive.Include);
+            if (story != null) story.Close();
+            AlbumUI album = UnityEngine.Object.FindAnyObjectByType<AlbumUI>(FindObjectsInactive.Include);
+            if (album != null) album.Hide();
+            StaffMenuUI staff = UnityEngine.Object.FindAnyObjectByType<StaffMenuUI>(FindObjectsInactive.Include);
+            if (staff != null) staff.Close();
+            HideTutorial();
+            PhoneUIController phone = UnityEngine.Object.FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            FieldInfo openedField = typeof(PhoneUIController).GetField("opened", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (phone != null && openedField != null && (bool)openedField.GetValue(phone)) phone.TogglePhone();
+            BuildManager build = UnityEngine.Object.FindAnyObjectByType<BuildManager>(FindObjectsInactive.Include);
+            if (build != null) build.SetBuildMode(false);
+        }
+
         private static void FocusObject(string target, float padding)
         {
             if (string.IsNullOrWhiteSpace(target)) throw new InvalidOperationException("target es obligatorio.");
-            GameObject match = Resources.FindObjectsOfTypeAll<GameObject>()
+            GameObject match = ResolveSemanticTarget(target) ?? Resources.FindObjectsOfTypeAll<GameObject>()
                 .Where(item => item.scene.IsValid() && item.activeInHierarchy)
                 .FirstOrDefault(item => string.Equals(item.name, target, StringComparison.OrdinalIgnoreCase))
                 ?? Resources.FindObjectsOfTypeAll<GameObject>()
@@ -361,6 +527,8 @@ namespace VillaDelChef.EditorTools
             if (match == null) throw new InvalidOperationException($"No se encontro el objeto {target}.");
             Camera camera = Camera.main ?? UnityEngine.Object.FindAnyObjectByType<Camera>();
             if (camera == null) throw new InvalidOperationException("No existe una camara activa.");
+            CameraController2D controller = camera.GetComponent<CameraController2D>() ?? UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
+            if (controller != null) controller.enabled = false;
             Renderer[] renderers = match.GetComponentsInChildren<Renderer>();
             Bounds bounds = renderers.Length > 0 ? renderers[0].bounds : new Bounds(match.transform.position, Vector3.one);
             foreach (Renderer renderer in renderers.Skip(1)) bounds.Encapsulate(renderer.bounds);
@@ -370,6 +538,54 @@ namespace VillaDelChef.EditorTools
                 float horizontal = (bounds.extents.x + padding) / Mathf.Max(0.1f, camera.aspect);
                 camera.orthographicSize = Mathf.Max(2f, bounds.extents.y + padding, horizontal);
             }
+        }
+
+        private static GameObject ResolveSemanticTarget(string target)
+        {
+            if (string.Equals(target, "Table", StringComparison.OrdinalIgnoreCase))
+            {
+                VillaDelChef.Restaurant.Table table = UnityEngine.Object.FindObjectsByType<VillaDelChef.Restaurant.Table>()
+                    .OrderByDescending(item => item.chairs != null ? item.chairs.Count : 0)
+                    .FirstOrDefault();
+                if (table != null) return table.gameObject;
+            }
+
+            if (target.IndexOf("Delivery", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                VillaDelChef.Restaurant.DeliveryCounter counter =
+                    UnityEngine.Object.FindAnyObjectByType<VillaDelChef.Restaurant.DeliveryCounter>();
+                if (counter != null) return counter.gameObject;
+            }
+
+            if (target.IndexOf("Horno", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                CookingStation station = UnityEngine.Object.FindObjectsByType<CookingStation>()
+                    .FirstOrDefault(item => (item.stationData != null &&
+                        (item.stationData.stationName ?? string.Empty).IndexOf("Horno", StringComparison.OrdinalIgnoreCase) >= 0) ||
+                        item.name.IndexOf("Horno", StringComparison.OrdinalIgnoreCase) >= 0);
+                if (station != null) return station.gameObject;
+            }
+
+            return null;
+        }
+
+        private static void StageCustomerAtDoor()
+        {
+            VillaDelChef.Customers.CustomerController customer =
+                UnityEngine.Object.FindAnyObjectByType<VillaDelChef.Customers.CustomerController>();
+            VillaDelChef.Restaurant.DoorController door = GameObject.Find("Entrance_DoubleDoors")
+                ?.GetComponent<VillaDelChef.Restaurant.DoorController>();
+            if (customer == null) throw new InvalidOperationException("No existe un cliente activo para acercar a la puerta.");
+            if (door == null) throw new InvalidOperationException("No existe DoorController activo.");
+            // Congelar el controlador durante la toma: su rutina de navegación puede
+            // alejarlo del umbral antes del siguiente escaneo de proximidad (0,12 s).
+            customer.enabled = false;
+            customer.transform.position = door.transform.position;
+            Physics2D.SyncTransforms();
+            MethodInfo scan = typeof(VillaDelChef.Restaurant.DoorController)
+                .GetMethod("CheckProximityCharacters", BindingFlags.Instance | BindingFlags.NonPublic);
+            scan?.Invoke(door, null);
+            if (!door.IsOpen) throw new InvalidOperationException("La puerta no se abrio tras detectar al cliente en el umbral.");
         }
 
         private static void ClickUi(string target)

@@ -40,6 +40,11 @@ Las capturas y mensajes temporales quedan en `Library/VillaChefAuditMcp/`, por l
 - `toggle_pause`, `toggle_phone`
 - `open_inventory`, `open_market`, `open_story_book`, `open_album`, `open_staff`
 - `toggle_build_mode`
+- `prepare_build_ghost`, `rotate_build_selection`
+- `trigger_frenzy`, `end_frenzy`
+- `show_tutorial`, `hide_tutorial`
+- `open_cooking_station`, `close_cooking_station`
+- `audit_phone_scroll`, `close_overlays`
 - `open_restaurant`, `close_restaurant`, `spawn_customer`
 - `set_world_time` (hora decimal; `20.5` = 20:30)
 - `focus_object` (nombre exacto o parcial de GameObject)
@@ -71,3 +76,19 @@ La comprobacion aislada del puente (util cuando otros scripts del juego tienen e
 ```powershell
 dotnet build "Tools/VillaChefAuditMCP/BridgeCompileCheck.proj"
 ```
+
+Con Unity disponible, la regresion extremo a extremo que exige una captura real de `02_Restaurant` es:
+
+```powershell
+npm run test:live --prefix "Tools/VillaChefAuditMCP"
+```
+
+La prueba falla si no recibe un PNG Unity-only certificado; nunca usa el escritorio como alternativa.
+
+La corrida completa del Protocolo Maestro (34 casos en 1920×1080 y 2400×1080) se ejecuta con:
+
+```powershell
+npm run audit:protocol --prefix "Tools/VillaChefAuditMCP"
+```
+
+Genera 68 PNG y un `manifest.json` en `Assets/_Projet/Documentation/QA/UAT/<fecha>/MCP_Completo_<fecha>/`.

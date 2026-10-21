@@ -20,11 +20,10 @@ namespace VillaDelChef.Building
             if(!IsKitchen(f)||!f.useKitchenModules)return new Vector2Int(Mathf.Max(1,f.sizeX),Mathf.Max(1,f.sizeY));
             if(f.kitchenModuleWidth>0)return new Vector2Int(f.kitchenModuleWidth,Mathf.Max(1,f.kitchenModuleDepth));
             if(f.category==FurnitureCategory.MesaEntrega)return new Vector2Int(3,1);
-            if(IsTall(f))return new Vector2Int(2,1);
             string id=ID(f);
-            if(IsTall(f)||IsCountertop(f)||id.Contains("congelador")||id.Contains("freidora"))return Vector2Int.one;
+            if(IsCountertop(f)||id.Contains("congelador")||id.Contains("freidora"))return Vector2Int.one;
             if(f.category==FurnitureCategory.EstacionCrafting&&!id.Contains("amasado"))return Vector2Int.one;
-            return new Vector2Int(2,1);
+            return new Vector2Int(Mathf.Max(2, f.sizeX), Mathf.Max(2, f.sizeY));
         }
     }
 

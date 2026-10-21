@@ -77,11 +77,21 @@ namespace VillaDelChef.UI
             {
                 // The new Canvas is independent so a hidden old dialog cannot disable it through a CanvasGroup.
                 view = new GameObject("CookingReferenceOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-                var canvas = view.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 1900;
+                var canvas = view.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 10000;
                 var scaler = view.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1350, 727); scaler.matchWidthOrHeight = 0.5f;
                 var shade = K.Shape(view.transform, "RestaurantDim", 0, 0, 1, 1, KitchenGlyph.Rounded, new Color(0, 0, 0, 0.55f));
                 var shadeRect = shade.rectTransform; shadeRect.anchorMin = Vector2.zero; shadeRect.anchorMax = Vector2.one; shadeRect.offsetMin = shadeRect.offsetMax = Vector2.zero; shade.raycastTarget = true; shade.radius = 0;
                 artboard = K.Rect(view.transform, "ReferenceComposition", 0, 0, 1350, 727); artboard.anchorMin = artboard.anchorMax = new Vector2(0.5f, 0.5f); artboard.anchoredPosition = Vector2.zero;
+                // Fondo opaco y paneles de lectura: la composición original quedaba
+                // directamente sobre el mundo y mezclaba recetas, piso y HUD.
+                K.Shape(artboard, "CookbookBackground", 675, 363.5f, 1350, 727, KitchenGlyph.Rounded,
+                    new Color(0.16f, 0.20f, 0.20f, 1f), new Color(0.08f, 0.11f, 0.12f, 1f)).radius = 0;
+                K.Shape(artboard, "IngredientsPanel", 225, 365, 430, 500, KitchenGlyph.Rounded,
+                    new Color(0.25f, 0.31f, 0.30f, 1f), new Color(0.13f, 0.18f, 0.18f, 1f)).radius = 18;
+                K.Shape(artboard, "DishPanel", 675, 365, 430, 500, KitchenGlyph.Rounded,
+                    new Color(0.25f, 0.34f, 0.31f, 1f), new Color(0.12f, 0.20f, 0.18f, 1f)).radius = 18;
+                K.Shape(artboard, "MasteryPanel", 1125, 365, 430, 500, KitchenGlyph.Rounded,
+                    new Color(0.34f, 0.25f, 0.20f, 1f), new Color(0.18f, 0.12f, 0.10f, 1f)).radius = 18;
                 BuildHeader(); BuildGuide();
                 ingredients = K.Rect(artboard, "IngredientsLeft", 675, 363.5f, 1350, 727);
                 // The existing station sprite is shown behind the large finished dish, as in the capture.
@@ -134,9 +144,8 @@ namespace VillaDelChef.UI
             K.Shape(artboard,"DarkGrillInterior",650,57,708,78,KitchenGlyph.Rounded,new Color(0.19f,0.18f,0.17f),new Color(0.36f,0.33f,0.29f)).radius=0;
             for(int i=0;i<14;i++)K.Shape(artboard,"GrillBar_"+i,312+i*51,57,18,81,KitchenGlyph.Rounded,new Color(0.7f,0.71f,0.66f),new Color(0.25f,0.26f,0.25f)).radius=0;
             stationTitleText=K.Text(artboard,"StationName",650,61,670,70,"",46,K.Cream);
-            closeButton=K.CircleButton(artboard,"CloseRecipeBook",1018,33,62,Close,new Color(0.62f,0.63f,0.56f));
-            // Glifo explícito y de alto contraste; el texto se crea después del disco para quedar encima.
-            K.Text(closeButton.transform,"CloseX",31,30,50,50,"X",42,new Color(0.98f,0.95f,0.82f),false);
+            closeButton=K.Button(artboard,"CloseRecipeBook",1018,33,66,58,"X",Close,
+                new Color(0.72f,0.20f,0.12f),new Color(0.38f,0.08f,0.05f));
         }
         private void BuildGuide()
         {
@@ -276,6 +285,11 @@ namespace VillaDelChef.UI
                 var hit=tile.gameObject.AddComponent<Image>();hit.color=Color.clear;
                 var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});
                 bool unlocked=Unlocked(recipe);
+                if(!unlocked)
+                {
+                    K.Shape(tile,"LockedOverlay",90,52,160,96,KitchenGlyph.Rounded,new Color(0.08f,0.09f,0.09f,0.78f)).radius=12;
+                    K.Text(tile,"LockedLabel",90,48,150,34,"BLOQUEADA",17,new Color(1f,0.78f,0.35f),true);
+                }
                 string duration=K.Duration(TimeFor(recipe));
                 K.Shape(tile,"TinyClock",29,96,18,18,KitchenGlyph.Disc,new Color(0.7f,0.88f,0.96f));
                 K.Shape(tile,"TinyClockFace",29,96,13,13,KitchenGlyph.Disc,new Color(0.08f,0.27f,0.4f));

@@ -274,6 +274,11 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
+            if (bannerRoot == null || centerAlertRoot == null)
+            {
+                EnsureUIHierarchy();
+            }
+
             // Reconciliación defensiva: la UI no debe depender únicamente del evento.
             // Si el manager terminó el frenesí por cierre de local, expiración o recarga,
             // el banner y la alerta central se limpian en el siguiente frame.
@@ -289,6 +294,7 @@ namespace VillaDelChef.UI
             if (bannerRoot != null && !bannerRoot.activeSelf)
             {
                 bannerRoot.SetActive(true);
+                bannerRoot.transform.SetAsLastSibling();
                 if (pulseRoutine == null) pulseRoutine = StartCoroutine(FrenzyPulseRoutine());
             }
 
@@ -304,7 +310,11 @@ namespace VillaDelChef.UI
 
             if (isActive)
             {
-                if (bannerRoot != null) bannerRoot.SetActive(true);
+                if (bannerRoot != null)
+                {
+                    bannerRoot.SetActive(true);
+                    bannerRoot.transform.SetAsLastSibling();
+                }
                 if (pulseRoutine != null) StopCoroutine(pulseRoutine);
                 pulseRoutine = StartCoroutine(FrenzyPulseRoutine());
 

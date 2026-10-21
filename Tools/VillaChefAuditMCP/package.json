@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node server.mjs --self-test",
-    "check:bridge": "dotnet build BridgeCompileCheck.proj --verbosity:minimal"
+    "check:bridge": "dotnet build BridgeCompileCheck.proj --verbosity:minimal",
+    "test:live": "node live-smoke.mjs",
+    "audit:protocol": "node protocol-audit.mjs"
   }
 }

@@ -17,8 +17,11 @@ const heartbeatPath = path.join(bridgeRoot, "heartbeat.json");
 const semanticActions = [
   "toggle_pause", "toggle_phone", "open_inventory", "open_market",
   "open_story_book", "open_album", "open_staff", "toggle_build_mode",
-  "open_restaurant", "close_restaurant", "spawn_customer", "set_world_time",
-  "focus_object", "click_ui", "click_screen", "load_scene", "wait"
+  "open_restaurant", "close_restaurant", "spawn_customer", "stage_customer_at_door", "set_world_time",
+  "focus_object", "click_ui", "click_screen", "load_scene", "wait",
+  "trigger_frenzy", "end_frenzy", "show_tutorial", "hide_tutorial",
+  "open_cooking_station", "close_cooking_station", "audit_phone_scroll",
+  "prepare_build_ghost", "rotate_build_selection", "close_overlays"
 ];
 
 const tools = [
@@ -286,9 +289,10 @@ async function sendCommand(command, timeoutMs) {
 
 async function ensureEditor(launchIfNeeded) {
   const heartbeat = await readJsonIfExists(heartbeatPath);
-  if (isProjectHeartbeat(heartbeat, 10_000)) return;
+  const lockPath = path.join(projectRoot, "Temp", "UnityLockfile");
+  if (isProjectHeartbeat(heartbeat, 10_000) && await exists(lockPath)) return;
 
-  if (await exists(path.join(projectRoot, "Temp", "UnityLockfile"))) {
+  if (await exists(lockPath)) {
     await waitForHeartbeat(120_000);
     return;
   }
@@ -301,7 +305,41 @@ async function ensureEditor(launchIfNeeded) {
     windowsHide: false
   });
   child.unref();
+  await dismissUnityPrivilegeWarning();
   await waitForHeartbeat(180_000);
+}
+
+async function dismissUnityPrivilegeWarning() {
+  if (process.platform !== "win32") return;
+  const script = String.raw`
+Add-Type @'
+using System; using System.Text; using System.Runtime.InteropServices;
+public static class VdcUnityDialog {
+ delegate bool EnumProc(IntPtr h, IntPtr p);
+ [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr p);
+ [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, EnumProc cb, IntPtr p);
+ [DllImport("user32.dll")] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+ [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+ [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+ public static void Dismiss(uint wanted) {
+  EnumWindows((h,p) => { uint pid; GetWindowThreadProcessId(h,out pid); if(pid==wanted) EnumChildWindows(h,(c,x) => {
+   var text=new StringBuilder(256); GetWindowText(c,text,256);
+   if(text.ToString()=="Ignore Warning") SendMessage(c,0x00F5,IntPtr.Zero,IntPtr.Zero);
+   return true;
+  },IntPtr.Zero); return true; },IntPtr.Zero);
+ }
+}
+'@
+for($attempt=0;$attempt -lt 20;$attempt++){Get-Process Unity -ErrorAction SilentlyContinue | ForEach-Object {[VdcUnityDialog]::Dismiss([uint32]$_.Id)}; Start-Sleep -Milliseconds 500}
+`;
+  await new Promise(resolve => {
+    const helper = spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], {
+      stdio: "ignore",
+      windowsHide: true
+    });
+    helper.once("exit", resolve);
+    helper.once("error", resolve);
+  });
 }
 
 async function resolveUnityExecutable() {
@@ -317,8 +355,21 @@ async function resolveUnityExecutable() {
 
 async function waitForHeartbeat(timeoutMs) {
   const deadline = Date.now() + timeoutMs;
+  let lastTimestamp = "";
+  let consecutiveUpdates = 0;
   while (Date.now() < deadline) {
-    if (isProjectHeartbeat(await readJsonIfExists(heartbeatPath), 10_000)) return;
+    const heartbeat = await readJsonIfExists(heartbeatPath);
+    if (await exists(path.join(projectRoot, "Temp", "UnityLockfile")) && isProjectHeartbeat(heartbeat, 10_000)) {
+      const timestamp = heartbeat.timestampUtc ?? "";
+      if (timestamp && timestamp !== lastTimestamp) {
+        lastTimestamp = timestamp;
+        consecutiveUpdates++;
+        if (consecutiveUpdates >= 3) return;
+      }
+    } else {
+      consecutiveUpdates = 0;
+      lastTimestamp = "";
+    }
     await delay(500);
   }
   throw new Error("Unity abrio, pero el puente MCP no genero heartbeat. Revise errores de compilacion en la consola.");

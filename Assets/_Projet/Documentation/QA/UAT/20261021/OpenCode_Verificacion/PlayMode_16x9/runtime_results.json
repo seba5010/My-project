@@ -1,0 +1,59 @@
+{
+    "executedAt": "2026-10-21 03:54:48 -03:00",
+    "unityVersion": "6000.6.2f1",
+    "captureMode": "Play Mode automatizado por Unity Editor con Game View",
+    "screenWidth": 1920,
+    "screenHeight": 1080,
+    "consoleErrorCount": 0,
+    "consoleErrors": [],
+    "cases": [
+        {
+            "caseNumber": 1,
+            "subsystem": "Men├║ principal (cinta y m├írgenes)",
+            "status": "PASS",
+            "observations": "cintaEncontrada=True; cintaDentroPantalla=True; pergaminoDentroMarco=True; resoluci├│n=1920x1080."
+        },
+        {
+            "caseNumber": 5,
+            "subsystem": "Escala de estaciones de cocina (PPU 32)",
+            "status": "FAIL",
+            "observations": "estacionesEvaluadas=3; PPU32=3/3; huella2x2=3/3."
+        },
+        {
+            "caseNumber": 6,
+            "subsystem": "Variedad de mesas de comedor",
+            "status": "PASS",
+            "observations": "mesas=4; visualesDistintos=4; ids=[table_wood, table_round_wood, table_bistro_small, table_dining_white]; sprites=[table_wood, table_round_wood, table_bistro_small, table_dining_white]."
+        },
+        {
+            "caseNumber": 7,
+            "subsystem": "F├¡sicas de puertas con NPCs y jugador",
+            "status": "PASS",
+            "observations": "clienteRealCreado=True; aperturaPorProximidad=True; cierrePosterior=True; trigger=True; rigidbodyCinem├ítico=True."
+        },
+        {
+            "caseNumber": 2,
+            "subsystem": "Despeje de bot├│n de pausa vs reloj",
+            "status": "PASS",
+            "observations": "relojX=-16,0; pausaX=-195,0; sinSolape=True."
+        },
+        {
+            "caseNumber": 3,
+            "subsystem": "Redise├▒o cozy de men├║ de pausa",
+            "status": "PASS",
+            "observations": "modal580x540Centrado=True; sprite9SliceY4Botones=True; timeScalePausa=True; reanudaci├│n=True."
+        },
+        {
+            "caseNumber": 4,
+            "subsystem": "Anclaje ScreenSpace de FrenzyUI",
+            "status": "PASS",
+            "observations": "canvas=ScreenSpaceCamera; tama├▒o=(540.00, 64.00); visibleDuranteFrenes├¡=True."
+        },
+        {
+            "caseNumber": 8,
+            "subsystem": "Tutorial estilo novela visual + flecha gu├¡a",
+            "status": "PASS",
+            "observations": "di├ílogoNovelaVisual=True; paso1=Sembradero/¡COSECHA!; paso2=Cocina a Gas/¡A COCINAR!; paso3=Mesa de Entrega/¡DESPACHO!."
+        }
+    ]
+}

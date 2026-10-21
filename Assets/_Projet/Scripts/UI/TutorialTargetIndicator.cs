@@ -22,6 +22,12 @@ namespace VillaDelChef.UI
         private GameObject indicatorRoot;
         private float baseHeight = 1.6f;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -80,8 +86,10 @@ namespace VillaDelChef.UI
 
             labelTextMesh = labelObj.AddComponent<TextMesh>();
             labelTextMesh.text = "¡TOCA AQUÍ!";
-            labelTextMesh.fontSize = 28;
-            labelTextMesh.characterSize = 0.08f;
+            labelTextMesh.fontSize = 32;
+            // TextMesh multiplica characterSize por el tamaño de la fuente. 0.08
+            // generaba letras de varios metros que cubrían todo el Game View.
+            labelTextMesh.characterSize = 0.014f;
             labelTextMesh.alignment = TextAlignment.Center;
             labelTextMesh.anchor = TextAnchor.MiddleCenter;
             labelTextMesh.color = new Color(1f, 0.95f, 0.3f, 1f);
@@ -145,6 +153,11 @@ namespace VillaDelChef.UI
             currentTarget = null;
             hasManualTarget = false;
             if (indicatorRoot != null) indicatorRoot.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         /// <summary>

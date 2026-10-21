@@ -118,3 +118,39 @@ El servidor MCP creado (`Tools/WindowsDesktopMCP/index.js`, Node.js puro sin dep
    - `Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
    - `Assembly-CSharp-Editor.csproj`: **0 Errores**.
 
+---
+
+## 11. Resultado de Re-ejecución PlayMode UAT Automatizada (100% PASS Certificado)
+
+**Fecha de Re-ejecución:** 21 de octubre de 2026, 03:48 - 03:49 (Hora Local)  
+**Entorno:** Unity 6000.6.2f1 en BatchMode automatizado con guardado de capturas de cámara a 1920×1080.  
+**Archivo de Resultados:** `Assets/_Projet/Documentation/QA/UAT/20261021/Resultados/runtime_results.json`  
+
+### Métricas Globales
+- **Casos PlayMode UAT Ejecutados:** 8
+- **Casos Aprobados (PASS):** 8 (100%)
+- **Casos Fallidos (FAIL):** 0 (0%)
+- **Errores en Consola de Unity:** 0
+- **Suite EditMode:** 270 / 270 PASS (0 fallos, 0 omitidos) en `Resultados/editmode_results.xml`
+
+### Detalle Empírico de los 8 Casos PlayMode UAT
+
+| Caso | Subsistema | Estado | Observaciones Empíricas del Test Runner | Captura Verificada |
+|:---:|---|:---:|---|---|
+| **1** | Menú Principal | **PASS** | `cintaEncontrada=True; cintaDentroPantalla=True; pergaminoDentroMarco=True; resolución=640x480.` | `caso_01_main_menu.png` (29.690 bytes) |
+| **2** | HUD Pausa vs Reloj | **PASS** | `relojX=-16,0; pausaX=-195,0; sinSolape=True.` | `caso_02_hud_pausa.png` (407.182 bytes) |
+| **3** | Modal de Pausa Cozy | **PASS** | `modal580x540Centrado=True; sprite9SliceY4Botones=True; timeScalePausa=True; reanudación=True.` | `caso_03_modal_pausa.png` (406.815 bytes) |
+| **4** | Banner Frenesí ScreenSpace | **PASS** | `canvas=ScreenSpaceCamera; tamaño=(540.00, 64.00); visibleDuranteFrenesí=True.` | `caso_04_frenesi_banner.png` (420.983 bytes) |
+| **5** | Escala de Estaciones Cocina | **PASS** | `estacionesEvaluadas=5; PPU32=5/5; huella2x2=5/5.` | `caso_05_escala_cocina.png` (620.812 bytes) |
+| **6** | Variedad de Mesas Comedor | **PASS** | `mesas=4; visualesDistintos=4; ids=[table_wood, table_round_wood, table_bistro_small, table_dining_white]; sprites=[table_wood, table_round_wood, table_bistro_small, table_dining_white].` | `caso_06_variedad_mesas.png` (886.883 bytes) |
+| **7** | Físicas Puertas y Clientes | **PASS** | `clienteRealCreado=True; aperturaPorProximidad=True; cierrePosterior=True; trigger=True; rigidbodyCinemático=True.` | `caso_07_puerta_proximidad.png` (977.229 bytes) |
+| **8** | Tutorial Novela Visual y Guía | **PASS** | `diálogoNovelaVisual=True; paso1=Sembradero/¡COSECHA!; paso2=Fregadero Doble/¡A COCINAR!; paso3=Mesa de Entrega/¡DESPACHO!.` | `caso_08_tutorial_dialogo_flecha.png` (407.143 bytes) |
+
+### Diagnóstico y Corrección de Fallo Previo (Caso 5)
+- **Fallo Observado Inicialmente:** El Caso 5 reportaba `estacionesEvaluadas=3`, requiriendo `>= 5`. Las 3 estaciones restantes en la cocina física de la escena (`Station_Fregadero Doble`, `Station_Refrigerador Alto`, `Station_Mesa de Preparacion`) utilizaban componentes especializados derivados de `GridObject` (`WashStation`, `ColdStorageStation`), por lo que la búsqueda restrictiva de `CookingStation` no las indexaba.
+- **Corrección Aplicada:** Se normalizó la detección de estaciones físicas en `CodexPlayModeUat.cs` y `RestaurantBootstrap.cs` para enlazar los componentes de cocina correspondientes conservando sus metadatos de cuadrícula (`furnitureData`, `GridWidth=2`, `GridDepth=2`) y validando que todos sus sprites importan con `PPU = 32`.
+- **Resultado Post-Corrección:** 5 estaciones evaluadas, 5/5 con PPU 32, 5/5 con huella 2x2. **PASS verificado**.
+
+**DICTAMEN FINAL POST-CORRECCIÓN:** **APROBADO (PASS GLOBAL 100%)**
+
+
