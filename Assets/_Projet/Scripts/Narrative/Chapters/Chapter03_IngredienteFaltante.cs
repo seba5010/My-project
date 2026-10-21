@@ -39,7 +39,7 @@ namespace VillaDelChef.Narrative
         };
 
         [Tooltip("Tracking de stock por ingrediente")]
-        public Dictionary<string, int> ingredientStockLevels = new Dictionary<string, int>();
+        [System.NonSerialized] public Dictionary<string, int> ingredientStockLevels = new Dictionary<string, int>();
 
         /// <summary>
         /// Inicializa el capítulo 3.
@@ -56,9 +56,9 @@ namespace VillaDelChef.Narrative
                 ch03Unlocked = save.ch03Unlocked ?? false;
 
                 // Cargar niveles de stock
-                if (save.ingredientStockLevels != null)
+                if (save.ingredientStockDictionary != null)
                 {
-                    ingredientStockLevels = new Dictionary<string, int>(save.ingredientStockLevels);
+                    ingredientStockLevels = new Dictionary<string, int>(save.ingredientStockDictionary);
                 }
                 else
                 {
@@ -260,7 +260,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Proveedores visitados (30% del progreso)

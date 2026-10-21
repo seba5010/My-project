@@ -191,7 +191,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Activaciones de frenesí (40% del progreso)

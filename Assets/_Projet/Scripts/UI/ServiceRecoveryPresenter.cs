@@ -592,7 +592,7 @@ namespace VillaDelChef.UI
             public string iconName;
             public RecoveryActionType actionType;
             public bool isAvailable = true;
-            public object payload; // ingredientId, List<RecipeSO>, etc.
+            [System.NonSerialized] public object payload; // ingredientId, List<RecipeSO>, etc.
         }
     }
 }

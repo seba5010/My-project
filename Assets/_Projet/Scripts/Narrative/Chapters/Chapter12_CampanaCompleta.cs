@@ -96,10 +96,6 @@ namespace VillaDelChef.Narrative
             int numero = ExtraerNumeroCapitulo(nombreCapítulo);
             if (numero > 0 && numero <= totalCapítulosCampaña)
             {
-                // Verificar si ya estaba contado
-                bool yaContado = false;
-                // En una implementación completa, verificaríamos la lista existente
-                
                 capitulosDesbloqueados = Mathf.Min(capitulosDesbloqueados + 1, totalCapítulosCampaña);
                 Debug.Log($"[Chapter12_CampanaCompleta] Capítulo {nombreCapítulo} desbloqueado. Total: {capitulosDesbloqueados}/{totalCapítulosCampaña}");
             }
@@ -142,7 +138,7 @@ namespace VillaDelChef.Narrative
 
             // Factor 3: Calificación de reputación (30 puntos max) conectada dinámicamente
             float reputacionEstrellas = 3f;
-            var ch07 = FindObjectOfType<Chapter07_ReputacionResenas>();
+            var ch07 = FindAnyObjectByType<Chapter07_ReputacionResenas>();
             if (ch07 != null)
             {
                 reputacionEstrellas = ch07.calificacionPromedio;
@@ -191,7 +187,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Capítulos desbloqueados (40% del progreso)

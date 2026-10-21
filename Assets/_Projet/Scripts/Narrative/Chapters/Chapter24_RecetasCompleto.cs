@@ -20,10 +20,10 @@ namespace VillaDelChef.Narrative
         public int totalRecetasDesbloqueadas = 0;
 
         [Tooltip("Diccionario de recetas por categoría")]
-        public Dictionary<string, int> recetasPorCategoria = new Dictionary<string, int>();
+        [System.NonSerialized] public Dictionary<string, int> recetasPorCategoria = new Dictionary<string, int>();
 
         [Tooltip("Configuración: Recetas meta por categoría")]
-        public Dictionary<string, int> recetasMetaPorCategoria = new Dictionary<string, int>();
+        [System.NonSerialized] public Dictionary<string, int> recetasMetaPorCategoria = new Dictionary<string, int>();
 
         [Tooltip("Estado: ¿CH24 desbloqueado?")]
         public bool ch24Unlocked = false;
@@ -208,7 +208,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Recetas desbloqueadas (50% del progreso)

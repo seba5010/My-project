@@ -36,6 +36,7 @@ namespace VillaDelChef.Narrative
 
         [Tooltip("Versión del contrato para compatibilidad de save")]
         [SerializeField] private int contractVersion = 1;
+        public int ContractVersion => contractVersion;
 
         [Header("Campaign State")]
         [Tooltip("Estado actual de la campaña")]

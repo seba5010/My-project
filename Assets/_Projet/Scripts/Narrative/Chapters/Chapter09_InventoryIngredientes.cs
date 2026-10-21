@@ -21,7 +21,7 @@ namespace VillaDelChef.Narrative
         public CampaignContract campaignContract;
 
         [Tooltip("Diccionario de niveles de stock por ingrediente")]
-        public Dictionary<string, int> ingredientStockLevels = new Dictionary<string, int>();
+        [System.NonSerialized] public Dictionary<string, int> ingredientStockLevels = new Dictionary<string, int>();
 
         [Tooltip("Ingredientes críticos trackeados")]
         public List<string> ingredientesCriticos = new List<string>();
@@ -232,7 +232,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Ingredientes diferentes (50% del progreso)

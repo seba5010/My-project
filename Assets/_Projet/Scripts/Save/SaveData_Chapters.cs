@@ -1,3 +1,5 @@
+#pragma warning disable UAC1001, UAC1015
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;

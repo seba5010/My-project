@@ -124,7 +124,7 @@ namespace VillaDelChef.Narrative
             if (string.IsNullOrEmpty(savedChapter)) return 0;
 
             // Buscar el capítulo en el contrato activo (si existe)
-            var contract = FindObjectOfType<CampaignContract>();
+            var contract = FindAnyObjectByType<CampaignContract>();
             if (contract == null) return 0;
 
             var chapter = contract.chapters.Find(c => c.chapterID == savedChapter);
@@ -152,7 +152,7 @@ namespace VillaDelChef.Narrative
             savedChapter = chapterID;
 
             // Buscar el contrato activo (si existe)
-            var contract = FindObjectOfType<CampaignContract>();
+            var contract = FindAnyObjectByType<CampaignContract>();
             if (contract == null) return;
 
             var chapter = contract.chapters.Find(c => c.chapterID == chapterID);

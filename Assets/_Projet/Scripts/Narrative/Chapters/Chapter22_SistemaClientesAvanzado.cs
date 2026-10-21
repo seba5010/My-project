@@ -21,7 +21,7 @@ namespace VillaDelChef.Narrative
         public int totalClientesAtendidos = 0;
 
         [Tooltip("Progreso: Clientes por tipo de personalidad")]
-        public Dictionary<string, int> clientesPorPersonalidad = new Dictionary<string, int>();
+        [System.NonSerialized] public Dictionary<string, int> clientesPorPersonalidad = new Dictionary<string, int>();
 
         [Tooltip("Configuración: Tipos de personalidad disponibles")]
         public List<string> tiposPersonalidad = new List<string>();
@@ -133,7 +133,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         public void SincronizarConClienteHabitual(string clienteID, string recipeID, int satisfaccion)
         {
-            var regularService = FindObjectOfType<VillaDelChef.Customers.RegularCustomerService>();
+            var regularService = FindAnyObjectByType<VillaDelChef.Customers.RegularCustomerService>();
             if (regularService != null)
             {
                 var perfil = regularService.GetOrCreateProfile(clienteID);
@@ -180,7 +180,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Clientes atendidos (60% del progreso)

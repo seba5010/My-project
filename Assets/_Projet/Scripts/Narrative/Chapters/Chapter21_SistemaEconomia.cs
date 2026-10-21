@@ -31,7 +31,7 @@ namespace VillaDelChef.Narrative
             // Obtener o referenciar EconomyManager
             if (economyManager == null)
             {
-                economyManager = FindObjectOfType<EconomyManager>();
+                economyManager = FindAnyObjectByType<EconomyManager>();
             }
 
             if (economyManager != null)
@@ -115,7 +115,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Progreso basado en monedas en EconomyManager (50% del progreso)

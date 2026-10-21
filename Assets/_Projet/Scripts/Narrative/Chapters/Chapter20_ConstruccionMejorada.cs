@@ -23,7 +23,7 @@ namespace VillaDelChef.Narrative
         public int totalColocacionesFallidas = 0;
 
         [Tooltip("Diccionario de ocupación por tipo de mobiliario")]
-        public Dictionary<string, bool> ocupacionGrilla = new Dictionary<string, bool>();
+        [System.NonSerialized] public Dictionary<string, bool> ocupacionGrilla = new Dictionary<string, bool>();
 
         [Tooltip("Configuración: Tamaño de la grilla")]
         public int tamañoGrilla = 10;

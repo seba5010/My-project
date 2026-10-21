@@ -25,7 +25,7 @@ namespace VillaDelChef.Narrative
         public int totalElementosDecoracion = 0;
 
         [Tooltip("Progreso: Elementos por categoría (muebles, decoraciones, etc.)")]
-        public Dictionary<string, int> elementosPorCategoria = new Dictionary<string, int>();
+        [System.NonSerialized] public Dictionary<string, int> elementosPorCategoria = new Dictionary<string, int>();
 
         [Tooltip("Configuración: Categorías de decoración")]
         public List<string> categoriasDecoracion = new List<string>();
@@ -177,7 +177,6 @@ namespace VillaDelChef.Narrative
         /// <returns>Progreso porcentual</returns>
         public int GetProgress()
         {
-            int totalPoints = 100;
             int currentPoints = 0;
 
             // Elementos colocados (60% del progreso)

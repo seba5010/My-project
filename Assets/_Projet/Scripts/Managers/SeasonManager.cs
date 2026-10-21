@@ -235,7 +235,7 @@ namespace VillaDelChef.Managers
             }
 
             // Configurar luz direccional
-            var sun = FindObjectOfType<UnityEngine.Light>();
+            var sun = FindAnyObjectByType<UnityEngine.Light>();
             if (sun != null && sun.type == LightType.Directional)
             {
                 sun.color = currentSeason.sunlightColor;
@@ -248,7 +248,7 @@ namespace VillaDelChef.Managers
             // Activar partículas estacionales
             if (currentSeason.seasonalParticles != null)
             {
-                var existing = FindObjectOfType<SeasonalParticleSystem>();
+                var existing = FindAnyObjectByType<SeasonalParticleSystem>();
                 if (existing != null) Destroy(existing.gameObject);
 
                 var go = new GameObject("SeasonalParticles");
