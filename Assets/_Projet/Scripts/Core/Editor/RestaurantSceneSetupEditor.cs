@@ -983,51 +983,11 @@ namespace VillaDelChef.EditorTools
             cropSelUI.EnsureLayoutIntegrity();
             cropSelectionModalGO.SetActive(false);
 
-            // Tutorial UI Banner (Modern UIDesignTheme Parchment Banner)
+            // Tutorial UI Banner (Modern Visual Novel / Cozy 9-Slice Dialogue Box)
             GameObject tutBannerGO = new GameObject("TutorialBanner");
             tutBannerGO.transform.SetParent(safeAreaGO.transform, false);
-            RectTransform tutRT = tutBannerGO.AddComponent<RectTransform>();
-            tutRT.anchorMin = new Vector2(0.5f, 1f);
-            tutRT.anchorMax = new Vector2(0.5f, 1f);
-            tutRT.pivot = new Vector2(0.5f, 1f);
-            tutRT.sizeDelta = new Vector2(850f, 105f);
-            tutRT.anchoredPosition = new Vector2(0f, -155f);
-            Image tutBg = tutBannerGO.AddComponent<Image>();
-            if (badgeSprite != null)
-            {
-                tutBg.sprite = badgeSprite;
-                tutBg.type = Image.Type.Sliced;
-            }
-            else
-            {
-                tutBg.color = new Color(0.96f, 0.92f, 0.84f, 0.98f);
-            }
-
             TutorialUI tutUI = tutBannerGO.AddComponent<TutorialUI>();
-            tutUI.panelRoot = tutBannerGO;
-
-            // Avatar Frame
-            GameObject avGO = new GameObject("Avatar");
-            avGO.transform.SetParent(tutBannerGO.transform, false);
-            RectTransform avRT = avGO.AddComponent<RectTransform>();
-            avRT.sizeDelta = new Vector2(76, 76);
-            avRT.anchoredPosition = new Vector2(-360f, 0f);
-            Image avImg = avGO.AddComponent<Image>();
-            Sprite chefSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_mentor_portrait.png")
-                ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_player.png");
-            if (chefSprite != null) avImg.sprite = chefSprite;
-            avImg.preserveAspect = true;
-            tutUI.avatarImage = avImg;
-
-            tutUI.speakerNameText = CreateTextElement(tutBannerGO, "SpeakerName", "👨‍🍳 Chef Mentor", 18, new Vector2(-120, 26), new Vector2(360, 28), new Color(0.55f, 0.25f, 0.10f));
-            tutUI.instructionText = CreateTextElement(tutBannerGO, "Instruction", "¡Bienvenido a Villa del Chef!", 15, new Vector2(-120, -12), new Vector2(460, 48), new Color(0.20f, 0.12f, 0.08f));
-            
-            // Next Button: ALWAYS ACTIVE from step 0
-            tutUI.nextButton = CreateButton(tutBannerGO, "NextBtn", "Siguiente ➜", new Vector2(330f, -6f), new Vector2(140f, 44f), Color.white, woodBtnSprite);
-            tutUI.nextButton.gameObject.SetActive(true);
-
-            // Skip Tutorial Button
-            tutUI.skipButton = CreateButton(tutBannerGO, "SkipBtn", "Saltar", new Vector2(350f, 32f), new Vector2(75f, 26f), new Color(0.6f, 0.4f, 0.25f), woodBtnSprite);
+            tutUI.EnsureVisualHierarchy();
 
 
             // 6. Setup Game Systems & Bootstrap
@@ -1606,17 +1566,26 @@ namespace VillaDelChef.EditorTools
             // Delivery Counter (Service pass between dining room and kitchen, x: 15..17, y: 6)
             SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(15, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/counter_service_steel.png");
 
-            // 3. Dining Tables & Chairs
+            // 3. Dining Tables & Chairs - Diversified Layout
             GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
             Sprite tableSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_wood.png");
             Sprite chairSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood.png");
+            Sprite tableRoundSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_round_wood.png") ?? tableSprite;
+            Sprite tableBistroSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_bistro_small.png") ?? tableSprite;
+            Sprite tableWhiteSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_dining_white.png") ?? tableSprite;
+            Sprite chairCushionSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_cushion.png") ?? chairSprite;
+
             FurnitureSO tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
             FurnitureSO chairSO = Resources.Load<FurnitureSO>("Furniture/chair_wood");
+            FurnitureSO tableRoundSO = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tableSO;
+            FurnitureSO tableBistroSO = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tableSO;
+            FurnitureSO tableWhiteSO = Resources.Load<FurnitureSO>("Furniture/table_dining_white") ?? tableSO;
+            FurnitureSO chairCushionSO = Resources.Load<FurnitureSO>("Furniture/chair_cushion") ?? chairSO;
 
             SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 8), tableSprite, chairSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 8), tableSprite, chairSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableRoundSO, chairCushionSO, new Vector2Int(18, 8), tableRoundSprite, chairCushionSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableBistroSO, chairCushionSO, new Vector2Int(10, 12), tableBistroSprite, chairCushionSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableWhiteSO, chairSO, new Vector2Int(18, 12), tableWhiteSprite, chairSprite);
 
             // 4. Exterior & Farming (Dedicated Chef's Garden in West Patio - zero wall overlap)
             GameObject exteriorRoot = new GameObject("--- EXTERIOR & FARMING ---");

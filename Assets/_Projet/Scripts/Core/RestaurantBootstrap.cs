@@ -250,6 +250,7 @@ namespace VillaDelChef.Core
             EnsureCookStationUI();
             EnsurePlayerAvatarAndHelper();
             EnsurePhoneUI();
+            EnsureTutorialUI();
         }
 
         private void EnsurePhoneUI()
@@ -826,14 +827,24 @@ namespace VillaDelChef.Core
             // Mesa de Entrega / Despacho (size: 3x1) dividing kitchen and dining
             SpawnDeliveryCounter(counterSO, new Vector2Int(17, 3), counterSprite);
 
-            // 4 Tables with Chairs in Dining Area (x: 8..23, y: 7..15)
-            // Row 1 (y: 8)
-            SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(10, 8), tableSprite, chairSprite);
-            SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(18, 8), tableSprite, chairSprite);
+            // 4 Diversified Tables with Chairs in Dining Area (x: 8..23, y: 7..15)
+            var tableRoundSO = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tableSO;
+            var tableBistroSO = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tableSO;
+            var tableWhiteSO = Resources.Load<FurnitureSO>("Furniture/table_dining_white") ?? tableSO;
+            var chairCushionSO = Resources.Load<FurnitureSO>("Furniture/chair_cushion") ?? chairSO;
 
-            // Row 2 (y: 12)
-            SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
-            SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
+            Sprite tableRoundSprite = GetOrFallbackSprite("Furniture/Tables/table_round_wood.png", tableSprite);
+            Sprite tableBistroSprite = GetOrFallbackSprite("Furniture/Tables/table_bistro_small.png", tableSprite);
+            Sprite tableWhiteSprite = GetOrFallbackSprite("Furniture/Tables/table_dining_white.png", tableSprite);
+            Sprite chairCushionSprite = GetOrFallbackSprite("Furniture/Chairs/chair_cushion.png", chairSprite);
+
+            // Row 1 (y: 8): Mesa de Madera Clásica + Mesa Redonda de Roble
+            SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(10, 8), tableSprite, chairSprite);
+            SpawnTableWithChairs(tableRoundSO, chairCushionSO, new Vector2Int(18, 8), tableRoundSprite, chairCushionSprite);
+
+            // Row 2 (y: 12): Mesa Bistró Pequeña (parejas) + Mesa de Comedor Blanca Elegante
+            SpawnTableWithChairs(tableBistroSO, chairCushionSO, new Vector2Int(10, 12), tableBistroSprite, chairCushionSprite);
+            SpawnTableWithChairs(tableWhiteSO, chairSO, new Vector2Int(18, 12), tableWhiteSprite, chairSprite);
 
             // Exterior Garden Area: 3 Crop Plots in garden
             SpawnCropPlot(plotSO, new Vector2Int(8, 17), cropPlotSprite, initialPlotCrop1);
@@ -1618,6 +1629,23 @@ namespace VillaDelChef.Core
                     var cropUI = cropModal.GetComponent<CropSelectionUI>();
                     cropUI.EnsureLayoutIntegrity();
                     cropModal.SetActive(false);
+                }
+            }
+        }
+
+        private void EnsureTutorialUI()
+        {
+            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1) return;
+
+            if (TutorialUI.Instance == null)
+            {
+                Canvas canvas = GetScreenCanvas();
+                if (canvas != null)
+                {
+                    GameObject tutGO = new GameObject("TutorialBanner_Bootstrap", typeof(RectTransform));
+                    tutGO.transform.SetParent(canvas.transform, false);
+                    TutorialUI tutUI = tutGO.AddComponent<TutorialUI>();
+                    tutUI.EnsureVisualHierarchy();
                 }
             }
         }

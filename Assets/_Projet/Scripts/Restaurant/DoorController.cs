@@ -86,6 +86,15 @@ namespace VillaDelChef.Restaurant
 #endif
             }
 
+            // Asegurar Rigidbody2D cinemático para que los triggers 2D de Unity funcionen con cualquier collider
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            if (rb == null)
+            {
+                rb = gameObject.AddComponent<Rigidbody2D>();
+                rb.bodyType = RigidbodyType2D.Kinematic;
+                rb.simulated = true;
+            }
+
             // Configurar BoxCollider2D trigger si no existe
             BoxCollider2D col = GetComponent<BoxCollider2D>();
             if (col == null)
@@ -98,6 +107,96 @@ namespace VillaDelChef.Restaurant
             else
             {
                 col.isTrigger = true;
+            }
+        }
+
+        [Header("Proximity Fail-Safe")]
+        public float proximityDetectionRadius = 2.2f;
+        private float _proximityScanTimer = 0f;
+        private bool _proximityOccupant = false;
+
+        private void Update()
+        {
+            _proximityScanTimer -= Time.deltaTime;
+            if (_proximityScanTimer <= 0f)
+            {
+                _proximityScanTimer = 0.12f;
+                CheckProximityCharacters();
+            }
+        }
+
+        private void CheckProximityCharacters()
+        {
+            Vector3 pos = transform.position;
+            bool anyNear = false;
+
+            // 1. Jugador
+            var player = Characters.PlayerController.Instance ?? FindAnyObjectByType<Characters.PlayerController>();
+            if (player != null && Vector2.Distance(pos, player.transform.position) <= proximityDetectionRadius)
+            {
+                anyNear = true;
+            }
+
+            // 2. Comensales / Clientes
+            if (!anyNear)
+            {
+                var customers = VillaDelChef.Managers.CustomerManager.Instance != null 
+                    ? VillaDelChef.Managers.CustomerManager.Instance.activeCustomers 
+                    : null;
+                if (customers != null)
+                {
+                    for (int i = 0; i < customers.Count; i++)
+                    {
+                        var c = customers[i];
+                        if (c != null && Vector2.Distance(pos, c.transform.position) <= proximityDetectionRadius)
+                        {
+                            anyNear = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // 3. Trabajadores / Ayudantes
+            if (!anyNear)
+            {
+                var workers = VillaDelChef.Managers.WorkerManager.Instance != null 
+                    ? VillaDelChef.Managers.WorkerManager.Instance.activeWorkers 
+                    : null;
+                if (workers != null)
+                {
+                    for (int i = 0; i < workers.Count; i++)
+                    {
+                        var w = workers[i];
+                        if (w != null && Vector2.Distance(pos, w.transform.position) <= proximityDetectionRadius)
+                        {
+                            anyNear = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (anyNear)
+            {
+                _proximityOccupant = true;
+                if (_closeCoroutine != null)
+                {
+                    StopCoroutine(_closeCoroutine);
+                    _closeCoroutine = null;
+                }
+                if (!_isOpen)
+                {
+                    OpenDoor();
+                }
+            }
+            else if (_proximityOccupant)
+            {
+                _proximityOccupant = false;
+                if (_occupantCount == 0 && _isOpen && _closeCoroutine == null)
+                {
+                    _closeCoroutine = StartCoroutine(DelayedClose());
+                }
             }
         }
 
@@ -124,7 +223,7 @@ namespace VillaDelChef.Restaurant
             if (IsCharacter(other))
             {
                 _occupantCount = Mathf.Max(0, _occupantCount - 1);
-                if (_occupantCount == 0 && _isOpen)
+                if (_occupantCount == 0 && !_proximityOccupant && _isOpen)
                 {
                     if (_closeCoroutine != null) StopCoroutine(_closeCoroutine);
                     _closeCoroutine = StartCoroutine(DelayedClose());

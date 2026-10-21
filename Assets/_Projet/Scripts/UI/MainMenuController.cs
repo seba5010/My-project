@@ -275,7 +275,7 @@ namespace VillaDelChef.UI
             ClampPanelToParent(rect, 24f);
         }
 
-        internal static void ClampPanelToParent(RectTransform panel, float padding)
+        internal static void ClampPanelToParent(RectTransform panel, float padding, float topPaddingExtra = 0f)
         {
             var parent = panel.parent as RectTransform;
             if (parent == null) return;
@@ -293,7 +293,8 @@ namespace VillaDelChef.UI
             if (min.x < bounds.xMin + padding) delta.x += bounds.xMin + padding - min.x;
             if (max.x + delta.x > bounds.xMax - padding) delta.x += bounds.xMax - padding - max.x - delta.x;
             if (min.y < bounds.yMin + padding) delta.y += bounds.yMin + padding - min.y;
-            if (max.y + delta.y > bounds.yMax - padding) delta.y += bounds.yMax - padding - max.y - delta.y;
+            float topLimit = bounds.yMax - padding - topPaddingExtra;
+            if (max.y + delta.y > topLimit) delta.y += topLimit - max.y - delta.y;
             panel.anchoredPosition += delta;
         }
 

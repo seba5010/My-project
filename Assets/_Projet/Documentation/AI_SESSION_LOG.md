@@ -4556,4 +4556,25 @@ Contexto: Corrección integral de advertencias de compilación reportadas por el
    - `dotnet build Assembly-CSharp.csproj`: **0 Advertencia(s), 0 Errores**.
    - `dotnet build Assembly-CSharp-Editor.csproj`: **0 Advertencia(s), 0 Errores**.
 
-Commit/push: NO REALIZADO / NO AUTORIZADO (a la espera de autorización expresa del usuario).
+Commit/push: NO REALIZADO / NO AUTORIZADO (a la espera de autorización expresa del usuario).### VDC-DIR-INTERINA-10 | OpenCode (dirección interina) | VERIFICACIÓN DE REPARACIÓN EN UNITY: CAPÍTULOS IMPORTADOS Y COMPILADOS | 2026-10-21T00:05:00Z
+Contexto: verificación posterior a la reparación descrita en `VDC-DIR-INTERINA-09`. Se cerró el ciclo completo con una instancia limpia del Unity Editor y se comprobó que el proyecto compila incluyendo el sistema de capítulos.
+
+**Acciones para la verificación:**
+1. Cierre de las 3 instancias duplicadas del Unity Editor (inicios 22:15, 22:22 y 22:34 del 20/10) que keeps having the AssetDatabase en conflicto. Ninguna pertenecía a otro agente; eran sesiones abiertas por el propietario sobre el mismo proyecto.
+2. Limpieza de `Library/ScriptAssemblies` y `Temp/UnityLockfile` para forzar reimport limpio.
+3. Apertura de UNA sola instancia con `-projectPath "D:\escritorio\My project"` (argumento único entre comillas, según la lección de NVIDIA registrada en el protocolo). En los intentos fallidos la ruta se partió por los espacios: con array de argumentos PowerShell descarta las comillas y Unity recibía `D:\escritorio\My` + `project`.
+
+**Resultado verificado:**
+- `Assembly-CSharp.csproj` regenerado por Unity: **24 entradas** de `Assets/_Projet/Scripts/Narrative/Chapters/` (antes 0). Unity ya importa la carpeta.
+- Log de la instancia (`Temp/opencode/unity_gui.log`): **0 errores CS**.
+- `Library/ScriptAssemblies/Assembly-CSharp.dll` contiene los tipos esperados: `Chapter01_02_PrimerFuego`, `Chapter14_LogrosTrofeos`, `Chapter20_ConstruccionMejorada`, `Chapter24_RecetasCompleto`, `ChapterGameEvents`, `ChapterEventBridge`, `StoryEpisodeService` y `MissionSO`.
+- Los errores reportados por el propietario (`CS0234/CS0246` sobre `VillaDelChef.Narrative.Chapter*`, `MissionSO`, `ReseñaHistorial`, `EstaciónActual`) quedan **resueltos**: eran consecuencia de que Unity no importara la carpeta de capítulos y de que los tipos anidados vivieran dentro de las clases de capítulo.
+
+**Errores preexistentes que NO son de esta integración (siguen presentes, son de Codex/arte y quedan para su dueño):**
+- `TextureImporter` en version 1 (por debajo del mínimo 10) en PNG de QA bajo `Assets/_Projet/Documentation/Vicuna2026Complemento/Arte/QA/`. Solución: abrir y re-guardar cada .meta desde el Sprite Editor Window. No se tocaron para no invalidar GUIDs.
+- Referencias rotas en escenas de prueba (`VicunaTestScene.unity`, `TestAssets.unity`, `TestVicunaQA.unity`, `Testing/TestVicunaQA.unity`): `Type mismatch` y `Could not extract GUID`. Corresponden a GUIDs placeholder (`64d7b0b5e5e3b4b4ea8f6f3e8e5c5d5e`) y a assets de paquete de Unity (EventSystem, InputField, CraftScroll). Verificado: las 21 referencias huérfanas del proyecto son preexistentes y ajenas a la integración de capítulos.
+- Avisos no bloqueantes: Input Manager marcado para deprecación y ejecución con privilegios de administrador.
+
+**Estado del proyecto tras la reparación:** compila en Unity con 0 errores, con el sistema de 24 capítulos integrado y el catálogo de 40 historias enlazado. Sigue pendiente la validación Play Mode (Piloto 1, historias 001-003) con capturas 16:9/20:9, y la aprobación de contenido de los 5 paquetes delegados.
+
+Commit/push: NO REALIZADO / NO AUTORIZADO.

@@ -115,9 +115,18 @@ namespace VillaDelChef.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            // Botón visible para táctil/ratón. En PC también funciona Escape.
+            Sprite woodPanelSprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
+                ?? Resources.Load<Sprite>("UI/Panels/ui_panel_kitchen_menu");
+            Sprite parchmentSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
+                ?? Resources.Load<Sprite>("UI/Panels/ui_panel_parchment");
+            Sprite btnPrimarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice");
+            Sprite btnSecondarySprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
+            Sprite btnDangerSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
+            Sprite btnSuccessSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
+
+            // Botón visible para táctil/ratón posicionado a la izquierda del reloj para no estorbar la hora (UAT-007)
             pauseButton = CreateButton(canvasObj.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
-                new Vector2(-18f, -18f), new Vector2(108f, 44f), new Color(0.20f, 0.16f, 0.12f, 0.88f),
+                new Vector2(-195f, -16f), new Vector2(104f, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
                 TogglePause, 16);
 
             modalRoot = new GameObject("PauseModal", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
@@ -140,47 +149,75 @@ namespace VillaDelChef.UI
             cardRect.anchorMin = new Vector2(0.5f, 0.5f);
             cardRect.anchorMax = new Vector2(0.5f, 0.5f);
             cardRect.pivot = new Vector2(0.5f, 0.5f);
-            cardRect.sizeDelta = new Vector2(520f, 470f);
+            cardRect.sizeDelta = new Vector2(580f, 540f);
             cardRect.anchoredPosition = Vector2.zero;
             var cardImage = card.GetComponent<Image>();
-            cardImage.color = new Color(0.16f, 0.13f, 0.10f, 0.98f);
+            if (woodPanelSprite != null)
+            {
+                cardImage.sprite = woodPanelSprite;
+                cardImage.type = Image.Type.Sliced;
+                cardImage.color = Color.white;
+            }
+            else
+            {
+                cardImage.color = new Color(0.24f, 0.14f, 0.08f, 0.98f);
+            }
 
-            var title = CreateText(card.transform, "Title", "PAUSA", 40, TextAnchor.MiddleCenter, new Color(1f, 0.88f, 0.55f));
+            var innerParchment = new GameObject("InnerParchment", typeof(RectTransform), typeof(Image));
+            innerParchment.transform.SetParent(card.transform, false);
+            var innerRect = innerParchment.GetComponent<RectTransform>();
+            innerRect.anchorMin = Vector2.zero;
+            innerRect.anchorMax = Vector2.one;
+            innerRect.offsetMin = new Vector2(16f, 16f);
+            innerRect.offsetMax = new Vector2(-16f, -16f);
+            var innerImage = innerParchment.GetComponent<Image>();
+            if (parchmentSprite != null)
+            {
+                innerImage.sprite = parchmentSprite;
+                innerImage.type = Image.Type.Sliced;
+                innerImage.color = Color.white;
+            }
+            else
+            {
+                innerImage.color = new Color(0.96f, 0.92f, 0.82f, 0.95f);
+            }
+
+            var title = CreateText(innerParchment.transform, "Title", "★  PAUSA  ★", 34, TextAnchor.MiddleCenter, new Color(0.24f, 0.12f, 0.05f));
             var titleRect = title.rectTransform;
             titleRect.anchorMin = new Vector2(0f, 1f);
             titleRect.anchorMax = new Vector2(1f, 1f);
             titleRect.pivot = new Vector2(0.5f, 1f);
-            titleRect.sizeDelta = new Vector2(0f, 70f);
-            titleRect.anchoredPosition = new Vector2(0f, -24f);
+            titleRect.sizeDelta = new Vector2(0f, 56f);
+            titleRect.anchoredPosition = new Vector2(0f, -16f);
 
-            var subtitle = CreateText(card.transform, "Subtitle", "El servicio queda en pausa", 20, TextAnchor.MiddleCenter, new Color(0.86f, 0.80f, 0.68f));
+            var subtitle = CreateText(innerParchment.transform, "Subtitle", "El restaurante está en pausa", 18, TextAnchor.MiddleCenter, new Color(0.48f, 0.32f, 0.18f));
             var subtitleRect = subtitle.rectTransform;
             subtitleRect.anchorMin = new Vector2(0f, 1f);
             subtitleRect.anchorMax = new Vector2(1f, 1f);
             subtitleRect.pivot = new Vector2(0.5f, 1f);
-            subtitleRect.sizeDelta = new Vector2(0f, 38f);
-            subtitleRect.anchoredPosition = new Vector2(0f, -96f);
+            subtitleRect.sizeDelta = new Vector2(0f, 32f);
+            subtitleRect.anchoredPosition = new Vector2(0f, -68f);
 
             var content = new GameObject("Buttons", typeof(RectTransform), typeof(VerticalLayoutGroup));
-            content.transform.SetParent(card.transform, false);
+            content.transform.SetParent(innerParchment.transform, false);
             var contentRect = content.GetComponent<RectTransform>();
             contentRect.anchorMin = new Vector2(0f, 0f);
             contentRect.anchorMax = new Vector2(1f, 1f);
-            contentRect.offsetMin = new Vector2(42f, 32f);
-            contentRect.offsetMax = new Vector2(-42f, -150f);
+            contentRect.offsetMin = new Vector2(36f, 24f);
+            contentRect.offsetMax = new Vector2(-36f, -112f);
             var layout = content.GetComponent<VerticalLayoutGroup>();
             layout.childAlignment = TextAnchor.UpperCenter;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
-            layout.spacing = 12f;
+            layout.spacing = 14f;
             layout.padding = new RectOffset(0, 0, 0, 0);
 
-            CreateLayoutButton(content.transform, "ResumeButton", "Reanudar", new Color(0.23f, 0.55f, 0.33f), TogglePause);
-            CreateLayoutButton(content.transform, "SaveMenuButton", "Guardar y volver al menú", new Color(0.32f, 0.40f, 0.55f), SaveAndReturnToMenu);
-            fullscreenLabel = CreateLayoutButton(content.transform, "FullscreenButton", FullscreenButtonText(), new Color(0.42f, 0.33f, 0.22f), ToggleFullscreen);
-            CreateLayoutButton(content.transform, "QuitButton", "Guardar y salir", new Color(0.55f, 0.24f, 0.20f), QuitGame);
+            CreateLayoutButton(content.transform, "ResumeButton", "▶  Reanudar", btnSuccessSprite, new Color(0.23f, 0.55f, 0.33f), TogglePause);
+            CreateLayoutButton(content.transform, "SaveMenuButton", "💾  Guardar y volver al menú", btnPrimarySprite, new Color(0.85f, 0.52f, 0.16f), SaveAndReturnToMenu);
+            fullscreenLabel = CreateLayoutButton(content.transform, "FullscreenButton", FullscreenButtonText(), btnSecondarySprite, new Color(0.42f, 0.33f, 0.22f), ToggleFullscreen);
+            CreateLayoutButton(content.transform, "QuitButton", "🚪  Guardar y salir", btnDangerSprite, new Color(0.70f, 0.24f, 0.20f), QuitGame);
 
             modalRoot.SetActive(false);
         }
@@ -205,7 +242,7 @@ namespace VillaDelChef.UI
         }
 
         private static GameObject CreateButton(Transform parent, string name, string label, Vector2 anchor,
-            Vector2 anchoredPosition, Vector2 size, Color background, UnityEngine.Events.UnityAction onClick, int fontSize)
+            Vector2 anchoredPosition, Vector2 size, Sprite sprite, Color fallbackBg, UnityEngine.Events.UnityAction onClick, int fontSize)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
@@ -217,7 +254,16 @@ namespace VillaDelChef.UI
             rect.sizeDelta = size;
 
             var image = go.GetComponent<Image>();
-            image.color = background;
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.type = Image.Type.Sliced;
+                image.color = Color.white;
+            }
+            else
+            {
+                image.color = fallbackBg;
+            }
 
             var button = go.GetComponent<Button>();
             button.targetGraphic = image;
@@ -233,18 +279,27 @@ namespace VillaDelChef.UI
             return go;
         }
 
-        private static Text CreateLayoutButton(Transform parent, string name, string label, Color background,
+        private static Text CreateLayoutButton(Transform parent, string name, string label, Sprite sprite, Color fallbackBg,
             UnityEngine.Events.UnityAction onClick)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
             var element = go.GetComponent<LayoutElement>();
-            element.preferredHeight = 54f;
-            element.minHeight = 54f;
+            element.preferredHeight = 56f;
+            element.minHeight = 56f;
             element.flexibleWidth = 1f;
 
             var image = go.GetComponent<Image>();
-            image.color = background;
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.type = Image.Type.Sliced;
+                image.color = Color.white;
+            }
+            else
+            {
+                image.color = fallbackBg;
+            }
 
             var button = go.GetComponent<Button>();
             button.targetGraphic = image;

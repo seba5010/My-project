@@ -61,11 +61,45 @@ namespace VillaDelChef.UI
             GameEvents.OnFrenzyModeChanged -= HandleFrenzyModeChanged;
         }
 
+        private Canvas FindScreenCanvas()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas != null && canvas.renderMode != RenderMode.WorldSpace && !canvas.name.Contains("World"))
+            {
+                return canvas;
+            }
+
+            if (HUDController.Instance != null)
+            {
+                Canvas hudCanvas = HUDController.Instance.GetComponentInParent<Canvas>();
+                if (hudCanvas != null && hudCanvas.renderMode != RenderMode.WorldSpace)
+                {
+                    return hudCanvas;
+                }
+            }
+
+            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);
+            foreach (var c in canvases)
+            {
+                if (c != null && c.renderMode != RenderMode.WorldSpace && !c.name.Contains("World"))
+                {
+                    return c;
+                }
+            }
+
+            foreach (var c in canvases)
+            {
+                if (c != null && !c.name.Contains("World")) return c;
+            }
+
+            return null;
+        }
+
         private void EnsureUIHierarchy()
         {
             if (bannerRoot != null && centerAlertRoot != null) return;
 
-            Canvas canvas = GetComponentInParent<Canvas>() ?? FindAnyObjectByType<Canvas>();
+            Canvas canvas = FindScreenCanvas();
             if (canvas == null) return;
 
             Font font = UIFontHelper.GetCozyFont();

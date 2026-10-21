@@ -425,6 +425,12 @@ namespace VillaDelChef.UI.MainMenu
                 Transform innerTrans = menuPanel.Find("InnerParchment");
                 if (innerTrans != null)
                 {
+                    var innerRt = innerTrans.GetComponent<RectTransform>();
+                    if (innerRt != null)
+                    {
+                        innerRt.offsetMin = new Vector2(16f, 16f);
+                        innerRt.offsetMax = new Vector2(-16f, -16f);
+                    }
                     var innerImg = innerTrans.GetComponent<Image>();
                     if (innerImg != null && parchmentSprite != null)
                     {
@@ -521,6 +527,12 @@ namespace VillaDelChef.UI.MainMenu
                     var innerTr = panelGO.transform.Find("InnerParchment");
                     if (innerTr != null)
                     {
+                        var inRt = innerTr.GetComponent<RectTransform>();
+                        if (inRt != null)
+                        {
+                            inRt.offsetMin = new Vector2(16f, 16f);
+                            inRt.offsetMax = new Vector2(-16f, -16f);
+                        }
                         var inImg = innerTr.GetComponent<Image>();
                         if (inImg != null && parchmentSprite != null)
                         {

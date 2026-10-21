@@ -267,7 +267,7 @@ namespace VillaDelChef.UI.MainMenu
             UpdateLocationRibbon();
             if (menuButtonsPanel == null || !menuButtonsPanel.gameObject.activeInHierarchy) return;
             if (panelTransitionCoroutine == null) menuButtonsPanel.localScale = Vector3.one * MenuFitScale();
-            MainMenuController.ClampPanelToParent(menuButtonsPanel, 24f);
+            MainMenuController.ClampPanelToParent(menuButtonsPanel, 24f, 100f);
         }
 
         private void UpdateLocationRibbon()
@@ -283,34 +283,30 @@ namespace VillaDelChef.UI.MainMenu
                 GameObject ribbon = new GameObject("MenuLocationRibbon", typeof(RectTransform), typeof(Image));
                 ribbon.transform.SetParent(parent, false);
                 locationRibbon = ribbon.GetComponent<RectTransform>();
-                locationRibbon.anchorMin = locationRibbon.anchorMax = new Vector2(0.5f, 0);
-                locationRibbon.pivot = new Vector2(0.5f, 0);
+                locationRibbon.anchorMin = locationRibbon.anchorMax = new Vector2(0.5f, 0f);
+                locationRibbon.pivot = new Vector2(0.5f, 0f);
                 Image background = ribbon.GetComponent<Image>();
                 background.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
                 background.type = Image.Type.Sliced;
                 background.raycastTarget = false;
                 if (background.sprite == null) background.color = UIDesignTheme.ColorWoodBase;
-                else background.pixelsPerUnitMultiplier = 100f / Mathf.Max(1, background.sprite.pixelsPerUnit);
                 GameObject label = new GameObject("Location", typeof(RectTransform), typeof(Text));
                 label.transform.SetParent(ribbon.transform, false);
                 locationLabel = label.GetComponent<Text>();
                 locationLabel.font = UIFontHelper.GetCozyFont();
-                locationLabel.text = "Vicu\u00f1a \u00b7 Valle del Elqui";
+                locationLabel.text = "Vicuña · Valle del Elqui";
                 locationLabel.color = UIDesignTheme.ColorTextDark;
                 locationLabel.alignment = TextAnchor.MiddleCenter;
                 locationLabel.raycastTarget = false;
                 locationLabel.rectTransform.anchorMin = Vector2.zero;
                 locationLabel.rectTransform.anchorMax = Vector2.one;
-                locationLabel.rectTransform.offsetMin = new Vector2(20, 12);
-                locationLabel.rectTransform.offsetMax = new Vector2(-20, -12);
+                locationLabel.rectTransform.offsetMin = new Vector2(20, 10);
+                locationLabel.rectTransform.offsetMax = new Vector2(-20, -10);
             }
             locationRibbon.gameObject.SetActive(true);
-            Canvas canvas = locationRibbon.GetComponentInParent<Canvas>().rootCanvas;
-            float scale = Mathf.Max(0.01f, canvas.scaleFactor);
-            float width = Mathf.Min(Screen.safeArea.width - 24, 560);
-            locationRibbon.sizeDelta = new Vector2(width / scale, Mathf.Min(100, Screen.height * 0.12f) / scale);
-            locationRibbon.anchoredPosition = new Vector2((Screen.safeArea.center.x - Screen.width * 0.5f) / scale, Screen.safeArea.yMin / scale);
-            locationLabel.fontSize = Mathf.Clamp(Mathf.RoundToInt(20 / scale), 18, 48);
+            locationRibbon.sizeDelta = new Vector2(480f, 44f);
+            locationRibbon.anchoredPosition = new Vector2(0f, 18f);
+            if (locationLabel != null) locationLabel.fontSize = 20;
         }
 
         private void OnDisable()
