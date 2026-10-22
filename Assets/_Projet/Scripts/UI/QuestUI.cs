@@ -100,6 +100,19 @@ namespace VillaDelChef.UI
         {
             Transform root = panelRoot != null ? panelRoot.transform : transform;
 
+            // 0. Reubicar el panel en la esquina superior derecha (Regla Canónica 14 de AGENTS.md)
+            // Anclado a (1, 1) con pivot (1, 1), ancho compacto 440 px y altura 560 px
+            // dejando el 80% central de la pantalla completamente despejado para el restaurante.
+            RectTransform rootRt = root.GetComponent<RectTransform>();
+            if (rootRt != null)
+            {
+                rootRt.anchorMin = new Vector2(1f, 1f);
+                rootRt.anchorMax = new Vector2(1f, 1f);
+                rootRt.pivot = new Vector2(1f, 1f);
+                rootRt.sizeDelta = new Vector2(440f, 560f);
+                rootRt.anchoredPosition = new Vector2(-16f, -80f);
+            }
+
             // 1. Close Button top-right anchor
             if (closeButton == null)
             {

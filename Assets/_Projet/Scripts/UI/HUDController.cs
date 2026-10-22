@@ -63,7 +63,17 @@ namespace VillaDelChef.UI
             }
             if (questButton != null)
             {
-                questButton.onClick.AddListener(() => QuestUI.Instance?.Toggle());
+                questButton.onClick.AddListener(() =>
+                {
+                    if (PhoneUIController.Instance != null)
+                    {
+                        PhoneUIController.Instance.OpenToView(PhoneUIController.View.Misiones);
+                    }
+                    else if (QuestUI.Instance != null)
+                    {
+                        QuestUI.Instance.Toggle();
+                    }
+                });
             }
             HideLegacyMarketButton();
 

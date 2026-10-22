@@ -17,6 +17,9 @@ MonoBehaviour:
   category: 2
   shopIcon: {fileID: 21300000, guid: a9466e092fb6a0b499a4bdeb12f1efe3, type: 3}
   prefab: {fileID: 0}
+  useKitchenModules: 1
+  kitchenModuleWidth: 2
+  kitchenModuleDepth: 1
   allowedZones: 00000000i
   sizeX: 2
   sizeY: 2

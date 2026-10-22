@@ -366,6 +366,12 @@ namespace VillaDelChef.UI
 
         private void OnCardClicked()
         {
+            if (PhoneUIController.Instance != null)
+            {
+                PhoneUIController.Instance.OpenToView(PhoneUIController.View.Misiones);
+                return;
+            }
+
             if (QuestUI.Instance != null)
             {
                 QuestUI.Instance.Toggle();

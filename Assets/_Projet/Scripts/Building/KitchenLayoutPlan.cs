@@ -35,29 +35,41 @@ namespace VillaDelChef.Building
             }
         }
 
-        // Equipo básico de cocina y estaciones de elaboración iniciales (Molino, Procesador, Amasado).
-        // Los equipos avanzados de cocción pesada (horno industrial, freidora, microondas, congelador) NO forman parte del arranque.
+        // Plano Canónico Oficial 16x6 (Cocina_Ordenada_Propuesta.png / BasicPack V4)
+        // Línea de Fondo (y = 1): Fregadero, Cocina, Parrilla, Horno, Industrial, Freidora, Refri, Congelador.
+        // Pasillo Central (y = 2, 3, 4): Cero obstáculos, 3 casillas completamente libres para Chef y Ayudante.
+        // Línea Frontal (y = 5..6): Amasado, Mesones con Batidora/Juguera/Microondas, Pase al comedor (14,6), Procesador, Molino, Prensa, Marmita.
         public static readonly Slot[] Slots =
         {
-            new Slot("station_refrigerador", "Refrigeración", 8, 1),
-            new Slot("station_fregadero", "Lavado", 10, 1),
-            new Slot("stove_01", "Cocina", 12, 1),
+            // Línea de Fondo (y = 1)
+            new Slot("station_fregadero", "Lavado", 8, 1),
+            new Slot("stove_01", "Cocina", 10, 1),
+            new Slot("grill_01", "Parrilla", 12, 1),
             new Slot("station_horno", "Horno", 14, 1),
-            new Slot("grill_01", "Parrilla", 16, 1),
-            new Slot("kitchen_worktop", "Apoyo", 18, 1),
-            new Slot("station_molino", "Molienda", 20, 1),
-            new Slot("station_procesador", "Procesador", 22, 1),
-            new Slot("kitchen_worktop", "Preparación", 13, 4, 0, new[] { "station_batidora", "station_juguera" }),
-            new Slot("kitchen_worktop", "Preparación", 17, 4),
-            new Slot("station_mesaamasado", "Amasado", 20, 4),
-            new Slot("counter_delivery", "Pase", 15, 6)
+            new Slot("station_horno_industrial", "Horno Industrial", 16, 1),
+            new Slot("station_freidora", "Freidora", 18, 1),
+            new Slot("station_refrigerador", "Refrigeración", 20, 1),
+            new Slot("station_congelador", "Congelador", 22, 1),
+
+            // Línea Frontal de Preparación y Pase (y = 5..6)
+            new Slot("station_mesaamasado", "Amasado", 8, 5),
+            new Slot("kitchen_worktop", "Mesón Batidora/Juguera", 10, 5, 0, new[] { "station_batidora", "station_juguera" }),
+            new Slot("kitchen_worktop", "Mesón Microondas", 12, 5, 0, new[] { "station_microondas" }),
+            new Slot("counter_delivery", "Pase", 14, 6),
+            new Slot("kitchen_worktop", "Mesón Bebidas/Tostadas", 17, 5, 0, new[] { "station_tostadora", "station_cafetera" }),
+            new Slot("station_procesador", "Procesador", 19, 5),
+            new Slot("station_molino", "Molienda", 20, 5),
+            new Slot("station_prensalactea", "Prensa Láctea", 21, 5),
+            new Slot("station_marmitadulce", "Marmita Dulce", 22, 5)
         };
 
         public static readonly string[] StarterFurnitureIDs =
         {
             "station_refrigerador", "station_fregadero", "stove_01", "station_horno",
             "grill_01", "kitchen_worktop", "counter_delivery",
-            "station_molino", "station_procesador", "station_mesaamasado"
+            "station_molino", "station_procesador", "station_mesaamasado",
+            "station_horno_industrial", "station_freidora", "station_congelador",
+            "station_prensalactea", "station_marmitadulce"
         };
 
         public static bool IsStarterFurniture(string furnitureID)
