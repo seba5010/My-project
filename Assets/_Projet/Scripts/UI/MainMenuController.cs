@@ -58,7 +58,8 @@ namespace VillaDelChef.UI
             foreach (Button button in buttons)
             {
                 if (button == null) continue;
-                var feedback = button.GetComponent<MainMenu.JuicyButton>() ?? button.gameObject.AddComponent<MainMenu.JuicyButton>();
+                var feedback = button.GetComponent<MainMenu.JuicyButton>();
+                if (feedback == null) feedback = button.gameObject.AddComponent<MainMenu.JuicyButton>();
                 feedback.playClickSound = false; // The callbacks already play one click.
             }
             StartCoroutine(CleanLabelsAfterStyling(buttons));

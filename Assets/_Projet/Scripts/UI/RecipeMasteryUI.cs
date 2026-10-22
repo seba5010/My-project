@@ -116,6 +116,15 @@ namespace VillaDelChef.UI
                     txt.raycastTarget = false;
                 }
             }
+
+            // Acción para acceder al laboratorio desde el recetario/maestría existente.
+            // Usa recursos y botones ya implementados en KitchenReferenceLayout.
+            if (root.Find("OpenExperimentationButton") == null)
+            {
+                KitchenReferenceLayout.Button(root, "OpenExperimentationButton", 90f, 43f, 160f, 43f,
+                    "Experimentar", () => VillaDelChef.Discovery.RecipeExperimentUI.Open(),
+                    KitchenReferenceLayout.Gold, KitchenReferenceLayout.Gold);
+            }
         }
 
         public void Toggle()

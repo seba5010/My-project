@@ -60,6 +60,20 @@
        - **Paleta y Sombreado**: Mínimo de 5 a 8 tonos por material. Sombra de oclusión ambiental suave en la base (`draw_shadow`), medios tonos apetitosos y destellos especulares en jugos, mayonesa o vidriados.
        - **Micro-detalles Sensoriales**: Inclusión de vapor caliente ascendente (`draw_steam_wisps`), cintas de mayonesa en zigzag ondulado, queso fundido elástico con burbujas tostadas, granos de choclo, cilantro fresco picado y costras doradas.
        - **Contrato de Importación en Unity**: `TextureType = Sprite (2D and UI)`, `SpriteMode = Single`, `Pixels Per Unit = 16`, `Filter Mode = Point (no filter)`, `Compression = None`.
+     - **Blindaje y Protección Patrimonial de Alimentos (Lotes 01 a 08 CONSOLIDADOS)**:
+       - **DIRECTIVA TAXATIVA DEL USUARIO**: Los diseños gastronómicos integrados desde `Villa_del_Chef_Comida_LOTES_01_a_08_COMPLETO.zip` representan el canon oficial y definitivo del juego.
+       - **ESTÁ TERMINANTEMENTE PROHIBIDO TOCAR, REHACER, RETOCAR O SOBREESCRIBIR ESTOS ASSETS**.
+       - Inventario blindado:
+         - *Lote 01 (Platos Preparados)*: `44_frenchfries`, `45_frenchfries_dish`, `95_steak`, `96_steak_dish`, `97_sushi`, `98_sushi_dish`, `rec_leche_asada`, `rec_mote_huesillos`, `ing_flour_con_polvo`.
+         - *Lote 02 (Ingredientes Rediseñados)*: `ing_aji_chileno`, `ing_cebolla`, `ing_chimichurri` (campesino en greda), `ing_choclo`, `ing_huesillo`, `ing_mote`, `ing_palta`, `ing_porotos`, `ing_tomate`, `ing_vienesa`.
+         - *Lote 03 (Preparaciones Aprobadas)*: `ing_cebolla_picada`, `ing_choclo_desgranado`, `ing_huevo_frito`, `ing_masa_amasada` (versión canónica aprobada), `ing_palta_molida`, `ing_pollo_desmenuzado`, `ing_tomate_picado`, `ing_vacuno_asado`.
+         - *Lote 04 (Condimentos & Aderezos)*: `ing_mayonesa`, `ing_mostaza`, `ing_chimichurri_frasco`, `ing_aceite_oliva`, `ing_aji_polvo`, `ing_merken`, `ing_oregano`, `ing_pimienta`, `ing_sal`, `ing_salsa_tomate`.
+         - *Lote 05 (Frutas Rediseñadas)*: `apple_red`, `banana`, `blueberry`, `cherry`, `lemon`, `mandarin`, `peach`, `pineapple`, `strawberry`, `watermelon`.
+         - *Lote 06 (Rescate de Estados I)*: `ing_choclo_entero`, `ing_lettuce_cosechada`, `ing_lettuce_lavada`, `ing_palta_congelada`, `ing_palta_cortada`, `ing_palta_entera`, `ing_palta_lavada`, `ing_tomate_entero`, `ing_tomate_lavado`, `ing_zapallo`.
+         - *Lote 07 (Rescate de Estados II)*: `ing_cebolla_asada`, `ing_cebolla_congelada`, `ing_cebolla_frita`, `ing_cebolla_lavada`, `ing_choclo_cocido`, `ing_choclo_congelado`, `ing_choclo_lavado`.
+         - *Lote 08 (Familia de la Papa)*: `ing_papa_entera`, `ing_papa_lavada`, `ing_papa_congelada`, `ing_papa_cocida`, `ing_papa_frita`, `ing_papa_pelada`, `ing_papa_cortada` (junto con la preservación intacta de `ing_papa_asada`).
+       - Ningún agente ni proceso automatizado podrá modificar estos archivos `.png` ni sus respectivos `.meta` sin autorización humana expresa previa.
+
 8. **Prohibición Absoluta de Diseños Geométricos o Rudimentarios en Vegetación y Entorno (Precedente Taxativo del 'Árbol de Pimientos')**:
    - **DIRECTIVA EXPRESA, INFLEXIBLE Y TAXATIVA DEL USUARIO**: El usuario ha ordenado explícitamente: *"ese arbol de pimientos esta horrible porfavor dale ese nivel de detalle como se hizo con el completo y documenta porfavor que este tipo de imples en si no la aceptare porfavor"*.
    - **QUEDA ESTRICTAMENTE PROHIBIDO** crear, proponer o introducir árboles, arbustos, flores o cualquier elemento del entorno que consista en formas geométricas primitivas (círculos o elipses planas de color uniforme, troncos como palitos rectos, hojas tipo cerdas de cepillo o patrones simplistas de tipo 'placeholder'). **ESTE TIPO DE IMPLEMENTACIONES NO SERÁ ACEPTADO BAJO NINGUNA CIRCUNSTANCIA**.
@@ -71,6 +85,18 @@
        - *Copa y Follaje Llorón*: Silueta asimétrica orgánica (nunca domos esféricos monótonos), masas foliares modeladas con luces direccionales (arriba a la izquierda) y sombras oclusivas inferiores, ramas leñosas visibles que abrazan los grupos de hojas, y guías péndulas lloronas en cascada con micro-hojas pinadas plumosas.
        - *Frutos y Flores*: Racimos orgánicos péndulos con bayas esféricas 3D (como la pimienta rosa del *Schinus molle* con sombra carmín, cuerpo coral y destellos especulares blancos).
        - *Sombra de Contacto*: Elipse suave de oclusión ambiental proyectada sobre el pavimento o césped.
+9. **Estándar Canónico de Variantes Nocturnas y Cierre en Fachadas y Puestos (Prohibición de Parches y Cuadros Negros)**:
+   - **DIRECTIVA EXPRESA, INFLEXIBLE Y TAXATIVA DEL USUARIO**: Queda estrictamente prohibido colocar cuadros negros, cajas planas o parches oscuros sobre fachadas, ventanas, puertas o puestos para simular la noche o el cierre comercial. Tampoco se aceptan assets reconstruidos desde cero que alteren el estilo base.
+   - **Regla de Modificación Quirúrgica**:
+     - El asset base diurno original es sagrado y debe conservarse íntegro (paredes de adobe/estuco, zócalos, molduras, tejados coloniales, pilares y mesones de madera).
+     - Para fachadas residenciales y comerciales de noche: ÚNICAMENTE se modifican los píxeles interiores de las ventanas y puertas. Las ventanas nocturnas deben mostrar luz cálida interior filtrada (2400K, crema suave) manteniendo la carpintería original (marcos, travesaños y cortinas en silueta), o penumbra nocturna profunda respetando los travesaños. Las puertas cerradas deben respetar la madera y moldura colonial original, sin parches negros.
+     - Para puestos de feria (`stall_*`): Distinguir siempre entre puestos de feria abiertos y tiendas cerradas. Los puestos son estructuras de madera con toldo; su versión cerrada o nocturna debe reflejar lonas rústicas o arpillera atada prolijamente sobre los cajones de mercadería, manteniendo siempre visible el armazón de madera y los colores del toldo original, sin persianas metálicas modernas ni bloques negros.
+     - Para tiendas edificadas (`store_*`): La vitrina y la puerta se cierran respetando el marco original con postigos de madera colonial y puerta de madera con picaporte, sin pintar franjas que invadan los muros de estuco.
+10. **Prohibición Estricta de Halos o Luces Frontales que Opaquen los Objetos e Interfaz de la Cocina (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA EXPRESA DEL USUARIO**: *"recuerda que los obejos dentro de la cocina no los puede opacar la luz cuando estan prendidos ya que dañas la interfaz de la vista profavor"*.
+    - Los objetos y estaciones de cocina (hornos, parrillas, cocinas, mesones, etc.) e ingredientes/platillos en cocción NUNCA deben ser opacados, blanqueados ni enturbiados por halos, círculos o manchas de luz frontales cuando están encendidos o durante la noche.
+    - Todo resplandor ambiental o calidez lumínica debe renderizarse estrictamente **DETRÁS** del mueble (`sortingOrder = stationRenderer.sortingOrder - 1`), proyectando una suave calidez sobre los azulejos de la pared y piso de fondo, manteniendo el pixel art del mueble, la comida en cocción (`sortingOrder = 9/10`) y la interfaz visual 100% nítidos, contrastados y sin obstáculos visuales.
+    - Queda prohibido asociar componentes emisores con halos frontales (`LightHalo` o `Station_NightEmber`) a estaciones de cocina.
 
 ---
 
@@ -176,7 +202,25 @@ El tamaño físico de una mesa en la cuadrícula (`GridManager`) dicta estrictam
 - **Mesa Bistró Pequeña (1x1)**: Capacidad para **1 a 2 comensales**. Diseñada para clientes individuales o parejas en citas rápidas. Admite hasta 2 sillas en lados opuestos o adyacentes.
 - **Mesa Estándar de Comedor / Redonda / Terraza (2x2)**: Capacidad para **hasta 4 comensales**. Superficie de 64x64 px (2x2 casillas de grilla). Permite colocar y enlazar automáticamente hasta 4 sillas alrededor de su perímetro (Norte, Sur, Este, Oeste).
 - **Mesa Larga / Banquete Familiar (3x2 o 4x2)**: Capacidad para **6 a 8 comensales**. Diseñada para grupos comensales numerosos (`CustomerPartyController`) que asisten juntos al restaurante.
+- **Mobiliario Inicial Humilde (Inicio Progresivo - DIRECTIVA EXPRESA)**:
+  - El jugador empieza el juego con lo básico y modesto: las 4 mesas iniciales del comedor en `02_Restaurant` son **estrictamente mesas rústicas humildes de madera (`table_wood`)** emparejadas con sillas básicas de madera (`chair_wood`).
+  - Las mesas elegantes y avanzadas (mesa redonda de caoba noble `table_round_wood`, mesa bistró pequeña `table_bistro_small`, mesa con mantel blanco `table_dining_white`) están reservadas para desbloquearse y comprarse en la tienda de muebles (`BuildManager` / Catálogo) conforme el restaurante progresa de nivel.
 - **Lógica de Vinculación Automática (`AutoDetectAdjacentChairs` / `AutoDetectAdjacentTable`)**: Al colocar o mover una mesa o silla en el modo construcción (`BuildManager`) o al inicializar la escena (`Table.Start`), el sistema escanea el perímetro exterior contiguo en la grilla y asocia las sillas automáticamente a la mesa más cercana hasta agotar su capacidad física. Si la mesa se retira o destruye, las sillas se desvinculan limpiamente.
+
+---
+
+### 4.6.1. Gestión Estricta de Canvas, Overlays y Raycast Targets en UI
+- **Prohibición de Bloqueadores Fantasma en Canvas Superiores**:
+  - Todo Canvas o panel raíz con `sortingOrder` superior al HUD (ej. `OrderBoardCanvas` en `sortingOrder = 200`, `CookingReferenceOverlay` en `sortingOrder = 10000`) que posea un fondo semitransparente o `Image` con `raycastTarget = true` **DEBE estar desactivado (`SetActive(false)`) por defecto** mientras el panel no esté en uso.
+  - Dejar fondos o contenedores activos con `raycastTarget = true` intercepta la totalidad de los eventos del ratón/touch, rompiendo los botones del HUD (`sortingOrder = 100`: Construir, Inventario, Misiones, Tienda, Teléfono, Pausa) y la interacción táctil en el mundo.
+- **Prioridad Visual y Táctil de Botones de Cierre ('✕')**:
+  - Todo botón de cierre en modales o ventanas de trabajo (cocina, refrigerador, comandas, etc.) debe llamar explícitamente a `transform.SetAsLastSibling()` tras poblar paneles y en cada refresco dinámico de contenido, garantizando que quede siempre en la cúspide de la jerarquía de raycasts y nunca sea cubierto por guías, recetas o viewport catchers.
+  - Además del botón '✕', se debe proveer cierre alternativo por toque exterior en el dimmer (`shadeBtn`) y tecla ESC para accesibilidad y usabilidad móvil.
+- **Directiva de Ingesta para Add-Ons Visuales de Interfaz**:
+  - Todo Add-on visual de UI debe integrarse de forma estrictamente aditiva y no destructiva mediante un máximo de 3 hooks mínimos en la UI anfitriona.
+  - Los backdrops temáticos y banners informativos DEBEN instanciarse con `raycastTarget = false` y `CanvasGroup.blocksRaycasts = false`.
+  - El botón de cierre '✕' debe conservar su orden al frente (`SetAsLastSibling()`).
+  - Queda prohibido alterar fórmulas de gameplay, tiempos de cocción, paciencia o estructuras de guardado (`villadelchef_save.json`) desde un Add-On de presentación.
 
 ---
 

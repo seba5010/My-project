@@ -35,7 +35,17 @@ namespace VillaDelChef.UI
         private readonly List<int> stepIndices=new List<int>();
         private bool lastPrep;
 
-        private void Awake(){station=(IProductionFeedback)GetComponent<CookingStation>()??GetComponent<ApplianceWorkstation>();}
+        private void Awake()
+        {
+            CookingStation cooking = GetComponent<CookingStation>();
+            if (cooking != null)
+            {
+                station = cooking;
+                return;
+            }
+            ApplianceWorkstation appliance = GetComponent<ApplianceWorkstation>();
+            station = appliance != null ? (IProductionFeedback)appliance : null;
+        }
         private void Start(){Build();}
         private void OnDisable(){if(root!=null)root.SetActive(false);}
         private void OnDestroy(){if(root!=null)Destroy(root);}

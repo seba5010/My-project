@@ -270,7 +270,11 @@ namespace VillaDelChef.EditorTools
                 .ThenBy(table => table.transform.position.x)
                 .Take(4).ToArray();
             string[] ids = tables.Select(table => table.furnitureData != null ? table.furnitureData.furnitureID : "<sin-data>").ToArray();
-            string[] sprites = tables.Select(table => table.GetComponent<SpriteRenderer>()?.sprite?.name ?? "<sin-sprite>").ToArray();
+            string[] sprites = tables.Select(table =>
+            {
+                SpriteRenderer renderer = table.GetComponent<SpriteRenderer>();
+                return renderer != null && renderer.sprite != null ? renderer.sprite.name : "<sin-sprite>";
+            }).ToArray();
             bool allHumbleStarter = tables.Length == 4 && ids.All(id => id == "table_wood");
             AddCase(6, "Mobiliario inicial de comedor (mesas humildes de madera)", allHumbleStarter,
                 $"mesas={tables.Length}; todosHumildes={allHumbleStarter}; ids=[{string.Join(", ", ids)}]; sprites=[{string.Join(", ", sprites)}].");
@@ -330,7 +334,8 @@ namespace VillaDelChef.EditorTools
                 Vector2.Distance(modal.anchorMin, new Vector2(0.5f, 0.5f)) < 0.01f &&
                 Vector2.Distance(modal.anchorMax, new Vector2(0.5f, 0.5f)) < 0.01f &&
                 Vector2.Distance(modal.sizeDelta, new Vector2(580f, 540f)) < 2f;
-            bool styled = modal != null && modal.GetComponent<Image>()?.sprite != null &&
+            Image modalImage = modal != null ? modal.GetComponent<Image>() : null;
+            bool styled = modalImage != null && modalImage.sprite != null &&
                 modal.GetComponentsInChildren<Button>(true).Length >= 4;
             bool paused = Mathf.Approximately(Time.timeScale, 0f);
             yield return Capture("caso_03_modal_pausa.png");

@@ -49,6 +49,7 @@ namespace VillaDelChef.UI
             var shadow=label.GetComponent<Shadow>();
             if(shadow!=null){shadow.effectColor=new Color(0.2f,0.02f,0.02f,0.95f);shadow.effectDistance=new Vector2(1.5f,-2f);}
             UIFontHelper.SetupButton(b);
+            body.transform.SetAsLastSibling();
             return b;
         }
         public static Button CircleButton(Transform parent,string name,float x,float y,float diameter,UnityEngine.Events.UnityAction click,Color border)

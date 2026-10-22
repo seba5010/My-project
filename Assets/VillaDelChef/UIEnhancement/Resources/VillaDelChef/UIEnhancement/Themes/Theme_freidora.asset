@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad6a9048f1d6421d8efa3aff63d0e971, type: 3}
+  m_Name: Theme_freidora
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.UIEnhancement.StationThemePreset
+  station: 3
+  background: {fileID: 21300000, guid: 5414959deb884ddaafe7293da8337264, type: 3}
+  icon: {fileID: 21300000, guid: 84f93131d22749db9613ef614dd021a7, type: 3}
+  accent: {r: 0.8, g: 0.49, b: 0.29, a: 1}
+  backgroundOpacity: 0.42
+  heading: FREIDORA

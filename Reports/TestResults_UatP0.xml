@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0,2026422">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.202642" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.175699" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14660" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.169590" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.164263" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1340" name="UatP0RegressionTests" fullname="VillaDelChef.EditorTests.UatP0RegressionTests" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.159299" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_UAT_P0" />
+            </properties>
+            <test-case id="1347" name="CameraController2D_PanBounds_SupportsUltraWide20x9" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.CameraController2D_PanBounds_SupportsUltraWide20x9" methodname="CameraController2D_PanBounds_SupportsUltraWide20x9" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="1237891852" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.011500" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1348" name="CharacterContactShadow_IsOpaqueSafeAndIdempotent" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.CharacterContactShadow_IsOpaqueSafeAndIdempotent" methodname="CharacterContactShadow_IsOpaqueSafeAndIdempotent" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="907047294" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.025043" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1344" name="CityPropCollider_AddsNonTriggerBoxOnlyOnce" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.CityPropCollider_AddsNonTriggerBoxOnlyOnce" methodname="CityPropCollider_AddsNonTriggerBoxOnlyOnce" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="69540533" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.004254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1345" name="CookStationUI_CloseButton_HasClearXSymbolAndContrast" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.CookStationUI_CloseButton_HasClearXSymbolAndContrast" methodname="CookStationUI_CloseButton_HasClearXSymbolAndContrast" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="936048808" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.054658" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1343" name="CustomerPatience_AlwaysCoversCookTimePlusServiceBuffer" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.CustomerPatience_AlwaysCoversCookTimePlusServiceBuffer" methodname="CustomerPatience_AlwaysCoversCookTimePlusServiceBuffer" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="2097408144" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.000304" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1350" name="EconomyRollback_RestoresExactSnapshotWithoutPositiveAmountRequirement" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.EconomyRollback_RestoresExactSnapshotWithoutPositiveAmountRequirement" methodname="EconomyRollback_RestoresExactSnapshotWithoutPositiveAmountRequirement" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="595270952" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.000893" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1341" name="Ingredient_SpoiledOrFree_IsNotPurchasable" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.Ingredient_SpoiledOrFree_IsNotPurchasable" methodname="Ingredient_SpoiledOrFree_IsNotPurchasable" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="402068264" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.000425" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1352" name="ModalUi_IsOpen_TracksPanelRootInsteadOfHostActiveState" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.ModalUi_IsOpen_TracksPanelRootInsteadOfHostActiveState" methodname="ModalUi_IsOpen_TracksPanelRootInsteadOfHostActiveState" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="1330538670" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.001968" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1353" name="OrderBoardUI_CloseButton_WiredAfterProgrammaticAssembly" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.OrderBoardUI_CloseButton_WiredAfterProgrammaticAssembly" methodname="OrderBoardUI_CloseButton_WiredAfterProgrammaticAssembly" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="1833469665" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.005282" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1349" name="PedestrianWalker_ConfigurePublishesSelectedBehavior" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.PedestrianWalker_ConfigurePublishesSelectedBehavior" methodname="PedestrianWalker_ConfigurePublishesSelectedBehavior" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="181843995" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.002780" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1351" name="Table_CapacityFallback_MatchesGridFootprint" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.Table_CapacityFallback_MatchesGridFootprint" methodname="Table_CapacityFallback_MatchesGridFootprint" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="2125162044" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.000796" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1346" name="TutorialUI_VisualHierarchy_HasHighContrastCozyText" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.TutorialUI_VisualHierarchy_HasHighContrastCozyText" methodname="TutorialUI_VisualHierarchy_HasHighContrastCozyText" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="1972508964" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.014585" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1342" name="VendorCatalog_RejectsSpoiledIngredientEntry" fullname="VillaDelChef.EditorTests.UatP0RegressionTests.VendorCatalog_RejectsSpoiledIngredientEntry" methodname="VendorCatalog_RejectsSpoiledIngredientEntry" classname="VillaDelChef.EditorTests.UatP0RegressionTests" runstate="Runnable" seed="404166839" result="Passed" start-time="2026-10-22 08:44:05Z" end-time="2026-10-22 08:44:05Z" duration="0.017459" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,251 +1,552 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using VillaDelChef.Building;
+using VillaDelChef.Core;
 using VillaDelChef.Managers;
+using VillaDelChef.NPC;
+using VillaDelChef.URBAN;
 
 namespace VillaDelChef.Environment
 {
+    public enum DayNightVisualState
+    {
+        Day,
+        Sunset,
+        Night,
+        Midnight,
+        Dawn
+    }
+
     /// <summary>
-    /// Controla la iluminación ambiental, el color del cielo y la transición visual Día/Noche
-    /// sincronizado con WorldClockManager (1 día = 15 minutos reales).
+    /// Cambia la atmósfera del fondo sin oscurecer el plano jugable ni el Canvas.
+    /// Pisos, estructuras, muebles y personajes se mantienen legibles mediante
+    /// Sprite-Unlit; los faroles y efectos conservan su iluminación decorativa.
     /// </summary>
     public class DayNightVisualController : MonoBehaviour
     {
         public static DayNightVisualController Instance { get; private set; }
+        public static event System.Action<DayNightVisualState, float> OnVisualStateChanged;
 
-        [Header("Referencias Visuales")]
+        [Header("Referencias visuales")]
+        [Tooltip("Referencia de compatibilidad. Cualquier overlay heredado se desactiva siempre.")]
         public Image ambientOverlayImage;
         public Camera targetCamera;
+        public List<SpriteRenderer> backgroundRenderers = new List<SpriteRenderer>();
 
-        [Header("Colores de Cielo de Vicuña (Background)")]
-        public Color daySkyColor = new Color(0.48f, 0.73f, 0.94f, 1f); // Cielo azul radiante de Vicuña (Elqui)
-        public Color sunsetSkyColor = new Color(0.88f, 0.52f, 0.32f, 1f); // Atardecer dorado elquino
-        public Color nightSkyColor = new Color(0.08f, 0.10f, 0.22f, 1f); // Noche estrellada de Vicuña
-        public Color dawnSkyColor = new Color(0.70f, 0.65f, 0.82f, 1f); // Alba suave del valle
+        [Header("Cielo de Vicuña")]
+        public Color daySkyColor = new Color(0.48f, 0.73f, 0.94f, 1f);
+        public Color sunsetSkyColor = new Color(0.88f, 0.52f, 0.32f, 1f);
+        public Color nightSkyColor = new Color(0.12f, 0.16f, 0.34f, 1f);
+        public Color midnightSkyColor = new Color(0.055f, 0.075f, 0.18f, 1f);
+        public Color dawnSkyColor = new Color(0.70f, 0.65f, 0.82f, 1f);
 
-        [Header("Colores de Tinte Ambiental (Overlay)")]
-        public Color dayAmbientTint = new Color(1f, 1f, 1f, 0f); // 100% transparente en el día (cero oscurecimiento)
-        public Color sunsetAmbientTint = new Color(0.95f, 0.55f, 0.20f, 0.15f); // Tinte cálido dorado sutil
-        public Color nightAmbientTint = new Color(0.08f, 0.10f, 0.26f, 0.32f); // Noche acogedora y completamente visible (NUNCA negra)
-        public Color dawnAmbientTint = new Color(1.0f, 0.75f, 0.45f, 0.10f); // Alba suave dorada
+        [Header("Tinte exclusivo del fondo")]
+        public Color dayBackgroundTint = Color.white;
+        public Color sunsetBackgroundTint = new Color(1f, 0.82f, 0.66f, 1f);
+        public Color nightBackgroundTint = new Color(0.72f, 0.78f, 0.94f, 1f);
+        public Color midnightBackgroundTint = new Color(0.58f, 0.66f, 0.86f, 1f);
+        public Color dawnBackgroundTint = new Color(0.90f, 0.82f, 0.96f, 1f);
 
-        [Header("Faroles y Luces Nocturnas")]
+        [Header("Faroles y luces nocturnas")]
         public List<GameObject> nightLights = new List<GameObject>();
 
+        private readonly Dictionary<SpriteRenderer, Color> backgroundBaseColors = new Dictionary<SpriteRenderer, Color>();
         private float cachedTime = -1f;
-        private bool isCurrentlyNight = false;
+        private float nextVisibilityAuditTime;
+        private static Material gameplayUnlitMaterial;
+        public Material unlitSpriteMaterial
+        {
+            get
+            {
+                if (gameplayUnlitMaterial == null)
+                {
+                    Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    if (shader != null)
+                    {
+                        gameplayUnlitMaterial = new Material(shader)
+                        {
+                            name = "VillaDelChef_GameplaySpriteUnlit_Runtime",
+                            hideFlags = HideFlags.HideAndDontSave
+                        };
+                    }
+                }
+                return gameplayUnlitMaterial;
+            }
+        }
 
         private void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
+            if (Instance == null) Instance = this;
             else if (Instance != this)
             {
                 Destroy(gameObject);
                 return;
             }
 
-            if (targetCamera == null)
-            {
-                targetCamera = Camera.main;
-            }
-
+            if (targetCamera == null) targetCamera = Camera.main;
             EnsureAmbientOverlay();
+            DiscoverBackgroundRenderers();
             DiscoverStreetLamps();
-            // Aplicar inmediatamente luz de día para evitar cualquier flash oscuro en el arranque
-            UpdateDayNightVisuals(force: true);
+            DiscoverStalls();
+            DiscoverFacades();
+            DiscoverRestaurantNightProps();
+            EnsureRestaurantAmbientLighting();
+            ApplyGameplayVisibilityPolicy();
+            UpdateDayNightVisuals(true);
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnFurniturePlaced += HandleFurniturePlaced;
+            GameEvents.OnCustomerArrived += HandleCustomerArrived;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnFurniturePlaced -= HandleFurniturePlaced;
+            GameEvents.OnCustomerArrived -= HandleCustomerArrived;
         }
 
         private void Start()
         {
-            UpdateDayNightVisuals(force: true);
+            StartCoroutine(RefreshAfterSceneBootstrap());
+            UpdateDayNightVisuals(true);
+        }
+
+        private IEnumerator RefreshAfterSceneBootstrap()
+        {
+            yield return null;
+            DiscoverBackgroundRenderers();
+            DiscoverStreetLamps();
+            DiscoverStalls();
+            DiscoverFacades();
+            DiscoverRestaurantNightProps();
+            EnsureRestaurantAmbientLighting();
+            ApplyGameplayVisibilityPolicy();
+            UpdateDayNightVisuals(true);
         }
 
         private void Update()
         {
-            UpdateDayNightVisuals(force: false);
+            UpdateDayNightVisuals(false);
+
+            // Recupera personajes u objetos creados por pooling sin escanear la escena cada frame.
+            if (Time.unscaledTime >= nextVisibilityAuditTime)
+            {
+                nextVisibilityAuditTime = Time.unscaledTime + 5f;
+                ApplyGameplayVisibilityPolicy();
+            }
         }
 
+        private void HandleFurniturePlaced(VillaDelChef.ScriptableObjects.FurnitureSO furniture, Vector2Int position)
+        {
+            ApplyGameplayVisibilityPolicy();
+            DiscoverStreetLamps();
+            DiscoverRestaurantNightProps();
+        }
+
+        private void HandleCustomerArrived(object customer)
+        {
+            if (customer is Component component) ApplyUnlitToHierarchy(component.gameObject);
+        }
+
+        /// <summary>
+        /// El overlay antiguo era la causa del oscurecimiento de gameplay y UI. Se conserva
+        /// solamente para migrar escenas antiguas: queda transparente, sin raycast y deshabilitado.
+        /// </summary>
         public void EnsureAmbientOverlay()
         {
-            if (ambientOverlayImage != null) return;
-
-            // Buscar en escena si ya existe un DayNightOverlay
-            var existingOverlay = GameObject.Find("DayNight_AmbientOverlay");
-            if (existingOverlay != null)
+            if (ambientOverlayImage == null)
             {
-                ambientOverlayImage = existingOverlay.GetComponent<Image>();
-                if (ambientOverlayImage != null) return;
+                GameObject existing = GameObject.Find("DayNight_AmbientOverlay");
+                if (existing != null) ambientOverlayImage = existing.GetComponent<Image>();
             }
 
-            // Buscar Canvas principal para albergar el overlay ambiental a pantalla completa
-            Canvas canvas = FindAnyObjectByType<Canvas>();
-            if (canvas == null) return;
+            if (ambientOverlayImage == null) return;
+            ambientOverlayImage.color = Color.clear;
+            ambientOverlayImage.raycastTarget = false;
+            ambientOverlayImage.enabled = false;
+        }
 
-            GameObject overlayGO = new GameObject("DayNight_AmbientOverlay", typeof(RectTransform), typeof(Image));
-            overlayGO.transform.SetParent(canvas.transform, false);
-            overlayGO.transform.SetAsFirstSibling(); // Detrás de la UI pero delante del juego
+        public void DiscoverBackgroundRenderers()
+        {
+            backgroundRenderers.RemoveAll(renderer => renderer == null);
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            foreach (SpriteRenderer renderer in renderers)
+            {
+                if (renderer == null || !IsBackgroundRenderer(renderer)) continue;
+                if (!backgroundRenderers.Contains(renderer)) backgroundRenderers.Add(renderer);
+                if (!backgroundBaseColors.ContainsKey(renderer)) backgroundBaseColors.Add(renderer, renderer.color);
+            }
+        }
 
-            RectTransform rt = overlayGO.GetComponent<RectTransform>();
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
-
-            ambientOverlayImage = overlayGO.GetComponent<Image>();
-            ambientOverlayImage.color = new Color(0, 0, 0, 0);
-            ambientOverlayImage.raycastTarget = false; // Jamás bloquear toques o clics
+        private static bool IsBackgroundRenderer(SpriteRenderer renderer)
+        {
+            Transform current = renderer.transform;
+            while (current != null)
+            {
+                string objectName = current.name.ToLowerInvariant();
+                if (objectName == "scenery_background" || objectName == "environment_background" || objectName == "sky_background")
+                    return true;
+                current = current.parent;
+            }
+            return false;
         }
 
         public void DiscoverStreetLamps()
         {
-            nightLights.Clear();
-            var allRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
-            foreach (var sr in allRenderers)
+            nightLights.RemoveAll(light => light == null);
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            foreach (SpriteRenderer renderer in renderers)
             {
-                if (sr == null || sr.gameObject == null) continue;
-                string name = sr.gameObject.name.ToLower();
-                if (name.Contains("streetlamp") || name.Contains("street_lamp") || name.Contains("farol") || name.Contains("lamp"))
+                if (renderer == null || renderer.gameObject == null) continue;
+                string objectName = renderer.gameObject.name.ToLowerInvariant();
+                if (!objectName.Contains("streetlamp") && !objectName.Contains("street_lamp") &&
+                    !objectName.Contains("farol") && !objectName.Contains("lamp")) continue;
+
+                StreetLampController controller = renderer.GetComponent<StreetLampController>();
+                if (controller == null) controller = renderer.gameObject.AddComponent<StreetLampController>();
+                controller.EnsureNightGlow();
+                controller.UpdateLampLighting();
+                if (controller.nightGlow != null && !nightLights.Contains(controller.nightGlow))
+                    nightLights.Add(controller.nightGlow);
+            }
+        }
+
+        public void DiscoverStalls()
+        {
+            // Los puestos activos (con NPC) y las fachadas históricas Tienda_* comparten
+            // shopID. Al cerrar la fachada también debe ocultarse el puesto que tiene
+            // delante, para que no queden dos representaciones de la misma tienda.
+            var activeVendorsByShop = new Dictionary<string, VendorBuilding>(System.StringComparer.OrdinalIgnoreCase);
+            foreach (VendorBuilding building in FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include))
+            {
+                if (building == null || building.associatedNPC == null) continue;
+                if (string.IsNullOrEmpty(building.shopID)) continue;
+                // Preferir el puesto visible si otro duplicado quedó oculto.
+                if (!activeVendorsByShop.TryGetValue(building.shopID, out VendorBuilding current) ||
+                    (!current.gameObject.activeInHierarchy && building.gameObject.activeInHierarchy))
                 {
-                    // StreetLampController crea un halo radial real y, cuando URP 2D
-                    // está disponible, su Light2D. No duplicar el sprite del farol.
-                    StreetLampController controller = sr.GetComponent<StreetLampController>();
-                    if (controller == null) controller = sr.gameObject.AddComponent<StreetLampController>();
-                    controller.EnsureNightGlow();
-                    if (controller.nightGlow != null && !nightLights.Contains(controller.nightGlow))
-                        nightLights.Add(controller.nightGlow);
+                    activeVendorsByShop[building.shopID] = building;
                 }
             }
+
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            foreach (SpriteRenderer sr in renderers)
+            {
+                if (sr == null || sr.sprite == null) continue;
+                string spName = sr.sprite.name.ToLowerInvariant();
+                if (!spName.StartsWith("stall_") && !spName.StartsWith("store_") && !spName.Contains("carrito_feria")) continue;
+
+                StallVisualStateController controller = sr.GetComponent<StallVisualStateController>();
+                if (controller == null) controller = sr.gameObject.AddComponent<StallVisualStateController>();
+
+                // No reemplazar el sprite abierto si el segundo descubrimiento ocurre
+                // cuando el puesto ya está cerrado; de lo contrario nunca podría reabrir.
+                if (controller.spriteOpen == null)
+                {
+                    string openName = spName.Replace("_closed_lit", "").Replace("_closed", "");
+                    controller.spriteOpen = Resources.Load<Sprite>($"Exterior/Storefronts/{openName}")
+                                          ?? Resources.Load<Sprite>($"Exterior/{openName}")
+                                          ?? Resources.Load<Sprite>($"Decorations/{openName}")
+                                          ?? sr.sprite;
+                }
+
+                string baseName = (controller.spriteOpen != null ? controller.spriteOpen.name : spName).ToLowerInvariant();
+                baseName = baseName.Replace("_closed_lit", "").Replace("_closed", "");
+                string closedName = baseName + "_closed";
+                string closedLitName = baseName + "_closed_lit";
+
+                controller.spriteClosed = Resources.Load<Sprite>($"Exterior/Storefronts/{closedName}")
+                                       ?? Resources.Load<Sprite>($"Exterior/{closedName}")
+                                       ?? Resources.Load<Sprite>($"Decorations/{closedName}");
+                controller.spriteClosedLit = Resources.Load<Sprite>($"Exterior/Storefronts/{closedLitName}")
+                                          ?? controller.spriteClosed;
+
+                NPCController childNPC = sr.GetComponentInChildren<NPCController>();
+                GameObject vendor = childNPC != null ? childNPC.gameObject : null;
+                if (vendor == null)
+                {
+                    // Sólo buscar el NPC en el VendorBuilding que contiene este sprite.
+                    // Buscar en todo el padre podía enlazar el NPC de otro puesto.
+                    VendorBuilding owner = sr.GetComponentInParent<VendorBuilding>();
+                    if (owner != null && owner.associatedNPC != null)
+                    {
+                        vendor = owner.associatedNPC.gameObject;
+                    }
+                }
+
+                if (vendor == null)
+                {
+                    VendorBuilding facade = sr.GetComponent<VendorBuilding>();
+                    if (facade == null) facade = sr.GetComponentInParent<VendorBuilding>();
+                    if (facade != null && !string.IsNullOrEmpty(facade.shopID) &&
+                        activeVendorsByShop.TryGetValue(facade.shopID, out VendorBuilding activeVendor) &&
+                        activeVendor != null && activeVendor != facade)
+                    {
+                        // Ocultar el puesto completo (NPC, cartel y collider) al cerrar.
+                        vendor = activeVendor.gameObject;
+                    }
+                }
+
+                if (vendor != null) controller.vendorNPC = vendor;
+
+                controller.UpdateStallState();
+                // UpdateStallState puede salir por el guardia de la misma hora; forzar
+                // la aplicación del estado actual después de asignar sprites y vendedor.
+                controller.SetVisualState(controller.CurrentState);
+            }
+        }
+
+        public void DiscoverFacades()
+        {
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            foreach (SpriteRenderer sr in renderers)
+            {
+                if (sr == null || sr.sprite == null) continue;
+                string spName = sr.sprite.name.ToLowerInvariant();
+                string objName = sr.gameObject.name.ToLowerInvariant();
+                if (!spName.StartsWith("facade_") && !spName.StartsWith("decor_torre_bauer") &&
+                    !objName.Contains("facade") && !objName.Contains("casona") && !objName.Contains("torrebauer")) continue;
+
+                WindowLightController controller = sr.GetComponent<WindowLightController>();
+                if (controller == null) controller = sr.gameObject.AddComponent<WindowLightController>();
+
+                controller.dayFacade = sr.sprite;
+                string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "");
+
+                controller.nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
+                                         ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
+                                         ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
+                controller.nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
+                                           ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
+                                           ?? controller.dayFacade;
+
+                controller.UpdateFacadeState();
+            }
+        }
+
+        public void DiscoverRestaurantNightProps()
+        {
+            // Velas en mesas de comedor
+            var tables = FindObjectsByType<VillaDelChef.Restaurant.Table>(FindObjectsInactive.Include);
+            foreach (var table in tables)
+            {
+                if (table == null) continue;
+                Transform candleTransform = table.transform.Find("Table_Candle");
+                if (candleTransform == null)
+                {
+                    GameObject candleGO = new GameObject("Table_Candle");
+                    candleGO.transform.SetParent(table.transform, false);
+                    candleGO.transform.localPosition = new Vector3(0f, 0.45f, 0f);
+
+                    SpriteRenderer candleSR = candleGO.AddComponent<SpriteRenderer>();
+                    SpriteRenderer tableSR = table.GetComponent<SpriteRenderer>();
+                    candleSR.sortingOrder = (tableSR != null ? tableSR.sortingOrder : 4) + 2;
+
+                    TimedLightProp prop = candleGO.AddComponent<TimedLightProp>();
+                    prop.litSprite = Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit")
+                                  ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit");
+                    prop.unlitSprite = Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit")
+                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_unlit");
+                    prop.lightColor = new Color(1f, 0.88f, 0.55f, 0.40f);
+                    prop.haloScale = 0.70f;
+                    prop.turnOnHour = 19.5f;
+                    prop.turnOffHour = 6.5f;
+                    prop.UpdateLightState();
+                }
+            }
+
+            // DIRECTIVA EXPRESA DE ARTE: Los objetos dentro de la cocina NUNCA deben ser opacados
+            // por luces o halos frontales (en cocción ni de noche).
+            // Limpiar cualquier Station_NightEmber residual para que los muebles de cocina queden
+            // 100% nítidos, legibles y sin manchas opacas que dañen la interfaz de la vista.
+            var stations = FindObjectsByType<VillaDelChef.Cooking.CookingStation>(FindObjectsInactive.Include);
+            foreach (var station in stations)
+            {
+                if (station == null) continue;
+                Transform emberTransform = station.transform.Find("Station_NightEmber");
+                if (emberTransform != null)
+                {
+                    if (Application.isPlaying) Destroy(emberTransform.gameObject);
+                    else DestroyImmediate(emberTransform.gameObject);
+                }
+            }
+        }
+
+        public void EnsureRestaurantAmbientLighting()
+        {
+            // Luz cálida decorativa en la entrada del restaurante
+            GameObject entrance = GameObject.Find("Entrance_DoubleDoors") ?? GameObject.Find("Entrance_Archway");
+            if (entrance != null && entrance.transform.Find("Entrance_WarmLight") == null)
+            {
+                GameObject lightGO = new GameObject("Entrance_WarmLight");
+                lightGO.transform.SetParent(entrance.transform, false);
+                lightGO.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+                SpriteRenderer sr = lightGO.AddComponent<SpriteRenderer>();
+                sr.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial")
+                         ?? Resources.Load<Sprite>("Decorations/light_halo_warm");
+                sr.color = new Color(1f, 0.88f, 0.55f, 0.40f);
+                sr.sortingOrder = -35;
+                lightGO.transform.localScale = Vector3.one * 2.2f;
+                Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                if (unlit != null) sr.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
+                if (!nightLights.Contains(lightGO)) nightLights.Add(lightGO);
+            }
+        }
+
+        public static DayNightVisualState GetVisualState(float hour)
+        {
+            hour = Mathf.Repeat(hour, 24f);
+            if (hour >= 8.5f && hour < 18f) return DayNightVisualState.Day;
+            if (hour >= 18f && hour < 20.5f) return DayNightVisualState.Sunset;
+            if (hour >= 20.5f && hour < 23f) return DayNightVisualState.Night;
+            if (hour >= 23f || hour < 5f) return DayNightVisualState.Midnight;
+            return DayNightVisualState.Dawn;
+        }
+
+        public static bool IsDecorativeLightActive(float hour)
+        {
+            hour = Mathf.Repeat(hour, 24f);
+            return hour >= 20.5f || hour < 8.5f;
         }
 
         public void UpdateDayNightVisuals(bool force)
         {
-            float hour = 9.0f; // 09:00 AM (Pleno Día Soleado) por defecto para que jamás inicie oscuro
+            float hour = 9f;
             if (WorldClockManager.Instance != null)
-            {
-                hour = WorldClockManager.Instance.CurrentHour + (WorldClockManager.Instance.CurrentMinute / 60f);
-            }
+                hour = WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f;
 
             if (!force && Mathf.Abs(hour - cachedTime) < 0.01f) return;
             cachedTime = hour;
 
-            Color currentSky;
-            Color currentAmbient;
+            EvaluatePalette(hour, out Color sky, out Color backgroundTint);
+            if (targetCamera != null) targetCamera.backgroundColor = sky;
+            ApplyBackgroundTint(backgroundTint);
+            EnsureAmbientOverlay();
 
-            // 05:00 - 07:30 : Amanecer (Dawn)
-            if (hour >= 5.0f && hour < 7.5f)
+            foreach (StreetLampController lamp in FindObjectsByType<StreetLampController>(FindObjectsInactive.Include))
+                if (lamp != null) lamp.SetNightGlow(IsDecorativeLightActive(hour));
+
+            DayNightVisualState currentState = GetVisualState(hour);
+            OnVisualStateChanged?.Invoke(currentState, hour);
+
+            TriggerAmbientAudioEvents(hour, force);
+            if (AmbientParticleManager.Instance != null) AmbientParticleManager.Instance.UpdateParticleState();
+        }
+
+        public void EvaluatePalette(float hour, out Color sky, out Color backgroundTint)
+        {
+            hour = Mathf.Repeat(hour, 24f);
+            if (hour >= 5f && hour < 7.5f)
             {
-                float t = Mathf.InverseLerp(5.0f, 7.5f, hour);
-                currentSky = Color.Lerp(nightSkyColor, dawnSkyColor, t);
-                currentAmbient = Color.Lerp(nightAmbientTint, dawnAmbientTint, t);
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(5f, 7.5f, hour));
+                sky = Color.Lerp(midnightSkyColor, dawnSkyColor, t);
+                backgroundTint = Color.Lerp(midnightBackgroundTint, dawnBackgroundTint, t);
             }
-            // 07:30 - 08:30 : Transición a Día Pleno
             else if (hour >= 7.5f && hour < 8.5f)
             {
-                float t = Mathf.InverseLerp(7.5f, 8.5f, hour);
-                currentSky = Color.Lerp(dawnSkyColor, daySkyColor, t);
-                currentAmbient = Color.Lerp(dawnAmbientTint, dayAmbientTint, t);
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(7.5f, 8.5f, hour));
+                sky = Color.Lerp(dawnSkyColor, daySkyColor, t);
+                backgroundTint = Color.Lerp(dawnBackgroundTint, dayBackgroundTint, t);
             }
-            // 08:30 - 18:00 : Día Soleado
-            else if (hour >= 8.5f && hour < 18.0f)
+            else if (hour >= 8.5f && hour < 18f)
             {
-                currentSky = daySkyColor;
-                currentAmbient = dayAmbientTint;
+                sky = daySkyColor;
+                backgroundTint = dayBackgroundTint;
             }
-            // 18:00 - 20:30 : Atardecer Dorado del Elqui (Sunset)
-            else if (hour >= 18.0f && hour < 20.5f)
+            else if (hour >= 18f && hour < 20.5f)
             {
-                float t = Mathf.InverseLerp(18.0f, 20.5f, hour);
-                currentSky = Color.Lerp(daySkyColor, sunsetSkyColor, t);
-                currentAmbient = Color.Lerp(dayAmbientTint, sunsetAmbientTint, t);
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(18f, 20.5f, hour));
+                sky = Color.Lerp(daySkyColor, sunsetSkyColor, t);
+                backgroundTint = Color.Lerp(dayBackgroundTint, sunsetBackgroundTint, t);
             }
-            // 20:30 - 22:00 : Transición a Noche
-            else if (hour >= 20.5f && hour < 22.0f)
+            else if (hour >= 20.5f && hour < 23f)
             {
-                float t = Mathf.InverseLerp(20.5f, 22.0f, hour);
-                currentSky = Color.Lerp(sunsetSkyColor, nightSkyColor, t);
-                currentAmbient = Color.Lerp(sunsetAmbientTint, nightAmbientTint, t);
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(20.5f, 23f, hour));
+                sky = Color.Lerp(sunsetSkyColor, nightSkyColor, t);
+                backgroundTint = Color.Lerp(sunsetBackgroundTint, nightBackgroundTint, t);
             }
-            // 22:00 - 05:00 : Noche Estrellada de Vicuña
+            else if (hour >= 23f)
+            {
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(23f, 24f, hour));
+                sky = Color.Lerp(nightSkyColor, midnightSkyColor, t);
+                backgroundTint = Color.Lerp(nightBackgroundTint, midnightBackgroundTint, t);
+            }
             else
             {
-                currentSky = nightSkyColor;
-                currentAmbient = nightAmbientTint;
-            }
-
-            if (targetCamera != null)
-            {
-                targetCamera.backgroundColor = currentSky;
-            }
-
-            if (ambientOverlayImage != null)
-            {
-                ambientOverlayImage.color = currentAmbient;
-            }
-
-            // Activar/desactivar faroles y farolas
-            bool nightActive = hour >= 20.0f || hour < 6.0f;
-            if (nightActive != isCurrentlyNight || force)
-            {
-                isCurrentlyNight = nightActive;
-                foreach (var light in nightLights)
-                {
-                    if (light != null)
-                    {
-                        light.SetActive(isCurrentlyNight);
-                    }
-                }
-            }
-
-            // Disparar eventos de audio ambiental
-            TriggerAmbientAudioEvents(hour, force);
-
-            // Actualizar partículas ambientales
-            if (AmbientParticleManager.Instance != null)
-            {
-                AmbientParticleManager.Instance.UpdateParticleState();
+                sky = midnightSkyColor;
+                backgroundTint = midnightBackgroundTint;
             }
         }
 
-        private float _lastAudioEventHour = -1f;
+        private void ApplyBackgroundTint(Color tint)
+        {
+            foreach (SpriteRenderer renderer in backgroundRenderers)
+            {
+                if (renderer == null) continue;
+                if (!backgroundBaseColors.TryGetValue(renderer, out Color baseColor)) baseColor = Color.white;
+                renderer.color = new Color(baseColor.r * tint.r, baseColor.g * tint.g, baseColor.b * tint.b, baseColor.a);
+            }
+        }
+
+        public void ApplyGameplayVisibilityPolicy()
+        {
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            foreach (SpriteRenderer renderer in renderers)
+                if (IsProtectedGameplayRenderer(renderer)) ApplyUnlit(renderer);
+        }
+
+        public static bool IsProtectedGameplayRenderer(SpriteRenderer renderer)
+        {
+            if (renderer == null) return false;
+            if (IsBackgroundRenderer(renderer)) return false;
+
+            string objectName = renderer.gameObject.name.ToLowerInvariant();
+            if (objectName.Contains("glow") || objectName.Contains("halo") ||
+                objectName.Contains("fire") || objectName.Contains("flame") ||
+                objectName.Contains("particle") || objectName.Contains("light") ||
+                objectName.Contains("puddle") || objectName.Contains("lamp") ||
+                objectName.Contains("window")) return false;
+
+            return true;
+        }
+
+        private static void ApplyUnlitToHierarchy(GameObject root)
+        {
+            if (root == null) return;
+            foreach (SpriteRenderer renderer in root.GetComponentsInChildren<SpriteRenderer>(true)) ApplyUnlit(renderer);
+        }
+
+        private static void ApplyUnlit(SpriteRenderer renderer)
+        {
+            if (renderer == null) return;
+            if (gameplayUnlitMaterial == null)
+            {
+                Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                if (shader == null) return;
+                gameplayUnlitMaterial = new Material(shader)
+                {
+                    name = "VillaDelChef_GameplaySpriteUnlit_Runtime",
+                    hideFlags = HideFlags.HideAndDontSave
+                };
+            }
+            renderer.sharedMaterial = gameplayUnlitMaterial;
+        }
+
+        private float lastAudioEventHour = -1f;
 
         private void TriggerAmbientAudioEvents(float hour, bool force)
         {
-            if (!force && Mathf.Abs(hour - _lastAudioEventHour) < 0.5f) return;
-
-            // Eventos de transición horaria
-            if (Mathf.Abs(hour - 6.0f) < 0.25f) // Amanecer
-            {
-                AudioManager.Instance?.PlayAmbientEvent("DawnChorus");
-                _lastAudioEventHour = hour;
-            }
-            else if (Mathf.Abs(hour - 8.0f) < 0.25f) // Día pleno
-            {
-                AudioManager.Instance?.PlayAmbientEvent("DayStart");
-                _lastAudioEventHour = hour;
-            }
-            else if (Mathf.Abs(hour - 12.0f) < 0.25f) // Mediodía
-            {
-                AudioManager.Instance?.PlayAmbientEvent("NoonBells");
-                _lastAudioEventHour = hour;
-            }
-            else if (Mathf.Abs(hour - 18.0f) < 0.25f) // Atardecer
-            {
-                AudioManager.Instance?.PlayAmbientEvent("SunsetCall");
-                _lastAudioEventHour = hour;
-            }
-            else if (Mathf.Abs(hour - 20.0f) < 0.25f) // Noche
-            {
-                AudioManager.Instance?.PlayAmbientEvent("NightFall");
-                _lastAudioEventHour = hour;
-            }
-            else if (Mathf.Abs(hour - 22.0f) < 0.25f) // Noche profunda
-            {
-                AudioManager.Instance?.PlayAmbientEvent("NightDeep");
-                _lastAudioEventHour = hour;
-            }
+            if (!force && Mathf.Abs(hour - lastAudioEventHour) < 0.5f) return;
+            if (Mathf.Abs(hour - 6f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("DawnChorus"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 8f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("DayStart"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 12f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NoonBells"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 18f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("SunsetCall"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 20.5f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightFall"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 23f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightDeep"); lastAudioEventHour = hour; }
         }
     }
 }

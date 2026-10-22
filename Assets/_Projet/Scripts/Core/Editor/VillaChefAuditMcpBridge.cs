@@ -606,7 +606,8 @@ namespace VillaDelChef.EditorTools
             Camera camera = Camera.main ?? UnityEngine.Object.FindAnyObjectByType<Camera>();
             if (camera != null)
             {
-                CameraController2D controller = camera.GetComponent<CameraController2D>() ?? UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
+                CameraController2D controller = camera.GetComponent<CameraController2D>();
+                if (controller == null) controller = UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
                 if (controller != null)
                 {
                     controller.enabled = true;
@@ -628,7 +629,8 @@ namespace VillaDelChef.EditorTools
             if (match == null) throw new InvalidOperationException($"No se encontro el objeto {target}.");
             Camera camera = Camera.main ?? UnityEngine.Object.FindAnyObjectByType<Camera>();
             if (camera == null) throw new InvalidOperationException("No existe una camara activa.");
-            CameraController2D controller = camera.GetComponent<CameraController2D>() ?? UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
+            CameraController2D controller = camera.GetComponent<CameraController2D>();
+            if (controller == null) controller = UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
             if (controller != null) controller.enabled = false;
             Renderer[] renderers = match.GetComponentsInChildren<Renderer>();
             Bounds bounds = renderers.Length > 0 ? renderers[0].bounds : new Bounds(match.transform.position, Vector3.one);
@@ -1518,7 +1520,8 @@ namespace VillaDelChef.EditorTools
             var list = targets.Where(t => t != null).ToList();
             if (list.Count == 0) return;
 
-            CameraController2D controller = camera.GetComponent<CameraController2D>() ?? UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
+            CameraController2D controller = camera.GetComponent<CameraController2D>();
+            if (controller == null) controller = UnityEngine.Object.FindAnyObjectByType<CameraController2D>();
             if (controller != null) controller.enabled = false;
 
             Bounds bounds = new Bounds(list[0].position, Vector3.one);

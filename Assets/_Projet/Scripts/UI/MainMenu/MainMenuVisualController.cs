@@ -58,7 +58,17 @@ namespace VillaDelChef.UI.MainMenu
                 startPromptButton.onClick.AddListener(OnStartPromptPressed);
             }
 
-            RevealMenuInstantly();
+            // The scene enables the "Toca para comenzar" prompt. Keep the menu hidden
+            // until that prompt is pressed; fall back to an immediate reveal only when
+            // the prompt is not wired, so the player can never get stuck on a blank screen.
+            if (showStartPromptInitially && startPromptRoot != null && startPromptButton != null)
+            {
+                ShowStartPrompt();
+            }
+            else
+            {
+                RevealMenuInstantly();
+            }
             EnsureInnerParchment();
         }
 

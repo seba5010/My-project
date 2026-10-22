@@ -75,7 +75,74 @@ namespace VillaDelChef.Cooking
         }
         private void Start()
         {
+            EnsureCookingFX();
+            EnsureVFXObserver();
             if (Save.SaveManager.Instance != null) RestoreStationState(Save.SaveManager.Instance.CurrentSave);
+        }
+
+        private void EnsureVFXObserver()
+        {
+            var observer = GetComponent<VillaDelChef.UIEnhancement.StationVFXObserver>();
+            if (observer == null)
+            {
+                observer = gameObject.AddComponent<VillaDelChef.UIEnhancement.StationVFXObserver>();
+            }
+            if (observer.cookingVFX == null) observer.cookingVFX = cookingFX;
+        }
+
+        public void EnsureCookingFX()
+        {
+            if (cookingFX == null)
+            {
+                Transform existing = transform.Find("Station_CookingFX");
+                if (existing != null)
+                {
+                    cookingFX = existing.gameObject;
+                }
+                else
+                {
+                    GameObject fxObj = new GameObject("Station_CookingFX");
+                    fxObj.transform.SetParent(transform, false);
+                    fxObj.transform.localPosition = new Vector3(0f, 0.35f, 0f);
+
+                    SpriteRenderer sr = fxObj.AddComponent<SpriteRenderer>();
+                    Sprite fxSprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial")
+                                   ?? Resources.Load<Sprite>("Furniture/Kitchen/Stations/fx_station_glow")
+                                   ?? Resources.Load<Sprite>("Decorations/light_halo_warm");
+
+                    sr.sprite = fxSprite;
+                    // DIRECTIVA EXPRESA DE ARTE (Protección de Interfaz y Legibilidad Visual):
+                    // Los objetos de cocina NUNCA deben ser opacados por halos de luz frontales cuando están encendidos.
+                    // El resplandor ambiental de cocción se renderiza estrictamente DETRÁS del mueble (sortingOrder - 1),
+                    // proyectando una suave calidez sobre la pared/suelo sin tapar el pixel art del mueble ni la comida.
+                    SpriteRenderer stationRenderer = GetComponent<SpriteRenderer>();
+                    sr.sortingOrder = (stationRenderer != null ? stationRenderer.sortingOrder : 2) - 1;
+                    sr.color = new Color(1f, 0.78f, 0.38f, 0.35f);
+                    Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    if (unlit != null) sr.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
+
+                    cookingFX = fxObj;
+                }
+            }
+            if (cookingFX != null)
+            {
+                // Auto-corrección para instancias pre-existentes: asegurar que el halo siempre esté detrás y no sea opaco
+                SpriteRenderer fxSR = cookingFX.GetComponent<SpriteRenderer>();
+                SpriteRenderer stationRenderer = GetComponent<SpriteRenderer>();
+                if (fxSR != null && stationRenderer != null)
+                {
+                    int behindOrder = stationRenderer.sortingOrder - 1;
+                    if (fxSR.sortingOrder >= stationRenderer.sortingOrder)
+                    {
+                        fxSR.sortingOrder = behindOrder;
+                    }
+                    if (fxSR.color.a > 0.45f)
+                    {
+                        fxSR.color = new Color(1f, 0.78f, 0.38f, 0.35f);
+                    }
+                }
+                cookingFX.SetActive(currentState == StationState.Cooking);
+            }
         }
         private void Changed() => Save.SaveManager.Instance?.MarkDirty();
         private void ClearFoodVisual()
@@ -189,6 +256,7 @@ namespace VillaDelChef.Cooking
             totalCookTime = CookingRules.EffectiveCookTime(currentRecipe.cookTimeSeconds, RecipeManager.Instance.GetMasteryStars(currentRecipe.recipeID));
             currentCookTimer = 0f; readyElapsed = 0f; savedGraceSeconds = CookingRules.GracePeriod(totalCookTime, currentRecipe.collectionGraceSeconds);
             currentState = StationState.Cooking; TaskOwner = null; IsPreparingAtStation = false;
+            EnsureCookingFX();
             if (cookingFX != null) cookingFX.SetActive(true);
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
             SpawnCookingPhaseVisual(currentRecipe);
@@ -337,7 +405,7 @@ namespace VillaDelChef.Cooking
                 RestoreReadyDish(recipe);
                 if (e.isBurnt || (recipe.canSpoilOnStation && readyElapsed >= GraceSeconds)) BurnDish();
             }
-            else { currentState = StationState.Cooking; if (cookingFX != null) cookingFX.SetActive(true); SpawnCookingPhaseVisual(recipe); }
+            else { currentState = StationState.Cooking; EnsureCookingFX(); if (cookingFX != null) cookingFX.SetActive(true); SpawnCookingPhaseVisual(recipe); }
         }
     }
 }

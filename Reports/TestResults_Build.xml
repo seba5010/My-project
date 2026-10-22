@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Passed" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0,1803347">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.180335" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.167635" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29612" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.164425" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.161958" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1099" name="BuildingTransactionsEditModeTests" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.052120" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_BUILD_001" />
+            </properties>
+            <test-case id="1100" name="T1_Setup_RegistersCompleteFootprintAndWorldCenter" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T1_Setup_RegistersCompleteFootprintAndWorldCenter" methodname="T1_Setup_RegistersCompleteFootprintAndWorldCenter" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="518840131" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.023669" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1101" name="T2_TryRotate_SwapsFootprintAndClearsOldCells" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T2_TryRotate_SwapsFootprintAndClearsOldCells" methodname="T2_TryRotate_SwapsFootprintAndClearsOldCells" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="34878853" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.002570" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="T3_BlockedRotation_RollsBackRotationAndOriginalOccupancy" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T3_BlockedRotation_RollsBackRotationAndOriginalOccupancy" methodname="T3_BlockedRotation_RollsBackRotationAndOriginalOccupancy" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="330616683" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000668" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="T4_ClearOccupancy_OnlyClearsExpectedOwner" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T4_ClearOccupancy_OnlyClearsExpectedOwner" methodname="T4_ClearOccupancy_OnlyClearsExpectedOwner" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="1027713010" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000499" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="T5_FloorPlacement_RemainsWalkable" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T5_FloorPlacement_RemainsWalkable" methodname="T5_FloorPlacement_RemainsWalkable" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="243160772" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000446" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="T6_MoveThenCancel_RestoresObjectAndGridReservation" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T6_MoveThenCancel_RestoresObjectAndGridReservation" methodname="T6_MoveThenCancel_RestoresObjectAndGridReservation" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="1333999560" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.006017" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="T7_Sell_RemovesTrackingAndReleasesEveryCell" fullname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests.T7_Sell_RemovesTrackingAndReleasesEveryCell" methodname="T7_Sell_RemovesTrackingAndReleasesEveryCell" classname="VillaDelChef.EditorTests.BuildingTransactionsEditModeTests" runstate="Runnable" seed="1102444040" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.001176" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1087" name="BuildSystemEditModeTests" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.105148" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_BUILD_001" />
+            </properties>
+            <test-case id="1088" name="T1_PlaceFurniture_ValidGridPosition_RegistersFootprintAndReturnsTrue" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T1_PlaceFurniture_ValidGridPosition_RegistersFootprintAndReturnsTrue" methodname="T1_PlaceFurniture_ValidGridPosition_RegistersFootprintAndReturnsTrue" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="1651717272" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.024273" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1097" name="T10_SanitizeSnapshot_DuplicateTableIdentityRestoresOnlyOnce" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T10_SanitizeSnapshot_DuplicateTableIdentityRestoresOnlyOnce" methodname="T10_SanitizeSnapshot_DuplicateTableIdentityRestoresOnlyOnce" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="716744782" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.001475" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="T11_SanitizeLegacySnapshot_DuplicateTableCellRestoresOnlyOnce" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T11_SanitizeLegacySnapshot_DuplicateTableCellRestoresOnlyOnce" methodname="T11_SanitizeLegacySnapshot_DuplicateTableCellRestoresOnlyOnce" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="1966944097" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000662" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="T2_PlaceFurniture_InvalidZone_ReturnsFalse" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T2_PlaceFurniture_InvalidZone_ReturnsFalse" methodname="T2_PlaceFurniture_InvalidZone_ReturnsFalse" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="723012760" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.006829" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="T3_RotateSelection_FourOrientations_UpdatesGhostVisuals" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T3_RotateSelection_FourOrientations_UpdatesGhostVisuals" methodname="T3_RotateSelection_FourOrientations_UpdatesGhostVisuals" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="1583941931" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000820" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="T4_MoveExistingObject_PreservesFootprint" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T4_MoveExistingObject_PreservesFootprint" methodname="T4_MoveExistingObject_PreservesFootprint" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="934980751" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.001895" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="T5_CancelMove_RestoresOriginalPosition" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T5_CancelMove_RestoresOriginalPosition" methodname="T5_CancelMove_RestoresOriginalPosition" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="768529705" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000986" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="T6_SellFurniture_RefundsCoinsAndReleasesCells" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T6_SellFurniture_RefundsCoinsAndReleasesCells" methodname="T6_SellFurniture_RefundsCoinsAndReleasesCells" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="720029051" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000949" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="T7_RestoreFromSave_ReconstructsFurniture" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T7_RestoreFromSave_ReconstructsFurniture" methodname="T7_RestoreFromSave_ReconstructsFurniture" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="1690113891" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.041546" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1095" name="T8_OverlapPrevention_SecondPlacementFails" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T8_OverlapPrevention_SecondPlacementFails" methodname="T8_OverlapPrevention_SecondPlacementFails" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="2127237376" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.000946" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="T9_CountertopWithMountedAppliance_BlocksSale" fullname="VillaDelChef.EditorTests.BuildSystemEditModeTests.T9_CountertopWithMountedAppliance_BlocksSale" methodname="T9_CountertopWithMountedAppliance_BlocksSale" classname="VillaDelChef.EditorTests.BuildSystemEditModeTests" runstate="Runnable" seed="728994390" result="Passed" start-time="2026-10-22 08:47:48Z" end-time="2026-10-22 08:47:48Z" duration="0.021811" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -62,15 +62,17 @@ namespace VillaDelChef.Managers
                 // Unlock level 1 recipes initially
                 foreach (var recipe in allRecipes)
                 {
-                    if (recipe != null && recipe.unlockLevel <= 1)
+                    if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _) && recipe.unlockLevel <= 1)
                     {
                         unlockedRecipeIDs.Add(recipe.recipeID);
                     }
                 }
                 SyncToSave();
             }
-            int level=Progression.ProgressionManager.Instance!=null?Progression.ProgressionManager.Instance.CurrentLevel:SaveManager.Instance?.CurrentSave?.level??1;
-            foreach(var recipe in allRecipes)if(recipe!=null&&recipe.unlockLevel<=level)unlockedRecipeIDs.Add(recipe.recipeID);
+            // Solo recetas automáticas; no saltar maestría ni revelar secretos al cargar.
+            foreach (var recipe in allRecipes)
+                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && CanUnlockRecipe(recipe, out _))
+                    unlockedRecipeIDs.Add(recipe.recipeID);
             SyncToSave();
         }
 
@@ -116,7 +118,7 @@ namespace VillaDelChef.Managers
             bool anyUnlocked = false;
             foreach (var recipe in allRecipes)
             {
-                if (recipe != null && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && !unlockedRecipeIDs.Contains(recipe.recipeID))
                 {
                     if (CanUnlockRecipe(recipe, out _))
                     {
@@ -174,7 +176,7 @@ namespace VillaDelChef.Managers
             bool anyUnlocked = false;
             foreach (var recipe in allRecipes)
             {
-                if (recipe != null && !unlockedRecipeIDs.Contains(recipe.recipeID))
+                if (recipe != null && recipe.discoveryMode == RecipeDiscoveryMode.Automatico && !unlockedRecipeIDs.Contains(recipe.recipeID))
                 {
                     if (CanUnlockRecipe(recipe, out _))
                     {

@@ -127,7 +127,8 @@ namespace VillaDelChef.Utilities
         {
             if (target == null) return;
 
-            var juice = target.GetComponent<WorldObjectJuice>() ?? target.GetComponentInParent<WorldObjectJuice>();
+            var juice = target.GetComponent<WorldObjectJuice>();
+            if (juice == null) juice = target.GetComponentInParent<WorldObjectJuice>();
             if (juice == null)
             {
                 juice = target.gameObject.AddComponent<WorldObjectJuice>();

@@ -59,13 +59,15 @@ namespace VillaDelChef.Building
         public static void Ensure(GridObject obj)
         {
             if(obj==null||!KitchenModuleRules.IsKitchen(obj.furnitureData)||!obj.furnitureData.useKitchenModules)return;
-            var p=obj.GetComponent<KitchenFurniturePresentation>()??obj.gameObject.AddComponent<KitchenFurniturePresentation>();
+            var p=obj.GetComponent<KitchenFurniturePresentation>();
+            if(p==null)p=obj.gameObject.AddComponent<KitchenFurniturePresentation>();
             p.gridObject=obj;p.data=obj.furnitureData;p.Refresh();
         }
         public static void EnsurePreview(GameObject root,FurnitureSO furniture,int rotation)
         {
             if(root==null||!KitchenModuleRules.IsKitchen(furniture)||!furniture.useKitchenModules)return;
-            var p=root.GetComponent<KitchenFurniturePresentation>()??root.AddComponent<KitchenFurniturePresentation>();
+            var p=root.GetComponent<KitchenFurniturePresentation>();
+            if(p==null)p=root.AddComponent<KitchenFurniturePresentation>();
             p.data=furniture;p.previewRotation=rotation;p.Refresh();
         }
         public bool TryGetSurfaceAnchor(int slot,int capacity,out Vector3 anchor)

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84b447a4ad4482c8cb5087e9841b056, type: 3}
+  m_Name: clue_04_pista_mision
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Discovery.SecretRecipeClueSO
+  recipeID: rec_pastel_choclo_abuela
+  fragmentID: pastel_abue_04_quest
+  displayName: Recompensa de Elena
+  publicHint: Ayuda a Elena con su encargo familiar para obtener otra pista.
+  discoveredText: "Elena comparti\xF3 un fragmento."
+  worldSprite: {fileID: 21300000, guid: bfa2f7c1acd647efb7bedb96d2c5910f, type: 3}
+  requiredLevel: 0
+  completedQuestID: quest_elena_03
+  merchantID: 
+  minimumRelationship: 0
+  useGameTime: 0
+  openingHour: 9
+  closingHour: 19
+  grantWhenQuestCompleted: 1
+  grantWhenRelationshipReached: 0

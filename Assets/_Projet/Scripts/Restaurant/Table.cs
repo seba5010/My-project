@@ -59,7 +59,8 @@ namespace VillaDelChef.Restaurant
                 int w = CurrentSizeX;
                 int h = CurrentSizeY;
                 if (w <= 1 && h <= 1) return 2;
-                return Mathf.Max(2, (w + h) * 2 - 4 + 2); // 2x2 -> 4; 3x2 -> 6; 4x2 -> 8
+                // 2x2 -> 4; 3x2 -> 6; 4x2 -> 8 (una silla por casilla útil de superficie).
+                return Mathf.Max(2, w * h);
             }
         }
 

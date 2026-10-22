@@ -175,6 +175,8 @@ namespace VillaDelChef.URBAN
             
             SpriteRenderer sr = ped.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 20;
+            Shader unlitShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            if (unlitShader != null) sr.sharedMaterial = new Material(unlitShader);
             
             CharacterSO character = _availableCharacters[Random.Range(0, _availableCharacters.Count)];
             PedestrianWalker walker = ped.AddComponent<PedestrianWalker>();
@@ -289,6 +291,8 @@ namespace VillaDelChef.URBAN
             _sr = GetComponent<SpriteRenderer>();
             if (_sr == null) _sr = gameObject.AddComponent<SpriteRenderer>();
             _sr.sortingOrder = 20;
+            Shader unlitShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            if (unlitShader != null) _sr.sharedMaterial = new Material(unlitShader);
         }
         
         private bool IsBlocked(Vector3 from, Vector3 to)

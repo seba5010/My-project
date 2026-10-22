@@ -108,11 +108,22 @@ namespace VillaDelChef.Save
                 bool isSharedObject = (transform.parent != null) || (GetComponents<MonoBehaviour>().Length > 1);
                 if (isSharedObject)
                 {
+                    // Crear el GameObject inactivo evita que AddComponent ejecute Awake
+                    // inmediatamente. Ese Awake anidado veía _instance == null y cargaba
+                    // el save una primera vez; luego esta rama lo cargaba otra vez,
+                    // disparando OnLoadGame dos veces sobre los mismos datos.
                     var persistentGO = new GameObject("SaveManager_Persistent");
-                    _instance = persistentGO.AddComponent<SaveManager>();
+                    persistentGO.SetActive(false);
+                    var persistent = persistentGO.AddComponent<SaveManager>();
+                    _instance = persistent;
+                    persistent.saveFilePath = ResolveSaveFilePath();
                     DontDestroyOnLoad(persistentGO);
-                    _instance.saveFilePath = ResolveSaveFilePath();
-                    _instance.LoadOrCreateData();
+                    persistentGO.SetActive(true);
+                    persistent.LoadOrCreateData();
+
+                    // El componente original vive en un objeto compartido con otros
+                    // managers: sólo se descarta este componente, nunca el GameObject.
+                    enabled = false;
                     Destroy(this);
                     return;
                 }
@@ -268,7 +279,7 @@ namespace VillaDelChef.Save
                     ApplySessionLoadPolicy(currentSaveData);
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
-                    OnLoadGame?.Invoke(currentSaveData);
+                    NotifyLoadGame(currentSaveData);
 
                     Debug.Log($"[SaveManager] Loaded save game (v{currentSaveData.saveVersion}). Offline time: {OfflineSecondsElapsed} seconds.");
                     return;
@@ -295,7 +306,7 @@ namespace VillaDelChef.Save
                     ApplySessionLoadPolicy(currentSaveData);
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
-                    OnLoadGame?.Invoke(currentSaveData);
+                    NotifyLoadGame(currentSaveData);
 
                     Debug.Log($"[SaveManager] Restored save game from backup. Offline time: {OfflineSecondsElapsed} seconds.");
                     return;
@@ -314,6 +325,47 @@ namespace VillaDelChef.Save
         {
             if (data == null) return;
             data.restaurantOpen = false;
+        }
+
+        /// <summary>
+        /// Invoca cada suscriptor por separado. Un listener roto no debe hacer que
+        /// LoadOrCreateData interprete la hidratación fallida como un save corrupto
+        /// ni impedir que los demás sistemas reciban los datos.
+        /// </summary>
+        private void NotifyLoadGame(SaveData data)
+        {
+            if (OnLoadGame == null) return;
+            foreach (Action<SaveData> listener in OnLoadGame.GetInvocationList())
+            {
+                try
+                {
+                    listener(data);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"[SaveManager] Un listener de OnLoadGame falló: {ex}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Igual que NotifyLoadGame, pero para la serialización previa al guardado.
+        /// Un suscriptor auxiliar roto no debe abortar el autosave completo.
+        /// </summary>
+        private void NotifySaveGame(SaveData data)
+        {
+            if (OnSaveGame == null) return;
+            foreach (Action<SaveData> listener in OnSaveGame.GetInvocationList())
+            {
+                try
+                {
+                    listener(data);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"[SaveManager] Un listener de OnSaveGame falló: {ex}");
+                }
+            }
         }
 
         private void MigrateSaveIfNeeded(SaveData data)
@@ -774,7 +826,7 @@ namespace VillaDelChef.Save
             VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
 
             // Disparar evento OnSaveGame para que otros sistemas serialicen sus datos
-            OnSaveGame?.Invoke(currentSaveData);
+            NotifySaveGame(currentSaveData);
 
             currentSaveData.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             string tempPath = saveFilePath + ".tmp";

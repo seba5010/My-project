@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using VillaDelChef.Phone;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
@@ -502,12 +503,68 @@ namespace VillaDelChef.EditorTests
             Assert.IsNull(typeof(SaveData).GetField("activeServiceTickets"));
         }
 
+        [Test]
+        public void T15_LoadListenerFailure_DoesNotFallbackOrBlockOtherListeners()
+        {
+            WriteSave(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 1234));
+
+            bool healthyListenerCalled = false;
+            manager.OnLoadGame += _ => throw new InvalidOperationException("fallo intencional del listener de carga");
+            manager.OnLoadGame += _ => healthyListenerCalled = true;
+
+            bool previousIgnore = LogAssert.ignoreFailingMessages;
+            LogAssert.ignoreFailingMessages = true;
+            try
+            {
+                Assert.DoesNotThrow(() => manager.LoadOrCreateData());
+            }
+            finally
+            {
+                LogAssert.ignoreFailingMessages = previousIgnore;
+            }
+
+            Assert.IsFalse(manager.RestoredFromBackup,
+                "Un listener roto no debe hacer que se descarte el save principal.");
+            Assert.AreEqual(1234, manager.CurrentSave.coins,
+                "El save principal debía conservarse a pesar del listener roto.");
+            Assert.IsTrue(healthyListenerCalled,
+                "Los listeners posteriores deben recibir la carga aunque uno anterior falle.");
+        }
+
+        [Test]
+        public void T16_SaveListenerFailure_DoesNotAbortSaveOrLeaveTempFile()
+        {
+            manager.LoadOrCreateData();
+            manager.CurrentSave.coins = 4321;
+            manager.OnSaveGame += _ => throw new InvalidOperationException("fallo intencional del listener de guardado");
+
+            bool saved = false;
+            bool previousIgnore = LogAssert.ignoreFailingMessages;
+            LogAssert.ignoreFailingMessages = true;
+            try
+            {
+                Assert.DoesNotThrow(() => saved = manager.SaveGame());
+            }
+            finally
+            {
+                LogAssert.ignoreFailingMessages = previousIgnore;
+            }
+
+            Assert.IsTrue(saved, "Un listener auxiliar roto no debe abortar el guardado.");
+            Assert.AreEqual(4321, ReadSave().coins);
+            Assert.IsFalse(File.Exists(tempPath), "El guardado fallido no debe dejar el archivo .tmp huérfano.");
+        }
+
         // ------------------------------------------------------------------
         // Helpers
         // ------------------------------------------------------------------
         private void CreateManager()
         {
+            // Crear el objeto inactivo permite inyectar saveFilePath y _instance
+            // ANTES de que Awake se ejecute. Si se activa primero, Awake carga el
+            // save real del jugador y luego el test lo reemplaza por el temporal.
             managerObject = new GameObject("SaveManager_MigrationTest");
+            managerObject.SetActive(false);
             manager = managerObject.AddComponent<SaveManager>();
 
             FieldInfo pathField = typeof(SaveManager).GetField(
@@ -519,6 +576,8 @@ namespace VillaDelChef.EditorTests
                 "_instance", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.IsNotNull(instanceField, "No se encontró _instance (contrato interno de SaveManager).");
             instanceField.SetValue(null, manager);
+
+            managerObject.SetActive(true);
         }
 
         private void DestroyManager()

@@ -30,11 +30,11 @@ namespace VillaDelChef.UI
     /// 6. Chat Social (Subtabs Conversaciones / Amigos / Perfil, contactos con avatares y badges rojos, burbujas de diálogo verdes/crema con sombras y respuestas rápidas).
     /// 7. Mi Perfil (Avatar del protagonista real, título honorífico de chef, saldo y nivel).
     /// </summary>
-    public sealed class PhoneUIController : MonoBehaviour
+    public sealed partial class PhoneUIController : MonoBehaviour
     {
         public static PhoneUIController Instance => active;
 
-        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes }
+        public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio }
         public enum MusicTab { Spotify, YouTube, RadioLocal }
         public enum ShopCategory { Todos, Verduras, Carnes, Despensa, Semillas, Decoracion }
         public enum ChatSubtab { Conversaciones, Amigos }
@@ -213,6 +213,7 @@ namespace VillaDelChef.UI
             iconChat = Resources.Load<Sprite>("UI/Phone/icon_app_chat");
             iconProfile = Resources.Load<Sprite>("UI/Phone/icon_app_profile");
             iconMessages = Resources.Load<Sprite>("UI/Phone/icon_app_messages");
+            LoadRecipeBookResources();
 
             avatarSofia = Resources.Load<Sprite>("UI/Phone/avatar_sofia");
             avatarMarco = Resources.Load<Sprite>("UI/Phone/avatar_marco");
@@ -657,7 +658,9 @@ namespace VillaDelChef.UI
 
         private void NavigateBack()
         {
-            if (currentView == View.Carrito || currentView == View.CarritoResultado) ShowShop();
+            if (currentView == View.RecetaPagina || currentView == View.RecetarioLaboratorio) ShowRecipeBook();
+            else if (currentView == View.Recetario) ShowHome();
+            else if (currentView == View.Carrito || currentView == View.CarritoResultado) ShowShop();
             else if (currentView == View.CartaDetalle) ShowDishMenu();
             else if (currentView != View.Inicio) ShowHome();
             else TogglePhone();
@@ -719,7 +722,7 @@ namespace VillaDelChef.UI
             AddLabel(logoCard, "Tu rincón del Valle de Elqui", 18, TextAnchor.MiddleCenter, DarkText, false, 24);
 
             // Six apps in two rows, including the restaurant dish catalog.
-            RectTransform gridContainer = AddCard("AppGridContainer", 260);
+            RectTransform gridContainer = AddCard("AppGridContainer", 408);
             VerticalLayoutGroup gvlg = gridContainer.gameObject.AddComponent<VerticalLayoutGroup>();
             gvlg.childAlignment = TextAnchor.MiddleCenter;
             gvlg.childControlWidth = true;
@@ -766,6 +769,24 @@ namespace VillaDelChef.UI
             RecipeSO menuCover = Resources.Load<RecipeSO>("Recipes/rec_completo_italiano");
             Sprite menuIcon = menuCover != null ? (menuCover.finishedDishSprite ?? menuCover.icon) : null;
             CreateAppTile(row2, "Carta", menuIcon, ShowDishMenu, 0);
+
+            // Lote 02: nueva app del recetario. Se conserva la Carta del restaurante.
+            RectTransform row3 = NewUIObject("Row3_Recetario", gridContainer).GetComponent<RectTransform>();
+            HorizontalLayoutGroup r3hlg = row3.gameObject.AddComponent<HorizontalLayoutGroup>();
+            r3hlg.childAlignment = TextAnchor.MiddleCenter;
+            r3hlg.childControlWidth = false;
+            r3hlg.childControlHeight = true;
+            r3hlg.childForceExpandWidth = false;
+            r3hlg.childForceExpandHeight = true;
+            r3hlg.spacing = 14;
+            LayoutElement r3le = row3.gameObject.AddComponent<LayoutElement>();
+            r3le.minHeight = r3le.preferredHeight = 114;
+            CreateAppTile(row3, "Recetario", iconRecipeBook, ShowRecipeBook, 0, 140f);
+            RectTransform recetarioInfo = NewUIObject("RecetarioPreview", row3).GetComponent<RectTransform>();
+            LayoutElement riSize = recetarioInfo.gameObject.AddComponent<LayoutElement>();
+            riSize.minWidth = riSize.preferredWidth = 190;
+            AddFullText(recetarioInfo, "Recetas, pistas, favoritos y experimentos\n¡Tu libro de cocina digital!",
+                16, TextAnchor.MiddleLeft, DarkText, true);
 
             // Highlight authored dish art instead of the old low-detail house banner.
             RectTransform bannerRow = AddCard("HomeBanner", 164);
@@ -2836,7 +2857,8 @@ namespace VillaDelChef.UI
         private static void AddTextShadow(Text text, Color shadowColor, Vector2 distance)
         {
             if (text == null) return;
-            Shadow s = text.gameObject.GetComponent<Shadow>() ?? text.gameObject.AddComponent<Shadow>();
+            Shadow s = text.gameObject.GetComponent<Shadow>();
+            if (s == null) s = text.gameObject.AddComponent<Shadow>();
             s.effectColor = shadowColor;
             s.effectDistance = distance;
             s.useGraphicAlpha = true;
@@ -2881,7 +2903,11 @@ namespace VillaDelChef.UI
 
         private PhoneShopService EnsureShop()
         {
-            if (shop == null) shop = GetComponent<PhoneShopService>() ?? PhoneShopService.Instance;
+            if (shop == null)
+            {
+                shop = GetComponent<PhoneShopService>();
+                if (shop == null) shop = PhoneShopService.Instance;
+            }
             return shop;
         }
 

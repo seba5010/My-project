@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0,6717933">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.671793" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.659950" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17848" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.657354" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1363" name="Core" fullname="VillaDelChef.Core" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.653406" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1364" name="Editor" fullname="VillaDelChef.Core.Editor" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.652682" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="KitchenUIAddonEditModeTests" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.650210" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="VDC_KITCHEN_UI_ADDON" />
+              </properties>
+              <test-case id="1002" name="Addon_Install_CreatesBackdropAndBannerWithoutBlockingRaycasts" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.Addon_Install_CreatesBackdropAndBannerWithoutBlockingRaycasts" methodname="Addon_Install_CreatesBackdropAndBannerWithoutBlockingRaycasts" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="206808670" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.065168" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="Addon_Show_AppliesStationThemeWithoutErrors" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.Addon_Show_AppliesStationThemeWithoutErrors" methodname="Addon_Show_AppliesStationThemeWithoutErrors" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="79917026" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.009929" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="AddonResources_SmokeCheck_AllSpritesResolve" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.AddonResources_SmokeCheck_AllSpritesResolve" methodname="AddonResources_SmokeCheck_AllSpritesResolve" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="913206282" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.002344" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="KitchenTimingReadOnly_CalculatesAccuratelyWithoutSideEffects" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.KitchenTimingReadOnly_CalculatesAccuratelyWithoutSideEffects" methodname="KitchenTimingReadOnly_CalculatesAccuratelyWithoutSideEffects" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="373700047" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.004706" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="StationThemeLookup_InfersCorrectStationFromTitle" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.StationThemeLookup_InfersCorrectStationFromTitle" methodname="StationThemeLookup_InfersCorrectStationFromTitle" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="1605384609" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.001394" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="StationThemes_Presets_AreLoadedAndMatchStationType" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.StationThemes_Presets_AreLoadedAndMatchStationType" methodname="StationThemes_Presets_AreLoadedAndMatchStationType" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="1019781588" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.547261" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[VillaDelChef UI Addon] Temas creados/reutilizados. Gameplay intacto.
+[VillaDelChef UI Addon] Temas creados/reutilizados. Gameplay intacto.
+]]></output>
+              </test-case>
+              <test-case id="1008" name="StationVFXObserver_TracksState_WithoutMutatingGameplay" fullname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests.StationVFXObserver_TracksState_WithoutMutatingGameplay" methodname="StationVFXObserver_TracksState_WithoutMutatingGameplay" classname="VillaDelChef.Core.Editor.KitchenUIAddonEditModeTests" runstate="Runnable" seed="444325138" result="Passed" start-time="2026-10-22 08:32:29Z" end-time="2026-10-22 08:32:29Z" duration="0.002452" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

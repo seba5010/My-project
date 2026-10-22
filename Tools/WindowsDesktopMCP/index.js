@@ -2,49 +2,53 @@
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 
-function runPowershell(script) {
-    const encoded = Buffer.from(script, 'utf16le').toString('base64');
-    return execSync(`powershell.exe -NoProfile -NonInteractive -EncodedCommand ${encoded}`, {
+const HELPER_PS1 = path.join(__dirname, 'unity_desktop_helper.ps1');
+
+function runHelper(action, extraArgs = []) {
+    const args = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', HELPER_PS1, '-Action', action, ...extraArgs];
+    const out = execFileSync('powershell.exe', args, {
         encoding: 'utf8',
         maxBuffer: 10 * 1024 * 1024
     }).trim();
+    return JSON.parse(out);
 }
 
 const TOOLS = [
     {
         name: 'get_screen_bounds',
-        description: 'Get primary monitor width and height in pixels.',
+        description: 'Get Unity window bounds (or primary monitor if Unity is not running).',
         inputSchema: { type: 'object', properties: {} }
     },
     {
         name: 'take_screenshot',
-        description: 'Capture desktop screenshot and save to a PNG file.',
+        description: 'Capture screenshot of the Unity window (or primary screen if Unity is not running) and save to a PNG file.',
         inputSchema: {
             type: 'object',
             properties: {
-                outputPath: { type: 'string', description: 'Absolute path to save the PNG image.' }
-            },
-            required: ['outputPath']
+                outputPath: { type: 'string', description: 'Absolute path to save the PNG image.' },
+                forceFullScreen: { type: 'boolean', description: 'Force capturing entire monitor instead of Unity window.' }
+            }
         }
     },
     {
         name: 'click_mouse',
-        description: 'Click at specific screen coordinates (left, right, or double).',
+        description: 'Click at coordinates (relative to Unity window by default, or absolute screen coordinates).',
         inputSchema: {
             type: 'object',
             properties: {
-                x: { type: 'number', description: 'X coordinate in pixels.' },
-                y: { type: 'number', description: 'Y coordinate in pixels.' },
-                button: { type: 'string', enum: ['left', 'right', 'double'], default: 'left' }
+                x: { type: 'number', description: 'X coordinate in pixels (relative to Unity window).' },
+                y: { type: 'number', description: 'Y coordinate in pixels (relative to Unity window).' },
+                button: { type: 'string', enum: ['left', 'right', 'double'], default: 'left' },
+                relativeToScreen: { type: 'boolean', description: 'If true, coordinates are relative to full desktop screen.' }
             },
             required: ['x', 'y']
         }
     },
     {
         name: 'send_keys',
-        description: 'Send keystrokes to the active window.',
+        description: 'Send keystrokes to Unity window (e.g. "{ESC}", "{ENTER}", "hello").',
         inputSchema: {
             type: 'object',
             properties: {
@@ -55,13 +59,12 @@ const TOOLS = [
     },
     {
         name: 'focus_window',
-        description: 'Focus an application window by title or process name.',
+        description: 'Focus Unity application window (or another window by pattern).',
         inputSchema: {
             type: 'object',
             properties: {
-                processName: { type: 'string', description: 'Process name pattern (e.g. "*Unity*").' }
-            },
-            required: ['processName']
+                processName: { type: 'string', description: 'Process name or window pattern (defaults to "*Unity*").' }
+            }
         }
     },
     {
@@ -79,88 +82,39 @@ const TOOLS = [
 function handleToolCall(name, args) {
     switch (name) {
         case 'get_screen_bounds': {
-            const script = `
-Add-Type -AssemblyName System.Windows.Forms
-$screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-@{ width = $screen.Width; height = $screen.Height } | ConvertTo-Json -Compress
-`;
-            return JSON.parse(runPowershell(script));
+            return runHelper('get_bounds');
         }
 
         case 'take_screenshot': {
             const targetPath = (args && (args.outputPath || args.filePath)) || 'd:\\escritorio\\My project\\Assets\\_Projet\\Documentation\\QA\\UAT\\20261021\\Capturas\\mcp_screenshot.png';
             const dir = path.dirname(targetPath);
             if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-
-            const script = `
-Add-Type -AssemblyName System.Windows.Forms
-Add-Type -AssemblyName System.Drawing
-$bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-$bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
-$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
-$graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
-$bitmap.Save('${targetPath.replace(/\\/g, '\\\\')}', [System.Drawing.Imaging.ImageFormat]::Png)
-$graphics.Dispose()
-$bitmap.Dispose()
-@{ success = $true; savedTo = '${targetPath.replace(/\\/g, '\\\\')}'; sizeBytes = (Get-Item '${targetPath.replace(/\\/g, '\\\\')}').Length } | ConvertTo-Json -Compress
-`;
-            return JSON.parse(runPowershell(script));
+            const extra = ['-OutputPath', targetPath];
+            if (args && args.forceFullScreen) {
+                extra.push('-ForceFullScreen');
+            }
+            return runHelper('take_screenshot', extra);
         }
 
         case 'click_mouse': {
-            const x = Math.round(args.x);
-            const y = Math.round(args.y);
+            const x = Math.round(args.x || 0);
+            const y = Math.round(args.y || 0);
             const button = args.button || 'left';
-            const script = `
-$signature = @'
-[DllImport("user32.dll")] public static extern bool SetCursorPos(int X, int Y);
-[DllImport("user32.dll")] public static extern void mouse_event(int dwFlags, int dx, int dy, int cButtons, int dwExtraInfo);
-'@
-$User32 = Add-Type -MemberDefinition $signature -Name "User32_Click" -PassThru
-[User32_Click]::SetCursorPos(${x}, ${y})
-Start-Sleep -Milliseconds 50
-if ('${button}' -eq 'right') {
-    [User32_Click]::mouse_event(0x0008, 0, 0, 0, 0) # MOUSEEVENTF_RIGHTDOWN
-    [User32_Click]::mouse_event(0x0010, 0, 0, 0, 0) # MOUSEEVENTF_RIGHTUP
-} elseif ('${button}' -eq 'double') {
-    [User32_Click]::mouse_event(0x0002, 0, 0, 0, 0)
-    [User32_Click]::mouse_event(0x0004, 0, 0, 0, 0)
-    Start-Sleep -Milliseconds 60
-    [User32_Click]::mouse_event(0x0002, 0, 0, 0, 0)
-    [User32_Click]::mouse_event(0x0004, 0, 0, 0, 0)
-} else {
-    [User32_Click]::mouse_event(0x0002, 0, 0, 0, 0) # MOUSEEVENTF_LEFTDOWN
-    [User32_Click]::mouse_event(0x0004, 0, 0, 0, 0) # MOUSEEVENTF_LEFTUP
-}
-@{ success = $true; x = ${x}; y = ${y}; button = '${button}' } | ConvertTo-Json -Compress
-`;
-            return JSON.parse(runPowershell(script));
+            const extra = ['-X', String(x), '-Y', String(y), '-Button', button];
+            if (args && args.relativeToScreen) {
+                extra.push('-RelativeToScreen');
+            }
+            return runHelper('click_mouse', extra);
         }
 
         case 'send_keys': {
             const keys = args.keys || '';
-            const script = `
-Add-Type -AssemblyName System.Windows.Forms
-[System.Windows.Forms.SendKeys]::SendWait('${keys.replace(/'/g, "''")}')
-@{ success = $true; sent = '${keys.replace(/'/g, "''")}' } | ConvertTo-Json -Compress
-`;
-            return JSON.parse(runPowershell(script));
+            return runHelper('send_keys', ['-Keys', keys]);
         }
 
         case 'focus_window': {
             const proc = args.processName || '*Unity*';
-            const script = `
-$p = Get-Process | Where-Object { $_.ProcessName -like '${proc}' -or $_.MainWindowTitle -like '${proc}' } | Select-Object -First 1
-if ($p -and $p.MainWindowHandle -ne 0) {
-    $sig = '[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);'
-    $w32 = Add-Type -MemberDefinition $sig -Name "W32Focus" -PassThru
-    $ok = [W32Focus]::SetForegroundWindow($p.MainWindowHandle)
-    @{ success = $ok; title = $p.MainWindowTitle } | ConvertTo-Json -Compress
-} else {
-    @{ success = $false; detail = "No process found matching ${proc}" } | ConvertTo-Json -Compress
-}
-`;
-            return JSON.parse(runPowershell(script));
+            return runHelper('focus_window', ['-ProcessPattern', proc]);
         }
 
         case 'run_unity_uat': {
@@ -194,7 +148,7 @@ rl.on('line', (line) => {
                 result: {
                     protocolVersion: '2024-11-05',
                     capabilities: { tools: {} },
-                    serverInfo: { name: 'windows-desktop', version: '1.0.0' }
+                    serverInfo: { name: 'windows-desktop', version: '1.2.0' }
                 }
             };
             process.stdout.write(JSON.stringify(resp) + '\n');

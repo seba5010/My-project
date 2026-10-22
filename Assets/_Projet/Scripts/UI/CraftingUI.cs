@@ -94,13 +94,21 @@ namespace VillaDelChef.UI
                 });
             }
 
-            GameEvents.OnInventoryUpdated += (id, count) =>
+            GameEvents.OnInventoryUpdated += HandleInventoryUpdated;
+        }
+
+        private void OnDestroy()
+        {
+            GameEvents.OnInventoryUpdated -= HandleInventoryUpdated;
+            if (_instance == this) _instance = null;
+        }
+
+        private void HandleInventoryUpdated(string id, int count)
+        {
+            if (IsOpen() && currentStation != null && currentStation.currentState == CraftingState.Idle)
             {
-                if (IsOpen() && currentStation != null && currentStation.currentState == CraftingState.Idle)
-                {
-                    PopulateRecipes();
-                }
-            };
+                PopulateRecipes();
+            }
         }
 
         private void Update()
@@ -128,7 +136,9 @@ namespace VillaDelChef.UI
 
         public bool IsOpen()
         {
-            return (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
+            // Panel hijo: el estado real lo dicta panelRoot, no el contenedor.
+            if (panelRoot != null) return panelRoot.activeInHierarchy;
+            return gameObject.activeInHierarchy;
         }
 
         public void EnsureLayoutIntegrity()

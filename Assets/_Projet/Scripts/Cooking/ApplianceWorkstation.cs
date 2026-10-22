@@ -32,7 +32,15 @@ namespace VillaDelChef.Cooking
         private StoredPreparedDishEntry preparedSnapshot;
         private GameObject outputVisual;
         private readonly Dictionary<string,RecipeSO> previews=new Dictionary<string,RecipeSO>();
-        public bool IsFreezer=>Object.GetComponent<ColdStorageStation>()?.stationData?.stationType==StationType.Congelador||Object.furnitureData!=null&&Object.furnitureData.furnitureID.Contains("congelador");
+        public bool IsFreezer
+        {
+            get
+            {
+                ColdStorageStation cold = Object.GetComponent<ColdStorageStation>();
+                bool byStation = cold != null && cold.stationData != null && cold.stationData.stationType == StationType.Congelador;
+                return byStation || Object.furnitureData != null && Object.furnitureData.furnitureID.Contains("congelador");
+            }
+        }
         public StationState State=>(state==StationState.Preparing||state==StationState.Cleaning)?state:Craft!=null?(Craft.currentState==CraftingState.Crafting?StationState.Cooking:Craft.currentState==CraftingState.ReadyToCollect?StationState.DishReady:Craft.currentState==CraftingState.Burnt?StationState.Burnt:StationState.Idle):state;
         public ApplianceOperation CurrentOperation
         {
@@ -59,7 +67,7 @@ namespace VillaDelChef.Cooking
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]private static void ResetStatics()=>Active.Clear();
         private void Awake(){Object=GetComponent<GridObject>();Craft=GetComponent<CraftingStation>();if(GetComponent<KitchenStationView>()==null)gameObject.AddComponent<KitchenStationView>();}
         private void OnEnable(){if(!Active.Contains(this))Active.Add(this);}
-        private void Start(){Restore();}
+        private void Start(){if(GetComponent<VillaDelChef.UIEnhancement.StationVFXObserver>()==null)gameObject.AddComponent<VillaDelChef.UIEnhancement.StationVFXObserver>();Restore();}
         private void OnDisable(){TaskOwner?.CancelTask();Active.Remove(this);}
         private void OnDestroy(){foreach(var p in previews.Values)if(p!=null)Destroy(p);}
         private void Update()
@@ -168,7 +176,11 @@ namespace VillaDelChef.Cooking
             else ok=InventoryManager.Instance!=null&&InventoryManager.Instance.ConsumeIngredients(op.requirements);
             if(!ok){state=StationState.Preparing;return false;}
             KitchenEquipment.RecordUse(op.craft!=null?op.craft.requiredToolIDs:null,op.action);
-            if(op.action==ProductionAction.Wash)Object.GetComponent<WashStation>()?.PlayWashEffect();
+            if(op.action==ProductionAction.Wash)
+            {
+                WashStation wash = Object.GetComponent<WashStation>();
+                if (wash != null) wash.PlayWashEffect();
+            }
             IsPreparingAtStation=false;TaskOwner=null;
             if(op.kind==ApplianceOperationKind.StoreIngredient||op.kind==ApplianceOperationKind.RetrieveIngredient||op.kind==ApplianceOperationKind.StoreDish)Reset();
             else if(Craft==null){elapsed=0;duration=CookingRules.EffectiveCookTime(op.seconds,op.kind==ApplianceOperationKind.Craft?Stars(op):0);finishUtc=DateTimeOffset.UtcNow.ToUnixTimeSeconds()+(long)Mathf.Ceil(duration);}

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Passed" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:46:41Z" end-time="2026-10-22 08:46:43Z" duration="1,7968562">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:46:41Z" end-time="2026-10-22 08:46:43Z" duration="1.796856" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:46:41Z" end-time="2026-10-22 08:46:43Z" duration="1.784522" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11772" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:46:41Z" end-time="2026-10-22 08:46:43Z" duration="1.779738" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:46:41Z" end-time="2026-10-22 08:46:43Z" duration="1.775651" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1263" name="RecipeAuditEditModeTests" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-10-22 08:46:41Z" end-time="2026-10-22 08:46:43Z" duration="1.758170" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_RECIPES_001" />
+            </properties>
+            <test-case id="1264" name="T1_NoDuplicateRecipeIDs" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T1_NoDuplicateRecipeIDs" methodname="T1_NoDuplicateRecipeIDs" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1333580996" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.008999" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1273" name="T10_ReportExactRecipeCountWithBreakdown" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T10_ReportExactRecipeCountWithBreakdown" methodname="T10_ReportExactRecipeCountWithBreakdown" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="944030497" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.016809" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[=== RECIPES AUDIT: 108 total ===
+Category PlatoPrincipal: 86
+Category Postre: 7
+Category Bebida: 7
+Category Acompanamiento: 8
+Rarity Comun: 96
+Rarity Raro: 12
+Station Parrilla: 28
+Station Cocina: 39
+Station Freidora: 19
+Station Horno: 16
+Station Juguera: 3
+Station Cafetera: 1
+Station Hervidor: 1
+Station Tostadora: 1
+]]></output>
+            </test-case>
+            <test-case id="1274" name="T11_MainRecipes_NoOutputIngredient" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T11_MainRecipes_NoOutputIngredient" methodname="T11_MainRecipes_NoOutputIngredient" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1937678987" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000961" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1275" name="T12_MasteryPrerequisites_ReferenceExistingRecipes" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T12_MasteryPrerequisites_ReferenceExistingRecipes" methodname="T12_MasteryPrerequisites_ReferenceExistingRecipes" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1273593533" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000985" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1276" name="T13_AllRecipes_HavePositiveCookTime" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T13_AllRecipes_HavePositiveCookTime" methodname="T13_AllRecipes_HavePositiveCookTime" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="530710118" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000344" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1277" name="T14_AllRecipes_HavePositiveXPReward" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T14_AllRecipes_HavePositiveXPReward" methodname="T14_AllRecipes_HavePositiveXPReward" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="76371368" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1278" name="T15_RequiredKitchenTools_Exist" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T15_RequiredKitchenTools_Exist" methodname="T15_RequiredKitchenTools_Exist" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1203590970" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.006035" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1279" name="T16_RecipeCount_MatchesSpec" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T16_RecipeCount_MatchesSpec" methodname="T16_RecipeCount_MatchesSpec" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="706018886" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.001353" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1280" name="T17_AllIngredients_HaveValidPrices" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T17_AllIngredients_HaveValidPrices" methodname="T17_AllIngredients_HaveValidPrices" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="645766696" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000558" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1281" name="T18_AllStations_HaveValidSprites" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T18_AllStations_HaveValidSprites" methodname="T18_AllStations_HaveValidSprites" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1267439253" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000711" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1265" name="T2_NoDuplicateRecipeNames" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T2_NoDuplicateRecipeNames" methodname="T2_NoDuplicateRecipeNames" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1195032929" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.001632" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1266" name="T3_AllRecipes_HaveValidStationType" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T3_AllRecipes_HaveValidStationType" methodname="T3_AllRecipes_HaveValidStationType" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="2145120106" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.008953" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1267" name="T4_AllRecipes_HaveAssignedArt" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T4_AllRecipes_HaveAssignedArt" methodname="T4_AllRecipes_HaveAssignedArt" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1365793655" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.001134" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1268" name="T5_AllRecipes_HavePositiveSellPrice" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T5_AllRecipes_HavePositiveSellPrice" methodname="T5_AllRecipes_HavePositiveSellPrice" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="331849363" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000357" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1269" name="T6_AllRecipes_HaveValidUnlockLevel" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T6_AllRecipes_HaveValidUnlockLevel" methodname="T6_AllRecipes_HaveValidUnlockLevel" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="800035640" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000278" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1270" name="T7_AllRecipes_IngredientsExistAndValid" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T7_AllRecipes_IngredientsExistAndValid" methodname="T7_AllRecipes_IngredientsExistAndValid" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1888262619" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.001237" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1271" name="T8_ReferencedIngredients_ExistInResources" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T8_ReferencedIngredients_ExistInResources" methodname="T8_ReferencedIngredients_ExistInResources" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="1784584701" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.000690" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1272" name="T9_StationSOExistsForRequiredStation" fullname="VillaDelChef.EditorTests.RecipeAuditEditModeTests.T9_StationSOExistsForRequiredStation" methodname="T9_StationSOExistsForRequiredStation" classname="VillaDelChef.EditorTests.RecipeAuditEditModeTests" runstate="Runnable" seed="931127479" result="Passed" start-time="2026-10-22 08:46:43Z" end-time="2026-10-22 08:46:43Z" duration="0.002923" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

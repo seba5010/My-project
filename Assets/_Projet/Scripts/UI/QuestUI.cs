@@ -69,20 +69,31 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(Close);
             }
 
-            GameEvents.OnQuestProgressMade += (type, target, amount) =>
+            GameEvents.OnQuestProgressMade += HandleQuestProgressMade;
+            GameEvents.OnQuestCompleted += HandleQuestCompleted;
+        }
+
+        private void OnDestroy()
+        {
+            GameEvents.OnQuestProgressMade -= HandleQuestProgressMade;
+            GameEvents.OnQuestCompleted -= HandleQuestCompleted;
+            if (_instance == this) _instance = null;
+        }
+
+        private void HandleQuestProgressMade(QuestType type, string target, int amount)
+        {
+            if (IsOpen())
             {
-                if (IsOpen())
-                {
-                    RefreshQuests();
-                }
-            };
-            GameEvents.OnQuestCompleted += (quest) =>
+                RefreshQuests();
+            }
+        }
+
+        private void HandleQuestCompleted(QuestSO quest)
+        {
+            if (IsOpen())
             {
-                if (IsOpen())
-                {
-                    RefreshQuests();
-                }
-            };
+                RefreshQuests();
+            }
         }
 
         public void EnsureLayoutIntegrity()
@@ -210,7 +221,9 @@ namespace VillaDelChef.UI
 
         public bool IsOpen()
         {
-            return (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
+            // Panel hijo: el estado real lo dicta panelRoot, no el contenedor.
+            if (panelRoot != null) return panelRoot.activeInHierarchy;
+            return gameObject.activeInHierarchy;
         }
 
         public void Open()

@@ -27,6 +27,16 @@ namespace VillaDelChef.ScriptableObjects
         Gourmet
     }
 
+    // Zero mantiene el comportamiento anterior para todos los RecipeSO ya existentes.
+    public enum RecipeDiscoveryMode
+    {
+        Automatico = 0,
+        Experimentacion = 1,
+        Fragmentos = 2,
+        Mision = 3,
+        ExperimentoOFragmentos = 4
+    }
+
     [CreateAssetMenu(fileName = "NewRecipe", menuName = "VillaDelChef/Recipe")]
     public class RecipeSO : ScriptableObject
     {
@@ -65,6 +75,15 @@ namespace VillaDelChef.ScriptableObjects
         public int requiredMasteryStars = 0;
         [Tooltip("Estrellas totales acumuladas de maestría en el restaurante requeridas")]
         public int requiredTotalMasteryStars = 0;
+
+        [Header("Descubrimiento culinario - Lote 01")]
+        [Tooltip("Automatico preserva el desbloqueo anterior. Otras opciones requieren evento o experimento.")]
+        public RecipeDiscoveryMode discoveryMode = RecipeDiscoveryMode.Automatico;
+        [Tooltip("Nivel mínimo para un experimento exitoso; se evalúa además de unlockLevel")]
+        public int minExperimentLevel = 0;
+        [Tooltip("Método necesario para descubrir experimentalmente; Ninguno = mezclar sin fuego")]
+        public CookingMethod experimentMethod = CookingMethod.Ninguno;
+        [Min(1)] public int requiredDiscoveryFragments = 3;
 
         [TextArea(2, 4)]
         public string description;

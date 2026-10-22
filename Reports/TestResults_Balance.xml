@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0,3140439">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.314044" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.293704" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.288087" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.283569" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1155" name="EconomyBalanceSimulationTests" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.278016" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_BALANCE_001" />
+            </properties>
+            <test-case id="1159" name="NoExploit_InfiniteMoney" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.NoExploit_InfiniteMoney" methodname="NoExploit_InfiniteMoney" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="1173193709" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.244197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1160" name="RecipePricing_CoversCosts" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.RecipePricing_CoversCosts" methodname="RecipePricing_CoversCosts" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="1900885253" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.001216" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1162" name="ReputationGain_Reasonable" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.ReputationGain_Reasonable" methodname="ReputationGain_Reasonable" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="1205205267" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.002741" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1156" name="Simulate_10Minutes_NoNegativeCoins" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.Simulate_10Minutes_NoNegativeCoins" methodname="Simulate_10Minutes_NoNegativeCoins" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="1434643445" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.001034" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1157" name="Simulate_30Minutes_PositiveBalance" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.Simulate_30Minutes_PositiveBalance" methodname="Simulate_30Minutes_PositiveBalance" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="2000628921" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.002126" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1158" name="Simulate_60Minutes_Profitable" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.Simulate_60Minutes_Profitable" methodname="Simulate_60Minutes_Profitable" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="798300025" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.003824" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1161" name="XPProgression_Reasonable" fullname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests.XPProgression_Reasonable" methodname="XPProgression_Reasonable" classname="VillaDelChef.EditorTests.EconomyBalanceSimulationTests" runstate="Runnable" seed="1804032088" result="Passed" start-time="2026-10-22 08:51:53Z" end-time="2026-10-22 08:51:53Z" duration="0.003952" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

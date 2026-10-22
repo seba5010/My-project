@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0,2638411">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.263841" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.247767" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6228" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.239425" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.226579" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1134" name="DayNightLightingEditModeTests" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.218289" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_LIGHTING_001" />
+            </properties>
+            <test-case id="1153" name="CookingStation_CookingFX_RendersBehindStationAndPreservesVisibility" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.CookingStation_CookingFX_RendersBehindStationAndPreservesVisibility" methodname="CookingStation_CookingFX_RendersBehindStationAndPreservesVisibility" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="2096057406" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.108148" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1144" name="DecorativeLights_UseOneSharedNightWindow" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.DecorativeLights_UseOneSharedNightWindow" methodname="DecorativeLights_UseOneSharedNightWindow" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1864594552" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000864" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1154" name="KitchenStations_HaveNoForegroundHalosAtNight" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.KitchenStations_HaveNoForegroundHalosAtNight" methodname="KitchenStations_HaveNoForegroundHalosAtNight" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="603016116" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.002375" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1143" name="LegacyOverlay_IsTransparentNonBlockingAndDisabled" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.LegacyOverlay_IsTransparentNonBlockingAndDisabled" methodname="LegacyOverlay_IsTransparentNonBlockingAndDisabled" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1280907584" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.027228" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1146" name="NightVariantController_SwapsSpritesCorrectly" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.NightVariantController_SwapsSpritesCorrectly" methodname="NightVariantController_SwapsSpritesCorrectly" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="63856448" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.004889" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1145" name="ProtectedGameplayRenderer_ProtectsFloorsAndFurniture_ExcludesBackgroundAndHalos" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.ProtectedGameplayRenderer_ProtectsFloorsAndFurniture_ExcludesBackgroundAndHalos" methodname="ProtectedGameplayRenderer_ProtectsFloorsAndFurniture_ExcludesBackgroundAndHalos" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="375828905" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.001955" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="StallVisualStateController_TransitionsAcrossHours" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.StallVisualStateController_TransitionsAcrossHours" methodname="StallVisualStateController_TransitionsAcrossHours" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1717123442" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.003691" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1152" name="StreetLampController_GroundPuddleMaterial_IsReusedAcrossUpdates" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.StreetLampController_GroundPuddleMaterial_IsReusedAcrossUpdates" methodname="StreetLampController_GroundPuddleMaterial_IsReusedAcrossUpdates" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="374619314" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.013604" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1151" name="StreetLampController_SwapsLitAndActivatesGroundPuddle" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.StreetLampController_SwapsLitAndActivatesGroundPuddle" methodname="StreetLampController_SwapsLitAndActivatesGroundPuddle" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="687808209" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.001984" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1148" name="TimedLightProp_PreassignedHalo_IsConfiguredAndToggled" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.TimedLightProp_PreassignedHalo_IsConfiguredAndToggled" methodname="TimedLightProp_PreassignedHalo_IsConfiguredAndToggled" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="246598406" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.004078" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1147" name="TimedLightProp_TogglesLitAndHalo" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.TimedLightProp_TogglesLitAndHalo" methodname="TimedLightProp_TogglesLitAndHalo" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1145341154" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.001557" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1142" name="VisualState_MatchesCanonicalSchedule" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.013518" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1135" name="VisualState_MatchesCanonicalSchedule(9.0f,Day)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(9.0f,Day)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="739356140" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.001149" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="VisualState_MatchesCanonicalSchedule(18.5f,Sunset)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(18.5f,Sunset)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="2011328681" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000458" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="VisualState_MatchesCanonicalSchedule(21.0f,Night)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(21.0f,Night)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1433033021" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000259" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="VisualState_MatchesCanonicalSchedule(23.5833f,Midnight)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(23.5833f,Midnight)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1651557358" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="VisualState_MatchesCanonicalSchedule(2.0f,Midnight)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(2.0f,Midnight)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1816294988" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000153" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="VisualState_MatchesCanonicalSchedule(5.45f,Dawn)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(5.45f,Dawn)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="935402324" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000142" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1141" name="VisualState_MatchesCanonicalSchedule(7.5f,Dawn)" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.VisualState_MatchesCanonicalSchedule(7.5f,Dawn)" methodname="VisualState_MatchesCanonicalSchedule" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="1856209604" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.000112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1150" name="WindowLightController_SwapsLitAndUnlit" fullname="VillaDelChef.EditorTests.DayNightLightingEditModeTests.WindowLightController_SwapsLitAndUnlit" methodname="WindowLightController_SwapsLitAndUnlit" classname="VillaDelChef.EditorTests.DayNightLightingEditModeTests" runstate="Runnable" seed="2085853593" result="Passed" start-time="2026-10-22 08:34:26Z" end-time="2026-10-22 08:34:26Z" duration="0.003432" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

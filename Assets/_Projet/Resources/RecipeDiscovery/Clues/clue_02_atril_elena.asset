@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84b447a4ad4482c8cb5087e9841b056, type: 3}
+  m_Name: clue_02_atril_elena
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Discovery.SecretRecipeClueSO
+  recipeID: rec_pastel_choclo_abuela
+  fragmentID: pastel_abue_02
+  displayName: Atril del mercado
+  publicHint: Consulta el atril cercano al puesto de Elena, tras ayudarla.
+  discoveredText: Segunda hoja recuperada.
+  worldSprite: {fileID: 21300000, guid: d4e6b51bf1be4e8f9da8c923bab7061a, type: 3}
+  requiredLevel: 0
+  completedQuestID: quest_elena_03
+  merchantID: 
+  minimumRelationship: 0
+  useGameTime: 0
+  openingHour: 9
+  closingHour: 19
+  grantWhenQuestCompleted: 0
+  grantWhenRelationshipReached: 0

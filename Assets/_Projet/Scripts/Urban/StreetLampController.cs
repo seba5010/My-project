@@ -8,32 +8,55 @@ namespace VillaDelChef.Environment
 {
     /// <summary>
     /// Controlador de iluminación para los faroles coloniales de Vicuña (Town_StreetLamp_*).
-    /// Enciende automáticamente el halo cálido y Light2D durante el ciclo nocturno (19:00 a 06:00).
+    /// Enciende el halo cálido y Light2D con el mismo criterio horario del controlador ambiental.
     /// </summary>
     public class StreetLampController : MonoBehaviour
     {
+        [Header("Sprites de Farol")]
+        public Sprite lampOff;
+        public Sprite lampLit;
+
         [Header("Configuración de Iluminación")]
         public GameObject nightGlow;
         public Color warmLightColor = new Color(1f, 0.82f, 0.38f, 0.85f);
         public float lightRadius = 3.5f;
 
+        [Header("Charco de Luz de Suelo")]
+        public GameObject groundPuddle;
+        public Color groundPuddleColor = new Color(1f, 0.88f, 0.55f, 0.40f);
+
+        private SpriteRenderer lampRenderer;
         private SpriteRenderer glowRenderer;
         private Component light2DComponent;
+        private bool _glowVisualConfigured;
+        private bool _groundPuddleVisualConfigured;
 
         private void Awake()
         {
+            lampRenderer = GetComponent<SpriteRenderer>();
+            if (lampOff == null && lampRenderer != null)
+            {
+                lampOff = lampRenderer.sprite;
+            }
+            if (lampLit == null)
+            {
+                lampLit = Resources.Load<Sprite>("Decorations/street_lamp_vicuna_lit");
+            }
             EnsureNightGlow();
+            EnsureGroundPuddle();
         }
 
         private void OnEnable()
         {
             GameEvents.OnClockTick += HandleClockTick;
+            DayNightVisualController.OnVisualStateChanged += HandleVisualStateChanged;
             UpdateLampLighting();
         }
 
         private void OnDisable()
         {
             GameEvents.OnClockTick -= HandleClockTick;
+            DayNightVisualController.OnVisualStateChanged -= HandleVisualStateChanged;
         }
 
         private void Start()
@@ -46,24 +69,45 @@ namespace VillaDelChef.Environment
             UpdateLampLighting();
         }
 
+        private void HandleVisualStateChanged(DayNightVisualState state, float hour)
+        {
+            UpdateLampLighting();
+        }
+
         public void UpdateLampLighting()
         {
-            int hour = 12;
+            float hour = 12f;
             if (WorldClockManager.Instance != null)
             {
-                hour = WorldClockManager.Instance.CurrentHour;
+                hour = WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f;
             }
 
-            bool isNight = hour >= 19 || hour < 6;
-            SetNightGlow(isNight);
+            SetNightGlow(DayNightVisualController.IsDecorativeLightActive(hour));
         }
 
         public void SetNightGlow(bool active)
         {
             EnsureNightGlow();
+            EnsureGroundPuddle();
+
+            if (lampRenderer == null) lampRenderer = GetComponent<SpriteRenderer>();
+            if (lampRenderer != null)
+            {
+                Sprite targetSprite = active ? (lampLit != null ? lampLit : lampOff) : lampOff;
+                if (targetSprite != null && lampRenderer.sprite != targetSprite)
+                {
+                    lampRenderer.sprite = targetSprite;
+                }
+            }
+
             if (nightGlow != null && nightGlow.activeSelf != active)
             {
                 nightGlow.SetActive(active);
+            }
+
+            if (groundPuddle != null && groundPuddle.activeSelf != active)
+            {
+                groundPuddle.SetActive(active);
             }
         }
 
@@ -91,18 +135,28 @@ namespace VillaDelChef.Environment
                 {
                     glowRenderer = nightGlow.AddComponent<SpriteRenderer>();
                 }
-                // No reutilizar el sprite del farol: un duplicado tintado produce una
-                // silueta amarilla, no un halo de luz. Esto también corrige objetos
-                // NightGlow creados por versiones anteriores del bootstrap.
-                glowRenderer.sprite = CreateSoftRadialHaloSprite(64);
+            }
+
+            if (glowRenderer != null)
+            {
+                if (!_glowVisualConfigured)
+                {
+                    glowRenderer.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial")
+                                       ?? Resources.Load<Sprite>("Decorations/light_halo_warm")
+                                       ?? CreateSoftRadialHaloSprite(64);
+                    Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    if (unlit != null)
+                    {
+                        glowRenderer.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
+                    }
+                    _glowVisualConfigured = true;
+                }
                 glowRenderer.sortingOrder = 6;
                 glowRenderer.color = warmLightColor;
             }
 
             if (nightGlow != null)
             {
-                // El sprite radial mide 4 unidades de diámetro a 16 PPU; se escala
-                // para que lightRadius represente el radio visual configurado.
                 float haloScale = Mathf.Max(0.1f, lightRadius * 0.5f);
                 nightGlow.transform.localScale = new Vector3(haloScale, haloScale, 1f);
             }
@@ -127,6 +181,45 @@ namespace VillaDelChef.Environment
                         intensityProp?.SetValue(light2DComponent, 1.25f);
                     }
                 }
+            }
+        }
+
+        public void EnsureGroundPuddle()
+        {
+            if (groundPuddle == null)
+            {
+                Transform existing = transform.Find("GroundPuddle");
+                if (existing != null)
+                {
+                    groundPuddle = existing.gameObject;
+                }
+                else
+                {
+                    groundPuddle = new GameObject("GroundPuddle");
+                    groundPuddle.transform.SetParent(transform, false);
+                    groundPuddle.transform.localPosition = new Vector3(0f, -1.2f, 0f); // Base del farol sobre el suelo
+                    groundPuddle.transform.localScale = new Vector3(1.4f, 0.8f, 1f);
+                }
+            }
+
+            if (groundPuddle != null)
+            {
+                SpriteRenderer puddleSR = groundPuddle.GetComponent<SpriteRenderer>();
+                if (puddleSR == null) puddleSR = groundPuddle.AddComponent<SpriteRenderer>();
+
+                if (!_groundPuddleVisualConfigured)
+                {
+                    puddleSR.sprite = Resources.Load<Sprite>("Decorations/fx_light_halo_soft_ellipse")
+                                   ?? Resources.Load<Sprite>("Decorations/fx_light_halo_soft_radial");
+                    Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                    if (unlit != null)
+                    {
+                        puddleSR.sharedMaterial = new Material(unlit) { hideFlags = HideFlags.HideAndDontSave };
+                    }
+                    _groundPuddleVisualConfigured = true;
+                }
+                puddleSR.sortingOrder = 3;
+                puddleSR.color = groundPuddleColor;
             }
         }
 
@@ -156,5 +249,12 @@ namespace VillaDelChef.Environment
             cachedHalo = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
             return cachedHalo;
         }
+    }
+
+    /// <summary>
+    /// Alias modular para StreetLampController para estandarización de nomenclatura.
+    /// </summary>
+    public class StreetLampVisualController : StreetLampController
+    {
     }
 }

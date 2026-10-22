@@ -282,6 +282,55 @@ namespace VillaDelChef.EditorTests
 
             Assert.IsTrue(build.activeFurniture.Contains(counter));
         }
+
+        [Test]
+        public void T10_SanitizeSnapshot_DuplicateTableIdentityRestoresOnlyOnce()
+        {
+            var first = new PlacedFurnitureData
+            {
+                furnitureID = "table_wood",
+                gridX = 10,
+                gridY = 8,
+                instanceID = "same-table-instance"
+            };
+            var duplicate = new PlacedFurnitureData
+            {
+                furnitureID = "table_wood",
+                gridX = 18,
+                gridY = 8,
+                instanceID = "same-table-instance"
+            };
+
+            List<PlacedFurnitureData> sanitized = BuildManager.SanitizeFurnitureSnapshot(
+                new[] { first, duplicate });
+
+            Assert.AreEqual(1, sanitized.Count);
+            Assert.AreSame(first, sanitized[0]);
+        }
+
+        [Test]
+        public void T11_SanitizeLegacySnapshot_DuplicateTableCellRestoresOnlyOnce()
+        {
+            var first = new PlacedFurnitureData
+            {
+                furnitureID = "table_wood",
+                gridX = 10,
+                gridY = 8,
+                rotationDegrees = 0
+            };
+            var duplicate = new PlacedFurnitureData
+            {
+                furnitureID = "table_wood",
+                gridX = 10,
+                gridY = 8,
+                rotationDegrees = 0
+            };
+
+            List<PlacedFurnitureData> sanitized = BuildManager.SanitizeFurnitureSnapshot(
+                new[] { first, duplicate });
+
+            Assert.AreEqual(1, sanitized.Count);
+        }
     }
 }
 #endif

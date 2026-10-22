@@ -67,6 +67,31 @@ namespace VillaDelChef.UI
         }
         public void EnsureLayoutIntegrity()
         {
+            Transform root = panelRoot != null ? panelRoot.transform : transform;
+            if (closeButton == null)
+            {
+                closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
+            }
+            if (closeButton == null)
+            {
+                GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+                closeBtnObj.transform.SetParent(root, false);
+                closeButton = closeBtnObj.GetComponent<Button>();
+                closeButton.onClick.AddListener(Close);
+            }
+            if (closeButton != null)
+            {
+                RectTransform closeRt = closeButton.GetComponent<RectTransform>();
+                if (closeRt != null)
+                {
+                    closeRt.anchorMin = Vector2.one;
+                    closeRt.anchorMax = Vector2.one;
+                    closeRt.pivot = Vector2.one;
+                    closeRt.sizeDelta = new Vector2(46f, 46f);
+                    closeRt.anchoredPosition = new Vector2(-14f, -14f);
+                }
+            }
+
             if (Application.isPlaying && view == null) BuildReferenceView();
             if (view != null && targetStation == null && targetAppliance == null) view.SetActive(false);
         }
@@ -117,6 +142,8 @@ namespace VillaDelChef.UI
                 selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, K.Cream);
                 BuildRecipeStrip();
                 BuildMobileView();
+                VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Install(view, artboard);
+                if (closeButton != null) closeButton.transform.SetAsLastSibling();
                 if (legacy != null)
                 {
                     if (legacy == gameObject || transform.IsChildOf(legacy.transform))
@@ -146,6 +173,7 @@ namespace VillaDelChef.UI
             for(int i=0;i<14;i++)K.Shape(artboard,"GrillBar_"+i,312+i*51,57,18,81,KitchenGlyph.Rounded,new Color(0.7f,0.71f,0.66f),new Color(0.25f,0.26f,0.25f)).radius=0;
             stationTitleText=K.Text(artboard,"StationName",650,61,670,70,"",46,K.Cream);
             closeButton=K.CloseButton(artboard,"CloseRecipeBook",1022,28,62,Close);
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
         private void BuildGuide()
         {
@@ -187,7 +215,7 @@ namespace VillaDelChef.UI
             recipes.Clear();if(RecipeManager.Instance!=null)recipes.AddRange(RecipeManager.Instance.allRecipes.FindAll(r=>r!=null&&ProductionProfiles.CanCook(station.stationType,r.requiredStation)));
             selectedIndex=recipes.FindIndex(r=>RecipeManager.Instance.IsRecipeUnlocked(r.recipeID));if(selectedIndex<0)selectedIndex=0;
             selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
-            BuildStripItems(appliance);RenderSelectedRecipe();view.SetActive(true);FitToSafeArea();UpdatePortrait();
+            BuildStripItems(appliance);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, station.stationType);FitToSafeArea();UpdatePortrait();
         }
         public void OpenForAppliance(ApplianceWorkstation appliance)
         {
@@ -197,7 +225,7 @@ namespace VillaDelChef.UI
             // The adapter catalog is already filtered by exact backend, station type and transformation direction.
             foreach(var op in appliance.Operations()){var recipe=appliance.Preview(op);operations[recipe]=op;recipes.Add(recipe);}
             selectedIndex=recipes.FindIndex(Unlocked);if(selectedIndex<0)selectedIndex=0;selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
-            BuildStripItems(appliance.ApplianceSprite);RenderSelectedRecipe();view.SetActive(true);FitToSafeArea();UpdatePortrait();
+            BuildStripItems(appliance.ApplianceSprite);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, VillaDelChef.ScriptableObjects.StationType.None, appliance.Title);FitToSafeArea();UpdatePortrait();
         }
         private bool Unlocked(RecipeSO recipe)=>targetAppliance!=null&&operations.TryGetValue(recipe,out var op)?targetAppliance.Unlocked(op):RecipeManager.Instance!=null&&RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
         private int Stars(RecipeSO recipe)=>targetAppliance!=null&&operations.TryGetValue(recipe,out var op)?targetAppliance.Stars(op):RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars(recipe.recipeID):0;
@@ -349,6 +377,7 @@ namespace VillaDelChef.UI
             bool canCook=targetAppliance!=null?selectedOperation!=null&&targetAppliance.Check(selectedOperation,out reason):targetStation!=null&&targetStation.CanCook(recipe,out reason);start.interactable=canCook;
             startLabel.text=canCook?"¡Comenzar!":!Unlocked(recipe)?$"Nivel {recipe.unlockLevel}":reason;
             startLabel.fontSize=canCook?38:24;
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
             RefreshMobileContent();
         }
         private void ShowIngredient(IngredientRequirement req)
@@ -373,6 +402,7 @@ namespace VillaDelChef.UI
             mobileClose=MobileButton(mobileRoot,"CloseCooking","✕",Close,Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice"));
             var closeTxt=mobileClose.GetComponentInChildren<Text>();
             if(closeTxt!=null){closeTxt.text="✕";closeTxt.fontSize=24;closeTxt.fontStyle=FontStyle.Bold;closeTxt.color=Color.white;}
+            if(mobileClose!=null)mobileClose.transform.SetAsLastSibling();
             mobileActorStatus=MobileText(mobileRoot,"ActorStatus",14);
             mobileChef=MobileButton(mobileRoot,"ChooseChef","Chef",()=>SelectActor(false),mobileButtonSprite);
             mobileHelper=MobileButton(mobileRoot,"ChooseHelper","Ayudante",()=>SelectActor(true),mobileButtonSprite);
@@ -398,6 +428,7 @@ namespace VillaDelChef.UI
             mobileRoot.sizeDelta=new Vector2(mobileWidth,mobileHeight);
             MobilePlace(mobileStationTitle.rectTransform,16,12,mobileWidth-120,56);
             MobilePlace(mobileClose.transform as RectTransform,mobileWidth-96,16,80,48);
+            if(mobileClose!=null)mobileClose.transform.SetAsLastSibling();
             MobilePlace(mobileViewport,16,82,mobileWidth-32,Mathf.Max(48,mobileHeight-260));
             mobileContent.sizeDelta=new Vector2(0,mobileContent.sizeDelta.y);
             MobilePlace(mobileActorStatus.rectTransform,16,mobileHeight-166,mobileWidth-32,34);

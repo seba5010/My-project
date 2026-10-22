@@ -6,6 +6,7 @@ using VillaDelChef.Cooking;
 using VillaDelChef.Crafting;
 using VillaDelChef.Customers;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.Core.Editor
 {
@@ -405,8 +406,15 @@ namespace VillaDelChef.Core.Editor
                     }
                     if (!hasCompleteBlackChef && !hasCompleteWhiteChef)
                     {
-                        Debug.LogError($"[GameDataValidator] ERROR: CharacterSO '{ch.characterID}' es selectableAsPlayer pero no tiene ningún outfit de chef completo.", ch);
-                        errorCount++;
+                        if (PrologueController.UsesStreetClothesOnly(ch))
+                        {
+                            Debug.Log($"[GameDataValidator] '{ch.characterID}': Seleccionable como Player con vestuario Normal (Street Clothes).", ch);
+                        }
+                        else
+                        {
+                            Debug.LogError($"[GameDataValidator] ERROR: CharacterSO '{ch.characterID}' es selectableAsPlayer pero no tiene ningún outfit de chef completo.", ch);
+                            errorCount++;
+                        }
                     }
                 }
 

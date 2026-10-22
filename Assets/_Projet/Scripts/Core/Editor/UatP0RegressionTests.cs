@@ -10,6 +10,7 @@ using VillaDelChef.PlayerInput;
 using VillaDelChef.Characters;
 using System.Collections.Generic;
 using VillaDelChef.Economy;
+using VillaDelChef.Restaurant;
 
 namespace VillaDelChef.EditorTests
 {
@@ -17,6 +18,7 @@ namespace VillaDelChef.EditorTests
     /// Pruebas de regresión de las correcciones P0 que pueden validarse sin abrir
     /// la escena de gameplay. No sustituyen las pruebas de runtime de la UAT.
     /// </summary>
+    [Category("VDC_UAT_P0")]
     public class UatP0RegressionTests
     {
         [Test]
@@ -246,6 +248,122 @@ namespace VillaDelChef.EditorTests
             {
                 Object.DestroyImmediate(economyObject);
             }
+        }
+
+        [Test]
+        public void Table_CapacityFallback_MatchesGridFootprint()
+        {
+            var tableObject = new GameObject("Table_Capacity_Contract");
+            try
+            {
+                var table = tableObject.AddComponent<Table>();
+
+                table.overrideSizeX = 1;
+                table.overrideSizeY = 1;
+                Assert.AreEqual(2, table.Capacity, "Una mesa 1x1 debe admitir 1-2 comensales.");
+
+                table.overrideSizeX = 2;
+                table.overrideSizeY = 2;
+                Assert.AreEqual(4, table.Capacity, "Una mesa 2x2 debe admitir hasta 4 comensales.");
+
+                table.overrideSizeX = 3;
+                table.overrideSizeY = 2;
+                Assert.AreEqual(6, table.Capacity, "Una mesa 3x2 debe admitir hasta 6 comensales.");
+
+                table.overrideSizeX = 4;
+                table.overrideSizeY = 2;
+                Assert.AreEqual(8, table.Capacity, "Una mesa 4x2 debe admitir hasta 8 comensales.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(tableObject);
+            }
+        }
+
+        [Test]
+        public void ModalUi_IsOpen_TracksPanelRootInsteadOfHostActiveState()
+        {
+            var modalTypes = new[]
+            {
+                typeof(MarketUI),
+                typeof(VendorUI),
+                typeof(InventoryUI),
+                typeof(CraftingUI),
+                typeof(QuestUI)
+            };
+
+            foreach (var modalType in modalTypes)
+            {
+                var host = new GameObject($"{modalType.Name}_Host");
+                var panel = new GameObject("PanelRoot");
+                panel.transform.SetParent(host.transform, false);
+                panel.SetActive(false);
+
+                try
+                {
+                    var modal = (MonoBehaviour)host.AddComponent(modalType);
+                    AssertIsOpenFollowsPanelRoot(modal, panel);
+                }
+                finally
+                {
+                    Object.DestroyImmediate(host);
+                }
+            }
+        }
+
+        [Test]
+        public void OrderBoardUI_CloseButton_WiredAfterProgrammaticAssembly()
+        {
+            var root = new GameObject("OrderBoard_Programmatic", typeof(RectTransform), typeof(CanvasGroup));
+            var backdrop = new GameObject("Backdrop", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
+            var panel = new GameObject("Panel", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
+            var closeObject = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
+
+            try
+            {
+                backdrop.transform.SetParent(root.transform, false);
+                panel.transform.SetParent(backdrop.transform, false);
+                closeObject.transform.SetParent(panel.transform, false);
+
+                var board = root.AddComponent<OrderBoardUI>();
+                // Simula exactamente la ruta de OrderBoardInitializer:
+                // el componente se agrega antes de asignar sus referencias.
+                board.backdropRoot = backdrop;
+                board.panelRoot = panel;
+                board.panelCanvasGroup = panel.GetComponent<CanvasGroup>();
+                board.closeButton = closeObject.GetComponent<Button>();
+
+                board.SetupCloseButton();
+                board.Open();
+
+                Assert.IsTrue(backdrop.activeSelf, "La pizarra debe abrirse con su fondo activo.");
+                board.closeButton.onClick.Invoke();
+                Assert.IsFalse(backdrop.activeSelf,
+                    "El botón ✕ visible debe cerrar la pizarra aunque se haya cableado después de Awake.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        private static void AssertIsOpenFollowsPanelRoot(MonoBehaviour modal, GameObject panelRoot)
+        {
+            var panelField = modal.GetType().GetField("panelRoot");
+            Assert.IsNotNull(panelField, $"{modal.GetType().Name} debe exponer panelRoot.");
+            panelField.SetValue(modal, panelRoot);
+
+            var isOpenMethod = modal.GetType().GetMethod("IsOpen");
+            Assert.IsNotNull(isOpenMethod, $"{modal.GetType().Name} debe exponer IsOpen().");
+
+            Assert.IsFalse((bool)isOpenMethod.Invoke(modal, null),
+                $"{modal.GetType().Name}.IsOpen() no debe devolver true por el solo hecho de que el host esté activo.");
+
+            panelRoot.SetActive(true);
+            Assert.IsTrue((bool)isOpenMethod.Invoke(modal, null),
+                $"{modal.GetType().Name}.IsOpen() debe devolver true cuando panelRoot está visible.");
+
+            panelRoot.SetActive(false);
         }
     }
 }

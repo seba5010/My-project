@@ -100,6 +100,9 @@ namespace VillaDelChef.UI
             panelImage.color = new Color(0.07f, 0.035f, 0.016f, 0.35f); // ColorOverlayDark
             panelImage.raycastTarget = true;
 
+            // Desactivar inicialmente para NO bloquear raycasts a la UI del juego (HUD)
+            panelRoot.SetActive(false);
+
             // Panel principal de la pizarra (centrado, ancho máximo)
             GameObject boardPanel = new GameObject("OrderBoardPanel");
             boardPanel.transform.SetParent(panelRoot.transform, false);
@@ -140,7 +143,13 @@ namespace VillaDelChef.UI
 
             // Agregar OrderBoardUI
             var boardUI = canvasGO.AddComponent<OrderBoardUI>();
+            boardUI.backdropRoot = panelRoot;
             boardUI.panelRoot = boardPanel;
+
+            // Al tocar el fondo semitransparente fuera de la pizarra, cerrar
+            var backdropBtn = panelRoot.AddComponent<Button>();
+            backdropBtn.targetGraphic = panelImage;
+            backdropBtn.onClick.AddListener(boardUI.Close);
             boardUI.contentContainer = scrollView.transform.Find("Viewport/Content") as RectTransform;
             boardUI.scrollRect = scrollView.GetComponent<ScrollRect>();
             boardUI.panelCanvasGroup = canvasGroup;

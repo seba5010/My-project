@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc47e58370a07246913a8a2844398a1, type: 3}
+  m_Name: rec_dulce_papaya_elqui
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
+  recipeID: rec_dulce_papaya_elqui
+  recipeName: Dulce de papaya del Elqui
+  icon: {fileID: 21300000, guid: 50f3c8b759a2400183669eb7994bc592, type: 3}
+  cookingPhaseSprite: {fileID: 21300000, guid: 50f3c8b759a2400183669eb7994bc592, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 50f3c8b759a2400183669eb7994bc592, type: 3}
+  category: 3
+  rarity: 1
+  requiredStation: 0
+  requiredIngredients:
+  - ingredient: {fileID: 11400000, guid: d5865df5adbad1940b551f43b12e3726, type: 2}
+    amount: 1
+  - ingredient: {fileID: 11400000, guid: 3429ccd32ca106448996fc7551601c8c, type: 2}
+    amount: 1
+  requiredToolIDs: []
+  cookTimeSeconds: 9
+  collectionGraceSeconds: 0
+  canSpoilOnStation: 1
+  outputIngredient: {fileID: 0}
+  outputAmount: 1
+  sellPrice: 180
+  experienceReward: 28
+  unlockLevel: 5
+  requiredMasteryRecipeID: 
+  requiredMasteryStars: 0
+  requiredTotalMasteryStars: 0
+  discoveryMode: 1
+  minExperimentLevel: 5
+  experimentMethod: 3
+  requiredDiscoveryFragments: 3
+  description: "Postre de papaya en alm\xEDbar y lim\xF3n. Receta de experimentaci\xF3n por nivel."

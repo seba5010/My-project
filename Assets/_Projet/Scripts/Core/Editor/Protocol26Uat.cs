@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -437,10 +437,7 @@ namespace VillaDelChef.EditorTools
                 Transform glow = lamp.Find("NightGlow");
                 if (glow != null && glow.gameObject.activeInHierarchy) glowCount++;
             }
-            Type lampController = AppDomain.CurrentDomain.GetAssemblies()
-                .Select(assembly => assembly.GetType("VillaDelChef.Environment.StreetLampController"))
-                .FirstOrDefault(type => type != null);
-
+            Type lampController = typeof(StreetLampController);
             FrameCamera(lamps, 1.6f);
             yield return new WaitForSecondsRealtime(0.3f);
             yield return Capture("caso_12_faroles_nocturnos.png");
@@ -1798,14 +1795,11 @@ namespace VillaDelChef.EditorTools
 
         private static Type FindTypeByName(string name)
         {
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            Type direct = Type.GetType(name) ?? Type.GetType($"VillaDelChef.UI.{name}, Assembly-CSharp");
+            if (direct != null) return direct;
+            foreach (var t in TypeCache.GetTypesDerivedFrom<MonoBehaviour>())
             {
-                try
-                {
-                    Type found = assembly.GetTypes().FirstOrDefault(type => type != null && type.Name == name);
-                    if (found != null) return found;
-                }
-                catch { }
+                if (t.Name == name) return t;
             }
             return null;
         }

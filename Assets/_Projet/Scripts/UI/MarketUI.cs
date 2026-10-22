@@ -43,6 +43,8 @@ namespace VillaDelChef.UI
         public MarketFilter currentFilter = MarketFilter.Todos;
         public Transform tabsContainer;
 
+        private float purchaseLockUntil;
+
         private void Awake()
         {
             if (_instance == null)
@@ -55,6 +57,12 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnDestroy()
+        {
+            GameEvents.OnCoinsChanged -= HandleCoinsChanged;
+            if (_instance == this) _instance = null;
+        }
+
         private void Start()
         {
             EnsureLayoutIntegrity();
@@ -65,13 +73,15 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(Close);
             }
 
-            GameEvents.OnCoinsChanged += (coins) =>
+            GameEvents.OnCoinsChanged += HandleCoinsChanged;
+        }
+
+        private void HandleCoinsChanged(int coins)
+        {
+            if (IsOpen())
             {
-                if (IsOpen())
-                {
-                    RefreshMarket();
-                }
-            };
+                RefreshMarket();
+            }
         }
 
         public void EnsureLayoutIntegrity()
@@ -280,11 +290,18 @@ namespace VillaDelChef.UI
 
         public bool IsOpen()
         {
-            return (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
+            // panelRoot puede ser un hijo del GameObject que contiene este componente.
+            // Usar gameObject.activeSelf como fallback directo marcaba el panel como
+            // abierto incluso estando cerrado, rompiendo Toggle().
+            if (panelRoot != null) return panelRoot.activeInHierarchy;
+            return gameObject.activeInHierarchy;
         }
 
         public void Open()
         {
+            // Un solo panel de tienda visible a la vez.
+            if (VendorUI.Instance != null) VendorUI.Instance.Close();
+
             EnsureLayoutIntegrity();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
@@ -408,6 +425,7 @@ namespace VillaDelChef.UI
         public void BuyItem(IngredientSO ing, int price)
         {
             if (ing == null) return;
+
             if (!ing.IsPurchasable)
             {
                 Debug.LogWarning($"[MarketUI] '{ing.ingredientID}' no es comprable (descompuesto o sin precio).");
@@ -424,6 +442,11 @@ namespace VillaDelChef.UI
                 Debug.LogWarning("[MarketUI] No tienes suficientes monedas.");
                 return;
             }
+
+            // Igual que la tienda del teléfono (UAT-049): un doble evento del mismo
+            // clic no debe comprar dos unidades.
+            if (Time.unscaledTime < purchaseLockUntil) return;
+            purchaseLockUntil = Time.unscaledTime + 0.30f;
 
             if (!EconomyManager.Instance.SpendCoins(price))
             {

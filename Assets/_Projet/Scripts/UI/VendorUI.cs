@@ -63,6 +63,12 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnDestroy()
+        {
+            GameEvents.OnCoinsChanged -= HandleCoinsChanged;
+            if (_instance == this) _instance = null;
+        }
+
         private void Start()
         {
             EnsureLayoutIntegrity();
@@ -73,13 +79,15 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(Close);
             }
 
-            GameEvents.OnCoinsChanged += (coins) =>
+            GameEvents.OnCoinsChanged += HandleCoinsChanged;
+        }
+
+        private void HandleCoinsChanged(int coins)
+        {
+            if (IsOpen())
             {
-                if (IsOpen())
-                {
-                    UpdateCatalogInteractability();
-                }
-            };
+                UpdateCatalogInteractability();
+            }
         }
 
         public void EnsureLayoutIntegrity()
@@ -266,12 +274,20 @@ namespace VillaDelChef.UI
 
         public bool IsOpen()
         {
-            return (panelRoot != null && panelRoot.activeSelf) || gameObject.activeSelf;
+            // panelRoot puede ser un hijo del GameObject que contiene este componente.
+            // gameObject.activeSelf no representa el estado del panel y hacía que
+            // el modal pareciera abierto estando cerrado.
+            if (panelRoot != null) return panelRoot.activeInHierarchy;
+            return gameObject.activeInHierarchy;
         }
 
         public void OpenForNPC(NPCController npc)
         {
             if (npc == null || npc.npcData == null) return;
+
+            // Nunca dejar dos tiendas abiertas a la vez: un clic en un puesto no debe
+            // apilar el mercado genérico detrás del catálogo del comerciante.
+            if (MarketUI.Instance != null) MarketUI.Instance.Close();
 
             EnsureLayoutIntegrity();
 

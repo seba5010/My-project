@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0,9013097">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0.901310" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0.888561" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25440" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0.883570" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0.876184" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1242" name="PhoneCheckoutTransactionEditModeTests" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0.864495" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_PHONE_TXN_001_OC" />
+            </properties>
+            <test-case id="1243" name="T1_DirectMultiItemCheckout_ChargesOnceAndDeliversExactQuantities" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T1_DirectMultiItemCheckout_ChargesOnceAndDeliversExactQuantities" methodname="T1_DirectMultiItemCheckout_ChargesOnceAndDeliversExactQuantities" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="1822408584" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:51Z" duration="0.107738" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_6918cecd86954e72ae4fb5af2ae13180\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_6918cecd86954e72ae4fb5af2ae13180\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1244" name="T2_InsufficientBalance_PreservesCartOrdersAndInventory" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T2_InsufficientBalance_PreservesCartOrdersAndInventory" methodname="T2_InsufficientBalance_PreservesCartOrdersAndInventory" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="139751242" result="Passed" start-time="2026-10-22 08:35:51Z" end-time="2026-10-22 08:35:52Z" duration="0.037193" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1245" name="T3_UnavailableCatalogLine_PreservesEntireTransaction" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T3_UnavailableCatalogLine_PreservesEntireTransaction" methodname="T3_UnavailableCatalogLine_PreservesEntireTransaction" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="623873935" result="Passed" start-time="2026-10-22 08:35:52Z" end-time="2026-10-22 08:35:52Z" duration="0.045848" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1246" name="T4_ReentrantDoubleConfirmation_ProducesOneChargeAndOneOrder" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T4_ReentrantDoubleConfirmation_ProducesOneChargeAndOneOrder" methodname="T4_ReentrantDoubleConfirmation_ProducesOneChargeAndOneOrder" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="928444886" result="Passed" start-time="2026-10-22 08:35:52Z" end-time="2026-10-22 08:35:52Z" duration="0.054820" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_d228f044726c423d9e2c29df6b1c8cf6\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_d228f044726c423d9e2c29df6b1c8cf6\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1247" name="T5_SaveFailure_RollsBackCoinsInventoryOrdersAndCart" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T5_SaveFailure_RollsBackCoinsInventoryOrdersAndCart" methodname="T5_SaveFailure_RollsBackCoinsInventoryOrdersAndCart" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="284286316" result="Passed" start-time="2026-10-22 08:35:52Z" end-time="2026-10-22 08:35:52Z" duration="0.069608" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Failed to save game: Could not find a part of the path "C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_9e8443deb50e49609a924bd6855f70c4\missing\villadelchef_save.json.tmp".
+[SaveManager] Failed to save game: Could not find a part of the path "C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_9e8443deb50e49609a924bd6855f70c4\missing\villadelchef_save.json.tmp".
+]]></output>
+            </test-case>
+            <test-case id="1248" name="T6_ParcelCheckout_UsesOneUtcDeadlineAndNoImmediateInventory" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T6_ParcelCheckout_UsesOneUtcDeadlineAndNoImmediateInventory" methodname="T6_ParcelCheckout_UsesOneUtcDeadlineAndNoImmediateInventory" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="1835943852" result="Passed" start-time="2026-10-22 08:35:52Z" end-time="2026-10-22 08:35:52Z" duration="0.056057" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_9232b26d446b4791b0f295d98ef840cd\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_9232b26d446b4791b0f295d98ef840cd\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1249" name="T7_PendingCart_SaveRoundTripPreservesLinesAndQuantities" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T7_PendingCart_SaveRoundTripPreservesLinesAndQuantities" methodname="T7_PendingCart_SaveRoundTripPreservesLinesAndQuantities" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="996083536" result="Passed" start-time="2026-10-22 08:35:52Z" end-time="2026-10-22 08:35:52Z" duration="0.054407" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_e10022066f1843caa84db5aeeb2580c1\villadelchef_save.json
+[SaveManager] Partida guardada con éxito en C:\Users\seba5\AppData\Local\Temp\VDC_PhoneTxnTests_e10022066f1843caa84db5aeeb2580c1\villadelchef_save.json
+]]></output>
+            </test-case>
+            <test-case id="1250" name="T8_PhoneNavigation_BackPreservesCartAndClosesFromHome" fullname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests.T8_PhoneNavigation_BackPreservesCartAndClosesFromHome" methodname="T8_PhoneNavigation_BackPreservesCartAndClosesFromHome" classname="VillaDelChef.EditorTests.PhoneCheckoutTransactionEditModeTests" runstate="Runnable" seed="482983778" result="Passed" start-time="2026-10-22 08:35:52Z" end-time="2026-10-22 08:35:52Z" duration="0.421204" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

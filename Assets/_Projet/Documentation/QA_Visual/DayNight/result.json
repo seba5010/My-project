@@ -1,0 +1,98 @@
+{
+    "executedAt": "2026-10-22T03:10:25.8684157-03:00",
+    "width": 1920,
+    "height": 1080,
+    "passed": true,
+    "captures": [
+        {
+            "label": "0800_dia_temprano",
+            "minutes": 480,
+            "state": "Dawn",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\0800_dia_temprano.png",
+            "averageLuma": 0.40338969230651855,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "1200_dia_pleno",
+            "minutes": 720,
+            "state": "Day",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\1200_dia_pleno.png",
+            "averageLuma": 0.40004247426986694,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "1800_atardecer_inicio",
+            "minutes": 1080,
+            "state": "Sunset",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\1800_atardecer_inicio.png",
+            "averageLuma": 0.4001811146736145,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "2000_atardecer_cierre",
+            "minutes": 1200,
+            "state": "Sunset",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\2000_atardecer_cierre.png",
+            "averageLuma": 0.40274935960769653,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "2100_noche_luces",
+            "minutes": 1260,
+            "state": "Night",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\2100_noche_luces.png",
+            "averageLuma": 0.4057309031486511,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "2300_noche_plena",
+            "minutes": 1380,
+            "state": "Midnight",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\2300_noche_plena.png",
+            "averageLuma": 0.40614670515060425,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "0200_madrugada",
+            "minutes": 120,
+            "state": "Midnight",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\0200_madrugada.png",
+            "averageLuma": 0.406183123588562,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "0500_madrugada_estrellada",
+            "minutes": 300,
+            "state": "Dawn",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\0500_madrugada_estrellada.png",
+            "averageLuma": 0.4058973491191864,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        },
+        {
+            "label": "0600_amanecer",
+            "minutes": 360,
+            "state": "Dawn",
+            "file": "D:\\escritorio\\My project\\Reports\\DayNightVisualQA\\0600_amanecer.png",
+            "averageLuma": 0.4038352072238922,
+            "overlaySafe": true,
+            "gameplayUnlit": true,
+            "passed": true
+        }
+    ]
+}

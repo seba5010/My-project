@@ -446,6 +446,8 @@ namespace VillaDelChef.Core
             var sr = playerObj.GetComponent<SpriteRenderer>();
             if (sr == null) sr = playerObj.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 6;
+            Material unlitMat = GetGameplayUnlitMaterial();
+            if (unlitMat != null) sr.sharedMaterial = unlitMat;
 
             var appearance = playerObj.GetComponent<Characters.CharacterAppearanceController>();
             if (appearance == null)
@@ -918,6 +920,35 @@ namespace VillaDelChef.Core
             Debug.Log("[RestaurantBootstrap] ¡Restaurante, pisos, tienda física y expansiones configurados con éxito!");
         }
 
+        private static bool IsActiveVendor(VendorBuilding vb)
+        {
+            // El NPC asociado es la fuente de verdad de interacción; npcData puede
+            // estar sólo en el NPC y no en el componente del puesto.
+            return vb != null && vb.associatedNPC != null;
+        }
+
+        private static string GetVendorKey(VendorBuilding vb)
+        {
+            string key = (vb.shopID ?? "").Trim().ToLowerInvariant();
+            if (string.IsNullOrEmpty(key)) key = (vb.shopName ?? "").Trim().ToLowerInvariant();
+            if (string.IsNullOrEmpty(key)) key = vb.gameObject.name.Trim().ToLowerInvariant();
+            return key;
+        }
+
+        private static void DisableVendorInteraction(VendorBuilding vb)
+        {
+            if (vb == null) return;
+
+            // La fachada puede seguir visible como decoración, pero no debe participar
+            // en el raycast de interacción ni abrir una tienda adicional.
+            foreach (Collider2D collider in vb.GetComponentsInChildren<Collider2D>(true))
+            {
+                if (collider != null) collider.enabled = false;
+            }
+
+            vb.enabled = false;
+        }
+
         private void RegisterExistingSceneObjects()
         {
             // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
@@ -1172,34 +1203,77 @@ namespace VillaDelChef.Core
             }
 
             // 6. Vendor Buildings (Puestos Comerciales del Boulevard Exterior)
-            var vendorBuildings = FindObjectsByType<VendorBuilding>();
+            var vendorBuildings = FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include);
+            var activeVendorsByShop = new Dictionary<string, VendorBuilding>(System.StringComparer.OrdinalIgnoreCase);
+
+            // Primera pasada: los puestos con NPC son la fuente de verdad funcional.
+            // Los locales históricos Tienda_* quedan como fachada decorativa y no deben
+            // abrir una segunda tienda al hacer clic sobre el mismo puesto.
             foreach (var vb in vendorBuildings)
             {
-                if (vb != null && GridManager.Instance != null)
+                if (vb == null || !IsActiveVendor(vb)) continue;
+                string key = GetVendorKey(vb);
+                // Preferir el objeto visible; un puesto puede estar oculto temporalmente
+                // por el ciclo día/noche cuando corre este registro.
+                if (!activeVendorsByShop.TryGetValue(key, out VendorBuilding current) ||
+                    (!current.gameObject.activeInHierarchy && vb.gameObject.activeInHierarchy))
                 {
-                    // Si el puesto quedó accidentalmente dentro de la cocina o del restaurante (Y < 6f o gridPos.y < 18), reubicarlo a su posición canónica en el boulevard exterior
-                    if (vb.transform.position.y < 6.0f || vb.gridPosition.y < 18)
-                    {
-                        int extX = 1;
-                        string sId = (vb.shopID ?? "").ToLowerInvariant();
-                        string sNm = (vb.shopName ?? "").ToLowerInvariant();
-                        if (sId.Contains("marina") || sNm.Contains("marina")) extX = 1;
-                        else if (sId.Contains("bruno") || sNm.Contains("bruno")) extX = 5;
-                        else if (sId.Contains("elena") || sNm.Contains("elena")) extX = 9;
-                        else if (sId.Contains("tomas") || sNm.Contains("tomás") || sNm.Contains("tomas")) extX = 13;
-                        else if (sId.Contains("amelia") || sNm.Contains("amelia")) extX = 17;
-                        else if (sId.Contains("lucas") || sNm.Contains("lucas")) extX = 21;
-                        else if (sId.Contains("sofia") || sNm.Contains("sofía") || sNm.Contains("sofia")) extX = 25;
-                        else extX = Mathf.Clamp(vb.gridPosition.x, 1, 26);
-
-                        vb.gridPosition = new Vector2Int(extX, 20);
-                        Vector3 correctWorldPos = GridManager.Instance.GridToWorld(vb.gridPosition, vb.sizeX, vb.sizeY);
-                        vb.transform.position = correctWorldPos;
-                        Debug.LogWarning($"[RestaurantBootstrap] Puesto comercial '{vb.shopName}' posicionado en el boulevard exterior: grid {vb.gridPosition}, world {correctWorldPos}.");
-                    }
-
-                    GridManager.Instance.SetOccupancy(vb.gridPosition.x, vb.gridPosition.y, vb.sizeX, vb.sizeY, null, true);
+                    activeVendorsByShop[key] = vb;
                 }
+            }
+
+            // Segunda pasada: alinear los puestos activos a su celda canónica y registrar
+            // una sola ocupación por shopID (evita el doble puesto de Elena y Sofía).
+            foreach (var vb in vendorBuildings)
+            {
+                if (vb == null || GridManager.Instance == null || !IsActiveVendor(vb)) continue;
+
+                string key = GetVendorKey(vb);
+                if (activeVendorsByShop.TryGetValue(key, out var canonical) && canonical != null && canonical != vb)
+                {
+                    Debug.LogWarning($"[RestaurantBootstrap] Puesto duplicado '{vb.shopName}' ({vb.shopID}) oculto; se conserva '{canonical.shopName}'.");
+                    DisableVendorInteraction(vb);
+                    vb.gameObject.SetActive(false);
+                    continue;
+                }
+
+                Vector3 expectedWorldPos = GridManager.Instance.GridToWorld(vb.gridPosition, vb.sizeX, vb.sizeY);
+                if (Vector2.Distance(new Vector2(vb.transform.position.x, vb.transform.position.y),
+                                     new Vector2(expectedWorldPos.x, expectedWorldPos.y)) > 0.35f)
+                {
+                    vb.transform.position = expectedWorldPos;
+                    Debug.Log($"[RestaurantBootstrap] Puesto '{vb.shopName}' alineado a su celda canónica {vb.gridPosition}.");
+                }
+
+                GridManager.Instance.SetOccupancy(vb.gridPosition.x, vb.gridPosition.y, vb.sizeX, vb.sizeY, null, true);
+            }
+
+            // Tercera pasada: fachadas históricas. Si existe un puesto activo del mismo
+            // shopID se alinean detrás para conservar el arte único; si no, permanecen en
+            // su posición original. En ambos casos pierden collider e interacción para que
+            // un solo clic no abra MarketUI + VendorUI a la vez.
+            foreach (var vb in vendorBuildings)
+            {
+                if (vb == null || IsActiveVendor(vb)) continue;
+
+                string key = GetVendorKey(vb);
+                if (activeVendorsByShop.TryGetValue(key, out var activeVendor) && activeVendor != null && activeVendor != vb)
+                {
+                    vb.gridPosition = activeVendor.gridPosition;
+                    vb.transform.position = activeVendor.transform.position;
+                }
+                else
+                {
+                    // Sin puesto activo equivalente (p. ej. Especias Condimentos) no
+                    // hay tienda que representar: se conserva el asset en escena pero
+                    // se oculta para no añadir un local extra al mercado.
+                    Debug.Log($"[RestaurantBootstrap] Fachada histórica sin puesto activo '{vb.shopName}' ({vb.shopID}) oculta.");
+                    DisableVendorInteraction(vb);
+                    vb.gameObject.SetActive(false);
+                    continue;
+                }
+
+                DisableVendorInteraction(vb);
             }
 
             // Corrección de Farol Torre Bauer si quedó en la cocina
@@ -1257,7 +1331,7 @@ namespace VillaDelChef.Core
             }
 
             // Corrección de posición relativa de NPCs vendedores en puestos
-            var vendorNPCs = FindObjectsByType<NPCController>();
+            var vendorNPCs = FindObjectsByType<NPCController>(FindObjectsInactive.Include);
             foreach (var npc in vendorNPCs)
             {
                 if (npc != null && npc.transform.parent != null && npc.transform.parent.GetComponent<VendorBuilding>() != null)
@@ -1449,9 +1523,24 @@ namespace VillaDelChef.Core
             return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 16f);
         }
 
+        private static Material _sharedUnlitMat;
+        public static Material GetGameplayUnlitMaterial()
+        {
+            if (_sharedUnlitMat == null)
+            {
+                Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+                if (unlit != null)
+                {
+                    _sharedUnlitMat = new Material(unlit) { name = "VillaDelChef_GameplayUnlit_Bootstrap", hideFlags = HideFlags.HideAndDontSave };
+                }
+            }
+            return _sharedUnlitMat;
+        }
+
         private void CreateRestaurantFloors(Sprite woodSprite, Sprite checkerSprite, Sprite wallSprite)
         {
             GameObject floorRoot = new GameObject("--- RESTAURANT STRUCTURE & FLOORS ---");
+            Material unlitMat = GetGameplayUnlitMaterial();
 
             // Kitchen Floor (grid x: 8..23, y: 1..6 -> width: 16, height: 6)
             Vector3 kitchenCenter = GridManager.Instance != null 
@@ -1465,6 +1554,7 @@ namespace VillaDelChef.Core
             kSR.drawMode = SpriteDrawMode.Tiled;
             kSR.size = new Vector2(16f, 6f);
             kSR.sortingOrder = -50;
+            if (unlitMat != null) kSR.sharedMaterial = unlitMat;
 
             // Dining Floor (grid x: 8..23, y: 7..15 -> width: 16, height: 9)
             Vector3 diningCenter = GridManager.Instance != null 
@@ -1478,6 +1568,7 @@ namespace VillaDelChef.Core
             dSR.drawMode = SpriteDrawMode.Tiled;
             dSR.size = new Vector2(16f, 9f);
             dSR.sortingOrder = -50;
+            if (unlitMat != null) dSR.sharedMaterial = unlitMat;
 
             // Exterior Ground / Patio covering the playable area (Vicuña Elqui cobblestone)
             Sprite cobbleSprite = GetOrCreateFallbackSprite("Environment/Tiles/road_cobblestone_elqui.png", "Environment/Tiles/floor_cobblestone.png", () => CreatePixelSprite(16, 16, new Color(0.48f, 0.45f, 0.42f), false));
@@ -1492,6 +1583,7 @@ namespace VillaDelChef.Core
                 extSR.drawMode = SpriteDrawMode.Tiled;
                 extSR.size = new Vector2(36f, 28f);
                 extSR.sortingOrder = -60;
+                if (unlitMat != null) extSR.sharedMaterial = unlitMat;
             }
 
             // Boundary walls / decorative wooden wainscoting with solid physical colliders
@@ -1507,6 +1599,7 @@ namespace VillaDelChef.Core
                 lWSR.drawMode = SpriteDrawMode.Tiled;
                 lWSR.size = new Vector2(1f, 15f);
                 lWSR.sortingOrder = -40;
+                if (unlitMat != null) lWSR.sharedMaterial = unlitMat;
                 var lCol = leftWall.AddComponent<BoxCollider2D>();
                 lCol.size = new Vector2(1f, 15f);
 
@@ -1520,6 +1613,7 @@ namespace VillaDelChef.Core
                 rWSR.drawMode = SpriteDrawMode.Tiled;
                 rWSR.size = new Vector2(1f, 15f);
                 rWSR.sortingOrder = -40;
+                if (unlitMat != null) rWSR.sharedMaterial = unlitMat;
                 var rCol = rightWall.AddComponent<BoxCollider2D>();
                 rCol.size = new Vector2(1f, 15f);
 
@@ -1533,6 +1627,7 @@ namespace VillaDelChef.Core
                 bWSR.drawMode = SpriteDrawMode.Tiled;
                 bWSR.size = new Vector2(18f, 1f);
                 bWSR.sortingOrder = -40;
+                if (unlitMat != null) bWSR.sharedMaterial = unlitMat;
                 var bCol = bottomWall.AddComponent<BoxCollider2D>();
                 bCol.size = new Vector2(18f, 1f);
 
@@ -1546,6 +1641,7 @@ namespace VillaDelChef.Core
                 tWLSR.drawMode = SpriteDrawMode.Tiled;
                 tWLSR.size = new Vector2(7f, 1f);
                 tWLSR.sortingOrder = -40;
+                if (unlitMat != null) tWLSR.sharedMaterial = unlitMat;
                 var tlCol = topWallL.AddComponent<BoxCollider2D>();
                 tlCol.size = new Vector2(7f, 1f);
 
@@ -1558,6 +1654,7 @@ namespace VillaDelChef.Core
                 tWRSR.drawMode = SpriteDrawMode.Tiled;
                 tWRSR.size = new Vector2(7f, 1f);
                 tWRSR.sortingOrder = -40;
+                if (unlitMat != null) tWRSR.sharedMaterial = unlitMat;
                 var trCol = topWallR.AddComponent<BoxCollider2D>();
                 trCol.size = new Vector2(7f, 1f);
             }

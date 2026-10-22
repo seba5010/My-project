@@ -5,6 +5,8 @@ using VillaDelChef.StoryEpisodes;
 
 namespace VillaDelChef.EditorTests
 {
+    [TestFixture]
+    [Category("VDC_STORY_40")]
     public sealed class StoryRecipeCatalog40EditModeTests
     {
         [Test]

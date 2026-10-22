@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
+  m_Name: station_mesapreparacion
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
+  spriteFront: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
+  spriteBack: {fileID: 21300000, guid: 950904f342fa82b7712921b3326421e7, type: 3}
+  spriteSideRight: {fileID: 21300000, guid: bbc0e0d750f701af8ca568dc0edcf594, type: 3}
+  spriteSideLeft: {fileID: 0}
+  stationID: station_mesapreparacion
+  stationName: "Mesa de Preparaci\xF3n"
+  stationType: 5
+  icon: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
+  unlockLevel: 1
+  description: "Mesa de trabajo para picar, amasar y preparar ingredientes."

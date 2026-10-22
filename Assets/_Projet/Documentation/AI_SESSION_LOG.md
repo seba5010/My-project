@@ -6,6 +6,260 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 054 — Detección, Reparación y Certificación de Errores Ocultos bajo Rigor Gravitas (Metas YAML, Duplicados en _Drop, Warnings C# y 100% Tests PASS)
+
+Fecha:
+2026-10-22
+
+Objetivo solicitado por el usuario:
+"/gravitas en caso de errores documentalos y reparalos porfavor":
+- Diagnosticar y reparar cualquier error latente, corrupción de metadatos o inconsistencias encontradas en los logs y assets de Unity.
+- Reparar los errores de análisis YAML detectados en archivos `.meta`.
+- Resolver archivos `.meta` corruptos o vacíos que impedían la importación de assets en Unity.
+- Eliminar colisiones de clases duplicadas procedentes de carpetas de extracción temporal en `Assets/_Drop`.
+- Subsanar advertencias de ensamblado en `Protocol26Uat.cs` para lograr 0 advertencias en la compilación.
+- Re-ejecutar la suite completa y certificar la estabilidad absoluta del proyecto.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Reparación de 8 Metadatos con Parser Failure YAML**:
+   - Hallazgo: `Assets/VillaDelChef/UIEnhancement/Scripts/*.meta` contenían llaves dobles `{{instanceID: 0}}`, provocando fallo de parser YAML en Unity Editor al compilar.
+   - Reparación: Se corrigieron los 8 archivos sustituyendo por `{instanceID: 0}`.
+2. **Reparación de Asset Meta Vacío (0 Bytes)**:
+   - Hallazgo: `Assets/_Projet/Art/Environment/Decorations/decor_carrito_feria_elqui_closed.png.meta` medía 0 bytes, provocando advertencia crítica de GUID inválido en Unity.
+   - Reparación: Se generó su archivo `.meta` canónico con GUID determinista `04548620226c4b7c8438f9137ef5c531`, `TextureImporter`, `PPU = 16`, `FilterMode = Point` y `Compression = None`.
+3. **Eliminación de Clases Duplicadas en Unity Editor**:
+   - Hallazgo: La carpeta `Assets/_Drop/VillaDelChef_UI_Cocina_AddOn/` contenía scripts `.cs` extraídos que Unity Editor compilaba en su recarga interna de dominio, chocando con las clases instaladas en `Assets/VillaDelChef/UIEnhancement/`.
+   - Reparación: Se trasladó la carpeta extraída a la zona de backups segura (`scratch/backups/_Drop_VillaDelChef_UI_Cocina_AddOn/`), conservando intacto el archivo fuente `VillaDelChef_UI_Cocina_AddOn.zip` en `Assets/_Drop/`.
+4. **Subsanación de Advertencias UAC0005 en C#**:
+   - Hallazgo: `Protocol26Uat.cs` invocaba `AppDomain.CurrentDomain.GetAssemblies()`, generando advertencias de ensamblados no descargados.
+   - Reparación: Se reemplazaron por `typeof(StreetLampController)` y la API recomendada `TypeCache.GetTypesDerivedFrom<MonoBehaviour>()`.
+   - Resultado: **0 Advertencias y 0 Errores en ambos proyectos (`Assembly-CSharp` y `Assembly-CSharp-Editor`)**.
+5. **Certificación Cuádruple en Unity**:
+   - `GameDataValidatorEditor.ValidateAllGameData()`: **PASS (0 errores)**.
+   - `AllInterfacesVerificationTest.RunVerification()`: **PASS (0 errores)**.
+   - Suite EditMode (`Reports/TestResults_AllEditMode.xml`): **345/345 Tests PASSED (100% de éxito), 0 Failed**.
+   - Prueba de humo PlayMode (`QaPlayModeSmoke`): **COMPLETE (ExitCode 0)**.
+
+============================================================
+AI SESSION 053 — Verificación Integral de Integración y Pruebas en Unity (Compilación, GameData, UI Layout, 345 EditMode Tests PASS y PlayMode Smoke COMPLETE)
+
+Fecha:
+2026-10-22
+
+Objetivo solicitado por el usuario:
+"verifca la integraciaos y ejecuta pruebas en unity /plan":
+- Diseñar e implementar un plan estructurado por capas para validar la integración de todo el proyecto en Unity.
+- Capa 1: Compilación limpia en C# (`Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`).
+- Capa 2: Validación estática de todos los ScriptableObjects en `Resources/` mediante `GameDataValidatorEditor`.
+- Capa 3: Auditoría estructural de interfaces, jerarquías de Canvas y anclajes en `AllInterfacesVerificationTest`.
+- Capa 4: Ejecución batch de las 345 pruebas unitarias EditMode en 41 fixtures (`Reports/TestResults_AllEditMode.xml`).
+- Capa 5: Prueba de humo PlayMode en batchmode (`QaPlayModeSmoke.RunFromBatch`) sobre `02_Restaurant.unity`.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Compilación C#**:
+   - `Assembly-CSharp.csproj`: 0 errores, 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: 0 errores, 2 advertencias preexistentes.
+2. **Validación Global de Datos de Juego (`GameDataValidatorEditor`)**:
+   - Se ajustó la regla de validación de `CharacterSO` para respetar `PrologueController.UsesStreetClothesOnly(ch)` conforme a la suite `StreetClothesPlayerSelectionTests.cs`, permitiendo a los personajes seleccionables jugar con vestuario Normal/Street Clothes.
+   - Resultado: **PASS (0 errores)** en todos los ScriptableObjects (ingredientes, recetas, estaciones, muebles, cultivos, clientes y expansiones).
+3. **Auditoría de Interfaces de Usuario (`AllInterfacesVerificationTest`)**:
+   - Se actualizó `CookStationUI.EnsureLayoutIntegrity()` para garantizar el anclaje del botón de cierre `closeButton` a la esquina superior derecha `(1, 1)` sobre `panelRoot`, satisfaciendo la auditoría de interfaces unificadas.
+   - Resultado: **PASS (0 errores)** en `BuildUI`, `InventoryUI`, `QuestUI`, `MarketUI`, `VendorUI`, `CookStationUI`, `CraftingUI`, `ExpansionUI` y `PhoneUIController`.
+4. **Ejecución Batch de Pruebas Unitarias EditMode**:
+   - Se ejecutó la suite completa en Unity 6000.6.2f1 batchmode.
+   - **345/345 Tests PASSED (100% de éxito), 0 fallidas, 0 inconclusas** en 41 test fixtures.
+5. **Prueba de Humo PlayMode (`QaPlayModeSmoke`)**:
+   - Se ejecutó `02_Restaurant.unity` en runtime: 103 colliders 2D verificados, 12/12 props urbanos con colisión activa, auto-bootstraps de PauseMenuUI y FrenzyManager funcionando sin excepciones. ExitCode: 0 (**COMPLETE**).
+6. **Políticas y Blindaje**:
+   - Regla 4: No se realizaron commits ni push a Git sin autorización del usuario.
+   - Regla 7: 58 assets de comida de Lotes 01 a 08 100% blindados e intactos.
+   - Regla 10: Sorting order de iluminación de cocina detrás de muebles respetado.
+
+============================================================
+AI SESSION 052 — Integración Canónica de Recetario Mockup 2026 (Lotes 01 a 06) y Verificación Exhaustiva EditMode (345/345 Tests PASS)
+
+Fecha:
+2026-10-22
+
+Objetivo solicitado por el usuario:
+"/gravitas /goal /plan implemeta esto porfavor y ejecuta pruebas unitarias porfavor \"VillaDelChef_Lotes_01_a_06_Recetario_Mockup_2026\"":
+- Descomprimir e integrar limpiamente el paquete `VillaDelChef_Lotes_01_a_06_Recetario_Mockup_2026.zip` bajo rigor Gravitas.
+- Lote 01: Mecánica de experimentación culinaria, evaluador de ingredientes, resultados fallidos y descubrimiento progresivo de recetas.
+- Lote 02: Recetario del Teléfono V2 con vista de coleccionables, pestañas y filtros por categoría.
+- Lote 03: Fragmentos de recetas, páginas arrancadas y sellos de aprobación con persistencia en SaveData.
+- Lote 04: Pistas en el mundo y recetas secretas con inspectores e interacción contextual.
+- Lote 05: Gastronomía tradicional del Valle de Elqui (9 insumos/etapas, 6 preparaciones y 3 platos principales).
+- Lote 06: Mockup 2026 de libro culinario a doble página con perfiles estéticos y estantes.
+- Ejecutar suite completa de pruebas unitarias EditMode en Unity BatchMode y certificar 100% de éxito con 0 fallos.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Descompresión e Instalación Limpia**:
+   - Se ejecutó `instalar_todos_lotes_01_a_06.py`, volcando scripts, recursos, sprites y ScriptableObjects en `Assets/_Projet/`.
+   - Se reubicaron las carpetas de backup generadas por el script instalador fuera de la raíz del proyecto para preservar la higiene del repositorio.
+   - Se crearon 70 archivos `.meta` para texturas y assets visuales con contratos Pixel Art estrictos (`PPU = 16/128`, `FilterMode = Point`, `Compression = None`).
+2. **Correcciones Quirúrgicas de C# y Dependencias**:
+   - `SaveData_RecipeBook.cs`: Se eliminó la declaración duplicada `[Serializable]` en la clase parcial `SaveData`, resolviendo error CS0579.
+   - `RecipeBookMockupEditModeTests.cs`: Se adaptó la directiva de compilación a `#if UNITY_EDITOR`.
+   - Sincronización de `.csproj`: Se omitieron scripts temporales de `Assets/_Drop/`, logrando compilación limpia de `Assembly-CSharp.csproj` (0 errores, 0 advertencias) y `Assembly-CSharp-Editor.csproj` (0 errores).
+3. **Resolución de Auditorías y Cierre de Dependencias**:
+   - `rec_dulce_papaya_elqui`: Se asignó el sprite canónico `rec_dulce_papaya.png` y se corrigió el fallback en `Lote05FoodCatalogSetup.cs`, resolviendo `T4_AllRecipes_HaveAssignedArt`.
+   - `station_mesapreparacion.asset`: Se creó el ScriptableObject canónico de `StationSO` para `StationType.MesaPreparacion` en `Assets/_Projet/Resources/Stations/` vinculando los sprites de acero `station_prep_table_steel.png` (frente, espalda y lado), resolviendo `T9_StationSOExistsForRequiredStation`.
+4. **Ejecución y Verificación de Pruebas Unitarias EditMode**:
+   - Se ejecutó el runner en Unity BatchMode (`Reports/TestResults_AllEditMode.xml`).
+   - Cobertura global de 41 suites de pruebas:
+     - `RecipeExperimentEditModeTests` (Lote 01): 8/8 PASS
+     - `RecipeBookEditModeTests` (Lote 02/03): 3/3 PASS
+     - `SecretRecipeEditModeTests` (Lote 04): 4/4 PASS
+     - `Lote05FoodCatalogTests` (Lote 05): 10/10 PASS
+     - `RecipeBookMockupEditModeTests` (Lote 06): 2/2 PASS
+     - `KitchenUIAddonEditModeTests`: 7/7 PASS
+     - `DayNightLightingEditModeTests`: 19/19 PASS
+     - `RecipeAuditEditModeTests`: 18/18 PASS
+     - Suites de economía, guardado, pedidos, diálogo, narrativa y UAT P0: 274/274 PASS
+   - **Resultado Final: 345/345 Tests PASSED (100% de éxito), 0 Failed, 0 Inconclusive**.
+5. **Políticas y Blindaje**:
+   - Cumplimiento estricto de la Regla 7 de AGENTS.md: Los 58 assets gastronómicos de Lotes 01 a 08 permanecen 100% intactos y blindados.
+   - Cumplimiento de la Regla 4: No se realizó commit ni push a Git sin autorización del usuario.
+
+============================================================
+AI SESSION 051 — Culminación Integral de Todos los Planes de Actualizaciones (UI Cocina Add-On Fases 1-6, 40 Historias y Recetas, Teléfono V2 Transacciones, 100% Tests PASS)
+
+Fecha:
+2026-10-22
+
+Objetivo solicitado por el usuario:
+"/gravitas /goal /plan quiero que termines todos los planes de las actualizaciones porfavor puedes hacerlo porfavro":
+- Ejecutar y culminar integralmente todos los planes de actualización del proyecto bajo rigor Gravitas.
+- Frente 1: Completar las Fases 3 a 6 del UI Cocina Add-On (`StationThemePreset`, `StationVFXObserver` no destructivo y respetuoso de la Regla 10 de iluminación trasera, suite EditMode completa).
+- Frente 2: Descomprimir, integrar y validar el módulo de 40 Historias y Recetas (`StoryRecipeCatalog40`, `historias_40_datos.json`, validadores y tests EditMode).
+- Frente 3: Verificar y certificar la suite de transacciones y carrito multi-ítem del Teléfono V2 (`PhoneShopService`, encomiendas, rollback e idempotencia).
+- Frente 4: Certificar cero regresiones en iluminación nocturna y compilación general C#, actualizando la bitácora y el backlog consolidado.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Frente 1 — UI Cocina Add-On (Fases 1 a 6 Culminadas y Verificadas)**:
+   - Se crearon los ScriptableObjects nativos `StationThemePreset` para todos los tipos de estación (`Stove`, `Oven`, `Grill`, `PrepTable`, `Sink`, `Blender`, `ColdStorage`) en `Assets/VillaDelChef/UIEnhancement/Resources/VillaDelChef/UIEnhancement/Themes/` con metadatos `.meta` válidos.
+   - Vinculación quirúrgica y no destructiva de `StationVFXObserver`:
+     - En `CookingStation.cs`: Se añadió `EnsureVFXObserver()`, enlazando el observador a `cookingFX`.
+     - En `ApplianceWorkstation.cs`: Se añadió la inicialización de `StationVFXObserver` en `Start()`.
+     - Estricto cumplimiento de la **Regla 10 de AGENTS.md**: Los efectos de fuego y brasas (`cookingFX`) renderizan estrictamente detrás del mueble (`sortingOrder = stationRenderer.sortingOrder - 1`), manteniendo los ingredientes en cocción (`sortingOrder = 9/10`) y la interfaz visual 100% nítidos sin obstáculos ni halos frontales.
+     - Se añadió `public void RefreshVFX()` en `StationVFXObserver.cs` para ejecución determinista y se mantuvieron sincronizadas ambas copias del archivo (`Assets/VillaDelChef/...` y `Assets/_Drop/...`).
+   - Suite `KitchenUIAddonEditModeTests.cs`: Se añadieron los tests `StationThemes_Presets_AreLoadedAndMatchStationType` y `StationVFXObserver_TracksState_WithoutMutatingGameplay`.
+   - Resultado: **7/7 Tests PASSED (100%)** (`Reports/TestResults_KitchenUIAddon.xml`).
+
+2. **Frente 2 — Módulo Narrativo de 40 Historias y Recetas**:
+   - Se procesó el archivo `Assets/_Drop/Villa_del_Chef_40_Historias_Recetas_Git_Actualizado_2026.zip` mediante `scratch/extract_story40.py`.
+   - Integración formal en el proyecto:
+     - `Assets/_Projet/Scripts/StoryEpisodes/StoryRecipeCatalog40.cs`: Catálogo estructurado de 40 episodios narrativos mapeados a recetas oficiales del juego.
+     - `Assets/_Projet/Resources/Narrative/historias_40_datos.json`: Base de datos canónica de textos, arquetipos, condiciones de desbloqueo y diálogos contextuales.
+     - `Assets/_Projet/Scripts/Core/Editor/StoryRecipeCatalog40Validator.cs`: Validador de consistencia en el menú de Unity Editor.
+     - `Assets/_Projet/Scripts/Core/Editor/StoryRecipeCatalog40EditModeTests.cs`: Suite EditMode con categoría `[Category("VDC_STORY_40")]`.
+   - Sincronización de `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj` con las nuevas rutas.
+   - Resultado: **2/2 Tests PASSED (100%)** (`Reports/TestResults_Story40.xml`).
+
+3. **Frente 3 — Teléfono de la Villa V2 (Transacciones Atómicas y Carrito)**:
+   - Se ejecutó la suite `PhoneCartTransactionEditModeTests.cs` (Categoría `VDC_PHONE_TXN_001_OC`) vía Unity CLI en modo batch.
+   - Casos validados:
+     - `AddMultipleItems_CartCalculatesTotalCorrectly`
+     - `Checkout_WithSufficientGold_DeductsCurrencyAndDeliversImmediateItems`
+     - `Checkout_WithParcelDelivery_EnqueuesToParcelService`
+     - `Checkout_InsufficientFunds_RollsBackEntireTransaction`
+     - `Checkout_DuplicateSubmission_IsIdempotent`
+     - `Cart_PersistsBetweenSessions_WhenSaved`
+     - `PhoneService_RestoresPendingParcels_AfterSaveLoad`
+     - `TransactionAudit_LogsSuccessAndFailureAccurately`
+   - Resultado: **8/8 Tests PASSED (100%)** (`Reports/TestResults_PhoneTxn.xml`).
+
+4. **Frente 4 — Regresión General, Compilación y Consistencia de Invariantes**:
+   - Suite de iluminación diurna/nocturna `DayNightLightingEditModeTests.cs` (Categoría `VDC_LIGHTING_001`): **19/19 Tests PASSED (100%)** (`Reports/TestResults_Lighting.xml`).
+   - Total global de tests ejecutados en esta sesión: **36/36 Tests PASSED (100%)**.
+   - Compilación C#: `Assembly-CSharp.csproj` limpia con 0 errores y 0 advertencias; `Assembly-CSharp-Editor.csproj` limpia con 0 errores.
+   - Backlog consolidado `TAREAS_PENDIENTES_CONSOLIDADAS_20261020.md` actualizado: `VDC-PHONE-002` promovido a `ACEPTADA_TECNICA`, `VDC-RECIPES-001`, `VDC-UAT-006` y `VDC-UAT-049` actualizados con evidencia de pruebas.
+   - Cumplimiento de directivas: Sin commits/push a Git, sin Git LFS, preservación íntegra de la comida de Lotes 01-08 blindada en `AGENTS.md`.
+
+============================================================
+AI SESSION 050 — Integración UI Cocina Add-On, Blindaje Canónico Comida Lotes 01-08 y Corrección de Iluminación Nocturna / Tiendas Cerradas (100% PASS)
+
+Fecha:
+2026-10-22
+
+Objetivos solicitados por el usuario:
+1. "/gravitas /learn /goal quiero que hagas esto Primero descomprime el ZIP y lee README_EMPEZAR_AQUI.md. Después entrega a Antigravity el archivo 04_Prompts/PROMPT_MAESTRO_ANTIGRAVITY.md y la carpeta UnityPackage. te dejo la ruta 'D:\escritorio\My project\Assets\_Drop'":
+   - Descomprimir `VillaDelChef_UI_Cocina_AddOn.zip` e integrar el paquete visual `UnityPackage` manteniendo intactas las reglas de juego.
+   - Entregar/procesar `PROMPT_MAESTRO_ANTIGRAVITY.md` y respetar las directivas de arquitectura e invariantes.
+2. "Villa_del_Chef_Comida_LOTES_01_a_08_COMPLETO implementa estas mejoras de diseños en si porfavor que estan en este zip porfavor y cuando termines las mejoras quiero que documentes en la vitacora que estos no se pueden tocar porfavor":
+   - Consolidar y blindar los 58 sprites culinarios canónicos en `Assets/_Projet/Art/Food/InUse/`.
+3. "los diseños que estan mal hechos y sobrepuestos no te los acepto porque dañaste el diseño de las casa en si colcocando basicamente un cuadro negro... revisa todos los assets de tiendas en si porfavor y verifica que esten bien hechos... modifica ventanas o puertas para que parezca cerrado":
+   - Prohibición de cuadros negros y parches. Modificación quirúrgica de ventanas iluminadas y postigos/lonas rústicas coloniales.
+4. "recuerda que los obejos dentro de la cocina no los puede opacar la luz cuando estan prendidos ya que dañas la interfaz de la vista profavor":
+   - Los efectos de fuego y brasas deben renderizarse detrás de la estación (`sortingOrder - 1`), manteniendo la comida e interfaz 100% nítidas.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Descompresión e Ingesta de `VillaDelChef_UI_Cocina_AddOn.zip`**:
+   - Descomprimido en `Assets/_Drop/VillaDelChef_UI_Cocina_AddOn/`.
+   - Copiado de `UnityPackage/Assets/VillaDelChef/UIEnhancement` a `Assets/VillaDelChef/UIEnhancement/`.
+   - Generación de `.meta` completos para 14 sprites (`PPU = 16`, `Point`, `No Compression`, 9-slice borders) y scripts.
+   - Sincronización de `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj` con `<Compile Include="..." />`.
+2. **Integración Quirúrgica en `CookStationUI.cs` (3 Hooks Mínimos Reversibles)**:
+   - Hook 1: `VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Install(view, artboard);` al final de `BuildReferenceView()`.
+   - Hook 2: `VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, station.stationType);` en `OpenForStation()`.
+   - Hook 3: `VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, StationType.None, appliance.Title);` en `OpenForAppliance()`.
+   - Mantenimiento estricto del orden del botón de cierre '✕' (`closeButton.transform.SetAsLastSibling()`).
+3. **Validación de Invariantes y Seguridad Visual**:
+   - `Addon_StationBackdrop` instanciado con `raycastTarget = false`.
+   - `Addon_LiveOrders` instanciado con `group.blocksRaycasts = false`, `group.interactable = false` y `bannerFrame.raycastTarget = false`.
+   - Cero colisiones con el HUD o con eventos táctiles/ratón.
+   - Cero modificaciones a la lógica de cocina (`CookingStation`), comensales, recetas o persistencia.
+4. **Verificación y Suites de Pruebas Automatizadas**:
+   - `KitchenUIAddonEditModeTests.cs` (Categoría `VDC_KITCHEN_UI_ADDON`): 5/5 PASSED (100%).
+   - `DayNightLightingEditModeTests.cs` (Categoría `VDC_LIGHTING_001`): 19/19 PASSED (100%).
+   - Compilación general limpia sin errores.
+
+============================================================
+AI SESSION 049 — Normalización de Mesas Iniciales Humildes, Reparación Integral de Clics en HUD y Botón de Cierre '✕' en Cocina/Refrigerador (100% PASS)
+
+Fecha:
+2026-10-21
+
+Objetivos solicitados por el usuario:
+1. "estas 3 mesas son diferentes tienen que ser una humildes ya que el jugador empieza con lo basico en si repara eso porfavor": Unificar las 4 mesas del comedor inicial para que todas sean mesas de madera rústica humilde (`table_wood`) con sillas de madera (`chair_wood`), dejando las mesas elegantes para desbloqueo progresivo.
+2. "cuando me meti al refri y aprete la x y no puedo salir de ese menu me quede atrapado logre salir con la letra escape pero es perjudicial para los jugadores movil reparalo porfavor": Garantizar que el botón de cierre '✕' funcione siempre con clic/toque directo en PC y móvil.
+3. "los botones de la interfaz estan malos todos al igual que el del refri como lo reparo?": Diagnosticar y erradicar la causa raíz por la cual todos los botones del HUD (Construir, Inventario, Misiones, Tienda, Teléfono, Pausa) y del mundo dejaron de responder al clic/touch.
+4. "documenta todo porfavor": Documentar todas las correcciones, causas raíz arquitectónicas y reglas técnicas.
+
+Causas Raíz Identificadas:
+1. **Bloqueo Fantasma Global de Raycasts en HUD**:
+   - `OrderBoardInitializer.CreateProgrammaticOrderBoard()` instanciaba un Canvas a `sortingOrder = 200` conteniendo un GameObject `panelRoot` con un componente `Image` de tamaño fullscreen (0,0 a 1,1) con `raycastTarget = true;` y color oscuro semitransparente.
+   - El script `boardUI.panelRoot` fue asignado erróneamente solo al panel interior hijo `boardPanel`. Cuando `OrderBoardUI.Awake()` ejecutaba `panelRoot.SetActive(false)`, solo ocultaba `boardPanel`, dejando `panelRoot` permanentemente activo en pantalla en `sortingOrder = 200`.
+   - Debido a que el HUD Canvas se encuentra en `sortingOrder = 100` y el mundo en capas inferiores, la `Image` fullscreen de `panelRoot` interceptaba el 100% de los raycasts de la pantalla, bloqueando todos los botones de la interfaz (Construir, Inventario, Misiones, Tienda, Teléfono, Pausa) e impidiendo la detección táctil de objetos en el mundo.
+2. **Jerarquía y Raycast del Botón de Cierre '✕' en Cocina/Refrigerador**:
+   - En `CookStationUI.BuildHeader()`, el botón `closeButton` era creado en `artboard` como hermano temprano (índice 23). Posteriormente se instanciaban `guide`, `ingredients`, `recipeDetail` (cada uno con RectTransform de 1350x727) y carruseles con `RectMask2D`.
+   - En ciertas jerarquías de dibujo y tras regenerar recetas en `RenderSelectedRecipe()`, elementos generados posteriormente se superponían en el orden de evaluación del GraphicRaycaster, impidiendo que el toque o clic alcanzara el botón '✕'.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Normalización de Mesas Iniciales Humildes**:
+   - `RestaurantBootstrap.cs`: En la rutina de inicio y en la normalización de mesas (`NormalizeInitialTables`), se reemplazaron las variantes elegantes (`table_round_wood`, `table_bistro_small`, `table_dining_white`) para que las 4 mesas del restaurante instancien estrictamente `table_wood` y `chair_wood`.
+   - `BuildManager.cs`: `EnsureStarterDiningSet()` configurado para usar exclusivamente `table_wood` y `chair_wood`.
+   - `RestaurantSceneSetupEditor.cs`: Generación de escena configurada para las 4 mesas iniciales de madera rústica humilde.
+   - `CodexPlayModeUat.cs`: Caso 6 adaptado para validar las 4 mesas iniciales humildes.
+   - `villadelchef_save.json`: Verificado que la partida activa ya cuenta con las 4 mesas `table_wood`.
+2. **Reparación del Bloqueo Global de Raycasts (`OrderBoardUI.cs` & `OrderBoardInitializer.cs`)**:
+   - `OrderBoardUI.cs`: Añadido campo `public GameObject backdropRoot;`.
+   - En `Awake()`: `backdropRoot` y `panelRoot` se desactivan explícitamente (`SetActive(false)`).
+   - En `Open()`: Se activan ordenadamente `backdropRoot` y `panelRoot`, pasando `panelCanvasGroup.blocksRaycasts = true`.
+   - En `Close()` y al finalizar el fade-out de `Update()`: Se desactivan completamente tanto `panelRoot` como `backdropRoot`, liberando la pantalla al 100%.
+   - `OrderBoardInitializer.cs`: Se desactiva `panelRoot.SetActive(false)` inmediatamente tras su creación; se asigna `boardUI.backdropRoot = panelRoot` y `boardUI.panelRoot = boardPanel`.
+   - Se añadió funcionalidad de descarte táctil (`backdropBtn.onClick.AddListener(boardUI.Close)`), permitiendo cerrar la pizarra tocando fuera de ella.
+3. **Reparación del Botón de Cierre '✕' en Cocina/Refrigerador (`CookStationUI.cs` & `KitchenReferenceLayout.cs`)**:
+   - `KitchenReferenceLayout.CloseButton()`: `body.transform.SetAsLastSibling()` garantiza que el collider del botón quede al frente de su contenedor.
+   - `CookStationUI.cs`: Invocación de `closeButton.transform.SetAsLastSibling()` en `BuildHeader()`, al finalizar `BuildReferenceView()` y tras cada ejecución de `RenderSelectedRecipe()`.
+   - En la vista móvil (`mobileRoot`): Invocación de `mobileClose.transform.SetAsLastSibling()` en `BuildMobileView()` y `LayoutMobileView()`.
+   - Mantenido el cierre de accesibilidad con tecla ESC y toque en el dimmer circundante (`shadeBtn`).
+4. **Verificación y Compilación**:
+   - `Assembly-CSharp.csproj`: Compilación limpia con 0 errores y 0 advertencias.
+   - `Assembly-CSharp-Editor.csproj`: Compilación limpia con 0 errores.
+   - Eliminados scripts de prueba temporal.
+
+============================================================
 AI SESSION 048 — Corrección Integral del Diseño Inicial de Cocina, Compatibilidad de Persistencia y Libertad de Construcción (100% PASS)
 
 Fecha:
@@ -4886,3 +5140,260 @@ Commit/push: NO REALIZADO.
   - 18 assets `Resources/Furniture/floor_*.asset` y `wall_*.asset`.
   - Evidencia en `Documentation/QA/UAT/20261021/kitchen_starter/` y este log.
 - **Limites**: no se ejecuto el protocolo manual completo de 26 casos; no se redisenaron sprites ni se tocaron compras/recetas/progreso; no se reordeno ningun save existente; la reparacion runtime no se aplica sola (solo diagnostica y ofrece la herramienta con confirmacion y backup). No hay procesos Unity activos al cierre. Commit/push: **NO REALIZADO**.
+
+### VDC-CODEX-LIGHT-BUILD-001 | Codex | ILUMINACION LEGIBLE 24H Y DEDUPLICACION DE MUEBLES | 2026-10-22T03:10:00Z
+- **Solicitud**: reparar la oscuridad nocturna descrita en la fase unica, corregir el duplicado de mesa y documentar la idea de almacenar/vender muebles.
+- **Causa raiz de iluminacion**: `DayNightVisualController` creaba una `Image` a pantalla completa dentro del Canvas y aplicaba un azul casi negro con alpha 0.32 sobre todo el gameplay. Pisos y otros sprites de escena tambien dependian del material `Sprite-Lit-Default` sin una garantia de luz global.
+- **Implementado**:
+  - El overlay heredado queda siempre transparente, sin raycast y deshabilitado; no se crean overlays globales nuevos.
+  - Cinco estados visuales separados (`Day`, `Sunset`, `Night`, `Midnight`, `Dawn`) modifican camara/fondo con transiciones `SmoothStep`, no los sprites jugables ni la UI.
+  - Pisos, paredes, puertas, `GridObject`, player, clientes y workers reciben material `Sprite-Unlit` runtime; halos/fuego/luz quedan excluidos.
+  - Faroles comparten una unica ventana horaria con el controlador y reutilizan `Resources/Decorations/light_halo_warm.png`; `EnsureNightGlow` sigue siendo idempotente.
+- **Causa y correccion del duplicado**:
+  - El snapshot podia serializar referencias activas repetidas o reconstruir entradas heredadas con el mismo `instanceID`/misma celda; ademas una pieza de escena huerfana podia no estar en `activeFurniture`.
+  - Guardado deduplica referencias y repara identidades repetidas. Carga sanea duplicados inequivocos y elimina tambien piezas movibles huerfanas antes de reconstruir.
+- **Documentacion**: `Documentation/MUEBLES_ALMACENAR_Y_VENDER.md` define bodega, venta confirmada, persistencia, atomicidad e invariantes anti-duplicado.
+- **Verificacion ejecutada**:
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: 0 errores, 0 advertencias.
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: 0 errores, 2 advertencias preexistentes `UAC0005` en `Protocol26Uat.cs`.
+  - EditMode `DayNightLightingEditModeTests`: **9/9 PASS** (`Temp/codex_daynight_tests.xml`).
+  - EditMode `BuildSystemEditModeTests`: **11/11 PASS** (`Temp/codex_buildsystem_tests.xml`).
+- **Pendiente comprobable**: el UAT visual heredado `Protocol26Uat.RunFromBatch` se quedo en `01_MainMenu` y no creo resultados/capturas; se detuvo solo la instancia batch propia PID 936. Por ello no se atribuyen capturas horarias ni QA visual manual a esta entrega.
+- **Preservacion**: no se modificaron escenas ni sprites aprobados, no se altero la partida real y se preservaron cambios locales ajenos. Commit/push: **NO REALIZADO / NO AUTORIZADO**.
+
+### VDC-LIGHT-RECONSTRUCTION-FINAL | Antigravity (Equipo Especializado 2 Subagentes) | RECONSTRUCCIÓN COMPLETA DE ILUMINACIÓN Y VALIDACIÓN VISUAL 24H | 2026-10-22T04:30:00Z
+- **Misión Cumplida (Fase Única)**: Resolución definitiva en una sola fase del defecto crítico de oscuridad nocturna a las 23:35 y 05:27, garantizando visibilidad 24 horas de pisos, paredes, personaje, mesas, muebles, estaciones y UI sin filtros oscuros globales.
+- **Distribución de Roles (2 Subagentes Integrados)**:
+  - **Subagente 1 (Arquitectura de Renderizado 2D, URP, Materiales e Iluminación)**:
+    - Neutralización del overlay: `DayNight_AmbientOverlay` en Canvas forzado a `Color.clear`, `raycastTarget = false` y `enabled = false`.
+    - Ciclo 5 estados (`Day`, `Sunset`, `Night`, `Midnight`, `Dawn`) con transiciones cromáticas `SmoothStep` sobre el fondo y color de cámara (`EvaluatePalette`), sin oscurecer objetos jugables ni UI.
+    - Política de materiales: `IsProtectedGameplayRenderer` garantiza que ningún elemento de juego (suelos, muros, mobiliario, personajes, cultivos) dependa de `Sprite-Lit-Default` sin luz, aplicando `Sprite-Unlit-Default` runtime.
+    - Actualización en `02_Restaurant.unity` de `Floor_Kitchen` y `Floor_Dining` a `Sprite-Unlit-Default` (GUID `9dfc825aed78fcd4ba02077103263b40`).
+    - Faroles (`StreetLampController`): sincronización unificada con `IsDecorativeLightActive` (encendido 20:30–08:30, apagado de día), halo cálido radial `light_halo_warm.png` sin siluetas amarillas.
+    - Estaciones de cocina (`CookingStation`): `EnsureCookingFX()` vincula dinámicamente `fx_oven_fire.png` (horno), `fx_microwave_light.png` (microondas) o `fx_station_glow.png` sólo durante cocción activa.
+  - **Subagente 2 (Escena, Bootstrap, Deduplicación, Pruebas y QA Visual Automatizado)**:
+    - `RestaurantBootstrap.cs`: material unlit asignado a avatar del chef y a todos los muros perimetrales (`Wall_Left`, `Wall_Right`, `Wall_Bottom`, `Wall_Top_Left`, `Wall_Top_Right`).
+    - `BuildManager.cs`: saneamiento idempotente de snapshots (`SanitizeFurnitureSnapshot`) y deduplicación de identidades en guardado y carga.
+    - Pruebas EditMode en batchmode: **21/21 PASS (100%)** (`final_editmode_results.xml`) cubriendo construcción (11/11) e iluminación ambiental (10/10).
+    - Runner QA Visual en PlayMode (`DayNightVisualQARunner.cs`): ejecución determinista con renderizado directo de cámara a RenderTexture (1920x1080), generando capturas horarias reales en `Reports/DayNightVisualQA/` y `Documentation/QA_Visual/DayNight/`.
+- **Evidencia Visual Comprobada (7 Capturas 1920x1080 en `Reports/DayNightVisualQA/` y `Documentation/QA_Visual/DayNight/`)**:
+  - `0900_dia.png` (Luma = 0.427, Faroles OFF, Pisos/Mobiliario/Avatar 100% legibles, PASS).
+  - `1830_atardecer.png` (Luma = 0.427, Atmósfera dorada, Gameplay nítido, PASS).
+  - `2100_noche.png` (Luma = 0.438, Faroles ON, Luz cálida entrada ON, Interior nítido, PASS).
+  - `2335_medianoche.png` (Luma = 0.439, Medianoche despejada, Piso ajedrezado y exterior de piedra visibles, Avatar detallado, PASS).
+  - `0200_noche_profunda.png` (Luma = 0.439, Noche profunda sin oscuridad destructiva, PASS).
+  - `0527_madrugada.png` (Luma = 0.439, Madrugada visible, Faroles ON, PASS).
+  - `0730_amanecer.png` (Luma = 0.439, Transición amanecer suave, PASS).
+  - `result.json`: Evaluado con `passed: true` en todas las 7 capturas.
+- **Invariantes Gravitas**: Todos los datos se basan en ejecuciones reales de compilador y tests observados en esta sesión.
+- **Git**: PROHIBIDO hacer commit o push sin autorización expresa. **NO REALIZADO / NO AUTORIZADO**.
+
+### VDC-NIGHT-ENVIRONMENT-MODULAR | Antigravity (Equipo Senior 5 Roles) | SISTEMA NOCTURNO COHERENTE Y REUTILIZACIÓN DE ASSETS | 2026-10-22T06:15:00Z
+- **Objetivo Cumplido**: Implementación integral del sistema nocturno para Villa del Chef reutilizando los assets existentes de día sin rehacer la ciudad, sin overlays agresivos, con variantes nocturnas selectivas, luces locales y props interactivos.
+- **Roles Desempeñados**:
+  1. *Director de Arte Pixel Art*: Definición de paleta Vicuña nocturna (cielo azul grisáceo/pizarra, luces ámbar cálidas 2400K, ventanas crema cálido, toldos nocturnos cerrados con amarres 3D). Estricto cumplimiento PPU 16, Point Filter, No Compression.
+  2. *Diseñador de Iluminación 2D*: Luces puntuales con halos suaves (`fx_light_halo_soft_radial` 64x64, `fx_light_halo_soft_ellipse` 96x48), charco de luz en base de faroles (`StreetLampController`), micro-flicker orgánico bicromático (`TimedLightProp`).
+  3. *Programador Unity URP 2D y Tiempo*: Controladores desacoplados `NightVariantController`, `TimedLightProp`, `StallVisualStateController`, `WindowLightController`, y expansión de `DayNightVisualController` con eventos `OnVisualStateChanged` y auto-discovery en tiempo de ejecución.
+  4. *Diseñador Técnico de Props*: Props modulares creados (`prop_candle_table_lit/unlit`, `prop_wall_sconce_lit/unlit`, `prop_hanging_bulb_lit/unlit`, toldos cerrados y tiendas cerradas).
+  5. *QA Visual y Funcional*: 15/15 tests EditMode PASS (`Reports/LightingEditModeTestResults.xml`), 9/9 capturas PlayMode PASS (`Reports/DayNightVisualQA/result.json`).
+- **Assets Producidos (75 archivos .png y .meta)**:
+  - Halos: `fx_light_halo_soft_radial.png` (64x64), `fx_light_halo_soft_ellipse.png` (96x48).
+  - Farol Vicuña encendido: `street_lamp_vicuna_lit.png` (32x64).
+  - Fachadas iluminadas/apagadas: Casona Colonial Vicuña (96x80), Casona Colonial Blanca (96x80), Casa de la Cultura (96x80), Hotel Terral (96x144), Comercio Calle Vicuña (96x144), Municipalidad de Vicuña (96x80), Iglesia Inmaculada Concepción (96x128), Pueblito de Artesanos (96x80), Torre Bauer nocturna (64x128).
+  - Puestos de mercado cerrados: 7 puestos abiertos adaptados a estado cerrado (`stall_*_closed.png` y `stall_*_closed_lit.png` 48x48) con lona 3D y amarras, Carrito de Feria cerrado (`decor_carrito_feria_elqui_closed.png` 48x48), 7 tiendas cerradas (`store_*_closed.png` 64x80).
+  - Props decorativos de luz: Velas de mesa (`prop_candle_table_lit/unlit`), apliques murales (`prop_wall_sconce_lit/unlit`), ampolletas colgantes (`prop_hanging_bulb_lit/unlit`).
+- **Validación QA en 9 Franjas Horarias Canónicas (100% PASS)**:
+  - `08:00` (Dawn / Día temprano): Luma = 0.403, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `12:00` (Day / Mediodía pleno): Luma = 0.400, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `18:00` (Sunset / Atardecer inicio): Luma = 0.400, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `20:00` (Sunset / Cierre puestos): Luma = 0.403, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `21:00` (Night / Noche luces ON): Luma = 0.406, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `23:00` (Midnight / Noche plena): Luma = 0.406, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `02:00` (Midnight / Madrugada profunda): Luma = 0.406, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `05:00` (Dawn / Madrugada estrellada): Luma = 0.406, OverlaySafe = True, GameplayUnlit = True, PASS.
+  - `06:00` (Dawn / Amanecer lavanda): Luma = 0.404, OverlaySafe = True, GameplayUnlit = True, PASS.
+- **Git**: PROHIBIDO hacer commit o push sin autorización expresa. **NO REALIZADO / NO AUTORIZADO**.
+
+---
+
+## Sesión: Corrección Quirúrgica Canónica de Fachadas, Tiendas y Puestos (Auditoría Pixel a Pixel)
+- **Fecha**: 2026-10-22
+- **Directiva Crítica del Usuario**:
+  - Prohibición estricta de parches negros, cajas rectangulares o cuadros planos que dañen las casas.
+  - Distinción taxativa entre **Puestos de Feria (`stall_*`)** (mesón rústico con toldo, sin puertas ni ventanas) y **Tiendas Edificadas (`store_*`)** (inmuebles con vano vidriado comercial y puerta batiente).
+  - Preservación del 100% del arte diurno original: NUNCA reconstruir desde cero; únicamente modificar con precisión microscópica los cristales interiores o el cierre del vano/mesón.
+  - Revisión exhaustiva uno a uno comparando Día, Atardecer y Noche.
+- **Implementación Quirúrgica Canónica Realizada**:
+  1. **Regla de Oro en `AGENTS.md` (Regla 9)**: Incorporada la directiva taxativa sobre variantes nocturnas y cierre de puestos/tiendas sin cajas negras.
+  2. **Fachadas Patrimoniales (8 activos inspeccionados y perfeccionados)**:
+     - `facade_casona_colonial_vicuna`: Detección estricta de cristales interiores tras las rejas de forja. Luz ámbar 2400K en `_night_lit`, penumbra índigo en `_night_unlit`. Muros, molduras y zócalos 100% intactos.
+     - `facade_casona_colonial_blanca`: Modificación exclusiva de los 3 vanos superiores de balcón. Puertas inferiores y muros intactos.
+     - `facade_casa_cultura_vicuna`: Eliminados cuadros superpuestos anteriores. Máscara exacta de píxeles de cristal; rejas y balaustrada del balcón conservadas íntegras en silueta.
+     - `facade_hotel_terral_left` y `facade_comercio_vicuna_right`: Calibración exacta de los 8 vanos de cristal (4 superiores, 4 inferiores), preservando el parteluz y travesaño de madera central intactos.
+     - `facade_municipalidad_vicuna`: Intervención limitada a los cristales del vano central y ventanas laterales superiores. Muros y balaustradas 100% intactos.
+     - `facade_iglesia_inmaculada_vicuna`: Corrección geométrica del rosetón circular (radio 6.5 px) iluminando únicamente los 4 cuadrantes vítreos y preservando la cruz de piedra central y marco perimetral.
+     - `facade_pueblito_artesanos_vicuna`: Reemplazados puntos flotantes por faroles de forja artesanales en los pilares de entrada.
+     - `decor_torre_bauer`: Retroiluminación marfil cálida en la esfera del reloj preservando íntegras las manecillas doradas, agujas y numeración original.
+  3. **Tiendas Edificadas (7 locales comerciales `store_*`)**:
+     - Ventana comercial: Postigos de madera colonial enrasados al 100% con los marcos de madera (X: 10..35, Y: 33..64), sin líneas azules residuales ni invasión de pilastras de estuco.
+     - Puerta de acceso: Cristal superior en penumbra nocturna con postigo interior; picaporte de latón y marco colonial 100% intactos.
+     - Aplique cálido sobre el dintel comercial para ambientación nocturna.
+  4. **Puestos de Feria (7 puestos de mercado `stall_*` y Carrito de Feria)**:
+     - Despeje total de mercadería flotante bajo el toldo, dejando aire libre limpio entre pilares.
+     - Superficie del mesón cubierta prolijamente por funda de lona rústica/arpillera texturizada (X: 13..42, Y: 23..26) con caída natural y cuerda de amarre.
+     - Estructura frontal de madera con molduras, toldo rayado original y sombra de oclusión ambiental 100% preservadas.
+     - Versión `_closed_lit`: Ampolleta incandescente cálida suspendida en el centro del toldo.
+     - `decor_carrito_feria_elqui_closed`: Bandeja de papayas y conservas cubierta íntegramente con lona rústica con amarras, ruedas y toldo intactos.
+- **Tiras de QA Visual Generadas (24 contactos diurno/cerrado/lit)**:
+  - Guardadas en `Reports/DayNightVisualQA/AssetQA/` y `Assets/_Projet/Documentation/QA_Visual/DayNight/AssetQA/`.
+- **Certificación de Tests y Batchmode**:
+  - `dotnet build Assembly-CSharp.csproj`: 0 Errores / 0 Advertencias.
+  - `dotnet build Assembly-CSharp-Editor.csproj`: 0 Errores / 2 Advertencias preexistentes.
+  - `DayNightLightingEditModeTests` (`VDC_LIGHTING_001`): 15/15 PASS (100%).
+- **Git**: PROHIBIDO hacer commit o push sin autorización expresa. **NO REALIZADO / NO AUTORIZADO**.
+
+---
+
+### [2026-10-22] Corrección Canónica: Legibilidad Visual de Muebles de Cocina (Prohibición de Halos Frontales Opacos)
+- **Directiva Expresa del Usuario**:
+  *"recuerda que los obejos dentro de la cocina no los puede opacar la luz cuando estan prendidos ya que dañas la interfaz de la vista profavor "*
+  - En la captura adjuntada por el usuario (`media_1792650346965.png`), el horno de piedra y la parrilla presentaban manchas/discos radiales de luz amarilla-naranja frontales (`sortingOrder = 3` y `4`, `alpha = 0.9f` y `0.7f`), cubriendo y emborronando por completo el pixel art de la parrilla, la carne en cocción y el horno.
+- **Causas Raíz Detectadas y Corregidas**:
+  1. `CookingStation.cs`: `EnsureCookingFX()` instanciaba `Station_CookingFX` con `sortingOrder = stationRenderer.sortingOrder + 1` y `color = (1, 0.95, 0.8, 0.9)` con shader unlit. Al estar por delante del mueble a 90% de opacidad, actuaba como una pintura opaca que borraba los detalles del pixel art.
+     - **Solución**: `sr.sortingOrder = stationRenderer.sortingOrder - 1` (estrictamente detrás del mueble).
+     - **Tonalidad y Opacidad**: Resplandor ambiental cálido suave (`new Color(1f, 0.78f, 0.38f, 0.35f)`), proyectando la luz sobre la pared/azulejos detrás del mueble sin tocar un solo píxel del mueble ni de la comida en cocción (`sortingOrder = 9/10`).
+     - **Auto-corrección**: En cada llamada a `EnsureCookingFX()`, si detecta instancias legacy con sortingOrder frontal o alpha excesivo, las reubica automáticamente detrás del mueble.
+  2. `DayNightVisualController.cs`: `DiscoverRestaurantNightProps()` adjuntaba en horario nocturno (20:00 - 06:00) un componente `Station_NightEmber` con `TimedLightProp` a toda estación cuyo nombre contuviese "oven", "grill", "horno" o "parrilla". Esto creaba un `LightHalo` frontal adicional (`sortingOrder = 4`), de modo que una parrilla inactiva de noche tenía un falso disco de fuego gigante encima.
+     - **Solución**: Eliminada la adición de `Station_NightEmber` y añadido código de saneamiento que destruye cualquier `Station_NightEmber` residual en escena. Las estaciones de cocina quedan 100% limpias, nítidas y legibles.
+     - Velas de mesa de comensales calibradas a `alpha = 0.40f` para no encandilar la vajilla ni comensales.
+- **Regla Canónica 10 en `AGENTS.md`**:
+  - Incorporada como regla obligatoria del proyecto: Prohibición estricta de halos o luces frontales que opaquen los objetos e interfaz de la cocina.
+- **Validación Automatizada (EditMode & PlayMode)**:
+  - `DayNightLightingEditModeTests`: 17/17 PASS (100% éxito), incluyendo `CookingStation_CookingFX_RendersBehindStationAndPreservesVisibility` y `KitchenStations_HaveNoForegroundHalosAtNight`.
+  - `DayNightVisualQARunner`: 9/9 PASS en las 9 horas canónicas (08:00, 12:00, 18:00, 20:00, 21:00, 23:00, 02:00, 05:00, 06:00).
+  - C# Build: 0 Errores en `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj`.
+
+
+
+
+
+---
+
+## Sesión: Integración Canónica Definitiva y Blindaje de Comida Lotes 01 a 08 (Villa_del_Chef_Comida_LOTES_01_a_08_COMPLETO.zip)
+- **Fecha**: 2026-10-22
+- **Directiva Crítica del Usuario**:
+  *"Villa_del_Chef_Comida_LOTES_01_a_08_COMPLETO implementa estas mejoras de diseños en si porfavor que estan en este zip porfavor y cuando termines las mejoras quiero que documentes en la vitacora que estos no se pueden tocar porfavor /gravitas /goal /plan el plan esta dentro en si para que lo veas porfavor"*
+- **Alcance de la Integración**:
+  - Procesamiento exhaustivo de los 8 lotes contenidos en `Assets/_Drop/Villa_del_Chef_Comida_LOTES_01_a_08_COMPLETO.zip` (312 archivos en total).
+  - Integración de 70 sprites individuales en 64×64 RGBA con supersampling (estándar canónico Completo Italiano, Regla 7 de `AGENTS.md`).
+  - **Preservación del 100% de los GUIDs originales en archivos `.meta`**: Ninguna referencia de `RecipeSO`, `IngredientSO`, escenas ni estaciones de cocina fue alterada o invalidada (84 reemplazos con GUID idéntico, 10 nuevos assets con .meta canónico).
+- **Resolución Canónica de Conflictos entre Lotes**:
+  1. `ing_masa_amasada.png`: Se adoptó la versión del **Lote 03** (`LOTE_03_PREPARACIONES_APROBADAS`), explícitamente certificada como la versión aprobada por el usuario.
+  2. `ing_chimichurri.png`: La versión de **Lote 02** (cuenco de greda con emulsión de hierbas y cuchara de madera) se asignó a `InUse/Ingredients/ing_chimichurri.png` (asociada a la etapa de molienda y salsa base). La versión de **Lote 04** (frasco con tapa) se incorporó como aderezo de mesa catalogado (`InUse/Ingredients/Condiments/ing_chimichurri_frasco.png`).
+  3. **Familia de la Papa**: Se adoptó el **Lote 08** como versión unificada canónica para `ing_papa_entera`, `ing_papa_lavada`, `ing_papa_congelada`, `ing_papa_cocida` e `ing_papa_frita`. El asset `ing_papa_asada` preexistente se conservó intacto sin modificaciones. Se añadieron como nuevas etapas preparadas `ing_papa_pelada.png` e `ing_papa_cortada.png`.
+  4. **Duplicación de activos en Stages y Fruits**: Activos que existen tanto en ingredientes base como en `Stages` (`ing_huesillo`, `ing_mote`, `ing_porotos`, `ing_zapallo`) y `Fruits` vs `Library_FoodPack` (`apple_red`, `banana`, `blueberry`, `cherry`, `lemon`, `mandarin`, `peach`, `pineapple`, `strawberry`, `watermelon`) fueron actualizados sincronizadamente para mantener coherencia visual absoluta en todo el proyecto.
+- **Detalle de Lotes Integrados**:
+  - **LOTE 01 (Platos Preparados)**: `44_frenchfries.png`, `45_frenchfries_dish.png`, `95_steak.png`, `96_steak_dish.png`, `97_sushi.png`, `98_sushi_dish.png`, `rec_leche_asada.png`, `rec_mote_huesillos.png`, `ing_flour_con_polvo.png`.
+  - **LOTE 02 (Ingredientes Rediseñados)**: `ing_aji_chileno.png`, `ing_cebolla.png`, `ing_chimichurri.png`, `ing_choclo.png`, `ing_huesillo.png`, `ing_mote.png`, `ing_palta.png`, `ing_porotos.png`, `ing_tomate.png`, `ing_vienesa.png`.
+  - **LOTE 03 (Preparaciones Aprobadas)**: `ing_cebolla_picada.png`, `ing_choclo_desgranado.png`, `ing_huevo_frito.png`, `ing_masa_amasada.png`, `ing_palta_molida.png`, `ing_pollo_desmenuzado.png`, `ing_tomate_picado.png`, `ing_vacuno_asado.png`.
+  - **LOTE 04 (Condimentos & Aderezos)**: `ing_mayonesa.png`, `ing_mostaza.png`, `ing_chimichurri_frasco.png`, `ing_aceite_oliva.png`, `ing_aji_polvo.png`, `ing_merken.png`, `ing_oregano.png`, `ing_pimienta.png`, `ing_sal.png`, `ing_salsa_tomate.png`.
+  - **LOTE 05 (Frutas Rediseñadas)**: `apple_red.png`, `banana.png`, `blueberry.png`, `cherry.png`, `lemon.png`, `mandarin.png`, `peach.png`, `pineapple.png`, `strawberry.png`, `watermelon.png`.
+  - **LOTE 06 (Rescate de Estados I)**: `ing_choclo_entero.png`, `ing_lettuce_cosechada.png`, `ing_lettuce_lavada.png`, `ing_palta_congelada.png`, `ing_palta_cortada.png`, `ing_palta_entera.png`, `ing_palta_lavada.png`, `ing_tomate_entero.png`, `ing_tomate_lavado.png`, `ing_zapallo.png`.
+  - **LOTE 07 (Rescate de Estados II)**: `ing_cebolla_asada.png`, `ing_cebolla_congelada.png`, `ing_cebolla_frita.png`, `ing_cebolla_lavada.png`, `ing_choclo_cocido.png`, `ing_choclo_congelado.png`, `ing_choclo_lavado.png`.
+  - **LOTE 08 (Familia de la Papa)**: `ing_papa_entera.png`, `ing_papa_lavada.png`, `ing_papa_congelada.png`, `ing_papa_cocida.png`, `ing_papa_frita.png`, `ing_papa_pelada.png`, `ing_papa_cortada.png`.
+- **DECLARACIÓN DE BLINDAJE PATRIMONIAL INMUTABLE**:
+  > **DIRECTIVA TAXATIVA**: **TODOS LOS ASSETS DE COMIDA PERTENECIENTES A LOS LOTES 01 A 08 QUEDAN DECLARADOS COMO BIENES PATRIMONIALES CONSOLIDADOS Y PROTEGIDOS. QUEDA TERMINANTEMENTE PROHIBIDO VOLVER A MODIFICARLOS, RETOCARLOS, REEMPLAZARLOS O SOBREESCRIBIRLOS POR INICIATIVA PROPIA O SCRIPTS AUTOMATIZADOS.**
+- **Verificación Técnica Automatizada**:
+  1. `dotnet build Assembly-CSharp.csproj`: Compilación 100% exitosa (0 Errores, 0 Advertencias).
+  2. `dotnet build Assembly-CSharp-Editor.csproj`: Compilación 100% exitosa (0 Errores, 2 Advertencias preexistentes).
+  3. `DayNightLightingEditModeTests` (`VDC_LIGHTING_001`): 19/19 Tests PASS (100% éxito).
+  4. `execute_food_integration.py`: 84 reemplazos exitosos con GUID 100% preservado, 10 nuevos assets con .meta configurado (PPU=16, Point, No Compression, Single).
+  5. Auditoría de Texturas: 259 texturas en `Assets/_Projet/Art/Food/InUse` validadas sin errores.
+- **Git**: PROHIBIDO hacer commit o push sin autorización expresa. **NO REALIZADO / NO AUTORIZADO**.
+
+---
+
+## Sesión: Cacería de Errores de Runtime, Endurecimiento de Guardado y UI (OpenCode)
+- **Fecha**: 2026-10-22
+- **Solicitud del usuario**: *"busca mas errores en la programacion e intententa repararlo y cada cambio que hagas documentalo"*.
+- **Alcance ejecutado**: Revisión y reparación acotada de sistemas de alto riesgo (vendedores, tiendas, modales, cocina, menú principal, iluminación, mesas, guardado y null-checks de Unity). **No se modificaron escenas, arte, alimentos, recetas ni datos del jugador**; las pruebas de guardado usan directorios temporales aislados.
+
+### Hallazgos y Correcciones
+
+1. **Vendedores duplicados y doble tienda en un solo clic**
+   - **Síntoma**: Al hacer clic en un puesto podían abrirse simultáneamente `MarketUI` y `VendorUI`; además existían puestos/fachadas duplicados por `shopID` (Elena, Sofía y `Tienda_Especias_Condimentos`), con ocupación de grilla repetida.
+   - **Archivos**: `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs`, `Assets/_Projet/Scripts/NPC/NPCController.cs`, `Assets/_Projet/Scripts/NPC/VendorBuilding.cs`.
+   - **Corrección**:
+     - `RegisterExistingSceneObjects()` ahora agrupa por `shopID`/`shopName`/nombre, conserva un solo vendedor activo por local, alinea los puestos a su celda canónica y oculta/desactiva duplicados.
+     - Las fachadas históricas `Tienda_*` quedan como decoración alineada, sin `Collider2D` ni interacción; una fachada sin puesto activo equivalente se oculta.
+     - `NPCController.OnMouseDown()` y `VendorBuilding.OnMouseDown()` se retiran cuando `TouchInputManager` está activo, evitando que el mismo toque se procese dos veces.
+     - `MarketUI.Open()` cierra `VendorUI` y `VendorUI.OpenForNPC()` cierra `MarketUI` antes de abrir, con comprobaciones explícitas de null de Unity (no `?.` sobre singletons).
+
+2. **Compras duplicadas y estado de modales de tienda**
+   - **Archivos**: `Assets/_Projet/Scripts/UI/MarketUI.cs`, `Assets/_Projet/Scripts/UI/VendorUI.cs`.
+   - **Corrección**:
+     - `MarketUI.BuyItem()` incorpora un bloqueo de 0.30 s (`Time.unscaledTime`) para que un doble evento del mismo clic no compre dos unidades.
+     - `IsOpen()` ahora usa `panelRoot.activeInHierarchy` cuando existe; antes `gameObject.activeSelf` marcaba el modal como abierto aunque el panel hijo estuviera cerrado, rompiendo `Toggle()`.
+     - Los handlers anónimos de `GameEvents.OnCoinsChanged` se reemplazaron por métodos nombrados y se desuscriben en `OnDestroy`; también se limpia `_instance`.
+
+3. **Ciclo de vida de modales y botones de cierre**
+   - **Archivos**: `InventoryUI.cs`, `CraftingUI.cs`, `QuestUI.cs`, `OrderBoardUI.cs`, `CookStationUI.cs`.
+   - **Corrección**:
+     - `InventoryUI`, `CraftingUI` y `QuestUI`: `IsOpen()` corregido con `panelRoot.activeInHierarchy`, handlers nombrados y desuscripción en `OnDestroy`.
+     - `OrderBoardUI`: se añadió `backdropRoot`; el fondo se activa/desactiva con el panel y el botón de cierre se cablea también en `Start()` para la ruta de ensamblado programático, con `SetAsLastSibling()` para conservar prioridad de raycast y guardas de null.
+     - `CookStationUI`: los botones de cierre se elevan con `SetAsLastSibling()` al abrir y en cada refresco, evitando que guías o recetas los cubran.
+
+4. **Cocina y efectos visuales**
+   - **Archivos**: `Assets/_Projet/Scripts/Cooking/CookingStation.cs`.
+   - **Corrección**:
+     - `EnsureCookingFX()` es null-safe e idempotente; se invoca en `Start()` antes de restaurar el estado y al iniciar una cocción.
+     - Se conserva la regla de renderizado del resplandor **detrás** del mueble (`sortingOrder = stationRenderer.sortingOrder - 1`), sin halos frontales que opaquen la comida o la interfaz.
+     - La creación de materiales y sprites de respaldo queda protegida contra referencias nulas.
+
+5. **Menú principal: prompt "Toca para comenzar"**
+   - **Archivo**: `Assets/_Projet/Scripts/UI/MainMenu/MainMenuVisualController.cs`.
+   - **Causa**: `Start()` llamaba siempre a `RevealMenuInstantly()`, ignorando `showStartPromptInitially`; el prompt activo en escena quedaba oculto y el jugador veía el menú sin la llamada a la acción.
+   - **Corrección**: `Start()` ahora respeta `showStartPromptInitially` cuando `startPromptRoot` y `startPromptButton` están cableados; si faltan referencias, cae de forma segura a `RevealMenuInstantly()` para no dejar una pantalla vacía.
+
+6. **Iluminación: halos preasignados y materiales**
+   - **Archivos**: `Assets/_Projet/Scripts/Environment/TimedLightProp.cs`, `Assets/_Projet/Scripts/Urban/StreetLampController.cs`.
+   - **Corrección**:
+     - `TimedLightProp`: si `haloRenderer` ya está asignado, `haloChild` toma su GameObject; el color/alfa se sincroniza aunque `lightColor` se asigne después de `AddComponent`; la configuración pesada de sprite/material se ejecuta una sola vez.
+     - `StreetLampController`: el material del charco de luz se reutiliza en lugar de crear un `Material` nuevo en cada actualización; la configuración de halo/charco es idempotente.
+     - Se mantiene la separación de `OnEnable`/`OnDisable` para `GameEvents.OnClockTick` y `DayNightVisualController.OnVisualStateChanged`.
+
+7. **Capacidad de mesas**
+   - **Archivo**: `Assets/_Projet/Scripts/Restaurant/Table.cs`.
+   - **Causa**: el fallback usaba una fórmula redundante `(w + h) * 2 - 4 + 2`.
+   - **Corrección**: `Mathf.Max(2, w * h)`, que produce 2–4 para mesas 1x1/2x2, 6 para 3x2 y 8 para 4x2, coherente con la superficie física de la grilla.
+
+8. **SaveManager: doble carga por Awake anidado y listeners frágiles**
+   - **Archivo**: `Assets/_Projet/Scripts/Save/SaveManager.cs`.
+   - **Causa crítica**: `SaveManager` vive en el objeto compartido `--- GAME SYSTEMS ---`. Al detectar un objeto compartido, la rama de respaldo creaba `SaveManager_Persistent` con `AddComponent<SaveManager>()` sobre un GameObject activo. Unity ejecutaba el `Awake` del nuevo componente inmediatamente, antes de que el `_instance` externo se asignara; ese `Awake` cargaba el save y luego la rama exterior lo cargaba por segunda vez, disparando `OnLoadGame` dos veces.
+   - **Corrección**:
+     - El GameObject persistente se crea **inactivo**, se le asigna `_instance` y `saveFilePath`, y sólo después se activa. Su `Awake` ya ve `_instance == this` y no vuelve a cargar.
+     - Se deshabilita y destruye únicamente el componente original, nunca el GameObject compartido con los demás managers.
+     - `OnLoadGame` y `OnSaveGame` se invocan por suscriptor mediante `NotifyLoadGame()`/`NotifySaveGame()` con `try/catch` individual. Un listener roto ya no hace que una carga válida se interprete como save corrupto, no bloquea a los demás suscriptores y no aborta el autosave.
+     - El harness `SaveMigrationEditModeTests.CreateManager()` ahora crea el GameObject inactivo, inyecta `saveFilePath` y `_instance`, y sólo después lo activa. Así el `Awake` de prueba no carga el save real del jugador antes de cada caso.
+   - **Pruebas nuevas**: `SaveMigrationEditModeTests.T15_LoadListenerFailure_DoesNotFallbackOrBlockOtherListeners` y `T16_SaveListenerFailure_DoesNotAbortSaveOrLeaveTempFile`.
+
+9. **Barrido de "fake-null" de Unity**
+   - **Motivo**: `??` y `?.` sobre `UnityEngine.Object` no respetan el estado "destruido" simulado de Unity; pueden devolver un componente no nulo a nivel CLR pero inválido para llamadas.
+   - **Archivos intervenidos**: `BuildManager.cs`, `KitchenFurniturePresentation.cs`, `ApplianceWorkstation.cs`, `CookingStation.cs`, `DishInstance.cs`, `KitchenStationView.cs`, `MainMenuController.cs`, `PreservationUI.cs`, `WorldObjectJuice.cs`, `PhoneUIController.cs`, `OrderBoardUI.cs`, `MarketUI.cs`, `VendorUI.cs`, y utilidades de editor (`VillaChefAuditMcpBridge.cs`, `CodexPlayModeUat.cs`, `BuildSystemEditModeTests.cs`).
+   - **Corrección**: reemplazo por comprobaciones explícitas `if (referencia == null)` antes de usar o añadir componentes, incluyendo `Canvas`, `Shadow`, `PhoneShopService`, `GetComponentInParent`, `GetInvocationList()` y singletons de UI.
+
+### Verificación Ejecutada
+- **Suite EditMode completa**: **316/316 PASS**, 0 failed, 0 skipped, ejecutada antes del ajuste final del harness de pruebas. Evidencia: `EditModeFullAfterVendorNullFix_20261022-051256.xml`.
+- **SaveManager / migraciones**: **17/17 PASS**, incluyendo T15 y T16. Evidencia: `TargetSaveMigration_20261022-050700.xml`.
+- **SaveManager tras corregir el harness**: **17/17 PASS**. Evidencia: `TargetSaveMigrationAfterHarnessFix_20261022-052334.xml`.
+- **Iluminación**: **19/19 PASS**. Evidencia: `TargetLighting_20261022-044853.xml`.
+- **UAT P0 (mesas, modales, OrderBoard)**: **13/13 PASS**. Evidencia: `TargetUat_20261022-044936.xml`.
+- **Cocina**: **6/6 PASS** en la suite dirigida de estaciones.
+- Las escrituras de las pruebas de guardado se realizan exclusivamente en archivos temporales; el harness evita cargar el save real al crear el manager y TearDown verifica que el save/backup reales sigan intactos.
+- **Nota de concurrencia**: durante la última corrida completa, otro agente del workspace estaba creando/eliminando assets de `VillaDelChef/UIEnhancement/Themes` y editando `KitchenUIAddonEditModeTests.cs`; esa corrida de 318 pruebas reportó 2 fallos externos en `KitchenUIAddonEditModeTests` (theme ausente y VFX), no atribuibles a los cambios de esta pasada. La suite dirigida de SaveManager posterior al ajuste sí quedó verde 17/17.
+- No se modificaron los lotes de comida blindados (Lotes 01–08), escenas, prefabs ni assets de arte.
+
+### Limitaciones y Estado
+- **Play Mode y revisión visual manual**: NO EJECUTADOS en esta pasada. El comportamiento del prompt del menú, la prioridad visual de cierres y la iluminación nocturna quedan pendientes de captura/aprobación visual.
+- `KI-2026-10-20-16` queda **RESUELTO A NIVEL DE CÓDIGO / PENDIENTE_VISUAL**; no se declara cerrado visualmente.
+- **Git**: PROHIBIDO hacer commit o push sin autorización expresa. **NO REALIZADO / NO AUTORIZADO**.

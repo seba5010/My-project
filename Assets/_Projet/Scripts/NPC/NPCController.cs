@@ -1,5 +1,6 @@
 using UnityEngine;
 using VillaDelChef.Interaction;
+using VillaDelChef.PlayerInput;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
 
@@ -127,6 +128,9 @@ namespace VillaDelChef.NPC
 
         private void OnMouseDown()
         {
+            // Evita que el mismo toque se procese aquí y otra vez en TouchInputManager.
+            if (TouchInputManager.Instance != null && TouchInputManager.Instance.isActiveAndEnabled) return;
+
             if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
             {
                 Interact();

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0,2057548">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.205755" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1361" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.187297" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26744" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1362" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.175033" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1366" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="242" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.169442" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1337" name="StoryRecipeCatalog40EditModeTests" fullname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" classname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.164111" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="VDC_STORY_40" />
+            </properties>
+            <test-case id="1338" name="Catalog_HasFortyUniqueStoryAndRecipeIds" fullname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests.Catalog_HasFortyUniqueStoryAndRecipeIds" methodname="Catalog_HasFortyUniqueStoryAndRecipeIds" classname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" runstate="Runnable" seed="1152387167" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.045515" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1339" name="Catalog_RecipesResolveToExistingScriptableObjects" fullname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests.Catalog_RecipesResolveToExistingScriptableObjects" methodname="Catalog_RecipesResolveToExistingScriptableObjects" classname="VillaDelChef.EditorTests.StoryRecipeCatalog40EditModeTests" runstate="Runnable" seed="2129494647" result="Passed" start-time="2026-10-22 08:33:06Z" end-time="2026-10-22 08:33:06Z" duration="0.102553" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/DefaultCompany/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

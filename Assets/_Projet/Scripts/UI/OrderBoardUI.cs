@@ -27,6 +27,7 @@ namespace VillaDelChef.UI
 
         [Header("UI References - Orders")]
         public GameObject panelRoot;
+        public GameObject backdropRoot;             // Fondo semitransparente que no debe bloquear clics cuando está cerrado
         public RectTransform contentContainer;      // ScrollView Content
         public GameObject orderCardPrefab;          // Prefab OrderCard
         public Button closeButton;
@@ -82,7 +83,8 @@ namespace VillaDelChef.UI
             }
 
             if (panelRoot != null) panelRoot.SetActive(false);
-            if (panelCanvasGroup == null) panelCanvasGroup = panelRoot?.GetComponent<CanvasGroup>();
+            if (backdropRoot != null) backdropRoot.SetActive(false);
+            if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.GetComponent<CanvasGroup>();
             if (panelCanvasGroup == null && panelRoot != null) panelCanvasGroup = panelRoot.AddComponent<CanvasGroup>();
 
             SetupCloseButton();
@@ -90,6 +92,9 @@ namespace VillaDelChef.UI
 
         private void Start()
         {
+            // En la ruta programática, closeButton se asigna después de AddComponent,
+            // por lo que Awake se ejecutó antes de que existiera la referencia.
+            SetupCloseButton();
             SubscribeToService();
             ApplySafeArea();
         }
@@ -110,7 +115,8 @@ namespace VillaDelChef.UI
                 
                 if (panelCanvasGroup.alpha <= 0f && !_isOpen)
                 {
-                    panelRoot.SetActive(false);
+                    if (panelRoot != null) panelRoot.SetActive(false);
+                    if (backdropRoot != null) backdropRoot.SetActive(false);
                     panelCanvasGroup.blocksRaycasts = false;
                     panelCanvasGroup.interactable = false;
                 }
@@ -193,12 +199,13 @@ namespace VillaDelChef.UI
             }
         }
 
-        private void SetupCloseButton()
+        public void SetupCloseButton()
         {
             if (closeButton != null)
             {
                 closeButton.onClick.RemoveAllListeners();
                 closeButton.onClick.AddListener(Close);
+                closeButton.transform.SetAsLastSibling();
                 UIFontHelper.SetupButton(closeButton);
                 var btnText = closeButton.GetComponentInChildren<Text>();
                 if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, Color.white, true);
@@ -243,12 +250,21 @@ namespace VillaDelChef.UI
             _isOpen = true;
             _targetAlpha = 1f;
             
+            if (backdropRoot != null)
+            {
+                backdropRoot.SetActive(true);
+                backdropRoot.transform.SetAsLastSibling();
+            }
+
             if (panelRoot != null)
             {
                 panelRoot.SetActive(true);
-                panelCanvasGroup.alpha = 0f;
-                panelCanvasGroup.blocksRaycasts = true;
-                panelCanvasGroup.interactable = true;
+                if (panelCanvasGroup != null)
+                {
+                    panelCanvasGroup.alpha = 0f;
+                    panelCanvasGroup.blocksRaycasts = true;
+                    panelCanvasGroup.interactable = true;
+                }
             }
 
             RebuildOrderList();
@@ -280,6 +296,9 @@ namespace VillaDelChef.UI
             _isOpen = false;
             _targetAlpha = 0f;
             
+            if (backdropRoot != null)
+                backdropRoot.SetActive(false);
+
             if (panelCanvasGroup != null)
             {
                 panelCanvasGroup.blocksRaycasts = false;

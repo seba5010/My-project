@@ -4,6 +4,7 @@ using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Interaction;
 using VillaDelChef.Managers;
+using VillaDelChef.PlayerInput;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
 
@@ -265,6 +266,10 @@ namespace VillaDelChef.NPC
 
         private void OnMouseDown()
         {
+            // TouchInputManager ya procesa el mismo clic en HandleTap. Con ambos activos
+            // un solo toque abría la tienda dos veces (MarketUI + VendorUI).
+            if (TouchInputManager.Instance != null && TouchInputManager.Instance.isActiveAndEnabled) return;
+
             if (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
             {
                 Interact();
