@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Environment;
 using VillaDelChef.Cooking;
+using VillaDelChef.URBAN;
 
 namespace VillaDelChef.EditorTests
 {
@@ -390,6 +391,130 @@ namespace VillaDelChef.EditorTests
             {
                 Object.DestroyImmediate(stationGO);
                 Object.DestroyImmediate(controllerGO);
+            }
+        }
+
+        [Test]
+        public void TableCandles_HaveCalibratedSoftBrightness_AndAnimatedFrames()
+        {
+            GameObject controllerGO = new GameObject("Test_DayNightController", typeof(DayNightVisualController));
+            GameObject tableGO = new GameObject("Table_Wood", typeof(SpriteRenderer), typeof(VillaDelChef.Restaurant.Table));
+            try
+            {
+                var controller = controllerGO.GetComponent<DayNightVisualController>();
+                controller.DiscoverRestaurantNightProps();
+
+                Transform candleChild = tableGO.transform.Find("Table_Candle");
+                Assert.IsNotNull(candleChild, "Table_Candle debe ser instanciado en la mesa.");
+
+                var prop = candleChild.GetComponent<TimedLightProp>();
+                Assert.IsNotNull(prop, "Table_Candle debe tener TimedLightProp.");
+
+                // Directiva expresa del usuario: Bajar un poco el brillo de las velas
+                Assert.LessOrEqual(prop.lightColor.a, 0.30f, "El brillo de las velas debe estar suavizado (alpha <= 0.30) para atmósfera íntima.");
+                Assert.LessOrEqual(prop.haloScale, 0.65f, "La escala del halo de vela debe ser moderada (<= 0.65) para no invadir el plato.");
+
+                // Directiva expresa del usuario: Animaciones al fuego en sí
+                Assert.IsNotNull(prop.litAnimationFrames, "La vela debe poseer secuencia de frames de fuego animado.");
+                Assert.AreEqual(4, prop.litAnimationFrames.Length, "La llama de la vela debe contar con 4 frames de animación de pixel art.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(tableGO);
+                Object.DestroyImmediate(controllerGO);
+            }
+        }
+
+        [Test]
+        public void TimedLightProp_AnimatesFlameFrames_WhenLit()
+        {
+            GameObject go = new GameObject("Test_FlameProp", typeof(SpriteRenderer));
+            try
+            {
+                var sr = go.GetComponent<SpriteRenderer>();
+                Sprite f0 = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite f1 = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+
+                var prop = go.AddComponent<TimedLightProp>();
+                prop.litAnimationFrames = new Sprite[] { f0, f1 };
+                prop.unlitSprite = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                prop.enableFlameBreathe = true;
+
+                prop.SetLit(true);
+                Assert.AreEqual(f0, sr.sprite, "Al encenderse, debe adoptar el primer frame de animación.");
+
+                prop.SetLit(false);
+                Assert.AreEqual(prop.unlitSprite, sr.sprite, "Al apagarse, debe mostrar el sprite apagado.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void ProtectedGameplayRenderer_ProtectsRestaurantWindows_FromBlackout()
+        {
+            GameObject windowLeft = new GameObject("Window_Top_Left", typeof(SpriteRenderer));
+            GameObject windowRight = new GameObject("Window_Top_Right", typeof(SpriteRenderer));
+            try
+            {
+                Assert.IsTrue(DayNightVisualController.IsProtectedGameplayRenderer(windowLeft.GetComponent<SpriteRenderer>()),
+                    "Window_Top_Left debe ser un renderer protegido para recibir material unlit y no oscurecerse a negro de noche.");
+                Assert.IsTrue(DayNightVisualController.IsProtectedGameplayRenderer(windowRight.GetComponent<SpriteRenderer>()),
+                    "Window_Top_Right debe ser un renderer protegido para recibir material unlit y no oscurecerse a negro de noche.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(windowLeft);
+                Object.DestroyImmediate(windowRight);
+            }
+        }
+
+        [Test]
+        public void RestaurantWindows_HaveCanonicalNightLitAndUnlitVariants()
+        {
+            Sprite lit = Resources.Load<Sprite>("Construction/window_wood_curtains_night_lit")
+                      ?? Resources.Load<Sprite>("Exterior/window_wood_curtains_night_lit");
+            Sprite unlit = Resources.Load<Sprite>("Construction/window_wood_curtains_night_unlit")
+                        ?? Resources.Load<Sprite>("Exterior/window_wood_curtains_night_unlit");
+
+            Assert.IsNotNull(lit, "El sprite window_wood_curtains_night_lit debe existir en Resources/Construction o Exterior.");
+            Assert.IsNotNull(unlit, "El sprite window_wood_curtains_night_unlit debe existir en Resources/Construction o Exterior.");
+            Assert.AreEqual(16, lit.rect.width, "El ancho del sprite de ventana iluminada debe ser de 16 px.");
+            Assert.AreEqual(16, lit.rect.height, "El alto del sprite de ventana iluminada debe ser de 16 px.");
+        }
+
+        [Test]
+        public void WindowLightController_SwapsToWarmLitAtNight_AndDayAtNoon()
+        {
+            GameObject windowGO = new GameObject("Test_Window", typeof(SpriteRenderer));
+            try
+            {
+                var sr = windowGO.GetComponent<SpriteRenderer>();
+                Sprite daySp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite litSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite unlitSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+
+                sr.sprite = daySp;
+
+                var controller = windowGO.AddComponent<WindowLightController>();
+                controller.dayFacade = daySp;
+                controller.nightLitFacade = litSp;
+                controller.nightUnlitFacade = unlitSp;
+                controller.forceLit = true;
+
+                // A las 21:00 (Noche), debe mostrar litSp
+                controller.UpdateFacadeState(21.0f);
+                Assert.AreEqual(litSp, sr.sprite, "A las 21:00 la ventana debe mostrar el sprite nocturno iluminado.");
+
+                // A las 12:00 (Día), debe volver a daySp
+                controller.UpdateFacadeState(12.0f);
+                Assert.AreEqual(daySp, sr.sprite, "A las 12:00 la ventana debe mostrar el sprite diurno.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(windowGO);
             }
         }
     }

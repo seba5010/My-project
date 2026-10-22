@@ -18,21 +18,21 @@ MonoBehaviour:
   catalog:
   - itemID: table_wood
     displayName: "Mesa de Madera R\xFAstica"
-    icon: {fileID: 21300000, guid: 5a3a7932b09359259b3a190a725126e4, type: 3}
+    icon: {fileID: 21300000, guid: fd4172b579b757649b503b12744a7ce5, type: 3}
     buyPrice: 80
     maxStock: 5
     requiredPlayerLevel: 1
     isInventoryItem: 0
   - itemID: chair_wood
     displayName: Silla de Madera
-    icon: {fileID: 21300000, guid: 21f6289a96aa3da82abcceeaa84b3432, type: 3}
+    icon: {fileID: 21300000, guid: 1c9aeeb331f79cf4baa639c6b8573973, type: 3}
     buyPrice: 30
     maxStock: 10
     requiredPlayerLevel: 1
     isInventoryItem: 0
   - itemID: counter_delivery
     displayName: Mesa de Despacho
-    icon: {fileID: 21300000, guid: 96f89c7fbc8731647b1975296be45103, type: 3}
+    icon: {fileID: 21300000, guid: 3df561d32378dc54487a0d043f4ceead, type: 3}
     buyPrice: 100
     maxStock: 2
     requiredPlayerLevel: 1

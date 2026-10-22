@@ -71,7 +71,10 @@ namespace VillaDelChef.UI
             ReparentButton(hud.buildModeButton, actionDock);
             ReparentButton(hud.inventoryButton, actionDock);
             ReparentButton(hud.questButton, actionDock);
-            ReparentButton(hud.marketButton, actionDock);
+            if (hud.marketButton != null)
+            {
+                hud.marketButton.gameObject.SetActive(false);
+            }
             if (clock != null)
             {
                 clock.transform.SetParent(topBar, false);
@@ -123,19 +126,21 @@ namespace VillaDelChef.UI
             LayoutButton(hud.masteryButton, controlsX + statusWidth + staffWidth + gap * 2, controlsY, masteryWidth, 48, 15);
             LayoutClock(width - margin - clockWidth, 8, clockWidth);
 
-            Button[] actions = { hud.buildModeButton, hud.inventoryButton, hud.questButton, hud.marketButton };
+            // El botón 'TIENDA' en el HUD es redundante con los puestos de la villa y el smartphone
+            if (hud.marketButton != null) hud.marketButton.gameObject.SetActive(false);
+            Button[] actions = { hud.buildModeButton, hud.inventoryButton, hud.questButton };
             if (stacked)
             {
                 // The independent phone tab occupies the lower right; leave its entire hit area free.
-                float dockWidth = Mathf.Min(380f, width - margin * 2 - 176f);
-                float buttonWidth = (dockWidth - gap) / 2f;
-                Place(actionDock, margin, height - margin - 108f, dockWidth, 108f);
+                float dockWidth = Mathf.Min(360f, width - margin * 2 - 160f);
+                float buttonWidth = (dockWidth - gap * 2) / 3f;
+                Place(actionDock, margin, height - margin - 56f, dockWidth, 56f);
                 for (int i = 0; i < actions.Length; i++)
-                    LayoutButton(actions[i], (i % 2) * (buttonWidth + gap), (i / 2) * 60f, buttonWidth, 48, 14);
+                    LayoutButton(actions[i], i * (buttonWidth + gap), 4f, buttonWidth, 48, 14);
             }
             else
             {
-                Place(actionDock, width - margin - 164f, (height - 246f) * 0.5f, 164, 246);
+                Place(actionDock, width - margin - 164f, (height - 186f) * 0.5f, 164, 186);
                 for (int i = 0; i < actions.Length; i++) LayoutButton(actions[i], 0, i * 64f, 164, 54, 15);
             }
 

@@ -40,6 +40,21 @@ namespace VillaDelChef.URBAN
                 dayFacade = _renderer.sprite;
             }
 
+            if (nightLitFacade == null && _renderer != null && _renderer.sprite != null)
+            {
+                string baseName = _renderer.sprite.name.Replace("_night_lit", "").Replace("_night_unlit", "");
+                nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
+                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
+                              ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")
+                              ?? Resources.Load<Sprite>($"Construction/{baseName}_night_lit")
+                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
+                nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
+                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
+                                ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit")
+                                ?? Resources.Load<Sprite>($"Construction/{baseName}_night_unlit")
+                                ?? dayFacade;
+            }
+
             // Variación orgánica entre 22:30 y 02:00 según la coordenada X
             if (organicNeighborhoodVariation)
             {

@@ -60,6 +60,9 @@ namespace VillaDelChef.Core
         public static event Action<object> OnCustomerOrdered;
         public static void TriggerCustomerOrdered(object customer) => OnCustomerOrdered?.Invoke(customer);
 
+        public static event Action<object, object, RecipeSO> OnOrderTaken;
+        public static void TriggerOrderTaken(object customer, object table, RecipeSO recipe) => OnOrderTaken?.Invoke(customer, table, recipe);
+
         public static event Action<object, bool> OnCustomerServed;
         public static void TriggerCustomerServed(object customer, bool satisfied) => OnCustomerServed?.Invoke(customer, satisfied);
 

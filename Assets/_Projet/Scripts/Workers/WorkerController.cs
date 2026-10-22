@@ -25,7 +25,9 @@ namespace VillaDelChef.Workers
         Cleaning,
         ReturningDish,
         WaitingCounterSpace,
-        ReturningToIdle
+        ReturningToIdle,
+        WalkingToTakeOrder,
+        TakingOrder
     }
 
     public class WorkerController : MonoBehaviour
@@ -274,6 +276,7 @@ namespace VillaDelChef.Workers
             float cookingWeight = _policyWeights.TryGetValue("Cooking", out float cw) ? cw : 0.33f;
             float cleaningWeight = _policyWeights.TryGetValue("Cleaning", out float clw) ? clw : 0.2f;
             float prepWeight = _policyWeights.TryGetValue("Prep", out float pw) ? pw : 0.14f;
+            float orderTakingWeight = _policyWeights.TryGetValue("OrderTaking", out float otw) ? otw : 0.35f;
 
             bool preferReady = workerPolicy?.preferReadyDishes ?? true;
             bool preferUrgent = workerPolicy?.preferUrgentOrders ?? true;
@@ -349,6 +352,19 @@ namespace VillaDelChef.Workers
                     {
                         ReportBlockReason(BlockReason.CounterFull, "Mostrador lleno para recoger electrodoméstico");
                     }
+                }
+            }
+
+            // PRIORITY 2.5: Tomar órdenes en mesas listas (peso orderTakingWeight)
+            if (orderTakingWeight > 0f)
+            {
+                if (FindTableNeedingOrderTaking(out Table orderTable, out CustomerController orderCust))
+                {
+                    orderTable.isOrderTakingReserved = true;
+                    currentlyReservedTable = orderTable;
+                    if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
+                    activeTaskRoutine = StartCoroutine(TakeOrderTaskRoutine(orderTable, orderCust));
+                    return;
                 }
             }
 
@@ -1042,6 +1058,91 @@ namespace VillaDelChef.Workers
             currentlyReservedTable = null;
 
             // Return to Idle spot
+            currentState = WorkerState.ReturningToIdle;
+            yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
+            currentState = WorkerState.Idle;
+            activeTaskRoutine = null;
+        }
+
+        private bool FindTableNeedingOrderTaking(out Table targetTable, out CustomerController targetCustomer)
+        {
+            targetTable = null;
+            targetCustomer = null;
+
+            if (BuildManager.Instance != null && BuildManager.Instance.activeFurniture != null)
+            {
+                foreach (var item in BuildManager.Instance.activeFurniture)
+                {
+                    if (item is Table table && table != null)
+                    {
+                        if (!table.isCleaningReserved && !table.isOrderTakingReserved && table.HasPendingOrderToTake)
+                        {
+                            var cust = table.GetCustomerWaitingForOrderTaking();
+                            if (cust != null)
+                            {
+                                targetTable = table;
+                                targetCustomer = cust;
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            Table[] sceneTables = Object.FindObjectsByType<Table>();
+            foreach (var table in sceneTables)
+            {
+                if (table != null && !table.isCleaningReserved && !table.isOrderTakingReserved && table.HasPendingOrderToTake)
+                {
+                    var cust = table.GetCustomerWaitingForOrderTaking();
+                    if (cust != null)
+                    {
+                        targetTable = table;
+                        targetCustomer = cust;
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private IEnumerator TakeOrderTaskRoutine(Table targetTable, CustomerController targetCustomer)
+        {
+            currentState = WorkerState.WalkingToTakeOrder;
+
+            bool reached = false;
+            yield return StartCoroutine(WalkToRoutine(targetTable.gridPosition, success => reached = success));
+
+            if (!reached)
+            {
+                if (targetTable != null) targetTable.isOrderTakingReserved = false;
+                currentlyReservedTable = null;
+                currentState = WorkerState.Idle;
+                activeTaskRoutine = null;
+                yield break;
+            }
+
+            if (targetTable == null || targetCustomer == null || targetCustomer.currentState != CustomerState.WaitingForOrderTaking)
+            {
+                if (targetTable != null) targetTable.isOrderTakingReserved = false;
+                currentlyReservedTable = null;
+                currentState = WorkerState.ReturningToIdle;
+                yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
+                currentState = WorkerState.Idle;
+                activeTaskRoutine = null;
+                yield break;
+            }
+
+            currentState = WorkerState.TakingOrder;
+            if (animator != null && animator.enabled) animator.SetBool("IsThinking", true);
+            yield return new WaitForSeconds(0.8f);
+            if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
+
+            targetCustomer.ConfirmOrderTaken(this);
+            if (targetTable != null) targetTable.isOrderTakingReserved = false;
+            currentlyReservedTable = null;
+
             currentState = WorkerState.ReturningToIdle;
             yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
             currentState = WorkerState.Idle;

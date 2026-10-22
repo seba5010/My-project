@@ -21,7 +21,7 @@ namespace VillaDelChef.Restaurant
 
     public class Table : GridObject, IInteractable
     {
-        public string InteractionPrompt => (tableState == TableState.Dirty || needsCleaning) ? "Mesa Sucia (toca para limpiar)" : "Mesa del Restaurante";
+        public string InteractionPrompt => (tableState == TableState.Dirty || needsCleaning) ? "Mesa Sucia (toca para limpiar)" : (HasPendingOrderToTake ? "Tomar Orden (toca para anotar)" : "Mesa del Restaurante");
         public bool CanInteract => true;
         public void Interact()
         {
@@ -30,6 +30,10 @@ namespace VillaDelChef.Restaurant
                 FinishCleaning();
                 VillaDelChef.UI.FloatingTextManager.Instance?.Show("✨ ¡Mesa limpia!", transform.position + Vector3.up * 0.5f, Color.green);
                 VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
+            }
+            else if (HasPendingOrderToTake)
+            {
+                TakePendingOrderManual();
             }
             else if (HasUnservedOrders())
             {
@@ -71,6 +75,7 @@ namespace VillaDelChef.Restaurant
                 gameObject.name = $"Table_{gridPosition.x}_{gridPosition.y}";
             }
             AutoDetectAdjacentChairs();
+            EnsureNumberDisplay();
         }
 
         public override void Setup(FurnitureSO data, Vector2Int pos, int rotation = 0)
@@ -81,6 +86,7 @@ namespace VillaDelChef.Restaurant
                 gameObject.name = $"Table_{pos.x}_{pos.y}";
             }
             AutoDetectAdjacentChairs();
+            EnsureNumberDisplay();
         }
 
         public bool RegisterChair(Chair chair)
@@ -187,9 +193,73 @@ namespace VillaDelChef.Restaurant
         public CustomerController currentCustomer;
         public bool isReserved = false;
         public bool isCleaningReserved = false;
+        public bool isOrderTakingReserved = false;
+        public int tableNumber = 0;
         public RecipeSO currentOrder;
         public DishInstance servedDish;
         public bool needsCleaning = false;
+
+        public bool HasPendingOrderToTake
+        {
+            get
+            {
+                if (currentParty != null && currentParty.members != null)
+                {
+                    foreach (var member in currentParty.members)
+                    {
+                        if (member != null && member.currentState == CustomerState.WaitingForOrderTaking)
+                            return true;
+                    }
+                }
+                return currentCustomer != null && currentCustomer.currentState == CustomerState.WaitingForOrderTaking;
+            }
+        }
+
+        public CustomerController GetCustomerWaitingForOrderTaking()
+        {
+            if (currentParty != null && currentParty.members != null)
+            {
+                foreach (var member in currentParty.members)
+                {
+                    if (member != null && member.currentState == CustomerState.WaitingForOrderTaking)
+                        return member;
+                }
+            }
+            if (currentCustomer != null && currentCustomer.currentState == CustomerState.WaitingForOrderTaking)
+            {
+                return currentCustomer;
+            }
+            return null;
+        }
+
+        public bool TakePendingOrderManual()
+        {
+            CustomerController cust = GetCustomerWaitingForOrderTaking();
+            if (cust != null)
+            {
+                return cust.ConfirmOrderTaken(null);
+            }
+            return false;
+        }
+
+        public void SetTableNumber(int number)
+        {
+            tableNumber = number;
+            EnsureNumberDisplay();
+            var display = GetComponent<TableNumberDisplay>();
+            if (display != null)
+            {
+                display.RefreshNumber(number);
+            }
+        }
+
+        public void EnsureNumberDisplay()
+        {
+            if (GetComponent<TableNumberDisplay>() == null)
+            {
+                gameObject.AddComponent<TableNumberDisplay>();
+            }
+        }
 
         public bool HasAvailableChair()
         {

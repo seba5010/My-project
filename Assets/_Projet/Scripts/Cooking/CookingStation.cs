@@ -161,6 +161,20 @@ namespace VillaDelChef.Cooking
             if (currentState == StationState.Cooking)
             {
                 currentCookTimer += Time.deltaTime * FrenzyManager.CookingSpeedMultiplier;
+
+                // Micro-animación de fuego y calor vivo en la estación de cocina (estricto orden detrás)
+                if (cookingFX != null && cookingFX.activeSelf)
+                {
+                    var fxSR = cookingFX.GetComponent<SpriteRenderer>();
+                    if (fxSR != null)
+                    {
+                        float wave = Mathf.Sin(Time.time * 4.5f) * 0.6f + Mathf.Sin(Time.time * 7.8f) * 0.4f;
+                        float pulseAlpha = Mathf.Clamp(0.28f + wave * 0.07f, 0.20f, 0.35f);
+                        fxSR.color = new Color(1f, 0.78f, 0.38f, pulseAlpha);
+                        cookingFX.transform.localScale = Vector3.one * (1.0f + wave * 0.05f);
+                    }
+                }
+
                 if (currentCookTimer >= totalCookTime)
                 {
                     readyElapsed = Mathf.Max(0f, currentCookTimer - totalCookTime);

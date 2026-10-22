@@ -308,8 +308,8 @@ namespace VillaDelChef.Environment
                 if (sr == null || sr.sprite == null) continue;
                 string spName = sr.sprite.name.ToLowerInvariant();
                 string objName = sr.gameObject.name.ToLowerInvariant();
-                if (!spName.StartsWith("facade_") && !spName.StartsWith("decor_torre_bauer") &&
-                    !objName.Contains("facade") && !objName.Contains("casona") && !objName.Contains("torrebauer")) continue;
+                if (!spName.StartsWith("facade_") && !spName.StartsWith("decor_torre_bauer") && !spName.StartsWith("window_") &&
+                    !objName.Contains("facade") && !objName.Contains("casona") && !objName.Contains("torrebauer") && !objName.Contains("window")) continue;
 
                 WindowLightController controller = sr.GetComponent<WindowLightController>();
                 if (controller == null) controller = sr.gameObject.AddComponent<WindowLightController>();
@@ -319,9 +319,13 @@ namespace VillaDelChef.Environment
 
                 controller.nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
                                          ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
+                                         ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")
+                                         ?? Resources.Load<Sprite>($"Construction/{baseName}_night_lit")
                                          ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
                 controller.nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
                                            ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
+                                           ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit")
+                                           ?? Resources.Load<Sprite>($"Construction/{baseName}_night_unlit")
                                            ?? controller.dayFacade;
 
                 controller.UpdateFacadeState();
@@ -351,11 +355,56 @@ namespace VillaDelChef.Environment
                                   ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit");
                     prop.unlitSprite = Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_unlit")
                                     ?? Resources.Load<Sprite>("Decorations/prop_candle_table_unlit");
-                    prop.lightColor = new Color(1f, 0.88f, 0.55f, 0.40f);
-                    prop.haloScale = 0.70f;
+
+                    // Secuencia de 4 frames de animación de fuego en pixel art para las velas
+                    prop.litAnimationFrames = new Sprite[]
+                    {
+                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0")
+                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") ?? prop.litSprite,
+                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1")
+                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1"),
+                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2")
+                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2"),
+                        Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3")
+                            ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3")
+                    };
+                    prop.animationFps = 6.5f;
+
+                    // Calibración óptica (solicitud del usuario: bajar un poco el brillo de las velas)
+                    // Reducción de alpha 0.40f -> 0.26f y haloScale 0.70f -> 0.62f para atmósfera cozy e íntima
+                    prop.lightColor = new Color(1f, 0.86f, 0.52f, 0.26f);
+                    prop.haloScale = 0.62f;
                     prop.turnOnHour = 19.5f;
                     prop.turnOffHour = 6.5f;
                     prop.UpdateLightState();
+                }
+                else
+                {
+                    TimedLightProp existingProp = candleTransform.GetComponent<TimedLightProp>();
+                    if (existingProp != null)
+                    {
+                        if (existingProp.litAnimationFrames == null || existingProp.litAnimationFrames.Length == 0)
+                        {
+                            existingProp.litAnimationFrames = new Sprite[]
+                            {
+                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_0")
+                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_0") ?? existingProp.litSprite,
+                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_1")
+                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_1"),
+                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_2")
+                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_2"),
+                                Resources.Load<Sprite>("Furniture/Decorations/prop_candle_table_lit_3")
+                                    ?? Resources.Load<Sprite>("Decorations/prop_candle_table_lit_3")
+                            };
+                            existingProp.animationFps = 6.5f;
+                        }
+                        if (existingProp.lightColor.a > 0.30f)
+                        {
+                            existingProp.lightColor = new Color(1f, 0.86f, 0.52f, 0.26f);
+                            existingProp.haloScale = 0.62f;
+                            existingProp.EnsureHalo();
+                        }
+                    }
                 }
             }
 
@@ -508,8 +557,7 @@ namespace VillaDelChef.Environment
             if (objectName.Contains("glow") || objectName.Contains("halo") ||
                 objectName.Contains("fire") || objectName.Contains("flame") ||
                 objectName.Contains("particle") || objectName.Contains("light") ||
-                objectName.Contains("puddle") || objectName.Contains("lamp") ||
-                objectName.Contains("window")) return false;
+                objectName.Contains("puddle") || objectName.Contains("lamp")) return false;
 
             return true;
         }

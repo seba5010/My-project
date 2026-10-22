@@ -631,8 +631,8 @@ namespace VillaDelChef.EditorTools
 
             hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 135f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
             hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, 45f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -45f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
             hud.marketButton = CreateButton(sideBarGO, "MarketBtn", "TIENDA", new Vector2(0f, -135f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.marketButton.gameObject.SetActive(false);
 
 
             // Build Mode Bottom Panel
@@ -1466,6 +1466,11 @@ namespace VillaDelChef.EditorTools
                     SpriteRenderer winLSR = winL.AddComponent<SpriteRenderer>();
                     winLSR.sprite = windowSprite;
                     winLSR.sortingOrder = 4;
+
+                    var wlcL = winL.AddComponent<VillaDelChef.URBAN.WindowLightController>();
+                    wlcL.dayFacade = windowSprite;
+                    wlcL.nightLitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_lit.png");
+                    wlcL.nightUnlitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_unlit.png");
                 }
 
                 // Top Right Wall (7x2 units)
@@ -1488,6 +1493,11 @@ namespace VillaDelChef.EditorTools
                     SpriteRenderer winRSR = winR.AddComponent<SpriteRenderer>();
                     winRSR.sprite = windowSprite;
                     winRSR.sortingOrder = 4;
+
+                    var wlcR = winR.AddComponent<VillaDelChef.URBAN.WindowLightController>();
+                    wlcR.dayFacade = windowSprite;
+                    wlcR.nightLitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_lit.png");
+                    wlcR.nightUnlitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_unlit.png");
                 }
             }
 

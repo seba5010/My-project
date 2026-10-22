@@ -62,7 +62,8 @@ namespace VillaDelChef.UI
             }
             if (marketButton != null)
             {
-                marketButton.onClick.AddListener(() => MarketUI.Instance?.Toggle());
+                // El botón TIENDA en el HUD es redundante (el comercio canónico ocurre en la villa o en el smartphone)
+                marketButton.gameObject.SetActive(false);
             }
 
             if (openCloseButton != null)
@@ -141,6 +142,10 @@ namespace VillaDelChef.UI
             RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
             if (presentation == null) presentation = gameObject.AddComponent<RestaurantHUDPresentation>();
             presentation.Configure(this, DayNightClockUI.Instance);
+
+            TableOrderNotesUI.EnsureInstalled(this);
+            QuestHUDTrackerUI.EnsureInstalled(this);
+            NPCConversationDialogueUI.EnsureInstalled(this);
         }
 
         private void ApplyCozyHUDStyle()

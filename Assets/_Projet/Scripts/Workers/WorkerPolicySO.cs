@@ -36,6 +36,8 @@ namespace VillaDelChef.Workers
         [Range(0f, 10f)] public float cookingWeight = 5f;
         [Tooltip("Prioridad para limpiar mesas sucias")]
         [Range(0f, 10f)] public float cleaningWeight = 3f;
+        [Tooltip("Prioridad para tomar órdenes de mesas listas")]
+        [Range(0f, 10f)] public float orderTakingWeight = 6f;
         [Tooltip("Prioridad para preparación anticipada (mise en place)")]
         [Range(0f, 10f)] public float prepWeight = 2f;
 
@@ -65,6 +67,7 @@ namespace VillaDelChef.Workers
                 { "Delivery", deliveryWeight },
                 { "Cooking", cookingWeight },
                 { "Cleaning", cleaningWeight },
+                { "OrderTaking", orderTakingWeight },
                 { "Prep", prepWeight }
             };
 

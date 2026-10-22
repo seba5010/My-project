@@ -115,7 +115,11 @@ namespace VillaDelChef.NPC
         {
             if (npcData == null) return;
 
-            if (VendorUI.Instance != null)
+            if (NPCConversationDialogueUI.Instance != null)
+            {
+                NPCConversationDialogueUI.Instance.OpenForNPC(this);
+            }
+            else if (VendorUI.Instance != null)
             {
                 VendorUI.Instance.OpenForNPC(this);
             }

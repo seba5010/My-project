@@ -290,6 +290,12 @@ namespace VillaDelChef.Core
                 dnObj.AddComponent<VillaDelChef.Environment.DayNightVisualController>();
             }
 
+            if (FindAnyObjectByType<VillaDelChef.Restaurant.TableNumberingService>() == null)
+            {
+                var tnsObj = new GameObject("TableNumberingService");
+                tnsObj.AddComponent<VillaDelChef.Restaurant.TableNumberingService>();
+            }
+
             EnsureVendorUI();
             EnsureCraftingUI();
             EnsureExpansionUI();
@@ -300,6 +306,23 @@ namespace VillaDelChef.Core
             EnsurePhoneUI();
             EnsureTutorialUI();
             EnsureStoryCampaignUI();
+            EnsureQuestHUDTrackerAndDialogue();
+        }
+
+        private void EnsureQuestHUDTrackerAndDialogue()
+        {
+            Canvas canvas = GetScreenCanvas();
+            if (canvas == null) return;
+            if (VillaDelChef.UI.QuestHUDTrackerUI.Instance == null)
+            {
+                var qGO = new GameObject("QuestHUDTrackerUI_Runtime", typeof(RectTransform), typeof(VillaDelChef.UI.QuestHUDTrackerUI));
+                qGO.transform.SetParent(canvas.transform, false);
+            }
+            if (VillaDelChef.UI.NPCConversationDialogueUI.Instance == null)
+            {
+                var dGO = new GameObject("NPCConversationDialogueUI_Runtime", typeof(RectTransform), typeof(VillaDelChef.UI.NPCConversationDialogueUI));
+                dGO.transform.SetParent(canvas.transform, false);
+            }
         }
 
         private void EnsureStoryCampaignUI()

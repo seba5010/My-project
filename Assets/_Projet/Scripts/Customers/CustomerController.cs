@@ -20,6 +20,7 @@ namespace VillaDelChef.Customers
         FindingTable,
         WalkingToTable,
         DecidingOrder,
+        WaitingForOrderTaking,
         WaitingForFood,
         Eating,
         Paying,
@@ -106,11 +107,18 @@ namespace VillaDelChef.Customers
         private const float OrderIconWorldSize = 0.46f;
         private const float OrderBubbleHeadPadding = 0.12f;
 
-        public string InteractionPrompt => (orderedDish != null) ? $"Pedido: {orderedDish.recipeName}" : "Comensal";
-        public bool CanInteract => currentState == CustomerState.WaitingForFood;
+        public string InteractionPrompt => (currentState == CustomerState.WaitingForOrderTaking)
+            ? "Tomar Pedido (toca para anotar)"
+            : ((orderedDish != null) ? $"Pedido: {orderedDish.recipeName}" : "Comensal");
+        public bool CanInteract => currentState == CustomerState.WaitingForFood || currentState == CustomerState.WaitingForOrderTaking;
 
         public void Interact()
         {
+            if (currentState == CustomerState.WaitingForOrderTaking)
+            {
+                ConfirmOrderTaken(null);
+                return;
+            }
             if (currentState != CustomerState.WaitingForFood) return;
 
             var actor = KitchenActor.DefaultActor;
@@ -844,6 +852,27 @@ namespace VillaDelChef.Customers
                 yield break;
             }
 
+            // 3.5. Waiting for Order Taking (Ayudante o Jugador toma la orden)
+            currentState = CustomerState.WaitingForOrderTaking;
+            orderTaken = false;
+            RefreshOrderBubblePresentation();
+            if (orderBubble != null) orderBubble.SetActive(true);
+
+            float orderTakingTimer = 0f;
+            float maxOrderTakingWait = 25.0f; // Timeout de seguridad
+
+            while (!orderTaken && currentState == CustomerState.WaitingForOrderTaking && orderTakingTimer < maxOrderTakingWait)
+            {
+                orderTakingTimer += Time.deltaTime;
+                yield return null;
+            }
+
+            // Si expiró el tiempo sin tomarse la comanda, auto-confirmar para no trabar el flujo
+            if (!orderTaken && currentState == CustomerState.WaitingForOrderTaking)
+            {
+                ConfirmOrderTaken(null);
+            }
+
             if (assignedTable != null)
             {
                 assignedTable.RegisterDinerOrder(this, orderedDish);
@@ -1415,6 +1444,30 @@ namespace VillaDelChef.Customers
         {
             StopAllCoroutines();
             StartCoroutine(LeaveRestaurantRoutine());
+        }
+
+        private bool orderTaken = false;
+
+        public bool ConfirmOrderTaken(VillaDelChef.Workers.WorkerController worker = null)
+        {
+            if (currentState != CustomerState.WaitingForOrderTaking && currentState != CustomerState.DecidingOrder)
+                return false;
+
+            orderTaken = true;
+            currentState = CustomerState.WaitingForFood;
+
+            if (worker != null)
+            {
+                FloatingTextManager.Instance?.ShowSuccess($"📝 Comanda tomada: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f);
+            }
+            else
+            {
+                FloatingTextManager.Instance?.ShowSuccess($"📝 ¡Anotado!: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f);
+            }
+
+            VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
+            GameEvents.TriggerOrderTaken(this, assignedTable, orderedDish);
+            return true;
         }
 
         private IEnumerator LeaveRestaurantRoutine()

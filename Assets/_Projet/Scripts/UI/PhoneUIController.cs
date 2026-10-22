@@ -36,7 +36,7 @@ namespace VillaDelChef.UI
 
         public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio }
         public enum MusicTab { Spotify, YouTube, RadioLocal }
-        public enum ShopCategory { Todos, Verduras, Carnes, Despensa, Semillas, Decoracion }
+        public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
         private static PhoneUIController active;
@@ -1133,11 +1133,11 @@ namespace VillaDelChef.UI
                 : "Ver Carrito de Compras (vacío)",
                 WarmAmber, ShowCart, 46);
 
-            // Sección B — Categorías Desplazables (6 categorías oficiales con píldora verde activa)
-            RectTransform categoryRow = AddCard("CategoryRow", 100);
+            // Sección B — Categorías Oficiales (Píldoras 3x2 con estado activo destacado)
+            RectTransform categoryRow = AddCard("CategoryRow", 96);
             GridLayoutGroup hlg = categoryRow.gameObject.AddComponent<GridLayoutGroup>();
-            hlg.cellSize = new Vector2(124, 40);
-            hlg.spacing = new Vector2(8, 8);
+            hlg.cellSize = new Vector2(124, 38);
+            hlg.spacing = new Vector2(8, 6);
             hlg.padding = new RectOffset(6, 6, 6, 6);
             hlg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             hlg.constraintCount = 3;
@@ -1146,20 +1146,28 @@ namespace VillaDelChef.UI
             CreateCategoryPill(categoryRow, ShopCategory.Verduras, "Verduras");
             CreateCategoryPill(categoryRow, ShopCategory.Carnes, "Carnes");
             CreateCategoryPill(categoryRow, ShopCategory.Despensa, "Despensa");
-            CreateCategoryPill(categoryRow, ShopCategory.Semillas, "Semillas");
-            CreateCategoryPill(categoryRow, ShopCategory.Decoracion, "Decoración");
+            CreateCategoryPill(categoryRow, ShopCategory.Condimentos, "Condimentos");
+            CreateCategoryPill(categoryRow, ShopCategory.Procesados, "Procesados");
 
-            AddInfoText("Cadena de Frío: Carnes y verduras frescas se envían congeladas. Descongélalas en el Microondas en 1.4s.", 40);
+            // Sección C — Tarjeta Destacada de Producto Seleccionado (renderizada en la parte superior para compra inmediata)
+            if (selectedItem != null)
+            {
+                RenderSelectedProductCard(selectedItem);
+            }
+            else
+            {
+                AddInfoText("💡 Toca cualquier producto del catálogo abajo para seleccionarlo, ver stock y comprar.", 38);
+            }
 
-            // Sección C — Catálogo de Productos (2 columnas amplias y cómodas)
+            // Sección D — Catálogo de Productos Filtrado por Categoría
             EnsureShop();
             IReadOnlyList<IngredientSO> products = shop != null ? shop.GetCatalog() : Array.Empty<IngredientSO>();
             var filtered = FilterProducts(products, currentCategory);
 
             int rows = Mathf.CeilToInt(filtered.Count / 2f);
-            RectTransform prodGrid = AddCard("ProductGrid", Mathf.Max(1, rows) * 198f + 6f);
+            RectTransform prodGrid = AddCard("ProductGrid", Mathf.Max(1, rows) * 206f + 8f);
             GridLayoutGroup pglg = prodGrid.gameObject.AddComponent<GridLayoutGroup>();
-            pglg.cellSize = new Vector2(184, 188);
+            pglg.cellSize = new Vector2(184, 196);
             pglg.spacing = new Vector2(12, 10);
             pglg.childAlignment = TextAnchor.UpperCenter;
             pglg.padding = new RectOffset(8, 8, 8, 8);
@@ -1170,73 +1178,165 @@ namespace VillaDelChef.UI
             {
                 CreateProductCard(prodGrid, item);
             }
+        }
 
-            // Sección D — Modalidad de Entrega (2 tarjetas de selección clara)
-            AddInfoText("MODO DE ENTREGA:", 30);
-            RectTransform deliveryRow = AddCard("DeliveryOptions", 112);
-            HorizontalLayoutGroup dhlg = deliveryRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            dhlg.spacing = 12;
-            dhlg.childControlWidth = true;
-            dhlg.childForceExpandWidth = true;
+        private void RenderSelectedProductCard(IngredientSO item)
+        {
+            if (item == null) return;
 
-            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Directo, "Entrega inmediata", "Recibe los productos al instante (+25%)");
-            CreateDeliveryOptionCard(deliveryRow, PhoneDeliveryMode.Paquete, "Enviar como paquete", "Llega al buzón de tu restaurante (120s)");
+            int coins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
+            int stock = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(item.ingredientID) : 0;
+            IngredientSO fVar = Shop != null ? Shop.GetFrozenDeliveryVariant(item) : null;
+            bool isColdChain = fVar != null && fVar != item;
 
-            // Sección E — Compra y Selector de Cantidad
-            if (selectedItem != null)
+            int total = CalculateTotal(item.buyPrice, quantity, currentDeliveryMode);
+            bool canAfford = coins >= total;
+
+            RectTransform card = AddCard("SelectedProductCard", 216);
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 6;
+            vlg.padding = new RectOffset(12, 12, 8, 8);
+
+            // Fila 1: Cabecera con Icono, Nombre, Stock e insignia Frío
+            RectTransform headerRow = NewUIObject("HeaderRow", card).GetComponent<RectTransform>();
+            LayoutElement hrLe = headerRow.gameObject.AddComponent<LayoutElement>();
+            hrLe.preferredHeight = 44;
+            hrLe.minHeight = 44;
+            HorizontalLayoutGroup hrHlg = headerRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hrHlg.childAlignment = TextAnchor.MiddleLeft;
+            hrHlg.childControlWidth = true;
+            hrHlg.childControlHeight = true;
+            hrHlg.childForceExpandWidth = false;
+            hrHlg.childForceExpandHeight = true;
+            hrHlg.spacing = 10;
+
+            // Icono
+            RectTransform iconRt = NewUIObject("Icon", headerRow).GetComponent<RectTransform>();
+            LayoutElement iconLe = iconRt.gameObject.AddComponent<LayoutElement>();
+            iconLe.preferredWidth = 44;
+            iconLe.preferredHeight = 44;
+            Image iconImg = iconRt.gameObject.AddComponent<Image>();
+            ApplySprite(iconImg, item.icon, Color.white);
+            iconImg.preserveAspect = true;
+            iconImg.raycastTarget = false;
+
+            // Columna Nombre + Stock
+            RectTransform nameCol = NewUIObject("NameCol", headerRow).GetComponent<RectTransform>();
+            LayoutElement ncLe = nameCol.gameObject.AddComponent<LayoutElement>();
+            ncLe.flexibleWidth = 1f;
+            ncLe.minHeight = 44;
+            VerticalLayoutGroup ncVlg = nameCol.gameObject.AddComponent<VerticalLayoutGroup>();
+            ncVlg.childAlignment = TextAnchor.MiddleLeft;
+            ncVlg.childControlWidth = true;
+            ncVlg.childControlHeight = true;
+            ncVlg.childForceExpandWidth = true;
+            ncVlg.childForceExpandHeight = false;
+            ncVlg.spacing = 1;
+
+            Text nTxt = AddLabel(nameCol, item.ingredientName, 17, TextAnchor.MiddleLeft, DarkText, true, 24);
+            nTxt.raycastTarget = false;
+            string stockStr = stock > 0 ? "En tu despensa: " + stock + " un." : "Sin unidades en despensa";
+            Color stockCol = stock > 0 ? EmeraldGreen : MutedText;
+            Text sTxt = AddLabel(nameCol, stockStr + " · " + ChileanCurrency.Format(item.buyPrice) + " c/u", 14, TextAnchor.MiddleLeft, stockCol, false, 20);
+            sTxt.raycastTarget = false;
+
+            // Badge de frío si aplica
+            if (isColdChain)
             {
-                RectTransform qtyRow = AddCard("QtySelectorRow", 46);
-                HorizontalLayoutGroup qhlg = qtyRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                qhlg.spacing = 8;
-                qhlg.childControlWidth = true;
-                qhlg.childForceExpandWidth = true;
-
-                CreateSmallPillButton(qtyRow, "-", () =>
-                {
-                    quantity = Mathf.Max(1, quantity - 1);
-                    ShowShop();
-                }, new Color(0.85f, 0.38f, 0.32f, 1f), 38f);
-
-                CreateSmallPillButton(qtyRow, "1 un.", () => { quantity = 1; ShowShop(); }, quantity == 1 ? EmeraldGreen : MutedText, 38f);
-                CreateSmallPillButton(qtyRow, "5 un.", () => { quantity = 5; ShowShop(); }, quantity == 5 ? EmeraldGreen : MutedText, 38f);
-                CreateSmallPillButton(qtyRow, "10 un.", () => { quantity = 10; ShowShop(); }, quantity == 10 ? EmeraldGreen : MutedText, 38f);
-
-                CreateSmallPillButton(qtyRow, "+", () =>
-                {
-                    quantity = Mathf.Min(PhoneShopPricing.MaxQuantity, quantity + 1);
-                    ShowShop();
-                }, EmeraldGreen, 38f);
-
-                CreateSmallPillButton(qtyRow, "✕ Quitar", () =>
-                {
-                    selectedItem = null;
-                    quantity = 1;
-                    ShowShop();
-                }, new Color(0.5f, 0.5f, 0.55f, 1f), 38f);
-
-                int total = CalculateTotal(selectedItem.buyPrice, quantity, currentDeliveryMode);
-                IngredientSO fVar = Shop != null ? Shop.GetFrozenDeliveryVariant(selectedItem) : null;
-                bool isFrozen = fVar != null && fVar != selectedItem;
-                string btnLabel = isFrozen
-                    ? "Comprar " + quantity + "x " + selectedItem.ingredientName + " (Frío · " + ChileanCurrency.Format(total) + ")"
-                    : "Comprar " + quantity + "x " + selectedItem.ingredientName + " (" + ChileanCurrency.Format(total) + ")";
-
-                CreateButton(btnLabel, EmeraldGreen, () =>
-                {
-                    ExecutePurchase(selectedItem, quantity, currentDeliveryMode);
-                }, 56);
-
-                CreateButton("Añadir al carrito: " + quantity + "x " + selectedItem.ingredientName, WarmAmber, () =>
-                {
-                    PhoneCartService.Add(selectedItem, quantity, out string cartMessage);
-                    SetStatus(cartMessage);
-                    ShowShop();
-                }, 48);
+                RectTransform fBadge = NewUIObject("ColdBadge", headerRow).GetComponent<RectTransform>();
+                LayoutElement fbLe = fBadge.gameObject.AddComponent<LayoutElement>();
+                fbLe.preferredWidth = 62;
+                fbLe.preferredHeight = 28;
+                Image fbImg = fBadge.gameObject.AddComponent<Image>();
+                ApplySprite(fbImg, pillActiveSprite, new Color(0.18f, 0.65f, 0.95f, 1f));
+                fbImg.raycastTarget = false;
+                Text fbTxt = AddFullText(fBadge, "❄️ Frío", 13, TextAnchor.MiddleCenter, Color.white, true);
+                fbTxt.raycastTarget = false;
             }
-            else
+
+            // Fila 2: Selector de Cantidad con botones rápidos
+            RectTransform qtyRow = NewUIObject("QtyRow", card).GetComponent<RectTransform>();
+            LayoutElement qrLe = qtyRow.gameObject.AddComponent<LayoutElement>();
+            qrLe.preferredHeight = 36;
+            qrLe.minHeight = 36;
+            HorizontalLayoutGroup qrHlg = qtyRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            qrHlg.spacing = 6;
+            qrHlg.childControlWidth = true;
+            qrHlg.childForceExpandWidth = true;
+
+            CreateSmallPillButton(qtyRow, "-", () =>
             {
-                AddInfoText("Toca un ingrediente del catálogo para seleccionarlo y comprarlo.", 40);
-            }
+                quantity = Mathf.Max(1, quantity - 1);
+                ShowShop();
+            }, new Color(0.85f, 0.38f, 0.32f, 1f), 34f);
+
+            CreateSmallPillButton(qtyRow, "1 un.", () => { quantity = 1; ShowShop(); }, quantity == 1 ? EmeraldGreen : MutedText, 34f);
+            CreateSmallPillButton(qtyRow, "5 un.", () => { quantity = 5; ShowShop(); }, quantity == 5 ? EmeraldGreen : MutedText, 34f);
+            CreateSmallPillButton(qtyRow, "10 un.", () => { quantity = 10; ShowShop(); }, quantity == 10 ? EmeraldGreen : MutedText, 34f);
+
+            CreateSmallPillButton(qtyRow, "+", () =>
+            {
+                quantity = Mathf.Min(PhoneShopPricing.MaxQuantity, quantity + 1);
+                ShowShop();
+            }, EmeraldGreen, 34f);
+
+            CreateSmallPillButton(qtyRow, "✕ Quitar", () =>
+            {
+                selectedItem = null;
+                quantity = 1;
+                ShowShop();
+            }, new Color(0.5f, 0.5f, 0.55f, 1f), 34f);
+
+            // Fila 3: Modalidad de Entrega (Directo vs Paquete)
+            RectTransform delivRow = NewUIObject("DelivRow", card).GetComponent<RectTransform>();
+            LayoutElement drLe = delivRow.gameObject.AddComponent<LayoutElement>();
+            drLe.preferredHeight = 40;
+            drLe.minHeight = 40;
+            HorizontalLayoutGroup drHlg = delivRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            drHlg.spacing = 8;
+            drHlg.childControlWidth = true;
+            drHlg.childForceExpandWidth = true;
+
+            bool isDirect = currentDeliveryMode == PhoneDeliveryMode.Directo;
+            CreateSmallPillButton(delivRow, isDirect ? "✓ Directo (+25%)" : "Directo (+25%)", () =>
+            {
+                currentDeliveryMode = PhoneDeliveryMode.Directo;
+                ShowShop();
+            }, isDirect ? EmeraldGreen : MutedText, 36f);
+
+            CreateSmallPillButton(delivRow, !isDirect ? "✓ Paquete Buzón (+5🪙)" : "Paquete Buzón (+5🪙)", () =>
+            {
+                currentDeliveryMode = PhoneDeliveryMode.Paquete;
+                ShowShop();
+            }, !isDirect ? EmeraldGreen : MutedText, 36f);
+
+            // Fila 4: Botones de Acción (Comprar Ahora & Añadir al Carrito)
+            RectTransform btnRow = NewUIObject("BtnRow", card).GetComponent<RectTransform>();
+            LayoutElement brLe = btnRow.gameObject.AddComponent<LayoutElement>();
+            brLe.preferredHeight = 44;
+            brLe.minHeight = 44;
+            HorizontalLayoutGroup brHlg = btnRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            brHlg.spacing = 8;
+            brHlg.childControlWidth = true;
+            brHlg.childForceExpandWidth = true;
+
+            string buyLabel = "Comprar " + quantity + "x (" + ChileanCurrency.Format(total) + ")";
+            CreateSmallPillButton(btnRow, buyLabel, () =>
+            {
+                ExecutePurchase(item, quantity, currentDeliveryMode);
+            }, canAfford ? EmeraldGreen : MutedText, 40f);
+
+            CreateSmallPillButton(btnRow, "+ Al Carrito", () =>
+            {
+                PhoneCartService.Add(item, quantity, out string cartMsg);
+                SetStatus(cartMsg);
+                ShowShop();
+            }, WarmAmber, 40f);
         }
 
         private void CreateCategoryPill(Transform parent, ShopCategory cat, string caption)
@@ -1279,38 +1379,52 @@ namespace VillaDelChef.UI
             JuicyButton jb = card.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.03f, 0.96f, true);
 
-            // Sprite del ingrediente (sin interceptar raycasts)
-            RectTransform irt = NewUIObject("Icon", card).GetComponent<RectTransform>();
-            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.79f);
-            irt.sizeDelta = new Vector2(54, 54);
-            Image img = irt.gameObject.AddComponent<Image>();
-            ApplySprite(img, item.icon, Color.white);
-            img.preserveAspect = true;
-            img.raycastTarget = false;
+            // Badge de stock actual en despensa
+            int stock = InventoryManager.Instance != null ? InventoryManager.Instance.GetItemCount(item.ingredientID) : 0;
+            RectTransform sBadge = NewUIObject("StockBadge", card).GetComponent<RectTransform>();
+            sBadge.anchorMin = sBadge.anchorMax = new Vector2(0.24f, 0.90f);
+            sBadge.sizeDelta = new Vector2(74, 20);
+            Image sbImg = sBadge.gameObject.AddComponent<Image>();
+            ApplySprite(sbImg, pillInactiveSprite, stock > 0 ? new Color(0.85f, 0.95f, 0.85f, 0.95f) : new Color(0.92f, 0.90f, 0.86f, 0.9f));
+            sbImg.raycastTarget = false;
+            Text sbTxt = AddFullText(sBadge, stock > 0 ? "Tienes: " + stock : "Tienes: 0", 11, TextAnchor.MiddleCenter, stock > 0 ? EmeraldGreen : MutedText, true);
+            sbTxt.raycastTarget = false;
 
             // Badge de cadena de frío si llega congelado
             IngredientSO fVar = Shop != null ? Shop.GetFrozenDeliveryVariant(item) : null;
             if (fVar != null && fVar != item)
             {
                 RectTransform fBadge = NewUIObject("FrozenBadge", card).GetComponent<RectTransform>();
-                fBadge.anchorMin = fBadge.anchorMax = new Vector2(0.85f, 0.88f);
-                fBadge.sizeDelta = new Vector2(24, 24);
+                fBadge.anchorMin = fBadge.anchorMax = new Vector2(0.84f, 0.90f);
+                fBadge.sizeDelta = new Vector2(28, 20);
                 Image fbImg = fBadge.gameObject.AddComponent<Image>();
                 ApplySprite(fbImg, pillActiveSprite, new Color(0.18f, 0.65f, 0.95f, 0.95f));
                 fbImg.raycastTarget = false;
-                Text fbTxt = AddFullText(fBadge, "F", 13, TextAnchor.MiddleCenter, Color.white);
+                Text fbTxt = AddFullText(fBadge, "❄️", 11, TextAnchor.MiddleCenter, Color.white);
                 fbTxt.raycastTarget = false;
             }
 
-            // Nombre del producto
+            // Sprite del ingrediente
+            RectTransform irt = NewUIObject("Icon", card).GetComponent<RectTransform>();
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.68f);
+            irt.sizeDelta = new Vector2(50, 50);
+            Image img = irt.gameObject.AddComponent<Image>();
+            ApplySprite(img, item.icon, Color.white);
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+
+            // Nombre del producto (auto-fit para no desbordar nombres largos chilenos)
             RectTransform ntr = NewUIObject("Name", card).GetComponent<RectTransform>();
-            ntr.anchorMin = new Vector2(0.04f, 0.38f);
-            ntr.anchorMax = new Vector2(0.96f, 0.60f);
+            ntr.anchorMin = new Vector2(0.04f, 0.36f);
+            ntr.anchorMax = new Vector2(0.96f, 0.52f);
             ntr.offsetMin = ntr.offsetMax = Vector2.zero;
             Text nameTxt = ntr.gameObject.AddComponent<Text>();
             nameTxt.font = uiFont;
             nameTxt.text = item.ingredientName;
-            nameTxt.fontSize = 16;
+            nameTxt.fontSize = 15;
+            nameTxt.resizeTextForBestFit = true;
+            nameTxt.resizeTextMinSize = 11;
+            nameTxt.resizeTextMaxSize = 15;
             nameTxt.alignment = TextAnchor.MiddleCenter;
             nameTxt.color = DarkText;
             nameTxt.fontStyle = FontStyle.Bold;
@@ -1319,7 +1433,7 @@ namespace VillaDelChef.UI
             // Precio unitario
             RectTransform ptr = NewUIObject("Price", card).GetComponent<RectTransform>();
             ptr.anchorMin = new Vector2(0.04f, 0.22f);
-            ptr.anchorMax = new Vector2(0.96f, 0.38f);
+            ptr.anchorMax = new Vector2(0.96f, 0.36f);
             ptr.offsetMin = ptr.offsetMax = Vector2.zero;
             Text priceTxt = ptr.gameObject.AddComponent<Text>();
             priceTxt.font = uiFont;
@@ -1333,12 +1447,12 @@ namespace VillaDelChef.UI
             // Botón inferior Agregar / Seleccionado
             RectTransform addBtnObj = NewUIObject("AddBtn", card).GetComponent<RectTransform>();
             addBtnObj.anchorMin = new Vector2(0.08f, 0.05f);
-            addBtnObj.anchorMax = new Vector2(0.92f, 0.22f);
+            addBtnObj.anchorMax = new Vector2(0.92f, 0.21f);
             addBtnObj.offsetMin = addBtnObj.offsetMax = Vector2.zero;
             Image addImg = addBtnObj.gameObject.AddComponent<Image>();
             ApplySprite(addImg, pillActiveSprite, isSelected ? EmeraldGreenHover : EmeraldGreen);
             addImg.raycastTarget = false;
-            Text addTxt = AddFullText(addBtnObj, isSelected ? "✓ Seleccionado" : "+ Agregar", 14, TextAnchor.MiddleCenter, Color.white, true);
+            Text addTxt = AddFullText(addBtnObj, isSelected ? "✓ Seleccionado" : "+ Seleccionar", 13, TextAnchor.MiddleCenter, Color.white, true);
             addTxt.raycastTarget = false;
             AddTextShadow(addTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
         }
@@ -1379,9 +1493,83 @@ namespace VillaDelChef.UI
         private List<IngredientSO> FilterProducts(IReadOnlyList<IngredientSO> list, ShopCategory cat)
         {
             if (cat == ShopCategory.Todos) return list.ToList();
-            string keyword = cat.ToString().ToLowerInvariant();
-            return list.Where(p => (p.category.ToString().ToLowerInvariant().Contains(keyword)
-                                 || p.ingredientName.ToLowerInvariant().Contains(keyword))).ToList();
+            return list.Where(p => MatchesCategory(p, cat)).ToList();
+        }
+
+        private bool MatchesCategory(IngredientSO p, ShopCategory cat)
+        {
+            if (p == null) return false;
+            if (cat == ShopCategory.Todos) return true;
+
+            string id = (p.ingredientID ?? "").ToLowerInvariant();
+            string name = (p.ingredientName ?? "").ToLowerInvariant();
+
+            switch (cat)
+            {
+                case ShopCategory.Carnes:
+                    return p.category == IngredientCategory.Carnico
+                        || p.meatType != MeatType.None
+                        || id.Contains("carne") || id.Contains("vacuno") || id.Contains("cerdo")
+                        || id.Contains("pollo") || id.Contains("pescado") || id.Contains("salmon")
+                        || id.Contains("vienesa") || id.Contains("bacon") || id.Contains("longaniza")
+                        || id.Contains("prieta") || id.Contains("jaiba") || id.Contains("machas")
+                        || id.Contains("mariscos") || id.Contains("camaron") || id.Contains("congrio")
+                        || id.Contains("egg") || id.Contains("huevo") || id.Contains("cabrito");
+
+                case ShopCategory.Verduras:
+                    if (p.category == IngredientCategory.Carnico || p.meatType != MeatType.None) return false;
+                    return p.category == IngredientCategory.Cultivable
+                        || id.Contains("tomate") || id.Contains("cebolla") || id.Contains("choclo")
+                        || id.Contains("lettuce") || id.Contains("lechuga") || id.Contains("palta")
+                        || id.Contains("potato") || id.Contains("papa") || id.Contains("zapallo")
+                        || id.Contains("zanahoria") || id.Contains("albahaca") || id.Contains("apple")
+                        || id.Contains("banana") || id.Contains("lemon") || id.Contains("orange")
+                        || id.Contains("peach") || id.Contains("cherry") || id.Contains("blueberry")
+                        || id.Contains("pineapple") || id.Contains("strawberry") || id.Contains("watermelon")
+                        || id.Contains("uva") || id.Contains("papaya") || id.Contains("rosas")
+                        || id.Contains("walnut") || id.Contains("huesillo");
+
+                case ShopCategory.Despensa:
+                    return p.category == IngredientCategory.Comprable
+                        || p.category == IngredientCategory.Conserva
+                        || p.leaveningType != LeaveningType.Ninguno
+                        || id.Contains("flour") || id.Contains("harina") || id.Contains("arroz")
+                        || id.Contains("fideo") || id.Contains("leche") || id.Contains("azucar")
+                        || id.Contains("chancaca") || id.Contains("levadura") || id.Contains("polvo")
+                        || id.Contains("porotos") || id.Contains("lentejas") || id.Contains("mote")
+                        || id.Contains("caldo") || id.Contains("cafe") || id.Contains("te_seco")
+                        || id.Contains("aceite") || id.Contains("bread") || id.Contains("pan")
+                        || id.Contains("chucrut") || id.Contains("tortilla") || id.Contains("nori")
+                        || id.Contains("jam");
+
+                case ShopCategory.Condimentos:
+                    return p.category == IngredientCategory.Aderezo
+                        || id.Contains("sal") || id.Contains("pimienta") || id.Contains("oregano")
+                        || id.Contains("comino") || id.Contains("aji_color") || id.Contains("aji_chileno")
+                        || id.Contains("mayonesa") || id.Contains("mostaza") || id.Contains("ketchup")
+                        || id.Contains("chimichurri") || id.Contains("pebre") || id.Contains("salsa")
+                        || id.Contains("sauce") || id.Contains("aderezo");
+
+                case ShopCategory.Procesados:
+                    return p.category == IngredientCategory.Procesado
+                        || p.preparationStage == PreparationStage.PeladoCortado
+                        || p.preparationStage == PreparationStage.MolidoProcesado
+                        || p.preparationStage == PreparationStage.CozinadoFinal
+                        || id.Contains("picad") || id.Contains("molid") || id.Contains("desgranad")
+                        || id.Contains("amasad") || id.Contains("asado") || id.Contains("frito")
+                        || id.Contains("cocido") || id.Contains("pastelera") || id.Contains("pino")
+                        || id.Contains("dough") || id.Contains("masa") || id.Contains("queso")
+                        || id.Contains("cheese") || id.Contains("almibar");
+
+                case ShopCategory.Semillas:
+                    return id.Contains("semilla") || id.Contains("seed") || id.Contains("fertiliz");
+
+                case ShopCategory.Decoracion:
+                    return id.Contains("decor") || id.Contains("adorno") || id.Contains("planta");
+
+                default:
+                    return true;
+            }
         }
 
         private int CalculateTotal(int unitPrice, int qty, PhoneDeliveryMode mode)
@@ -1402,6 +1590,7 @@ namespace VillaDelChef.UI
             RefreshBadge();
             if (ok)
             {
+                AudioManager.Instance?.PlayCoin();
                 if (mode == PhoneDeliveryMode.Paquete) ShowPaquetes();
                 else ShowShop();
             }
@@ -1603,6 +1792,7 @@ namespace VillaDelChef.UI
                 return;
             }
             lastCheckoutOrders.Clear();
+            AudioManager.Instance?.PlayCoin();
             int sum = 0;
             foreach (PhoneShopOrder order in created)
             {

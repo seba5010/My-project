@@ -15,10 +15,17 @@ namespace VillaDelChef.Environment
         public Sprite litSprite;
         public Sprite unlitSprite;
 
+        [Header("Animación de Fuego / Llama")]
+        [Tooltip("Secuencia de frames para animar la llama o fuego vivo en pixel art")]
+        public Sprite[] litAnimationFrames;
+        [Range(1f, 20f)] public float animationFps = 6.5f;
+        [Tooltip("Modula la escala del halo suavemente en sincronía con la respiración del fuego")]
+        public bool enableFlameBreathe = true;
+
         [Header("Efectos Luminosos")]
         public GameObject haloChild;
         public SpriteRenderer haloRenderer;
-        public Color lightColor = new Color(1f, 0.88f, 0.55f, 0.85f);
+        public Color lightColor = new Color(1f, 0.86f, 0.52f, 0.50f);
         public float haloScale = 1.0f;
 
         [Header("Micro-Parpadeo Orgánico")]
@@ -63,18 +70,40 @@ namespace VillaDelChef.Environment
 
         private void Update()
         {
-            if (_isLit && enableFlicker && haloRenderer != null && haloRenderer.gameObject.activeSelf)
+            if (_isLit)
             {
-                // Micro-variación suave combinando dos ondas sinusoidales desfasadas
-                float t = Time.time * flickerSpeed + _seedOffset;
-                float wave = Mathf.Sin(t) * 0.6f + Mathf.Sin(t * 1.73f) * 0.4f;
-                float intensity = 1.0f + wave * flickerAmount;
-                haloRenderer.color = new Color(
-                    _baseHaloColor.r,
-                    _baseHaloColor.g,
-                    _baseHaloColor.b,
-                    Mathf.Clamp01(_baseHaloColor.a * intensity)
-                );
+                // Animación de frames de fuego en el prop (llama viva de pixel art)
+                if (litAnimationFrames != null && litAnimationFrames.Length > 1 && _propRenderer != null)
+                {
+                    float animTime = Time.time * animationFps + _seedOffset;
+                    int frameIdx = Mathf.FloorToInt(animTime) % litAnimationFrames.Length;
+                    if (frameIdx < 0) frameIdx += litAnimationFrames.Length;
+                    if (litAnimationFrames[frameIdx] != null && _propRenderer.sprite != litAnimationFrames[frameIdx])
+                    {
+                        _propRenderer.sprite = litAnimationFrames[frameIdx];
+                    }
+                }
+
+                if (enableFlicker && haloRenderer != null && haloRenderer.gameObject.activeSelf)
+                {
+                    // Micro-variación suave combinando dos ondas sinusoidales desfasadas
+                    float t = Time.time * flickerSpeed + _seedOffset;
+                    float wave = Mathf.Sin(t) * 0.6f + Mathf.Sin(t * 1.73f) * 0.4f;
+                    float intensity = 1.0f + wave * flickerAmount;
+                    haloRenderer.color = new Color(
+                        _baseHaloColor.r,
+                        _baseHaloColor.g,
+                        _baseHaloColor.b,
+                        Mathf.Clamp01(_baseHaloColor.a * intensity)
+                    );
+
+                    // Respiración orgánica coordinada del halo luminoso
+                    if (enableFlameBreathe && haloChild != null)
+                    {
+                        float breatheScale = haloScale * (1.0f + wave * flickerAmount * 0.4f);
+                        haloChild.transform.localScale = Vector3.one * breatheScale;
+                    }
+                }
             }
         }
 
@@ -110,8 +139,17 @@ namespace VillaDelChef.Environment
             if (_propRenderer == null) _propRenderer = GetComponent<SpriteRenderer>();
             if (_propRenderer != null)
             {
-                if (lit && litSprite != null) _propRenderer.sprite = litSprite;
-                else if (!lit && unlitSprite != null) _propRenderer.sprite = unlitSprite;
+                if (lit)
+                {
+                    if (litAnimationFrames != null && litAnimationFrames.Length > 0 && litAnimationFrames[0] != null)
+                        _propRenderer.sprite = litAnimationFrames[0];
+                    else if (litSprite != null)
+                        _propRenderer.sprite = litSprite;
+                }
+                else if (!lit && unlitSprite != null)
+                {
+                    _propRenderer.sprite = unlitSprite;
+                }
             }
 
             EnsureHalo();

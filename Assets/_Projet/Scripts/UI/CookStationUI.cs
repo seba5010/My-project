@@ -72,15 +72,17 @@ namespace VillaDelChef.UI
             {
                 closeButton = root.Find("CloseBtn")?.GetComponent<Button>();
             }
+            if (closeButton == null && artboard != null)
+            {
+                closeButton = artboard.Find("CloseBtn")?.GetComponent<Button>();
+            }
             if (closeButton == null)
             {
                 GameObject closeBtnObj = new GameObject("CloseBtn", typeof(RectTransform), typeof(Image), typeof(Button));
                 closeBtnObj.transform.SetParent(root, false);
                 closeButton = closeBtnObj.GetComponent<Button>();
                 closeButton.onClick.AddListener(Close);
-            }
-            if (closeButton != null)
-            {
+                
                 RectTransform closeRt = closeButton.GetComponent<RectTransform>();
                 if (closeRt != null)
                 {
@@ -89,6 +91,16 @@ namespace VillaDelChef.UI
                     closeRt.pivot = Vector2.one;
                     closeRt.sizeDelta = new Vector2(46f, 46f);
                     closeRt.anchoredPosition = new Vector2(-14f, -14f);
+                }
+            }
+
+            // Evitar botón CloseBtn huérfano flotando sobre el Canvas raíz de pantalla completa
+            if (view != null && artboard != null)
+            {
+                Transform rogue = view.transform.Find("CloseBtn");
+                if (rogue != null && rogue.gameObject != (closeButton != null ? closeButton.gameObject : null))
+                {
+                    Destroy(rogue.gameObject);
                 }
             }
 
@@ -122,21 +134,27 @@ namespace VillaDelChef.UI
                 ingredients = K.Rect(artboard, "IngredientsLeft", 675, 363.5f, 1350, 727);
                 // The existing station sprite is shown behind the large finished dish, as in the capture.
                 K.Shape(artboard, "ApplianceShadow", 660, 466, 350, 58, KitchenGlyph.Disc, new Color(0, 0, 0, 0.3f));
-                stationImage = K.Image(artboard, "SelectedAppliance", 667, 395, 385, 290, null);
-                dishImage = K.Image(artboard, "LargeFinishedDish", 652, 327, 370, 225, null);
+                stationImage = K.Image(artboard, "SelectedAppliance", 667, 400, 360, 270, null);
+                K.Shape(artboard, "DishPlatePedestal", 675, 335, 130, 24, KitchenGlyph.Disc, new Color(0, 0, 0, 0.35f));
+                dishImage = K.Image(artboard, "LargeFinishedDish", 675, 275, 140, 140, null);
                 var output = K.Shape(artboard, "OutputArrow", 888, 375, 90, 54, KitchenGlyph.Arrow, new Color(0.67f, 0.86f, 0.94f), new Color(0.33f, 0.57f, 0.7f)); output.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -3);
                 recipeDetail = K.Rect(artboard, "MasteryAndRewardsRight", 675, 363.5f, 1350, 727);
-                var down = K.Shape(artboard, "StartArrow", 710, 446, 94, 48, KitchenGlyph.Arrow, K.Gold, new Color(1, 0.67f, 0.12f)); down.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
-                K.Shape(artboard, "ClockDarkRim", 496, 516, 86, 86, KitchenGlyph.Disc, new Color(0.16f, 0.19f, 0.2f));
-                K.Shape(artboard, "ClockSilverRim", 496, 516, 76, 76, KitchenGlyph.Disc, new Color(0.94f, 0.98f, 0.97f));
-                K.Shape(artboard, "ClockFace", 496, 516, 65, 65, KitchenGlyph.Disc, new Color(0.23f, 0.52f, 0.68f), new Color(0.03f, 0.17f, 0.31f));
-                var hand = K.Shape(artboard, "ClockHand1", 496, 504, 3, 25, KitchenGlyph.Rounded, Color.white); hand.radius = 0;
-                K.Shape(artboard, "ClockHand2", 504, 516, 18, 3, KitchenGlyph.Rounded, Color.white).radius = 0;
-                clock = K.Text(artboard, "CookDuration", 496, 550, 132, 30, "", 22, new Color(0.76f, 0.92f, 1));
-                K.Shape(artboard, "StartGoldRim", 718, 516, 361, 83, KitchenGlyph.Rounded, K.Gold, new Color(0.92f, 0.65f, 0.12f)).radius = 22;
-                K.Shape(artboard, "StartLightRim", 718, 513, 344, 66, KitchenGlyph.Rounded, new Color(0.93f, 1, 0.57f)).radius = 17;
-                start = K.Button(artboard, "StartRecipe", 718, 514, 332, 58, "", BeginSelected, new Color(0.77f, 0.94f, 0.4f), new Color(0.52f, 0.76f, 0.25f));
-                startLabel = K.Text(start.transform, "StartLabel", 166, 29, 316, 54, "¡Comenzar!", 38, new Color(0.25f, 0.39f, 0.1f), false);
+                var down = K.Shape(artboard, "StartArrow", 730, 452, 60, 36, KitchenGlyph.Arrow, K.Gold, new Color(1, 0.67f, 0.12f)); down.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+                
+                // Reloj con posición calibrada para no colisionar con el botón
+                K.Shape(artboard, "ClockDarkRim", 525, 514, 66, 66, KitchenGlyph.Disc, new Color(0.16f, 0.19f, 0.2f));
+                K.Shape(artboard, "ClockSilverRim", 525, 514, 58, 58, KitchenGlyph.Disc, new Color(0.94f, 0.98f, 0.97f));
+                K.Shape(artboard, "ClockFace", 525, 514, 50, 50, KitchenGlyph.Disc, new Color(0.23f, 0.52f, 0.68f), new Color(0.03f, 0.17f, 0.31f));
+                var hand = K.Shape(artboard, "ClockHand1", 525, 506, 3, 18, KitchenGlyph.Rounded, Color.white); hand.radius = 0;
+                K.Shape(artboard, "ClockHand2", 531, 514, 14, 3, KitchenGlyph.Rounded, Color.white).radius = 0;
+                clock = K.Text(artboard, "CookDuration", 525, 556, 110, 26, "", 18, new Color(0.76f, 0.92f, 1));
+                
+                // Botón comenzar armonizado sin solapamientos
+                K.Shape(artboard, "StartGoldRim", 730, 514, 296, 68, KitchenGlyph.Rounded, K.Gold, new Color(0.92f, 0.65f, 0.12f)).radius = 20;
+                K.Shape(artboard, "StartLightRim", 730, 512, 286, 58, KitchenGlyph.Rounded, new Color(0.93f, 1, 0.57f)).radius = 16;
+                start = K.Button(artboard, "StartRecipe", 730, 514, 276, 52, "", BeginSelected, new Color(0.77f, 0.94f, 0.4f), new Color(0.52f, 0.76f, 0.25f));
+                startLabel = K.Text(start.transform, "StartLabel", 138, 26, 260, 48, "¡Comenzar!", 30, new Color(0.25f, 0.39f, 0.1f), false);
+                
                 K.Button(artboard, "ChooseChef", 610, 583, 175, 33, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
                 K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
                 selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, K.Cream);
@@ -171,9 +189,30 @@ namespace VillaDelChef.UI
             K.Shape(artboard,"CopperHeaderFrame",650,57,740,103,KitchenGlyph.Rounded,new Color(0.8f,0.59f,0.43f),new Color(0.36f,0.23f,0.17f)).radius=7;
             K.Shape(artboard,"DarkGrillInterior",650,57,708,78,KitchenGlyph.Rounded,new Color(0.19f,0.18f,0.17f),new Color(0.36f,0.33f,0.29f)).radius=0;
             for(int i=0;i<14;i++)K.Shape(artboard,"GrillBar_"+i,312+i*51,57,18,81,KitchenGlyph.Rounded,new Color(0.7f,0.71f,0.66f),new Color(0.25f,0.26f,0.25f)).radius=0;
-            stationTitleText=K.Text(artboard,"StationName",650,61,670,70,"",46,K.Cream);
-            closeButton=K.CloseButton(artboard,"CloseRecipeBook",1022,28,62,Close);
-            if (closeButton != null) closeButton.transform.SetAsLastSibling();
+            stationTitleText=K.Text(artboard,"StationName",650,61,600,70,"",44,K.Cream);
+            
+            // Botón de cierre 'X' integrado limpiamente en la esquina superior derecha del marco de la cocina
+            var closeGO = new GameObject("CloseBtn", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            closeGO.transform.SetParent(artboard, false);
+            var closeRt = (RectTransform)closeGO.transform;
+            closeRt.anchorMin = closeRt.anchorMax = new Vector2(0, 1);
+            closeRt.pivot = new Vector2(0.5f, 0.5f);
+            closeRt.sizeDelta = new Vector2(46, 46);
+            closeRt.anchoredPosition = new Vector2(988, -57);
+            var closeImg = closeGO.GetComponent<Image>();
+            closeImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice") 
+                           ?? Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_danger");
+            if (closeImg.sprite != null) closeImg.type = Image.Type.Sliced;
+            closeImg.color = new Color(0.92f, 0.22f, 0.18f);
+            closeImg.raycastTarget = true;
+            closeButton = closeGO.GetComponent<Button>();
+            closeButton.targetGraphic = closeImg;
+            closeButton.onClick.AddListener(Close);
+            UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
+            
+            var closeTxt = K.Text(closeGO.transform, "Cross", 23, 23, 46, 46, "✕", 24, Color.white, true);
+            closeTxt.raycastTarget = false;
+            closeGO.transform.SetAsLastSibling();
         }
         private void BuildGuide()
         {

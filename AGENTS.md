@@ -97,6 +97,14 @@
     - Los objetos y estaciones de cocina (hornos, parrillas, cocinas, mesones, etc.) e ingredientes/platillos en cocción NUNCA deben ser opacados, blanqueados ni enturbiados por halos, círculos o manchas de luz frontales cuando están encendidos o durante la noche.
     - Todo resplandor ambiental o calidez lumínica debe renderizarse estrictamente **DETRÁS** del mueble (`sortingOrder = stationRenderer.sortingOrder - 1`), proyectando una suave calidez sobre los azulejos de la pared y piso de fondo, manteniendo el pixel art del mueble, la comida en cocción (`sortingOrder = 9/10`) y la interfaz visual 100% nítidos, contrastados y sin obstáculos visuales.
     - Queda prohibido asociar componentes emisores con halos frontales (`LightHalo` o `Station_NightEmber`) a estaciones de cocina.
+11. **Canon de Tiendas, Comercio y Experiencia Móvil (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA EXPRESA DEL USUARIO**: El botón genérico o rudimentario "TIENDA" en el HUD del restaurante es redundante y queda terminantemente prohibido.
+    - **Canales Oficiales y Exclusivos de Comercio**:
+      1. *Comercio Físico en la Villa*: Compras directas e interacciones narrativas con comerciantes locales en sus puestos y tiendas de la plaza/villa (`MarketUI`, `NPC_Merchant`).
+      2. *Comercio Digital en el Teléfono (`PhoneUIController.ShowShop`)*: Catálogo digital integral con filtrado semántico por categorías (`Todos`, `Verduras`, `Carnes`, `Despensa`, `Condimentos`, `Procesados`), tarjeta de producto seleccionada destacada en la parte superior con stock actual en despensa, selector de cantidad (`-`, `1`, `5`, `10`, `+`), modalidades de entrega clara (`Directo +25%` vs `Paquete Buzón +5🪙`), y opciones de compra inmediata o adición al carrito multilínea con feedback sonoro de monedas (`AudioManager.PlayCoin`).
+    - **Disposición Limpia del HUD Móvil**:
+      - El dock de acciones del restaurante cuenta estrictamente con 3 botones esenciales: `CONSTRUIR`, `INVENTARIO` y `MISIONES`.
+      - En vista apilada móvil, los 3 botones se ordenan en una única fila horizontal inferior de 56 px, liberando completamente el espacio superior y garantizando que la pestaña cápsula de acceso al teléfono (`phoneTab` en la esquina inferior derecha) jamás quede obstruida ni solapada.
 
 ---
 

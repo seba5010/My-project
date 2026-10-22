@@ -50,7 +50,7 @@ namespace VillaDelChef.Building
             new Slot("kitchen_worktop", "Preparación", 13, 4, 0, new[] { "station_batidora", "station_juguera" }),
             new Slot("kitchen_worktop", "Preparación", 17, 4),
             new Slot("station_mesaamasado", "Amasado", 20, 4),
-            new Slot("counter_delivery", "Pase", 14, 6)
+            new Slot("counter_delivery", "Pase", 15, 6)
         };
 
         public static readonly string[] StarterFurnitureIDs =
