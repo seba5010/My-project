@@ -315,8 +315,13 @@ namespace VillaDelChef.Environment
                 if (controller == null) controller = sr.gameObject.AddComponent<WindowLightController>();
 
                 controller.dayFacade = sr.sprite;
-                string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "");
+                string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "");
 
+                controller.sunsetFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset")
+                                       ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
+                                       ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset")
+                                       ?? Resources.Load<Sprite>($"Construction/{baseName}_sunset")
+                                       ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset");
                 controller.nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
                                          ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
                                          ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")

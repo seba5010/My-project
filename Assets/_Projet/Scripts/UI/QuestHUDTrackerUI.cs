@@ -25,6 +25,8 @@ namespace VillaDelChef.UI
         public Image progressFill;
         public Button cardButton;
 
+        private float topOffset = 90f;
+
         private void Awake()
         {
             if (Instance == null)
@@ -66,6 +68,7 @@ namespace VillaDelChef.UI
             if (existing != null)
             {
                 Instance = existing;
+                existing.EnsureLayout();
                 return existing;
             }
 
@@ -87,6 +90,18 @@ namespace VillaDelChef.UI
 
         public void EnsureLayout()
         {
+            // El componente se instala como hijo del HUD. Su propio RectTransform
+            // debe cubrir el HUD completo para que la tarjeta se ancle a la
+            // esquina superior izquierda y no quede centrada en la pantalla.
+            RectTransform rootRect = transform as RectTransform;
+            if (rootRect != null)
+            {
+                rootRect.anchorMin = Vector2.zero;
+                rootRect.anchorMax = Vector2.one;
+                rootRect.offsetMin = Vector2.zero;
+                rootRect.offsetMax = Vector2.zero;
+            }
+
             if (trackerCard != null) return;
 
             var cardGO = new GameObject("TrackerCard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -228,6 +243,38 @@ namespace VillaDelChef.UI
             progressBar.fillRect = fRt;
             progressBar.minValue = 0f;
             progressBar.maxValue = 1f;
+
+            ApplyResponsiveLayout(topOffset);
+        }
+
+        /// <summary>
+        /// Coloca la tarjeta debajo de la barra superior. El offset se expresa
+        /// en unidades del canvas del HUD.
+        /// </summary>
+        public void ApplyResponsiveLayout(float topOffset)
+        {
+            this.topOffset = Mathf.Max(0f, topOffset);
+
+            RectTransform rootRect = transform as RectTransform;
+            if (rootRect != null)
+            {
+                rootRect.anchorMin = Vector2.zero;
+                rootRect.anchorMax = Vector2.one;
+                rootRect.offsetMin = Vector2.zero;
+                rootRect.offsetMax = Vector2.zero;
+            }
+
+            if (trackerCard == null) return;
+
+            trackerCard.anchorMin = trackerCard.anchorMax = new Vector2(0f, 1f);
+            trackerCard.pivot = new Vector2(0f, 1f);
+
+            float availableWidth = rootRect != null ? rootRect.rect.width : 0f;
+            float cardWidth = availableWidth > 0f
+                ? Mathf.Min(250f, Mathf.Max(180f, availableWidth - 32f))
+                : 250f;
+            trackerCard.sizeDelta = new Vector2(cardWidth, 74f);
+            trackerCard.anchoredPosition = new Vector2(16f, -this.topOffset);
         }
 
         public void RefreshDisplay()

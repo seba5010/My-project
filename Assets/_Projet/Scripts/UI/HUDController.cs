@@ -41,7 +41,12 @@ namespace VillaDelChef.UI
             else
             {
                 Destroy(gameObject);
+                return;
             }
+
+            // Ocultar el botón legado antes del primer frame: el comercio canónico
+            // ocurre en los puestos de la villa o en la tienda del teléfono.
+            HideLegacyMarketButton();
         }
 
         private void Start()
@@ -60,11 +65,7 @@ namespace VillaDelChef.UI
             {
                 questButton.onClick.AddListener(() => QuestUI.Instance?.Toggle());
             }
-            if (marketButton != null)
-            {
-                // El botón TIENDA en el HUD es redundante (el comercio canónico ocurre en la villa o en el smartphone)
-                marketButton.gameObject.SetActive(false);
-            }
+            HideLegacyMarketButton();
 
             if (openCloseButton != null)
             {
@@ -139,13 +140,26 @@ namespace VillaDelChef.UI
                 DayNightClockUI.Instance.EnsureLayoutIntegrity();
             }
 
+            // Instalar primero los widgets auxiliares para que la presentación
+            // responsive pueda colocarlos debajo de la barra superior en el mismo frame.
+            TableOrderNotesUI.EnsureInstalled(this);
+            QuestHUDTrackerUI.EnsureInstalled(this);
+
             RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
             if (presentation == null) presentation = gameObject.AddComponent<RestaurantHUDPresentation>();
             presentation.Configure(this, DayNightClockUI.Instance);
 
-            TableOrderNotesUI.EnsureInstalled(this);
-            QuestHUDTrackerUI.EnsureInstalled(this);
             NPCConversationDialogueUI.EnsureInstalled(this);
+        }
+
+        private void HideLegacyMarketButton()
+        {
+            // Campo conservado solo por compatibilidad con escenas serializadas antiguas.
+            // No se crea ni se muestra en el HUD canónico.
+            if (marketButton != null)
+            {
+                marketButton.gameObject.SetActive(false);
+            }
         }
 
         private void ApplyCozyHUDStyle()

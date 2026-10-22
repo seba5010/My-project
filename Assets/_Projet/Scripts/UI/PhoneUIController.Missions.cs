@@ -1,0 +1,236 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+using VillaDelChef.Audio;
+using VillaDelChef.Core;
+using VillaDelChef.Managers;
+using VillaDelChef.ScriptableObjects;
+
+namespace VillaDelChef.UI
+{
+    /// <summary>
+    /// Aplicación dedicada "Misiones de la Villa" dentro del Smartphone (PhoneUIController).
+    /// Permite al jugador revisar objetivos, seguir el progreso en tiempo real y reclamar
+    /// recompensas de oro y reputación directamente desde el teléfono sin obstruir el centro
+    /// del restaurante ni la cocina (Regla Canónica 14 de AGENTS.md).
+    /// </summary>
+    public sealed partial class PhoneUIController
+    {
+        public enum MissionTab { Todas, EnCurso, Completadas, Comerciantes }
+        private MissionTab currentMissionTab = MissionTab.Todas;
+        private Sprite iconMissions;
+
+        private void LoadMissionsResources()
+        {
+            if (iconMissions == null)
+            {
+                iconMissions = Resources.Load<Sprite>("UI/Phone/icon_app_missions");
+            }
+        }
+
+        public void ShowMissions()
+        {
+            BeginScreen(View.Misiones, "MISIONES DE LA VILLA");
+            LoadMissionsResources();
+
+            var questMgr = QuestManager.Instance;
+            var quests = questMgr != null && questMgr.activeQuests != null
+                ? questMgr.activeQuests.Where(q => q != null && q.questData != null).ToList()
+                : new List<ActiveQuest>();
+
+            int activeCount = quests.Count(q => !q.isCompleted);
+            int claimableCount = quests.Count(q => !q.isCompleted && q.currentProgress >= q.questData.targetAmount);
+            int completedCount = quests.Count(q => q.isCompleted);
+
+            // 1. Tarjeta de Cabecera con resumen y actitud narrativa
+            RectTransform headerCard = AddCard("MissionsHeaderCard", 96, ScreenCreamColor);
+            VerticalLayoutGroup hvlg = headerCard.gameObject.AddComponent<VerticalLayoutGroup>();
+            hvlg.childAlignment = TextAnchor.MiddleLeft;
+            hvlg.childControlWidth = true;
+            hvlg.childControlHeight = true;
+            hvlg.childForceExpandWidth = true;
+            hvlg.childForceExpandHeight = false;
+            hvlg.spacing = 3;
+            hvlg.padding = new RectOffset(16, 16, 10, 10);
+
+            string claimMsg = claimableCount > 0 ? $" · <color=#2E7D32><b>¡{claimableCount} por reclamar!</b></color>" : "";
+            AddLabel(headerCard, $"Objetivos del Restaurante ({activeCount} activas{claimMsg})", 18, TextAnchor.MiddleLeft, GoldenTitle, true, 26);
+            string attitudeStr = questMgr != null ? questMgr.playerAttitude.ToString() : "Pragmático";
+            AddLabel(headerCard, $"Actitud: <b>{attitudeStr}</b> · Total completadas: {completedCount}", 15, TextAnchor.MiddleLeft, MutedText, false, 22);
+
+            // 2. Barra de Pestañas de Filtrado
+            RectTransform tabRow = AddCard("MissionsFilterTabs", 46);
+            HorizontalLayoutGroup thlg = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            thlg.spacing = 8;
+            thlg.childControlWidth = true;
+            thlg.childForceExpandWidth = true;
+            thlg.padding = new RectOffset(6, 6, 4, 4);
+
+            CreateMissionFilterPill(tabRow, MissionTab.Todas, "Todas");
+            CreateMissionFilterPill(tabRow, MissionTab.EnCurso, $"En Curso ({activeCount})");
+            CreateMissionFilterPill(tabRow, MissionTab.Completadas, $"Hechas ({completedCount})");
+            CreateMissionFilterPill(tabRow, MissionTab.Comerciantes, "Historias");
+
+            // 3. Filtrar misiones según pestaña
+            List<ActiveQuest> filtered = new List<ActiveQuest>();
+            switch (currentMissionTab)
+            {
+                case MissionTab.EnCurso:
+                    filtered = quests.Where(q => !q.isCompleted).ToList();
+                    break;
+                case MissionTab.Completadas:
+                    filtered = quests.Where(q => q.isCompleted).ToList();
+                    break;
+                case MissionTab.Comerciantes:
+                    filtered = quests.Where(q => q.isPartOfArc || !string.IsNullOrEmpty(q.merchantID)).ToList();
+                    break;
+                default:
+                    filtered = quests;
+                    break;
+            }
+
+            if (filtered.Count == 0)
+            {
+                string emptyMsg = currentMissionTab == MissionTab.Completadas
+                    ? "Aún no has completado misiones.\n¡Cocina platos y atiende clientes para avanzar!"
+                    : currentMissionTab == MissionTab.Comerciantes
+                    ? "Visita a los comerciantes en la plaza para desbloquear historias del Valle de Elqui."
+                    : "No hay misiones en esta categoría.\n¡Continúa gestionando tu restaurante!";
+                AddInfoText(emptyMsg, 70);
+            }
+            else
+            {
+                // Ordenar: primero las listas para reclamar, luego en curso, luego completadas
+                var sorted = filtered.OrderByDescending(q => !q.isCompleted && q.currentProgress >= q.questData.targetAmount)
+                                     .ThenBy(q => q.isCompleted)
+                                     .ToList();
+
+                foreach (var q in sorted)
+                {
+                    CreateMissionItemCard(q);
+                }
+            }
+
+            // 4. Botón inferior para volver al inicio del smartphone
+            CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
+        private void CreateMissionFilterPill(RectTransform parent, MissionTab tab, string label)
+        {
+            bool isActive = currentMissionTab == tab;
+            Color bg = isActive ? EmeraldGreen : SageLight;
+            Color textCol = isActive ? Color.white : DarkText;
+
+            RectTransform pill = NewUIObject("Pill_" + tab, parent).GetComponent<RectTransform>();
+            Image img = pill.gameObject.AddComponent<Image>();
+            img.sprite = isActive ? pillActiveSprite : pillInactiveSprite;
+            img.type = Image.Type.Sliced;
+            img.color = bg;
+
+            Button btn = pill.gameObject.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(() =>
+            {
+                currentMissionTab = tab;
+                ShowMissions();
+            });
+
+            Text t = AddFullText(pill, label, 13, TextAnchor.MiddleCenter, textCol, true);
+            t.raycastTarget = false;
+        }
+
+        private void CreateMissionItemCard(ActiveQuest quest)
+        {
+            QuestSO data = quest.questData;
+            bool canClaim = !quest.isCompleted && quest.currentProgress >= data.targetAmount;
+            int cardHeight = canClaim ? 144 : 124;
+
+            RectTransform card = AddCard("QuestCard_" + data.questID, cardHeight, ScreenCreamColor);
+            VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 3;
+            vlg.padding = new RectOffset(16, 16, 10, 10);
+
+            // Título y Estado
+            RectTransform topRow = NewUIObject("TopRow", card).GetComponent<RectTransform>();
+            HorizontalLayoutGroup trhlg = topRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            trhlg.childControlWidth = true;
+            trhlg.childForceExpandWidth = true;
+
+            string titlePrefix = quest.isPartOfArc ? "📖 " : "📜 ";
+            Text titleTxt = AddLabel(topRow, titlePrefix + data.questTitle, 17, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
+            titleTxt.rectTransform.anchorMin = new Vector2(0, 0);
+            titleTxt.rectTransform.anchorMax = new Vector2(0.72f, 1);
+
+            string badgeStr = quest.isCompleted ? "<color=#2E7D32>✓ Completada</color>"
+                            : canClaim ? "<color=#D84315><b>¡Reclamar!</b></color>"
+                            : "<color=#E65100>⏳ En curso</color>";
+            Text statusTxt = AddLabel(topRow, badgeStr, 14, TextAnchor.MiddleRight, DarkText, true, 24);
+            statusTxt.rectTransform.anchorMin = new Vector2(0.72f, 0);
+            statusTxt.rectTransform.anchorMax = new Vector2(1, 1);
+
+            // Descripción
+            if (!string.IsNullOrEmpty(data.description))
+            {
+                AddLabel(card, data.description, 14, TextAnchor.MiddleLeft, DarkText, false, 20);
+            }
+
+            // Barra de Progreso y Objetivo
+            int cur = Mathf.Clamp(quest.currentProgress, 0, data.targetAmount);
+            int target = Mathf.Max(1, data.targetAmount);
+            float progressRatio = Mathf.Clamp01((float)cur / target);
+
+            RectTransform progressRow = NewUIObject("ProgressRow", card).GetComponent<RectTransform>();
+            HorizontalLayoutGroup prhlg = progressRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            prhlg.childControlWidth = true;
+            prhlg.childForceExpandWidth = true;
+            prhlg.spacing = 8;
+
+            // Barra visual
+            RectTransform barBg = NewUIObject("ProgressBarBg", progressRow).GetComponent<RectTransform>();
+            LayoutElement barLe = barBg.gameObject.AddComponent<LayoutElement>();
+            barLe.minHeight = barLe.preferredHeight = 14;
+            barLe.minWidth = 240;
+            barLe.preferredWidth = 280;
+            Image bgImg = barBg.gameObject.AddComponent<Image>();
+            bgImg.color = new Color(0.85f, 0.82f, 0.78f, 1f);
+
+            RectTransform barFill = NewUIObject("Fill", barBg).GetComponent<RectTransform>();
+            barFill.anchorMin = Vector2.zero;
+            barFill.anchorMax = new Vector2(progressRatio, 1f);
+            barFill.offsetMin = barFill.offsetMax = Vector2.zero;
+            Image fillImg = barFill.gameObject.AddComponent<Image>();
+            fillImg.color = quest.isCompleted || canClaim ? new Color(0.18f, 0.65f, 0.32f, 1f) : new Color(0.92f, 0.60f, 0.15f, 1f);
+
+            // Texto numérico
+            Text progLabel = AddLabel(progressRow, $"{cur} / {target}", 13, TextAnchor.MiddleRight, MutedText, true, 20);
+            progLabel.rectTransform.sizeDelta = new Vector2(80, 20);
+
+            // Recompensas
+            string rewardStr = $"Recompensas: 🪙 {data.goldReward} monedas · ⭐ {data.xpReward} XP";
+            if (quest.relationshipChange != 0)
+            {
+                rewardStr += $" · ❤️ Relación +{quest.relationshipChange}";
+            }
+            AddLabel(card, rewardStr, 13, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 18);
+
+            // Botón de Reclamar cuando el objetivo está cumplido
+            if (canClaim)
+            {
+                Button claimBtn = CreateButton("✨ ¡Reclamar Recompensa!", EmeraldGreen, () =>
+                {
+                    QuestManager.Instance?.CompleteQuest(data);
+                    AudioManager.Instance?.PlayCoin();
+                    FloatingTextManager.Instance?.ShowSuccess($"¡Misión Cumplida! +{data.goldReward} 🪙", Vector3.zero);
+                    ShowMissions();
+                }, 34);
+            }
+        }
+    }
+}

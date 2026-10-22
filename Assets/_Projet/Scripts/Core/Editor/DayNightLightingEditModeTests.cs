@@ -474,15 +474,45 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void RestaurantWindows_HaveCanonicalNightLitAndUnlitVariants()
         {
+            Sprite day = Resources.Load<Sprite>("Construction/window_wood_curtains")
+                      ?? Resources.Load<Sprite>("Exterior/window_wood_curtains");
+            Sprite sunset = Resources.Load<Sprite>("Construction/window_wood_curtains_sunset")
+                         ?? Resources.Load<Sprite>("Exterior/window_wood_curtains_sunset");
             Sprite lit = Resources.Load<Sprite>("Construction/window_wood_curtains_night_lit")
                       ?? Resources.Load<Sprite>("Exterior/window_wood_curtains_night_lit");
             Sprite unlit = Resources.Load<Sprite>("Construction/window_wood_curtains_night_unlit")
                         ?? Resources.Load<Sprite>("Exterior/window_wood_curtains_night_unlit");
 
+            Assert.IsNotNull(day, "El sprite window_wood_curtains diurno debe existir.");
+            Assert.IsNotNull(sunset, "El sprite window_wood_curtains_sunset crepuscular debe existir.");
             Assert.IsNotNull(lit, "El sprite window_wood_curtains_night_lit debe existir en Resources/Construction o Exterior.");
             Assert.IsNotNull(unlit, "El sprite window_wood_curtains_night_unlit debe existir en Resources/Construction o Exterior.");
             Assert.AreEqual(16, lit.rect.width, "El ancho del sprite de ventana iluminada debe ser de 16 px.");
             Assert.AreEqual(16, lit.rect.height, "El alto del sprite de ventana iluminada debe ser de 16 px.");
+            Assert.AreEqual(16, sunset.rect.width, "El ancho del sprite de atardecer debe ser de 16 px.");
+            Assert.AreEqual(16, sunset.rect.height, "El alto del sprite de atardecer debe ser de 16 px.");
+        }
+
+        [Test]
+        public void RusticGlassWindows_HaveAllFourPhases()
+        {
+            Sprite day = Resources.Load<Sprite>("Construction/window_glass_rustic")
+                      ?? Resources.Load<Sprite>("Exterior/window_glass_rustic");
+            Sprite sunset = Resources.Load<Sprite>("Construction/window_glass_rustic_sunset")
+                         ?? Resources.Load<Sprite>("Exterior/window_glass_rustic_sunset");
+            Sprite lit = Resources.Load<Sprite>("Construction/window_glass_rustic_night_lit")
+                      ?? Resources.Load<Sprite>("Exterior/window_glass_rustic_night_lit");
+            Sprite unlit = Resources.Load<Sprite>("Construction/window_glass_rustic_night_unlit")
+                        ?? Resources.Load<Sprite>("Exterior/window_glass_rustic_night_unlit");
+
+            Assert.IsNotNull(day, "window_glass_rustic debe existir en Resources.");
+            Assert.IsNotNull(sunset, "window_glass_rustic_sunset debe existir en Resources.");
+            Assert.IsNotNull(lit, "window_glass_rustic_night_lit debe existir en Resources.");
+            Assert.IsNotNull(unlit, "window_glass_rustic_night_unlit debe existir en Resources.");
+            Assert.AreEqual(16, day.rect.width);
+            Assert.AreEqual(16, sunset.rect.width);
+            Assert.AreEqual(16, lit.rect.width);
+            Assert.AreEqual(16, unlit.rect.width);
         }
 
         [Test]
@@ -493,6 +523,7 @@ namespace VillaDelChef.EditorTests
             {
                 var sr = windowGO.GetComponent<SpriteRenderer>();
                 Sprite daySp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite sunsetSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
                 Sprite litSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
                 Sprite unlitSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
 
@@ -500,9 +531,14 @@ namespace VillaDelChef.EditorTests
 
                 var controller = windowGO.AddComponent<WindowLightController>();
                 controller.dayFacade = daySp;
+                controller.sunsetFacade = sunsetSp;
                 controller.nightLitFacade = litSp;
                 controller.nightUnlitFacade = unlitSp;
                 controller.forceLit = true;
+
+                // A las 18:30 (Sunset/Atardecer), debe mostrar sunsetSp
+                controller.UpdateFacadeState(18.5f);
+                Assert.AreEqual(sunsetSp, sr.sprite, "A las 18:30 la ventana debe mostrar el sprite de atardecer.");
 
                 // A las 21:00 (Noche), debe mostrar litSp
                 controller.UpdateFacadeState(21.0f);

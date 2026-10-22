@@ -189,10 +189,14 @@ namespace VillaDelChef.UI
         {
             EnsureCorrectParent();
 
+            // La presentación responsive del HUD es la única dueña del anclaje
+            // y del tamaño del reloj una vez configurada.
+            if (IsResponsiveLayoutManaged) return;
+
             RectTransform rt = GetComponent<RectTransform>();
             if (rt == null) rt = gameObject.AddComponent<RectTransform>();
 
-            // Anclaje estandarizado esquina superior derecha
+            // Anclaje estandarizado esquina superior derecha.
             rt.anchorMin = new Vector2(1f, 1f);
             rt.anchorMax = new Vector2(1f, 1f);
             rt.pivot = new Vector2(1f, 1f);

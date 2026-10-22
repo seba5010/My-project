@@ -629,10 +629,12 @@ namespace VillaDelChef.EditorTools
             sideBarRT.sizeDelta = new Vector2(160f, 440f);
             sideBarRT.anchoredPosition = new Vector2(-12f, 0f);
 
-            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 135f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, 45f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.marketButton = CreateButton(sideBarGO, "MarketBtn", "TIENDA", new Vector2(0f, -135f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.marketButton.gameObject.SetActive(false);
+            // El HUD canónico tiene exactamente 3 acciones. El comercio se realiza
+            // en los puestos de la villa o desde la tienda del teléfono; no hay
+            // botón genérico "TIENDA" en la barra de acciones.
+            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 90f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, 0f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -90f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
 
 
             // Build Mode Bottom Panel
@@ -1469,6 +1471,7 @@ namespace VillaDelChef.EditorTools
 
                     var wlcL = winL.AddComponent<VillaDelChef.URBAN.WindowLightController>();
                     wlcL.dayFacade = windowSprite;
+                    wlcL.sunsetFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_sunset.png");
                     wlcL.nightLitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_lit.png");
                     wlcL.nightUnlitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_unlit.png");
                 }
@@ -1496,6 +1499,7 @@ namespace VillaDelChef.EditorTools
 
                     var wlcR = winR.AddComponent<VillaDelChef.URBAN.WindowLightController>();
                     wlcR.dayFacade = windowSprite;
+                    wlcR.sunsetFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_sunset.png");
                     wlcR.nightLitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_lit.png");
                     wlcR.nightUnlitFacade = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Windows/window_wood_curtains_night_unlit.png");
                 }

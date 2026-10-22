@@ -29,6 +29,7 @@ namespace VillaDelChef.UI
 
         private readonly List<GameObject> activeNoteItems = new List<GameObject>();
         private float lastUpdateTime = 0f;
+        private float topOffset = 90f;
 
         private void Awake()
         {
@@ -123,11 +124,7 @@ namespace VillaDelChef.UI
             if (rootRect == null) rootRect = gameObject.AddComponent<RectTransform>();
 
             // Anclar a la esquina superior derecha del HUD, bajo la barra de reloj/monedas
-            rootRect.anchorMin = new Vector2(1f, 1f);
-            rootRect.anchorMax = new Vector2(1f, 1f);
-            rootRect.pivot = new Vector2(1f, 1f);
-            rootRect.anchoredPosition = new Vector2(-16f, -68f);
-            rootRect.sizeDelta = new Vector2(212f, 320f);
+            ApplyResponsiveLayout(topOffset);
 
             // Cabecera: Tablilla de madera con clip
             Transform headerTrans = transform.Find("ComandaHeader");
@@ -209,6 +206,28 @@ namespace VillaDelChef.UI
             vlg.childForceExpandHeight = false;
             vlg.childForceExpandWidth = true;
             vlg.spacing = 4f;
+        }
+
+        /// <summary>
+        /// Coloca el widget debajo de la barra superior. El offset se expresa
+        /// en unidades del canvas del HUD y evita tapar los controles en móvil.
+        /// </summary>
+        public void ApplyResponsiveLayout(float topOffset)
+        {
+            this.topOffset = Mathf.Max(0f, topOffset);
+            if (rootRect == null) rootRect = GetComponent<RectTransform>();
+            if (rootRect == null) return;
+
+            rootRect.anchorMin = rootRect.anchorMax = new Vector2(1f, 1f);
+            rootRect.pivot = new Vector2(1f, 1f);
+            rootRect.anchoredPosition = new Vector2(-16f, -this.topOffset);
+
+            RectTransform parentRect = transform.parent as RectTransform;
+            float availableWidth = parentRect != null ? parentRect.rect.width : 0f;
+            float widgetWidth = availableWidth > 0f
+                ? Mathf.Min(212f, Mathf.Max(160f, availableWidth - 32f))
+                : 212f;
+            rootRect.sizeDelta = new Vector2(widgetWidth, 320f);
         }
 
         /// <summary>

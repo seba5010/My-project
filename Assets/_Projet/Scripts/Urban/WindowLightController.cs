@@ -16,6 +16,8 @@ namespace VillaDelChef.URBAN
     {
         [Header("Variantes de Fachada")]
         public Sprite dayFacade;
+        [Tooltip("Variante crepuscular/atardecer (18:00 - 19:30). Opcional.")]
+        public Sprite sunsetFacade;
         public Sprite nightLitFacade;
         public Sprite nightUnlitFacade;
 
@@ -40,19 +42,33 @@ namespace VillaDelChef.URBAN
                 dayFacade = _renderer.sprite;
             }
 
-            if (nightLitFacade == null && _renderer != null && _renderer.sprite != null)
+            if (_renderer != null && _renderer.sprite != null)
             {
-                string baseName = _renderer.sprite.name.Replace("_night_lit", "").Replace("_night_unlit", "");
-                nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
-                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
-                              ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")
-                              ?? Resources.Load<Sprite>($"Construction/{baseName}_night_lit")
-                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
-                nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
-                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
-                                ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit")
-                                ?? Resources.Load<Sprite>($"Construction/{baseName}_night_unlit")
-                                ?? dayFacade;
+                string baseName = _renderer.sprite.name.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "");
+                if (sunsetFacade == null)
+                {
+                    sunsetFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Construction/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset");
+                }
+                if (nightLitFacade == null)
+                {
+                    nightLitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_lit")
+                                  ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_lit")
+                                  ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_lit")
+                                  ?? Resources.Load<Sprite>($"Construction/{baseName}_night_lit")
+                                  ?? Resources.Load<Sprite>($"Decorations/{baseName}_night_lit");
+                }
+                if (nightUnlitFacade == null)
+                {
+                    nightUnlitFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_night_unlit")
+                                    ?? Resources.Load<Sprite>($"Exterior/{baseName}_night_unlit")
+                                    ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_night_unlit")
+                                    ?? Resources.Load<Sprite>($"Construction/{baseName}_night_unlit")
+                                    ?? dayFacade;
+                }
             }
 
             // Variación orgánica entre 22:30 y 02:00 según la coordenada X
@@ -114,11 +130,16 @@ namespace VillaDelChef.URBAN
             if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
             _lastEvaluatedHour = hour;
 
+            bool isSunset = hour >= 18.0f && hour < litHourStart;
             bool isNightWindow = NightVariantController.IsHourInRange(hour, litHourStart, 6.5f);
             bool isBeforeBedTime = forceLit || NightVariantController.IsHourInRange(hour, litHourStart, _personalizedEndHour);
 
             Sprite target;
-            if (!isNightWindow)
+            if (isSunset && sunsetFacade != null)
+            {
+                target = sunsetFacade;
+            }
+            else if (!isNightWindow)
             {
                 target = dayFacade;
             }

@@ -34,10 +34,14 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void MarketButtonIsDeactivatedAndExcludedFromHUD()
         {
-            // Setup mock HUD hierarchy
-            var hudGo = new GameObject("TestHUD");
-            hudGo.transform.SetParent(testRoot.transform);
-            hudGo.AddComponent<Canvas>();
+            // Setup mock HUD hierarchy. El HUD real es un RectTransform dentro
+            // de un Canvas; sin RectTransform la presentación responsive no
+            // puede configurarse y las comprobaciones de layout se omitían.
+            var hudGo = new GameObject("TestHUD", typeof(RectTransform));
+            hudGo.transform.SetParent(testRoot.transform, false);
+            hudGo.GetComponent<RectTransform>().sizeDelta = new Vector2(1920f, 1080f);
+            var testCanvas = hudGo.AddComponent<Canvas>();
+            testCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var hud = hudGo.AddComponent<HUDController>();
             var presentation = hudGo.AddComponent<RestaurantHUDPresentation>();
 
@@ -68,22 +72,66 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(invBtn.gameObject.activeSelf, "Inventory button must be active.");
             Assert.IsTrue(questBtn.gameObject.activeSelf, "Quest button must be active.");
 
-            // 3. Verify desktop and mobile layout reflection calls
-            var desktopMethod = typeof(RestaurantHUDPresentation).GetMethod("ApplyDesktopLayout",
+            // 3. Exercise the real responsive layout path. Antes este bloque
+            // buscaba métodos inexistentes y se saltaba en silencio.
+            Assert.IsTrue(presentation.IsConfigured, "La presentación HUD debe configurarse con un RectTransform y Canvas válidos.");
+            var layoutMethod = typeof(RestaurantHUDPresentation).GetMethod("ApplyLayoutForSize",
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            if (desktopMethod != null)
-            {
-                desktopMethod.Invoke(presentation, new object[] { 1920f, 1080f, new Rect(0, 0, 1920, 1080) });
-                Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in desktop layout.");
-            }
+            Assert.IsNotNull(layoutMethod, "ApplyLayoutForSize debe existir para validar el layout responsive.");
 
-            var mobileMethod = typeof(RestaurantHUDPresentation).GetMethod("ApplyStackedMobileLayout",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            if (mobileMethod != null)
-            {
-                mobileMethod.Invoke(presentation, new object[] { 1080f, 1920f, new Rect(0, 0, 1080, 1920) });
-                Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in stacked mobile layout.");
-            }
+            var actionDock = hudGo.transform.Find("RestaurantActionDock") as RectTransform;
+            Assert.IsNotNull(actionDock, "La presentación debe crear el dock de acciones.");
+
+            // Móvil vertical: una sola fila CONSTRUIR -> INVENTARIO -> MISIONES.
+            layoutMethod.Invoke(presentation, new object[] { 1080f, 1920f });
+            Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in stacked mobile layout.");
+            Assert.IsTrue(buildBtn.gameObject.activeSelf, "Build button must remain active in mobile layout.");
+            Assert.IsTrue(invBtn.gameObject.activeSelf, "Inventory button must remain active in mobile layout.");
+            Assert.IsTrue(questBtn.gameObject.activeSelf, "Quest button must remain active in mobile layout.");
+            Assert.AreSame(actionDock, buildBtn.transform.parent, "Build button must live in the action dock.");
+            Assert.AreSame(actionDock, invBtn.transform.parent, "Inventory button must live in the action dock.");
+            Assert.AreSame(actionDock, questBtn.transform.parent, "Quest button must live in the action dock.");
+
+            float buildX = ((RectTransform)buildBtn.transform).anchoredPosition.x;
+            float inventoryX = ((RectTransform)invBtn.transform).anchoredPosition.x;
+            float questX = ((RectTransform)questBtn.transform).anchoredPosition.x;
+            Assert.Less(buildX, inventoryX, "CONSTRUIR debe quedar antes de INVENTARIO.");
+            Assert.Less(inventoryX, questX, "INVENTARIO debe quedar antes de MISIONES.");
+
+            Canvas canvas = hudGo.GetComponent<Canvas>();
+            float dockRight = actionDock.anchoredPosition.x + actionDock.rect.width * canvas.scaleFactor;
+            Assert.LessOrEqual(dockRight, 1080f - 240f,
+                "La fila de acciones debe terminar antes de la pestaña del teléfono.");
+
+            var tracker = hudGo.GetComponentInChildren<QuestHUDTrackerUI>(true);
+            Assert.IsNotNull(tracker, "El HUD debe instalar el widget de misión.");
+            Assert.AreEqual(Vector2.zero, ((RectTransform)tracker.transform).anchorMin,
+                "El widget de misión debe cubrir el HUD, no quedar centrado.");
+            Assert.AreEqual(148f, -tracker.trackerCard.anchoredPosition.y, 0.01f,
+                "El widget de misión debe quedar debajo de la barra superior móvil.");
+
+            var notes = hudGo.GetComponentInChildren<TableOrderNotesUI>(true);
+            Assert.IsNotNull(notes, "El HUD debe instalar el widget de comandas.");
+            Assert.AreEqual(148f, -notes.rootRect.anchoredPosition.y, 0.01f,
+                "El widget de comandas debe quedar debajo de la barra superior móvil.");
+
+            // Pantalla angosta: el dock debe encogerse y seguir libre de la pestaña.
+            layoutMethod.Invoke(presentation, new object[] { 480f, 800f });
+            dockRight = actionDock.anchoredPosition.x + actionDock.rect.width * canvas.scaleFactor;
+            Assert.LessOrEqual(dockRight, 480f - 240f,
+                "En pantallas angostas el dock no debe invadir la pestaña del teléfono.");
+            Assert.Greater(actionDock.rect.width, 0f, "El dock debe conservar un ancho útil.");
+
+            // Escritorio: acciones verticales a la derecha, sin botón TIENDA.
+            layoutMethod.Invoke(presentation, new object[] { 1920f, 1080f });
+            Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in desktop layout.");
+            float buildY = ((RectTransform)buildBtn.transform).anchoredPosition.y;
+            float inventoryY = ((RectTransform)invBtn.transform).anchoredPosition.y;
+            float questY = ((RectTransform)questBtn.transform).anchoredPosition.y;
+            Assert.Greater(buildY, inventoryY, "En escritorio CONSTRUIR debe quedar arriba de INVENTARIO.");
+            Assert.Greater(inventoryY, questY, "En escritorio INVENTARIO debe quedar arriba de MISIONES.");
+            Assert.LessOrEqual(actionDock.anchoredPosition.x + actionDock.rect.width * canvas.scaleFactor, 1920f - 12f,
+                "El dock de escritorio debe quedar dentro del margen derecho.");
         }
 
         [Test]

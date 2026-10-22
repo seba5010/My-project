@@ -39,7 +39,9 @@ namespace VillaDelChef.UI
             hud = controller;
             clock = clockWidget;
             root = transform as RectTransform;
+            if (root == null) root = GetComponent<RectTransform>();
             canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) canvas = GetComponent<Canvas>();
             if (hud == null || root == null || canvas == null || canvas.renderMode == RenderMode.WorldSpace) return;
 
             wood = Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque");
@@ -95,21 +97,38 @@ namespace VillaDelChef.UI
 
         private void ApplyLayout()
         {
+            if (canvas == null) return;
+            float scale = Mathf.Max(0.01f, canvas.scaleFactor);
+            Rect safe = Screen.safeArea;
+            ApplyLayoutForSize(safe.width, safe.height);
+            lastSafeArea = safe;
+            lastSize = new Vector2Int(Screen.width, Screen.height);
+            lastScale = scale;
+        }
+
+        /// <summary>
+        /// Layout determinista para pruebas de resolución. No depende de Screen.*
+        /// y permite verificar la fila móvil y la reserva de la pestaña del teléfono.
+        /// </summary>
+        private void ApplyLayoutForSize(float width, float height)
+        {
+            if (!IsConfigured || canvas == null) return;
+
             float scale = Mathf.Max(0.01f, canvas.scaleFactor);
             unitsPerPixel = 1f / scale;
-            Rect safe = Screen.safeArea;
-            float width = safe.width;
-            float height = safe.height;
             bool stacked = width < 1100f || width < height;
             const float margin = 12f;
             const float gap = 8f;
+            const float phoneTabReserve = 250f;
             float headerHeight = stacked ? 140f : 82f;
 
             Place(topBar, 0, 0, width, headerHeight);
             Skin(topBar, wood, Color.white);
             float levelWidth = stacked ? (width - margin * 2 - gap * 2) * 0.27f : 160f;
             float moneyWidth = stacked ? (width - margin * 2 - gap * 2) * 0.32f : 230f;
-            float clockWidth = stacked ? width - margin * 2 - gap * 2 - levelWidth - moneyWidth : 205f;
+            float clockWidth = stacked
+                ? Mathf.Clamp(width - margin * 2 - gap * 2 - levelWidth - moneyWidth, 120f, 205f)
+                : 205f;
             Place(levelPanel, margin, 8, levelWidth, 64);
             Place(moneyPanel, margin + levelWidth + gap, 8, moneyWidth, 64);
             Skin(levelPanel, pill, Color.white);
@@ -131,9 +150,10 @@ namespace VillaDelChef.UI
             Button[] actions = { hud.buildModeButton, hud.inventoryButton, hud.questButton };
             if (stacked)
             {
-                // The independent phone tab occupies the lower right; leave its entire hit area free.
-                float dockWidth = Mathf.Min(360f, width - margin * 2 - 160f);
-                float buttonWidth = (dockWidth - gap * 2) / 3f;
+                // La pestaña del teléfono (215 px + margen seguro) ocupa la esquina
+                // inferior derecha. La fila de acciones termina antes de su área táctil.
+                float dockWidth = Mathf.Max(0f, Mathf.Min(360f, width - margin * 2 - phoneTabReserve));
+                float buttonWidth = Mathf.Max(0f, (dockWidth - gap * 2) / 3f);
                 Place(actionDock, margin, height - margin - 56f, dockWidth, 56f);
                 for (int i = 0; i < actions.Length; i++)
                     LayoutButton(actions[i], i * (buttonWidth + gap), 4f, buttonWidth, 48, 14);
@@ -144,12 +164,22 @@ namespace VillaDelChef.UI
                 for (int i = 0; i < actions.Length; i++) LayoutButton(actions[i], 0, i * 64f, 164, 54, 15);
             }
 
+            LayoutAuxiliaryWidgets(headerHeight);
+
             RestaurantOperatingState phase = RestaurantOperatingManager.Instance != null
                 ? RestaurantOperatingManager.Instance.State : RestaurantOperatingState.Closed;
             ApplyOperatingPhase(phase);
-            lastSafeArea = safe;
-            lastSize = new Vector2Int(Screen.width, Screen.height);
-            lastScale = scale;
+        }
+
+        private void LayoutAuxiliaryWidgets(float headerHeight)
+        {
+            // Los widgets de comandas y misión deben comenzar debajo de la barra
+            // superior; de lo contrario tapan los botones de estado en móvil.
+            float topOffset = (headerHeight + 8f) * unitsPerPixel;
+            QuestHUDTrackerUI tracker = hud != null ? hud.GetComponentInChildren<QuestHUDTrackerUI>(true) : null;
+            if (tracker != null) tracker.ApplyResponsiveLayout(topOffset);
+            TableOrderNotesUI notes = hud != null ? hud.GetComponentInChildren<TableOrderNotesUI>(true) : null;
+            if (notes != null) notes.ApplyResponsiveLayout(topOffset);
         }
 
         private void LayoutCounters(float levelWidth, float moneyWidth)
@@ -187,20 +217,22 @@ namespace VillaDelChef.UI
             RectTransform clockRT = clock.transform as RectTransform;
             if (clockRT != null)
             {
-                clockRT.anchorMin = Vector2.one;
-                clockRT.anchorMax = Vector2.one;
-                clockRT.pivot = Vector2.one;
-                clockRT.anchoredPosition = new Vector2(-16f, -16f);
-                clockRT.sizeDelta = new Vector2(165f, 44f);
+                // La presentación responsive calcula el ancho disponible; no se
+                // debe anclar fijo a la derecha porque en pantallas angostas
+                // terminaría encima del panel de monedas.
+                clockRT.anchorMin = clockRT.anchorMax = new Vector2(0f, 1f);
+                clockRT.pivot = new Vector2(0f, 1f);
+                clockRT.anchoredPosition = new Vector2(x, -y) * unitsPerPixel;
+                clockRT.sizeDelta = new Vector2(width, 44f) * unitsPerPixel;
                 clockRT.localScale = Vector3.one;
             }
             clock.clockBadgeBg = Skin(clockRT, pill, Color.white);
             Style(clock.iconText, 18, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleCenter);
             PlaceText(clock.iconText, 8, 7, 24, 26);
             Style(clock.timeText, 17, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
-            PlaceText(clock.timeText, 38, 5, 165f - 48f, 28);
+            PlaceText(clock.timeText, 38, 5, Mathf.Max(0f, width - 48f), 28);
             Style(clock.dayText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
-            PlaceText(clock.dayText, 10, 34, 165f - 20f, 24);
+            PlaceText(clock.dayText, 10, 34, Mathf.Max(0f, width - 20f), 24);
         }
 
         public void ApplyOperatingPhase(RestaurantOperatingState phase)
