@@ -30,11 +30,24 @@ namespace VillaDelChef.UI
         {
             var r=Rect(parent,name,x,y,w,h);var i=r.gameObject.AddComponent<Image>();i.sprite=sprite;i.preserveAspect=true;i.raycastTarget=false;i.enabled=sprite!=null;return i;
         }
-        public static Button Button(Transform parent,string name,float x,float y,float w,float h,string label,UnityEngine.Events.UnityAction click,Color top,Color bottom)
+        public static Button Button(Transform parent,string name,float x,float y,float w,float h,string label,UnityEngine.Events.UnityAction click,Color top,Color bottom,Color? textColor=null)
         {
             var r=Rect(parent,name,x,y,w,h);var g=r.gameObject.AddComponent<KitchenReferenceGraphic>();g.glyph=KitchenGlyph.Rounded;g.color=top;g.lowerColor=bottom;g.raycastTarget=true;
             var b=r.gameObject.AddComponent<Button>();b.targetGraphic=g;b.onClick.AddListener(click);
-            if(!string.IsNullOrEmpty(label))Text(r,"Label",w/2,h/2,w-10,h-4,label,24,Ink,false);
+            if(!string.IsNullOrEmpty(label))Text(r,"Label",w/2,h/2,w-10,h-4,label,24,textColor??Ink,textColor.HasValue);
+            UIFontHelper.SetupButton(b);
+            return b;
+        }
+        public static Button CloseButton(Transform parent,string name,float x,float y,float diameter,UnityEngine.Events.UnityAction click)
+        {
+            var rim=Shape(parent,name+"_Rim",x,y,diameter+6,diameter+6,KitchenGlyph.Disc,new Color(0.98f,0.78f,0.25f),new Color(0.65f,0.45f,0.12f));
+            rim.raycastTarget=false;
+            var body=Shape(parent,name,x,y,diameter,diameter,KitchenGlyph.Disc,new Color(0.92f,0.22f,0.18f),new Color(0.62f,0.10f,0.08f));
+            body.raycastTarget=true;
+            var b=body.gameObject.AddComponent<Button>();b.targetGraphic=body;b.onClick.AddListener(click);
+            var label=Text(body.transform,"Cross",diameter/2,diameter/2,diameter,diameter,"✕",Mathf.RoundToInt(diameter*0.58f),Color.white,true);
+            var shadow=label.GetComponent<Shadow>();
+            if(shadow!=null){shadow.effectColor=new Color(0.2f,0.02f,0.02f,0.95f);shadow.effectDistance=new Vector2(1.5f,-2f);}
             UIFontHelper.SetupButton(b);
             return b;
         }
@@ -44,6 +57,7 @@ namespace VillaDelChef.UI
             var b=rim.gameObject.AddComponent<Button>();b.targetGraphic=rim;b.onClick.AddListener(click);
             Shape(rim.transform,"RimShadow",diameter/2,diameter/2,diameter-8,diameter-8,KitchenGlyph.Disc,new Color(0.2f,0.27f,0.28f));
             Shape(rim.transform,"Plate",diameter/2,diameter/2,diameter-15,diameter-15,KitchenGlyph.Disc,new Color(1,1,0.95f),new Color(0.82f,0.86f,0.78f));
+            Text(rim.transform,"PlateCross",diameter/2,diameter/2,diameter-16,diameter-16,"✕",Mathf.RoundToInt(diameter*0.48f),new Color(0.72f,0.18f,0.12f),true);
             UIFontHelper.SetupButton(b);
             return b;
         }

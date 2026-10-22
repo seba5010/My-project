@@ -148,7 +148,7 @@ Transform:
   m_GameObject: {fileID: 5671579}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.5, y: 9, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1432,7 +1432,7 @@ Transform:
   m_GameObject: {fileID: 147002740}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1446,20 +1446,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147002740}
-  m_Text: "\U0001FA91 Carpinter\xEDa\nLucas"
+  m_Text: "Carpintería\nLucas"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &147002743
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1538,7 +1538,7 @@ Transform:
   m_GameObject: {fileID: 157506446}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.5, y: 9, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1935,7 +1935,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 1.6}
+  m_Size: {x: 3.5, y: 3}
   m_EdgeRadius: 0
 --- !u!212 &201998336
 SpriteRenderer:
@@ -1986,7 +1986,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1994,7 +1994,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &211531059
@@ -3386,7 +3386,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3396,7 +3396,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1.5, y: 0.8}
   m_EdgeRadius: 0
 --- !u!212 &302683210
 SpriteRenderer:
@@ -4012,7 +4012,7 @@ Transform:
   m_GameObject: {fileID: 353555457}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4026,20 +4026,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 353555457}
-  m_Text: "\U0001F41F Pescader\xEDa\nMarina"
+  m_Text: "Pescadería\nMarina"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &353555460
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4115,7 +4115,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356753085}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4196,7 +4196,7 @@ Transform:
   m_GameObject: {fileID: 359003484}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3, y: -5, z: 0}
+  m_LocalPosition: {x: 5, y: -7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4215,7 +4215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
   furnitureData: {fileID: 11400000, guid: 110cf486840f6e842a449d12982090a7, type: 2}
-  gridPosition: {x: 18, y: 6}
+  gridPosition: {x: 20, y: 4}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -4270,7 +4270,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4280,7 +4280,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1.5, y: 0.8}
   m_EdgeRadius: 0
 --- !u!212 &359003488
 SpriteRenderer:
@@ -4446,7 +4446,7 @@ Transform:
   m_GameObject: {fileID: 362708241}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4460,20 +4460,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362708241}
-  m_Text: "\U0001F331 Huerto\nElena"
+  m_Text: "Huerto\nElena"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &362708244
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4802,7 +4802,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 1.6}
+  m_Size: {x: 3.5, y: 3}
   m_EdgeRadius: 0
 --- !u!212 &377289023
 SpriteRenderer:
@@ -4853,7 +4853,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4861,7 +4861,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &389349753
@@ -8494,6 +8494,8 @@ Transform:
   - {fileID: 359003485}
   - {fileID: 215368986}
   - {fileID: 2046498357}
+  - {fileID: 1590910897}
+  - {fileID: 1862783832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &682660148
@@ -9630,7 +9632,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 1.6}
+  m_Size: {x: 3.5, y: 3}
   m_EdgeRadius: 0
 --- !u!212 &748096002
 SpriteRenderer:
@@ -9681,7 +9683,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9689,7 +9691,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &767191661
@@ -16877,180 +16879,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1267645770}
   m_CullTransparentMesh: 1
---- !u!1 &1268743035
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1268743036}
-  - component: {fileID: 1268743039}
-  - component: {fileID: 1268743038}
-  - component: {fileID: 1268743037}
-  m_Layer: 0
-  m_Name: CraftingStation_Mesa de Amasado
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1268743036
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268743035}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11, y: -1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1338895887}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1268743037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268743035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27c71bbdf82a59046b05b2e197492dbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
-  furnitureData: {fileID: 11400000, guid: 110cf486840f6e842a449d12982090a7, type: 2}
-  gridPosition: {x: 4, y: 10}
-  rotationDegrees: 0
-  instanceID: 
-  blocksWalkability: 1
-  playerMovable: 1
-  overrideSizeX: 1
-  overrideSizeY: 1
-  stationType: 1
-  stationName: Mesa de Amasado
-  currentState: 0
-  currentRecipe: {fileID: 0}
-  currentCraftTimer: 0
-  totalCraftTime: 0
-  readyElapsed: 0
-  savedGraceSeconds: 0
-  craftStartTimestampUTC: 0
-  craftFinishTimestampUTC: 0
-  stationRenderer: {fileID: 1268743039}
-  readyIndicator: {fileID: 0}
-  activeFX: {fileID: 0}
-  outputSpawnPoint: {fileID: 0}
---- !u!61 &1268743038
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268743035}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3, y: 2}
-    newSize: {x: 3, y: 2.5}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 2, y: 2}
-  m_EdgeRadius: 0
---- !u!212 &1268743039
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268743035}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 3
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1adafe62c8f777e216ef102641fab827, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 3, y: 2.5}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
+
+
+
+
+
 --- !u!1 &1280165773
 GameObject:
   m_ObjectHideFlags: 0
@@ -17651,9 +17484,6 @@ Transform:
   - {fileID: 1357739095}
   - {fileID: 1204976565}
   - {fileID: 1391748815}
-  - {fileID: 1590910897}
-  - {fileID: 1862783832}
-  - {fileID: 1268743036}
   - {fileID: 1734043291}
   - {fileID: 109505652}
   - {fileID: 274111827}
@@ -18294,7 +18124,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 1.6}
+  m_Size: {x: 3.5, y: 3}
   m_EdgeRadius: 0
 --- !u!212 &1388109466
 SpriteRenderer:
@@ -18345,7 +18175,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -18353,7 +18183,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &1389552640
@@ -18383,7 +18213,7 @@ Transform:
   m_GameObject: {fileID: 1389552640}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18397,20 +18227,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1389552640}
-  m_Text: "\U0001F956 Panader\xEDa\nTom\xE1s"
+  m_Text: "Panadería\nTomás"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &1389552643
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18488,7 +18318,7 @@ Transform:
   m_GameObject: {fileID: 1391748814}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 0.85, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19403,7 +19233,7 @@ Transform:
   m_GameObject: {fileID: 1509243093}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19417,20 +19247,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1509243093}
-  m_Text: "\U0001F373 Cocina Pro\nAmelia"
+  m_Text: "Equipamiento\nAmelia"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &1509243096
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19506,7 +19336,7 @@ Transform:
   m_GameObject: {fileID: 1513254999}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.8, y: 3.6, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20587,11 +20417,11 @@ Transform:
   m_GameObject: {fileID: 1590910896}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11, y: 5, z: 0}
+  m_LocalPosition: {x: 5, y: -10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1338895887}
+  m_Father: {fileID: 682508662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1590910898
 MonoBehaviour:
@@ -20606,7 +20436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
   furnitureData: {fileID: 11400000, guid: 4e51c6f49cd5b1d4d87391cc48a8e210, type: 2}
-  gridPosition: {x: 4, y: 16}
+  gridPosition: {x: 20, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -20661,7 +20491,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -20671,7 +20501,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1.5, y: 0.8}
   m_EdgeRadius: 0
 --- !u!212 &1590910900
 SpriteRenderer:
@@ -23008,11 +22838,11 @@ Transform:
   m_GameObject: {fileID: 1862783831}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11, y: 2, z: 0}
+  m_LocalPosition: {x: 7, y: -10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1338895887}
+  m_Father: {fileID: 682508662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1862783833
 MonoBehaviour:
@@ -23027,7 +22857,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
   furnitureData: {fileID: 11400000, guid: 48b6793cf70e0604fa28e49c3010c1cd, type: 2}
-  gridPosition: {x: 4, y: 13}
+  gridPosition: {x: 22, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -23082,7 +22912,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -23092,7 +22922,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 1.5, y: 0.8}
   m_EdgeRadius: 0
 --- !u!212 &1862783835
 SpriteRenderer:
@@ -23181,7 +23011,7 @@ Transform:
   m_GameObject: {fileID: 1869859142}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23195,20 +23025,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1869859142}
-  m_Text: "\U0001F969 Carnicer\xEDa\nBruno"
+  m_Text: "Carnicería\nBruno"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &1869859145
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -23284,7 +23114,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1875744698}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26218,7 +26048,7 @@ Transform:
   m_GameObject: {fileID: 2110700135}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0.16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26232,20 +26062,20 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110700135}
-  m_Text: "\U0001F338 Bot\xE1nica\nSof\xEDa"
+  m_Text: "Botánica\nSofía"
   m_OffsetZ: 0
-  m_CharacterSize: 0.052
-  m_LineSpacing: 1
+  m_CharacterSize: 0.016
+  m_LineSpacing: 0.92
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 22
+  m_FontSize: 26
   m_FontStyle: 1
   m_RichText: 1
-  m_Font: {fileID: 0}
+  m_Font: {fileID: 12800000, guid: b1d26595ee0e4171a7b71796c976f59d, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287426047
+    rgba: 4279507238
 --- !u!23 &2110700138
 MeshRenderer:
   m_ObjectHideFlags: 0

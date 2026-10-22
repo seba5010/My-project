@@ -31,7 +31,8 @@ namespace VillaDelChef.EditorTools
         {
             EditorApplication.delayCall += () =>
             {
-                SetPlayModeStartSceneToBoot();
+                if (!SessionState.GetBool("VDC.KitchenStarterQA.Active", false))
+                    SetPlayModeStartSceneToBoot();
 
                 if (System.IO.File.Exists("Temp/regen_scenes_trigger.flag"))
                 {
@@ -1566,26 +1567,18 @@ namespace VillaDelChef.EditorTools
             // Delivery Counter (Service pass between dining room and kitchen, x: 15..17, y: 6)
             SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(15, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/counter_service_steel.png");
 
-            // 3. Dining Tables & Chairs - Diversified Layout
+            // 3. Dining Tables & Chairs - Mobiliario inicial humilde (table_wood + chair_wood)
             GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
             Sprite tableSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_wood.png");
             Sprite chairSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood.png");
-            Sprite tableRoundSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_round_wood.png") ?? tableSprite;
-            Sprite tableBistroSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_bistro_small.png") ?? tableSprite;
-            Sprite tableWhiteSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_dining_white.png") ?? tableSprite;
-            Sprite chairCushionSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_cushion.png") ?? chairSprite;
 
             FurnitureSO tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
             FurnitureSO chairSO = Resources.Load<FurnitureSO>("Furniture/chair_wood");
-            FurnitureSO tableRoundSO = Resources.Load<FurnitureSO>("Furniture/table_round_wood") ?? tableSO;
-            FurnitureSO tableBistroSO = Resources.Load<FurnitureSO>("Furniture/table_bistro_small") ?? tableSO;
-            FurnitureSO tableWhiteSO = Resources.Load<FurnitureSO>("Furniture/table_dining_white") ?? tableSO;
-            FurnitureSO chairCushionSO = Resources.Load<FurnitureSO>("Furniture/chair_cushion") ?? chairSO;
 
             SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 8), tableSprite, chairSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableRoundSO, chairCushionSO, new Vector2Int(18, 8), tableRoundSprite, chairCushionSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableBistroSO, chairCushionSO, new Vector2Int(10, 12), tableBistroSprite, chairCushionSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableWhiteSO, chairSO, new Vector2Int(18, 12), tableWhiteSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 8), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
 
             // 4. Exterior & Farming (Dedicated Chef's Garden in West Patio - zero wall overlap)
             GameObject exteriorRoot = new GameObject("--- EXTERIOR & FARMING ---");
@@ -1598,13 +1591,13 @@ namespace VillaDelChef.EditorTools
             SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 11), plotSprite, null);
             SpawnEditorCropPlot(exteriorRoot, plotSO, new Vector2Int(3, 14), plotSprite, null);
 
-            // Crafting Stations (Relocated to west garden boundary, leaving the entire central walkway open)
+            // Crafting Stations: integradas en la cocina interior como módulos culinarios funcionales.
             Sprite millSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Kitchen/station_mill.png");
             Sprite procSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
             Sprite doughSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(1, 14), millSprite);
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(1, 11), procSprite);
-            SpawnEditorCraftingStation(exteriorRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(1, 8), doughSprite);
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(20, 1), millSprite);
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(22, 1), procSprite);
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(20, 4), doughSprite);
 
             // Grand Restaurant Entrance (Archway, Double Swinging Doors, and Cobblestone Threshold)
             Sprite archSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/arch_restaurant_entrance.png");
@@ -1922,7 +1915,8 @@ namespace VillaDelChef.EditorTools
             sr.sortingOrder = 3;
 
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2f, 2f);
+            col.size = new Vector2(1.5f, 0.8f);
+            col.offset = new Vector2(0f, -0.3f);
 
             CraftingStation station = go.AddComponent<CraftingStation>();
             station.stationType = type;
@@ -2103,7 +2097,7 @@ namespace VillaDelChef.EditorTools
                 sr.sortingOrder = 5;
 
                 BoxCollider2D col = signGO.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(1.2f, 1.6f);
+                col.size = new Vector2(3.5f, 3.0f);
                 col.isTrigger = true;
 
                 ExpansionSign sign = signGO.AddComponent<ExpansionSign>();

@@ -437,6 +437,59 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void T14_LegacySave_AdoptsStarterLayoutAndPreservesCustomFurnitureAndJobs()
+        {
+            SaveData source = CreateRichSave(14, 777);
+            source.starterLayoutInitialized = false;
+            source.starterLayoutVersion = 0;
+            source.hasSavedFurnitureLayout = true;
+            source.placedFurniture.Clear();
+            source.placedFurniture.Add(new PlacedFurnitureData
+            {
+                furnitureID = "kitchen_worktop",
+                gridX = 21,
+                gridY = 4,
+                rotationDegrees = 90,
+                instanceID = "custom_worktop"
+            });
+            source.activeCookingStations.Clear();
+            source.activeCookingStations.Add(new CookingStationSaveEntry
+            {
+                instanceID = "custom_stove_job",
+                stationID = "stove_01",
+                gridX = 12,
+                gridY = 1,
+                currentRecipeID = "rec_humita",
+                currentTimer = 12f,
+                totalTimer = 20f,
+                isCooking = true
+            });
+            WriteSave(source);
+
+            manager.LoadOrCreateData();
+            SaveData loaded = manager.CurrentSave;
+
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, loaded.saveVersion);
+            Assert.IsTrue(loaded.starterLayoutInitialized,
+                "Una partida antigua debe marcarse inicializada para que el organizador no la reacomode.");
+            Assert.AreEqual(VillaDelChef.Building.KitchenLayoutPlan.Version, loaded.starterLayoutVersion);
+            PlacedFurnitureData custom = loaded.placedFurniture.Find(f => f.instanceID == "custom_worktop");
+            Assert.IsNotNull(custom);
+            Assert.AreEqual(21, custom.gridX);
+            Assert.AreEqual(4, custom.gridY);
+            Assert.AreEqual(90, custom.rotationDegrees);
+            Assert.AreEqual(1, loaded.activeCookingStations.Count);
+            Assert.AreEqual("rec_humita", loaded.activeCookingStations[0].currentRecipeID);
+            Assert.IsTrue(loaded.activeCookingStations[0].isCooking,
+                "La migración no debe borrar trabajos de cocina activos.");
+
+            SaveData onDisk = ReadSave();
+            Assert.IsTrue(onDisk.starterLayoutInitialized);
+            Assert.IsNotNull(onDisk.placedFurniture.Find(f => f.instanceID == "custom_worktop"));
+            Assert.AreEqual("rec_humita", onDisk.activeCookingStations[0].currentRecipeID);
+        }
+
+        [Test]
         public void T13_SaveSchema_DoesNotPersistRuntimeServiceTickets()
         {
             string json = JsonUtility.ToJson(CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 666));

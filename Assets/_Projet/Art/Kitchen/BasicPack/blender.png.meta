@@ -3,16 +3,16 @@ guid: 162fd9ac0d6a59aaa164c97052b4c7f8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 5054619317170096111
     second: blender_front
   - first:
-      213: 21300002
+      213: -7731197242305152296
     second: blender_back
   - first:
-      213: 21300004
+      213: 1983042485811276679
     second: blender_right
   - first:
-      213: 21300006
+      213: -3727361116131988075
     second: blender_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: fe740ca0d7d95264afa9cbda5796a250
-      internalID: 21300000
+      internalID: 5054619317170096111
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8dafbebd11545b49a72e8e555cec2d85
-      internalID: 21300002
+      internalID: -7731197242305152296
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 78be94d52ae258b1a6b6f2572272cc1d
-      internalID: 21300004
+      internalID: 1983042485811276679
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 59d695330d0c54cc899f82cb93e54810
-      internalID: 21300006
+      internalID: -3727361116131988075
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      blender_back: 21300002
-      blender_front: 21300000
-      blender_left: 21300006
-      blender_right: 21300004
+      blender_back: -7731197242305152296
+      blender_front: 5054619317170096111
+      blender_left: -3727361116131988075
+      blender_right: 1983042485811276679
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

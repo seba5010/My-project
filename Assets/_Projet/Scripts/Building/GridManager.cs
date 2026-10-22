@@ -21,6 +21,7 @@ namespace VillaDelChef.Building
         public int y;
         public bool isWalkable = true;
         public bool isUnlocked = true;
+        public bool isStaticObstacle = false;
         public ZoneType zone = ZoneType.Dining;
         public GridObject occupyingObject = null;
 
@@ -44,6 +45,14 @@ namespace VillaDelChef.Building
         public int gridHeight = 24;
         public float cellSize = 1f;
         public Vector2 gridOrigin = new Vector2(-16f, -12f);
+
+        [Header("Restaurant Rooms (grid cells, editable data)")]
+        [Tooltip("Interior de la cocina. No debe incluir la calle ni el comedor.")]
+        public RectInt kitchenBounds = new RectInt(8, 1, 16, 6);
+        [Tooltip("Interior del comedor. La separación puede redefinirse sin tocar código.")]
+        public RectInt diningBounds = new RectInt(8, 7, 16, 9);
+        [Tooltip("Filas de la plaza/paseo comercial.")]
+        public RectInt marketBounds = new RectInt(0, 19, 32, 5);
 
         [Header("Visual Debug")]
         public bool showDebugGrid = false;
@@ -75,67 +84,95 @@ namespace VillaDelChef.Building
             {
                 for (int y = 0; y < gridHeight; y++)
                 {
-                    ZoneType zone = ZoneType.Dining;
-                    // Bottom 7 rows = Kitchen (0..6)
-                    if (y < 7)
-                    {
-                        zone = ZoneType.Kitchen;
-                    }
-                    // Rows 19..23 = Market (public promenade for NPC shops, unlocked & accessible)
-                    else if (y >= 19)
-                    {
-                        zone = ZoneType.Market;
-                    }
-                    // Rows 16..18 = Exterior / Farming / Expansions
-                    else if (y >= 16)
-                    {
-                        zone = ZoneType.Exterior;
-                    }
-
-                    cells[x, y] = new GridCell(x, y, zone);
+                    cells[x, y] = new GridCell(x, y, ResolveDefaultZone(x, y));
                 }
             }
 
             RegisterWallObstacles();
         }
 
+        /// <summary>
+        /// Clasificación base de una celda según los límites serializados de cada sala.
+        /// La calle y todo lo que queda fuera del comedor/cocina es Exterior, nunca Kitchen.
+        /// </summary>
+        public ZoneType ResolveDefaultZone(int x, int y)
+        {
+            if (kitchenBounds.Contains(new Vector2Int(x, y))) return ZoneType.Kitchen;
+            if (diningBounds.Contains(new Vector2Int(x, y))) return ZoneType.Dining;
+            if (marketBounds.Contains(new Vector2Int(x, y))) return ZoneType.Market;
+            return ZoneType.Exterior;
+        }
+
+        public bool IsInsideKitchen(int x, int y) => kitchenBounds.Contains(new Vector2Int(x, y));
+        public bool IsInsideKitchen(Vector2Int position) => IsInsideKitchen(position.x, position.y);
+        public bool IsInsideDining(int x, int y) => diningBounds.Contains(new Vector2Int(x, y));
+
+        /// <summary>
+        /// Redefine los límites de cocina/comedor sin tocar código. Se usa para expansiones
+        /// y para cualquier herramienta de zonificación que se añada en el futuro.
+        /// </summary>
+        public void SetRoomBounds(RectInt newKitchenBounds, RectInt newDiningBounds, bool reclassify = true)
+        {
+            RectInt previousKitchen = kitchenBounds;
+            RectInt previousDining = diningBounds;
+            kitchenBounds = newKitchenBounds;
+            diningBounds = newDiningBounds;
+            if (reclassify) ReclassifyRoomCells(previousKitchen, previousDining);
+            Debug.Log($"[GridManager] Límites de sala actualizados. Cocina={kitchenBounds}, Comedor={diningBounds}");
+        }
+
+        private void ReclassifyRoomCells(RectInt previousKitchen, RectInt previousDining)
+        {
+            if (cells == null) return;
+            for (int x = 0; x < gridWidth; x++)
+            {
+                for (int y = 0; y < gridHeight; y++)
+                {
+                    bool affected = kitchenBounds.Contains(new Vector2Int(x, y))
+                        || diningBounds.Contains(new Vector2Int(x, y))
+                        || previousKitchen.Contains(new Vector2Int(x, y))
+                        || previousDining.Contains(new Vector2Int(x, y));
+                    if (!affected) continue;
+
+                    ZoneType current = cells[x, y].zone;
+                    if (current != ZoneType.Kitchen && current != ZoneType.Dining) continue;
+
+                    cells[x, y].zone = ResolveDefaultZone(x, y);
+                }
+            }
+        }
+
         public void RegisterWallObstacles()
         {
             // Muro izquierdo: (7, 1..15)
-            for (int y = 1; y <= 15; y++)
-            {
-                if (IsInsideGrid(7, y)) cells[7, y].isWalkable = false;
-            }
+            for (int y = 1; y <= 15; y++) BlockStaticWall(7, y);
 
             // Muro derecho: (24, 1..15)
-            for (int y = 1; y <= 15; y++)
-            {
-                if (IsInsideGrid(24, y)) cells[24, y].isWalkable = false;
-            }
+            for (int y = 1; y <= 15; y++) BlockStaticWall(24, y);
 
             // Muro inferior: (7..24, 0)
-            for (int x = 7; x <= 24; x++)
-            {
-                if (IsInsideGrid(x, 0)) cells[x, 0].isWalkable = false;
-            }
+            for (int x = 7; x <= 24; x++) BlockStaticWall(x, 0);
 
             // Muro superior izquierdo: (7..13, 16)
-            for (int x = 7; x <= 13; x++)
-            {
-                if (IsInsideGrid(x, 16)) cells[x, 16].isWalkable = false;
-            }
+            for (int x = 7; x <= 13; x++) BlockStaticWall(x, 16);
 
             // Muro superior derecho: (18..24, 16)
-            for (int x = 18; x <= 24; x++)
-            {
-                if (IsInsideGrid(x, 16)) cells[x, 16].isWalkable = false;
-            }
+            for (int x = 18; x <= 24; x++) BlockStaticWall(x, 16);
 
             // Vano de puerta principal: (14..17, 16) siempre transitable
             for (int x = 14; x <= 17; x++)
             {
-                if (IsInsideGrid(x, 16)) cells[x, 16].isWalkable = true;
+                if (!IsInsideGrid(x, 16)) continue;
+                cells[x, 16].isStaticObstacle = false;
+                cells[x, 16].isWalkable = true;
             }
+        }
+
+        private void BlockStaticWall(int x, int y)
+        {
+            if (!IsInsideGrid(x, y)) return;
+            cells[x, y].isStaticObstacle = true;
+            cells[x, y].isWalkable = false;
         }
 
         public Vector2Int WorldToGrid(Vector3 worldPos)
@@ -196,7 +233,8 @@ namespace VillaDelChef.Building
                     if (IsInsideGrid(x, y))
                     {
                         cells[x, y].occupyingObject = obj;
-                        cells[x, y].isWalkable = !blocksWalkability;
+                        if (!cells[x, y].isStaticObstacle)
+                            cells[x, y].isWalkable = !blocksWalkability;
                     }
                 }
             }
@@ -214,7 +252,7 @@ namespace VillaDelChef.Building
                         if (expectedObj == null || cells[x, y].occupyingObject == expectedObj)
                         {
                             cells[x, y].occupyingObject = null;
-                            cells[x, y].isWalkable = true;
+                            cells[x, y].isWalkable = !cells[x, y].isStaticObstacle;
                         }
                     }
                 }

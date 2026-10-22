@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: chef_knife
   toolName: Cuchillo de chef
   displayOnWorkSurface: 0
-  front: {fileID: 21300000, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
-  back: {fileID: 21300002, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
-  right: {fileID: 21300004, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
-  left: {fileID: 21300006, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
+  front: {fileID: -3218557787038047595, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
+  back: {fileID: 7720677006545092488, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
+  right: {fileID: -3781383674906815766, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}
+  left: {fileID: -4042693631447428517, guid: 38686c9fef87516d882fb45abdd49a41, type: 3}

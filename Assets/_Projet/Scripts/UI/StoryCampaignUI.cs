@@ -411,10 +411,9 @@ namespace VillaDelChef.UI
         public static Vector2 CalculateResponsivePanelSize(Vector2 availableSize)
         {
             const float margin = 24f;
-            bool portrait = availableSize.y > availableSize.x;
             return new Vector2(
-                Mathf.Max(1f, Mathf.Min(portrait ? 600f : 1080f, availableSize.x - margin)),
-                Mathf.Max(1f, Mathf.Min(portrait ? 800f : 760f, availableSize.y - margin)));
+                Mathf.Max(1f, Mathf.Min(600f, availableSize.x - margin)),
+                Mathf.Max(1f, Mathf.Min(800f, availableSize.y - margin)));
         }
 
         /// <summary>

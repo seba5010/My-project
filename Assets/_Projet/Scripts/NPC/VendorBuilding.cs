@@ -86,13 +86,13 @@ namespace VillaDelChef.NPC
                     string specialist = (npcData != null) ? npcData.npcName : "";
                     if (unlocked)
                     {
-                        tm.text = $"{shortTitle}\n{specialist}";
-                        tm.color = new Color(1f, 0.93f, 0.55f);
+                        tm.text = string.IsNullOrEmpty(specialist) ? shortTitle : $"{shortTitle}\n{specialist}";
+                        tm.color = new Color(0.25f, 0.15f, 0.08f, 1f);
                     }
                     else
                     {
-                        tm.text = $"🔒 {shortTitle}\n[Nivel {unlockLevelRequirement}]";
-                        tm.color = new Color(0.85f, 0.85f, 0.85f, 0.85f);
+                        tm.text = $"{shortTitle}\n[Nivel {unlockLevelRequirement}]";
+                        tm.color = new Color(0.55f, 0.30f, 0.20f, 0.85f);
                     }
                 }
             }
@@ -100,14 +100,15 @@ namespace VillaDelChef.NPC
 
         private string GetShortCategoryTitle()
         {
-            if (shopID.Contains("condimento") || shopID.Contains("amaro")) return "🌿 Especias";
-            if (shopID.Contains("bruno")) return "🥩 Carnicería";
-            if (shopID.Contains("elena")) return "🍅 Verdulería";
-            if (shopID.Contains("tomas")) return "🥖 Panadería";
-            if (shopID.Contains("lucas") || shopID.Contains("marina")) return "🐟 Pescadería";
-            if (shopID.Contains("sofia")) return "🧀 Quesería";
-            if (shopID.Contains("amelia")) return "🍳 Bazar";
-            return "🏪 Puesto";
+            if (shopID.Contains("condimento") || shopID.Contains("amaro")) return "Especias";
+            if (shopID.Contains("bruno")) return "Carnicería";
+            if (shopID.Contains("elena")) return "Huerto";
+            if (shopID.Contains("tomas")) return "Panadería";
+            if (shopID.Contains("lucas")) return "Carpintería";
+            if (shopID.Contains("marina")) return "Pescadería";
+            if (shopID.Contains("sofia")) return "Botánica";
+            if (shopID.Contains("amelia")) return "Equipamiento";
+            return "Puesto";
         }
 
         public void Interact()
@@ -214,14 +215,16 @@ namespace VillaDelChef.NPC
 
             floatingSign = new GameObject("Sign_Indicator");
             floatingSign.transform.SetParent(transform, false);
-            floatingSign.transform.localPosition = new Vector3(0f, 5.25f, 0f);
+            floatingSign.transform.localPosition = new Vector3(0f, 1.85f, 0f);
+            floatingSign.transform.localScale = Vector3.one;
 
-            // Wooden sign board graphic
+            // Wooden sign board graphic (Cartel casero de madera artesanal)
             Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood");
 #if UNITY_EDITOR
             if (signBoardSprite == null)
             {
-                signBoardSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/sign_stall_wood.png");
+                signBoardSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/sign_stall_wood.png")
+                               ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/sign_wooden_rustic.png");
             }
 #endif
             if (signBoardSprite != null)
@@ -229,24 +232,34 @@ namespace VillaDelChef.NPC
                 SpriteRenderer signSR = floatingSign.AddComponent<SpriteRenderer>();
                 signSR.sprite = signBoardSprite;
                 signSR.sortingOrder = 24;
-                floatingSign.transform.localScale = new Vector3(0.65f, 0.55f, 1f);
             }
 
             // Text on top of the wooden board
             GameObject textChild = new GameObject("SignText");
             textChild.transform.SetParent(floatingSign.transform, false);
-            textChild.transform.localPosition = new Vector3(0f, -0.05f, 0f);
+            textChild.transform.localPosition = new Vector3(0f, 0.16f, -0.02f);
 
             TextMesh tm = textChild.AddComponent<TextMesh>();
-            tm.characterSize = 0.052f;
-            tm.fontSize = 22;
+            Font cozyFont = UIFontHelper.GetCozyFont();
+            if (cozyFont != null)
+            {
+                tm.font = cozyFont;
+            }
+            tm.fontSize = 26;
+            tm.characterSize = 0.016f; // Calibrado exactamente para el área interior de placa de 44x16 px
             tm.fontStyle = FontStyle.Bold;
             tm.alignment = TextAlignment.Center;
             tm.anchor = TextAnchor.MiddleCenter;
-            tm.color = new Color(1f, 0.93f, 0.55f);
+            tm.lineSpacing = 0.92f;
+            tm.color = new Color(0.25f, 0.15f, 0.08f, 1f);
 
             MeshRenderer mr = textChild.GetComponent<MeshRenderer>();
+            if (cozyFont != null && cozyFont.material != null)
+            {
+                mr.material = cozyFont.material;
+            }
             mr.sortingOrder = 25;
+            signTextMesh = tm;
         }
 
 

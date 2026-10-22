@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { spawn } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
 import { createInterface } from "node:readline";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -21,7 +21,12 @@ const semanticActions = [
   "focus_object", "click_ui", "click_screen", "load_scene", "wait",
   "trigger_frenzy", "end_frenzy", "show_tutorial", "hide_tutorial",
   "open_cooking_station", "close_cooking_station", "audit_phone_scroll",
-  "prepare_build_ghost", "rotate_build_selection", "close_overlays"
+  "prepare_build_ghost", "rotate_build_selection", "close_overlays",
+  "audit_17_landmarks", "audit_day_night_transition", "audit_street_lamps",
+  "seed_pedestrians", "audit_pepper_tree", "audit_phone_clock_sync",
+  "audit_market_purchase", "audit_character_shadows", "audit_cardinal_walk",
+  "audit_full_customer_cycle", "hire_canonical_helper", "audit_build_ghost_scale",
+  "audit_2d_rotation_quaternion", "audit_table_chairs_auto_facing", "audit_crop_garden_layout"
 ];
 
 const tools = [
@@ -242,6 +247,13 @@ async function callTool(name, args) {
         };
       }
       case "stop_game_session": {
+        if (!isUnityProcessRunning()) {
+          return textResult({ ok: true, message: "Unity no esta ejecutandose." }, false);
+        }
+        const heartbeat = await readJsonIfExists(heartbeatPath);
+        if (!isProjectHeartbeat(heartbeat, 10_000)) {
+          return textResult({ ok: true, message: "Puente inactivo." }, false);
+        }
         const response = await sendCommand({ action: "stop_session" }, 20_000);
         return textResult(response, !response.ok);
       }
@@ -265,6 +277,18 @@ async function callTool(name, args) {
   }
 }
 
+function isUnityProcessRunning() {
+  if (process.platform === "win32") {
+    try {
+      const out = execSync('tasklist /FI "IMAGENAME eq Unity.exe" /NH', { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+      return out.toLowerCase().includes("unity.exe");
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 async function sendCommand(command, timeoutMs) {
   await ensureDirectories();
   const id = crypto.randomUUID();
@@ -284,15 +308,20 @@ async function sendCommand(command, timeoutMs) {
     }
     await delay(100);
   }
+  await fs.rm(requestPath, { force: true }).catch(() => {});
   throw new Error(`Unity no respondio a '${command.action}' en ${Math.round(timeoutMs / 1000)} segundos.`);
 }
 
 async function ensureEditor(launchIfNeeded) {
   const heartbeat = await readJsonIfExists(heartbeatPath);
   const lockPath = path.join(projectRoot, "Temp", "UnityLockfile");
-  if (isProjectHeartbeat(heartbeat, 10_000) && await exists(lockPath)) return;
+  const running = isUnityProcessRunning();
+  if (await exists(lockPath) && !running) {
+    await fs.unlink(lockPath).catch(() => {});
+  }
+  if (isProjectHeartbeat(heartbeat, 10_000) && await exists(lockPath) && running) return;
 
-  if (await exists(lockPath)) {
+  if (await exists(lockPath) && running) {
     await waitForHeartbeat(120_000);
     return;
   }

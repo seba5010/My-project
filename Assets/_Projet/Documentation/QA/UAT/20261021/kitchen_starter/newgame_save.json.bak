@@ -1,0 +1,1214 @@
+{
+    "saveVersion": 15,
+    "kitchenToolsOwned": [
+        "baking_set",
+        "chef_knife",
+        "colander",
+        "cutting_board",
+        "frying_pan",
+        "grater_peeler",
+        "hand_whisk",
+        "kitchen_scale",
+        "ladle",
+        "lidded_pot",
+        "measuring_set",
+        "mixing_bowls",
+        "rolling_pin",
+        "spatula_spoon",
+        "tongs"
+    ],
+    "kitchenToolUses": [],
+    "kitchenWasteCount": 0,
+    "coins": 345,
+    "experience": 0,
+    "level": 1,
+    "reputation": 10,
+    "currentDay": 1,
+    "dayTimeSeconds": 337.5,
+    "gameTimeMinutes": 540,
+    "gameDay": 1,
+    "dailyMenuSpecialRecipeIDs": [
+        "rec_pan_amasado",
+        "rec_hallulla"
+    ],
+    "hasStartedGame": false,
+    "starterItemsGranted": true,
+    "playerName": "",
+    "selectedPlayerCharacterID": "alex",
+    "selectedChefOutfit": 1,
+    "playerCharacterLocked": false,
+    "prologueCompleted": false,
+    "prologueStep": 0,
+    "selectedHelperCharacterID": "",
+    "helperChefOutfit": 2,
+    "helperIntroTriggered": false,
+    "helperSelectionSkipped": false,
+    "customersServedTotal": 0,
+    "restaurantOpen": false,
+    "merchantRelationships": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "merchantStoryChapters": [
+        {
+            "key": "elena",
+            "value": 0
+        },
+        {
+            "key": "bruno",
+            "value": 0
+        },
+        {
+            "key": "tomas",
+            "value": 0
+        },
+        {
+            "key": "marina",
+            "value": 0
+        },
+        {
+            "key": "amelia",
+            "value": 0
+        },
+        {
+            "key": "lucas",
+            "value": 0
+        },
+        {
+            "key": "sofia",
+            "value": 0
+        }
+    ],
+    "playerAttitude": 0,
+    "inventory": [
+        {
+            "itemID": "ing_meat",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_bread",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_cheese",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_strawberry",
+            "amount": 5
+        },
+        {
+            "itemID": "ing_potato",
+            "amount": 5
+        }
+    ],
+    "phoneShopOrders": [],
+    "phoneChatMessages": [],
+    "phoneCartItems": [],
+    "coldStorageInventory": [],
+    "storedPreparedDishes": [],
+    "perishableTrackers": [],
+    "unlockedRecipes": [
+        "prep_asar_ing_carne_cerdo",
+        "prep_asar_ing_carne_pollo",
+        "prep_asar_ing_carne_vacuno",
+        "prep_asar_ing_cebolla",
+        "prep_asar_ing_choclo",
+        "prep_asar_ing_choclo_lavado",
+        "prep_asar_ing_meat",
+        "prep_asar_ing_potato",
+        "prep_asar_ing_salmon",
+        "prep_asar_ing_vienesa",
+        "prep_cocer_ing_carne_cerdo",
+        "prep_cocer_ing_carne_pollo",
+        "prep_cocer_ing_carne_vacuno",
+        "prep_cocer_ing_choclo",
+        "prep_cocer_ing_choclo_lavado",
+        "prep_cocer_ing_egg",
+        "prep_cocer_ing_meat",
+        "prep_cocer_ing_potato",
+        "prep_cocer_ing_salmon",
+        "prep_cocer_ing_vienesa",
+        "prep_elaborar_craft_caldo",
+        "prep_elaborar_craft_pino",
+        "prep_freir_ing_carne_cerdo",
+        "prep_freir_ing_carne_pollo",
+        "prep_freir_ing_carne_vacuno",
+        "prep_freir_ing_cebolla",
+        "prep_freir_ing_egg",
+        "prep_freir_ing_meat",
+        "prep_freir_ing_potato",
+        "prep_freir_ing_salmon",
+        "prep_freir_ing_vienesa",
+        "rec_apple_pie",
+        "rec_bebida_frutilla",
+        "rec_bebida_mandarina",
+        "rec_bebida_manzana",
+        "rec_burger",
+        "rec_cafe",
+        "rec_completo_italiano",
+        "rec_ensalada_chilena",
+        "rec_fries",
+        "rec_hallulla",
+        "rec_hotdog",
+        "rec_lemon_pie",
+        "rec_pan_amasado",
+        "rec_pebre",
+        "rec_pizza",
+        "rec_queque_chocolate",
+        "rec_ramen",
+        "rec_steak",
+        "rec_strawberry_cake",
+        "rec_sushi",
+        "rec_tacos",
+        "rec_te",
+        "rec_tostadas",
+        "rec_waffle"
+    ],
+    "hasSavedFurnitureLayout": true,
+    "starterLayoutInitialized": true,
+    "starterLayoutVersion": 1,
+    "placedFurniture": [
+        {
+            "furnitureID": "station_horno",
+            "gridX": 14,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "20090357b0b7498aaa069fa081469d99",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "grill_01",
+            "gridX": 16,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "6f15d3ce27034ec4b3d20579a164bea1",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "stove_01",
+            "gridX": 12,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "ca9f7d0d0fdb419ea2542a0db7ddc30b",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_refrigerador",
+            "gridX": 8,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "27ae0c1f8488416bb2fcb187682e16a6",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_fregadero",
+            "gridX": 10,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "d20805d738f74ff3a34e7b9d0977bc53",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "counter_delivery",
+            "gridX": 14,
+            "gridY": 6,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "fa32dab8b74a40e6923d42b277ef9854",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_wood",
+            "gridX": 10,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "f4f8638faa3f46a5a50614725e86e991",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 9,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "21dced481a8e4a79beae2f0ebbf34f84",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 12,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "6605e6efe30443f198b70c85c9c6899a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_round_wood",
+            "gridX": 18,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "b8e5162f8b624b14be1edcee2c1c2ce6",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 17,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "61548f01be2e4a1c8ebc67d54f7f1b3e",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 20,
+            "gridY": 12,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "ee907b766866428f9f40a52d86cc0511",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_bistro_small",
+            "gridX": 10,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "27ab96442e5847e2977eec0bf3c47f71",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 9,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "dc3be50a72174d5c8029a34db677a1c7",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 12,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "afde6d69c82247a99e752dc29bf6b2f6",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "table_dining_white",
+            "gridX": 18,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "f9b8984a486644d0bfe971a5a020ae43",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 17,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "0fb5ef32dd124591b666ef3d0cf1c79f",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "chair_wood",
+            "gridX": 20,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "f1da4971a55244258219c16be1c4dca3",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 3,
+            "gridY": 14,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "300d4afa8def400088172949b2800eaa",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 3,
+            "gridY": 8,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "39a72501f20645c1a6b32079d1296bc7",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "crop_plot",
+            "gridX": 3,
+            "gridY": 11,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "ba920c69f9b84cf88cd449ade9333e34",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_molino",
+            "gridX": 4,
+            "gridY": 16,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "5c963f09bf5341d4a66da3c898bdb08a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_procesador",
+            "gridX": 4,
+            "gridY": 13,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "9ff754c625d54560bbf48aa784aa5e0e",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_mesaamasado",
+            "gridX": 4,
+            "gridY": 10,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "1852b803b39a4379bb2c2310dd07ce4c",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 18,
+            "gridY": 1,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "1db490f1925f48cf8b894f93f63548df",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 13,
+            "gridY": 4,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "85361bbbe33546858704d963ed48594d",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "station_batidora",
+            "gridX": 13,
+            "gridY": 4,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "8fa6d58aa34e4646b595afda5d1a3f25",
+            "surfaceHostID": "85361bbbe33546858704d963ed48594d",
+            "surfaceSlot": 0
+        },
+        {
+            "furnitureID": "station_juguera",
+            "gridX": 13,
+            "gridY": 4,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "485b0b64807d4a4ea5da38d976065bed",
+            "surfaceHostID": "85361bbbe33546858704d963ed48594d",
+            "surfaceSlot": 1
+        },
+        {
+            "furnitureID": "kitchen_worktop",
+            "gridX": 20,
+            "gridY": 4,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "488958601db8458da4bdcdcd5bc467fd",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "floor_wood_oak",
+            "gridX": 12,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "2fa1789e80e240bea935a418a965c77c",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "furnitureID": "wall_kitchen_partition",
+            "gridX": 22,
+            "gridY": 5,
+            "rotationDegrees": 0,
+            "isDirty": false,
+            "instanceID": "097ae9dfb2a54f8f959f1d9c3352d99a",
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        }
+    ],
+    "pendingFurnitureToPlace": [],
+    "activeCookingStations": [],
+    "deliveryCounterDishes": [],
+    "kitchenCarriedDishes": [],
+    "recipeMastery": [],
+    "cropPlots": [
+        {
+            "plotIndex": 0,
+            "gridX": 3,
+            "gridY": 14,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 1,
+            "gridX": 3,
+            "gridY": 8,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        },
+        {
+            "plotIndex": 2,
+            "gridX": 3,
+            "gridY": 11,
+            "cropID": "",
+            "plantTimestampSeconds": 0,
+            "isPlanted": false,
+            "isFertilized": false
+        }
+    ],
+    "quests": [
+        {
+            "questID": "quest_amelia_kitchen",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_bake_pizzas",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_bruno_grill",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_earn_coins",
+            "currentProgress": 200,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_elena_garden",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_harvest_strawberries",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_lucas_terrace",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_marina_salmon",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_serve_burgers",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_sofia_prestige",
+            "currentProgress": 200,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        },
+        {
+            "questID": "quest_tomas_flour",
+            "currentProgress": 0,
+            "isCompleted": false,
+            "merchantID": "",
+            "relationshipChange": 0,
+            "merchantArcProgress": 0,
+            "isAccepted": true
+        }
+    ],
+    "vendors": [
+        {
+            "vendorID": "vendor_amelia",
+            "nextRestockTimestampSeconds": 1792618645,
+            "stock": [
+                {
+                    "itemID": "station_cocina",
+                    "currentStock": 2
+                },
+                {
+                    "itemID": "station_parrilla",
+                    "currentStock": 2
+                },
+                {
+                    "itemID": "station_horno",
+                    "currentStock": 1
+                },
+                {
+                    "itemID": "station_horno_industrial",
+                    "currentStock": 1
+                },
+                {
+                    "itemID": "station_microondas",
+                    "currentStock": 2
+                },
+                {
+                    "itemID": "station_congelador",
+                    "currentStock": 1
+                },
+                {
+                    "itemID": "station_freidora",
+                    "currentStock": 2
+                },
+                {
+                    "itemID": "station_refrigerador",
+                    "currentStock": 2
+                },
+                {
+                    "itemID": "station_fregadero",
+                    "currentStock": 2
+                }
+            ]
+        },
+        {
+            "vendorID": "vendor_elena",
+            "nextRestockTimestampSeconds": 1792618526,
+            "stock": [
+                {
+                    "itemID": "ing_strawberry",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_lemon",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_watermelon",
+                    "currentStock": 10
+                },
+                {
+                    "itemID": "ing_apple",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_potato",
+                    "currentStock": 20
+                },
+                {
+                    "itemID": "ing_banana",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_blueberry",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_lettuce",
+                    "currentStock": 25
+                }
+            ]
+        },
+        {
+            "vendorID": "vendor_marina",
+            "nextRestockTimestampSeconds": 1792618526,
+            "stock": [
+                {
+                    "itemID": "ing_salmon",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_nori",
+                    "currentStock": 20
+                }
+            ]
+        },
+        {
+            "vendorID": "vendor_sofia",
+            "nextRestockTimestampSeconds": 1792618646,
+            "stock": [
+                {
+                    "itemID": "crop_plot",
+                    "currentStock": 5
+                }
+            ]
+        },
+        {
+            "vendorID": "vendor_bruno",
+            "nextRestockTimestampSeconds": 1792618526,
+            "stock": [
+                {
+                    "itemID": "ing_carne_vacuno",
+                    "currentStock": 20
+                },
+                {
+                    "itemID": "ing_carne_cerdo",
+                    "currentStock": 20
+                },
+                {
+                    "itemID": "ing_carne_pollo",
+                    "currentStock": 20
+                },
+                {
+                    "itemID": "ing_meat",
+                    "currentStock": 20
+                },
+                {
+                    "itemID": "ing_vienesa",
+                    "currentStock": 25
+                },
+                {
+                    "itemID": "ing_bacon",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_egg",
+                    "currentStock": 30
+                }
+            ]
+        },
+        {
+            "vendorID": "vendor_tomas",
+            "nextRestockTimestampSeconds": 1792618526,
+            "stock": [
+                {
+                    "itemID": "ing_bread",
+                    "currentStock": 25
+                },
+                {
+                    "itemID": "ing_cheese",
+                    "currentStock": 20
+                },
+                {
+                    "itemID": "ing_leche",
+                    "currentStock": 25
+                },
+                {
+                    "itemID": "ing_arroz",
+                    "currentStock": 30
+                },
+                {
+                    "itemID": "ing_flour",
+                    "currentStock": 30
+                },
+                {
+                    "itemID": "ing_polvo_hornear",
+                    "currentStock": 25
+                },
+                {
+                    "itemID": "ing_levadura",
+                    "currentStock": 25
+                },
+                {
+                    "itemID": "ing_chocolate",
+                    "currentStock": 15
+                },
+                {
+                    "itemID": "ing_walnut",
+                    "currentStock": 15
+                }
+            ]
+        },
+        {
+            "vendorID": "vendor_lucas",
+            "nextRestockTimestampSeconds": 1792618647,
+            "stock": [
+                {
+                    "itemID": "table_wood",
+                    "currentStock": 5
+                },
+                {
+                    "itemID": "chair_wood",
+                    "currentStock": 10
+                },
+                {
+                    "itemID": "counter_delivery",
+                    "currentStock": 2
+                }
+            ]
+        }
+    ],
+    "applianceJobs": [],
+    "craftingStations": [
+        {
+            "instanceID": "5c963f09bf5341d4a66da3c898bdb08a",
+            "stationID": "craft_station_0",
+            "stationType": "Molino",
+            "totalDuration": 0.0,
+            "gridX": 4,
+            "gridY": 16,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "9ff754c625d54560bbf48aa784aa5e0e",
+            "stationID": "craft_station_1",
+            "stationType": "Procesador",
+            "totalDuration": 0.0,
+            "gridX": 4,
+            "gridY": 13,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "1852b803b39a4379bb2c2310dd07ce4c",
+            "stationID": "craft_station_2",
+            "stationType": "MesaAmasado",
+            "totalDuration": 0.0,
+            "gridX": 4,
+            "gridY": 10,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "8fa6d58aa34e4646b595afda5d1a3f25",
+            "stationID": "craft_station_3",
+            "stationType": "Batidora",
+            "totalDuration": 0.0,
+            "gridX": 13,
+            "gridY": 4,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        },
+        {
+            "instanceID": "485b0b64807d4a4ea5da38d976065bed",
+            "stationID": "craft_station_4",
+            "stationType": "Juguera",
+            "totalDuration": 0.0,
+            "gridX": 13,
+            "gridY": 4,
+            "currentCraftID": "",
+            "remainingTime": 0.0,
+            "isReadyToCollect": false,
+            "isBurnt": false,
+            "readyElapsed": 0.0,
+            "collectionGraceSeconds": 60.0,
+            "craftFinishTimestampSeconds": 0,
+            "craftStartTimestampSeconds": 0
+        }
+    ],
+    "unlockedExpansions": [],
+    "currentSeason": "",
+    "seasonProgress": 0.0,
+    "dayOfSeason": 0,
+    "tutorialCompleted": false,
+    "tutorialStep": 0,
+    "lastSaveTimestampSeconds": 1792618348,
+    "targetFrameRate": 60,
+    "musicVolume": 1.0,
+    "sfxVolume": 1.0,
+    "storyEpisodes": [],
+    "storyServiceSchemaVersion": 1,
+    "unlockedMiracles": [],
+    "miraclePoints": 0,
+    "regularCustomers": [],
+    "chefSpecialState": {
+        "selectedRecipeId": "",
+        "selectionDay": 0,
+        "autoHighlightedRecipeIds": []
+    },
+    "miseEnPlacePlan": {
+        "planGeneratedDay": 0,
+        "shiftStartMinutes": 540,
+        "shiftEndMinutes": 1380,
+        "targetRecipeIds": [],
+        "preparableStages": [],
+        "requiredIngredients": [],
+        "missingIngredients": [],
+        "assignedWorkerId": ""
+    },
+    "notebookPages": [],
+    "reviews": [],
+    "villageMessages": [],
+    "restaurantIdentity": {
+        "dominantStyle": 4,
+        "metrics": [],
+        "title": "Casona Gastronómica de Vicuña",
+        "unlockedDecorIds": []
+    },
+    "workerPolicies": [],
+    "workerBlockReasons": [],
+    "communityShiftCountDay": 0,
+    "communityShiftServedToday": 0,
+    "communityShiftCompletedDay": 0,
+    "radioHeadlines": [],
+    "radioNotifiedFlags": [],
+    "albumPostals": [],
+    "albumNotifiedFlags": [],
+    "calificacionesCliente": [],
+    "categoriasDecoracion": [],
+    "definicionesLogros": [
+        {
+            "nombreLogro": "Cocinero Novato",
+            "descripcionLogro": "Servir 10 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 10,
+            "desbloqueado": false,
+            "recompensaOro": 50,
+            "recompensaXP": 25
+        },
+        {
+            "nombreLogro": "Cocinero Experto",
+            "descripcionLogro": "Servir 50 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 50,
+            "desbloqueado": false,
+            "recompensaOro": 200,
+            "recompensaXP": 100
+        },
+        {
+            "nombreLogro": "Maestro Chef",
+            "descripcionLogro": "Servir 100 platos",
+            "tipoLogro": 0,
+            "progresoActual": 0,
+            "progresoRequerido": 100,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Repartidor de Sabores",
+            "descripcionLogro": "Cocinar 5 recetas diferentes",
+            "tipoLogro": 1,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreLogro": "Gourmet",
+            "descripcionLogro": "Cocinar 20 recetas diferentes",
+            "tipoLogro": 1,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 300,
+            "recompensaXP": 150
+        },
+        {
+            "nombreLogro": "Amable Anfitrión",
+            "descripcionLogro": "Atender 20 clientes",
+            "tipoLogro": 2,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Emprendedor",
+            "descripcionLogro": "Atender 100 clientes",
+            "tipoLogro": 2,
+            "progresoActual": 0,
+            "progresoRequerido": 100,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Principiante Empresario",
+            "descripcionLogro": "Ganar 1,000 oro",
+            "tipoLogro": 3,
+            "progresoActual": 0,
+            "progresoRequerido": 1000,
+            "desbloqueado": false,
+            "recompensaOro": 0,
+            "recompensaXP": 100
+        },
+        {
+            "nombreLogro": "Millonario",
+            "descripcionLogro": "Ganar 10,000 oro",
+            "tipoLogro": 3,
+            "progresoActual": 0,
+            "progresoRequerido": 10000,
+            "desbloqueado": false,
+            "recompensaOro": 0,
+            "recompensaXP": 500
+        },
+        {
+            "nombreLogro": "Nivel 5",
+            "descripcionLogro": "Alcanzar el nivel 5",
+            "tipoLogro": 4,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Nivel 25",
+            "descripcionLogro": "Alcanzar el nivel 25",
+            "tipoLogro": 4,
+            "progresoActual": 0,
+            "progresoRequerido": 25,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Principiante",
+            "descripcionLogro": "Completar 5 misiones",
+            "tipoLogro": 5,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 150,
+            "recompensaXP": 75
+        },
+        {
+            "nombreLogro": "Campeón",
+            "descripcionLogro": "Completar 15 misiones",
+            "tipoLogro": 5,
+            "progresoActual": 0,
+            "progresoRequerido": 15,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        },
+        {
+            "nombreLogro": "Critico Amable",
+            "descripcionLogro": "Recibir 5 reseñas positivas",
+            "tipoLogro": 6,
+            "progresoActual": 0,
+            "progresoRequerido": 5,
+            "desbloqueado": false,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreLogro": "Influencer",
+            "descripcionLogro": "Recibir 20 reseñas positivas",
+            "tipoLogro": 6,
+            "progresoActual": 0,
+            "progresoRequerido": 20,
+            "desbloqueado": false,
+            "recompensaOro": 300,
+            "recompensaXP": 150
+        },
+        {
+            "nombreLogro": "Abastecedor",
+            "descripcionLogro": "Comprar 10 ingredientes diferentes",
+            "tipoLogro": 7,
+            "progresoActual": 0,
+            "progresoRequerido": 10,
+            "desbloqueado": false,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreLogro": "Gourmet Max",
+            "descripcionLogro": "Comprar 30 ingredientes diferentes",
+            "tipoLogro": 7,
+            "progresoActual": 0,
+            "progresoRequerido": 30,
+            "desbloqueado": false,
+            "recompensaOro": 500,
+            "recompensaXP": 250
+        }
+    ],
+    "finalesPosibles": [],
+    "frenzyHistory": [],
+    "helperHistory": [],
+    "historialClientes": [],
+    "historialColocaciones": [],
+    "historialElementos": [],
+    "historialEventos": [],
+    "historialGuardados": [],
+    "historialPedidos": [],
+    "historialRecetas": [],
+    "historialReproduccion": [],
+    "historialReseñas": [],
+    "historialServicios": [],
+    "historialTutoriales": [],
+    "hitosDesbloqueados": [],
+    "ingredientesCriticos": [],
+    "ingredientStockLevels": 0,
+    "listaMisiones": [],
+    "miniJuegosDisponibles": [
+        {
+            "nombreMiniJuego": "Timing de Fuego",
+            "descripcionMiniJuego": "Detener el temporizador en la zona verde",
+            "tipoMiniJuego": 0,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 50,
+            "recompensaXP": 25
+        },
+        {
+            "nombreMiniJuego": "Memoria de Ingredientes",
+            "descripcionMiniJuego": "Recuerda la secuencia de ingredientes",
+            "tipoMiniJuego": 1,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 75,
+            "recompensaXP": 35
+        },
+        {
+            "nombreMiniJuego": "Puzzle de Platos",
+            "descripcionMiniJuego": "Completa el puzzle de la receta",
+            "tipoMiniJuego": 2,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 100,
+            "recompensaXP": 50
+        },
+        {
+            "nombreMiniJuego": "Cocina Rápida",
+            "descripcionMiniJuego": "Prepara el plato antes de que se queme",
+            "tipoMiniJuego": 3,
+            "desbloqueado": false,
+            "puntuacionActual": 0,
+            "puntuacionRequerida": 3,
+            "recompensaOro": 125,
+            "recompensaXP": 60
+        }
+    ],
+    "pasosTutorialActual": [],
+    "tiposPersonalidad": [],
+    "versio": 0,
+    "completedObjectives": [],
+    "activeMerchants": []
+}

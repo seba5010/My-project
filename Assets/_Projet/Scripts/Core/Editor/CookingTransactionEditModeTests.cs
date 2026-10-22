@@ -26,6 +26,8 @@ namespace VillaDelChef.EditorTests
         [SetUp]
         public void SetUp()
         {
+            typeof(InventoryManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
+            typeof(RecipeManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
             inventory = Track(new GameObject("CookingTest_Inventory")).AddComponent<InventoryManager>();
             InvokeLifecycle(inventory, "Awake");
             recipes = Track(new GameObject("CookingTest_Recipes")).AddComponent<RecipeManager>();
@@ -60,6 +62,8 @@ namespace VillaDelChef.EditorTests
                 if (createdObject != null) Object.DestroyImmediate(createdObject);
             }
             createdObjects.Clear();
+            typeof(InventoryManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
+            typeof(RecipeManager).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.SetValue(null, null);
         }
 
         [Test]
@@ -176,6 +180,7 @@ namespace VillaDelChef.EditorTests
 
         private void PrepareForCommit()
         {
+            Assert.IsTrue(station.CanCook(recipe, out string reason), $"CanCook failed: {reason}");
             Assert.IsTrue(station.ReservePreparation(actor, recipe));
             station.ArriveForPreparation(actor);
             for (int step = 0; step < station.PreparationStepCount; step++)

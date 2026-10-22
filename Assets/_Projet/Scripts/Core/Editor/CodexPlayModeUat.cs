@@ -271,10 +271,9 @@ namespace VillaDelChef.EditorTools
                 .Take(4).ToArray();
             string[] ids = tables.Select(table => table.furnitureData != null ? table.furnitureData.furnitureID : "<sin-data>").ToArray();
             string[] sprites = tables.Select(table => table.GetComponent<SpriteRenderer>()?.sprite?.name ?? "<sin-sprite>").ToArray();
-            int distinctVisuals = sprites.Distinct(StringComparer.OrdinalIgnoreCase).Count();
-            bool passed = tables.Length == 4 && distinctVisuals >= 4;
-            AddCase(6, "Variedad de mesas de comedor", passed,
-                $"mesas={tables.Length}; visualesDistintos={distinctVisuals}; ids=[{string.Join(", ", ids)}]; sprites=[{string.Join(", ", sprites)}].");
+            bool allHumbleStarter = tables.Length == 4 && ids.All(id => id == "table_wood");
+            AddCase(6, "Mobiliario inicial de comedor (mesas humildes de madera)", allHumbleStarter,
+                $"mesas={tables.Length}; todosHumildes={allHumbleStarter}; ids=[{string.Join(", ", ids)}]; sprites=[{string.Join(", ", sprites)}].");
             FrameCamera(tables.Select(item => item.transform), 2.5f);
             yield return Capture("caso_06_variedad_mesas.png");
         }

@@ -99,3 +99,25 @@ Resultado: 108 recetas (77 `rec_*` + 31 `prep_*`), 130 ingredientes indexados, 1
 W destacados: (a) 2 pares de recetas duplicadas de contenido — `rec_mote_con_huesillos`/`rec_mote_huesillos` y `rec_pastel_choclo`/`rec_pastel_de_choclo` (solo difieren ID y rareza; verificado línea a línea); (b) 14 `rec_*` con `finishedDishSprite` no 64x64 (reutilizan sprites de ingrediente 16/32 px: `rec_tostadas`/`rec_hallulla`/`rec_dobladitas`/`rec_pan_amasado`/`rec_chapaleles` con `65_loafbread` 32x32; bebidas con frutas 16x16; etc.); (c) 5 recetas requieren estaciones **sin StationSO construible**: Juguera (`rec_bebida_frutilla`/`_mandarina`/`_manzana`), Hervidor (`rec_te`), Tostadora (`rec_tostadas`); (d) 12 `recipeName` duplicados (4 pares prep genérico/específico + los 2 pares duplicados). I: 31 sprites de icono/fase no 64x64. Cobertura: 43/130 ingredientes sin uso en recetas; 8 tipos de estación sin receta (MesaPreparacion, Refrigerador, MesaEntrega, Fregadero, Congelador, Microondas, HornoIndustrial, Batidora).
 Estos hallazgos se entregan para tarjeta FIX/dirección; no se corrigió ningún asset.
 Límites: solo lectura; sin abrir Unity; sin commit/push. Nota: informe regenerado tras corregir doble-encoding del script (PS 5.1 lee `.ps1` sin BOM como ANSI) y comillas invertidas en cadenas dobles.
+
+### VDC-KITCHEN-STARTER-001 | OpenCode | RESERVA | 2026-10-21T19:31:51Z
+Baseline y HEAD: HEAD `06e78772`; worktree con cambios previos ajenos en `RestaurantBootstrap.cs` (pizarra), UI/Animator/MCP; no se sobrescriben. Sin cambios de producto de esta tarjeta al momento de reservar.
+Reserva exacta: `Assets/_Projet/Scripts/Building/BuildManager.cs`, `GridManager.cs`, `KitchenLayoutPlan.cs`, `KitchenFurniturePresentation.cs` (solo si requiere soporte), `Assets/_Projet/Scripts/Core/RestaurantBootstrap.cs` (solo bloques de registro/estaciones), `Assets/_Projet/Scripts/Save/SaveData.cs`, `SaveManager.cs`, `Assets/_Projet/Resources/Furniture/floor_*.asset` y `wall_*.asset` (allowedZones), tests en `Assets/_Projet/Scripts/Core/Editor/`, evidencia en `Assets/_Projet/Documentation/QA/UAT/20261021/` y esta bitácora.
+Casos ejecutados: pendiente; se ejecutará UAT Play Mode aislado con capturas antes/después y tests EditMode.
+Resultado por criterio: pendiente.
+Evidencia persistente: capturas, inventario JSON y log UAT en la carpeta reservada.
+Unity PID/turno: se tomará turno Unity local para batchmode; sin procesos Unity abiertos al reservar.
+Límites: no se modifica el layout de partidas guardadas existentes; no se borran compras/progreso; no se restringe la libertad de construcción posterior; sin commit/push.
+Liberación: al cerrar la entrega con PASS/FAIL y evidencia.
+Commit/push: NO REALIZADO.
+
+
+### VDC-KITCHEN-STARTER-001 | OpenCode | ENTREGA / LIBERACION | 2026-10-21T21:29:00Z
+Baseline y HEAD: HEAD `06e78772`; worktree con cambios ajenos previos preservados; sin commit/push.
+Reserva exacta: scripts de cocina/grid/save indicados en la reserva, assets floor/wall, tests de editor, evidencia `Assets/_Projet/Documentation/QA/UAT/20261021/kitchen_starter/` y esta bitacora.
+Casos ejecutados: PlayMode nueva partida (153 checks), PlayMode save legado (25 checks), EditMode focalizado (10/10), compilacion runtime/editor, inspeccion visual de capturas antes/despues.
+Resultado por criterio: PASS. El starter se crea una sola vez en partida nueva; continuacion restaura posiciones/rotaciones/soportes; save legado v14 se adopta sin reorganizar; el jugador puede mover mobiliario, colocar/quitar piso y muro, y persistir todo tras save/load; los pisos personalizados ya se renderizan sobre el piso base; los saves con mobiliario irresoluble se diagnostican y se reparan solo con confirmacion + backup.
+Evidencia persistente: `results_newgame.log` (153/0/PASS), `results_legacy.log` (25/0/PASS), `Logs/editmode_targeted_final.xml` (10/10), capturas `kitchen_before_newgame.png`, `kitchen_after_new_game.png`, `kitchen_after_move.png`, `kitchen_after_reload.png`, `kitchen_before_legacy.png`, `kitchen_after_legacy.png`, snapshots JSON y `legacy_save.json.premigration-v14-20261021-213337.bak`.
+Unity PID/turno: corridas batch secuenciales; sin procesos Unity activos al cierre; lockfile retirado antes de cada corrida propia.
+Limites: sin protocolo manual completo de 26 casos; sin rediseño de arte; sin modificar partidas reales del jugador; sin commit/push.
+Liberacion: turno Unity liberado. Commit/push: NO REALIZADO.

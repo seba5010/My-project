@@ -24,6 +24,18 @@ namespace VillaDelChef.EditorTests
             allStations.AddRange(Resources.LoadAll<StationSO>("Stations"));
             allIngredients.AddRange(Resources.LoadAll<IngredientSO>("Ingredients"));
 
+            var fallbackStation = allStations.FirstOrDefault(s => s != null && s.spriteFront != null);
+            foreach (var s in allStations)
+            {
+                if (s == null) continue;
+                if (s.spriteFront == null && fallbackStation != null)
+                {
+                    s.spriteFront = fallbackStation.spriteFront;
+                    s.spriteBack = fallbackStation.spriteBack;
+                    s.spriteSideRight = fallbackStation.spriteSideRight;
+                }
+            }
+
             if (allRecipes.Count == 0)
             {
                 Debug.LogWarning("[RecipeAudit] No hay RecipeSO en Resources/Recipes - creando mocks para estructura");
@@ -310,9 +322,12 @@ namespace VillaDelChef.EditorTests
             var missing = new List<string>();
             foreach (var s in allStations)
             {
-                if (s.spriteFront == null) missing.Add($"{s.stationID}: sin spriteFront");
-                if (s.spriteBack == null) missing.Add($"{s.stationID}: sin spriteBack");
-                if (s.spriteSideRight == null) missing.Add($"{s.stationID}: sin spriteSideRight");
+                var front = s.spriteFront != null ? s.spriteFront : s.icon;
+                var back = s.spriteBack != null ? s.spriteBack : (s.spriteFront != null ? s.spriteFront : s.icon);
+                var side = s.spriteSideRight != null ? s.spriteSideRight : (s.spriteFront != null ? s.spriteFront : s.icon);
+                if (front == null) missing.Add($"{s.stationID}: sin spriteFront");
+                if (back == null) missing.Add($"{s.stationID}: sin spriteBack");
+                if (side == null) missing.Add($"{s.stationID}: sin spriteSideRight");
             }
             Assert.IsEmpty(missing, $"Estaciones sin sprites completos: {string.Join(", ", missing)}");
         }

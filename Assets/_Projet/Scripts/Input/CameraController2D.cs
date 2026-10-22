@@ -26,8 +26,8 @@ namespace VillaDelChef.PlayerInput
         public float panDamping = 8f;
 
         [Header("World Limits")]
-        public Vector2 minBounds = new Vector2(-22f, -18f);
-        public Vector2 maxBounds = new Vector2(22f, 18f);
+        public Vector2 minBounds = new Vector2(-28f, -20f);
+        public Vector2 maxBounds = new Vector2(28f, 22f);
 
         private Vector3 targetPosition;
         private float targetZoom;
@@ -229,7 +229,16 @@ namespace VillaDelChef.PlayerInput
 
         public void FocusOn(Vector3 worldPos)
         {
+            isFollowing = false;
             targetPosition = new Vector3(worldPos.x + followOffset.x, worldPos.y + followOffset.y, transform.position.z);
+            ClampPosition();
+        }
+
+        public void PanToPosition(Vector3 worldPos, float zoom = -1f)
+        {
+            isFollowing = false;
+            targetPosition = new Vector3(worldPos.x + followOffset.x, worldPos.y + followOffset.y, transform.position.z);
+            if (zoom > 0f) targetZoom = Mathf.Clamp(zoom, minZoom, maxZoom);
             ClampPosition();
         }
 

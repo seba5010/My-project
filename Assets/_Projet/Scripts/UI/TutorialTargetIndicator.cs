@@ -89,10 +89,10 @@ namespace VillaDelChef.UI
             labelTextMesh.fontSize = 32;
             // TextMesh multiplica characterSize por el tamaño de la fuente. 0.08
             // generaba letras de varios metros que cubrían todo el Game View.
-            labelTextMesh.characterSize = 0.014f;
+            labelTextMesh.characterSize = 0.020f; labelTextMesh.fontStyle = FontStyle.Bold;
             labelTextMesh.alignment = TextAlignment.Center;
             labelTextMesh.anchor = TextAnchor.MiddleCenter;
-            labelTextMesh.color = new Color(1f, 0.95f, 0.3f, 1f);
+            labelTextMesh.color = new Color(1f, 0.90f, 0.20f, 1f);
 
             var mr = labelObj.GetComponent<MeshRenderer>();
             if (mr != null) mr.sortingOrder = 121;
@@ -117,12 +117,34 @@ namespace VillaDelChef.UI
                 return;
             }
 
-            // Efecto de rebote armónico suave
-            float bounce = Mathf.Sin(Time.time * 5.5f) * 0.18f;
-            indicatorRoot.transform.position = targetPos + new Vector3(0f, baseHeight + bounce, 0f);
+            Camera cam = Camera.main;
+            bool isOffScreen = false;
+            if (cam != null)
+            {
+                Vector3 vp = cam.WorldToViewportPoint(targetPos);
+                isOffScreen = vp.x < 0.08f || vp.x > 0.92f || vp.y < 0.12f || vp.y > 0.88f || vp.z < 0;
+                if (isOffScreen)
+                {
+                    float cx = Mathf.Clamp(vp.x, 0.08f, 0.92f);
+                    float cy = Mathf.Clamp(vp.y, 0.14f, 0.84f);
+                    Vector3 edgePos = cam.ViewportToWorldPoint(new Vector3(cx, cy, 10f));
+                    edgePos.z = 0f;
+                    indicatorRoot.transform.position = edgePos;
+                    Vector2 dir = ((Vector2)targetPos - (Vector2)edgePos).normalized;
+                    float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+                    indicatorRoot.transform.rotation = Quaternion.Euler(0, 0, angle);
+                }
+            }
+
+            if (!isOffScreen)
+            {
+                indicatorRoot.transform.rotation = Quaternion.identity;
+                float bounce = Mathf.Sin(Time.time * 5.5f) * 0.18f;
+                indicatorRoot.transform.position = targetPos + new Vector3(0f, baseHeight + bounce, 0f);
+            }
 
             // Efecto de pulso en la escala
-            float scalePulse = 1f + Mathf.Sin(Time.time * 8f) * 0.06f;
+            float scalePulse = 1.05f + Mathf.Sin(Time.time * 8f) * 0.08f;
             indicatorRoot.transform.localScale = new Vector3(scalePulse, scalePulse, 1f);
         }
 
@@ -135,6 +157,12 @@ namespace VillaDelChef.UI
 
             if (labelTextMesh != null) labelTextMesh.text = label;
             if (indicatorRoot != null) indicatorRoot.SetActive(true);
+
+            // Centrar la cámara en el objetivo para que el jugador lo vea de inmediato
+            if (VillaDelChef.PlayerInput.CameraController2D.Instance != null)
+            {
+                VillaDelChef.PlayerInput.CameraController2D.Instance.FocusOn(target.position);
+            }
         }
 
         public void PointToPosition(Vector3 pos, string label = "¡TOCA AQUÍ!", float height = 1.6f)
@@ -169,15 +197,19 @@ namespace VillaDelChef.UI
             {
                 case VillaDelChef.Managers.TutorialStep.HarvestFirstCrop:
                     // Buscar la primera parcela de cultivo con cultivo o la primera en escena
-                    var plots = FindObjectsByType<CropPlot>();
                     CropPlot targetPlot = null;
-                    foreach (var p in plots)
+                    if (VillaDelChef.Managers.FarmingManager.Instance != null &&
+                        VillaDelChef.Managers.FarmingManager.Instance.activePlots != null &&
+                        VillaDelChef.Managers.FarmingManager.Instance.activePlots.Count > 0)
                     {
-                        if (p != null)
-                        {
-                            targetPlot = p;
-                            break;
-                        }
+                        targetPlot = VillaDelChef.Managers.FarmingManager.Instance.activePlots.Find(p => p != null && p.plantedCrop != null)
+                                  ?? VillaDelChef.Managers.FarmingManager.Instance.activePlots.Find(p => p != null);
+                    }
+                    if (targetPlot == null)
+                    {
+                        var plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include);
+                        targetPlot = System.Linq.Enumerable.FirstOrDefault(plots, p => p != null && p.plantedCrop != null)
+                                  ?? System.Linq.Enumerable.FirstOrDefault(plots, p => p != null);
                     }
                     if (targetPlot != null)
                     {

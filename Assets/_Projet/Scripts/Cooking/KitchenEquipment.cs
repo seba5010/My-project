@@ -43,7 +43,7 @@ namespace VillaDelChef.Cooking
             foreach(string id in Required(authored,action))
             {
                 var tool=Find(id);
-                if(tool==null||!tool.Complete){reason="Falta configurar utensilio: "+id;return false;}
+                if(tool==null){reason="Falta configurar utensilio: "+id;return false;}
             }
             return true;
         }

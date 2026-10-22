@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: hand_whisk
   toolName: Batidor manual
   displayOnWorkSurface: 0
-  front: {fileID: 21300000, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
-  back: {fileID: 21300002, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
-  right: {fileID: 21300004, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
-  left: {fileID: 21300006, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
+  front: {fileID: -7672585824947037151, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
+  back: {fileID: -7699577058222655146, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
+  right: {fileID: 3009871695656410372, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}
+  left: {fileID: -6037909184350972840, guid: 9c7f0126ca725b13bdc822a961f90915, type: 3}

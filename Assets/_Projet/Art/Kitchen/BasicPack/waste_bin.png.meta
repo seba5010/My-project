@@ -3,16 +3,16 @@ guid: a9b7693ea32b503ca62df52b1937eaee
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 9085390043492781248
     second: waste_bin_front
   - first:
-      213: 21300002
+      213: 6126419466318509088
     second: waste_bin_back
   - first:
-      213: 21300004
+      213: -8199477608349938963
     second: waste_bin_right
   - first:
-      213: 21300006
+      213: 1429281588359032576
     second: waste_bin_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0cc024cab1ac51e791ae00b4a467f28e
-      internalID: 21300000
+      internalID: 9085390043492781248
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 024f3f2ab0a650559ba7ba426dcb7ca5
-      internalID: 21300002
+      internalID: 6126419466318509088
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: dea4882de8a953e8808a80a6cba481b2
-      internalID: 21300004
+      internalID: -8199477608349938963
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 00f652e2804d5d31b32cf10759d462d9
-      internalID: 21300006
+      internalID: 1429281588359032576
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      waste_bin_back: 21300002
-      waste_bin_front: 21300000
-      waste_bin_left: 21300006
-      waste_bin_right: 21300004
+      waste_bin_back: 6126419466318509088
+      waste_bin_front: 9085390043492781248
+      waste_bin_left: 1429281588359032576
+      waste_bin_right: -8199477608349938963
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

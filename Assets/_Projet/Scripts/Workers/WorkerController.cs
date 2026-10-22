@@ -130,6 +130,7 @@ namespace VillaDelChef.Workers
         {
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
+            VillaDelChef.Characters.CharacterContactShadow.Ensure(gameObject, characterRenderer);
             if (GetComponent<KitchenActor>() == null) gameObject.AddComponent<KitchenActor>();
         }
 

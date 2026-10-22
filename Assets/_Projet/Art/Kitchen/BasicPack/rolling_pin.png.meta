@@ -3,16 +3,16 @@ guid: 2bb5e176171e53218a01cdea580c4847
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 177188991987146722
     second: rolling_pin_front
   - first:
-      213: 21300002
+      213: 4329607175879301047
     second: rolling_pin_back
   - first:
-      213: 21300004
+      213: -1295364120632502528
     second: rolling_pin_right
   - first:
-      213: 21300006
+      213: 2951479242989191951
     second: rolling_pin_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2efd08d037085720b026a770cbbd83b9
-      internalID: 21300000
+      internalID: 177188991987146722
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 7b7944789cad51c3bfcc8e8230d06d26
-      internalID: 21300002
+      internalID: 4329607175879301047
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 007d9e60231f50eeb5b68df6d8ccbe47
-      internalID: 21300004
+      internalID: -1295364120632502528
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f034f40ebb2c5f82aeacd4dc429f4aba
-      internalID: 21300006
+      internalID: 2951479242989191951
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      rolling_pin_back: 21300002
-      rolling_pin_front: 21300000
-      rolling_pin_left: 21300006
-      rolling_pin_right: 21300004
+      rolling_pin_back: 4329607175879301047
+      rolling_pin_front: 177188991987146722
+      rolling_pin_left: 2951479242989191951
+      rolling_pin_right: -1295364120632502528
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

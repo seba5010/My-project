@@ -3,16 +3,16 @@ guid: 8ada7f2b4daa5192af68d934d52d482c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 5473391295128986344
     second: toaster_front
   - first:
-      213: 21300002
+      213: 6455119064542880792
     second: toaster_back
   - first:
-      213: 21300004
+      213: 3861163761560802225
     second: toaster_right
   - first:
-      213: 21300006
+      213: -1844998770448587847
     second: toaster_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8e2e0e6326465fb4b6e9a8f5d19393b3
-      internalID: 21300000
+      internalID: 5473391295128986344
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8142ee8a69035995ac8e8e342aefb28f
-      internalID: 21300002
+      internalID: 6455119064542880792
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1b3517bdbfb9595385a9cbf8351861ea
-      internalID: 21300004
+      internalID: 3861163761560802225
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9b3216cb46f3566e845f9eec34d0a4d5
-      internalID: 21300006
+      internalID: -1844998770448587847
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      toaster_back: 21300002
-      toaster_front: 21300000
-      toaster_left: 21300006
-      toaster_right: 21300004
+      toaster_back: 6455119064542880792
+      toaster_front: 5473391295128986344
+      toaster_left: -1844998770448587847
+      toaster_right: 3861163761560802225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

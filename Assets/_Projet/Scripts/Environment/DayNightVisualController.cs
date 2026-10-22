@@ -109,25 +109,13 @@ namespace VillaDelChef.Environment
                 string name = sr.gameObject.name.ToLower();
                 if (name.Contains("streetlamp") || name.Contains("street_lamp") || name.Contains("farol") || name.Contains("lamp"))
                 {
-                    // Crear o registrar halo de luz cálida nocturna
-                    Transform glowChild = sr.transform.Find("NightGlow");
-                    if (glowChild == null)
-                    {
-                        GameObject glowGO = new GameObject("NightGlow");
-                        glowGO.transform.SetParent(sr.transform, false);
-                        glowGO.transform.localPosition = new Vector3(0f, 0.65f, 0f);
-                        SpriteRenderer glowSR = glowGO.AddComponent<SpriteRenderer>();
-                        glowSR.sprite = sr.sprite;
-                        glowSR.color = new Color(1f, 0.92f, 0.45f, 0.75f);
-                        glowSR.sortingOrder = sr.sortingOrder + 1;
-                        glowGO.transform.localScale = Vector3.one * 1.35f;
-                        glowGO.SetActive(false);
-                        nightLights.Add(glowGO);
-                    }
-                    else
-                    {
-                        nightLights.Add(glowChild.gameObject);
-                    }
+                    // StreetLampController crea un halo radial real y, cuando URP 2D
+                    // está disponible, su Light2D. No duplicar el sprite del farol.
+                    StreetLampController controller = sr.GetComponent<StreetLampController>();
+                    if (controller == null) controller = sr.gameObject.AddComponent<StreetLampController>();
+                    controller.EnsureNightGlow();
+                    if (controller.nightGlow != null && !nightLights.Contains(controller.nightGlow))
+                        nightLights.Add(controller.nightGlow);
                 }
             }
         }

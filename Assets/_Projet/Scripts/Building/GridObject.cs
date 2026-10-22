@@ -57,7 +57,9 @@ namespace VillaDelChef.Building
             {
                 this.blocksWalkability = false;
                 SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
-                if (sr != null) sr.sortingOrder = -50;
+                // Base restaurant floors use -50; the player's floor finish must sit above
+                // that base layer while still remaining below every furniture sprite.
+                if (sr != null) sr.sortingOrder = -40;
             }
 
             ApplyRotationVisuals(rotation);
@@ -119,6 +121,8 @@ namespace VillaDelChef.Building
         public void RegisterWithGrid()
         {
             if(SurfaceHost!=null||AwaitingSurface)return;
+            // Floors are overlays: they never own a cell and never block furniture.
+            if (furnitureData != null && furnitureData.category == FurnitureCategory.Piso) return;
             if (GridManager.Instance != null)
             {
                 GridManager.Instance.SetOccupancy(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this, blocksWalkability);
@@ -128,6 +132,8 @@ namespace VillaDelChef.Building
         public void UnregisterFromGrid()
         {
             if(SurfaceHost!=null||AwaitingSurface)return;
+            // Floors never registered occupancy, so they must not clear another object's cell.
+            if (furnitureData != null && furnitureData.category == FurnitureCategory.Piso) return;
             if (GridManager.Instance != null)
             {
                 GridManager.Instance.ClearOccupancyForObject(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this);
@@ -144,11 +150,12 @@ namespace VillaDelChef.Building
         public bool TryRotate()
         {
             int previousRotation = rotationDegrees;
-            if (SurfaceHost == null && !AwaitingSurface) UnregisterFromGrid();
+            bool isFloor = furnitureData != null && furnitureData.category == FurnitureCategory.Piso;
+            if (SurfaceHost == null && !AwaitingSurface && !isFloor) UnregisterFromGrid();
             int nextRotation = (rotationDegrees + 90) % 360;
             rotationDegrees = nextRotation;
 
-            if (GridManager.Instance != null && SurfaceHost == null && !AwaitingSurface)
+            if (GridManager.Instance != null && SurfaceHost == null && !AwaitingSurface && !isFloor)
             {
                 bool available = GridManager.Instance.IsAreaAvailable(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY, this);
                 bool unlocked = GridManager.Instance.IsAreaUnlocked(gridPosition.x, gridPosition.y, CurrentSizeX, CurrentSizeY);

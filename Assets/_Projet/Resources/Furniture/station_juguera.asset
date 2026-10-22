@@ -19,7 +19,7 @@ MonoBehaviour:
   furnitureID: station_juguera
   furnitureName: Juguera/licuadora
   category: 5
-  shopIcon: {fileID: 21300000, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
+  shopIcon: {fileID: 5054619317170096111, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
   prefab:
     fileID: 0
   useExplicitCraftStation: 1
@@ -36,10 +36,10 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  spriteFront: {fileID: 21300000, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
-  spriteBack: {fileID: 21300002, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
-  spriteSideRight: {fileID: 21300004, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
-  spriteSideLeft: {fileID: 21300006, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
+  spriteFront: {fileID: 5054619317170096111, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
+  spriteBack: {fileID: -7731197242305152296, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
+  spriteSideRight: {fileID: 1983042485811276679, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
+  spriteSideLeft: {fileID: -3727361116131988075, guid: 162fd9ac0d6a59aaa164c97052b4c7f8, type: 3}
   cost: 150
   sellPrice: 75
   unlockLevel: 1

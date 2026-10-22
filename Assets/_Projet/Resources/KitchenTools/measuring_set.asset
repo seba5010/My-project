@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: measuring_set
   toolName: Jarra y cucharas medidoras
   displayOnWorkSurface: 1
-  front: {fileID: 21300000, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
-  back: {fileID: 21300002, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
-  right: {fileID: 21300004, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
-  left: {fileID: 21300006, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
+  front: {fileID: -3164594101337640199, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
+  back: {fileID: -394883945099818234, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
+  right: {fileID: 983443391882156932, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}
+  left: {fileID: -921632198188815298, guid: 0412c7daeb53507faca94f5b9e79a36e, type: 3}

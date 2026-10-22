@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
   m_Name: station_hervidor
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
-  spriteFront: {fileID: 21300000, guid: 48e2d938226c584a84173533bc324582, type: 3}
-  spriteBack: {fileID: 21300002, guid: 48e2d938226c584a84173533bc324582, type: 3}
-  spriteSideRight: {fileID: 21300004, guid: 48e2d938226c584a84173533bc324582, type: 3}
-  spriteSideLeft: {fileID: 21300006, guid: 48e2d938226c584a84173533bc324582, type: 3}
+  spriteFront: {fileID: -2750081651257562289, guid: 48e2d938226c584a84173533bc324582, type: 3}
+  spriteBack: {fileID: 6666768321660026086, guid: 48e2d938226c584a84173533bc324582, type: 3}
+  spriteSideRight: {fileID: -7456326116443639061, guid: 48e2d938226c584a84173533bc324582, type: 3}
+  spriteSideLeft: {fileID: -435194307032639212, guid: 48e2d938226c584a84173533bc324582, type: 3}
   stationID: station_hervidor
   stationName: Hervidor Eléctrico
   stationType: 15
-  icon: {fileID: 21300000, guid: 48e2d938226c584a84173533bc324582, type: 3}
+  icon: {fileID: -2750081651257562289, guid: 48e2d938226c584a84173533bc324582, type: 3}
   unlockLevel: 1
   description: Estación de sobremesa para té y preparaciones con agua caliente.

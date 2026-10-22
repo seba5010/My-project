@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3d7621f943958634b9a05bb5d191d7df
+guid: b0e3e51acc3a3ca4e9405dfb8fe96451
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4854857183681244806
-    second: mcp_test_screenshot_0
+      213: 2456155805077340572
+    second: kitchen_after_reload_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -141,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mcp_test_screenshot_0
+      name: kitchen_after_reload_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1536
-        height: 864
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a711d631d1510acb0800000000000000
-      internalID: -4854857183681244806
+      spriteID: c9106a201b4061220800000000000000
+      internalID: 2456155805077340572
       vertices: []
       indices: 
       edges: []
@@ -176,7 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mcp_test_screenshot_0: -4854857183681244806
+      kitchen_after_reload_0: 2456155805077340572
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -156,6 +156,7 @@ namespace VillaDelChef.Customers
             EnsureCustomerSessionId();
             if (characterRenderer == null) characterRenderer = GetComponentInChildren<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
+            Characters.CharacterContactShadow.Ensure(gameObject, characterRenderer);
             EnsureOrderBubbleVisual();
         }
 

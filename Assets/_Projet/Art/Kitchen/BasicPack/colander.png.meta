@@ -3,16 +3,16 @@ guid: b905c607c39d535ca095a649e39c875c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -6825838136380250509
     second: colander_front
   - first:
-      213: 21300002
+      213: 4248476861401597502
     second: colander_back
   - first:
-      213: 21300004
+      213: -6168244961576170703
     second: colander_right
   - first:
-      213: 21300006
+      213: 3325262422028087861
     second: colander_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 376adba3160c541a935811be0454ffb5
-      internalID: 21300000
+      internalID: -6825838136380250509
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e360f40323f95fa39ac2a15cc6283b4f
-      internalID: 21300002
+      internalID: 4248476861401597502
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 13bc8a163edf56aa8e6a74ce73ad828e
-      internalID: 21300004
+      internalID: -6168244961576170703
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 53270f90e84b52e29484aa677b4c6162
-      internalID: 21300006
+      internalID: 3325262422028087861
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      colander_back: 21300002
-      colander_front: 21300000
-      colander_left: 21300006
-      colander_right: 21300004
+      colander_back: 4248476861401597502
+      colander_front: -6825838136380250509
+      colander_left: 3325262422028087861
+      colander_right: -6168244961576170703
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

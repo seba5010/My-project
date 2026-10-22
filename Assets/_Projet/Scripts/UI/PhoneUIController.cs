@@ -293,11 +293,20 @@ namespace VillaDelChef.UI
                         ShowPaquetes();
                     }
                 }
-                if (statusBarClock != null)
-                {
-                    statusBarClock.text = WorldClockManager.Instance != null ? WorldClockManager.Instance.GetFormattedTimeString() : DateTime.Now.ToString("HH:mm");
-                }
+                RefreshClockDisplay();
             }
+        }
+
+        /// <summary>
+        /// Sincroniza inmediatamente la barra de estado con el reloj del mundo.
+        /// La auditoría y los cambios de hora no deben esperar al refresco periódico.
+        /// </summary>
+        public void RefreshClockDisplay()
+        {
+            if (statusBarClock == null) return;
+            statusBarClock.text = WorldClockManager.Instance != null
+                ? WorldClockManager.Instance.GetFormattedTimeString()
+                : DateTime.Now.ToString("HH:mm");
         }
 
         private void ApplyPhoneReveal()

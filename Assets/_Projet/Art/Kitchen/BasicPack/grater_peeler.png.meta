@@ -3,16 +3,16 @@ guid: 4c00ac663a755c47bb569c9d799330c1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -6190828309084338042
     second: grater_peeler_front
   - first:
-      213: 21300002
+      213: 1505768374588937278
     second: grater_peeler_back
   - first:
-      213: 21300004
+      213: -2583658115511256143
     second: grater_peeler_right
   - first:
-      213: 21300006
+      213: 5950918090335539705
     second: grater_peeler_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 688889b0472c51aabc3ff42056150990
-      internalID: 21300000
+      internalID: -6190828309084338042
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e341469db5095e419c5a04388df880eb
-      internalID: 21300002
+      internalID: 1505768374588937278
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1bb75ebf1a0052cda7b115663160c964
-      internalID: 21300004
+      internalID: -2583658115511256143
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9f155ed4978e5925ba598d7a5c16f181
-      internalID: 21300006
+      internalID: 5950918090335539705
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      grater_peeler_back: 21300002
-      grater_peeler_front: 21300000
-      grater_peeler_left: 21300006
-      grater_peeler_right: 21300004
+      grater_peeler_back: 1505768374588937278
+      grater_peeler_front: -6190828309084338042
+      grater_peeler_left: 5950918090335539705
+      grater_peeler_right: -2583658115511256143
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

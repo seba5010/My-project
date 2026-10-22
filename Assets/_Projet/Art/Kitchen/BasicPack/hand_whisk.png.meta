@@ -3,16 +3,16 @@ guid: 9c7f0126ca725b13bdc822a961f90915
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -7672585824947037151
     second: hand_whisk_front
   - first:
-      213: 21300002
+      213: -7699577058222655146
     second: hand_whisk_back
   - first:
-      213: 21300004
+      213: 3009871695656410372
     second: hand_whisk_right
   - first:
-      213: 21300006
+      213: -6037909184350972840
     second: hand_whisk_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 12c9553e7df758599989bebdb649a5c7
-      internalID: 21300000
+      internalID: -7672585824947037151
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 65934eba57b952598aa88ccc5ecefa39
-      internalID: 21300002
+      internalID: -7699577058222655146
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 40d5a173c5635c92a478ebb5aa306864
-      internalID: 21300004
+      internalID: 3009871695656410372
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 85411b84699053caa8743710757fae0f
-      internalID: 21300006
+      internalID: -6037909184350972840
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hand_whisk_back: 21300002
-      hand_whisk_front: 21300000
-      hand_whisk_left: 21300006
-      hand_whisk_right: 21300004
+      hand_whisk_back: -7699577058222655146
+      hand_whisk_front: -7672585824947037151
+      hand_whisk_left: -6037909184350972840
+      hand_whisk_right: 3009871695656410372
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

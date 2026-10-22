@@ -240,6 +240,10 @@ namespace VillaDelChef.Save
 
         // Placed Furniture & Layout
         public bool hasSavedFurnitureLayout = false;
+        // La cocina inicial se organiza exactamente una vez. Las partidas antiguas se
+        // migran con este flag en true para que NUNCA se reorganicen automáticamente.
+        public bool starterLayoutInitialized = false;
+        public int starterLayoutVersion = 0;
         public List<PlacedFurnitureData> placedFurniture = new List<PlacedFurnitureData>();
         public List<string> pendingFurnitureToPlace = new List<string>();
 

@@ -88,9 +88,12 @@ namespace VillaDelChef.UI
 
         private void OnDisable()
         {
-            if (TutorialTargetIndicator.Instance != null)
+            if (TutorialManager.Instance != null && !TutorialManager.Instance.isTutorialActive)
             {
-                TutorialTargetIndicator.Instance.Hide();
+                if (TutorialTargetIndicator.Instance != null)
+                {
+                    TutorialTargetIndicator.Instance.Hide();
+                }
             }
         }
 
@@ -159,7 +162,7 @@ namespace VillaDelChef.UI
             {
                 innerParchment.sprite = parchSprite;
                 innerParchment.type = Image.Type.Sliced;
-                innerParchment.color = new Color(1f, 0.98f, 0.92f, 0.96f);
+                innerParchment.color = new Color(1f, 0.98f, 0.93f, 1f);
             }
             else
             {
@@ -208,8 +211,8 @@ namespace VillaDelChef.UI
             spkRT.pivot = new Vector2(0f, 1f);
             spkRT.anchoredPosition = new Vector2(124f, -16f);
             spkRT.sizeDelta = new Vector2(340f, 26f);
-            speakerNameText.text = "👨‍🍳 Chef Don Mateo (Mentor)";
-            UIFontHelper.ApplyCozyStyle(speakerNameText, 18, new Color(0.18f, 0.08f, 0.03f), true);
+            speakerNameText.text = "Chef Don Mateo (Mentor)";
+            UIFontHelper.ApplyCozyStyle(speakerNameText, 20, new Color(0.24f, 0.10f, 0.04f), true); speakerNameText.fontStyle = FontStyle.Bold;
             spkTr.SetAsLastSibling();
 
             // 5. Etiqueta del Paso Actual (Step Badge)
@@ -228,7 +231,7 @@ namespace VillaDelChef.UI
             stepRT.anchoredPosition = new Vector2(480f, -16f);
             stepRT.sizeDelta = new Vector2(250f, 24f);
             stepBadgeText.alignment = TextAnchor.MiddleRight;
-            UIFontHelper.ApplyCozyStyle(stepBadgeText, 14, new Color(0.50f, 0.22f, 0.05f), true);
+            UIFontHelper.ApplyCozyStyle(stepBadgeText, 15, new Color(0.55f, 0.20f, 0.05f), true); stepBadgeText.fontStyle = FontStyle.Bold;
             stepTr.SetAsLastSibling();
 
             // 6. Texto de Instrucción / Diálogo Principal
@@ -247,7 +250,7 @@ namespace VillaDelChef.UI
             insRT.offsetMin = new Vector2(124f, 16f);
             insRT.offsetMax = new Vector2(-170f, -44f);
             instructionText.lineSpacing = 1.15f;
-            UIFontHelper.ApplyCozyStyle(instructionText, 16, new Color(0.10f, 0.06f, 0.02f), false);
+            UIFontHelper.ApplyCozyStyle(instructionText, 18, new Color(0.12f, 0.07f, 0.03f), false); instructionText.fontStyle = FontStyle.Bold;
             insTr.SetAsLastSibling();
 
             // 7. Botón Siguiente (Next Button)

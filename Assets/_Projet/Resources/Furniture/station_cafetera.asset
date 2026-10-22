@@ -19,7 +19,7 @@ MonoBehaviour:
   furnitureID: station_cafetera
   furnitureName: Cafetera
   category: 5
-  shopIcon: {fileID: 21300000, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
+  shopIcon: {fileID: -3799564870352272093, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
   prefab:
     fileID: 0
   useExplicitCraftStation: 1
@@ -36,10 +36,10 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  spriteFront: {fileID: 21300000, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
-  spriteBack: {fileID: 21300002, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
-  spriteSideRight: {fileID: 21300004, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
-  spriteSideLeft: {fileID: 21300006, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
+  spriteFront: {fileID: -3799564870352272093, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
+  spriteBack: {fileID: 7828746023890201067, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
+  spriteSideRight: {fileID: -8249024832741402203, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
+  spriteSideLeft: {fileID: 4253038170573681195, guid: 6da5501ecc4951b38bcea9f6f703f928, type: 3}
   cost: 150
   sellPrice: 75
   unlockLevel: 1

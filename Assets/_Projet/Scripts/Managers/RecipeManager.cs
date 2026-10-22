@@ -43,6 +43,7 @@ namespace VillaDelChef.Managers
         private void OnDestroy()
         {
             GameEvents.OnLevelUp -= OnPlayerLevelUp;
+            if (Instance == this) Instance = null;
         }
 
         private void LoadUnlockedRecipes()

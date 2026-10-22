@@ -3,16 +3,16 @@ guid: 576755d6c2b95dd88c975d26022a9e7b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -1930537720617609066
     second: ladle_front
   - first:
-      213: 21300002
+      213: 5487006284857434375
     second: ladle_back
   - first:
-      213: 21300004
+      213: 2550624931622714698
     second: ladle_right
   - first:
-      213: 21300006
+      213: 6959728086711207105
     second: ladle_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 6985819eb2a5535ebd91c39ada5eaf60
-      internalID: 21300000
+      internalID: -1930537720617609066
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 70163490523c52c498b61af7d906332e
-      internalID: 21300002
+      internalID: 5487006284857434375
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a4d70ac8cd3a563298cdc2e7fd6ae9e2
-      internalID: 21300004
+      internalID: 2550624931622714698
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1c40bb512dbe590690ddf88bbac77c33
-      internalID: 21300006
+      internalID: 6959728086711207105
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ladle_back: 21300002
-      ladle_front: 21300000
-      ladle_left: 21300006
-      ladle_right: 21300004
+      ladle_back: 5487006284857434375
+      ladle_front: -1930537720617609066
+      ladle_left: 6959728086711207105
+      ladle_right: 2550624931622714698
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

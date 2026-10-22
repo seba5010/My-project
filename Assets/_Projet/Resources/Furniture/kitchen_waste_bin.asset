@@ -19,7 +19,7 @@ MonoBehaviour:
   furnitureID: kitchen_waste_bin
   furnitureName: Basurero
   category: 6
-  shopIcon: {fileID: 21300000, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
+  shopIcon: {fileID: 9085390043492781248, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
   prefab:
     fileID: 0
   useExplicitCraftStation: 0
@@ -36,10 +36,10 @@ MonoBehaviour:
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0
-  spriteFront: {fileID: 21300000, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
-  spriteBack: {fileID: 21300002, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
-  spriteSideRight: {fileID: 21300004, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
-  spriteSideLeft: {fileID: 21300006, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
+  spriteFront: {fileID: 9085390043492781248, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
+  spriteBack: {fileID: 6126419466318509088, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
+  spriteSideRight: {fileID: -8199477608349938963, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
+  spriteSideLeft: {fileID: 1429281588359032576, guid: a9b7693ea32b503ca62df52b1937eaee, type: 3}
   cost: 40
   sellPrice: 0
   unlockLevel: 1

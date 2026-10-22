@@ -93,6 +93,17 @@ namespace VillaDelChef.UI
             }
         }
 
+        /// <summary>
+        /// Cierra solamente la presentación transitoria, sin marcar la invitación
+        /// como aceptada o pospuesta ni escribir cambios en la partida.
+        /// </summary>
+        public void HideTransient()
+        {
+            if (selectionPanel != null) selectionPanel.SetActive(false);
+            if (invitePanel != null) invitePanel.SetActive(false);
+            if (modalRoot != null) modalRoot.SetActive(false);
+        }
+
         private void OnChooseHelperClicked()
         {
             if (invitePanel != null) invitePanel.SetActive(false);

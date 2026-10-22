@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: spatula_spoon
   toolName: Espátula y cuchara
   displayOnWorkSurface: 0
-  front: {fileID: 21300000, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
-  back: {fileID: 21300002, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
-  right: {fileID: 21300004, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
-  left: {fileID: 21300006, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
+  front: {fileID: -1381163833994135558, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
+  back: {fileID: 479064882155238849, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
+  right: {fileID: 3667378167843935952, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}
+  left: {fileID: 7076599755155414173, guid: 471fa9d80fbf5badb74a99f957ddf056, type: 3}

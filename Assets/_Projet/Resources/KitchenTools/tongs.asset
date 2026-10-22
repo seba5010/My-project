@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: tongs
   toolName: Pinzas
   displayOnWorkSurface: 0
-  front: {fileID: 21300000, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
-  back: {fileID: 21300002, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
-  right: {fileID: 21300004, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
-  left: {fileID: 21300006, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
+  front: {fileID: 3987126469487724728, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
+  back: {fileID: 8923108311322328640, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
+  right: {fileID: -5096400596286670033, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}
+  left: {fileID: 8130667975541591220, guid: 31c723cab8c65629a3bf938ad1bf0bf5, type: 3}

@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: lidded_pot
   toolName: Olla con tapa
   displayOnWorkSurface: 1
-  front: {fileID: 21300000, guid: d621125b53825cce9f52c4de10d82504, type: 3}
-  back: {fileID: 21300002, guid: d621125b53825cce9f52c4de10d82504, type: 3}
-  right: {fileID: 21300004, guid: d621125b53825cce9f52c4de10d82504, type: 3}
-  left: {fileID: 21300006, guid: d621125b53825cce9f52c4de10d82504, type: 3}
+  front: {fileID: 3861190108987765646, guid: d621125b53825cce9f52c4de10d82504, type: 3}
+  back: {fileID: 5914844942405648858, guid: d621125b53825cce9f52c4de10d82504, type: 3}
+  right: {fileID: 7324385605247301339, guid: d621125b53825cce9f52c4de10d82504, type: 3}
+  left: {fileID: 5374452573999786787, guid: d621125b53825cce9f52c4de10d82504, type: 3}

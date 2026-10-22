@@ -49,15 +49,31 @@ namespace VillaDelChef.Crafting
         public GameObject activeFX;
         public Transform outputSpawnPoint;
 
-        private void Awake()=>VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this);
+        private void Awake()
+        {
+            CalibrateCollider();
+            VillaDelChef.Cooking.ApplianceWorkstation.Ensure(this);
+        }
 
         private void Start()
         {
+            CalibrateCollider();
             if (CraftingManager.Instance != null)
             {
                 CraftingManager.Instance.RegisterStation(this);
             }
             UpdateVisuals();
+        }
+
+        public void CalibrateCollider()
+        {
+            var box = GetComponent<BoxCollider2D>();
+            if (box != null && !box.isTrigger)
+            {
+                float w = CurrentSizeX > 1 ? 1.5f : 0.8f;
+                box.size = new Vector2(w, 0.8f);
+                box.offset = new Vector2(0f, -0.3f);
+            }
         }
 
         public void TickCrafting(float deltaSeconds, long nowUtc)

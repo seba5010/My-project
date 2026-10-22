@@ -3,16 +3,16 @@ guid: 31c723cab8c65629a3bf938ad1bf0bf5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 3987126469487724728
     second: tongs_front
   - first:
-      213: 21300002
+      213: 8923108311322328640
     second: tongs_back
   - first:
-      213: 21300004
+      213: -5096400596286670033
     second: tongs_right
   - first:
-      213: 21300006
+      213: 8130667975541591220
     second: tongs_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8b88f58366e15573a45780da295cca31
-      internalID: 21300000
+      internalID: 3987126469487724728
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 04ef3b48bbf35db7a520113b64627f5b
-      internalID: 21300002
+      internalID: 8923108311322328640
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f2b7e39d8a2f549b987d0dc0789b74db
-      internalID: 21300004
+      internalID: -5096400596286670033
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4bc0dc4127fe5d07a9d478cec3c52ed3
-      internalID: 21300006
+      internalID: 8130667975541591220
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tongs_back: 21300002
-      tongs_front: 21300000
-      tongs_left: 21300006
-      tongs_right: 21300004
+      tongs_back: 8923108311322328640
+      tongs_front: 3987126469487724728
+      tongs_left: 8130667975541591220
+      tongs_right: -5096400596286670033
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

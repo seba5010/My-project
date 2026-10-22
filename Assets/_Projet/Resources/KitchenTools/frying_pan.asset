@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: frying_pan
   toolName: Sartén
   displayOnWorkSurface: 0
-  front: {fileID: 21300000, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
-  back: {fileID: 21300002, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
-  right: {fileID: 21300004, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
-  left: {fileID: 21300006, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
+  front: {fileID: -6740475568216537474, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
+  back: {fileID: 812193873414007387, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
+  right: {fileID: 4775286627693235992, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}
+  left: {fileID: -7740161321655518283, guid: 89332cca2da050e29a3225bc7a21bc5c, type: 3}

@@ -312,8 +312,19 @@ namespace VillaDelChef.UI
             {
                 if (bannerRoot != null)
                 {
+                    Canvas c = FindScreenCanvas();
+                    if (c != null && bannerRoot.transform.parent != c.transform)
+                    {
+                        bannerRoot.transform.SetParent(c.transform, false);
+                    }
                     bannerRoot.SetActive(true);
                     bannerRoot.transform.SetAsLastSibling();
+                    if (canvasGroup != null)
+                    {
+                        canvasGroup.alpha = 1f;
+                        canvasGroup.blocksRaycasts = false;
+                        canvasGroup.interactable = false;
+                    }
                 }
                 if (pulseRoutine != null) StopCoroutine(pulseRoutine);
                 pulseRoutine = StartCoroutine(FrenzyPulseRoutine());

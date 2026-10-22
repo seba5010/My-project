@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a358db3ff9c50df408822d8558672e4c, type: 3}
   m_Name: station_tostadora
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.StationSO
-  spriteFront: {fileID: 21300000, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
-  spriteBack: {fileID: 21300002, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
-  spriteSideRight: {fileID: 21300004, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
-  spriteSideLeft: {fileID: 21300006, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteFront: {fileID: 5473391295128986344, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteBack: {fileID: 6455119064542880792, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteSideRight: {fileID: 3861163761560802225, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  spriteSideLeft: {fileID: -1844998770448587847, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
   stationID: station_tostadora
   stationName: Tostadora
   stationType: 14
-  icon: {fileID: 21300000, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
+  icon: {fileID: 5473391295128986344, guid: 8ada7f2b4daa5192af68d934d52d482c, type: 3}
   unlockLevel: 1
   description: Estación de sobremesa para panes tostados.

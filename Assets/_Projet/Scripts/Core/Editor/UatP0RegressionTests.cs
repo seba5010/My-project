@@ -4,6 +4,12 @@ using VillaDelChef.Customers;
 using VillaDelChef.NPC;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.URBAN;
+using UnityEngine.UI;
+using VillaDelChef.UI;
+using VillaDelChef.PlayerInput;
+using VillaDelChef.Characters;
+using System.Collections.Generic;
+using VillaDelChef.Economy;
 
 namespace VillaDelChef.EditorTests
 {
@@ -99,6 +105,147 @@ namespace VillaDelChef.EditorTests
 
             Object.DestroyImmediate(go);
             Object.DestroyImmediate(texture);
+        }
+
+        [Test]
+        public void CookStationUI_CloseButton_HasClearXSymbolAndContrast()
+        {
+            var canvasGO = new GameObject("TestCanvas", typeof(Canvas));
+            try
+            {
+                Button btn = KitchenReferenceLayout.CloseButton(canvasGO.transform, "TestClose", 100, 100, 60, () => { });
+                Assert.IsNotNull(btn, "El botón de cerrar debe instanciarse.");
+                Text label = btn.GetComponentInChildren<Text>();
+                Assert.IsNotNull(label, "El botón debe contener un componente de texto con el símbolo.");
+                Assert.AreEqual("✕", label.text, "El glifo de cierre debe ser explícitamente '✕'.");
+                Assert.AreEqual(Color.white, label.color, "El texto '✕' debe ser blanco para máximo contraste sobre el disco carmesí.");
+                Assert.AreEqual(FontStyle.Bold, label.fontStyle, "El glifo debe ser en negrita (Bold).");
+                Assert.IsTrue(label.fontSize >= 24, "El tamaño de fuente debe ser de al menos 24 px para alta visibilidad.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(canvasGO);
+            }
+        }
+
+        [Test]
+        public void TutorialUI_VisualHierarchy_HasHighContrastCozyText()
+        {
+            var uiGO = new GameObject("TestTutorialUI");
+            try
+            {
+                var ui = uiGO.AddComponent<TutorialUI>();
+                ui.EnsureVisualHierarchy();
+
+                Assert.IsNotNull(ui.speakerNameText, "El texto del orador debe existir.");
+                Assert.IsNotNull(ui.instructionText, "El texto de instrucción debe existir.");
+                Assert.IsNotNull(ui.stepBadgeText, "La insignia de paso debe existir.");
+
+                // Comprobar que el texto sea tinta oscura de alto contraste para máxima legibilidad
+                Assert.Less(ui.instructionText.color.r, 0.35f, "El texto de instrucción debe ser tinta oscura de alto contraste.");
+                Assert.Less(ui.instructionText.color.g, 0.35f, "El texto de instrucción debe ser tinta oscura de alto contraste.");
+                Assert.Less(ui.speakerNameText.color.r, 0.40f, "El nombre del orador debe ser tinta oscura.");
+                Assert.AreEqual(FontStyle.Bold, ui.instructionText.fontStyle, "El texto de instrucción debe ser Bold para legibilidad.");
+                Assert.GreaterOrEqual(ui.instructionText.fontSize, 16, "El tamaño del texto del tutorial debe ser de al menos 16.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(uiGO);
+            }
+        }
+
+        [Test]
+        public void CameraController2D_PanBounds_SupportsUltraWide20x9()
+        {
+            var camGO = new GameObject("TestCamera", typeof(Camera));
+            try
+            {
+                var ctrl = camGO.AddComponent<CameraController2D>();
+                Assert.LessOrEqual(ctrl.minBounds.x, -24f, "El límite mínimo en X debe permitir encuadres 20:9.");
+                Assert.GreaterOrEqual(ctrl.maxBounds.x, 24f, "El límite máximo en X debe permitir encuadres 20:9.");
+                Assert.LessOrEqual(ctrl.minBounds.y, -18f, "El límite mínimo en Y debe permitir encuadres 20:9.");
+                Assert.GreaterOrEqual(ctrl.maxBounds.y, 18f, "El límite máximo en Y debe permitir encuadres 20:9.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(camGO);
+            }
+        }
+
+        [Test]
+        public void CharacterContactShadow_IsOpaqueSafeAndIdempotent()
+        {
+            var character = new GameObject("TestCharacter");
+            try
+            {
+                SpriteRenderer body = character.AddComponent<SpriteRenderer>();
+                body.sortingOrder = 20;
+
+                CharacterContactShadow first = CharacterContactShadow.Ensure(character, body);
+                CharacterContactShadow second = CharacterContactShadow.Ensure(character, body);
+                Transform shadow = character.transform.Find("ContactShadow");
+
+                Assert.AreSame(first, second, "Ensure no debe duplicar el componente de sombra.");
+                Assert.IsNotNull(shadow, "Debe crear un hijo ContactShadow.");
+                Assert.AreEqual(1, character.GetComponents<CharacterContactShadow>().Length);
+                Assert.AreEqual(1, character.GetComponentsInChildren<SpriteRenderer>(true).Length - 1,
+                    "Debe existir exactamente un renderer adicional para la sombra.");
+
+                SpriteRenderer shadowRenderer = shadow.GetComponent<SpriteRenderer>();
+                Assert.IsNotNull(shadowRenderer.sprite, "La sombra debe usar una textura radial real.");
+                Assert.AreEqual(19, shadowRenderer.sortingOrder, "La sombra debe renderizar detrás del personaje.");
+                Assert.AreEqual(0.42f, shadowRenderer.color.a, 0.001f);
+                Assert.AreEqual(1f, body.color.a, 0.001f, "La sombra no puede volver translúcido al personaje.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(character);
+            }
+        }
+
+        [Test]
+        public void PedestrianWalker_ConfigurePublishesSelectedBehavior()
+        {
+            var pedestrian = new GameObject("TestPedestrian", typeof(SpriteRenderer));
+            var spawnerObject = new GameObject("TestSpawner");
+            try
+            {
+                PedestrianWalker walker = pedestrian.AddComponent<PedestrianWalker>();
+                VicunaPedestrianSpawner spawner = spawnerObject.AddComponent<VicunaPedestrianSpawner>();
+                walker.Configure(null, new List<Vector3> { Vector3.zero, Vector3.right },
+                    PedestrianWalker.PedestrianBehaviorType.SitOnBench, spawner);
+
+                Assert.AreEqual(PedestrianWalker.PedestrianBehaviorType.SitOnBench, walker.behaviorType,
+                    "El comportamiento público debe reflejar el comportamiento realmente ejecutado.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(pedestrian);
+                Object.DestroyImmediate(spawnerObject);
+            }
+        }
+
+        [Test]
+        public void EconomyRollback_RestoresExactSnapshotWithoutPositiveAmountRequirement()
+        {
+            var economyObject = new GameObject("TestEconomy");
+            try
+            {
+                EconomyManager economy = economyObject.AddComponent<EconomyManager>();
+                economy.RestoreCoinsSnapshot(750);
+                Assert.AreEqual(750, economy.Coins);
+
+                economy.RestoreCoinsSnapshot(200);
+                Assert.AreEqual(200, economy.Coins,
+                    "El rollback debe restaurar exactamente el saldo capturado.");
+
+                economy.RestoreCoinsSnapshot(-50);
+                Assert.AreEqual(0, economy.Coins, "Un snapshot inválido no puede crear saldo negativo.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(economyObject);
+            }
         }
     }
 }

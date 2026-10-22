@@ -3,16 +3,16 @@ guid: 89332cca2da050e29a3225bc7a21bc5c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -6740475568216537474
     second: frying_pan_front
   - first:
-      213: 21300002
+      213: 812193873414007387
     second: frying_pan_back
   - first:
-      213: 21300004
+      213: 4775286627693235992
     second: frying_pan_right
   - first:
-      213: 21300006
+      213: -7740161321655518283
     second: frying_pan_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e76014bee250572a82025acf897ab404
-      internalID: 21300000
+      internalID: -6740475568216537474
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: b5a2791560e754b080c845a44a1d0ab3
-      internalID: 21300002
+      internalID: 812193873414007387
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 81f045823e9354248996baf7d790b18f
-      internalID: 21300004
+      internalID: 4775286627693235992
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5bb318e794c6594980287448be1297cc
-      internalID: 21300006
+      internalID: -7740161321655518283
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      frying_pan_back: 21300002
-      frying_pan_front: 21300000
-      frying_pan_left: 21300006
-      frying_pan_right: 21300004
+      frying_pan_back: 812193873414007387
+      frying_pan_front: -6740475568216537474
+      frying_pan_left: -7740161321655518283
+      frying_pan_right: 4775286627693235992
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

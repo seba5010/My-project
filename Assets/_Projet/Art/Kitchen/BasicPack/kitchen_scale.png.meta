@@ -3,16 +3,16 @@ guid: 7bf5957e7c4e588e9f03b1c7d9efb3a3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 704208987279474395
     second: kitchen_scale_front
   - first:
-      213: 21300002
+      213: 2442484298962768514
     second: kitchen_scale_back
   - first:
-      213: 21300004
+      213: 7981787194296065097
     second: kitchen_scale_right
   - first:
-      213: 21300006
+      213: 6536265713973234139
     second: kitchen_scale_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bde3e66c75ad5c90ad2f79c77b84fede
-      internalID: 21300000
+      internalID: 704208987279474395
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2821521778275e129ff3f7b657085ee6
-      internalID: 21300002
+      internalID: 2442484298962768514
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 94c57c4f92105ce6ad70ef2a6a32f464
-      internalID: 21300004
+      internalID: 7981787194296065097
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bd980f6490b75ba59e28ba3732241617
-      internalID: 21300006
+      internalID: 6536265713973234139
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      kitchen_scale_back: 21300002
-      kitchen_scale_front: 21300000
-      kitchen_scale_left: 21300006
-      kitchen_scale_right: 21300004
+      kitchen_scale_back: 2442484298962768514
+      kitchen_scale_front: 704208987279474395
+      kitchen_scale_left: 6536265713973234139
+      kitchen_scale_right: 7981787194296065097
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

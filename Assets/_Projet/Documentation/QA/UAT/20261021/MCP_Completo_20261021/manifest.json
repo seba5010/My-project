@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-21T18:09:22.052Z",
+  "generatedAt": "2026-10-21T23:42:39.566Z",
   "protocol": "Assets/_Projet/Documentation/PROTOCOLO_MAESTRO_PRUEBAS_JUEGO.md",
   "mcpServer": "Tools/VillaChefAuditMCP/server.mjs",
   "capturePolicy": "UnityEngine.ScreenCapture only; dimensions and Play Mode verified by MCP",
@@ -18,7 +18,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "c318bba2-bc42-4f37-b119-05b6ea0d0d70",
+            "id": "41d34c73-08dc-48f3-89e9-70db1576b931",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -33,14 +33,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:40.5854744-03:00"
+              "timestamp=2026-10-21T20:33:16.1262055-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "3750d8ff-a96a-49e8-b3b4-589ebf16fc89",
+        "id": "9b449a09-67b3-4919-833e-68e1f55c1424",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -55,7 +56,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:41.4548123-03:00"
+          "timestamp=2026-10-21T20:33:17.3102934-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -78,7 +79,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "f9ceb481-513a-426f-97bc-e8fd0f7479af",
+            "id": "e9df4a65-221d-454f-91bd-1a639f3af7ec",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -93,7 +94,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:44.0267130-03:00"
+              "timestamp=2026-10-21T20:33:19.5546389-03:00"
             ]
           }
         },
@@ -103,7 +104,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "b8bb4bd3-157d-4400-a4c4-83f711f2fe7b",
+            "id": "25e3a18c-7814-45a2-b673-99621506b436",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -118,14 +119,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:44.2444000-03:00"
+              "timestamp=2026-10-21T20:33:19.7799594-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "46dc4faa-e3f0-42c0-bac9-c610671b5bde",
+        "id": "50b0325f-b206-409a-857f-1a6fa5d740d4",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -140,7 +142,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:45.1317981-03:00"
+          "timestamp=2026-10-21T20:33:20.8707872-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -163,7 +165,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "5d587c5a-9b1e-45bb-9d43-232e0ba174ae",
+            "id": "89f62778-dc7f-42bf-a0b7-267e5acd28e1",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -178,7 +180,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:45.9390189-03:00"
+              "timestamp=2026-10-21T20:33:21.3762344-03:00"
             ]
           }
         },
@@ -188,7 +190,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "01b721cc-6966-4da0-ac22-05872816c79b",
+            "id": "cc3de739-2a5b-49c2-a31d-bbe94efafcfb",
             "ok": true,
             "message": "Pausa alternada.",
             "action": "toggle_pause",
@@ -203,14 +205,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:46.0487055-03:00"
+              "timestamp=2026-10-21T20:33:21.4901302-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "70d878c9-b3cf-4d22-9992-de55607638da",
+        "id": "3dc592a7-37f7-4701-b0bf-73b9aed200ec",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -225,7 +228,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:46.8454409-03:00"
+          "timestamp=2026-10-21T20:33:22.4873250-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -248,7 +251,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "58681e9b-8085-4836-882b-aee84b0bdeae",
+            "id": "250d7043-429e-4a6d-8762-637b8b0833fd",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -263,7 +266,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:47.7581460-03:00"
+              "timestamp=2026-10-21T20:33:23.1028253-03:00"
             ]
           }
         },
@@ -273,7 +276,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "0a956759-f657-4780-8db1-f773f87b0968",
+            "id": "448e264c-b14e-48a8-afc7-2ad9b33d83fe",
             "ok": true,
             "message": "Pausa alternada.",
             "action": "toggle_pause",
@@ -288,7 +291,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:47.8694716-03:00"
+              "timestamp=2026-10-21T20:33:23.2178162-03:00"
             ]
           }
         },
@@ -298,7 +301,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "1f2ddb2d-eab4-4c86-beec-e0b966e66c70",
+            "id": "69b83152-ae09-4905-9229-dcf31906b2bf",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -313,7 +316,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:47.9877097-03:00"
+              "timestamp=2026-10-21T20:33:23.3377585-03:00"
             ]
           }
         },
@@ -323,7 +326,7 @@
           "value": 30,
           "ok": true,
           "response": {
-            "id": "ef52e67c-a5cf-4822-b650-df66adde4a4b",
+            "id": "19921e31-b283-45ad-993f-fc63fd499d5f",
             "ok": true,
             "message": "Frenesi activado.",
             "action": "trigger_frenzy",
@@ -338,14 +341,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:48.0721993-03:00"
+              "timestamp=2026-10-21T20:33:23.4255020-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "30c86a8d-f726-4554-ae96-8abd1cd572e2",
+        "id": "aaa20077-8383-40ab-bec1-216fee7dad9c",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -360,7 +364,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:48.8645714-03:00"
+          "timestamp=2026-10-21T20:33:24.4195315-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -383,7 +387,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "fc287e7c-245c-4b38-81e6-0ee92e6cbb9b",
+            "id": "e8b3600d-9b90-4db0-9432-8508c7f43e5c",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -398,7 +402,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:49.6731531-03:00"
+              "timestamp=2026-10-21T20:33:24.9222997-03:00"
             ]
           }
         },
@@ -408,7 +412,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "bbfe4410-4212-48d1-ad08-25b186ff9a7d",
+            "id": "1edcf7ee-2b72-4073-9aeb-b30fbc2b0c64",
             "ok": true,
             "message": "Frenesi finalizado.",
             "action": "end_frenzy",
@@ -423,7 +427,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:49.8811949-03:00"
+              "timestamp=2026-10-21T20:33:25.0316951-03:00"
             ]
           }
         },
@@ -433,7 +437,7 @@
           "value": 3,
           "ok": true,
           "response": {
-            "id": "9e88475d-7c50-4a04-8412-a4c651b055ae",
+            "id": "50317172-7a06-4b6a-9f62-2628d28ca771",
             "ok": true,
             "message": "Camara enfocada en Kitchen.",
             "action": "focus_object",
@@ -448,14 +452,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:49.9859802-03:00"
+              "timestamp=2026-10-21T20:33:25.1390924-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "a2871fb5-9569-4301-9d0a-cd83e76145e1",
+        "id": "0566c202-8c8c-46da-a39a-782399a9ede3",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -470,7 +475,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:50.7823242-03:00"
+          "timestamp=2026-10-21T20:33:26.1358209-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -493,7 +498,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "eaf79c87-50b8-42b8-8b92-51bed12dbc4a",
+            "id": "7883c3b7-948d-41d1-86dc-9625ec1cbcaf",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -508,7 +513,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:51.6923314-03:00"
+              "timestamp=2026-10-21T20:33:26.7443592-03:00"
             ]
           }
         },
@@ -518,7 +523,7 @@
           "value": 5,
           "ok": true,
           "response": {
-            "id": "d0a06d85-e54f-4c31-8fe0-b367a12a94ba",
+            "id": "372fbdc6-0077-4016-85ad-f0f3ad466b26",
             "ok": true,
             "message": "Camara enfocada en Table.",
             "action": "focus_object",
@@ -533,14 +538,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:51.8002739-03:00"
+              "timestamp=2026-10-21T20:33:26.8547506-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "5e51b08d-c32f-407d-b72e-e6550e77c2b6",
+        "id": "8d82b162-2007-40ab-b6cb-3b8bb875ea24",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -555,7 +561,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:52.5983777-03:00"
+          "timestamp=2026-10-21T20:33:27.8533172-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -578,7 +584,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "a4ad10f0-cf3a-4de9-a1da-01936e0039d4",
+            "id": "be90337f-de40-45d4-8522-e3c2c0216567",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -593,7 +599,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:10.5782204-03:00"
+              "timestamp=2026-10-21T20:33:28.4585231-03:00"
             ]
           }
         },
@@ -603,7 +609,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "895da319-74a4-4fc3-bd7b-de0465a10bed",
+            "id": "df7a8c3b-4218-471d-b909-c7510593db7b",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -618,7 +624,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:10.6896547-03:00"
+              "timestamp=2026-10-21T20:33:28.5700781-03:00"
             ]
           }
         },
@@ -628,7 +634,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "395a93b4-b978-4717-ac8b-ca22a3363381",
+            "id": "2fda05b1-9303-487d-a018-3129705be6b2",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -643,7 +649,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:10.8011643-03:00"
+              "timestamp=2026-10-21T20:33:28.6702673-03:00"
             ]
           }
         },
@@ -653,7 +659,7 @@
           "value": 3,
           "ok": true,
           "response": {
-            "id": "fc1e582f-c9a2-4fea-b5aa-1ef3766414ed",
+            "id": "44aa79e6-c99e-41f4-b3a2-046ef8baa9d5",
             "ok": true,
             "message": "Camara enfocada en Entrance_DoubleDoors.",
             "action": "focus_object",
@@ -668,7 +674,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:10.8866423-03:00"
+              "timestamp=2026-10-21T20:33:28.7680426-03:00"
             ]
           }
         },
@@ -678,9 +684,9 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "4d628633-e2aa-427e-a83e-99c235819178",
+            "id": "7ca26b24-4a51-4bc3-9501-011fd9b8c18e",
             "ok": true,
-            "message": "Cliente creado: Customer_Andrea.",
+            "message": "Cliente creado: Customer_Carlos.",
             "action": "spawn_customer",
             "scene": "02_Restaurant",
             "isPlaying": true,
@@ -693,7 +699,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:11.1034237-03:00"
+              "timestamp=2026-10-21T20:33:28.8887143-03:00"
             ]
           }
         },
@@ -703,7 +709,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "dd167883-ef65-40b9-9a8f-b19ad1c093b0",
+            "id": "1d041bf2-2127-4957-9cbc-27064cd928f3",
             "ok": true,
             "message": "Cliente situado junto a la puerta para validar apertura por proximidad.",
             "action": "stage_customer_at_door",
@@ -718,39 +724,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:11.2888524-03:00"
-            ]
-          }
-        },
-        {
-          "action": "wait",
-          "target": "",
-          "value": 0.75,
-          "ok": true,
-          "response": {
-            "id": "a6688293-0635-4b8f-8331-d735aef4ca85",
-            "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 1920,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:12.1905026-03:00"
+              "timestamp=2026-10-21T20:33:28.9725796-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "a6b5b08e-5b00-4f40-bdd6-3b03bef121f2",
+        "id": "18fec6e1-7e5c-4232-b4de-b8c705a6f5ce",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -765,7 +747,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:09:13.0942716-03:00"
+          "timestamp=2026-10-21T20:33:30.0718030-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -788,7 +770,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "8bd0f9c6-74aa-4ca1-b448-19292045fc5e",
+            "id": "faba5c13-7e95-4644-a8ec-cd65ffcef0be",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -803,7 +785,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:56.3362421-03:00"
+              "timestamp=2026-10-21T20:33:30.5764347-03:00"
             ]
           }
         },
@@ -813,7 +795,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "02cc0fd7-55a0-41dd-b507-311187d2fe20",
+            "id": "3ce2d20f-db15-4853-abcb-86861baa75a4",
             "ok": true,
             "message": "Tutorial mostrado en el primer paso.",
             "action": "show_tutorial",
@@ -828,14 +810,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:56.4481386-03:00"
+              "timestamp=2026-10-21T20:33:30.6896018-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "6e6400ed-837a-4bfc-80b5-4bb25d6f84b7",
+        "id": "2638ca01-02e7-4746-a275-f3e67cf603ed",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -850,7 +833,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:57.2476691-03:00"
+          "timestamp=2026-10-21T20:33:31.6857984-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -873,7 +856,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "dabbc15a-115f-4603-9def-5b8d04e810c6",
+            "id": "7d54f92f-7e4a-423e-8473-558bbf2b6292",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -888,7 +871,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:58.1527178-03:00"
+              "timestamp=2026-10-21T20:33:32.1871037-03:00"
             ]
           }
         },
@@ -898,7 +881,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "d96c4f18-5dec-4815-9152-311dfbaf7257",
+            "id": "657c75d4-ea56-4a7d-baab-d7c9236e978d",
             "ok": true,
             "message": "Tutorial ocultado.",
             "action": "hide_tutorial",
@@ -913,7 +896,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:58.2606476-03:00"
+              "timestamp=2026-10-21T20:33:32.2956066-03:00"
             ]
           }
         },
@@ -923,7 +906,7 @@
           "value": 5,
           "ok": true,
           "response": {
-            "id": "1817c5b7-7a92-4628-a42f-9e664e9d89e4",
+            "id": "fb41a603-167e-4e1c-bb8f-451c7639c389",
             "ok": true,
             "message": "Camara enfocada en Town_Road_Calle_SanMartin.",
             "action": "focus_object",
@@ -938,14 +921,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:58.3644914-03:00"
+              "timestamp=2026-10-21T20:33:32.3984577-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "91344227-13b1-4e28-bc55-92032c2577b6",
+        "id": "64a0072a-9adf-4342-9686-d68af35e2141",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -960,7 +944,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:02:59.1614147-03:00"
+          "timestamp=2026-10-21T20:33:33.4230872-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -983,7 +967,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "40e4bbe1-0d18-4f27-8a01-c43a848f4697",
+            "id": "478c4ad3-ca50-4eb1-944f-cc59ac75771f",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -998,20 +982,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:02:59.9678800-03:00"
+              "timestamp=2026-10-21T20:33:33.9278749-03:00"
             ]
           }
         },
         {
-          "action": "focus_object",
-          "target": "Town_Monument_TorreBauer",
-          "value": 6,
+          "action": "audit_17_landmarks",
+          "target": "",
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "cda4a9f5-900b-4ae1-9ca5-2193f69280df",
+            "id": "a1e3c3b0-a9f4-4a48-b015-af6636e35018",
             "ok": true,
-            "message": "Camara enfocada en Town_Monument_TorreBauer.",
-            "action": "focus_object",
+            "message": "17 hitos patrimoniales verificados y encuadrados (22 objetos Town activos).",
+            "action": "audit_17_landmarks",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1023,14 +1007,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:00.1802105-03:00"
+              "timestamp=2026-10-21T20:33:34.0512463-03:00",
+              "townObjectsCount=22",
+              "torreBauer=OK",
+              "municipalidad=OK",
+              "memorialMistral=OK",
+              "pueblitoArtesanal=OK"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "802fe241-76a3-4a05-9307-4058643c17e2",
+        "id": "2b4c22a0-1725-42f2-b7db-014e76319ca1",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1045,7 +1035,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:01.0747795-03:00"
+          "timestamp=2026-10-21T20:33:35.0490505-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1068,7 +1058,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "a42126f3-13ce-475a-9c51-1d55d1e9b5f1",
+            "id": "73b26014-254c-43c2-9151-213c47e2f0d0",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1083,20 +1073,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:01.9859065-03:00"
+              "timestamp=2026-10-21T20:33:35.5510706-03:00"
             ]
           }
         },
         {
-          "action": "set_world_time",
+          "action": "audit_day_night_transition",
           "target": "",
-          "value": 20.5,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "8e365de6-32c1-40a5-9e45-94520976a99a",
+            "id": "0f95a7b2-f698-41d4-a2e0-595011b68a4b",
             "ok": true,
-            "message": "Hora del mundo ajustada a 20:30.",
-            "action": "set_world_time",
+            "message": "Transición de ciclo día/noche suave (salto máximo=0,083 <= 0.25).",
+            "action": "audit_day_night_transition",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1108,39 +1098,17 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:02.0972069-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Town_Sidewalk_Vicuna",
-          "value": 6,
-          "ok": true,
-          "response": {
-            "id": "8396bf1c-cc04-4313-81e1-4a2777efb9a2",
-            "ok": true,
-            "message": "Camara enfocada en Town_Sidewalk_Vicuna.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 1920,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:02.1973897-03:00"
+              "timestamp=2026-10-21T20:33:35.6786657-03:00",
+              "maxJump=0,083",
+              "ambientActive=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "220875ec-c2d2-480d-9a90-041be40eab52",
+        "id": "4daf6e87-a0ab-4cab-adf9-e1b0b7c612c6",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1155,7 +1123,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:03.0178045-03:00"
+          "timestamp=2026-10-21T20:33:36.6639044-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1178,7 +1146,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "d80061c0-87db-4d4e-b2df-520c183d8bb2",
+            "id": "16cd84d1-31d7-456c-b21d-e9235f5d0768",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1193,20 +1161,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:03.9233460-03:00"
+              "timestamp=2026-10-21T20:33:37.1716663-03:00"
             ]
           }
         },
         {
-          "action": "set_world_time",
+          "action": "audit_street_lamps",
           "target": "",
-          "value": 22,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "8a7da17b-1aa5-4cc7-925c-fdeea906eb8a",
+            "id": "e5ba3cfa-b571-494d-a592-3c3ef3e6bfbe",
             "ok": true,
-            "message": "Hora del mundo ajustada a 22:00.",
-            "action": "set_world_time",
+            "message": "Faroles coloniales con halo nocturno cálido y Light2D activos (4/4).",
+            "action": "audit_street_lamps",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1218,39 +1186,17 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:04.0340841-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Town_StreetLamp_TorreBauer",
-          "value": 3,
-          "ok": true,
-          "response": {
-            "id": "3ff1949f-68bc-428f-b539-b7a1c038e594",
-            "ok": true,
-            "message": "Camara enfocada en Town_StreetLamp_TorreBauer.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 1920,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:04.1333568-03:00"
+              "timestamp=2026-10-21T20:33:37.3886401-03:00",
+              "lampsTotal=4",
+              "nightGlowCount=4"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "588afa78-ccb0-4931-a53e-a6a10f292af3",
+        "id": "7cbf9f7e-2baf-4753-a6a6-dc7cf5cdc305",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1265,7 +1211,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:04.9559782-03:00"
+          "timestamp=2026-10-21T20:33:38.3804218-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1288,7 +1234,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "79ef080c-9052-4031-84f3-207fdc8ae9e7",
+            "id": "ead0af70-eae1-436b-83b6-2c7e05b32fa2",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1303,7 +1249,57 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:05.7619836-03:00"
+              "timestamp=2026-10-21T20:42:26.8487710-03:00"
+            ]
+          }
+        },
+        {
+          "action": "hide_tutorial",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "5c0c4d29-d1cb-40b9-8ca6-342fbbe4a4d5",
+            "ok": true,
+            "message": "Tutorial ocultado.",
+            "action": "hide_tutorial",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 1920,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:26.9567616-03:00"
+            ]
+          }
+        },
+        {
+          "action": "set_world_time",
+          "target": "",
+          "value": 12,
+          "ok": true,
+          "response": {
+            "id": "79ba18c9-938b-44c3-a9db-cba723e64e8e",
+            "ok": true,
+            "message": "Hora del mundo ajustada a 12:00.",
+            "action": "set_world_time",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 1920,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:27.0575093-03:00"
             ]
           }
         },
@@ -1313,7 +1309,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "de68dfeb-b961-4f4c-a7d9-722f1c59cc87",
+            "id": "9de8d2b1-0e80-4c07-a46a-40f6b668c051",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -1328,20 +1324,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:05.8689710-03:00"
+              "timestamp=2026-10-21T20:42:27.1739403-03:00"
             ]
           }
         },
         {
-          "action": "wait",
+          "action": "seed_pedestrians",
           "target": "",
-          "value": 8,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "327e5d42-07fa-4842-a18a-38333626157b",
+            "id": "71cf0d26-4ba8-41dc-9c61-c38cbff5da8a",
             "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
+            "message": "10+ peatones simultáneos (12) exhibiendo las 4 conductas requeridas: [ToRestaurant, SitOnBench, StreetWalker, PlazaCircular].",
+            "action": "seed_pedestrians",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1353,39 +1349,17 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:14.0194338-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Town_Fountain_Mistral",
-          "value": 7,
-          "ok": true,
-          "response": {
-            "id": "ab7210f3-c611-4ad1-a7f1-bb3cdf496bf5",
-            "ok": true,
-            "message": "Camara enfocada en Town_Fountain_Mistral.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 1920,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:14.1276595-03:00"
+              "timestamp=2026-10-21T20:42:27.2805532-03:00",
+              "activePedestrians=12",
+              "behaviors=[ToRestaurant, SitOnBench, StreetWalker, PlazaCircular]"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "f5049d09-5c0c-49bc-8049-0c046e109e5f",
+        "id": "35c4291e-2f9d-4d79-9fcc-5696fd5f21d5",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1400,7 +1374,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:14.9267686-03:00"
+          "timestamp=2026-10-21T20:42:28.2624490-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1423,7 +1397,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "33a38881-59d4-4ab9-9d0d-74b1417806d4",
+            "id": "f5e3b121-318b-4e67-8180-b75a09463d3e",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1438,20 +1412,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:15.7329432-03:00"
+              "timestamp=2026-10-21T20:42:28.7690745-03:00"
             ]
           }
         },
         {
-          "action": "focus_object",
-          "target": "Town_PepperTree_North",
-          "value": 2,
+          "action": "hide_tutorial",
+          "target": "",
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "f7b5e4bb-1bc4-4fff-a93e-8b415b95881f",
+            "id": "3be4c5be-8933-41f5-8abf-b8e93da9c6bc",
             "ok": true,
-            "message": "Camara enfocada en Town_PepperTree_North.",
-            "action": "focus_object",
+            "message": "Tutorial ocultado.",
+            "action": "hide_tutorial",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1463,14 +1437,69 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:15.8408760-03:00"
+              "timestamp=2026-10-21T20:42:28.8804042-03:00"
+            ]
+          }
+        },
+        {
+          "action": "set_world_time",
+          "target": "",
+          "value": 12,
+          "ok": true,
+          "response": {
+            "id": "e9725b49-8cb8-416e-a0b7-b31129ec4309",
+            "ok": true,
+            "message": "Hora del mundo ajustada a 12:00.",
+            "action": "set_world_time",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 1920,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:28.9828514-03:00"
+            ]
+          }
+        },
+        {
+          "action": "audit_pepper_tree",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "6023e3e5-e62f-4712-9407-413cf5baa647",
+            "ok": true,
+            "message": "Árbol de pimiento patrimonial medido: 64x96, 2473 colores no transparentes.",
+            "action": "audit_pepper_tree",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 1920,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:29.0857921-03:00",
+              "treeFound=True",
+              "asset=Assets/_Projet/Art/Environment/Decorations/decor_arbol_pimiento.png",
+              "dimensions=64x96",
+              "uniqueOpaqueColors=2473"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "4a058422-a31a-4273-b99d-58a0c8f6a88e",
+        "id": "c332d68d-b9f4-402a-bb3e-c00b4e6a7f8f",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1485,7 +1514,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:16.7410632-03:00"
+          "timestamp=2026-10-21T20:42:30.2158127-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1508,7 +1537,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "5dadfe6f-9436-4728-8172-4e2dadeca213",
+            "id": "24278581-5c0e-4e27-afc9-fd4c1442dd73",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1523,7 +1552,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:17.5475613-03:00"
+              "timestamp=2026-10-21T20:40:12.8116925-03:00"
             ]
           }
         },
@@ -1533,7 +1562,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "8e420e65-aea4-43df-b28e-ac52c97f8909",
+            "id": "2cc84c03-1b61-4673-97ea-46a3938029dd",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -1548,7 +1577,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:17.6591361-03:00"
+              "timestamp=2026-10-21T20:40:13.0295629-03:00"
             ]
           }
         },
@@ -1558,7 +1587,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "93277e44-750f-478f-b98b-8b33023ed481",
+            "id": "f4c15b32-fb74-49d0-8311-41188c15e70f",
             "ok": true,
             "message": "Telefono alternado.",
             "action": "toggle_phone",
@@ -1573,14 +1602,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:17.7565911-03:00"
+              "timestamp=2026-10-21T20:40:13.2261990-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "c969409c-53c2-4efe-854e-a7e58f66c2fe",
+        "id": "6e30ba0f-6327-4767-9ad4-a9e5a3136c37",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1595,7 +1625,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:18.6612967-03:00"
+          "timestamp=2026-10-21T20:40:14.2229909-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1618,7 +1648,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "8844bddb-cacd-44c7-b6d6-c148376d0ae5",
+            "id": "12553428-dad7-41de-bf8f-01a0aee9ea36",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1633,7 +1663,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:19.4674900-03:00"
+              "timestamp=2026-10-21T20:40:14.7293305-03:00"
             ]
           }
         },
@@ -1643,7 +1673,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "b8bbce9b-def1-4afc-846f-39bbb98f8ab7",
+            "id": "7b9dd9d6-12ca-414a-b70c-29f2a1988392",
             "ok": true,
             "message": "Scroll del telefono ejecutado sin alterar el zoom del mundo.",
             "action": "audit_phone_scroll",
@@ -1658,17 +1688,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:19.5771440-03:00",
+              "timestamp=2026-10-21T20:40:14.8378376-03:00",
               "phoneScroll=0",
-              "cameraOrthographicSizeBefore=5",
-              "cameraOrthographicSizeAfter=5"
+              "cameraOrthographicSizeBefore=9",
+              "cameraOrthographicSizeAfter=9"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "d4621e38-1308-4d02-9187-649a9a8ff498",
+        "id": "523f2b62-bd16-4261-8cf4-5b33e4259046",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1683,7 +1714,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:20.4835999-03:00"
+          "timestamp=2026-10-21T20:40:15.9420995-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1706,7 +1737,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "bea9543a-7a4f-4f8a-a008-be9eac8f7cf9",
+            "id": "0af74f61-4998-4d6b-9c5d-289c52255f6d",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1721,20 +1752,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:21.2936073-03:00"
+              "timestamp=2026-10-21T20:40:16.4470041-03:00"
             ]
           }
         },
         {
-          "action": "set_world_time",
+          "action": "audit_phone_clock_sync",
           "target": "",
-          "value": 18.75,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "f3cea9fc-d283-43c8-a847-05e6506aefbd",
+            "id": "6724eb34-1fec-4e7a-b47f-953b950dbc92",
             "ok": true,
-            "message": "Hora del mundo ajustada a 18:45.",
-            "action": "set_world_time",
+            "message": "Sincronización atómica verificada en frame idéntico: mundo='18:45', tel='18:45', HUD='06:45 PM'.",
+            "action": "audit_phone_clock_sync",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1746,14 +1777,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:21.4060591-03:00"
+              "timestamp=2026-10-21T20:40:16.5640113-03:00",
+              "worldClock=18:45",
+              "phoneClock=18:45",
+              "hudClock=06:45 PM"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "c52545d2-11db-40ba-983c-c9e504322f53",
+        "id": "f59ecddc-0deb-440e-8500-f782d661137e",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1768,7 +1803,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:22.3043343-03:00"
+          "timestamp=2026-10-21T20:40:17.5563805-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1791,7 +1826,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "90590267-66b9-486b-b2d5-40acfcfc6c4e",
+            "id": "a5a07d38-f67e-4d44-959c-0ff613d17e0b",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1806,20 +1841,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:23.2101730-03:00"
+              "timestamp=2026-10-21T20:40:18.0617526-03:00"
             ]
           }
         },
         {
-          "action": "open_market",
+          "action": "audit_market_purchase",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "e5e315e8-5b3e-41ad-b258-5d2868d9af4b",
+            "id": "81e3274e-5685-418e-87aa-c1d7ce2ef26a",
             "ok": true,
-            "message": "Mercado abierto.",
-            "action": "open_market",
+            "message": "Compra atómica verificada: insumo=ing_agua_potable, costo=3, stock +1; rollback persistido.",
+            "action": "audit_market_purchase",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -1831,14 +1866,22 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:23.4215752-03:00"
+              "timestamp=2026-10-21T20:40:18.3470176-03:00",
+              "itemOrdered=ing_agua_potable",
+              "costDeducted=3",
+              "inventoryAdded=1",
+              "rollbackSave=True",
+              "coinsRestored=True",
+              "inventoryRestored=True",
+              "ordersRestored=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "8140a0b1-789b-465b-aeaf-bba280ef7962",
+        "id": "038e711e-bd1a-4360-bf8a-3aee3f6d05f5",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1853,7 +1896,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:24.2326228-03:00"
+          "timestamp=2026-10-21T20:40:19.3735560-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1876,7 +1919,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "e0bd18f0-fc85-45e2-87b9-782d89c8a116",
+            "id": "51632635-87e9-4bb8-bbe1-54eab6fc01db",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -1891,7 +1934,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:25.0390429-03:00"
+              "timestamp=2026-10-21T20:40:19.8789864-03:00"
             ]
           }
         },
@@ -1901,7 +1944,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "938dda26-1236-499b-8166-587b7c5ce489",
+            "id": "c96c525b-84e9-478d-8ad5-d023be3c0db6",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -1916,7 +1959,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:25.1613810-03:00"
+              "timestamp=2026-10-21T20:40:19.9995479-03:00"
             ]
           }
         },
@@ -1926,7 +1969,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "9aed38b9-d1b2-48a6-bd7b-a481fd44681f",
+            "id": "78d73c17-b04d-4a3f-a6a8-201fbd741871",
             "ok": true,
             "message": "Panel de cocina abierto.",
             "action": "open_cooking_station",
@@ -1941,14 +1984,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:25.2859424-03:00"
+              "timestamp=2026-10-21T20:40:20.1227470-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "edbeaf3e-83ef-440b-98db-6d25b69dcb3f",
+        "id": "84c1333d-be8f-4b87-a091-93bb57a0a469",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -1963,7 +2007,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:26.0518134-03:00"
+          "timestamp=2026-10-21T20:40:21.1994966-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -1986,7 +2030,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "41c86d89-77ce-4993-8557-35e3ae49b5b4",
+            "id": "d9b3e8bc-4cb9-4157-9c0b-9020b1098ad8",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2001,14 +2045,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:26.8587915-03:00"
+              "timestamp=2026-10-21T20:40:21.7089329-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "fdba4163-13cb-4b9d-88ef-f355119ccbe0",
+        "id": "4239434b-f470-4408-8ccc-09e80fe9e42d",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2023,7 +2068,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:27.6660597-03:00"
+          "timestamp=2026-10-21T20:40:22.8193946-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2046,7 +2091,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "56627e9f-c017-4f0e-a3dc-fa02b61cb27b",
+            "id": "23a88039-7bde-42d8-9d84-f8bff4a0d654",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2061,14 +2106,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:28.4718314-03:00"
+              "timestamp=2026-10-21T20:40:23.3247676-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "ad2527f3-2999-40ff-bfca-7483576564c8",
+        "id": "733a38e3-8323-4456-8a5e-c2ddc2d9d5c7",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2083,7 +2129,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:29.2945375-03:00"
+          "timestamp=2026-10-21T20:40:24.3355798-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2106,7 +2152,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "371f5673-e398-4e85-be51-5521a229bf18",
+            "id": "6d999539-d52d-4838-a630-7d353ba68275",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2121,7 +2167,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:30.1006209-03:00"
+              "timestamp=2026-10-21T20:40:24.8407431-03:00"
             ]
           }
         },
@@ -2131,7 +2177,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "63d04537-1ea8-4862-b1e4-fb9af9f43580",
+            "id": "2e9c5ab8-06fa-4432-9ed0-30ff150dbb97",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -2146,7 +2192,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:30.3170488-03:00"
+              "timestamp=2026-10-21T20:40:24.9600910-03:00"
             ]
           }
         },
@@ -2156,7 +2202,7 @@
           "value": 2,
           "ok": true,
           "response": {
-            "id": "a2b953ad-3107-4c70-a98a-adbccdd04281",
+            "id": "00290a03-bfa1-4971-9c96-ea5692c70f4d",
             "ok": true,
             "message": "Camara enfocada en Horno.",
             "action": "focus_object",
@@ -2171,14 +2217,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:30.5196994-03:00"
+              "timestamp=2026-10-21T20:40:25.0496913-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "0d8976db-eadf-4cdf-922d-9036f93899eb",
+        "id": "1831169d-f9c2-4149-99e7-a3805dd2bdcc",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2193,7 +2240,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:31.3204277-03:00"
+          "timestamp=2026-10-21T20:40:26.0562980-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2216,7 +2263,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "0d4d455d-3f98-4dad-9a3d-3bc75fbde3f2",
+            "id": "66b49eea-fe4c-4f7c-85c6-d0c21e20819d",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2231,7 +2278,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:32.2255821-03:00"
+              "timestamp=2026-10-21T20:40:26.5630655-03:00"
             ]
           }
         },
@@ -2241,7 +2288,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "a35a76cf-e9c7-4b3e-ab5f-924d24c01717",
+            "id": "abd1dfd7-52eb-49fe-a763-b5be07d50e50",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -2256,7 +2303,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:32.3373715-03:00"
+              "timestamp=2026-10-21T20:40:26.6806575-03:00"
             ]
           }
         },
@@ -2266,7 +2313,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "b320d2e4-bade-4bf8-abf2-91ce3b647976",
+            "id": "531723f2-041f-4856-a0a7-45a38d875517",
             "ok": true,
             "message": "Panel de cocina abierto.",
             "action": "open_cooking_station",
@@ -2281,14 +2328,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:32.4517380-03:00"
+              "timestamp=2026-10-21T20:40:26.7944933-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "10b5f5ef-eda2-4584-aa4e-cf6b10c3c417",
+        "id": "8b4b63d0-1a22-41fe-b0f2-9391d3aeb7ec",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2303,7 +2351,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:33.2327076-03:00"
+          "timestamp=2026-10-21T20:40:27.7878955-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2326,7 +2374,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "a0383731-91f6-49eb-a3b5-c1dc77889fda",
+            "id": "67960644-d80e-4fda-b915-5d820cf69ee6",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2341,7 +2389,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:34.0369372-03:00"
+              "timestamp=2026-10-21T20:40:28.2971301-03:00"
             ]
           }
         },
@@ -2351,7 +2399,7 @@
           "value": 1,
           "ok": true,
           "response": {
-            "id": "f8622de3-2c1f-4949-a527-805f82286ed9",
+            "id": "badd143b-e1f1-42b2-97c5-40ee2ddcc3e3",
             "ok": true,
             "message": "Camara enfocada en Player.",
             "action": "focus_object",
@@ -2366,14 +2414,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:34.1466276-03:00"
+              "timestamp=2026-10-21T20:40:28.4095341-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "0d34390f-6ff9-4323-9552-be9284c07cf0",
+        "id": "19a1befd-3f29-4c80-a459-cab4341d88fc",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2388,7 +2437,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:34.9412270-03:00"
+          "timestamp=2026-10-21T20:40:29.5188606-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2411,7 +2460,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "dd7d36d0-ea82-45a4-adfa-8eda18a94de9",
+            "id": "178ca8a1-b880-4529-9888-8d97165872a5",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2426,14 +2475,44 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:35.7479058-03:00"
+              "timestamp=2026-10-21T20:40:30.0228595-03:00"
+            ]
+          }
+        },
+        {
+          "action": "audit_character_shadows",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "dae411f3-53e9-4df3-84a5-ab5074e76e1d",
+            "ok": true,
+            "message": "Sombras de contacto y alfa de render verificados en jugador y cliente.",
+            "action": "audit_character_shadows",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 1920,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:40:30.1380084-03:00",
+              "playerShadowCount=1",
+              "customerShadowCount=1",
+              "playerRendererOpaque=True",
+              "customerRendererOpaque=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "7371a84b-6058-4c58-a5d2-de01ae23e4a6",
+        "id": "c0e891ae-3b4e-43ec-9e56-ba7a39722e2a",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2448,7 +2527,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:36.6523187-03:00"
+          "timestamp=2026-10-21T20:40:31.1540275-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2471,7 +2550,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "cd3cbb55-be3d-4dd5-b4bc-04afe7fd6786",
+            "id": "66082fe6-c14f-4ea7-aaf4-53dac112ce72",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2486,20 +2565,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:37.4573347-03:00"
+              "timestamp=2026-10-21T20:40:31.7562848-03:00"
             ]
           }
         },
         {
-          "action": "wait",
+          "action": "audit_cardinal_walk",
           "target": "",
-          "value": 2,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "9d4661c9-4052-4c69-a478-75f82e2cf1ef",
+            "id": "a6f2b812-157d-4001-9ae2-e92fa176f62d",
             "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
+            "message": "Ciclo cardinal medido: variación pies=0,000, cabeza=0,000.",
+            "action": "audit_cardinal_walk",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -2511,14 +2590,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:39.5725139-03:00"
+              "timestamp=2026-10-21T20:40:31.8702589-03:00",
+              "directionsTested=sur,norte,este,oeste",
+              "worstFootDelta=0,000",
+              "worstHeadDelta=0,000"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "b37e8334-82cb-4902-bae2-2760d9079db9",
+        "id": "1a673d61-2301-4a0d-a104-76b334bb26d1",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2533,7 +2616,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:40.3797975-03:00"
+          "timestamp=2026-10-21T20:40:32.8679809-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2556,7 +2639,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "22b7c5b0-0c90-4992-ae62-a4b261034623",
+            "id": "f37e7afc-bcb7-47f6-a136-bc1cb2ad92a7",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2571,7 +2654,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:48.5651782-03:00"
+              "timestamp=2026-10-21T20:40:40.8505047-03:00"
             ]
           }
         },
@@ -2581,7 +2664,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "0349f613-85d1-49c6-9ccd-6492375eb456",
+            "id": "604ff51f-ee7e-4b52-8e82-c9d12f01c7cd",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -2596,7 +2679,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:48.6746345-03:00"
+              "timestamp=2026-10-21T20:40:40.9644256-03:00"
             ]
           }
         },
@@ -2606,7 +2689,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "3a0ff570-2b02-48c8-9e2f-53fdb48549b0",
+            "id": "f32ae07a-955d-4564-b0bd-985188eef762",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -2621,20 +2704,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:48.7869271-03:00"
+              "timestamp=2026-10-21T20:40:41.0744570-03:00"
             ]
           }
         },
         {
-          "action": "spawn_customer",
+          "action": "audit_full_customer_cycle",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "5e3ffcf8-2fe8-4acb-882a-ede49e09459c",
+            "id": "788cb8fd-5a5f-46a8-a679-2652f14a4d1e",
             "ok": true,
-            "message": "Cliente creado: Customer_Conny.",
-            "action": "spawn_customer",
+            "message": "Ciclo real verificado: spawn exterior, puerta, mesa/silla, pedido, plato, consumo, pago (+161) y salida en movimiento.",
+            "action": "audit_full_customer_cycle",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -2646,64 +2729,24 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:48.8811214-03:00"
-            ]
-          }
-        },
-        {
-          "action": "wait",
-          "target": "",
-          "value": 8,
-          "ok": true,
-          "response": {
-            "id": "b09b56b6-d286-4baa-9f9c-3ff5af745e64",
-            "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 1920,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:57.0442745-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Customer",
-          "value": 3,
-          "ok": true,
-          "response": {
-            "id": "633f720e-d524-4bb3-8968-9b12a1b0c826",
-            "ok": true,
-            "message": "Camara enfocada en Customer.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 1920,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:57.1519148-03:00"
+              "timestamp=2026-10-21T20:40:45.6852614-03:00",
+              "spawnDistanceFromDoor=15,55",
+              "states=[Entering,WalkingToTable,DecidingOrder,WaitingForFood,Eating,Leaving]",
+              "doorOpened=True",
+              "tableAssigned=True",
+              "chairAssigned=True",
+              "orderBubbleObserved=True",
+              "dishServed=True",
+              "income=161",
+              "leavingDistance=1,21"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "7569a479-08e6-4c19-a84d-3dde52ba9639",
+        "id": "f83cc588-564b-469b-bda7-2fa39a8845bf",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2718,7 +2761,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:58.0618262-03:00"
+          "timestamp=2026-10-21T20:40:46.7115255-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2741,7 +2784,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "ae99df38-12a0-4d13-91c9-3a782df3172d",
+            "id": "d5b84b67-ed95-44e6-b970-f060ff0b5757",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2756,7 +2799,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:58.8691417-03:00"
+              "timestamp=2026-10-21T20:40:47.2204478-03:00"
             ]
           }
         },
@@ -2766,7 +2809,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "548070fc-3966-4459-a671-cfc017646ebe",
+            "id": "e142333a-0eba-449d-9a49-af99769db621",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -2781,20 +2824,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:58.9795383-03:00"
+              "timestamp=2026-10-21T20:40:47.3364493-03:00"
             ]
           }
         },
         {
-          "action": "open_staff",
+          "action": "hire_canonical_helper",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "284cc122-5179-4540-8b1f-eab5a6747699",
+            "id": "2ba7bdfe-bc17-4a09-940f-3092aff16915",
             "ok": true,
-            "message": "Panel de ayudantes abierto.",
-            "action": "open_staff",
+            "message": "Ayudante canónico contratado en cocina: Alex (alex) con uniforme ChefWhite.",
+            "action": "hire_canonical_helper",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -2806,14 +2849,22 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:03:59.0867357-03:00"
+              "timestamp=2026-10-21T20:40:47.4460058-03:00",
+              "helperCharacterID=alex",
+              "helperName=Alex",
+              "outfit=ChefWhite",
+              "canonicalAppearance=True",
+              "texturedSprite=True",
+              "dummyActive=False",
+              "excludedFromCustomerPool=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "df3a7c08-80c6-4a8a-bf39-a1e16a8c1be2",
+        "id": "66e9832b-2dd4-4abe-8ec1-1d6d9c98d78b",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2828,7 +2879,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:03:59.8787784-03:00"
+          "timestamp=2026-10-21T20:40:48.4321262-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2851,7 +2902,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "903178af-edcd-40bf-8c14-406fde11eed2",
+            "id": "d3966cf6-d3ee-4c62-9504-a3612357befe",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2866,7 +2917,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:00.6896961-03:00"
+              "timestamp=2026-10-21T20:40:48.9397221-03:00"
             ]
           }
         },
@@ -2876,7 +2927,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "e29bd889-7e97-4f8d-9162-0aac71bb3030",
+            "id": "b31e8141-711e-46dc-92dc-8ea934f380b5",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -2891,20 +2942,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:00.8039983-03:00"
+              "timestamp=2026-10-21T20:40:49.1514283-03:00"
             ]
           }
         },
         {
-          "action": "prepare_build_ghost",
-          "target": "table",
+          "action": "audit_build_ghost_scale",
+          "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "319da938-48d2-4e19-b12b-2e19d79b65e3",
+            "id": "fa8ac28d-6c69-4f54-b0ee-0a004f78624e",
             "ok": true,
-            "message": "Fantasma de construccion preparado.",
-            "action": "prepare_build_ghost",
+            "message": "Ghost y objeto final comparados: escala=1,000, ratio=(1,000,1,000).",
+            "action": "audit_build_ghost_scale",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -2916,14 +2967,19 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:00.9064792-03:00"
+              "timestamp=2026-10-21T20:40:49.3632712-03:00",
+              "ghostScale=1,000",
+              "ghostBounds=2,000x2,000",
+              "placedBounds=2,000x2,000",
+              "ratio=1,000,1,000"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "ac89ca21-6eef-466e-a533-220d7d4c9aae",
+        "id": "9fd0df75-cd8f-42f0-978a-8f40220aba9a",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -2938,7 +2994,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:01.8142291-03:00"
+          "timestamp=2026-10-21T20:40:50.3042936-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -2961,7 +3017,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "f8b8ba11-a456-4acd-af1d-aaac8c1676c1",
+            "id": "38b337bb-4887-488f-b15f-802200598be1",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -2976,20 +3032,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:02.6222308-03:00"
+              "timestamp=2026-10-21T20:40:50.8089318-03:00"
             ]
           }
         },
         {
-          "action": "rotate_build_selection",
+          "action": "close_overlays",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "c9509935-168b-4a1b-9e1f-65718ebe3a1b",
+            "id": "11302e32-1eab-4283-8330-8da0e121e080",
             "ok": true,
-            "message": "Seleccion de construccion rotada 90 grados.",
-            "action": "rotate_build_selection",
+            "message": "Interfaces superpuestas cerradas.",
+            "action": "close_overlays",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -3001,14 +3057,41 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:02.7302389-03:00"
+              "timestamp=2026-10-21T20:40:50.9252204-03:00"
+            ]
+          }
+        },
+        {
+          "action": "audit_2d_rotation_quaternion",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "a3ef9ac7-26de-4b79-bff5-21d39753e631",
+            "ok": true,
+            "message": "Cuatro orientaciones verificadas con sprites direccionales y Quaternion.identity: [0° (sprite=chair_bar_stool, flipX=False, identity=True), 90° (sprite=chair_bar_stool_side, flipX=False, identity=True), 180° (sprite=chair_bar_stool_back, flipX=False, identity=True), 270° (sprite=chair_bar_stool_side, flipX=True, identity=True)].",
+            "action": "audit_2d_rotation_quaternion",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 1920,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:40:51.0212764-03:00",
+              "rotations=[0° (sprite=chair_bar_stool, flipX=False, identity=True), 90° (sprite=chair_bar_stool_side, flipX=False, identity=True), 180° (sprite=chair_bar_stool_back, flipX=False, identity=True), 270° (sprite=chair_bar_stool_side, flipX=True, identity=True)]"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "96b58365-201d-4e80-8872-eb23a552c91e",
+        "id": "794b64a9-be25-48a2-ad65-3f80ca3c6814",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3023,7 +3106,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:03.5431294-03:00"
+          "timestamp=2026-10-21T20:40:52.0462629-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -3046,7 +3129,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "d65365a3-68ec-4b45-adb2-fe4346f01780",
+            "id": "127a6ed1-2e9d-428b-95a3-b3832b0a9e26",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3061,7 +3144,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:04.4534010-03:00"
+              "timestamp=2026-10-21T20:40:52.5506720-03:00"
             ]
           }
         },
@@ -3071,7 +3154,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "d4d42899-206c-4bb9-aa38-1263b55ec078",
+            "id": "6180ae11-e186-4af0-bf80-5bc8eb59f606",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -3086,20 +3169,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:04.5657021-03:00"
+              "timestamp=2026-10-21T20:40:52.6680191-03:00"
             ]
           }
         },
         {
-          "action": "focus_object",
-          "target": "Table",
-          "value": 3,
+          "action": "audit_table_chairs_auto_facing",
+          "target": "",
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "379de4cf-00fb-42e1-9d3f-eaa1dc98b171",
+            "id": "ec401440-a525-4292-8720-7d3cfbc07769",
             "ok": true,
-            "message": "Camara enfocada en Table.",
-            "action": "focus_object",
+            "message": "Mesa 2x2 con cuatro sillas cardinales vinculadas y orientadas: [oeste=90°/esperado90°/linked=True; este=270°/esperado270°/linked=True; sur=180°/esperado180°/linked=True; norte=0°/esperado0°/linked=True].",
+            "action": "audit_table_chairs_auto_facing",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -3111,14 +3194,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:04.6622613-03:00"
+              "timestamp=2026-10-21T20:40:52.7655146-03:00",
+              "table=Audit_Table_AutoFacing",
+              "chairsCount=4",
+              "detail=[oeste=90°/esperado90°/linked=True; este=270°/esperado270°/linked=True; sur=180°/esperado180°/linked=True; norte=0°/esperado0°/linked=True]"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "ecca1d51-1790-4243-be07-e27bb1d1f5ca",
+        "id": "112ba46b-11d8-49b7-ac53-b55dec04ff01",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3133,7 +3220,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:05.4608155-03:00"
+          "timestamp=2026-10-21T20:40:53.7878802-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -3156,7 +3243,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "67be3da6-fb87-4537-899c-b58aa80e7f39",
+            "id": "f1cf126f-2fd7-49a3-add3-7e5db44d7096",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3171,7 +3258,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:06.3679860-03:00"
+              "timestamp=2026-10-21T20:40:54.2961114-03:00"
             ]
           }
         },
@@ -3181,7 +3268,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "e14304c3-e9e9-4b10-b86e-b23a28fce905",
+            "id": "73cd55c1-09d4-4b4b-a96c-ccb2df2ff966",
             "ok": true,
             "message": "Libro de historias abierto.",
             "action": "open_story_book",
@@ -3196,14 +3283,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:06.4770830-03:00"
+              "timestamp=2026-10-21T20:40:54.5073562-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "53ad7411-2016-475d-8299-4ef7a44e51ec",
+        "id": "4b9ce4a0-df74-4a13-b939-de2fe7cdda16",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3218,7 +3306,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:07.2784128-03:00"
+          "timestamp=2026-10-21T20:40:55.5217254-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -3241,7 +3329,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "f407f01f-c5ae-44f1-b0d2-01e0181ded05",
+            "id": "6be68598-1b5e-4a4d-971d-85578e5de055",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3256,7 +3344,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:08.0847375-03:00"
+              "timestamp=2026-10-21T20:40:56.0268124-03:00"
             ]
           }
         },
@@ -3266,7 +3354,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "1c8d45dc-f4a5-4487-8c0b-071c9326f80b",
+            "id": "11a52605-c47e-4eb6-a499-a06c8d66b92c",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -3281,7 +3369,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:08.1938919-03:00"
+              "timestamp=2026-10-21T20:40:56.1416294-03:00"
             ]
           }
         },
@@ -3291,7 +3379,7 @@
           "value": 2,
           "ok": true,
           "response": {
-            "id": "206229a0-3f71-442b-b4e1-59640978aeac",
+            "id": "2321c5d5-50a2-48bb-ac41-0281053d987c",
             "ok": true,
             "message": "Camara enfocada en Blackboard_ChefSpecial.",
             "action": "focus_object",
@@ -3306,14 +3394,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:08.2940002-03:00"
+              "timestamp=2026-10-21T20:40:56.2349985-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "ffb9b1df-bf48-4b84-95bb-6399ee53b73e",
+        "id": "10df7dd2-51d0-40a9-a678-8cff6780935e",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3328,7 +3417,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:09.1959082-03:00"
+          "timestamp=2026-10-21T20:40:57.2437418-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -3351,7 +3440,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "2d691178-81e6-44e0-a753-cf801dc0d4ad",
+            "id": "1a94654c-548a-4a39-bba6-80eacf044dff",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3366,7 +3455,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:10.1008639-03:00"
+              "timestamp=2026-10-21T20:40:57.7495979-03:00"
             ]
           }
         },
@@ -3376,7 +3465,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "83b940b6-e923-4ee8-8a31-2147babf075c",
+            "id": "676202c6-99bb-4c71-aeab-c87f5a2d1c11",
             "ok": true,
             "message": "Libro de historias abierto.",
             "action": "open_story_book",
@@ -3391,7 +3480,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:10.2099782-03:00"
+              "timestamp=2026-10-21T20:40:57.8567975-03:00"
             ]
           }
         },
@@ -3401,7 +3490,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "56bf9098-ae52-44a4-85f5-d160864f6825",
+            "id": "bda59136-57cf-4138-b119-19a646afc88f",
             "ok": true,
             "message": "Boton UI pulsado: TabEspeciales.",
             "action": "click_ui",
@@ -3416,14 +3505,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:10.3134811-03:00"
+              "timestamp=2026-10-21T20:40:57.9663393-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "908b6aa0-61b7-42ab-88b0-4850bb53b254",
+        "id": "c66c09a9-06a3-4fe7-9535-7653782a2a19",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3438,7 +3528,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:11.1052009-03:00"
+          "timestamp=2026-10-21T20:40:59.0676204-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 1920,
@@ -3461,7 +3551,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "7b5165c8-9442-4e5f-a9bd-d9fe00c52784",
+            "id": "d5276ab5-e43d-472a-b5ba-6607314d31cb",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3476,14 +3566,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:16.9982724-03:00"
+              "timestamp=2026-10-21T20:34:34.9342327-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "f0b430b2-00c7-460a-bc3e-1b406c0b59dc",
+        "id": "bd0e9ba0-8d16-4ae0-b76c-536a5b19b6e5",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3498,7 +3589,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:17.9055266-03:00"
+          "timestamp=2026-10-21T20:34:36.1674177-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -3521,7 +3612,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "fe8e8d3a-8ff9-457d-87fb-d6a53ed30483",
+            "id": "dcf60686-9c7d-4aaf-bd28-a21666a080ec",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3536,7 +3627,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:19.9318248-03:00"
+              "timestamp=2026-10-21T20:34:38.5604599-03:00"
             ]
           }
         },
@@ -3546,7 +3637,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "60a2f76a-6fa2-4d67-aaa0-cca59cd11fba",
+            "id": "75f17b10-378f-4374-889e-f3534aa77fa5",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -3561,14 +3652,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:20.1458279-03:00"
+              "timestamp=2026-10-21T20:34:38.6750835-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "8c07ca93-a3a3-4c08-90a5-9115056f82b5",
+        "id": "46ed169c-dcd6-4ef7-a51b-a0db5b5758a2",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3583,7 +3675,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:21.0538702-03:00"
+          "timestamp=2026-10-21T20:34:39.6728606-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -3606,7 +3698,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "78ae3842-a2e3-4abb-9541-7c40ac71a3d9",
+            "id": "64454ca1-8794-462b-966f-f52c45b095b7",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3621,7 +3713,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:21.8594330-03:00"
+              "timestamp=2026-10-21T20:34:40.1772866-03:00"
             ]
           }
         },
@@ -3631,7 +3723,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "c1900010-5a38-4f9e-88e4-c9c18769c7ee",
+            "id": "d567f597-9c48-4ad4-a4f2-e9deff663a96",
             "ok": true,
             "message": "Pausa alternada.",
             "action": "toggle_pause",
@@ -3646,14 +3738,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:21.9672525-03:00"
+              "timestamp=2026-10-21T20:34:40.2864241-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "c03c26d8-82cd-4155-8ad3-d66cffb1d699",
+        "id": "659a176e-40e3-4112-ba57-9ebea5752728",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3668,7 +3761,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:22.7716117-03:00"
+          "timestamp=2026-10-21T20:34:41.3923453-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -3691,7 +3784,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "f11b8eb7-7c89-4a9c-8413-a4834d758fa2",
+            "id": "7494645d-552f-4ebb-aa83-a8d2d1b7a269",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3706,7 +3799,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:23.5763755-03:00"
+              "timestamp=2026-10-21T20:34:41.8965774-03:00"
             ]
           }
         },
@@ -3716,7 +3809,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "ceed16c2-eca7-4ffe-8b83-b0cc3c16de41",
+            "id": "0a442fd4-fd24-402b-8fa6-c97e7ef16322",
             "ok": true,
             "message": "Pausa alternada.",
             "action": "toggle_pause",
@@ -3731,7 +3824,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:23.6879104-03:00"
+              "timestamp=2026-10-21T20:34:42.1060199-03:00"
             ]
           }
         },
@@ -3741,7 +3834,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "b508cc74-8659-49bd-86ae-6f61154d3b7d",
+            "id": "93afcf12-b4ef-4277-b0c2-adfb93dfb756",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -3756,7 +3849,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:23.8051345-03:00"
+              "timestamp=2026-10-21T20:34:42.2239853-03:00"
             ]
           }
         },
@@ -3766,7 +3859,7 @@
           "value": 30,
           "ok": true,
           "response": {
-            "id": "c56667ba-a837-4c69-b92e-7f48e36c870e",
+            "id": "8469c4c4-e117-46e4-80cc-bcdf432afd34",
             "ok": true,
             "message": "Frenesi activado.",
             "action": "trigger_frenzy",
@@ -3781,14 +3874,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:23.8920270-03:00"
+              "timestamp=2026-10-21T20:34:42.3176744-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "720135a8-c2ad-43c0-af44-42b80ae62e54",
+        "id": "16c7ce30-4185-441f-b7f4-de19267af8f5",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3803,7 +3897,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:24.6957521-03:00"
+          "timestamp=2026-10-21T20:34:43.3102865-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -3826,7 +3920,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "5cdc3076-3122-491f-92d3-5f6eb1b4e9e6",
+            "id": "e5873b7c-284a-4a59-86af-5faaa3ba7b5a",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3841,7 +3935,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:25.6018733-03:00"
+              "timestamp=2026-10-21T20:34:43.9227943-03:00"
             ]
           }
         },
@@ -3851,7 +3945,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "25f89fe5-57ea-4078-ae50-0d66f7d6fb7b",
+            "id": "b9824483-9e85-4cc0-9e0a-9d2c777e4306",
             "ok": true,
             "message": "Frenesi finalizado.",
             "action": "end_frenzy",
@@ -3866,7 +3960,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:25.7099144-03:00"
+              "timestamp=2026-10-21T20:34:44.0318575-03:00"
             ]
           }
         },
@@ -3876,7 +3970,7 @@
           "value": 3,
           "ok": true,
           "response": {
-            "id": "4fa337ee-6d98-4de7-aeca-c64bb470ee88",
+            "id": "d3cfe03f-1cfb-4471-b2d3-18a2539e730c",
             "ok": true,
             "message": "Camara enfocada en Kitchen.",
             "action": "focus_object",
@@ -3891,14 +3985,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:25.8118331-03:00"
+              "timestamp=2026-10-21T20:34:44.1334094-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "2f832616-8e58-47f6-a124-0e818c9aed0f",
+        "id": "c69cbea8-5afb-4cc4-baa4-056971bb6398",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3913,7 +4008,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:26.6116566-03:00"
+          "timestamp=2026-10-21T20:34:45.1317183-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -3936,7 +4031,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "d6dc9ea4-ad2e-4585-a7e2-4fd1b999cb5b",
+            "id": "10754ad0-24d9-4b3f-8f6d-2964d7fea7d1",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -3951,7 +4046,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:27.4180237-03:00"
+              "timestamp=2026-10-21T20:34:45.6360245-03:00"
             ]
           }
         },
@@ -3961,7 +4056,7 @@
           "value": 5,
           "ok": true,
           "response": {
-            "id": "bf62f863-8c8b-4af9-8f29-271f05119c3d",
+            "id": "81ce8955-4ee6-47d8-905e-8bfdfe874e91",
             "ok": true,
             "message": "Camara enfocada en Table.",
             "action": "focus_object",
@@ -3976,14 +4071,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:27.6272631-03:00"
+              "timestamp=2026-10-21T20:34:45.7437218-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "8217a596-b53b-41e1-ad7d-e2868e655a1b",
+        "id": "43635d3e-3b2a-4cb2-a604-c06de704cf3b",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -3998,7 +4094,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:28.5310109-03:00"
+          "timestamp=2026-10-21T20:34:46.7520936-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4021,7 +4117,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "bc399187-3ffc-4361-8122-475ffed9ccff",
+            "id": "c9060037-03d9-4129-9e55-afad799e78d5",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4036,7 +4132,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:19.4565449-03:00"
+              "timestamp=2026-10-21T20:34:47.2556403-03:00"
             ]
           }
         },
@@ -4046,7 +4142,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "b62c6971-01d5-4463-8436-2b2da164e640",
+            "id": "f41857c4-bcc9-407d-a77a-95d9ba412382",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -4061,7 +4157,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:19.5651527-03:00"
+              "timestamp=2026-10-21T20:34:47.3671944-03:00"
             ]
           }
         },
@@ -4071,7 +4167,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "4fbbbd2b-26bd-42b2-ae64-8d4047b898e6",
+            "id": "62e0e111-b2cf-4a77-b3b9-27f3f52d220b",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -4086,7 +4182,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:19.7793160-03:00"
+              "timestamp=2026-10-21T20:34:47.4644959-03:00"
             ]
           }
         },
@@ -4096,7 +4192,7 @@
           "value": 3,
           "ok": true,
           "response": {
-            "id": "1b3a7bd5-5962-4945-93ef-8800a1a0546e",
+            "id": "e69ae684-9609-4e8a-b3e8-3f02f82816d9",
             "ok": true,
             "message": "Camara enfocada en Entrance_DoubleDoors.",
             "action": "focus_object",
@@ -4111,7 +4207,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:19.9675499-03:00"
+              "timestamp=2026-10-21T20:34:47.5636837-03:00"
             ]
           }
         },
@@ -4121,9 +4217,9 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "8dec822e-abae-4121-8e0f-ef7b1a49ca74",
+            "id": "c42ddc69-0ed2-4d70-98c1-8726cd3287db",
             "ok": true,
-            "message": "Cliente creado: Customer_Mario.",
+            "message": "Cliente creado: Customer_Nikol.",
             "action": "spawn_customer",
             "scene": "02_Restaurant",
             "isPlaying": true,
@@ -4136,7 +4232,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:20.0741809-03:00"
+              "timestamp=2026-10-21T20:34:47.6716108-03:00"
             ]
           }
         },
@@ -4146,7 +4242,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "43568a7e-42e1-4e01-bcb9-7a3a6673aa51",
+            "id": "f9e740ae-b83e-469c-b8d9-035093887556",
             "ok": true,
             "message": "Cliente situado junto a la puerta para validar apertura por proximidad.",
             "action": "stage_customer_at_door",
@@ -4161,39 +4257,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:20.1672875-03:00"
-            ]
-          }
-        },
-        {
-          "action": "wait",
-          "target": "",
-          "value": 0.75,
-          "ok": true,
-          "response": {
-            "id": "fb5e3389-aab2-4afe-ac8e-5a58c223a092",
-            "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 2400,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:09:21.0638214-03:00"
+              "timestamp=2026-10-21T20:34:47.7688860-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "5b9bf273-7324-45a8-b703-cd2268bb29de",
+        "id": "021a2d46-831f-4467-ac9c-7cb841ccfa17",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4208,7 +4280,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:09:21.9697703-03:00"
+          "timestamp=2026-10-21T20:34:48.7700042-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4231,7 +4303,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "c2a825b9-ddea-471a-8948-3223b0daf7b4",
+            "id": "f7f63e02-08d0-4d52-ba57-ebb1718ea326",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4246,7 +4318,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:32.1866036-03:00"
+              "timestamp=2026-10-21T20:34:49.3758123-03:00"
             ]
           }
         },
@@ -4256,7 +4328,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "14816e88-3599-485d-b515-f92641e7d8b8",
+            "id": "8c5bca8e-a2a9-4cb4-8c41-1858ce280545",
             "ok": true,
             "message": "Tutorial mostrado en el primer paso.",
             "action": "show_tutorial",
@@ -4271,14 +4343,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:32.2971628-03:00"
+              "timestamp=2026-10-21T20:34:49.4880135-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "97d4c62a-54a7-490b-8071-3bf58a514eaa",
+        "id": "7d6f71fe-5404-4019-bf49-fe40f3cadba3",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4293,7 +4366,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:33.0917190-03:00"
+          "timestamp=2026-10-21T20:34:50.4867342-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4316,7 +4389,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "a5f5a26d-c86f-4192-8c03-651010ec5d5e",
+            "id": "bba8c717-b090-4950-9cd0-ff71c1453c6f",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4331,7 +4404,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:33.8971765-03:00"
+              "timestamp=2026-10-21T20:34:51.0052234-03:00"
             ]
           }
         },
@@ -4341,7 +4414,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "92c86d86-8235-4171-89fe-30844d499cbf",
+            "id": "866d033f-4139-4fb5-938a-c787eb2944a2",
             "ok": true,
             "message": "Tutorial ocultado.",
             "action": "hide_tutorial",
@@ -4356,7 +4429,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:34.0053307-03:00"
+              "timestamp=2026-10-21T20:34:51.1122807-03:00"
             ]
           }
         },
@@ -4366,7 +4439,7 @@
           "value": 5,
           "ok": true,
           "response": {
-            "id": "a86e4b77-4cfc-4e54-96b3-9f0eb1afba2a",
+            "id": "3f37c9f0-371a-4b91-8f8f-2238ad341609",
             "ok": true,
             "message": "Camara enfocada en Town_Road_Calle_SanMartin.",
             "action": "focus_object",
@@ -4381,14 +4454,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:34.1063517-03:00"
+              "timestamp=2026-10-21T20:34:51.2138444-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "1084da50-f354-4e9e-8c14-f130f0eaa6ab",
+        "id": "9e5645fc-dbb3-4d44-b285-6f48f4d1b231",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4403,7 +4477,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:34.9446509-03:00"
+          "timestamp=2026-10-21T20:34:52.2159582-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4426,7 +4500,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "bf3ff248-e10d-42e0-958b-e3ce6193caf5",
+            "id": "b9832989-2a61-4d2b-9ad8-3e71afb13f4c",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4441,20 +4515,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:35.8546890-03:00"
+              "timestamp=2026-10-21T20:34:52.7227901-03:00"
             ]
           }
         },
         {
-          "action": "focus_object",
-          "target": "Town_Monument_TorreBauer",
-          "value": 6,
+          "action": "audit_17_landmarks",
+          "target": "",
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "89e7a0e6-a937-4b14-8a4e-839e50e93c96",
+            "id": "a4701092-2bab-47fb-9a31-cd9f2c2c2946",
             "ok": true,
-            "message": "Camara enfocada en Town_Monument_TorreBauer.",
-            "action": "focus_object",
+            "message": "17 hitos patrimoniales verificados y encuadrados (22 objetos Town activos).",
+            "action": "audit_17_landmarks",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -4466,14 +4540,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:35.9642888-03:00"
+              "timestamp=2026-10-21T20:34:52.8400049-03:00",
+              "townObjectsCount=22",
+              "torreBauer=OK",
+              "municipalidad=OK",
+              "memorialMistral=OK",
+              "pueblitoArtesanal=OK"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "fa3d3600-c7f5-4c98-ae3a-84be857c076f",
+        "id": "000e6e16-ed7c-4c57-9b6e-5702cd718d52",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4488,7 +4568,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:36.8798343-03:00"
+          "timestamp=2026-10-21T20:34:53.8397997-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4511,7 +4591,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "7fe85b87-ab8d-47ac-aeaa-734b3e8ed644",
+            "id": "7e7c406d-031f-44f5-a7bf-d01d868d7c71",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4526,20 +4606,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:37.7859757-03:00"
+              "timestamp=2026-10-21T20:34:54.4439144-03:00"
             ]
           }
         },
         {
-          "action": "set_world_time",
+          "action": "audit_day_night_transition",
           "target": "",
-          "value": 20.5,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "f93474c3-48f4-4763-83de-1589342f08a4",
+            "id": "449c624f-1545-42ee-98d5-4782727251df",
             "ok": true,
-            "message": "Hora del mundo ajustada a 20:30.",
-            "action": "set_world_time",
+            "message": "Transición de ciclo día/noche suave (salto máximo=0,083 <= 0.25).",
+            "action": "audit_day_night_transition",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -4551,39 +4631,17 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:37.8984978-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Town_Sidewalk_Vicuna",
-          "value": 6,
-          "ok": true,
-          "response": {
-            "id": "dbc02b6c-0837-455c-8dde-70c28cd3cb64",
-            "ok": true,
-            "message": "Camara enfocada en Town_Sidewalk_Vicuna.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 2400,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:37.9998226-03:00"
+              "timestamp=2026-10-21T20:34:54.5611864-03:00",
+              "maxJump=0,083",
+              "ambientActive=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "020d2401-a33b-4494-8dfe-2e1748b7f6d4",
+        "id": "ad2ff5a7-e5d6-4f4a-a330-095940b670c5",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4598,7 +4656,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:38.9683040-03:00"
+          "timestamp=2026-10-21T20:34:55.5553520-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4621,7 +4679,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "3beb50e4-4a0c-4f0b-ab94-de5ec7ecc200",
+            "id": "8b2d6fed-a3d7-4cd7-88dd-897ec49789d1",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4636,20 +4694,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:39.7938958-03:00"
+              "timestamp=2026-10-21T20:34:56.0584574-03:00"
             ]
           }
         },
         {
-          "action": "set_world_time",
+          "action": "audit_street_lamps",
           "target": "",
-          "value": 22,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "47c43248-6f32-4270-b044-862d3b6b75bd",
+            "id": "d0f848c7-d0b3-4f66-9368-895dc90297a4",
             "ok": true,
-            "message": "Hora del mundo ajustada a 22:00.",
-            "action": "set_world_time",
+            "message": "Faroles coloniales con halo nocturno cálido y Light2D activos (4/4).",
+            "action": "audit_street_lamps",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -4661,39 +4719,17 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:39.9051714-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Town_StreetLamp_TorreBauer",
-          "value": 3,
-          "ok": true,
-          "response": {
-            "id": "296181cc-a292-41ed-b861-08b5191119d6",
-            "ok": true,
-            "message": "Camara enfocada en Town_StreetLamp_TorreBauer.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 2400,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:40.0044865-03:00"
+              "timestamp=2026-10-21T20:34:56.1717932-03:00",
+              "lampsTotal=4",
+              "nightGlowCount=4"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "a4c65762-b3d1-4d5f-8cab-b82dcf4c5753",
+        "id": "e69d6521-2d76-47a7-b72a-b7824d837f53",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4708,7 +4744,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:40.8352770-03:00"
+          "timestamp=2026-10-21T20:34:57.1701002-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4731,7 +4767,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "66c20905-a6b1-4ea6-bd56-b82097502e2a",
+            "id": "00705e65-da16-43dd-b91a-97c51b5e00fa",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4746,7 +4782,57 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:41.6453308-03:00"
+              "timestamp=2026-10-21T20:42:36.0802930-03:00"
+            ]
+          }
+        },
+        {
+          "action": "hide_tutorial",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "012cd051-7007-4fac-855c-82dac822428d",
+            "ok": true,
+            "message": "Tutorial ocultado.",
+            "action": "hide_tutorial",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 2400,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:36.1910656-03:00"
+            ]
+          }
+        },
+        {
+          "action": "set_world_time",
+          "target": "",
+          "value": 12,
+          "ok": true,
+          "response": {
+            "id": "cf0650d8-72db-4287-a19f-d8b8cfd17906",
+            "ok": true,
+            "message": "Hora del mundo ajustada a 12:00.",
+            "action": "set_world_time",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 2400,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:36.2895816-03:00"
             ]
           }
         },
@@ -4756,7 +4842,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "628e1751-aaf9-4e30-ae62-1faaa0657a3a",
+            "id": "2da23117-9172-4e4c-a413-731f46212d9d",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -4771,20 +4857,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:41.7551552-03:00"
+              "timestamp=2026-10-21T20:42:36.4149755-03:00"
             ]
           }
         },
         {
-          "action": "wait",
+          "action": "seed_pedestrians",
           "target": "",
-          "value": 8,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "7404ec86-f809-4985-9018-8816cad21663",
+            "id": "c18916a1-7bfd-4f2c-8cbc-022d6fc0006f",
             "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
+            "message": "10+ peatones simultáneos (12) exhibiendo las 4 conductas requeridas: [ToRestaurant, PlazaCircular, SitOnBench, StreetWalker].",
+            "action": "seed_pedestrians",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -4796,39 +4882,17 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:49.9015361-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Town_Fountain_Mistral",
-          "value": 7,
-          "ok": true,
-          "response": {
-            "id": "3e602f5f-2a1f-4f02-84cb-bce53bdcc2ee",
-            "ok": true,
-            "message": "Camara enfocada en Town_Fountain_Mistral.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 2400,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:50.0103005-03:00"
+              "timestamp=2026-10-21T20:42:36.6219832-03:00",
+              "activePedestrians=12",
+              "behaviors=[ToRestaurant, PlazaCircular, SitOnBench, StreetWalker]"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "882332f9-1931-4f93-8a12-ea5bcb56ed2d",
+        "id": "4950f83f-5b6e-45f1-8294-da9e56c7d3b3",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4843,7 +4907,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:50.8393605-03:00"
+          "timestamp=2026-10-21T20:42:37.5960383-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4866,7 +4930,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "53fdb885-37e1-474b-b979-580b31d8a64d",
+            "id": "9807fc55-63f2-4f3e-8b9c-8acd3bd73890",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4881,20 +4945,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:51.7465990-03:00"
+              "timestamp=2026-10-21T20:42:38.0990329-03:00"
             ]
           }
         },
         {
-          "action": "focus_object",
-          "target": "Town_PepperTree_North",
-          "value": 2,
+          "action": "hide_tutorial",
+          "target": "",
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "b4b5c001-47fe-40a6-81ea-9a16d6a2e032",
+            "id": "414992f3-92b1-4e7c-8d45-926a6c379f36",
             "ok": true,
-            "message": "Camara enfocada en Town_PepperTree_North.",
-            "action": "focus_object",
+            "message": "Tutorial ocultado.",
+            "action": "hide_tutorial",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -4906,14 +4970,69 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:51.8563389-03:00"
+              "timestamp=2026-10-21T20:42:38.2060307-03:00"
+            ]
+          }
+        },
+        {
+          "action": "set_world_time",
+          "target": "",
+          "value": 12,
+          "ok": true,
+          "response": {
+            "id": "3bbde761-eacb-4197-ba1f-6cb78ddacbc6",
+            "ok": true,
+            "message": "Hora del mundo ajustada a 12:00.",
+            "action": "set_world_time",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 2400,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:38.3182459-03:00"
+            ]
+          }
+        },
+        {
+          "action": "audit_pepper_tree",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "8bca8368-cf87-4413-b8ab-6eb68dd64277",
+            "ok": true,
+            "message": "Árbol de pimiento patrimonial medido: 64x96, 2473 colores no transparentes.",
+            "action": "audit_pepper_tree",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 2400,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:42:38.4113114-03:00",
+              "treeFound=True",
+              "asset=Assets/_Projet/Art/Environment/Decorations/decor_arbol_pimiento.png",
+              "dimensions=64x96",
+              "uniqueOpaqueColors=2473"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "716e54b3-fa18-489b-8ef4-29cb5df82f17",
+        "id": "472b2a20-649e-45e7-a7c7-0defabfa30b4",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -4928,7 +5047,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:52.6827668-03:00"
+          "timestamp=2026-10-21T20:42:39.4814362-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -4951,7 +5070,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "cc26d9fc-1cad-4b38-8df0-43c38770076b",
+            "id": "d53809c7-958e-47ed-b329-c5d8fb20f941",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -4966,7 +5085,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:53.4899933-03:00"
+              "timestamp=2026-10-21T20:41:09.3811365-03:00"
             ]
           }
         },
@@ -4976,7 +5095,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "9dbe265c-5fdf-424b-a9a0-48a6165dde98",
+            "id": "b7dda92e-e253-4074-850d-1cb5e844cc93",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -4991,7 +5110,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:53.6003096-03:00"
+              "timestamp=2026-10-21T20:41:09.4959369-03:00"
             ]
           }
         },
@@ -5001,7 +5120,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "0648f5ea-e6d6-4e83-9f22-78b9fd5f3a15",
+            "id": "8ac5f688-76d2-4e11-8257-2c1140d79f7a",
             "ok": true,
             "message": "Telefono alternado.",
             "action": "toggle_phone",
@@ -5016,14 +5135,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:53.7009169-03:00"
+              "timestamp=2026-10-21T20:41:09.6916449-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "8c4ed939-16cc-4f3a-a2df-aeda80f96540",
+        "id": "fa350fe2-e6b3-4fd7-bd7b-5982a3b17821",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5038,7 +5158,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:54.5280594-03:00"
+          "timestamp=2026-10-21T20:41:10.7335313-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5061,7 +5181,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "e4b26ce1-601d-4649-a815-60d9e268e63c",
+            "id": "c67db203-3d5d-4134-8795-441a21fb68f0",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5076,7 +5196,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:55.3313091-03:00"
+              "timestamp=2026-10-21T20:41:11.2382408-03:00"
             ]
           }
         },
@@ -5086,7 +5206,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "3eda42bb-28fb-4176-9580-da3d12aa6f7d",
+            "id": "bae37f20-3912-4a11-83f9-987088caf9eb",
             "ok": true,
             "message": "Scroll del telefono ejecutado sin alterar el zoom del mundo.",
             "action": "audit_phone_scroll",
@@ -5101,17 +5221,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:55.4404733-03:00",
+              "timestamp=2026-10-21T20:41:11.3464124-03:00",
               "phoneScroll=1",
-              "cameraOrthographicSizeBefore=5",
-              "cameraOrthographicSizeAfter=5"
+              "cameraOrthographicSizeBefore=9",
+              "cameraOrthographicSizeAfter=9"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "534fd0a0-d4eb-4ec6-b422-d392a0af1ce2",
+        "id": "142fa1fd-3bf9-4530-b9f2-dfc4749e07bd",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5126,7 +5247,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:56.2663100-03:00"
+          "timestamp=2026-10-21T20:41:12.3720310-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5149,7 +5270,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "1ff3a17e-e1a9-4803-ae40-beaf15acc061",
+            "id": "acb287a5-7dc7-4053-8bdd-7326f0ac63dc",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5164,20 +5285,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:57.1794107-03:00"
+              "timestamp=2026-10-21T20:41:12.8785827-03:00"
             ]
           }
         },
         {
-          "action": "set_world_time",
+          "action": "audit_phone_clock_sync",
           "target": "",
-          "value": 18.75,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "c352c682-9545-4712-9eff-e9d5ef966f47",
+            "id": "1ab6f804-2b09-4afa-980e-3639fb05da16",
             "ok": true,
-            "message": "Hora del mundo ajustada a 18:45.",
-            "action": "set_world_time",
+            "message": "Sincronización atómica verificada en frame idéntico: mundo='18:45', tel='18:45', HUD='06:45 PM'.",
+            "action": "audit_phone_clock_sync",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -5189,14 +5310,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:57.2901689-03:00"
+              "timestamp=2026-10-21T20:41:12.9997871-03:00",
+              "worldClock=18:45",
+              "phoneClock=18:45",
+              "hudClock=06:45 PM"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "4d16cee7-b8a3-4d0b-bc9b-0da32a2d5029",
+        "id": "c54459d2-e5b9-4e8c-896d-c1afddd4a236",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5211,7 +5336,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:58.1078716-03:00"
+          "timestamp=2026-10-21T20:41:14.0295319-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5234,7 +5359,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "3bb2ac22-dbbe-4b57-83f7-53cba9f31e72",
+            "id": "9371770e-53e5-42a7-a8d5-9e0a38f277fb",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5249,20 +5374,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:58.9140905-03:00"
+              "timestamp=2026-10-21T20:41:14.5337169-03:00"
             ]
           }
         },
         {
-          "action": "open_market",
+          "action": "audit_market_purchase",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "2eed593f-beaa-4ff9-8c8f-1ab1133ad0e8",
+            "id": "b0007e9a-f331-4569-be2f-13528e5947c6",
             "ok": true,
-            "message": "Mercado abierto.",
-            "action": "open_market",
+            "message": "Compra atómica verificada: insumo=ing_agua_potable, costo=3, stock +1; rollback persistido.",
+            "action": "audit_market_purchase",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -5274,14 +5399,22 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:04:59.1192980-03:00"
+              "timestamp=2026-10-21T20:41:14.7920818-03:00",
+              "itemOrdered=ing_agua_potable",
+              "costDeducted=3",
+              "inventoryAdded=1",
+              "rollbackSave=True",
+              "coinsRestored=True",
+              "inventoryRestored=True",
+              "ordersRestored=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "8825423f-e16b-41b4-a2f9-10abc7e969de",
+        "id": "3d7e3665-cf7e-4d47-ac77-9d31c1a66f16",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5296,7 +5429,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:04:59.9485308-03:00"
+          "timestamp=2026-10-21T20:41:15.8069126-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5319,7 +5452,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "3bac1772-4f27-49ef-b61f-73c986aa8bbe",
+            "id": "8a25dc9e-3000-4c00-a457-a84dbab1b1ce",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5334,7 +5467,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:00.7602178-03:00"
+              "timestamp=2026-10-21T20:41:16.4174074-03:00"
             ]
           }
         },
@@ -5344,7 +5477,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "c90f52d7-e186-4158-b527-bf60c65a3948",
+            "id": "01c9687a-580c-44ae-a65b-6a237d63b533",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -5359,7 +5492,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:00.8867067-03:00"
+              "timestamp=2026-10-21T20:41:16.5370682-03:00"
             ]
           }
         },
@@ -5369,7 +5502,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "fe867519-9bb4-4219-9b64-3589da407f7b",
+            "id": "a58f8c33-32a3-43ca-a19a-62b657d35e94",
             "ok": true,
             "message": "Panel de cocina abierto.",
             "action": "open_cooking_station",
@@ -5384,14 +5517,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:00.9951260-03:00"
+              "timestamp=2026-10-21T20:41:16.6573587-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "69b865e5-5d4e-4796-9873-6a6e4c221191",
+        "id": "a916f8d7-a1ca-41b1-aefe-f05718b8a170",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5406,7 +5540,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:01.8781411-03:00"
+          "timestamp=2026-10-21T20:41:17.6771000-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5429,7 +5563,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "e52c3101-f991-4a08-844c-cd22e760512c",
+            "id": "11d5115c-e20d-44a4-862c-248df76ef541",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5444,14 +5578,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:02.6817572-03:00"
+              "timestamp=2026-10-21T20:41:18.1842710-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "f1e2ad37-460d-45d1-b6b7-056ee160cdd7",
+        "id": "5c58fea7-8fc0-41e3-ad1a-b28070b4034b",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5466,7 +5601,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:03.5053447-03:00"
+          "timestamp=2026-10-21T20:41:19.2120622-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5489,7 +5624,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "dbe64c60-a1d9-478d-b93c-4f924ad5fac1",
+            "id": "90655941-3b83-418b-992a-426e940508be",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5504,14 +5639,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:04.3143258-03:00"
+              "timestamp=2026-10-21T20:41:19.8173227-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "960f9a93-681d-41c4-9162-dd3f5294ecf7",
+        "id": "9664611b-4735-4ce2-a13d-1337a9c375cb",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5526,7 +5662,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:05.1301630-03:00"
+          "timestamp=2026-10-21T20:41:20.8480273-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5549,7 +5685,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "94526766-4d6e-4e6d-abb7-ab26743d299d",
+            "id": "72767bf3-9ab0-4982-be36-ba98bfe5aaf4",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5564,7 +5700,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:05.9362906-03:00"
+              "timestamp=2026-10-21T20:41:21.3546883-03:00"
             ]
           }
         },
@@ -5574,7 +5710,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "85493e5d-05d7-4b25-94d2-655d1ebebb53",
+            "id": "54b4602f-1447-4fda-8ad1-ff7712969156",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -5589,7 +5725,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:06.0517613-03:00"
+              "timestamp=2026-10-21T20:41:21.5740001-03:00"
             ]
           }
         },
@@ -5599,7 +5735,7 @@
           "value": 2,
           "ok": true,
           "response": {
-            "id": "b351b19a-4d1c-4c63-8a8c-c56b2cc72606",
+            "id": "375eae58-2cb4-42a1-be6f-9db95c050654",
             "ok": true,
             "message": "Camara enfocada en Horno.",
             "action": "focus_object",
@@ -5614,14 +5750,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:06.1467537-03:00"
+              "timestamp=2026-10-21T20:41:21.7672631-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "d6408291-0ef6-43f5-9f92-ad101825fdcc",
+        "id": "d4d2c311-1b79-44d3-ab01-2b215179c8d5",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5636,7 +5773,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:07.0429697-03:00"
+          "timestamp=2026-10-21T20:41:22.7826190-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5659,7 +5796,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "03c58bc3-5a93-4f65-b28d-06c86ea07adf",
+            "id": "c2822eb7-8011-4120-b56c-3057cf223cf1",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5674,7 +5811,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:07.9489852-03:00"
+              "timestamp=2026-10-21T20:41:23.2921979-03:00"
             ]
           }
         },
@@ -5684,7 +5821,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "75cb5bbc-10ed-4af2-8e34-65333ca9f352",
+            "id": "86ce6e1c-9482-4e7b-b529-fb540d3c299d",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -5699,7 +5836,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:08.0625376-03:00"
+              "timestamp=2026-10-21T20:41:23.4088217-03:00"
             ]
           }
         },
@@ -5709,7 +5846,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "02059111-ca62-48d3-a97e-9259cf662f64",
+            "id": "b595dd0e-c88e-4514-a888-f744149b2fd6",
             "ok": true,
             "message": "Panel de cocina abierto.",
             "action": "open_cooking_station",
@@ -5724,14 +5861,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:08.1739352-03:00"
+              "timestamp=2026-10-21T20:41:23.6182378-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "b1fa8c1b-25cb-4b19-b599-b36103a87a21",
+        "id": "9d7c756d-04c6-4fc3-915a-6d28381a7ff9",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5746,7 +5884,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:08.9616775-03:00"
+          "timestamp=2026-10-21T20:41:24.7214928-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5769,7 +5907,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "315851df-fc5b-4050-be8d-60afed7f1386",
+            "id": "a351b25b-5fee-4aa9-9158-660fbf2982d4",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5784,7 +5922,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:09.8689734-03:00"
+              "timestamp=2026-10-21T20:41:25.2266616-03:00"
             ]
           }
         },
@@ -5794,7 +5932,7 @@
           "value": 1,
           "ok": true,
           "response": {
-            "id": "8e9bab1a-e093-4f59-a0df-604843d06352",
+            "id": "20b608a0-fb34-4176-bc11-0984984c51a5",
             "ok": true,
             "message": "Camara enfocada en Player.",
             "action": "focus_object",
@@ -5809,14 +5947,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:09.9791026-03:00"
+              "timestamp=2026-10-21T20:41:25.3378285-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "5c7eb220-22ea-4089-a8a7-4214c2dc853f",
+        "id": "cf93ee25-3e63-4559-b036-3a86f74d1789",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5831,7 +5970,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:10.8237610-03:00"
+          "timestamp=2026-10-21T20:41:26.3586530-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5854,7 +5993,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "4f08eb2a-4a7e-4dfb-938e-6b96f3264192",
+            "id": "cbcf4c95-8c89-4991-bb92-1a9f738766ee",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5869,14 +6008,44 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:11.7418101-03:00"
+              "timestamp=2026-10-21T20:41:26.8661768-03:00"
+            ]
+          }
+        },
+        {
+          "action": "audit_character_shadows",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "87006a94-4266-4ce7-959d-988ba36994db",
+            "ok": true,
+            "message": "Sombras de contacto y alfa de render verificados en jugador y cliente.",
+            "action": "audit_character_shadows",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 2400,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:41:26.9806024-03:00",
+              "playerShadowCount=1",
+              "customerShadowCount=1",
+              "playerRendererOpaque=True",
+              "customerRendererOpaque=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "5a446ac7-695c-430d-9703-997625bd22fc",
+        "id": "77b9a192-a209-4981-afe0-7c8564c431f9",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5891,7 +6060,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:12.6537665-03:00"
+          "timestamp=2026-10-21T20:41:27.9980363-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5914,7 +6083,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "18174d0e-eb1f-4da4-83ce-eec945310d6f",
+            "id": "bc79ca61-ec1f-45d3-9f6f-d61e239d0310",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -5929,20 +6098,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:13.4602950-03:00"
+              "timestamp=2026-10-21T20:41:28.5005631-03:00"
             ]
           }
         },
         {
-          "action": "wait",
+          "action": "audit_cardinal_walk",
           "target": "",
-          "value": 2,
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "911c3f8e-bfb7-4666-a196-8dd4dd5732d9",
+            "id": "56c2a5e7-8311-49fd-9359-06e27f340ea1",
             "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
+            "message": "Ciclo cardinal medido: variación pies=0,000, cabeza=0,000.",
+            "action": "audit_cardinal_walk",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -5954,14 +6123,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:15.5736280-03:00"
+              "timestamp=2026-10-21T20:41:28.6127224-03:00",
+              "directionsTested=sur,norte,este,oeste",
+              "worstFootDelta=0,000",
+              "worstHeadDelta=0,000"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "b18debd8-1c94-4361-805b-19004677c667",
+        "id": "bc19f0c5-4bc4-42ae-84e8-369a580f6674",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -5976,7 +6149,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:16.3841587-03:00"
+          "timestamp=2026-10-21T20:41:29.6459285-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -5999,7 +6172,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "17789fa4-adbd-47bf-944f-4b91eb94ee6f",
+            "id": "39f871e9-2321-4408-9cb5-50321e45a9a6",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6014,7 +6187,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:25.3978362-03:00"
+              "timestamp=2026-10-21T20:41:37.1096603-03:00"
             ]
           }
         },
@@ -6024,7 +6197,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "07acd0a6-cd91-4f24-9cad-605647e4f5e8",
+            "id": "4a5c59ab-d836-4ab5-8c3c-ede84efd5494",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -6039,7 +6212,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:25.5086911-03:00"
+              "timestamp=2026-10-21T20:41:37.2308610-03:00"
             ]
           }
         },
@@ -6049,7 +6222,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "4243f64a-098f-44da-9af4-03717bd04d60",
+            "id": "5321b2b2-fce9-4ae6-9d95-956c07d72896",
             "ok": true,
             "message": "Restaurante abierto.",
             "action": "open_restaurant",
@@ -6064,20 +6237,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:25.6192444-03:00"
+              "timestamp=2026-10-21T20:41:37.3366607-03:00"
             ]
           }
         },
         {
-          "action": "spawn_customer",
+          "action": "audit_full_customer_cycle",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "bc779a00-db44-4acc-a8a3-a5946fd318b6",
+            "id": "598a8fa3-c8a4-42b6-ad86-b7a86e8aad21",
             "ok": true,
-            "message": "Cliente creado: Customer_Conny.",
-            "action": "spawn_customer",
+            "message": "Ciclo real verificado: spawn exterior, puerta, mesa/silla, pedido, plato, consumo, pago (+184) y salida en movimiento.",
+            "action": "audit_full_customer_cycle",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -6089,64 +6262,24 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:25.7140954-03:00"
-            ]
-          }
-        },
-        {
-          "action": "wait",
-          "target": "",
-          "value": 8,
-          "ok": true,
-          "response": {
-            "id": "faae4bb0-cc73-434c-81c5-e8c6ee68bd28",
-            "ok": true,
-            "message": "Espera completada.",
-            "action": "wait",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 2400,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:33.8951933-03:00"
-            ]
-          }
-        },
-        {
-          "action": "focus_object",
-          "target": "Customer",
-          "value": 3,
-          "ok": true,
-          "response": {
-            "id": "b567ee1c-6a55-4eed-9472-ae872fb233d6",
-            "ok": true,
-            "message": "Camara enfocada en Customer.",
-            "action": "focus_object",
-            "scene": "02_Restaurant",
-            "isPlaying": true,
-            "isPaused": false,
-            "screenWidth": 2400,
-            "screenHeight": 1080,
-            "capturePath": "",
-            "captureSource": "",
-            "projectPath": "D:\\escritorio\\My project",
-            "details": [
-              "unity=6000.6.2f1",
-              "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:34.0036516-03:00"
+              "timestamp=2026-10-21T20:41:41.2655967-03:00",
+              "spawnDistanceFromDoor=15,55",
+              "states=[Entering,WalkingToTable,DecidingOrder,WaitingForFood,Eating,Leaving]",
+              "doorOpened=True",
+              "tableAssigned=True",
+              "chairAssigned=True",
+              "orderBubbleObserved=True",
+              "dishServed=True",
+              "income=184",
+              "leavingDistance=1,75"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "d8b83a30-b636-4bfe-9968-fc93d3b93007",
+        "id": "b4ff3a19-4c11-408e-ac8e-b5db7b9231a0",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6161,7 +6294,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:34.8508814-03:00"
+          "timestamp=2026-10-21T20:41:42.4261131-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6184,7 +6317,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "6c2e6c89-4d30-46f8-b805-f44cbfffebb4",
+            "id": "6ecdace4-f8b8-48fe-86e1-8a4a8d7cf60c",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6199,7 +6332,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:35.6553928-03:00"
+              "timestamp=2026-10-21T20:41:42.9307735-03:00"
             ]
           }
         },
@@ -6209,7 +6342,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "ead04d40-ecb2-4b38-bac0-bc36fab4226f",
+            "id": "e80c5401-9805-462c-9bc2-26467fce9076",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -6224,20 +6357,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:35.7656376-03:00"
+              "timestamp=2026-10-21T20:41:43.0430427-03:00"
             ]
           }
         },
         {
-          "action": "open_staff",
+          "action": "hire_canonical_helper",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "0a45dd5b-9d71-4927-a5f4-69186d6d9d0e",
+            "id": "15cf81b1-2c1a-45b3-a2ae-88a534535c83",
             "ok": true,
-            "message": "Panel de ayudantes abierto.",
-            "action": "open_staff",
+            "message": "Ayudante canónico contratado en cocina: Alex (alex) con uniforme ChefWhite.",
+            "action": "hire_canonical_helper",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -6249,14 +6382,22 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:35.8677706-03:00"
+              "timestamp=2026-10-21T20:41:43.1436704-03:00",
+              "helperCharacterID=alex",
+              "helperName=Alex",
+              "outfit=ChefWhite",
+              "canonicalAppearance=True",
+              "texturedSprite=True",
+              "dummyActive=False",
+              "excludedFromCustomerPool=True"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "086bb307-1b9b-47e8-a008-996c9324a6c4",
+        "id": "e8d09848-5cc7-4c09-b0fd-67f3d9cc9c65",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6271,7 +6412,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:36.6898077-03:00"
+          "timestamp=2026-10-21T20:41:44.1615749-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6294,7 +6435,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "84c00262-32d7-44d5-842d-7654b1d46ebd",
+            "id": "27f32cad-e137-4cb9-9db1-f6a18cccc706",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6309,7 +6450,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:37.4969982-03:00"
+              "timestamp=2026-10-21T20:41:44.6653715-03:00"
             ]
           }
         },
@@ -6319,7 +6460,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "3a762ef6-4bdd-4d32-8974-2150e21330ab",
+            "id": "26646e61-8e0a-4a5c-a17b-fd3677c747bf",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -6334,20 +6475,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:37.6162454-03:00"
+              "timestamp=2026-10-21T20:41:44.8811446-03:00"
             ]
           }
         },
         {
-          "action": "prepare_build_ghost",
-          "target": "table",
+          "action": "audit_build_ghost_scale",
+          "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "0ed89d0d-63e5-4b64-8fe3-8e3f4c50965a",
+            "id": "7b211cff-cf46-4b8b-8e12-c998bfbd253c",
             "ok": true,
-            "message": "Fantasma de construccion preparado.",
-            "action": "prepare_build_ghost",
+            "message": "Ghost y objeto final comparados: escala=1,000, ratio=(1,000,1,000).",
+            "action": "audit_build_ghost_scale",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -6359,14 +6500,19 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:37.7126623-03:00"
+              "timestamp=2026-10-21T20:41:45.0810226-03:00",
+              "ghostScale=1,000",
+              "ghostBounds=2,000x2,000",
+              "placedBounds=2,000x2,000",
+              "ratio=1,000,1,000"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "3a54281b-dc21-4dc7-b198-0778f9331569",
+        "id": "3a8673dc-7aa3-4d21-9d93-ebe8f8be2925",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6381,7 +6527,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:38.5536326-03:00"
+          "timestamp=2026-10-21T20:41:46.1340276-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6404,7 +6550,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "00d258b9-0de1-4385-9642-78e8a631a382",
+            "id": "56546953-102f-4ab0-bdc6-bb50adca25fd",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6419,20 +6565,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:39.3632021-03:00"
+              "timestamp=2026-10-21T20:41:46.7396044-03:00"
             ]
           }
         },
         {
-          "action": "rotate_build_selection",
+          "action": "close_overlays",
           "target": "",
           "value": 0,
           "ok": true,
           "response": {
-            "id": "dc95a1b8-5a07-4423-b381-f499f8377b7b",
+            "id": "1592898e-715b-47f2-9aef-01bfd574118b",
             "ok": true,
-            "message": "Seleccion de construccion rotada 90 grados.",
-            "action": "rotate_build_selection",
+            "message": "Interfaces superpuestas cerradas.",
+            "action": "close_overlays",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -6444,14 +6590,41 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:39.4731075-03:00"
+              "timestamp=2026-10-21T20:41:46.8536637-03:00"
+            ]
+          }
+        },
+        {
+          "action": "audit_2d_rotation_quaternion",
+          "target": "",
+          "value": 0,
+          "ok": true,
+          "response": {
+            "id": "9d3c5165-1917-466b-980f-38283660e252",
+            "ok": true,
+            "message": "Cuatro orientaciones verificadas con sprites direccionales y Quaternion.identity: [0° (sprite=chair_bar_stool, flipX=False, identity=True), 90° (sprite=chair_bar_stool_side, flipX=False, identity=True), 180° (sprite=chair_bar_stool_back, flipX=False, identity=True), 270° (sprite=chair_bar_stool_side, flipX=True, identity=True)].",
+            "action": "audit_2d_rotation_quaternion",
+            "scene": "02_Restaurant",
+            "isPlaying": true,
+            "isPaused": false,
+            "screenWidth": 2400,
+            "screenHeight": 1080,
+            "capturePath": "",
+            "captureSource": "",
+            "projectPath": "D:\\escritorio\\My project",
+            "details": [
+              "unity=6000.6.2f1",
+              "platform=WindowsEditor",
+              "timestamp=2026-10-21T20:41:46.9589413-03:00",
+              "rotations=[0° (sprite=chair_bar_stool, flipX=False, identity=True), 90° (sprite=chair_bar_stool_side, flipX=False, identity=True), 180° (sprite=chair_bar_stool_back, flipX=False, identity=True), 270° (sprite=chair_bar_stool_side, flipX=True, identity=True)]"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "19b1ebdf-1755-4bf5-842a-bf69e382ffd5",
+        "id": "2d33663b-ce43-407e-84bf-d08259cfce01",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6466,7 +6639,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:40.2985889-03:00"
+          "timestamp=2026-10-21T20:41:47.9897038-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6489,7 +6662,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "ca34a46f-7c28-4d38-9711-22d81d6dc885",
+            "id": "81f4bf57-9813-4b78-86df-2e1efdf09869",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6504,7 +6677,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:41.1055259-03:00"
+              "timestamp=2026-10-21T20:41:48.5009583-03:00"
             ]
           }
         },
@@ -6514,7 +6687,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "df4b88c6-1a2b-41f0-b97e-0b590d42167f",
+            "id": "d00b711b-a7f9-45fb-bd89-a49243814402",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -6529,20 +6702,20 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:41.2194880-03:00"
+              "timestamp=2026-10-21T20:41:48.6144690-03:00"
             ]
           }
         },
         {
-          "action": "focus_object",
-          "target": "Table",
-          "value": 3,
+          "action": "audit_table_chairs_auto_facing",
+          "target": "",
+          "value": 0,
           "ok": true,
           "response": {
-            "id": "ad1b82cc-9527-4cd9-851c-6613cffae7ea",
+            "id": "80c307b9-16f5-42a1-90c2-25cd7ff2febb",
             "ok": true,
-            "message": "Camara enfocada en Table.",
-            "action": "focus_object",
+            "message": "Mesa 2x2 con cuatro sillas cardinales vinculadas y orientadas: [oeste=90°/esperado90°/linked=True; este=270°/esperado270°/linked=True; sur=180°/esperado180°/linked=True; norte=0°/esperado0°/linked=True].",
+            "action": "audit_table_chairs_auto_facing",
             "scene": "02_Restaurant",
             "isPlaying": true,
             "isPaused": false,
@@ -6554,14 +6727,18 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:41.3167491-03:00"
+              "timestamp=2026-10-21T20:41:48.7154123-03:00",
+              "table=Audit_Table_AutoFacing",
+              "chairsCount=4",
+              "detail=[oeste=90°/esperado90°/linked=True; este=270°/esperado270°/linked=True; sur=180°/esperado180°/linked=True; norte=0°/esperado0°/linked=True]"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "9b506b6d-605c-4e39-8422-114a60b87435",
+        "id": "6d0286a5-2639-4ab9-8a5d-f1c68943e7f9",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6576,7 +6753,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:42.1230215-03:00"
+          "timestamp=2026-10-21T20:41:49.7545013-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6599,7 +6776,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "bc76e407-7432-4c70-80d2-17eced9aa541",
+            "id": "cc13825b-9749-4ad8-bafe-95df523ff62b",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6614,7 +6791,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:42.9312552-03:00"
+              "timestamp=2026-10-21T20:41:50.2646600-03:00"
             ]
           }
         },
@@ -6624,7 +6801,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "7570e9c9-25de-468d-a3ae-a92819fd3ee3",
+            "id": "cee3c679-11a0-4264-9639-8150133aece6",
             "ok": true,
             "message": "Libro de historias abierto.",
             "action": "open_story_book",
@@ -6639,14 +6816,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:43.0398776-03:00"
+              "timestamp=2026-10-21T20:41:50.4737199-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "73f97c66-805c-41fe-93ae-a4a727233967",
+        "id": "f4e83dc6-2ade-40bf-90cf-5a9cabe8a0df",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6661,7 +6839,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:43.8395996-03:00"
+          "timestamp=2026-10-21T20:41:51.6154309-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6684,7 +6862,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "69422e64-8235-411f-a0f5-aa27f8a4e21c",
+            "id": "6fac8333-a7c6-493d-92ec-5c8963d7c4fa",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6699,7 +6877,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:44.7459961-03:00"
+              "timestamp=2026-10-21T20:41:52.1186429-03:00"
             ]
           }
         },
@@ -6709,7 +6887,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "6b421e00-c877-48cb-a05b-e5d6a48f6869",
+            "id": "de717d89-103b-455c-b2df-ca0d0534e86f",
             "ok": true,
             "message": "Interfaces superpuestas cerradas.",
             "action": "close_overlays",
@@ -6724,7 +6902,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:44.8615109-03:00"
+              "timestamp=2026-10-21T20:41:52.2321825-03:00"
             ]
           }
         },
@@ -6734,7 +6912,7 @@
           "value": 2,
           "ok": true,
           "response": {
-            "id": "19cf72d1-e947-4931-ba74-04d4a086d5d3",
+            "id": "21066426-0fab-462d-82d7-513bd99cb0a6",
             "ok": true,
             "message": "Camara enfocada en Blackboard_ChefSpecial.",
             "action": "focus_object",
@@ -6749,14 +6927,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:44.9575968-03:00"
+              "timestamp=2026-10-21T20:41:52.3283394-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "6bb91c4f-570c-4079-af50-5d93736717d5",
+        "id": "03dd7214-3678-4f5e-b863-2a0b2096d010",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6771,7 +6950,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:45.7662386-03:00"
+          "timestamp=2026-10-21T20:41:53.3573487-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,
@@ -6794,7 +6973,7 @@
           "value": 0.35,
           "ok": true,
           "response": {
-            "id": "979d8df7-8670-4a82-ac26-7abacfee4532",
+            "id": "b27e4efb-eb64-493d-a032-53ad7feadaea",
             "ok": true,
             "message": "Espera completada.",
             "action": "wait",
@@ -6809,7 +6988,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:46.5722500-03:00"
+              "timestamp=2026-10-21T20:41:53.8633206-03:00"
             ]
           }
         },
@@ -6819,7 +6998,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "3e508193-3a63-4f16-a6be-93084a6cad48",
+            "id": "edd69432-e02c-40a9-acf9-e6720b342e88",
             "ok": true,
             "message": "Libro de historias abierto.",
             "action": "open_story_book",
@@ -6834,7 +7013,7 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:46.6829332-03:00"
+              "timestamp=2026-10-21T20:41:53.9724052-03:00"
             ]
           }
         },
@@ -6844,7 +7023,7 @@
           "value": 0,
           "ok": true,
           "response": {
-            "id": "8ee5fc91-f8b4-4660-9c19-8f4bffbe4e90",
+            "id": "70b83891-0c72-45ff-a56c-15f4a89966c0",
             "ok": true,
             "message": "Boton UI pulsado: TabEspeciales.",
             "action": "click_ui",
@@ -6859,14 +7038,15 @@
             "details": [
               "unity=6000.6.2f1",
               "platform=WindowsEditor",
-              "timestamp=2026-10-21T15:05:46.7861595-03:00"
+              "timestamp=2026-10-21T20:41:54.0857637-03:00"
             ]
           }
         }
       ],
       "captured": true,
+      "passed": true,
       "captureResponse": {
-        "id": "a772f086-9778-4836-860b-8d984fabda82",
+        "id": "59ee0b99-a8d1-4cfa-b20f-99c8fa50b9dd",
         "ok": true,
         "message": "Captura del Game View creada.",
         "action": "capture",
@@ -6881,7 +7061,7 @@
         "details": [
           "unity=6000.6.2f1",
           "platform=WindowsEditor",
-          "timestamp=2026-10-21T15:05:47.6886009-03:00"
+          "timestamp=2026-10-21T20:41:55.1916646-03:00"
         ],
         "verifiedUnityCapture": true,
         "pngWidth": 2400,

@@ -3,16 +3,16 @@ guid: 471fa9d80fbf5badb74a99f957ddf056
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -1381163833994135558
     second: spatula_spoon_front
   - first:
-      213: 21300002
+      213: 479064882155238849
     second: spatula_spoon_back
   - first:
-      213: 21300004
+      213: 3667378167843935952
     second: spatula_spoon_right
   - first:
-      213: 21300006
+      213: 7076599755155414173
     second: spatula_spoon_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: af7b92a8fce15dce8a8bfa002c4430fa
-      internalID: 21300000
+      internalID: -1381163833994135558
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1c53a3dd8faf5a6092157176f0ecdf4f
-      internalID: 21300002
+      internalID: 479064882155238849
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0d65c57530525e238c7be1702c4dc994
-      internalID: 21300004
+      internalID: 3667378167843935952
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d9c97afdbf125326bb422ea4ff709576
-      internalID: 21300006
+      internalID: 7076599755155414173
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spatula_spoon_back: 21300002
-      spatula_spoon_front: 21300000
-      spatula_spoon_left: 21300006
-      spatula_spoon_right: 21300004
+      spatula_spoon_back: 479064882155238849
+      spatula_spoon_front: -1381163833994135558
+      spatula_spoon_left: 7076599755155414173
+      spatula_spoon_right: 3667378167843935952
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

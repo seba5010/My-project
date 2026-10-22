@@ -21,7 +21,7 @@ MonoBehaviour:
   spriteSideRight: {fileID: 0}
   spriteSideLeft: {fileID: 0}
   prefab: {fileID: 0}
-  allowedZones: 0100000006000000
+  allowedZones: 000000000100000006000000
   sizeX: 1
   sizeY: 1
   maxDinersCapacity: 0

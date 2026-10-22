@@ -24,6 +24,7 @@ namespace VillaDelChef.EditorTests
             grid.gridWidth = 12;
             grid.gridHeight = 12;
             grid.gridOrigin = Vector2.zero;
+            grid.diningBounds = new RectInt(0, 0, 12, 12);
             InvokeLifecycle(grid, "Awake");
             build = Track(new GameObject("BuildingTest_Manager")).AddComponent<BuildManager>();
             InvokeLifecycle(build, "Awake");

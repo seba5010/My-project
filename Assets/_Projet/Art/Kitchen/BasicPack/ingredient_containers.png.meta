@@ -3,16 +3,16 @@ guid: 23303f2ba1ae57f9803257d2d87c436f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: 6567686544933842370
     second: ingredient_containers_front
   - first:
-      213: 21300002
+      213: -3988623339185112910
     second: ingredient_containers_back
   - first:
-      213: 21300004
+      213: 28516056648110759
     second: ingredient_containers_right
   - first:
-      213: 21300006
+      213: 7743214968576743805
     second: ingredient_containers_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2cde4e29d1c152b5ae0be21daeb2809a
-      internalID: 21300000
+      internalID: 6567686544933842370
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2b8f905a43095a8c8acfbe9e2a688087
-      internalID: 21300002
+      internalID: -3988623339185112910
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 7a2d7e2d33f45600a04db526bcad1d83
-      internalID: 21300004
+      internalID: 28516056648110759
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d7911851dfc657b6a9de73e4c89ac426
-      internalID: 21300006
+      internalID: 7743214968576743805
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ingredient_containers_back: 21300002
-      ingredient_containers_front: 21300000
-      ingredient_containers_left: 21300006
-      ingredient_containers_right: 21300004
+      ingredient_containers_back: -3988623339185112910
+      ingredient_containers_front: 6567686544933842370
+      ingredient_containers_left: 7743214968576743805
+      ingredient_containers_right: 28516056648110759
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

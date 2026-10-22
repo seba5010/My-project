@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: colander
   toolName: Colador
   displayOnWorkSurface: 1
-  front: {fileID: 21300000, guid: b905c607c39d535ca095a649e39c875c, type: 3}
-  back: {fileID: 21300002, guid: b905c607c39d535ca095a649e39c875c, type: 3}
-  right: {fileID: 21300004, guid: b905c607c39d535ca095a649e39c875c, type: 3}
-  left: {fileID: 21300006, guid: b905c607c39d535ca095a649e39c875c, type: 3}
+  front: {fileID: -6825838136380250509, guid: b905c607c39d535ca095a649e39c875c, type: 3}
+  back: {fileID: 4248476861401597502, guid: b905c607c39d535ca095a649e39c875c, type: 3}
+  right: {fileID: -6168244961576170703, guid: b905c607c39d535ca095a649e39c875c, type: 3}
+  left: {fileID: 3325262422028087861, guid: b905c607c39d535ca095a649e39c875c, type: 3}

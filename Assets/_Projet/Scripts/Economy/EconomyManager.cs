@@ -72,6 +72,21 @@ namespace VillaDelChef.Economy
             return true;
         }
 
+        /// <summary>
+        /// Restaura un saldo capturado por una transacción o auditoría sin publicar
+        /// progreso de misión. AddCoins no sirve para rollback porque EarnCoins puede
+        /// completar misiones y alterar nuevamente el saldo durante la compensación.
+        /// </summary>
+        public void RestoreCoinsSnapshot(int snapshotCoins)
+        {
+            coins = Mathf.Max(0, snapshotCoins);
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SaveManager.Instance.CurrentSave.coins = coins;
+            }
+            GameEvents.TriggerCoinsChanged(coins);
+        }
+
         public void AddExperience(int amount)
         {
             Progression.ProgressionManager.Instance?.AddExperience(amount);

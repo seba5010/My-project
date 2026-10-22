@@ -135,51 +135,39 @@ namespace VillaDelChef.URBAN
         {
             if (_availableCharacters.Count == 0) return;
             
-            // Determinar tipo de ruta según configuración del CityWorldManager
-            var cityManager = UnityEngine.Object.FindAnyObjectByType<VicunaCityWorldManager>();
-            bool plazaOnly = cityManager != null && cityManager.plazaOnly;
-            
             List<Vector3> route;
             Vector3 startPos;
             PedestrianWalker.PedestrianBehaviorType behaviorType;
-            
-            if (plazaOnly)
+
+            // Distribución determinista por rondas: con cuatro o más peatones siempre
+            // están representadas las cuatro conductas exigidas por el protocolo.
+            // La aleatoriedad solo cambia el sentido/punto inicial de cada ruta.
+            switch (_totalSpawned % 4)
             {
-                // Modo plaza: 70% ruta circular plaza, 20% hacia restaurante, 10% bancos
-                float r = Random.value;
-                if (r < 0.7f)
-                {
+                case 0:
+                    bool westRoute = Random.value > 0.5f;
+                    route = westRoute ? new List<Vector3>(sidewalkWaypointsWest) : new List<Vector3>(sidewalkWaypointsNorth);
+                    behaviorType = PedestrianWalker.PedestrianBehaviorType.StreetWalker;
+                    if (Random.value > 0.5f) route.Reverse();
+                    break;
+                case 1:
                     route = new List<Vector3>(plazaWaypoints);
                     behaviorType = PedestrianWalker.PedestrianBehaviorType.PlazaCircular;
-                }
-                else if (r < 0.9f)
-                {
+                    break;
+                case 2:
                     route = new List<Vector3>(plazaToRestaurantPath);
                     behaviorType = PedestrianWalker.PedestrianBehaviorType.ToRestaurant;
-                }
-                else
-                {
-                    // Sentarse en banco
+                    break;
+                default:
+                    if (plazaBenchSpots.Count == 0) return;
                     var benchSpot = plazaBenchSpots[Random.Range(0, plazaBenchSpots.Count)];
                     route = new List<Vector3> { benchSpot };
                     behaviorType = PedestrianWalker.PedestrianBehaviorType.SitOnBench;
-                }
-                
-                startPos = route[0];
+                    break;
             }
-            else
-            {
-                // Modo ciudad completa: rutas de calles
-                bool isWestRoute = Random.value > 0.5f;
-                route = isWestRoute ? new List<Vector3>(sidewalkWaypointsWest) : new List<Vector3>(sidewalkWaypointsNorth);
-                behaviorType = PedestrianWalker.PedestrianBehaviorType.StreetWalker;
-                
-                bool reverse = Random.value > 0.5f;
-                startPos = reverse ? route[route.Count - 1] : route[0];
-                if (reverse) route.Reverse();
-            }
-            
+
             if (route.Count < 1) return;
+            startPos = route[0];
             
             GameObject ped = new GameObject($"Pedestrian_{++_totalSpawned}");
             ped.transform.parent = transform;
@@ -267,6 +255,7 @@ namespace VillaDelChef.URBAN
         {
             _waypoints = waypoints;
             _behaviorType = behavior;
+            behaviorType = behavior;
             _spawner = spawner;
             _lastPosition = transform.position;
             

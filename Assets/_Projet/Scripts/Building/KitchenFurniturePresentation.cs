@@ -123,9 +123,20 @@ namespace VillaDelChef.Building
                 var box=GetComponent<BoxCollider2D>();
                 if(box!=null)
                 {
-                    var scale=transform.lossyScale;box.size=new Vector2(width*cell/Mathf.Max(0.001f,Mathf.Abs(scale.x)),depth*cell/Mathf.Max(0.001f,Mathf.Abs(scale.y)));box.offset=Vector2.zero;
+                    var scale=transform.lossyScale;
                     box.isTrigger=mounted; // Mounted colliders are click targets, not extra floor obstacles.
-                    if(mounted){box.size=new Vector2(0.7f*cell/Mathf.Abs(scale.x),0.7f*cell/Mathf.Abs(scale.y));box.offset=new Vector2(0,0.35f*cell/Mathf.Abs(scale.y));}
+                    if(mounted)
+                    {
+                        box.size=new Vector2(0.7f*cell/Mathf.Abs(scale.x),0.7f*cell/Mathf.Abs(scale.y));
+                        box.offset=new Vector2(0,0.35f*cell/Mathf.Abs(scale.y));
+                    }
+                    else
+                    {
+                        float colHeight = Mathf.Min(depth * cell * 0.45f, 0.8f);
+                        float colOffsetY = -depth * cell * 0.5f + colHeight * 0.5f + 0.1f * cell;
+                        box.size = new Vector2((width * cell * 0.80f) / Mathf.Max(0.001f, Mathf.Abs(scale.x)), colHeight / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
+                        box.offset = new Vector2(0f, colOffsetY / Mathf.Max(0.001f, Mathf.Abs(scale.y)));
+                    }
                 }
             }
         }

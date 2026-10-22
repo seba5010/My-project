@@ -1,73 +1,125 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using VillaDelChef.Cooking;
-using VillaDelChef.Crafting;
 
 namespace VillaDelChef.Building
 {
+    /// <summary>
+    /// Plano canónico de la cocina inicial. Es la ÚNICA fuente de coordenadas para la
+    /// organización de arranque; no se ejecuta al cargar partidas existentes.
+    /// La cocina ocupa x=8..23, y=1..6 y conserva pasillos libres en y=3, y=5 y x=12.
+    /// </summary>
     public static class KitchenLayoutPlan
     {
+        public const int Version = 1;
+
+        /// <summary>Celda libre usada por QA y por la validación de accesibilidad.</summary>
+        public static readonly Vector2Int AisleProbe = new Vector2Int(12, 3);
+        public static readonly Vector3 PlayerSpawnWorld = new Vector3(-3.5f, -8.5f, 0f);
+
         public sealed class Slot
         {
-            public string id,label;public Vector2Int position;
-            public Slot(string id,string label,int x,int y){this.id=id;this.label=label;position=new Vector2Int(x,y);}
+            public string id;
+            public string label;
+            public Vector2Int position;
+            public int rotation;
+            public string[] appliances;
+
+            public Slot(string id, string label, int x, int y, int rotation = 0, string[] appliances = null)
+            {
+                this.id = id;
+                this.label = label;
+                position = new Vector2Int(x, y);
+                this.rotation = rotation;
+                this.appliances = appliances;
+            }
         }
-        // The existing room has kitchen floor x=8..23, y=1..6.
-        // Work lines occupy y=1 and y=5; three complete rows remain open between them.
-        public static readonly Slot[] Slots={
-            new Slot("station_fregadero","Lavado",8,1),new Slot("stove_01","Cocina",10,1),new Slot("grill_01","Parrilla",12,1),
-            new Slot("station_horno","Horno",14,1),new Slot("station_horno_industrial","Horno industrial",16,1),new Slot("station_freidora","Freidora",18,1),
-            new Slot("station_refrigerador","Refrigerador",20,1),new Slot("station_congelador","Congelador",22,1),
-            new Slot("station_mesaamasado","Amasado",8,5),new Slot("station_batidora","Batidora",10,5),new Slot("station_juguera","Juguera",11,5),
-            new Slot("station_microondas","Microondas",12,5),new Slot("counter_delivery","Pase al comedor",14,5),
-            new Slot("station_procesador","Procesador",18,5),new Slot("station_molino","Molino",19,5),new Slot("station_prensalactea","Prensa",20,5),new Slot("station_marmitadulce","Marmita",21,5)
+
+        // Equipo básico de cocina y estaciones de elaboración iniciales (Molino, Procesador, Amasado).
+        // Los equipos avanzados de cocción pesada (horno industrial, freidora, microondas, congelador) NO forman parte del arranque.
+        public static readonly Slot[] Slots =
+        {
+            new Slot("station_refrigerador", "Refrigeración", 8, 1),
+            new Slot("station_fregadero", "Lavado", 10, 1),
+            new Slot("stove_01", "Cocina", 12, 1),
+            new Slot("station_horno", "Horno", 14, 1),
+            new Slot("grill_01", "Parrilla", 16, 1),
+            new Slot("kitchen_worktop", "Apoyo", 18, 1),
+            new Slot("station_molino", "Molienda", 20, 1),
+            new Slot("station_procesador", "Procesador", 22, 1),
+            new Slot("kitchen_worktop", "Preparación", 13, 4, 0, new[] { "station_batidora", "station_juguera" }),
+            new Slot("kitchen_worktop", "Preparación", 17, 4),
+            new Slot("station_mesaamasado", "Amasado", 20, 4),
+            new Slot("counter_delivery", "Pase", 14, 6)
         };
-        private static string Key(GridObject obj)
+
+        public static readonly string[] StarterFurnitureIDs =
         {
-            if(obj.furnitureData!=null)return obj.furnitureData.furnitureID;
-            return "";
+            "station_refrigerador", "station_fregadero", "stove_01", "station_horno",
+            "grill_01", "kitchen_worktop", "counter_delivery",
+            "station_molino", "station_procesador", "station_mesaamasado"
+        };
+
+        public static bool IsStarterFurniture(string furnitureID)
+        {
+            if (string.IsNullOrEmpty(furnitureID)) return false;
+            return StarterFurnitureIDs.Contains(furnitureID);
         }
-        public static bool TryArrange(IList<GridObject> furniture,out string message)
+
+        public static bool IsInsideKitchen(GridObject obj)
         {
-            var grid=GridManager.Instance!=null?GridManager.Instance:Object.FindAnyObjectByType<GridManager>();
-            if(grid==null){message="Falta GridManager";return false;}
-            foreach(var obj in furniture)if(obj is KitchenWorkSurface surface&&surface.HasMounted){message="Retira los aparatos antes de reordenar el plano; puedes moverlos a otro mesón desde Construir";return false;}
-            var targets=new Dictionary<GridObject,Slot>();
-            foreach(var slot in Slots)
-                foreach(var obj in furniture)
-                    if(obj!=null&&!targets.ContainsKey(obj)&&Key(obj)==slot.id){targets.Add(obj,slot);break;}
-            if(targets.Count==0){message="No hay módulos de cocina configurados en la escena";return false;}
-            foreach(var pair in targets)
+            if (obj == null || GridManager.Instance == null) return false;
+            return GridManager.Instance.IsInsideKitchen(obj.gridPosition);
+        }
+
+        /// <summary>
+        /// Herramienta manual del Editor: reordena SOLO los módulos presentes hacia las
+        /// posiciones del plano. Nunca crea, borra ni compra mobiliario y nunca se llama
+        /// automáticamente al cargar una partida.
+        /// </summary>
+        public static bool TryArrange(IEnumerable<GridObject> objects, out string message)
+        {
+            if (objects == null)
             {
-                var obj=pair.Key;
-                if(obj.furnitureData==null||!obj.furnitureData.useKitchenModules){message="Activa cocina modular en "+obj.name;return false;}
-                if(obj is CraftingStation craft&&craft.currentState!=CraftingState.Idle||obj is CookingStation cooking&&cooking.currentState!=StationState.Idle||obj.GetComponent<ApplianceWorkstation>()?.BlocksBuilding==true||obj is Restaurant.DeliveryCounter counter&&(counter.readyDishes.Count>0||counter.HasKitchenReservations))
-                {message="Termina los trabajos y vacía el pase antes de ordenar";return false;}
-                var dimensions=KitchenModuleRules.Dimensions(obj.furnitureData);var pos=pair.Value.position;
-                if(pos.x<8||pos.x+dimensions.x>24||pos.y<1||pos.y+dimensions.y>7||!grid.IsPlacementInsideGrid(pos,dimensions.x,dimensions.y))
-                {message="El módulo no cabe en el plano: "+obj.name;return false;}
-                Rect rect=new Rect(pos.x,pos.y,dimensions.x,dimensions.y);
-                foreach(var other in targets)
-                {
-                    if(other.Key==obj)continue;var d=KitchenModuleRules.Dimensions(other.Key.furnitureData);var p=other.Value.position;
-                    if(rect.Overlaps(new Rect(p.x,p.y,d.x,d.y))){message="Dos módulos se superponen; revisa dimensiones personalizadas";return false;}
-                }
-                foreach(var obstacle in furniture)
-                {
-                    if(obstacle==null||targets.ContainsKey(obstacle)||!obstacle.blocksWalkability)continue;
-                    if(rect.Overlaps(new Rect(obstacle.gridPosition.x,obstacle.gridPosition.y,obstacle.CurrentSizeX,obstacle.CurrentSizeY)))
-                    {message="El plano está ocupado por "+obstacle.name+"; muévelo primero";return false;}
-                }
+                message = "No hay mobiliario para ordenar.";
+                return false;
             }
-            // All checks complete before changing any object. No furniture is bought, deleted or replaced.
-            foreach(var obj in targets.Keys)obj.UnregisterFromGrid();
-            foreach(var pair in targets)
+
+            if (GridManager.Instance == null)
             {
-                var obj=pair.Key;obj.gridPosition=pair.Value.position;obj.ApplyRotationVisuals(0);
-                obj.transform.position=grid.GridToWorld(obj.gridPosition,obj.CurrentSizeX,obj.CurrentSizeY);
-                obj.RegisterWithGrid();KitchenFurniturePresentation.Ensure(obj);
+                message = "No hay GridManager activo.";
+                return false;
             }
-            if(Application.isPlaying)Save.SaveManager.Instance?.MarkDirty();message=$"{targets.Count} módulos ordenados; pasillo y comedor conservados";return true;
+
+            var candidates = objects
+                .Where(o => o != null && !o.IsBeingDestroyed && o.furnitureData != null)
+                .Where(o => IsInsideKitchen(o) || o is VillaDelChef.Restaurant.DeliveryCounter)
+                .ToList();
+
+            foreach (var obj in candidates) obj.UnregisterFromGrid();
+
+            var used = new HashSet<GridObject>();
+            int placed = 0;
+            foreach (var slot in Slots)
+            {
+                var target = candidates.FirstOrDefault(o => !used.Contains(o) && o.furnitureData.furnitureID == slot.id);
+                if (target == null) continue;
+
+                target.Setup(target.furnitureData, slot.position, slot.rotation);
+                used.Add(target);
+                placed++;
+            }
+
+            // Los módulos no contemplados se quedan donde estaban, sin destruirse.
+            foreach (var obj in candidates)
+            {
+                if (!used.Contains(obj)) obj.RegisterWithGrid();
+            }
+
+            message = placed == 0
+                ? "No se encontró ningún módulo del plano básico para ordenar."
+                : $"Plano aplicado a {placed} módulo(s). Los módulos avanzados no se movieron.";
+            return placed > 0;
         }
     }
 }

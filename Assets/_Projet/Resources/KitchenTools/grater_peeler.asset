@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: grater_peeler
   toolName: Rallador y pelador
   displayOnWorkSurface: 0
-  front: {fileID: 21300000, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
-  back: {fileID: 21300002, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
-  right: {fileID: 21300004, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
-  left: {fileID: 21300006, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
+  front: {fileID: -6190828309084338042, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
+  back: {fileID: 1505768374588937278, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
+  right: {fileID: -2583658115511256143, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}
+  left: {fileID: 5950918090335539705, guid: 4c00ac663a755c47bb569c9d799330c1, type: 3}

@@ -48,11 +48,12 @@ namespace VillaDelChef.Save
         public event Action<SaveData> OnLoadGame;
 
 #if VDC_COMPILE_NARRATIVE_CHAPTER_PROTOTYPE_BRIDGE
-        public const int CURRENT_SAVE_VERSION = 14;
+        public const int CURRENT_SAVE_VERSION = 15;
 #else
-        public const int CURRENT_SAVE_VERSION = 14;
+        public const int CURRENT_SAVE_VERSION = 15;
 #endif
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
+        private static string saveFilePathOverride;
         private string saveFilePath;
         private SaveData currentSaveData;
 
@@ -71,9 +72,30 @@ namespace VillaDelChef.Save
             isSaveDirty = true;
         }
 
+        /// <summary>
+        /// Redirige el archivo de guardado a una ruta aislada. Uso exclusivo de pruebas
+        /// automatizadas; nunca se establece desde el juego normal.
+        /// </summary>
+        public static void SetSaveFilePathForTests(string path)
+        {
+            saveFilePathOverride = string.IsNullOrEmpty(path) ? null : path;
+        }
+
+        public static void ClearSaveFilePathForTests()
+        {
+            saveFilePathOverride = null;
+        }
+
+        private static string ResolveSaveFilePath()
+        {
+            return string.IsNullOrEmpty(saveFilePathOverride)
+                ? Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME)
+                : saveFilePathOverride;
+        }
+
         public static bool HasSaveFile()
         {
-            string path = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+            string path = ResolveSaveFilePath();
             return File.Exists(path);
         }
 
@@ -89,7 +111,7 @@ namespace VillaDelChef.Save
                     var persistentGO = new GameObject("SaveManager_Persistent");
                     _instance = persistentGO.AddComponent<SaveManager>();
                     DontDestroyOnLoad(persistentGO);
-                    _instance.saveFilePath = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+                    _instance.saveFilePath = ResolveSaveFilePath();
                     _instance.LoadOrCreateData();
                     Destroy(this);
                     return;
@@ -97,7 +119,7 @@ namespace VillaDelChef.Save
 
                 _instance = this;
                 DontDestroyOnLoad(gameObject);
-                saveFilePath = Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+                saveFilePath = ResolveSaveFilePath();
                 LoadOrCreateData();
             }
             else if (_instance != this)
@@ -297,6 +319,13 @@ namespace VillaDelChef.Save
         private void MigrateSaveIfNeeded(SaveData data)
         {
             if (data == null) return;
+
+            // Preserve the exact pre-migration JSON before touching any field. The rolling
+            // .bak is updated again by the first autosave, so it cannot be the only backup
+            // of a legacy layout/cooking state.
+            int previousVersion = data.saveVersion;
+            if (previousVersion < CURRENT_SAVE_VERSION && !RestoredFromBackup)
+                BackupPreMigrationSave(previousVersion);
 
             // Normalizar listas nulas siempre, sin importar la versión indicada por el save
             NormalizeCollections(data);
@@ -552,9 +581,103 @@ namespace VillaDelChef.Save
                     }
                 }
 
+                // Migración v14 → v15: política de cocina inicial.
+                // Cualquier partida que ya existía se marca como inicializada para que el
+                // organizador de arranque NUNCA reacomode un layout personalizado.
+                if (data.saveVersion < 15)
+                {
+                    data.starterLayoutInitialized = true;
+                    data.starterLayoutVersion = VillaDelChef.Building.KitchenLayoutPlan.Version;
+                    Debug.Log("[SaveManager] Migración v14→v15: partida existente adoptada sin reorganizar la cocina.");
+                }
+
                 data.saveVersion = CURRENT_SAVE_VERSION;
-                SaveGame();
+                // Raw persistence only. Calling the full SaveGame() here would let scene
+                // managers overwrite loaded runtime lists (active cooking jobs, furniture)
+                // with their current empty/idle state before the game scene is restored.
+                PersistMigratedData(data);
                 Debug.Log($"[SaveManager] Migración a v{CURRENT_SAVE_VERSION} completada con éxito.");
+            }
+        }
+
+        private void BackupPreMigrationSave(int previousVersion)
+        {
+            if (string.IsNullOrEmpty(saveFilePath) || !File.Exists(saveFilePath)) return;
+
+            try
+            {
+                string backupPath = saveFilePath + ".premigration-v" + previousVersion + "-" +
+                                    DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + ".bak";
+                File.Copy(saveFilePath, backupPath, false);
+                Debug.Log("[SaveManager] Backup pre-migración creado: " + backupPath);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[SaveManager] No se pudo crear el backup pre-migración: " + ex.Message);
+            }
+        }
+
+        private void PersistMigratedData(SaveData data)
+        {
+            if (data == null || string.IsNullOrEmpty(saveFilePath)) return;
+
+            data.lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            string tempPath = saveFilePath + ".tmp";
+            string backupPath = saveFilePath + ".bak";
+
+            try
+            {
+                string directory = Path.GetDirectoryName(saveFilePath);
+                if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+
+                string json = JsonUtility.ToJson(data, true);
+                File.WriteAllText(tempPath, json);
+                if (JsonUtility.FromJson<SaveData>(File.ReadAllText(tempPath)) == null)
+                    throw new IOException("Fallo de validación de integridad en la migración persistida.");
+
+                if (!RestoredFromBackup && File.Exists(saveFilePath))
+                {
+                    try { File.Copy(saveFilePath, backupPath, true); }
+                    catch (Exception backupEx)
+                    {
+                        Debug.LogWarning($"[SaveManager] No se pudo actualizar el backup durante la migración: {backupEx.Message}");
+                    }
+                }
+
+                if (File.Exists(saveFilePath))
+                {
+                    try
+                    {
+                        File.Replace(tempPath, saveFilePath, null, true);
+                    }
+                    catch (PlatformNotSupportedException)
+                    {
+                        File.Copy(tempPath, saveFilePath, true);
+                        File.Delete(tempPath);
+                    }
+                    catch (Exception replaceEx)
+                    {
+                        Debug.LogWarning($"[SaveManager] File.Replace no soportado durante la migración: {replaceEx.Message}");
+                        File.Copy(tempPath, saveFilePath, true);
+                        File.Delete(tempPath);
+                    }
+                }
+                else
+                {
+                    File.Move(tempPath, saveFilePath);
+                }
+
+                if (File.Exists(tempPath))
+                {
+                    try { File.Delete(tempPath); } catch { }
+                }
+
+                RestoredFromBackup = false;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[SaveManager] No se pudo persistir la migración: {ex.Message}");
+                try { if (File.Exists(tempPath)) File.Delete(tempPath); } catch { }
             }
         }
 
@@ -773,6 +896,8 @@ namespace VillaDelChef.Save
                 starterItemsGranted = false,
                 prologueCompleted = false,
                 restaurantOpen = false,
+                starterLayoutInitialized = false,
+                starterLayoutVersion = 0,
                 lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             RestoredFromBackup = false;

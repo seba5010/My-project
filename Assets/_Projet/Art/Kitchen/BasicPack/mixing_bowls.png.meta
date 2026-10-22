@@ -3,16 +3,16 @@ guid: 4f3cd28b94a75875b824a06bbf88d4dd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 21300000
+      213: -3664283402674670976
     second: mixing_bowls_front
   - first:
-      213: 21300002
+      213: 1195060127000883137
     second: mixing_bowls_back
   - first:
-      213: 21300004
+      213: -4601190944206764329
     second: mixing_bowls_right
   - first:
-      213: 21300006
+      213: 7792841687070293755
     second: mixing_bowls_left
   externalObjects: {}
   serializedVersion: 13
@@ -166,7 +166,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0827733d8a9d52dcb5a904e9cb643892
-      internalID: 21300000
+      internalID: -3664283402674670976
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1cfee139ad4b5901b5f1a1af71417f34
-      internalID: 21300002
+      internalID: 1195060127000883137
       vertices: []
       indices: 
       edges: []
@@ -210,7 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 7d6cfc2e6394520cb1c072c278f780a7
-      internalID: 21300004
+      internalID: -4601190944206764329
       vertices: []
       indices: 
       edges: []
@@ -232,7 +232,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bfe3ea4e93cb52c6aa4eef2fd6e4a8fa
-      internalID: 21300006
+      internalID: 7792841687070293755
       vertices: []
       indices: 
       edges: []
@@ -251,10 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mixing_bowls_back: 21300002
-      mixing_bowls_front: 21300000
-      mixing_bowls_left: 21300006
-      mixing_bowls_right: 21300004
+      mixing_bowls_back: 1195060127000883137
+      mixing_bowls_front: -3664283402674670976
+      mixing_bowls_left: 7792841687070293755
+      mixing_bowls_right: -4601190944206764329
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: Villa del Chef V4 | front back right left | 2x2

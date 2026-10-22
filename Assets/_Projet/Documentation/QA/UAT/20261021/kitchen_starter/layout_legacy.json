@@ -1,0 +1,317 @@
+{
+    "mode": "legacy",
+    "savePath": "D:\\escritorio\\My project\\Assets\\_Projet\\Documentation\\QA\\UAT\\20261021\\kitchen_starter\\legacy_save.json",
+    "takenAtUtc": "2026-10-21T21:33:40.0214358Z",
+    "furniture": [
+        {
+            "instanceID": "488958601db8458da4bdcdcd5bc467fd",
+            "furnitureID": "kitchen_worktop",
+            "type": "KitchenWorkSurface",
+            "gridX": 21,
+            "gridY": 4,
+            "rotation": 90,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "85361bbbe33546858704d963ed48594d",
+            "furnitureID": "kitchen_worktop",
+            "type": "KitchenWorkSurface",
+            "gridX": 13,
+            "gridY": 4,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "1db490f1925f48cf8b894f93f63548df",
+            "furnitureID": "kitchen_worktop",
+            "type": "KitchenWorkSurface",
+            "gridX": 18,
+            "gridY": 1,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "6f15d3ce27034ec4b3d20579a164bea1",
+            "furnitureID": "grill_01",
+            "type": "CookingStation",
+            "gridX": 16,
+            "gridY": 1,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "ca9f7d0d0fdb419ea2542a0db7ddc30b",
+            "furnitureID": "stove_01",
+            "type": "CookingStation",
+            "gridX": 12,
+            "gridY": 1,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "27ae0c1f8488416bb2fcb187682e16a6",
+            "furnitureID": "station_refrigerador",
+            "type": "ColdStorageStation",
+            "gridX": 8,
+            "gridY": 1,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "d20805d738f74ff3a34e7b9d0977bc53",
+            "furnitureID": "station_fregadero",
+            "type": "WashStation",
+            "gridX": 10,
+            "gridY": 1,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "fa32dab8b74a40e6923d42b277ef9854",
+            "furnitureID": "counter_delivery",
+            "type": "DeliveryCounter",
+            "gridX": 14,
+            "gridY": 6,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "f4f8638faa3f46a5a50614725e86e991",
+            "furnitureID": "table_wood",
+            "type": "Table",
+            "gridX": 10,
+            "gridY": 12,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "21dced481a8e4a79beae2f0ebbf34f84",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 9,
+            "gridY": 12,
+            "rotation": 90,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "6605e6efe30443f198b70c85c9c6899a",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 12,
+            "gridY": 12,
+            "rotation": 270,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "b8e5162f8b624b14be1edcee2c1c2ce6",
+            "furnitureID": "table_round_wood",
+            "type": "Table",
+            "gridX": 18,
+            "gridY": 12,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "61548f01be2e4a1c8ebc67d54f7f1b3e",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 17,
+            "gridY": 12,
+            "rotation": 90,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "ee907b766866428f9f40a52d86cc0511",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 20,
+            "gridY": 12,
+            "rotation": 270,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "27ab96442e5847e2977eec0bf3c47f71",
+            "furnitureID": "table_bistro_small",
+            "type": "Table",
+            "gridX": 10,
+            "gridY": 8,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "dc3be50a72174d5c8029a34db677a1c7",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 9,
+            "gridY": 8,
+            "rotation": 90,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "f9b8984a486644d0bfe971a5a020ae43",
+            "furnitureID": "table_dining_white",
+            "type": "Table",
+            "gridX": 18,
+            "gridY": 8,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "2fa1789e80e240bea935a418a965c77c",
+            "furnitureID": "floor_wood_oak",
+            "type": "GridObject",
+            "gridX": 12,
+            "gridY": 5,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "0fb5ef32dd124591b666ef3d0cf1c79f",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 17,
+            "gridY": 8,
+            "rotation": 90,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "f1da4971a55244258219c16be1c4dca3",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 20,
+            "gridY": 8,
+            "rotation": 270,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "300d4afa8def400088172949b2800eaa",
+            "furnitureID": "crop_plot",
+            "type": "CropPlot",
+            "gridX": 3,
+            "gridY": 14,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "39a72501f20645c1a6b32079d1296bc7",
+            "furnitureID": "crop_plot",
+            "type": "CropPlot",
+            "gridX": 3,
+            "gridY": 8,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "ba920c69f9b84cf88cd449ade9333e34",
+            "furnitureID": "crop_plot",
+            "type": "CropPlot",
+            "gridX": 3,
+            "gridY": 11,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "5c963f09bf5341d4a66da3c898bdb08a",
+            "furnitureID": "station_molino",
+            "type": "CraftingStation",
+            "gridX": 4,
+            "gridY": 16,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "9ff754c625d54560bbf48aa784aa5e0e",
+            "furnitureID": "station_procesador",
+            "type": "CraftingStation",
+            "gridX": 4,
+            "gridY": 13,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "1852b803b39a4379bb2c2310dd07ce4c",
+            "furnitureID": "station_mesaamasado",
+            "type": "CraftingStation",
+            "gridX": 4,
+            "gridY": 10,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "8fa6d58aa34e4646b595afda5d1a3f25",
+            "furnitureID": "station_batidora",
+            "type": "CraftingStation",
+            "gridX": 13,
+            "gridY": 4,
+            "rotation": 0,
+            "surfaceHostID": "85361bbbe33546858704d963ed48594d",
+            "surfaceSlot": 0
+        },
+        {
+            "instanceID": "485b0b64807d4a4ea5da38d976065bed",
+            "furnitureID": "station_juguera",
+            "type": "CraftingStation",
+            "gridX": 13,
+            "gridY": 4,
+            "rotation": 0,
+            "surfaceHostID": "85361bbbe33546858704d963ed48594d",
+            "surfaceSlot": 1
+        },
+        {
+            "instanceID": "20090357b0b7498aaa069fa081469d99",
+            "furnitureID": "station_horno",
+            "type": "CookingStation",
+            "gridX": 14,
+            "gridY": 1,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "afde6d69c82247a99e752dc29bf6b2f6",
+            "furnitureID": "chair_wood",
+            "type": "Chair",
+            "gridX": 12,
+            "gridY": 8,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        },
+        {
+            "instanceID": "097ae9dfb2a54f8f959f1d9c3352d99a",
+            "furnitureID": "wall_kitchen_partition",
+            "type": "GridObject",
+            "gridX": 22,
+            "gridY": 5,
+            "rotation": 0,
+            "surfaceHostID": "",
+            "surfaceSlot": -1
+        }
+    ]
+}

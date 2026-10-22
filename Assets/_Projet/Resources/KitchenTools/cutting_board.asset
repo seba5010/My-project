@@ -19,7 +19,7 @@ MonoBehaviour:
   toolID: cutting_board
   toolName: Tabla de picar
   displayOnWorkSurface: 1
-  front: {fileID: 21300000, guid: c33a69962a0e505195c10281161889c7, type: 3}
-  back: {fileID: 21300002, guid: c33a69962a0e505195c10281161889c7, type: 3}
-  right: {fileID: 21300004, guid: c33a69962a0e505195c10281161889c7, type: 3}
-  left: {fileID: 21300006, guid: c33a69962a0e505195c10281161889c7, type: 3}
+  front: {fileID: 2541682960906215280, guid: c33a69962a0e505195c10281161889c7, type: 3}
+  back: {fileID: -6798824749450695277, guid: c33a69962a0e505195c10281161889c7, type: 3}
+  right: {fileID: 7157883989754068502, guid: c33a69962a0e505195c10281161889c7, type: 3}
+  left: {fileID: -3186990556755293473, guid: c33a69962a0e505195c10281161889c7, type: 3}
