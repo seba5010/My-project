@@ -75,6 +75,7 @@ namespace VillaDelChef.URBAN
             {
                 // Modo Plaza Only: solo construye la plaza central y preserva el restaurante
                 BuildCentralPlaza();
+                BuildPlazaSoleras();
                 PreserveRestaurantEntrance();
                 SetupPedestrianLife(); // Solo peatones en la plaza
             }
@@ -86,6 +87,7 @@ namespace VillaDelChef.URBAN
 
                 // 2. Reconstruct Plaza Gabriela Mistral (Heart of the city)
                 BuildCentralPlaza();
+                BuildPlazaSoleras();
 
                 // 3. Reconstruct Landmarks, Churches, Municipalidad, and Heritage Facades
                 BuildLandmarksAndFacades();
@@ -217,6 +219,17 @@ namespace VillaDelChef.URBAN
             CreateCurbLine("Chacabuco_Curb_North", solera, 20f, -1f, 64f, false, streetsRoot);
             CreateCurbLine("ArturoPrat_Curb_West", solera, 56f, -6f, 36f, true, streetsRoot);
             CreateCurbLine("ArturoPrat_Curb_East", solera, 60f, -6f, 36f, true, streetsRoot);
+        }
+
+        /// <summary>
+        /// Soleras de piedra del perímetro de la plaza. Se generan después de
+        /// BuildCentralPlaza y en ambas rutas (plazaOnly y ciudad completa),
+        /// para que la plaza nunca quede sin el remate de andesita.
+        /// </summary>
+        private void BuildPlazaSoleras()
+        {
+            Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
+            if (solera == null) return;
             CreateCurbLine("Plaza_Curb_West", solera, 24f, 0f, 28f, true, plazaRoot);
             CreateCurbLine("Plaza_Curb_East", solera, 56f, 0f, 28f, true, plazaRoot);
             CreateCurbLine("Plaza_Curb_South", solera, 24f, 0f, 56f, false, plazaRoot);
@@ -889,7 +902,9 @@ namespace VillaDelChef.URBAN
             }
 
             spawner.maxActivePedestrians = plazaOnly ? 6 : 10;
-            spawner.spawnInterval = plazaOnly ? 5f : 4f;
+            // En modo plaza el elenco es pequeño; un intervalo de 2 s repone con
+            // naturalidad a quienes terminan su recorrido hacia el restaurante.
+            spawner.spawnInterval = plazaOnly ? 2f : 4f;
             spawner.walkSpeed = 1.5f * EffectiveGridUnit;
             spawner.enabled = true;
 
@@ -905,6 +920,27 @@ namespace VillaDelChef.URBAN
                 spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(40f, 22f, 0f))); // Norte plaza
                 spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(50f, 22f, 0f))); // Noreste plaza
                 spawner.sidewalkWaypointsNorth.Add(CityToWorld(new Vector3(54f, 16f, 0f))); // Hacia restaurante
+
+                // Las rutas de plaza también son coordenadas de referencia y
+                // deben transformarse al mundo; de lo contrario los peatones
+                // nacen lejos de la plaza y pueden quedar atascados.
+                spawner.plazaWaypoints.Clear();
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(30f, 18f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(30f, 10f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(30f, 4f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(54f, 6f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(50f, 18f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(46f, 22f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(40f, 22f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(34f, 18f, 0f)));
+                spawner.plazaWaypoints.Add(CityToWorld(new Vector3(30f, 18f, 0f)));
+
+                spawner.plazaToRestaurantPath.Clear();
+                spawner.plazaToRestaurantPath.Add(CityToWorld(new Vector3(40f, 22f, 0f)));
+                spawner.plazaToRestaurantPath.Add(CityToWorld(new Vector3(40f, 16f, 0f)));
+                spawner.plazaToRestaurantPath.Add(CityToWorld(new Vector3(40f, 10f, 0f)));
+                spawner.plazaToRestaurantPath.Add(CityToWorld(new Vector3(40f, 4f, 0f)));
+                spawner.plazaToRestaurantPath.Add(CityToWorld(new Vector3(40f, 0f, 0f)));
 
                 // Agregar puntos de parada en bancos de la plaza
                 spawner.plazaBenchSpots.Clear();

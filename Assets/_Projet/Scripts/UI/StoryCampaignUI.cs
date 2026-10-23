@@ -411,6 +411,26 @@ namespace VillaDelChef.UI
         /// <summary>Solo para QA: indica si el libro está abierto sin exponer el estado editable.</summary>
         public bool IsOpenForTests => _isOpen;
 
+        /// <summary>
+        /// Resuelve el libro incluso si su GameObject quedó inactivo antes de
+        /// ejecutar Awake (por ejemplo, una instancia autoral deshabilitada en
+        /// la escena). El teléfono debe poder ofrecer la entrada a Misiones
+        /// aunque el singleton estático todavía no se haya registrado.
+        /// </summary>
+        public static StoryCampaignUI ResolveInstance()
+        {
+            if (Instance != null)
+            {
+                if (!Instance.gameObject.activeSelf) Instance.gameObject.SetActive(true);
+                return Instance;
+            }
+            StoryCampaignUI candidate = FindAnyObjectByType<StoryCampaignUI>(FindObjectsInactive.Include);
+            if (candidate == null) return null;
+            if (!candidate.gameObject.activeSelf) candidate.gameObject.SetActive(true);
+            Instance = candidate;
+            return candidate;
+        }
+
         public static Vector2 CalculateResponsivePanelSize(Vector2 availableSize)
         {
             const float margin = 24f;

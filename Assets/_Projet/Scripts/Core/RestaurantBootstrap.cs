@@ -1152,6 +1152,7 @@ namespace VillaDelChef.Core
                 iconSr.sprite = Resources.Load<Sprite>("Food/PreparedDishes/rec_pie_manzana") 
                              ?? Resources.Load<Sprite>("Food/PreparedDishes/rec_completo_italiano")
                              ?? Resources.Load<Sprite>("Food/rec_pie_manzana");
+                Sprite fallbackSpecialIcon = iconSr.sprite;
                 iconSr.sortingOrder = 8;
 
                 // Textos con tipografía nítida simulando tiza de colores
@@ -1172,7 +1173,7 @@ namespace VillaDelChef.Core
                 dishObj.transform.SetParent(bb.transform, false);
                 dishObj.transform.localPosition = new Vector3(0.20f, 0.04f, -0.05f);
                 TextMesh dishText = dishObj.AddComponent<TextMesh>();
-                dishText.text = "Pie de Manzana";
+                dishText.text = "Sin especial";
                 dishText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                 dishText.fontSize = 30;
                 dishText.characterSize = 0.040f;
@@ -1193,6 +1194,11 @@ namespace VillaDelChef.Core
                 bonusText.alignment = TextAlignment.Center;
                 bonusText.color = new Color(0.55f, 0.95f, 0.45f);
                 bonusObj.GetComponent<MeshRenderer>().sortingOrder = 8;
+
+                // La pizarra debe reflejar el especial real del servicio, no un
+                // texto fijo. El componente también actualiza el plato miniatura.
+                var board = bb.AddComponent<ChefSpecialBlackboard>();
+                board.Bind(dishText, iconSr, fallbackSpecialIcon);
             }
 
             // 4. Crop Plots

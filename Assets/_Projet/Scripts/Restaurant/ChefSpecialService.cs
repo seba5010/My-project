@@ -205,6 +205,17 @@ namespace VillaDelChef.Restaurant
         /// </summary>
         private RecipeSO GetCurrentSpecialRecipe()
         {
+            if (!_state.HasSpecial)
+            {
+                // Recuperación perezosa: si el restaurante ya abrió pero la
+                // sugerencia no pudo adoptarse en Start (por ejemplo, porque
+                // las estaciones aún no estaban listas), el primer consumidor
+                // de la pizarra vuelve a intentarlo con el estado actual.
+                if (_state.autoHighlightedRecipeIds == null || _state.autoHighlightedRecipeIds.Count == 0)
+                    RefreshAutoHighlights();
+                else
+                    TryAdoptDefaultHighlight(new List<string>(_state.autoHighlightedRecipeIds));
+            }
             if (!_state.HasSpecial) return null;
             return RecipeManager.Instance?.GetRecipeByID(_state.selectedRecipeId);
         }
@@ -245,6 +256,22 @@ namespace VillaDelChef.Restaurant
                 OnAutoHighlightsUpdated?.Invoke(highlights);
                 Debug.Log($"[ChefSpecialService] Auto-highlights actualizados: {string.Join(", ", highlights)}");
             }
+
+            // Adoptar la primera sugerencia válida como especial por defecto.
+            // El jugador puede cambiarla después, pero la pizarra y el servicio
+            // nunca deben quedar anunciando un especial que no existe.
+            TryAdoptDefaultHighlight(highlights);
+        }
+
+        private bool TryAdoptDefaultHighlight(List<string> highlights)
+        {
+            if (_state.HasSpecial) return true;
+            if (highlights == null || highlights.Count == 0) return false;
+            foreach (string recipeId in highlights)
+            {
+                if (SelectSpecial(recipeId)) return true;
+            }
+            return false;
         }
 
         private List<string> CalculateAutoHighlights()

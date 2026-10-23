@@ -8,6 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VillaDelChef.Characters;
+using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
@@ -181,6 +182,24 @@ namespace VillaDelChef.UI
             ApplySafeArea();
         }
 
+        private void OnEnable()
+        {
+            GameEvents.OnClockTick += HandleClockTick;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnClockTick -= HandleClockTick;
+        }
+
+        private void HandleClockTick(int hour, int minute, string intervalName)
+        {
+            // El evento se emite después de incrementar el minuto canónico.
+            // Refrescar aquí elimina el desfase de un frame frente al HUD,
+            // incluso si PhoneUIController.Update corre antes que WorldClockManager.
+            if (opened) RefreshClockDisplay();
+        }
+
         private void OnDestroy()
         {
             if (active == this) active = null;
@@ -280,6 +299,12 @@ namespace VillaDelChef.UI
                 NavigateBack();
             }
 
+            // El reloj del mundo avanza un minuto de juego por segundo real. Si la
+            // barra solo se refresca cada segundo, puede quedar un minuto atrás
+            // justo cuando el jugador la consulta. Mientras está abierto, la
+            // sincronizamos cada frame; el costo es una asignación de texto.
+            if (opened) RefreshClockDisplay();
+
             refreshTimer += Time.unscaledDeltaTime;
             if (refreshTimer >= 1f)
             {
@@ -295,7 +320,7 @@ namespace VillaDelChef.UI
                         ShowPaquetes();
                     }
                 }
-                RefreshClockDisplay();
+                if (!opened) RefreshClockDisplay();
             }
         }
 

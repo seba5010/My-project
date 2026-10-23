@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.RecipeSO
   recipeID: rec_completo_italiano
   recipeName: Completo Italiano
-  icon: {fileID: 21300000, guid: 2cae125598649b81fc8c82d87b3af387, type: 3}
+  icon: {fileID: 21300000, guid: 3e0184eb3aea4694acbe58d38dba831a, type: 3}
   cookingPhaseSprite: {fileID: 21300000, guid: d514391db62b5dfa95db6a486bf05983, type: 3}
-  finishedDishSprite: {fileID: 21300000, guid: 2cae125598649b81fc8c82d87b3af387, type: 3}
+  finishedDishSprite: {fileID: 21300000, guid: 3e0184eb3aea4694acbe58d38dba831a, type: 3}
   category: 0
   rarity: 1
   requiredStation: 1

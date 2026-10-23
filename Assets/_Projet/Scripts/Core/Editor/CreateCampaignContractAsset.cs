@@ -65,5 +65,32 @@ namespace VillaDelChef.Core.Editor
         {
             return true; // Always available
         }
+
+        /// <summary>
+        /// Versión silenciosa para invocación batchmode sin modales bloqueantes.
+        /// </summary>
+        public static void CreateDefaultAssetSilent()
+        {
+            string assetPath = "Assets/_Projet/Resources/CampaignContracts/Default.asset";
+            CampaignContract contract = ScriptableObject.CreateInstance<CampaignContract>();
+            contract.contractID = "VDC_Campaign_Default";
+            contract.campaignName = "Historia de la Villa";
+            contract.currentState = CampaignContract.CampaignState.NotStarted;
+
+            contract.InitializeDefaultContract();
+
+            string directory = System.IO.Path.GetDirectoryName(assetPath);
+            if (!System.IO.Directory.Exists(directory))
+            {
+                System.IO.Directory.CreateDirectory(directory);
+            }
+
+            AssetDatabase.CreateAsset(contract, assetPath);
+            EditorUtility.SetDirty(contract);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+
+            Debug.Log($"[CreateCampaignContractAsset] Batch creation successful: {assetPath} with {contract.chapters.Count} chapters (CH01-CH12).");
+        }
     }
 }

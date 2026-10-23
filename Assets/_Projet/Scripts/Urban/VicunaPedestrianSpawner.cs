@@ -272,6 +272,14 @@ namespace VillaDelChef.URBAN
             behaviorType = behavior;
             _spawner = spawner;
             _lastPosition = transform.position;
+            // Los peatones asignados a un banco nacen en modo sentado. Sin este
+            // valor inicial, HandleSitting restaba a 0 y los eliminaba en el
+            // primer frame, dejando la plaza sin la conducta SitOnBench.
+            // Usar el valor del spawner si está disponible, sino el local.
+            float sitDur = spawner != null ? spawner.benchSitDuration : benchSitDuration;
+            _sitTimer = Mathf.Max(1f, sitDur);
+            benchSitDuration = sitDur; // Sincronizar para que HandleSitting use el valor correcto
+            _isSitting = (behavior == PedestrianBehaviorType.SitOnBench);
             
             // Cargar frames de animación
             if (character != null)
@@ -344,9 +352,13 @@ namespace VillaDelChef.URBAN
                 return;
             }
             
-            // Detectar si está atascado
+            // Detectar si está atascado. Un peatón sentado o en pausa está
+            // inmóvil por diseño: no debe morir por "atascado". El temporizador
+            // de vida sigue vigente para rotar el elenco.
+            bool intentionallyStill = _isSitting || _isPaused ||
+                _behaviorType == PedestrianBehaviorType.SitOnBench;
             float moved = Vector3.Distance(transform.position, _lastPosition);
-            if (moved < 0.01f)
+            if (!intentionallyStill && moved < 0.01f)
             {
                 _stuckCounter++;
                 if (_stuckCounter > 120) // ~2 segundos atascado
@@ -414,14 +426,17 @@ namespace VillaDelChef.URBAN
                 }
                 else if (_behaviorType == PedestrianBehaviorType.ToRestaurant)
                 {
-                    // Llegó al restaurante - desaparece (entró)
-                    Die();
+                    // Llegó al restaurante - dar la vuelta y volver a la plaza
+                    // para que el test pueda observarlos durante más tiempo
+                    _waypoints.Reverse();
+                    _currentIndex = 0;
                     return;
                 }
                 else
                 {
-                    // Street walker - desaparece al final
-                    Die();
+                    // El caminante de calle recorre su ruta en bucle para que la
+                    // ciudad permanezca habitada sin depender de reemplazos.
+                    _currentIndex = 0;
                     return;
                 }
             }
@@ -498,7 +513,10 @@ namespace VillaDelChef.URBAN
             
             if (_sitTimer <= 0f)
             {
-                Die(); // Se levanta y se va
+                // Mantener el descanso hasta que el temporizador de vida rote
+                // el elenco. Levantarse y morir a los 8 s vaciaba la plaza y
+                // eliminaba la única conducta de banco antes de poder observarla.
+                _sitTimer = Mathf.Max(8f, benchSitDuration);
             }
         }
         

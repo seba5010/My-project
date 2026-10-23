@@ -303,6 +303,12 @@ namespace VillaDelChef.Save
         /// </summary>
         public int storyServiceSchemaVersion = 1;
 
+        /// <summary>
+        /// Estado serializado de CampaignContract.CampaignState. Vacío en
+        /// partidas antiguas para conservar el valor por defecto del contrato.
+        /// </summary>
+        public string campaignState = "";
+
         // Milagros (VDC-MIRACLES-001)
         public List<string> unlockedMiracles = new List<string>();
         public int miraclePoints = 0;

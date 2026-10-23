@@ -297,6 +297,8 @@ namespace VillaDelChef.Narrative
                 chapter.OnStateChanged(currentState);
             }
             Debug.Log($"[CampaignContract] Estado de campaña actualizado a: {currentState}");
+            // Persistir en todos los cambios de estado, no solo en Completed (P0-01)
+            CampaignContractManager.Instance?.PersistCampaignState();
         }
 
         /// <summary>
@@ -532,8 +534,15 @@ namespace VillaDelChef.Narrative
         {
             if (activeContract != null)
             {
-                activeContract.SetCurrentState(CampaignContract.CampaignState.NotStarted);
-                Debug.Log($"[CampaignContractManager] Contrato activo: {activeContract.campaignName}");
+                // Cargar estado persistente desde SaveManager si existe
+                if (SaveManager.Instance?.CurrentSave != null && !string.IsNullOrEmpty(SaveManager.Instance.CurrentSave.campaignState))
+                {
+                    if (Enum.TryParse<CampaignContract.CampaignState>(SaveManager.Instance.CurrentSave.campaignState, out var savedState))
+                    {
+                        activeContract.SetCurrentState(savedState);
+                    }
+                }
+                Debug.Log($"[CampaignContractManager] Contrato activo: {activeContract.campaignName} (Estado: {activeContract.currentState})");
                 Debug.Log($"[CampaignContractManager] Capítulos: {activeContract.chapters.Count}");
             }
         }
@@ -554,8 +563,18 @@ namespace VillaDelChef.Narrative
             else if (activeContract.IsCampaignComplete())
             {
                 activeContract.SetCurrentState(CampaignContract.CampaignState.Completed);
+                PersistCampaignState();
                 Debug.Log("[CampaignContractManager] ¡Campaña completada!");
             }
+        }
+
+        public void PersistCampaignState()
+        {
+            if (activeContract == null) return;
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save == null) return;
+            save.campaignState = activeContract.currentState.ToString();
+            SaveManager.Instance.MarkDirty();
         }
 
         /// <summary>
