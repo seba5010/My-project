@@ -1102,7 +1102,9 @@ namespace VillaDelChef.EditorTools
             Animator animator = player != null ? player.GetComponentInChildren<Animator>() : null;
             Vector3 originalPosition = player != null ? player.transform.position : Vector3.zero;
             if (controller != null) controller.enabled = false;
-            SetAnimation(animator, 0f, -1f, 0f);
+            // Muestrear un frame de caminata: el sprite idle del personaje puede
+            // generarse en runtime y no expone píxeles legibles a AssetDatabase.
+            SetAnimation(animator, 0f, -1f, 1f);
 
             Transform darkFloor = FindSceneTransform("Table_10_8");
             Vector3 darkSpot = darkFloor != null ? darkFloor.position + new Vector3(1.5f, -1.5f, 0f) : new Vector3(-2f, -6f, 0f);
