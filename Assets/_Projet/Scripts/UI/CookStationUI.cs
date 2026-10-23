@@ -351,14 +351,19 @@ namespace VillaDelChef.UI
                 var tile=K.Rect(stripContent,"Recipe_"+recipe.recipeID,x,56,180,110);
                 var halo=K.Shape(tile,"SelectedHalo",90,55,150,66,KitchenGlyph.Disc,new Color(0.77f,1,0.31f,0.35f));recipeHalos.Add(halo);
                 K.Image(tile,"ApplianceMotif",90,73,60,54,appliance).color=new Color(0.3f,0.3f,0.3f,0.7f);
-                K.Image(tile,"Dish",90,44,138,85,recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon);
-                var hit=tile.gameObject.AddComponent<Image>();hit.color=Color.clear;
-                var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});
                 bool unlocked=Unlocked(recipe);
+                Image dishCard=K.Image(tile,"Dish",90,44,138,85,recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon);
+                if(!unlocked)dishCard.color=new Color(0.62f,0.62f,0.60f,0.88f);
+                var hit=tile.gameObject.AddComponent<Image>();hit.color=unlocked?Color.clear:new Color(0.42f,0.42f,0.42f,0.30f);
+                var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});
                 if(!unlocked)
                 {
+                    var desaturation=K.Shape(tile,"LockedDesaturation",90,44,142,88,KitchenGlyph.Rounded,new Color(0.31f,0.33f,0.32f,0.52f));
+                    desaturation.radius=12;desaturation.raycastTarget=false;
                     K.Shape(tile,"LockedOverlay",90,52,160,96,KitchenGlyph.Rounded,new Color(0.08f,0.09f,0.09f,0.78f)).radius=12;
                     K.Text(tile,"LockedLabel",90,48,150,34,"BLOQUEADA",17,new Color(1f,0.78f,0.35f),true);
+                    var tooltip=tile.gameObject.AddComponent<RecipeLockTooltip>();
+                    tooltip.Configure($"Receta bloqueada. Sube al nivel {recipe.unlockLevel} para prepararla.");
                 }
                 string duration=K.Duration(TimeFor(recipe));
                 K.Shape(tile,"TinyClock",29,96,18,18,KitchenGlyph.Disc,new Color(0.7f,0.88f,0.96f));

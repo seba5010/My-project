@@ -205,6 +205,45 @@ namespace VillaDelChef.URBAN
             CreateCrosswalk(new Vector3(22f, 1f, 0f), 0f);
             CreateCrosswalk(new Vector3(58f, 27f, 0f), 0f);
             CreateCrosswalk(new Vector3(58f, 1f, 0f), 0f);
+
+            // Soleras de piedra: separan la calzada de adoquín de la vereda de
+            // terracota y evitan que la plaza parezca un plano continuo.
+            Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
+            CreateCurbLine("SanMartin_Curb_West", solera, 20f, -6f, 36f, true, streetsRoot);
+            CreateCurbLine("SanMartin_Curb_East", solera, 24f, -6f, 36f, true, streetsRoot);
+            CreateCurbLine("GabrielaMistral_Curb_South", solera, 20f, 29f, 64f, false, streetsRoot);
+            CreateCurbLine("GabrielaMistral_Curb_North", solera, 20f, 33f, 64f, false, streetsRoot);
+            CreateCurbLine("Chacabuco_Curb_South", solera, 20f, -5f, 64f, false, streetsRoot);
+            CreateCurbLine("Chacabuco_Curb_North", solera, 20f, -1f, 64f, false, streetsRoot);
+            CreateCurbLine("ArturoPrat_Curb_West", solera, 56f, -6f, 36f, true, streetsRoot);
+            CreateCurbLine("ArturoPrat_Curb_East", solera, 60f, -6f, 36f, true, streetsRoot);
+            CreateCurbLine("Plaza_Curb_West", solera, 24f, 0f, 28f, true, plazaRoot);
+            CreateCurbLine("Plaza_Curb_East", solera, 56f, 0f, 28f, true, plazaRoot);
+            CreateCurbLine("Plaza_Curb_South", solera, 24f, 0f, 56f, false, plazaRoot);
+            CreateCurbLine("Plaza_Curb_North", solera, 24f, 28f, 56f, false, plazaRoot);
+        }
+
+        private void CreateCurbLine(string name, Sprite sprite, float fixedAxis, float from, float to,
+            bool vertical, Transform parent)
+        {
+            if (sprite == null) return;
+            float step = Mathf.Max(0.5f, sprite.bounds.size.x);
+            for (float cursor = from; cursor < to; cursor += step)
+            {
+                float length = Mathf.Min(step, to - cursor);
+                if (length <= 0.1f) continue;
+                Vector3 cityPosition = vertical
+                    ? new Vector3(fixedAxis, cursor + length * 0.5f, 0f)
+                    : new Vector3(cursor + length * 0.5f, fixedAxis, 0f);
+                GameObject go = new GameObject(name);
+                go.transform.SetParent(parent, false);
+                go.transform.position = CityToWorld(cityPosition);
+                go.transform.localScale = new Vector3(length / step, 1f, 1f) * EffectiveGridUnit;
+                if (vertical) go.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+                SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = sprite;
+                renderer.sortingOrder = -4;
+            }
         }
 
         private void CreateCrosswalk(Vector3 pos, float rotZ)

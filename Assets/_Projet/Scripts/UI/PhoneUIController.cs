@@ -645,6 +645,15 @@ namespace VillaDelChef.UI
             txt.raycastTarget = false;
         }
 
+        /// <summary>Solo para QA: indica si el teléfono está abierto.</summary>
+        public bool IsOpenForTests => opened;
+
+        /// <summary>
+        /// Mientras el teléfono está abierto, la cámara del mundo no debe responder
+        /// a la rueda ni al pinch. Es una segunda barrera además del raycast de UI.
+        /// </summary>
+        public bool BlocksWorldInput => opened;
+
         public void TogglePhone()
         {
             opened = !opened;
@@ -652,6 +661,7 @@ namespace VillaDelChef.UI
             {
                 panel.gameObject.SetActive(true);
                 RefreshBadge();
+                RefreshClockDisplay();
                 pendingScreenLayout = true;
             }
             ApplyPhoneReveal();
@@ -667,6 +677,7 @@ namespace VillaDelChef.UI
                 pendingScreenLayout = true;
             }
             ApplyPhoneReveal();
+            RefreshClockDisplay();
             switch (view)
             {
                 case View.Misiones: ShowMissions(); break;

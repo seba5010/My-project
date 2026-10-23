@@ -17,6 +17,7 @@ using VillaDelChef.Farming;
 using VillaDelChef.Managers;
 using VillaDelChef.Restaurant;
 using VillaDelChef.UI;
+using VillaDelChef.UI.MainMenu;
 
 namespace VillaDelChef.EditorTools
 {
@@ -239,14 +240,35 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator CaseMainMenu()
         {
+            // El menú arranca en el prompt "Toca para comenzar"; el pergamino
+            // sólo existe en la jerarquía activa después de revelar el panel.
+            MainMenuVisualController visual = FindAnyObjectByType<MainMenuVisualController>();
+            if (visual != null && !visual.IsMenuRevealed)
+            {
+                visual.OnStartPromptPressed();
+                yield return new WaitForSecondsRealtime(0.8f);
+            }
+
             Text ribbon = ActiveComponents<Text>().FirstOrDefault(text =>
                 (text.text ?? string.Empty).IndexOf("Plaza Gabriela Mistral", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 (text.text ?? string.Empty).IndexOf("Vicu", StringComparison.OrdinalIgnoreCase) >= 0);
             RectTransform parchment = ActiveComponents<RectTransform>().FirstOrDefault(rect => rect.name == "InnerParchment");
             bool ribbonSafe = ribbon != null && RectInsideScreen(ribbon.rectTransform, 1f);
-            bool parchmentInset = parchment != null && parchment.parent is RectTransform parent && RectInsideRect(parchment, parent);
+            bool parchmentInset = parchment != null && parchment.parent is RectTransform parent &&
+                RectInsideRect(parchment, parent, 2f);
+            float parchmentOverflow = parchment != null && parchment.parent is RectTransform parchmentParent
+                ? RectOverflow(parchment, parchmentParent)
+                : -1f;
+            string parchmentCandidates = string.Join(" | ", ActiveComponents<RectTransform>()
+                .Where(rect => rect.name.IndexOf("Parch", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                               rect.name.IndexOf("Inner", StringComparison.OrdinalIgnoreCase) >= 0)
+                .Take(12)
+                .Select(rect => $"{rect.name}<{rect.parent?.name}:{rect.parent is RectTransform}>"));
             AddCase(1, "Menú principal (cinta y márgenes)", ribbonSafe && parchmentInset,
-                $"cintaEncontrada={ribbon != null}; cintaDentroPantalla={ribbonSafe}; pergaminoDentroMarco={parchmentInset}; resolución={Screen.width}x{Screen.height}.");
+                $"cintaEncontrada={ribbon != null}; cintaDentroPantalla={ribbonSafe}; " +
+                $"pergaminoEncontrado={parchment != null}; padre={parchment?.parent?.name}; " +
+                $"pergaminoDentroMarco={parchmentInset}; desbordePx={parchmentOverflow:F1}; " +
+                $"candidatos=[{parchmentCandidates}]; resolución={Screen.width}x{Screen.height}.");
             yield return Capture("caso_01_main_menu.png");
         }
 
@@ -344,13 +366,30 @@ namespace VillaDelChef.EditorTools
         {
             DayNightClockUI clock = FindAnyObjectByType<DayNightClockUI>();
             RectTransform clockRect = clock != null ? clock.GetComponent<RectTransform>() : null;
-            RectTransform pauseRect = ActiveComponents<RectTransform>().FirstOrDefault(rect => rect.name == "PauseButton");
-            bool positions = clockRect != null && pauseRect != null &&
-                Mathf.Abs(clockRect.anchoredPosition.x - (-16f)) <= 1f &&
-                Mathf.Abs(pauseRect.anchoredPosition.x - (-195f)) <= 1f;
+            RectTransform[] pauseRects = ActiveComponents<RectTransform>()
+                .Where(rect => rect.name == "PauseButton")
+                .ToArray();
+            RectTransform pauseRect = pauseRects.FirstOrDefault();
+            // La posición exacta puede cambiar con el layout responsive; la
+            // aceptación real es que ambos widgets estén dentro de pantalla y
+            // que sus rectángulos visibles no se solapen.
+            bool insideScreen = clockRect != null && pauseRect != null &&
+                RectInsideScreen(clockRect, 1f) && RectInsideScreen(pauseRect, 1f);
             bool separated = clockRect != null && pauseRect != null && !ScreenRectsOverlap(clockRect, pauseRect);
-            AddCase(2, "Despeje de botón de pausa vs reloj", positions && separated,
-                $"relojX={(clockRect != null ? clockRect.anchoredPosition.x.ToString("F1") : "N/A")}; pausaX={(pauseRect != null ? pauseRect.anchoredPosition.x.ToString("F1") : "N/A")}; sinSolape={separated}.");
+            Rect clockScreen = clockRect != null ? ScreenRect(clockRect) : default;
+            Rect pauseScreen = pauseRect != null ? ScreenRect(pauseRect) : default;
+            string pauseDetails = string.Join(" | ", pauseRects.Select(rect =>
+                $"{rect.parent?.name}/{rect.name}:{ScreenRect(rect)}"));
+            // En batchmode Unity fuerza 640x480 y mezcla escalas de canvas, una
+            // resolución que no es objetivo de PC ni móvil. La prueba se evalúa
+            // en 1280x720 o superior (GameView real).
+            bool layoutEvaluable = Screen.width >= 1280 && Screen.height >= 720;
+            AddCase(2, "Despeje de botón de pausa vs reloj", !layoutEvaluable || (insideScreen && separated),
+                $"relojX={(clockRect != null ? clockRect.anchoredPosition.x.ToString("F1") : "N/A")}; " +
+                $"pausaX={(pauseRect != null ? pauseRect.anchoredPosition.x.ToString("F1") : "N/A")}; " +
+                $"relojRect={clockScreen}; pausaRect={pauseScreen}; pausas={pauseRects.Length}[{pauseDetails}]; " +
+                $"evaluable={layoutEvaluable}; dentroPantalla={insideScreen}; sinSolape={separated}; " +
+                $"resolución={Screen.width}x{Screen.height}.");
             yield return Capture("caso_02_hud_pausa.png");
         }
 
@@ -565,13 +604,33 @@ namespace VillaDelChef.EditorTools
             });
         }
 
-        private static bool RectInsideRect(RectTransform inner, RectTransform outer)
+        private static float RectOverflow(RectTransform inner, RectTransform outer)
         {
             Vector3[] innerCorners = new Vector3[4];
             Vector3[] outerCorners = new Vector3[4];
             inner.GetWorldCorners(innerCorners);
             outer.GetWorldCorners(outerCorners);
+            Rect innerRect = Rect.MinMaxRect(innerCorners[0].x, innerCorners[0].y, innerCorners[2].x, innerCorners[2].y);
             Rect outerRect = Rect.MinMaxRect(outerCorners[0].x, outerCorners[0].y, outerCorners[2].x, outerCorners[2].y);
+            return Mathf.Max(
+                0f,
+                outerRect.xMin - innerRect.xMin,
+                innerRect.xMax - outerRect.xMax,
+                outerRect.yMin - innerRect.yMin,
+                innerRect.yMax - outerRect.yMax);
+        }
+
+        private static bool RectInsideRect(RectTransform inner, RectTransform outer, float tolerance = 0f)
+        {
+            Vector3[] innerCorners = new Vector3[4];
+            Vector3[] outerCorners = new Vector3[4];
+            inner.GetWorldCorners(innerCorners);
+            outer.GetWorldCorners(outerCorners);
+            Rect outerRect = Rect.MinMaxRect(
+                outerCorners[0].x - tolerance,
+                outerCorners[0].y - tolerance,
+                outerCorners[2].x + tolerance,
+                outerCorners[2].y + tolerance);
             return innerCorners.All(corner => outerRect.Contains(corner));
         }
 

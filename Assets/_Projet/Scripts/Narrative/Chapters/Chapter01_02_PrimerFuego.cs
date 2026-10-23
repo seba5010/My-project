@@ -81,16 +81,22 @@ namespace VillaDelChef.Narrative
 
         /// <summary>
         /// Evento cuando se cocina una receta.
+        /// Mantiene el contador de recetas cocinadas en CH02 para estadísticas.
+        /// NOTA: CH02 se desbloquea automáticamente al completar CH01 (via UnlockCH02),
+        /// por lo que la condición !ch02Unlocked nunca es true aquí. El contador
+        /// ch02RecipesCooked se preserva únicamente como dato estadístico.
         /// </summary>
         /// <param name="recipe">Receta cocinada</param>
         private void OnRecipeCooked(VillaDelChef.ScriptableObjects.RecipeSO recipe)
         {
-            if (ch01Completed && !ch02Unlocked)
+            if (ch01Completed)
             {
                 ch02RecipesCooked++;
-                CheckCH02Progress();
+                // ch02Unlocked ya fue establecido por UnlockCH02() al completar CH01.
+                // No se llama a CheckCH02Progress() aquí para evitar lógica redundante.
             }
         }
+
 
         /// <summary>
         /// Verifica y avanza el progreso CH01.

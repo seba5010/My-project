@@ -38,6 +38,8 @@ namespace VillaDelChef.Save
         public bool? ch08Unlocked = null;
         public bool? ch09Unlocked = null;
         public bool? ch10Unlocked = null;
+        public bool? ch11Unlocked = null;
+        public bool? ch12Unlocked = null;
         public bool? ch13Unlocked = null;
         public bool? ch14Unlocked = null;
         public bool? ch15Unlocked = null;

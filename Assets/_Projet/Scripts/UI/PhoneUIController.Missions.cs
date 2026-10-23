@@ -112,7 +112,18 @@ namespace VillaDelChef.UI
                 }
             }
 
-            // 4. Botón inferior para volver al inicio del smartphone
+            // 4. Acceso al Libro de Historias desde el canal oficial de Misiones.
+            // La narrativa CH01-CH24 vive aquí, sin añadir botones redundantes al HUD.
+            if (StoryCampaignUI.Instance != null)
+            {
+                CreateButton("Libro de Historias", SageLight, () =>
+                {
+                    if (opened) TogglePhone();
+                    StoryCampaignUI.Instance.Open();
+                }, 44);
+            }
+
+            // 5. Botón inferior para volver al inicio del smartphone
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
         }
 

@@ -5840,3 +5840,35 @@ El usuario solicitó:
 - Sin commits ni push a Git (Reglas 4 y 5 de AGENTS.md).
 - Plataforma Android excluida conforme a la directiva de congelamiento pre-Android.
 
+
+---
+
+## AI SESSION 061 - Cierre P0 runtime, UAT visual 1920x1080 y suite completa 381/381
+**Fecha**: 2026-10-23
+**Agente**: OpenCode
+**Solicitud del Usuario**: *"dale completa todo al 100%porfavor"* (continuación)
+**Estado**: P0 CERRADO CON EVIDENCIA; P1-P5 y build Windows en certificación.
+
+### 1. Evidencia ejecutada
+- Suite EditMode completa: **381/381 PASS, 0 failed, 0 skipped** (`Logs/editmode_results.xml`, 2026-10-23 00:05).
+- Migración, backup y roundtrip: **17/17 PASS** (T1-T16, incluidos T15 y T16).
+- R01-R13: **63/63 PASS** tras el fix R04.
+- P0 PlayMode runtime sin GPU: **9/9 PASS, 0 errores de consola** (`Library/P0PlayModeUat/latest/p0_runtime_results.json`).
+- Codex PlayMode UAT: **8/8 PASS, 0 errores, 1920x1080** (`Library/CodexUat/20261021/Codex_PlayMode_1920x1080/runtime_results.json`).
+- Capturas revisadas: menú principal y HUD; PAUSA y reloj ya no se solapan.
+
+### 2. Correcciones de este corte
+- `PauseMenuUI`: botón PAUSA movido de x=-195 a x=-225 para dejar 8 px de separación con el reloj en 1920x1080.
+- `CodexPlayModeUat`:
+  - Caso 5 actualizado del obsoleto 2x2 al canon R15 de 2x1.
+  - Caso 1 revela el panel del menú antes de buscar `InnerParchment`.
+  - Caso 2 valida rectángulos en pantalla y ausencia de solape, sin anclajes fijos.
+  - Layout HUD se marca no evaluable por debajo de 1280x720 (batchmode fuerza 640x480).
+- `PhoneUIController.Missions` usa `QuestManager.IsReadyToClaim`; cobro único confirmado 200 -> 277 -> 277.
+- `WorldClockManager`: 1439 -> 00:00 incrementa día y persiste `worldClockInitialized=true`.
+
+### 3. Límites y gobernanza
+- La recarga P0 usó `LoadOrCreateData` sobre el mismo binario; no se mató y relanzó el proceso. Los 17 fixtures cubren el inicio, migración, backup y truncados.
+- No se ejecutó build Windows ni Golden Path completo.
+- P1-P5 siguen en certificación: ciclo visual de nueve horas, comerciantes, servicio E2E, comandas, estaciones, narrativa CH01-CH24, audio y animación de Amaro.
+- Sin commit ni push. Arte de Lotes 01-08, Gabriela Mistral v5 y Torre Bauer v4 intactos.

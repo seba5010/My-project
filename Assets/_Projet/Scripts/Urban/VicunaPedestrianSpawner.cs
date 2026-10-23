@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Core;
@@ -118,6 +119,17 @@ namespace VillaDelChef.URBAN
             }
         }
         
+        private IEnumerator Start()
+        {
+            // La ciudad debe sentirse habitada desde el primer segundo. Se espera un
+            // frame para que VicunaCityWorldManager termine de configurar el máximo,
+            // el intervalo y las rutas transformadas del modo plaza.
+            yield return null;
+            int prewarm = Mathf.Min(6, Mathf.Max(0, maxActivePedestrians));
+            for (int i = 0; i < prewarm; i++) SpawnPedestrian();
+            _spawnTimer = 0f;
+        }
+
         private void Update()
         {
             _spawnTimer += Time.deltaTime;

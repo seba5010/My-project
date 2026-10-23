@@ -408,6 +408,9 @@ namespace VillaDelChef.UI
             }
         }
 
+        /// <summary>Solo para QA: indica si el libro está abierto sin exponer el estado editable.</summary>
+        public bool IsOpenForTests => _isOpen;
+
         public static Vector2 CalculateResponsivePanelSize(Vector2 availableSize)
         {
             const float margin = 24f;

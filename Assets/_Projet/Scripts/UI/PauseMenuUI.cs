@@ -125,8 +125,10 @@ namespace VillaDelChef.UI
             Sprite btnSuccessSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
 
             // Botón visible para táctil/ratón posicionado a la izquierda del reloj para no estorbar la hora (UAT-007)
+            // El reloj responsive comienza en x = ancho - 12 - 205. El botón debe
+            // terminar antes de ese borde para no invadir la hora en 1920x1080.
             pauseButton = CreateButton(canvasObj.transform, "PauseButton", "PAUSA", new Vector2(1f, 1f),
-                new Vector2(-195f, -16f), new Vector2(104f, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
+                new Vector2(-225f, -16f), new Vector2(104f, 44f), btnSecondarySprite, new Color(0.20f, 0.16f, 0.12f, 0.88f),
                 TogglePause, 16);
 
             modalRoot = new GameObject("PauseModalRoot", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));

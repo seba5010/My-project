@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.PlayerInput
 {
@@ -129,6 +130,10 @@ namespace VillaDelChef.PlayerInput
         private void HandleMouseWheelZoom()
         {
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+            if (PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput)
             {
                 return;
             }

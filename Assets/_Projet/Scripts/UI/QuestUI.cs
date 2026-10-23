@@ -452,7 +452,7 @@ namespace VillaDelChef.UI
             attitudeRow.anchorMin = new Vector2(0.5f, 1f);
             attitudeRow.anchorMax = new Vector2(0.5f, 1f);
             attitudeRow.pivot = new Vector2(0.5f, 1f);
-            attitudeRow.sizeDelta = new Vector2(570f, 34f);
+            attitudeRow.sizeDelta = new Vector2(408f, 34f); // C100-P0-05: era 570 px, desbordaba el panel de 440 px
             attitudeRow.anchoredPosition = new Vector2(0f, -84f);
 
             if (attitudeRow.childCount == 0)
@@ -467,8 +467,8 @@ namespace VillaDelChef.UI
                     brt.anchorMin = new Vector2(0f, 0.5f);
                     brt.anchorMax = new Vector2(0f, 0.5f);
                     brt.pivot = new Vector2(0f, 0.5f);
-                    brt.sizeDelta = new Vector2(182f, 34f);
-                    brt.anchoredPosition = new Vector2(index * 192f, 0f);
+                    brt.sizeDelta = new Vector2(130f, 34f); // C100-P0-05: era 182 px; 3×130+2×8=406 px ≤ 408 px de fila
+                    brt.anchoredPosition = new Vector2(index * 138f, 0f); // gap 8 px entre botones
 
                     Image bimg = btnObj.GetComponent<Image>();
                     bimg.color = new Color(0.25f, 0.30f, 0.40f, 0.95f);
