@@ -46,6 +46,7 @@ namespace VillaDelChef.UI
         {
             GameEvents.OnQuestProgressMade += HandleQuestProgress;
             GameEvents.OnQuestCompleted += HandleQuestCompleted;
+            GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
             GameEvents.OnMerchantMissionStarted += HandleMissionStarted;
 
             RefreshDisplay();
@@ -55,6 +56,7 @@ namespace VillaDelChef.UI
         {
             GameEvents.OnQuestProgressMade -= HandleQuestProgress;
             GameEvents.OnQuestCompleted -= HandleQuestCompleted;
+            GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
             GameEvents.OnMerchantMissionStarted -= HandleMissionStarted;
 
             if (Instance == this) Instance = null;
@@ -305,10 +307,21 @@ namespace VillaDelChef.UI
             int current = primaryQuest.currentProgress;
             int required = Mathf.Max(1, qData.requiredAmount);
             float ratio = Mathf.Clamp01((float)current / required);
+            bool readyToClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(primaryQuest);
+
+            if (headerText != null)
+            {
+                headerText.text = readyToClaim ? "RECOMPENSA LISTA" : "MISIÓN ACTIVA";
+                headerText.color = readyToClaim
+                    ? new Color(0.82f, 0.55f, 0.08f)
+                    : new Color(0.70f, 0.45f, 0.15f);
+            }
 
             if (progressText != null)
             {
-                progressText.text = $"{qData.description} ({current}/{required})";
+                progressText.text = readyToClaim
+                    ? "¡Objetivo cumplido! Toca para reclamar en el teléfono."
+                    : $"{qData.description} ({current}/{required})";
             }
 
             if (progressBar != null)
@@ -328,7 +341,13 @@ namespace VillaDelChef.UI
         {
             if (QuestManager.Instance == null || QuestManager.Instance.activeQuests == null) return null;
 
-            // Priorizar misiones de arco aceptadas y en curso
+            // Prioridad absoluta: una recompensa pendiente de cobro.
+            foreach (var q in QuestManager.Instance.activeQuests)
+            {
+                if (QuestManager.Instance.IsReadyToClaim(q)) return q;
+            }
+
+            // Luego, misiones de arco aceptadas y en curso
             foreach (var q in QuestManager.Instance.activeQuests)
             {
                 if (q != null && !q.isCompleted && q.isPartOfArc && q.isAccepted)
@@ -355,6 +374,11 @@ namespace VillaDelChef.UI
         }
 
         private void HandleQuestCompleted(QuestSO quest)
+        {
+            RefreshDisplay();
+        }
+
+        private void HandleQuestReadyToClaim(QuestSO quest)
         {
             RefreshDisplay();
         }

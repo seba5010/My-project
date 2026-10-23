@@ -196,6 +196,12 @@ namespace VillaDelChef.Save
         // World Clock (Minutes 0..1439, Day 1..N)
         public int gameTimeMinutes = 540; // 09:00 AM inicial (Pleno DÃ­a Soleado)
         public int gameDay = 1;
+        /// <summary>
+        /// True cuando el reloj ya escribió su estado. Permite distinguir una
+        /// partida nueva/antigua sin campo de reloj (0 por defecto) de una
+        /// partida válida guardada exactamente a medianoche (0 minutos).
+        /// </summary>
+        public bool worldClockInitialized = false;
         public List<string> dailyMenuSpecialRecipeIDs = new List<string>();
 
         // Session & Progression State

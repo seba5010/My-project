@@ -537,11 +537,11 @@ RectTransform:
   - {fileID: 1087789707}
   m_Father: {fileID: 530422279}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 760, y: 540}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -16, y: -80}
+  m_SizeDelta: {x: 440, y: 560}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &19884001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,8 +821,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.UI.TutorialUI
   panelRoot: {fileID: 63867149}
+  panelBackground: {fileID: 0}
+  innerParchment: {fileID: 0}
   avatarImage: {fileID: 680009674}
+  avatarFrame: {fileID: 0}
   speakerNameText: {fileID: 1173213981}
+  stepBadgeText: {fileID: 0}
   instructionText: {fileID: 737582504}
   nextButton: {fileID: 1847115452}
   skipButton: {fileID: 2026034943}
@@ -1253,6 +1257,7 @@ MonoBehaviour:
   sfxDoorOpen: {fileID: 8300000, guid: d79c1708281a4bc0bd20eb9858325212, type: 3}
   sfxDoorClose: {fileID: 8300000, guid: c288a6d8820d42deb3306b8a106fe560, type: 3}
   autoCloseDelay: 0.4
+  proximityDetectionRadius: 2.2
 --- !u!212 &109505654
 SpriteRenderer:
   serializedVersion: 3
@@ -1446,7 +1451,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147002740}
-  m_Text: "Carpintería\nLucas"
+  m_Text: "Carpinter\xEDa\nLucas"
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -1928,10 +1933,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.5, y: 3}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -2121,7 +2126,7 @@ Transform:
   m_GameObject: {fileID: 215368985}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3, y: -9, z: 0}
+  m_LocalPosition: {x: -7, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2140,7 +2145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Preservation.WashStation
   furnitureData: {fileID: 11400000, guid: 015b9c2d37a84883afc30c651a2e0aea, type: 2}
-  gridPosition: {x: 7, y: 4}
+  gridPosition: {x: 8, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -2188,7 +2193,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3, y: 3}
+    oldSize: {x: 1.5, y: 1.5}
     newSize: {x: 3, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -2576,7 +2581,7 @@ Transform:
   m_GameObject: {fileID: 267090158}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6, y: -9, z: 0}
+  m_LocalPosition: {x: -1, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2595,7 +2600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
   furnitureData: {fileID: 11400000, guid: 848ad8a2509ed5b4992e7848e292275d, type: 2}
-  gridPosition: {x: 8, y: 4}
+  gridPosition: {x: 14, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -2651,7 +2656,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -3323,7 +3328,7 @@ Transform:
   m_GameObject: {fileID: 302683206}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -7, z: 0}
+  m_LocalPosition: {x: -5, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3390,7 +3395,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -4026,7 +4031,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 353555457}
-  m_Text: "Pescadería\nMarina"
+  m_Text: "Pescader\xEDa\nMarina"
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -4115,7 +4120,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356753085}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.16, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4196,7 +4201,7 @@ Transform:
   m_GameObject: {fileID: 359003484}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5, y: -7, z: 0}
+  m_LocalPosition: {x: -7, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4215,7 +4220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
   furnitureData: {fileID: 11400000, guid: 110cf486840f6e842a449d12982090a7, type: 2}
-  gridPosition: {x: 20, y: 4}
+  gridPosition: {x: 8, y: 5}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -4274,7 +4279,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3, y: 2}
+    oldSize: {x: 1.5, y: 1}
     newSize: {x: 3, y: 2.5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -4460,7 +4465,9 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362708241}
-  m_Text: "Huerto\nElena"
+  m_Text: 'Huerto
+
+    Elena'
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -4795,10 +4802,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.5, y: 3}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -9002,6 +9009,8 @@ MonoBehaviour:
   currentCustomer: {fileID: 0}
   isReserved: 0
   isCleaningReserved: 0
+  isOrderTakingReserved: 0
+  tableNumber: 0
   currentOrder: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
@@ -9332,6 +9341,8 @@ MonoBehaviour:
   currentCustomer: {fileID: 0}
   isReserved: 0
   isCleaningReserved: 0
+  isOrderTakingReserved: 0
+  tableNumber: 0
   currentOrder: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
@@ -9625,10 +9636,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.5, y: 3}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -10048,14 +10059,14 @@ GameObject:
   - component: {fileID: 792911689}
   - component: {fileID: 792911692}
   - component: {fileID: 792911691}
-  - component: {fileID: 792911690}
+  - component: {fileID: 792911693}
   m_Layer: 0
-  m_Name: Station_Freidora Profesional
+  m_Name: "Station_Arc\xF3n Congelador"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &792911689
 Transform:
   m_ObjectHideFlags: 0
@@ -10065,43 +10076,12 @@ Transform:
   m_GameObject: {fileID: 792911688}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6, y: -7, z: 0}
+  m_LocalPosition: {x: 6.5, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 682508662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &792911690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 792911688}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0c498ccd6c2ce8438bf1e5d6a3d8ef9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
-  furnitureData: {fileID: 11400000, guid: b2c3d4e5f6a708192a3b4c5d6e7f8a91, type: 2}
-  gridPosition: {x: 11, y: 6}
-  rotationDegrees: 0
-  instanceID: 
-  blocksWalkability: 1
-  playerMovable: 1
-  overrideSizeX: 1
-  overrideSizeY: 1
-  stationType: 3
-  stationData: {fileID: 11400000, guid: 702a63c9cbfedda438b78ab07d77c2f8, type: 2}
-  currentState: 0
-  currentRecipe: {fileID: 0}
-  currentCookTimer: 0
-  totalCookTime: 0
-  readyElapsed: 0
-  dishSpawnPoint: {fileID: 0}
-  cookingFX: {fileID: 0}
-  readyIndicator: {fileID: 0}
-  finishedDish: {fileID: 0}
 --- !u!61 &792911691
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10140,7 +10120,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 3}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 2, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -10197,7 +10177,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7d47a2b6de305c642bc4f2a4b3bd6a7a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6d570d8f568d4db4b69e324b3408b123, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10208,6 +10188,29 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &792911693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792911688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac6b728a9855b7b4bb63e24404b6b599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Preservation.ColdStorageStation
+  furnitureData: {fileID: 11400000, guid: e5f6a7b8c9d00b1c2d3e4f5a6b7c8d94, type: 2}
+  gridPosition: {x: 22, y: 1}
+  rotationDegrees: 0
+  instanceID: 
+  blocksWalkability: 1
+  playerMovable: 1
+  overrideSizeX: 1
+  overrideSizeY: 1
+  stationData: {fileID: 11400000, guid: 63a317df1dcf4fa997f4afc10dd0e773, type: 2}
+  stationRenderer: {fileID: 792911692}
+  frostColdFX: {fileID: 0}
 --- !u!1 &798895117
 GameObject:
   m_ObjectHideFlags: 0
@@ -10273,6 +10276,8 @@ MonoBehaviour:
   currentCustomer: {fileID: 0}
   isReserved: 0
   isCleaningReserved: 0
+  isOrderTakingReserved: 0
+  tableNumber: 0
   currentOrder: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
@@ -11459,6 +11464,21 @@ MonoBehaviour:
   gridHeight: 24
   cellSize: 1
   gridOrigin: {x: -16, y: -12}
+  kitchenBounds:
+    x: 8
+    y: 1
+    width: 16
+    height: 6
+  diningBounds:
+    x: 8
+    y: 7
+    width: 16
+    height: 9
+  marketBounds:
+    x: 0
+    y: 19
+    width: 32
+    height: 5
   showDebugGrid: 0
 --- !u!4 &897401160
 Transform:
@@ -15258,7 +15278,7 @@ Transform:
   m_GameObject: {fileID: 1146549963}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -9, z: 0}
+  m_LocalPosition: {x: -5, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15277,7 +15297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
   furnitureData: {fileID: 11400000, guid: f0a1e2b3c4d5e6f7a8b9c0d1e2f3a4b8, type: 2}
-  gridPosition: {x: 11, y: 4}
+  gridPosition: {x: 10, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -15333,7 +15353,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -16103,7 +16123,7 @@ Transform:
   m_GameObject: {fileID: 1224067739}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6, y: -9, z: 0}
+  m_LocalPosition: {x: 5, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16122,7 +16142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Preservation.ColdStorageStation
   furnitureData: {fileID: 11400000, guid: 15aae80271f14791ae3179bf00784e3a, type: 2}
-  gridPosition: {x: 22, y: 2}
+  gridPosition: {x: 20, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -16170,7 +16190,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -16879,11 +16899,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1267645770}
   m_CullTransparentMesh: 1
-
-
-
-
-
 --- !u!1 &1280165773
 GameObject:
   m_ObjectHideFlags: 0
@@ -17125,6 +17140,8 @@ MonoBehaviour:
   currentCustomer: {fileID: 0}
   isReserved: 0
   isCleaningReserved: 0
+  isOrderTakingReserved: 0
+  tableNumber: 0
   currentOrder: {fileID: 0}
   servedDish: {fileID: 0}
   needsCleaning: 0
@@ -17349,7 +17366,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1336602835
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18117,10 +18134,10 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.5, y: 3}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -18227,7 +18244,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1389552640}
-  m_Text: "Panadería\nTomás"
+  m_Text: "Panader\xEDa\nTom\xE1s"
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -19247,7 +19264,9 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1509243093}
-  m_Text: "Equipamiento\nAmelia"
+  m_Text: 'Equipamiento
+
+    Amelia'
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -20417,7 +20436,7 @@ Transform:
   m_GameObject: {fileID: 1590910896}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5, y: -10, z: 0}
+  m_LocalPosition: {x: 4.5, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20436,7 +20455,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
   furnitureData: {fileID: 11400000, guid: 4e51c6f49cd5b1d4d87391cc48a8e210, type: 2}
-  gridPosition: {x: 20, y: 1}
+  gridPosition: {x: 20, y: 5}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -20495,7 +20514,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 2, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -22039,7 +22058,7 @@ Transform:
   m_GameObject: {fileID: 1743216403}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -5.5, z: 0}
+  m_LocalPosition: {x: -0.5, y: -5.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22058,7 +22077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Restaurant.DeliveryCounter
   furnitureData: {fileID: 11400000, guid: f0a1e2b3c4d5e6f7a8b9c0d1e2f3a4b7, type: 2}
-  gridPosition: {x: 15, y: 6}
+  gridPosition: {x: 14, y: 6}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -22107,7 +22126,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3, y: 2}
+    oldSize: {x: 1.5, y: 1}
     newSize: {x: 3, y: 2.5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -22285,7 +22304,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1764542019
 Transform:
   m_ObjectHideFlags: 0
@@ -22295,7 +22314,7 @@ Transform:
   m_GameObject: {fileID: 1764542018}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2, y: -7, z: 0}
+  m_LocalPosition: {x: 1, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22314,7 +22333,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
   furnitureData: {fileID: 11400000, guid: c3d4e5f6a7b8091a2b3c4d5e6f7a8b92, type: 2}
-  gridPosition: {x: 17, y: 4}
+  gridPosition: {x: 16, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -22370,7 +22389,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -22838,7 +22857,7 @@ Transform:
   m_GameObject: {fileID: 1862783831}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7, y: -10, z: 0}
+  m_LocalPosition: {x: 3.5, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22857,7 +22876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Crafting.CraftingStation
   furnitureData: {fileID: 11400000, guid: 48b6793cf70e0604fa28e49c3010c1cd, type: 2}
-  gridPosition: {x: 22, y: 1}
+  gridPosition: {x: 19, y: 5}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -22916,7 +22935,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3, y: 2}
+    oldSize: {x: 1.5, y: 1}
     newSize: {x: 3, y: 2.5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -23025,7 +23044,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1869859142}
-  m_Text: "Carnicería\nBruno"
+  m_Text: "Carnicer\xEDa\nBruno"
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -23114,7 +23133,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1875744698}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.16, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23520,7 +23539,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1920993741
 Transform:
   m_ObjectHideFlags: 0
@@ -23530,7 +23549,7 @@ Transform:
   m_GameObject: {fileID: 1920993740}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6, y: -7, z: 0}
+  m_LocalPosition: {x: -3, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23549,7 +23568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.MicrowaveStation
   furnitureData: {fileID: 11400000, guid: d4e5f6a7b8c90a1b2c3d4e5f6a7b8c93, type: 2}
-  gridPosition: {x: 19, y: 2}
+  gridPosition: {x: 12, y: 5}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -23601,7 +23620,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -24808,7 +24827,7 @@ Transform:
   m_GameObject: {fileID: 2046498356}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.5, y: -5.5, z: 0}
+  m_LocalPosition: {x: 2.5, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24827,7 +24846,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
   furnitureData: {fileID: 11400000, guid: b2c3d4e5f6a708192a3b4c5d6e7f8a91, type: 2}
-  gridPosition: {x: 10, y: 4}
+  gridPosition: {x: 18, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -24883,7 +24902,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 3}
+    oldSize: {x: 1, y: 1.5}
     newSize: {x: 2, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -25452,7 +25471,7 @@ Transform:
   m_GameObject: {fileID: 2102910646}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3, y: -9, z: 0}
+  m_LocalPosition: {x: -3, y: -10.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25471,7 +25490,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Cooking.CookingStation
   furnitureData: {fileID: 11400000, guid: f0a1e2b3c4d5e6f7a8b9c0d1e2f3a4b9, type: 2}
-  gridPosition: {x: 14, y: 4}
+  gridPosition: {x: 12, y: 1}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -25527,7 +25546,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 3, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -26062,7 +26081,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110700135}
-  m_Text: "Botánica\nSofía"
+  m_Text: "Bot\xE1nica\nSof\xEDa"
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92

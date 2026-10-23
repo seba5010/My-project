@@ -43,6 +43,8 @@ Los IDs `KI-2026-10-20-NN` son un registro local de este addendum, **no** tarjet
 | `KI-2026-10-20-14` | Deriva documental: conteos y versiones obsoletos (50 vs 108 recetas; `saveVersion` 5/4 vs 11; "100%"; "19 Friends") | Medio: decisiones basadas en datos falsos | MITIGADO PARCIALMENTE | Addendum en `ROADMAP`, `PROJECT_ALIGNMENT`, `KNOWN_ISSUES` y `MATRIZ`; este historial no se reescribe |
 | `KI-2026-10-20-15` | Conteo de Friends elegibles no certificado: 29 carpetas en `Art/Characters/Friends` y 36 `CharacterSO`, frente al "19" documentado | Medio | PENDIENTE | `VDC-QA-AMBIENT-001` debe fijar el roster real |
 | `KI-2026-10-20-16` | `01_MainMenu`: el prompt `TOCA PARA COMENZAR` no se ve; `StartPrompt` está activo, `PromptTextContainer` en `anchoredPosition.y=-380` y el botón no tiene `Image` de raycast propio. Un clic en pantalla revela el menú con 5 botones. | Bajo/Medio UX: el menú es usable pero la llamada a la acción es invisible; no bloquea el build ni el arranque | RESUELTO (código) / PENDIENTE_VISUAL | Corregido en `MainMenuVisualController.Start()`: respeta `showStartPromptInitially` y mantiene el menú oculto hasta pulsar el prompt, con fallback a `RevealMenuInstantly()` si falta el cableado. Falta captura Play Mode. |
+| `KI-2026-10-23-01` | Modal de Misiones (`QuestModal`) centrado en pantalla obstruyendo restaurante y comensales | Alto UX / Obstrucción de juego | RESUELTO | Reubicado a esquina superior derecha (`anchorMin=anchorMax=pivot={1,1}`, 440x560 px) e integrada app dedicada "Misiones de la Villa" en smartphone (`PhoneUIController.Missions.cs`) con 4 pestañas y progreso en vivo. Regla 12 en `AGENTS.md`. |
+| `KI-2026-10-23-02` | Cocina no alineada a planos canónicos de 16x6 (`Cocina_Ordenada_Propuesta.png` / `BasicPack V4`) con pasillo central ocupado y freidora duplicada inactiva | Alto Gameplay / Pathfinding IA | RESUELTO | Implementada cuadrícula 16x6 (`x: 8..23`, `y: 1..6`), pasillo central `y=2..4` 100% despejado, línea norte `y=1` con 8 estaciones y tabique frontal `y=5..6` con 6 módulos. Freidora duplicada convertida a Arcón Congelador. Regla 13 en `AGENTS.md`. |
 
 > **Actualización 2026-10-22 (cacería de bugs OpenCode)**: `KI-2026-10-20-16` corregido a nivel de código en `MainMenuVisualController` (pendiente de captura visual). También quedó corregido el doble `Awake`/doble carga de `SaveManager` en objetos compartidos y el aislamiento de listeners de guardado/carga. Evidencia: suite EditMode **316/316 PASS** (`EditModeFullAfterVendorNullFix_20261022-051256.xml`) y `SaveMigrationEditModeTests` **17/17 PASS**. No se abren nuevos KI por esta pasada; Play Mode y revisión visual siguen `PENDIENTE_VISUAL`.
 
@@ -1980,3 +1982,33 @@ Fase 7.UI.C.2 / Fase 7.1: NO INICIADAS (STOP estricto).
   5. Enlace del retrato blanco de Andrés Arica (`whiteChefPreview` -> `andres_rbnormal.png`).
 - **Estado**: RESUELTO Y VERIFICADO (0 Errores, 0 Advertencias en GameDataValidatorEditor y compilación limpia).
 - **Fecha**: 2026-10-17.
+
+---
+
+---
+
+### [BUG-035] Desorden y Solapes del HUD: Botón TIENDA, Dock Móvil, Widgets Auxiliares y Reloj
+- **Síntoma**:
+  1. La escena `02_Restaurant` conservaba un `MarketBtn` activo y el generador de escena no creaba `QuestBtn`, dejando el HUD canónico incompleto.
+  2. El dock móvil reservaba 160 px a la derecha, menos que el área de la pestaña del teléfono (215 px + margen), con riesgo de solapamiento en pantallas angostas.
+  3. La tarjeta de misión se creaba dentro de un `RectTransform` de 100x100 centrado en el HUD, por lo que aparecía descentrada.
+  4. La tarjeta de misión y las comandas comenzaban dentro de la barra superior móvil (140 px) y podían tapar los controles de estado.
+  5. El reloj mantenía un ancho fijo de 165 px y un anclaje fijo a la derecha, pudiendo invadir el panel de monedas en resoluciones estrechas.
+  6. La prueba de layout del HUD no ejecutaba el código real: el HUD de prueba no tenía `RectTransform` y los métodos invocados por reflexión no existían.
+- **Causa Raíz**: evolución incremental del HUD con layouts de escritorio heredados, posiciones serializadas antiguas y pruebas que omitían silenciosamente las aserciones de layout.
+- **Solución Aplicada**:
+  1. `HUDController` oculta el botón legado desde `Awake` y conserva el campo solo por compatibilidad; el generador crea únicamente `CONSTRUIR`, `INVENTARIO` y `MISIONES`.
+  2. `RestaurantHUDPresentation` reserva 250 px para la pestaña del teléfono, calcula el ancho del dock móvil y coloca el reloj con posición/tamaño responsivos.
+  3. `QuestHUDTrackerUI` expande su `RectTransform` al HUD completo y ancla la tarjeta arriba-izquierda; ambos widgets auxiliares se colocan debajo de la barra superior mediante `ApplyResponsiveLayout`.
+  4. `TableOrderNotesUI` adopta la misma franja superior responsive.
+  5. `DayNightClockUI.EnsureLayoutIntegrity` deja de sobrescribir el reloj cuando `RestaurantHUDPresentation` ya lo administra.
+  6. `PhoneShopAndHUDRefinementEditModeTests` ahora crea un HUD real con `RectTransform`/`Canvas` y valida el orden de botones, la reserva de la pestaña, el dock angosto, el reloj/widgets y el layout de escritorio.
+  7. `MarketBtn` serializado en `02_Restaurant.unity` queda inactivo.
+- **Evidencia**:
+  - `PhoneShopAndHUDRefinementEditModeTests`: 4/4 PASSED.
+  - `PhoneShopTests`: 8/8 PASSED.
+  - `PhoneCheckoutTransactionEditModeTests`: 8/8 PASSED.
+  - `DayNightLightingEditModeTests`: 25/25 PASSED.
+  - Suite EditMode completa: 370/370 PASSED, 0 failed, 0 skipped.
+- **Estado**: RESUELTO EN CÓDIGO Y PRUEBAS AUTOMATIZADAS. PENDIENTE REVISIÓN VISUAL EN PLAY MODE Y AUTORIZACIÓN PARA COMMIT/PUSH.
+- **Fecha**: 2026-10-22.

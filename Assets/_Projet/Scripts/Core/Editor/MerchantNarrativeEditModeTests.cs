@@ -216,11 +216,14 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(1, qm.activeQuests.Count, "El diario debe contener la misión aceptada");
 
                 InvokeQuestProgress(qm, q01.questType, q01.targetID, q01.requiredAmount);
-                Assert.IsTrue(qm.IsQuestCompleted("quest_elena_01"), "_01 debe quedar completada");
+                Assert.IsFalse(qm.IsQuestCompleted("quest_elena_01"), "_01 queda lista para reclamar");
+                qm.CompleteQuest(q01);
+                Assert.IsTrue(qm.IsQuestCompleted("quest_elena_01"), "_01 debe quedar completada al reclamar");
 
                 // Aceptar _02 y completarla para desbloquear el capítulo final.
                 Assert.IsTrue(qm.AcceptArcQuest(q02), "Debe poder aceptarse _02 tras completar _01");
                 InvokeQuestProgress(qm, q02.questType, q02.targetID, q02.requiredAmount);
+                qm.CompleteQuest(q02);
 
                 // Actitud: _03 (capítulo final de Elena) requiere Curioso.
                 qm.playerAttitude = NarrativeAttitude.Pragmatico;
@@ -271,16 +274,20 @@ namespace VillaDelChef.EditorTests
 
                 Assert.IsTrue(qm.AcceptArcQuest(q01));
                 InvokeQuestProgress(qm, q01.questType, q01.targetID, q01.requiredAmount);
+                Assert.IsFalse(qm.IsQuestCompleted("quest_elena_01"), "La misión queda lista para reclamar");
+                qm.CompleteQuest(q01);
                 Assert.AreEqual(1, qm.GetMerchantRelationship("elena"), "Cada misión de arco suma +1 de relación");
                 Assert.AreEqual(1, qm.GetMerchantStoryChapter("elena"), "Capítulo 1 tras la primera misión");
 
                 Assert.IsTrue(qm.AcceptArcQuest(q02));
                 InvokeQuestProgress(qm, q02.questType, q02.targetID, q02.requiredAmount);
+                qm.CompleteQuest(q02);
                 Assert.AreEqual(2, qm.GetMerchantRelationship("elena"));
                 Assert.AreEqual(2, qm.GetMerchantStoryChapter("elena"), "Capítulo 2 tras la segunda misión");
 
                 Assert.IsTrue(qm.AcceptArcQuest(q03), "El capítulo final debe aceptarse con la actitud correcta");
                 InvokeQuestProgress(qm, q03.questType, q03.targetID, q03.requiredAmount);
+                qm.CompleteQuest(q03);
 
                 Assert.AreEqual(3, qm.GetMerchantStoryChapter("elena"), "Capítulo 3 al cerrar el arco");
                 Assert.AreEqual(5, qm.GetMerchantRelationship("elena"),

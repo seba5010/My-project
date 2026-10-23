@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-using VillaDelChef.Audio;
 using VillaDelChef.Core;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
@@ -41,7 +40,7 @@ namespace VillaDelChef.UI
                 : new List<ActiveQuest>();
 
             int activeCount = quests.Count(q => !q.isCompleted);
-            int claimableCount = quests.Count(q => !q.isCompleted && q.currentProgress >= q.questData.targetAmount);
+            int claimableCount = quests.Count(q => !q.isCompleted && q.currentProgress >= q.questData.requiredAmount);
             int completedCount = quests.Count(q => q.isCompleted);
 
             // 1. Tarjeta de Cabecera con resumen y actitud narrativa
@@ -103,7 +102,7 @@ namespace VillaDelChef.UI
             else
             {
                 // Ordenar: primero las listas para reclamar, luego en curso, luego completadas
-                var sorted = filtered.OrderByDescending(q => !q.isCompleted && q.currentProgress >= q.questData.targetAmount)
+                var sorted = filtered.OrderByDescending(q => !q.isCompleted && q.currentProgress >= q.questData.requiredAmount)
                                      .ThenBy(q => q.isCompleted)
                                      .ToList();
 
@@ -144,7 +143,7 @@ namespace VillaDelChef.UI
         private void CreateMissionItemCard(ActiveQuest quest)
         {
             QuestSO data = quest.questData;
-            bool canClaim = !quest.isCompleted && quest.currentProgress >= data.targetAmount;
+            bool canClaim = !quest.isCompleted && quest.currentProgress >= data.requiredAmount;
             int cardHeight = canClaim ? 144 : 124;
 
             RectTransform card = AddCard("QuestCard_" + data.questID, cardHeight, ScreenCreamColor);
@@ -164,7 +163,7 @@ namespace VillaDelChef.UI
             trhlg.childForceExpandWidth = true;
 
             string titlePrefix = quest.isPartOfArc ? "📖 " : "📜 ";
-            Text titleTxt = AddLabel(topRow, titlePrefix + data.questTitle, 17, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
+            Text titleTxt = AddLabel(topRow, titlePrefix + data.title, 17, TextAnchor.MiddleLeft, GoldenTitle, true, 24);
             titleTxt.rectTransform.anchorMin = new Vector2(0, 0);
             titleTxt.rectTransform.anchorMax = new Vector2(0.72f, 1);
 
@@ -182,8 +181,8 @@ namespace VillaDelChef.UI
             }
 
             // Barra de Progreso y Objetivo
-            int cur = Mathf.Clamp(quest.currentProgress, 0, data.targetAmount);
-            int target = Mathf.Max(1, data.targetAmount);
+            int cur = Mathf.Clamp(quest.currentProgress, 0, data.requiredAmount);
+            int target = Mathf.Max(1, data.requiredAmount);
             float progressRatio = Mathf.Clamp01((float)cur / target);
 
             RectTransform progressRow = NewUIObject("ProgressRow", card).GetComponent<RectTransform>();
@@ -213,7 +212,7 @@ namespace VillaDelChef.UI
             progLabel.rectTransform.sizeDelta = new Vector2(80, 20);
 
             // Recompensas
-            string rewardStr = $"Recompensas: 🪙 {data.goldReward} monedas · ⭐ {data.xpReward} XP";
+            string rewardStr = $"Recompensas: 🪙 {Economy.ChileanCurrency.Format(data.rewardCoins)} · ⭐ {data.rewardXP} XP";
             if (quest.relationshipChange != 0)
             {
                 rewardStr += $" · ❤️ Relación +{quest.relationshipChange}";
@@ -223,11 +222,11 @@ namespace VillaDelChef.UI
             // Botón de Reclamar cuando el objetivo está cumplido
             if (canClaim)
             {
-                Button claimBtn = CreateButton("✨ ¡Reclamar Recompensa!", EmeraldGreen, () =>
+                CreateButton("✨ ¡Reclamar Recompensa!", EmeraldGreen, () =>
                 {
                     QuestManager.Instance?.CompleteQuest(data);
                     AudioManager.Instance?.PlayCoin();
-                    FloatingTextManager.Instance?.ShowSuccess($"¡Misión Cumplida! +{data.goldReward} 🪙", Vector3.zero);
+                    FloatingTextManager.Instance?.ShowGold(data.rewardCoins, Vector3.zero);
                     ShowMissions();
                 }, 34);
             }

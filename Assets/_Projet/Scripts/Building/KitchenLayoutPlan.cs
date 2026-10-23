@@ -35,32 +35,39 @@ namespace VillaDelChef.Building
             }
         }
 
-        // Plano Canónico Oficial 16x6 (Cocina_Ordenada_Propuesta.png / BasicPack V4)
-        // Línea de Fondo (y = 1): Fregadero, Cocina, Parrilla, Horno, Industrial, Freidora, Refri, Congelador.
-        // Pasillo Central (y = 2, 3, 4): Cero obstáculos, 3 casillas completamente libres para Chef y Ayudante.
-        // Línea Frontal (y = 5..6): Amasado, Mesones con Batidora/Juguera/Microondas, Pase al comedor (14,6), Procesador, Molino, Prensa, Marmita.
+        // Plano Canónico Oficial 16x6 por Zonas Funcionales (media_1792713176376.jpg / BasicPack V4)
+        // 1. Zona de Cocción (Pared Sur, y = 1, x: 8..17): Cocina gas, freidora, parrilla carbón, horno industrial, horno leña/piedra.
+        // 2. Zona de Emplatado / Despacho (Pared Sur, y = 1, x: 18..23): DeliveryCounter, carrito despacho.
+        // 3. Pasillo Central (y = 2, 3, 4): Cero obstáculos, 3 casillas completamente libres para Chef y Ayudante.
+        // 4. Zona de Lavado (Pared Norte, y = 5, x: 8..12): Fregadero doble, procesador, papelera residuos.
+        // 5. Puerta Interior (Centro, x: 13, y: 6): Pasillo libre de entrada en x: 13, y: 5.
+        // 6. Zona de Preparación (Pared Norte, y = 5, x: 14..18): Mesa amasado y picado, mesón mise-en-place.
+        // 7. Zona de Almacenamiento (Pared Norte, y = 5, x: 19..23): Arcón congelador, refrigerador alto, molino, microondas.
         public static readonly Slot[] Slots =
         {
-            // Línea de Fondo (y = 1)
-            new Slot("station_fregadero", "Lavado", 8, 1),
-            new Slot("stove_01", "Cocina", 10, 1),
-            new Slot("grill_01", "Parrilla", 12, 1),
-            new Slot("station_horno", "Horno", 14, 1),
-            new Slot("station_horno_industrial", "Horno Industrial", 16, 1),
-            new Slot("station_freidora", "Freidora", 18, 1),
-            new Slot("station_refrigerador", "Refrigeración", 20, 1),
-            new Slot("station_congelador", "Congelador", 22, 1),
+            // --- ZONA DE COCCIÓN (Pared Sur, y = 1, x: 8..17) ---
+            new Slot("stove_01", "Cocina a Gas", 9, 1),
+            new Slot("station_freidora", "Freidora Profesional", 11, 1),
+            new Slot("grill_01", "Parrilla de Hierro", 12, 1),
+            new Slot("station_horno_industrial", "Horno Industrial", 15, 1),
+            new Slot("station_horno", "Horno a la Piedra", 17, 1),
 
-            // Línea Frontal de Preparación y Pase (y = 5..6)
-            new Slot("station_mesaamasado", "Amasado", 8, 5),
-            new Slot("kitchen_worktop", "Mesón Batidora/Juguera", 10, 5, 0, new[] { "station_batidora", "station_juguera" }),
-            new Slot("kitchen_worktop", "Mesón Microondas", 12, 5, 0, new[] { "station_microondas" }),
-            new Slot("counter_delivery", "Pase", 14, 6),
-            new Slot("kitchen_worktop", "Mesón Bebidas/Tostadas", 17, 5, 0, new[] { "station_tostadora", "station_cafetera" }),
-            new Slot("station_procesador", "Procesador", 19, 5),
-            new Slot("station_molino", "Molienda", 20, 5),
-            new Slot("station_prensalactea", "Prensa Láctea", 21, 5),
-            new Slot("station_marmitadulce", "Marmita Dulce", 22, 5)
+            // --- ZONA DE EMPLATADO / DESPACHO (Pared Sur, y = 1, x: 18..23) ---
+            new Slot("counter_delivery", "Mostrador de Despacho", 20, 1),
+
+            // --- ZONA DE LAVADO (Pared Norte, y = 5, x: 8..12) ---
+            new Slot("station_fregadero", "Fregadero Doble", 9, 5),
+            new Slot("station_procesador", "Procesador Culinario", 11, 5),
+
+            // --- ZONA DE PREPARACIÓN (Pared Norte, y = 5, x: 14..18) ---
+            new Slot("station_mesaamasado", "Mesa de Amasado", 14, 5),
+            new Slot("counter_prep", "Mesa de Preparación", 16, 5),
+
+            // --- ZONA DE ALMACENAMIENTO (Pared Norte, y = 5, x: 19..23) ---
+            new Slot("station_congelador", "Arcón Congelador", 18, 5),
+            new Slot("station_refrigerador", "Refrigerador Alto", 19, 5),
+            new Slot("station_molino", "Molino de Grano", 21, 5),
+            new Slot("station_microondas", "Microondas Gourmet", 22, 5)
         };
 
         public static readonly string[] StarterFurnitureIDs =

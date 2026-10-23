@@ -825,6 +825,10 @@ namespace VillaDelChef.Save
             VillaDelChef.Cooking.ApplianceWorkstation.PopulateSaveData(currentSaveData);
             VillaDelChef.Cooking.KitchenActor.PopulateCarrySaveData(currentSaveData);
 
+            // El reloj es la fuente canónica del tiempo de juego. Sincronizarlo justo
+            // antes de serializar evita que un guardado manual capture una hora vieja.
+            VillaDelChef.Managers.WorldClockManager.Instance?.SyncToSave();
+
             // Disparar evento OnSaveGame para que otros sistemas serialicen sus datos
             NotifySaveGame(currentSaveData);
 

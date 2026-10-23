@@ -6,6 +6,24 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 057 — Reubicación No Intrusiva de Misiones (Esquina y App Teléfono) y Modernización de Cocina Modular 16x6 Canónica (Reglas 12 y 13 en AGENTS.md, 100% Tests PASS)
+
+Fecha:
+2026-10-23
+
+Objetivo solicitado por el usuario:
+"el cuadro de misiion esta al medio deberia ir en una de la esquinas o implementada en el telefono porfavor y el orden de la cocina en el cual te adjunte el zip no fue implementado ni modernizada en si para que le heches una mirada /gravitas /plan /learn verifica todo porfavor y el zip que hace referencia a el diseño de la cocina porfavor":
+- Reubicar el modal de misiones central a la esquina superior derecha (`anchorMin/anchorMax/pivot: {1, 1}`, tamaño compacto `440x560` px) para erradicar cualquier bloqueo visual sobre el restaurante y cocina.
+- Desarrollar la aplicación dedicada "Misiones de la Villa" dentro del smartphone (`PhoneUIController.View.Misiones`, `PhoneUIController.Missions.cs`) con navegación por pestañas ("Todas", "En Curso", "Completadas", "Comerciantes"), barras de progreso en tiempo real, cobro de recompensas y audio feedback.
+- Modernizar la cocina completa de `02_Restaurant.unity` y los planos de construcción (`KitchenLayoutPlan.cs`) adoptando la distribución canónica modular 16x6 (`x: 8..23`, `y: 1..6`) de `Cocina_Ordenada_Propuesta.png` y `BasicPack V4`:
+  - Línea de fondo (`y = 1`, `worldY = -10.5`): Fregadero (8,1), Cocina (10,1), Parrilla (12,1), Horno a la Piedra (14,1), Horno Industrial (16,1), Freidora (18,1), Refrigerador (20,1) y Congelador (22,1).
+  - Pasillo central (`y = 2, 3, 4`): 100% despejado y transitable para la IA sin muebles ni bloqueadores.
+  - Tabique frontal (`y = 5..6`, `worldY = -6.5 / -5.5`): Mesa de Amasado (8,5), Mesón Prep (10,5), Mesón Microondas (12,5), Mostrador de Despacho (14,6), Procesador (19,5) y Molino (20,5).
+- Aplicar escala modular (`useKitchenModules: 1`, `kitchenModuleWidth`) a los 16 ScriptableObjects de muebles.
+- Incorporar Reglas 12 y 13 permanentemente en `AGENTS.md` bajo el protocolo `/learn`.
+- Crear suite de pruebas `QuestAndKitchenCanonEditModeTests` y certificar 100% de tests aprobados.
+
+============================================================
 AI SESSION 056 — Reparación de Iluminación Nocturna de Ventanas ("Cuadro Oscurecido"), Variantes 2400K Pixel Art y Protección Unlit (3 Tests Nuevos, 366/366 PASS, 0 Errores)
 
 Fecha:
@@ -5670,3 +5688,45 @@ El usuario solicitó:
 - **Regla 10 (Luces de Cocina)**: Cero interferencia en estaciones de cocina.
 - **Regla 11 (Nueva Regla AGENTS.md)**: Canon de tiendas, exclusión del botón redundante TIENDA y disposición limpia del HUD móvil documentados oficialmente.
 - **Compilación**: C# `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj` con **0 errores y 0 advertencias**.
+
+---
+
+---
+
+## AI SESSION 059 - Auditoría y Corrección del Orden del HUD, Widgets Auxiliares y Reloj Responsive
+**Fecha**: 2026-10-22
+**Agente**: OpenCode
+**Solicitud del Usuario**: *"verifica bugs porfavor y veo que en el juego ahi cosas que estan mal ordenanas en si puedes ayudarme con eso porfavor verifica"*
+**Estado**: PARCIALMENTE VERIFICADO (suite EditMode 370/370; revisión visual en Play Mode pendiente)
+
+### 1. Diagnóstico
+1. **Botón legado TIENDA**: la escena `02_Restaurant` conservaba un `MarketBtn` activo en serialización. El runtime lo ocultaba en `Start`, pero el generador de escena no creaba `QuestBtn` y seguía creando el botón redundante.
+2. **Dock móvil y pestaña del teléfono**: la reserva de 160 px del dock de acciones era menor que el ancho real de la pestaña del teléfono (215 px más márgenes), con riesgo de solape en pantallas angostas.
+3. **Widget de misión descentrado**: `QuestHUDTrackerUI` se instanciaba con un `RectTransform` de 100x100 en el centro del HUD; su tarjeta quedaba anclada respecto a ese rectángulo, no a la esquina superior izquierda.
+4. **Solape de widgets auxiliares con la barra superior**: la tarjeta de misión y las comandas comenzaban a 68-76 px, dentro de la barra móvil de 140 px, pudiendo tapar los botones de estado.
+5. **Reloj en pantallas angostas**: `LayoutClock` ignoraba el ancho calculado y se anclaba fijo a la derecha con 165 px, pudiendo superponerse al panel de monedas.
+6. **Prueba de layout silenciosamente omitida**: `PhoneShopAndHUDRefinementEditModeTests` buscaba métodos `ApplyDesktopLayout` / `ApplyStackedMobileLayout` inexistentes y además creaba el HUD sin `RectTransform`, por lo que no ejercitaba el layout real.
+
+### 2. Cambios Implementados
+- `HUDController.cs`: ocultamiento inmediato del `marketButton` legado en `Awake`; instalación de comandas y tracker antes de `RestaurantHUDPresentation.Configure`.
+- `RestaurantSceneSetupEditor.cs`: el HUD generado crea exactamente `BuildBtn`, `InvBtn` y `QuestBtn` en posiciones simétricas; ya no crea `MarketBtn`.
+- `RestaurantHUDPresentation.cs`: reserva de 250 px para la pestaña del teléfono; dock móvil con ancho seguro; reloj con posición y ancho calculados; layout responsive de widgets auxiliares debajo de la barra superior; hook determinista `ApplyLayoutForSize` para pruebas.
+- `QuestHUDTrackerUI.cs`: root a pantalla completa, tarjeta anclada arriba-izquierda y offset responsive.
+- `TableOrderNotesUI.cs`: posición responsive arriba-derecha debajo de la barra y ancho adaptable.
+- `DayNightClockUI.cs`: `EnsureLayoutIntegrity` respeta el layout responsive y no sobrescribe el reloj una vez configurado.
+- `02_Restaurant.unity`: `MarketBtn` serializado queda inactivo (`m_IsActive: 0`).
+- `PhoneShopAndHUDRefinementEditModeTests.cs`: HUD de prueba con `RectTransform`/`Canvas`, aserciones reales de orden de botones, limpieza de la pestaña del teléfono, widgets auxiliares y layout de escritorio.
+
+### 3. Evidencia de Verificación
+- `PhoneShopAndHUDRefinementEditModeTests`: **4/4 PASSED**.
+- `PhoneShopTests`: **8/8 PASSED**.
+- `PhoneCheckoutTransactionEditModeTests`: **8/8 PASSED**.
+- `DayNightLightingEditModeTests`: **25/25 PASSED**.
+- Suite EditMode completa: **370/370 PASSED, 0 failed, 0 skipped**.
+- Resultados en `C:\Users\seba5\AppData\Local\Temp\opencode\villa-qa\bug-hunt\` (XML/log de cada ejecución).
+
+### 4. Invariantes
+- Sin commits ni push: pendiente de autorización y revisión visual del usuario.
+- Sin cambios en assets gastronómicos blindados ni en arte aprobado.
+- Sin cambios en fórmulas de gameplay, cocción, paciencia o guardado.
+- La verificación visual en Play Mode de la disposición final sigue pendiente.

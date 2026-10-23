@@ -86,6 +86,14 @@ namespace VillaDelChef.Core
         public static event Action<QuestType, string, int> OnQuestProgressMade;
         public static void TriggerQuestProgressMade(QuestType type, string targetID, int amount) => OnQuestProgressMade?.Invoke(type, targetID, amount);
 
+        /// <summary>
+        /// Se dispara cuando una misión alcanza su objetivo y queda lista para que el
+        /// jugador reclame la recompensa desde el HUD o el teléfono. La recompensa
+        /// todavía no ha sido acreditada en este punto.
+        /// </summary>
+        public static event Action<QuestSO> OnQuestReadyToClaim;
+        public static void TriggerQuestReadyToClaim(QuestSO quest) => OnQuestReadyToClaim?.Invoke(quest);
+
         // Expansions
         public static event Action<ExpansionSO> OnExpansionUnlocked;
         public static void TriggerExpansionUnlocked(ExpansionSO expansion) => OnExpansionUnlocked?.Invoke(expansion);

@@ -462,6 +462,17 @@ namespace VillaDelChef.Managers
             }
         }
 
+        /// <summary>
+        /// Una misión está lista para reclamar cuando alcanzó su objetivo pero
+        /// todavía no fue cerrada. La recompensa se acredita únicamente al reclamar.
+        /// </summary>
+        public bool IsReadyToClaim(ActiveQuest q)
+        {
+            if (q == null || q.questData == null || q.isCompleted) return false;
+            int required = Mathf.Max(1, q.questData.requiredAmount);
+            return q.currentProgress >= required;
+        }
+
         private void HandleQuestProgress(QuestType type, string targetID, int amount)
         {
             foreach (var q in activeQuests)
@@ -472,18 +483,25 @@ namespace VillaDelChef.Managers
                 {
                     if (string.IsNullOrEmpty(q.questData.targetID) || q.questData.targetID == targetID)
                     {
+                        bool wasReady = IsReadyToClaim(q);
+                        int required = Mathf.Max(1, q.questData.requiredAmount);
+
                         if (type == QuestType.ReachRecipeStars || type == QuestType.ReachTotalMasteryStars)
                         {
                             q.currentProgress = Mathf.Max(q.currentProgress, amount);
                         }
                         else
                         {
-                            q.currentProgress += amount;
+                            q.currentProgress = Mathf.Min(q.currentProgress + amount, required);
                         }
 
-                        if (q.currentProgress >= q.questData.requiredAmount)
+                        // El cierre y la recompensa son explícitos: el jugador debe
+                        // reclamar desde el HUD o el teléfono. Así una misión nunca
+                        // entrega su recompensa dos veces ni queda "completada" sin
+                        // que el jugador vea el cobro.
+                        if (!wasReady && IsReadyToClaim(q))
                         {
-                            CompleteQuest(q);
+                            GameEvents.TriggerQuestReadyToClaim(q.questData);
                         }
                     }
                 }
@@ -492,10 +510,20 @@ namespace VillaDelChef.Managers
             SyncToSave();
         }
 
-        private void CompleteQuest(ActiveQuest q)
+        public void CompleteQuest(QuestSO questSO)
         {
+            if (questSO == null) return;
+            var aq = activeQuests.Find(q => q.questData == questSO);
+            if (aq != null) CompleteQuest(aq);
+        }
+
+        public void CompleteQuest(ActiveQuest q)
+        {
+            if (q == null || q.questData == null || q.isCompleted) return;
+            if (!IsReadyToClaim(q)) return;
+
             q.isCompleted = true;
-            q.currentProgress = q.questData.requiredAmount;
+            q.currentProgress = Mathf.Max(1, q.questData.requiredAmount);
 
             // Apply merchant relationship changes (saturado 0-10, con evento para UI)
             if (!string.IsNullOrEmpty(q.merchantID) && q.relationshipChange != 0)
@@ -564,6 +592,10 @@ namespace VillaDelChef.Managers
             {
                 GameEvents.TriggerMerchantMissionCompleted(q.merchantID, q.questData.questID);
             }
+
+            // Persistir el cobro de inmediato. Si el jugador cierra el juego justo
+            // después de reclamar, la recompensa no debe volver a estar disponible.
+            SyncToSave();
         }
 
         private void SyncToSave()

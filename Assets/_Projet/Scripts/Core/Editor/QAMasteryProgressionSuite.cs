@@ -593,13 +593,21 @@ namespace VillaDelChef.Core.Editor
 
             int startCoins = eco.Coins;
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
-            int afterFirst = eco.Coins;
-            // Segunda llamada con la misión ya completada
-            GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
-            int afterSecond = eco.Coins;
+            int afterProgress = eco.Coins;
 
-            Assert(q.isCompleted && afterFirst == startCoins + 100 && afterSecond == afterFirst,
-                "T25", "Misión entrega su recompensa exactamente una vez sin duplicación ante eventos posteriores.");
+            Assert(!q.isCompleted, "T25", "Alcanzar el objetivo deja la misión lista para reclamar, no la cierra automáticamente.");
+            Assert(afterProgress == startCoins, "T25", "La recompensa no se acredita antes de que el jugador reclame.");
+
+            qm.CompleteQuest(q);
+            int afterClaim = eco.Coins;
+
+            // Eventos posteriores no deben volver a premiar una misión ya cobrada.
+            GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
+            int afterSecondEvent = eco.Coins;
+
+            Assert(q.isCompleted, "T25", "La misión queda completada al reclamar.");
+            Assert(afterClaim == startCoins + 100, "T25", "El cobro acredita la recompensa exactamente una vez.");
+            Assert(afterSecondEvent == afterClaim, "T25", "Eventos posteriores no duplican la recompensa.");
         }
 
         private static void Test_T26_SaveAndRestore(RecipeMasteryManager mgr)

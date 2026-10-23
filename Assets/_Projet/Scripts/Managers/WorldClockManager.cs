@@ -263,21 +263,57 @@ namespace VillaDelChef.Managers
 
         private void LoadClockFromSave()
         {
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            if (SaveManager.Instance == null || SaveManager.Instance.CurrentSave == null) return;
+
+            var save = SaveManager.Instance.CurrentSave;
+
+            // El día canónico es gameDay; currentDay se conserva por compatibilidad
+            // con sistemas narrativos y de temporadas que aún lo consultan.
+            int savedDay = save.gameDay > 0
+                ? save.gameDay
+                : (save.currentDay > 0 ? save.currentDay : 1);
+
+            // 00:00 es una hora válida. Solo las partidas antiguas que no tienen
+            // worldClockInitialized pueden haber quedado en 0 por un campo ausente.
+            int minutes = save.gameTimeMinutes;
+            if (!save.worldClockInitialized && minutes == 0)
             {
-                var save = SaveManager.Instance.CurrentSave;
-                // Si la partida es nueva o el valor quedó en 0 por deserialización de campo ausente, iniciar a las 09:00 AM (pleno día soleado)
-                if (save.gameTimeMinutes <= 0)
-                {
-                    save.gameTimeMinutes = 540; // 09:00 AM
-                }
-                currentMinutesOfDay = Mathf.Clamp(save.gameTimeMinutes, 0, 1439);
-                currentDay = Mathf.Max(1, save.gameDay);
-                if (save.dailyMenuSpecialRecipeIDs != null && save.dailyMenuSpecialRecipeIDs.Count > 0)
-                {
-                    dailyMenuSpecials = new List<string>(save.dailyMenuSpecialRecipeIDs);
-                }
+                minutes = DeriveLegacyMinutes(save, savedDay);
             }
+            else if (minutes < 0 || minutes >= 1440)
+            {
+                minutes = DeriveLegacyMinutes(save, savedDay);
+            }
+
+            currentMinutesOfDay = Mathf.Clamp(minutes, 0, 1439);
+            currentDay = Mathf.Max(1, savedDay);
+
+            if (save.dailyMenuSpecialRecipeIDs != null && save.dailyMenuSpecialRecipeIDs.Count > 0)
+            {
+                dailyMenuSpecials = new List<string>(save.dailyMenuSpecialRecipeIDs);
+            }
+
+            // Migración en memoria: a partir de ahora el reloj ya tiene un valor
+            // explícito y una partida guardada a medianoche se restaurará como 00:00.
+            save.worldClockInitialized = true;
+            SyncToSave();
+        }
+
+        /// <summary>
+        /// Recupera una hora aproximada de partidas anteriores al reloj canónico.
+        /// dayTimeSeconds representa segundos reales dentro de un día de 15 minutos
+        /// (900 s); si no hay información suficiente se usa 09:00 como valor seguro.
+        /// </summary>
+        private static int DeriveLegacyMinutes(SaveData save, int savedDay)
+        {
+            if (save != null && save.dayTimeSeconds > 0f)
+            {
+                float normalized = Mathf.Repeat(save.dayTimeSeconds / 900f, 1f);
+                int derived = Mathf.RoundToInt(normalized * 1440f) % 1440;
+                if (derived > 0 || savedDay > 1) return derived;
+            }
+
+            return 540; // 09:00 AM
         }
 
         public void SyncToSave()
@@ -287,6 +323,11 @@ namespace VillaDelChef.Managers
                 var save = SaveManager.Instance.CurrentSave;
                 save.gameTimeMinutes = currentMinutesOfDay;
                 save.gameDay = currentDay;
+                // Mantener los campos legacy sincronizados para temporadas, narrativa
+                // y cualquier sistema que todavía lea currentDay/dayTimeSeconds.
+                save.currentDay = currentDay;
+                save.dayTimeSeconds = (currentMinutesOfDay / 1440f) * 900f;
+                save.worldClockInitialized = true;
                 save.dailyMenuSpecialRecipeIDs = new List<string>(dailyMenuSpecials);
                 SaveManager.Instance.MarkDirty();
             }

@@ -71,12 +71,14 @@ namespace VillaDelChef.UI
 
             GameEvents.OnQuestProgressMade += HandleQuestProgressMade;
             GameEvents.OnQuestCompleted += HandleQuestCompleted;
+            GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
         }
 
         private void OnDestroy()
         {
             GameEvents.OnQuestProgressMade -= HandleQuestProgressMade;
             GameEvents.OnQuestCompleted -= HandleQuestCompleted;
+            GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
             if (_instance == this) _instance = null;
         }
 
@@ -89,6 +91,14 @@ namespace VillaDelChef.UI
         }
 
         private void HandleQuestCompleted(QuestSO quest)
+        {
+            if (IsOpen())
+            {
+                RefreshQuests();
+            }
+        }
+
+        private void HandleQuestReadyToClaim(QuestSO quest)
         {
             if (IsOpen())
             {
@@ -187,8 +197,8 @@ namespace VillaDelChef.UI
                     tRt.anchorMin = new Vector2(0.5f, 1f);
                     tRt.anchorMax = new Vector2(0.5f, 1f);
                     tRt.pivot = new Vector2(0.5f, 1f);
-                    tRt.sizeDelta = new Vector2(500f, 44f);
-                    tRt.anchoredPosition = new Vector2(0f, -36f);
+                    tRt.sizeDelta = new Vector2(360f, 44f);
+                    tRt.anchoredPosition = new Vector2(-18f, -36f);
                 }
                 Text titleText = titleTr.GetComponent<Text>();
                 if (titleText != null)
@@ -221,6 +231,7 @@ namespace VillaDelChef.UI
                 emRt.anchorMin = new Vector2(0.5f, 0.5f);
                 emRt.anchorMax = new Vector2(0.5f, 0.5f);
                 emRt.pivot = new Vector2(0.5f, 0.5f);
+                emRt.sizeDelta = new Vector2(360f, 80f);
                 emRt.anchoredPosition = Vector2.zero;
                 emptyMessageText.alignment = TextAnchor.MiddleCenter;
             }
@@ -289,17 +300,22 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(questListContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(620, 124);
+            rt.sizeDelta = new Vector2(380, 132);
 
+            bool readyToClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(aq);
             Image bg = cardGO.AddComponent<Image>();
-            bg.color = aq.isCompleted ? new Color(0.15f, 0.28f, 0.20f, 0.95f) : new Color(0.18f, 0.20f, 0.26f, 0.95f);
+            bg.color = aq.isCompleted
+                ? new Color(0.15f, 0.28f, 0.20f, 0.95f)
+                : readyToClaim
+                    ? new Color(0.30f, 0.24f, 0.10f, 0.97f)
+                    : new Color(0.18f, 0.20f, 0.26f, 0.95f);
 
             // Icon
             GameObject iconGO = new GameObject("Icon");
             iconGO.transform.SetParent(cardGO.transform, false);
             RectTransform iconRT = iconGO.AddComponent<RectTransform>();
-            iconRT.sizeDelta = new Vector2(60, 60);
-            iconRT.anchoredPosition = new Vector2(-260f, 0f);
+            iconRT.sizeDelta = new Vector2(48, 48);
+            iconRT.anchoredPosition = new Vector2(-155f, 0f);
             Image iconImg = iconGO.AddComponent<Image>();
             if (aq.questData.icon != null) iconImg.sprite = aq.questData.icon;
 
@@ -307,21 +323,24 @@ namespace VillaDelChef.UI
             GameObject titleGO = new GameObject("Title");
             titleGO.transform.SetParent(cardGO.transform, false);
             RectTransform titleRT = titleGO.AddComponent<RectTransform>();
-            titleRT.sizeDelta = new Vector2(400, 30);
-            titleRT.anchoredPosition = new Vector2(-30f, 38f);
+            titleRT.sizeDelta = new Vector2(190, 28);
+            titleRT.anchoredPosition = new Vector2(-20f, 40f);
             Text titleText = titleGO.AddComponent<Text>();
             titleText.text = aq.questData.title;
-            Color titleColor = aq.isCompleted ? new Color(0.4f, 1f, 0.4f) : Color.white;
-            UIFontHelper.ApplyCozyStyle(titleText, 18, titleColor, true);
+            Color titleColor = aq.isCompleted
+                ? new Color(0.4f, 1f, 0.4f)
+                : readyToClaim ? new Color(1f, 0.82f, 0.28f) : Color.white;
+            UIFontHelper.ApplyCozyStyle(titleText, 16, titleColor, true);
             titleText.alignment = TextAnchor.MiddleLeft;
+            titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
             titleText.raycastTarget = false;
 
             // Description & Reward
             GameObject descGO = new GameObject("Description");
             descGO.transform.SetParent(cardGO.transform, false);
             RectTransform descRT = descGO.AddComponent<RectTransform>();
-            descRT.sizeDelta = new Vector2(400, 62);
-            descRT.anchoredPosition = new Vector2(-30f, -18f);
+            descRT.sizeDelta = new Vector2(280, 58);
+            descRT.anchoredPosition = new Vector2(10f, -20f);
             Text descText = descGO.AddComponent<Text>();
             string merchantLine = "";
             if (!string.IsNullOrEmpty(aq.questData.merchantID) && QuestManager.Instance != null)
@@ -331,22 +350,24 @@ namespace VillaDelChef.UI
                 merchantLine = $"\n<color=#9FD8FF>{merchantName} · Relación +{aq.relationshipChange} · Historia {chapter}/3</color>";
             }
             descText.text = $"{aq.questData.description}{merchantLine}\n<color=#FFD700>Recompensa: +{Economy.ChileanCurrency.Format(aq.questData.rewardCoins)}  +{aq.questData.rewardXP} XP</color>";
-            UIFontHelper.ApplyCozyStyle(descText, 13, new Color(0.85f, 0.85f, 0.9f), true);
-            descText.alignment = TextAnchor.MiddleLeft;
+            UIFontHelper.ApplyCozyStyle(descText, 12, new Color(0.85f, 0.85f, 0.9f), true);
+            descText.alignment = TextAnchor.UpperLeft;
             descText.supportRichText = true;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            descText.verticalOverflow = VerticalWrapMode.Overflow;
+            descText.verticalOverflow = VerticalWrapMode.Truncate;
             descText.raycastTarget = false;
 
             // Progress / Status Badge
             GameObject statusGO = new GameObject("StatusBadge");
             statusGO.transform.SetParent(cardGO.transform, false);
             RectTransform statusRT = statusGO.AddComponent<RectTransform>();
-            statusRT.sizeDelta = new Vector2(120, 35);
-            statusRT.anchoredPosition = new Vector2(230f, 0f);
+            statusRT.sizeDelta = new Vector2(86, 28);
+            statusRT.anchoredPosition = new Vector2(132f, 40f);
 
             Image statusBg = statusGO.AddComponent<Image>();
-            statusBg.color = aq.isCompleted ? new Color(0.2f, 0.7f, 0.3f) : new Color(0.25f, 0.45f, 0.75f);
+            statusBg.color = aq.isCompleted
+                ? new Color(0.2f, 0.7f, 0.3f)
+                : readyToClaim ? new Color(0.86f, 0.56f, 0.10f) : new Color(0.25f, 0.45f, 0.75f);
 
             GameObject statusTextGO = new GameObject("Text");
             statusTextGO.transform.SetParent(statusGO.transform, false);
@@ -356,10 +377,26 @@ namespace VillaDelChef.UI
             stRT.offsetMin = Vector2.zero;
             stRT.offsetMax = Vector2.zero;
             Text stText = statusTextGO.AddComponent<Text>();
-            stText.text = aq.isCompleted ? "¡LISTA!" : $"{aq.currentProgress}/{aq.questData.requiredAmount}";
-            UIFontHelper.ApplyCozyStyle(stText, 16, Color.white, true);
+            stText.text = aq.isCompleted
+                ? "HECHA"
+                : readyToClaim ? "COBRAR" : $"{aq.currentProgress}/{aq.questData.requiredAmount}";
+            UIFontHelper.ApplyCozyStyle(stText, 13, Color.white, true);
             stText.alignment = TextAnchor.MiddleCenter;
             stText.raycastTarget = false;
+
+            if (readyToClaim)
+            {
+                Button claimButton = cardGO.AddComponent<Button>();
+                claimButton.targetGraphic = bg;
+                claimButton.onClick.AddListener(() =>
+                {
+                    QuestManager.Instance?.CompleteQuest(aq);
+                    AudioManager.Instance?.PlayCoin();
+                    FloatingTextManager.Instance?.ShowGold(aq.questData.rewardCoins, Vector3.zero);
+                    RefreshQuests();
+                });
+                UIFontHelper.SetupButton(claimButton, 1.02f, 0.97f);
+            }
         }
 
         /// <summary>

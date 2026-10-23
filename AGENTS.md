@@ -105,6 +105,17 @@
     - **Disposición Limpia del HUD Móvil**:
       - El dock de acciones del restaurante cuenta estrictamente con 3 botones esenciales: `CONSTRUIR`, `INVENTARIO` y `MISIONES`.
       - En vista apilada móvil, los 3 botones se ordenan en una única fila horizontal inferior de 56 px, liberando completamente el espacio superior y garantizando que la pestaña cápsula de acceso al teléfono (`phoneTab` en la esquina inferior derecha) jamás quede obstruida ni solapada.
+12. **Canon de Interfaz de Misiones: Prohibición de Modales Centrales Intrusivos y Doble Canal Esquina/Teléfono [R14] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: Queda estrictamente prohibido colocar modales o ventanas de misiones (`QuestModal`, etc.) anclados en el centro absoluto de la pantalla (`anchorMin = anchorMax = 0.5`) que tapen u ocluyan la vista del restaurante, la cocina o los comensales.
+    - **Arquitectura de Doble Canal para Misiones**:
+      1. *Canal Flotante de Esquina (HUD)*: Toda interfaz de seguimiento o consulta rápida en el HUD (`QuestHUDTrackerUI`, `QuestModal` compacto) debe estar anclada a la esquina superior (esquina superior derecha, `anchorMin = anchorMax = 1.0`, `pivot = 1.0, 1.0`, `sizeDelta = 440x560`), ocupando un ancho compacto con marco rústico y botón de cierre accesible.
+      2. *Canal Integral Digital en el Smartphone (`PhoneUIController.ShowMissions`)*: El acceso completo, consulta detallada por categorías ("En Curso", "Completadas", "Comerciantes") y cobro de recompensas (oro y reputación) se realiza a través de la app dedicada **Misiones** dentro del smartphone, accesible desde el icono de aplicaciones del teléfono o al pulsar el botón "MISIONES" del dock de acciones.
+13. **Arquitectura Modular Canónica de Cocina 16x6 y Pasillo Central Despejado [R15] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: El orden de la cocina en `02_Restaurant.unity` y en los planos de colocación (`KitchenLayoutPlan.cs`) debe respetar estrictamente el diseño modular de 16×6 casillas (`x: 8..23`, `y: 1..6`) definido en `Cocina_Ordenada_Propuesta.png` y en el paquete `BasicPack V4`:
+      - *Línea Caliente y Lavado de Fondo (y = 1)*: Todo equipo pesado de cocción, lavado y frío se ubica alineado contra la pared norte: Fregadero (8,1) [2x1], Cocina (10,1) [2x1], Parrilla (12,1) [2x1], Horno a la Piedra (14,1) [2x1], Horno Industrial (16,1) [2x1], Freidora (18,1) [1x1], Refrigerador (20,1) [2x1] y Congelador (22,1) [1x1].
+      - *Corredor Central Libre de 3 Casillas (y = 2, 3, 4)*: Queda terminantemente prohibido colocar electrodomésticos, muebles o recipientes en las filas centrales `y = 2`, `y = 3` o `y = 4`. Este pasillo debe permanecer 100% transitable para la IA del Chef y su Ayudante.
+      - *Línea Frontal de Preparación y Pase (y = 5..6)*: Mostrador de entrega al comedor (`DeliveryCounter`) centrado en `(14, 6)` [3×1], flanqueado por la Mesa de Amasado en `(8, 5)` [2×1], Mesones de trabajo de 2 plazas para pequeños electrodomésticos (batidora, juguera, microondas, tostadora, cafetera, hervidor) y estaciones de elaboración (procesador, molino, prensa, marmita) en `y = 5`.
+      - *Escala Modular y Presentación Coherente*: Todos los módulos de cocina deben incorporar `KitchenFurniturePresentation` con `useKitchenModules = true`, garantizando proporciones armoniosas (altura máxima 1.55 casillas, refrigerador 2.3 casillas) sin desbordar su huella en casillas ni tapar la interfaz.
 
 ---
 

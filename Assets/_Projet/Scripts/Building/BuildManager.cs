@@ -1194,24 +1194,29 @@ namespace VillaDelChef.Building
                 if (otherCraft.SurfaceHost == null && !keep.Contains(otherCraft)) RemoveLayoutObject(otherCraft);
             }
 
-            PlaceStarterObject(sink, "station_fregadero", new Vector2Int(8, 1), 0);
-            PlaceStarterObject(stove, "stove_01", new Vector2Int(10, 1), 0);
+            // --- ZONA DE COCCIÓN (Pared Sur, y = 1, x: 8..17) ---
+            PlaceStarterObject(stove, "stove_01", new Vector2Int(9, 1), 0);
+            PlaceStarterObject(null, "station_freidora", new Vector2Int(11, 1), 0);
             PlaceStarterObject(grill, "grill_01", new Vector2Int(12, 1), 0);
-            PlaceStarterObject(oven, "station_horno", new Vector2Int(14, 1), 0);
-            PlaceStarterObject(null, "station_horno_industrial", new Vector2Int(16, 1), 0);
-            PlaceStarterObject(null, "station_freidora", new Vector2Int(18, 1), 0);
-            PlaceStarterObject(fridge, "station_refrigerador", new Vector2Int(20, 1), 0);
-            PlaceStarterObject(null, "station_congelador", new Vector2Int(22, 1), 0);
+            PlaceStarterObject(null, "station_horno_industrial", new Vector2Int(15, 1), 0);
+            PlaceStarterObject(oven, "station_horno", new Vector2Int(17, 1), 0);
 
-            PlaceStarterObject(dough, "station_mesaamasado", new Vector2Int(8, 5), 0);
-            CreateStarterWorktop(new Vector2Int(10, 5), new[] { "station_batidora", "station_juguera" });
-            CreateStarterWorktop(new Vector2Int(12, 5), new[] { "station_microondas" });
-            PlaceStarterObject(counter, "counter_delivery", new Vector2Int(14, 6), 0);
-            CreateStarterWorktop(new Vector2Int(17, 5), new[] { "station_tostadora", "station_cafetera" });
-            PlaceStarterObject(proc, "station_procesador", new Vector2Int(19, 5), 0);
-            PlaceStarterObject(mill, "station_molino", new Vector2Int(20, 5), 0);
-            PlaceStarterObject(null, "station_prensalactea", new Vector2Int(21, 5), 0);
-            PlaceStarterObject(null, "station_marmitadulce", new Vector2Int(22, 5), 0);
+            // --- ZONA DE EMPLATADO / DESPACHO (Pared Sur, y = 1, x: 18..23) ---
+            PlaceStarterObject(counter, "counter_delivery", new Vector2Int(20, 1), 0);
+
+            // --- ZONA DE LAVADO (Pared Norte, y = 5, x: 8..12) ---
+            PlaceStarterObject(sink, "station_fregadero", new Vector2Int(9, 5), 0);
+            PlaceStarterObject(proc, "station_procesador", new Vector2Int(11, 5), 0);
+
+            // --- ZONA DE PREPARACIÓN (Pared Norte, y = 5, x: 14..18) ---
+            PlaceStarterObject(dough, "station_mesaamasado", new Vector2Int(14, 5), 0);
+            PlaceStarterObject(null, "counter_prep", new Vector2Int(16, 5), 0);
+
+            // --- ZONA DE ALMACENAMIENTO (Pared Norte, y = 5, x: 19..23) ---
+            PlaceStarterObject(null, "station_congelador", new Vector2Int(18, 5), 0);
+            PlaceStarterObject(fridge, "station_refrigerador", new Vector2Int(19, 5), 0);
+            PlaceStarterObject(mill, "station_molino", new Vector2Int(21, 5), 0);
+            PlaceStarterObject(null, "station_microondas", new Vector2Int(22, 5), 0);
 
             foreach (var obj in activeFurniture)
                 if (obj != null) KitchenFurniturePresentation.Ensure(obj);
