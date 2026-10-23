@@ -372,7 +372,9 @@ namespace VillaDelChef.Cooking
             cookingFoodVisualGO.transform.position = pos;
             var sr = cookingFoodVisualGO.AddComponent<SpriteRenderer>();
             sr.sprite = recipe.cookingPhaseSprite != null ? recipe.cookingPhaseSprite : recipe.icon;
-            sr.sortingOrder = 9;
+            // La comida debe renderizarse por encima del cuerpo de la estación
+            var bodyRenderer = GetComponent<SpriteRenderer>();
+            sr.sortingOrder = (bodyRenderer != null ? bodyRenderer.sortingOrder : 9) + 1;
             var motion = cookingFoodVisualGO.AddComponent<FoodMotionAnimator>();
             Vector3 servingScale = DishInstance.ServingLocalScale(sr.sprite, cookingFoodVisualGO.transform.parent);
             cookingFoodVisualGO.transform.localScale = servingScale;

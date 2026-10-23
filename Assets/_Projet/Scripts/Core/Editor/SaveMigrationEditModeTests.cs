@@ -555,6 +555,50 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(File.Exists(tempPath), "El guardado fallido no debe dejar el archivo .tmp huérfano.");
         }
 
+        [Test]
+        public void T17_ChapterSentinels_JsonRoundTripPreservesLegitimateZeroAndFalseValues()
+        {
+            SaveData source = CreateRichSave(SaveManager.CURRENT_SAVE_VERSION, 321);
+            source.totalMisionesCompletadas = 0;
+            source.progresoGeneral = 0f;
+            source.estacionActual = 0;
+            source.ch15Unlocked = true;
+            source.usarCompresion = false;
+
+            SaveData loaded = JsonUtility.FromJson<SaveData>(ToJson(source));
+
+            Assert.IsNotNull(loaded);
+            Assert.AreEqual(0, loaded.totalMisionesCompletadas);
+            Assert.AreEqual(0f, loaded.progresoGeneral);
+            Assert.AreEqual(0, loaded.estacionActual);
+            Assert.IsTrue(loaded.ch15Unlocked);
+            Assert.IsFalse(loaded.usarCompresion,
+                "false es una preferencia válida en v16 y no debe confundirse con un campo ausente.");
+        }
+
+        [Test]
+        public void T18_LegacyV15WithoutNullableChapterFields_MigratesCompressionDefault()
+        {
+            File.WriteAllText(
+                savePath,
+                "{\"saveVersion\":15,\"coins\":654,\"level\":2}",
+                new System.Text.UTF8Encoding(false));
+
+            manager.LoadOrCreateData();
+            SaveData loaded = manager.CurrentSave;
+
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, loaded.saveVersion);
+            Assert.AreEqual(654, loaded.coins);
+            Assert.IsTrue(loaded.usarCompresion,
+                "Las partidas anteriores a v16 usaban compresión activada por defecto.");
+            Assert.IsNotNull(loaded.historialGuardados);
+            Assert.IsNotNull(loaded.listaMisiones);
+
+            SaveData persisted = ReadSave();
+            Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, persisted.saveVersion);
+            Assert.IsTrue(persisted.usarCompresion);
+        }
+
         // ------------------------------------------------------------------
         // Helpers
         // ------------------------------------------------------------------
@@ -795,7 +839,9 @@ namespace VillaDelChef.EditorTests
                 suite.T13_SaveSchema_DoesNotPersistRuntimeServiceTickets,
                 suite.T14_LegacySave_AdoptsStarterLayoutAndPreservesCustomFurnitureAndJobs,
                 suite.T15_LoadListenerFailure_DoesNotFallbackOrBlockOtherListeners,
-                suite.T16_SaveListenerFailure_DoesNotAbortSaveOrLeaveTempFile
+                suite.T16_SaveListenerFailure_DoesNotAbortSaveOrLeaveTempFile,
+                suite.T17_ChapterSentinels_JsonRoundTripPreservesLegitimateZeroAndFalseValues,
+                suite.T18_LegacyV15WithoutNullableChapterFields_MigratesCompressionDefault
             };
 
             for (int i = 0; i < tests.Length; i++)

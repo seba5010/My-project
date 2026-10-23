@@ -55,11 +55,11 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                reputacionEstrellas = save.reputacionEstrellas ?? 1;
-                reputacionPuntos = save.reputacionPuntos ?? 0;
-                totalClientesServidos = save.totalClientesServidos ?? 0;
-                totalPropinas = save.totalPropinas ?? 0;
-                ch07Unlocked = save.ch07Unlocked ?? false;
+                reputacionEstrellas = save.reputacionEstrellas >= 0 ? save.reputacionEstrellas : 1;
+                reputacionPuntos = save.reputacionPuntos >= 0 ? save.reputacionPuntos : 0;
+                totalClientesServidos = save.totalClientesServidos >= 0 ? save.totalClientesServidos : 0;
+                totalPropinas = save.totalPropinas >= 0 ? save.totalPropinas : 0;
+                ch07Unlocked = save.ch07Unlocked;
                 calificacionesCliente = save.calificacionesCliente ?? new List<int>();
             }
 

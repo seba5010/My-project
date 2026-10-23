@@ -47,10 +47,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalMisionesCompletadas = save.totalMisionesCompletadas ?? 0;
-                totalMisionesActivas = save.totalMisionesActivas ?? 0;
+                totalMisionesCompletadas = save.totalMisionesCompletadas >= 0 ? save.totalMisionesCompletadas : 0;
+                totalMisionesActivas = save.totalMisionesActivas >= 0 ? save.totalMisionesActivas : 0;
                 listaMisiones = save.listaMisiones ?? new List<MissionSO>();
-                ch13Unlocked = save.ch13Unlocked ?? false;
+                ch13Unlocked = save.ch13Unlocked;
             }
 
             // Registrar eventos

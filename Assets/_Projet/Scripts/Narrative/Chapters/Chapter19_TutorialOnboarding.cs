@@ -70,11 +70,11 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalTutorialesCompletados = save.totalTutorialesCompletados ?? 0;
-                tutorialActualIndex = save.tutorialActualIndex ?? 0;
+                totalTutorialesCompletados = save.totalTutorialesCompletados >= 0 ? save.totalTutorialesCompletados : 0;
+                tutorialActualIndex = save.tutorialActualIndex >= 0 ? save.tutorialActualIndex : 0;
                 pasosTutorialActual = save.pasosTutorialActual ?? new List<PasoTutorial>();
                 historialTutoriales = save.historialTutoriales ?? new List<string>();
-                ch19Unlocked = save.ch19Unlocked ?? false;
+                ch19Unlocked = save.ch19Unlocked;
             }
 
             // Si no hay pasos, inicializar tutorial por defecto

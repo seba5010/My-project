@@ -57,12 +57,12 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                nivelActual = save.nivelActual ?? 1;
-                experienciaActual = save.experienciaActual ?? 0;
-                experienciaSiguienteNivel = save.experienciaSiguienteNivel ?? 100;
-                totalNivelesCompletados = save.totalNivelesCompletados ?? 0;
-                totalPlatosCampaña = save.totalPlatosCampaña ?? 0;
-                campañaCompletada = save.campañaCompletada ?? false;
+                nivelActual = save.nivelActual >= 0 ? save.nivelActual : 1;
+                experienciaActual = save.experienciaActual >= 0 ? save.experienciaActual : 0;
+                experienciaSiguienteNivel = save.experienciaSiguienteNivel >= 0 ? save.experienciaSiguienteNivel : 100;
+                totalNivelesCompletados = save.totalNivelesCompletados >= 0 ? save.totalNivelesCompletados : 0;
+                totalPlatosCampaña = save.totalPlatosCampaña >= 0 ? save.totalPlatosCampaña : 0;
+                campañaCompletada = save.campañaCompletada;
                 hitosDesbloqueados = save.hitosDesbloqueados ?? new List<string>();
             }
 

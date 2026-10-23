@@ -54,11 +54,11 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalMueblesColocados = save.totalMueblesColocados ?? 0;
-                totalColocacionesFallidas = save.totalColocacionesFallidas ?? 0;
+                totalMueblesColocados = save.totalMueblesColocados >= 0 ? save.totalMueblesColocados : 0;
+                totalColocacionesFallidas = save.totalColocacionesFallidas >= 0 ? save.totalColocacionesFallidas : 0;
                 ocupacionGrilla = save.ocupacionGrilla ?? new Dictionary<string, bool>();
                 historialColocaciones = save.historialColocaciones ?? new List<HistorialColocacion>();
-                ch20Unlocked = save.ch20Unlocked ?? false;
+                ch20Unlocked = save.ch20Unlocked;
             }
 
             // Inicializar ocupación de grilla si está vacía

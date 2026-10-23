@@ -61,12 +61,12 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalPlatosServidos = save.totalPlatosServidos ?? 0;
-                recetasMaestria5Estrellas = save.recetasMaestria5Estrellas ?? 0;
-                clientesUnicosAtendidos = save.clientesUnicosAtendidos ?? 0;
-                ch05Unlocked = save.ch05Unlocked ?? false;
+                totalPlatosServidos = save.totalPlatosServidos >= 0 ? save.totalPlatosServidos : 0;
+                recetasMaestria5Estrellas = save.recetasMaestria5Estrellas >= 0 ? save.recetasMaestria5Estrellas : 0;
+                clientesUnicosAtendidos = save.clientesUnicosAtendidos >= 0 ? save.clientesUnicosAtendidos : 0;
+                ch05Unlocked = save.ch05Unlocked;
                 historialServicios = save.historialServicios ?? new List<ServicioHistorial>();
-                ultimoDiaRegistro = save.ultimoDiaRegistro ?? 0;
+                ultimoDiaRegistro = save.ultimoDiaRegistro >= 0 ? save.ultimoDiaRegistro : 0;
             }
 
             // Registrar eventos

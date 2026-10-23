@@ -51,10 +51,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                campañaGlobalCompletada = save.campañaGlobalCompletada ?? false;
-                capitulosDesbloqueados = save.capitulosDesbloqueados ?? 0;
-                estrellasFinales = save.estrellasFinales ?? 0;
-                puntuacionFinalTotal = save.puntuacionFinalTotal ?? 0;
+                campañaGlobalCompletada = save.campañaGlobalCompletada;
+                capitulosDesbloqueados = save.capitulosDesbloqueados >= 0 ? save.capitulosDesbloqueados : 0;
+                estrellasFinales = save.estrellasFinales >= 0 ? save.estrellasFinales : 0;
+                puntuacionFinalTotal = save.puntuacionFinalTotal >= 0 ? save.puntuacionFinalTotal : 0;
                 finalesPosibles = save.finalesPosibles ?? new List<string>();
             }
 
@@ -146,9 +146,9 @@ namespace VillaDelChef.Narrative
             else
             {
                 var save = SaveManager.Instance?.CurrentSave;
-                if (save != null && save.calificacionPromedio.HasValue)
+                if (save != null && save.calificacionPromedio >= 0f)
                 {
-                    reputacionEstrellas = save.calificacionPromedio.Value;
+                    reputacionEstrellas = save.calificacionPromedio;
                 }
             }
             puntuacion += Mathf.RoundToInt(30f * Mathf.Clamp(reputacionEstrellas, 1f, 5f) / 5f);

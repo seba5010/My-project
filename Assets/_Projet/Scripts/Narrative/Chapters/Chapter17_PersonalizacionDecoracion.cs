@@ -59,11 +59,11 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalElementosDecoracion = save.totalElementosDecoracion ?? 0;
+                totalElementosDecoracion = save.totalElementosDecoracion >= 0 ? save.totalElementosDecoracion : 0;
                 elementosPorCategoria = save.elementosPorCategoria ?? new Dictionary<string, int>();
                 categoriasDecoracion = save.categoriasDecoracion ?? new List<string>();
                 historialElementos = save.historialElementos ?? new List<HistorialElemento>();
-                ch17Unlocked = save.ch17Unlocked ?? false;
+                ch17Unlocked = save.ch17Unlocked;
             }
 
             // Inicializar categorías si están vacías

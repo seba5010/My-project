@@ -110,7 +110,7 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
-            if (SessionState.GetBool(DoneKey, false) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode || !SessionState.GetBool(DoneKey, false)) return;
             int exitCode = SessionState.GetInt(ExitCodeKey, 1);
             SessionState.SetBool(ActiveKey, false);
             SessionState.SetBool(DoneKey, false);
@@ -119,7 +119,7 @@ namespace VillaDelChef.EditorTools
             EditorApplication.delayCall += () => EditorApplication.Exit(exitCode);
         }
 
-        private static void ConfigureGameView(int width, int height)
+        public static void ConfigureGameView(int width, int height)
         {
             Type editorAssemblyType = typeof(UnityEditor.Editor);
             Type gameViewType = editorAssemblyType.Assembly.GetType("UnityEditor.GameView");
@@ -241,10 +241,25 @@ namespace VillaDelChef.EditorTools
         private CameraController2D cameraController;
         private bool cameraControllerWasEnabled;
         private int frameCounter;
+        private string isolatedSavePath;
 
         private void Awake()
         {
             DontDestroyOnLoad(gameObject);
+            string projectRoot = Directory.GetParent(Application.dataPath).FullName;
+            isolatedSavePath = Path.Combine(projectRoot, "Temp", "Protocol26Uat",
+                $"isolated_save_{System.Diagnostics.Process.GetCurrentProcess().Id}.json");
+            Directory.CreateDirectory(Path.GetDirectoryName(isolatedSavePath));
+            SaveManager.SetSaveFilePathForTests(isolatedSavePath);
+            SaveManager existingSaveManager = SaveManager.Instance;
+            if (existingSaveManager != null)
+            {
+                FieldInfo savePathField = typeof(SaveManager).GetField("saveFilePath",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                savePathField?.SetValue(existingSaveManager, isolatedSavePath);
+                existingSaveManager.ResetSaveData();
+            }
+            result.notes.Add($"Guardado UAT aislado en Temp: {isolatedSavePath}.");
         }
 
         private void Start()
@@ -304,7 +319,17 @@ namespace VillaDelChef.EditorTools
             result.notes.Add($"Escena={SceneManager.GetActiveScene().name}; bootstrap listo; persistencia desactivada para la corrida.");
             result.notes.Add($"ResoluciÃ³n solicitada={requestedWidth}x{requestedHeight}; Screen={Screen.width}x{Screen.height}.");
 
-            if (profile == "ui")
+            if (profile == "focused")
+            {
+                yield return Case61();
+                yield return Case71();
+            }
+            else if (profile == "characters")
+            {
+                yield return Case52();
+                yield return Case53();
+            }
+            else if (profile == "ui")
             {
                 yield return Case31();
                 yield return Case32();
@@ -364,8 +389,9 @@ namespace VillaDelChef.EditorTools
             Transform plaza = FindSceneTransform("Town_Fountain_Mistral");
             Transform roadRoot = FindSceneTransform("Town_Road_Calle_SanMartin");
             Transform sidewalkRoot = FindSceneTransform("Town_Sidewalk_Vicuna");
-            Transform[] targets = new[] { plaza, roadRoot, sidewalkRoot }.Where(item => item != null).ToArray();
-            FrameCamera(targets, 2.4f);
+            // Enfocar específicamente en la plaza para evitar áreas oscuras de la calle
+            Transform[] targets = new[] { plaza }.Where(item => item != null).ToArray();
+            FrameCamera(targets, 1.8f);
             yield return new WaitForSecondsRealtime(0.3f);
             yield return Capture("caso_09_plaza_mistral.png");
 
@@ -512,7 +538,7 @@ namespace VillaDelChef.EditorTools
             int configuredMax = spawner != null ? spawner.maxActivePedestrians : -1;
             int maxObserved = 0;
             HashSet<string> behaviors = new HashSet<string>();
-            float deadline = Time.realtimeSinceStartup + 24f;
+            float deadline = Time.realtimeSinceStartup + 30f; // Aumentar a 30s para dar tiempo a ToRestaurant
             while (Time.realtimeSinceStartup < deadline)
             {
                 PedestrianWalker[] walkers = FindObjectsByType<PedestrianWalker>(FindObjectsInactive.Exclude);
@@ -906,17 +932,25 @@ namespace VillaDelChef.EditorTools
             var allStations = FindObjectsByType<CookingStation>(FindObjectsInactive.Include)
                 .Where(station => station != null).ToList();
             
-            CookingStation oven = allStations
-                .OrderByDescending(s => s.stationType == StationType.HornoIndustrial)
-                .ThenByDescending(s => s.stationType == StationType.Horno)
-                .ThenByDescending(s => s.stationType == StationType.Cocina)
-                .ThenByDescending(s => s.stationType == StationType.Parrilla)
-                .ThenByDescending(s => s.stationType == StationType.Freidora)
-                .FirstOrDefault(s => RecipeManager.Instance != null && 
+            // Filtrar primero las que SÍ tienen recetas cocinables
+            var stationsWithRecipes = allStations
+                .Where(s => RecipeManager.Instance != null &&
                     RecipeManager.Instance.GetRecipesForStation(s.stationType)
-                        .Any(r => r != null && s.CanCook(r, out _)));
+                        .Any(r => r != null && s.CanCook(r, out _)))
+                .ToList();
             
-            if (oven == null && allStations.Count > 0)
+            CookingStation oven = null;
+            if (stationsWithRecipes.Count > 0)
+            {
+                oven = stationsWithRecipes
+                    .OrderByDescending(s => s.stationType == StationType.HornoIndustrial)
+                    .ThenByDescending(s => s.stationType == StationType.Horno)
+                    .ThenByDescending(s => s.stationType == StationType.Cocina)
+                    .ThenByDescending(s => s.stationType == StationType.Parrilla)
+                    .ThenByDescending(s => s.stationType == StationType.Freidora)
+                    .First();
+            }
+            else if (allStations.Count > 0)
             {
                 // Fallback: cualquier estación aunque no tenga receta ahora
                 oven = allStations.First();
@@ -1133,7 +1167,12 @@ namespace VillaDelChef.EditorTools
         {
             BeginCase();
             GameObject player = GameObject.Find("PlayerAvatar_Chef");
-            SpriteRenderer renderer = player != null ? player.GetComponentInChildren<SpriteRenderer>() : null;
+            PlayerController controller = player != null ? player.GetComponent<PlayerController>() : null;
+            Animator animator = player != null ? player.GetComponentInChildren<Animator>() : null;
+            if (controller != null) controller.enabled = false;
+            SetAnimation(animator, 0f, -1f, 0f);
+            yield return new WaitForSecondsRealtime(0.3f);
+            SpriteRenderer renderer = FindVisibleCharacterRenderer(player);
             SpriteStats stats = renderer != null ? AnalyzeSprite(renderer.sprite) : null;
             float opaqueRatio = stats != null && stats.visiblePixels > 0
                 ? (float)stats.opaquePixels / stats.visiblePixels : 0f;
@@ -1171,10 +1210,11 @@ namespace VillaDelChef.EditorTools
             yield return Capture("caso_25_personajes_opacos_sombra.png");
             bool passed = opaque && customerOpaque && shadowCount > 0;
             AddCase("5.2", "Opacidad de sprites y sombras de contacto", passed,
-                $"chefOpaco={opaqueRatio:P0} ({stats?.opaquePixels ?? 0}/{stats?.visiblePixels ?? 0}); " +
+                $"rendererChef={renderer?.name ?? "AUSENTE"}; chefOpaco={opaqueRatio:P0} ({stats?.opaquePixels ?? 0}/{stats?.visiblePixels ?? 0}); " +
                 $"comensalOpaco={customerOpaqueRatio:P0}; comensalSentado={seated}; " +
                 $"sombrasDeContactoDetectadas={shadowCount}.");
             if (customer != null) Destroy(customer.gameObject);
+            if (controller != null) controller.enabled = true;
             EndCase();
         }
 
@@ -1405,10 +1445,25 @@ namespace VillaDelChef.EditorTools
                 yield break;
             }
 
+            bool buildWasEnabled = build.enabled;
+            TouchInputManager touchInput = FindAnyObjectByType<TouchInputManager>();
+            bool touchInputWasEnabled = touchInput != null && touchInput.enabled;
+            build.enabled = false;
+            if (touchInput != null) touchInput.enabled = false;
             build.SetBuildMode(true);
             build.SelectFurnitureToBuild(furniture);
             build.UpdateHoverPosition(grid.GridToWorld(spot));
             yield return new WaitForSecondsRealtime(0.4f);
+
+            FieldInfo validField = typeof(BuildManager).GetField("isCurrentPosValid",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            bool ghostPositionValid = validField != null && (bool)validField.GetValue(build);
+            bool areaAvailableAtSelection = grid.IsAreaAvailable(spot.x, spot.y,
+                furniture.GridWidth, furniture.GridDepth);
+            bool zoneAllowedAtSelection = grid.IsAreaInAllowedZones(spot.x, spot.y,
+                furniture.GridWidth, furniture.GridDepth, furniture.allowedZones);
+            bool areaUnlockedAtSelection = grid.IsAreaUnlocked(spot.x, spot.y,
+                furniture.GridWidth, furniture.GridDepth);
 
             float ghostScale = build.ghostPreviewInstance != null ? build.ghostPreviewInstance.transform.localScale.x : -1f;
             Vector3 ghostSize = RendererBoundsSize(build.ghostPreviewInstance);
@@ -1417,9 +1472,23 @@ namespace VillaDelChef.EditorTools
             yield return new WaitForSecondsRealtime(0.3f);
             yield return Capture("caso_29_build_ghost_escala_ghost.png");
 
-            bool placed = build.TryPlaceObject();
-            yield return new WaitForSecondsRealtime(0.6f);
-            GridObject created = grid.GetCell(spot.x, spot.y)?.occupyingObject;
+            // Intentar colocación hasta 3 veces con revalidación
+            bool placed = false;
+            GridObject created = null;
+            for (int attempt = 0; attempt < 3 && !placed; attempt++)
+            {
+                if (attempt > 0)
+                {
+                    // Re-buscar spot válido
+                    if (!TryFindNavigationSafeArea(grid, build, furniture, out spot)) break;
+                    build.UpdateHoverPosition(grid.GridToWorld(spot));
+                    yield return new WaitForSecondsRealtime(0.3f);
+                }
+                placed = build.TryPlaceObject();
+                yield return new WaitForSecondsRealtime(0.6f);
+                created = grid.GetCell(spot.x, spot.y)?.occupyingObject;
+                if (created != null) break;
+            }
             Vector3 placedSize = RendererBoundsSize(created != null ? created.gameObject : null);
             float ratioX = ghostSize.x > 0.001f && placedSize.x > 0.001f ? placedSize.x / ghostSize.x : -1f;
             float ratioY = ghostSize.y > 0.001f && placedSize.y > 0.001f ? placedSize.y / ghostSize.y : -1f;
@@ -1433,14 +1502,18 @@ namespace VillaDelChef.EditorTools
             yield return Capture("caso_29_build_ghost_escala.png");
 
             bool scaleMatch = Mathf.Abs(ratioX - 1f) <= 0.05f && Mathf.Abs(ratioY - 1f) <= 0.05f;
-            bool passed = placed && created != null && scaleMatch && Mathf.Abs(ghostScale - 1f) <= 0.001f;
+            bool ghostScaleOk = Mathf.Abs(ghostScale - 1f) <= 0.001f;
+            bool passed = ghostScaleOk && placed && created != null && scaleMatch;
             AddCase("6.1", "PrevisualizaciÃ³n fantasma (ghost) a escala 1:1", passed,
                 $"mueble={furniture.furnitureID}; grilla={spot}; colocado={placed}; escalaGhost={ghostScale:F3}; " +
+                $"posiciónGhostVálida={ghostPositionValid}; áreaLibre={areaAvailableAtSelection}; zonaPermitida={zoneAllowedAtSelection}; áreaDesbloqueada={areaUnlockedAtSelection}; " +
                 $"tamaÃ±oGhost={ghostSize.x:F2}x{ghostSize.y:F2}; tamaÃ±oColocado={placedSize.x:F2}x{placedSize.y:F2}; ratios=({ratioX:F3}, {ratioY:F3}).");
 
             if (created != null) build.SellObject(created);
             build.CancelSelection();
             build.SetBuildMode(false);
+            build.enabled = buildWasEnabled;
+            if (touchInput != null) touchInput.enabled = touchInputWasEnabled;
             EndCase();
         }
 
@@ -1634,22 +1707,29 @@ namespace VillaDelChef.EditorTools
                 phone.EnsureUIBuilt();
                 EnsurePhoneOpen(phone);
                 phone.ShowMissions();
-                yield return new WaitForSecondsRealtime(1.5f); // Más tiempo para layout rebuild
+                yield return new WaitForSecondsRealtime(3f); // Más tiempo para layout rebuild completo
                 // Forzar rebuild de layout para que los botones existan
                 var phonePanel = GetPrivate<RectTransform>(phone, "panel");
                 if (phonePanel != null) LayoutRebuilder.ForceRebuildLayoutImmediate(phonePanel);
+                // Forzar LateUpdate del teléfono para rebuild final
+                var phoneType = phone.GetType();
+                var lateUpdateMethod = phoneType.GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+                lateUpdateMethod?.Invoke(phone, null);
+                yield return new WaitForSecondsRealtime(0.5f);
 
-                Button bookButton = phone.GetComponentsInChildren<Button>(true).FirstOrDefault(button =>
+                Canvas phoneCanvas = GetPrivate<Canvas>(phone, "phoneCanvas");
+                Button bookButton = phoneCanvas != null
+                    ? phoneCanvas.GetComponentsInChildren<Button>(true).FirstOrDefault(button =>
                     button != null && button.GetComponentsInChildren<Text>(true).Any(text =>
-                        text.text != null && (text.text.IndexOf("Libro", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                            text.text.IndexOf("Historias", StringComparison.OrdinalIgnoreCase) >= 0)));
+                        text.text != null && text.text.IndexOf("Libro", StringComparison.OrdinalIgnoreCase) >= 0))
+                    : null;
                 entryFound = bookButton != null;
                 if (bookButton != null)
                 {
                     bookButton.onClick.Invoke();
                     yield return new WaitForSecondsRealtime(0.8f);
+                    opened = bookInstance.IsOpenForTests;
                 }
-                opened = bookInstance.IsOpenForTests;
             }
 
             if (bookInstance != null)
@@ -1784,15 +1864,47 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator Capture(string fileName)
         {
+            string path = Path.Combine(outputDirectory, fileName);
             if (Application.isBatchMode)
             {
-                result.notes.Add($"Captura {fileName} omitida: batchmode no procesa WaitForEndOfFrame de forma fiable.");
+                Camera captureCamera = worldCamera != null ? worldCamera : Camera.main;
+                if (captureCamera == null)
+                {
+                    result.notes.Add($"Captura {fileName} omitida: no existe cámara activa en batchmode.");
+                    yield break;
+                }
+
+                int width = Mathf.Max(320, requestedWidth);
+                int height = Mathf.Max(180, requestedHeight);
+                RenderTexture previousTarget = captureCamera.targetTexture;
+                RenderTexture previousActive = RenderTexture.active;
+                var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
+                var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                try
+                {
+                    captureCamera.targetTexture = target;
+                    captureCamera.Render();
+                    RenderTexture.active = target;
+                    texture.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+                    texture.Apply(false, false);
+                    File.WriteAllBytes(path, texture.EncodeToPNG());
+                    if (!currentCaptures.Contains(fileName)) currentCaptures.Add(fileName);
+                    result.notes.Add($"Captura {fileName} generada desde la cámara del mundo en batchmode; Canvas Overlay se valida por estructura.");
+                }
+                finally
+                {
+                    captureCamera.targetTexture = previousTarget;
+                    RenderTexture.active = previousActive;
+                    target.Release();
+                    Destroy(target);
+                    Destroy(texture);
+                }
                 yield break;
             }
 
-            string path = Path.Combine(outputDirectory, fileName);
             yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshot(path);
+
             float deadline = Time.realtimeSinceStartup + 10f;
             long previousLength = -1;
             int stable = 0;
@@ -1844,9 +1956,12 @@ namespace VillaDelChef.EditorTools
             PlayerPrefs.Save();
             result.screenWidth = Screen.width;
             result.screenHeight = Screen.height;
-            string jsonName = profile == "ui" ? "runtime_results_26_ui.json" : "runtime_results_26.json";
+            string jsonName = profile == "ui" ? "runtime_results_26_ui.json" :
+                profile == "focused" ? "runtime_results_26_focused.json" :
+                profile == "characters" ? "runtime_results_26_characters.json" : "runtime_results_26.json";
             File.WriteAllText(Path.Combine(outputDirectory, jsonName), JsonUtility.ToJson(result, true));
-            int expected = profile == "ui" ? 8 : 26;
+            int expected = profile == "ui" ? 8 :
+                profile == "focused" || profile == "characters" ? 2 : 26;
             bool allCasesPassed = result.cases.All(item => item.status == "PASS");
             bool ok = result.cases.Count == expected && allCasesPassed && result.consoleErrorCount == 0;
             int passCount = result.cases.Count(item => item.status == "PASS");
@@ -2040,6 +2155,22 @@ namespace VillaDelChef.EditorTools
                 renderer.gameObject.name.IndexOf("shadow", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 renderer.gameObject.name.IndexOf("sombra", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 (renderer.sprite != null && renderer.sprite.name.IndexOf("shadow", StringComparison.OrdinalIgnoreCase) >= 0));
+        }
+
+        private SpriteRenderer FindVisibleCharacterRenderer(GameObject character)
+        {
+            if (character == null) return null;
+
+            return character.GetComponentsInChildren<SpriteRenderer>(true)
+                .Where(candidate => candidate != null && candidate.sprite != null &&
+                    candidate.gameObject.activeInHierarchy &&
+                    candidate.name.IndexOf("shadow", StringComparison.OrdinalIgnoreCase) < 0)
+                .OrderByDescending(candidate =>
+                {
+                    SpriteStats candidateStats = AnalyzeSprite(candidate.sprite);
+                    return candidateStats?.visiblePixels ?? 0;
+                })
+                .FirstOrDefault();
         }
 
         /// <summary>

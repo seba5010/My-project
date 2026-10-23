@@ -52,11 +52,11 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalPartidasGuardadas = save.totalPartidasGuardadas ?? 0;
-                ultimaRanuraUsada = save.ultimaRanuraUsada ?? 0;
+                totalPartidasGuardadas = save.totalPartidasGuardadas >= 0 ? save.totalPartidasGuardadas : 0;
+                ultimaRanuraUsada = save.ultimaRanuraUsada >= 0 ? save.ultimaRanuraUsada : 0;
                 historialGuardados = save.historialGuardados ?? new List<DatosGuardadoHistorial>();
-                ch18Unlocked = save.ch18Unlocked ?? false;
-                usarCompresion = save.usarCompresion ?? true;
+                ch18Unlocked = save.ch18Unlocked;
+                usarCompresion = save.usarCompresion;
             }
 
             // Si no hay historial, inicializar

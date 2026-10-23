@@ -48,9 +48,9 @@ namespace VillaDelChef.Save
         public event Action<SaveData> OnLoadGame;
 
 #if VDC_COMPILE_NARRATIVE_CHAPTER_PROTOTYPE_BRIDGE
-        public const int CURRENT_SAVE_VERSION = 15;
+        public const int CURRENT_SAVE_VERSION = 16;
 #else
-        public const int CURRENT_SAVE_VERSION = 15;
+        public const int CURRENT_SAVE_VERSION = 16;
 #endif
         private const string SAVE_FILE_NAME = "villadelchef_save.json";
         private static string saveFilePathOverride;
@@ -641,6 +641,16 @@ namespace VillaDelChef.Save
                     data.starterLayoutInitialized = true;
                     data.starterLayoutVersion = VillaDelChef.Building.KitchenLayoutPlan.Version;
                     Debug.Log("[SaveManager] Migración v14→v15: partida existente adoptada sin reorganizar la cocina.");
+                }
+
+                // Migración v15 → v16: JsonUtility no conserva Nullable<T>. Los campos
+                // de capítulos ahora usan centinelas serializables. La compresión era
+                // true por defecto antes de este cambio y debe preservarse al migrar.
+                if (data.saveVersion < 16)
+                {
+                    data.usarCompresion = true;
+                    data.NormalizeChapterCollections();
+                    Debug.Log("[SaveManager] Migración v15→v16: campos narrativos convertidos a centinelas serializables.");
                 }
 
                 data.saveVersion = CURRENT_SAVE_VERSION;

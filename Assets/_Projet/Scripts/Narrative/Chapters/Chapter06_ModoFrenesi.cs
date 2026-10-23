@@ -57,10 +57,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                frenzyActivations = save.frenzyActivations ?? 0;
-                totalFrenzyDurationMinutes = save.totalFrenzyDurationMinutes ?? 0f;
-                goldDuringFrenzy = save.goldDuringFrenzy ?? 0;
-                ch06Unlocked = save.ch06Unlocked ?? false;
+                frenzyActivations = save.frenzyActivations >= 0 ? save.frenzyActivations : 0;
+                totalFrenzyDurationMinutes = save.totalFrenzyDurationMinutes >= 0f ? save.totalFrenzyDurationMinutes : 0f;
+                goldDuringFrenzy = save.goldDuringFrenzy >= 0 ? save.goldDuringFrenzy : 0;
+                ch06Unlocked = save.ch06Unlocked;
                 frenzyHistory = save.frenzyHistory ?? new List<FrenzyHistorial>();
             }
 

@@ -77,10 +77,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalMiniJuegosJugados = save.totalMiniJuegosJugados ?? 0;
-                totalMiniJuegosGanados = save.totalMiniJuegosGanados ?? 0;
+                totalMiniJuegosJugados = save.totalMiniJuegosJugados >= 0 ? save.totalMiniJuegosJugados : 0;
+                totalMiniJuegosGanados = save.totalMiniJuegosGanados >= 0 ? save.totalMiniJuegosGanados : 0;
                 miniJuegosDisponibles = save.miniJuegosDisponibles ?? new List<DefinicionMiniJuego>();
-                ch16Unlocked = save.ch16Unlocked ?? false;
+                ch16Unlocked = save.ch16Unlocked;
             }
 
             // Si no hay mini-juegos, inicializar por defecto

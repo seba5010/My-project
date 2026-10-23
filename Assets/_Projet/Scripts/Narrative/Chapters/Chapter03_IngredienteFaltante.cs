@@ -50,10 +50,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                suppliersVisited = save.suppliersVisited ?? 0;
-                ingredientsInStock = save.ingredientsInStock ?? 0;
-                ordersCompletedWithIngredients = save.ordersCompletedWithIngredients ?? 0;
-                ch03Unlocked = save.ch03Unlocked ?? false;
+                suppliersVisited = save.suppliersVisited >= 0 ? save.suppliersVisited : 0;
+                ingredientsInStock = save.ingredientsInStock >= 0 ? save.ingredientsInStock : 0;
+                ordersCompletedWithIngredients = save.ordersCompletedWithIngredients >= 0 ? save.ordersCompletedWithIngredients : 0;
+                ch03Unlocked = save.ch03Unlocked;
 
                 // Cargar niveles de stock
                 if (save.ingredientStockDictionary != null)

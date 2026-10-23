@@ -55,10 +55,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalRecetasDesbloqueadas = save.totalRecetasDesbloqueadas ?? 0;
+                totalRecetasDesbloqueadas = save.totalRecetasDesbloqueadas >= 0 ? save.totalRecetasDesbloqueadas : 0;
                 recetasPorCategoria = save.recetasPorCategoria ?? new Dictionary<string, int>();
                 recetasMetaPorCategoria = save.recetasMetaPorCategoria ?? new Dictionary<string, int>();
-                ch24Unlocked = save.ch24Unlocked ?? false;
+                ch24Unlocked = save.ch24Unlocked;
                 historialRecetas = save.historialRecetas ?? new List<DatosReceta>();
             }
 

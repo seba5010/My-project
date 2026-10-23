@@ -61,10 +61,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalPedidosProcesados = save.totalPedidosProcesados ?? 0;
-                pedidosEnColaActual = save.pedidosEnColaActual ?? 0;
-                tiempoMaximoEspera = save.tiempoMaximoEspera ?? 30f;
-                ch10Unlocked = save.ch10Unlocked ?? false;
+                totalPedidosProcesados = save.totalPedidosProcesados >= 0 ? save.totalPedidosProcesados : 0;
+                pedidosEnColaActual = save.pedidosEnColaActual >= 0 ? save.pedidosEnColaActual : 0;
+                tiempoMaximoEspera = save.tiempoMaximoEspera >= 0f ? save.tiempoMaximoEspera : 30f;
+                ch10Unlocked = save.ch10Unlocked;
                 historialPedidos = save.historialPedidos ?? new List<HistorialPedido>();
             }
 

@@ -50,9 +50,9 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalIngredientesDiferentes = save.totalIngredientesDiferentes ?? 0;
-                stockTotalAcumulado = save.stockTotalAcumulado ?? 0;
-                ch09Unlocked = save.ch09Unlocked ?? false;
+                totalIngredientesDiferentes = save.totalIngredientesDiferentes >= 0 ? save.totalIngredientesDiferentes : 0;
+                stockTotalAcumulado = save.stockTotalAcumulado >= 0 ? save.stockTotalAcumulado : 0;
+                ch09Unlocked = save.ch09Unlocked;
                 ingredientesCriticos = save.ingredientesCriticos ?? new List<string>();
                 
                 // Restaurar diccionario de stock

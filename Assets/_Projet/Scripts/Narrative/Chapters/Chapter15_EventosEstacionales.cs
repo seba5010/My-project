@@ -63,10 +63,12 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                estacionActual = save.estacionActual ?? EstaciónActual.Primavera;
-                eventosEstacionalesActivados = save.eventosEstacionalesActivados ?? 0;
+                estacionActual = save.estacionActual >= 0
+                    ? (EstaciónActual)save.estacionActual
+                    : EstaciónActual.Primavera;
+                eventosEstacionalesActivados = save.eventosEstacionalesActivados >= 0 ? save.eventosEstacionalesActivados : 0;
                 historialEventos = save.historialEventos ?? new List<EventoEstacionalHistorial>();
-                ch15Unlocked = save.ch15Unlocked ?? false;
+                ch15Unlocked = save.ch15Unlocked;
             }
             else
             {
@@ -172,7 +174,7 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                save.estacionActual = estacionActual;
+                save.estacionActual = (int)estacionActual;
                 save.eventosEstacionalesActivados = eventosEstacionalesActivados;
                 save.historialEventos = historialEventos;
                 save.ch15Unlocked = ch15Unlocked;
@@ -194,7 +196,7 @@ namespace VillaDelChef.Narrative
                 var save = SaveManager.Instance?.CurrentSave;
                 if (save != null)
                 {
-                    save.estacionActual = estacionActual;
+                    save.estacionActual = (int)estacionActual;
                     save.eventosEstacionalesActivados = eventosEstacionalesActivados;
                     save.historialEventos = historialEventos;
                     save.ch15Unlocked = true;

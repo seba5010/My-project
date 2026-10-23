@@ -62,12 +62,12 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                helperOrdersServed = save.helperOrdersServed ?? 0;
-                helperServiceTime = save.helperServiceTime ?? 0f;
-                helperContracted = save.helperContracted ?? false;
-                ch04Unlocked = save.ch04Unlocked ?? false;
+                helperOrdersServed = save.helperOrdersServed >= 0 ? save.helperOrdersServed : 0;
+                helperServiceTime = save.helperServiceTime >= 0f ? save.helperServiceTime : 0f;
+                helperContracted = save.helperContracted;
+                ch04Unlocked = save.ch04Unlocked;
                 helperHistory = save.helperHistory ?? new List<string>();
-                currentHelperSkills = (HelperSkills)(save.helperSkillsIndex ?? 0);
+                currentHelperSkills = (HelperSkills)(save.helperSkillsIndex >= 0 ? save.helperSkillsIndex : 0);
             }
 
             // Registrar eventos

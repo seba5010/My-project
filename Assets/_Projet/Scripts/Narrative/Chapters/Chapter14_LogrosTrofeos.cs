@@ -80,10 +80,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalLogrosDesbloqueados = save.totalLogrosDesbloqueados ?? 0;
+                totalLogrosDesbloqueados = save.totalLogrosDesbloqueados >= 0 ? save.totalLogrosDesbloqueados : 0;
                 definicionesLogros = save.definicionesLogros ?? new List<LogroDefinicion>();
-                ch14Unlocked = save.ch14Unlocked ?? false;
-                progresoGeneral = save.progresoGeneral ?? 0f;
+                ch14Unlocked = save.ch14Unlocked;
+                progresoGeneral = save.progresoGeneral >= 0f ? save.progresoGeneral : 0f;
             }
 
             // Si no hay definiciones, inicializar logros por defecto

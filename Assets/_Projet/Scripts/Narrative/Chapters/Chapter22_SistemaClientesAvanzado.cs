@@ -56,10 +56,10 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalClientesAtendidos = save.totalClientesAtendidos ?? 0;
+                totalClientesAtendidos = save.totalClientesAtendidos >= 0 ? save.totalClientesAtendidos : 0;
                 clientesPorPersonalidad = save.clientesPorPersonalidad ?? new Dictionary<string, int>();
                 historialClientes = save.historialClientes ?? new List<HistorialCliente>();
-                ch22Unlocked = save.ch22Unlocked ?? false;
+                ch22Unlocked = save.ch22Unlocked;
                 tiposPersonalidad = save.tiposPersonalidad ?? new List<string>();
             }
 

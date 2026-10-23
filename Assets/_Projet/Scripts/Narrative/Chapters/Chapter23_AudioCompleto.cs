@@ -58,11 +58,11 @@ namespace VillaDelChef.Narrative
             var save = SaveManager.Instance?.CurrentSave;
             if (save != null)
             {
-                totalPistasMusica = save.totalPistasMusica ?? 0;
-                totalSFX = save.totalSFX ?? 0;
-                volumenMusica = save.volumenMusica ?? 0.7f;
-                volumenSFX = save.volumenSFX ?? 0.8f;
-                ch23Unlocked = save.ch23Unlocked ?? false;
+                totalPistasMusica = save.totalPistasMusica >= 0 ? save.totalPistasMusica : 0;
+                totalSFX = save.totalSFX >= 0 ? save.totalSFX : 0;
+                volumenMusica = save.volumenMusica >= 0f ? save.volumenMusica : 0.7f;
+                volumenSFX = save.volumenSFX >= 0f ? save.volumenSFX : 0.8f;
+                ch23Unlocked = save.ch23Unlocked;
                 historialReproduccion = save.historialReproduccion ?? new List<HistorialAudio>();
             }
 
