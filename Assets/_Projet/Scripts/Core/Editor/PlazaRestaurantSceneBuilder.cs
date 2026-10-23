@@ -1,231 +1,123 @@
-using UnityEngine;
+#if UNITY_EDITOR
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using VillaDelChef.URBAN;
-using VillaDelChef.Core;
-using VillaDelChef.Economy;
-using VillaDelChef.Inventory;
-using VillaDelChef.Save;
-using VillaDelChef.PlayerInput;
-using VillaDelChef.Managers;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace VillaDelChef.EditorTools
 {
     /// <summary>
-    /// Editor tool to create the dedicated Plaza + Restaurant scene (02_Restaurant_Plaza)
-    /// with VicunaCityWorldManager in plazaOnly mode.
+    /// Migración canónica de 02_Restaurant_Plaza.
+    ///
+    /// La antigua herramienta creaba una escena vacía y horneaba la maqueta urbana
+    /// procedural de 28x28. La escena de compatibilidad ahora parte siempre del
+    /// restaurante funcional, que ya contiene su acceso y entorno adyacente. La primera
+    /// ejecución conserva la maqueta anterior en Scenes/Legacy y mantiene el .meta/GUID
+    /// de la ruta usada por Build Settings.
     /// </summary>
     public static class PlazaRestaurantSceneBuilder
     {
-        private const string ScenePath = "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity";
-        private const string RestaurantScenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+        public const string ScenePath = "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity";
+        public const string RestaurantScenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+        public const string LegacyDirectory = "Assets/_Projet/Scenes/Legacy";
+        public const string LegacyScenePath = LegacyDirectory + "/02_Restaurant_Plaza_Legacy_v330.unity";
+        private const string ExpectedPlazaGuid = "f165e67f5fc78ef4aa68a3038dafbd51";
 
-        [MenuItem("Tools/Villa del Chef/Urbanismo/Crear Escena Plaza + Restaurante (02_Restaurant_Plaza)", false, 210)]
+        [MenuItem("Tools/Villa del Chef/Urbanismo/Sincronizar Plaza con Restaurante Funcional", false, 210)]
         public static void CreatePlazaRestaurantScene()
         {
-            // 1. Crear nueva escena
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            scene.name = "02_Restaurant_Plaza";
-
-            // 2. Configurar cámara principal
-            SetupMainCamera();
-
-            // 3. Crear City World Manager - CIUDAD COMPLETA (plazaOnly = false)
-            var cityRoot = new GameObject("[City_Vicuna_World]");
-            var cityManager = cityRoot.AddComponent<VicunaCityWorldManager>();
-            cityManager.plazaOnly = false;  // CIUDAD COMPLETA
-            cityManager.buildOnStart = true;
-            cityManager.plazaCenterGrid = new Vector2Int(42, 14);
-            cityManager.plazaSize = new Vector2Int(28, 28);
-            cityManager.gridUnit = 1f;
-            cityManager.build45POIMap = false; // Expansión 45 POI para futura versión
-            
-            // Asignar memorial de la plaza (pileta con rostro de Mistral)
-            var memorialSprite = Resources.Load<Sprite>("Decorations/decor_pileta_mistral") 
-                                ?? Resources.Load<Sprite>("Decorations/decor_monumento_mistral");
-            if (memorialSprite != null)
-            {
-                cityManager.memorialPlazaOverride = memorialSprite;
-                Debug.Log("[PlazaRestaurantSceneBuilder] Memorial de plaza asignado: " + memorialSprite.name);
-            }
-            else
-            {
-                Debug.LogWarning("[PlazaRestaurantSceneBuilder] No se encontró sprite de memorial en Resources/Decorations/");
-            }
-
-            // 4. Crear managers básicos del restaurante
-            CreateCoreManagers();
-
-            // 5. Construir la plaza (se ejecuta en Awake por buildOnStart)
-            cityManager.BuildOrRebuildCity(true);
-
-            // 6. Configurar iluminación
-            SetupLighting();
-
-            // 7. Guardar escena
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            Debug.Log($"<color=#27AE60><b>[PlazaRestaurantSceneBuilder]</b></color> Escena Plaza + Restaurante creada en {ScenePath}");
+            RewriteFromFunctionalRestaurant();
         }
 
-        private static void SetupMainCamera()
+        public static void RewriteFromFunctionalRestaurant()
         {
-            var cam = Camera.main;
-            if (cam == null)
-            {
-                var camGO = new GameObject("Main Camera");
-                cam = camGO.AddComponent<Camera>();
-                cam.tag = "MainCamera";
-            }
+            if (!File.Exists(RestaurantScenePath))
+                throw new FileNotFoundException("No existe la escena funcional de restaurante.", RestaurantScenePath);
 
-            cam.orthographic = true;
-            cam.orthographicSize = 14f;
-            cam.transform.position = new Vector3(0f, 0f, -10f);
-            cam.backgroundColor = new Color(0.12f, 0.10f, 0.08f);
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.depth = 0f;
+            EnsureLegacyArchive();
+            EnsureTargetGuidBeforeRewrite();
 
-            // CameraController2D
-            var camController = cam.gameObject.AddComponent<VillaDelChef.PlayerInput.CameraController2D>();
-            camController.targetCamera = cam;
-            camController.panDamping = 10f;
-            camController.zoomSpeed = 0.1f;
-            camController.minZoom = 4f;
-            camController.maxZoom = 22f;
+            Scene source = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Single);
+            ValidateFunctionalCore(source);
+            if (!EditorSceneManager.SaveScene(source, ScenePath, true))
+                throw new IOException("Unity no pudo guardar la copia funcional sobre 02_Restaurant_Plaza.");
 
-            // TouchInputManager
-            if (Object.FindAnyObjectByType<VillaDelChef.PlayerInput.TouchInputManager>() == null)
-            {
-                var inputGO = new GameObject("TouchInputManager");
-                inputGO.AddComponent<VillaDelChef.PlayerInput.TouchInputManager>();
-            }
+            AssetDatabase.ImportAsset(ScenePath, ImportAssetOptions.ForceSynchronousImport);
+            EnsureTargetGuidBeforeRewrite();
+
+            Scene migrated = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            ValidateFunctionalCore(migrated);
+            EditorSceneManager.SaveScene(migrated);
+            AssetDatabase.SaveAssets();
+
+            Debug.Log(
+                "[PlazaRestaurantSceneBuilder] 02_Restaurant_Plaza ahora replica la base funcional " +
+                "de 02_Restaurant. La maqueta anterior permanece en " + LegacyScenePath + ".");
         }
 
-        private static void CreateCoreManagers()
+        public static void RewriteFromBatch()
         {
-            // EconomyManager
-            if (Object.FindAnyObjectByType<EconomyManager>() == null)
-            {
-                var ecoGO = new GameObject("EconomyManager");
-                ecoGO.AddComponent<EconomyManager>();
-            }
-
-            // InventoryManager
-            if (Object.FindAnyObjectByType<InventoryManager>() == null)
-            {
-                var invGO = new GameObject("InventoryManager");
-                invGO.AddComponent<InventoryManager>();
-            }
-
-            // SaveManager
-            if (Object.FindAnyObjectByType<SaveManager>() == null)
-            {
-                var saveGO = new GameObject("SaveManager");
-                saveGO.AddComponent<SaveManager>();
-            }
-
-            // RestaurantOperatingManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.RestaurantOperatingManager>() == null)
-            {
-                var ropGO = new GameObject("RestaurantOperatingManager");
-                ropGO.AddComponent<VillaDelChef.Managers.RestaurantOperatingManager>();
-            }
-
-            // FrenzyManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.FrenzyManager>() == null)
-            {
-                var fzGO = new GameObject("FrenzyManager");
-                fzGO.AddComponent<VillaDelChef.Managers.FrenzyManager>();
-            }
-
-            // FrenzyUI
-            if (Object.FindAnyObjectByType<VillaDelChef.UI.FrenzyUI>() == null)
-            {
-                var fzUIGO = new GameObject("FrenzyUI");
-                fzUIGO.AddComponent<VillaDelChef.UI.FrenzyUI>();
-            }
-
-            // CustomerManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.CustomerManager>() == null)
-            {
-                var cmGO = new GameObject("CustomerManager");
-                cmGO.AddComponent<VillaDelChef.Managers.CustomerManager>();
-            }
-
-            // WorkerManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.WorkerManager>() == null)
-            {
-                var wmGO = new GameObject("WorkerManager");
-                wmGO.AddComponent<VillaDelChef.Managers.WorkerManager>();
-            }
-
-            // RecipeManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.RecipeManager>() == null)
-            {
-                var rmGO = new GameObject("RecipeManager");
-                rmGO.AddComponent<VillaDelChef.Managers.RecipeManager>();
-            }
-
-            // GridManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Building.GridManager>() == null)
-            {
-                var gmGO = new GameObject("GridManager");
-                var gm = gmGO.AddComponent<VillaDelChef.Building.GridManager>();
-                gm.gridWidth = 64;
-                gm.gridHeight = 48;
-                gm.gridOrigin = new Vector2(-32f, -24f);
-            }
-
-            // BuildManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Building.BuildManager>() == null)
-            {
-                var bmGO = new GameObject("BuildManager");
-                bmGO.AddComponent<VillaDelChef.Building.BuildManager>();
-            }
-
-            // AudioManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.AudioManager>() == null)
-            {
-                var amGO = new GameObject("AudioManager");
-                amGO.AddComponent<VillaDelChef.Managers.AudioManager>();
-            }
-
-            // QuestManager
-            if (Object.FindAnyObjectByType<VillaDelChef.Managers.QuestManager>() == null)
-            {
-                var qmGO = new GameObject("QuestManager");
-                qmGO.AddComponent<VillaDelChef.Managers.QuestManager>();
-            }
-
-            // RestaurantBootstrap (para asegurar managers faltantes)
-            if (Object.FindAnyObjectByType<VillaDelChef.Core.RestaurantBootstrap>() == null)
-            {
-                var rbGO = new GameObject("RestaurantBootstrap");
-                rbGO.AddComponent<VillaDelChef.Core.RestaurantBootstrap>();
-            }
+            RewriteFromFunctionalRestaurant();
         }
 
-        private static void SetupLighting()
+        private static void EnsureLegacyArchive()
         {
-            // Luz direccional principal (sol)
-            var sunGO = new GameObject("Sun_DirectionalLight");
-            var sun = sunGO.AddComponent<Light>();
-            sun.type = LightType.Directional;
-            sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-            sun.intensity = 1.2f;
-            sun.color = new Color(1f, 0.96f, 0.88f);
-            sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = 0.6f;
+            if (File.Exists(LegacyScenePath)) return;
+            if (!File.Exists(ScenePath))
+                throw new FileNotFoundException("No existe la escena legacy que debe preservarse.", ScenePath);
 
-            // Luz ambiental
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.45f, 0.5f, 0.6f);
-            RenderSettings.ambientEquatorColor = new Color(0.35f, 0.4f, 0.45f);
-            RenderSettings.ambientGroundColor = new Color(0.25f, 0.2f, 0.2f);
-            RenderSettings.ambientIntensity = 0.8f;
+            EnsureAssetFolder("Assets/_Projet/Scenes", "Legacy");
+            if (!AssetDatabase.CopyAsset(ScenePath, LegacyScenePath))
+                throw new IOException("No se pudo archivar la escena legacy antes de la migración.");
+            AssetDatabase.ImportAsset(LegacyScenePath, ImportAssetOptions.ForceSynchronousImport);
+        }
 
-            // Skybox procedural simple
-            RenderSettings.skybox = null;
-            RenderSettings.fog = false;
+        private static void EnsureTargetGuidBeforeRewrite()
+        {
+            string guid = AssetDatabase.AssetPathToGUID(ScenePath);
+            if (!string.Equals(guid, ExpectedPlazaGuid, System.StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException(
+                    $"El GUID de 02_Restaurant_Plaza cambió: esperado {ExpectedPlazaGuid}, actual {guid}.");
+        }
+
+        private static void ValidateFunctionalCore(Scene scene)
+        {
+            RequireSceneObject(scene, "Main Camera");
+            RequireSceneObject(scene, "PlayerAvatar_Chef");
+            RequireSceneObject(scene, "Entrance_DoubleDoors");
+
+            if (Object.FindAnyObjectByType<VillaDelChef.Core.RestaurantBootstrap>(FindObjectsInactive.Include) == null)
+                throw new InvalidDataException(
+                    "La escena migrada no contiene el componente funcional RestaurantBootstrap.");
+
+            if (FindSceneObject(scene, "Vicuna2026_World") != null)
+                Debug.LogWarning("[PlazaRestaurantSceneBuilder] La escena contiene la raíz prototipo; se conserva sin promoverla automáticamente.");
+        }
+
+        private static void RequireSceneObject(Scene scene, string objectName)
+        {
+            if (FindSceneObject(scene, objectName) == null)
+                throw new InvalidDataException($"La escena migrada no contiene el objeto funcional requerido: {objectName}.");
+        }
+
+        private static GameObject FindSceneObject(Scene scene, string objectName)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (Transform candidate in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (candidate.name == objectName) return candidate.gameObject;
+                }
+            }
+            return null;
+        }
+
+        private static void EnsureAssetFolder(string parent, string child)
+        {
+            string path = parent + "/" + child;
+            if (!AssetDatabase.IsValidFolder(path)) AssetDatabase.CreateFolder(parent, child);
         }
     }
 }
+#endif

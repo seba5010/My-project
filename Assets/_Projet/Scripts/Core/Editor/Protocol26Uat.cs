@@ -1098,13 +1098,11 @@ namespace VillaDelChef.EditorTools
             BeginCase();
             GameObject player = GameObject.Find("PlayerAvatar_Chef");
             PlayerController controller = player != null ? player.GetComponent<PlayerController>() : null;
-            SpriteRenderer renderer = player != null ? player.GetComponentInChildren<SpriteRenderer>() : null;
+            SpriteRenderer renderer = FindVisibleCharacterRenderer(player);
             Animator animator = player != null ? player.GetComponentInChildren<Animator>() : null;
             Vector3 originalPosition = player != null ? player.transform.position : Vector3.zero;
             if (controller != null) controller.enabled = false;
-            // Muestrear un frame de caminata: el sprite idle del personaje puede
-            // generarse en runtime y no expone píxeles legibles a AssetDatabase.
-            SetAnimation(animator, 0f, -1f, 1f);
+            SetAnimation(animator, 0f, -1f, 0f);
 
             Transform darkFloor = FindSceneTransform("Table_10_8");
             Vector3 darkSpot = darkFloor != null ? darkFloor.position + new Vector3(1.5f, -1.5f, 0f) : new Vector3(-2f, -6f, 0f);
@@ -1172,7 +1170,9 @@ namespace VillaDelChef.EditorTools
             PlayerController controller = player != null ? player.GetComponent<PlayerController>() : null;
             Animator animator = player != null ? player.GetComponentInChildren<Animator>() : null;
             if (controller != null) controller.enabled = false;
-            SetAnimation(animator, 0f, -1f, 0f);
+            // Muestrear un frame de caminata: el sprite idle puede generarse en
+            // runtime y no exponer píxeles legibles a AssetDatabase.
+            SetAnimation(animator, 0f, -1f, 1f);
             yield return new WaitForSecondsRealtime(0.3f);
             // El personaje dinámico aplica su sprite via CharacterAppearanceController.
             // FindVisibleCharacterRenderer puede fallar si el sprite aún no está asignado;
@@ -1236,7 +1236,7 @@ namespace VillaDelChef.EditorTools
             BeginCase();
             GameObject player = GameObject.Find("PlayerAvatar_Chef");
             PlayerController controller = player != null ? player.GetComponent<PlayerController>() : null;
-            SpriteRenderer renderer = player != null ? player.GetComponentInChildren<SpriteRenderer>() : null;
+            SpriteRenderer renderer = FindVisibleCharacterRenderer(player);
             Animator animator = player != null ? player.GetComponentInChildren<Animator>() : null;
             Vector3 originalPosition = player != null ? player.transform.position : Vector3.zero;
             if (controller != null) controller.enabled = false;
@@ -1252,7 +1252,8 @@ namespace VillaDelChef.EditorTools
             {
                 SetAnimation(animator, moveX[direction], moveY[direction], 1f);
                 yield return new WaitForSecondsRealtime(0.45f);
-                FrameCamera(new[] { player.transform }, 1.2f);
+                renderer = FindVisibleCharacterRenderer(player) ?? renderer;
+                FrameCamera(renderer != null ? new[] { renderer.transform } : new[] { player.transform }, 1.2f);
                 if (worldCamera != null) worldCamera.orthographicSize = 2.0f;
                 yield return Capture($"caso_26_caminata_pivotes_{names[direction]}.png");
                 List<float> feet = new List<float>();
@@ -1263,7 +1264,7 @@ namespace VillaDelChef.EditorTools
                     if (renderer == null || renderer.sprite == null) continue;
                     SpriteStats frameStats = AnalyzeSprite(renderer.sprite);
                     if (frameStats == null) continue;
-                    float scaleY = player.transform.lossyScale.y;
+                    float scaleY = renderer.transform.lossyScale.y;
                     feet.Add((frameStats.minOpaqueRow - frameStats.pivot.y) / frameStats.pixelsPerUnit * scaleY);
                     heads.Add((frameStats.maxOpaqueRow - frameStats.pivot.y) / frameStats.pixelsPerUnit * scaleY);
                 }
@@ -1280,7 +1281,8 @@ namespace VillaDelChef.EditorTools
 
             bool passed = allDirections && worstFootRange <= 0.05f && worstHeadRange <= 1.5f;
             AddCase("5.3", "Ciclo de caminata y anclaje al suelo", passed,
-                $"direcciones={samples.Count}/4; peorVariacionPie={worstFootRange:F3}; peorVariacionCabeza={worstHeadRange:F3}; [{string.Join("; ", samples)}].");
+                $"renderer={renderer?.name ?? "AUSENTE"}; direcciones={samples.Count}/4; " +
+                $"peorVariacionPie={worstFootRange:F3}; peorVariacionCabeza={worstHeadRange:F3}; [{string.Join("; ", samples)}].");
             EndCase();
         }
 
@@ -2340,13 +2342,17 @@ namespace VillaDelChef.EditorTools
             // Sprite.rect es el rectángulo en la textura original; textureRect es
             // el rectángulo dentro del atlas cuando el sprite está empaquetado.
             // Leer el PNG fuente con coordenadas de atlas producía 1x1 y 0 colores.
-            Rect sourceRect = sprite.rect;
+            Rect runtimeRect = sprite.rect;
+            Rect sourceRect = GetSourceSpriteRect(sprite, runtimeRect);
+            Vector2 normalizedPivot = new Vector2(
+                runtimeRect.width > 0f ? sprite.pivot.x / runtimeRect.width : 0.5f,
+                runtimeRect.height > 0f ? sprite.pivot.y / runtimeRect.height : 0.5f);
             SpriteStats stats = new SpriteStats
             {
                 width = Mathf.RoundToInt(sourceRect.width),
                 height = Mathf.RoundToInt(sourceRect.height),
                 pixelsPerUnit = sprite.pixelsPerUnit,
-                pivot = sprite.pivot,
+                pivot = new Vector2(sourceRect.width * normalizedPivot.x, sourceRect.height * normalizedPivot.y),
                 path = AssetDatabase.GetAssetPath(sprite)
             };
             Color[] pixels = null;
@@ -2374,6 +2380,27 @@ namespace VillaDelChef.EditorTools
             if (pixels != null && pixels.Length > 0) FillSpriteStats(stats, pixels);
             spriteCache[key] = stats;
             return stats;
+        }
+
+        private static Rect GetSourceSpriteRect(Sprite sprite, Rect fallback)
+        {
+            string path = AssetDatabase.GetAssetPath(sprite);
+            AssetImporter importer = !string.IsNullOrEmpty(path) ? AssetImporter.GetAtPath(path) : null;
+            if (!(importer is TextureImporter)) return fallback;
+
+            var serializedImporter = new SerializedObject(importer);
+            SerializedProperty sprites = serializedImporter.FindProperty("m_SpriteSheet.m_Sprites");
+            if (sprites == null || !sprites.isArray) return fallback;
+
+            for (int index = 0; index < sprites.arraySize; index++)
+            {
+                SerializedProperty entry = sprites.GetArrayElementAtIndex(index);
+                SerializedProperty name = entry.FindPropertyRelative("m_Name") ?? entry.FindPropertyRelative("name");
+                if (name == null || name.stringValue != sprite.name) continue;
+                SerializedProperty rect = entry.FindPropertyRelative("m_Rect") ?? entry.FindPropertyRelative("rect");
+                if (rect != null) return rect.rectValue;
+            }
+            return fallback;
         }
 
         private static void FillSpriteStats(SpriteStats stats, Color[] pixels)

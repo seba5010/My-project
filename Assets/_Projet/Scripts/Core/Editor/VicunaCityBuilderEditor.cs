@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 using VillaDelChef.URBAN;
 
 namespace VillaDelChef.EditorTools
@@ -14,6 +15,14 @@ namespace VillaDelChef.EditorTools
         [MenuItem("Tools/Villa del Chef/Urbanismo/Reconstruir Ciudad de Vicuña (Plaza y Calles)", false, 201)]
         public static void ReconstructCityInScene()
         {
+            if (IsProtectedProductionScene(SceneManager.GetActiveScene()))
+            {
+                Debug.LogError(
+                    "[VicunaCityBuilderEditor] Reconstrucción legacy bloqueada en escenas de producción. " +
+                    "Use el prototipo Vicuña 2026 y su autoridad espacial; la maqueta 28x28 no puede regenerarse aquí.");
+                return;
+            }
+
             VicunaCityWorldManager manager = Object.FindAnyObjectByType<VicunaCityWorldManager>();
             if (manager == null)
             {
@@ -35,6 +44,13 @@ namespace VillaDelChef.EditorTools
         [MenuItem("Tools/Villa del Chef/Urbanismo/Limpiar Entorno Urbano de Vicuña", false, 202)]
         public static void ClearCityInScene()
         {
+            if (IsProtectedProductionScene(SceneManager.GetActiveScene()))
+            {
+                Debug.LogError(
+                    "[VicunaCityBuilderEditor] Limpieza legacy bloqueada en escenas de producción para proteger contenido manual y patrimonial.");
+                return;
+            }
+
             VicunaCityWorldManager manager = Object.FindAnyObjectByType<VicunaCityWorldManager>();
             if (manager != null)
             {
@@ -47,6 +63,14 @@ namespace VillaDelChef.EditorTools
             {
                 Debug.LogWarning("[VicunaCityBuilderEditor] No se encontró ningún VicunaCityWorldManager en la escena activa.");
             }
+        }
+
+        internal static bool IsProtectedProductionScene(Scene scene)
+        {
+            return scene.IsValid() &&
+                (scene.name == "02_Restaurant" ||
+                 scene.name == "02_Restaurant_Plaza" ||
+                 scene.name == "02_Restaurant_Vicuna2026_Prototype");
         }
     }
 }

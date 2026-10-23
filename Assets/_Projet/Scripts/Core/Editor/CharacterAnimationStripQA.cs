@@ -17,9 +17,10 @@ namespace VillaDelChef.EditorTools
         private readonly Camera camera;
         private readonly RenderTexture target;
         private readonly CharacterSO character;
-        private readonly List<string> metrics = new List<string> { "outfit,clip,sample,headDelta,floorDelta" };
+        private readonly List<string> metrics = new List<string> { "outfit,clip,sample,sprite,texture,rect,packed,headDelta,floorDelta" };
         private static readonly string[] Clips = { "Idle_Down", "Walk_Right", "Cook_Down", "Cook_Up", "Cook_Left", "Cook_Right", "Pickup", "Carry_Serve" };
         private static readonly string[] Labels = { "Reposo", "Caminar", "Cocina sur", "Cocina norte", "Cocina oeste", "Cocina este", "Recoger", "Transportar" };
+
         public CharacterAnimationStripQA(CharacterSO character)
         {
             this.character = character; root = new GameObject("QA_FrameStrip_" + character.characterID);
@@ -37,8 +38,11 @@ namespace VillaDelChef.EditorTools
                 if (controller == null || outfit == CharacterOutfit.Normal && !character.HasValidWalkAndIdle())
                 { Text("Sin hoja propia", new Vector3(x + 0.3f, 0.5f), 0.09f); continue; }
                 var sampleGO = new GameObject("Sampler", typeof(SpriteRenderer)); var sample = sampleGO.GetComponent<SpriteRenderer>();
+                // This renderer is only a geometry probe. Keeping it visible pollutes
+                // the contact sheet with a full-size atlas sample at world origin.
+                sample.enabled = false;
                 var idle = controller.animationClips.FirstOrDefault(c => c.name == "Idle_Down");
-                if (idle == null) { UnityEngine.Object.Destroy(sampleGO); continue; }
+                if (idle == null) { DestroyObject(sampleGO); continue; }
                 var idleBinding = AnimationUtility.GetObjectReferenceCurveBindings(idle).First(b => b.propertyName == "m_Sprite");
                 sample.sprite = AnimationUtility.GetObjectReferenceCurve(idle, idleBinding).First().value as Sprite;
                 float idleScale = Scale(sample.sprite);
@@ -65,14 +69,40 @@ namespace VillaDelChef.EditorTools
                         go.transform.position = new Vector3(x + frame * 1.4f + 0.4f, y);
                         float topDelta = sample.sprite.vertices.Max(v => v.y) * scale - head;
                         float floorDelta = sample.sprite.vertices.Min(v => v.y) * scale - floor;
+                        Rect rect = sample.sprite.rect;
                         metrics.Add(string.Join(",", outfit.ToString(), clip.name, frame.ToString(),
+                            sample.sprite.name, sample.sprite.texture.name,
+                            $"{rect.x}:{rect.y}:{rect.width}:{rect.height}", sample.sprite.packed.ToString(),
                             topDelta.ToString(System.Globalization.CultureInfo.InvariantCulture), floorDelta.ToString(System.Globalization.CultureInfo.InvariantCulture)));
                     }
                 }
-                UnityEngine.Object.Destroy(sampleGO);
+                DestroyObject(sampleGO);
             }
         }
-        private static float Scale(Sprite sprite) => CharacterAppearanceController.TargetWorldHeight * sprite.pixelsPerUnit / sprite.rect.height;
+        private static float Scale(Sprite sprite)
+        {
+            Rect sourceRect = GetSourceSpriteRect(sprite, sprite.rect);
+            return CharacterAppearanceController.TargetWorldHeight * sprite.pixelsPerUnit / sourceRect.height;
+        }
+
+        private static Rect GetSourceSpriteRect(Sprite sprite, Rect fallback)
+        {
+            string path = AssetDatabase.GetAssetPath(sprite);
+            AssetImporter importer = !string.IsNullOrEmpty(path) ? AssetImporter.GetAtPath(path) : null;
+            if (!(importer is TextureImporter)) return fallback;
+            var serializedImporter = new SerializedObject(importer);
+            SerializedProperty sprites = serializedImporter.FindProperty("m_SpriteSheet.m_Sprites");
+            if (sprites == null || !sprites.isArray) return fallback;
+            for (int index = 0; index < sprites.arraySize; index++)
+            {
+                SerializedProperty entry = sprites.GetArrayElementAtIndex(index);
+                SerializedProperty name = entry.FindPropertyRelative("m_Name") ?? entry.FindPropertyRelative("name");
+                if (name == null || name.stringValue != sprite.name) continue;
+                SerializedProperty rect = entry.FindPropertyRelative("m_Rect") ?? entry.FindPropertyRelative("rect");
+                if (rect != null) return rect.rectValue;
+            }
+            return fallback;
+        }
         private void Text(string text, Vector3 position, float size)
         {
             var go = new GameObject("Label", typeof(TextMesh)); go.transform.SetParent(root.transform); go.transform.position = position;
@@ -95,7 +125,14 @@ namespace VillaDelChef.EditorTools
             string required = "Temp/QA_V2/" + character.characterID; Directory.CreateDirectory(required); File.WriteAllBytes(Path.Combine(required, name), png);
             File.WriteAllLines(Path.Combine(directory, character.characterID + "_geometry.csv"), metrics);
             RenderTexture.active = previous; camera.targetTexture = null; target.Release();
-            UnityEngine.Object.Destroy(pixels); UnityEngine.Object.Destroy(target); UnityEngine.Object.Destroy(root);
+            DestroyObject(pixels); DestroyObject(target); DestroyObject(root);
+        }
+
+        private static void DestroyObject(UnityEngine.Object value)
+        {
+            if (value == null) return;
+            if (Application.isPlaying) UnityEngine.Object.Destroy(value);
+            else UnityEngine.Object.DestroyImmediate(value);
         }
     }
 }

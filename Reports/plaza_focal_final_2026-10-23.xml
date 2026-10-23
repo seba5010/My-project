@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:44Z" duration="1,8291795">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="394" result="Passed" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:44Z" duration="1.829180" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1451" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="394" result="Passed" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:44Z" duration="1.814264" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29864" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1452" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="394" result="Passed" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:44Z" duration="1.806654" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1457" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:44Z" duration="1.789906" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1434" name="VicunaPlazaReconstructionTests" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:44Z" duration="1.783280" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1443" name="ActivePlazaScene_UsesFunctionalRestaurantCoreAndPreservesBuildGuid" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.ActivePlazaScene_UsesFunctionalRestaurantCoreAndPreservesBuildGuid" methodname="ActivePlazaScene_UsesFunctionalRestaurantCoreAndPreservesBuildGuid" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1396199627" result="Passed" start-time="2026-10-23 19:07:42Z" end-time="2026-10-23 19:07:43Z" duration="1.404124" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1441" name="AnchorRegistry_ContainsEveryIdExactlyOnce" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.AnchorRegistry_ContainsEveryIdExactlyOnce" methodname="AnchorRegistry_ContainsEveryIdExactlyOnce" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1192660204" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.007491" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1440" name="CoordinateConversion_RoundTripsWithoutDrift" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.CoordinateConversion_RoundTripsWithoutDrift" methodname="CoordinateConversion_RoundTripsWithoutDrift" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1022872807" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.002427" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1435" name="GEO001_FourStreetBoundariesExist" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.GEO001_FourStreetBoundariesExist" methodname="GEO001_FourStreetBoundariesExist" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="257777006" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.000906" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1436" name="GEO002_StreetBoundariesKeepTheirRelativeOrientation" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.GEO002_StreetBoundariesKeepTheirRelativeOrientation" methodname="GEO002_StreetBoundariesKeepTheirRelativeOrientation" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="651413372" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.003736" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1437" name="GEO003_TorreBauerIsOutsidePlazaInterior" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.GEO003_TorreBauerIsOutsidePlazaInterior" methodname="GEO003_TorreBauerIsOutsidePlazaInterior" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="458120759" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.000778" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1438" name="GEO006_PlayableBoundsCoverExpandedPlaza" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.GEO006_PlayableBoundsCoverExpandedPlaza" methodname="GEO006_PlayableBoundsCoverExpandedPlaza" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1085829462" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.001197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1439" name="GEO009_ProtectedPatrimonialAssetsKeepCanonicalHashes" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.GEO009_ProtectedPatrimonialAssetsKeepCanonicalHashes" methodname="GEO009_ProtectedPatrimonialAssetsKeepCanonicalHashes" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1879367664" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:43Z" duration="0.050804" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1445" name="LegacyCityGenerator_IsBlockedInBothProductionRestaurantScenes" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.LegacyCityGenerator_IsBlockedInBothProductionRestaurantScenes" methodname="LegacyCityGenerator_IsBlockedInBothProductionRestaurantScenes" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1775390971" result="Passed" start-time="2026-10-23 19:07:43Z" end-time="2026-10-23 19:07:44Z" duration="0.192201" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1444" name="LegacyPlazaArchive_IsRecoverableAndExcludedFromBuild" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.LegacyPlazaArchive_IsRecoverableAndExcludedFromBuild" methodname="LegacyPlazaArchive_IsRecoverableAndExcludedFromBuild" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="1844164195" result="Passed" start-time="2026-10-23 19:07:44Z" end-time="2026-10-23 19:07:44Z" duration="0.002241" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1442" name="PrototypeScene_IsIsolatedAndContainsSpatialAuthority_WhenPresent" fullname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests.PrototypeScene_IsIsolatedAndContainsSpatialAuthority_WhenPresent" methodname="PrototypeScene_IsIsolatedAndContainsSpatialAuthority_WhenPresent" classname="VillaDelChef.EditorTests.VicunaPlazaReconstructionTests" runstate="Runnable" seed="360225313" result="Passed" start-time="2026-10-23 19:07:44Z" end-time="2026-10-23 19:07:44Z" duration="0.095323" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

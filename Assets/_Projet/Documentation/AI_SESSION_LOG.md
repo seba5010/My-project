@@ -5872,3 +5872,77 @@ El usuario solicitó:
 - No se ejecutó build Windows ni Golden Path completo.
 - P1-P5 siguen en certificación: ciclo visual de nueve horas, comerciantes, servicio E2E, comandas, estaciones, narrativa CH01-CH24, audio y animación de Amaro.
 - Sin commit ni push. Arte de Lotes 01-08, Gabriela Mistral v5 y Torre Bauer v4 intactos.
+
+---
+
+## VDC-CODEX-VICUNA-RECON-001 — Auditoría y base segura Vicuña 2026
+
+**Fecha:** 2026-10-23
+
+**Agente:** Codex
+
+**Solicitud:** ejecutar el prompt maestro de reconstrucción integral de Vicuña 2026 sin dañar la escena funcional ni el patrimonio aprobado.
+
+**Estado:** CICLO 1 COMPLETO; CICLO 2 BASE TÉCNICA COMPLETA; integración visual NO-GO.
+
+### Cambios
+
+- Auditoría completa de `02_Restaurant`, `02_Restaurant_Plaza`, `04_Vicuna_Documentacion`, Build Settings, gestores urbanos, jugador, cámara, iluminación y mapa documental.
+- Carpeta `Documentation/Vicuna2026Reconstruction` con los 11 informes requeridos y el entregable específico `AUDITORIA_ESCENARIO_VICUNA_ANTES.md`.
+- `VicunaWorldCoordinateSystem`: conversión reversible, bounds 84/72/120 y 11 anclas con fidelidad A–D; no crea arte ni toca automáticamente la escena principal.
+- `VicunaPrototypeSceneBuilder`: copia no destructiva de `02_Restaurant`, fuera de Build Settings; sincroniza estructura, desactiva panorama sólo en la copia y mantiene un guard legado detectable por bootstrap con `buildOnStart=false`.
+- Escena creada: `02_Restaurant_Vicuna2026_Prototype.unity`. La escena principal no fue modificada.
+- `VicunaPlazaReconstructionTests`: topología, Torre fuera de plaza, bounds, hashes protegidos, conversión, unicidad e aislamiento del prototipo.
+
+### Evidencia
+
+- Focal inicial: 7/7 PASS, salida 0 (`Logs/vicuna_reconstruction_focal.xml`).
+- Focal con escena: 8/8 PASS, salida 0 (`Logs/vicuna_reconstruction_focal_after_prototype.xml`).
+- EditMode completa: 391/391 PASS, salida 0 (`Logs/vicuna_reconstruction_full_editmode.xml`).
+- `Assembly-CSharp` y `Assembly-CSharp-Editor`: 0 errores, 0 warnings.
+- Memorial v5 y Torre v4: ocho rutas verificadas contra hashes canónicos; sin cambios PNG/meta.
+
+### Gobernanza
+
+- No commit ni push.
+- Cambios concurrentes GDK/Amaro y correcciones previas de atlas/QA preservados.
+- No Android, no arte nuevo, no cambio a `02_Restaurant.unity`.
+- NO-GO explícito para integración hasta terreno, recorrido, NPC, iluminación, regresión PlayMode, capturas y aprobación visual del propietario.
+
+---
+
+## VDC-CODEX-PLAZA-MIGRATION-002 — Unificación recuperable de la plaza alternativa
+
+**Fecha:** 2026-10-23
+
+**Agente:** Codex
+
+**Solicitud:** reemplazar la plaza antigua del otro mapa por la base funcional que
+está junto al restaurante, revisando el código directamente relacionado.
+
+### Cambios y alcance
+
+- Grafo directo auditado: Build Settings, builders Windows/Android,
+  `PlazaRestaurantSceneBuilder`, `RestaurantSceneSetupEditor`,
+  `VicunaCityBuilderEditor`, `VicunaCityWorldManager`, `RestaurantBootstrap` y
+  herramientas de test urbano.
+- `02_Restaurant_Plaza.unity` ahora replica `02_Restaurant.unity` y conserva el
+  GUID `f165e67f5fc78ef4aa68a3038dafbd51`.
+- La escena antigua quedó preservada en
+  `Scenes/Legacy/02_Restaurant_Plaza_Legacy_v330.unity`, fuera del build.
+- El builder valida cámara, jugador, entrada y el componente real
+  `RestaurantBootstrap` antes y después de migrar.
+- La reconstrucción y limpieza legacy quedaron bloqueadas en las escenas de
+  producción y en el prototipo.
+
+### Evidencia final
+
+- Focal: 11/11 PASS; EditMode completa: 394/394 PASS, sin omitidas.
+- Escena principal y escena migrada:
+  `C0D1583BE0FFD17CE069D55057F9CE313C9EC461C1EDE4CCCF4D48F9F833B8B8`.
+- Legacy archivada:
+  `7EEAB976E649E69BCE86C87FEC25AC4F734AEDCC19850A1ECDFDB3E7A029654C`.
+- Gabriela Mistral v5 y Torre Bauer v4 conservaron sus hashes canónicos.
+
+No se ejecutó Android, no hubo commit/push y no se declaró completa la
+reconstrucción visual detallada.
