@@ -1,0 +1,10 @@
+﻿VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 27880)
+VBCSCompiler prewarm took 9.19 ms
+
+Aborting batchmode due to fatal error:
+It looks like another Unity instance is running with this project open.
+
+Multiple Unity instances cannot open the same project.
+
+Project: D:/escritorio/My project
+

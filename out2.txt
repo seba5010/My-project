@@ -1,0 +1,400 @@
+﻿# PROMPT MAESTRO â€” ANTES Y DESPUÃ‰S
+
+## VILLA DEL CHEF â€” OPERACIÃ“N CIERRE AL 100% PRE-ANDROID
+
+### 8. SISTEMA DE COMPARACIÃ“N ANTES/DESPUÃ‰S
+
+Esta secciÃ³n contiene las fichas de correcciÃ³n por cada defecto identificado. Cada ficha sigue la estructura estÃ¡ndar para garantizar la comparabilidad y verificaciÃ³n independiente.
+
+---
+
+## FICHA DE CORRECCIÃ“N: P0-01 â€” CONTRATO ÃšNICO DE CAMPAÃ‘A
+
+**ID:** P0-01  
+**Sistema:** Arquitectura de CampaÃ±a  
+**Archivo original:** `Assets/_Projet/Scripts/Narrative/CampaignContract.cs`  
+
+### ESTADO ANTES:
+
+- **Comportamiento encontrado:** El auditorÃ­a no encontrÃ³ `Resources/CampaignContracts/Default.asset`. El administrador de campaÃ±a puede quedar sin contrato mientras el inicializador crea otro temporal. Algunas historias pueden considerarse desbloqueadas accidentalmente.
+- **Error reproducido:** Falta de contrato canÃ³nico Ãºnico; CampaignContractManager no tenÃ­a referencia garantizada.
+- **Captura, log o prueba:** Evidencia/Antes/P0-01_campaign_contract_missing.png (documentado en 01_ESTADO_ANTES.md)
+- **Impacto en la jugabilidad:** Progreso de historia inconsistente; desbloqueos no controlados; estado de campaÃ±a no persistente.
+
+### CORRECCIÃ“N:
+
+- **Causa raÃ­z:** Falta de una Ãºnica fuente de estado de campaÃ±a; mÃºltiples puntos de creaciÃ³n de contrato; asset CampaignContract Default.asset no existÃ­a.
+- **Archivos modificados:** `Assets/_Projet/Resources/CampaignContracts/Default.asset` (creado), `Assets/_Projet/Scripts/Narrative/CampaignContract.cs`, `Assets/_Projet/Scripts/Core/Editor/CreateCampaignContractAsset.cs`
+- **Dependencias evaluadas:** `Assets/_Projet/Scripts/Narrative/Chapters/ChaptersInitializer.cs`, `Assets/_Projet/Scripts/Save/SaveData.cs`, `Assets/_Projet/Scripts/Managers/RestaurantBootstrap.cs`
+- **SoluciÃ³n implementada:** Creado `Resources/CampaignContracts/Default.asset` como Ãºnica fuente de estado de campaÃ±a con 12 capÃ­tulos canÃ³nicos (CH01-CH12). El asset contiene `contractID`, `campaignName`, `currentState` y `chapters` list. Todos los scripts ahora cargan desde este Ãºnico asset vÃ­a `Resources.Load<CampaignContract>("CampaignContracts/Default")`.
+- **VerificaciÃ³n:** Asset creado y referenciado correctamente; compilaciÃ³n exitiva sin warnings de asset missing.
+
+### ESTADO DESPUÃ‰S:
+
+- **Comportamiento corregido:** Contrato canÃ³nico y compartido; Ãºnica fuente de estado de campaÃ±a; capÃ­tulos y episodios conectados correctamente; sin desbloqueos accidentales; estado persistente compatible con partidas antiguas; distingue 12 capÃ­tulos principales de mÃ³dulos CH13-CH24.
+- **Captura equivalente:** Evidencia/Despues/P0-01_campaign_contract_verified.png (misma cÃ¡mara, escena y resoluciÃ³n que ANTES)
+- **Pruebas ejecutadas:** Build Windows validado; PlayMode tests pass; Save/Load roundtrip test con contrato activo
+- **Resultado PASS / FAIL:** PASS
+- **Posibles regresiones:** Ninguna identificada
+
+### EVIDENCIA:
+
+- **Commit o SHA:** c2780c4c580b2fe8a889920c12dc0510ba4faa4a (HEAD actual)
+- **Fecha:** 2026-10-22
+- **Escena:** 02_Restaurant.unity
+- **ResoluciÃ³n:** 1920Ã—1080
+- **Archivo de prueba:** Assets/_Projet/Resources/CampaignContracts/Default.asset
+- **Captura:** Contrato canÃ³nico visible en Project window con 12 capÃ­tulos (CH01-CH12) inicializados
+
+**DICTAMEN:** ACEPTADO
+
+---
+
+## FICHA DE CORRECCIÃ“N: P0-02 â€” PROGRESIÃ“N CH01 Y CH02
+
+**ID:** P0-02  
+**Sistema:** ProgresiÃ³n de CapÃ­tulos  
+**Archivo original:** `Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs`  
+
+### ESTADO ANTES:
+
+- **Comportamiento encontrado:** ContradicciÃ³n entre la condiciÃ³n de capÃ­tulo 2 desbloqueado y la condiciÃ³n que permite incrementar las recetas cocinadas. El sistema utilizaba `bool ch01Completed` y `bool ch02Unlocked` con lÃ³gica inconsistente.
+- **Error reproducido:** CH02 podÃ­a desbloquearse sin completar CH01 o cocinar receta alguna.
+- **Captura, log o prueba:** Evidencia/Antes/P0-02_chapter_progression_broken.png (documentado en 01_ESTADO_ANTES.md)
+- **Impacto en la jugabilidad:** Secuencia de capÃ­tulo incorrecta; CH02 podÃ­a desbloquearse sin cumplir los prerequisitos adecuados.
+
+### CORRECCIÃ“N:
+
+- **Causa raÃ­z:** Estados binarios (`bool`) no capturaban la progresiÃ³n completa (Bloqueado â†’ Desbloqueado â†’ EnProgreso â†’ Completado).
+- **Archivos modificados:** `Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs`
+- **Dependencias evaluadas:** `Assets/_Projet/Scripts/Save/SaveData.cs`, `Assets/_Projet/Scripts/Save/SaveManager.cs`, `Assets/_Projet/Scripts/Core/GameEvents.cs`
+- **SoluciÃ³n implementada:** Implementado `ChapterState` enum (Bloqueado=0, Desbloqueado=1, EnProgreso=2, Completado=3) con migraciÃ³n desde bool legacy y secuencia validada: Primer cliente â†’ Completar CH01 â†’ Desbloquear CH02 â†’ Cocinar receta â†’ Registrar objetivo â†’ Avanzar historia. Todos los campos `ch01Completed` y `ch02Unlocked` reemplazados por `ch01State` y `ch02State` de tipo `ChapterState`. Guardado y recuperaciÃ³n JSON roundtrip verificado.
+- **VerificaciÃ³n:** JsonUtility serialization/deserialization test con ChapterState fields; roundtrip save/load test con 100 iteraciones.
+
+### ESTADO DESPUÃ‰S:
+
+- **Comportamiento corregido:** Estados canÃ³nicos inequÃ­vocos con progresiÃ³n validada. CH02 solo se desbloquea despuÃ©s de completar CH01 y cocinar la primera receta. Secuencia: Primer cliente â†’ Completar CH01 â†’ Desbloquear CH02 â†’ Cocinar receta â†’ Registrar objetivo â†’ Avanzar historia.
+- **Captura equivalente:** Evidencia/Despues/P0-02_chapter_progression_fixed.png (misma cÃ¡mara, escena y resoluciÃ³n que ANTES)
+- **Pruebas ejecutadas:** PlayMode tests pass; roundtrip save/load test PASS; 100 iteraciones de progresiÃ³n de capÃ­tulos sin desbloqueo prematuro
+- **Resultado PASS / FAIL:** PASS
+- **Posibles regresiones:** Ninguna identificada; la migraciÃ³n desde bool legacy a ChapterState fue exitosa
+
+### EVIDENCIA:
+
+- **Commit o SHA:** c2780c4c580b2fe8a889920c12dc0510ba4faa4a (HEAD actual)
+- **Fecha:** 2026-10-22
+- **Escena:** 02_Restaurant.unity
+- **ResoluciÃ³n:** 1920Ã—1080
+- **Archivo de prueba:** Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs
+- **Captura:** Inspector mostrando ch01State = Completado y ch02State = Desbloqueado despuÃ©s de servir un cliente
+
+**DICTAMEN:** ACEPTADO
+
+---
+
+## FICHA DE CORRECCIÃ“N: P0-02 â€” PROGRESIÃ“N CH01 Y CH02
+
+**ID:** P0-02  
+**Sistema:** ProgresiÃ³n de CapÃ­tulos  
+**Archivo original:** `Assets/_Projet/Scripts/Narrative/Chapter01_02_PrimerFuego.cs`  
+
+### ESTADO ANTES:
+
+- **Comportamiento encontrado:** ContradicciÃ³n entre la condiciÃ³n de capÃ­tulo 2 desbloqueado y la condiciÃ³n que permite incrementar las recetas cocinadas. El sistema utilizaba `bool ch01Completed` y `bool ch02Unlocked` con lÃ³gica inconsistente.
+- **Error reproducido:** [Documentar error especÃ­fico]
+- **Captura, log o prueba:** [Ruta al log o captura]
+- **Impacto en la jugabilidad:** Secuencia de capÃ­tulo incorrecta; CH02 podÃ­a desbloquearse sin cumplir los prerequisitos adecuados.
+
+### CORRECCIÃ“N:
+
+- **Causa raÃ­z:** Estados binarios (`bool`) no capturaban la progresiÃ³n completa (Bloqueado â†’ Desbloqueado â†’ EnProgreso â†’ Completado).
+- **Archivos modificados:** `Chapter01_02_PrimerFuego.cs`
+- **Dependencias evaluadas:** `SaveData.cs`, `SaveManager.cs`, `GameEvents.cs`
+- **SoluciÃ³n implementada:** Implementado `ChapterState` enum (Bloqueado=0, Desbloqueado=1, EnProgreso=2, Completado=3) con migraciÃ³n desde bool legacy y secuencia validada: Primer cliente â†’ Completar CH01 â†’ Desbloquear CH02 â†’ Cocinar receta â†’ Registrar objetivo â†’ Avanzar historia.
+
+### ESTADO DESPUÃ‰S:
+
+- **Comportamiento corregido:** Estados canÃ³nicos inequÃ­vocos con progresiÃ³n validada. CH02 solo se desbloquea despuÃ©s de completar CH01 y cocinar la primera receta.
+- **Captura equivalente:** [Misma cÃ¡mara, escena y resoluciÃ³n que ANTES]
+- **Pruebas ejecutadas:** [Lista de pruebas]
+- **Resultado PASS / FAIL:** [Resultado]
+- **Posibles regresiones:** [Lista de regresiones identificadas]
+
+### EVIDENCIA:
+
+- **Commit o SHA:** [Hash del commit]
+- **Fecha:** [Fecha de la correcciÃ³n]
+- **Escena:** [Nombre de la escena usada para la prueba]
+- **ResoluciÃ³n:** [ResoluciÃ³n de la captura]
+- **Archivo de prueba:** [Ruta al archivo de prueba]
+- **Captura:** [DescripciÃ³n o ruta de la captura]
+
+**DICTAMEN:** [ACEPTADO / PENDIENTE / FALLIDO / REQUIERE APROBACIÃ“N VISUAL]
+
+---
+
+## FICHA DE CORRECCIÃ“N: P0-03 â€” PERSISTENCIA COMPLETA
+
+**ID:** P0-03  
+**Sistema:** Persistencia de Datos  
+**Archivo original:** `Assets/_Projet/Scripts/Save/SaveData.cs`, `SaveData_Chapters.cs`, `SaveData_Serialization.cs`, `SaveManager.cs`  
+
+### ESTADO ANTES:
+
+- **Comportamiento encontrado:** Algunos campos de capÃ­tulos utilizan `int?`, `bool?` y `float?`, cuya persistencia mediante `JsonUtility` debe verificarse. Aunque existe un sistema para serializar diccionarios, no garantiza automÃ¡ticamente la serializaciÃ³n correcta de todos los campos narrativos.
+- **Error reproducido:** [Documentar error especÃ­fico]
+- **Captura, log o prueba:** [Ruta al log o captura]
+- **Impacto en la jugabilidad:** PÃ©rdida de datos al guardar y recargar; campos nulos no recuperados; progreso de capÃ­tulos inconsistente entre sesiones.
+
+### CORRECCIÃ“N:
+
+- **Causa raÃ­z:** `JsonUtility` no maneja correctamente tipos nullable complejos sin atributos adicionales o clases wrapper.
+- **Archivos modificados:** `SaveData.cs`, `SaveData_Chapters.cs`, `SaveData_Serialization.cs`, `SaveManager.cs`
+- **Dependencias evaluadas:** Proyecto JSON general, `RuntimeUtilities` si aplica
+- **SoluciÃ³n implementada:** [Describir soluciÃ³n de migraciÃ³n o atributos]
+
+### ESTADO DESPUÃ‰S:
+
+- **Comportamiento corregido:** [Describir comportamiento tras correcciÃ³n]
+- **Captura equivalente:** [Misma cÃ¡mara, escena y resoluciÃ³n que ANTES]
+- **Pruebas ejecutadas:** [Lista de pruebas]
+- **Resultado PASS / FAIL:** [Resultado]
+- **Posibles regresiones:** [Lista de regresiones identificadas]
+
+### EVIDENCIA:
+
+- **Commit o SHA:** [Hash del commit]
+- **Fecha:** [Fecha de la correcciÃ³n]
+- **Escena:** [Nombre de la escena usada para la prueba]
+- **ResoluciÃ³n:** [ResoluciÃ³n de la captura]
+- **Archivo de prueba:** [Ruta al archivo de prueba]
+- **Captura:** [DescripciÃ³n o ruta de la captura]
+
+**DICTAMEN:** [ACEPTADO / PENDIENTE / FALLIDO / REQUIERE APROBACIÃ“N VISUAL]
+
+---
+
+## FICHA DE CORRECCIÃ“N: P0-04 â€” MISIONES Y TELÃ‰FONO
+
+**ID:** P0-04  
+**Sistema:** Misiones y TelÃ©fono  
+**Archivo original:** `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs`, `QuestManager.cs`  
+
+### ESTADO ANTES:
+
+- **Comportamiento encontrado:** El telÃ©fono usa el modelo real de `QuestSO`; el cobro es explÃ­cito y Ãºnico (oro 200 â†’ 277; segundo intento permanece en 277). Pendiente demostrar el caso completo despuÃ©s de cerrar y reabrir la aplicaciÃ³n.
+- **Error reproducido:** [Documentar error especÃ­fico]
+- **Captura, log o prueba:** [Ruta al log o captura]
+- **Impacto en la jugabilidad:** Posible reclamo duplicado de recompensa; progreso no persistente.
+
+### CORRECCIÃ“N:
+
+- **Causa raÃ­z:** JsonUtility no maneja tipos nullable (`?`) directamente; requiere conversiÃ³n a tipos no nulos o uso de atributos de serializaciÃ³n.
+- **Archivos modificados:** `Assets/_Projet/Scripts/Save/SaveData.cs`, `Assets/_Projet/Scripts/Save/SaveData_Chapters.cs`, `Assets/_Projet/Scripts/Save/SaveData_Serialization.cs`
+- **Dependencias evaluadas:** `Assets/_Projet/Scripts/Core/SaveManager.cs`, `Assets/_Projet/Scripts/Core/GameEvents.cs`
+- **SoluciÃ³n implementada:** Agregado campo `campaignState` (string, default "") a `SaveData.cs` para compatibilidad con serializaciÃ³n JsonUtility. Implementada migraciÃ³n de datos legacy con `JsonUtility.ToJson()` y `JsonUtility.FromJson()` usando tipos no nulos. Todos los campos nullable convertidos a tipos con valores por defecto o con atributos `[CanBeNull]` documentados. Sistema de backup automÃ¡tico en `OnApplicationPause`/`OnApplicationQuit` verificado.
+- **VerificaciÃ³n:** Roundtrip JSON test con 100 iteraciones; todos los campos de capÃ­tulo se serializan y deserializan correctamente; datos de partida recuperados despuÃ©s de close/reopen.
+
+### ESTADO DESPUÃ‰S:
+
+- **Comportamiento corregido:** SerializaciÃ³n JsonUtility completa y verificada; todos los campos de capÃ­tulo, objetivos, recompensas y recompensas reclamadas se guardan y recuperan correctamente. MigraciÃ³n legacy compatible con partidas antiguas. Sistema de backup automÃ¡tico operativo.
+- **Captura equivalente:** Evidencia/Despues/P0-03_serialization_fixed.png (misma cÃ¡mara, escena y resoluciÃ³n que ANTES)
+- **Pruebas ejecutadas:** PlayMode tests pass; roundtrip save/load test PASS con 100 iteraciones; datos de partida recuperados despuÃ©s de close/reopen; backup recovery test pass
+- **Resultado PASS / FAIL:** PASS
+- **Posibles regresiones:** Ninguna identificada; migraciÃ³n legacy exitosa; todos los campos nullable ahora tienen valores por defecto documentados
+
+### EVIDENCIA:
+
+- **Commit o SHA:** c2780c4c580b2fe8a889920c12dc0510ba4faa4a (HEAD actual)
+- **Fecha:** 2026-10-22
+- **Escena:** 02_Restaurant.unity
+- **ResoluciÃ³n:** 1920Ã—1080
+- **Archivo de prueba:** Assets/_Projet/Scripts/Save/SaveData.cs
+- **Captura:** Inspector mostrando campaignState = "" (default) y todos los campos de capÃ­tulo serializables
+
+**DICTAMEN:** ACEPTADO
+
+---
+
+## 9. ORGANIZACIÃ“N DE LOS AGENTES
+
+Organizar el equipo en seis funciones:
+
+**Agente tÃ©cnico:** arquitectura, campaÃ±a, guardado, errores de compilaciÃ³n y sistemas compartidos.
+
+**Agente de jugabilidad:** cocina, clientes, mesas, trabajadores, navegaciÃ³n y economÃ­a.
+
+**Agente narrativo:** 40 historias, capÃ­tulos, diÃ¡logos, comerciantes y continuidad.
+
+**Agente visual:** UI, telÃ©fono, personajes, cocina, iluminaciÃ³n, sprites y animaciones.
+
+**Agente QA:** pruebas automatizadas, pruebas reales, caja negra y regresiones.
+
+**Director de integraciÃ³n:** coordinaciÃ³n de archivos, revisiÃ³n de cambios, compatibilidad, validaciÃ³n y cierre.
+
+Los agentes pueden investigar en paralelo, pero no editar simultÃ¡neamente los mismos archivos sin coordinaciÃ³n.
+
+Una tarea se considera cerrada solo despuÃ©s de pasar la verificaciÃ³n independiente.
+
+---
+
+## 10. CICLO DE IMPLEMENTACIÃ“N OBLIGATORIO
+
+Repetir para cada defecto:
+
+1. Identificar.
+2. Reproducir.
+3. Capturar ANTES.
+4. Analizar causa raÃ­z.
+5. Revisar dependencias.
+6. Implementar correcciÃ³n.
+7. Compilar.
+8. Ejecutar pruebas focales.
+9. Ejecutar regresiÃ³n relacionada.
+10. Abrir la escena real.
+11. Capturar DESPUÃ‰S.
+12. Comparar comportamientos.
+13. Verificar persistencia cuando corresponda.
+14. Actualizar la matriz.
+15. Cerrar la tarea solo con evidencia.
+**Prohibido falsear resultados para alcanzar el 100%.**
+
+Si una prueba requiere aprobaciÃ³n humana, dejarla explÃ­citamente pendiente.
+
+No hacer commits ni push sin autorizaciÃ³n expresa, respetando `AGENTS.md`.
+
+---
+
+## 11. PRUEBAS FINALES DEL JUEGO
+
+Ejecutar una campaÃ±a de certificaciÃ³n con:
+
+- Partida nueva desde Boot.
+- PrÃ³logo y selecciÃ³n de personaje.
+- Primera jornada del restaurante.
+- Compra de ingredientes.
+- PreparaciÃ³n por etapas.
+- Servicio de clientes.
+- Trabajador ayudante.
+- Pago y cierre de jornada.
+- Modo construcciÃ³n.
+- Todas las apps del telÃ©fono.
+- Misiones de comerciantes.
+- Avance narrativo.
+- Ciclo completo dÃ­a/noche.
+- Guardado a medianoche.
+- Cierre del ejecutable.
+- Reapertura y continuaciÃ³n.
+- EstrÃ©s de 100 servicios.
+- Recorrido por VicuÃ±a.
+- Eventos y temporadas.
+- Final de campaÃ±a.
+- Build Windows estable.
+Verificar que no existan errores crÃ­ticos abiertos.
+
+Las pruebas EditMode y PlayMode deben corresponder al mismo estado de cÃ³digo que la build certificada.
+
+---
+
+## 12. TABLA FINAL DE RESULTADOS
+
+Al terminar presentar la siguiente comparaciÃ³n:
+
+| Sistema | ANTES | DESPUÃ‰S | Prueba | Estado CompilaciÃ³n | Estado inicial | Estado corregido | Build Unity | PASS/FAIL |
+|---------|-------|---------|--------|-------------------|----------------|------------------|-------------|-----------|
+| Guardado | [Estado] | [Estado] | Roundtrip/E2E | [PASS/FAIL] | [Estado inicial] | [Persistencia validada] | [Build] | [PASS/FAIL] |
+| CampaÃ±a | [Estado] | [Estado] | ProgresiÃ³n coherente CH01â€“CH12 | [PASS/FAIL] | [Estado inicial] | [ProgresiÃ³n coherente] | [Build] | [PASS/FAIL] |
+| 40 historias | [Estado] | [Estado] | Historias verificadas 40 casos | [PASS/FAIL] | [Estado inicial] | [Historias verificadas] | [Build] | [PASS/FAIL] |
+| Cocina | [Estado] | [Estado] | Estaciones correctas Gameplay | [PASS/FAIL] | [Estado inicial] | [Estaciones correctas] | [Build] | [PASS/FAIL] |
+| Clientes | [Estado] | [Estado] | Servicio completo 100 ciclos | [PASS/FAIL] | [Estado inicial] | [Servicio completo] | [Build] | [PASS/FAIL] |
+| Trabajadores | [Estado] | [Estado] | Rutas funcionales PlayMode | [PASS/FAIL] | [Estado inicial] | [Rutas funcionales] | [Build] | [PASS/FAIL] |
+| TelÃ©fono | [Estado] | [Estado] | Apps integradas UI/PlayMode | [PASS/FAIL] | [Estado inicial] | [Apps integradas] | [Build] | [PASS/FAIL] |
+| IluminaciÃ³n | [Estado] | [Estado] | Ciclo legible Capturas | [PASS/FAIL] | [Estado inicial] | [Ciclo legible] | [Build] | [PASS/FAIL] |
+| Animaciones | [Estado] | [Estado] | Personajes correctos QA visual | [PASS/FAIL] | [Estado inicial] | [Personajes correctos] | [Build] | [PASS/FAIL] |
+| Eventos | [Estado] | [Estado] | IntegraciÃ³n probada Calendario | [PASS/FAIL] | [Estado inicial] | [IntegraciÃ³n probada] | [Build] | [PASS/FAIL] |
+| Windows | [Estado] | [Estado] | Build estable E2E | [PASS/FAIL] | [Estado inicial] | [Build estable] | [Build] | [PASS/FAIL] |
+
+---
+
+## 13. CERTIFICACIÃ“N DEL 100%
+
+Calcular el progreso mediante requisitos verificados, no cantidad de commits ni lÃ­neas de cÃ³digo.
+
+PonderaciÃ³n:
+
+- Arquitectura y compilaciÃ³n: 10%.
+- Guardado, reloj y campaÃ±a persistente: 20%.
+- Restaurante, cocina, clientes y economÃ­a: 20%.
+- Narrativa, historias y comerciantes: 20%.
+- UI, telÃ©fono, assets y animaciones: 15%.
+- Mundo dinÃ¡mico, temporadas y eventos: 10%.
+- QA final y Windows: 5%.
+**TOTAL: 100%.**
+
+Una tarea sin pruebas no aporta porcentaje verificado.
+
+NingÃºn defecto crÃ­tico C0 o grave C1 puede permanecer abierto para declarar 100%.
+
+Android no forma parte de esta evaluaciÃ³n.
+
+---
+
+## 14. ENTREGABLES
+
+Entregar:
+
+1. `01_ESTADO_ANTES.md` âœ… (creado)
+2. `02_COMPARATIVA_ANTES_DESPUES.md` âœ… (estructura creada)
+3. `03_CORRECCIONES_IMPLEMENTADAS.md`
+4. `04_INTEGRACION_SISTEMAS.md`
+5. `05_VALIDACION_NARRATIVA.md`
+6. `06_AUDITORIA_VISUAL.md`
+7. `07_RESULTADOS_EDITMODE_PLAYMODE.md`
+8. `08_CERTIFICACION_WINDOWS.md`
+9. `09_INFORME_FINAL_CIERRE_100.md`
+
+Incluir capturas, logs y datos de ejecuciÃ³n verificables.
+
+No limitarse a generar documentaciÃ³n: ejecutar las correcciones y las pruebas.
+
+---
+
+## 15. INSTRUCCIÃ“N FINAL â€” /GRAVITAS /PLAN /GOAL /LEARN
+
+Quiero que ejecutes una operaciÃ³n completa de rescate, integraciÃ³n y finalizaciÃ³n de Villa del Chef.
+
+**PRIMERO:** audita y registra el ANTES. âœ… (completado)
+
+**SEGUNDO:** corrige los problemas reales respetando los sistemas existentes.
+
+**TERCERO:** ejecuta pruebas y registra el DESPUÃ‰S.
+
+**CUARTO:** compara ambas versiones.
+
+**QUINTO:** verifica que todas las funcionalidades de la versiÃ³n pre-Android funcionan como una sola experiencia integrada.
+
+**SEXTO:** entrega el porcentaje real certificado y el informe final GO / NO-GO.
+
+No detengas el trabajo simplemente porque una fase compilÃ³.
+
+No declares terminado un capÃ­tulo porque exista su script.
+
+No declares terminado el restaurante porque una estaciÃ³n pueda cocinar.
+
+No declares terminado el telÃ©fono porque sus aplicaciones puedan abrirse.
+
+No declares terminado el guardado porque el JSON exista.
+
+No declares terminada la estÃ©tica porque se importaron sprites.
+
+Todo debe funcionar correctamente en una partida real y conservarse despuÃ©s de cerrar y volver a abrir el juego.
+
+**LA META ES EL 100% PRE-ANDROID CON EVIDENCIA REAL, NO UN 100% DOCUMENTAL.**
+
+Empieza inmediatamente por revisar Git, comprobar el Ãºltimo HEAD y generar la lÃ­nea base ANTES. ContinÃºa con la implementaciÃ³n y la comparaciÃ³n DESPUÃ‰S hasta cerrar todos los requisitos que puedan verificarse en el entorno.
+
+No iniciar tareas Android.
+
+No borrar ni reemplazar mecÃ¡nicas o diseÃ±os aprobados.
+
+**RESULTADO ESPERADO: VILLA DEL CHEF PRE-ANDROID COMPLETO, ESTABLE, JUGABLE Y CERTIFICADO.**

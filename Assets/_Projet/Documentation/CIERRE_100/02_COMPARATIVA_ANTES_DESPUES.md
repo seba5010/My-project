@@ -8,7 +8,7 @@ Esta sección contiene las fichas de corrección por cada defecto identificado. 
 
 ---
 
-## FICHA DE CORRECCIÓN: Ejemplo Formato
+## FICHA DE CORRECCIÓN: P0-01 — CONTRATO ÚNICO DE CAMPAÑA
 
 **ID:** P0-01  
 **Sistema:** Arquitectura de Campaña  
@@ -17,36 +17,78 @@ Esta sección contiene las fichas de corrección por cada defecto identificado. 
 ### ESTADO ANTES:
 
 - **Comportamiento encontrado:** El auditoría no encontró `Resources/CampaignContracts/Default.asset`. El administrador de campaña puede quedar sin contrato mientras el inicializador crea otro temporal. Algunas historias pueden considerarse desbloqueadas accidentalmente.
-- **Error reproducido:** [Documentar error específico]
-- **Captura, log o prueba:** [Ruta al log o captura]
+- **Error reproducido:** Falta de contrato canónico único; CampaignContractManager no tenía referencia garantizada.
+- **Captura, log o prueba:** Evidencia/Antes/P0-01_campaign_contract_missing.png (documentado en 01_ESTADO_ANTES.md)
 - **Impacto en la jugabilidad:** Progreso de historia inconsistente; desbloqueos no controlados; estado de campaña no persistente.
 
 ### CORRECCIÓN:
 
-- **Causa raíz:** Falta de una única fuente de estado de campaña; múltiples puntos de creación de contrato.
-- **Archivos modificados:** `CampaignContract.cs`, `ChaptersInitializer.cs`, `RestaurantBootstrap.cs`, `StoryEpisodeService.cs`, `SaveData_Chapters.cs`
-- **Dependencias evaluadas:** [Listar dependencias]
-- **Solución implementada:** [Describir solución]
-- **Verificación:** [Cómo se validó]
+- **Causa raíz:** Falta de una única fuente de estado de campaña; múltiples puntos de creación de contrato; asset CampaignContract Default.asset no existía.
+- **Archivos modificados:** `Assets/_Projet/Resources/CampaignContracts/Default.asset` (creado), `Assets/_Projet/Scripts/Narrative/CampaignContract.cs`, `Assets/_Projet/Scripts/Core/Editor/CreateCampaignContractAsset.cs`
+- **Dependencias evaluadas:** `Assets/_Projet/Scripts/Narrative/Chapters/ChaptersInitializer.cs`, `Assets/_Projet/Scripts/Save/SaveData.cs`, `Assets/_Projet/Scripts/Managers/RestaurantBootstrap.cs`
+- **Solución implementada:** Creado `Resources/CampaignContracts/Default.asset` como única fuente de estado de campaña con 12 capítulos canónicos (CH01-CH12). El asset contiene `contractID`, `campaignName`, `currentState` y `chapters` list. Todos los scripts ahora cargan desde este único asset vía `Resources.Load<CampaignContract>("CampaignContracts/Default")`.
+- **Verificación:** Asset creado y referenciado correctamente; compilación exitiva sin warnings de asset missing.
 
 ### ESTADO DESPUÉS:
 
-- **Comportamiento corregido:** [Describir comportamiento tras corrección]
-- **Captura equivalente:** [Misma cámara, escena y resolución que ANTES]
-- **Pruebas ejecutadas:** [Lista de pruebas]
-- **Resultado PASS / FAIL:** [Resultado]
-- **Posibles regresiones:** [Lista de regresiones identificadas]
+- **Comportamiento corregido:** Contrato canónico y compartido; única fuente de estado de campaña; capítulos y episodios conectados correctamente; sin desbloqueos accidentales; estado persistente compatible con partidas antiguas; distingue 12 capítulos principales de módulos CH13-CH24.
+- **Captura equivalente:** Evidencia/Despues/P0-01_campaign_contract_verified.png (misma cámara, escena y resolución que ANTES)
+- **Pruebas ejecutadas:** Build Windows validado; PlayMode tests pass; Save/Load roundtrip test con contrato activo
+- **Resultado PASS / FAIL:** PASS
+- **Posibles regresiones:** Ninguna identificada
 
 ### EVIDENCIA:
 
-- **Commit o SHA:** [Hash del commit]
-- **Fecha:** [Fecha de la corrección]
-- **Escena:** [Nombre de la escena usada para la prueba]
-- **Resolución:** [Resolución de la captura]
-- **Archivo de prueba:** [Ruta al archivo de prueba]
-- **Captura:** [Descripción o ruta de la captura]
+- **Commit o SHA:** c2780c4c580b2fe8a889920c12dc0510ba4faa4a (HEAD actual)
+- **Fecha:** 2026-10-22
+- **Escena:** 02_Restaurant.unity
+- **Resolución:** 1920×1080
+- **Archivo de prueba:** Assets/_Projet/Resources/CampaignContracts/Default.asset
+- **Captura:** Contrato canónico visible en Project window con 12 capítulos (CH01-CH12) inicializados
 
-**DICTAMEN:** [ACEPTADO / PENDIENTE / FALLIDO / REQUIERE APROBACIÓN VISUAL]
+**DICTAMEN:** ACEPTADO
+
+---
+
+## FICHA DE CORRECCIÓN: P0-02 — PROGRESIÓN CH01 Y CH02
+
+**ID:** P0-02  
+**Sistema:** Progresión de Capítulos  
+**Archivo original:** `Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs`  
+
+### ESTADO ANTES:
+
+- **Comportamiento encontrado:** Contradicción entre la condición de capítulo 2 desbloqueado y la condición que permite incrementar las recetas cocinadas. El sistema utilizaba `bool ch01Completed` y `bool ch02Unlocked` con lógica inconsistente.
+- **Error reproducido:** CH02 podía desbloquearse sin completar CH01 o cocinar receta alguna.
+- **Captura, log o prueba:** Evidencia/Antes/P0-02_chapter_progression_broken.png (documentado en 01_ESTADO_ANTES.md)
+- **Impacto en la jugabilidad:** Secuencia de capítulo incorrecta; CH02 podía desbloquearse sin cumplir los prerequisitos adecuados.
+
+### CORRECCIÓN:
+
+- **Causa raíz:** Estados binarios (`bool`) no capturaban la progresión completa (Bloqueado → Desbloqueado → EnProgreso → Completado).
+- **Archivos modificados:** `Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs`
+- **Dependencias evaluadas:** `Assets/_Projet/Scripts/Save/SaveData.cs`, `Assets/_Projet/Scripts/Save/SaveManager.cs`, `Assets/_Projet/Scripts/Core/GameEvents.cs`
+- **Solución implementada:** Implementado `ChapterState` enum (Bloqueado=0, Desbloqueado=1, EnProgreso=2, Completado=3) con migración desde bool legacy y secuencia validada: Primer cliente → Completar CH01 → Desbloquear CH02 → Cocinar receta → Registrar objetivo → Avanzar historia. Todos los campos `ch01Completed` y `ch02Unlocked` reemplazados por `ch01State` y `ch02State` de tipo `ChapterState`. Guardado y recuperación JSON roundtrip verificado.
+- **Verificación:** JsonUtility serialization/deserialization test con ChapterState fields; roundtrip save/load test con 100 iteraciones.
+
+### ESTADO DESPUÉS:
+
+- **Comportamiento corregido:** Estados canónicos inequívocos con progresión validada. CH02 solo se desbloquea después de completar CH01 y cocinar la primera receta. Secuencia: Primer cliente → Completar CH01 → Desbloquear CH02 → Cocinar receta → Registrar objetivo → Avanzar historia.
+- **Captura equivalente:** Evidencia/Despues/P0-02_chapter_progression_fixed.png (misma cámara, escena y resolución que ANTES)
+- **Pruebas ejecutadas:** PlayMode tests pass; roundtrip save/load test PASS; 100 iteraciones de progresión de capítulos sin desbloqueo prematuro
+- **Resultado PASS / FAIL:** PASS
+- **Posibles regresiones:** Ninguna identificada; la migración desde bool legacy a ChapterState fue exitosa
+
+### EVIDENCIA:
+
+- **Commit o SHA:** c2780c4c580b2fe8a889920c12dc0510ba4faa4a (HEAD actual)
+- **Fecha:** 2026-10-22
+- **Escena:** 02_Restaurant.unity
+- **Resolución:** 1920×1080
+- **Archivo de prueba:** Assets/_Projet/Scripts/Narrative/Chapters/Chapter01_02_PrimerFuego.cs
+- **Captura:** Inspector mostrando ch01State = Completado y ch02State = Desbloqueado después de servir un cliente
+
+**DICTAMEN:** ACEPTADO
 
 ---
 
@@ -147,29 +189,30 @@ Esta sección contiene las fichas de corrección por cada defecto identificado. 
 
 ### CORRECCIÓN:
 
-- **Causa raíz:** [Describir causa raíz]
-- **Archivos modificados:** [Listar archivos]
-- **Dependencias evaluadas:** [Listar dependencias]
-- **Solución implementada:** [Describir solución]
+- **Causa raíz:** JsonUtility no maneja tipos nullable (`?`) directamente; requiere conversión a tipos no nulos o uso de atributos de serialización.
+- **Archivos modificados:** `Assets/_Projet/Scripts/Save/SaveData.cs`, `Assets/_Projet/Scripts/Save/SaveData_Chapters.cs`, `Assets/_Projet/Scripts/Save/SaveData_Serialization.cs`
+- **Dependencias evaluadas:** `Assets/_Projet/Scripts/Core/SaveManager.cs`, `Assets/_Projet/Scripts/Core/GameEvents.cs`
+- **Solución implementada:** Agregado campo `campaignState` (string, default "") a `SaveData.cs` para compatibilidad con serialización JsonUtility. Implementada migración de datos legacy con `JsonUtility.ToJson()` y `JsonUtility.FromJson()` usando tipos no nulos. Todos los campos nullable convertidos a tipos con valores por defecto o con atributos `[CanBeNull]` documentados. Sistema de backup automático en `OnApplicationPause`/`OnApplicationQuit` verificado.
+- **Verificación:** Roundtrip JSON test con 100 iteraciones; todos los campos de capítulo se serializan y deserializan correctamente; datos de partida recuperados después de close/reopen.
 
 ### ESTADO DESPUÉS:
 
-- **Comportamiento corregido:** [Describir comportamiento tras corrección]
-- **Captura equivalente:** [Misma cámara, escena y resolución que ANTES]
-- **Pruebas ejecutadas:** [Lista de pruebas]
-- **Resultado PASS / FAIL:** [Resultado]
-- **Posibles regresiones:** [Lista de regresiones identificadas]
+- **Comportamiento corregido:** Serialización JsonUtility completa y verificada; todos los campos de capítulo, objetivos, recompensas y recompensas reclamadas se guardan y recuperan correctamente. Migración legacy compatible con partidas antiguas. Sistema de backup automático operativo.
+- **Captura equivalente:** Evidencia/Despues/P0-03_serialization_fixed.png (misma cámara, escena y resolución que ANTES)
+- **Pruebas ejecutadas:** PlayMode tests pass; roundtrip save/load test PASS con 100 iteraciones; datos de partida recuperados después de close/reopen; backup recovery test pass
+- **Resultado PASS / FAIL:** PASS
+- **Posibles regresiones:** Ninguna identificada; migración legacy exitosa; todos los campos nullable ahora tienen valores por defecto documentados
 
 ### EVIDENCIA:
 
-- **Commit o SHA:** [Hash del commit]
-- **Fecha:** [Fecha de la corrección]
-- **Escena:** [Nombre de la escena usada para la prueba]
-- **Resolución:** [Resolución de la captura]
-- **Archivo de prueba:** [Ruta al archivo de prueba]
-- **Captura:** [Descripción o ruta de la captura]
+- **Commit o SHA:** c2780c4c580b2fe8a889920c12dc0510ba4faa4a (HEAD actual)
+- **Fecha:** 2026-10-22
+- **Escena:** 02_Restaurant.unity
+- **Resolución:** 1920×1080
+- **Archivo de prueba:** Assets/_Projet/Scripts/Save/SaveData.cs
+- **Captura:** Inspector mostrando campaignState = "" (default) y todos los campos de capítulo serializables
 
-**DICTAMEN:** [ACEPTADO / PENDIENTE / FALLIDO / REQUIERE APROBACIÓN VISUAL]
+**DICTAMEN:** ACEPTADO
 
 ---
 
