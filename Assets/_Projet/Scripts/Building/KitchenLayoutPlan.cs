@@ -61,7 +61,7 @@ namespace VillaDelChef.Building
 
             // --- ZONA DE PREPARACIÓN (Pared Norte, y = 5, x: 14..18) ---
             new Slot("station_mesaamasado", "Mesa de Amasado", 14, 5),
-            new Slot("counter_prep", "Mesa de Preparación", 16, 5),
+            new Slot("kitchen_worktop", "Mesa de Preparación", 16, 5),
 
             // --- ZONA DE ALMACENAMIENTO (Pared Norte, y = 5, x: 19..23) ---
             new Slot("station_congelador", "Arcón Congelador", 18, 5),

@@ -870,6 +870,11 @@ namespace VillaDelChef.Building
         {
             if (data == null) return;
 
+            // Restoring a snapshot (or adopting a legacy world) is itself the one-time
+            // layout decision. Without this flag, PopulateSaveData() refuses to serialize
+            // the restored furniture and a second save silently empties the layout (R04).
+            furnitureLayoutInitialized = true;
+
             if (!data.hasSavedFurnitureLayout)
             {
                 // No snapshot: this is a legacy/adoption path. Never run the organizer.
@@ -963,6 +968,7 @@ namespace VillaDelChef.Building
                 }
             }
             data.starterLayoutInitialized = true;
+            furnitureLayoutInitialized = true;
         }
 
         private void DestroyActiveFurnitureForRestore()
@@ -1210,7 +1216,7 @@ namespace VillaDelChef.Building
 
             // --- ZONA DE PREPARACIÓN (Pared Norte, y = 5, x: 14..18) ---
             PlaceStarterObject(dough, "station_mesaamasado", new Vector2Int(14, 5), 0);
-            PlaceStarterObject(null, "counter_prep", new Vector2Int(16, 5), 0);
+            PlaceStarterObject(null, "kitchen_worktop", new Vector2Int(16, 5), 0);
 
             // --- ZONA DE ALMACENAMIENTO (Pared Norte, y = 5, x: 19..23) ---
             PlaceStarterObject(null, "station_congelador", new Vector2Int(18, 5), 0);

@@ -21,16 +21,22 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
-            // 1. Extract any zip files
+            // 1. Extract ZIPs without consuming the original recovery source.
+            // _Drop is an inbox/archive: its contents must never be deleted by an importer.
             string[] zipFiles = Directory.GetFiles(DropFolderPath, "*.zip", SearchOption.AllDirectories);
             foreach (var zip in zipFiles)
             {
                 try
                 {
                     string extractDir = Path.Combine(DropFolderPath, Path.GetFileNameWithoutExtension(zip));
+                    if (Directory.Exists(extractDir))
+                    {
+                        Debug.LogWarning($"[DropFolderImporter] Se conserva ZIP y extraccion existente; revisar manualmente: {extractDir}");
+                        continue;
+                    }
+
                     ZipFile.ExtractToDirectory(zip, extractDir);
-                    File.Delete(zip);
-                    Debug.Log($"[DropFolderImporter] Archivo ZIP descomprimido: {Path.GetFileName(zip)}");
+                    Debug.Log($"[DropFolderImporter] ZIP descomprimido sin borrar el original: {Path.GetFileName(zip)}");
                 }
                 catch (System.Exception ex)
                 {
@@ -41,6 +47,7 @@ namespace VillaDelChef.EditorTools
             // 2. Scan all image files (.png, .jpg)
             string[] imageFiles = Directory.GetFiles(DropFolderPath, "*.*", SearchOption.AllDirectories);
             int importedCount = 0;
+            int collisionCount = 0;
 
             foreach (var file in imageFiles)
             {
@@ -97,18 +104,28 @@ namespace VillaDelChef.EditorTools
                 Directory.CreateDirectory(targetDirectory);
 
                 string targetFilePath = Path.Combine(targetDirectory, fileName);
-                File.Copy(file, targetFilePath, true);
-                File.Delete(file);
+                if (File.Exists(targetFilePath))
+                {
+                    collisionCount++;
+                    Debug.LogWarning(
+                        $"[DropFolderImporter] COLISION NO IMPORTADA: '{file}' no reemplazara el arte existente '{targetFilePath}'. " +
+                        "Comparar visualmente y aprobar una integracion manual con nombre nuevo.");
+                    continue;
+                }
+
+                File.Copy(file, targetFilePath, false);
 
                 importedCount++;
             }
 
             AssetDatabase.Refresh();
 
-            // 3. Configure all new sprites to Point Filter, 16 PPU
-            PixelArtAssetPostprocessor.ConfigureAllExistingSprites();
+            // PixelArtAssetPostprocessor configures each newly copied asset on import.
+            // Never run a mass rewrite over every existing sprite from this inbox tool.
 
-            Debug.Log($"[DropFolderImporter] ¡Se importaron y organizaron {importedCount} sprites desde _Drop hacia sus carpetas correspondientes!");
+            Debug.Log(
+                $"[DropFolderImporter] Importacion aditiva terminada: {importedCount} nuevos; " +
+                $"{collisionCount} colisiones preservadas para revision; 0 fuentes/ZIP eliminados; 0 assets sobrescritos.");
         }
     }
 }

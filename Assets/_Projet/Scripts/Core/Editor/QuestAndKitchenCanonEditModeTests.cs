@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Linq;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,31 @@ namespace VillaDelChef.EditorTests
     [Category("VDC_CANON_VERIFICATION")]
     public class QuestAndKitchenCanonEditModeTests
     {
+        [MenuItem("Tools/Villa del Chef/QA/Run Canon Tests Batch", priority = 25)]
+        public static void RunCanonTestsBatch()
+        {
+            var suite = new QuestAndKitchenCanonEditModeTests();
+            suite.QuestModal_IsAnchoredToTopRightCorner_AndNeverCentered();
+            suite.Kitchen_CanonicalLayout_HallwayIsCompletelyUnoccupied();
+            suite.Kitchen_All14CoreStations_ArePresentAndActive();
+            suite.Kitchen_Canonical5Zones_FollowOfficialZonation();
+            suite.Phone_HasMissionsViewAndIcon();
+
+            var starterSuite = new KitchenStarterLayoutEditModeTests();
+            starterSuite.SetUp();
+            try
+            {
+                starterSuite.StarterSlots_StayInsideKitchen_AndNeverOverlap();
+                starterSuite.Zones_UseEditableRoomBounds_AndNeverClassifyStreetAsKitchen();
+            }
+            finally
+            {
+                starterSuite.TearDown();
+            }
+
+            Debug.Log("<color=green>[CANON TESTS PASS] All 7 canon and starter layout tests PASSED successfully!</color>");
+        }
+
         [Test]
         public void QuestModal_IsAnchoredToTopRightCorner_AndNeverCentered()
         {
@@ -108,6 +134,63 @@ namespace VillaDelChef.EditorTests
                     exists = sceneObjectNames.Contains("Station_Arc\xF3n Congelador");
                 }
                 Assert.IsTrue(exists, $"Required station '{name}' was not found in 02_Restaurant scene.");
+            }
+        }
+
+        [Test]
+        public void Kitchen_Canonical5Zones_FollowOfficialZonation()
+        {
+            string scenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            Assert.IsTrue(scene.IsValid());
+
+            // 1. Zona de Cocción y Despacho en Pared Sur (worldY <= -10.0f)
+            string[] southWallStations = new string[]
+            {
+                "Station_Cocina a Gas",
+                "Station_Freidora Profesional",
+                "Station_Parrilla de Hierro",
+                "Station_Horno Industrial",
+                "Station_Horno a la Piedra",
+                "DeliveryCounter"
+            };
+
+            // 2. Zona de Lavado, Preparación y Almacenamiento en Pared Norte (worldY >= -7.0f)
+            string[] northWallStations = new string[]
+            {
+                "Station_Fregadero Doble",
+                "CraftingStation_Procesador Culinario",
+                "CraftingStation_Mesa de Amasado",
+                "Station_Mesa de Preparacion",
+                "Station_Arcón Congelador",
+                "Station_Refrigerador Alto",
+                "CraftingStation_Molino de Grano",
+                "Station_Microondas Gourmet"
+            };
+
+            var allTrs = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .ToList();
+
+            foreach (var name in southWallStations)
+            {
+                var tr = allTrs.FirstOrDefault(t => t.gameObject.name == name);
+                Assert.IsNotNull(tr, $"South station {name} missing.");
+                float y = tr.position.y;
+                Assert.LessOrEqual(y, -10.0f, $"South station {name} at y={y} must be at south wall (y <= -10.0).");
+            }
+
+            foreach (var name in northWallStations)
+            {
+                var tr = allTrs.FirstOrDefault(t => t.gameObject.name == name);
+                if (tr == null && name == "Station_Arcón Congelador")
+                {
+                    tr = allTrs.FirstOrDefault(t => t.gameObject.name == "Station_Arc\xF3n Congelador");
+                }
+
+                Assert.IsNotNull(tr, $"North station {name} missing.");
+                float y = tr.position.y;
+                Assert.GreaterOrEqual(y, -7.0f, $"North station {name} at y={y} must be at north wall (y >= -7.0).");
             }
         }
 

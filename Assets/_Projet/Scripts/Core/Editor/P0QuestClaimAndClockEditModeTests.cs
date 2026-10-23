@@ -3,7 +3,9 @@ using System;
 using System.IO;
 using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
+using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
@@ -19,6 +21,35 @@ namespace VillaDelChef.EditorTests
     [Category("VDC_P0_CLAIM_CLOCK")]
     public class P0QuestClaimAndClockEditModeTests
     {
+        [MenuItem("Tools/Villa del Chef/QA/Run P0 Tests Batch", priority = 26)]
+        public static void RunP0TestsBatch()
+        {
+            var suite = new P0QuestClaimAndClockEditModeTests();
+            try
+            {
+                suite.QuestProgress_ShowsReadyToClaim_AndRewardsOnceOnly();
+                suite.TearDown();
+
+                suite.Clock_MidnightZeroMinutes_IsRestoredAsMidnight();
+                suite.TearDown();
+
+                suite.Clock_LegacyMissingClockField_DefaultsToNineAm();
+                suite.TearDown();
+
+                suite.Clock_2359ToMidnight_IncrementsDayOnce_AndPersistsMidnight();
+                suite.TearDown();
+
+                suite.Clock_SyncToSave_WritesCanonicalAndLegacyFields();
+                suite.TearDown();
+
+                Debug.Log("<color=green>[P0 TESTS PASS] All 5 P0 claim and clock tests PASSED successfully!</color>");
+            }
+            finally
+            {
+                suite.TearDown();
+            }
+        }
+
         private GameObject questObject;
         private GameObject economyObject;
         private GameObject clockObject;
@@ -55,7 +86,9 @@ namespace VillaDelChef.EditorTests
 
             economyObject = new GameObject("P0_EconomyManager");
             var economy = economyObject.AddComponent<EconomyManager>();
-            SetPrivateField(economy, "coins", 500);
+            SetSingleton(typeof(EconomyManager), "Instance", economy);
+            var activeEconomy = EconomyManager.Instance != null ? EconomyManager.Instance : economy;
+            SetPrivateField(activeEconomy, "coins", 500);
 
             var questSO = ScriptableObject.CreateInstance<QuestSO>();
             questSO.questID = "p0_claim_test";
@@ -77,7 +110,8 @@ namespace VillaDelChef.EditorTests
             questManager.activeQuests.Clear();
             questManager.activeQuests.Add(active);
 
-            int startCoins = economy.Coins;
+            int startCoins = activeEconomy.Coins;
+            Func<int> currentCoins = () => EconomyManager.Instance != null ? EconomyManager.Instance.Coins : activeEconomy.Coins;
             bool readyEvent = false;
             Action<QuestSO> listener = q => readyEvent = q == questSO;
             GameEvents.OnQuestReadyToClaim += listener;
@@ -87,16 +121,17 @@ namespace VillaDelChef.EditorTests
 
                 Assert.IsFalse(active.isCompleted, "La misión no debe cerrarse automáticamente.");
                 Assert.IsTrue(questManager.IsReadyToClaim(active), "La misión debe quedar lista para reclamar.");
-                Assert.AreEqual(startCoins, economy.Coins, "La recompensa no se acredita antes del cobro.");
+                Assert.AreEqual(startCoins, currentCoins(), "La recompensa no se acredita antes del cobro.");
                 Assert.IsTrue(readyEvent, "El HUD/teléfono deben recibir el aviso de recompensa lista.");
+                Assert.AreEqual(100, questSO.rewardCoins, "El SO de prueba debe tener recompensa.");
 
                 questManager.CompleteQuest(active);
                 Assert.IsTrue(active.isCompleted, "La misión debe cerrarse al reclamar.");
-                Assert.AreEqual(startCoins + 100, economy.Coins, "El cobro acredita la recompensa una vez.");
+                Assert.AreEqual(startCoins + 100, currentCoins(), "El cobro acredita la recompensa una vez.");
 
                 questManager.CompleteQuest(active);
                 InvokePrivate(questManager, "HandleQuestProgress", QuestType.ServeCustomers, "", 1);
-                Assert.AreEqual(startCoins + 100, economy.Coins, "Reclamar dos veces no duplica la recompensa.");
+                Assert.AreEqual(startCoins + 100, currentCoins(), "Reclamar dos veces no duplica la recompensa.");
             }
             finally
             {
@@ -144,6 +179,38 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(540, save.gameTimeMinutes);
             Assert.AreEqual(337.5f, save.dayTimeSeconds, 0.01f);
             Assert.IsTrue(save.worldClockInitialized);
+        }
+
+        [Test]
+        public void Clock_2359ToMidnight_IncrementsDayOnce_AndPersistsMidnight()
+        {
+            var save = CreateClockSave();
+            save.gameTimeMinutes = 1439;
+            save.gameDay = 2;
+            save.currentDay = 2;
+            save.worldClockInitialized = true;
+            InstallSave(save);
+
+            var clock = CreateClock();
+            SetPrivateField(clock, "currentMinutesOfDay", 1439);
+            SetPrivateField(clock, "currentDay", 2);
+
+            clock.AdvanceGameMinute();
+
+            Assert.AreEqual(0, clock.CurrentMinutesOfDay, "23:59 debe avanzar exactamente a 00:00.");
+            Assert.AreEqual(0, clock.CurrentHour);
+            Assert.AreEqual(3, clock.DayOfPlaythrough, "El día debe incrementarse una sola vez al cruzar medianoche.");
+            Assert.AreEqual(3, save.gameDay);
+            Assert.AreEqual(3, save.currentDay);
+            Assert.AreEqual(0, save.gameTimeMinutes);
+
+            // Simular reapertura: el reloj vuelve a cargar el save que quedó a medianoche.
+            SetPrivateField(clock, "currentMinutesOfDay", 540);
+            SetPrivateField(clock, "currentDay", 99);
+            InvokePrivate(clock, "LoadClockFromSave");
+
+            Assert.AreEqual(0, clock.CurrentMinutesOfDay, "Un save de medianoche debe reabrir a 00:00, no a 09:00.");
+            Assert.AreEqual(3, clock.DayOfPlaythrough);
         }
 
         [Test]
@@ -214,16 +281,21 @@ namespace VillaDelChef.EditorTests
 
         private static void ClearSingleton(Type type, string fieldName)
         {
-            var property = type.GetProperty(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            SetSingleton(type, fieldName, null);
+        }
+
+        private static void SetSingleton(Type type, string propertyName, object value)
+        {
+            var property = type.GetProperty(propertyName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             if (property != null && property.CanWrite)
             {
-                property.SetValue(null, null);
+                property.SetValue(null, value);
                 return;
             }
 
-            var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
-                        ?? type.GetField("<" + fieldName + ">k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
-            field?.SetValue(null, null);
+            var field = type.GetField(propertyName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                        ?? type.GetField("<" + propertyName + ">k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
+            field?.SetValue(null, value);
         }
 
         private static void DestroyImmediateSafe(ref GameObject go)

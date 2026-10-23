@@ -372,37 +372,37 @@ namespace VillaDelChef.EditorTools
                 stationsRoot = new GameObject("--- KITCHEN STATIONS & APPLIANCES ---");
             }
 
-            // 1. Fregadero Doble (WashStation) -> Slot (8, 1) -> pos: (-7.0f, -10.5f, 0f)
+            // 1. Fregadero Doble (WashStation) -> Zona Lavado Slot (9, 5) -> pos: (-6.0f, -6.5f, 0f)
             var fregadero = FindInScene(scene, "Station_Fregadero Doble");
             if (fregadero != null)
             {
                 fregadero.SetActive(true);
-                fregadero.transform.position = new Vector3(-7.0f, -10.5f, 0f);
+                fregadero.transform.position = new Vector3(-6.0f, -6.5f, 0f);
                 var ws = fregadero.GetComponent<WashStation>();
                 if (ws == null) ws = fregadero.AddComponent<WashStation>();
-                ws.gridPosition = new Vector2Int(8, 1);
+                ws.gridPosition = new Vector2Int(9, 5);
                 ws.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_fregadero");
                 ws.stationData = Resources.Load<StationSO>("Stations/station_fregadero");
                 ws.stationRenderer = fregadero.GetComponent<SpriteRenderer>();
                 EditorUtility.SetDirty(fregadero);
             }
 
-            // 2. Cocina a Gas -> Slot (10, 1) -> pos: (-5.0f, -10.5f, 0f)
+            // 2. Cocina a Gas -> Zona Cocción Slot (9, 1) -> pos: (-6.0f, -10.5f, 0f)
             var cocina = FindInScene(scene, "Station_Cocina a Gas");
             if (cocina != null)
             {
                 cocina.SetActive(true);
-                cocina.transform.position = new Vector3(-5.0f, -10.5f, 0f);
+                cocina.transform.position = new Vector3(-6.0f, -10.5f, 0f);
                 var cs = cocina.GetComponent<CookingStation>();
                 if (cs == null) cs = cocina.AddComponent<CookingStation>();
                 cs.stationType = StationType.Cocina;
-                cs.gridPosition = new Vector2Int(10, 1);
+                cs.gridPosition = new Vector2Int(9, 1);
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/stove_01");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_cocina");
                 EditorUtility.SetDirty(cocina);
             }
 
-            // 3. Parrilla de Hierro -> Slot (12, 1) -> pos: (-3.0f, -10.5f, 0f)
+            // 3. Parrilla de Hierro -> Zona Cocción Slot (12, 1) -> pos: (-3.0f, -10.5f, 0f)
             var parrilla = FindInScene(scene, "Station_Parrilla de Hierro");
             if (parrilla != null)
             {
@@ -417,37 +417,37 @@ namespace VillaDelChef.EditorTools
                 EditorUtility.SetDirty(parrilla);
             }
 
-            // 4. Horno a la Piedra -> Slot (14, 1) -> pos: (-1.0f, -10.5f, 0f)
+            // 4. Horno a la Piedra -> Zona Cocción Slot (17, 1) -> pos: (2.0f, -10.5f, 0f)
             var horno = FindInScene(scene, "Station_Horno a la Piedra");
             if (horno != null)
             {
                 horno.SetActive(true);
-                horno.transform.position = new Vector3(-1.0f, -10.5f, 0f);
+                horno.transform.position = new Vector3(2.0f, -10.5f, 0f);
                 var cs = horno.GetComponent<CookingStation>();
                 if (cs == null) cs = horno.AddComponent<CookingStation>();
                 cs.stationType = StationType.Horno;
-                cs.gridPosition = new Vector2Int(14, 1);
+                cs.gridPosition = new Vector2Int(17, 1);
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_horno");
                 EditorUtility.SetDirty(horno);
             }
 
-            // 5. Horno Industrial -> Slot (16, 1) -> pos: (1.0f, -10.5f, 0f) [Activo]
+            // 5. Horno Industrial -> Zona Cocción Slot (15, 1) -> pos: (0.0f, -10.5f, 0f) [Activo]
             var hornoInd = FindInScene(scene, "Station_Horno Industrial");
             if (hornoInd != null)
             {
                 hornoInd.SetActive(true);
-                hornoInd.transform.position = new Vector3(1.0f, -10.5f, 0f);
+                hornoInd.transform.position = new Vector3(0.0f, -10.5f, 0f);
                 var cs = hornoInd.GetComponent<CookingStation>();
                 if (cs == null) cs = hornoInd.AddComponent<CookingStation>();
                 cs.stationType = StationType.HornoIndustrial;
-                cs.gridPosition = new Vector2Int(16, 1);
+                cs.gridPosition = new Vector2Int(15, 1);
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_horno_industrial");
                 EditorUtility.SetDirty(hornoInd);
             }
 
-            // 6. Freidora Profesional -> Slot (18, 1) -> pos: (2.5f, -10.5f, 0f)
+            // 6. Freidora Profesional -> Zona Cocción Slot (11, 1) -> pos: (-4.5f, -10.5f, 0f)
             var freidoras = System.Linq.Enumerable.ToList(Object.FindObjectsByType<CookingStation>(FindObjectsInactive.Include))
                 .FindAll(c => c.gameObject.name == "Station_Freidora Profesional");
             GameObject freidoraGO = null;
@@ -469,34 +469,34 @@ namespace VillaDelChef.EditorTools
             if (freidoraGO != null)
             {
                 freidoraGO.SetActive(true);
-                freidoraGO.transform.position = new Vector3(2.5f, -10.5f, 0f);
+                freidoraGO.transform.position = new Vector3(-4.5f, -10.5f, 0f);
                 var cs = freidoraGO.GetComponent<CookingStation>();
                 if (cs == null) cs = freidoraGO.AddComponent<CookingStation>();
                 cs.stationType = StationType.Freidora;
-                cs.gridPosition = new Vector2Int(18, 1);
+                cs.gridPosition = new Vector2Int(11, 1);
                 cs.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_freidora");
                 cs.stationData = Resources.Load<StationSO>("Stations/station_freidora");
                 EditorUtility.SetDirty(freidoraGO);
             }
 
-            // 7. Refrigerador Alto -> Slot (20, 1) -> pos: (5.0f, -10.5f, 0f)
+            // 7. Refrigerador Alto -> Zona Almacenamiento Slot (19, 5) -> pos: (4.0f, -6.5f, 0f)
             var refri = FindInScene(scene, "Station_Refrigerador Alto");
             if (refri != null)
             {
                 refri.SetActive(true);
-                refri.transform.position = new Vector3(5.0f, -10.5f, 0f);
+                refri.transform.position = new Vector3(4.0f, -6.5f, 0f);
                 var oldCS = refri.GetComponent<CookingStation>();
                 if (oldCS != null) Object.DestroyImmediate(oldCS);
                 var cold = refri.GetComponent<ColdStorageStation>();
                 if (cold == null) cold = refri.AddComponent<ColdStorageStation>();
-                cold.gridPosition = new Vector2Int(20, 1);
+                cold.gridPosition = new Vector2Int(19, 5);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_refrigerador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_refrigerador");
                 cold.stationRenderer = refri.GetComponent<SpriteRenderer>();
                 EditorUtility.SetDirty(refri);
             }
 
-            // 8. Arcón Congelador -> Slot (22, 1) -> pos: (6.5f, -10.5f, 0f) [Activo]
+            // 8. Arcón Congelador -> Zona Almacenamiento Slot (18, 5) -> pos: (2.5f, -6.5f, 0f) [Activo]
             var congelador = FindInScene(scene, "Station_Arcón Congelador") 
                           ?? FindInScene(scene, "Station_Arc\xF3n Congelador")
                           ?? duplicateFreidora;
@@ -504,12 +504,12 @@ namespace VillaDelChef.EditorTools
             {
                 congelador.name = "Station_Arcón Congelador";
                 congelador.SetActive(true);
-                congelador.transform.position = new Vector3(6.5f, -10.5f, 0f);
+                congelador.transform.position = new Vector3(2.5f, -6.5f, 0f);
                 var oldCS = congelador.GetComponent<CookingStation>();
                 if (oldCS != null) Object.DestroyImmediate(oldCS);
                 var cold = congelador.GetComponent<ColdStorageStation>();
                 if (cold == null) cold = congelador.AddComponent<ColdStorageStation>();
-                cold.gridPosition = new Vector2Int(22, 1);
+                cold.gridPosition = new Vector2Int(18, 5);
                 cold.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_congelador");
                 cold.stationData = Resources.Load<StationSO>("Stations/station_congelador");
                 var sr = congelador.GetComponent<SpriteRenderer>();
@@ -519,78 +519,130 @@ namespace VillaDelChef.EditorTools
                 EditorUtility.SetDirty(congelador);
             }
 
-            // 9. Mesa de Amasado -> Slot (8, 5) -> pos: (-7.0f, -6.5f, 0f)
+            // 9. Mesa de Amasado -> Zona Preparación Slot (14, 5) -> pos: (-1.0f, -6.5f, 0f)
             var amasado = FindInScene(scene, "CraftingStation_Mesa de Amasado");
             if (amasado != null)
             {
                 amasado.SetActive(true);
-                amasado.transform.position = new Vector3(-7.0f, -6.5f, 0f);
+                amasado.transform.position = new Vector3(-1.0f, -6.5f, 0f);
                 var cs = amasado.GetComponent<CraftingStation>();
-                if (cs != null) cs.gridPosition = new Vector2Int(8, 5);
+                if (cs != null) cs.gridPosition = new Vector2Int(14, 5);
                 EditorUtility.SetDirty(amasado);
             }
 
-            // 10. Mesa de Preparación -> Slot (10, 5) -> pos: (-5.0f, -6.5f, 0f)
+            // 10. Mesa de Preparación -> Zona Preparación Slot (16, 5) -> pos: (1.0f, -6.5f, 0f)
             var prep = FindInScene(scene, "Station_Mesa de Preparacion") ?? FindInScene(scene, "Station_Mesa de Preparación");
             if (prep != null)
             {
                 prep.SetActive(true);
-                prep.transform.position = new Vector3(-5.0f, -6.5f, 0f);
+                prep.transform.position = new Vector3(1.0f, -6.5f, 0f);
                 var cs = prep.GetComponent<CookingStation>();
-                if (cs != null) cs.gridPosition = new Vector2Int(10, 5);
+                if (cs != null) cs.gridPosition = new Vector2Int(16, 5);
                 EditorUtility.SetDirty(prep);
             }
 
-            // 11. Microondas Gourmet -> Slot (12, 5) -> pos: (-3.0f, -6.5f, 0f) [Activo]
+            // 11. Microondas Gourmet -> Zona Almacenamiento Slot (22, 5) -> pos: (6.5f, -6.5f, 0f) [Activo]
             var micro = FindInScene(scene, "Station_Microondas Gourmet");
             if (micro != null)
             {
                 micro.SetActive(true);
-                micro.transform.position = new Vector3(-3.0f, -6.5f, 0f);
+                micro.transform.position = new Vector3(6.5f, -6.5f, 0f);
                 var oldCS = micro.GetComponent<CookingStation>();
                 if (oldCS != null && oldCS.GetType().Name != "MicrowaveStation")
                     Object.DestroyImmediate(oldCS);
                 var mw = micro.GetComponent<MicrowaveStation>();
                 if (mw == null) mw = micro.AddComponent<MicrowaveStation>();
-                mw.gridPosition = new Vector2Int(12, 5);
+                mw.gridPosition = new Vector2Int(22, 5);
                 mw.furnitureData = Resources.Load<FurnitureSO>("Furniture/station_microondas");
                 mw.stationData = Resources.Load<StationSO>("Stations/station_microondas");
                 mw.stationRenderer = micro.GetComponent<SpriteRenderer>();
                 EditorUtility.SetDirty(micro);
             }
 
-            // 12. Mostrador de Despacho (DeliveryCounter) -> Slot (14, 6) -> pos: (-0.5f, -5.5f, 0f)
+            // 12. Mostrador de Despacho (DeliveryCounter) -> Zona Emplatado/Despacho Slot (20, 1) -> pos: (5.5f, -10.5f, 0f)
             var dcObj = Object.FindAnyObjectByType<DeliveryCounter>();
             if (dcObj != null)
             {
-                dcObj.transform.position = new Vector3(-0.5f, -5.5f, 0f);
-                dcObj.gridPosition = new Vector2Int(14, 6);
+                dcObj.transform.position = new Vector3(5.5f, -10.5f, 0f);
+                dcObj.gridPosition = new Vector2Int(20, 1);
                 EditorUtility.SetDirty(dcObj.gameObject);
             }
 
-            // 13. Procesador Culinario -> Slot (19, 5) -> pos: (3.5f, -6.5f, 0f)
+            // 13. Procesador Culinario -> Zona Lavado Slot (11, 5) -> pos: (-4.5f, -6.5f, 0f)
             var proc = FindInScene(scene, "CraftingStation_Procesador Culinario");
             if (proc != null)
             {
                 proc.SetActive(true);
-                proc.transform.position = new Vector3(3.5f, -6.5f, 0f);
+                proc.transform.position = new Vector3(-4.5f, -6.5f, 0f);
                 var cs = proc.GetComponent<CraftingStation>();
-                if (cs != null) cs.gridPosition = new Vector2Int(19, 5);
+                if (cs != null) cs.gridPosition = new Vector2Int(11, 5);
                 EditorUtility.SetDirty(proc);
             }
 
-            // 14. Molino de Grano -> Slot (20, 5) -> pos: (4.5f, -6.5f, 0f)
+            // 14. Molino de Grano -> Zona Almacenamiento Slot (21, 5) -> pos: (5.5f, -6.5f, 0f)
             var molino = FindInScene(scene, "CraftingStation_Molino de Grano");
             if (molino != null)
             {
                 molino.SetActive(true);
-                molino.transform.position = new Vector3(4.5f, -6.5f, 0f);
+                molino.transform.position = new Vector3(5.5f, -6.5f, 0f);
                 var cs = molino.GetComponent<CraftingStation>();
-                if (cs != null) cs.gridPosition = new Vector2Int(20, 5);
+                if (cs != null) cs.gridPosition = new Vector2Int(21, 5);
                 EditorUtility.SetDirty(molino);
             }
 
-            // 15. Reubicar QuestModal a la esquina superior derecha
+            // 15. Suelo Damero Azul y Blanco (Floor_Kitchen)
+            var floorKitchen = FindInScene(scene, "Floor_Kitchen");
+            if (floorKitchen != null)
+            {
+                var sr = floorKitchen.GetComponent<SpriteRenderer>();
+                if (sr != null)
+                {
+                    var blueChecker = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Floors/floor_checker_blue.png");
+                    if (blueChecker != null)
+                    {
+                        sr.sprite = blueChecker;
+                        sr.drawMode = SpriteDrawMode.Tiled;
+                        sr.size = new Vector2(16f, 6f);
+                        sr.sortingOrder = -50;
+                        EditorUtility.SetDirty(floorKitchen);
+                    }
+                }
+            }
+
+            // 16. Puerta Interior Batiente (Door_Kitchen) centrada en x: 13, y: 6
+            var kitchenDoor = FindInScene(scene, "Door_Kitchen");
+            if (kitchenDoor != null)
+            {
+                kitchenDoor.transform.position = new Vector3(-2.5f, -5.0f, 0f);
+                EditorUtility.SetDirty(kitchenDoor);
+            }
+
+            // 17. Props de BasicPack V4 (Papelera, batidora, tabla y cuchillos, carrito rodante)
+            var wasteBin = FindInScene(scene, "Prop_WasteBin");
+            if (wasteBin == null)
+            {
+                wasteBin = new GameObject("Prop_WasteBin");
+                wasteBin.transform.SetParent(stationsRoot.transform);
+                var sr = wasteBin.AddComponent<SpriteRenderer>();
+                sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Kitchen/BasicPack/waste_bin.png");
+                sr.sortingOrder = 3;
+            }
+            wasteBin.transform.position = new Vector3(-3.5f, -6.5f, 0f);
+            EditorUtility.SetDirty(wasteBin);
+
+            var cartService = FindInScene(scene, "Prop_CartService");
+            if (cartService == null)
+            {
+                cartService = new GameObject("Prop_CartService");
+                cartService.transform.SetParent(stationsRoot.transform);
+                var sr = cartService.AddComponent<SpriteRenderer>();
+                sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Lote04/cart_service_wood_front.png");
+                sr.sortingOrder = 3;
+            }
+            cartService.transform.position = new Vector3(7.0f, -10.5f, 0f);
+            EditorUtility.SetDirty(cartService);
+
+            // 18. Reubicar QuestModal a la esquina superior derecha
             var questModal = FindInScene(scene, "QuestModal");
             if (questModal != null)
             {
@@ -608,7 +660,7 @@ namespace VillaDelChef.EditorTools
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[RestaurantSceneSetupEditor] ¡Escena 02_Restaurant actualizada y guardada con éxito con la distribución canónica de cocina y QuestModal en la esquina superior derecha!");
+            Debug.Log("[RestaurantSceneSetupEditor] ¡Escena 02_Restaurant actualizada y guardada con éxito con la distribución canónica por 5 zonas (media_1792713176376.jpg), suelo damero y props de BasicPack!");
         }
 
         [MenuItem("Tools/Villa del Chef/Setup Restaurant MVP Scene", false, 1)]
@@ -1690,32 +1742,38 @@ namespace VillaDelChef.EditorTools
             SpawnEditorWallShelf(stationsRoot, "Shelf_Spices", new Vector3(0f, -6.8f, 0f), "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_shelf_spices.png");
             SpawnEditorWallShelf(stationsRoot, "Shelf_PotRack", new Vector3(3.0f, -6.8f, 0f), "Assets/_Projet/Art/Furniture/Kitchen/Shelves/wall_rack_pots.png");
 
-            // Canonical 16x6 Starter Kitchen Layout
-            // Línea de Fondo (y = 1): Fregadero, Cocina, Parrilla, Horno, Industrial, Freidora, Refri, Congelador
-            SpawnEditorCookingStation(stationsRoot, "Fregadero Doble", "station_fregadero", StationType.Fregadero, new Vector2Int(8, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_sink_double.png", 2, 1);
-            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(10, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png", 2, 1);
+            // Canonical 16x6 Starter Kitchen Layout por 5 Zonas Funcionales (media_1792713176376.jpg)
+            // 1. ZONA DE COCCIÓN (Pared Sur, y = 1, x: 8..17)
+            SpawnEditorCookingStation(stationsRoot, "Cocina a Gas", "stove_01", StationType.Cocina, new Vector2Int(9, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_stove_pro.png", 2, 1);
+            SpawnEditorCookingStation(stationsRoot, "Freidora Profesional", "station_freidora", StationType.Freidora, new Vector2Int(11, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_deep_fryer.png", 1, 1);
             SpawnEditorCookingStation(stationsRoot, "Parrilla de Hierro", "grill_01", StationType.Parrilla, new Vector2Int(12, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_grill_iron.png", 2, 1);
-            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(14, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png", 2, 1);
-            SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(16, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png", 2, 1);
-            SpawnEditorCookingStation(stationsRoot, "Freidora Profesional", "station_freidora", StationType.Freidora, new Vector2Int(18, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_deep_fryer.png", 1, 1);
-            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(20, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png", 2, 1);
-            SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(22, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_deep_fryer.png", 1, 1);
+            SpawnEditorCookingStation(stationsRoot, "Horno Industrial", "station_horno_industrial", StationType.HornoIndustrial, new Vector2Int(15, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png", 2, 1);
+            SpawnEditorCookingStation(stationsRoot, "Horno a la Piedra", "station_horno", StationType.Horno, new Vector2Int(17, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_oven_stone.png", 2, 1);
 
-            // Tabique Frontal (y = 5..6): Mesa Amasado, Mesón 1 Prep, Mesón 2 Microondas, Mostrador Despacho, Procesador, Molino
+            // 2. ZONA DE EMPLATADO / DESPACHO (Pared Sur, y = 1, x: 18..23)
+            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(20, 1), "Assets/_Projet/Art/Furniture/Kitchen/Stations/counter_service_steel.png");
+
+            // 3. ZONA DE LAVADO (Pared Norte, y = 5, x: 8..12)
+            SpawnEditorCookingStation(stationsRoot, "Fregadero Doble", "station_fregadero", StationType.Fregadero, new Vector2Int(9, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_sink_double.png", 2, 1);
             Sprite procSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(11, 5), procSprite);
+
+            // 4. ZONA DE PREPARACIÓN (Pared Norte, y = 5, x: 14..18)
             Sprite doughSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png");
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(14, 5), doughSprite);
+            SpawnEditorCookingStation(stationsRoot, "Mesa de Preparacion", "kitchen_worktop", StationType.MesaPreparacion, new Vector2Int(16, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png", 2, 1);
+
+            // 5. ZONA DE ALMACENAMIENTO (Pared Norte, y = 5, x: 19..23)
+            SpawnEditorCookingStation(stationsRoot, "Arcón Congelador", "station_congelador", StationType.Congelador, new Vector2Int(18, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_deep_fryer.png", 1, 1);
+            SpawnEditorCookingStation(stationsRoot, "Refrigerador Alto", "station_refrigerador", StationType.Refrigerador, new Vector2Int(19, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_refrigerator_tall.png", 2, 1);
             Sprite millSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Kitchen/station_mill.png");
+            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(21, 5), millSprite);
+            SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(22, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png", 1, 1);
 
-            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.MesaAmasado, "Mesa de Amasado", new Vector2Int(8, 5), doughSprite);
-            SpawnEditorCookingStation(stationsRoot, "Mesa de Preparacion", "counter_prep", StationType.MesaPreparacion, new Vector2Int(10, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png", 2, 1);
-            SpawnEditorCookingStation(stationsRoot, "Microondas Gourmet", "station_microondas", StationType.Microondas, new Vector2Int(12, 5), "Assets/_Projet/Art/Furniture/Kitchen/Stations/station_prep_table_steel.png", 2, 1);
-            SpawnEditorDeliveryCounter(stationsRoot, "counter_delivery", new Vector2Int(14, 6), "Assets/_Projet/Art/Furniture/Kitchen/Stations/counter_service_steel.png");
-            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.Procesador, "Procesador Culinario", new Vector2Int(19, 5), procSprite);
-            SpawnEditorCraftingStation(stationsRoot, CraftingStationType.Molino, "Molino de Grano", new Vector2Int(20, 5), millSprite);
-
-            // 3. Dining Tables & Chairs - Mobiliario inicial humilde (table_wood + chair_wood)
+            // 3. Dining Tables & Chairs - Mobiliario inicial (5 mesas vestidas según referencia oficial)
             GameObject diningRoot = new GameObject("--- DINING FURNITURE ---");
-            Sprite tableSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_wood.png");
+            Sprite tableSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_dining_white.png")
+                              ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Tables/table_wood.png");
             Sprite chairSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Chairs/chair_wood.png");
 
             FurnitureSO tableSO = Resources.Load<FurnitureSO>("Furniture/table_wood");
@@ -1723,8 +1781,9 @@ namespace VillaDelChef.EditorTools
 
             SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 8), tableSprite, chairSprite);
             SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 8), tableSprite, chairSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
-            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(14, 11), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(10, 13), tableSprite, chairSprite);
+            SpawnEditorTableWithChairs(diningRoot, tableSO, chairSO, new Vector2Int(18, 13), tableSprite, chairSprite);
 
             // 4. Exterior & Farming (Dedicated Chef's Garden in West Patio - zero wall overlap)
             GameObject exteriorRoot = new GameObject("--- EXTERIOR & FARMING ---");

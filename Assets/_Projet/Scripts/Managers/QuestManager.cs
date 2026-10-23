@@ -540,14 +540,17 @@ namespace VillaDelChef.Managers
 
                 int totalInArc = 0;
                 int completedInArc = 0;
-                foreach (var qSO in allQuests)
+                if (allQuests != null)
                 {
-                    if (qSO == null || !qSO.isPartOfArc) continue;
-                    string parent = string.IsNullOrEmpty(qSO.parentArcID) ? qSO.merchantID : qSO.parentArcID;
-                    if (string.IsNullOrEmpty(parent) || parent.ToLowerInvariant() != arcKey) continue;
+                    foreach (var qSO in allQuests)
+                    {
+                        if (qSO == null || !qSO.isPartOfArc) continue;
+                        string parent = string.IsNullOrEmpty(qSO.parentArcID) ? qSO.merchantID : qSO.parentArcID;
+                        if (string.IsNullOrEmpty(parent) || parent.ToLowerInvariant() != arcKey) continue;
 
-                    totalInArc++;
-                    if (IsQuestCompleted(qSO.questID)) completedInArc++;
+                        totalInArc++;
+                        if (IsQuestCompleted(qSO.questID)) completedInArc++;
+                    }
                 }
 
                 if (totalInArc == 0) totalInArc = 3; // respaldo si los assets están fuera de allQuests
@@ -585,6 +588,11 @@ namespace VillaDelChef.Managers
                 RecipeManager.Instance.UnlockRecipe(q.questData.unlockedRecipeReward.recipeID);
             }
 
+            // Persistir el cobro antes de emitir eventos de presentación. Si un
+            // listener de UI lanza una excepción, la misión ya quedó cerrada en el
+            // guardado y no puede volver a cobrarse al recargar.
+            SyncToSave();
+
             Debug.Log($"[QuestManager] ¡Misión completada: {q.questData.title}!");
             GameEvents.TriggerQuestCompleted(q.questData);
 
@@ -592,10 +600,6 @@ namespace VillaDelChef.Managers
             {
                 GameEvents.TriggerMerchantMissionCompleted(q.merchantID, q.questData.questID);
             }
-
-            // Persistir el cobro de inmediato. Si el jugador cierra el juego justo
-            // después de reclamar, la recompensa no debe volver a estar disponible.
-            SyncToSave();
         }
 
         private void SyncToSave()

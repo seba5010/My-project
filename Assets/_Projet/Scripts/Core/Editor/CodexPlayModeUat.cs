@@ -38,6 +38,7 @@ namespace VillaDelChef.EditorTools
                 Debug.LogWarning("[CodexPlayModeUat] Se limpio una sesion UAT abandonada de un proceso anterior.");
             }
             EditorApplication.update += ResumeRun;
+            EditorApplication.playModeStateChanged += HandlePlayModeStateChanged;
         }
 
         [MenuItem("Tools/Villa del Chef/QA/Run Codex PlayMode UAT")]
@@ -50,11 +51,26 @@ namespace VillaDelChef.EditorTools
             SessionState.SetBool(DoneKey, false);
             SessionState.SetInt(ExitCodeKey, 1);
             EditorSceneManager.OpenScene("Assets/_Projet/Scenes/00_Boot.unity", OpenSceneMode.Single);
-            new GameObject("CodexPlayModeUat").AddComponent<CodexPlayModeUatDriver>();
             AssetDatabase.DisallowAutoRefresh();
             EditorApplication.LockReloadAssemblies();
             Debug.Log("[CodexPlayModeUat] Preparado; entrando en Play Mode.");
             EditorApplication.EnterPlaymode();
+        }
+
+        private static void HandlePlayModeStateChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(ActiveKey, false))
+            {
+                EnsureDriver();
+            }
+        }
+
+        private static void EnsureDriver()
+        {
+            if (UnityEngine.Object.FindAnyObjectByType<CodexPlayModeUatDriver>() == null)
+            {
+                new GameObject("CodexPlayModeUat").AddComponent<CodexPlayModeUatDriver>();
+            }
         }
 
         private static int GetCommandLineInt(string key, int fallback)
@@ -70,10 +86,7 @@ namespace VillaDelChef.EditorTools
 
             if (EditorApplication.isPlaying)
             {
-                if (UnityEngine.Object.FindAnyObjectByType<CodexPlayModeUatDriver>() == null)
-                {
-                    new GameObject("CodexPlayModeUat").AddComponent<CodexPlayModeUatDriver>();
-                }
+                EnsureDriver();
                 return;
             }
 
@@ -131,6 +144,17 @@ namespace VillaDelChef.EditorTools
 
     public sealed class CodexPlayModeUatDriver : MonoBehaviour
     {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void BootstrapBatchRun()
+        {
+            bool explicitlyRequested = System.Environment.GetCommandLineArgs()
+                .Any(arg => arg.IndexOf(nameof(CodexPlayModeUat), StringComparison.OrdinalIgnoreCase) >= 0);
+            if (explicitlyRequested && FindAnyObjectByType<CodexPlayModeUatDriver>() == null)
+            {
+                new GameObject("CodexPlayModeUat").AddComponent<CodexPlayModeUatDriver>();
+            }
+        }
+
         [Serializable]
         private sealed class CaseResult
         {
@@ -159,9 +183,13 @@ namespace VillaDelChef.EditorTools
         private bool tutorialKeyExisted;
         private int tutorialKeyValue;
 
-        private void Start()
+        private void Awake()
         {
             DontDestroyOnLoad(gameObject);
+        }
+
+        private void Start()
+        {
             int requestedWidth = GetCommandLineInt("-uatWidth", 1920);
             int requestedHeight = GetCommandLineInt("-uatHeight", 1080);
             outputDirectory = Path.Combine(Directory.GetParent(Application.dataPath).FullName,
@@ -253,11 +281,13 @@ namespace VillaDelChef.EditorTools
                 SpriteRenderer renderer = station.GetComponent<SpriteRenderer>();
                 return renderer != null && renderer.sprite != null && Mathf.Approximately(renderer.sprite.pixelsPerUnit, 32f);
             });
-            int twoByTwo = kitchen.Count(station => station.furnitureData != null &&
-                station.furnitureData.GridWidth == 2 && station.furnitureData.GridDepth == 2);
-            bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByTwo == kitchen.Length;
-            AddCase(5, "Escala de estaciones de cocina (PPU 32)", passed,
-                $"estacionesEvaluadas={kitchen.Length}; PPU32={ppu32}/{kitchen.Length}; huella2x2={twoByTwo}/{kitchen.Length}.");
+            // Canon R15: las estaciones de pared son módulos de 2x1, no de 2x2.
+            // La prueba anterior exigía 2x2 y fallaba contra la escena canónica.
+            int twoByOne = kitchen.Count(station => station.furnitureData != null &&
+                station.furnitureData.GridWidth == 2 && station.furnitureData.GridDepth == 1);
+            bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByOne == kitchen.Length;
+            AddCase(5, "Escala de estaciones de cocina (PPU 32, huella 2x1)", passed,
+                $"estacionesEvaluadas={kitchen.Length}; PPU32={ppu32}/{kitchen.Length}; huella2x1={twoByOne}/{kitchen.Length}.");
             FrameCamera(kitchen.Select(item => item.transform), 2.2f);
             yield return Capture("caso_05_escala_cocina.png");
         }
@@ -424,6 +454,12 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator Capture(string fileName)
         {
+            if (Application.isBatchMode)
+            {
+                Debug.Log($"[CodexPlayModeUat] Captura {fileName} omitida: batchmode no procesa WaitForEndOfFrame de forma fiable.");
+                yield break;
+            }
+
             string path = Path.Combine(outputDirectory, fileName);
             if (!Application.isBatchMode)
             {

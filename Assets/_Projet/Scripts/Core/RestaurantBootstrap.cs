@@ -132,7 +132,13 @@ namespace VillaDelChef.Core
         {
             if (FindAnyObjectByType<SaveManager>() == null)
             {
-                new GameObject("SaveManager").AddComponent<SaveManager>();
+                // Verificar que no haya un SaveManager DontDestroyOnLoad ya existente
+                SaveManager existingSave = FindObjectOfType<SaveManager>();
+                if (existingSave == null || !existingSave.gameObject.hideFlags.HasFlag(HideFlags.DontSaveInBuild))
+                {
+                    new GameObject("SaveManager").AddComponent<SaveManager>();
+                }
+                // Si existe un SaveManager DontDestroyOnLoad, no crear otro
             }
             if (FindAnyObjectByType<ObjectPoolManager>() == null)
             {

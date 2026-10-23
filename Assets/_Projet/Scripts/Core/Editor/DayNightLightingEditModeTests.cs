@@ -1,10 +1,13 @@
 #if UNITY_EDITOR
+using System;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Environment;
 using VillaDelChef.Cooking;
 using VillaDelChef.URBAN;
+using Object = UnityEngine.Object;
 
 namespace VillaDelChef.EditorTests
 {
@@ -552,6 +555,62 @@ namespace VillaDelChef.EditorTests
             {
                 Object.DestroyImmediate(windowGO);
             }
+        }
+
+        [MenuItem("Tools/Villa del Chef/QA/Run Day Night Lighting Tests Batch", priority = 28)]
+        public static void RunDayNightLightingTestsBatch()
+        {
+            var suite = new DayNightLightingEditModeTests();
+            int passed = 0;
+
+            // Schedule tests
+            suite.VisualState_MatchesCanonicalSchedule(9f, DayNightVisualState.Day);
+            suite.VisualState_MatchesCanonicalSchedule(18.5f, DayNightVisualState.Sunset);
+            suite.VisualState_MatchesCanonicalSchedule(21f, DayNightVisualState.Night);
+            suite.VisualState_MatchesCanonicalSchedule(23.5833f, DayNightVisualState.Midnight);
+            suite.VisualState_MatchesCanonicalSchedule(2f, DayNightVisualState.Midnight);
+            suite.VisualState_MatchesCanonicalSchedule(5.45f, DayNightVisualState.Dawn);
+            suite.VisualState_MatchesCanonicalSchedule(7.5f, DayNightVisualState.Dawn);
+            passed += 7;
+
+            Action[] tests = new Action[]
+            {
+                suite.LegacyOverlay_IsTransparentNonBlockingAndDisabled,
+                suite.DecorativeLights_UseOneSharedNightWindow,
+                suite.ProtectedGameplayRenderer_ProtectsFloorsAndFurniture_ExcludesBackgroundAndHalos,
+                suite.NightVariantController_SwapsSpritesCorrectly,
+                suite.TimedLightProp_TogglesLitAndHalo,
+                suite.TimedLightProp_PreassignedHalo_IsConfiguredAndToggled,
+                suite.StallVisualStateController_TransitionsAcrossHours,
+                suite.WindowLightController_SwapsLitAndUnlit,
+                suite.StreetLampController_SwapsLitAndActivatesGroundPuddle,
+                suite.StreetLampController_GroundPuddleMaterial_IsReusedAcrossUpdates,
+                suite.CookingStation_CookingFX_RendersBehindStationAndPreservesVisibility,
+                suite.KitchenStations_HaveNoForegroundHalosAtNight,
+                suite.TableCandles_HaveCalibratedSoftBrightness_AndAnimatedFrames,
+                suite.TimedLightProp_AnimatesFlameFrames_WhenLit,
+                suite.ProtectedGameplayRenderer_ProtectsRestaurantWindows_FromBlackout,
+                suite.RestaurantWindows_HaveCanonicalNightLitAndUnlitVariants,
+                suite.RusticGlassWindows_HaveAllFourPhases,
+                suite.WindowLightController_SwapsToWarmLitAtNight_AndDayAtNoon
+            };
+
+            for (int i = 0; i < tests.Length; i++)
+            {
+                try
+                {
+                    tests[i]();
+                    passed++;
+                    Debug.Log($"<color=green>[PASS] {tests[i].Method.Name}</color>");
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"<color=red>[FAIL] {tests[i].Method.Name}: {ex.Message}</color>");
+                    throw;
+                }
+            }
+
+            Debug.Log($"<color=green>[DAY NIGHT LIGHTING TESTS PASS] All {passed} tests PASSED successfully!</color>");
         }
     }
 }

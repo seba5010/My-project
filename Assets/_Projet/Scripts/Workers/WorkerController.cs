@@ -282,32 +282,60 @@ namespace VillaDelChef.Workers
             bool preferUrgent = workerPolicy?.preferUrgentOrders ?? true;
 
             // PRIORITY 1: Entregar platos listos (peso deliveryWeight)
-            if (deliveryWeight > 0f && DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0)
+            if (deliveryWeight > 0f)
             {
-                if (FindMatchingOrderAndDish(out Table waitingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner))
+                // Verificar que DeliveryCounter exista antes de intentar usarlo
+                if (DeliveryCounter.Instance != null && DeliveryCounter.Instance.readyDishes.Count > 0)
                 {
-                    // Si preferUrgent, verificar si hay órdenes más urgentes
-                    if (preferUrgent && HasMoreUrgentOrder(waitingTable, matchingDiner))
+                    if (FindMatchingOrderAndDish(out Table waitingTable, out DishInstance matchingDish, out Table.DinerOrderInfo matchingDiner))
                     {
-                        ReportBlockReason(BlockReason.WaitingForWorker, "Orden más urgente pendiente");
-                    }
-                    else
-                    {
-                        matchingDish.isReserved = true;
-                        currentlyReservedDish = matchingDish;
-                        if (matchingDiner != null)
+                        // Si preferUrgent, verificar si hay órdenes más urgentes
+                        if (preferUrgent && HasMoreUrgentOrder(waitingTable, matchingDiner))
                         {
-                            matchingDiner.isDeliveryReserved = true;
+                            ReportBlockReason(BlockReason.WaitingForWorker, "Orden más urgente pendiente");
                         }
-                        if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
-                        activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
-                        return;
+                        else
+                        {
+                            matchingDish.isReserved = true;
+                            currentlyReservedDish = matchingDish;
+                            if (matchingDiner != null)
+                            {
+                                matchingDiner.isDeliveryReserved = true;
+                            }
+                            if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
+                            activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
+                            return;
+                        }
+                    }
+                    else if (preferReady)
+                    {
+                        // Hay platos listos pero no coinciden con órdenes - reportar
+                        ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
                     }
                 }
-                else if (preferReady)
+                else if (DeliveryCounter.Instance == null)
                 {
-                    // Hay platos listos pero no coinciden con órdenes - reportar
-                    ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
+                    // Caso límite: DeliveryCounter no instanciado - reembolsar ingredientes y publicar evento
+                    Debug.LogWarning($"[WorkerController] {workerData?.workerID}: DeliveryCounter.Instance es nulo, reembolsando ingredientes...");
+                    ReportBlockReason(BlockReason.NoStationAvailable, "DeliveryCounter no instanciado - reembolso automático");
+                    if (VillaDelChef.Economy.EconomyManager.Instance != null)
+                    {
+                        GameEvents.TriggerCoinsChanged(VillaDelChef.Economy.EconomyManager.Instance.Coins);
+                    }
+                    // Liberar cualquier reserva activa
+                    if (currentlyReservedDish != null)
+                    {
+                        currentlyReservedDish.isReserved = false;
+                        currentlyReservedDish = null;
+                    }
+                }
+                else
+                {
+                    // DeliveryCounter existe pero no tiene platos listos
+                    if (preferReady)
+                    {
+                        ReportBlockReason(BlockReason.NoWaitingOrders, "Platos listos sin orden coincidente");
+                    }
                 }
             }
 

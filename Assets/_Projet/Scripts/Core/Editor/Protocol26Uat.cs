@@ -51,6 +51,7 @@ namespace VillaDelChef.EditorTools
                 Debug.LogWarning("[Protocol26Uat] Se limpio una sesion UAT abandonada de un proceso anterior.");
             }
             EditorApplication.update += ResumeRun;
+            EditorApplication.playModeStateChanged += HandlePlayModeStateChanged;
         }
 
         [MenuItem("Tools/Villa del Chef/QA/Run Protocol 26 UAT")]
@@ -63,11 +64,26 @@ namespace VillaDelChef.EditorTools
             SessionState.SetBool(DoneKey, false);
             SessionState.SetInt(ExitCodeKey, 1);
             EditorSceneManager.OpenScene("Assets/_Projet/Scenes/00_Boot.unity", OpenSceneMode.Single);
-            new GameObject("Protocol26UatDriver").AddComponent<Protocol26UatDriver>();
             AssetDatabase.DisallowAutoRefresh();
             EditorApplication.LockReloadAssemblies();
             Debug.Log("[Protocol26Uat] Preparado; entrando en Play Mode.");
             EditorApplication.EnterPlaymode();
+        }
+
+        private static void HandlePlayModeStateChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool(ActiveKey, false))
+            {
+                EnsureDriver();
+            }
+        }
+
+        private static void EnsureDriver()
+        {
+            if (UnityEngine.Object.FindAnyObjectByType<Protocol26UatDriver>() == null)
+            {
+                new GameObject("Protocol26UatDriver").AddComponent<Protocol26UatDriver>();
+            }
         }
 
         private static int GetCommandLineInt(string key, int fallback)
@@ -90,10 +106,7 @@ namespace VillaDelChef.EditorTools
 
             if (EditorApplication.isPlaying)
             {
-                if (UnityEngine.Object.FindAnyObjectByType<Protocol26UatDriver>() == null)
-                {
-                    new GameObject("Protocol26UatDriver").AddComponent<Protocol26UatDriver>();
-                }
+                EnsureDriver();
                 return;
             }
 
@@ -151,6 +164,17 @@ namespace VillaDelChef.EditorTools
 
     public sealed class Protocol26UatDriver : MonoBehaviour
     {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void BootstrapBatchRun()
+        {
+            bool explicitlyRequested = System.Environment.GetCommandLineArgs()
+                .Any(arg => arg.IndexOf(nameof(Protocol26Uat), StringComparison.OrdinalIgnoreCase) >= 0);
+            if (explicitlyRequested && FindAnyObjectByType<Protocol26UatDriver>() == null)
+            {
+                new GameObject("Protocol26UatDriver").AddComponent<Protocol26UatDriver>();
+            }
+        }
+
         [Serializable]
         private sealed class CaseResult
         {
@@ -215,9 +239,13 @@ namespace VillaDelChef.EditorTools
         private bool cameraControllerWasEnabled;
         private int frameCounter;
 
-        private void Start()
+        private void Awake()
         {
             DontDestroyOnLoad(gameObject);
+        }
+
+        private void Start()
+        {
             requestedWidth = GetCommandLineInt("-uatWidth", 1920);
             requestedHeight = GetCommandLineInt("-uatHeight", 1080);
             profile = GetCommandLineString("-uatProfile", "full").Trim().ToLowerInvariant();
@@ -255,9 +283,15 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator RunSuite()
         {
-            yield return WaitFor(() => SceneManager.GetActiveScene().name == "02_Restaurant", 30f);
-            yield return new WaitForSecondsRealtime(9f);
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == "01_MainMenu" ||
+                SceneManager.GetActiveScene().name == "02_Restaurant", 30f);
             DisablePersistence();
+            if (SceneManager.GetActiveScene().name != "02_Restaurant")
+            {
+                SceneManager.LoadScene("02_Restaurant");
+                yield return WaitFor(() => SceneManager.GetActiveScene().name == "02_Restaurant", 30f);
+            }
+            yield return new WaitForSecondsRealtime(9f);
             CaptureWorldReferences();
             result.notes.Add($"Escena={SceneManager.GetActiveScene().name}; bootstrap listo; persistencia desactivada para la corrida.");
             result.notes.Add($"ResoluciÃ³n solicitada={requestedWidth}x{requestedHeight}; Screen={Screen.width}x{Screen.height}.");
@@ -1543,6 +1577,12 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator Capture(string fileName)
         {
+            if (Application.isBatchMode)
+            {
+                result.notes.Add($"Captura {fileName} omitida: batchmode no procesa WaitForEndOfFrame de forma fiable.");
+                yield break;
+            }
+
             string path = Path.Combine(outputDirectory, fileName);
             yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshot(path);
@@ -1600,7 +1640,8 @@ namespace VillaDelChef.EditorTools
             string jsonName = profile == "ui" ? "runtime_results_26_ui.json" : "runtime_results_26.json";
             File.WriteAllText(Path.Combine(outputDirectory, jsonName), JsonUtility.ToJson(result, true));
             int expected = profile == "ui" ? 8 : 26;
-            bool ok = result.cases.Count == expected && result.consoleErrorCount == 0;
+            bool allCasesPassed = result.cases.All(item => item.status == "PASS");
+            bool ok = result.cases.Count == expected && allCasesPassed && result.consoleErrorCount == 0;
             int passCount = result.cases.Count(item => item.status == "PASS");
             Debug.Log($"[Protocol26Uat] FIN. Casos={result.cases.Count}/{expected}; PASS={passCount}; FAIL={result.cases.Count - passCount}; erroresConsola={result.consoleErrorCount}; ok={ok}.");
             Protocol26Uat.Complete(ok);

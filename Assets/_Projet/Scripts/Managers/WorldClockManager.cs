@@ -274,13 +274,11 @@ namespace VillaDelChef.Managers
                 : (save.currentDay > 0 ? save.currentDay : 1);
 
             // 00:00 es una hora válida. Solo las partidas antiguas que no tienen
-            // worldClockInitialized pueden haber quedado en 0 por un campo ausente.
+            // worldClockInitialized O que tengan gameTimeMinutes < 0 pueden haber
+            // quedado en 0 por un campo ausente. Si minutes == 0 y worldClockInitialized
+            // es true, es 00:00 medianoche y se conserva.
             int minutes = save.gameTimeMinutes;
-            if (!save.worldClockInitialized && minutes == 0)
-            {
-                minutes = DeriveLegacyMinutes(save, savedDay);
-            }
-            else if (minutes < 0 || minutes >= 1440)
+            if (minutes < 0 || (!save.worldClockInitialized && minutes == 0))
             {
                 minutes = DeriveLegacyMinutes(save, savedDay);
             }

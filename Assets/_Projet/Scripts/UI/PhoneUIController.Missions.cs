@@ -40,7 +40,7 @@ namespace VillaDelChef.UI
                 : new List<ActiveQuest>();
 
             int activeCount = quests.Count(q => !q.isCompleted);
-            int claimableCount = quests.Count(q => !q.isCompleted && q.currentProgress >= q.questData.requiredAmount);
+            int claimableCount = quests.Count(q => questMgr != null && questMgr.IsReadyToClaim(q));
             int completedCount = quests.Count(q => q.isCompleted);
 
             // 1. Tarjeta de Cabecera con resumen y actitud narrativa
@@ -102,7 +102,7 @@ namespace VillaDelChef.UI
             else
             {
                 // Ordenar: primero las listas para reclamar, luego en curso, luego completadas
-                var sorted = filtered.OrderByDescending(q => !q.isCompleted && q.currentProgress >= q.questData.requiredAmount)
+                var sorted = filtered.OrderByDescending(q => questMgr != null && questMgr.IsReadyToClaim(q))
                                      .ThenBy(q => q.isCompleted)
                                      .ToList();
 
@@ -143,7 +143,7 @@ namespace VillaDelChef.UI
         private void CreateMissionItemCard(ActiveQuest quest)
         {
             QuestSO data = quest.questData;
-            bool canClaim = !quest.isCompleted && quest.currentProgress >= data.requiredAmount;
+            bool canClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(quest);
             int cardHeight = canClaim ? 144 : 124;
 
             RectTransform card = AddCard("QuestCard_" + data.questID, cardHeight, ScreenCreamColor);

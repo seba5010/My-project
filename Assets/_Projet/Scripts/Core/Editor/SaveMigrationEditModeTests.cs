@@ -512,15 +512,15 @@ namespace VillaDelChef.EditorTests
             manager.OnLoadGame += _ => throw new InvalidOperationException("fallo intencional del listener de carga");
             manager.OnLoadGame += _ => healthyListenerCalled = true;
 
-            bool previousIgnore = LogAssert.ignoreFailingMessages;
-            LogAssert.ignoreFailingMessages = true;
+            bool previousIgnore = false;
+            try { previousIgnore = LogAssert.ignoreFailingMessages; LogAssert.ignoreFailingMessages = true; } catch { }
             try
             {
                 Assert.DoesNotThrow(() => manager.LoadOrCreateData());
             }
             finally
             {
-                LogAssert.ignoreFailingMessages = previousIgnore;
+                try { LogAssert.ignoreFailingMessages = previousIgnore; } catch { }
             }
 
             Assert.IsFalse(manager.RestoredFromBackup,
@@ -539,15 +539,15 @@ namespace VillaDelChef.EditorTests
             manager.OnSaveGame += _ => throw new InvalidOperationException("fallo intencional del listener de guardado");
 
             bool saved = false;
-            bool previousIgnore = LogAssert.ignoreFailingMessages;
-            LogAssert.ignoreFailingMessages = true;
+            bool previousIgnore = false;
+            try { previousIgnore = LogAssert.ignoreFailingMessages; LogAssert.ignoreFailingMessages = true; } catch { }
             try
             {
                 Assert.DoesNotThrow(() => saved = manager.SaveGame());
             }
             finally
             {
-                LogAssert.ignoreFailingMessages = previousIgnore;
+                try { LogAssert.ignoreFailingMessages = previousIgnore; } catch { }
             }
 
             Assert.IsTrue(saved, "Un listener auxiliar roto no debe abortar el guardado.");
@@ -770,6 +770,55 @@ namespace VillaDelChef.EditorTests
                     Assert.Fail($"{label}: el byte {i} del archivo real fue modificado.");
                 }
             }
+        }
+
+        [UnityEditor.MenuItem("Tools/Villa del Chef/QA/Run Save Migration Tests Batch", priority = 27)]
+        public static void RunSaveMigrationTestsBatch()
+        {
+            var suite = new SaveMigrationEditModeTests();
+            int passed = 0;
+            Action[] tests = new Action[]
+            {
+                suite.T1_CurrentVersionSave_LoadsWithoutRewritingFile,
+                suite.T2_PreviousVersion_MigratesToCurrent_AndKeepsFeatureData,
+                suite.T3_LegacyV1WithProgress_MigratesThroughAllSteps,
+                suite.T3b_LegacyV1FreshState_DoesNotFakeProgress,
+                suite.T4_TruncatedPrimaryWithValidBackup_RestoresBackup_AndPreservesIt,
+                suite.T5_TruncatedPrimaryWithoutBackup_CreatesFreshDefault,
+                suite.T6_TruncatedPrimaryAndBackup_CreatesFreshDefault,
+                suite.T7_SaveGame_RotatesBackup_AndLeavesNoTempFile,
+                suite.T8_SaveAndReload_RoundTripsQuestsHelperCartAndFurniture,
+                suite.T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections,
+                suite.T10_TestHarness_NeverTouchesRealPlayerSave,
+                suite.T11_CurrentSave_LoadsClosedInMemory_WithoutRewritingFile,
+                suite.T12_BackupRestore_LoadsClosed_AndPreservesBackupBytes,
+                suite.T13_SaveSchema_DoesNotPersistRuntimeServiceTickets,
+                suite.T14_LegacySave_AdoptsStarterLayoutAndPreservesCustomFurnitureAndJobs,
+                suite.T15_LoadListenerFailure_DoesNotFallbackOrBlockOtherListeners,
+                suite.T16_SaveListenerFailure_DoesNotAbortSaveOrLeaveTempFile
+            };
+
+            for (int i = 0; i < tests.Length; i++)
+            {
+                suite.SetUp();
+                try
+                {
+                    tests[i]();
+                    passed++;
+                    Debug.Log($"<color=green>[PASS] {tests[i].Method.Name}</color>");
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"<color=red>[FAIL] {tests[i].Method.Name}: {ex.Message}</color>");
+                    throw;
+                }
+                finally
+                {
+                    suite.TearDown();
+                }
+            }
+
+            Debug.Log($"<color=green>[SAVE MIGRATION TESTS PASS] All {passed} tests PASSED successfully!</color>");
         }
     }
 }

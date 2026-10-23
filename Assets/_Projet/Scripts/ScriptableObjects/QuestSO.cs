@@ -46,6 +46,12 @@ namespace VillaDelChef.ScriptableObjects
         public RecipeSO unlockedRecipeReward;
         public FurnitureSO unlockedFurnitureReward;
 
+        // Legacy / PhoneUI compatibility aliases
+        public string questTitle => title;
+        public int targetAmount => requiredAmount;
+        public int goldReward => rewardCoins;
+        public int xpReward => rewardXP;
+
         [Header("Merchant Fields (Phase 2+)")]
         /// <summary>
         /// ID of the merchant associated with this quest (empty if not merchant-related)
