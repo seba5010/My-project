@@ -340,13 +340,24 @@ namespace VillaDelChef.EditorTools
                 Mathf.Approximately(cartRenderer.sprite.pixelsPerUnit, 32f) &&
                 cartSize.x <= 2.01f && cartSize.y <= 2.01f &&
                 serviceCart.transform.rotation == Quaternion.identity;
-            bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByOne == kitchen.Length && cartModular;
-            AddCase(5, "Escala modular de cocina y carrito de servicio", passed,
+            GameObject wasteBin = FindObjectsByType<GameObject>()
+                .FirstOrDefault(go => go != null && go.name == "Prop_WasteBin");
+            SpriteRenderer wasteRenderer = wasteBin != null ? wasteBin.GetComponent<SpriteRenderer>() : null;
+            Vector2 wasteSize = wasteRenderer != null ? wasteRenderer.bounds.size : Vector2.zero;
+            bool wasteModular = wasteRenderer != null && wasteRenderer.sprite != null &&
+                Mathf.Approximately(wasteRenderer.sprite.pixelsPerUnit, 32f) &&
+                wasteSize.x <= 1.58f && wasteSize.y <= 1.58f &&
+                wasteBin.transform.rotation == Quaternion.identity;
+            bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByOne == kitchen.Length &&
+                cartModular && wasteModular;
+            AddCase(5, "Escala modular de cocina, basurero y carrito de servicio", passed,
                 $"estacionesEvaluadas={kitchen.Length}; PPU32={ppu32}/{kitchen.Length}; huella2x1={twoByOne}/{kitchen.Length}; " +
                 $"carritoEncontrado={serviceCart != null}; carritoPPU={cartRenderer?.sprite?.pixelsPerUnit ?? 0f:F0}; " +
-                $"carritoTamano={cartSize.x:F2}x{cartSize.y:F2}.");
+                $"carritoTamano={cartSize.x:F2}x{cartSize.y:F2}; basureroEncontrado={wasteBin != null}; " +
+                $"basureroPPU={wasteRenderer?.sprite?.pixelsPerUnit ?? 0f:F0}; basureroTamano={wasteSize.x:F2}x{wasteSize.y:F2}.");
             IEnumerable<Transform> visualTargets = kitchen.Select(item => item.transform);
             if (serviceCart != null) visualTargets = visualTargets.Concat(new[] { serviceCart.transform });
+            if (wasteBin != null) visualTargets = visualTargets.Concat(new[] { wasteBin.transform });
             FrameCamera(visualTargets, 2.2f);
             yield return Capture("caso_05_escala_cocina.png");
         }

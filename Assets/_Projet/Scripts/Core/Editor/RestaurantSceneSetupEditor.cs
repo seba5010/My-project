@@ -29,6 +29,9 @@ namespace VillaDelChef.EditorTools
         // The Lote 04 cart is a 256 px sprite at the canonical furniture PPU 32.
         // Quarter scale keeps its 8x8 canvas inside the intended 2x2 visual envelope.
         private const float ServiceCartPresentationScale = 0.25f;
+        // BasicPack directional sheets use 627 px cells. This scale presents the
+        // waste bin as a one-cell prop while keeping the canonical PPU 32 import.
+        private const float WasteBinPresentationScale = 0.08f;
 
         [InitializeOnLoadMethod]
         private static void AutoSetupScenesOnEditorLoad()
@@ -632,6 +635,8 @@ namespace VillaDelChef.EditorTools
                 sr.sortingOrder = 3;
             }
             wasteBin.transform.position = new Vector3(-3.5f, -6.5f, 0f);
+            wasteBin.transform.localRotation = Quaternion.identity;
+            wasteBin.transform.localScale = Vector3.one * WasteBinPresentationScale;
             EditorUtility.SetDirty(wasteBin);
 
             var cartService = FindInScene(scene, "Prop_CartService");

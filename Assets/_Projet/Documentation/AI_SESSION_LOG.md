@@ -6039,3 +6039,31 @@ reconstrucción visual detallada.
 - No se modificó código de gameplay.
 - No se hizo push.
 
+---
+
+## AI SESSION 063 — Ajuste de escala del basurero y regresión visual (2026-10-24)
+
+**Base:** `ca7375bd` (cierre de la sesión 062).
+**Alcance:** incorporar el ajuste del basurero `Prop_WasteBin` y su prueba de envolvente visual, manteniendo fuera los cambios concurrentes de sprites de personajes.
+
+### 1. Cambios
+
+- `02_Restaurant.unity`: `Prop_WasteBin` queda en escala `0.08`, rotación identidad y posición `(-3.5, -6.5, 0)`.
+- `RestaurantSceneSetupEditor.cs`: nueva constante `WasteBinPresentationScale = 0.08f`; `RepairRestaurantSceneStations` aplica rotación identidad y esa escala.
+- `CodexPlayModeUat.cs`: el caso 5 ahora valida también el basurero (PPU 32, tamaño <= 1.58 y rotación identidad).
+- `CharacterAndRestaurantVisualRegressionTests.cs`: nuevo test `RestaurantScene_WasteBinFitsOneCellVisualEnvelope`, que valida sprite `waste_bin.png`, PPU 32, escala 0.08, posición y bounds <= 1.58.
+
+### 2. Verificación
+
+- Test focal EditMode: **1/1 PASS** (`Logs/WasteBinFitsOneCell.xml`, 2026-10-24 03:32 local).
+- `Prop_WasteBin`: bounds calculados `1.5675 x 1.5675` (627 px / PPU 32 * 0.08), dentro del límite de una celda de 1.58.
+- La escena venía reserializada por Unity con 37k líneas de ruido y una raíz `[City_Vicuna_World]` agregada a `SceneRoots`. Se conservó solo el cambio del basurero y se excluyó esa raíz no relacionada; se guardó una copia temporal del re-save fuera del repo.
+- No se rerun la suite completa porque el árbol tiene cambios concurrentes en sprites de personajes. La evidencia previa sigue siendo 402/402 EditMode y 8/8 Visual Regression para el cierre 062.
+
+### 3. Acciones
+
+- Commit separado del ajuste del basurero.
+- Tag `audit-ok-2026-10-24` actualizado al nuevo commit.
+- No se incluyeron los cambios concurrentes de `Generated/CharacterSprites` ni los frames sin trackear.
+- No se hizo push.
+

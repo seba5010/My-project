@@ -23,6 +23,7 @@ namespace VillaDelChef.Core.Editor
         private const string PrologueScenePath = "Assets/_Projet/Scenes/03_Prologue.unity";
         private const string KitchenFloorPath = "Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png";
         private const string ServiceCartPath = "Assets/_Projet/Art/Furniture/Kitchen/Lote04/cart_service_wood_front.png";
+        private const string WasteBinPath = "Assets/_Projet/Art/Kitchen/BasicPack/waste_bin.png";
 
         [Test]
         public void CharacterAtlas_IsIncludedSoCharactersRemainVisibleAtRuntime()
@@ -147,6 +148,32 @@ namespace VillaDelChef.Core.Editor
                 Assert.That(renderer.sprite.pixelsPerUnit, Is.EqualTo(32f));
                 Assert.That(renderer.bounds.size.x, Is.LessThanOrEqualTo(2.01f));
                 Assert.That(renderer.bounds.size.y, Is.LessThanOrEqualTo(2.01f));
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
+        public void RestaurantScene_WasteBinFitsOneCellVisualEnvelope()
+        {
+            Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
+            try
+            {
+                GameObject wasteBin = FindInScene(scene, "Prop_WasteBin");
+                Assert.That(wasteBin, Is.Not.Null);
+                Assert.That(wasteBin.transform.localRotation, Is.EqualTo(Quaternion.identity));
+                Assert.That(wasteBin.transform.localScale, Is.EqualTo(Vector3.one * 0.08f));
+                Assert.That(wasteBin.transform.position, Is.EqualTo(new Vector3(-3.5f, -6.5f, 0f)));
+
+                SpriteRenderer renderer = wasteBin.GetComponent<SpriteRenderer>();
+                Assert.That(renderer, Is.Not.Null);
+                Assert.That(renderer.sprite, Is.Not.Null);
+                Assert.That(AssetDatabase.GetAssetPath(renderer.sprite), Is.EqualTo(WasteBinPath));
+                Assert.That(renderer.sprite.pixelsPerUnit, Is.EqualTo(32f));
+                Assert.That(renderer.bounds.size.x, Is.LessThanOrEqualTo(1.58f));
+                Assert.That(renderer.bounds.size.y, Is.LessThanOrEqualTo(1.58f));
             }
             finally
             {
