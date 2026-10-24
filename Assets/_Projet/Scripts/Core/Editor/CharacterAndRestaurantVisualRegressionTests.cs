@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using VillaDelChef.Building;
 using VillaDelChef.Characters;
+using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
@@ -161,6 +162,32 @@ namespace VillaDelChef.Core.Editor
             Assert.That(rack.useKitchenModules, Is.True);
             Assert.That(KitchenModuleRules.IsKitchen(rack), Is.True);
             Assert.That(KitchenModuleRules.Dimensions(rack), Is.EqualTo(Vector2Int.one));
+        }
+
+        [Test]
+        public void RestaurantScene_InitialTables_UseHumbleWoodTables()
+        {
+            Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var tables = Object.FindObjectsByType<Table>(FindObjectsInactive.Include);
+                foreach (var table in tables)
+                {
+                    if (table.furnitureData != null)
+                    {
+                        Assert.That(table.furnitureData.furnitureID, Is.EqualTo("table_wood"),
+                            $"La mesa '{table.name}' tiene '{table.furnitureData.furnitureID}', pero debe ser 'table_wood' (mobiliario inicial humilde).");
+                    }
+                }
+
+                FurnitureSO tableWood = Resources.Load<FurnitureSO>("Furniture/table_wood");
+                Assert.That(tableWood, Is.Not.Null, "Furniture/table_wood debe existir en Resources/Furniture.");
+                Assert.That(tableWood.furnitureID, Is.EqualTo("table_wood"));
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
         }
 
         private static GameObject FindInScene(Scene scene, string objectName)
