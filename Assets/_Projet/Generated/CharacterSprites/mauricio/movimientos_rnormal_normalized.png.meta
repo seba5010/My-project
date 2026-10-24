@@ -321,9 +321,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 2036.25
-        width: 181
-        height: 135.75
+        y: 2400
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -342,10 +342,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_1
       rect:
         serializedVersion: 2
-        x: 181
-        y: 2036.25
-        width: 181
-        height: 135.75
+        x: 180
+        y: 2400
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -364,10 +364,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_2
       rect:
         serializedVersion: 2
-        x: 362
-        y: 2036.25
-        width: 181
-        height: 135.75
+        x: 360
+        y: 2400
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -386,10 +386,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_3
       rect:
         serializedVersion: 2
-        x: 543
-        y: 2036.25
-        width: 181
-        height: 135.75
+        x: 540
+        y: 2400
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -409,9 +409,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1900.5
-        width: 181
-        height: 135.75
+        y: 2240
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -430,10 +430,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_5
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1900.5
-        width: 181
-        height: 135.75
+        x: 180
+        y: 2240
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -452,10 +452,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_6
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1900.5
-        width: 181
-        height: 135.75
+        x: 360
+        y: 2240
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -474,10 +474,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_7
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1900.5
-        width: 181
-        height: 135.75
+        x: 540
+        y: 2240
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -497,9 +497,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1764.75
-        width: 181
-        height: 135.75
+        y: 2080
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -518,10 +518,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_9
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1764.75
-        width: 181
-        height: 135.75
+        x: 180
+        y: 2080
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -540,10 +540,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_10
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1764.75
-        width: 181
-        height: 135.75
+        x: 360
+        y: 2080
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -562,10 +562,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_11
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1764.75
-        width: 181
-        height: 135.75
+        x: 540
+        y: 2080
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -585,9 +585,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1629
-        width: 181
-        height: 135.75
+        y: 1920
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -606,10 +606,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_13
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1629
-        width: 181
-        height: 135.75
+        x: 180
+        y: 1920
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -628,10 +628,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_14
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1629
-        width: 181
-        height: 135.75
+        x: 360
+        y: 1920
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -650,10 +650,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_15
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1629
-        width: 181
-        height: 135.75
+        x: 540
+        y: 1920
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -673,9 +673,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1493.25
-        width: 181
-        height: 135.75
+        y: 1760
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -694,10 +694,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_17
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1493.25
-        width: 181
-        height: 135.75
+        x: 180
+        y: 1760
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -716,10 +716,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_18
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1493.25
-        width: 181
-        height: 135.75
+        x: 360
+        y: 1760
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -738,10 +738,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_19
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1493.25
-        width: 181
-        height: 135.75
+        x: 540
+        y: 1760
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -761,9 +761,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1357.5
-        width: 181
-        height: 135.75
+        y: 1600
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -782,10 +782,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_21
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1357.5
-        width: 181
-        height: 135.75
+        x: 180
+        y: 1600
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -804,10 +804,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_22
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1357.5
-        width: 181
-        height: 135.75
+        x: 360
+        y: 1600
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -826,10 +826,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_23
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1357.5
-        width: 181
-        height: 135.75
+        x: 540
+        y: 1600
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -849,9 +849,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1221.75
-        width: 181
-        height: 135.75
+        y: 1440
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -870,10 +870,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_25
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1221.75
-        width: 181
-        height: 135.75
+        x: 180
+        y: 1440
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -892,10 +892,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_26
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1221.75
-        width: 181
-        height: 135.75
+        x: 360
+        y: 1440
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -914,10 +914,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_27
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1221.75
-        width: 181
-        height: 135.75
+        x: 540
+        y: 1440
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -937,9 +937,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1086
-        width: 181
-        height: 135.75
+        y: 1280
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -958,10 +958,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_29
       rect:
         serializedVersion: 2
-        x: 181
-        y: 1086
-        width: 181
-        height: 135.75
+        x: 180
+        y: 1280
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -980,10 +980,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_30
       rect:
         serializedVersion: 2
-        x: 362
-        y: 1086
-        width: 181
-        height: 135.75
+        x: 360
+        y: 1280
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1002,10 +1002,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_31
       rect:
         serializedVersion: 2
-        x: 543
-        y: 1086
-        width: 181
-        height: 135.75
+        x: 540
+        y: 1280
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1025,9 +1025,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 950.25
-        width: 181
-        height: 135.75
+        y: 1120
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1046,10 +1046,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_33
       rect:
         serializedVersion: 2
-        x: 181
-        y: 950.25
-        width: 181
-        height: 135.75
+        x: 180
+        y: 1120
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1068,10 +1068,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_34
       rect:
         serializedVersion: 2
-        x: 362
-        y: 950.25
-        width: 181
-        height: 135.75
+        x: 360
+        y: 1120
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1090,10 +1090,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_35
       rect:
         serializedVersion: 2
-        x: 543
-        y: 950.25
-        width: 181
-        height: 135.75
+        x: 540
+        y: 1120
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1113,9 +1113,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 814.5
-        width: 181
-        height: 135.75
+        y: 960
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1134,10 +1134,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_37
       rect:
         serializedVersion: 2
-        x: 181
-        y: 814.5
-        width: 181
-        height: 135.75
+        x: 180
+        y: 960
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1156,10 +1156,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_38
       rect:
         serializedVersion: 2
-        x: 362
-        y: 814.5
-        width: 181
-        height: 135.75
+        x: 360
+        y: 960
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1178,10 +1178,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_39
       rect:
         serializedVersion: 2
-        x: 543
-        y: 814.5
-        width: 181
-        height: 135.75
+        x: 540
+        y: 960
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1201,9 +1201,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 678.75
-        width: 181
-        height: 135.75
+        y: 800
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1222,10 +1222,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_41
       rect:
         serializedVersion: 2
-        x: 181
-        y: 678.75
-        width: 181
-        height: 135.75
+        x: 180
+        y: 800
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1244,10 +1244,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_42
       rect:
         serializedVersion: 2
-        x: 362
-        y: 678.75
-        width: 181
-        height: 135.75
+        x: 360
+        y: 800
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1266,10 +1266,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_43
       rect:
         serializedVersion: 2
-        x: 543
-        y: 678.75
-        width: 181
-        height: 135.75
+        x: 540
+        y: 800
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1289,9 +1289,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 543
-        width: 181
-        height: 135.75
+        y: 640
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1310,10 +1310,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_45
       rect:
         serializedVersion: 2
-        x: 181
-        y: 543
-        width: 181
-        height: 135.75
+        x: 180
+        y: 640
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1332,10 +1332,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_46
       rect:
         serializedVersion: 2
-        x: 362
-        y: 543
-        width: 181
-        height: 135.75
+        x: 360
+        y: 640
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1354,10 +1354,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_47
       rect:
         serializedVersion: 2
-        x: 543
-        y: 543
-        width: 181
-        height: 135.75
+        x: 540
+        y: 640
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1377,9 +1377,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 407.25
-        width: 181
-        height: 135.75
+        y: 480
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1398,10 +1398,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_49
       rect:
         serializedVersion: 2
-        x: 181
-        y: 407.25
-        width: 181
-        height: 135.75
+        x: 180
+        y: 480
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1420,10 +1420,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_50
       rect:
         serializedVersion: 2
-        x: 362
-        y: 407.25
-        width: 181
-        height: 135.75
+        x: 360
+        y: 480
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1442,10 +1442,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_51
       rect:
         serializedVersion: 2
-        x: 543
-        y: 407.25
-        width: 181
-        height: 135.75
+        x: 540
+        y: 480
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1465,9 +1465,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 271.5
-        width: 181
-        height: 135.75
+        y: 320
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1486,10 +1486,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_53
       rect:
         serializedVersion: 2
-        x: 181
-        y: 271.5
-        width: 181
-        height: 135.75
+        x: 180
+        y: 320
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1508,10 +1508,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_54
       rect:
         serializedVersion: 2
-        x: 362
-        y: 271.5
-        width: 181
-        height: 135.75
+        x: 360
+        y: 320
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1530,10 +1530,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_55
       rect:
         serializedVersion: 2
-        x: 543
-        y: 271.5
-        width: 181
-        height: 135.75
+        x: 540
+        y: 320
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1553,9 +1553,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 135.75
-        width: 181
-        height: 135.75
+        y: 160
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1574,10 +1574,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_57
       rect:
         serializedVersion: 2
-        x: 181
-        y: 135.75
-        width: 181
-        height: 135.75
+        x: 180
+        y: 160
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1596,10 +1596,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_58
       rect:
         serializedVersion: 2
-        x: 362
-        y: 135.75
-        width: 181
-        height: 135.75
+        x: 360
+        y: 160
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1618,10 +1618,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_59
       rect:
         serializedVersion: 2
-        x: 543
-        y: 135.75
-        width: 181
-        height: 135.75
+        x: 540
+        y: 160
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1642,8 +1642,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 181
-        height: 135.75
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1662,10 +1662,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_61
       rect:
         serializedVersion: 2
-        x: 181
+        x: 180
         y: 0
-        width: 181
-        height: 135.75
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1684,10 +1684,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_62
       rect:
         serializedVersion: 2
-        x: 362
+        x: 360
         y: 0
-        width: 181
-        height: 135.75
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1706,10 +1706,10 @@ TextureImporter:
       name: movimientos_rnormal_normalized_63
       rect:
         serializedVersion: 2
-        x: 543
+        x: 540
         y: 0
-        width: 181
-        height: 135.75
+        width: 180
+        height: 160
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

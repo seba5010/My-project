@@ -338,7 +338,7 @@ namespace VillaDelChef.EditorTools
             Vector2 cartSize = cartRenderer != null ? cartRenderer.bounds.size : Vector2.zero;
             bool cartModular = cartRenderer != null && cartRenderer.sprite != null &&
                 Mathf.Approximately(cartRenderer.sprite.pixelsPerUnit, 32f) &&
-                cartSize.x <= 2.01f && cartSize.y <= 2.01f &&
+                cartSize.x <= 1.45f && cartSize.y <= 1.45f &&
                 serviceCart.transform.rotation == Quaternion.identity;
             GameObject wasteBin = FindObjectsByType<GameObject>()
                 .FirstOrDefault(go => go != null && go.name == "Prop_WasteBin");
@@ -346,7 +346,7 @@ namespace VillaDelChef.EditorTools
             Vector2 wasteSize = wasteRenderer != null ? wasteRenderer.bounds.size : Vector2.zero;
             bool wasteModular = wasteRenderer != null && wasteRenderer.sprite != null &&
                 Mathf.Approximately(wasteRenderer.sprite.pixelsPerUnit, 32f) &&
-                wasteSize.x <= 1.58f && wasteSize.y <= 1.58f &&
+                wasteSize.x <= 0.99f && wasteSize.y <= 0.99f &&
                 wasteBin.transform.rotation == Quaternion.identity;
             bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByOne == kitchen.Length &&
                 cartModular && wasteModular;
@@ -355,11 +355,23 @@ namespace VillaDelChef.EditorTools
                 $"carritoEncontrado={serviceCart != null}; carritoPPU={cartRenderer?.sprite?.pixelsPerUnit ?? 0f:F0}; " +
                 $"carritoTamano={cartSize.x:F2}x{cartSize.y:F2}; basureroEncontrado={wasteBin != null}; " +
                 $"basureroPPU={wasteRenderer?.sprite?.pixelsPerUnit ?? 0f:F0}; basureroTamano={wasteSize.x:F2}x{wasteSize.y:F2}.");
-            IEnumerable<Transform> visualTargets = kitchen.Select(item => item.transform);
-            if (serviceCart != null) visualTargets = visualTargets.Concat(new[] { serviceCart.transform });
-            if (wasteBin != null) visualTargets = visualTargets.Concat(new[] { wasteBin.transform });
+            IEnumerable<Transform> visualTargets = FindObjectsByType<GridObject>()
+                .Where(item => item != null && item.gridPosition.x >= 8 && item.gridPosition.x <= 23 &&
+                    item.gridPosition.y >= 1 && item.gridPosition.y <= 6)
+                .Select(item => item.transform);
+            visualTargets = visualTargets.Concat(FindObjectsByType<GameObject>()
+                .Where(go => go != null && (go.name.StartsWith("Prop_", StringComparison.Ordinal) || go.name == "Door_Kitchen"))
+                .Select(go => go.transform));
             FrameCamera(visualTargets, 2.2f);
+
+            // La captura de evidencia debe mostrar el plano físico completo; el HUD y el
+            // tutorial se validan en sus propios casos y aquí ocultarían la fila norte.
+            Canvas[] visibleCanvases = FindObjectsByType<Canvas>().Where(canvas => canvas.enabled).ToArray();
+            foreach (Canvas canvas in visibleCanvases) canvas.enabled = false;
+            yield return null;
             yield return Capture("caso_05_escala_cocina.png");
+            foreach (Canvas canvas in visibleCanvases)
+                if (canvas != null) canvas.enabled = true;
         }
 
         private IEnumerator CaseDiningVariety()
