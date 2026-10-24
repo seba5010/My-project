@@ -51,10 +51,11 @@ public static class Lote04CarritosDespensaEditor
                 Debug.LogWarning("[L04] No está el PNG: " + path);
                 continue;
             }
-            // 256 px por imagen y arte interior ≈ 220 px: PPU 128 -> 1.7 unidades.
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 128f;
+            // Furniture keeps the project-wide PPU 32 contract. The modular
+            // presentation below fits the 256 px canvas to its 2x1 footprint.
+            importer.spritePixelsPerUnit = 32f;
             importer.spritePivot = new Vector2(0.5f, 0.06f);
             importer.filterMode = FilterMode.Point;
             importer.mipmapEnabled = false;
@@ -64,7 +65,7 @@ public static class Lote04CarritosDespensaEditor
             importer.SaveAndReimport();
             configured++;
         }
-        Debug.Log("[L04] " + configured + "/6 PNG importados (Point, PPU 128, sin mipmaps). No se han creado muebles en escena.");
+        Debug.Log("[L04] " + configured + "/6 PNG importados (Point, PPU 32, sin mipmaps). No se han creado muebles en escena.");
     }
 
     [MenuItem("Villa del Chef/Lote 04/2 - Crear 2 FurnitureSO opcionales (sin colocarlos)")]
@@ -93,7 +94,12 @@ public static class Lote04CarritosDespensaEditor
             data.description = spec.description;
             data.category = FurnitureCategory.Decoracion;
             data.allowedZones = new List<ZoneType>(spec.zones);
-            data.useKitchenModules = false; // No escalar ni aplicar reglas de estaciones; respeta 2×1.
+            // It remains decorative, but the modular presenter must fit the
+            // 256x256 source canvas instead of rendering an 8x8 world object.
+            data.kitchenUtility = spec.id == "cart_service_wood_l04" ? "service" : "storage";
+            data.useKitchenModules = true;
+            data.kitchenModuleWidth = spec.width;
+            data.kitchenModuleDepth = spec.depth;
             data.sizeX = spec.width;
             data.sizeY = spec.depth;
             data.maxDinersCapacity = 0;

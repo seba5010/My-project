@@ -26,6 +26,10 @@ namespace VillaDelChef.EditorTools
 {
     public static class RestaurantSceneSetupEditor
     {
+        // The Lote 04 cart is a 256 px sprite at the canonical furniture PPU 32.
+        // Quarter scale keeps its 8x8 canvas inside the intended 2x2 visual envelope.
+        private const float ServiceCartPresentationScale = 0.25f;
+
         [InitializeOnLoadMethod]
         private static void AutoSetupScenesOnEditorLoad()
         {
@@ -640,6 +644,8 @@ namespace VillaDelChef.EditorTools
                 sr.sortingOrder = 3;
             }
             cartService.transform.position = new Vector3(7.0f, -10.5f, 0f);
+            cartService.transform.localRotation = Quaternion.identity;
+            cartService.transform.localScale = Vector3.one * ServiceCartPresentationScale;
             EditorUtility.SetDirty(cartService);
 
             // 18. Reubicar QuestModal a la esquina superior derecha

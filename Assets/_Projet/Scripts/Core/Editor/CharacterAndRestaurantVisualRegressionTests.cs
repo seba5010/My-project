@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using VillaDelChef.Building;
 using VillaDelChef.Characters;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
@@ -20,6 +21,7 @@ namespace VillaDelChef.Core.Editor
         private const string RestaurantScenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
         private const string PrologueScenePath = "Assets/_Projet/Scenes/03_Prologue.unity";
         private const string KitchenFloorPath = "Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png";
+        private const string ServiceCartPath = "Assets/_Projet/Art/Furniture/Kitchen/Lote04/cart_service_wood_front.png";
 
         [Test]
         public void CharacterAtlas_IsIncludedSoCharactersRemainVisibleAtRuntime()
@@ -123,6 +125,42 @@ namespace VillaDelChef.Core.Editor
             {
                 EditorSceneManager.CloseScene(scene, true);
             }
+        }
+
+        [Test]
+        public void RestaurantScene_ServiceCartFitsCanonicalModularEnvelope()
+        {
+            Scene scene = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Additive);
+            try
+            {
+                GameObject cart = FindInScene(scene, "Prop_CartService");
+                Assert.That(cart, Is.Not.Null);
+                Assert.That(cart.transform.localRotation, Is.EqualTo(Quaternion.identity));
+                Assert.That(cart.transform.localScale, Is.EqualTo(Vector3.one * 0.25f));
+                Assert.That(cart.transform.position, Is.EqualTo(new Vector3(7f, -10.5f, 0f)));
+
+                SpriteRenderer renderer = cart.GetComponent<SpriteRenderer>();
+                Assert.That(renderer, Is.Not.Null);
+                Assert.That(renderer.sprite, Is.Not.Null);
+                Assert.That(AssetDatabase.GetAssetPath(renderer.sprite), Is.EqualTo(ServiceCartPath));
+                Assert.That(renderer.sprite.pixelsPerUnit, Is.EqualTo(32f));
+                Assert.That(renderer.bounds.size.x, Is.LessThanOrEqualTo(2.01f));
+                Assert.That(renderer.bounds.size.y, Is.LessThanOrEqualTo(2.01f));
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
+        public void IndependentDishRack_RemainsOnModularPresentationPipeline()
+        {
+            FurnitureSO rack = Resources.Load<FurnitureSO>("Furniture/kitchen_dish_rack");
+            Assert.That(rack, Is.Not.Null);
+            Assert.That(rack.useKitchenModules, Is.True);
+            Assert.That(KitchenModuleRules.IsKitchen(rack), Is.True);
+            Assert.That(KitchenModuleRules.Dimensions(rack), Is.EqualTo(Vector2Int.one));
         }
 
         private static GameObject FindInScene(Scene scene, string objectName)

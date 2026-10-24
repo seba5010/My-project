@@ -332,10 +332,22 @@ namespace VillaDelChef.EditorTools
             // La prueba anterior exigía 2x2 y fallaba contra la escena canónica.
             int twoByOne = kitchen.Count(station => station.furnitureData != null &&
                 station.furnitureData.GridWidth == 2 && station.furnitureData.GridDepth == 1);
-            bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByOne == kitchen.Length;
-            AddCase(5, "Escala de estaciones de cocina (PPU 32, huella 2x1)", passed,
-                $"estacionesEvaluadas={kitchen.Length}; PPU32={ppu32}/{kitchen.Length}; huella2x1={twoByOne}/{kitchen.Length}.");
-            FrameCamera(kitchen.Select(item => item.transform), 2.2f);
+            GameObject serviceCart = FindObjectsByType<GameObject>()
+                .FirstOrDefault(go => go != null && go.name == "Prop_CartService");
+            SpriteRenderer cartRenderer = serviceCart != null ? serviceCart.GetComponent<SpriteRenderer>() : null;
+            Vector2 cartSize = cartRenderer != null ? cartRenderer.bounds.size : Vector2.zero;
+            bool cartModular = cartRenderer != null && cartRenderer.sprite != null &&
+                Mathf.Approximately(cartRenderer.sprite.pixelsPerUnit, 32f) &&
+                cartSize.x <= 2.01f && cartSize.y <= 2.01f &&
+                serviceCart.transform.rotation == Quaternion.identity;
+            bool passed = kitchen.Length >= 5 && ppu32 == kitchen.Length && twoByOne == kitchen.Length && cartModular;
+            AddCase(5, "Escala modular de cocina y carrito de servicio", passed,
+                $"estacionesEvaluadas={kitchen.Length}; PPU32={ppu32}/{kitchen.Length}; huella2x1={twoByOne}/{kitchen.Length}; " +
+                $"carritoEncontrado={serviceCart != null}; carritoPPU={cartRenderer?.sprite?.pixelsPerUnit ?? 0f:F0}; " +
+                $"carritoTamano={cartSize.x:F2}x{cartSize.y:F2}.");
+            IEnumerable<Transform> visualTargets = kitchen.Select(item => item.transform);
+            if (serviceCart != null) visualTargets = visualTargets.Concat(new[] { serviceCart.transform });
+            FrameCamera(visualTargets, 2.2f);
             yield return Capture("caso_05_escala_cocina.png");
         }
 
