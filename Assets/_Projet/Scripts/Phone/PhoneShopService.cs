@@ -129,7 +129,8 @@ namespace VillaDelChef.Phone
                 message = "Este producto se desbloquea en el nivel " + requested.unlockLevel + ".";
                 return false;
             }
-            if (!PhoneShopPricing.TryGetTotal(requested.buyPrice, quantity, mode, out int cost))
+            int effectivePrice = PhoneShopPricing.GetEffectiveUnitPrice(requested.buyPrice);
+            if (!PhoneShopPricing.TryGetTotal(effectivePrice, quantity, mode, out int cost))
             {
                 message = "Cantidad o precio no valido.";
                 return false;
@@ -248,7 +249,8 @@ namespace VillaDelChef.Phone
                     message = "«" + requested.ingredientName + "» se desbloquea en el nivel " + requested.unlockLevel + ". Quitalo del carrito para continuar.";
                     return false;
                 }
-                if (!PhoneShopPricing.TryGetTotal(requested.buyPrice, line.quantity, mode, out int cost))
+                int effectivePrice = PhoneShopPricing.GetEffectiveUnitPrice(requested.buyPrice);
+                if (!PhoneShopPricing.TryGetTotal(effectivePrice, line.quantity, mode, out int cost))
                 {
                     message = "Cantidad o precio no valido en «" + requested.ingredientName + "».";
                     return false;

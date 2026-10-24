@@ -160,7 +160,8 @@ namespace VillaDelChef.Cooking
         {
             if (currentState == StationState.Cooking)
             {
-                currentCookTimer += Time.deltaTime * FrenzyManager.CookingSpeedMultiplier;
+                float miracleCookSpeed = MiracleManager.Instance != null ? MiracleManager.Instance.GetActiveMultiplier("cookspeed") : 1f;
+                currentCookTimer += Time.deltaTime * FrenzyManager.CookingSpeedMultiplier * miracleCookSpeed;
 
                 // Micro-animación de fuego y calor vivo en la estación de cocina (estricto orden detrás)
                 if (cookingFX != null && cookingFX.activeSelf)
@@ -354,6 +355,11 @@ namespace VillaDelChef.Cooking
         }
         private void BurnDish()
         {
+            if (MiracleManager.Instance != null && MiracleManager.Instance.CanReviveBurnedDish())
+            {
+                readyElapsed = 0f;
+                return;
+            }
             currentState = StationState.Burnt;
             if (readyIndicator != null) readyIndicator.gameObject.SetActive(false);
             if (finishedDish != null)

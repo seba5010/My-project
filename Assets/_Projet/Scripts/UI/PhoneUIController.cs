@@ -1635,8 +1635,9 @@ namespace VillaDelChef.UI
 
         private int CalculateTotal(int unitPrice, int qty, PhoneDeliveryMode mode)
         {
-            if (PhoneShopPricing.TryGetTotal(unitPrice, qty, mode, out int total)) return total;
-            return unitPrice * qty;
+            int effectiveUnitPrice = PhoneShopPricing.GetEffectiveUnitPrice(unitPrice);
+            if (PhoneShopPricing.TryGetTotal(effectiveUnitPrice, qty, mode, out int total)) return total;
+            return effectiveUnitPrice * qty;
         }
 
         private void ExecutePurchase(IngredientSO item, int qty, PhoneDeliveryMode mode)
@@ -1700,7 +1701,11 @@ namespace VillaDelChef.UI
                 foreach (PhoneCartLine line in lines)
                 {
                     IngredientSO item = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
-                    if (item != null) subtotal += (long)item.buyPrice * line.quantity;
+                    if (item != null)
+                    {
+                        int effectiveUnitPrice = PhoneShopPricing.GetEffectiveUnitPrice(item.buyPrice);
+                        subtotal += (long)effectiveUnitPrice * line.quantity;
+                    }
                 }
                 int surcharge = total - (int)subtotal;
                 string surchargeLabel = currentDeliveryMode == PhoneDeliveryMode.Directo

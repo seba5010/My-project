@@ -155,7 +155,8 @@ namespace VillaDelChef.Phone
                     reason = "«" + item.ingredientName + "» se desbloquea en el nivel " + item.unlockLevel + ".";
                     return false;
                 }
-                if (!PhoneShopPricing.TryGetTotal(item.buyPrice, line.quantity, mode, out int lineTotal))
+                int effectivePrice = PhoneShopPricing.GetEffectiveUnitPrice(item.buyPrice);
+                if (!PhoneShopPricing.TryGetTotal(effectivePrice, line.quantity, mode, out int lineTotal))
                 {
                     reason = "Cantidad no valida en «" + item.ingredientName + "».";
                     return false;

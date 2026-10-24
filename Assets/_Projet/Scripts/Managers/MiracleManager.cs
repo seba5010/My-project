@@ -55,22 +55,49 @@ namespace VillaDelChef.Managers
 
         private void Update()
         {
-            // Actualizar cooldowns
-            var keysToRemove = new List<string>();
-            foreach (var kvp in miracleCooldowns)
-            {
-                miracleCooldowns[kvp.Key] -= Time.deltaTime;
-                if (miracleCooldowns[kvp.Key] <= 0f)
-                    keysToRemove.Add(kvp.Key);
-            }
-            foreach (var key in keysToRemove)
-                miracleCooldowns.Remove(key);
+            AdvanceCooldowns(Time.deltaTime);
 
             // Verificar milagro activo
             if (activeMiracle != null && Time.time >= activeMiracleEndTime)
             {
                 DeactivateCurrentMiracle();
             }
+        }
+
+        /// <summary>
+        /// Avanza el tiempo de los cooldowns de milagros de forma segura contra mutación de colección.
+        /// </summary>
+        public void AdvanceCooldowns(float deltaTime)
+        {
+            if (miracleCooldowns.Count > 0)
+            {
+                var keys = new List<string>(miracleCooldowns.Keys);
+                var keysToRemove = new List<string>();
+                foreach (var key in keys)
+                {
+                    miracleCooldowns[key] -= deltaTime;
+                    if (miracleCooldowns[key] <= 0f)
+                        keysToRemove.Add(key);
+                }
+                foreach (var key in keysToRemove)
+                    miracleCooldowns.Remove(key);
+            }
+        }
+
+        public static void SetInstanceForTesting(MiracleManager manager)
+        {
+            Instance = manager;
+        }
+
+        public void SetActiveMiracleForTesting(MiracleSO miracle, float duration = 30f)
+        {
+            activeMiracle = miracle;
+            activeMiracleEndTime = Time.time + duration;
+        }
+
+        public void SetCooldownForTesting(string miracleID, float cooldown)
+        {
+            miracleCooldowns[miracleID] = cooldown;
         }
 
         private void LoadMiraclesFromResources()

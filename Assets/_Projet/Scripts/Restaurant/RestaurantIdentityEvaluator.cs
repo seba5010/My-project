@@ -28,12 +28,38 @@ namespace VillaDelChef.Restaurant
     /// Se recalcula al cerrar turno.
     /// </summary>
     [Serializable]
-    public class IdentityProfile
+    public class IdentityProfile : ISerializationCallbackReceiver
     {
         public RestaurantStyle dominantStyle = RestaurantStyle.Mixto;
-        [SerializeField] public Dictionary<string, float> metrics = new Dictionary<string, float>();
+        [NonSerialized]
+        public Dictionary<string, float> metrics = new Dictionary<string, float>();
         public string title = "Casona Gastronómica de Vicuña"; // Título narrativo
         public List<string> unlockedDecorIds = new List<string>(); // IDs de decoraciones desbloqueadas por identidad
+
+        [SerializeField]
+        private List<SerializedDictStringFloatEntry> serializedMetrics = new List<SerializedDictStringFloatEntry>();
+
+        public void OnBeforeSerialize()
+        {
+            if (serializedMetrics == null) serializedMetrics = new List<SerializedDictStringFloatEntry>();
+            serializedMetrics.Clear();
+            if (metrics == null) return;
+            foreach (var kvp in metrics)
+            {
+                serializedMetrics.Add(new SerializedDictStringFloatEntry(kvp.Key, kvp.Value));
+            }
+        }
+
+        public void OnAfterDeserialize()
+        {
+            if (metrics == null) metrics = new Dictionary<string, float>();
+            metrics.Clear();
+            if (serializedMetrics == null) return;
+            foreach (var entry in serializedMetrics)
+            {
+                metrics[entry.key] = entry.value;
+            }
+        }
 
         // Métricas clave (valores normalizados 0-1 o conteos)
         // "traditionalRecipesRatio" - % de recetas tradicionales servidas

@@ -1056,9 +1056,25 @@ namespace VillaDelChef.Customers
             {
                 totalGold *= VillaDelChef.Managers.FrenzyManager.GoldMultiplier;
             }
+            if (VillaDelChef.Managers.MiracleManager.Instance != null)
+            {
+                float miracleGold = VillaDelChef.Managers.MiracleManager.Instance.GetActiveMultiplier("gold");
+                if (miracleGold > 1f)
+                {
+                    totalGold = Mathf.RoundToInt(totalGold * miracleGold);
+                }
+            }
 
             int repReward = (customerData != null) ? customerData.reputationReward : 1;
             repReward += masteryRepBonus;
+            if (VillaDelChef.Managers.MiracleManager.Instance != null)
+            {
+                float miracleRep = VillaDelChef.Managers.MiracleManager.Instance.GetActiveMultiplier("reputation");
+                if (miracleRep > 1f)
+                {
+                    repReward = Mathf.RoundToInt(repReward * miracleRep);
+                }
+            }
 
             if (EconomyManager.Instance != null)
             {

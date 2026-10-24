@@ -27,18 +27,31 @@ namespace VillaDelChef.EditorTools
             "Assets/_Projet/Scenes/03_Prologue.unity"
         };
 
+        private const string ReleaseOutputDirectory = "Builds/Windows/VillaDelChef_Release";
+
         [MenuItem("Tools/Villa del Chef/Build/Windows x64 (Development)")]
         public static void BuildFromMenu()
         {
-            Build(false);
+            Build(false, false);
         }
 
         public static void BuildFromBatch()
         {
-            Build(true);
+            Build(true, false);
         }
 
-        private static void Build(bool exitAfterBuild)
+        [MenuItem("Tools/Villa del Chef/Build/Windows x64 (Release 1.0)")]
+        public static void BuildReleaseFromMenu()
+        {
+            Build(false, true);
+        }
+
+        public static void BuildReleaseFromBatch()
+        {
+            Build(true, true);
+        }
+
+        private static void Build(bool exitAfterBuild, bool isRelease)
         {
             string[] enabledScenes = EditorBuildSettings.scenes
                 .Where(scene => scene.enabled)
@@ -56,7 +69,8 @@ namespace VillaDelChef.EditorTools
             }
 
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-            string outputDirectory = Path.Combine(projectRoot, OutputDirectory);
+            string targetDir = isRelease ? ReleaseOutputDirectory : OutputDirectory;
+            string outputDirectory = Path.Combine(projectRoot, targetDir);
             string executablePath = Path.Combine(outputDirectory, ExecutableName);
 
             Directory.CreateDirectory(outputDirectory);
@@ -67,10 +81,11 @@ namespace VillaDelChef.EditorTools
                 locationPathName = executablePath,
                 target = BuildTarget.StandaloneWindows64,
                 targetGroup = BuildTargetGroup.Standalone,
-                options = BuildOptions.Development
+                options = isRelease ? BuildOptions.None : BuildOptions.Development
             };
 
-            Debug.Log($"[BuildWindows] Compilando Windows x64 (Development) en: {executablePath}");
+            string buildProfileName = isRelease ? "Release 1.0 (Sin depuración)" : "Development";
+            Debug.Log($"[BuildWindows] Compilando Windows x64 ({buildProfileName}) en: {executablePath}");
             Debug.Log($"[BuildWindows] Escenas ({enabledScenes.Length}): {string.Join(", ", enabledScenes)}");
 
             BuildReport report = BuildPipeline.BuildPlayer(options);

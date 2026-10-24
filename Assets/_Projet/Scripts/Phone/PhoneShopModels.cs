@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace VillaDelChef.Phone
 {
@@ -59,6 +60,20 @@ namespace VillaDelChef.Phone
         public const int ParcelFlatFee = 5;
         public const int DeliverySeconds = 120;
         public const int MaxQuantity = 20;
+
+        public static int GetEffectiveUnitPrice(int unitPrice)
+        {
+            if (unitPrice <= 0) return 0;
+            if (Managers.MiracleManager.Instance != null)
+            {
+                float mult = Managers.MiracleManager.Instance.GetActiveMultiplier("ingredientcost");
+                if (mult < 1f && mult > 0f)
+                {
+                    return Mathf.Max(1, Mathf.RoundToInt(unitPrice * mult));
+                }
+            }
+            return unitPrice;
+        }
 
         public static bool TryGetTotal(int unitPrice, int quantity, PhoneDeliveryMode mode, out int total)
         {

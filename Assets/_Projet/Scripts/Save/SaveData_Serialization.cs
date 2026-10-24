@@ -45,6 +45,19 @@ namespace VillaDelChef.Save
     }
 
     [Serializable]
+    public struct SerializedDictStringFloatEntry
+    {
+        public string key;
+        public float value;
+
+        public SerializedDictStringFloatEntry(string k, float v)
+        {
+            key = k;
+            value = v;
+        }
+    }
+
+    [Serializable]
     public struct SerializedDictStoryEpisodeEntry
     {
         public string key;

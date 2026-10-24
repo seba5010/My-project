@@ -47,7 +47,11 @@ namespace VillaDelChef.Progression
         {
             if (amount <= 0) return;
 
-            currentExperience += amount;
+            float miracleXP = Managers.MiracleManager.Instance != null ? Managers.MiracleManager.Instance.GetActiveMultiplier("xp") : 1f;
+            int effectiveAmount = Mathf.RoundToInt(amount * miracleXP);
+            if (effectiveAmount <= 0) return;
+
+            currentExperience += effectiveAmount;
             int xpRequired = GetExperienceRequiredForLevel(currentLevel);
 
             while (currentExperience >= xpRequired)

@@ -304,5 +304,38 @@ namespace VillaDelChef.Core.Tests
             Assert.AreEqual(4, restored.miraclePoints);
             Assert.AreEqual("primavera", restored.currentSeason);
         }
+
+        [Test]
+        public void SaveData_RestaurantIdentityMetrics_SurvivesJsonRoundtrip()
+        {
+            var original = new SaveData();
+            original.NormalizeCollections();
+
+            original.restaurantIdentity.dominantStyle = RestaurantStyle.Tradicional;
+            original.restaurantIdentity.title = "Sabores Ancestrales de Vicuña";
+            original.restaurantIdentity.unlockedDecorIds.Add("decor_clay_pot_display");
+            original.restaurantIdentity.metrics["traditionalRecipesRatio"] = 0.85f;
+            original.restaurantIdentity.metrics["fastRecipesRatio"] = 0.15f;
+            original.restaurantIdentity.metrics["totalDishesServed"] = 120f;
+            original.restaurantIdentity.metrics["avgServiceTimeMinutes"] = 4.2f;
+
+            string json = JsonUtility.ToJson(original, true);
+            Assert.IsFalse(string.IsNullOrEmpty(json), "El JSON generado no debe estar vacío.");
+
+            var restored = JsonUtility.FromJson<SaveData>(json);
+            Assert.IsNotNull(restored, "SaveData restaurado no debe ser nulo.");
+            Assert.IsNotNull(restored.restaurantIdentity, "restaurantIdentity no debe ser nulo.");
+            Assert.AreEqual(RestaurantStyle.Tradicional, restored.restaurantIdentity.dominantStyle);
+            Assert.AreEqual("Sabores Ancestrales de Vicuña", restored.restaurantIdentity.title);
+            Assert.AreEqual(1, restored.restaurantIdentity.unlockedDecorIds.Count);
+            Assert.AreEqual("decor_clay_pot_display", restored.restaurantIdentity.unlockedDecorIds[0]);
+
+            Assert.IsNotNull(restored.restaurantIdentity.metrics, "metrics no debe ser nulo tras deserializar.");
+            Assert.AreEqual(4, restored.restaurantIdentity.metrics.Count, "Debe contener las 4 métricas serializadas.");
+            Assert.AreEqual(0.85f, restored.restaurantIdentity.metrics["traditionalRecipesRatio"], 0.001f);
+            Assert.AreEqual(0.15f, restored.restaurantIdentity.metrics["fastRecipesRatio"], 0.001f);
+            Assert.AreEqual(120f, restored.restaurantIdentity.metrics["totalDishesServed"], 0.001f);
+            Assert.AreEqual(4.2f, restored.restaurantIdentity.metrics["avgServiceTimeMinutes"], 0.001f);
+        }
     }
 }
