@@ -27,6 +27,7 @@ namespace VillaDelChef.EditorTools
         private const string ActiveKey = "VDC.CodexPlayModeUat.Active";
         private const string DoneKey = "VDC.CodexPlayModeUat.Done";
         private const string ExitCodeKey = "VDC.CodexPlayModeUat.ExitCode";
+        private const string IsolatedSavePathKey = "VDC.CodexPlayModeUat.IsolatedSavePath";
 
         static CodexPlayModeUat()
         {
@@ -36,6 +37,8 @@ namespace VillaDelChef.EditorTools
             {
                 SessionState.SetBool(ActiveKey, false);
                 SessionState.SetBool(DoneKey, false);
+                SessionState.EraseString(IsolatedSavePathKey);
+                VillaDelChef.Save.SaveManager.ClearSaveFilePathForTests();
                 Debug.LogWarning("[CodexPlayModeUat] Se limpio una sesion UAT abandonada de un proceso anterior.");
             }
             EditorApplication.update += ResumeRun;
@@ -47,6 +50,11 @@ namespace VillaDelChef.EditorTools
         {
             int width = GetCommandLineInt("-uatWidth", 1920);
             int height = GetCommandLineInt("-uatHeight", 1080);
+            string isolatedSavePath = Path.Combine(
+                Directory.GetParent(Application.dataPath).FullName,
+                "Library", "CodexUat", $"codex_uat_isolated_save_{DateTime.Now:yyyyMMdd_HHmmss_fff}.json");
+            SessionState.SetString(IsolatedSavePathKey, isolatedSavePath);
+            VillaDelChef.Save.SaveManager.SetSaveFilePathForTests(isolatedSavePath);
             if (!Application.isBatchMode) ConfigureGameView(width, height);
             SessionState.SetBool(ActiveKey, true);
             SessionState.SetBool(DoneKey, false);
@@ -81,6 +89,15 @@ namespace VillaDelChef.EditorTools
             return index >= 0 && index + 1 < args.Length && int.TryParse(args[index + 1], out int value) ? value : fallback;
         }
 
+        internal static void RestoreIsolatedSaveOverride()
+        {
+            string path = SessionState.GetString(IsolatedSavePathKey, string.Empty);
+            if (!string.IsNullOrEmpty(path))
+            {
+                VillaDelChef.Save.SaveManager.SetSaveFilePathForTests(path);
+            }
+        }
+
         private static void ResumeRun()
         {
             if (!SessionState.GetBool(ActiveKey, false)) return;
@@ -95,6 +112,8 @@ namespace VillaDelChef.EditorTools
             int exitCode = SessionState.GetInt(ExitCodeKey, 1);
             SessionState.SetBool(ActiveKey, false);
             SessionState.SetBool(DoneKey, false);
+            SessionState.EraseString(IsolatedSavePathKey);
+            VillaDelChef.Save.SaveManager.ClearSaveFilePathForTests();
             EditorApplication.UnlockReloadAssemblies();
             AssetDatabase.AllowAutoRefresh();
             EditorApplication.delayCall += () => EditorApplication.Exit(exitCode);
@@ -145,6 +164,12 @@ namespace VillaDelChef.EditorTools
 
     public sealed class CodexPlayModeUatDriver : MonoBehaviour
     {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ConfigureIsolatedSaveBeforeSceneLoad()
+        {
+            CodexPlayModeUat.RestoreIsolatedSaveOverride();
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void BootstrapBatchRun()
         {
@@ -493,12 +518,6 @@ namespace VillaDelChef.EditorTools
 
         private IEnumerator Capture(string fileName)
         {
-            if (Application.isBatchMode)
-            {
-                Debug.Log($"[CodexPlayModeUat] Captura {fileName} omitida: batchmode no procesa WaitForEndOfFrame de forma fiable.");
-                yield break;
-            }
-
             string path = Path.Combine(outputDirectory, fileName);
             if (!Application.isBatchMode)
             {

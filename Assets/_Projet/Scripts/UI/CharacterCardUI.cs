@@ -104,8 +104,14 @@ namespace VillaDelChef.UI
 
             // REGLA CRÍTICA: Los comensales/amigos siempre se muestran en preview con ropa normal sin fallback a chef
             previewImage.sprite = character.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false);
+            previewImage.enabled = previewImage.sprite != null;
             previewImage.preserveAspect = true;
             previewImage.color = isUnavailable ? new Color(0.6f, 0.6f, 0.6f, 0.7f) : Color.white;
+
+            if (previewImage.sprite == null)
+            {
+                Debug.LogError($"[CharacterCardUI] '{character.characterID}' no tiene preview Normal; la tarjeta no puede mostrarse correctamente.");
+            }
 
             nameText.text = character.displayName;
             UIFontHelper.ApplyCozyStyle(nameText, 12, isUnavailable ? Color.gray : Color.white, true);

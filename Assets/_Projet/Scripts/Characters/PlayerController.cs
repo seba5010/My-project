@@ -132,9 +132,15 @@ namespace VillaDelChef.Characters
         }
 
         /// <summary>
-        /// Aplica la apariencia y animaciones del personaje elegido por el jugador desde SaveData.
+        /// Resuelve el atuendo persistido del personaje elegido desde SaveData.
         /// El protagonista NUNCA es fijo: se resuelve dinámicamente según la elección del usuario (Fase 7).
         /// </summary>
+        public static CharacterOutfit ResolveSavedOutfit(SaveData save)
+        {
+            return save != null ? save.selectedChefOutfit : CharacterOutfit.ChefBlack;
+        }
+
+        /// <summary>Aplica al avatar la identidad, el sprite y el Animator guardados.</summary>
         public void ApplySelectedCharacterFromSave()
         {
             if (appearanceController == null)
@@ -152,10 +158,9 @@ namespace VillaDelChef.Characters
                 {
                     playerCharID = save.selectedPlayerCharacterID;
                 }
-                if (save.selectedChefOutfit != CharacterOutfit.Normal)
-                {
-                    outfit = save.selectedChefOutfit;
-                }
+                // CharacterOutfit.Normal es un valor guardado valido, especialmente para los
+                // Friends que solo tienen vestuario de calle. No sustituirlo por ChefBlack.
+                outfit = ResolveSavedOutfit(save);
             }
 
             CharacterSO characterSO = null;

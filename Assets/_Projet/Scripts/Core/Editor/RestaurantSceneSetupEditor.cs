@@ -597,7 +597,7 @@ namespace VillaDelChef.EditorTools
                 var sr = floorKitchen.GetComponent<SpriteRenderer>();
                 if (sr != null)
                 {
-                    var blueChecker = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Floors/floor_checker_blue.png");
+                    var blueChecker = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Tiles/floor_kitchen_checker.png");
                     if (blueChecker != null)
                     {
                         sr.sprite = blueChecker;

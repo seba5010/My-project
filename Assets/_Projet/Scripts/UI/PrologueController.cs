@@ -235,9 +235,13 @@ namespace VillaDelChef.UI
             var loaded = Resources.LoadAll<CharacterSO>("Characters");
             foreach (var ch in loaded)
             {
-                if (ch != null && ch.selectableAsPlayer)
+                if (ch != null && ch.selectableAsPlayer && ch.HasCompleteOutfit(CharacterOutfit.Normal))
                 {
                     availableCharacters.Add(ch);
+                }
+                else if (ch != null && ch.selectableAsPlayer)
+                {
+                    Debug.LogError($"[PrologueController] Se omitio '{ch.characterID}' del selector porque su preview o animator Normal no esta completo.");
                 }
             }
 
@@ -364,7 +368,16 @@ namespace VillaDelChef.UI
             // Regla oficial: En el selector se muestra la ropa normal (rnormal) sin fallback a chef
             if (characterPreviewImage != null)
             {
-                characterPreviewImage.sprite = ch.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false);
+                Sprite preview = ch.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false);
+                characterPreviewImage.sprite = preview;
+                characterPreviewImage.preserveAspect = true;
+                characterPreviewImage.color = Color.white;
+                characterPreviewImage.enabled = preview != null;
+
+                if (preview == null)
+                {
+                    Debug.LogError($"[PrologueController] El personaje '{ch.characterID}' no tiene preview Normal visible.");
+                }
             }
         }
 
