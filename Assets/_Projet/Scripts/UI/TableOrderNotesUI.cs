@@ -175,7 +175,7 @@ namespace VillaDelChef.UI
             headerTitleText.text = "📋 COMANDAS";
             headerTitleText.alignment = TextAnchor.MiddleCenter;
             headerTitleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            headerTitleText.fontSize = 12;
+            headerTitleText.fontSize = 13;
             headerTitleText.fontStyle = FontStyle.Bold;
             headerTitleText.color = new Color(1f, 0.92f, 0.65f);
 
@@ -376,7 +376,7 @@ namespace VillaDelChef.UI
             Text btText = badgeTextGO.GetComponent<Text>();
             btText.raycastTarget = false;
             btText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            btText.fontSize = 11;
+            btText.fontSize = 12;
             btText.fontStyle = FontStyle.Bold;
             btText.alignment = TextAnchor.MiddleCenter;
             btText.color = Color.white;
@@ -425,7 +425,7 @@ namespace VillaDelChef.UI
             Text tlText = titleLabelGO.GetComponent<Text>();
             tlText.raycastTarget = false;
             tlText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            tlText.fontSize = 11;
+            tlText.fontSize = 13;
             tlText.fontStyle = FontStyle.Bold;
             tlText.alignment = TextAnchor.MiddleLeft;
             tlText.color = new Color(0.22f, 0.14f, 0.08f);
@@ -442,7 +442,7 @@ namespace VillaDelChef.UI
             Text slText = statusLabelGO.GetComponent<Text>();
             slText.raycastTarget = false;
             slText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            slText.fontSize = 10;
+            slText.fontSize = 11;
             slText.alignment = TextAnchor.MiddleLeft;
 
             switch (entry.status)
@@ -467,10 +467,10 @@ namespace VillaDelChef.UI
             barGO.transform.SetParent(slipGO.transform, false);
             RectTransform barRect = barGO.GetComponent<RectTransform>();
             barRect.anchorMin = new Vector2(0f, 0f);
-            barRect.anchorMax = new Vector2(1f, 0f);
+            barRect.anchorMax = new Vector2(0f, 0f);
             barRect.pivot = new Vector2(0f, 0f);
-            barRect.anchoredPosition = new Vector2(2f, 1f);
-            barRect.sizeDelta = new Vector2(-4f, 3f);
+            barRect.anchoredPosition = new Vector2(2f, 2f);
+            barRect.sizeDelta = new Vector2(0f, 3f);
 
             Image barImg = barGO.GetComponent<Image>();
             barImg.raycastTarget = false;

@@ -194,6 +194,36 @@ TextureImporter:
   - first:
       213: 7193589023628486001
     second: movimientos_rbchef_reconstructed_63
+  - first:
+      213: 1738759832176682133
+    second: movimientos_rbchef_reconstructed_00
+  - first:
+      213: 2951422474056025141
+    second: movimientos_rbchef_reconstructed_01
+  - first:
+      213: -6480553999317793981
+    second: movimientos_rbchef_reconstructed_02
+  - first:
+      213: -775252289299979173
+    second: movimientos_rbchef_reconstructed_03
+  - first:
+      213: -36456992393322395
+    second: movimientos_rbchef_reconstructed_04
+  - first:
+      213: 5260423078737672123
+    second: movimientos_rbchef_reconstructed_05
+  - first:
+      213: 6572808605542129667
+    second: movimientos_rbchef_reconstructed_06
+  - first:
+      213: 8490975695095552631
+    second: movimientos_rbchef_reconstructed_07
+  - first:
+      213: -5649479283951407154
+    second: movimientos_rbchef_reconstructed_08
+  - first:
+      213: 7091523476590364485
+    second: movimientos_rbchef_reconstructed_09
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -226,7 +256,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -240,7 +270,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -266,7 +296,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -330,221 +360,221 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_0
+      name: movimientos_rbchef_reconstructed_00
       rect:
         serializedVersion: 2
-        x: 35
-        y: 1923
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 260a6552f1ca42a10800000000000000
-      internalID: 1883819793918107746
+      spriteID: 594eb92ead0512810800000000000000
+      internalID: 1738759832176682133
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_1
+      name: movimientos_rbchef_reconstructed_01
       rect:
         serializedVersion: 2
-        x: 163
-        y: 1923
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1544b49c08123dd20800000000000000
-      internalID: 3302019788809389137
+      spriteID: 534c6345a1f85f820800000000000000
+      internalID: 2951422474056025141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_2
+      name: movimientos_rbchef_reconstructed_02
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1923
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 043163ab192230430800000000000000
-      internalID: 3747877324192092992
+      spriteID: 3430dea19727016a0800000000000000
+      internalID: -6480553999317793981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_3
+      name: movimientos_rbchef_reconstructed_03
       rect:
         serializedVersion: 2
-        x: 418
-        y: 1923
-        width: 59
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 09c6378c137809940800000000000000
-      internalID: 5300885409301228688
+      spriteID: b5467fc7620cd35f0800000000000000
+      internalID: -775252289299979173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_4
+      name: movimientos_rbchef_reconstructed_04
       rect:
         serializedVersion: 2
-        x: 35
-        y: 1795
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6c04ec5fb7d18c0e0800000000000000
-      internalID: -2249515595629444922
+      spriteID: 56021defe8a7e7ff0800000000000000
+      internalID: -36456992393322395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_5
+      name: movimientos_rbchef_reconstructed_05
       rect:
         serializedVersion: 2
-        x: 162
-        y: 1795
-        width: 59
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0d3509da65a520b10800000000000000
-      internalID: 1946217317303079888
+      spriteID: bb7fc605be6c00940800000000000000
+      internalID: 5260423078737672123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_6
+      name: movimientos_rbchef_reconstructed_06
       rect:
         serializedVersion: 2
-        x: 291
-        y: 1795
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7b6c6a88bc8da3c0800000000000000
-      internalID: -4346663341118428291
+      spriteID: 30028fd3a9e473b50800000000000000
+      internalID: 6572808605542129667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_7
+      name: movimientos_rbchef_reconstructed_07
       rect:
         serializedVersion: 2
-        x: 418
-        y: 1795
-        width: 59
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 63ad2be5987bdf280800000000000000
-      internalID: -9007841879043941834
+      spriteID: 77a55a6586106d570800000000000000
+      internalID: 8490975695095552631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_8
+      name: movimientos_rbchef_reconstructed_08
       rect:
         serializedVersion: 2
-        x: 35
-        y: 1667
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 02f522bb9f548e2f0800000000000000
-      internalID: -943427183045353696
+      spriteID: ecfe52206840991b0800000000000000
+      internalID: -5649479283951407154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_rbchef_reconstructed_9
+      name: movimientos_rbchef_reconstructed_09
       rect:
         serializedVersion: 2
-        x: 163
-        y: 1667
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 077ab7d8711cf65c0800000000000000
-      internalID: -4219942018920765584
+      spriteID: 547038a87072a6260800000000000000
+      internalID: 7091523476590364485
       vertices: []
       indices: 
       edges: []
@@ -553,12 +583,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_10
       rect:
         serializedVersion: 2
-        x: 291
-        y: 1667
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -575,12 +605,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_11
       rect:
         serializedVersion: 2
-        x: 419
-        y: 1667
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -597,12 +627,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_12
       rect:
         serializedVersion: 2
-        x: 35
-        y: 1539
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -619,12 +649,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_13
       rect:
         serializedVersion: 2
-        x: 162
-        y: 1539
-        width: 59
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -641,12 +671,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_14
       rect:
         serializedVersion: 2
-        x: 291
-        y: 1539
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -663,12 +693,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_15
       rect:
         serializedVersion: 2
-        x: 418
-        y: 1539
-        width: 60
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -685,12 +715,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_16
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1411
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -707,12 +737,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_17
       rect:
         serializedVersion: 2
-        x: 164
-        y: 1411
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -729,12 +759,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_18
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1411
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -751,12 +781,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_19
       rect:
         serializedVersion: 2
-        x: 420
-        y: 1411
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -773,12 +803,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_20
       rect:
         serializedVersion: 2
-        x: 37
-        y: 1283
-        width: 53
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -795,12 +825,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_21
       rect:
         serializedVersion: 2
-        x: 163
-        y: 1283
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -817,12 +847,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_22
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1283
-        width: 55
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -839,12 +869,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_23
       rect:
         serializedVersion: 2
-        x: 421
-        y: 1283
-        width: 53
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -861,12 +891,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_24
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1155
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -883,12 +913,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_25
       rect:
         serializedVersion: 2
-        x: 164
-        y: 1155
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -905,12 +935,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_26
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1155
-        width: 55
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -927,12 +957,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_27
       rect:
         serializedVersion: 2
-        x: 420
-        y: 1155
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -949,12 +979,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_28
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1027
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -971,12 +1001,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_29
       rect:
         serializedVersion: 2
-        x: 163
-        y: 1027
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -993,12 +1023,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_30
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1027
-        width: 55
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1015,12 +1045,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_31
       rect:
         serializedVersion: 2
-        x: 419
-        y: 1027
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1037,12 +1067,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_32
       rect:
         serializedVersion: 2
-        x: 32
-        y: 899
-        width: 64
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1059,12 +1089,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_33
       rect:
         serializedVersion: 2
-        x: 161
-        y: 899
-        width: 62
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1081,12 +1111,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_34
       rect:
         serializedVersion: 2
-        x: 289
-        y: 899
-        width: 62
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1103,12 +1133,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_35
       rect:
         serializedVersion: 2
-        x: 416
-        y: 899
-        width: 63
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1125,12 +1155,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_36
       rect:
         serializedVersion: 2
-        x: 29
-        y: 771
-        width: 69
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1147,12 +1177,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_37
       rect:
         serializedVersion: 2
-        x: 159
-        y: 771
-        width: 66
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1169,12 +1199,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_38
       rect:
         serializedVersion: 2
-        x: 285
-        y: 771
-        width: 69
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1191,12 +1221,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_39
       rect:
         serializedVersion: 2
-        x: 413
-        y: 771
-        width: 69
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1213,12 +1243,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_40
       rect:
         serializedVersion: 2
-        x: 31
-        y: 643
-        width: 65
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1235,12 +1265,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_41
       rect:
         serializedVersion: 2
-        x: 159
-        y: 643
-        width: 66
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1257,12 +1287,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_42
       rect:
         serializedVersion: 2
-        x: 288
-        y: 643
-        width: 64
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1279,12 +1309,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_43
       rect:
         serializedVersion: 2
-        x: 416
-        y: 643
-        width: 63
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1301,12 +1331,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_44
       rect:
         serializedVersion: 2
-        x: 32
-        y: 515
-        width: 64
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1323,12 +1353,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_45
       rect:
         serializedVersion: 2
-        x: 160
-        y: 515
-        width: 63
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1345,12 +1375,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_46
       rect:
         serializedVersion: 2
-        x: 288
-        y: 515
-        width: 63
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1367,12 +1397,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_47
       rect:
         serializedVersion: 2
-        x: 415
-        y: 515
-        width: 65
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1389,12 +1419,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_48
       rect:
         serializedVersion: 2
-        x: 36
-        y: 387
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1411,12 +1441,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_49
       rect:
         serializedVersion: 2
-        x: 164
-        y: 387
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1433,12 +1463,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_50
       rect:
         serializedVersion: 2
-        x: 292
-        y: 387
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1455,12 +1485,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_51
       rect:
         serializedVersion: 2
-        x: 419
-        y: 387
-        width: 57
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1477,12 +1507,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_52
       rect:
         serializedVersion: 2
-        x: 35
-        y: 259
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1499,12 +1529,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_53
       rect:
         serializedVersion: 2
-        x: 155
-        y: 259
-        width: 74
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1521,12 +1551,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_54
       rect:
         serializedVersion: 2
-        x: 291
-        y: 259
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1543,12 +1573,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_55
       rect:
         serializedVersion: 2
-        x: 418
-        y: 259
-        width: 59
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1565,12 +1595,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_56
       rect:
         serializedVersion: 2
-        x: 35
-        y: 131
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1587,12 +1617,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_57
       rect:
         serializedVersion: 2
-        x: 162
-        y: 131
-        width: 59
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1609,12 +1639,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_58
       rect:
         serializedVersion: 2
-        x: 291
-        y: 131
-        width: 58
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1631,12 +1661,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_59
       rect:
         serializedVersion: 2
-        x: 411
-        y: 131
-        width: 73
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1653,12 +1683,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_60
       rect:
         serializedVersion: 2
-        x: 36
-        y: 3
-        width: 56
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1675,12 +1705,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_61
       rect:
         serializedVersion: 2
-        x: 151
-        y: 3
-        width: 81
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1697,12 +1727,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_62
       rect:
         serializedVersion: 2
-        x: 284
-        y: 3
-        width: 71
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1719,12 +1749,12 @@ TextureImporter:
       name: movimientos_rbchef_reconstructed_63
       rect:
         serializedVersion: 2
-        x: 407
-        y: 3
-        width: 82
-        height: 120
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1752,6 +1782,16 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       movimientos_rbchef_reconstructed_0: 1883819793918107746
+      movimientos_rbchef_reconstructed_00: 1738759832176682133
+      movimientos_rbchef_reconstructed_01: 2951422474056025141
+      movimientos_rbchef_reconstructed_02: -6480553999317793981
+      movimientos_rbchef_reconstructed_03: -775252289299979173
+      movimientos_rbchef_reconstructed_04: -36456992393322395
+      movimientos_rbchef_reconstructed_05: 5260423078737672123
+      movimientos_rbchef_reconstructed_06: 6572808605542129667
+      movimientos_rbchef_reconstructed_07: 8490975695095552631
+      movimientos_rbchef_reconstructed_08: -5649479283951407154
+      movimientos_rbchef_reconstructed_09: 7091523476590364485
       movimientos_rbchef_reconstructed_1: 3302019788809389137
       movimientos_rbchef_reconstructed_10: -6522605378198167804
       movimientos_rbchef_reconstructed_11: -1890389031119370514

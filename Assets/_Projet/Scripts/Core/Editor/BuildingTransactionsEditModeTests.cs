@@ -137,6 +137,22 @@ namespace VillaDelChef.EditorTests
             Assert.IsNull(grid.GetCell(3, 7).occupyingObject);
         }
 
+        [Test]
+        public void T8_StoreObject_AddsToPendingFurniture_AndReleasesGridCells()
+        {
+            GridObject item = CreatePlacedObject("BuildingTest_Store", furniture, new Vector2Int(2, 7));
+            build.activeFurniture.Add(item);
+
+            int initialStored = BuildManager.GetPendingCount(furniture.furnitureID);
+            bool stored = build.StoreObject(item);
+
+            Assert.IsTrue(stored, "StoreObject debe retornar true para un objeto válido");
+            Assert.IsFalse(build.activeFurniture.Contains(item), "El objeto almacenado debe salir de activeFurniture");
+            Assert.IsNull(grid.GetCell(2, 7).occupyingObject, "La casilla del grid debe quedar libre");
+            Assert.IsNull(grid.GetCell(3, 7).occupyingObject, "La segunda casilla debe quedar libre");
+            Assert.AreEqual(initialStored + 1, BuildManager.GetPendingCount(furniture.furnitureID), "El contador de pendientes en almacén debe incrementar en 1");
+        }
+
         private FurnitureSO CreateFurniture(string id, int width, int height, FurnitureCategory category)
         {
             FurnitureSO data = Track(ScriptableObject.CreateInstance<FurnitureSO>());

@@ -6,7 +6,8 @@ namespace VillaDelChef.Building
     public static class KitchenModuleRules
     {
         private static string ID(FurnitureSO f)=>(f.furnitureID??"").ToLowerInvariant();
-        public static bool IsKitchen(FurnitureSO f)=>f!=null&&(f.workSurfaceSlots>0||!string.IsNullOrEmpty(f.kitchenUtility)||f.category==FurnitureCategory.Cocina||f.category==FurnitureCategory.EstacionCrafting||f.category==FurnitureCategory.MesaEntrega);
+        public static bool IsDoor(FurnitureSO f) => f != null && (ID(f).Contains("door") || ID(f).Contains("puerta"));
+        public static bool IsKitchen(FurnitureSO f)=>f!=null&&(f.workSurfaceSlots>0||!string.IsNullOrEmpty(f.kitchenUtility)||f.category==FurnitureCategory.Cocina||f.category==FurnitureCategory.EstacionCrafting||f.category==FurnitureCategory.MesaEntrega||ID(f).Contains("door_kitchen"));
         public static bool IsTall(FurnitureSO f)=>f!=null&&(ID(f).Contains("refrigerador")||ID(f).Contains("fridge"));
         public static bool IsCountertop(FurnitureSO f)
         {

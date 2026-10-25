@@ -19,8 +19,8 @@ namespace VillaDelChef.Characters
 
         [Header("Movement Settings")]
         public float moveSpeed = 4.2f;
-        public Vector2 walkBoundsMin = new Vector2(-22f, -16f);
-        public Vector2 walkBoundsMax = new Vector2(22f, 16f);
+        public Vector2 walkBoundsMin = new Vector2(-13.5f, -21.5f);
+        public Vector2 walkBoundsMax = new Vector2(73.5f, 41.5f);
 
         [Header("Components")]
         [SerializeField] private Rigidbody2D rb;
@@ -98,6 +98,13 @@ namespace VillaDelChef.Characters
         {
             // 1. Cargar y proyectar dinámicamente la identidad del protagonista elegido por el jugador
             ApplySelectedCharacterFromSave();
+
+            // Garantizar que los límites de movimiento cubran toda la Plaza y el mundo de Vicuña
+            if (walkBoundsMax.x < 70f)
+            {
+                walkBoundsMin = new Vector2(-13.5f, -21.5f);
+                walkBoundsMax = new Vector2(73.5f, 41.5f);
+            }
 
             // 2. Registrar como objetivo primario para la cámara y centrar de inmediato
             if (CameraController2D.Instance != null)

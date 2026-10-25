@@ -91,8 +91,8 @@ MonoBehaviour:
   customActionSequences: []
   extractionProfile: {fileID: 11400000, guid: ce3495383338025408efdd0dcff4643d, type: 2}
   normalAnimator: {fileID: 9100000, guid: 12f05d865bbda964eb95c37f98035a65, type: 2}
-  blackChefAnimator: {fileID: 0}
-  whiteChefAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 9100000, guid: c095f2a6a93a97e4789a84c212f3257a, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: b6a1ea28e09526a429ed2814f6b67060, type: 2}
   description: Amiga querida de la villa y comensal habitual.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}

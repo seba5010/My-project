@@ -844,7 +844,8 @@ namespace VillaDelChef.EditorTools
                 new VendorItemEntry { itemID = "station_congelador", displayName = "Arcón Congelador Criogénico", icon = FindSpriteByName("station_freezer") ?? FindSpriteByName("tools"), buyPrice = 280, maxStock = 1, isInventoryItem = false },
                 new VendorItemEntry { itemID = "station_freidora", displayName = "Freidora Profesional", icon = FindSpriteByName("station_fryer_basket") ?? FindSpriteByName("44_frenchfries"), buyPrice = 180, maxStock = 2, isInventoryItem = false },
                 new VendorItemEntry { itemID = "station_refrigerador", displayName = "Refrigerador Industrial", icon = FindSpriteByName("station_refrigerator_tall") ?? FindSpriteByName("tools"), buyPrice = 160, maxStock = 2, isInventoryItem = false },
-                new VendorItemEntry { itemID = "station_fregadero", displayName = "Fregadero Doble de Acero", icon = FindSpriteByName("station_sink_double") ?? FindSpriteByName("tools"), buyPrice = 120, maxStock = 2, isInventoryItem = false }
+                new VendorItemEntry { itemID = "station_fregadero", displayName = "Fregadero Doble de Acero", icon = FindSpriteByName("station_sink_double") ?? FindSpriteByName("tools"), buyPrice = 120, maxStock = 2, isInventoryItem = false },
+                new VendorItemEntry { itemID = "door_kitchen_steel", displayName = "Puerta Vaivén Acero Industrial", icon = FindSpriteByName("door_kitchen_steel") ?? FindSpriteByName("tools"), buyPrice = 120, maxStock = 5, requiredPlayerLevel = 2, isInventoryItem = false }
             };
             var vendorAmelia = CreateOrUpdateVendor("vendor_amelia", "Equipamiento de Cocina Amelia", 300, ameliaItems);
             CreateOrUpdateNPC("npc_amelia", "Amelia", "Proveedora de Cocinas & Equipamiento", FindSpriteByName("portrait_amelia") ?? FindSpriteByName("tools"), FindSpriteByName("npc_amelia"), "¡Hola colega! Te traigo la maquinaria industrial y estaciones de acero para hacer brillar tu cocina.", vendorAmelia, 2);
@@ -854,7 +855,12 @@ namespace VillaDelChef.EditorTools
             {
                 new VendorItemEntry { itemID = "table_wood", displayName = "Mesa de Madera Rústica", icon = FindSpriteByName("table") ?? FindSpriteByName("tools"), buyPrice = 80, maxStock = 5, isInventoryItem = false },
                 new VendorItemEntry { itemID = "chair_wood", displayName = "Silla de Madera", icon = FindSpriteByName("chair") ?? FindSpriteByName("tools"), buyPrice = 30, maxStock = 10, isInventoryItem = false },
-                new VendorItemEntry { itemID = "counter_delivery", displayName = "Mesa de Despacho", icon = FindSpriteByName("tools"), buyPrice = 100, maxStock = 2, isInventoryItem = false }
+                new VendorItemEntry { itemID = "counter_delivery", displayName = "Mesa de Despacho", icon = FindSpriteByName("tools"), buyPrice = 100, maxStock = 2, isInventoryItem = false },
+                new VendorItemEntry { itemID = "door_kitchen_wood", displayName = "Puerta Vaivén Roble & Ojo de Buey", icon = FindSpriteByName("door_kitchen_closed") ?? FindSpriteByName("tools"), buyPrice = 85, maxStock = 5, requiredPlayerLevel = 1, isInventoryItem = false },
+                new VendorItemEntry { itemID = "door_kitchen_rustic", displayName = "Puerta Vaivén Taberna Colonial con Reja", icon = FindSpriteByName("door_kitchen_rustic_closed") ?? FindSpriteByName("tools"), buyPrice = 95, maxStock = 5, requiredPlayerLevel = 1, isInventoryItem = false },
+                new VendorItemEntry { itemID = "door_kitchen_bistro", displayName = "Puerta Vaivén Menta Bistro Vidrio Esmerilado", icon = FindSpriteByName("door_kitchen_bistro_closed") ?? FindSpriteByName("tools"), buyPrice = 110, maxStock = 5, requiredPlayerLevel = 2, isInventoryItem = false },
+                new VendorItemEntry { itemID = "door_kitchen_steel", displayName = "Puerta Vaivén Acero Industrial", icon = FindSpriteByName("door_kitchen_steel_closed") ?? FindSpriteByName("tools"), buyPrice = 120, maxStock = 5, requiredPlayerLevel = 2, isInventoryItem = false },
+                new VendorItemEntry { itemID = "door_restaurant_double", displayName = "Puertas Batientes de Entrada", icon = FindSpriteByName("door_restaurant_double") ?? FindSpriteByName("tools"), buyPrice = 120, maxStock = 3, requiredPlayerLevel = 1, isInventoryItem = false }
             };
             var vendorLucas = CreateOrUpdateVendor("vendor_lucas", "Carpintería y Muebles Lucas", 300, lucasItems);
             CreateOrUpdateNPC("npc_lucas", "Lucas", "Carpintero & Constructor", FindSpriteByName("portrait_lucas") ?? FindSpriteByName("tools"), FindSpriteByName("npc_lucas"), "Mesas de roble, sillas cómodas y mostradores resistentes. ¡Hagamos tu restaurante acogedor!", vendorLucas, 1);

@@ -18,6 +18,7 @@ namespace VillaDelChef.UI
 
         [Header("Action Buttons")]
         public Button buildModeButton;
+        public Button storageButton;
         public Button inventoryButton;
         public Button questButton;
         public Button marketButton;
@@ -56,6 +57,14 @@ namespace VillaDelChef.UI
             if (buildModeButton != null)
             {
                 buildModeButton.onClick.AddListener(OnBuildButtonClicked);
+            }
+            if (storageButton != null)
+            {
+                storageButton.onClick.AddListener(OnStorageButtonClicked);
+            }
+            else
+            {
+                CreateFallbackStorageButton();
             }
             if (inventoryButton != null)
             {
@@ -158,6 +167,9 @@ namespace VillaDelChef.UI
             RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
             if (presentation == null) presentation = gameObject.AddComponent<RestaurantHUDPresentation>();
             presentation.Configure(this, DayNightClockUI.Instance);
+
+            Canvas mainCanvas = GetComponentInParent<Canvas>() ?? GetComponent<Canvas>();
+            MobileTouchControlsUI.EnsureInstalled(mainCanvas);
 
             NPCConversationDialogueUI.EnsureInstalled(this);
         }
@@ -378,6 +390,58 @@ namespace VillaDelChef.UI
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
+        }
+
+        public void OnStorageButtonClicked()
+        {
+            if (BuildManager.Instance != null)
+            {
+                if (!BuildManager.Instance.isBuildMode)
+                {
+                    BuildManager.Instance.SetBuildMode(true);
+                }
+                if (BuildUI.Instance != null)
+                {
+                    BuildUI.Instance.OpenStorageTab();
+                }
+            }
+        }
+
+        private void CreateFallbackStorageButton()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) return;
+
+            GameObject btnGO = new GameObject("Btn_AlmacenHUD");
+            btnGO.transform.SetParent(canvas.transform, false);
+
+            RectTransform rt = btnGO.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 0f);
+            rt.anchorMax = new Vector2(0f, 0f);
+            rt.pivot = new Vector2(0f, 0f);
+            rt.sizeDelta = new Vector2(100f, 48f);
+
+            Image img = btnGO.AddComponent<Image>();
+            img.color = new Color(0.20f, 0.45f, 0.35f, 0.95f);
+
+            storageButton = btnGO.AddComponent<Button>();
+            storageButton.targetGraphic = img;
+
+            GameObject textGO = new GameObject("Label");
+            textGO.transform.SetParent(btnGO.transform, false);
+            RectTransform trt = textGO.AddComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+            Text t = textGO.AddComponent<Text>();
+            t.text = "ALMACÉN";
+            UIFontHelper.ApplyCozyStyle(t, 14, Color.white, true);
+            t.alignment = TextAnchor.MiddleCenter;
+            t.raycastTarget = false;
+
+            storageButton.onClick.AddListener(OnStorageButtonClicked);
+            UIFontHelper.SetupButton(storageButton, 1.05f, 0.95f);
         }
 
         private void UpdateCoins(int coins)

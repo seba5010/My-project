@@ -166,6 +166,20 @@
     - Calle Gabriela Mistral ($Y \in [29, 33]$) cruza Calle San Martín frente a la Torre Bauer y el Teatro Municipal, continuando hacia el oeste ($X \in [-14.5, 18]$) hacia el valle con su calzada, soleras y veredas.
     - Calle Infante ($Y \in [-20, -16]$) cruza Calle San Martín y continúa hacia el oeste ($X \in [-14.5, 18]$).
     - Dentro del polígono de límites del mundo ($X \in [-14.5, 74.5], Y \in [-22.5, 42.5]$), no debe existir ningún pixel de fondo negro o vacío desatendido: todo debe estar recubierto con pavimento continuo de cemento gris (`floor_cement_vicuna` a `sortingOrder = -60`), aceras o soleras, preservando siempre la huella sagrada e inviolable del restaurante ($X \in [-8.5, 8.5], Y \in [-11.5, 5.0]$).
+21. **Contrato uGUI de Catálogos y Prevención de Placeholders Blancos [R27] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: Ningún menú, modal de compras, inventario o catálogo del juego puede mostrar cuadrados blancos vacíos ni textos de recetas o productos truncados por falta de espacio.
+    - **Reglas de Implementación en uGUI**:
+      1. **Búsqueda Jerárquica Confiable**: `Transform.Find` no es recursivo. Si un icono o texto está encapsulado en un marco decorativo (`IconFrame`), debe buscarse como `Find("IconFrame/Icon")` o de forma recursiva.
+      2. **Fallback Canónico de Sprites**: Los datos de venta deben enlazar al sprite canónico del item. En caso de ausencia en el catálogo, debe consultarse dinámicamente el `IngredientSO` (`Resources.Load<IngredientSO>("Ingredients/" + itemID).icon`) o `Food/InUse/` correspondiente.
+      3. **Blindaje contra Placeholders**: Si un sprite no está asignado, `Image.enabled` debe ser `false`. Queda prohibido dejar componentes `Image` con `sprite = null` y color blanco renderizando cuadros en pantalla.
+      4. **Dimensionamiento Textual y Contraste**: Los nombres de productos deben disponer de mínimo 250 px de ancho con fuentes legibles y colores cálidos oscuros (`Color(0.20f, 0.12f, 0.08f)`), sin solapamientos con la barra de herramientas o textos de relación del NPC.
+      5. **Contención de Scroll**: Los contenedores con desplazamiento deben implementar `RectMask2D` para evitar que los ítems desborden sobre los encabezados o modales padres.
+22. **Contrato Canónico de Controles Móviles, Desaglomeración de HUD y Calibración Tipográfica [R28] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**:
+      1. *Controles Táctiles Exclusivos para Móvil*: En dispositivos móviles y táctiles, la interfaz debe contar con un **Joystick Virtual de movimiento en la esquina inferior izquierda** (`ui_touch_joystick_base` + `ui_touch_joystick_knob`) y un **Botón Circular de Acción en la esquina inferior derecha** (`ui_touch_action_button`) para interactuar, cocinar y cosechar. En PC (escritorio), estos controles deben permanecer **estrictamente desactivados y ocultos** (`gameObject.SetActive(false)`), manteniendo la vista 100% limpia para teclado y ratón.
+      2. *Desaglomeración del HUD*: Queda estrictamente prohibido apilar torres continuas de botones (`COMANDAS` + `CONSTRUIR/INVENTARIO/MISIONES` + `TELÉFONO`) en el lateral de la pantalla que tapen las calles o el restaurante. Los botones deben contar con espaciado respirable; la barra superior debe centrar los controles de operaciones (`ABIERTO`, `PERSONAL`, `MAESTRÍA`), y el botón de `PAUSA` jamás debe solaparse con el reloj.
+      3. *Integridad de Widgets de Comandas*: Las barras de progreso o paciencia en comandas deben anclarse en `Vector2.zero` para que su ancho dinámico jamás desborde ni genere líneas horizontales anómalas sobre el escenario.
+      4. *Legibilidad Tipográfica*: Los tamaños de fuente no deben dividirse por el factor de escala de pantalla. En móvil, los textos de menú, estado y misiones deben tener un tamaño mínimo de 14-16 pt con alto contraste para una lectura natural.
 
 ---
 

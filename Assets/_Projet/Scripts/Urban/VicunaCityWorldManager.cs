@@ -207,9 +207,8 @@ namespace VillaDelChef.URBAN
             // Límite Oeste (detrás del perímetro del restaurante)
             CreateBoundary("WorldBounds_West", new Vector3(-14.5f, 10f, 0f), new Vector2(2f, 66f), worldBoundsRoot);
 
-            // 2. Límites del Bulevar del Restaurante (bloquean desvíos norte/sur hacia zonas no pavimentadas)
-            CreateBoundary("Bulevar_Bounds_North", new Vector3(13.25f, 6.5f, 0f), new Vector2(9.5f, 1.5f), worldBoundsRoot);
-            CreateBoundary("Bulevar_Bounds_South", new Vector3(13.25f, -12.5f, 0f), new Vector2(9.5f, 1.5f), worldBoundsRoot);
+            // 2. El bulevar conecta libremente con Calle San Martín y la Plaza Gabriela Mistral.
+            // Los límites exteriores (WorldBounds_North, South, East, West) blindan todo el mundo.
         }
 
         private void CreateBoundary(string name, Vector3 pos, Vector2 size, Transform parent)
@@ -263,7 +262,7 @@ namespace VillaDelChef.URBAN
         /// </summary>
         private void BuildPerimeterStreets()
         {
-            Sprite road = LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_cobblestone_elqui");
+            Sprite road = LoadSprite("Floor/road_asphalt") ?? LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_cobblestone_elqui");
             Sprite vereda = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
             Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
 
@@ -271,7 +270,7 @@ namespace VillaDelChef.URBAN
             for (int y = -22; y <= 42; y += 2)
             {
                 CreateTile("SanMartin_Road", road, new Vector3(22f, y, 0f), 4f, 2f, -6, streetsRoot);
-                CreateTile("SanMartin_Sidewalk_West", vereda, new Vector3(19f, y, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("SanMartin_Sidewalk_West", vereda, new Vector3(18f, y, 0f), 4f, 2f, -5, streetsRoot);
                 CreateTile("SanMartin_Sidewalk_East", vereda, new Vector3(25f, y, 0f), 2f, 2f, -5, streetsRoot);
             }
 
@@ -280,14 +279,14 @@ namespace VillaDelChef.URBAN
             {
                 CreateTile("ArturoPrat_Road", road, new Vector3(58f, y, 0f), 4f, 2f, -6, streetsRoot);
                 CreateTile("ArturoPrat_Sidewalk_West", vereda, new Vector3(55f, y, 0f), 2f, 2f, -5, streetsRoot);
-                CreateTile("ArturoPrat_Sidewalk_East", vereda, new Vector3(61f, y, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("ArturoPrat_Sidewalk_East", vereda, new Vector3(63.5f, y, 0f), 5f, 2f, -5, streetsRoot);
             }
 
             // 3. Calle Gabriela Mistral (Eje Norte: X: 18 a 74, Y: 28 a 34)
             for (int x = 18; x <= 74; x += 2)
             {
                 CreateTile("GabrielaMistral_Road", road, new Vector3(x, 31f, 0f), 2f, 4f, -6, streetsRoot);
-                CreateTile("GabrielaMistral_Sidewalk_North", vereda, new Vector3(x, 34f, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("GabrielaMistral_Sidewalk_North", vereda, new Vector3(x, 36f, 0f), 2f, 6f, -5, streetsRoot);
                 CreateTile("GabrielaMistral_Sidewalk_South", vereda, new Vector3(x, 28f, 0f), 2f, 2f, -5, streetsRoot);
             }
 
@@ -295,7 +294,7 @@ namespace VillaDelChef.URBAN
             for (int x = 18; x <= 74; x += 2)
             {
                 CreateTile("Chacabuco_Road", road, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot);
-                CreateTile("Chacabuco_Sidewalk_South", vereda, new Vector3(x, -6f, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("Chacabuco_Sidewalk_South", vereda, new Vector3(x, -7.5f, 0f), 2f, 5f, -5, streetsRoot);
                 CreateTile("Chacabuco_Sidewalk_North", vereda, new Vector3(x, 0f, 0f), 2f, 2f, -5, streetsRoot);
             }
 
@@ -650,13 +649,13 @@ namespace VillaDelChef.URBAN
 
         private void BuildLandmarksAndFacades()
         {
-            // 1. Torre Bauer (West-Northwest corner: San Martín & Gabriela Mistral)
+            // 1. Torre Bauer (West-Northwest corner: San Martín & Gabriela Mistral - San Martín 275 corner)
             Sprite bauer = torreBauerOverride != null ? torreBauerOverride : LoadSprite("Decorations/decor_torre_bauer");
             if (bauer != null)
             {
                 GameObject go = new GameObject("Landmark_Torre_Bauer");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(21f, 32f, 0f));
+                go.transform.position = CityToWorld(new Vector3(16.5f, 30.5f, 0f)); // World: (18.5, 30.5, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = bauer;
@@ -666,13 +665,13 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -1.5f);
             }
 
-            // 2. Iglesia Inmaculada Concepción (North side, facing plaza on Gabriela Mistral)
+            // 2. Iglesia Inmaculada Concepción (North side corner, Gabriela Mistral #337 esq. San Martín)
             Sprite iglesia = LoadSprite("Exterior/facade_iglesia_inmaculada_vicuna");
             if (iglesia != null)
             {
                 GameObject go = new GameObject("Landmark_Iglesia_Inmaculada_Concepcion");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(34f, 38f, 0f));
+                go.transform.position = CityToWorld(new Vector3(26f, 37f, 0f)); // World: (28.0, 37.0, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = iglesia;
@@ -682,13 +681,13 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -1.8f);
             }
 
-            // 3. Pueblito de los Artesanos (Contiguous to the church on North side)
+            // 3. Pueblito de los Artesanos (Contiguous to church/museum on North side, Gabriela Mistral #365)
             Sprite pueblito = LoadSprite("Exterior/facade_pueblito_artesanos_vicuna");
             if (pueblito != null)
             {
                 GameObject go = new GameObject("Landmark_Pueblito_de_los_Artesanos");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(44f, 37f, 0f));
+                go.transform.position = CityToWorld(new Vector3(44f, 37f, 0f)); // World: (46.0, 37.0, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = pueblito;
@@ -698,13 +697,13 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -1.2f);
             }
 
-            // 4. Municipalidad de Vicuña (West side on Calle San Martín)
+            // 4. Municipalidad de Vicuña (West side on Calle San Martín 275, adjacent to Torre Bauer)
             Sprite mun = LoadSprite("Decorations/facade_municipalidad_vicuna");
             if (mun != null)
             {
                 GameObject go = new GameObject("Landmark_Municipalidad_Vicuna");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(15.5f, 22f, 0f));
+                go.transform.position = CityToWorld(new Vector3(15.5f, 25f, 0f)); // World: (17.5, 25.0, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = mun;
@@ -714,13 +713,13 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -1.2f);
             }
 
-            // 5. Casa de la Cultura y Biblioteca (South side on Calle Chacabuco 334)
+            // 5. Casa de la Cultura y Biblioteca (South side on Calle Chacabuco #334)
             Sprite cultura = LoadSprite("Exterior/facade_casa_cultura_vicuna");
             if (cultura != null)
             {
                 GameObject go = new GameObject("Landmark_Casa_de_la_Cultura");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(38f, -9f, 0f));
+                go.transform.position = CityToWorld(new Vector3(38f, -7.5f, 0f)); // World: (40.0, -7.5, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = cultura;
@@ -741,7 +740,7 @@ namespace VillaDelChef.URBAN
                 "Exterior/store_bazar_amelia"
             };
 
-            float startY = 16f;
+            float startY = 11f;
             for (int i = 0; i < storeSprites.Length; i++)
             {
                 Sprite s = LoadSprite(storeSprites[i]);
@@ -749,25 +748,25 @@ namespace VillaDelChef.URBAN
                 {
                     GameObject store = new GameObject($"Store_{s.name}");
                     store.transform.parent = buildingsRoot;
-                    store.transform.position = CityToWorld(new Vector3(16f, startY - (i * 3.8f), 0f));
+                    store.transform.position = CityToWorld(new Vector3(15.5f, startY - (i * 2.2f), 0f)); // World: (17.5, Y)
                     store.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = store.AddComponent<SpriteRenderer>();
                     sr.sprite = s;
                     sr.sortingOrder = 10;
 
                     BoxCollider2D col = store.AddComponent<BoxCollider2D>();
-                    col.size = new Vector2(3.5f, 2.2f);
-                    col.offset = new Vector2(0f, -0.8f);
+                    col.size = new Vector2(3.5f, 2.0f);
+                    col.offset = new Vector2(0f, -0.6f);
                 }
             }
 
-            // 7. Hotel Terral & Spa (San Martín 387)
+            // 7. Hotel Terral & Spa (San Martín 387, south of Teatro Municipal)
             Sprite hotel = LoadSprite("Exterior/facade_hotel_terral_left");
             if (hotel != null)
             {
                 GameObject go = new GameObject("Hotel_Terral_and_Spa");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(15f, 28f, 0f));
+                go.transform.position = CityToWorld(new Vector3(15f, 15f, 0f)); // World: (17.0, 15.0, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = hotel;
@@ -777,18 +776,18 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -1.5f);
             }
 
-            // 8. Heritage Residential Casonas along East (Arturo Prat) and North
+            // 8. Heritage Residential Casonas along East (Arturo Prat) and South
             Sprite casona = LoadSprite("Exterior/facade_casona_colonial_vicuna");
             Sprite casonaBlanca = LoadSprite("Exterior/facade_casona_colonial_blanca");
             if (casona != null || casonaBlanca != null)
             {
                 Vector3[] casonaPositions = {
-                    new Vector3(54f, 37f, 0f),
-                    new Vector3(64f, 24f, 0f),
-                    new Vector3(64f, 14f, 0f),
-                    new Vector3(64f, 4f, 0f),
-                    new Vector3(48f, -9f, 0f),
-                    new Vector3(28f, -9f, 0f)
+                    new Vector3(54f, 37f, 0f),   // Casona Norte 1 (World: 56, 37)
+                    new Vector3(61.5f, 24f, 0f), // Casona Este 2 (World: 63.5, 24)
+                    new Vector3(61.5f, 14f, 0f), // Casona Este 3 (World: 63.5, 14)
+                    new Vector3(61.5f, 4f, 0f),  // Casona Este 4 (World: 63.5, 4)
+                    new Vector3(48f, -7.5f, 0f), // Casona Sur 5 (World: 50, -7.5)
+                    new Vector3(28f, -7.5f, 0f)  // Casona Sur 6 (World: 30, -7.5)
                 };
                 for (int i = 0; i < casonaPositions.Length; i++)
                 {
@@ -805,12 +804,12 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // 9. Teatro Municipal de Vicuña (San Martín, adjacent to Municipalidad)
+            // 9. Teatro Municipal de Vicuña (San Martín 275, adjacent to Municipalidad)
             if (teatroMunicipalOverride != null)
             {
                 GameObject go = new GameObject("Landmark_Teatro_Municipal");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(15.5f, 34f, 0f));
+                go.transform.position = CityToWorld(new Vector3(15.5f, 20f, 0f)); // World: (17.5, 20.0, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = teatroMunicipalOverride;
@@ -820,12 +819,12 @@ namespace VillaDelChef.URBAN
                 col.offset = new Vector2(0f, -1.2f);
             }
 
-            // 10. Museo de Arte Sacro de Vicuña (Gabriela Mistral, near church)
+            // 10. Museo de Arte Sacro de Vicuña (Gabriela Mistral, contiguous to church to the East)
             if (museoArteSacroOverride != null)
             {
                 GameObject go = new GameObject("Landmark_Museo_Arte_Sacro");
                 go.transform.parent = buildingsRoot;
-                go.transform.position = CityToWorld(new Vector3(25.5f, 38f, 0f));
+                go.transform.position = CityToWorld(new Vector3(34f, 37f, 0f)); // World: (36.0, 37.0, 0)
                 go.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = museoArteSacroOverride;
@@ -841,7 +840,7 @@ namespace VillaDelChef.URBAN
             {
                 GameObject bilbaina = new GameObject("Store_Heladeria_La_Bilbaina");
                 bilbaina.transform.parent = buildingsRoot;
-                bilbaina.transform.position = CityToWorld(new Vector3(54f, 37f, 0f));
+                bilbaina.transform.position = CityToWorld(new Vector3(54f, 37f, 0f)); // World: (56.0, 37.0, 0)
                 bilbaina.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer srB = bilbaina.AddComponent<SpriteRenderer>();
                 srB.sprite = comercioRight;
@@ -853,7 +852,7 @@ namespace VillaDelChef.URBAN
                 // 12. Comercio y Servicios de Calle Chacabuco (Farmacia Cruz Verde, BancoEstado)
                 GameObject cruzVerde = new GameObject("Store_Farmacia_Cruz_Verde");
                 cruzVerde.transform.parent = buildingsRoot;
-                cruzVerde.transform.position = CityToWorld(new Vector3(22f, -9f, 0f));
+                cruzVerde.transform.position = CityToWorld(new Vector3(20f, -7.5f, 0f)); // World: (22.0, -7.5, 0)
                 cruzVerde.transform.localScale = Vector3.one * EffectiveGridUnit;
                 SpriteRenderer srC = cruzVerde.AddComponent<SpriteRenderer>();
                 srC.sprite = comercioRight;

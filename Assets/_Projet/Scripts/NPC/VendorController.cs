@@ -174,6 +174,8 @@ namespace VillaDelChef.NPC
                     return Resources.Load<FurnitureSO>("Furniture/station_congelador");
                 case "station_horno_industrial":
                     return Resources.Load<FurnitureSO>("Furniture/station_horno_industrial");
+                case "door_kitchen":
+                    return Resources.Load<FurnitureSO>("Furniture/door_kitchen_wood");
                 default:
                     return null;
             }

@@ -71,6 +71,7 @@ namespace VillaDelChef.UI
             ReparentButton(hud.staffButton, topBar);
             ReparentButton(hud.masteryButton, topBar);
             ReparentButton(hud.buildModeButton, actionDock);
+            if (hud.storageButton != null) ReparentButton(hud.storageButton, actionDock);
             ReparentButton(hud.inventoryButton, actionDock);
             ReparentButton(hud.questButton, actionDock);
             if (hud.marketButton != null)
@@ -135,50 +136,74 @@ namespace VillaDelChef.UI
             Skin(moneyPanel, pill, Color.white);
             LayoutCounters(levelWidth, moneyWidth);
 
-            float controlsX = stacked ? margin : margin + levelWidth + moneyWidth + gap * 2 + 8;
+            float statusWidth = stacked ? (width - margin * 2 - gap * 2) / 3f : 150f;
+            float staffWidth = stacked ? statusWidth : 135f;
+            float masteryWidth = stacked ? statusWidth : 135f;
+            float opsWidth = statusWidth + staffWidth + masteryWidth + gap * 2;
+            float controlsX = stacked ? margin : (width - opsWidth) * 0.5f;
+            if (!stacked && controlsX < margin + levelWidth + moneyWidth + gap * 2)
+            {
+                controlsX = margin + levelWidth + moneyWidth + gap * 2;
+            }
             float controlsY = stacked ? 80f : 17f;
-            float statusWidth = stacked ? (width - margin * 2 - gap * 2) / 3f : 156f;
-            float staffWidth = stacked ? statusWidth : 140f;
-            float masteryWidth = stacked ? statusWidth : 150f;
             LayoutButton(hud.openCloseButton, controlsX, controlsY, statusWidth, 48, 16);
             LayoutButton(hud.staffButton, controlsX + statusWidth + gap, controlsY, staffWidth, 48, 15);
             LayoutButton(hud.masteryButton, controlsX + statusWidth + staffWidth + gap * 2, controlsY, masteryWidth, 48, 15);
-            LayoutClock(width - margin - clockWidth, 8, clockWidth);
+
+            // Reserva de 116px para el botón PAUSA de 104px + margen, garantizando 0 colisiones
+            const float pauseReserve = 116f;
+            float clockX = width - margin - pauseReserve - clockWidth;
+            LayoutClock(clockX, 8, clockWidth);
 
             // El botón 'TIENDA' en el HUD es redundante con los puestos de la villa y el smartphone
             if (hud.marketButton != null) hud.marketButton.gameObject.SetActive(false);
-            Button[] actions = { hud.buildModeButton, hud.inventoryButton, hud.questButton };
-            if (stacked)
+            Button[] actions = hud.storageButton != null
+                ? new Button[] { hud.buildModeButton, hud.storageButton, hud.inventoryButton, hud.questButton }
+                : new Button[] { hud.buildModeButton, hud.inventoryButton, hud.questButton };
+            bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
+            if (stacked || (isMobile && width < 1400f))
             {
-                // La pestaña del teléfono (215 px + margen seguro) ocupa la esquina
-                // inferior derecha. La fila de acciones termina antes de su área táctil.
-                float dockWidth = Mathf.Max(0f, Mathf.Min(360f, width - margin * 2 - phoneTabReserve));
-                float buttonWidth = Mathf.Max(0f, (dockWidth - gap * 2) / 3f);
-                Place(actionDock, margin, height - margin - 56f, dockWidth, 56f);
+                // En móvil / pantalla apilada: Dock horizontal en la base con ancho controlado
+                // para dejar libre el joystick a la izquierda y el botón de acción / teléfono a la derecha.
+                float dockWidth = Mathf.Min(460f, Mathf.Max(0f, width - margin * 2 - phoneTabReserve));
+                float buttonWidth = Mathf.Max(0f, (dockWidth - gap * (actions.Length - 1)) / (float)actions.Length);
+                float dockX = isMobile && width >= 1100f
+                    ? (width - dockWidth) * 0.5f
+                    : margin;
+                Place(actionDock, dockX, height - margin - 56f, dockWidth, 56f);
                 for (int i = 0; i < actions.Length; i++)
-                    LayoutButton(actions[i], i * (buttonWidth + gap), 4f, buttonWidth, 48, 14);
+                    LayoutButton(actions[i], i * (buttonWidth + gap), 4f, buttonWidth, 48, actions.Length > 3 ? 13 : 15);
             }
             else
             {
-                Place(actionDock, width - margin - 164f, (height - 186f) * 0.5f, 164, 186);
-                for (int i = 0; i < actions.Length; i++) LayoutButton(actions[i], 0, i * 64f, 164, 54, 15);
+                // En PC de escritorio: Dock compacto vertical a la derecha,
+                // orden CONSTRUIR -> ALMACÉN -> INVENTARIO -> MISIONES sin invadir la calle.
+                float dockWidth = 144f;
+                float dockHeight = actions.Length * 56f;
+                float dockY = Mathf.Max(110f, (height - dockHeight) * 0.52f);
+                Place(actionDock, width - margin - dockWidth, dockY, dockWidth, dockHeight);
+                for (int i = 0; i < actions.Length; i++)
+                    LayoutButton(actions[i], 0, i * 56f, dockWidth, 48, 15);
             }
 
-            LayoutAuxiliaryWidgets(headerHeight);
+            LayoutAuxiliaryWidgets(headerHeight, stacked);
 
             RestaurantOperatingState phase = RestaurantOperatingManager.Instance != null
                 ? RestaurantOperatingManager.Instance.State : RestaurantOperatingState.Closed;
             ApplyOperatingPhase(phase);
         }
 
-        private void LayoutAuxiliaryWidgets(float headerHeight)
+        private void LayoutAuxiliaryWidgets(float headerHeight, bool stacked)
         {
             // Los widgets de comandas y misión deben comenzar debajo de la barra
-            // superior; de lo contrario tapan los botones de estado en móvil.
-            float topOffset = (headerHeight + 8f) * unitsPerPixel;
+            // superior; en móvil apilado se separan 8px (140+8=148px para pruebas P0);
+            // en escritorio se añade 16px (82+16=98px) para garantizar 0 solape con el nivel/topbar.
+            float topOffset = stacked ? (headerHeight + 8f) : (headerHeight + 16f);
             QuestHUDTrackerUI tracker = hud != null ? hud.GetComponentInChildren<QuestHUDTrackerUI>(true) : null;
+            if (tracker == null) tracker = QuestHUDTrackerUI.Instance;
             if (tracker != null) tracker.ApplyResponsiveLayout(topOffset);
             TableOrderNotesUI notes = hud != null ? hud.GetComponentInChildren<TableOrderNotesUI>(true) : null;
+            if (notes == null) notes = TableOrderNotesUI.Instance;
             if (notes != null) notes.ApplyResponsiveLayout(topOffset);
         }
 
@@ -285,7 +310,8 @@ namespace VillaDelChef.UI
         private void Style(Text text, int pixels, Color color, bool cozy, TextAnchor alignment)
         {
             if (text == null) return;
-            int size = Mathf.CeilToInt(pixels * unitsPerPixel);
+            float fontMultiplier = MobileTouchControlsUI.IsMobilePlatform() ? 1.25f : 1.0f;
+            int size = Mathf.RoundToInt(pixels * fontMultiplier);
             if (cozy) UIFontHelper.ApplyCozyStyle(text, size, color, true);
             else UIFontHelper.ApplyModernStyle(text, size, color, true);
             Shadow shadow = text.GetComponent<Shadow>();

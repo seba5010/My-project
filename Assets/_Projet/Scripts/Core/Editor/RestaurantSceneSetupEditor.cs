@@ -438,12 +438,12 @@ namespace VillaDelChef.EditorTools
             rightCollider.size = new Vector2(10f, 1f);
 
             GameObject door = EnsureSpriteProp(scene, structureRoot, "Door_Kitchen",
-                "Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png",
+                "Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png",
                 GridToWorldEditor(new Vector2Int(13, 6), 1, 1) + new Vector3(0f, 0.5f, 0f), 1f, 4);
             DoorController controller = door.GetComponent<DoorController>();
             if (controller == null) controller = door.AddComponent<DoorController>();
-            controller.spriteClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png");
-            controller.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_open.png");
+            controller.spriteClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png");
+            controller.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_open.png");
             controller.sfxDoorOpen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_open.wav");
             controller.sfxDoorClose = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_close.wav");
             BoxCollider2D doorCollider = door.GetComponent<BoxCollider2D>();
@@ -1857,8 +1857,8 @@ namespace VillaDelChef.EditorTools
 
             // 2. Kitchen Partition Walls & Swinging Door (Separating Kitchen from Dining Room)
             Sprite kitchenWallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/wall_kitchen_partition.png");
-            Sprite kitchenDoorClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png");
-            Sprite kitchenDoorOpenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_open.png");
+            Sprite kitchenDoorClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png");
+            Sprite kitchenDoorOpenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_open.png");
 
                 // Left Wall Partition (x: 8..12, y: 6 -> width 5, height 1)
                 if (kitchenWallSprite != null)
@@ -1892,7 +1892,7 @@ namespace VillaDelChef.EditorTools
             {
                 GameObject kDoor = new GameObject("Door_Kitchen");
                 kDoor.transform.SetParent(floorRoot.transform);
-                    kDoor.transform.position = GridToWorldEditor(new Vector2Int(13, 6), 1, 1) + new Vector3(0f, 0.5f, 0f);
+                    kDoor.transform.position = GridToWorldEditor(new Vector2Int(13, 6), 1, 1) + new Vector3(0f, 0.15f, 0f);
                 SpriteRenderer kdSR = kDoor.AddComponent<SpriteRenderer>();
                 kdSR.sprite = kitchenDoorClosedSprite;
                 kdSR.sortingOrder = 4;
@@ -1906,7 +1906,7 @@ namespace VillaDelChef.EditorTools
                 var dCol = kDoor.GetComponent<BoxCollider2D>();
                 if (dCol == null) dCol = kDoor.AddComponent<BoxCollider2D>();
                 dCol.isTrigger = true;
-                dCol.size = new Vector2(1.4f, 2.0f);
+                dCol.size = new Vector2(1.25f, 1.75f);
             }
 
             // 2b. Kitchen Stations, Professional Furniture & Wall Shelves

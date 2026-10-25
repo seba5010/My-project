@@ -107,18 +107,18 @@ namespace VillaDelChef.EditorTools
             if (col != null) { Undo.RecordObject(col, "Lote02 collider"); col.isTrigger = false; col.size = new Vector2(2 * cell, cell); }
 
             Undo.RecordObject(door.transform, "Lote02 puerta posicion");
-            door.transform.position = grid.GridToWorld(DoorCell) + new Vector3(0, .5f * cell, 0);
+            door.transform.position = grid.GridToWorld(DoorCell) + new Vector3(0, .15f * cell, 0);
             var trigger = door.GetComponent<BoxCollider2D>();
             if (trigger == null) trigger = Undo.AddComponent<BoxCollider2D>(door);
             Undo.RecordObject(trigger, "Lote02 puerta collider");
             trigger.isTrigger = true;
-            trigger.size = new Vector2(1.0f * cell, 2.0f * cell);
+            trigger.size = new Vector2(1.25f * cell, 1.75f * cell);
 
             var controller = door.GetComponent<DoorController>();
             if (controller == null) controller = Undo.AddComponent<DoorController>(door);
             Undo.RecordObject(controller, "Lote02 sprites");
-            controller.spriteClosed = AssetDatabase.LoadAssetAtPath<Sprite>(Art + "Doors/door_kitchen_closed.png");
-            controller.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>(Art + "Doors/door_kitchen_open.png");
+            controller.spriteClosed = AssetDatabase.LoadAssetAtPath<Sprite>(Art + "Doors/door_cantina_wood_closed.png");
+            controller.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>(Art + "Doors/door_cantina_wood_open.png");
             if (door.GetComponent<KitchenPartitionGridSync>() == null) Undo.AddComponent<KitchenPartitionGridSync>(door);
             EditorUtility.SetDirty(door);
             EditorUtility.SetDirty(middle);

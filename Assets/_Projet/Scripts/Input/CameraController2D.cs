@@ -27,8 +27,8 @@ namespace VillaDelChef.PlayerInput
         public float panDamping = 8f;
 
         [Header("World Limits")]
-        public Vector2 minBounds = new Vector2(-28f, -20f);
-        public Vector2 maxBounds = new Vector2(28f, 22f);
+        public Vector2 minBounds = new Vector2(-15.0f, -23.0f);
+        public Vector2 maxBounds = new Vector2(75.0f, 43.0f);
 
         private Vector3 targetPosition;
         private float targetZoom;
@@ -80,6 +80,13 @@ namespace VillaDelChef.PlayerInput
             {
                 // Centrar inmediatamente la cámara sobre el protagonista en el primer frame
                 SnapToTarget();
+            }
+
+            // Asegurar que la cámara cubra toda la Plaza Gabriela Mistral y el este de Vicuña
+            if (maxBounds.x < 70f)
+            {
+                minBounds = new Vector2(-15.0f, -23.0f);
+                maxBounds = new Vector2(75.0f, 43.0f);
             }
         }
 

@@ -91,8 +91,8 @@ MonoBehaviour:
   customActionSequences: []
   extractionProfile: {fileID: 11400000, guid: c228494913051ac42a59a5446d3d9cec, type: 2}
   normalAnimator: {fileID: 9100000, guid: 12a39522e5c77f44ca12cbe894662b5c, type: 2}
-  blackChefAnimator: {fileID: 0}
-  whiteChefAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 9100000, guid: 1868830c68f6d364abca4f9d521f6e11, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: 4ba68a3b1c865704c83f9d2d5552a077, type: 2}
   description: Amiga alegre y catadora de delicias criollas.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}

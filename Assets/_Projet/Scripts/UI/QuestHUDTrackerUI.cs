@@ -25,7 +25,7 @@ namespace VillaDelChef.UI
         public Image progressFill;
         public Button cardButton;
 
-        private float topOffset = 90f;
+        private float topOffset = 98f;
 
         private void Awake()
         {
@@ -92,9 +92,9 @@ namespace VillaDelChef.UI
 
         public void EnsureLayout()
         {
-            // El componente se instala como hijo del HUD. Su propio RectTransform
-            // debe cubrir el HUD completo para que la tarjeta se ancle a la
-            // esquina superior izquierda y no quede centrada en la pantalla.
+            // El componente se instala como hijo del HUD o Canvas. Su propio RectTransform
+            // debe cubrir la pantalla completa para que la tarjeta se ancle a la
+            // esquina superior izquierda y no quede centrada.
             RectTransform rootRect = transform as RectTransform;
             if (rootRect != null)
             {
@@ -112,22 +112,22 @@ namespace VillaDelChef.UI
             trackerCard.anchorMin = new Vector2(0f, 1f);
             trackerCard.anchorMax = new Vector2(0f, 1f);
             trackerCard.pivot = new Vector2(0f, 1f);
-            trackerCard.sizeDelta = new Vector2(250, 74);
-            trackerCard.anchoredPosition = new Vector2(16, -76);
+            trackerCard.sizeDelta = new Vector2(280, 112);
+            trackerCard.anchoredPosition = new Vector2(16, -this.topOffset);
 
             var bg = cardGO.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
                      ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice");
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
-            bg.color = new Color(0.98f, 0.96f, 0.92f, 0.95f);
+            bg.color = new Color(0.98f, 0.96f, 0.92f, 0.96f);
             bg.raycastTarget = true;
 
             cardButton = cardGO.GetComponent<Button>();
             cardButton.targetGraphic = bg;
             cardButton.onClick.AddListener(OnCardClicked);
-            UIFontHelper.SetupButton(cardButton, 1.03f, 0.97f);
+            UIFontHelper.SetupButton(cardButton, 1.02f, 0.98f);
 
-            // Borde ornamental de madera
+            // Borde ornamental de madera con 18px de marco perimetral
             var borderGO = new GameObject("WoodBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             borderGO.transform.SetParent(trackerCard, false);
             var bRt = (RectTransform)borderGO.transform;
@@ -139,7 +139,7 @@ namespace VillaDelChef.UI
             bImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
                        ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
             if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
-            bImg.color = new Color(0.60f, 0.42f, 0.28f, 0.85f);
+            bImg.color = new Color(0.60f, 0.42f, 0.28f, 0.90f);
             bImg.raycastTarget = false;
             borderGO.transform.SetAsFirstSibling();
 
@@ -151,25 +151,25 @@ namespace VillaDelChef.UI
             iconRt.anchorMax = new Vector2(0, 0.5f);
             iconRt.pivot = new Vector2(0.5f, 0.5f);
             iconRt.sizeDelta = new Vector2(28, 28);
-            iconRt.anchoredPosition = new Vector2(20, 2);
+            iconRt.anchoredPosition = new Vector2(24, 0);
             var iconText = iconGO.GetComponent<Text>();
             iconText.text = "📜";
             iconText.fontSize = 20;
             iconText.alignment = TextAnchor.MiddleCenter;
             iconText.raycastTarget = false;
 
-            // Header "MISIÓN ACTIVA"
+            // Header "MISIÓN ACTIVA" / "¡RECOMPENSA LISTA!"
             var headGO = new GameObject("Header", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(Shadow));
             headGO.transform.SetParent(trackerCard, false);
             var headRt = (RectTransform)headGO.transform;
             headRt.anchorMin = new Vector2(0, 1);
             headRt.anchorMax = new Vector2(1, 1);
             headRt.pivot = new Vector2(0, 1);
-            headRt.offsetMin = new Vector2(38, -20);
-            headRt.offsetMax = new Vector2(-8, -4);
+            headRt.offsetMin = new Vector2(44, -26);
+            headRt.offsetMax = new Vector2(-12, -8);
             headerText = headGO.GetComponent<Text>();
             headerText.text = "MISIÓN ACTIVA";
-            UIFontHelper.ApplyCozyStyle(headerText, 11, new Color(0.70f, 0.45f, 0.15f), true);
+            UIFontHelper.ApplyCozyStyle(headerText, 12, new Color(0.78f, 0.48f, 0.10f), true);
             headerText.alignment = TextAnchor.MiddleLeft;
             headerText.raycastTarget = false;
 
@@ -180,10 +180,11 @@ namespace VillaDelChef.UI
             titleRt.anchorMin = new Vector2(0, 1);
             titleRt.anchorMax = new Vector2(1, 1);
             titleRt.pivot = new Vector2(0, 1);
-            titleRt.offsetMin = new Vector2(38, -38);
-            titleRt.offsetMax = new Vector2(-8, -20);
+            titleRt.offsetMin = new Vector2(44, -50);
+            titleRt.offsetMax = new Vector2(-12, -28);
             titleText = titleGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(titleText, 13, new Color(0.20f, 0.15f, 0.10f), true);
+            UIFontHelper.ApplyCozyStyle(titleText, 15, new Color(0.18f, 0.12f, 0.08f), false);
+            UIFontHelper.ApplyShadow(titleText, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
             titleText.alignment = TextAnchor.MiddleLeft;
             titleText.raycastTarget = false;
 
@@ -191,25 +192,25 @@ namespace VillaDelChef.UI
             var progGO = new GameObject("ProgressText", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             progGO.transform.SetParent(trackerCard, false);
             var progRt = (RectTransform)progGO.transform;
-            progRt.anchorMin = new Vector2(0, 0);
-            progRt.anchorMax = new Vector2(1, 0);
-            progRt.pivot = new Vector2(0, 0);
-            progRt.offsetMin = new Vector2(38, 14);
-            progRt.offsetMax = new Vector2(-8, 30);
+            progRt.anchorMin = new Vector2(0, 1);
+            progRt.anchorMax = new Vector2(1, 1);
+            progRt.pivot = new Vector2(0, 1);
+            progRt.offsetMin = new Vector2(44, -72);
+            progRt.offsetMax = new Vector2(-12, -52);
             progressText = progGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(progressText, 11, new Color(0.38f, 0.30f, 0.22f), false);
+            UIFontHelper.ApplyCozyStyle(progressText, 12, new Color(0.30f, 0.22f, 0.16f), false);
             progressText.alignment = TextAnchor.MiddleLeft;
             progressText.raycastTarget = false;
 
-            // Barra de progreso compacta
+            // Barra de progreso elegante (14 px de altura, con separación de bordes)
             var sliderGO = new GameObject("ProgressBar", typeof(RectTransform), typeof(Slider));
             sliderGO.transform.SetParent(trackerCard, false);
             var sRt = (RectTransform)sliderGO.transform;
             sRt.anchorMin = new Vector2(0, 0);
             sRt.anchorMax = new Vector2(1, 0);
             sRt.pivot = new Vector2(0, 0);
-            sRt.offsetMin = new Vector2(38, 5);
-            sRt.offsetMax = new Vector2(-8, 11);
+            sRt.offsetMin = new Vector2(44, 12);
+            sRt.offsetMax = new Vector2(-12, 26);
 
             progressBar = sliderGO.GetComponent<Slider>();
             progressBar.interactable = false;
@@ -222,7 +223,7 @@ namespace VillaDelChef.UI
             bgRt.anchorMax = Vector2.one;
             bgRt.offsetMin = bgRt.offsetMax = Vector2.zero;
             var bImg2 = bgBarGO.GetComponent<Image>();
-            bImg2.color = new Color(0.80f, 0.75f, 0.68f);
+            bImg2.color = new Color(0.82f, 0.78f, 0.72f);
             bImg2.raycastTarget = false;
 
             var fillArea = new GameObject("FillArea", typeof(RectTransform));
@@ -239,7 +240,7 @@ namespace VillaDelChef.UI
             fRt.anchorMax = Vector2.one;
             fRt.offsetMin = fRt.offsetMax = Vector2.zero;
             progressFill = fillGO.GetComponent<Image>();
-            progressFill.color = new Color(0.32f, 0.76f, 0.35f);
+            progressFill.color = new Color(0.22f, 0.68f, 0.32f);
             progressFill.raycastTarget = false;
 
             progressBar.fillRect = fRt;
@@ -273,9 +274,9 @@ namespace VillaDelChef.UI
 
             float availableWidth = rootRect != null ? rootRect.rect.width : 0f;
             float cardWidth = availableWidth > 0f
-                ? Mathf.Min(250f, Mathf.Max(180f, availableWidth - 32f))
-                : 250f;
-            trackerCard.sizeDelta = new Vector2(cardWidth, 74f);
+                ? Mathf.Min(280f, Mathf.Max(200f, availableWidth - 32f))
+                : 280f;
+            trackerCard.sizeDelta = new Vector2(cardWidth, 112f);
             trackerCard.anchoredPosition = new Vector2(16f, -this.topOffset);
         }
 
@@ -311,17 +312,17 @@ namespace VillaDelChef.UI
 
             if (headerText != null)
             {
-                headerText.text = readyToClaim ? "RECOMPENSA LISTA" : "MISIÓN ACTIVA";
+                headerText.text = readyToClaim ? "¡RECOMPENSA LISTA!" : (primaryQuest.isPartOfArc ? "HISTORIA LOCAL" : "MISIÓN ACTIVA");
                 headerText.color = readyToClaim
-                    ? new Color(0.82f, 0.55f, 0.08f)
-                    : new Color(0.70f, 0.45f, 0.15f);
+                    ? new Color(0.85f, 0.55f, 0.08f)
+                    : new Color(0.78f, 0.48f, 0.10f);
             }
 
             if (progressText != null)
             {
                 progressText.text = readyToClaim
-                    ? "¡Objetivo cumplido! Toca para reclamar en el teléfono."
-                    : $"{qData.description} ({current}/{required})";
+                    ? "¡Objetivo cumplido! Toca para reclamar."
+                    : $"{qData.description}  <b><color=#1B5E20>({current}/{required})</color></b>";
             }
 
             if (progressBar != null)
@@ -331,9 +332,9 @@ namespace VillaDelChef.UI
 
             if (progressFill != null)
             {
-                progressFill.color = ratio >= 1f
-                    ? new Color(0.98f, 0.78f, 0.22f) // Dorado completo
-                    : new Color(0.32f, 0.76f, 0.35f); // Verde progreso
+                progressFill.color = (readyToClaim || ratio >= 1f)
+                    ? new Color(0.96f, 0.74f, 0.18f) // Dorado completo
+                    : new Color(0.22f, 0.68f, 0.32f); // Verde progreso
             }
         }
 

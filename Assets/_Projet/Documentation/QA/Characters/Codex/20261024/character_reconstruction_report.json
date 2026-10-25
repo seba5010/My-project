@@ -26,7 +26,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_8x12_reviewed"
+            "layout_8x12_reviewed",
+            "food_pixels_restored_on_existing_plate"
           ]
         },
         {
@@ -71,7 +72,8 @@
           ],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_amaro_8col_semantic_review"
+            "layout_amaro_8col_semantic_review",
+            "food_pixels_restored_on_existing_plate"
           ]
         },
         {
@@ -83,7 +85,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_amaro_8col_semantic_review"
+            "layout_amaro_8col_semantic_review",
+            "food_pixels_restored_on_existing_plate"
           ]
         }
       ]
@@ -220,7 +223,8 @@
             11
           ],
           "notes": [
-            "layout_4x11_compact_reviewed"
+            "layout_4x11_compact_reviewed",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -282,7 +286,8 @@
           ],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x13_compact_reviewed"
+            "layout_4x13_compact_reviewed",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -356,7 +361,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_benja_8col_semantic_review"
+            "layout_benja_8col_semantic_review",
+            "same_identity_semantic_state_repairs"
           ]
         },
         {
@@ -368,7 +374,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_benja_8col_semantic_review"
+            "layout_benja_8col_semantic_review",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -461,7 +468,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_carlos_rbchef_4x12_semantic_review"
+            "layout_carlos_rbchef_4x12_semantic_review",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -590,7 +598,8 @@
             9
           ],
           "notes": [
-            "layout_4x12_compact_reviewed"
+            "layout_4x12_compact_reviewed",
+            "same_identity_semantic_state_repairs"
           ]
         },
         {
@@ -604,7 +613,8 @@
             9
           ],
           "notes": [
-            "layout_4x12_compact_reviewed"
+            "layout_4x12_compact_reviewed",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -648,7 +658,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnchef"
           ]
         }
       ]
@@ -705,7 +716,8 @@
           ],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -919,7 +931,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal"
           ]
         },
         {
@@ -931,7 +944,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnchef"
           ]
         }
       ]
@@ -961,7 +975,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal"
           ]
         },
         {
@@ -973,7 +988,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnchef"
           ]
         }
       ]
@@ -1373,7 +1389,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_zack_8x9_same_identity_action_recovery"
+            "layout_zack_8x9_same_identity_action_recovery",
+            "missing_action_states_from_nearest_reviewed_body_template"
           ]
         },
         {
@@ -1385,7 +1402,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_zack_8x9_same_identity_action_recovery"
+            "layout_zack_8x9_same_identity_action_recovery",
+            "missing_action_states_from_nearest_reviewed_body_template"
           ]
         },
         {
@@ -1397,7 +1415,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_zack_8x9_same_identity_action_recovery"
+            "layout_zack_8x9_same_identity_action_recovery",
+            "missing_action_states_from_nearest_reviewed_body_template"
           ]
         }
       ]

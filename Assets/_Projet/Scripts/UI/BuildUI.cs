@@ -31,9 +31,11 @@ namespace VillaDelChef.UI
         public GameObject furnitureCardPrefab;
         public Button rotateButton;
         public Button closeButton;
+        public Button storageButton;
 
         public enum BuildFilter
         {
+            Almacen,
             Todos,
             Comedor,
             Cocina,
@@ -91,6 +93,16 @@ namespace VillaDelChef.UI
                 closeButton.onClick.AddListener(OnCloseClicked);
                 UIFontHelper.SetupButton(closeButton);
             }
+            if (storageButton == null && rotateButton != null)
+            {
+                CreateFallbackStorageButton();
+            }
+            if (storageButton != null)
+            {
+                storageButton.onClick.RemoveListener(OpenStorageTab);
+                storageButton.onClick.AddListener(OpenStorageTab);
+                UIFontHelper.SetupButton(storageButton);
+            }
             
             SetupCategoryTabs();
             PopulateCatalog();
@@ -106,20 +118,20 @@ namespace VillaDelChef.UI
             tabsContainer = tabsGO.transform;
 
             RectTransform rt = tabsGO.AddComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0.12f, 0.88f);
-            rt.anchorMax = new Vector2(0.85f, 1.12f);
+            rt.anchorMin = new Vector2(0.08f, 0.88f);
+            rt.anchorMax = new Vector2(0.92f, 1.12f);
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
 
             HorizontalLayoutGroup hlg = tabsGO.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 8;
+            hlg.spacing = 6;
             hlg.childControlWidth = true;
             hlg.childControlHeight = true;
             hlg.childForceExpandWidth = true;
             hlg.childForceExpandHeight = true;
 
-            string[] tabNames = new[] { "✦ TODOS", "🪑 COMEDOR", "🍳 COCINA", "🪵 PISOS", "🧱 MUROS", "🌱 EXTERIOR" };
-            BuildFilter[] filters = new[] { BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
+            string[] tabNames = new[] { "📦 ALMACÉN", "✦ TODOS", "🪑 COMEDOR", "🍳 COCINA", "🪵 PISOS", "🧱 MUROS", "🌱 EXTERIOR" };
+            BuildFilter[] filters = new[] { BuildFilter.Almacen, BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
 
             for (int i = 0; i < tabNames.Length; i++)
             {
@@ -139,7 +151,7 @@ namespace VillaDelChef.UI
                 Text t = textGO.AddComponent<Text>();
                 t.text = tabNames[i];
                 Color tabTextColor = (f == currentFilter) ? new Color(0.15f, 0.10f, 0.05f) : Color.white;
-                UIFontHelper.ApplyCozyStyle(t, 14, tabTextColor, true);
+                UIFontHelper.ApplyCozyStyle(t, 13, tabTextColor, true);
                 t.alignment = TextAnchor.MiddleCenter;
                 t.raycastTarget = false;
 
@@ -158,10 +170,55 @@ namespace VillaDelChef.UI
             }
         }
 
+        public void OpenStorageTab()
+        {
+            currentFilter = BuildFilter.Almacen;
+            RefreshTabsVisuals();
+            PopulateCatalog();
+            if (panelRoot != null && !panelRoot.activeSelf)
+            {
+                panelRoot.SetActive(true);
+            }
+        }
+
+        private void CreateFallbackStorageButton()
+        {
+            if (rotateButton == null) return;
+            GameObject btnGO = new GameObject("Btn_Almacen");
+            btnGO.transform.SetParent(rotateButton.transform.parent, false);
+
+            RectTransform rt = btnGO.AddComponent<RectTransform>();
+            RectTransform rotateRt = rotateButton.GetComponent<RectTransform>();
+            rt.anchorMin = rotateRt.anchorMin;
+            rt.anchorMax = rotateRt.anchorMax;
+            rt.pivot = rotateRt.pivot;
+            rt.sizeDelta = new Vector2(110f, rotateRt.sizeDelta.y);
+            rt.anchoredPosition = new Vector2(rotateRt.anchoredPosition.x - 120f, rotateRt.anchoredPosition.y);
+
+            Image img = btnGO.AddComponent<Image>();
+            img.color = new Color(0.20f, 0.45f, 0.35f, 0.95f);
+
+            storageButton = btnGO.AddComponent<Button>();
+            storageButton.targetGraphic = img;
+
+            GameObject tObj = new GameObject("Label");
+            tObj.transform.SetParent(btnGO.transform, false);
+            RectTransform trt = tObj.AddComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+            Text txt = tObj.AddComponent<Text>();
+            txt.text = "📦 ALMACÉN";
+            UIFontHelper.ApplyCozyStyle(txt, 13, Color.white, true);
+            txt.alignment = TextAnchor.MiddleCenter;
+            txt.raycastTarget = false;
+        }
+
         private void RefreshTabsVisuals()
         {
             if (tabsContainer == null) return;
-            BuildFilter[] filters = new[] { BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
+            BuildFilter[] filters = new[] { BuildFilter.Almacen, BuildFilter.Todos, BuildFilter.Comedor, BuildFilter.Cocina, BuildFilter.Pisos, BuildFilter.Muros, BuildFilter.Exterior };
 
             for (int i = 0; i < tabsContainer.childCount && i < filters.Length; i++)
             {
@@ -201,11 +258,14 @@ namespace VillaDelChef.UI
                 ? VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel 
                 : 1;
 
+            int matchedCount = 0;
+
             foreach (var item in catalogItems)
             {
                 if (item == null) continue;
                 if (!MatchesFilter(item, currentFilter)) continue;
 
+                matchedCount++;
                 bool hasPending = BuildManager.HasPendingFurniture(item.furnitureID);
                 int pendingCount = BuildManager.GetPendingCount(item.furnitureID);
                 bool isLocked = !hasPending && (item.unlockLevel > currentLevel);
@@ -219,7 +279,7 @@ namespace VillaDelChef.UI
                     Image cBg = card.AddComponent<Image>();
                     cBg.color = isLocked 
                         ? new Color(0.12f, 0.10f, 0.08f, 0.85f)
-                        : (hasPending ? new Color(0.14f, 0.24f, 0.18f, 0.95f) : new Color(0.20f, 0.16f, 0.12f, 0.92f));
+                        : (hasPending ? new Color(0.14f, 0.28f, 0.20f, 0.95f) : new Color(0.20f, 0.16f, 0.12f, 0.92f));
 
                     // Icon
                     GameObject iconGO = new GameObject("Icon");
@@ -263,8 +323,8 @@ namespace VillaDelChef.UI
 
                     if (hasPending && pendingCount > 0)
                     {
-                        pt.text = $"x{pendingCount} Pendiente";
-                        UIFontHelper.ApplyCozyStyle(pt, 12, new Color(0.4f, 0.95f, 0.45f), true);
+                        pt.text = $"📦 x{pendingCount} en Almacén";
+                        UIFontHelper.ApplyCozyStyle(pt, 12, new Color(0.35f, 0.95f, 0.55f), true);
                     }
                     else if (isLocked)
                     {
@@ -291,12 +351,143 @@ namespace VillaDelChef.UI
                     BuildManager.Instance?.SelectFurnitureToBuild(item);
                 });
             }
+
+            if (currentFilter == BuildFilter.Almacen && matchedCount == 0)
+            {
+                GameObject emptyMsg = new GameObject("AlmacenVacioMsg");
+                emptyMsg.transform.SetParent(itemsContainer, false);
+                RectTransform emRt = emptyMsg.AddComponent<RectTransform>();
+                emRt.sizeDelta = new Vector2(460, 90);
+                Image emBg = emptyMsg.AddComponent<Image>();
+                emBg.color = new Color(0.18f, 0.14f, 0.10f, 0.92f);
+                GameObject tObj = new GameObject("Text");
+                tObj.transform.SetParent(emptyMsg.transform, false);
+                RectTransform trt = tObj.AddComponent<RectTransform>();
+                trt.anchorMin = Vector2.zero;
+                trt.anchorMax = Vector2.one;
+                trt.offsetMin = new Vector2(12, 8);
+                trt.offsetMax = new Vector2(-12, -8);
+                Text emTxt = tObj.AddComponent<Text>();
+                emTxt.text = "📦 Tu almacén de objetos está vacío.\n\nPuedes almacenar mesas, sillas, puertas, pisos o muros con el botón 'Almacenar' o comprarlos en las tiendas de la plaza.";
+                UIFontHelper.ApplyCozyStyle(emTxt, 13, new Color(0.95f, 0.90f, 0.80f), true);
+                emTxt.alignment = TextAnchor.MiddleCenter;
+            }
+        }
+
+        private void Update()
+        {
+            UpdateContextualBar();
+        }
+
+        private GameObject contextualBar;
+
+        private void UpdateContextualBar()
+        {
+            bool isMoving = BuildManager.Instance != null && BuildManager.Instance.IsMovingExistingObject;
+            if (!isMoving)
+            {
+                if (contextualBar != null && contextualBar.activeSelf)
+                {
+                    contextualBar.SetActive(false);
+                }
+                return;
+            }
+
+            if (contextualBar == null)
+            {
+                Canvas canvas = GetComponentInParent<Canvas>();
+                if (canvas == null) return;
+
+                contextualBar = new GameObject("Build_ContextualBar");
+                contextualBar.transform.SetParent(canvas.transform, false);
+
+                RectTransform rt = contextualBar.AddComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.5f, 0f);
+                rt.anchorMax = new Vector2(0.5f, 0f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.sizeDelta = new Vector2(440f, 52f);
+                rt.anchoredPosition = new Vector2(0f, 135f);
+
+                Image bg = contextualBar.AddComponent<Image>();
+                bg.color = new Color(0.12f, 0.08f, 0.05f, 0.94f);
+
+                HorizontalLayoutGroup hlg = contextualBar.AddComponent<HorizontalLayoutGroup>();
+                hlg.spacing = 8;
+                hlg.padding = new RectOffset(8, 8, 6, 6);
+                hlg.childControlWidth = true;
+                hlg.childControlHeight = true;
+                hlg.childForceExpandWidth = true;
+                hlg.childForceExpandHeight = true;
+
+                // 1. Botón Almacenar
+                GameObject storeBtnGO = new GameObject("Btn_Almacenar");
+                storeBtnGO.transform.SetParent(contextualBar.transform, false);
+                Image storeImg = storeBtnGO.AddComponent<Image>();
+                storeImg.color = new Color(0.18f, 0.48f, 0.32f, 0.95f);
+                Button storeBtn = storeBtnGO.AddComponent<Button>();
+                UIFontHelper.SetupButton(storeBtn, 1.05f, 0.95f);
+                NewContextButtonText(storeBtnGO, "📦 ALMACENAR");
+                storeBtn.onClick.AddListener(() =>
+                {
+                    BuildManager.Instance?.StoreCurrentMovingObject();
+                });
+
+                // 2. Botón Vender
+                GameObject sellBtnGO = new GameObject("Btn_Vender");
+                sellBtnGO.transform.SetParent(contextualBar.transform, false);
+                Image sellImg = sellBtnGO.AddComponent<Image>();
+                sellImg.color = new Color(0.65f, 0.40f, 0.15f, 0.95f);
+                Button sellBtn = sellBtnGO.AddComponent<Button>();
+                UIFontHelper.SetupButton(sellBtn, 1.05f, 0.95f);
+                NewContextButtonText(sellBtnGO, "💰 VENDER");
+                sellBtn.onClick.AddListener(() =>
+                {
+                    BuildManager.Instance?.SellCurrentMovingObject();
+                });
+
+                // 3. Botón Cancelar
+                GameObject cancelBtnGO = new GameObject("Btn_Cancelar");
+                cancelBtnGO.transform.SetParent(contextualBar.transform, false);
+                Image cancelImg = cancelBtnGO.AddComponent<Image>();
+                cancelImg.color = new Color(0.45f, 0.18f, 0.18f, 0.95f);
+                Button cancelBtn = cancelBtnGO.AddComponent<Button>();
+                UIFontHelper.SetupButton(cancelBtn, 1.05f, 0.95f);
+                NewContextButtonText(cancelBtnGO, "✕ CANCELAR");
+                cancelBtn.onClick.AddListener(() =>
+                {
+                    BuildManager.Instance?.CancelSelection();
+                });
+            }
+
+            if (!contextualBar.activeSelf)
+            {
+                contextualBar.SetActive(true);
+            }
+        }
+
+        private Text NewContextButtonText(GameObject parent, string text)
+        {
+            GameObject txtGO = new GameObject("Text");
+            txtGO.transform.SetParent(parent.transform, false);
+            RectTransform trt = txtGO.AddComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+            Text t = txtGO.AddComponent<Text>();
+            t.text = text;
+            UIFontHelper.ApplyCozyStyle(t, 13, Color.white, true);
+            t.alignment = TextAnchor.MiddleCenter;
+            t.raycastTarget = false;
+            return t;
         }
 
         private bool MatchesFilter(FurnitureSO item, BuildFilter filter)
         {
             switch (filter)
             {
+                case BuildFilter.Almacen:
+                    return BuildManager.HasPendingFurniture(item.furnitureID) && BuildManager.GetPendingCount(item.furnitureID) > 0;
                 case BuildFilter.Todos:
                     return true;
                 case BuildFilter.Comedor:
@@ -306,9 +497,9 @@ namespace VillaDelChef.UI
                 case BuildFilter.Pisos:
                     return item.category == FurnitureCategory.Piso;
                 case BuildFilter.Muros:
-                    return item.category == FurnitureCategory.Pared;
+                    return item.category == FurnitureCategory.Pared || KitchenModuleRules.IsDoor(item);
                 case BuildFilter.Exterior:
-                    return item.category == FurnitureCategory.Decoracion&&!KitchenModuleRules.IsKitchen(item) || item.category == FurnitureCategory.Sembradero;
+                    return item.category == FurnitureCategory.Decoracion && !KitchenModuleRules.IsKitchen(item) && !KitchenModuleRules.IsDoor(item) || item.category == FurnitureCategory.Sembradero;
                 default:
                     return true;
             }

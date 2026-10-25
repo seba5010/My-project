@@ -37,3 +37,38 @@ MonoBehaviour:
     maxStock: 2
     requiredPlayerLevel: 1
     isInventoryItem: 0
+  - itemID: door_kitchen_wood
+    displayName: "Puerta Vaiv\xE9n Roble & Ojo de Buey"
+    icon: {fileID: 21300000, guid: 2614ad046dcc48f2aeb0287031f2e77b, type: 3}
+    buyPrice: 85
+    maxStock: 5
+    requiredPlayerLevel: 1
+    isInventoryItem: 0
+  - itemID: door_kitchen_rustic
+    displayName: "Puerta Vaiv\xE9n Taberna Colonial con Reja"
+    icon: {fileID: 21300000, guid: 98d78b5f8d6e4fb2adef79f6d9e578ed, type: 3}
+    buyPrice: 95
+    maxStock: 5
+    requiredPlayerLevel: 1
+    isInventoryItem: 0
+  - itemID: door_kitchen_bistro
+    displayName: "Puerta Vaiv\xE9n Menta Bistro Vidrio Esmerilado"
+    icon: {fileID: 21300000, guid: ff4a733ff4bf41788b24d3ec5b6b67a3, type: 3}
+    buyPrice: 110
+    maxStock: 5
+    requiredPlayerLevel: 2
+    isInventoryItem: 0
+  - itemID: door_kitchen_steel
+    displayName: "Puerta Vaiv\xE9n Acero Industrial"
+    icon: {fileID: 21300000, guid: debdc730213c4faf82b1979b38180a87, type: 3}
+    buyPrice: 120
+    maxStock: 5
+    requiredPlayerLevel: 2
+    isInventoryItem: 0
+  - itemID: door_restaurant_double
+    displayName: Puertas Batientes de Entrada
+    icon: {fileID: 21300000, guid: a5121fa5d3955f598322146c1733c95c, type: 3}
+    buyPrice: 120
+    maxStock: 3
+    requiredPlayerLevel: 1
+    isInventoryItem: 0

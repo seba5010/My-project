@@ -300,7 +300,7 @@ namespace VillaDelChef.UI
             cardGO.transform.SetParent(questListContainer, false);
 
             RectTransform rt = cardGO.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(380, 132);
+            rt.sizeDelta = new Vector2(392, 140);
 
             bool readyToClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(aq);
             Image bg = cardGO.AddComponent<Image>();
@@ -339,8 +339,8 @@ namespace VillaDelChef.UI
             GameObject descGO = new GameObject("Description");
             descGO.transform.SetParent(cardGO.transform, false);
             RectTransform descRT = descGO.AddComponent<RectTransform>();
-            descRT.sizeDelta = new Vector2(280, 58);
-            descRT.anchoredPosition = new Vector2(10f, -20f);
+            descRT.sizeDelta = new Vector2(290, 64);
+            descRT.anchoredPosition = new Vector2(10f, -18f);
             Text descText = descGO.AddComponent<Text>();
             string merchantLine = "";
             if (!string.IsNullOrEmpty(aq.questData.merchantID) && QuestManager.Instance != null)

@@ -55,13 +55,28 @@ namespace VillaDelChef.Restaurant
             }
             if (spriteOpen == null)
             {
-                spriteOpen = Resources.Load<Sprite>("Decorations/door_restaurant_double_open");
+                string closedName = (spriteClosed != null ? spriteClosed.name : (_sr.sprite != null ? _sr.sprite.name : "")).ToLowerInvariant();
+                string openName = closedName.Replace("_closed", "_open");
+                if (!openName.EndsWith("_open")) openName += "_open";
+
+                spriteOpen = Resources.Load<Sprite>($"Decorations/{openName}") ?? Resources.Load<Sprite>(openName);
 #if UNITY_EDITOR
                 if (spriteOpen == null)
                 {
-                    spriteOpen = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/door_restaurant_double_open.png");
+                    spriteOpen = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Construction/Doors/{openName}.png")
+                                 ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Environment/Decorations/{openName}.png");
                 }
 #endif
+                if (spriteOpen == null)
+                {
+                    spriteOpen = Resources.Load<Sprite>("Decorations/door_restaurant_double_open");
+#if UNITY_EDITOR
+                    if (spriteOpen == null)
+                    {
+                        spriteOpen = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Environment/Decorations/door_restaurant_double_open.png");
+                    }
+#endif
+                }
             }
 
             // Auto-resolución de audios

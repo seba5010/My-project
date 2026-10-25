@@ -268,6 +268,44 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(vendor.IsCatalogEntryPurchasable(noPriceEntry), "Entrada sin precio no debe ser comprable");
             Assert.IsTrue(vendor.IsCatalogEntryPurchasable(furnitureEntry), "Mueble con precio debe ser comprable");
         }
+
+        // VDC-DOOR-SHOP-001: Lucas and Amelia catalogs offer kitchen doors that resolve cleanly
+        [Test]
+        public void T15_VendorLucas_SellsKitchenDoors_AndResolvesPlaceableFurniture()
+        {
+            SetVendorSO("Vendors/vendor_lucas");
+            string[] expectedDoors = new[]
+            {
+                "door_kitchen_wood",
+                "door_kitchen_rustic",
+                "door_kitchen_bistro",
+                "door_kitchen_steel",
+                "door_restaurant_double"
+            };
+
+            foreach (var doorId in expectedDoors)
+            {
+                var entry = vendorSO.catalog.FirstOrDefault(i => i.itemID == doorId);
+                Assert.IsNotNull(entry, $"Lucas debe vender '{doorId}' en su catálogo.");
+                Assert.IsFalse(entry.isInventoryItem, $"'{doorId}' debe ser colocable (isInventoryItem == false).");
+                Assert.Greater(entry.buyPrice, 0, $"'{doorId}' debe tener precio mayor a cero.");
+                Assert.Greater(entry.maxStock, 0, $"'{doorId}' debe tener stock mayor a cero.");
+
+                var furn = VendorController.ResolvePlaceableFurniture(doorId);
+                Assert.IsNotNull(furn, $"ResolvePlaceableFurniture debe encontrar FurnitureSO para '{doorId}'.");
+                Assert.IsTrue(VillaDelChef.Building.KitchenModuleRules.IsDoor(furn), $"'{doorId}' debe ser reconocido como puerta por KitchenModuleRules.");
+                if (doorId.StartsWith("door_kitchen"))
+                {
+                    Assert.IsTrue(VillaDelChef.Building.KitchenModuleRules.IsKitchen(furn), $"'{doorId}' debe clasificarse como cocina por KitchenModuleRules.");
+                }
+            }
+
+            // Amelia también ofrece la puerta de acero profesional
+            var ameliaSO = Resources.Load<VendorSO>("Vendors/vendor_amelia");
+            Assert.IsNotNull(ameliaSO, "VendorSO de Amelia debe existir.");
+            var ameliaDoor = ameliaSO.catalog.FirstOrDefault(i => i.itemID == "door_kitchen_steel");
+            Assert.IsNotNull(ameliaDoor, "Amelia debe ofrecer 'door_kitchen_steel' en su catálogo de equipamiento.");
+        }
     }
 
     // Mock SaveManager for EditMode - avoids DontDestroyOnLoad

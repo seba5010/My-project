@@ -53,10 +53,17 @@ RAW_LAYOUTS = {
 }
 
 # The legacy atlases are visibly complete, but their sprites do not share an
-# exact vertical stride.  An even height/16 crop crosses the hair or feet of a
-# neighbouring pose (the source of the detached heads and shoes seen in QA).
-# Segment every legacy column at its own alpha valley instead.
-SEGMENTED_LAYOUTS = set(RAW_LAYOUTS)
+# exact vertical stride. Most can be split at per-column alpha valleys. A few
+# densely packed exports have overlapping row extents and require a seeded
+# foreground partition instead of any rectangular row crop.
+OVERLAPPING_LAYOUTS = set()
+SEGMENTED_LAYOUTS = {
+    ("erin", "rnchef"),
+    ("jorge", "rbchef"),
+    ("juan", "rbchef"),
+    ("mauricio", "rnchef"),
+    ("mauricio", "rbchef"),
+}
 
 # The first black-chef column has a large left margin and the four pose axes
 # are not spaced at width/4.  These reviewed midpoints keep props (notably the
@@ -92,6 +99,11 @@ DERIVED_CHEF_OUTFITS = {
         for character_id in ("camilo", "millaray", "nico", "nikol", "rafa", "seba", "sebas", "tori")
         for outfit, style in (("rnchef", "black"), ("rbchef", "white"))
     },
+    ("diego_serena", "rbchef"): ("rnchef", "white"),
+    ("mario", "rnchef"): ("rnormal", "black"),
+    ("mario", "rbchef"): ("rnchef", "white"),
+    ("maty_hermano", "rnchef"): ("rnormal", "black"),
+    ("maty_hermano", "rbchef"): ("rnchef", "white"),
 }
 
 # Erin's white source contains excellent locomotion but no action rows. Keep
@@ -108,6 +120,42 @@ SEMANTIC_STATE_REPAIRS = {
     # The black atlas repeats a second thinking row where pickup should be.
     # The same identity's normal sheet has the complete crouch and box pose.
     ("juan", "rnchef"): {13: ("rnormal", "black")},
+    ("andres_arica", "rbchef"): {
+        9: ("rnchef", "white"),
+        10: ("rnchef", "white"),
+        11: ("rnchef", "white"),
+    },
+    ("bastian", "rbchef"): {
+        10: ("rnchef", "white"),
+        11: ("rnchef", "white"),
+    },
+    ("benja_bacaba", "rnchef"): {
+        state: ("rnormal", "black") for state in range(8, 12)
+    },
+    ("benja_bacaba", "rbchef"): {
+        state: ("rnormal", "white") for state in range(8, 12)
+    },
+    ("carlos", "rbchef"): {
+        10: ("rnchef", "white"),
+        11: ("rnchef", "white"),
+    },
+    ("dana", "rnchef"): {9: ("rnormal", "black")},
+    ("dana", "rbchef"): {9: ("rnormal", "white")},
+    ("diego_vallenar", "rbchef"): {
+        10: ("rnchef", "white"),
+        11: ("rnchef", "white"),
+    },
+}
+
+TEMPLATE_STATE_REPAIRS = {
+    ("zack", outfit): ("nico", outfit, (12, 13, 14, 15))
+    for outfit in OUTFITS
+}
+
+FOOD_OVERLAY_REPAIRS = {
+    ("alex", "rnchef"): ("rnormal", 14),
+    ("amaro", "rnchef"): ("rnormal", 14),
+    ("amaro", "rbchef"): ("rnormal", 14),
 }
 
 NORMAL_DATASET_PREFERRED = {"alex", "andres_arica", "carlos", "nico", "tori", "zack"}
@@ -291,6 +339,102 @@ def load_segmented_grid(path: Path, cols: int, rows: int, x_boundaries=None):
         for row in range(rows):
             y0, y1 = boundaries[row], boundaries[row + 1]
             grid[(row, col)] = sheet.crop((x0, y0, x1, y1))
+    return grid, rows, cols
+
+
+def load_partitioned_grid(path: Path, cols: int, rows: int, x_boundaries=None):
+    """Separate touching legacy poses with a seeded foreground watershed.
+
+    Some historical sheets place a tall pose across the nominal row boundary,
+    so even the best rectangular cut necessarily includes a neighbour's hair
+    or shoes. Each expected row receives a foreground seed; a multi-source
+    flood partitions connected pixels at the narrow contact between poses.
+    Detached props are assigned by their vertical centre to the nearest row.
+    """
+    sheet = Image.open(path).convert("RGBA")
+    grid: dict[tuple[int, int], Image.Image] = {}
+    for col in range(cols):
+        if x_boundaries is None:
+            x0 = round(col * sheet.width / cols)
+            x1 = round((col + 1) * sheet.width / cols)
+        else:
+            x0, x1 = x_boundaries[col], x_boundaries[col + 1]
+        region = sheet.crop((x0, 0, x1, sheet.height))
+        alpha = region.getchannel("A")
+        width, height = region.size
+        foreground = bytearray(width * height)
+        for y in range(height):
+            for x in range(width):
+                if alpha.getpixel((x, y)) >= 12:
+                    foreground[y * width + x] = 1
+
+        labels = [-1] * (width * height)
+        distance = [-1] * (width * height)
+        queue = deque()
+        center_x = width / 2
+        for row in range(rows):
+            expected_y = (row + 0.5) * height / rows
+            candidates = (
+                index for index, opaque in enumerate(foreground)
+                if opaque and labels[index] < 0
+            )
+            seed = min(
+                candidates,
+                key=lambda index: (
+                    ((index % width) - center_x) ** 2
+                    + ((index // width) - expected_y) ** 2,
+                    abs((index // width) - expected_y),
+                ),
+            )
+            if labels[seed] < 0:
+                labels[seed] = row
+                distance[seed] = 0
+                queue.append(seed)
+
+        while queue:
+            index = queue.popleft()
+            x, y = index % width, index // width
+            next_distance = distance[index] + 1
+            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if not (0 <= nx < width and 0 <= ny < height):
+                    continue
+                neighbour = ny * width + nx
+                if not foreground[neighbour] or distance[neighbour] >= 0:
+                    continue
+                labels[neighbour] = labels[index]
+                distance[neighbour] = next_distance
+                queue.append(neighbour)
+
+        # A speech bubble, utensil or other detached island has no path to a
+        # body seed. Assign the whole island to the vertically nearest pose.
+        visited = bytearray(width * height)
+        for start, opaque in enumerate(foreground):
+            if not opaque or labels[start] >= 0 or visited[start]:
+                continue
+            component = [start]
+            visited[start] = 1
+            for index in component:
+                x, y = index % width, index // width
+                for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                    if not (0 <= nx < width and 0 <= ny < height):
+                        continue
+                    neighbour = ny * width + nx
+                    if foreground[neighbour] and labels[neighbour] < 0 and not visited[neighbour]:
+                        visited[neighbour] = 1
+                        component.append(neighbour)
+            centre_y = sum(index // width for index in component) / len(component)
+            owner = min(range(rows), key=lambda row: abs(centre_y - (row + 0.5) * height / rows))
+            for index in component:
+                labels[index] = owner
+
+        source_pixels = region.load()
+        for row in range(rows):
+            isolated = Image.new("RGBA", region.size, (0, 0, 0, 0))
+            output_pixels = isolated.load()
+            for index, owner in enumerate(labels):
+                if owner == row:
+                    output_pixels[index % width, index // width] = source_pixels[index % width, index // width]
+            grid[(row, col)] = isolated
     return grid, rows, cols
 
 
@@ -804,6 +948,9 @@ def find_source(character_dir: Path, character_id: str, outfit: str):
     raw = character_dir / f"movimientos_{outfit}.png"
     layout = RAW_LAYOUTS.get((character_id, outfit))
     if raw.exists() and layout is not None:
+        if (character_id, outfit) in OVERLAPPING_LAYOUTS:
+            bounds = CUSTOM_X_BOUNDARIES.get((character_id, outfit))
+            return load_partitioned_grid(raw, *layout, bounds), raw.relative_to(PROJECT).as_posix()
         if (character_id, outfit) in SEGMENTED_LAYOUTS:
             bounds = CUSTOM_X_BOUNDARIES.get((character_id, outfit))
             return load_segmented_grid(raw, *layout, bounds), raw.relative_to(PROJECT).as_posix()
@@ -860,8 +1007,8 @@ def derive_uniform(frames, style: str):
     width, height = x1 - x0, y1 - y0
     samples = []
     idle_pixels = idle.load()
-    for y in range(y0 + round(height * 0.40), y0 + round(height * 0.70)):
-        for x in range(x0 + round(width * 0.20), x0 + round(width * 0.80)):
+    for y in range(y0 + round(height * 0.42), y0 + round(height * 0.72)):
+        for x in range(x0 + round(width * 0.30), x0 + round(width * 0.70)):
             red, green, blue, alpha = idle_pixels[x, y]
             if alpha < 32 or is_skin((red, green, blue)):
                 continue
@@ -870,7 +1017,8 @@ def derive_uniform(frames, style: str):
     # Stable quantized palette from the character's own torso, excluding rare
     # accessory/highlight colors that should not be interpreted as clothing.
     counts = Counter((r // 8 * 8, g // 8 * 8, b // 8 * 8) for r, g, b in samples)
-    palette = list(counts)
+    common_floor = max(2, round(max(counts.values(), default=0) * 0.08))
+    palette = [color for color, count in counts.most_common(14) if count >= common_floor]
     if not palette:
         palette = [(48, 48, 48)]
 
@@ -886,19 +1034,25 @@ def derive_uniform(frames, style: str):
         fw, fh = fx1 - fx0, fy1 - fy0
         pixels = target.load()
         changed = bytearray(target.width * target.height)
-        default_top = fy0 + round(fh * 0.40)
-        head_scan_bottom = fy0 + round(fh * 0.58)
+        default_top = fy0 + round(fh * 0.34)
+        head_scan_bottom = fy0 + round(fh * 0.48)
         skin_rows = []
         source_pixels = source.load()
         for scan_y in range(fy0, min(target.height, head_scan_bottom)):
-            for scan_x in range(fx0, fx1):
+            # The collar is derived from the central face/neck only. Hands at
+            # the sides or over a bowl must not push the uniform down into a
+            # flat horizontal band.
+            for scan_x in range(
+                fx0 + round(fw * 0.28),
+                fx0 + round(fw * 0.72),
+            ):
                 sr, sg, sb, sa = source_pixels[scan_x, scan_y]
                 if sa >= 32 and is_skin((sr, sg, sb)):
                     skin_rows.append(scan_y)
-        top = max(default_top, (max(skin_rows) + 2) if skin_rows else default_top)
-        bottom = fy0 + round(fh * 0.73)
-        left = fx0 + round(fw * 0.12)
-        right = fx0 + round(fw * 0.88)
+        top = max(default_top, (max(skin_rows) + 1) if skin_rows else default_top)
+        bottom = fy0 + round(fh * 0.80)
+        left = fx0 + round(fw * 0.08)
+        right = fx0 + round(fw * 0.92)
         for y in range(max(0, top), min(target.height, bottom)):
             for x in range(max(0, left), min(target.width, right)):
                 red, green, blue, alpha = pixels[x, y]
@@ -914,18 +1068,23 @@ def derive_uniform(frames, style: str):
                 luminance = (red * 3 + green * 6 + blue) // 10
                 if luminance < 18:
                     continue
+                horizontal_volume = max(
+                    0,
+                    12 - round(abs(x - (fx0 + fx1) / 2) / max(1, fw / 2) * 12),
+                )
+                vertical_light = max(0, round((bottom - y) / max(1, bottom - top) * 8))
                 if style == "black":
-                    shade = max(22, min(68, 18 + luminance // 3))
+                    shade = max(20, min(78, 16 + luminance // 3 + horizontal_volume + vertical_light))
                     pixels[x, y] = (shade, max(16, shade - 4), max(16, shade - 5), alpha)
                 else:
-                    shade = max(172, min(246, 160 + luminance * 2 // 3))
-                    pixels[x, y] = (shade, max(0, shade - 2), max(0, shade - 5), alpha)
+                    shade = max(188, min(248, 184 + luminance * 3 // 5 + horizontal_volume + vertical_light))
+                    pixels[x, y] = (shade, max(0, shade - 3), max(0, shade - 7), alpha)
                 changed[y * target.width + x] = 1
 
         # Remove small holes left by logos/prints in the original casual shirt
         # without flooding into hair, hands, bowls or trays. A pixel is filled
         # only when it is enclosed by garment pixels on most sides.
-        for _ in range(2):
+        for _ in range(3):
             pending = []
             for y in range(max(1, top), min(target.height - 1, bottom)):
                 for x in range(max(1, left), min(target.width - 1, right)):
@@ -940,16 +1099,16 @@ def derive_uniform(frames, style: str):
                         for nx in range(x - 1, x + 2):
                             if (nx != x or ny != y) and changed[ny * target.width + nx]:
                                 neighbours += 1
-                    if neighbours >= 5:
+                    if neighbours >= 4:
                         pending.append((x, y, offset, red, green, blue, alpha))
             for x, y, offset, red, green, blue, alpha in pending:
                 luminance = (red * 3 + green * 6 + blue) // 10
                 if style == "black":
-                    shade = max(22, min(68, 18 + luminance // 3))
+                    shade = max(20, min(78, 16 + luminance // 3))
                     pixels[x, y] = (shade, max(16, shade - 4), max(16, shade - 5), alpha)
                 else:
-                    shade = max(172, min(246, 160 + luminance * 2 // 3))
-                    pixels[x, y] = (shade, max(0, shade - 2), max(0, shade - 5), alpha)
+                    shade = max(188, min(248, 184 + luminance * 3 // 5))
+                    pixels[x, y] = (shade, max(0, shade - 3), max(0, shade - 7), alpha)
                 changed[offset] = 1
 
         # Front views receive restrained double-breasted buttons. Draw only on
@@ -988,6 +1147,217 @@ def apply_semantic_state_repairs(character_id: str, outfit: str, frames):
                 raise FileNotFoundError(f"Semantic repair source missing: {source_path}")
             cache[key] = derive_uniform(load_canonical_sheet(source_path), style)
         frames[state * 4:(state + 1) * 4] = [frame.copy() for frame in cache[key][state * 4:(state + 1) * 4]]
+    if (character_id, outfit) == ("juan", "rnchef"):
+        # The first pickup key is the anticipation pose. Keep Juan's genuine
+        # black-chef idle instead of importing the gray casual shirt.
+        frames[13 * 4] = frames[0].copy()
+    return frames
+
+
+def apply_template_state_repairs(character_id: str, outfit: str, frames):
+    repair = TEMPLATE_STATE_REPAIRS.get((character_id, outfit))
+    if repair is None:
+        return frames
+    template_character, template_outfit, states = repair
+    template_path = GENERATED / template_character / f"movimientos_{template_outfit}_reconstructed.png"
+    if not template_path.exists():
+        raise FileNotFoundError(f"Template state source missing: {template_path}")
+    template = load_canonical_sheet(template_path)
+    identity_frames = [frame.copy() for frame in frames]
+    head_state_by_action = {
+        12: (0, 0, 0, 0),
+        13: (0, 0, 0, 0),
+        14: (0, 4, 6, 0),
+        15: (0, 0, 0, 0),
+    }
+    for state in states:
+        repaired = []
+        for offset in range(4):
+            body = template[state * 4 + offset]
+            head_state = head_state_by_action.get(state, (0, 0, 0, 0))[offset]
+            head = identity_frames[head_state * 4 + offset]
+            repaired.append(transplant_identity_head(body, head))
+        frames[state * 4:(state + 1) * 4] = repaired
+    return frames
+
+
+def head_region(frame: Image.Image):
+    bbox = alpha_bbox(frame)
+    if bbox is None:
+        return None
+    x0, y0, x1, y1 = bbox
+    width, height = x1 - x0, y1 - y0
+    scan_bottom = y0 + round(height * 0.54)
+    skin = []
+    pixels = frame.load()
+    for y in range(y0, min(frame.height, scan_bottom)):
+        for x in range(x0 + round(width * 0.18), x0 + round(width * 0.82)):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha >= 32 and is_skin((red, green, blue)):
+                skin.append((x, y))
+    if not skin:
+        return (x0, y0, x1, scan_bottom)
+    face_x = sum(x for x, _ in skin) / len(skin)
+    bottom = min(y1, max(y for _, y in skin) + max(4, round(height * 0.05)))
+    top = y0
+    head_pixels = []
+    alpha = frame.getchannel("A")
+    for y in range(top, bottom):
+        for x in range(x0, x1):
+            if alpha.getpixel((x, y)) >= 12:
+                head_pixels.append((x, y))
+    if not head_pixels:
+        return (x0, top, x1, bottom)
+    half_width = max(
+        abs(min(x for x, _ in head_pixels) - face_x),
+        abs(max(x for x, _ in head_pixels) - face_x),
+    )
+    return (
+        max(0, round(face_x - half_width)),
+        top,
+        min(frame.width, round(face_x + half_width) + 1),
+        bottom,
+    )
+
+
+def transplant_identity_head(body: Image.Image, identity: Image.Image):
+    body_region = head_region(body)
+    identity_region = head_region(identity)
+    if body_region is None or identity_region is None:
+        return body.copy()
+    bx0, by0, bx1, by1 = body_region
+    ix0, iy0, ix1, iy1 = identity_region
+    target_width, target_height = bx1 - bx0, by1 - by0
+    source = identity.crop(identity_region)
+    if source.size != (target_width, target_height):
+        source = source.resize((target_width, target_height), Image.Resampling.LANCZOS)
+    result = body.copy()
+    result_pixels = result.load()
+    # Remove only the central head rectangle; raised celebration hands remain
+    # outside it and therefore keep the action silhouette intact.
+    for y in range(by0, by1):
+        for x in range(bx0, bx1):
+            result_pixels[x, y] = (0, 0, 0, 0)
+    result.alpha_composite(source, (bx0, by0))
+    return result
+
+
+def neutral_prop_bbox(frame: Image.Image):
+    """Locate the widest plate/bowl component in the lower character half."""
+    pixels = frame.load()
+    width, height = frame.size
+    mask = bytearray(width * height)
+    for y in range(round(height * 0.34), height):
+        for x in range(width):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha >= 32 and max(red, green, blue) - min(red, green, blue) <= 52 and (red + green + blue) / 3 >= 78:
+                mask[y * width + x] = 1
+    visited = bytearray(width * height)
+    components = []
+    for start, present in enumerate(mask):
+        if not present or visited[start]:
+            continue
+        component = [start]
+        visited[start] = 1
+        for index in component:
+            x, y = index % width, index // width
+            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if 0 <= nx < width and 0 <= ny < height:
+                    neighbour = ny * width + nx
+                    if mask[neighbour] and not visited[neighbour]:
+                        visited[neighbour] = 1
+                        component.append(neighbour)
+        if len(component) < 5:
+            continue
+        xs = [index % width for index in component]
+        ys = [index // width for index in component]
+        bbox = (min(xs), min(ys), max(xs) + 1, max(ys) + 1)
+        if bbox[2] - bbox[0] >= 8:
+            components.append((bbox[2] - bbox[0], len(component), bbox))
+    upper_props = [component for component in components if (component[2][1] + component[2][3]) / 2 < height * 0.78]
+    candidates = upper_props or components
+    # Plates and bowls are wider than they are tall.  Ranking by horizontal
+    # span alone mistook a white chef jacket for the prop in side views.
+    return max(
+        candidates,
+        key=lambda component: component[0] * component[0] / max(1, component[2][3] - component[2][1]),
+        default=(0, 0, None),
+    )[2]
+
+
+def overlay_food_on_plate(target: Image.Image, source: Image.Image):
+    source_plate = neutral_prop_bbox(source)
+    target_plate = neutral_prop_bbox(target)
+    if source_plate is None or target_plate is None:
+        return target.copy()
+    sx0, sy0, sx1, sy1 = source_plate
+    tx0, ty0, tx1, ty1 = target_plate
+    source_center = ((sx0 + sx1) // 2, (sy0 + sy1) // 2)
+    target_center = ((tx0 + tx1) // 2, (ty0 + ty1) // 2)
+    dx, dy = target_center[0] - source_center[0], target_center[1] - source_center[1]
+    result = target.copy()
+    source_pixels = source.load()
+    result_pixels = result.load()
+    for y in range(max(0, sy0 - 14), min(source.height, sy1 + 3)):
+        for x in range(max(0, sx0 - 4), min(source.width, sx1 + 4)):
+            red, green, blue, alpha = source_pixels[x, y]
+            if alpha < 32 or is_skin((red, green, blue)):
+                continue
+            saturation = max(red, green, blue) - min(red, green, blue)
+            edible_hue = (
+                (green > 62 and green > blue * 1.20)
+                or (red > 92 and red > blue * 1.35 and green < red * 0.92)
+                or (red > 105 and green > 72 and blue < 82)
+            )
+            if saturation < 28 or not edible_hue:
+                continue
+            tx, ty = x + dx, y + dy
+            if 0 <= tx < result.width and 0 <= ty < result.height:
+                result_pixels[tx, ty] = (red, green, blue, alpha)
+    return result
+
+
+def food_overlay_score(before: Image.Image, after: Image.Image):
+    """Count edible pixels added around the target's own plate or bowl."""
+    target_plate = neutral_prop_bbox(before)
+    if target_plate is None:
+        return 0
+    tx0, ty0, tx1, ty1 = target_plate
+    before_pixels = before.load()
+    after_pixels = after.load()
+    score = 0
+    for y in range(max(0, ty0 - 14), min(after.height, ty1 + 3)):
+        for x in range(max(0, tx0 - 4), min(after.width, tx1 + 4)):
+            if after_pixels[x, y] == before_pixels[x, y]:
+                continue
+            red, green, blue, alpha = after_pixels[x, y]
+            if alpha < 32 or is_skin((red, green, blue)):
+                continue
+            saturation = max(red, green, blue) - min(red, green, blue)
+            edible_hue = (
+                (green > 62 and green > blue * 1.20)
+                or (red > 92 and red > blue * 1.35 and green < red * 0.92)
+                or (red > 105 and green > 72 and blue < 82)
+            )
+            if saturation >= 28 and edible_hue:
+                score += 1
+    return score
+
+
+def apply_food_overlay_repairs(character_id: str, outfit: str, frames):
+    repair = FOOD_OVERLAY_REPAIRS.get((character_id, outfit))
+    if repair is None:
+        return frames
+    source_outfit, state = repair
+    source_path = GENERATED / character_id / f"movimientos_{source_outfit}_reconstructed.png"
+    if not source_path.exists():
+        raise FileNotFoundError(f"Food overlay source missing: {source_path}")
+    source = load_canonical_sheet(source_path)
+    for offset in range(4):
+        index = state * 4 + offset
+        target = frames[index]
+        candidates = [overlay_food_on_plate(target, source[state * 4 + source_offset]) for source_offset in range(4)]
+        frames[index] = max(candidates, key=lambda candidate: food_overlay_score(target, candidate))
     return frames
 
 
@@ -1128,6 +1498,12 @@ def main():
             normalized = apply_semantic_state_repairs(character_id, outfit, normalized)
             if (character_id, outfit) in SEMANTIC_STATE_REPAIRS:
                 notes.append("same_identity_semantic_state_repairs")
+            normalized = apply_template_state_repairs(character_id, outfit, normalized)
+            if (character_id, outfit) in TEMPLATE_STATE_REPAIRS:
+                notes.append("missing_action_states_from_nearest_reviewed_body_template")
+            normalized = apply_food_overlay_repairs(character_id, outfit, normalized)
+            if (character_id, outfit) in FOOD_OVERLAY_REPAIRS:
+                notes.append("food_pixels_restored_on_existing_plate")
             destination = GENERATED / character_id / f"movimientos_{outfit}_reconstructed.png"
             write_sheet(normalized, destination)
             entry["outfits"].append({

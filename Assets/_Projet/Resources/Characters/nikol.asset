@@ -91,8 +91,8 @@ MonoBehaviour:
   customActionSequences: []
   extractionProfile: {fileID: 11400000, guid: 6f19ffa36eff7b644869a2c0962d49c2, type: 2}
   normalAnimator: {fileID: 9100000, guid: af474fa43e36fea4e8e4bdd5174e58b2, type: 2}
-  blackChefAnimator: {fileID: 0}
-  whiteChefAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 9100000, guid: 481a99927fafdfb44a40b2073db66195, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: 5507b85db4b31f7469e784a0f3eac00c, type: 2}
   description: "Ayudante dulce y apasionada por la gastronom\xEDa."
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}

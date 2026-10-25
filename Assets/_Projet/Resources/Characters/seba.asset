@@ -91,8 +91,8 @@ MonoBehaviour:
   customActionSequences: []
   extractionProfile: {fileID: 11400000, guid: 40211b77c4e93d541af3c9414c4accbc, type: 2}
   normalAnimator: {fileID: 9100000, guid: 541b97923fa52df4f8b2e6d8966810e8, type: 2}
-  blackChefAnimator: {fileID: 0}
-  whiteChefAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 9100000, guid: 4744c433cd12b8144b661dcb853687a2, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: ab75034abf3dc194a96e32f9cef0550e, type: 2}
   description: Amigo leal y sibarita de platos tradicionales.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}

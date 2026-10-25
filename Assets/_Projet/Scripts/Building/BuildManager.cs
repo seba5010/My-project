@@ -347,8 +347,8 @@ namespace VillaDelChef.Building
             int sizeX = (currentRotation % 180 == 0) ? selectedFurniture.GridWidth : selectedFurniture.GridDepth;
             int sizeY = (currentRotation % 180 == 0) ? selectedFurniture.GridDepth : selectedFurniture.GridWidth;
 
-            // Verify navigation safety: do not block critical restaurant pathways (floors never block)
-            if (selectedFurniture.category != FurnitureCategory.Piso && !ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
+            // Verify navigation safety: do not block critical restaurant pathways (floors and doors never block)
+            if (selectedFurniture.category != FurnitureCategory.Piso && !KitchenModuleRules.IsDoor(selectedFurniture) && !ValidateNavigationSafety(currentHoverGrid.x, currentHoverGrid.y, sizeX, sizeY))
             {
                 Debug.LogWarning("[BuildManager] Este objeto bloquearía el paso.");
                 if (GridManager.Instance != null)
@@ -505,6 +505,113 @@ namespace VillaDelChef.Building
             obj.UnregisterFromGrid();
             GameEvents.TriggerFurnitureSold(obj.furnitureData);
             DestroyBuildObject(obj.gameObject);
+        }
+
+        public bool StoreObject(GridObject obj)
+        {
+            if (obj == null || obj.furnitureData == null) return false;
+            if (obj is KitchenWorkSurface surface && surface.HasMounted)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("Retira primero los aparatos del mesón", obj.transform.position + Vector3.up);
+                return false;
+            }
+
+            var appliance = obj.GetComponent<VillaDelChef.Cooking.ApplianceWorkstation>();
+            if ((appliance != null && appliance.BlocksBuilding) ||
+                obj is VillaDelChef.Cooking.CookingStation stove && stove.currentState != VillaDelChef.Cooking.StationState.Idle ||
+                obj is VillaDelChef.Restaurant.DeliveryCounter counter && (counter.readyDishes.Count > 0 || counter.HasKitchenReservations))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("Termina la cocina y despeja el mesón antes de almacenar.", obj.transform.position + Vector3.up);
+                return false;
+            }
+
+            // No permitir almacenar mesas o sillas ocupadas
+            if (obj is VillaDelChef.Restaurant.Table table && (table.tableState != VillaDelChef.Restaurant.TableState.Available && table.tableState != VillaDelChef.Restaurant.TableState.Dirty))
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes almacenar una mesa ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return false;
+            }
+            if (obj is VillaDelChef.Restaurant.Chair chair && chair.isOccupied)
+            {
+                VillaDelChef.UI.FloatingTextManager.Instance?.ShowWarning("No puedes almacenar una silla ocupada.", obj.transform.position + Vector3.up * 0.5f);
+                return false;
+            }
+
+            // Desvincular sillas antes de almacenar la mesa
+            if (obj is VillaDelChef.Restaurant.Table tbl)
+            {
+                tbl.UnlinkAllChairs();
+            }
+            else if (obj is VillaDelChef.Restaurant.Chair chr && chr.attachedTable != null)
+            {
+                chr.attachedTable.UnregisterChair(chr);
+            }
+
+            string furnID = obj.furnitureData.furnitureID;
+            obj.SurfaceHost?.Detach(obj);
+            activeFurniture.Remove(obj);
+            obj.UnregisterFromGrid();
+
+            // Guardar en el almacén persistente (pendingFurnitureToPlace)
+            var save = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
+            if (save != null)
+            {
+                if (save.pendingFurnitureToPlace == null)
+                {
+                    save.pendingFurnitureToPlace = new List<string>();
+                }
+                save.pendingFurnitureToPlace.Add(furnID);
+                Save.SaveManager.Instance.MarkDirty();
+            }
+
+            Vector3 worldPos = obj.transform.position;
+            if (movingObject == obj)
+            {
+                movingObject = null;
+                selectedFurniture = null;
+                if (ghostPreviewInstance != null)
+                {
+                    DestroyBuildObject(ghostPreviewInstance);
+                    ghostPreviewInstance = null;
+                }
+            }
+
+            DestroyBuildObject(obj.gameObject);
+
+            VillaDelChef.UI.FloatingTextManager.Instance?.Show("📦 ¡Guardado en Almacén!", worldPos + Vector3.up * 0.8f, new Color(0.3f, 0.95f, 0.95f));
+            VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();
+
+            if (VillaDelChef.UI.BuildUI.Instance != null)
+            {
+                VillaDelChef.UI.BuildUI.Instance.PopulateCatalog();
+            }
+
+            return true;
+        }
+
+        public bool StoreCurrentMovingObject()
+        {
+            if (movingObject != null)
+            {
+                return StoreObject(movingObject);
+            }
+            return false;
+        }
+
+        public void SellCurrentMovingObject()
+        {
+            if (movingObject != null)
+            {
+                var target = movingObject;
+                movingObject = null;
+                selectedFurniture = null;
+                if (ghostPreviewInstance != null)
+                {
+                    DestroyBuildObject(ghostPreviewInstance);
+                    ghostPreviewInstance = null;
+                }
+                SellObject(target);
+            }
         }
 
         public void CancelSelection()
@@ -743,12 +850,44 @@ namespace VillaDelChef.Building
                     if (data.category != FurnitureCategory.Piso)
                     {
                         var col = GetOrAddComponent<BoxCollider2D>(obj);
-                        col.isTrigger = false;
+                        if (KitchenModuleRules.IsDoor(data))
+                        {
+                            col.isTrigger = true;
+                            gridObj.blocksWalkability = false;
+                            var doorCtrl = GetOrAddComponent<VillaDelChef.Restaurant.DoorController>(obj);
+                            doorCtrl.spriteClosed = data.spriteFront ?? data.shopIcon;
+                            doorCtrl.spriteOpen = ResolveOpenSpriteForDoor(data);
+                        }
+                        else
+                        {
+                            col.isTrigger = false;
+                        }
                     }
                     break;
             }
 
             return gridObj;
+        }
+
+        private Sprite ResolveOpenSpriteForDoor(FurnitureSO data)
+        {
+            if (data == null) return null;
+            string id = (data.furnitureID ?? "").ToLowerInvariant();
+            string openName = "door_restaurant_double_open";
+            if (id.Contains("bistro")) openName = "door_kitchen_bistro_open";
+            else if (id.Contains("rustic")) openName = "door_kitchen_rustic_open";
+            else if (id.Contains("steel")) openName = "door_kitchen_steel_open";
+            else if (id.Contains("kitchen") || id.Contains("wood")) openName = "door_kitchen_open";
+
+            Sprite sp = Resources.Load<Sprite>($"Decorations/{openName}") ?? Resources.Load<Sprite>(openName);
+#if UNITY_EDITOR
+            if (sp == null)
+            {
+                sp = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Construction/Doors/{openName}.png")
+                     ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Projet/Art/Environment/Decorations/{openName}.png");
+            }
+#endif
+            return sp;
         }
 
         /// <summary>

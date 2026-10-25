@@ -91,8 +91,8 @@ MonoBehaviour:
   customActionSequences: []
   extractionProfile: {fileID: 11400000, guid: 3b42dccc20b73fb4d8768b66f05abc52, type: 2}
   normalAnimator: {fileID: 9100000, guid: 173ba0ba8fe151547a8e577164a0f989, type: 2}
-  blackChefAnimator: {fileID: 0}
-  whiteChefAnimator: {fileID: 0}
+  blackChefAnimator: {fileID: 9100000, guid: 6f9dc252035329d48a4fa06a0851c685, type: 2}
+  whiteChefAnimator: {fileID: 9100000, guid: bcd0a2e46a3839241b7bc893e4f8c117, type: 2}
   description: Amigo y comensal frecuente de la villa.
   selectionVoiceClip: {fileID: 0}
   celebrateVoiceClip: {fileID: 0}
