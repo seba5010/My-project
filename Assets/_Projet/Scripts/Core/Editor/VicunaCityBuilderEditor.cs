@@ -12,6 +12,36 @@ namespace VillaDelChef.EditorTools
     /// </summary>
     public static class VicunaCityBuilderEditor
     {
+        [MenuItem("Tools/Villa del Chef/Urbanismo/Reconstruir Pavimento y Red de Calles de Vicuña (Completo)", false, 200)]
+        public static void ReconstructFullPavementAndStreetsInRestaurantScene()
+        {
+            const string restaurantPath = "Assets/_Projet/Scenes/02_Restaurant.unity";
+            Scene scene = SceneManager.GetActiveScene();
+            if (scene.path != restaurantPath)
+            {
+                scene = EditorSceneManager.OpenScene(restaurantPath, OpenSceneMode.Single);
+            }
+
+            VicunaCityWorldManager manager = Object.FindAnyObjectByType<VicunaCityWorldManager>();
+            if (manager == null)
+            {
+                GameObject cityRoot = new GameObject("[City_Vicuna_World]");
+                manager = cityRoot.AddComponent<VicunaCityWorldManager>();
+                Undo.RegisterCreatedObjectUndo(cityRoot, "Create Vicuna City World");
+            }
+
+            manager.plazaOnly = false;
+            manager.BuildOrRebuildCity(true);
+            EditorUtility.SetDirty(manager.gameObject);
+            EditorSceneManager.MarkSceneDirty(manager.gameObject.scene);
+            EditorSceneManager.SaveScene(manager.gameObject.scene);
+
+            // Sincronizar automáticamente con 02_Restaurant_Plaza
+            PlazaRestaurantSceneBuilder.RewriteFromFunctionalRestaurant();
+
+            Debug.Log("<color=#27AE60><b>[VicunaCityBuilderEditor]</b></color> Reconstrucción canónica de pavimentos y red de calles de Vicuña completada y guardada en 02_Restaurant.unity y 02_Restaurant_Plaza.unity.");
+        }
+
         [MenuItem("Tools/Villa del Chef/Urbanismo/Reconstruir Ciudad de Vicuña (Plaza y Calles)", false, 201)]
         public static void ReconstructCityInScene()
         {

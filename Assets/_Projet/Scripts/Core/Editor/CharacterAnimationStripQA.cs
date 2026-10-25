@@ -13,6 +13,7 @@ namespace VillaDelChef.EditorTools
     // Read-only contact sheets of existing animation frames, with the idle floor reference in red.
     public sealed class CharacterAnimationStripQA
     {
+        private const int QaLayer = 31;
         private readonly GameObject root;
         private readonly Camera camera;
         private readonly RenderTexture target;
@@ -23,8 +24,9 @@ namespace VillaDelChef.EditorTools
 
         public CharacterAnimationStripQA(CharacterSO character)
         {
-            this.character = character; root = new GameObject("QA_FrameStrip_" + character.characterID);
+            this.character = character; root = new GameObject("QA_FrameStrip_" + character.characterID); root.layer = QaLayer;
             camera = new GameObject("QA_StripCamera").AddComponent<Camera>(); camera.transform.SetParent(root.transform);
+            camera.gameObject.layer = QaLayer; camera.cullingMask = 1 << QaLayer;
             camera.orthographic = true; camera.orthographicSize = 7.6f;
             camera.transform.position = new Vector3(8, -5.5f, -10); camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.17f, 0.21f, 0.23f); target = new RenderTexture(1920, 1440, 24); camera.targetTexture = target;
@@ -37,7 +39,7 @@ namespace VillaDelChef.EditorTools
                 var controller = character.GetAnimator(outfit, false);
                 if (controller == null || outfit == CharacterOutfit.Normal && !character.HasValidWalkAndIdle())
                 { Text("Sin hoja propia", new Vector3(x + 0.3f, 0.5f), 0.09f); continue; }
-                var sampleGO = new GameObject("Sampler", typeof(SpriteRenderer)); var sample = sampleGO.GetComponent<SpriteRenderer>();
+                var sampleGO = new GameObject("Sampler", typeof(SpriteRenderer)); sampleGO.layer = QaLayer; var sample = sampleGO.GetComponent<SpriteRenderer>();
                 // This renderer is only a geometry probe. Keeping it visible pollutes
                 // the contact sheet with a full-size atlas sample at world origin.
                 sample.enabled = false;
@@ -51,7 +53,7 @@ namespace VillaDelChef.EditorTools
                 for (int row = 0; row < Clips.Length; row++)
                 {
                     float y = -row * 1.6f;
-                    var lineGO = new GameObject("Floor", typeof(LineRenderer)); lineGO.transform.SetParent(root.transform);
+                    var lineGO = new GameObject("Floor", typeof(LineRenderer)); lineGO.layer = QaLayer; lineGO.transform.SetParent(root.transform);
                     var line = lineGO.GetComponent<LineRenderer>(); line.positionCount = 2;
                     line.SetPositions(new[] { new Vector3(x - 0.3f, y + floor), new Vector3(x + 5.1f, y + floor) });
                     line.startWidth = line.endWidth = 0.018f; line.startColor = line.endColor = Color.red;
@@ -63,7 +65,7 @@ namespace VillaDelChef.EditorTools
                     {
                         sample.sprite = keys[Mathf.RoundToInt(frame * (keys.Length - 1) / 3f)].value as Sprite;
                         if (sample.sprite == null) continue;
-                        var go = new GameObject(clip.name + "_" + frame, typeof(SpriteRenderer)); go.transform.SetParent(root.transform);
+                        var go = new GameObject(clip.name + "_" + frame, typeof(SpriteRenderer)); go.layer = QaLayer; go.transform.SetParent(root.transform);
                         var renderer = go.GetComponent<SpriteRenderer>(); renderer.sprite = sample.sprite; renderer.sortingOrder = 3;
                         float scale = Scale(sample.sprite); go.transform.localScale = Vector3.one * scale;
                         go.transform.position = new Vector3(x + frame * 1.4f + 0.4f, y);
@@ -105,7 +107,7 @@ namespace VillaDelChef.EditorTools
         }
         private void Text(string text, Vector3 position, float size)
         {
-            var go = new GameObject("Label", typeof(TextMesh)); go.transform.SetParent(root.transform); go.transform.position = position;
+            var go = new GameObject("Label", typeof(TextMesh)); go.layer = QaLayer; go.transform.SetParent(root.transform); go.transform.position = position;
             var mesh = go.GetComponent<TextMesh>(); mesh.text = text; mesh.fontSize = 32; mesh.characterSize = size;
             mesh.color = Color.white; mesh.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             go.GetComponent<MeshRenderer>().sharedMaterial = mesh.font.material;

@@ -120,6 +120,52 @@
       6. *Zona de Preparación (Verde - Pared Norte x: 14..18, y: 5, worldY = -6.5)*: Mesa de amasado y picado con tabla y cuchillo de chef (`station_mesaamasado`) en (14,5) [2x1], Mesón continuo de trabajo (`kitchen_worktop`) con contenedores mise-en-place y batidora en (16,5) [2x1].
       7. *Zona de Almacenamiento (Amarillo - Pared Norte x: 19..23, y: 5, worldY = -6.5)*: Arcón congelador (`station_congelador`) en (18,5) [1x1], Refrigerador alto de doble puerta con display (`station_refrigerador`) en (19,5) [2x1], Molino de grano (`station_molino`) en (21,5) [1x1], Microondas gourmet (`station_microondas`) en (22,5) [1x1], Planta esquinera en (23,5).
       8. *Comedor y Estilo Visual*: 5 mesas vestidas de blanco (`table_dining_white`) en (10,8), (18,8), (14,11), (10,13), (18,13) con sillas, cuadros en paredes, pizarra de menú y buganvilias esquineras. Escala modular coherente en todos los módulos (`KitchenFurniturePresentation` con `useKitchenModules = true`).
+14. **Estándar Canónico de Pavimentación en Cemento Gris y Red Vial de Vicuña (Prohibición Estricta de Fondos Vacíos y Tonos Café) [R16] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: El pavimento urbano y las veredas de Vicuña son estrictamente de **cemento/hormigón gris neutro**, **NUNCA DE COLOR CAFÉ NI TERRACOTA**. Asimismo, queda estrictamente prohibido dejar áreas transitables exteriores, calles, edificios o espacios públicos flotando sobre fondos vacíos o sobre el color de despeje de cámara (negro/azul oscuro).
+    - **Especificaciones Técnicas Obligatorias de Pavimento**:
+      1. *Veredas y Pavimento Urbano*: Uso exclusivo de `floor_cement_vicuna.png` ($32\times 32$ px, PPU = 16, FilterMode = Point, No Compression), estructurado en 4 baldosas biseladas por tile con micro-textura de cemento y promedio RGB estrictamente neutro (~`130, 133, 138`, sin dominantes café ni rojizas).
+      2. *Calzadas*: Asfalto gris oscuro neutro (`road_asphalt_vicuna.png`) y soleras de andesita gris (`floor_solera_vicuna.png`). Queda terminantemente prohibido usar adoquines cafés o baldosas anaranjadas en la red vial urbana.
+      3. *Red Vial Canónica Completa de Vicuña*:
+         - *Calle San Martín (Oeste)* y *Calle Arturo Prat (Este)*: Se extienden de manera continua desde $Y = -22$ hasta $Y = 42$.
+         - *Calle Gabriela Mistral (Norte)* y *Calle Chacabuco (Sur)*: Se extienden de forma continua desde $X = 18$ hasta $X = 74$.
+         - *Calle Infante (Eje Sur Paralelo)*: Ubicada en $Y = -18$ ($Y: -22 \dots -14$, $X: 18 \dots 74$), con su calzada de asfalto gris, soleras de andesita y veredas norte ($Y = -15$) y sur ($Y = -21$).
+         - *Manzana Sur de Casonas*: Asiento de vereda gris y patio bajo las casonas coloniales ($Y: -14 \dots -6$, $X: 26 \dots 54$) para eliminar cualquier vacío negro.
+      4. *Bulevar de Expansión del Mercado Este*: El callejón lateral entre el muro este del restaurante ($X = 8.5$) y Calle San Martín ($X = 18$) debe estar pavimentado en cemento gris (`sortingOrder = -55`) y delimitado con soleras de andesita a lo largo de $X = 18$ para evitar que una futura expansión se fusione indiscriminadamente o colisione visualmente con la plaza.
+15. **Estándar Canónico de Letreros Comerciales y Carteles de Expansión [R17] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: Queda estrictamente prohibido colocar carteles vacíos, en blanco o sin título, tanto en los puestos comerciales como en los carteles de desbloqueo de expansión del restaurante.
+    - **Carteles de Expansión del Restaurante**:
+      1. Los 4 carteles de expansión (`ExpansionSign`) deben utilizar sus sprites pixel art dedicados ($56\times 48$ px, PPU = 16) con tallado de alta legibilidad, letras doradas/crema y micro-icono temático característico:
+         - `sign_expansion_crops.png`: Título **"HUERTO"** + micro-icono de zanahoria/cultivo fresco.
+         - `sign_expansion_terrace.png`: Título **"TERRAZA"** + micro-icono de taza de café humeante y sombrilla.
+         - `sign_expansion_crafting.png`: Título **"TALLER"** + micro-icono de espiga de trigo dorado y yunque.
+         - `sign_expansion_market.png`: Título **"MERCADO"** + micro-icono de toldo rayado y moneda de oro.
+      2. No usar tablones de madera en blanco (`sign_wood.png`) huérfanos.
+16. **Inviolabilidad Estructural y de Pisos del Restaurante [R18] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: El recinto del restaurante es un edificio cerrado sagrado e inviolable. Queda **TERMINANTEMENTE PROHIBIDO** generar, inyectar, solapar o colocar adoquines de calle, pavimento exterior, veredas o fondos urbanos dentro de la huella del restaurante ($X: -8.5 \dots 8.5$, $Y: -11.5 \dots 5.0$).
+    - **Integridad Invariable de Pisos y Muros Interiores**:
+      1. El piso del comedor (`Floor_Dining`) es de madera noble (`floor_restaurant_wood.png`, $16\times 9$).
+      2. El piso de la cocina (`Floor_Kitchen`) es el damero azul y blanco (`floor_kitchen_checker.png`, $16\times 6$).
+      3. Ambos deben mantenerse estrictamente en `sortingOrder = -30`, por encima de cualquier terreno o pavimento exterior (`sortingOrder <= -55`), y por debajo del mobiliario (`sortingOrder >= 0`).
+      4. Los muros (`Wall_Left`, `Wall_Right`, `Wall_Bottom`) deben residir en `sortingOrder = -20` (o superior) para no ser tapados jamás por fondos o elementos exteriores.
+      5. La modificación de fondos exteriores o urbanismo NUNCA debe alterar la jerarquía de capas ni tocar los GameObjects dentro de `--- RESTAURANT STRUCTURE & FLOORS ---`.
+17. **Fidelidad Territorial Canónica 2026 de Vicuña y Catálogo Comercial [R22] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: La recreación urbana de Vicuña debe apegarse estrictamente a los 45 puntos de referencia e hitos comerciales documentados en `Investigacion_Vicuna_Unificada_2026.docx` y validados en Google Maps.
+    - Se prohíben fachadas genéricas o tiendas inventadas. Toda fachada en las 4 calles que enmarcan la Plaza Gabriela Mistral debe representar un establecimiento real con su numeración municipal y tipología (Heladería La Bilbaína, Café Zamora, Fuente de Soda El Cobre, Chivato Negro, Farmacia Cruz Verde, BancoEstado, Supermercado Unimarc, La Casona 234, Terral Hotel & Spa, Teatro Municipal, etc.).
+18. **Blindaje Perimetral del Mundo y Prohibición de Caída a la Zona Negra [R23] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: Queda terminantemente prohibido que el jugador pueda caminar hacia la zona negra o fondo vacío exterior.
+    - La escena debe contar con un sistema cerrado de colisionadores de contención perimetral (`WorldBounds_North`, `WorldBounds_South`, `WorldBounds_East`, `WorldBounds_West`), asegurando que todo movimiento quede restringido al pavimento urbano continuo.
+    - El corredor de conexión entre el restaurante y la plaza debe estar claramente guiado por soleras, bulevares pavimentados, jardineras y señalética, sin discontinuidades de piso ni aberturas hacia el vacío.
+19. **Distinción Estricta entre Red Vial Vehicular y Paseos Peatonales de la Plaza [R24] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: La Plaza Gabriela Mistral es un parque histórico exclusivamente peatonal, NO una calzada vehicular.
+    - Queda **estrictamente prohibido** colocar asfalto vehicular (`road_asphalt_vicuna`) o líneas amarillas discontinuas de carretera dentro del cuadrante de la plaza ($X \in [26, 54], Y \in [2, 28]$).
+    - Los senderos interiores y ejes cruzados (`PlazaTile_EjeNS`, `PlazaTile_EjeEO`, `PlazaTile_Central`) se pavimentan exclusivamente con baldosas de cemento gris neutro (`floor_cement_vicuna.png`) o adoquines peatonales.
+    - El asfalto vehicular (`road_asphalt_vicuna.png`) se reserva única y exclusivamente para las calzadas perimetrales exteriores (Calles San Martín, Gabriela Mistral, Arturo Prat, Chacabuco e Infante).
+    - El Escenario Cultural de la plaza (`cand_decor_escenario_plaza_mistral.png`, GUID `cb3d8148638a480da9a7a1abceb1c836`) debe permanecer serializado en $(X = 42.0, Y = 6.0)$ con `sortingOrder = 8` y su respectivo `BoxCollider2D`.
+20. **Perspectiva de Damero Colonial, Intersecciones e Integridad sin Zonas Negras [R25] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: Las calles no deben terminar abruptamente en el aire al llegar a las esquinas. En el damero colonial español de Vicuña, las calles perpendiculares se cruzan formando intersecciones reales de 4 esquinas.
+    - Calle Gabriela Mistral ($Y \in [29, 33]$) cruza Calle San Martín frente a la Torre Bauer y el Teatro Municipal, continuando hacia el oeste ($X \in [-14.5, 18]$) hacia el valle con su calzada, soleras y veredas.
+    - Calle Infante ($Y \in [-20, -16]$) cruza Calle San Martín y continúa hacia el oeste ($X \in [-14.5, 18]$).
+    - Dentro del polígono de límites del mundo ($X \in [-14.5, 74.5], Y \in [-22.5, 42.5]$), no debe existir ningún pixel de fondo negro o vacío desatendido: todo debe estar recubierto con pavimento continuo de cemento gris (`floor_cement_vicuna` a `sortingOrder = -60`), aceras o soleras, preservando siempre la huella sagrada e inviolable del restaurante ($X \in [-8.5, 8.5], Y \in [-11.5, 5.0]$).
 
 ---
 

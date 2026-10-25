@@ -27,9 +27,20 @@ namespace VillaDelChef.URBAN
         [Tooltip("Assign only reviewed art of the actual reclining stone memorial. No fountain or bust fallback is used.")]
         public Sprite memorialPlazaOverride;
 
+        [Header("Authentic Landmark Overrides (Vicuna 2026)")]
+        [Tooltip("Authentic Bavarian crenellated balcony tower")]
+        public Sprite torreBauerOverride;
+        [Tooltip("Authentic Teatro Municipal on Calle San Martín")]
+        public Sprite teatroMunicipalOverride;
+        [Tooltip("Authentic Museo de Arte Sacro on Calle Gabriela Mistral")]
+        public Sprite museoArteSacroOverride;
+        [Tooltip("Authentic cultural stage in Plaza Gabriela Mistral")]
+        public Sprite escenarioPlazaOverride;
+
         private readonly HashSet<string> missingSprites = new HashSet<string>();
 
         [Header("Hierarchy Roots")]
+        public Transform worldBoundsRoot;
         public Transform streetsRoot;
         public Transform plazaRoot;
         public Transform buildingsRoot;
@@ -63,6 +74,7 @@ namespace VillaDelChef.URBAN
         /// <summary>
         /// Fully reconstructs the entire city of Vicuña according to the 2026 unified documentation
         /// </summary>
+        [ContextMenu("Reconstruir Ciudad y Pavimentos (Completo)")]
         public void BuildOrRebuildCity(bool clearPrevious = true)
         {
             // Keep the legacy parameter for callers, but never append generated content.
@@ -74,6 +86,8 @@ namespace VillaDelChef.URBAN
             if (plazaOnly)
             {
                 // Modo Plaza Only: solo construye la plaza central y preserva el restaurante
+                BuildWorldBoundaries();
+                BuildBasePavement();
                 BuildCentralPlaza();
                 BuildPlazaSoleras();
                 PreserveRestaurantEntrance();
@@ -82,25 +96,34 @@ namespace VillaDelChef.URBAN
             else
             {
                 // Construcción completa de la ciudad
-                // 1. Reconstruct Streets and Sidewalks (The 4 Perimeter Avenues)
+                // 0. Blindaje perimetral contra la zona negra
+                BuildWorldBoundaries();
+
+                // 0. Base universal de pavimento urbano continuo (sortingOrder = -8, blindaje contra vacío azul)
+                BuildBasePavement();
+
+                // 1. Reconstrucción de Calles y Veredas (San Martín, Arturo Prat, Gabriela Mistral, Chacabuco y Calle Infante)
                 BuildPerimeterStreets();
 
-                // 2. Reconstruct Plaza Gabriela Mistral (Heart of the city)
+                // 2. Reconstrucción de Manzanas Adyacentes (Manzana Sur con casonas y Casa de la Cultura, Manzanas Oeste, Norte y Este)
+                BuildUrbanGroundAndAdjacentBlocks();
+
+                // 3. Reconstruct Plaza Gabriela Mistral (Heart of the city)
                 BuildCentralPlaza();
                 BuildPlazaSoleras();
 
-                // 3. Reconstruct Landmarks, Churches, Municipalidad, and Heritage Facades
+                // 4. Reconstruct Landmarks, Churches, Municipalidad, and Heritage Facades
                 BuildLandmarksAndFacades();
 
-                // 4. Reconstruct Botanical Landscape (Schinus molle weeping trees, palms, bougainvilleas)
+                // 5. Reconstruct Botanical Landscape (Schinus molle weeping trees, palms, bougainvilleas)
                 BuildBotanicalLandscape();
 
-                // 5. Reconstruct Street Furniture, Lamps, Benches, Bollards & Signs
+                // 6. Reconstruct Street Furniture, Lamps, Benches, Bollards & Signs
                 BuildStreetFurniture();
 
                 PreserveRestaurantEntrance();
 
-                // 6. Setup Citizens & Pedestrian Life System
+                // 7. Setup Citizens & Pedestrian Life System
                 SetupPedestrianLife();
             }
 
@@ -119,7 +142,7 @@ namespace VillaDelChef.URBAN
             EnsureRoots();
             var spawner = pedestriansRoot.GetComponent<VicunaPedestrianSpawner>();
             if (spawner != null) spawner.enabled = false;
-            Transform[] roots = { streetsRoot, plazaRoot, buildingsRoot, vegetationRoot, streetFurnitureRoot, pedestriansRoot };
+            Transform[] roots = { worldBoundsRoot, streetsRoot, plazaRoot, buildingsRoot, vegetationRoot, streetFurnitureRoot, pedestriansRoot };
             foreach (Transform r in roots)
             {
                 if (r != null)
@@ -143,6 +166,7 @@ namespace VillaDelChef.URBAN
 
         private void EnsureRoots()
         {
+            if (worldBoundsRoot == null) worldBoundsRoot = GetOrCreateChild("00_World_Boundaries");
             if (streetsRoot == null) streetsRoot = GetOrCreateChild("01_Streets_Calzadas_Veredas");
             if (plazaRoot == null) plazaRoot = GetOrCreateChild("02_Plaza_Gabriela_Mistral");
             if (buildingsRoot == null) buildingsRoot = GetOrCreateChild("03_Landmarks_Facades_Stores");
@@ -163,62 +187,246 @@ namespace VillaDelChef.URBAN
             return t;
         }
 
-        #region 1. Streets and Sidewalks
+        #region 0. World Boundaries (Blindaje perimetral contra la zona negra)
 
+        /// <summary>
+        /// Crea colisionadores perimetrales infranqueables alrededor de toda la red urbana y el bulevar del restaurante,
+        /// impidiendo que el jugador camine hacia la zona negra o vacío infinito exterior.
+        /// </summary>
+        private void BuildWorldBoundaries()
+        {
+            if (worldBoundsRoot == null) return;
+
+            // 1. Límites perimetrales del mundo (bloquean salida hacia el vacío negro)
+            // Límite Norte (detrás de las fachadas de Gabriela Mistral)
+            CreateBoundary("WorldBounds_North", new Vector3(30f, 42.5f, 0f), new Vector2(92f, 2f), worldBoundsRoot);
+            // Límite Sur (al sur de Calle Infante)
+            CreateBoundary("WorldBounds_South", new Vector3(30f, -22.5f, 0f), new Vector2(92f, 2f), worldBoundsRoot);
+            // Límite Este (detrás de las casonas de Arturo Prat)
+            CreateBoundary("WorldBounds_East", new Vector3(74.5f, 10f, 0f), new Vector2(2f, 66f), worldBoundsRoot);
+            // Límite Oeste (detrás del perímetro del restaurante)
+            CreateBoundary("WorldBounds_West", new Vector3(-14.5f, 10f, 0f), new Vector2(2f, 66f), worldBoundsRoot);
+
+            // 2. Límites del Bulevar del Restaurante (bloquean desvíos norte/sur hacia zonas no pavimentadas)
+            CreateBoundary("Bulevar_Bounds_North", new Vector3(13.25f, 6.5f, 0f), new Vector2(9.5f, 1.5f), worldBoundsRoot);
+            CreateBoundary("Bulevar_Bounds_South", new Vector3(13.25f, -12.5f, 0f), new Vector2(9.5f, 1.5f), worldBoundsRoot);
+        }
+
+        private void CreateBoundary(string name, Vector3 pos, Vector2 size, Transform parent)
+        {
+            Transform existing = parent.Find(name);
+            if (existing != null) return;
+
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+            col.size = size;
+        }
+
+        #endregion
+
+        #region 1. Streets, Sidewalks & Urban Blocks
+
+        /// <summary>
+        /// Base universal de pavimento continuo de cemento gris neutro a sortingOrder = -60.
+        /// Cubre todo el rango visible de cámara (bounds X: 18..76, Y: -24..44)
+        /// eliminando cualquier vacío o azul de cámara en toda la ciudad.
+        /// </summary>
+        private void BuildBasePavement()
+        {
+            Sprite cement = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            if (cement == null) return;
+
+            Transform baseRoot = streetsRoot.Find("00_UrbanBase_Pavement");
+            if (baseRoot == null)
+            {
+                GameObject go = new GameObject("00_UrbanBase_Pavement");
+                go.transform.SetParent(streetsRoot, false);
+                baseRoot = go.transform;
+            }
+
+            // Excluir estrictamente el recinto del restaurante (X < 18). Solo pavimentar la ciudad/plaza (X: 18 a 76).
+            for (int x = 18; x <= 76; x += 4)
+            {
+                for (int y = -24; y <= 44; y += 4)
+                {
+                    CreateTile("Urban_Base_Cement", cement, new Vector3(x + 2f, y + 2f, 0f), 4f, 4f, -60, baseRoot);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reconstruye los 5 ejes viales principales de Vicuña:
+        /// San Martín, Arturo Prat, Gabriela Mistral, Chacabuco y la paralela sur Calle Infante,
+        /// con sus calzadas de asfalto gris, veredas de cemento gris, soleras de andesita y cruces peatonales.
+        /// </summary>
         private void BuildPerimeterStreets()
         {
-            Sprite cobblestone = LoadSprite("Floor/road_cobblestone_elqui");
-            Sprite vereda = LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite road = LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_cobblestone_elqui");
+            Sprite vereda = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
 
-            // Calle San Martín (West: X: 20 to 26, Y: -6 to 36)
-            for (int y = -6; y <= 36; y += 2)
+            // 1. Calle San Martín (Eje Oeste: X: 20 a 26, extendida de Y: -22 a 42)
+            for (int y = -22; y <= 42; y += 2)
             {
-                CreateTile("SanMartin_Road", cobblestone, new Vector3(22f, y, 0f), 4f, 2f, -6, streetsRoot);
+                CreateTile("SanMartin_Road", road, new Vector3(22f, y, 0f), 4f, 2f, -6, streetsRoot);
                 CreateTile("SanMartin_Sidewalk_West", vereda, new Vector3(19f, y, 0f), 2f, 2f, -5, streetsRoot);
                 CreateTile("SanMartin_Sidewalk_East", vereda, new Vector3(25f, y, 0f), 2f, 2f, -5, streetsRoot);
             }
 
-            // Calle Gabriela Mistral (North: X: 20 to 64, Y: 28 to 34)
-            for (int x = 20; x <= 64; x += 2)
+            // 2. Calle Arturo Prat (Eje Este: X: 56 a 62, extendida de Y: -22 a 42)
+            for (int y = -22; y <= 42; y += 2)
             {
-                CreateTile("GabrielaMistral_Road", cobblestone, new Vector3(x, 31f, 0f), 2f, 4f, -6, streetsRoot);
-                CreateTile("GabrielaMistral_Sidewalk_North", vereda, new Vector3(x, 34f, 0f), 2f, 2f, -5, streetsRoot);
-                CreateTile("GabrielaMistral_Sidewalk_South", vereda, new Vector3(x, 28f, 0f), 2f, 2f, -5, streetsRoot);
-            }
-
-            // Calle Chacabuco (South: X: 20 to 64, Y: -6 to 0)
-            for (int x = 20; x <= 64; x += 2)
-            {
-                CreateTile("Chacabuco_Road", cobblestone, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot);
-                CreateTile("Chacabuco_Sidewalk_South", vereda, new Vector3(x, -6f, 0f), 2f, 2f, -5, streetsRoot);
-                CreateTile("Chacabuco_Sidewalk_North", vereda, new Vector3(x, 0f, 0f), 2f, 2f, -5, streetsRoot);
-            }
-
-            // Calle Arturo Prat (East: X: 56 to 62, Y: -6 to 36)
-            for (int y = -6; y <= 36; y += 2)
-            {
-                CreateTile("ArturoPrat_Road", cobblestone, new Vector3(58f, y, 0f), 4f, 2f, -6, streetsRoot);
+                CreateTile("ArturoPrat_Road", road, new Vector3(58f, y, 0f), 4f, 2f, -6, streetsRoot);
                 CreateTile("ArturoPrat_Sidewalk_West", vereda, new Vector3(55f, y, 0f), 2f, 2f, -5, streetsRoot);
                 CreateTile("ArturoPrat_Sidewalk_East", vereda, new Vector3(61f, y, 0f), 2f, 2f, -5, streetsRoot);
             }
 
-            // Crosswalks at 4 intersections
-            CreateCrosswalk(new Vector3(22f, 27f, 0f), 0f);
-            CreateCrosswalk(new Vector3(22f, 1f, 0f), 0f);
-            CreateCrosswalk(new Vector3(58f, 27f, 0f), 0f);
-            CreateCrosswalk(new Vector3(58f, 1f, 0f), 0f);
+            // 3. Calle Gabriela Mistral (Eje Norte: X: 18 a 74, Y: 28 a 34)
+            for (int x = 18; x <= 74; x += 2)
+            {
+                CreateTile("GabrielaMistral_Road", road, new Vector3(x, 31f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("GabrielaMistral_Sidewalk_North", vereda, new Vector3(x, 34f, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("GabrielaMistral_Sidewalk_South", vereda, new Vector3(x, 28f, 0f), 2f, 2f, -5, streetsRoot);
+            }
 
-            // Soleras de piedra: separan la calzada de adoquín de la vereda de
-            // terracota y evitan que la plaza parezca un plano continuo.
+            // 4. Calle Chacabuco (Eje Sur Plaza: X: 18 a 74, Y: -6 a 0 - NO invadir restaurante X < 18)
+            for (int x = 18; x <= 74; x += 2)
+            {
+                CreateTile("Chacabuco_Road", road, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("Chacabuco_Sidewalk_South", vereda, new Vector3(x, -6f, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("Chacabuco_Sidewalk_North", vereda, new Vector3(x, 0f, 0f), 2f, 2f, -5, streetsRoot);
+            }
+
+            // 5. Calle Infante (Eje Sur Paralelo Canónico de Vicuña: X: 18 a 74, Y: -22 a -14)
+            for (int x = 18; x <= 74; x += 2)
+            {
+                CreateTile("Infante_Road", road, new Vector3(x, -18f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("Infante_Sidewalk_North", vereda, new Vector3(x, -15f, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("Infante_Sidewalk_South", vereda, new Vector3(x, -21f, 0f), 2f, 2f, -5, streetsRoot);
+            }
+
+            // 6. Bulevar y corredor de expansión del mercado este (X: 8.5 a 18, Y: -12 a 6)
+            BuildEastMarketExpansionBulevar();
+
+            // Pasos peatonales (Crosswalks) en las intersecciones viales
+            // Gabriela Mistral con San Martín y Arturo Prat
+            CreateCrosswalk(new Vector3(22f, 27f, 0f), 0f);
+            CreateCrosswalk(new Vector3(22f, 35f, 0f), 0f);
+            CreateCrosswalk(new Vector3(58f, 27f, 0f), 0f);
+            CreateCrosswalk(new Vector3(58f, 35f, 0f), 0f);
+            // Chacabuco con San Martín y Arturo Prat
+            CreateCrosswalk(new Vector3(22f, 1f, 0f), 0f);
+            CreateCrosswalk(new Vector3(22f, -7f, 0f), 0f);
+            CreateCrosswalk(new Vector3(58f, 1f, 0f), 0f);
+            CreateCrosswalk(new Vector3(58f, -7f, 0f), 0f);
+            // Infante con San Martín y Arturo Prat
+            CreateCrosswalk(new Vector3(22f, -14f, 0f), 0f);
+            CreateCrosswalk(new Vector3(22f, -22f, 0f), 0f);
+            CreateCrosswalk(new Vector3(58f, -14f, 0f), 0f);
+            CreateCrosswalk(new Vector3(58f, -22f, 0f), 0f);
+
+            // Soleras de andesita en los ejes viales
+            CreateCurbLine("SanMartin_Curb_West", solera, 20f, -22f, 42f, true, streetsRoot);
+            CreateCurbLine("SanMartin_Curb_East", solera, 24f, -22f, 42f, true, streetsRoot);
+            CreateCurbLine("ArturoPrat_Curb_West", solera, 56f, -22f, 42f, true, streetsRoot);
+            CreateCurbLine("ArturoPrat_Curb_East", solera, 60f, -22f, 42f, true, streetsRoot);
+
+            CreateCurbLine("GabrielaMistral_Curb_South", solera, 20f, 29f, 74f, false, streetsRoot);
+            CreateCurbLine("GabrielaMistral_Curb_North", solera, 20f, 33f, 74f, false, streetsRoot);
+            CreateCurbLine("Chacabuco_Curb_North", solera, 20f, -1f, 74f, false, streetsRoot);
+            CreateCurbLine("Chacabuco_Curb_South", solera, 20f, -5f, 74f, false, streetsRoot);
+            CreateCurbLine("Infante_Curb_North", solera, 20f, -16f, 74f, false, streetsRoot);
+            CreateCurbLine("Infante_Curb_South", solera, 20f, -20f, 74f, false, streetsRoot);
+        }
+
+        /// <summary>
+        /// Bulevar y corredor de transición de la expansión del mercado este (X: 8.5 a 18, Y: -12 a 6).
+        /// Pavimenta el área con baldosas de cemento gris neutro y soleras de delimitación perimetral en X = 18,
+        /// resolviendo vacíos negros y garantizando que la expansión no se fusione indiscriminadamente con la plaza.
+        /// </summary>
+        private void BuildEastMarketExpansionBulevar()
+        {
+            Sprite cement = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
             Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
-            CreateCurbLine("SanMartin_Curb_West", solera, 20f, -6f, 36f, true, streetsRoot);
-            CreateCurbLine("SanMartin_Curb_East", solera, 24f, -6f, 36f, true, streetsRoot);
-            CreateCurbLine("GabrielaMistral_Curb_South", solera, 20f, 29f, 64f, false, streetsRoot);
-            CreateCurbLine("GabrielaMistral_Curb_North", solera, 20f, 33f, 64f, false, streetsRoot);
-            CreateCurbLine("Chacabuco_Curb_South", solera, 20f, -5f, 64f, false, streetsRoot);
-            CreateCurbLine("Chacabuco_Curb_North", solera, 20f, -1f, 64f, false, streetsRoot);
-            CreateCurbLine("ArturoPrat_Curb_West", solera, 56f, -6f, 36f, true, streetsRoot);
-            CreateCurbLine("ArturoPrat_Curb_East", solera, 60f, -6f, 36f, true, streetsRoot);
+            if (cement == null) return;
+
+            Transform marketAlleyRoot = streetsRoot.Find("02_EastMarket_Expansion_Bulevar");
+            if (marketAlleyRoot == null)
+            {
+                GameObject go = new GameObject("02_EastMarket_Expansion_Bulevar");
+                go.transform.SetParent(streetsRoot, false);
+                marketAlleyRoot = go.transform;
+            }
+
+            // Pavimentar el callejón de expansión este entre el restaurante (X = 9) y Calle San Martín (X = 18)
+            for (int x = 9; x <= 17; x += 2)
+            {
+                for (int y = -12; y <= 6; y += 2)
+                {
+                    CreateTile("MarketExpansion_Ground", cement, new Vector3(x, y, 0f), 2f, 2f, -55, marketAlleyRoot);
+                }
+            }
+
+            // Solera de andesita que delimita y separa la expansión este de la vereda oeste de San Martín
+            if (solera != null)
+            {
+                CreateCurbLine("MarketExpansion_BoundaryCurb", solera, 18f, -12f, 6f, true, marketAlleyRoot);
+            }
+        }
+
+        /// <summary>
+        /// Pavimentación integral de manzanas adyacentes a la plaza:
+        /// Manzana Sur (Casonas y Casa de la Cultura), Manzana Oeste (Tiendas y Municipalidad),
+        /// Manzana Norte (Atrio de la Iglesia y Pueblito) y Manzana Este (Casonas de Arturo Prat).
+        /// </summary>
+        private void BuildUrbanGroundAndAdjacentBlocks()
+        {
+            Sprite road = LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_cobblestone_elqui");
+            Sprite vereda = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
+            Sprite piedra = LoadSprite("Floor/floor_cobblestone");
+            if (piedra == null) piedra = road;
+
+            // 1. Manzana Sur (Sector Casonas Coloniales y Casa de la Cultura, Y: -7 a -14, X: 26 a 54)
+            // Asiento y vereda frontal bajo las fachadas de las casonas:
+            for (int x = 26; x <= 54; x += 2)
+            {
+                CreateTile("ManzanaSur_Vereda_Casonas", vereda, new Vector3(x, -8f, 0f), 2f, 2f, -5, streetsRoot);
+                CreateTile("ManzanaSur_Vereda_Casonas", vereda, new Vector3(x, -10f, 0f), 2f, 2f, -5, streetsRoot);
+                // Patios empedrados y solares traseros hacia Calle Infante:
+                CreateTile("ManzanaSur_Patio_Empedrado", piedra, new Vector3(x, -12f, 0f), 2f, 2f, -6, streetsRoot);
+                CreateTile("ManzanaSur_Patio_Empedrado", piedra, new Vector3(x, -14f, 0f), 2f, 2f, -6, streetsRoot);
+            }
+
+            // 2. Manzana Oeste (Sector Tiendas, Municipalidad y Acceso Este, X: 18 a 20, Y: -14 a 30)
+            // Excluir estrictamente el recinto del restaurante (X < 18, Y entre -13 y 7)
+            for (int x = 18; x <= 20; x += 2)
+            {
+                for (int y = -14; y <= 30; y += 2)
+                {
+                    if (y >= -13 && y <= 7) continue; // Respetar huella del restaurante
+                    CreateTile("ManzanaOeste_Pavement", vereda, new Vector3(x, y, 0f), 2f, 2f, -5, streetsRoot);
+                }
+            }
+
+            // 3. Manzana Norte (Sector Atrio Iglesia, Pueblito de Artesanos y Torre Bauer, X: 18 a 62, Y: 36 a 42)
+            for (int x = 18; x <= 62; x += 2)
+            {
+                for (int y = 36; y <= 42; y += 2)
+                {
+                    CreateTile("ManzanaNorte_Atrio", piedra, new Vector3(x, y, 0f), 2f, 2f, -5, streetsRoot);
+                }
+            }
+
+            // 4. Manzana Este (Sector Casonas Residenciales de Arturo Prat, X: 62 a 74, Y: -14 a 30)
+            for (int x = 62; x <= 74; x += 2)
+            {
+                for (int y = -14; y <= 30; y += 2)
+                {
+                    CreateTile("ManzanaEste_Pavement", vereda, new Vector3(x, y, 0f), 2f, 2f, -5, streetsRoot);
+                }
+            }
         }
 
         /// <summary>
@@ -352,6 +560,21 @@ namespace VillaDelChef.URBAN
                 Debug.LogWarning("[VicunaCityWorldManager] Plaza memorial omitted: assign reviewed art of the actual reclining stone face to memorialPlazaOverride. The legacy plaza layout is illustrative and has not passed geographic fidelity QA.", this);
             }
 
+            // Authentic Cultural Stage (Escenario Cultural Plaza Mistral)
+            if (escenarioPlazaOverride != null)
+            {
+                GameObject escenario = new GameObject("Decor_Escenario_Plaza_Mistral");
+                escenario.transform.SetParent(plazaRoot, false);
+                escenario.transform.position = CityToWorld(new Vector3(40f, 6f, 0f));
+                escenario.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer sr = escenario.AddComponent<SpriteRenderer>();
+                sr.sprite = escenarioPlazaOverride;
+                sr.sortingOrder = 8;
+                BoxCollider2D col = escenario.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(5.5f, 2.5f);
+                col.offset = new Vector2(0f, -0.8f);
+            }
+
             // Traditional Artisan & Papaya Market Cart (East promenade at X: 48, Y: 14)
             Sprite cartSprite = LoadSprite("Decorations/decor_carrito_feria_elqui");
             if (cartSprite != null)
@@ -428,7 +651,7 @@ namespace VillaDelChef.URBAN
         private void BuildLandmarksAndFacades()
         {
             // 1. Torre Bauer (West-Northwest corner: San Martín & Gabriela Mistral)
-            Sprite bauer = LoadSprite("Decorations/decor_torre_bauer");
+            Sprite bauer = torreBauerOverride != null ? torreBauerOverride : LoadSprite("Decorations/decor_torre_bauer");
             if (bauer != null)
             {
                 GameObject go = new GameObject("Landmark_Torre_Bauer");
@@ -581,6 +804,64 @@ namespace VillaDelChef.URBAN
                     col.offset = new Vector2(0f, -1.2f);
                 }
             }
+
+            // 9. Teatro Municipal de Vicuña (San Martín, adjacent to Municipalidad)
+            if (teatroMunicipalOverride != null)
+            {
+                GameObject go = new GameObject("Landmark_Teatro_Municipal");
+                go.transform.parent = buildingsRoot;
+                go.transform.position = CityToWorld(new Vector3(15.5f, 34f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = teatroMunicipalOverride;
+                sr.sortingOrder = 13;
+                BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(5f, 2.5f);
+                col.offset = new Vector2(0f, -1.2f);
+            }
+
+            // 10. Museo de Arte Sacro de Vicuña (Gabriela Mistral, near church)
+            if (museoArteSacroOverride != null)
+            {
+                GameObject go = new GameObject("Landmark_Museo_Arte_Sacro");
+                go.transform.parent = buildingsRoot;
+                go.transform.position = CityToWorld(new Vector3(25.5f, 38f, 0f));
+                go.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = museoArteSacroOverride;
+                sr.sortingOrder = 13;
+                BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+                col.size = new Vector2(5f, 2.5f);
+                col.offset = new Vector2(0f, -1.2f);
+            }
+
+            // 11. Comercio y Servicios de Calle Gabriela Mistral (Heladería La Bilbaína, Café Zamora)
+            Sprite comercioRight = LoadSprite("Exterior/facade_comercio_vicuna_right");
+            if (comercioRight != null)
+            {
+                GameObject bilbaina = new GameObject("Store_Heladeria_La_Bilbaina");
+                bilbaina.transform.parent = buildingsRoot;
+                bilbaina.transform.position = CityToWorld(new Vector3(54f, 37f, 0f));
+                bilbaina.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer srB = bilbaina.AddComponent<SpriteRenderer>();
+                srB.sprite = comercioRight;
+                srB.sortingOrder = 12;
+                BoxCollider2D colB = bilbaina.AddComponent<BoxCollider2D>();
+                colB.size = new Vector2(4.5f, 2.5f);
+                colB.offset = new Vector2(0f, -1.2f);
+
+                // 12. Comercio y Servicios de Calle Chacabuco (Farmacia Cruz Verde, BancoEstado)
+                GameObject cruzVerde = new GameObject("Store_Farmacia_Cruz_Verde");
+                cruzVerde.transform.parent = buildingsRoot;
+                cruzVerde.transform.position = CityToWorld(new Vector3(22f, -9f, 0f));
+                cruzVerde.transform.localScale = Vector3.one * EffectiveGridUnit;
+                SpriteRenderer srC = cruzVerde.AddComponent<SpriteRenderer>();
+                srC.sprite = comercioRight;
+                srC.sortingOrder = 12;
+                BoxCollider2D colC = cruzVerde.AddComponent<BoxCollider2D>();
+                colC.size = new Vector2(4.5f, 2.5f);
+                colC.offset = new Vector2(0f, -1.2f);
+            }
         }
 
         #endregion
@@ -726,6 +1007,10 @@ namespace VillaDelChef.URBAN
                 new Vector3(30f, 29.5f, 0f), new Vector3(38f, 29.5f, 0f), new Vector3(46f, 29.5f, 0f), new Vector3(54f, 29.5f, 0f),
                 // Calle Chacabuco (Sur)
                 new Vector3(30f, 0.5f, 0f), new Vector3(38f, 0.5f, 0f), new Vector3(46f, 0.5f, 0f), new Vector3(54f, 0.5f, 0f),
+                // Calle Infante (Sur de la manzana cultural)
+                new Vector3(24.5f, -15f, 0f), new Vector3(38f, -15f, 0f), new Vector3(48f, -15f, 0f), new Vector3(55.5f, -15f, 0f),
+                new Vector3(24.5f, -21f, 0f), new Vector3(38f, -21f, 0f), new Vector3(48f, -21f, 0f), new Vector3(55.5f, -21f, 0f),
+                new Vector3(24.5f, -10f, 0f), new Vector3(55.5f, -10f, 0f),
                 // Plaza centro - faroles decorativos
                 new Vector3(35f, 27f, 0f), new Vector3(45f, 27f, 0f),
                 new Vector3(35f, 1f, 0f), new Vector3(45f, 1f, 0f),
@@ -749,7 +1034,7 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Colonial benches - EXPANDIDAS: más bancas en plaza y calles
+            // Colonial benches - EXPANDIDAS: más bancas en plaza, calles y Manzana Sur
             Vector3[] benchPositions = {
                 // Plaza central
                 new Vector3(35f, 18f, 0f), new Vector3(45f, 18f, 0f),
@@ -762,6 +1047,9 @@ namespace VillaDelChef.URBAN
                 new Vector3(55.5f, 20f, 0f), new Vector3(55.5f, 8f, 0f),
                 new Vector3(32f, 29.5f, 0f), new Vector3(48f, 29.5f, 0f),
                 new Vector3(32f, 0.5f, 0f), new Vector3(48f, 0.5f, 0f),
+                // Manzana Sur y Calle Infante
+                new Vector3(33f, -7f, 0f), new Vector3(43f, -7f, 0f), new Vector3(53f, -7f, 0f),
+                new Vector3(34f, -15f, 0f), new Vector3(46f, -15f, 0f),
             };
             foreach (Vector3 pos in benchPositions)
             {
@@ -786,6 +1074,8 @@ namespace VillaDelChef.URBAN
                 new Vector3(24.5f, 0.5f, 0f),  // San Martín con Chacabuco
                 new Vector3(55.5f, 29.5f, 0f), // Arturo Prat con Gabriela Mistral
                 new Vector3(55.5f, 0.5f, 0f),  // Arturo Prat con Chacabuco
+                new Vector3(24.5f, -15f, 0f),  // San Martín con Infante
+                new Vector3(55.5f, -15f, 0f),  // Arturo Prat con Infante
                 // Esquinas intermedias
                 new Vector3(38f, 29.5f, 0f), new Vector3(46f, 29.5f, 0f),
                 new Vector3(38f, 0.5f, 0f), new Vector3(46f, 0.5f, 0f),
@@ -807,7 +1097,7 @@ namespace VillaDelChef.URBAN
 
             // Protective stone bollards - EXPANDIDOS: más bolardos en todas las calles
             // Calle San Martín
-            for (float y = -4f; y <= 32f; y += 4f)
+            for (float y = -20f; y <= 36f; y += 4f)
             {
                 if (bollards != null)
                 {
@@ -821,7 +1111,7 @@ namespace VillaDelChef.URBAN
                 }
             }
             // Calle Arturo Prat
-            for (float y = -4f; y <= 32f; y += 4f)
+            for (float y = -20f; y <= 36f; y += 4f)
             {
                 if (bollards != null)
                 {
@@ -856,6 +1146,20 @@ namespace VillaDelChef.URBAN
                     GameObject bol = new GameObject("Bollard_Chacabuco_Sur");
                     bol.transform.parent = streetFurnitureRoot;
                     bol.transform.position = CityToWorld(new Vector3(x, -3.8f, 0f));
+                    bol.transform.localScale = Vector3.one * EffectiveGridUnit;
+                    SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
+                    sr.sprite = bollards;
+                    sr.sortingOrder = 5;
+                }
+            }
+            // Calle Infante
+            for (float x = 22f; x <= 58f; x += 4f)
+            {
+                if (bollards != null)
+                {
+                    GameObject bol = new GameObject("Bollard_Infante_Sur");
+                    bol.transform.parent = streetFurnitureRoot;
+                    bol.transform.position = CityToWorld(new Vector3(x, -15.8f, 0f));
                     bol.transform.localScale = Vector3.one * EffectiveGridUnit;
                     SpriteRenderer sr = bol.AddComponent<SpriteRenderer>();
                     sr.sprite = bollards;
@@ -987,42 +1291,27 @@ namespace VillaDelChef.URBAN
 
         private void PreserveRestaurantEntrance()
         {
-            // Read only the entrance in this scene, never another loaded city's restaurant.
-            SpriteRenderer walkway = null;
-            SpriteRenderer doors = null;
-            foreach (GameObject sceneRoot in gameObject.scene.GetRootGameObjects())
-            {
-                foreach (SpriteRenderer renderer in sceneRoot.GetComponentsInChildren<SpriteRenderer>(true))
-                {
-                    if (renderer.gameObject.name == "Entrance_Cobblestone_Walkway") walkway = renderer;
-                    if (renderer.gameObject.name == "Entrance_DoubleDoors") doors = renderer;
-                }
-            }
-            if (walkway == null && doors == null) return;
-
-            Bounds corridor = walkway != null ? walkway.bounds : doors.bounds;
-            if (doors != null) corridor.Encapsulate(doors.bounds);
-            corridor.Expand(new Vector3(0.5f, 0.5f, 0f));
-            Rect entrance = new Rect(corridor.min.x, corridor.min.y, corridor.size.x, corridor.size.y);
-            Transform[] propRoots = { plazaRoot, buildingsRoot, vegetationRoot, streetFurnitureRoot };
+            // Proteger estrictamente todo el recinto del restaurante de cualquier prop o tile de la ciudad
+            Transform[] propRoots = { streetsRoot, plazaRoot, buildingsRoot, vegetationRoot, streetFurnitureRoot, pedestriansRoot };
             foreach (Transform root in propRoots)
             {
+                if (root == null) continue;
                 for (int i = root.childCount - 1; i >= 0; i--)
                 {
-                    GameObject prop = root.GetChild(i).gameObject;
-                    SpriteRenderer renderer = prop.GetComponent<SpriteRenderer>();
-                    if (renderer == null || renderer.sortingOrder < 0) continue;
-                    Bounds bounds = renderer.bounds;
-                    Rect footprint = new Rect(bounds.min.x, bounds.min.y, bounds.size.x, bounds.size.y);
-                    if (!entrance.Overlaps(footprint)) continue;
-                    // Only this manager's generated props are removed, never existing scene art.
-                    prop.SetActive(false);
-                    if (Application.isPlaying)
+                    Transform child = root.GetChild(i);
+                    Vector3 pos = child.position;
+                    // Recinto interior del restaurante: X en [-16, 8.5], Y en [-14, 6.5]
+                    // El corredor este (X > 8.5) pertenece a la plaza del mercado de expansión
+                    if (pos.x >= -16f && pos.x <= 8.5f && pos.y >= -14f && pos.y <= 6.5f)
                     {
-                        prop.transform.SetParent(null, true);
-                        Destroy(prop);
+                        child.gameObject.SetActive(false);
+                        if (Application.isPlaying)
+                        {
+                            child.SetParent(null, true);
+                            Destroy(child.gameObject);
+                        }
+                        else DestroyImmediate(child.gameObject);
                     }
-                    else DestroyImmediate(prop);
                 }
             }
         }

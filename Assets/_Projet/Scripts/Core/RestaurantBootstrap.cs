@@ -1761,7 +1761,8 @@ namespace VillaDelChef.Core
             // Floating sign above stall (Cartel casero de madera artesanal)
             GameObject signGO = new GameObject("Stall_Sign");
             signGO.transform.SetParent(stallGO.transform, false);
-            signGO.transform.localPosition = new Vector3(0f, 1.85f, 0f);
+            signGO.transform.localPosition = new Vector3(0f, 1.65f, 0f);
+            signGO.transform.localScale = Vector3.one;
 
             SpriteRenderer signSR = signGO.AddComponent<SpriteRenderer>();
             signSR.sprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")

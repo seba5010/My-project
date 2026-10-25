@@ -12,6 +12,7 @@ namespace VillaDelChef.Building
         public ExpansionSO expansionData;
 
         [Header("Visual Feedback")]
+        public Sprite dedicatedSignSprite;
         public SpriteRenderer signRenderer;
         public SpriteRenderer floatingIcon;
         public ParticleSystem purchaseParticles;
@@ -21,6 +22,11 @@ namespace VillaDelChef.Building
 
         private void Start()
         {
+            if (signRenderer != null && dedicatedSignSprite != null)
+            {
+                signRenderer.sprite = dedicatedSignSprite;
+            }
+
             if (floatingIcon != null)
             {
                 initialIconPos = floatingIcon.transform.localPosition;

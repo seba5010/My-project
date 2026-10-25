@@ -241,7 +241,7 @@ namespace VillaDelChef.UI
                 merchantBondText.raycastTarget = false;
             }
 
-            // 5. Scroll View below header
+            // 5. Scroll View below header (con máscara y margen para no solapar texto)
             Transform scrollTr = root.Find("VendorScroll");
             if (scrollTr != null)
             {
@@ -249,9 +249,13 @@ namespace VillaDelChef.UI
                 if (sRT != null)
                 {
                     sRT.anchorMin = new Vector2(0.04f, 0.04f);
-                    sRT.anchorMax = new Vector2(0.96f, 0.82f);
+                    sRT.anchorMax = new Vector2(0.96f, 0.77f);
                     sRT.offsetMin = Vector2.zero;
                     sRT.offsetMax = Vector2.zero;
+                }
+                if (scrollTr.GetComponent<RectMask2D>() == null && scrollTr.GetComponent<Mask>() == null)
+                {
+                    scrollTr.gameObject.AddComponent<RectMask2D>();
                 }
             }
         }
@@ -443,10 +447,14 @@ namespace VillaDelChef.UI
 
             if (active == null && next == null) return; // arco completo o inexistente
 
-            GameObject card = new GameObject("VendorMissionCard", typeof(RectTransform), typeof(Image));
+            GameObject card = new GameObject("VendorMissionCard", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
             card.transform.SetParent(itemsContainer, false);
             RectTransform rt = card.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(500, 96);
+            LayoutElement mle = card.GetComponent<LayoutElement>();
+            mle.minHeight = 96;
+            mle.preferredHeight = 96;
+            mle.flexibleHeight = 0;
 
             Image bg = card.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
@@ -563,7 +571,9 @@ namespace VillaDelChef.UI
             }
 
             // Bind card data
-            Image iconImg = cardObj.transform.Find("Icon")?.GetComponent<Image>();
+            Transform iconTr = cardObj.transform.Find("IconFrame/Icon")
+                            ?? cardObj.transform.Find("Icon");
+            Image iconImg = iconTr != null ? iconTr.GetComponent<Image>() : null;
             Text nameTxt = cardObj.transform.Find("Name")?.GetComponent<Text>();
             Text priceTxt = cardObj.transform.Find("Price")?.GetComponent<Text>();
             Text stockTxt = cardObj.transform.Find("Stock")?.GetComponent<Text>();
@@ -571,7 +581,33 @@ namespace VillaDelChef.UI
 
             bool purchasable = currentVendor != null && currentVendor.IsCatalogEntryPurchasable(item);
 
-            if (iconImg != null && item.icon != null) iconImg.sprite = item.icon;
+            // Resolución del icono (item.icon o fallback canónico por itemID)
+            Sprite resolvedIcon = item.icon;
+            if (resolvedIcon == null && !string.IsNullOrEmpty(item.itemID))
+            {
+                var ingSO = Resources.Load<IngredientSO>("Ingredients/" + item.itemID);
+                if (ingSO != null) resolvedIcon = ingSO.icon;
+                if (resolvedIcon == null)
+                {
+                    resolvedIcon = Resources.Load<Sprite>("Art/Food/InUse/RawIngredients/" + item.itemID)
+                                ?? Resources.Load<Sprite>("Art/Food/InUse/PreparedDishes/" + item.itemID)
+                                ?? Resources.Load<Sprite>("Food/" + item.itemID);
+                }
+            }
+
+            if (iconImg != null)
+            {
+                if (resolvedIcon != null)
+                {
+                    iconImg.sprite = resolvedIcon;
+                    iconImg.color = Color.white;
+                    iconImg.enabled = true;
+                }
+                else
+                {
+                    iconImg.enabled = false;
+                }
+            }
             if (nameTxt != null) nameTxt.text = item.displayName;
             if (priceTxt != null) priceTxt.text = purchasable ? ChileanCurrency.Format(item.buyPrice) : "No disponible";
 
@@ -632,9 +668,14 @@ namespace VillaDelChef.UI
 
         private GameObject BuildDefaultItemCard()
         {
-            GameObject card = new GameObject("VendorItemCard", typeof(RectTransform), typeof(Image));
+            GameObject card = new GameObject("VendorItemCard", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
             RectTransform rt = card.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(500, 76);
+
+            LayoutElement le = card.GetComponent<LayoutElement>();
+            le.minHeight = 76;
+            le.preferredHeight = 76;
+            le.flexibleHeight = 0;
 
             Image bg = card.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
@@ -664,13 +705,25 @@ namespace VillaDelChef.UI
             ifRt.anchorMin = new Vector2(0, 0.5f);
             ifRt.anchorMax = new Vector2(0, 0.5f);
             ifRt.sizeDelta = new Vector2(56, 56);
-            ifRt.anchoredPosition = new Vector2(40, 0);
+            ifRt.anchoredPosition = new Vector2(36, 0);
             Image ifImg = iconFrame.GetComponent<Image>();
             ifImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_btn_kitchen_wood")
                         ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
             if (ifImg.sprite != null) ifImg.type = Image.Type.Sliced;
-            ifImg.color = new Color(0.70f, 0.55f, 0.42f);
+            ifImg.color = new Color(0.55f, 0.40f, 0.28f);
             ifImg.raycastTarget = false;
+
+            // Placa interna oscura para dar contraste y relieve al sprite
+            GameObject iconPlate = new GameObject("IconPlate", typeof(RectTransform), typeof(Image));
+            iconPlate.transform.SetParent(iconFrame.transform, false);
+            RectTransform plateRt = iconPlate.GetComponent<RectTransform>();
+            plateRt.anchorMin = Vector2.zero;
+            plateRt.anchorMax = Vector2.one;
+            plateRt.offsetMin = new Vector2(3, 3);
+            plateRt.offsetMax = new Vector2(-3, -3);
+            Image plateImg = iconPlate.GetComponent<Image>();
+            plateImg.color = new Color(0.24f, 0.18f, 0.14f, 0.55f);
+            plateImg.raycastTarget = false;
 
             // Icon
             GameObject iconObj = new GameObject("Icon", typeof(RectTransform), typeof(Image));
@@ -678,46 +731,49 @@ namespace VillaDelChef.UI
             RectTransform iconRt = iconObj.GetComponent<RectTransform>();
             iconRt.anchorMin = Vector2.zero;
             iconRt.anchorMax = Vector2.one;
-            iconRt.offsetMin = new Vector2(4, 4);
-            iconRt.offsetMax = new Vector2(-4, -4);
+            iconRt.offsetMin = new Vector2(5, 5);
+            iconRt.offsetMax = new Vector2(-5, -5);
             Image iconImg = iconObj.GetComponent<Image>();
             iconImg.preserveAspect = true;
+            iconImg.color = Color.white;
             iconImg.raycastTarget = false;
 
-            // Name
+            // Name (con ancho suficiente para nombres largos chilenos)
             GameObject nameObj = new GameObject("Name", typeof(RectTransform), typeof(Text), typeof(Shadow));
             nameObj.transform.SetParent(card.transform, false);
             Text nameT = nameObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(nameT, 16, new Color(0.24f, 0.16f, 0.10f), true);
+            UIFontHelper.ApplyCozyStyle(nameT, 16, new Color(0.20f, 0.12f, 0.08f), true);
             RectTransform nameRt = nameObj.GetComponent<RectTransform>();
             nameRt.anchorMin = new Vector2(0, 0.5f);
             nameRt.anchorMax = new Vector2(0, 0.5f);
-            nameRt.sizeDelta = new Vector2(170, 28);
-            nameRt.anchoredPosition = new Vector2(165, 12);
+            nameRt.sizeDelta = new Vector2(250, 28);
+            nameRt.anchoredPosition = new Vector2(76, 12);
+            nameT.alignment = TextAnchor.MiddleLeft;
             nameT.raycastTarget = false;
 
             // Stock
             GameObject stockObj = new GameObject("Stock", typeof(RectTransform), typeof(Text));
             stockObj.transform.SetParent(card.transform, false);
             Text stockT = stockObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(stockT, 13, new Color(0.50f, 0.38f, 0.28f), false);
+            UIFontHelper.ApplyCozyStyle(stockT, 13, new Color(0.48f, 0.35f, 0.24f), false);
             RectTransform stockRt = stockObj.GetComponent<RectTransform>();
             stockRt.anchorMin = new Vector2(0, 0.5f);
             stockRt.anchorMax = new Vector2(0, 0.5f);
-            stockRt.sizeDelta = new Vector2(170, 22);
-            stockRt.anchoredPosition = new Vector2(165, -12);
+            stockRt.sizeDelta = new Vector2(250, 22);
+            stockRt.anchoredPosition = new Vector2(76, -14);
+            stockT.alignment = TextAnchor.MiddleLeft;
             stockT.raycastTarget = false;
 
             // Price
             GameObject priceObj = new GameObject("Price", typeof(RectTransform), typeof(Text), typeof(Shadow));
             priceObj.transform.SetParent(card.transform, false);
             Text priceT = priceObj.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(priceT, 16, new Color(0.78f, 0.48f, 0.10f), true);
+            UIFontHelper.ApplyCozyStyle(priceT, 16, new Color(0.72f, 0.42f, 0.08f), true);
             RectTransform priceRt = priceObj.GetComponent<RectTransform>();
             priceRt.anchorMin = new Vector2(1, 0.5f);
             priceRt.anchorMax = new Vector2(1, 0.5f);
-            priceRt.sizeDelta = new Vector2(100, 30);
-            priceRt.anchoredPosition = new Vector2(-135, 0);
+            priceRt.sizeDelta = new Vector2(110, 30);
+            priceRt.anchoredPosition = new Vector2(-125, 0);
             priceT.alignment = TextAnchor.MiddleRight;
             priceT.raycastTarget = false;
 
@@ -727,8 +783,8 @@ namespace VillaDelChef.UI
             RectTransform btnRt = btnObj.GetComponent<RectTransform>();
             btnRt.anchorMin = new Vector2(1, 0.5f);
             btnRt.anchorMax = new Vector2(1, 0.5f);
-            btnRt.sizeDelta = new Vector2(88, 44);
-            btnRt.anchoredPosition = new Vector2(-50, 0);
+            btnRt.sizeDelta = new Vector2(84, 42);
+            btnRt.anchoredPosition = new Vector2(-48, 0);
 
             Image btnImg = btnObj.GetComponent<Image>();
             btnImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice")

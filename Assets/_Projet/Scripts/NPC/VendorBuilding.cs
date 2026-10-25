@@ -80,21 +80,16 @@ namespace VillaDelChef.NPC
             }
             if (floatingSign != null)
             {
+                SpriteRenderer signSR = floatingSign.GetComponent<SpriteRenderer>();
+                if (signSR != null)
+                {
+                    signSR.color = tint;
+                }
                 var tm = floatingSign.GetComponentInChildren<TextMesh>();
                 if (tm != null)
                 {
-                    string shortTitle = GetShortCategoryTitle();
-                    string specialist = (npcData != null) ? npcData.npcName : "";
-                    if (unlocked)
-                    {
-                        tm.text = string.IsNullOrEmpty(specialist) ? shortTitle : $"{shortTitle}\n{specialist}";
-                        tm.color = new Color(0.25f, 0.15f, 0.08f, 1f);
-                    }
-                    else
-                    {
-                        tm.text = $"{shortTitle}\n[Nivel {unlockLevelRequirement}]";
-                        tm.color = new Color(0.55f, 0.30f, 0.20f, 0.85f);
-                    }
+                    // El letrero pixel art autónomo ya exhibe el título, nombre e icono del rubro
+                    tm.text = "";
                 }
             }
         }
@@ -210,57 +205,41 @@ namespace VillaDelChef.NPC
             RefreshUnlockState();
         }
 
+        public Sprite GetDedicatedSignSprite()
+        {
+            string lowerId = (shopID ?? "").ToLowerInvariant();
+            string path = null;
+            if (lowerId.Contains("marina")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_marina.png";
+            else if (lowerId.Contains("bruno")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_bruno.png";
+            else if (lowerId.Contains("elena")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_elena.png";
+            else if (lowerId.Contains("tomas")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_tomas.png";
+            else if (lowerId.Contains("amelia")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_amelia.png";
+            else if (lowerId.Contains("lucas")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_lucas.png";
+            else if (lowerId.Contains("sofia")) path = "Assets/_Projet/Art/Exterior/Signs/sign_stall_sofia.png";
+
+#if UNITY_EDITOR
+            if (!string.IsNullOrEmpty(path))
+            {
+                Sprite s = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (s != null) return s;
+            }
+#endif
+            return Resources.Load<Sprite>("Exterior/sign_stall_wood")
+                ?? Resources.Load<Sprite>("Exterior/sign_wooden_rustic");
+        }
+
         private void CreateFloatingSign()
         {
             if (floatingSign != null) return;
 
             floatingSign = new GameObject("Sign_Indicator");
             floatingSign.transform.SetParent(transform, false);
-            floatingSign.transform.localPosition = new Vector3(0f, 1.85f, 0f);
+            floatingSign.transform.localPosition = new Vector3(0f, 1.65f, 0f);
             floatingSign.transform.localScale = Vector3.one;
 
-            // Wooden sign board graphic (Cartel casero de madera artesanal)
-            Sprite signBoardSprite = Resources.Load<Sprite>("Exterior/sign_stall_wood");
-#if UNITY_EDITOR
-            if (signBoardSprite == null)
-            {
-                signBoardSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/sign_stall_wood.png")
-                               ?? UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/sign_wooden_rustic.png");
-            }
-#endif
-            if (signBoardSprite != null)
-            {
-                SpriteRenderer signSR = floatingSign.AddComponent<SpriteRenderer>();
-                signSR.sprite = signBoardSprite;
-                signSR.sortingOrder = 24;
-            }
-
-            // Text on top of the wooden board
-            GameObject textChild = new GameObject("SignText");
-            textChild.transform.SetParent(floatingSign.transform, false);
-            textChild.transform.localPosition = new Vector3(0f, 0.16f, -0.02f);
-
-            TextMesh tm = textChild.AddComponent<TextMesh>();
-            Font cozyFont = UIFontHelper.GetCozyFont();
-            if (cozyFont != null)
-            {
-                tm.font = cozyFont;
-            }
-            tm.fontSize = 26;
-            tm.characterSize = 0.016f; // Calibrado exactamente para el área interior de placa de 44x16 px
-            tm.fontStyle = FontStyle.Bold;
-            tm.alignment = TextAlignment.Center;
-            tm.anchor = TextAnchor.MiddleCenter;
-            tm.lineSpacing = 0.92f;
-            tm.color = new Color(0.25f, 0.15f, 0.08f, 1f);
-
-            MeshRenderer mr = textChild.GetComponent<MeshRenderer>();
-            if (cozyFont != null && cozyFont.material != null)
-            {
-                mr.material = cozyFont.material;
-            }
-            mr.sortingOrder = 25;
-            signTextMesh = tm;
+            SpriteRenderer signSR = floatingSign.AddComponent<SpriteRenderer>();
+            signSR.sprite = GetDedicatedSignSprite();
+            signSR.sortingOrder = 24;
         }
 
 

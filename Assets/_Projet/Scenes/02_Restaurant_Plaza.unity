@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!29 &1
+29 &1
 OcclusionCullingSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -148,7 +148,7 @@ Transform:
   m_GameObject: {fileID: 5671579}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.16, z: 0}
+  m_LocalPosition: {x: 10.5, y: 9.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1451,7 +1451,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147002740}
-  m_Text: "Carpinter\xEDa\nLucas"
+  m_Text: ""
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -1543,7 +1543,7 @@ Transform:
   m_GameObject: {fileID: 157506446}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.16, z: 0}
+  m_LocalPosition: {x: -5.5, y: 9.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1893,6 +1893,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Building.ExpansionSign
   expansionData: {fileID: 11400000, guid: 9a7cfe08a0a0d254ebe44b29ac52c1bc, type: 2}
+  dedicatedSignSprite: {fileID: 21300000, guid: 72e17ddba1fa41b7896ac101e40fb0e8, type: 3}
   signRenderer: {fileID: 201998336}
   floatingIcon: {fileID: 0}
   purchaseParticles: {fileID: 0}
@@ -1991,7 +1992,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 72e17ddba1fa41b7896ac101e40fb0e8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2942,7 +2943,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -40
+  m_SortingOrder: -20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e06ebdb3d19d4c0fb3755abfefd50b26, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3741,7 +3742,7 @@ Transform:
   m_GameObject: {fileID: 325579235}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.5, y: 9, z: 0}
+  m_LocalPosition: {x: -13.5, y: 9.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4031,7 +4032,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 353555457}
-  m_Text: "Pescader\xEDa\nMarina"
+  m_Text: ""
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -4465,7 +4466,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 362708241}
-  m_Text: 'Huerto
+  m_Text: ""
 
     Elena'
   m_OffsetZ: 0
@@ -4556,8 +4557,8 @@ Transform:
   m_GameObject: {fileID: 364680739}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1869859143}
@@ -4612,7 +4613,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000002, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4762,6 +4763,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Building.ExpansionSign
   expansionData: {fileID: 11400000, guid: ce864c15e5841b9478f962bb33ac5e6f, type: 2}
+  dedicatedSignSprite: {fileID: 21300000, guid: ccb831f4da8a45f185069eb616005b84, type: 3}
   signRenderer: {fileID: 377289023}
   floatingIcon: {fileID: 0}
   purchaseParticles: {fileID: 0}
@@ -4860,7 +4862,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ccb831f4da8a45f185069eb616005b84, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7010,7 +7012,7 @@ Transform:
   m_GameObject: {fileID: 579949335}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 9, z: 0}
+  m_LocalPosition: {x: 2.5, y: 9.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7347,8 +7349,8 @@ Transform:
   m_GameObject: {fileID: 609887686}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1509243094}
@@ -7403,7 +7405,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000005, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7493,7 +7495,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -50
+  m_SortingOrder: -30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: c3bbcc8957c5d9451146d7fbb3807bca, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8118,8 +8120,8 @@ Transform:
   m_GameObject: {fileID: 668180361}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1389552641}
@@ -8174,7 +8176,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000004, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9598,6 +9600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Building.ExpansionSign
   expansionData: {fileID: 11400000, guid: de11aa2e124c97d448727fc0f0616226, type: 2}
+  dedicatedSignSprite: {fileID: 21300000, guid: 3756ab564e7141a6acc70351bd49ce29, type: 3}
   signRenderer: {fileID: 748096002}
   floatingIcon: {fileID: 0}
   purchaseParticles: {fileID: 0}
@@ -9696,7 +9699,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3756ab564e7141a6acc70351bd49ce29, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9983,8 +9986,8 @@ Transform:
   m_GameObject: {fileID: 780834812}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 362708242}
@@ -10039,7 +10042,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000003, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14512,7 +14515,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -40
+  m_SortingOrder: -20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e06ebdb3d19d4c0fb3755abfefd50b26, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16381,8 +16384,8 @@ Transform:
   m_GameObject: {fileID: 1225649205}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.5, y: 9, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
+  m_LocalPosition: {x: 6.5, y: 9.0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2109449036}
@@ -16639,8 +16642,8 @@ Transform:
   m_GameObject: {fileID: 1236435750}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2110700136}
@@ -16695,7 +16698,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000007, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -17640,7 +17643,7 @@ Transform:
   m_GameObject: {fileID: 1344893424}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 9, z: 0}
+  m_LocalPosition: {x: -1.5, y: 9.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18188,6 +18191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Building.ExpansionSign
   expansionData: {fileID: 11400000, guid: f3dcb1e4fb3d88f4c996978e925b69f8, type: 2}
+  dedicatedSignSprite: {fileID: 21300000, guid: 4be61bac88c04459b75a247938fb1876, type: 3}
   signRenderer: {fileID: 1388109466}
   floatingIcon: {fileID: 0}
   purchaseParticles: {fileID: 0}
@@ -18286,7 +18290,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0209b2e275064f71bd755173d588212e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4be61bac88c04459b75a247938fb1876, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -18338,7 +18342,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1389552640}
-  m_Text: "Panader\xEDa\nTom\xE1s"
+  m_Text: ""
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -18792,7 +18796,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -40
+  m_SortingOrder: -20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e06ebdb3d19d4c0fb3755abfefd50b26, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -19001,8 +19005,8 @@ Transform:
   m_GameObject: {fileID: 1429544185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 147002741}
@@ -19057,7 +19061,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000006, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -19358,7 +19362,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1509243093}
-  m_Text: 'Equipamiento
+  m_Text: ""
 
     Amelia'
   m_OffsetZ: 0
@@ -21414,7 +21418,7 @@ Transform:
   m_GameObject: {fileID: 1683626037}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.5, y: 9, z: 0}
+  m_LocalPosition: {x: -9.5, y: 9.0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21692,8 +21696,8 @@ Transform:
   m_GameObject: {fileID: 1693340942}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.85, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.25, z: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 353555458}
@@ -21748,7 +21752,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 24
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 248421820feb5212b8b632f4267221c9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a14c8d20e41416e890b100000000001, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -22111,7 +22115,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -50
+  m_SortingOrder: -30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bdb9f2763d9583da569a46c4c740370, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -23138,7 +23142,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1869859142}
-  m_Text: "Carnicer\xEDa\nBruno"
+  m_Text: ""
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
@@ -25879,7 +25883,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -50
+  m_SortingOrder: -30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 70e5ae18be3149ad98961173b9cfe9d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -26267,7 +26271,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110700135}
-  m_Text: "Bot\xE1nica\nSof\xEDa"
+  m_Text: ""
   m_OffsetZ: 0
   m_CharacterSize: 0.016
   m_LineSpacing: 0.92
