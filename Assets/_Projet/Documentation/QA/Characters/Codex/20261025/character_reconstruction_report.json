@@ -149,6 +149,9 @@
           "sameIdentityFallbackStates": [],
           "notes": [
             "layout_4x12_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -196,6 +199,9 @@
           "sameIdentityFallbackStates": [],
           "notes": [
             "layout_4x13_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         },
@@ -236,6 +242,8 @@
           "notes": [
             "layout_4x11_compact_reviewed",
             "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -270,6 +278,9 @@
           "sameIdentityFallbackStates": [],
           "notes": [
             "layout_4x13_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         },
@@ -302,6 +313,8 @@
           "notes": [
             "layout_4x13_compact_reviewed",
             "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -334,6 +347,9 @@
           "sameIdentityFallbackStates": [],
           "notes": [
             "layout_4x13_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         },
@@ -382,6 +398,8 @@
           "notes": [
             "layout_benja_8col_semantic_review",
             "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         },
@@ -396,6 +414,8 @@
           "notes": [
             "layout_benja_8col_semantic_review",
             "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -482,6 +502,9 @@
           "sameIdentityFallbackStates": [],
           "notes": [
             "layout_carlos_rnchef_4x14_semantic_review",
+            "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         },
@@ -496,6 +519,8 @@
           "notes": [
             "layout_carlos_rbchef_4x12_semantic_review",
             "same_identity_semantic_state_repairs",
+            "same_identity_walk_legs_with_same_outfit_chef_torso",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -634,6 +659,8 @@
           "notes": [
             "layout_4x12_compact_reviewed",
             "same_identity_semantic_state_repairs",
+            "same_identity_long_hair_over_same_outfit_back_walk",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         },
@@ -650,6 +677,8 @@
           "notes": [
             "layout_4x12_compact_reviewed",
             "same_identity_semantic_state_repairs",
+            "same_identity_long_hair_over_same_outfit_back_walk",
+            "same_outfit_static_side_idles_from_reviewed_walk_art",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -854,19 +883,10 @@
           "output": "Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rbchef_reconstructed.png",
           "frames": 64,
           "recomposedPartialFrames": [],
-          "sameIdentityFallbackStates": [
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15
-          ],
+          "sameIdentityFallbackStates": [],
           "notes": [
             "layout_4x8_locomotion_only",
-            "same_identity_action_states_from_rnchef",
+            "same_identity_uniform_transfer_from_rnormal",
             "same_identity_semantic_state_repairs",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
@@ -913,7 +933,7 @@
           "sameIdentityFallbackStates": [],
           "notes": [
             "layout_4x16_canonical",
-            "same_identity_action_states_from_rnchef",
+            "same_identity_action_states_from_rnormal",
             "master_mannequin_pose_scale_and_four_edge_safe_area"
           ]
         }
@@ -1519,6 +1539,6 @@
     "outfits": 87,
     "frames": 5568,
     "recomposedPartialFrames": 126,
-    "sameIdentityFallbackStates": 13
+    "sameIdentityFallbackStates": 5
   }
 }

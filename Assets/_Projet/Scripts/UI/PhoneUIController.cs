@@ -178,13 +178,18 @@ namespace VillaDelChef.UI
             LoadResources();
             BuildUI();
             ApplySafeArea();
+            if (IsBuildModeBlocked)
+            {
+                HandleBuildModeToggled(true);
+            }
         }
 
         private bool isBuildModeActive = false;
+        public bool IsBuildModeBlocked => isBuildModeActive || (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode);
 
         private void Start()
         {
-            if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)
+            if (IsBuildModeBlocked)
             {
                 HandleBuildModeToggled(true);
             }
@@ -194,7 +199,7 @@ namespace VillaDelChef.UI
         {
             GameEvents.OnClockTick += HandleClockTick;
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
-            if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)
+            if (IsBuildModeBlocked)
             {
                 HandleBuildModeToggled(true);
             }
@@ -349,7 +354,7 @@ namespace VillaDelChef.UI
                 if (toastRemaining <= 0f && statusToast != null) statusToast.transform.parent.gameObject.SetActive(false);
             }
 
-            if (!isBuildModeActive && Input.GetKeyDown(KeyCode.P)) TogglePhone();
+            if (!IsBuildModeBlocked && Input.GetKeyDown(KeyCode.P)) TogglePhone();
             if (opened && Input.GetKeyDown(KeyCode.Escape))
             {
                 NavigateBack();
@@ -737,7 +742,7 @@ namespace VillaDelChef.UI
 
         public void TogglePhone()
         {
-            if (isBuildModeActive || (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)) return;
+            if (IsBuildModeBlocked) return;
             opened = !opened;
             if (opened)
             {
@@ -751,7 +756,7 @@ namespace VillaDelChef.UI
 
         public void OpenToView(View view)
         {
-            if (isBuildModeActive || (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)) return;
+            if (IsBuildModeBlocked) return;
             if (!opened)
             {
                 opened = true;

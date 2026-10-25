@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 4e04498e5658734448f56bf3ed05fc16
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3322890408433727607
+    second: tuliluffy_verde_feliz_4x3_0
+  - first:
+      213: -2425202112701443425
+    second: tuliluffy_verde_feliz_4x3_1
+  - first:
+      213: -6409291625312346376
+    second: tuliluffy_verde_feliz_4x3_2
+  - first:
+      213: -4992072969595625583
+    second: tuliluffy_verde_feliz_4x3_3
+  - first:
+      213: -524352563264233661
+    second: tuliluffy_verde_feliz_4x3_4
+  - first:
+      213: 7304030445160627688
+    second: tuliluffy_verde_feliz_4x3_5
+  - first:
+      213: 3354912139057273782
+    second: tuliluffy_verde_feliz_4x3_6
+  - first:
+      213: 5326554020478453940
+    second: tuliluffy_verde_feliz_4x3_7
+  - first:
+      213: -5174259126527519652
+    second: tuliluffy_verde_feliz_4x3_8
+  - first:
+      213: 5350809367487299626
+    second: tuliluffy_verde_feliz_4x3_9
+  - first:
+      213: 6396825310953144102
+    second: tuliluffy_verde_feliz_4x3_10
+  - first:
+      213: -722509445931636479
+    second: tuliluffy_verde_feliz_4x3_11
+  - first:
+      213: 8371402170552869902
+    second: tuliluffy_verde_feliz_4x3_12
+  - first:
+      213: -308359714675227472
+    second: tuliluffy_verde_feliz_4x3_13
+  - first:
+      213: -3016759989991961554
+    second: tuliluffy_verde_feliz_4x3_14
+  - first:
+      213: 16630746882589662
+    second: tuliluffy_verde_feliz_4x3_15
+  - first:
+      213: 3767693340464801312
+    second: tuliluffy_verde_feliz_4x3_16
+  - first:
+      213: -2831079750301879773
+    second: tuliluffy_verde_feliz_4x3_17
+  - first:
+      213: -1431912031020621739
+    second: tuliluffy_verde_feliz_4x3_18
+  - first:
+      213: -9121089177561161569
+    second: tuliluffy_verde_feliz_4x3_19
+  - first:
+      213: -5483463805909139299
+    second: tuliluffy_verde_feliz_4x3_20
+  - first:
+      213: -6636509836335274129
+    second: tuliluffy_verde_feliz_4x3_21
+  - first:
+      213: 596639754569973703
+    second: tuliluffy_verde_feliz_4x3_22
+  - first:
+      213: 5242210861696558747
+    second: tuliluffy_verde_feliz_4x3_23
+  - first:
+      213: -3420762764671228908
+    second: tuliluffy_verde_feliz_4x3_24
+  - first:
+      213: -491100073649726388
+    second: tuliluffy_verde_feliz_4x3_25
+  - first:
+      213: -1703131676741883758
+    second: tuliluffy_verde_feliz_4x3_26
+  - first:
+      213: -4333135493815725147
+    second: tuliluffy_verde_feliz_4x3_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778be3698374d1e20800000000000000
+      internalID: 3322890408433727607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 392
+        width: 83
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9257eb1783f75ed0800000000000000
+      internalID: -2425202112701443425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 555
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe1f53893f9d07a0800000000000000
+      internalID: -6409291625312346376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 392
+        width: 84
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f5c62551898bab0800000000000000
+      internalID: -4992072969595625583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 556
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fd1913f1029b8f0800000000000000
+      internalID: -524352563264233661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 392
+        width: 84
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edff60ddf02d5560800000000000000
+      internalID: 7304030445160627688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 545
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb972db0da0f8e20800000000000000
+      internalID: 3354912139057273782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 544
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b80c8b09a8bbe940800000000000000
+      internalID: 5326554020478453940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 364
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5411832db65138b0800000000000000
+      internalID: -5174259126527519652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 200
+        width: 84
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20c9e915c4e14a40800000000000000
+      internalID: 5350809367487299626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 364
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ff69d7ab616c850800000000000000
+      internalID: 6396825310953144102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 200
+        width: 83
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1096168ac7129f5f0800000000000000
+      internalID: -722509445931636479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 365
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04ecb7abe13d2470800000000000000
+      internalID: 8371402170552869902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b40eb7297c78bbf0800000000000000
+      internalID: -308359714675227472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 354
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c0be7c5c05226d0800000000000000
+      internalID: -3016759989991961554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 365
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3494083951b3000800000000000000
+      internalID: 16630746882589662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 200
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026620d8129894430800000000000000
+      internalID: 3767693340464801312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 354
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322747087fbf5b8d0800000000000000
+      internalID: -2831079750301879773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 353
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55068692893d02ce0800000000000000
+      internalID: -1431912031020621739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 353
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90aec6f7b16b6180800000000000000
+      internalID: -9121089177561161569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 173
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90031e98b2d6e3b0800000000000000
+      internalID: -5483463805909139299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67a9d0377166e3a0800000000000000
+      internalID: -6636509836335274129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 174
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cff40612b0b74800800000000000000
+      internalID: 596639754569973703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b962e19110310c840800000000000000
+      internalID: 5242210861696558747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 163
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41463e6b3620780d0800000000000000
+      internalID: -3420762764671228908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c90f0c5134f29f0800000000000000
+      internalID: -491100073649726388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 8
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298a51a73c24d58e0800000000000000
+      internalID: -1703131676741883758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_verde_feliz_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 162
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a31a7fe93c9dd3c0800000000000000
+      internalID: -4333135493815725147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

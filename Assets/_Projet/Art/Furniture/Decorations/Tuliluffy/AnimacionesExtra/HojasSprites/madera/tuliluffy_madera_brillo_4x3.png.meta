@@ -1,0 +1,958 @@
+fileFormatVersion: 2
+guid: 4f3521722cb05f34b88e2d08e320d0b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4570926323990355508
+    second: tuliluffy_madera_brillo_4x3_0
+  - first:
+      213: 37601514852384703
+    second: tuliluffy_madera_brillo_4x3_1
+  - first:
+      213: 5090366793767405344
+    second: tuliluffy_madera_brillo_4x3_2
+  - first:
+      213: 4220186102739064878
+    second: tuliluffy_madera_brillo_4x3_3
+  - first:
+      213: 6791572693707729550
+    second: tuliluffy_madera_brillo_4x3_4
+  - first:
+      213: -8666955155802329282
+    second: tuliluffy_madera_brillo_4x3_5
+  - first:
+      213: -6508947646218606594
+    second: tuliluffy_madera_brillo_4x3_6
+  - first:
+      213: -1852426550346908940
+    second: tuliluffy_madera_brillo_4x3_7
+  - first:
+      213: -5074622225662590380
+    second: tuliluffy_madera_brillo_4x3_8
+  - first:
+      213: -1626842634834566515
+    second: tuliluffy_madera_brillo_4x3_9
+  - first:
+      213: 4751787607283679632
+    second: tuliluffy_madera_brillo_4x3_10
+  - first:
+      213: 9166017317367947623
+    second: tuliluffy_madera_brillo_4x3_11
+  - first:
+      213: 3485961588603527970
+    second: tuliluffy_madera_brillo_4x3_12
+  - first:
+      213: -471287253461448918
+    second: tuliluffy_madera_brillo_4x3_13
+  - first:
+      213: 6312007084824180346
+    second: tuliluffy_madera_brillo_4x3_14
+  - first:
+      213: -4669350104621968603
+    second: tuliluffy_madera_brillo_4x3_15
+  - first:
+      213: -7988586770081067065
+    second: tuliluffy_madera_brillo_4x3_16
+  - first:
+      213: -7827018377597303045
+    second: tuliluffy_madera_brillo_4x3_17
+  - first:
+      213: 5524137287564699003
+    second: tuliluffy_madera_brillo_4x3_18
+  - first:
+      213: -5682083440973688378
+    second: tuliluffy_madera_brillo_4x3_19
+  - first:
+      213: -2309633792279463574
+    second: tuliluffy_madera_brillo_4x3_20
+  - first:
+      213: 6837738667262596077
+    second: tuliluffy_madera_brillo_4x3_21
+  - first:
+      213: 4077283955273140483
+    second: tuliluffy_madera_brillo_4x3_22
+  - first:
+      213: 4627926161870787954
+    second: tuliluffy_madera_brillo_4x3_23
+  - first:
+      213: 8335491357008963787
+    second: tuliluffy_madera_brillo_4x3_24
+  - first:
+      213: 1866280756659149557
+    second: tuliluffy_madera_brillo_4x3_25
+  - first:
+      213: -4664682677939318069
+    second: tuliluffy_madera_brillo_4x3_26
+  - first:
+      213: -3017943964522618252
+    second: tuliluffy_madera_brillo_4x3_27
+  - first:
+      213: 8074392489146155458
+    second: tuliluffy_madera_brillo_4x3_28
+  - first:
+      213: -4932841500153679987
+    second: tuliluffy_madera_brillo_4x3_29
+  - first:
+      213: -3620378504782435855
+    second: tuliluffy_madera_brillo_4x3_30
+  - first:
+      213: 7547384861958427411
+    second: tuliluffy_madera_brillo_4x3_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1a214e9bec090c0800000000000000
+      internalID: -4570926323990355508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbffac7e066958000800000000000000
+      internalID: 37601514852384703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02743f601ad94a640800000000000000
+      internalID: 5090366793767405344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e285dc3a6ec119a30800000000000000
+      internalID: 4220186102739064878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 565
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a21b2b163804e50800000000000000
+      internalID: 6791572693707729550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 541
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f692e843ac8b780800000000000000
+      internalID: -8666955155802329282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 541
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef766850a929ba5a0800000000000000
+      internalID: -6508947646218606594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 508
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4faf116fddbda46e0800000000000000
+      internalID: -1852426550346908940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 508
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4524416e8f15399b0800000000000000
+      internalID: -5074622225662590380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82a9353e3b4c69e0800000000000000
+      internalID: -1626842634834566515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 373
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0914f3c17adb1f140800000000000000
+      internalID: 4751787607283679632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 200
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761abcebf2c343f70800000000000000
+      internalID: 9166017317367947623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 373
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223ae5d689f906030800000000000000
+      internalID: 3485961588603527970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 200
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27c24e6db6a579f0800000000000000
+      internalID: -471287253461448918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76b1be4001c89750800000000000000
+      internalID: 6312007084824180346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 373
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5231312b1d2233fb0800000000000000
+      internalID: -4669350104621968603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 349
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfceef68a6d22190800000000000000
+      internalID: -7988586770081067065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 349
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6cbd04148d06390800000000000000
+      internalID: -7827018377597303045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 349
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75a8cb489da9ac40800000000000000
+      internalID: 5524137287564699003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 316
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c152a4273f2521b0800000000000000
+      internalID: -5682083440973688378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 316
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69b1f98d4882ffd0800000000000000
+      internalID: -2309633792279463574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 316
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3d329071784ee50800000000000000
+      internalID: 6837738667262596077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309847aa72c659830800000000000000
+      internalID: 4077283955273140483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 181
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2759b0d0352b93040800000000000000
+      internalID: 4627926161870787954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8abd2d93d9da370800000000000000
+      internalID: 8335491357008963787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 181
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fad0dfc57c56e910800000000000000
+      internalID: 1866280756659149557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc25287a1d7b34fb0800000000000000
+      internalID: -4664682677939318069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472689a34fb1e16d0800000000000000
+      internalID: -3017943964522618252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 157
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c183ac50310e0070800000000000000
+      internalID: 8074392489146155458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 157
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8fe80a7ac60b8bb0800000000000000
+      internalID: -4932841500153679987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 124
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9abf57ee4d1cdc0800000000000000
+      internalID: -3620378504782435855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_madera_brillo_4x3_31
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 124
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31351305b82bdb860800000000000000
+      internalID: 7547384861958427411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

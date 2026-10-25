@@ -48,12 +48,12 @@ namespace VillaDelChef.Managers
             GameEvents.OnLevelUp -= HandleLevelUp;
         }
 
-        private void HandleCookingStarted(Component station, ScriptableObjects.RecipeSO recipe)
+        private void HandleCookingStarted(object station, ScriptableObjects.RecipeSO recipe)
         {
             TriggerExperimentTutorial();
         }
 
-        private void HandleDishDelivered(Component counter, ScriptableObjects.RecipeSO dish)
+        private void HandleDishDelivered(object dishInstance, object table)
         {
             TriggerMasteryTutorial();
         }

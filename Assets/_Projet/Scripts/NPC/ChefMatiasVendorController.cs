@@ -21,11 +21,11 @@ namespace VillaDelChef.NPC
         private static readonly string[][] WeeklyCatalogs = new string[][]
         {
             // Semana 1: Tradición del Valle y Masas
-            new string[] { "rec_churrasca_queso_cabra", "rec_empanada_pino", "ing_flour_con_polvo", "ing_oregano" },
+            new string[] { "rec_churrasca_queso_cabra", "rec_empanada_pino", "ing_flour_con_polvo", "ing_oregano_elqui" },
             // Semana 2: Olla, Cazuelas y Guisos Campesinos
             new string[] { "rec_cazuela", "rec_charquican", "rec_porotos_granados", "ing_zapallo" },
             // Semana 3: Parrillas, Secano y Sabores Criollos
-            new string[] { "rec_anticuchos", "rec_cabrito_al_jugo", "rec_costillar_de_cerdo", "ing_merken" },
+            new string[] { "rec_anticuchos", "rec_cabrito_al_jugo", "rec_costillar_de_cerdo", "ing_aji_color" },
             // Semana 4: Dulces Elquinos, Frutas y Tradición
             new string[] { "rec_arroz_con_leche", "rec_leche_asada", "rec_mote_huesillos", "ing_huesillo" }
         };
@@ -37,6 +37,13 @@ namespace VillaDelChef.NPC
             "¡El carbón de espino está encendido! Esta semana comparto secretos de carnes nobles, asados criollos y buen fuego.",
             "Bajo el cielo más limpio del mundo, nada como endulzar la tarde con mote con huesillos y arrope tradicional."
         };
+
+        private void Start()
+        {
+            InitializeStockIfNeeded();
+            InitializeMerchantRelationshipsIfNeeded();
+            EvaluateWeeklyCatalogRotation();
+        }
 
         private void OnEnable()
         {
@@ -70,7 +77,7 @@ namespace VillaDelChef.NPC
             int currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
             int currentWeek = Mathf.Max(0, (currentDay - 1) / 7);
 
-            if (!force && lastRotatedDay >= 0 && (lastRotatedDay - 1) / 7 == currentWeek)
+            if (!force && lastRotatedDay >= 0 && (lastRotatedDay - 1) / 7 == currentWeek && vendorData != null && vendorData.catalog.Count > 0)
             {
                 return; // Ya está actualizado para esta semana
             }
@@ -98,13 +105,14 @@ namespace VillaDelChef.NPC
                 var recipe = Resources.Load<RecipeSO>($"Recipes/{id}") ?? RecipeManager.Instance?.GetRecipeByID(id);
                 if (recipe != null)
                 {
+                    bool isLearned = RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
                     vendorData.catalog.Add(new VendorItemEntry
                     {
                         itemID = recipe.recipeID,
                         displayName = $"Receta: {recipe.recipeName}",
                         icon = recipe.finishedDishSprite != null ? recipe.finishedDishSprite : recipe.icon,
                         buyPrice = Mathf.Max(50, recipe.sellPrice * 2),
-                        maxStock = 1,
+                        maxStock = isLearned ? 0 : 1,
                         requiredPlayerLevel = Mathf.Max(1, recipe.unlockLevel),
                         isInventoryItem = false
                     });
@@ -127,8 +135,18 @@ namespace VillaDelChef.NPC
                 }
             }
 
-            // Forzar actualización de stock
-            CheckRestock();
+            // Inicializar y sincronizar existencias de la nueva semana
+            stockMap.Clear();
+            foreach (var entry in vendorData.catalog)
+            {
+                if (entry != null)
+                {
+                    bool isLearned = !entry.isInventoryItem && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(entry.itemID);
+                    stockMap[entry.itemID] = isLearned ? 0 : entry.maxStock;
+                }
+            }
+            isInitialized = true;
+            SaveToCurrentSave();
             Debug.Log($"[ChefMatias] Catálogo semanal actualizado a la Semana {weekIndex + 1} ({vendorData.catalog.Count} ofertas).");
         }
     }

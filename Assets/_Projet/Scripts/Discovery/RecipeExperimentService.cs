@@ -39,6 +39,14 @@ namespace VillaDelChef.Discovery
 
         private void OnDestroy() { if (Instance == this) Instance = null; }
 
+        public static bool IsValidStation(Component stationContext)
+        {
+            if (stationContext == null) return false;
+            return stationContext is Cooking.CookingStation
+                || stationContext is Cooking.ApplianceWorkstation
+                || stationContext is Crafting.CraftingStation;
+        }
+
         public static bool IsTechniqueAllowedForStation(CookingMethod technique, Component stationContext, out string reason)
         {
             reason = string.Empty;
@@ -69,7 +77,8 @@ namespace VillaDelChef.Discovery
                         reason = $"La Mesa de Preparación es para mezclas sin fuego.";
                         return false;
                     default:
-                        return true;
+                        reason = $"La estación {cs.stationType} no admite la técnica seleccionada: {technique}.";
+                        return false;
                 }
             }
 
@@ -80,7 +89,7 @@ namespace VillaDelChef.Discovery
                     reason = "El congelador/refrigerador es para almacenamiento, no para experimentación culinaria.";
                     return false;
                 }
-                if (aw.Object != null && aw.Object.GetComponent<VillaDelChef.Cooking.WashStation>() != null)
+                if (aw.Object != null && aw.Object.GetComponent<VillaDelChef.Preservation.WashStation>() != null)
                 {
                     reason = "El fregadero es únicamente para lavado e higienización de ingredientes.";
                     return false;
@@ -95,6 +104,8 @@ namespace VillaDelChef.Discovery
                 {
                     return IsTechniqueAllowedForCrafting(technique, aw.Craft.stationType, aw.Title, out reason);
                 }
+                reason = $"El electrodoméstico {aw.Title} no admite experimentación culinaria.";
+                return false;
             }
 
             if (stationContext is Crafting.CraftingStation craft)
@@ -102,7 +113,8 @@ namespace VillaDelChef.Discovery
                 return IsTechniqueAllowedForCrafting(technique, craft.stationType, craft.stationName, out reason);
             }
 
-            return true;
+            reason = "El objeto seleccionado no es una estación culinaria válida para experimentación.";
+            return false;
         }
 
         private static bool IsTechniqueAllowedForCrafting(CookingMethod technique, CraftingStationType type, string stationName, out string reason)
@@ -133,8 +145,22 @@ namespace VillaDelChef.Discovery
                     reason = $"{stationName} no admite experimentación culinaria.";
                     return false;
                 default:
-                    return true;
+                    reason = $"{stationName} no admite la técnica seleccionada: {technique}.";
+                    return false;
             }
+        }
+
+        public ExperimentEvaluation TryExperimentAtStation(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext)
+        {
+            if (stationContext == null || !IsValidStation(stationContext))
+            {
+                return new ExperimentEvaluation(ExperimentOutcome.Quemado, null, "Se requiere una estación culinaria física válida para experimentar.");
+            }
+            if (!IsTechniqueAllowedForStation(technique, stationContext, out string reason))
+            {
+                return new ExperimentEvaluation(ExperimentOutcome.Quemado, null, reason);
+            }
+            return TryExperiment(selection, technique);
         }
 
         public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext)

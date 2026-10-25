@@ -1,0 +1,1058 @@
+fileFormatVersion: 2
+guid: fdfd34dbdd669ae46957a49ced2d6773
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1832284861001387427
+    second: tuliluffy_crema_baile_4x3_0
+  - first:
+      213: 3861363663763920352
+    second: tuliluffy_crema_baile_4x3_1
+  - first:
+      213: 7772618503086895339
+    second: tuliluffy_crema_baile_4x3_2
+  - first:
+      213: 5548704481486162449
+    second: tuliluffy_crema_baile_4x3_3
+  - first:
+      213: -7275479996385765735
+    second: tuliluffy_crema_baile_4x3_4
+  - first:
+      213: -6057771397138722207
+    second: tuliluffy_crema_baile_4x3_5
+  - first:
+      213: 258671137869006773
+    second: tuliluffy_crema_baile_4x3_6
+  - first:
+      213: -7678985466877232158
+    second: tuliluffy_crema_baile_4x3_7
+  - first:
+      213: 3116472891261990366
+    second: tuliluffy_crema_baile_4x3_8
+  - first:
+      213: -8691616141358141482
+    second: tuliluffy_crema_baile_4x3_9
+  - first:
+      213: 5999943412411307930
+    second: tuliluffy_crema_baile_4x3_10
+  - first:
+      213: 9119636780673133561
+    second: tuliluffy_crema_baile_4x3_11
+  - first:
+      213: 4821653989985286477
+    second: tuliluffy_crema_baile_4x3_12
+  - first:
+      213: -1406959240038582947
+    second: tuliluffy_crema_baile_4x3_13
+  - first:
+      213: -2169823519187341742
+    second: tuliluffy_crema_baile_4x3_14
+  - first:
+      213: 5668159856373307609
+    second: tuliluffy_crema_baile_4x3_15
+  - first:
+      213: 1088103902545497325
+    second: tuliluffy_crema_baile_4x3_16
+  - first:
+      213: -3802636653942470532
+    second: tuliluffy_crema_baile_4x3_17
+  - first:
+      213: -6709083813322253489
+    second: tuliluffy_crema_baile_4x3_18
+  - first:
+      213: -1051531725066665000
+    second: tuliluffy_crema_baile_4x3_19
+  - first:
+      213: -4834068170103505866
+    second: tuliluffy_crema_baile_4x3_20
+  - first:
+      213: -7706877442383349280
+    second: tuliluffy_crema_baile_4x3_21
+  - first:
+      213: 7647070251050426939
+    second: tuliluffy_crema_baile_4x3_22
+  - first:
+      213: 8501071772697157870
+    second: tuliluffy_crema_baile_4x3_23
+  - first:
+      213: 3660489847139508952
+    second: tuliluffy_crema_baile_4x3_24
+  - first:
+      213: 6752819991327171479
+    second: tuliluffy_crema_baile_4x3_25
+  - first:
+      213: 2584899915874037193
+    second: tuliluffy_crema_baile_4x3_26
+  - first:
+      213: -5520131944793665559
+    second: tuliluffy_crema_baile_4x3_27
+  - first:
+      213: -6079170875706796935
+    second: tuliluffy_crema_baile_4x3_28
+  - first:
+      213: -8206353880875116407
+    second: tuliluffy_crema_baile_4x3_29
+  - first:
+      213: -1112445546632081434
+    second: tuliluffy_crema_baile_4x3_30
+  - first:
+      213: -957077480839205845
+    second: tuliluffy_crema_baile_4x3_31
+  - first:
+      213: 4559811494681032600
+    second: tuliluffy_crema_baile_4x3_32
+  - first:
+      213: 7536599682278415803
+    second: tuliluffy_crema_baile_4x3_33
+  - first:
+      213: -5782649076288009170
+    second: tuliluffy_crema_baile_4x3_34
+  - first:
+      213: 671118758790934047
+    second: tuliluffy_crema_baile_4x3_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 541
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad405b8f559d6910800000000000000
+      internalID: 1832284861001387427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 392
+        width: 88
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5df373bc1569530800000000000000
+      internalID: 3861363663763920352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 549
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be07f13f853eddb60800000000000000
+      internalID: 7772618503086895339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 539
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ac99ed355f00d40800000000000000
+      internalID: 5548704481486162449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 392
+        width: 88
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99657fc8d7d480b90800000000000000
+      internalID: -7275479996385765735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 551
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162560f72097eeba0800000000000000
+      internalID: -6057771397138722207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 538
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b70456870cf69300800000000000000
+      internalID: 258671137869006773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 392
+        width: 86
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb35632763ce6590800000000000000
+      internalID: -7678985466877232158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 552
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed53ec3359fef3b20800000000000000
+      internalID: 3116472891261990366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 538
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfeb4a6b2d216780800000000000000
+      internalID: -8691616141358141482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 392
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9798399eb4144350800000000000000
+      internalID: 5999943412411307930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 552
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fbeb9885557f8e70800000000000000
+      internalID: 9119636780673133561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 347
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49fae6f1c4f9e240800000000000000
+      internalID: 4821653989985286477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55fb0c860a797ce0800000000000000
+      internalID: -1406959240038582947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 359
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25eec89610d33e1e0800000000000000
+      internalID: -2169823519187341742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 348
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d89241bb5959ae40800000000000000
+      internalID: 5668159856373307609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 200
+        width: 82
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: decc0fdfbb8b91f00800000000000000
+      internalID: 1088103902545497325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 358
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7801e74c125a3bc0800000000000000
+      internalID: -3802636653942470532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 350
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b9a9a61db84e2a0800000000000000
+      internalID: -6709083813322253489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 200
+        width: 82
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d30951a7753861f0800000000000000
+      internalID: -1051531725066665000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 356
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c35fc7c90f9ecb0800000000000000
+      internalID: -4834068170103505866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 351
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9f4478ccbab0590800000000000000
+      internalID: -7706877442383349280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 200
+        width: 83
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32615e90e9df1a60800000000000000
+      internalID: 7647070251050426939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 355
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0e6b59cbfd9f570800000000000000
+      internalID: 8501071772697157870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 160
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2aca23f1cacc230800000000000000
+      internalID: 3660489847139508952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 8
+        width: 85
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793663f0106d6bd50800000000000000
+      internalID: 6752819991327171479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 162
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdeb9137c86fd320800000000000000
+      internalID: 2584899915874037193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 160
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef894d3e3d8463b0800000000000000
+      internalID: -5520131944793665559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97498902c4272aba0800000000000000
+      internalID: -6079170875706796935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 162
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9885a4ddf9c2d1e80800000000000000
+      internalID: -8206353880875116407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 159
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef87095baccf80f0800000000000000
+      internalID: -1112445546632081434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_31
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 8
+        width: 87
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cad0c1a17c7b2f0800000000000000
+      internalID: -957077480839205845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_32
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 163
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897b43f3564b74f30800000000000000
+      internalID: 4559811494681032600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_33
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 157
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdd68cfa71679860800000000000000
+      internalID: 7536599682278415803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_34
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 8
+        width: 88
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ccc1b8d47efbfa0800000000000000
+      internalID: -5782649076288009170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_baile_4x3_35
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 165
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ea5d394fa405900800000000000000
+      internalID: 671118758790934047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

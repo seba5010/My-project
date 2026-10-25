@@ -1,0 +1,958 @@
+fileFormatVersion: 2
+guid: 4a2622e96baba244c972392d6095ffe5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8779403080649936351
+    second: tuliluffy_crema_brillo_4x3_0
+  - first:
+      213: 5583965278993004992
+    second: tuliluffy_crema_brillo_4x3_1
+  - first:
+      213: -6809921647341624196
+    second: tuliluffy_crema_brillo_4x3_2
+  - first:
+      213: -986927191000301423
+    second: tuliluffy_crema_brillo_4x3_3
+  - first:
+      213: 4524878638560608848
+    second: tuliluffy_crema_brillo_4x3_4
+  - first:
+      213: -492661193483321901
+    second: tuliluffy_crema_brillo_4x3_5
+  - first:
+      213: -5513266714815119931
+    second: tuliluffy_crema_brillo_4x3_6
+  - first:
+      213: 8706467661382057054
+    second: tuliluffy_crema_brillo_4x3_7
+  - first:
+      213: 7478470411744369535
+    second: tuliluffy_crema_brillo_4x3_8
+  - first:
+      213: -4837269024317164940
+    second: tuliluffy_crema_brillo_4x3_9
+  - first:
+      213: -763514009760385881
+    second: tuliluffy_crema_brillo_4x3_10
+  - first:
+      213: -3778710034834306560
+    second: tuliluffy_crema_brillo_4x3_11
+  - first:
+      213: -5559568412887847985
+    second: tuliluffy_crema_brillo_4x3_12
+  - first:
+      213: -2880090875892316465
+    second: tuliluffy_crema_brillo_4x3_13
+  - first:
+      213: 665693443995988031
+    second: tuliluffy_crema_brillo_4x3_14
+  - first:
+      213: 3810511584620310002
+    second: tuliluffy_crema_brillo_4x3_15
+  - first:
+      213: 4116481771392274147
+    second: tuliluffy_crema_brillo_4x3_16
+  - first:
+      213: 6885626534550737802
+    second: tuliluffy_crema_brillo_4x3_17
+  - first:
+      213: -6252840351718860007
+    second: tuliluffy_crema_brillo_4x3_18
+  - first:
+      213: 2912693930960572540
+    second: tuliluffy_crema_brillo_4x3_19
+  - first:
+      213: 3898142946976410549
+    second: tuliluffy_crema_brillo_4x3_20
+  - first:
+      213: 770771894719758609
+    second: tuliluffy_crema_brillo_4x3_21
+  - first:
+      213: 4056692602707600906
+    second: tuliluffy_crema_brillo_4x3_22
+  - first:
+      213: -2144922717842914210
+    second: tuliluffy_crema_brillo_4x3_23
+  - first:
+      213: 138662658847934575
+    second: tuliluffy_crema_brillo_4x3_24
+  - first:
+      213: -4889786599180606463
+    second: tuliluffy_crema_brillo_4x3_25
+  - first:
+      213: -2051779586753620949
+    second: tuliluffy_crema_brillo_4x3_26
+  - first:
+      213: 7204594131253307697
+    second: tuliluffy_crema_brillo_4x3_27
+  - first:
+      213: -6292591948377440193
+    second: tuliluffy_crema_brillo_4x3_28
+  - first:
+      213: -6184911686743482048
+    second: tuliluffy_crema_brillo_4x3_29
+  - first:
+      213: 7975274057063621835
+    second: tuliluffy_crema_brillo_4x3_30
+  - first:
+      213: -3904047016668161498
+    second: tuliluffy_crema_brillo_4x3_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122f3e5d96b492680800000000000000
+      internalID: -8779403080649936351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c93e7c06da3e7d40800000000000000
+      internalID: 5583965278993004992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74a5fd975c4e71a0800000000000000
+      internalID: -6809921647341624196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190c041e2fabd42f0800000000000000
+      internalID: -986927191000301423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 565
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 052882fd5299bce30800000000000000
+      internalID: 4524878638560608848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 541
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd7ec73147b929f0800000000000000
+      internalID: -492661193483321901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 541
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdb5772221fc73b0800000000000000
+      internalID: -5513266714815119931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 508
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c7a1d853693d870800000000000000
+      internalID: 8706467661382057054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 508
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7bda43873dd8c760800000000000000
+      internalID: 7478470411744369535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472339a83719edcb0800000000000000
+      internalID: -4837269024317164940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 373
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4b23bad047765f0800000000000000
+      internalID: -763514009760385881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 200
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a4f786e335f8bc0800000000000000
+      internalID: -3778710034834306560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 373
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb665dfbf178d2b0800000000000000
+      internalID: -5559568412887847985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 200
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc648959b9cd708d0800000000000000
+      internalID: -2880090875892316465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30ffaa09a40d3900800000000000000
+      internalID: 665693443995988031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 373
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fdedc5e818a1e430800000000000000
+      internalID: 3810511584620310002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 349
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee053c6c5ea02930800000000000000
+      internalID: 4116481771392274147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 349
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8396eff9d8ae8f50800000000000000
+      internalID: 6885626534550737802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 349
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b919e34d27939a0800000000000000
+      internalID: -6252840351718860007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 316
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c705756b2b7fb6820800000000000000
+      internalID: 2912693930960572540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 316
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb29366b5cf81630800000000000000
+      internalID: 3898142946976410549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 316
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11140ab54f452ba00800000000000000
+      internalID: 770771894719758609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06675bcd644c4830800000000000000
+      internalID: 4056692602707600906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 181
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54ce440724bb32e0800000000000000
+      internalID: -2144922717842914210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f680e3c14f0ace100800000000000000
+      internalID: 138662658847934575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 181
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104ef58cefcf32cb0800000000000000
+      internalID: -4889786599180606463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b24172e265d9683e0800000000000000
+      internalID: -2051779586753620949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139a738d03cdbf360800000000000000
+      internalID: 7204594131253307697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 157
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30ca7866f83ca8a0800000000000000
+      internalID: -6292591948377440193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 157
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0412e780797ca2aa0800000000000000
+      internalID: -6184911686743482048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 124
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc46aa5008dddae60800000000000000
+      internalID: 7975274057063621835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_crema_brillo_4x3_31
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 124
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a12114ce902d9c0800000000000000
+      internalID: -3904047016668161498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

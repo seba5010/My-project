@@ -1,0 +1,1058 @@
+fileFormatVersion: 2
+guid: d332665e5abe40a4bb4a67cf6c06bb25
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3991698579530406760
+    second: tuliluffy_terracota_baile_4x3_0
+  - first:
+      213: 7383715707706247640
+    second: tuliluffy_terracota_baile_4x3_1
+  - first:
+      213: 4986719032025796505
+    second: tuliluffy_terracota_baile_4x3_2
+  - first:
+      213: -5962147662847106114
+    second: tuliluffy_terracota_baile_4x3_3
+  - first:
+      213: -6999449459651660000
+    second: tuliluffy_terracota_baile_4x3_4
+  - first:
+      213: 4236308660297848240
+    second: tuliluffy_terracota_baile_4x3_5
+  - first:
+      213: 5229832842392997550
+    second: tuliluffy_terracota_baile_4x3_6
+  - first:
+      213: 5970546319433906820
+    second: tuliluffy_terracota_baile_4x3_7
+  - first:
+      213: 459819064222271523
+    second: tuliluffy_terracota_baile_4x3_8
+  - first:
+      213: -183992917213366907
+    second: tuliluffy_terracota_baile_4x3_9
+  - first:
+      213: 1673841726406781261
+    second: tuliluffy_terracota_baile_4x3_10
+  - first:
+      213: 1446236871611770118
+    second: tuliluffy_terracota_baile_4x3_11
+  - first:
+      213: 6723008796116010900
+    second: tuliluffy_terracota_baile_4x3_12
+  - first:
+      213: 7952833656344462979
+    second: tuliluffy_terracota_baile_4x3_13
+  - first:
+      213: -2477799138284319589
+    second: tuliluffy_terracota_baile_4x3_14
+  - first:
+      213: 4163654006364467888
+    second: tuliluffy_terracota_baile_4x3_15
+  - first:
+      213: 1210156442766420852
+    second: tuliluffy_terracota_baile_4x3_16
+  - first:
+      213: -1451138373170307295
+    second: tuliluffy_terracota_baile_4x3_17
+  - first:
+      213: -779288227760184651
+    second: tuliluffy_terracota_baile_4x3_18
+  - first:
+      213: 8028197913044379479
+    second: tuliluffy_terracota_baile_4x3_19
+  - first:
+      213: 629065124739934408
+    second: tuliluffy_terracota_baile_4x3_20
+  - first:
+      213: -1195324687353148928
+    second: tuliluffy_terracota_baile_4x3_21
+  - first:
+      213: 2008574485859407489
+    second: tuliluffy_terracota_baile_4x3_22
+  - first:
+      213: 6265557847380969903
+    second: tuliluffy_terracota_baile_4x3_23
+  - first:
+      213: 181155728250764345
+    second: tuliluffy_terracota_baile_4x3_24
+  - first:
+      213: 8999806788302395452
+    second: tuliluffy_terracota_baile_4x3_25
+  - first:
+      213: 931111697915006012
+    second: tuliluffy_terracota_baile_4x3_26
+  - first:
+      213: 6723851634781098449
+    second: tuliluffy_terracota_baile_4x3_27
+  - first:
+      213: 8234372642917975421
+    second: tuliluffy_terracota_baile_4x3_28
+  - first:
+      213: -3359978080912599488
+    second: tuliluffy_terracota_baile_4x3_29
+  - first:
+      213: -4454416200208617261
+    second: tuliluffy_terracota_baile_4x3_30
+  - first:
+      213: 4060271153529145216
+    second: tuliluffy_terracota_baile_4x3_31
+  - first:
+      213: -2238637333424127170
+    second: tuliluffy_terracota_baile_4x3_32
+  - first:
+      213: -1521815626319991528
+    second: tuliluffy_terracota_baile_4x3_33
+  - first:
+      213: 1670766741437728486
+    second: tuliluffy_terracota_baile_4x3_34
+  - first:
+      213: 6096733845269381046
+    second: tuliluffy_terracota_baile_4x3_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 541
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b575b85bc556730800000000000000
+      internalID: 3991698579530406760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 392
+        width: 88
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d98d48c05a387660800000000000000
+      internalID: 7383715707706247640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 549
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99fc392f982643540800000000000000
+      internalID: 4986719032025796505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 539
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3a2991a42324da0800000000000000
+      internalID: -5962147662847106114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 392
+        width: 88
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027b9261dc5fcde90800000000000000
+      internalID: -6999449459651660000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 551
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5d6f718446aca30800000000000000
+      internalID: 4236308660297848240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 538
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae8185e249149840800000000000000
+      internalID: 5229832842392997550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 392
+        width: 86
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48abfd48e34abd250800000000000000
+      internalID: 5970546319433906820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 552
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328cbefa00b916600800000000000000
+      internalID: 459819064222271523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 538
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5853f48aa63527df0800000000000000
+      internalID: -183992917213366907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 392
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49e3b88e2eaa3710800000000000000
+      internalID: 1673841726406781261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 552
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605ed71b5c0121410800000000000000
+      internalID: 1446236871611770118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 347
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497425a41ecec4d50800000000000000
+      internalID: 6723008796116010900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386ce2413142e5e60800000000000000
+      internalID: 7952833656344462979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 359
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c4bc9cfc61d9dd0800000000000000
+      internalID: -2477799138284319589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 348
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b27cf0424548c930800000000000000
+      internalID: 4163654006364467888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 200
+        width: 82
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b2ebd7fd65bc010800000000000000
+      internalID: 1210156442766420852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 358
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12fde3b86558cdbe0800000000000000
+      internalID: -1451138373170307295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 350
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2e5b65c796f25f0800000000000000
+      internalID: -779288227760184651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 200
+        width: 82
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757ea897773e96f60800000000000000
+      internalID: 8028197913044379479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 356
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8e5b4e563eab800800000000000000
+      internalID: 629065124739934408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 351
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a8f0ba78a596fe0800000000000000
+      internalID: -1195324687353148928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 200
+        width: 83
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186109e5ad3efdb10800000000000000
+      internalID: 2008574485859407489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 355
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9cdc47aabb3f650800000000000000
+      internalID: 6265557847380969903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 160
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93cf96fcc28938200800000000000000
+      internalID: 181155728250764345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 8
+        width: 85
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38d9e7479cb5ec70800000000000000
+      internalID: 8999806788302395452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 162
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c4f60f729fbec00800000000000000
+      internalID: 931111697915006012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 160
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d19e85ff6bef4d50800000000000000
+      internalID: 6723851634781098449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7502598a4e564270800000000000000
+      internalID: 8234372642917975421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 162
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0461b12ccb5fe51d0800000000000000
+      internalID: -3359978080912599488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 159
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0f1d0011cbe22c0800000000000000
+      internalID: -4454416200208617261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_31
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 8
+        width: 87
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087ced51a1bf85830800000000000000
+      internalID: 4060271153529145216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_32
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 163
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33c350c433cee0e0800000000000000
+      internalID: -2238637333424127170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_33
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 157
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dee8330cc61eae0800000000000000
+      internalID: -1521815626319991528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_34
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 8
+        width: 88
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6ceedcf71cf2710800000000000000
+      internalID: 1670766741437728486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_baile_4x3_35
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 165
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bff1616123fb9450800000000000000
+      internalID: 6096733845269381046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

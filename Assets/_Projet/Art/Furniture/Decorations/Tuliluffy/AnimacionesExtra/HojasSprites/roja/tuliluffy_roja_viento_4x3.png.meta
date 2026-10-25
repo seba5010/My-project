@@ -1,0 +1,933 @@
+fileFormatVersion: 2
+guid: a3069b4756200a64da1a0bcfe3345794
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5917656124115488738
+    second: tuliluffy_roja_viento_4x3_0
+  - first:
+      213: 3498698092008518063
+    second: tuliluffy_roja_viento_4x3_1
+  - first:
+      213: -3683446409142027044
+    second: tuliluffy_roja_viento_4x3_2
+  - first:
+      213: 8629138057721301202
+    second: tuliluffy_roja_viento_4x3_3
+  - first:
+      213: 536218599139840891
+    second: tuliluffy_roja_viento_4x3_4
+  - first:
+      213: -9047184458249449388
+    second: tuliluffy_roja_viento_4x3_5
+  - first:
+      213: 3593531223762033167
+    second: tuliluffy_roja_viento_4x3_6
+  - first:
+      213: 8742604395591474547
+    second: tuliluffy_roja_viento_4x3_7
+  - first:
+      213: 3103364432939549805
+    second: tuliluffy_roja_viento_4x3_8
+  - first:
+      213: -1509918213300038216
+    second: tuliluffy_roja_viento_4x3_9
+  - first:
+      213: 5652782202556633650
+    second: tuliluffy_roja_viento_4x3_10
+  - first:
+      213: 6618816272818549228
+    second: tuliluffy_roja_viento_4x3_11
+  - first:
+      213: 8379666639566210792
+    second: tuliluffy_roja_viento_4x3_12
+  - first:
+      213: -2236483530972428459
+    second: tuliluffy_roja_viento_4x3_13
+  - first:
+      213: -3750682596097454443
+    second: tuliluffy_roja_viento_4x3_14
+  - first:
+      213: 1309480002522786478
+    second: tuliluffy_roja_viento_4x3_15
+  - first:
+      213: -6020812073694744721
+    second: tuliluffy_roja_viento_4x3_16
+  - first:
+      213: 7174051420722716851
+    second: tuliluffy_roja_viento_4x3_17
+  - first:
+      213: 2179918854433737122
+    second: tuliluffy_roja_viento_4x3_18
+  - first:
+      213: -5846778344156097320
+    second: tuliluffy_roja_viento_4x3_19
+  - first:
+      213: -342043645016875297
+    second: tuliluffy_roja_viento_4x3_20
+  - first:
+      213: -8237715235726905970
+    second: tuliluffy_roja_viento_4x3_21
+  - first:
+      213: 3809123963432929454
+    second: tuliluffy_roja_viento_4x3_22
+  - first:
+      213: 5529126402422238586
+    second: tuliluffy_roja_viento_4x3_23
+  - first:
+      213: -597339649996831549
+    second: tuliluffy_roja_viento_4x3_24
+  - first:
+      213: -8408470949718965623
+    second: tuliluffy_roja_viento_4x3_25
+  - first:
+      213: -3725335572344581348
+    second: tuliluffy_roja_viento_4x3_26
+  - first:
+      213: 5405839964537642335
+    second: tuliluffy_roja_viento_4x3_27
+  - first:
+      213: 1743213469649061506
+    second: tuliluffy_roja_viento_4x3_28
+  - first:
+      213: -3067887156939093280
+    second: tuliluffy_roja_viento_4x3_29
+  - first:
+      213: 7799755510324472043
+    second: tuliluffy_roja_viento_4x3_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e107e23bb1340eda0800000000000000
+      internalID: -5917656124115488738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 550
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa13186b06fdd8030800000000000000
+      internalID: 3498698092008518063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 392
+        width: 90
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcb6e1b105c1ecc0800000000000000
+      internalID: -3683446409142027044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 552
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d84848285bd0c770800000000000000
+      internalID: 8629138057721301202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 392
+        width: 96
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7310b399f7017700800000000000000
+      internalID: 536218599139840891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 550
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4505b945ba1f17280800000000000000
+      internalID: -9047184458249449388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 392
+        width: 93
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a5c91db99ced130800000000000000
+      internalID: 3593531223762033167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 532
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d9ff2a068f35970800000000000000
+      internalID: 8742604395591474547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 534
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6481f9628d511b20800000000000000
+      internalID: 3103364432939549805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 514
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5db588261bb0be0800000000000000
+      internalID: -1509918213300038216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 360
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232d908a677b27e40800000000000000
+      internalID: 5652782202556633650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 200
+        width: 90
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1bce60552cadb50800000000000000
+      internalID: 6618816272818549228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 358
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6098b496e8a4470800000000000000
+      internalID: 8379666639566210792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 200
+        width: 94
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5578066f31a66f0e0800000000000000
+      internalID: -2236483530972428459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 360
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e0f520d06e2fbc0800000000000000
+      internalID: -3750682596097454443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 200
+        width: 93
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa29d6df153c2210800000000000000
+      internalID: 1309480002522786478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 358
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6faa009157c17ca0800000000000000
+      internalID: -6020812073694744721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 200
+        width: 89
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b06094e1c95f8360800000000000000
+      internalID: 7174051420722716851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 340
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a903bdf5a0a04e10800000000000000
+      internalID: 2179918854433737122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 342
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d41124d2121cdea0800000000000000
+      internalID: -5846778344156097320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 324
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fded619fd11d04bf0800000000000000
+      internalID: -342043645016875297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 322
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8dacad63a1cdad80800000000000000
+      internalID: -8237715235726905970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 168
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea809d9201abcd430800000000000000
+      internalID: 3809123963432929454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 8
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d6c9e1b276bbc40800000000000000
+      internalID: 5529126402422238586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 8
+        width: 94
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c4ceafc0c2d5b7f0800000000000000
+      internalID: -597339649996831549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 168
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9824fc1a83c1f4b80800000000000000
+      internalID: -8408470949718965623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 8
+        width: 90
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13564dd803fc4cc0800000000000000
+      internalID: -3725335572344581348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d50ee6ec6650b40800000000000000
+      internalID: 5405839964537642335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 148
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286cb1a2a63213810800000000000000
+      internalID: 1743213469649061506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 130
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea89a792ecac65d0800000000000000
+      internalID: -3067887156939093280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_viento_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 132
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be829cfcf4c4e3c60800000000000000
+      internalID: 7799755510324472043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

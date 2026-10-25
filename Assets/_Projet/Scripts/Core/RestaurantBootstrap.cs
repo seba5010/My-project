@@ -1498,6 +1498,12 @@ namespace VillaDelChef.Core
 
         private Sprite GetOrFallbackSprite(string subpath, Sprite fallback)
         {
+            if (!string.IsNullOrEmpty(subpath))
+            {
+                string resPath = subpath.Replace(".png", "").TrimStart('/');
+                Sprite fromRes = Resources.Load<Sprite>(resPath);
+                if (fromRes != null) return fromRes;
+            }
 #if UNITY_EDITOR
             string fullPath = "Assets/_Projet/Art/" + subpath;
             Sprite loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
@@ -1508,6 +1514,12 @@ namespace VillaDelChef.Core
 
         private Sprite GetOrCreateFallbackSprite(string subpath, System.Func<Sprite> fallbackFactory)
         {
+            if (!string.IsNullOrEmpty(subpath))
+            {
+                string resPath = subpath.Replace(".png", "").TrimStart('/');
+                Sprite fromRes = Resources.Load<Sprite>(resPath);
+                if (fromRes != null) return fromRes;
+            }
 #if UNITY_EDITOR
             string fullPath = "Assets/_Projet/Art/" + subpath;
             Sprite loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);

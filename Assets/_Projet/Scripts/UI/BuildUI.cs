@@ -281,6 +281,9 @@ namespace VillaDelChef.UI
                         ? new Color(0.12f, 0.10f, 0.08f, 0.85f)
                         : (hasPending ? new Color(0.14f, 0.28f, 0.20f, 0.95f) : new Color(0.20f, 0.16f, 0.12f, 0.92f));
 
+                    bool isTuliluffy = !string.IsNullOrEmpty(item.furnitureID) && item.furnitureID.StartsWith("decor_tuliluffy_", System.StringComparison.Ordinal);
+                    Sprite mysterySprite = (isTuliluffy && isLocked) ? Resources.Load<Sprite>("Decorations/Tuliluffy/tuliluffy_misterio") : null;
+
                     // Icon
                     GameObject iconGO = new GameObject("Icon");
                     iconGO.transform.SetParent(card.transform, false);
@@ -289,10 +292,13 @@ namespace VillaDelChef.UI
                     irt.anchorMax = new Vector2(0.5f, 0.62f);
                     irt.sizeDelta = new Vector2(64, 64);
                     Image iconImg = iconGO.AddComponent<Image>();
-                    iconImg.sprite = item.shopIcon;
+                    iconImg.sprite = (mysterySprite != null) ? mysterySprite : item.shopIcon;
                     iconImg.preserveAspect = true;
                     iconImg.raycastTarget = false;
-                    if (isLocked) iconImg.color = new Color(0.5f, 0.5f, 0.5f, 0.65f);
+                    if (isLocked)
+                    {
+                        iconImg.color = (mysterySprite != null) ? Color.white : new Color(0.5f, 0.5f, 0.5f, 0.65f);
+                    }
 
                     // Name
                     GameObject nameGO = new GameObject("NameText");
@@ -303,7 +309,7 @@ namespace VillaDelChef.UI
                     nrt.offsetMin = Vector2.zero;
                     nrt.offsetMax = Vector2.zero;
                     Text nt = nameGO.AddComponent<Text>();
-                    nt.text = item.furnitureName;
+                    nt.text = (isTuliluffy && isLocked) ? "??? (Variante Misteriosa)" : item.furnitureName;
                     Color nameColor = isLocked ? new Color(0.6f, 0.55f, 0.5f) : new Color(0.95f, 0.90f, 0.80f);
                     UIFontHelper.ApplyCozyStyle(nt, 11, nameColor, true);
                     nt.alignment = TextAnchor.MiddleCenter;
@@ -328,7 +334,7 @@ namespace VillaDelChef.UI
                     }
                     else if (isLocked)
                     {
-                        pt.text = $"🔒 Nivel {item.unlockLevel}";
+                        pt.text = isTuliluffy ? $"🔒 Nivel {item.unlockLevel}" : $"🔒 Nivel {item.unlockLevel}";
                         UIFontHelper.ApplyCozyStyle(pt, 12, new Color(0.95f, 0.4f, 0.4f), true);
                     }
                     else
@@ -345,7 +351,11 @@ namespace VillaDelChef.UI
                 {
                     if (isLocked)
                     {
-                        FloatingTextManager.Instance?.Show($"¡Requiere Nivel {item.unlockLevel}!", Vector3.zero, Color.red);
+                        bool isTul = !string.IsNullOrEmpty(item.furnitureID) && item.furnitureID.StartsWith("decor_tuliluffy_", System.StringComparison.Ordinal);
+                        string msg = isTul 
+                            ? $"¡Alcanza el Nivel {item.unlockLevel} para descubrir esta variante de Tuliluffy!"
+                            : $"¡Requiere Nivel {item.unlockLevel}!";
+                        FloatingTextManager.Instance?.Show(msg, Vector3.zero, new Color(1f, 0.84f, 0.40f));
                         return;
                     }
                     BuildManager.Instance?.SelectFurnitureToBuild(item);

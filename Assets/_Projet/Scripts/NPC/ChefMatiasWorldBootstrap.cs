@@ -46,17 +46,40 @@ namespace VillaDelChef.NPC
             stallObj.transform.localPosition = new Vector3(0f, 0.5f, 0f);
             var stallSR = stallObj.AddComponent<SpriteRenderer>();
             stallSR.sprite = Resources.Load<Sprite>("Exterior/sign_stall_wood")
+                          ?? Resources.Load<Sprite>("Furniture/sign_wood")
                           ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
             stallSR.sortingOrder = 2;
+            if (stallSR.sprite != null)
+            {
+                float w = stallSR.sprite.rect.width / stallSR.sprite.pixelsPerUnit;
+                float h = stallSR.sprite.rect.height / stallSR.sprite.pixelsPerUnit;
+                float maxDim = Mathf.Max(w, h);
+                if (maxDim > 2.5f)
+                {
+                    float scale = 2.2f / maxDim;
+                    stallObj.transform.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
 
             // 2. Sprite del Chef Matías
             var charSO = Resources.Load<CharacterSO>("Characters/maty_hermano")
                       ?? Resources.Load<CharacterSO>("Characters/seba");
             var chefSR = matiasRoot.AddComponent<SpriteRenderer>();
-            chefSR.sprite = charSO != null && charSO.walkDown != null && charSO.walkDown.Length > 0
-                ? charSO.walkDown[0]
-                : Resources.Load<Sprite>("UI/Phone/avatar_chef");
+            chefSR.sprite = charSO != null && charSO.normalPreview != null
+                ? charSO.normalPreview
+                : (charSO != null && charSO.normalMovementSprites != null && charSO.normalMovementSprites.Length > 0
+                    ? charSO.normalMovementSprites[0]
+                    : Resources.Load<Sprite>("UI/Phone/avatar_chef"));
             chefSR.sortingOrder = 5;
+            if (chefSR.sprite != null)
+            {
+                float h = chefSR.sprite.rect.height / chefSR.sprite.pixelsPerUnit;
+                if (h > 2.2f)
+                {
+                    float scale = 1.9f / h;
+                    chefSR.transform.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
 
             // 3. Colisionador e Interacción
             var col = matiasRoot.AddComponent<CircleCollider2D>();
@@ -76,7 +99,7 @@ namespace VillaDelChef.NPC
             npcData.characterReference = charSO;
             npcData.worldSprite = chefSR.sprite;
             npcData.vendorData = matiasVendor.vendorData;
-            npcData.defaultDialogue = "¡Buenas, chef! Te he visto por acá y parece que recién estás empezando con tu restaurante.\n\nMira, yo llevo años aprendiendo recetas del Valle. ¿Qué te parece si le echas un vistazo a mi puesto?\n\nTodas las semanas traigo preparaciones distintas. Algunas son sencillitas, pero otras te van a exigir experiencia.\n\nY te cuento un secreto: las mejores recetas no siempre se compran. A veces hay que conversar con la gente, investigar y probar cosas nuevas en la cocina.\n\n¡Pasa a mirar, que algo bueno vas a encontrar!";
+            npcData.greetingDialogue = "¡Buenas, chef! Te he visto por acá y parece que recién estás empezando con tu restaurante.\n\nMira, yo llevo años aprendiendo recetas del Valle. ¿Qué te parece si le echas un vistazo a mi puesto?\n\nTodas las semanas traigo preparaciones distintas. Algunas son sencillitas, pero otras te van a exigir experiencia.\n\nY te cuento un secreto: las mejores recetas no siempre se compran. A veces hay que conversar con la gente, investigar y probar cosas nuevas en la cocina.\n\n¡Pasa a mirar, que algo bueno vas a encontrar!";
 
             npc.npcData = npcData;
             npc.vendorController = matiasVendor;

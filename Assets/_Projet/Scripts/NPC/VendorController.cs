@@ -17,8 +17,8 @@ namespace VillaDelChef.NPC
         [Header("Runtime State")]
         public long nextRestockTimestampSeconds = 0;
 
-        private Dictionary<string, int> stockMap = new Dictionary<string, int>();
-        private bool isInitialized = false;
+        protected Dictionary<string, int> stockMap = new Dictionary<string, int>();
+        protected bool isInitialized = false;
         private bool purchaseInProgress = false;
 
         // Merchant relationship tracking (new)
@@ -325,6 +325,7 @@ namespace VillaDelChef.NPC
                     {
                         RecipeManager.Instance.UnlockRecipe(recipeToDeliver.recipeID);
                     }
+                    stockMap[item.itemID] = 0;
                     UI.FloatingTextManager.Instance?.Show($"¡Receta Aprendida: {recipeToDeliver.recipeName}!", transform.position + Vector3.up * 1f, Color.yellow);
                 }
                 else if (furnToDeliver != null)

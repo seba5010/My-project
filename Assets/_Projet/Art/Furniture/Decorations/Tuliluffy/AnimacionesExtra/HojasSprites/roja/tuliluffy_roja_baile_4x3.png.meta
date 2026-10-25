@@ -1,0 +1,1058 @@
+fileFormatVersion: 2
+guid: 91a44a634c5d4324b873de50bcd23c2c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7218682178524082029
+    second: tuliluffy_roja_baile_4x3_0
+  - first:
+      213: 3626355192432442258
+    second: tuliluffy_roja_baile_4x3_1
+  - first:
+      213: 2944128869140328126
+    second: tuliluffy_roja_baile_4x3_2
+  - first:
+      213: 9168105864761869417
+    second: tuliluffy_roja_baile_4x3_3
+  - first:
+      213: 5703515991358418631
+    second: tuliluffy_roja_baile_4x3_4
+  - first:
+      213: -4564145830082198641
+    second: tuliluffy_roja_baile_4x3_5
+  - first:
+      213: -9018767647868324780
+    second: tuliluffy_roja_baile_4x3_6
+  - first:
+      213: 975752877179838522
+    second: tuliluffy_roja_baile_4x3_7
+  - first:
+      213: 8965650871911917359
+    second: tuliluffy_roja_baile_4x3_8
+  - first:
+      213: -5751420458729438520
+    second: tuliluffy_roja_baile_4x3_9
+  - first:
+      213: 6938073760942758026
+    second: tuliluffy_roja_baile_4x3_10
+  - first:
+      213: 2503839285770699879
+    second: tuliluffy_roja_baile_4x3_11
+  - first:
+      213: 1269233105475120454
+    second: tuliluffy_roja_baile_4x3_12
+  - first:
+      213: 7238902831003884433
+    second: tuliluffy_roja_baile_4x3_13
+  - first:
+      213: 5140978877094922473
+    second: tuliluffy_roja_baile_4x3_14
+  - first:
+      213: 6888369036105136105
+    second: tuliluffy_roja_baile_4x3_15
+  - first:
+      213: 2143842345324947081
+    second: tuliluffy_roja_baile_4x3_16
+  - first:
+      213: -6672322916189994797
+    second: tuliluffy_roja_baile_4x3_17
+  - first:
+      213: -8590405484698470493
+    second: tuliluffy_roja_baile_4x3_18
+  - first:
+      213: 4385144179820269454
+    second: tuliluffy_roja_baile_4x3_19
+  - first:
+      213: -766694489398962435
+    second: tuliluffy_roja_baile_4x3_20
+  - first:
+      213: 660834848610136440
+    second: tuliluffy_roja_baile_4x3_21
+  - first:
+      213: -5688614516127031416
+    second: tuliluffy_roja_baile_4x3_22
+  - first:
+      213: 8990912620323482339
+    second: tuliluffy_roja_baile_4x3_23
+  - first:
+      213: -1205622455055702124
+    second: tuliluffy_roja_baile_4x3_24
+  - first:
+      213: -6840051418367968449
+    second: tuliluffy_roja_baile_4x3_25
+  - first:
+      213: 8901006304586953719
+    second: tuliluffy_roja_baile_4x3_26
+  - first:
+      213: 5047494170467217462
+    second: tuliluffy_roja_baile_4x3_27
+  - first:
+      213: -5567691644248626182
+    second: tuliluffy_roja_baile_4x3_28
+  - first:
+      213: 1260066218443545612
+    second: tuliluffy_roja_baile_4x3_29
+  - first:
+      213: 2889470698467814054
+    second: tuliluffy_roja_baile_4x3_30
+  - first:
+      213: 5067214657505019127
+    second: tuliluffy_roja_baile_4x3_31
+  - first:
+      213: -7964455916266647774
+    second: tuliluffy_roja_baile_4x3_32
+  - first:
+      213: -4172615803768809618
+    second: tuliluffy_roja_baile_4x3_33
+  - first:
+      213: 1837978815801063855
+    second: tuliluffy_roja_baile_4x3_34
+  - first:
+      213: 885796125381745852
+    second: tuliluffy_roja_baile_4x3_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 541
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39011aa0ec612db90800000000000000
+      internalID: -7218682178524082029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 392
+        width: 88
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b345295d6635230800000000000000
+      internalID: 3626355192432442258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 549
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebee41a9b95abd820800000000000000
+      internalID: 2944128869140328126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 539
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9648e4495b7ab3f70800000000000000
+      internalID: 9168105864761869417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 392
+        width: 88
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ceadab5395f62f40800000000000000
+      internalID: 5703515991358418631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 551
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f83ced6ac85e8a0c0800000000000000
+      internalID: -4564145830082198641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 538
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454f5059b96e6d280800000000000000
+      internalID: -9018767647868324780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 392
+        width: 86
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30aed072129a8d00800000000000000
+      internalID: 975752877179838522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 552
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f272b7847f36c6c70800000000000000
+      internalID: 8965650871911917359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 538
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2848ba099de20b0800000000000000
+      internalID: -5751420458729438520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 392
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88937a735df84060800000000000000
+      internalID: 6938073760942758026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 552
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764c703809c6fb220800000000000000
+      internalID: 2503839285770699879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 347
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64da205e8c83d9110800000000000000
+      internalID: 1269233105475120454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 200
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19b5e8d75cfb57460800000000000000
+      internalID: 7238902831003884433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 359
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e88707fc0d685740800000000000000
+      internalID: 5140978877094922473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 348
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7b8d66427689f50800000000000000
+      internalID: 6888369036105136105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 200
+        width: 82
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986a887214570cd10800000000000000
+      internalID: 2143842345324947081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 358
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d00cc1c8a52763a0800000000000000
+      internalID: -6672322916189994797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 350
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7faffb9bfb8c880800000000000000
+      internalID: -8590405484698470493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 200
+        width: 82
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f0f07e5692bdc30800000000000000
+      internalID: 4385144179820269454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 356
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6102c8c672c55f0800000000000000
+      internalID: -766694489398962435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 351
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8713b962bc1cb2900800000000000000
+      internalID: 660834848610136440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 200
+        width: 83
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f1e16bc3bfd01b0800000000000000
+      internalID: -5688614516127031416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 355
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea25fc646326cc70800000000000000
+      internalID: 8990912620323482339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 160
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497ab29c3c4c44fe0800000000000000
+      internalID: -1205622455055702124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 8
+        width: 85
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b35c2a9714311a0800000000000000
+      internalID: -6840051418367968449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 162
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3fa60131ab68b70800000000000000
+      internalID: 8901006304586953719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 160
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 630bd8c843d4c0640800000000000000
+      internalID: 5047494170467217462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 8
+        width: 86
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb66adc2f59bb2b0800000000000000
+      internalID: -5567691644248626182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 162
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c1ccfac87ac7110800000000000000
+      internalID: 1260066218443545612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 159
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aae21b8a46791820800000000000000
+      internalID: 2889470698467814054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_31
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 8
+        width: 87
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f44d3d32ec525640800000000000000
+      internalID: 5067214657505019127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_32
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 163
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f0ba9aa81987190800000000000000
+      internalID: -7964455916266647774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_33
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 157
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67dd20b804e716c0800000000000000
+      internalID: -4172615803768809618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_34
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 8
+        width: 88
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9f384beffc18910800000000000000
+      internalID: 1837978815801063855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_roja_baile_4x3_35
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 165
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbcdbc402eafa4c00800000000000000
+      internalID: 885796125381745852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

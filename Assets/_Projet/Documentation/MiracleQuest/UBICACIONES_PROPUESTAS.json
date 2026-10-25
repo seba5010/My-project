@@ -1,0 +1,10 @@
+{
+  "coordinateAuthority": "VicunaWorldCoordinateSystem",
+  "coordinateSpace": "plaza relative prototype local coordinates - NOT confirmed scene coordinates",
+  "scene": "02_Restaurant_Plaza or playable 02_Restaurant scene; determine actual active scene and spawn conditions during integration",
+  "locations": [
+    {"fragmentID":"nico_frag_rojo","pointName":"Jardin_Norponiente","approxLocalXY":[-30,18],"worldObject":"escondite_rojo_cerrado.png","description":"Caja exclusiva de mision entre senderos del sector norponiente, orientada hacia Torre Bauer; no alterar Torre Bauer ni su collider","status":"PROTOTIPO_SIN_VERIFICAR"},
+    {"fragmentID":"nico_frag_verde","pointName":"Jardineras_Oriente","approxLocalXY":[27,10],"worldObject":"escondite_verde_cerrado.png","description":"Maceta exclusiva de mision junto a senderos publicos / puestos de feria; evitar bloqueo de comerciantes y salida de clientes","status":"PROTOTIPO_SIN_VERIFICAR"},
+    {"fragmentID":"nico_frag_azul","pointName":"Jardin_Central","approxLocalXY":[6,-6],"worldObject":"escondite_azul_cerrado.png","description":"Cofre de mision en interior transitable de la plaza; nunca dentro del memorial protegido, pileta o agua","status":"PROTOTIPO_SIN_VERIFICAR"}
+  ]
+}

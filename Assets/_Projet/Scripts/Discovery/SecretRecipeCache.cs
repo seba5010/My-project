@@ -51,6 +51,7 @@ namespace VillaDelChef.Discovery
             if (!service.CollectFragment(clue.recipeID, clue.fragmentID))
             { Feedback("No se pudo recoger esta hoja; revisa la receta y la partida."); return; }
             Feedback(string.IsNullOrEmpty(clue.discoveredText) ? "¡Fragmento obtenido!" : clue.discoveredText);
+            VillaDelChef.Managers.ContextualTutorialManager.Instance?.TriggerDiscoveryTutorial();
             ApplyCollectedState();
         }
         private bool WithinRange()

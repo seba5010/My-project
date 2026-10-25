@@ -1,0 +1,933 @@
+fileFormatVersion: 2
+guid: eaf3edd16e6555141a83f244adf4b085
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8231922261247165432
+    second: tuliluffy_terracota_viento_4x3_0
+  - first:
+      213: -3973244488045100395
+    second: tuliluffy_terracota_viento_4x3_1
+  - first:
+      213: -4248227173551271365
+    second: tuliluffy_terracota_viento_4x3_2
+  - first:
+      213: -2085976968909992985
+    second: tuliluffy_terracota_viento_4x3_3
+  - first:
+      213: 8725496578807150836
+    second: tuliluffy_terracota_viento_4x3_4
+  - first:
+      213: -4774156591835388590
+    second: tuliluffy_terracota_viento_4x3_5
+  - first:
+      213: -8769968393820450087
+    second: tuliluffy_terracota_viento_4x3_6
+  - first:
+      213: -2654601340742540183
+    second: tuliluffy_terracota_viento_4x3_7
+  - first:
+      213: -2073446562665836265
+    second: tuliluffy_terracota_viento_4x3_8
+  - first:
+      213: -2400806427493828445
+    second: tuliluffy_terracota_viento_4x3_9
+  - first:
+      213: 5528239342241998691
+    second: tuliluffy_terracota_viento_4x3_10
+  - first:
+      213: 4746821794831327697
+    second: tuliluffy_terracota_viento_4x3_11
+  - first:
+      213: 6875382521709189657
+    second: tuliluffy_terracota_viento_4x3_12
+  - first:
+      213: -5567698806181619728
+    second: tuliluffy_terracota_viento_4x3_13
+  - first:
+      213: 1464204835852193768
+    second: tuliluffy_terracota_viento_4x3_14
+  - first:
+      213: -6676000721695471731
+    second: tuliluffy_terracota_viento_4x3_15
+  - first:
+      213: 9138047667313517582
+    second: tuliluffy_terracota_viento_4x3_16
+  - first:
+      213: -4908637822765668995
+    second: tuliluffy_terracota_viento_4x3_17
+  - first:
+      213: 7015778168735279870
+    second: tuliluffy_terracota_viento_4x3_18
+  - first:
+      213: 6433477444834494583
+    second: tuliluffy_terracota_viento_4x3_19
+  - first:
+      213: 8078701983734699507
+    second: tuliluffy_terracota_viento_4x3_20
+  - first:
+      213: -2934694046857473269
+    second: tuliluffy_terracota_viento_4x3_21
+  - first:
+      213: -3736152722732238840
+    second: tuliluffy_terracota_viento_4x3_22
+  - first:
+      213: -5469489769407958596
+    second: tuliluffy_terracota_viento_4x3_23
+  - first:
+      213: -366459734025985014
+    second: tuliluffy_terracota_viento_4x3_24
+  - first:
+      213: 3372134346966453486
+    second: tuliluffy_terracota_viento_4x3_25
+  - first:
+      213: 7941297212432458479
+    second: tuliluffy_terracota_viento_4x3_26
+  - first:
+      213: 3734550579869623965
+    second: tuliluffy_terracota_viento_4x3_27
+  - first:
+      213: 6196809683818428829
+    second: tuliluffy_terracota_viento_4x3_28
+  - first:
+      213: -2867076102404706374
+    second: tuliluffy_terracota_viento_4x3_29
+  - first:
+      213: -495369220341782175
+    second: tuliluffy_terracota_viento_4x3_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 392
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f384489ea9ad3270800000000000000
+      internalID: 8231922261247165432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 550
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5920b4470333cd8c0800000000000000
+      internalID: -3973244488045100395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_2
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 392
+        width: 90
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32905bc4e34b05c0800000000000000
+      internalID: -4248227173551271365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_3
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 552
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb497eaffe1d03e0800000000000000
+      internalID: -2085976968909992985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 392
+        width: 96
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8bfa4a8e0371970800000000000000
+      internalID: 8725496578807150836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_5
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 550
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255ef81dfd9cebdb0800000000000000
+      internalID: -4774156591835388590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 392
+        width: 93
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2ddea0630da4680800000000000000
+      internalID: -8769968393820450087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_7
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 532
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964e3c03526f82bd0800000000000000
+      internalID: -2654601340742540183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_8
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 534
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7115c8b3653a933e0800000000000000
+      internalID: -2073446562665836265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_9
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 514
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a871c2364f9eaed0800000000000000
+      internalID: -2400806427493828445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_10
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 360
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3676ca3546048bc40800000000000000
+      internalID: 5528239342241998691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_11
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 200
+        width: 90
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1e00dc54910e140800000000000000
+      internalID: 4746821794831327697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_12
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 358
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ad765e9f34a6f50800000000000000
+      internalID: 6875382521709189657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 200
+        width: 94
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f79d294f6f8bb2b0800000000000000
+      internalID: -5567698806181619728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_14
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 360
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef016f5a86e15410800000000000000
+      internalID: 1464204835852193768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_15
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 200
+        width: 93
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87071fe6b41a53a0800000000000000
+      internalID: -6676000721695471731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_16
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 358
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e042fce10fdd0de70800000000000000
+      internalID: 9138047667313517582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_17
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 200
+        width: 89
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75610348e301ebb0800000000000000
+      internalID: -4908637822765668995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 340
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa2862c21d0d5160800000000000000
+      internalID: 7015778168735279870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_19
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 342
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77809d966ad484950800000000000000
+      internalID: 6433477444834494583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 324
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f510c2c6a05d1070800000000000000
+      internalID: 8078701983734699507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_21
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 322
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b035b94205fd547d0800000000000000
+      internalID: -2934694046857473269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_22
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 168
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808bfe6c4e4862cc0800000000000000
+      internalID: -3736152722732238840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_23
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 8
+        width: 85
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb13ec788087814b0800000000000000
+      internalID: -5469489769407958596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_24
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 8
+        width: 94
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04a5e040d21aeaf0800000000000000
+      internalID: -366459734025985014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_25
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 168
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec44dd725a3cce20800000000000000
+      internalID: 3372134346966453486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_26
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 8
+        width: 90
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe226da6db7253e60800000000000000
+      internalID: 7941297212432458479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_27
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 8
+        width: 84
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96abd447f9c3d330800000000000000
+      internalID: 3734550579869623965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_28
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 148
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99b2b8439d7ff550800000000000000
+      internalID: 6196809683818428829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_29
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 130
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfe72ca9791638d0800000000000000
+      internalID: -2867076102404706374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tuliluffy_terracota_viento_4x3_30
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 132
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169add491581029f0800000000000000
+      internalID: -495369220341782175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -76,7 +76,11 @@ RAW_LAYOUTS = {
 # exact vertical stride. Most can be split at per-column alpha valleys. A few
 # densely packed exports have overlapping row extents and require a seeded
 # foreground partition instead of any rectangular row crop.
-OVERLAPPING_LAYOUTS = set()
+OVERLAPPING_LAYOUTS = {
+    # The poses touch or overlap vertically; rectangular/valley crops leave
+    # the neighbouring shoes, hair or entire head inside the wrong frame.
+    ("mauricio", "rnormal"),
+}
 SEGMENTED_LAYOUTS = {
     ("erin", "rnchef"),
     ("jorge", "rbchef"),
@@ -124,26 +128,66 @@ DERIVED_CHEF_OUTFITS = {
         for character_id in ("camilo", "millaray", "nico", "nikol", "rafa", "seba", "sebas", "tori")
     },
     ("diego_serena", "rbchef"): ("rnchef", "white"),
+    ("erin", "rbchef"): ("rnormal", "white"),
     ("mario", "rnchef"): ("rnormal", "black"),
     ("mario", "rbchef"): ("rnchef", "white"),
     ("maty_hermano", "rnchef"): ("rnormal", "black"),
     ("maty_hermano", "rbchef"): ("rnchef", "white"),
 }
 
-# Erin's white source contains excellent locomotion but no action rows. Keep
-# those eight source states and transfer only the absent actions from his real
-# black-chef sheet; chef-to-chef conversion preserves sleeve/coat anatomy.
 DERIVED_ACTION_STATES = {
     # The packed black atlas splits heads and torsos across neighbouring cells
     # in its locomotion rows. Rebuild only those eight states from Erin's own
     # complete normal atlas, preserving identity and motion while transferring
     # the black chef uniform.
     ("erin", "rnchef"): ("rnormal", "black", tuple(range(0, 8))),
-    ("erin", "rbchef"): ("rnchef", "white", tuple(range(8, 16))),
     # The packed legacy white sheet mixes neighbouring heads into its last
-    # rows. Jorge's reviewed black-chef actions are complete and keep his
-    # exact identity, anatomy and timing; only the coat palette is transferred.
-    ("jorge", "rbchef"): ("rnchef", "white", tuple(range(12, 16))),
+    # rows. Jorge's complete normal actions keep his exact identity and props;
+    # only the chef palette is transferred.
+    ("jorge", "rbchef"): ("rnormal", "white", tuple(range(12, 16))),
+}
+
+LONG_HAIR_UNIFORM_PROTECTION = {"andrea", "dana", "millaray", "nikol"}
+
+# Several compact chef atlases contain valid side-walk cycles but label those
+# same moving drawings as side idles.  Repeating a neutral frame from the
+# matching chef walk preserves the real uniform (and avoids importing casual
+# backpacks/hair accessories) while restoring the intended static silhouette.
+COMPACT_CHEF_IDLE_REPAIRS = {
+    ("andrea", "rbchef"),
+    ("andres_arica", "rnchef"),
+    ("andres_arica", "rbchef"),
+    ("bastian", "rnchef"),
+    ("bastian", "rbchef"),
+    ("belial", "rnchef"),
+    ("benja_bacaba", "rnchef"),
+    ("benja_bacaba", "rbchef"),
+    ("carlos", "rnchef"),
+    ("carlos", "rbchef"),
+    ("dana", "rnchef"),
+    ("dana", "rbchef"),
+}
+
+# Some compact atlases omit one directional walk.  The casual sheet supplies
+# a correct leg cycle, but its upper body may include a backpack or hoodie.
+# Keep only those moving legs and combine them with the matching chef idle
+# torso so no casual accessory leaks into the reconstructed uniform.
+CHEF_WALK_TORSO_REPAIRS = {
+    ("andrea", "rbchef"): {3: 2},
+    ("andres_arica", "rnchef"): {3: 2},
+    ("andres_arica", "rbchef"): {3: 2},
+    ("bastian", "rnchef"): {3: 2},
+    ("bastian", "rbchef"): {3: 2},
+    ("belial", "rnchef"): {3: 2},
+    ("benja_bacaba", "rnchef"): {1: 0},
+    ("benja_bacaba", "rbchef"): {1: 0},
+    ("carlos", "rnchef"): {3: 2},
+    ("carlos", "rbchef"): {3: 2},
+}
+
+LONG_HAIR_BACK_WALK_REPAIRS = {
+    ("dana", "rnchef"): {3: (2, 5)},
+    ("dana", "rbchef"): {3: (2, 5)},
 }
 
 # Source rows that are semantically wrong or incomplete are replaced only for
@@ -153,30 +197,44 @@ SEMANTIC_STATE_REPAIRS = {
     # The black atlas repeats a second thinking row where pickup should be.
     # The same identity's normal sheet has the complete crouch and box pose.
     ("juan", "rnchef"): {13: ("rnormal", "black"), 15: ("rnormal", "black")},
-    ("duvan", "rbchef"): {14: ("rnchef", "white")},
+    ("duvan", "rbchef"): {14: ("rnormal", "white")},
     ("erin", "rnchef"): {14: ("rnormal", "black")},
     ("erin", "rbchef"): {14: ("rnormal", "white")},
+    ("andrea", "rbchef"): {3: ("rnchef", "white")},
+    ("andres_arica", "rnchef"): {3: ("rnormal", "black")},
     ("andres_arica", "rbchef"): {
+        3: ("rnchef", "white"),
         9: ("rnchef", "white"),
         10: ("rnchef", "white"),
         11: ("rnchef", "white"),
     },
+    ("bastian", "rnchef"): {3: ("rnormal", "black")},
     ("bastian", "rbchef"): {
+        3: ("rnchef", "white"),
         10: ("rnchef", "white"),
         11: ("rnchef", "white"),
     },
+    ("belial", "rnchef"): {3: ("rnormal", "black")},
     ("benja_bacaba", "rnchef"): {
-        state: ("rnormal", "black") for state in range(8, 12)
+        state: ("rnormal", "black") for state in (1, 8, 9, 10, 11, 14)
     },
     ("benja_bacaba", "rbchef"): {
-        state: ("rnormal", "white") for state in range(8, 12)
+        state: ("rnormal", "white") for state in (1, 8, 9, 10, 11, 14)
     },
+    ("carlos", "rnchef"): {3: ("rnormal", "black")},
     ("carlos", "rbchef"): {
+        3: ("rnchef", "white"),
         10: ("rnchef", "white"),
         11: ("rnchef", "white"),
     },
-    ("dana", "rnchef"): {9: ("rnormal", "black")},
-    ("dana", "rbchef"): {9: ("rnormal", "white")},
+    ("dana", "rnchef"): {
+        3: ("rnormal", "black"),
+        9: ("rnormal", "black"),
+    },
+    ("dana", "rbchef"): {
+        3: ("rnchef", "white"),
+        9: ("rnormal", "white"),
+    },
     ("diego_vallenar", "rbchef"): {
         10: ("rnchef", "white"),
         11: ("rnchef", "white"),
@@ -929,6 +987,13 @@ def normalize_frames(frames, character_id: str, outfit: str, allow_recompose: bo
         normalized[6 * 4:7 * 4] = [mirror(frame) for frame in normalized[4 * 4:5 * 4]]
         normalized[9 * 4 + 3] = normalized[9 * 4 + 2].copy()
     if (character_id, outfit) == ("mauricio", "rnormal"):
+        # The source's previous-row shoes are painted over the crown in all
+        # four WalkDown cells. Replace only that contaminated head window with
+        # Mauricio's matching clean idle head; the walking body remains intact.
+        normalized[1 * 4:2 * 4] = [
+            replace_identity_head(normalized[1 * 4 + offset], normalized[offset])
+            for offset in range(4)
+        ]
         # The last two carry/celebrate cells contain fragments from the next
         # packed row.  Preserve motion using the two intact drawings.
         normalized[14 * 4 + 2] = normalized[14 * 4].copy()
@@ -965,6 +1030,10 @@ def normalize_frames(frames, character_id: str, outfit: str, allow_recompose: bo
         # A 0-1-2-1 cadence keeps the intended contemplative loop intact.
         normalized[12 * 4 + 3] = normalized[12 * 4 + 1].copy()
         normalized[14 * 4 + 2] = normalized[14 * 4 + 1].copy()
+    if (character_id, outfit) == ("benja_bacaba", "rnormal"):
+        # The fourth carry source cell is actually a cheer pose and drops the
+        # plate. Preserve a four-frame food-carry cycle with the adjacent pose.
+        normalized[14 * 4 + 3] = normalized[14 * 4 + 2].copy()
     return normalized, partial_indices
 
 
@@ -1053,7 +1122,7 @@ def is_skin(rgb):
     )
 
 
-def derive_uniform(frames, style: str):
+def derive_uniform(frames, style: str, character_id: str | None = None):
     """Transfer a chef palette onto a clean same-identity canonical sheet."""
     idle = frames[0]
     bbox = alpha_bbox(idle)
@@ -1077,6 +1146,62 @@ def derive_uniform(frames, style: str):
     palette = [color for color, count in counts.most_common(14) if count >= common_floor]
     if not palette:
         palette = [(48, 48, 48)]
+
+    # Long hair must remain in front of the coat. Learn its own palette from
+    # the reviewed back idle, where the central mass is hair rather than face,
+    # and restore those pixels after garment recolouring. This avoids the
+    # white rectangular patches previously painted across Millaray/Nikol hair.
+    hair_palette = []
+    if character_id in LONG_HAIR_UNIFORM_PROTECTION:
+        hair_source = frames[8]
+        hair_bbox = alpha_bbox(hair_source)
+        if hair_bbox is not None:
+            hx0, hy0, hx1, hy1 = hair_bbox
+            hw, hh = hx1 - hx0, hy1 - hy0
+            hair_counts = Counter()
+            hair_pixels = hair_source.load()
+            for hy in range(hy0 + round(hh * 0.25), hy0 + round(hh * 0.72)):
+                for hx in range(hx0 + round(hw * 0.18), hx0 + round(hw * 0.82)):
+                    hr, hg, hb, ha = hair_pixels[hx, hy]
+                    if ha < 32 or is_skin((hr, hg, hb)):
+                        continue
+                    # Reject blue/teal garments and Nikol's cap; retain brown,
+                    # black and purple hair plus their antialiased edge tones.
+                    if hr * 4 < hb * 3 or hr * 4 < hg * 3:
+                        continue
+                    hair_counts[(hr // 8 * 8, hg // 8 * 8, hb // 8 * 8)] += 1
+            hair_palette = [color for color, count in hair_counts.most_common(64) if count >= 2]
+
+    if hair_palette:
+        # Relearn the garment from a wider torso sample after excluding the
+        # hair palette. The previous top-14 sample was dominated by long hair,
+        # leaving Nikol's blue/teal jacket as noisy holes in the white coat.
+        garment_samples = []
+        for gy in range(y0 + round(height * 0.40), y0 + round(height * 0.80)):
+            for gx in range(x0 + round(width * 0.10), x0 + round(width * 0.90)):
+                gr, gg, gb, ga = idle_pixels[gx, gy]
+                if ga < 32 or is_skin((gr, gg, gb)):
+                    continue
+                quantized = (gr // 8 * 8, gg // 8 * 8, gb // 8 * 8)
+                hair_distance = min(
+                    (quantized[0] - hr) ** 2
+                    + (quantized[1] - hg) ** 2
+                    + (quantized[2] - hb) ** 2
+                    for hr, hg, hb in hair_palette
+                )
+                if hair_distance > 12 * 12:
+                    garment_samples.append((gr, gg, gb))
+        garment_counts = Counter(
+            (r // 8 * 8, g // 8 * 8, b // 8 * 8)
+            for r, g, b in garment_samples
+        )
+        garment_floor = max(2, round(max(garment_counts.values(), default=0) * 0.02))
+        learned_garment = [
+            color for color, count in garment_counts.most_common(40)
+            if count >= garment_floor
+        ]
+        if learned_garment:
+            palette = learned_garment
 
     result = []
     front_states = {0, 1, 8, 12, 13, 14, 15}
@@ -1201,6 +1326,23 @@ def derive_uniform(frames, style: str):
                         offset = button_y * target.width + button_x
                         if changed[offset]:
                             pixels[button_x, button_y] = trim_color
+
+        if hair_palette:
+            original = source.load()
+            hair_bottom = min(target.height, fy0 + round(fh * 0.82))
+            for y in range(fy0, hair_bottom):
+                for x in range(fx0, fx1):
+                    red, green, blue, alpha = original[x, y]
+                    if alpha < 32 or is_skin((red, green, blue)):
+                        continue
+                    quantized = (red // 8 * 8, green // 8 * 8, blue // 8 * 8)
+                    if min(
+                        (quantized[0] - hr) ** 2
+                        + (quantized[1] - hg) ** 2
+                        + (quantized[2] - hb) ** 2
+                        for hr, hg, hb in hair_palette
+                    ) <= 12 * 12:
+                        pixels[x, y] = original[x, y]
         result.append(target)
     return result
 
@@ -1214,7 +1356,7 @@ def apply_semantic_state_repairs(character_id: str, outfit: str, frames):
             source_path = GENERATED / character_id / f"movimientos_{source_outfit}_reconstructed.png"
             if not source_path.exists():
                 raise FileNotFoundError(f"Semantic repair source missing: {source_path}")
-            cache[key] = derive_uniform(load_canonical_sheet(source_path), style)
+            cache[key] = derive_uniform(load_canonical_sheet(source_path), style, character_id)
         frames[state * 4:(state + 1) * 4] = [frame.copy() for frame in cache[key][state * 4:(state + 1) * 4]]
     if (character_id, outfit) == ("juan", "rnchef"):
         # The first pickup key is the anticipation pose. Keep Juan's genuine
@@ -1222,6 +1364,105 @@ def apply_semantic_state_repairs(character_id: str, outfit: str, frames):
         frames[13 * 4] = normalize_full(
             frames[0], target_height=CANONICAL_HEIGHTS[13][0]
         )
+    return frames
+
+
+def apply_compact_chef_idle_repairs(character_id: str, outfit: str, frames):
+    """Build static side idles from that same chef outfit's intact walk art."""
+    if (character_id, outfit) not in COMPACT_CHEF_IDLE_REPAIRS:
+        return frames
+    for idle_state, walk_state in ((4, 5), (6, 7)):
+        # Frame zero is the least displaced drawing in these reviewed cycles.
+        neutral = frames[walk_state * 4].copy()
+        frames[idle_state * 4:(idle_state + 1) * 4] = [
+            normalize_full(neutral, target_height=CANONICAL_HEIGHTS[idle_state][offset])
+            for offset in range(4)
+        ]
+    return frames
+
+
+def apply_chef_walk_torso_repairs(character_id: str, outfit: str, frames):
+    """Join a correct walk leg cycle to the target chef outfit's own torso."""
+    repairs = CHEF_WALK_TORSO_REPAIRS.get((character_id, outfit), {})
+    for walk_state, idle_state in repairs.items():
+        rebuilt = []
+        for offset in range(4):
+            target_height = CANONICAL_HEIGHTS[walk_state][offset]
+            walk = normalize_full(frames[walk_state * 4 + offset], target_height)
+            torso = normalize_full(frames[idle_state * 4 + offset], target_height)
+            top = FLOOR_EXCLUSIVE - target_height
+            # The lower 28% contains the hip/leg cadence. Everything above it
+            # remains the reviewed chef torso, hair and head for this view.
+            seam_y = top + round(target_height * 0.72)
+            frame = empty_frame()
+            frame.alpha_composite(torso.crop((0, 0, CELL, seam_y)), (0, 0))
+            frame.alpha_composite(walk.crop((0, seam_y, CELL, CELL)), (0, seam_y))
+            rebuilt.append(frame)
+        frames[walk_state * 4:(walk_state + 1) * 4] = rebuilt
+    return frames
+
+
+def apply_long_hair_back_walk_repairs(character_id: str, outfit: str, frames):
+    """Preserve long back hair while restoring chef clothing and moving feet."""
+    repairs = LONG_HAIR_BACK_WALK_REPAIRS.get((character_id, outfit), {})
+    for walk_state, (idle_state, side_walk_state) in repairs.items():
+        hair_reference = frames[idle_state * 4]
+        hair_bbox = alpha_bbox(hair_reference)
+        if hair_bbox is None:
+            continue
+        hx0, hy0, hx1, hy1 = hair_bbox
+        hw, hh = hx1 - hx0, hy1 - hy0
+        hair_counts = Counter()
+        ref_pixels = hair_reference.load()
+        for y in range(hy0 + round(hh * 0.14), hy0 + round(hh * 0.72)):
+            for x in range(hx0 + round(hw * 0.18), hx0 + round(hw * 0.82)):
+                red, green, blue, alpha = ref_pixels[x, y]
+                if alpha < 32 or is_skin((red, green, blue)):
+                    continue
+                # Brown hair is red-dominant; neutral black chef fabric is not.
+                if red < 24 or red < green * 1.08 or red < blue * 1.12:
+                    continue
+                hair_counts[(red // 8 * 8, green // 8 * 8, blue // 8 * 8)] += 1
+        hair_palette = [color for color, count in hair_counts.most_common(64) if count >= 2]
+        if not hair_palette:
+            continue
+
+        rebuilt = []
+        for offset in range(4):
+            target_height = CANONICAL_HEIGHTS[walk_state][offset]
+            base = normalize_full(frames[idle_state * 4 + offset], target_height)
+            moving_hair = normalize_full(frames[walk_state * 4 + offset], target_height)
+            moving_feet = normalize_full(frames[side_walk_state * 4 + offset], target_height)
+            top = FLOOR_EXCLUSIVE - target_height
+            feet_seam = top + round(target_height * 0.82)
+            frame = empty_frame()
+            frame.alpha_composite(base.crop((0, 0, CELL, feet_seam)), (0, 0))
+            frame.alpha_composite(moving_feet.crop((0, feet_seam, CELL, CELL)), (0, feet_seam))
+
+            source_pixels = moving_hair.load()
+            target_pixels = frame.load()
+            hair_bottom = min(CELL, top + round(target_height * 0.84))
+            for y in range(top, hair_bottom):
+                for x in range(CELL):
+                    red, green, blue, alpha = source_pixels[x, y]
+                    if alpha < 32 or is_skin((red, green, blue)):
+                        continue
+                    # Only copy confidently brown hair. Neutral dark jacket
+                    # seams can share an antialias shade with the hair palette
+                    # and previously produced a black/white lattice on Dana's
+                    # white coat when viewed from behind.
+                    if red < green * 1.30 or green < blue * 0.92:
+                        continue
+                    quantized = (red // 8 * 8, green // 8 * 8, blue // 8 * 8)
+                    if min(
+                        (quantized[0] - hr) ** 2
+                        + (quantized[1] - hg) ** 2
+                        + (quantized[2] - hb) ** 2
+                        for hr, hg, hb in hair_palette
+                    ) <= 12 * 12:
+                        target_pixels[x, y] = (red, green, blue, alpha)
+            rebuilt.append(frame)
+        frames[walk_state * 4:(walk_state + 1) * 4] = rebuilt
     return frames
 
 
@@ -1341,6 +1582,27 @@ def transplant_identity_head(body: Image.Image, identity: Image.Image):
     # head window during celebration.
     paste_x = round(body_face[0] - (identity_face[0] - ix0))
     result.alpha_composite(source, (paste_x, by0))
+    return result
+
+
+def replace_identity_head(body: Image.Image, identity: Image.Image):
+    """Replace a contaminated head while preserving the active lower body."""
+    body_geometry = head_geometry(body)
+    identity_geometry = head_geometry(identity)
+    if body_geometry is None or identity_geometry is None:
+        return body.copy()
+    body_region, body_face = body_geometry
+    identity_region, identity_face = identity_geometry
+    bx0, by0, bx1, by1 = body_region
+    ix0, iy0, ix1, iy1 = identity_region
+    body_bottom = min(by1, round(body_face[1] + 18))
+    identity_bottom = min(iy1, round(identity_face[1] + 18))
+    result = body.copy()
+    result.paste((0, 0, 0, 0), (max(0, bx0 - 3), by0, min(body.width, bx1 + 3), body_bottom))
+    source = identity.crop((ix0, iy0, ix1, identity_bottom))
+    paste_x = round(body_face[0] - (identity_face[0] - ix0))
+    paste_y = round(body_face[1] - (identity_face[1] - iy0))
+    result.alpha_composite(source, (paste_x, paste_y))
     return result
 
 
@@ -1650,7 +1912,7 @@ def main():
                 clean_source = GENERATED / character_id / f"movimientos_{source_outfit}_reconstructed.png"
                 if not clean_source.exists():
                     raise FileNotFoundError(f"Derived outfit source missing: {clean_source}")
-                normalized = derive_uniform(load_canonical_sheet(clean_source), style)
+                normalized = derive_uniform(load_canonical_sheet(clean_source), style, character_id)
                 partials = []
                 fallbacks = []
                 notes.append(f"same_identity_uniform_transfer_from_{source_outfit}")
@@ -1660,7 +1922,7 @@ def main():
                 clean_source = GENERATED / character_id / f"movimientos_{source_outfit}_reconstructed.png"
                 if not clean_source.exists():
                     raise FileNotFoundError(f"Derived action source missing: {clean_source}")
-                derived_frames = derive_uniform(load_canonical_sheet(clean_source), style)
+                derived_frames = derive_uniform(load_canonical_sheet(clean_source), style, character_id)
                 for state in states:
                     normalized[state * 4:(state + 1) * 4] = [
                         frame.copy() for frame in derived_frames[state * 4:(state + 1) * 4]
@@ -1669,6 +1931,15 @@ def main():
             normalized = apply_semantic_state_repairs(character_id, outfit, normalized)
             if (character_id, outfit) in SEMANTIC_STATE_REPAIRS:
                 notes.append("same_identity_semantic_state_repairs")
+            normalized = apply_chef_walk_torso_repairs(character_id, outfit, normalized)
+            if (character_id, outfit) in CHEF_WALK_TORSO_REPAIRS:
+                notes.append("same_identity_walk_legs_with_same_outfit_chef_torso")
+            normalized = apply_long_hair_back_walk_repairs(character_id, outfit, normalized)
+            if (character_id, outfit) in LONG_HAIR_BACK_WALK_REPAIRS:
+                notes.append("same_identity_long_hair_over_same_outfit_back_walk")
+            normalized = apply_compact_chef_idle_repairs(character_id, outfit, normalized)
+            if (character_id, outfit) in COMPACT_CHEF_IDLE_REPAIRS:
+                notes.append("same_outfit_static_side_idles_from_reviewed_walk_art")
             normalized = apply_template_state_repairs(character_id, outfit, normalized)
             if (character_id, outfit) in TEMPLATE_STATE_REPAIRS:
                 notes.append("missing_action_states_from_nearest_reviewed_body_template")

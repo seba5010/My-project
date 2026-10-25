@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6af216b743840d4f9c0b491c9ca90f5, type: 3}
+  m_Name: decor_tuliluffy_madera
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.FurnitureSO
+  furnitureID: decor_tuliluffy_madera
+  furnitureName: Tuliluffy madera
+  category: 6
+  shopIcon: {fileID: 21300000, guid: 73f58f3f9e547d1439c6b8fa1514eb86, type: 3}
+  prefab: {fileID: 5084332259307769485, guid: f393b06daed7a924290604ce77718faa, type: 3}
+  useExplicitCraftStation: 0
+  craftStationType: 0
+  useExplicitCookingStation: 0
+  cookingStationType: 0
+  requiresWorkSurface: 0
+  workSurfaceSlots: 0
+  kitchenUtility: 
+  allowedZones: 
+  useKitchenModules: 0
+  kitchenModuleWidth: 0
+  kitchenModuleDepth: 1
+  sizeX: 1
+  sizeY: 1
+  maxDinersCapacity: 4
+  spriteFront: {fileID: 21300000, guid: 73f58f3f9e547d1439c6b8fa1514eb86, type: 3}
+  spriteBack: {fileID: 0}
+  spriteSideRight: {fileID: 0}
+  spriteSideLeft: {fileID: 0}
+  cost: 490
+  sellPrice: 245
+  unlockLevel: 10
+  comfortRating: 2
+  description: Maceta decorativa de Tuliluffy. Se balancea suavemente al pasar el tiempo.

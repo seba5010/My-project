@@ -17,6 +17,7 @@ from PIL import Image
 
 PROJECT = Path(__file__).resolve().parents[6]
 GENERATED = PROJECT / "Assets/_Projet/Generated/CharacterSprites"
+REPORT_DIR = PROJECT / "Assets/_Projet/Documentation/QA/Characters/Codex/20261025"
 CELL = 128
 FLOOR_EXCLUSIVE = 122
 SAFE_MARGIN = 4
@@ -168,6 +169,13 @@ def main() -> int:
             reasons["outfit_scale_spread"] += 1
 
     summary = {
+        "verdict": "FAIL" if failures else "PASS",
+        "contract": {
+            "cellPixels": CELL,
+            "floorExclusiveY": FLOOR_EXCLUSIVE,
+            "safeMarginPixels": SAFE_MARGIN,
+            "heightTolerancePixels": HEIGHT_TOLERANCE,
+        },
         "characters": len({path.parent.name for path in sheets}),
         "sheets": len(sheets),
         "frames": len(sheets) * 64,
@@ -175,7 +183,11 @@ def main() -> int:
         "failureReasons": dict(sorted(reasons.items())),
         "examples": failures[:40],
     }
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = REPORT_DIR / "character_silhouette_validation.json"
+    report_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(f"REPORT: {report_path.relative_to(PROJECT).as_posix()}")
     if failures:
         print(f"VERDICT: FAIL -- {len(failures)} incumplimientos de geometría canónica")
         return 1

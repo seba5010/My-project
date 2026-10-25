@@ -342,12 +342,15 @@ namespace VillaDelChef.UI
             detailRt.anchoredPosition = new Vector2(-15f, -12f);
             Text detailText = detailGO.AddComponent<Text>();
             int kitchenBatches = RecipeManager.Instance != null ? RecipeManager.Instance.GetCompletedBatches(recipe.recipeID) : 0;
+            int techStars = VillaDelChef.Cooking.CookingRules.MasteryStars(kitchenBatches);
+            string techStarStr = new string('★', techStars) + new string('☆', 3 - techStars);
+
             string progressInfo = stars >= 5 
                 ? "<color=#55FF55>★ Nivel Máximo de Maestría (40+ servidos)</color>" 
                 : $"Servicios a Clientes: <color=#88CCFF>{servings}</color> / {nextThreshold} para la próxima estrella";
 
             string rankTitle = RecipeMasteryManager.GetRankTitle(stars);
-            detailText.text = $"{progressInfo}  <color=#CCCCCC>| Cocinado en estación: {kitchenBatches} tandas</color>\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
+            detailText.text = $"{progressInfo}  <color=#CCCCCC>| Dominio en estación: <color=#FFDD44>{techStarStr}</color> ({kitchenBatches} tandas)</color>\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
             UIFontHelper.ApplyCozyStyle(detailText, 11, new Color(0.85f, 0.85f, 0.85f), true);
             detailText.alignment = TextAnchor.MiddleLeft;
             detailText.supportRichText = true;

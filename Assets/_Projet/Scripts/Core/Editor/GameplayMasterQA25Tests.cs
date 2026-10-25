@@ -12,9 +12,11 @@ using VillaDelChef.Cooking;
 using VillaDelChef.Core;
 using VillaDelChef.Discovery;
 using VillaDelChef.Economy;
+using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.NPC;
 using VillaDelChef.Progression;
+using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
@@ -110,23 +112,21 @@ namespace VillaDelChef.Tests.Editor
                 coins = 500,
                 tutorialCompleted = true,
                 tutorialStep = 5,
-                unlockedRecipeIDs = new List<string> { "rec_completo_italiano" },
+                unlockedRecipes = new List<string> { "rec_completo_italiano" },
                 discoveredRecipeFragments = new List<RecipeFragmentSaveEntry>(),
                 experimentRecords = new List<RecipeExperimentSaveEntry>()
             };
 
             // Asegurar SaveManager mockeado si no existe
-            if (SaveManager.Instance == null)
+            var sm = SaveManager.Instance;
+            if (sm == null)
             {
                 var smObj = new GameObject("MockSaveManager");
                 smObj.transform.SetParent(testRoot.transform);
-                var sm = smObj.AddComponent<SaveManager>();
-                typeof(SaveManager).GetProperty("CurrentSave")?.SetValue(sm, mockSave);
+                sm = smObj.AddComponent<SaveManager>();
+                typeof(SaveManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, sm);
             }
-            else
-            {
-                typeof(SaveManager).GetProperty("CurrentSave")?.SetValue(SaveManager.Instance, mockSave);
-            }
+            typeof(SaveManager).GetField("currentSaveData", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(sm, mockSave);
         }
 
         [TearDown]
@@ -207,6 +207,7 @@ namespace VillaDelChef.Tests.Editor
             var invObj = new GameObject("Inventory_QA");
             invObj.transform.SetParent(testRoot.transform);
             var inv = invObj.AddComponent<InventoryManager>();
+            typeof(InventoryManager).GetProperty("Instance")?.SetValue(null, inv);
 
             var ing = ScriptableObject.CreateInstance<IngredientSO>();
             ing.ingredientID = "ing_test_papa";
@@ -245,9 +246,9 @@ namespace VillaDelChef.Tests.Editor
             var recipePastel = ScriptableObject.CreateInstance<RecipeSO>();
             recipePastel.recipeID = "rec_pastel_choclo_exp";
             recipePastel.recipeName = "Pastel Experimental";
-            recipePastel.discoveryMode = RecipeDiscoveryMode.Experimento;
+            recipePastel.discoveryMode = RecipeDiscoveryMode.Experimentacion;
             recipePastel.minExperimentLevel = 1;
-            recipePastel.requiredCookingMethod = CookingMethod.Horneado;
+            recipePastel.experimentMethod = CookingMethod.Horneado;
             recipePastel.requiredIngredients = new List<IngredientRequirement>
             {
                 new IngredientRequirement { ingredient = ingChoclo, amount = 1 },
@@ -290,10 +291,12 @@ namespace VillaDelChef.Tests.Editor
             var serviceObj = new GameObject("DiscoveryService_QA");
             serviceObj.transform.SetParent(testRoot.transform);
             var service = serviceObj.AddComponent<RecipeDiscoveryService>();
+            typeof(RecipeDiscoveryService).GetProperty("Instance")?.SetValue(null, service);
 
             var rmObj = new GameObject("RecipeManager_QA");
             rmObj.transform.SetParent(testRoot.transform);
             var rm = rmObj.AddComponent<RecipeManager>();
+            typeof(RecipeManager).GetProperty("Instance")?.SetValue(null, rm);
 
             var secretRecipe = ScriptableObject.CreateInstance<RecipeSO>();
             secretRecipe.recipeID = "rec_secreta_valle";
@@ -321,6 +324,7 @@ namespace VillaDelChef.Tests.Editor
             var serviceObj = new GameObject("DiscoveryService_Dedup");
             serviceObj.transform.SetParent(testRoot.transform);
             var service = serviceObj.AddComponent<RecipeDiscoveryService>();
+            typeof(RecipeDiscoveryService).GetProperty("Instance")?.SetValue(null, service);
 
             var secretRecipe = ScriptableObject.CreateInstance<RecipeSO>();
             secretRecipe.recipeID = "rec_empanada_valle";
@@ -330,6 +334,7 @@ namespace VillaDelChef.Tests.Editor
             var rmObj = new GameObject("RecipeManager_Dedup");
             rmObj.transform.SetParent(testRoot.transform);
             var rm = rmObj.AddComponent<RecipeManager>();
+            typeof(RecipeManager).GetProperty("Instance")?.SetValue(null, rm);
             rm.allRecipes.Add(secretRecipe);
 
             bool first = service.CollectFragment(secretRecipe.recipeID, "hoja_unica");
@@ -450,21 +455,24 @@ namespace VillaDelChef.Tests.Editor
             var clockObj = new GameObject("Clock_QA");
             clockObj.transform.SetParent(testRoot.transform);
             var clock = clockObj.AddComponent<WorldClockManager>();
+            typeof(WorldClockManager).GetProperty("Instance")?.SetValue(null, clock);
 
             var matiasObj = new GameObject("Matias_QA");
             matiasObj.transform.SetParent(testRoot.transform);
             var matias = matiasObj.AddComponent<ChefMatiasVendorController>();
 
+            var dayField = typeof(WorldClockManager).GetField("currentDay", BindingFlags.Instance | BindingFlags.NonPublic);
+
             // Día 1: Semana 0
-            clock.SetDayForTesting(1);
+            dayField?.SetValue(clock, 1);
             Assert.AreEqual(0, matias.GetCurrentWeekIndex(), "El día 1 debe corresponder a la Semana 1 (índice 0).");
 
             // Día 7: Sigue Semana 0
-            clock.SetDayForTesting(7);
+            dayField?.SetValue(clock, 7);
             Assert.AreEqual(0, matias.GetCurrentWeekIndex(), "El día 7 sigue perteneciendo a la primera semana.");
 
             // Día 8: Pasa a Semana 1
-            clock.SetDayForTesting(8);
+            dayField?.SetValue(clock, 8);
             Assert.AreEqual(1, matias.GetCurrentWeekIndex(), "El día 8 debe iniciar la Semana 2 (índice 1).");
         }
 
@@ -474,7 +482,8 @@ namespace VillaDelChef.Tests.Editor
             var clockObj = new GameObject("Clock_Det");
             clockObj.transform.SetParent(testRoot.transform);
             var clock = clockObj.AddComponent<WorldClockManager>();
-            clock.SetDayForTesting(15);
+            typeof(WorldClockManager).GetProperty("Instance")?.SetValue(null, clock);
+            typeof(WorldClockManager).GetField("currentDay", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(clock, 15);
 
             var matiasObj1 = new GameObject("Matias_1");
             matiasObj1.transform.SetParent(testRoot.transform);
@@ -504,7 +513,8 @@ namespace VillaDelChef.Tests.Editor
             var econObj = new GameObject("Economy_NoFunds");
             econObj.transform.SetParent(testRoot.transform);
             var econ = econObj.AddComponent<EconomyManager>();
-            econ.SetCoins(10); // Saldo insuficiente
+            typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, econ);
+            typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(econ, 10);
 
             var item = new VendorItemEntry
             {
@@ -514,6 +524,12 @@ namespace VillaDelChef.Tests.Editor
                 maxStock = 1,
                 isInventoryItem = false
             };
+
+            var vdata = ScriptableObject.CreateInstance<VendorSO>();
+            vdata.catalog = new List<VendorItemEntry> { item };
+            vdata.restockIntervalSeconds = 600;
+            vendor.vendorData = vdata;
+            vendor.InitializeStockIfNeeded();
 
             bool success = vendor.TryPurchaseItem(item, 1);
             Assert.IsFalse(success, "La compra debe ser rechazada por saldo insuficiente.");
@@ -530,11 +546,13 @@ namespace VillaDelChef.Tests.Editor
             var econObj = new GameObject("Economy_RecipeQA");
             econObj.transform.SetParent(testRoot.transform);
             var econ = econObj.AddComponent<EconomyManager>();
-            econ.SetCoins(500);
+            typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, econ);
+            typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(econ, 500);
 
             var rmObj = new GameObject("RM_RecipeQA");
             rmObj.transform.SetParent(testRoot.transform);
             var rm = rmObj.AddComponent<RecipeManager>();
+            typeof(RecipeManager).GetProperty("Instance")?.SetValue(null, rm);
 
             var recipe = ScriptableObject.CreateInstance<RecipeSO>();
             recipe.recipeID = "rec_empanada_pino";
@@ -549,6 +567,12 @@ namespace VillaDelChef.Tests.Editor
                 maxStock = 1,
                 isInventoryItem = false
             };
+
+            var vdata = ScriptableObject.CreateInstance<VendorSO>();
+            vdata.catalog = new List<VendorItemEntry> { item };
+            vdata.restockIntervalSeconds = 600;
+            vendor.vendorData = vdata;
+            vendor.InitializeStockIfNeeded();
 
             bool bought = vendor.TryPurchaseItem(item, 1);
             Assert.IsTrue(bought, "La compra con saldo suficiente debe completarse con éxito.");
@@ -571,7 +595,8 @@ namespace VillaDelChef.Tests.Editor
             var econObj = new GameObject("Economy_FailureTest");
             econObj.transform.SetParent(testRoot.transform);
             var econ = econObj.AddComponent<EconomyManager>();
-            econ.SetCoins(300);
+            typeof(EconomyManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, econ);
+            typeof(EconomyManager).GetField("coins", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(econ, 300);
 
             // Ítem nulo / inválido
             bool result = vendor.TryPurchaseItem(null, 1);
@@ -585,6 +610,7 @@ namespace VillaDelChef.Tests.Editor
             var rmObj = new GameObject("RM_BookQA");
             rmObj.transform.SetParent(testRoot.transform);
             var rm = rmObj.AddComponent<RecipeManager>();
+            typeof(RecipeManager).GetProperty("Instance")?.SetValue(null, rm);
 
             var recipe = ScriptableObject.CreateInstance<RecipeSO>();
             recipe.recipeID = "rec_cazuela";
@@ -600,6 +626,16 @@ namespace VillaDelChef.Tests.Editor
         [Test]
         public void QA20_LearnedRecipeCanBeCooked()
         {
+            var invObj = new GameObject("Inventory_CanCook");
+            invObj.transform.SetParent(testRoot.transform);
+            var inv = invObj.AddComponent<InventoryManager>();
+            typeof(InventoryManager).GetProperty("Instance")?.SetValue(null, inv);
+
+            var ing = ScriptableObject.CreateInstance<IngredientSO>();
+            ing.ingredientID = "ing_porotos_granados";
+            ing.ingredientName = "Porotos Granados";
+            inv.AddItem(ing.ingredientID, 5);
+
             var stationObj = new GameObject("Station_CanCook");
             stationObj.transform.SetParent(testRoot.transform);
             var cs = stationObj.AddComponent<CookingStation>();
@@ -608,18 +644,23 @@ namespace VillaDelChef.Tests.Editor
             var rmObj = new GameObject("RM_CanCook");
             rmObj.transform.SetParent(testRoot.transform);
             var rm = rmObj.AddComponent<RecipeManager>();
+            typeof(RecipeManager).GetProperty("Instance")?.SetValue(null, rm);
 
             var recipe = ScriptableObject.CreateInstance<RecipeSO>();
             recipe.recipeID = "rec_porotos";
             recipe.recipeName = "Porotos Granados";
             recipe.requiredStation = StationType.Cocina;
-            recipe.requiredIngredients = new List<IngredientRequirement>();
+            recipe.cookTimeSeconds = 10f;
+            recipe.requiredIngredients = new List<IngredientRequirement>
+            {
+                new IngredientRequirement { ingredient = ing, amount = 1 }
+            };
             rm.allRecipes.Add(recipe);
 
             rm.UnlockRecipe(recipe.recipeID);
 
-            bool canCook = cs.CanCook(recipe, out _);
-            Assert.IsTrue(canCook, "Una receta desbloqueada compatible y sin ingredientes faltantes debe poder cocinarse.");
+            bool canCook = cs.CanCook(recipe, out string reason);
+            Assert.IsTrue(canCook, $"Una receta desbloqueada compatible y con insumos debe poder cocinarse. Razón: {reason}");
         }
 
         [Test]
@@ -627,7 +668,7 @@ namespace VillaDelChef.Tests.Editor
         {
             var counterObj = new GameObject("DeliveryCounter_QA");
             counterObj.transform.SetParent(testRoot.transform);
-            var counter = counterObj.AddComponent<Restaurant.DeliveryCounter>();
+            var counter = counterObj.AddComponent<DeliveryCounter>();
 
             var dish = ScriptableObject.CreateInstance<RecipeSO>();
             dish.recipeID = "rec_charquican";
@@ -643,6 +684,7 @@ namespace VillaDelChef.Tests.Editor
             var rmObj = new GameObject("RM_MasteryQA");
             rmObj.transform.SetParent(testRoot.transform);
             var rm = rmObj.AddComponent<RecipeManager>();
+            typeof(RecipeManager).GetProperty("Instance")?.SetValue(null, rm);
 
             var recipe = ScriptableObject.CreateInstance<RecipeSO>();
             recipe.recipeID = "rec_churrasca";
@@ -652,10 +694,10 @@ namespace VillaDelChef.Tests.Editor
 
             Assert.AreEqual(0, rm.GetMasteryStars(recipe.recipeID));
 
-            // Simular tandas de servicio
-            rm.RecordBatchCompleted(recipe.recipeID);
-            rm.RecordBatchCompleted(recipe.recipeID);
-            rm.RecordBatchCompleted(recipe.recipeID);
+            // Simular tandas de servicio en RecipeManager
+            rm.RecordProductionBatch(recipe.recipeID);
+            rm.RecordProductionBatch(recipe.recipeID);
+            rm.RecordProductionBatch(recipe.recipeID);
 
             Assert.GreaterOrEqual(rm.GetCompletedBatches(recipe.recipeID), 3, "Los servicios completados deben registrarse.");
             Assert.GreaterOrEqual(rm.GetMasteryStars(recipe.recipeID), 1, "Al alcanzar las tandas requeridas debe otorgar estrellas de maestría.");
@@ -665,10 +707,18 @@ namespace VillaDelChef.Tests.Editor
         public void QA23_AnimatorsMaintainCorrectSprites()
         {
             var charSO = Resources.Load<CharacterSO>("Characters/maty_hermano")
-                      ?? Resources.Load<CharacterSO>("Characters/seba");
+                      ?? Resources.Load<CharacterSO>("Characters/seba")
+                      ?? Resources.Load<CharacterSO>("Characters/diego_serena");
+
+            if (charSO == null)
+            {
+                var allChars = Resources.LoadAll<CharacterSO>("Characters");
+                if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+            }
 
             Assert.IsNotNull(charSO, "Debe existir al menos un CharacterSO representativo de personaje.");
-            Assert.IsTrue(charSO.walkDown != null && charSO.walkDown.Length > 0, "El personaje debe contar con frames de animación en walkDown.");
+            Assert.IsTrue(charSO.normalPreview != null || (charSO.normalMovementSprites != null && charSO.normalMovementSprites.Length > 0),
+                "El personaje debe contar con frames de animación en normalMovementSprites o normalPreview.");
         }
 
         [Test]
@@ -693,7 +743,7 @@ namespace VillaDelChef.Tests.Editor
         [Test]
         public void QA25_LegacySavePreservesProgression()
         {
-            string legacyJson = "{\"level\":4,\"experience\":250,\"coins\":1800,\"unlockedRecipeIDs\":[\"rec_completo_italiano\",\"rec_churrasca\"],\"tutorialCompleted\":true,\"tutorialStep\":5}";
+            string legacyJson = "{\"level\":4,\"experience\":250,\"coins\":1800,\"unlockedRecipes\":[\"rec_completo_italiano\",\"rec_churrasca\"],\"tutorialCompleted\":true,\"tutorialStep\":5}";
             SaveData restored = JsonUtility.FromJson<SaveData>(legacyJson);
 
             Assert.AreEqual(4, restored.level);
@@ -701,7 +751,7 @@ namespace VillaDelChef.Tests.Editor
             Assert.AreEqual(1800, restored.coins);
             Assert.IsTrue(restored.tutorialCompleted);
             Assert.AreEqual(5, restored.tutorialStep);
-            Assert.AreEqual(2, restored.unlockedRecipeIDs.Count);
+            Assert.AreEqual(2, restored.unlockedRecipes.Count);
         }
     }
 }

@@ -125,6 +125,41 @@ namespace VillaDelChef.Managers
             return true;
         }
 
+        public void ApplyExpansion(ExpansionSO exp, bool isPurchase)
+        {
+            if (exp == null) return;
+
+            if (GridManager.Instance != null)
+            {
+                if (exp.targetZone == ZoneType.Kitchen)
+                {
+                    GridManager.Instance.ExpandKitchenArea(exp.gridBounds);
+                    SpawnKitchenExpansionVisuals(exp);
+                }
+                else
+                {
+                    GridManager.Instance.UnlockZoneArea(exp.gridBounds, exp.targetZone);
+                }
+            }
+
+            if (!unlockedIDs.Contains(exp.expansionID))
+            {
+                unlockedIDs.Add(exp.expansionID);
+            }
+
+            if (activeSigns.TryGetValue(exp.expansionID, out ExpansionSign sign) && sign != null)
+            {
+                if (isPurchase)
+                {
+                    sign.OnExpansionPurchased();
+                }
+                else
+                {
+                    sign.gameObject.SetActive(false);
+                }
+            }
+        }
+
         public bool UnlockExpansion(ExpansionSO exp)
         {
             if (!CanUnlockExpansion(exp, out string reason))
@@ -145,27 +180,8 @@ namespace VillaDelChef.Managers
                 ProgressionManager.Instance.AddExperience(exp.rewardXP);
             }
 
-            // Unlock grid zone
-            if (GridManager.Instance != null)
-            {
-                    if (exp.targetZone == ZoneType.Kitchen)
-                    {
-                        GridManager.Instance.ExpandKitchenArea(exp.gridBounds);
-                        SpawnKitchenExpansionVisuals(exp);
-                    }
-                    else
-                    {
-                        GridManager.Instance.UnlockZoneArea(exp.gridBounds, exp.targetZone);
-                    }
-            }
-
-            unlockedIDs.Add(exp.expansionID);
-
-            // Remove sign with visual celebration
-            if (activeSigns.TryGetValue(exp.expansionID, out ExpansionSign sign) && sign != null)
-            {
-                sign.OnExpansionPurchased();
-            }
+            // Aplicar expansión de forma canónica
+            ApplyExpansion(exp, isPurchase: true);
 
             // Audio & events
             if (AudioManager.Instance != null)
@@ -199,16 +215,14 @@ namespace VillaDelChef.Managers
             unlockedIDs.Clear();
             foreach (var id in data.unlockedExpansions)
             {
-                unlockedIDs.Add(id);
                 ExpansionSO exp = allExpansions.Find(e => e != null && e.expansionID == id);
-                if (exp != null && GridManager.Instance != null)
+                if (exp != null)
                 {
-                    GridManager.Instance.UnlockZoneArea(exp.gridBounds, exp.targetZone);
+                    ApplyExpansion(exp, isPurchase: false);
                 }
-
-                if (activeSigns.TryGetValue(id, out ExpansionSign sign) && sign != null)
+                else
                 {
-                    sign.gameObject.SetActive(false);
+                    unlockedIDs.Add(id);
                 }
             }
         }
@@ -232,7 +246,8 @@ namespace VillaDelChef.Managers
             GameObject structureRoot = GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---");
             if (structureRoot == null) structureRoot = new GameObject("--- RESTAURANT STRUCTURE & FLOORS ---");
 
-            Sprite checkerSprite = Resources.Load<Sprite>("Environment/Tiles/floor_kitchen_checker")
+            Sprite checkerSprite = Resources.Load<Sprite>("Floor/floor_kitchen_checker")
+                                ?? Resources.Load<Sprite>("Environment/Tiles/floor_kitchen_checker")
                                 ?? Resources.Load<Sprite>("Art/Environment/Tiles/floor_kitchen_checker");
 
             Vector3 center = GridManager.Instance != null

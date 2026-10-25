@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "missionId": "quest_nico_tres_fragmentos",
+  "unlockLevel": 12,
+  "npcId": "nico",
+  "visibilityPolicy": "mission accepted AND not completed AND fragment not collected; before acceptance hide sprites colliders particles markers and interaction",
+  "fragItemIDs": [
+    "nico_frag_rojo",
+    "nico_frag_verde",
+    "nico_frag_azul"
+  ],
+  "eventTargetId": "nico_fragmento",
+  "note": "Coordinates are provisional; must validate playable paths in the current scene",
+  "resources": [
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Collar/collar_0_de_3.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Collar/collar_1_de_3.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Collar/collar_2_de_3.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Collar/collar_3_de_3.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Collar/collar_original_detallado_transparente.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Efectos/animacion_fragmento_azul_4x64.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Efectos/animacion_fragmento_rojo_4x64.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Efectos/animacion_fragmento_verde_4x64.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Escondites/escondite_azul_cerrado.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Escondites/escondite_azul_vacio.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Escondites/escondite_rojo_cerrado.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Escondites/escondite_rojo_vacio.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Escondites/escondite_verde_cerrado.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Escondites/escondite_verde_vacio.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Fragmentos/fragmento_azul.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Fragmentos/fragmento_rojo.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/Fragmentos/fragmento_verde.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/UI/boton_hud_milagros.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/UI/icono_app_milagros.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/UI/icono_fragmento_azul.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/UI/icono_fragmento_rojo.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/UI/icono_fragmento_verde.png",
+    "Assets/_Projet/Resources/MiracleQuest/Sprites/UI/marcador_pista_bloqueada.png"
+  ]
+}

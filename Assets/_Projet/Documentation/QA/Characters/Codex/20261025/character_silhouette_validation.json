@@ -1,0 +1,15 @@
+{
+  "verdict": "PASS",
+  "contract": {
+    "cellPixels": 128,
+    "floorExclusiveY": 122,
+    "safeMarginPixels": 4,
+    "heightTolerancePixels": 2
+  },
+  "characters": 29,
+  "sheets": 87,
+  "frames": 5568,
+  "failures": 0,
+  "failureReasons": {},
+  "examples": []
+}
