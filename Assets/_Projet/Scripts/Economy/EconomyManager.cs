@@ -6,7 +6,16 @@ namespace VillaDelChef.Economy
 {
     public class EconomyManager : MonoBehaviour
     {
-        public static EconomyManager Instance { get; private set; }
+        private static EconomyManager _instance;
+        public static EconomyManager Instance
+        {
+            get
+            {
+                if (_instance == null) _instance = UnityEngine.Object.FindAnyObjectByType<EconomyManager>();
+                return _instance;
+            }
+            private set => _instance = value;
+        }
 
         [Header("Currencies")]
         [SerializeField] private int coins = 200;

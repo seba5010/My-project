@@ -44,7 +44,11 @@ namespace VillaDelChef.Tests.Editor
                 suite.ServingTransactionToken_PreventsDoubleMasteryCredit();
                 suite.TearDown();
 
-                Debug.Log("<color=green>[GAMEPLAY_TESTS_PASS] Todos los 5 tests de integración de jugabilidad se ejecutaron con éxito.</color>");
+                suite.SetUp();
+                suite.ChefMatias_PurchaseRecipe_UnlocksRecipe();
+                suite.TearDown();
+
+                Debug.Log("<color=green>[GAMEPLAY_TESTS_PASS] Todos los 6 tests de integración de jugabilidad se ejecutaron con éxito.</color>");
             }
             catch (System.Exception ex)
             {
@@ -178,5 +182,31 @@ namespace VillaDelChef.Tests.Editor
             Assert.IsFalse(secondAttempt, "Un intento duplicado con el mismo transactionToken debe ser rechazado.");
             Assert.AreEqual(1, mastery.GetServings(recipeID), "El contador no debe incrementarse en un intento duplicado.");
         }
+
+        [Test]
+        public void ChefMatias_PurchaseRecipe_UnlocksRecipe()
+        {
+            var economyObj = new GameObject("EconomyManagerObj");
+            economyObj.transform.SetParent(testRoot.transform);
+            var economy = economyObj.AddComponent<Economy.EconomyManager>();
+            economy.AddCoins(1000);
+
+            var recipeManagerObj = new GameObject("RecipeManagerObj");
+            recipeManagerObj.transform.SetParent(testRoot.transform);
+            var recipeMgr = recipeManagerObj.AddComponent<RecipeManager>();
+
+            var matiasObj = new GameObject("ChefMatiasObj");
+            matiasObj.transform.SetParent(testRoot.transform);
+            var matias = matiasObj.AddComponent<ChefMatiasVendorController>();
+
+            matias.RebuildCatalogForWeek(0);
+            var recipeEntry = matias.vendorData.catalog.Find(c => !c.isInventoryItem);
+            Assert.IsNotNull(recipeEntry, "Chef Matías debe ofrecer al menos una receta en la semana 0");
+
+            bool purchased = matias.TryPurchaseItem(recipeEntry, 1);
+            Assert.IsTrue(purchased, "La compra de la receta debe ser exitosa");
+            Assert.IsTrue(recipeMgr.IsRecipeUnlocked(recipeEntry.itemID), "La receta comprada debe quedar desbloqueada en RecipeManager");
+        }
     }
 }
+

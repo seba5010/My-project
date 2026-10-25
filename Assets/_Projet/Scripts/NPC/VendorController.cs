@@ -4,6 +4,7 @@ using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Inventory;
+using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.NPC
@@ -204,7 +205,15 @@ namespace VillaDelChef.NPC
         public bool IsCatalogEntryPurchasable(VendorItemEntry item)
         {
             if (item == null || item.buyPrice <= 0) return false;
-            if (!item.isInventoryItem) return true;
+            if (!item.isInventoryItem)
+            {
+                var recipe = Resources.Load<RecipeSO>($"Recipes/{item.itemID}") ?? RecipeManager.Instance?.GetRecipeByID(item.itemID);
+                if (recipe != null && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID))
+                {
+                    return false; // Ya adquirida permanentemente
+                }
+                return true;
+            }
 
             IngredientSO ingredient = Resources.Load<IngredientSO>($"Ingredients/{item.itemID}")
                                       ?? Resources.Load<IngredientSO>(item.itemID);
@@ -247,23 +256,31 @@ namespace VillaDelChef.NPC
                 return false;
             }
 
-            // Para ítems colocables, resolver el ScriptableObject ANTES de descontar dinero y stock
+            // Para ítems colocables o recetas
             FurnitureSO furnToDeliver = null;
+            RecipeSO recipeToDeliver = null;
             Save.SaveData placementSave = null;
             if (!item.isInventoryItem)
             {
-                furnToDeliver = ResolvePlaceableFurniture(item.itemID);
-                if (furnToDeliver == null || string.IsNullOrEmpty(furnToDeliver.furnitureID))
-                {
-                    Debug.LogError($"[VendorController] No se pudo resolver FurnitureSO para el ítem colocable '{item.itemID}'. Transacción abortada sin cobro.");
-                    return false;
-                }
+                // Verificar si es una receta culinaria
+                recipeToDeliver = Resources.Load<RecipeSO>($"Recipes/{item.itemID}") 
+                               ?? RecipeManager.Instance?.GetRecipeByID(item.itemID);
 
-                placementSave = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
-                if (placementSave == null)
+                if (recipeToDeliver == null)
                 {
-                    Debug.LogWarning($"[VendorController] Guardado no disponible para entregar '{item.itemID}'. Compra cancelada sin cobro.");
-                    return false;
+                    furnToDeliver = ResolvePlaceableFurniture(item.itemID);
+                    if (furnToDeliver == null || string.IsNullOrEmpty(furnToDeliver.furnitureID))
+                    {
+                        Debug.LogError($"[VendorController] No se pudo resolver FurnitureSO ni RecipeSO para el ítem '{item.itemID}'. Transacción abortada sin cobro.");
+                        return false;
+                    }
+
+                    placementSave = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
+                    if (placementSave == null)
+                    {
+                        Debug.LogWarning($"[VendorController] Guardado no disponible para entregar '{item.itemID}'. Compra cancelada sin cobro.");
+                        return false;
+                    }
                 }
             }
 
@@ -302,7 +319,15 @@ namespace VillaDelChef.NPC
             }
             else
             {
-                if (furnToDeliver != null)
+                if (recipeToDeliver != null)
+                {
+                    if (RecipeManager.Instance != null)
+                    {
+                        RecipeManager.Instance.UnlockRecipe(recipeToDeliver.recipeID);
+                    }
+                    UI.FloatingTextManager.Instance?.Show($"¡Receta Aprendida: {recipeToDeliver.recipeName}!", transform.position + Vector3.up * 1f, Color.yellow);
+                }
+                else if (furnToDeliver != null)
                 {
                     // The pending queue is the durable delivery; immediate selection is optional.
                     if (placementSave.pendingFurnitureToPlace == null)
@@ -323,10 +348,10 @@ namespace VillaDelChef.NPC
                 }
                 else
                 {
-                    // Reversión total si falló la entrega del objeto colocable
+                    // Reversión total si falló la entrega del objeto
                     economy.AddCoins(totalCost);
                     stockMap[item.itemID] = currentStock;
-                    Debug.LogError($"[VendorController] Fallo inesperado al entregar objeto colocable {item.itemID}. Compra revertida.");
+                    Debug.LogError($"[VendorController] Fallo inesperado al entregar objeto/receta {item.itemID}. Compra revertida.");
                     return false;
                 }
             }

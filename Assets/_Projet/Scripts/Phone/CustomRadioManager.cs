@@ -22,6 +22,7 @@ namespace VillaDelChef.Phone
         {
             public string title;
             public string filePath;
+            public string audiusId;
             public AudioType audioType;
         }
 
@@ -30,10 +31,19 @@ namespace VillaDelChef.Phone
         private Coroutine activeLoadRoutine;
         private int currentTrackIndex = -1;
         private bool isScanning;
+        private bool unifiedPlayback;
+        private bool isLoading;
+        private bool isPaused;
+        private bool endedNotified;
+        private bool startedClip;
+        private bool pausedBgmByRadio;
+        private string unifiedTitle;
+        private AudioClip loadedClip;
         private string musicDirectoryPath;
         private float radioVolume = 0.85f;
 
         public bool IsPlaying => radioSource != null && radioSource.isPlaying;
+        public bool IsLoading => isLoading;
         public int TrackCount => playlist.Count;
         public int CurrentIndex => currentTrackIndex;
         public float Volume => radioVolume;
@@ -43,6 +53,7 @@ namespace VillaDelChef.Phone
         {
             get
             {
+                if (unifiedPlayback && !string.IsNullOrEmpty(unifiedTitle)) return unifiedTitle;
                 if (currentTrackIndex >= 0 && currentTrackIndex < playlist.Count)
                     return playlist[currentTrackIndex].title;
                 return "Ninguna pista seleccionada";
@@ -52,6 +63,8 @@ namespace VillaDelChef.Phone
         public event Action<string> OnTrackChanged;
         public event Action<bool> OnPlayStateChanged;
         public event Action<int> OnLibraryRescanned;
+        public event Action OnUnifiedTrackEnded;
+        public event Action<string> OnPlaybackError;
 
         private void Awake()
         {
@@ -82,14 +95,12 @@ namespace VillaDelChef.Phone
 
         private void Update()
         {
-            // Auto avance de pista al terminar la cancion actual
-            if (radioSource != null && radioSource.clip != null && !radioSource.isPlaying)
-            {
-                if (currentTrackIndex >= 0 && radioSource.time >= radioSource.clip.length - 0.2f)
-                {
-                    NextTrack();
-                }
-            }
+            if (radioSource == null || radioSource.clip == null || isLoading || isPaused || endedNotified || !startedClip || radioSource.isPlaying)
+                return;
+            startedClip = false;
+            endedNotified = true;
+            if (unifiedPlayback) OnUnifiedTrackEnded?.Invoke();
+            else NextTrack();
         }
 
         private void InitDirectory()
@@ -181,47 +192,105 @@ namespace VillaDelChef.Phone
         public void PlayTrack(int index)
         {
             if (index < 0 || index >= playlist.Count) return;
+            unifiedPlayback = false;
+            unifiedTitle = null;
             currentTrackIndex = index;
-            LocalTrack track = playlist[index];
+            StartLoad(playlist[index]);
+        }
 
+        /// <summary>Entrada unica de la Radio Elqui para archivos locales y Audius.</summary>
+        public void PlayUnifiedTrack(VillaMusicTrack music)
+        {
+            if (music == null) return;
+            AudioType type = AudioType.UNKNOWN;
+            string path = music.localPath;
+            string audiusId = null;
+            if (music.provider == "audius")
+            {
+                if (string.IsNullOrEmpty(music.id)) return;
+                type = AudioType.MPEG;
+                audiusId = music.id;
+            }
+            else if (music.provider == "local" && !string.IsNullOrEmpty(path))
+            {
+                switch (Path.GetExtension(path).ToLowerInvariant())
+                {
+                    case ".mp3": type = AudioType.MPEG; break;
+                    case ".wav": type = AudioType.WAV; break;
+                    case ".ogg": type = AudioType.OGGVORBIS; break;
+                }
+            }
+            if (type == AudioType.UNKNOWN)
+            {
+                OnPlaybackError?.Invoke("Formato de audio no compatible");
+                return;
+            }
+            unifiedPlayback = true;
+            unifiedTitle = music.title;
+            currentTrackIndex = -1;
+            StartLoad(new LocalTrack { title = music.title, filePath = path, audiusId = audiusId, audioType = type });
+        }
+
+        private void StartLoad(LocalTrack track)
+        {
             if (activeWebRequest != null && !activeWebRequest.isDone)
             {
-                try { activeWebRequest.Abort(); } catch {}
-                activeWebRequest = null;
+                try { activeWebRequest.Abort(); } catch { }
             }
             if (activeLoadRoutine != null) StopCoroutine(activeLoadRoutine);
+            activeWebRequest = null;
+            radioSource.Stop();
+            radioSource.clip = null;
+            if (loadedClip != null) { Destroy(loadedClip); loadedClip = null; }
+            isLoading = true;
+            isPaused = false;
+            endedNotified = false;
+            startedClip = false;
             activeLoadRoutine = StartCoroutine(LoadAndPlayRoutine(track));
         }
 
         private IEnumerator LoadAndPlayRoutine(LocalTrack track)
         {
-            string url = "file://" + track.filePath.Replace('\\', '/');
+            string url;
+            if (!string.IsNullOrEmpty(track.audiusId))
+                url = "https://api.audius.co/v1/tracks/" + UnityWebRequest.EscapeURL(track.audiusId) + "/stream";
+            else if (!string.IsNullOrEmpty(track.filePath) && File.Exists(track.filePath))
+                url = new UriBuilder(Uri.UriSchemeFile, "", -1, Path.GetFullPath(track.filePath)).Uri.AbsoluteUri;
+            else
+            {
+                isLoading = false;
+                OnPlaybackError?.Invoke("Archivo musical no encontrado");
+                yield break;
+            }
             using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
             {
                 activeWebRequest = uwr;
+                uwr.timeout = 30;
                 yield return uwr.SendWebRequest();
                 activeWebRequest = null;
-
+                isLoading = false;
                 if (uwr.result == UnityWebRequest.Result.Success)
                 {
                     AudioClip clip = DownloadHandlerAudioClip.GetContent(uwr);
                     if (clip != null)
                     {
                         clip.name = track.title;
+                        loadedClip = clip;
                         radioSource.clip = clip;
                         radioSource.time = 0;
                         radioSource.Play();
-
-                        // Pausar la musica ambiental del juego para que no choquen
+                        startedClip = radioSource.isPlaying;
                         PauseGameBGM();
-
                         OnTrackChanged?.Invoke(track.title);
                         OnPlayStateChanged?.Invoke(true);
                     }
+                    else { ResumeGameBGM(); OnPlaybackError?.Invoke("Audio devuelto no es compatible con Unity"); }
                 }
                 else
                 {
-                    Debug.LogWarning("[CustomRadioManager] No se pudo cargar la cancion: " + track.title + " | " + uwr.error);
+                    Debug.LogWarning("[RadioElqui] No se pudo cargar: " + track.title + " | " + uwr.error);
+                    ResumeGameBGM();
+                    OnPlaybackError?.Invoke("Pista no disponible o formato no compatible");
                 }
             }
             activeLoadRoutine = null;
@@ -229,26 +298,22 @@ namespace VillaDelChef.Phone
 
         public void TogglePlayPause()
         {
-            if (radioSource == null) return;
-
+            if (radioSource == null || isLoading) return;
             if (radioSource.isPlaying)
             {
+                isPaused = true;
                 radioSource.Pause();
                 OnPlayStateChanged?.Invoke(false);
             }
-            else
+            else if (radioSource.clip != null)
             {
-                if (radioSource.clip != null)
-                {
-                    radioSource.UnPause();
-                    PauseGameBGM();
-                    OnPlayStateChanged?.Invoke(true);
-                }
-                else if (playlist.Count > 0)
-                {
-                    PlayTrack(currentTrackIndex >= 0 ? currentTrackIndex : 0);
-                }
+                isPaused = false;
+                radioSource.UnPause();
+                PauseGameBGM();
+                OnPlayStateChanged?.Invoke(true);
             }
+            else if (playlist.Count > 0 && !unifiedPlayback)
+                PlayTrack(currentTrackIndex >= 0 ? currentTrackIndex : 0);
         }
 
         public void NextTrack()
@@ -268,10 +333,19 @@ namespace VillaDelChef.Phone
 
         public void StopRadio()
         {
-            if (radioSource != null && radioSource.isPlaying)
+            if (activeWebRequest != null && !activeWebRequest.isDone)
             {
-                radioSource.Stop();
+                try { activeWebRequest.Abort(); } catch { }
             }
+            if (activeLoadRoutine != null) StopCoroutine(activeLoadRoutine);
+            activeWebRequest = null;
+            activeLoadRoutine = null;
+            isLoading = false;
+            isPaused = false;
+            endedNotified = true;
+            startedClip = false;
+            if (radioSource != null) { radioSource.Stop(); radioSource.clip = null; }
+            if (loadedClip != null) { Destroy(loadedClip); loadedClip = null; }
             ResumeGameBGM();
             OnPlayStateChanged?.Invoke(false);
         }
@@ -296,16 +370,17 @@ namespace VillaDelChef.Phone
             if (audio != null && audio.musicSource != null && audio.musicSource.isPlaying)
             {
                 audio.musicSource.Pause();
+                pausedBgmByRadio = true;
             }
         }
 
         private void ResumeGameBGM()
         {
+            if (!pausedBgmByRadio) return;
+            pausedBgmByRadio = false;
             AudioManager audio = AudioManager.Instance;
             if (audio != null && audio.musicSource != null && !audio.musicSource.isPlaying)
-            {
                 audio.musicSource.UnPause();
-            }
         }
     }
 }

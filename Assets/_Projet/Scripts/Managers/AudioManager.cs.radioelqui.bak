@@ -1,0 +1,227 @@
+using UnityEngine;
+using System.Collections.Generic;
+using VillaDelChef.Core;
+using VillaDelChef.Save;
+
+namespace VillaDelChef.Managers
+{
+    public class AudioManager : MonoBehaviour
+    {
+        private static AudioManager _instance;
+        public static AudioManager Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+#if UNITY_2023_1_OR_NEWER
+                    _instance = FindAnyObjectByType<AudioManager>();
+#else
+                    _instance = FindObjectOfType<AudioManager>();
+#endif
+                    if (_instance == null)
+                    {
+                        var go = new GameObject("AudioManager");
+                        _instance = go.AddComponent<AudioManager>();
+                    }
+                }
+                return _instance;
+            }
+            private set => _instance = value;
+        }
+
+        [Header("Audio Sources")]
+        public AudioSource musicSource;
+        public AudioSource sfxSource;
+
+        [Header("Audio Clips - Gameplay")]
+        public AudioClip backgroundMusic;
+        public AudioClip coinSFX;
+        public AudioClip cookingSFX;
+        public AudioClip harvestSFX;
+        public AudioClip dishReadySFX;
+        public AudioClip levelUpSFX;
+        public AudioClip buttonClickSFX;
+
+        [Header("Audio Clips - Ambient Events (Día/Noche)")]
+        public AudioClip dawnChorusClip;      // Amanecer: canto de pájaros
+        public AudioClip dayStartClip;         // Inicio día: campanas suaves
+        public AudioClip noonBellsClip;        // Mediodía: campanas
+        public AudioClip sunsetCallClip;       // Atardecer: llamado
+        public AudioClip nightFallClip;        // Caída noche: grillos/buho
+        public AudioClip nightDeepClip;        // Noche profunda: ambiente
+
+        private void Awake()
+        {
+            if (_instance == null)
+            {
+                _instance = this;
+                DontDestroyOnLoad(gameObject);
+                if (musicSource == null) musicSource = gameObject.AddComponent<AudioSource>();
+                if (sfxSource == null) sfxSource = gameObject.AddComponent<AudioSource>();
+            }
+            else if (_instance != this)
+            {
+                // A20: Copiar clips no nulos de la nueva escena hacia el singleton persistente
+                if (_instance.backgroundMusic == null && this.backgroundMusic != null) _instance.backgroundMusic = this.backgroundMusic;
+                if (_instance.coinSFX == null && this.coinSFX != null) _instance.coinSFX = this.coinSFX;
+                if (_instance.cookingSFX == null && this.cookingSFX != null) _instance.cookingSFX = this.cookingSFX;
+                if (_instance.harvestSFX == null && this.harvestSFX != null) _instance.harvestSFX = this.harvestSFX;
+                if (_instance.dishReadySFX == null && this.dishReadySFX != null) _instance.dishReadySFX = this.dishReadySFX;
+                if (_instance.levelUpSFX == null && this.levelUpSFX != null) _instance.levelUpSFX = this.levelUpSFX;
+                if (_instance.buttonClickSFX == null && this.buttonClickSFX != null) _instance.buttonClickSFX = this.buttonClickSFX;
+
+                if (this.backgroundMusic != null && this.backgroundMusic != _instance.backgroundMusic)
+                {
+                    _instance.backgroundMusic = this.backgroundMusic;
+                    _instance.PlayMusic(this.backgroundMusic);
+                }
+
+                Destroy(gameObject);
+            }
+        }
+
+        private void Start()
+        {
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SetMusicVolume(SaveManager.Instance.CurrentSave.musicVolume);
+                SetSFXVolume(SaveManager.Instance.CurrentSave.sfxVolume);
+            }
+
+            EnsureMusicPlaying();
+            RegisterEvents();
+        }
+
+        public void EnsureMusicPlaying()
+        {
+            if (musicSource != null && backgroundMusic != null && !musicSource.isPlaying)
+            {
+                musicSource.clip = backgroundMusic;
+                musicSource.loop = true;
+                musicSource.Play();
+            }
+        }
+
+        public void PlayMusic(AudioClip clip)
+        {
+            if (musicSource == null) return;
+            if (clip != null)
+            {
+                if (musicSource.clip == clip && musicSource.isPlaying) return;
+                musicSource.clip = clip;
+                musicSource.loop = true;
+                musicSource.Play();
+            }
+        }
+
+        private void RegisterEvents()
+        {
+            GameEvents.OnCoinsChanged += (coins) => PlaySFX(coinSFX);
+            GameEvents.OnCropHarvested += (plot, crop, amount) => PlaySFX(harvestSFX);
+            GameEvents.OnDishReady += (dish) => PlaySFX(dishReadySFX);
+            GameEvents.OnLevelUp += (lvl) => PlaySFX(levelUpSFX);
+            GameEvents.OnCookingStarted += (st, rec) => PlaySFX(cookingSFX);
+            GameEvents.OnBuildModeToggled += (bm) => PlaySFX(buttonClickSFX);
+        }
+
+        public void PlaySFX(AudioClip clip, float volume = 1f)
+        {
+            if (sfxSource != null && clip != null)
+            {
+                sfxSource.PlayOneShot(clip, volume);
+            }
+        }
+
+        private float lastButtonClickTime = -1f;
+
+        public void PlayButtonClick()
+        {
+            if (Time.unscaledTime - lastButtonClickTime < 0.05f) return;
+            lastButtonClickTime = Time.unscaledTime;
+            PlaySFX(buttonClickSFX);
+        }
+
+        public void PlayCoin()
+        {
+            PlaySFX(coinSFX);
+        }
+
+        public void PlayLevelUp()
+        {
+            PlaySFX(levelUpSFX);
+        }
+
+        public void PlayHarvest()
+        {
+            PlaySFX(harvestSFX);
+        }
+
+        public void PlayDishReady()
+        {
+            PlaySFX(dishReadySFX);
+        }
+
+        public void PlayCooking()
+        {
+            PlaySFX(cookingSFX);
+        }
+
+        public void SetMusicVolume(float volume)
+        {
+            if (musicSource != null) musicSource.volume = volume;
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SaveManager.Instance.CurrentSave.musicVolume = volume;
+            }
+        }
+
+        public void SetSFXVolume(float volume)
+        {
+            if (sfxSource != null) sfxSource.volume = volume;
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                SaveManager.Instance.CurrentSave.sfxVolume = volume;
+            }
+        }
+
+        public void PlayAmbientEvent(string eventName)
+        {
+            AudioClip clip = null;
+            float volume = 0.3f;
+
+            switch (eventName)
+            {
+                case "DawnChorus":
+                    clip = dawnChorusClip;
+                    volume = 0.25f;
+                    break;
+                case "DayStart":
+                    clip = dayStartClip;
+                    volume = 0.2f;
+                    break;
+                case "NoonBells":
+                    clip = noonBellsClip;
+                    volume = 0.3f;
+                    break;
+                case "SunsetCall":
+                    clip = sunsetCallClip;
+                    volume = 0.25f;
+                    break;
+                case "NightFall":
+                    clip = nightFallClip;
+                    volume = 0.3f;
+                    break;
+                case "NightDeep":
+                    clip = nightDeepClip;
+                    volume = 0.2f;
+                    break;
+            }
+
+            if (clip != null && sfxSource != null)
+            {
+                sfxSource.PlayOneShot(clip, volume);
+            }
+        }
+    }
+}

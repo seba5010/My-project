@@ -268,10 +268,19 @@ namespace VillaDelChef.UI
                 if (timerTick >= 1f)
                 {
                     timerTick = 0f;
-                    long remaining = currentVendor.GetRemainingRestockSeconds();
-                    long minutes = remaining / 60;
-                    long seconds = remaining % 60;
-                    restockTimerText.text = $"Reabastecimiento en: {minutes:D2}:{seconds:D2}";
+                    if (currentVendor is ChefMatiasVendorController)
+                    {
+                        int currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;
+                        int daysLeft = 7 - ((currentDay - 1) % 7);
+                        restockTimerText.text = $"Rotación de recetas: faltan {daysLeft} días";
+                    }
+                    else
+                    {
+                        long remaining = currentVendor.GetRemainingRestockSeconds();
+                        long minutes = remaining / 60;
+                        long seconds = remaining % 60;
+                        restockTimerText.text = $"Reabastecimiento en: {minutes:D2}:{seconds:D2}";
+                    }
                 }
             }
         }
@@ -371,6 +380,13 @@ namespace VillaDelChef.UI
                     greeting = DialogueManager.Instance.GetMerchantDialogue(currentMerchantID, greeting, relationship);
                 }
             }
+
+            if (currentVendor is ChefMatiasVendorController matias)
+            {
+                greeting = matias.GetCurrentDialogue();
+                ContextualTutorialManager.Instance?.TriggerChefMatiasTutorial();
+            }
+
             if (dialogueText != null) dialogueText.text = greeting;
 
             // Vínculo narrativo: relación actual y capítulo de historia
@@ -608,17 +624,20 @@ namespace VillaDelChef.UI
                     iconImg.enabled = false;
                 }
             }
+            bool isRecipe = !item.isInventoryItem && (Resources.Load<RecipeSO>($"Recipes/{item.itemID}") != null || (RecipeManager.Instance != null && RecipeManager.Instance.GetRecipeByID(item.itemID) != null));
+            bool isRecipeOwned = isRecipe && RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(item.itemID);
+
             if (nameTxt != null) nameTxt.text = item.displayName;
-            if (priceTxt != null) priceTxt.text = purchasable ? ChileanCurrency.Format(item.buyPrice) : "No disponible";
+            if (priceTxt != null) priceTxt.text = isRecipeOwned ? "✓ Aprendida" : purchasable ? ChileanCurrency.Format(item.buyPrice) : "No disponible";
 
             int stock = currentVendor.GetStock(item.itemID);
-            if (stockTxt != null) stockTxt.text = $"Stock: {stock}/{item.maxStock}";
+            if (stockTxt != null) stockTxt.text = isRecipeOwned ? "En tu recetario" : $"Stock: {stock}/{item.maxStock}";
 
             if (buyBtn != null)
             {
                 bool canAfford = EconomyManager.Instance == null || EconomyManager.Instance.HasCoins(item.buyPrice);
                 bool hasStock = stock > 0;
-                buyBtn.interactable = purchasable && canAfford && hasStock;
+                buyBtn.interactable = !isRecipeOwned && purchasable && canAfford && hasStock;
 
                 buyBtn.onClick.RemoveAllListeners();
                 buyBtn.onClick.AddListener(() =>

@@ -95,6 +95,9 @@ namespace VillaDelChef.Managers
 
         public void EnsureMusicPlaying()
         {
+            if (VillaDelChef.Phone.CustomRadioManager.Instance != null &&
+                (VillaDelChef.Phone.CustomRadioManager.Instance.IsPlaying ||
+                 VillaDelChef.Phone.CustomRadioManager.Instance.IsLoading)) return;
             if (musicSource != null && backgroundMusic != null && !musicSource.isPlaying)
             {
                 musicSource.clip = backgroundMusic;
@@ -105,6 +108,9 @@ namespace VillaDelChef.Managers
 
         public void PlayMusic(AudioClip clip)
         {
+            if (VillaDelChef.Phone.CustomRadioManager.Instance != null &&
+                (VillaDelChef.Phone.CustomRadioManager.Instance.IsPlaying ||
+                 VillaDelChef.Phone.CustomRadioManager.Instance.IsLoading)) return;
             if (musicSource == null) return;
             if (clip != null)
             {

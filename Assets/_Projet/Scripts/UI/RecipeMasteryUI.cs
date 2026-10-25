@@ -192,6 +192,20 @@ namespace VillaDelChef.UI
             RefreshUI();
         }
 
+        /// <summary>
+        /// Valida si una receta corresponde a un platillo final servible en el restaurante.
+        /// Excluye materias primas, insumos de procesamiento intermedio (outputIngredient != null)
+        /// y recetas de prueba o con precio nulo.
+        /// </summary>
+        public static bool IsServableDish(RecipeSO recipe)
+        {
+            if (recipe == null || string.IsNullOrEmpty(recipe.recipeID)) return false;
+            if (recipe.outputIngredient != null) return false;
+            if (recipe.sellPrice <= 0) return false;
+            if (recipe.recipeID.StartsWith("test_", System.StringComparison.OrdinalIgnoreCase)) return false;
+            return true;
+        }
+
         public void RefreshUI()
         {
             if (RecipeMasteryManager.Instance == null || RecipeManager.Instance == null) return;
@@ -223,10 +237,7 @@ namespace VillaDelChef.UI
                     int renderedCount = 0;
                     foreach (var r in recipes)
                     {
-                        if (r == null) continue;
-
-                        // Solo procesar recetas de platos finales para servir al comensal (no insumos intermedios)
-                        if (r.outputIngredient != null) continue;
+                        if (!IsServableDish(r)) continue;
 
                         bool isUnlocked = RecipeManager.Instance.IsRecipeUnlocked(r.recipeID);
 
@@ -292,7 +303,10 @@ namespace VillaDelChef.UI
             rt.sizeDelta = new Vector2(620, 96);
 
             Image bg = card.AddComponent<Image>();
-            bg.color = isUnlocked ? new Color(0.18f, 0.20f, 0.28f, 0.95f) : new Color(0.12f, 0.12f, 0.15f, 0.85f);
+            // Estado 3: Platillo dominado (5★) vs Estado 2: En progreso (1-4★) vs Estado 1: Aprendido sin estrellas (0★)
+            if (stars >= 5) bg.color = new Color(0.24f, 0.20f, 0.10f, 0.98f);
+            else if (stars > 0) bg.color = new Color(0.16f, 0.20f, 0.30f, 0.95f);
+            else bg.color = new Color(0.16f, 0.16f, 0.20f, 0.92f);
 
             // Icono del plato
             GameObject iconGO = new GameObject("Icon");
@@ -312,7 +326,10 @@ namespace VillaDelChef.UI
             titleRt.anchoredPosition = new Vector2(-15f, 24f);
             Text titleText = titleGO.AddComponent<Text>();
             string starString = new string('★', stars) + new string('☆', 5 - stars);
-            titleText.text = $"<b>{recipe.recipeName}</b>  <color=#FFD700>{starString}</color>";
+            string stateBadge = stars >= 5 
+                ? "<color=#55FF55>[¡DOMINADO!]</color>" 
+                : (stars > 0 ? $"<color=#88CCFF>[Progreso {stars}★]</color>" : "<color=#DDAA77>[Sin Estrellas]</color>");
+            titleText.text = $"<b>{recipe.recipeName}</b>  <color=#FFD700>{starString}</color> {stateBadge}";
             UIFontHelper.ApplyCozyStyle(titleText, 16, Color.white, true);
             titleText.alignment = TextAnchor.MiddleLeft;
             titleText.raycastTarget = false;
@@ -326,7 +343,7 @@ namespace VillaDelChef.UI
             Text detailText = detailGO.AddComponent<Text>();
             int kitchenBatches = RecipeManager.Instance != null ? RecipeManager.Instance.GetCompletedBatches(recipe.recipeID) : 0;
             string progressInfo = stars >= 5 
-                ? "<color=#55FF55>★ Nivel Máximo de Servicio (40+ servidos)</color>" 
+                ? "<color=#55FF55>★ Nivel Máximo de Maestría (40+ servidos)</color>" 
                 : $"Servicios a Clientes: <color=#88CCFF>{servings}</color> / {nextThreshold} para la próxima estrella";
 
             string rankTitle = RecipeMasteryManager.GetRankTitle(stars);
@@ -358,19 +375,24 @@ namespace VillaDelChef.UI
             if (recipe.icon != null) img.sprite = recipe.icon;
             img.color = new Color(0.35f, 0.35f, 0.40f, 0.65f);
 
-            // Título
+            // Título: Estado 4 (Secreto por Descubrir) vs Estado 5 (Bloqueado por Nivel/Requisito)
+            bool isSecret = recipe.discoveryMode != RecipeDiscoveryMode.Automatico;
+            string badge = isSecret 
+                ? "<color=#BB88FF>📜 [Secreto por Descubrir]</color>" 
+                : "<color=#FF7777>🔒 [Bloqueado por Requisitos]</color>";
+
             GameObject titleGO = new GameObject("Title");
             titleGO.transform.SetParent(card.transform, false);
             RectTransform titleRt = titleGO.AddComponent<RectTransform>();
             titleRt.sizeDelta = new Vector2(400, 24);
             titleRt.anchoredPosition = new Vector2(-15f, 18f);
             Text titleText = titleGO.AddComponent<Text>();
-            titleText.text = $"<color=#AAAAAA>🔒 {recipe.recipeName}</color> <color=#FF7777>[Bloqueado]</color>";
+            titleText.text = $"<color=#AAAAAA>{recipe.recipeName}</color> {badge}";
             UIFontHelper.ApplyCozyStyle(titleText, 15, Color.white, true);
             titleText.alignment = TextAnchor.MiddleLeft;
             titleText.raycastTarget = false;
 
-            // Pista de desbloqueo
+            // Pista o Requisito de desbloqueo
             GameObject clueGO = new GameObject("Clue");
             clueGO.transform.SetParent(card.transform, false);
             RectTransform clueRt = clueGO.AddComponent<RectTransform>();

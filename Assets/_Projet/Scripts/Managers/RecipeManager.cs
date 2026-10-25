@@ -10,7 +10,16 @@ namespace VillaDelChef.Managers
 {
     public class RecipeManager : MonoBehaviour
     {
-        public static RecipeManager Instance { get; private set; }
+        private static RecipeManager _instance;
+        public static RecipeManager Instance
+        {
+            get
+            {
+                if (_instance == null) _instance = UnityEngine.Object.FindAnyObjectByType<RecipeManager>();
+                return _instance;
+            }
+            private set => _instance = value;
+        }
 
         [Header("Recipe Database")]
         public List<RecipeSO> allRecipes = new List<RecipeSO>();

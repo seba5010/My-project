@@ -180,6 +180,12 @@
       2. *Desaglomeración del HUD*: Queda estrictamente prohibido apilar torres continuas de botones (`COMANDAS` + `CONSTRUIR/INVENTARIO/MISIONES` + `TELÉFONO`) en el lateral de la pantalla que tapen las calles o el restaurante. Los botones deben contar con espaciado respirable; la barra superior debe centrar los controles de operaciones (`ABIERTO`, `PERSONAL`, `MAESTRÍA`), y el botón de `PAUSA` jamás debe solaparse con el reloj.
       3. *Integridad de Widgets de Comandas*: Las barras de progreso o paciencia en comandas deben anclarse en `Vector2.zero` para que su ancho dinámico jamás desborde ni genere líneas horizontales anómalas sobre el escenario.
       4. *Legibilidad Tipográfica*: Los tamaños de fuente no deben dividirse por el factor de escala de pantalla. En móvil, los textos de menú, estado y misiones deben tener un tamaño mínimo de 14-16 pt con alto contraste para una lectura natural.
+23. **Regla Canónica de Audio & Multimedia — Radio Elqui V2 [R29] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**:
+      1. *Interfaz Única de Audio*: La pantalla de música del teléfono móvil es única y exclusivamente **Radio Elqui**. Queda terminantemente prohibido reintroducir interfaces, botones, pestañas o integraciones a Spotify o YouTube Music. El tile del lanzador del teléfono y la cabecera del reproductor deben llevar el nombre canónico **Radio Elqui**.
+      2. *Fuentes Autorizadas y Privacidad*: La reproducción musical se restringe estrictamente al catálogo de la API pública de Audius y a los archivos locales personales del jugador (`.mp3`, `.wav`, `.ogg`). Está prohibido solicitar contraseñas, tokens, credenciales o utilizar scrapers que eludan DRM.
+      3. *Aislamiento Estricto de Persistencia*: Toda persistencia de playlists, canciones en cola e historial musical debe guardarse atómicamente en `Application.persistentDataPath/RadioElqui/musica_usuario.json`. Queda terminantemente prohibido modificar `SaveData.cs` para datos de usuario de la radio, garantizando la inviolabilidad del savegame principal del restaurante.
+      4. *Parser CSV/TXT Riguroso*: El desentrecomillado de metadatos importados debe realizarse de forma simétrica con `Unquote()` (verificando que inicie y termine simultáneamente con comillas) y nunca mediante llamadas directas a `Trim('"')` para evitar mutilar obras o artistas con comillas internas legítimas (ej. `Grupo "Elqui"`).
 
 ---
 

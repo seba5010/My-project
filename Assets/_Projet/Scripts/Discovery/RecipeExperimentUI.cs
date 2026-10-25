@@ -30,6 +30,8 @@ namespace VillaDelChef.Discovery
         private const int PAGE_SIZE = 12;
         private static readonly Color brown = new Color(.56f,.36f,.19f);
 
+        private Text stationTitleText;
+        private Image stationIcon;
         private Component targetStationComponent;
 
         public static void Open()
@@ -41,9 +43,8 @@ namespace VillaDelChef.Discovery
         {
             if (instance != null)
             {
-                instance.targetStationComponent = station;
+                instance.InitStation(station);
                 instance.gameObject.SetActive(true);
-                instance.Refresh();
                 return;
             }
             var go = new GameObject("RecipeExperimentCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -55,7 +56,14 @@ namespace VillaDelChef.Discovery
             scaler.referenceResolution = new Vector2(1350,727);
             scaler.matchWidthOrHeight = .5f;
             var comp = go.AddComponent<RecipeExperimentUI>();
-            comp.targetStationComponent = station;
+            comp.InitStation(station);
+        }
+
+        public void InitStation(Component station)
+        {
+            targetStationComponent = station;
+            RefreshStationHeader();
+            Refresh();
         }
 
         private void Awake()
@@ -82,26 +90,62 @@ namespace VillaDelChef.Discovery
 
             var panel = K.Shape(transform,"ExperimentBook",675,363,1120,645,KitchenGlyph.Rounded,
                 new Color(.95f,.86f,.65f),new Color(.75f,.56f,.35f)).transform;
-            K.Text(panel,"Title",560,41,740,45,"Cuaderno de experimentos culinarios",30,K.Ink,false);
+            K.Text(panel,"Title",560,35,740,38,"Cuaderno de experimentos culinarios",28,K.Ink,false);
             K.CloseButton(panel,"Close",1060,38,41,() => Destroy(gameObject));
-            K.Text(panel,"Help",560,89,950,32,
-                "Toca ingredientes para añadir unidades. Aprende experimentando y dominando técnicas.",17,K.Ink,false);
 
-            K.Shape(panel,"LeftPaper",350,326,620,427,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
-            K.Text(panel,"IngredientsTitle",345,139,570,35,"Ingredientes disponibles",24,K.Ink,false);
-            ingredientGrid = K.Rect(panel,"IngredientsGrid",50,170,596,325);
+            // Encabezado de la estación activa
+            stationIcon = K.Image(panel,"StationHeaderIcon",140,78,38,38,null);
+            stationTitleText = K.Text(panel,"StationHeaderTitle",460,78,600,32,"Equipo: Cocina",18,new Color(0.24f,0.18f,0.12f),false);
+            RefreshStationHeader();
+
+            K.Text(panel,"Help",560,110,950,26,
+                "Toca ingredientes para añadir unidades. Experimenta con las técnicas permitidas en este equipo.",15,K.Ink,false);
+
+            K.Shape(panel,"LeftPaper",350,336,620,410,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
+            K.Text(panel,"IngredientsTitle",345,148,570,32,"Ingredientes disponibles",22,K.Ink,false);
+            ingredientGrid = K.Rect(panel,"IngredientsGrid",50,178,596,320);
             K.Button(panel,"Prev",138,550,142,38,"Anterior",()=>{page=Math.Max(0,page-1); Refresh();},K.Gold,K.Gold);
             K.Button(panel,"Next",552,550,142,38,"Siguiente",()=>{page++; Refresh();},K.Gold,K.Gold);
             K.Button(panel,"Clear",335,550,190,38,"Limpiar mezcla",()=>{selected.Clear();Refresh();},new Color(.88f,.7f,.5f),new Color(.88f,.7f,.5f));
 
-            K.Shape(panel,"RightPaper",851,326,337,427,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
-            K.Text(panel,"TechniquesTitle",855,135,320,34,"Elige la técnica",23,K.Ink,false);
-            techniqueGroup=K.Rect(panel,"TechniqueButtons",686,166,330,190);
-            resultIcon = K.Image(panel,"ResultImage",851,450,140,140,null);
-            selectionText=K.Text(panel,"Selection",847,353,302,46,"Ingredientes: ninguno",17,K.Ink,false);
-            feedbackText=K.Text(panel,"Feedback",850,544,325,49,"Prepara tu primera mezcla.",16,K.Ink,false);
-            K.Button(panel,"Try",852,598,300,57,"EXPERIMENTAR",Attempt,K.Green,K.Green);
+            K.Shape(panel,"RightPaper",851,336,337,410,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
+            K.Text(panel,"TechniquesTitle",855,145,320,32,"Técnica del equipo",22,K.Ink,false);
+            techniqueGroup=K.Rect(panel,"TechniqueButtons",686,176,330,180);
+            resultIcon = K.Image(panel,"ResultImage",851,445,130,130,null);
+            selectionText=K.Text(panel,"Selection",847,358,302,44,"Ingredientes: ninguno",16,K.Ink,false);
+            feedbackText=K.Text(panel,"Feedback",850,540,325,48,"Prepara tu primera mezcla.",15,K.Ink,false);
+            K.Button(panel,"Try",852,596,300,54,"EXPERIMENTAR",Attempt,K.Green,K.Green);
             Refresh();
+        }
+
+        private void RefreshStationHeader()
+        {
+            if (stationTitleText == null) return;
+            string stationName = "Cocina General";
+            Sprite stationSprite = null;
+
+            if (targetStationComponent is Cooking.CookingStation cs)
+            {
+                stationName = cs.stationData != null ? cs.stationData.stationName : cs.stationType.ToString();
+                stationSprite = cs.stationData != null && cs.stationData.spriteFront != null ? cs.stationData.spriteFront : (cs.stationData != null ? cs.stationData.icon : cs.GetComponent<SpriteRenderer>()?.sprite);
+            }
+            else if (targetStationComponent is Cooking.ApplianceWorkstation aw)
+            {
+                stationName = aw.Title;
+                stationSprite = aw.ApplianceSprite;
+            }
+            else if (targetStationComponent is Crafting.CraftingStation craft)
+            {
+                stationName = craft.stationName;
+                stationSprite = craft.GetComponent<SpriteRenderer>()?.sprite;
+            }
+
+            stationTitleText.text = "🧪 Equipo: " + stationName;
+            if (stationIcon != null)
+            {
+                stationIcon.sprite = stationSprite;
+                stationIcon.enabled = stationSprite != null;
+            }
         }
 
         private void Refresh()
@@ -197,6 +241,11 @@ namespace VillaDelChef.Discovery
 
         private void Attempt()
         {
+            if (targetStationComponent == null)
+            {
+                feedbackText.text = "Acércate a un equipo de cocina físico para experimentar.";
+                return;
+            }
             var service=RecipeExperimentService.Instance;
             if (service==null) {feedbackText.text="Aún no está listo el servicio de experimentación.";return;}
             var offered=new List<IngredientRequirement>();
@@ -205,6 +254,7 @@ namespace VillaDelChef.Discovery
                     offered.Add(new IngredientRequirement {ingredient=ing,amount=pair.Value});
             ExperimentEvaluation result=service.TryExperiment(offered,selectedMethod,targetStationComponent);
             feedbackText.text=result.feedback+(result.gainedXP?" (+2 XP por la primera pista)":"");
+            if (result.consumed) feedbackText.text += " (Insumos consumidos).";
             Sprite resultSprite=Resources.Load<Sprite>(result.spritePath);
             if (result.outcome==ExperimentOutcome.Descubierta && result.recipe!=null)
                 resultSprite=result.recipe.finishedDishSprite??result.recipe.icon??resultSprite;

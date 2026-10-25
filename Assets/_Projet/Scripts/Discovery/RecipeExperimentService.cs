@@ -73,7 +73,68 @@ namespace VillaDelChef.Discovery
                 }
             }
 
+            if (stationContext is Cooking.ApplianceWorkstation aw)
+            {
+                if (aw.IsFreezer || (aw.Object != null && aw.Object.GetComponent<VillaDelChef.Preservation.ColdStorageStation>() != null))
+                {
+                    reason = "El congelador/refrigerador es para almacenamiento, no para experimentación culinaria.";
+                    return false;
+                }
+                if (aw.Object != null && aw.Object.GetComponent<VillaDelChef.Cooking.WashStation>() != null)
+                {
+                    reason = "El fregadero es únicamente para lavado e higienización de ingredientes.";
+                    return false;
+                }
+                if (aw.Object != null && aw.Object.GetComponent<VillaDelChef.Cooking.MicrowaveStation>() != null)
+                {
+                    if (technique == CookingMethod.Cocido || technique == CookingMethod.Ninguno) return true;
+                    reason = $"El microondas admite calentar/cocer o mezclas frías (técnica seleccionada: {technique}).";
+                    return false;
+                }
+                if (aw.Craft != null)
+                {
+                    return IsTechniqueAllowedForCrafting(technique, aw.Craft.stationType, aw.Title, out reason);
+                }
+            }
+
+            if (stationContext is Crafting.CraftingStation craft)
+            {
+                return IsTechniqueAllowedForCrafting(technique, craft.stationType, craft.stationName, out reason);
+            }
+
             return true;
+        }
+
+        private static bool IsTechniqueAllowedForCrafting(CookingMethod technique, CraftingStationType type, string stationName, out string reason)
+        {
+            reason = string.Empty;
+            switch (type)
+            {
+                case CraftingStationType.MesaAmasado:
+                case CraftingStationType.Procesador:
+                case CraftingStationType.Batidora:
+                case CraftingStationType.Juguera:
+                case CraftingStationType.Molino:
+                case CraftingStationType.PrensaLactea:
+                    if (technique == CookingMethod.Ninguno) return true;
+                    reason = $"{stationName} requiere técnica sin fuego (Mezclar).";
+                    return false;
+                case CraftingStationType.MarmitaDulce:
+                case CraftingStationType.Hervidor:
+                    if (technique == CookingMethod.Cocido) return true;
+                    reason = $"{stationName} requiere técnica de Cocción/Hervido.";
+                    return false;
+                case CraftingStationType.Tostadora:
+                    if (technique == CookingMethod.Asado || technique == CookingMethod.Horneado) return true;
+                    reason = $"{stationName} requiere técnica de Asado u Horneado.";
+                    return false;
+                case CraftingStationType.FregaderoLavado:
+                case CraftingStationType.CongeladorPreservacion:
+                    reason = $"{stationName} no admite experimentación culinaria.";
+                    return false;
+                default:
+                    return true;
+            }
         }
 
         public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext)

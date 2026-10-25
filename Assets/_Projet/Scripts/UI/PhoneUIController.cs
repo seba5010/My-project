@@ -36,7 +36,6 @@ namespace VillaDelChef.UI
         public static PhoneUIController Instance => active;
 
         public enum View { Inicio, Tienda, Producto, Paquetes, Musica, Chat, Perfil, Carta, CartaDetalle, Carrito, CarritoResultado, Mensajes, Recetario, RecetaPagina, RecetarioLaboratorio, Misiones }
-        public enum MusicTab { Spotify, YouTube, RadioLocal }
         public enum ShopCategory { Todos = 0, Verduras = 1, Carnes = 2, Despensa = 3, Condimentos = 4, Procesados = 5, Semillas = 6, Decoracion = 7 }
         public enum ChatSubtab { Conversaciones, Amigos }
 
@@ -71,7 +70,6 @@ namespace VillaDelChef.UI
 
         // Vistas y Navegación
         private View currentView = View.Inicio;
-        private MusicTab currentMusicTab = MusicTab.Spotify;
         private ShopCategory currentCategory = ShopCategory.Todos;
         private PhoneDeliveryMode currentDeliveryMode = PhoneDeliveryMode.Directo;
         // Carrito (M4 del Manual del Teléfono): última compra confirmada, para la boleta de resultado.
@@ -165,7 +163,7 @@ namespace VillaDelChef.UI
             GameObject go = new GameObject("VillaPhone_Runtime");
             go.AddComponent<PhoneShopService>();
             go.AddComponent<CustomRadioManager>();
-            go.AddComponent<SpotifyRemoteBridge>();
+            go.AddComponent<UnifiedMusicHub>();
             go.AddComponent<PhoneUIController>();
         }
 
@@ -175,36 +173,78 @@ namespace VillaDelChef.UI
             active = this;
             shop = GetComponent<PhoneShopService>();
             if (GetComponent<CustomRadioManager>() == null) gameObject.AddComponent<CustomRadioManager>();
-            if (GetComponent<SpotifyRemoteBridge>() == null) gameObject.AddComponent<SpotifyRemoteBridge>();
+            if (GetComponent<UnifiedMusicHub>() == null) gameObject.AddComponent<UnifiedMusicHub>();
 
             LoadResources();
             BuildUI();
             ApplySafeArea();
         }
 
+        private bool isBuildModeActive = false;
+
+        private void Start()
+        {
+            if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)
+            {
+                HandleBuildModeToggled(true);
+            }
+        }
+
         private void OnEnable()
         {
             GameEvents.OnClockTick += HandleClockTick;
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
+            if (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)
+            {
+                HandleBuildModeToggled(true);
+            }
         }
 
         private void OnDisable()
         {
             GameEvents.OnClockTick -= HandleClockTick;
+            DisconnectMusicHub();
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
         }
 
         private void HandleBuildModeToggled(bool isBuildMode)
         {
+            isBuildModeActive = isBuildMode;
             if (isBuildMode)
             {
-                if (opened) TogglePhone();
+                if (opened) ForceClosePhone();
                 if (phoneTab != null) phoneTab.gameObject.SetActive(false);
+                if (phoneCanvas != null)
+                {
+                    var cg = phoneCanvas.GetComponent<CanvasGroup>();
+                    if (cg == null) cg = phoneCanvas.gameObject.AddComponent<CanvasGroup>();
+                    cg.blocksRaycasts = false;
+                    cg.interactable = false;
+                }
             }
             else
             {
                 if (phoneTab != null) phoneTab.gameObject.SetActive(true);
+                if (phoneCanvas != null)
+                {
+                    var cg = phoneCanvas.GetComponent<CanvasGroup>();
+                    if (cg != null)
+                    {
+                        cg.blocksRaycasts = true;
+                        cg.interactable = true;
+                    }
+                }
             }
+        }
+
+        public void ForceClosePhone()
+        {
+            opened = false;
+            revealProgress = 0f;
+            screenFade = 0f;
+            if (contentGroup != null) contentGroup.alpha = 0f;
+            ApplyPhoneReveal();
+            if (panel != null) panel.gameObject.SetActive(false);
         }
 
         private void HandleClockTick(int hour, int minute, string intervalName)
@@ -217,6 +257,7 @@ namespace VillaDelChef.UI
 
         private void OnDestroy()
         {
+            DisconnectMusicHub();
             if (active == this) active = null;
             if (phoneCanvas != null) RemoveUIObject(phoneCanvas.gameObject);
         }
@@ -308,7 +349,7 @@ namespace VillaDelChef.UI
                 if (toastRemaining <= 0f && statusToast != null) statusToast.transform.parent.gameObject.SetActive(false);
             }
 
-            if (Input.GetKeyDown(KeyCode.P)) TogglePhone();
+            if (!isBuildModeActive && Input.GetKeyDown(KeyCode.P)) TogglePhone();
             if (opened && Input.GetKeyDown(KeyCode.Escape))
             {
                 NavigateBack();
@@ -696,6 +737,7 @@ namespace VillaDelChef.UI
 
         public void TogglePhone()
         {
+            if (isBuildModeActive || (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)) return;
             opened = !opened;
             if (opened)
             {
@@ -709,6 +751,7 @@ namespace VillaDelChef.UI
 
         public void OpenToView(View view)
         {
+            if (isBuildModeActive || (Building.BuildManager.Instance != null && Building.BuildManager.Instance.isBuildMode)) return;
             if (!opened)
             {
                 opened = true;
@@ -824,7 +867,7 @@ namespace VillaDelChef.UI
             int readyParcels = Shop != null ? Shop.ReadyParcelCount() : 0;
             CreateAppTile(row1, "Tienda", iconShop, ShowShop, 0);
             CreateAppTile(row1, "Paquetes", iconParcels, ShowPaquetes, readyParcels);
-            CreateAppTile(row1, "Música", iconMusic, ShowMusic, 0);
+            CreateAppTile(row1, "Radio Elqui", iconMusic, ShowMusic, 0);
 
             // Second row: chat, messages, profile and dish catalog.
             RectTransform row2 = NewUIObject("Row2_Apps", gridContainer).GetComponent<RectTransform>();
@@ -2035,222 +2078,11 @@ namespace VillaDelChef.UI
         }
 
         // =========================================================================
-        // PANTALLA 4: MÚSICA (Mockup 2 Panel 4 & Mockup 1 Panel 4)
+        // PANTALLA 4: RADIO ELQUI - UNA SOLA APP
         // =========================================================================
         public void ShowMusic()
         {
-            localVolume = AudioListener.volume;
-            BeginScreen(View.Musica, "MÚSICA");
-
-            // Selector de Proveedores de Música (Pills Superiores)
-            RectTransform tabRow = AddCard("MusicTabRow", 46);
-            HorizontalLayoutGroup hlg = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 8;
-            hlg.childControlWidth = true;
-            hlg.childForceExpandWidth = true;
-
-            CreateMusicTabPill(tabRow, MusicTab.Spotify, "Spotify", SpotifyGreen);
-            CreateMusicTabPill(tabRow, MusicTab.YouTube, "YouTube Music", new Color(0.9f, 0.2f, 0.2f, 1f));
-            CreateMusicTabPill(tabRow, MusicTab.RadioLocal, "Radio local", WarmAmber);
-
-            if (currentMusicTab == MusicTab.Spotify)
-            {
-                SpotifyRemoteBridge bridge = SpotifyRemoteBridge.Instance;
-                RectTransform playerCard = AddCard("SpotifyPlayerCard", 330, SpotifyDark);
-                VerticalLayoutGroup pvlg = playerCard.gameObject.AddComponent<VerticalLayoutGroup>();
-                pvlg.childAlignment = TextAnchor.UpperCenter;
-                pvlg.childControlWidth = true;
-                pvlg.childControlHeight = false;
-                pvlg.childForceExpandWidth = true;
-                pvlg.childForceExpandHeight = false;
-                pvlg.spacing = 10;
-                pvlg.padding = new RectOffset(16, 16, 16, 16);
-
-                // 1. Cabecera del reproductor: Logo + Nombre + Estado Real
-                RectTransform spHeader = NewUIObject("SpHeader", playerCard).GetComponent<RectTransform>();
-                HorizontalLayoutGroup shlg = spHeader.gameObject.AddComponent<HorizontalLayoutGroup>();
-                shlg.childAlignment = TextAnchor.MiddleCenter;
-                shlg.childControlWidth = false;
-                shlg.childForceExpandWidth = false;
-                shlg.spacing = 10;
-                LayoutElement shle = spHeader.gameObject.AddComponent<LayoutElement>();
-                shle.minHeight = 34;
-                shle.preferredHeight = 34;
-
-                RectTransform logoObj = NewUIObject("Logo", spHeader).GetComponent<RectTransform>();
-                logoObj.sizeDelta = new Vector2(28, 28);
-                Image lImg = logoObj.gameObject.AddComponent<Image>();
-                ApplySprite(lImg, spotifyLogo, Color.white);
-                lImg.preserveAspect = true;
-
-                Text spTitle = AddLabel(spHeader, "Spotify", 18, TextAnchor.MiddleLeft, Color.white, true, 34);
-                spTitle.rectTransform.sizeDelta = new Vector2(160, 34);
-
-                RectTransform badge = NewUIObject("Badge", spHeader).GetComponent<RectTransform>();
-                badge.sizeDelta = new Vector2(130, 26);
-                Image bImg = badge.gameObject.AddComponent<Image>();
-                ApplySprite(bImg, pillInactiveSprite, new Color(0.22f, 0.32f, 0.28f, 1f));
-                AddFullText(badge, "App externa", 13, TextAnchor.MiddleCenter, Color.white, true);
-
-                // 2. Metadata del Álbum y Título (Contenedor horizontal limpio)
-                RectTransform metaRow = NewUIObject("MetaRow", playerCard).GetComponent<RectTransform>();
-                HorizontalLayoutGroup mhlg = metaRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                mhlg.childAlignment = TextAnchor.MiddleLeft;
-                mhlg.childControlWidth = false;
-                mhlg.childForceExpandWidth = false;
-                mhlg.spacing = 14;
-                LayoutElement mle = metaRow.gameObject.AddComponent<LayoutElement>();
-                mle.minHeight = 80;
-                mle.preferredHeight = 80;
-
-                RectTransform albumObj = NewUIObject("AlbumCover", metaRow).GetComponent<RectTransform>();
-                albumObj.sizeDelta = new Vector2(76, 76);
-                Image aImg = albumObj.gameObject.AddComponent<Image>();
-                ApplySprite(aImg, albumCafeSprite, Color.white);
-                aImg.preserveAspect = true;
-
-                RectTransform titlesCol = NewUIObject("TitlesCol", metaRow).GetComponent<RectTransform>();
-                VerticalLayoutGroup tvlg = titlesCol.gameObject.AddComponent<VerticalLayoutGroup>();
-                tvlg.childAlignment = TextAnchor.MiddleLeft;
-                tvlg.childControlWidth = true;
-                tvlg.childControlHeight = true;
-                tvlg.childForceExpandWidth = true;
-                tvlg.childForceExpandHeight = false;
-                tvlg.spacing = 3;
-                titlesCol.sizeDelta = new Vector2(230, 76);
-
-                AddLabel(titlesCol, "Tu m\u00fasica en Spotify", 20, TextAnchor.MiddleLeft, Color.white, true, 32);
-                AddLabel(titlesCol, "La reproducci\u00f3n se confirma en la app oficial.", 16, TextAnchor.MiddleLeft, new Color(0.8f, 0.82f, 0.85f, 1f), false, 48);
-
-                AddLabel(playerCard, "Abre Spotify para elegir una lista y usar sus controles. El tel\u00e9fono no recibe el progreso ni confirma la conexi\u00f3n.", 17,
-                    TextAnchor.MiddleCenter, new Color(0.85f, 0.88f, 0.9f), false, 96);
-
-                // 5. Barra de Volumen
-                RectTransform volRow = AddCard("VolumeRow", 46);
-                HorizontalLayoutGroup vhlg = volRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                vhlg.childAlignment = TextAnchor.MiddleCenter;
-                vhlg.spacing = 10;
-                vhlg.padding = new RectOffset(10, 10, 6, 6);
-
-                CreateSmallPillButton(volRow, "Volumen -", () =>
-                {
-                    localVolume = Mathf.Max(0f, localVolume - 0.1f);
-                    AudioListener.volume = localVolume;
-                    ShowMusic();
-                }, EmeraldGreen, 36f);
-
-                int volPct = Mathf.RoundToInt(localVolume * 100f);
-                AddLabel(volRow, "Juego: " + volPct + "%", 15, TextAnchor.MiddleCenter, DarkText, true, 36);
-
-                CreateSmallPillButton(volRow, "Volumen +", () =>
-                {
-                    localVolume = Mathf.Min(1f, localVolume + 0.1f);
-                    AudioListener.volume = localVolume;
-                    ShowMusic();
-                }, EmeraldGreen, 36f);
-
-                CreateButton("Abrir App Oficial de Spotify", SpotifyGreen, () => bridge?.LaunchSpotifyApp(), 50);
-            }
-            else if (currentMusicTab == MusicTab.YouTube)
-            {
-                RectTransform ytCard = AddCard("YouTubeCard", 190, new Color(0.12f, 0.12f, 0.14f, 1f));
-                VerticalLayoutGroup yvlg = ytCard.gameObject.AddComponent<VerticalLayoutGroup>();
-                yvlg.childAlignment = TextAnchor.MiddleCenter;
-                yvlg.childControlWidth = true;
-                yvlg.childControlHeight = false;
-                yvlg.childForceExpandWidth = true;
-                yvlg.childForceExpandHeight = false;
-                yvlg.spacing = 10;
-                yvlg.padding = new RectOffset(16, 16, 14, 14);
-
-                AddLabel(ytCard, "YouTube Music", 20, TextAnchor.MiddleCenter, Color.white, true, 32);
-                AddLabel(ytCard, "Acceso a listas de reproducción oficiales en YouTube Music.", 14, TextAnchor.MiddleCenter, new Color(0.85f, 0.85f, 0.85f, 1f), false, 24);
-
-                CreateButton("Abrir YouTube Music Oficial", new Color(0.85f, 0.15f, 0.15f, 1f), () =>
-                {
-                    Application.OpenURL("https://music.youtube.com/");
-                }, 50);
-            }
-            else if (currentMusicTab == MusicTab.RadioLocal)
-            {
-                CustomRadioManager radio = CustomRadioManager.Instance;
-                RectTransform rCard = AddCard("RadioCard", 220, CardBgLight);
-                VerticalLayoutGroup rvlg = rCard.gameObject.AddComponent<VerticalLayoutGroup>();
-                rvlg.childAlignment = TextAnchor.MiddleCenter;
-                rvlg.childControlWidth = true;
-                rvlg.childControlHeight = false;
-                rvlg.childForceExpandWidth = true;
-                rvlg.childForceExpandHeight = false;
-                rvlg.spacing = 8;
-                rvlg.padding = new RectOffset(14, 14, 12, 12);
-
-                AddLabel(rCard, "Radio Local (Archivos Propios)", 18, TextAnchor.MiddleCenter, DarkText, true, 28);
-
-                string status = radio != null && radio.IsPlaying
-                    ? "Sonando: " + radio.CurrentTrackTitle
-                    : (radio != null && radio.TrackCount > 0 ? "Pistas listas: " + radio.TrackCount : "Carpeta vacía (0 canciones)");
-                AddLabel(rCard, status, 14, TextAnchor.MiddleCenter, EmeraldGreen, true, 24);
-
-                RectTransform rCtrlRow = NewUIObject("RadioCtrlRow", rCard).GetComponent<RectTransform>();
-                HorizontalLayoutGroup rhlg = rCtrlRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-                rhlg.spacing = 10;
-                rhlg.childControlWidth = true;
-                rhlg.childForceExpandWidth = true;
-                LayoutElement rcle = rCtrlRow.gameObject.AddComponent<LayoutElement>();
-                rcle.minHeight = 40;
-                rcle.preferredHeight = 40;
-
-                CreateSmallPillButton(rCtrlRow, "◄ Anterior", () =>
-                {
-                    radio?.PreviousTrack();
-                    ShowMusic();
-                }, new Color(0.25f, 0.35f, 0.45f, 1f), 38f);
-
-                CreateSmallPillButton(rCtrlRow, radio != null && radio.IsPlaying ? "❚❚ Pausar" : "▶ Reproducir", () =>
-                {
-                    radio?.TogglePlayPause();
-                    ShowMusic();
-                }, EmeraldGreen, 38f);
-
-                CreateSmallPillButton(rCtrlRow, "Siguiente ►", () =>
-                {
-                    radio?.NextTrack();
-                    ShowMusic();
-                }, new Color(0.25f, 0.35f, 0.45f, 1f), 38f);
-
-                CreateButton("Abrir Carpeta de Música (Pegar MP3/WAV)", WarmAmber, () =>
-                {
-                    radio?.OpenMusicFolder();
-                    SetStatus("Carpeta abierta en el explorador de Windows.");
-                }, 44);
-
-                CreateButton("Reescanear Archivos", new Color(0.4f, 0.5f, 0.6f, 1f), () =>
-                {
-                    radio?.ScanTracks();
-                    ShowMusic();
-                }, 42);
-            }
-        }
-
-        private void CreateMusicTabPill(Transform parent, MusicTab tab, string title, Color activeColor)
-        {
-            RectTransform pill = NewUIObject("Tab_" + tab, parent).GetComponent<RectTransform>();
-            Image img = pill.gameObject.AddComponent<Image>();
-            bool active = currentMusicTab == tab;
-            ApplySprite(img, active ? pillActiveSprite : pillInactiveSprite, active ? activeColor : new Color(0.92f, 0.88f, 0.82f, 1f));
-            Button b = pill.gameObject.AddComponent<Button>();
-            b.targetGraphic = img;
-            ApplyButtonColors(b);
-            b.onClick.AddListener(() =>
-            {
-                currentMusicTab = tab;
-                ShowMusic();
-            });
-            JuicyButton jb = pill.gameObject.AddComponent<JuicyButton>();
-            jb.Configure(1.04f, 0.95f, true);
-            Text tabTxt = AddFullText(pill, title, 15, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
-            tabTxt.raycastTarget = false;
-            if (active) AddTextShadow(tabTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
+            RenderUnifiedMusic();
         }
 
         private void MakeCircleControl(Transform parent, string sym, float size, UnityAction click, bool isHighlighted = false)
