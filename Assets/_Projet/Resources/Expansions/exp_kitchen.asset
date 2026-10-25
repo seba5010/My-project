@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1de4b253f134f44dbaabd629cee9f7f, type: 3}
+  m_Name: exp_kitchen
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ExpansionSO
+  expansionID: exp_kitchen
+  displayName: "Ampliaci\xF3n de Cocina del Chef"
+  description: "Ampl\xEDa el espacio de la cocina hacia el ala oeste. Desbloquea 36 casillas adicionales con suelo de damero para instalar m\xE1s hornos, freidoras, mesones y electrodom\xE9sticos."
+  icon: {fileID: 21300000, guid: e82b7194f2d346f9b1778912e73c91a0, type: 3}
+  targetZone: 0
+  gridBounds:
+    x: 2
+    y: 1
+    width: 6
+    height: 6
+  requiredRestaurantLevel: 2
+  costGold: 300
+  requiredMasteryStars: 2
+  rewardXP: 80
+  worldSignPosition: {x: -8.5, y: -8.5}

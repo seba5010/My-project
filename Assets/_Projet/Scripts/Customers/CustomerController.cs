@@ -1095,7 +1095,7 @@ namespace VillaDelChef.Customers
             // Acreditación Canónica de Maestría Culinaria: Solo ante servicio efectivamente pagado
             if (RecipeMasteryManager.Instance != null && orderedDish != null)
             {
-                RecipeMasteryManager.Instance.RecordSuccessfulServing(orderedDish.recipeID);
+                RecipeMasteryManager.Instance.RecordSuccessfulServing(orderedDish.recipeID, CustomerSessionId);
             }
 
             FloatingTextManager.Instance?.ShowGold(totalGold, transform.position + Vector3.up * 0.4f);

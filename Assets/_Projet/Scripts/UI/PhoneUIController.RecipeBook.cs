@@ -72,8 +72,7 @@ namespace VillaDelChef.UI
             BookFilterButton(filters, BookFilter.Todas, "Todas");
             BookFilterButton(filters, BookFilter.Aprendidas, "Aprendidas");
             BookFilterButton(filters, BookFilter.Secretas, "Por descubrir");
-            BookFilterButton(filters, BookFilter.Favoritas, "Favoritas");
-            CreateButton("LABORATORIO · Experimentar", EmeraldGreen, ShowRecipeBookExperiment, 57);
+            CreateButton("GUÍA DE EXPERIMENTACIÓN", EmeraldGreen, ShowRecipeBookExperiment, 57);
             RenderMockupShelves();
 
             IEnumerable<RecipeSO> filtered = all;
@@ -277,7 +276,7 @@ namespace VillaDelChef.UI
                 RecipeManager manager = RecipeManager.Instance;
                 if (manager != null && !manager.CanUnlockRecipe(recipe, out string reason) && !string.IsNullOrWhiteSpace(reason))
                     AddInfoText(reason, 66);
-                CreateButton("Ir al laboratorio", EmeraldGreen, ShowRecipeBookExperiment, 55);
+                CreateButton("Guía de Experimentación", EmeraldGreen, ShowRecipeBookExperiment, 55);
             }
         }
 
@@ -345,7 +344,7 @@ namespace VillaDelChef.UI
             TechniqueButton(methods, CookingMethod.Asado, "Asar");
             TechniqueButton(methods, CookingMethod.Frito, "Freír");
             TechniqueButton(methods, CookingMethod.Horneado, "Hornear");
-            CreateButton("EXPERIMENTAR", EmeraldGreen, DoBookExperiment, 63);
+            CreateButton("CONSULTAR COMBINACIÓN", EmeraldGreen, DoBookExperiment, 63);
             if (!string.IsNullOrWhiteSpace(bookResultSpritePath))
             {
                 Sprite resultArt = Resources.Load<Sprite>(bookResultSpritePath);
@@ -381,42 +380,9 @@ namespace VillaDelChef.UI
 
         private void DoBookExperiment()
         {
-            // Reflection evita un error CS0246 si el jugador aún no ha instalado el Lote 01.
-            Type type = Type.GetType("VillaDelChef.Discovery.RecipeExperimentService, Assembly-CSharp");
-            if (type == null)
-            {
-                bookFeedback = "Instala primero el Lote 01 de experimentación para realizar mezclas reales.";
-                ShowRecipeBookExperiment(); return;
-            }
-            object service = type.GetProperty("Instance", BindingFlags.Static|BindingFlags.Public)?.GetValue(null);
-            if (service == null)
-            {
-                bookFeedback = "El laboratorio todavía está inicializándose. Reabre el recetario.";
-                ShowRecipeBookExperiment(); return;
-            }
-            Dictionary<string,IngredientSO> ids=Resources.LoadAll<IngredientSO>("Ingredients")
-                .Where(x => x != null && !string.IsNullOrWhiteSpace(x.ingredientID))
-                .GroupBy(x => x.ingredientID).ToDictionary(g=>g.Key,g=>g.First());
-            List<IngredientRequirement> offered = new List<IngredientRequirement>();
-            foreach(var pair in bookSelectedIngredients)
-                if(pair.Value > 0 && ids.TryGetValue(pair.Key, out IngredientSO ingredient))
-                    offered.Add(new IngredientRequirement { ingredient=ingredient,amount=pair.Value });
-            try
-            {
-                MethodInfo call=type.GetMethod("TryExperiment", new[] {typeof(IList<IngredientRequirement>),typeof(CookingMethod)});
-                if(call==null) throw new InvalidOperationException("TryExperiment no encontrado en Lote 01.");
-                object evaluation=call.Invoke(service,new object[]{offered,bookSelectedTechnique});
-                if(evaluation==null) throw new InvalidOperationException("Evaluación no disponible.");
-                Type resultType=evaluation.GetType();
-                bookFeedback = (string)resultType.GetField("feedback")?.GetValue(evaluation) ?? "Evaluación completada.";
-                bookResultSpritePath = (string)resultType.GetField("spritePath")?.GetValue(evaluation);
-                bool consumed = (bool)(resultType.GetField("consumed")?.GetValue(evaluation) ?? false);
-                if (consumed) bookSelectedIngredients.Clear();
-            }
-            catch(Exception ex)
-            {
-                bookFeedback = "No se pudo completar el experimento: " + (ex.InnerException?.Message ?? ex.Message);
-            }
+            // La experimentación es estrictamente física en las estaciones de cocina (CookStationUI)
+            // El recetario del smartphone jamás consume materiales desde lejos.
+            bookFeedback = "🧪 Para experimentar esta receta y combinar ingredientes reales, acércate presencialmente a una cocina, horno, freidora o parrilla en tu restaurante.";
             ShowRecipeBookExperiment();
         }
     }

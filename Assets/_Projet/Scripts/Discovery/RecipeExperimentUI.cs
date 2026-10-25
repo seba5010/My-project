@@ -30,9 +30,22 @@ namespace VillaDelChef.Discovery
         private const int PAGE_SIZE = 12;
         private static readonly Color brown = new Color(.56f,.36f,.19f);
 
+        private Component targetStationComponent;
+
         public static void Open()
         {
-            if (instance != null) { instance.gameObject.SetActive(true); instance.Refresh(); return; }
+            OpenForStation(null);
+        }
+
+        public static void OpenForStation(Component station)
+        {
+            if (instance != null)
+            {
+                instance.targetStationComponent = station;
+                instance.gameObject.SetActive(true);
+                instance.Refresh();
+                return;
+            }
             var go = new GameObject("RecipeExperimentCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -41,7 +54,8 @@ namespace VillaDelChef.Discovery
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1350,727);
             scaler.matchWidthOrHeight = .5f;
-            go.AddComponent<RecipeExperimentUI>();
+            var comp = go.AddComponent<RecipeExperimentUI>();
+            comp.targetStationComponent = station;
         }
 
         private void Awake()
@@ -120,13 +134,47 @@ namespace VillaDelChef.Discovery
             K.Clear(techniqueGroup);
             CookingMethod[] methods = {CookingMethod.Ninguno,CookingMethod.Asado,CookingMethod.Frito,CookingMethod.Cocido,CookingMethod.Horneado};
             string[] labels = {"Mezclar","Asar","Freír","Cocer","Hornear"};
+
+            bool hasAutoSelected = false;
             for (int i=0;i<methods.Length;i++)
             {
                 var method=methods[i];
+                bool isAllowed = targetStationComponent == null || RecipeExperimentService.IsTechniqueAllowedForStation(method, targetStationComponent, out _);
+
+                if (isAllowed && !hasAutoSelected && selectedMethod != method)
+                {
+                    // Si el método seleccionado previamente no está permitido en esta estación, auto-seleccionar el primero permitido
+                    if (!RecipeExperimentService.IsTechniqueAllowedForStation(selectedMethod, targetStationComponent, out _))
+                    {
+                        selectedMethod = method;
+                        hasAutoSelected = true;
+                    }
+                }
+
                 int col=i%2,row=i/2;
-                K.Button(techniqueGroup,"Technique_"+i,89+col*154,33+row*55,145,47,labels[i],
-                    ()=>{ selectedMethod=method;Refresh(); },
-                    selectedMethod==method?K.Green:new Color(.77f,.66f,.48f),brown);
+                Color btnBg = !isAllowed ? new Color(.45f,.42f,.40f, 0.5f) : (selectedMethod==method ? K.Green : new Color(.77f,.66f,.48f));
+                Color btnBorder = !isAllowed ? new Color(.35f,.35f,.35f) : brown;
+
+                var btn = K.Button(techniqueGroup,"Technique_"+i,89+col*154,33+row*55,145,47,labels[i],
+                    ()=>{ 
+                        if (isAllowed) 
+                        { 
+                            selectedMethod=method; 
+                            Refresh(); 
+                        } 
+                        else if (feedbackText != null && targetStationComponent != null)
+                        {
+                            RecipeExperimentService.IsTechniqueAllowedForStation(method, targetStationComponent, out string failReason);
+                            feedbackText.text = failReason;
+                        }
+                    },
+                    btnBg, btnBorder);
+
+                if (!isAllowed)
+                {
+                    var txt = btn.GetComponentInChildren<Text>();
+                    if (txt != null) txt.color = new Color(0.6f, 0.58f, 0.55f);
+                }
             }
             int total=0;
             foreach (var count in selected.Values) total+=count;
@@ -155,7 +203,7 @@ namespace VillaDelChef.Discovery
             foreach (var pair in selected)
                 if (pair.Value>0 && allIngredients.TryGetValue(pair.Key,out var ing))
                     offered.Add(new IngredientRequirement {ingredient=ing,amount=pair.Value});
-            ExperimentEvaluation result=service.TryExperiment(offered,selectedMethod);
+            ExperimentEvaluation result=service.TryExperiment(offered,selectedMethod,targetStationComponent);
             feedbackText.text=result.feedback+(result.gainedXP?" (+2 XP por la primera pista)":"");
             Sprite resultSprite=Resources.Load<Sprite>(result.spritePath);
             if (result.outcome==ExperimentOutcome.Descubierta && result.recipe!=null)

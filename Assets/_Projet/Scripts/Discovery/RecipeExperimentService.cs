@@ -39,6 +39,53 @@ namespace VillaDelChef.Discovery
 
         private void OnDestroy() { if (Instance == this) Instance = null; }
 
+        public static bool IsTechniqueAllowedForStation(CookingMethod technique, Component stationContext, out string reason)
+        {
+            reason = string.Empty;
+            if (stationContext == null) return true; // Para pruebas unitarias sin GameObject de estación
+
+            if (stationContext is Cooking.CookingStation cs)
+            {
+                switch (cs.stationType)
+                {
+                    case StationType.Horno:
+                        if (technique == CookingMethod.Horneado || technique == CookingMethod.Asado) return true;
+                        reason = $"El Horno requiere técnica de Horneado o Asado (técnica seleccionada: {technique}).";
+                        return false;
+                    case StationType.Freidora:
+                        if (technique == CookingMethod.Frito) return true;
+                        reason = $"La Freidora requiere técnica de Fritura (técnica seleccionada: {technique}).";
+                        return false;
+                    case StationType.Parrilla:
+                        if (technique == CookingMethod.Asado) return true;
+                        reason = $"La Parrilla requiere técnica de Asado (técnica seleccionada: {technique}).";
+                        return false;
+                    case StationType.Cocina:
+                        if (technique == CookingMethod.Cocido || technique == CookingMethod.Ninguno) return true;
+                        reason = $"La Cocina a Gas admite cocción en olla o mezcla fría (técnica seleccionada: {technique}).";
+                        return false;
+                    case StationType.MesaPreparacion:
+                        if (technique == CookingMethod.Ninguno) return true;
+                        reason = $"La Mesa de Preparación es para mezclas sin fuego.";
+                        return false;
+                    default:
+                        return true;
+                }
+            }
+
+            return true;
+        }
+
+        public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique, Component stationContext)
+        {
+            if (stationContext != null && !IsTechniqueAllowedForStation(technique, stationContext, out string reason))
+            {
+                // Error de precondición: jamás descuenta insumos
+                return new ExperimentEvaluation(ExperimentOutcome.Quemado, null, reason);
+            }
+            return TryExperiment(selection, technique);
+        }
+
         public ExperimentEvaluation TryExperiment(IList<IngredientRequirement> selection, CookingMethod technique)
         {
             if (processing || Time.unscaledTime < nextAllowedAttemptTime)

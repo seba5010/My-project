@@ -185,11 +185,26 @@ namespace VillaDelChef.UI
         private void OnEnable()
         {
             GameEvents.OnClockTick += HandleClockTick;
+            GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
         }
 
         private void OnDisable()
         {
             GameEvents.OnClockTick -= HandleClockTick;
+            GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+        }
+
+        private void HandleBuildModeToggled(bool isBuildMode)
+        {
+            if (isBuildMode)
+            {
+                if (opened) TogglePhone();
+                if (phoneTab != null) phoneTab.gameObject.SetActive(false);
+            }
+            else
+            {
+                if (phoneTab != null) phoneTab.gameObject.SetActive(true);
+            }
         }
 
         private void HandleClockTick(int hour, int minute, string intervalName)

@@ -121,6 +121,34 @@ namespace VillaDelChef.Building
             Debug.Log($"[GridManager] Límites de sala actualizados. Cocina={kitchenBounds}, Comedor={diningBounds}");
         }
 
+        public void ExpandKitchenArea(RectInt expansionBounds)
+        {
+            UnlockZoneArea(expansionBounds, ZoneType.Kitchen);
+
+            // Si la expansión es hacia el oeste (ej. xMin < kitchenBounds.xMin),
+            // abrimos el muro divisor intermedio (x = 7) para que sea 100% transitable
+            if (expansionBounds.xMin < kitchenBounds.xMin)
+            {
+                int dividingX = kitchenBounds.xMin - 1;
+                for (int y = expansionBounds.yMin; y < expansionBounds.yMax; y++)
+                {
+                    UnblockWall(dividingX, y);
+                }
+                int newOuterWallX = expansionBounds.xMin - 1;
+                for (int y = expansionBounds.yMin; y < expansionBounds.yMax; y++)
+                {
+                    BlockStaticWall(newOuterWallX, y);
+                }
+            }
+
+            int minX = Mathf.Min(kitchenBounds.xMin, expansionBounds.xMin);
+            int maxX = Mathf.Max(kitchenBounds.xMax, expansionBounds.xMax);
+            int minY = Mathf.Min(kitchenBounds.yMin, expansionBounds.yMin);
+            int maxY = Mathf.Max(kitchenBounds.yMax, expansionBounds.yMax);
+            SetRoomBounds(new RectInt(minX, minY, maxX - minX, maxY - minY), diningBounds, true);
+            Debug.Log($"[GridManager] ¡Cocina expandida exitosamente a {kitchenBounds}!");
+        }
+
         private void ReclassifyRoomCells(RectInt previousKitchen, RectInt previousDining)
         {
             if (cells == null) return;
@@ -166,6 +194,13 @@ namespace VillaDelChef.Building
                 cells[x, 16].isStaticObstacle = false;
                 cells[x, 16].isWalkable = true;
             }
+        }
+
+        public void UnblockWall(int x, int y)
+        {
+            if (!IsInsideGrid(x, y)) return;
+            cells[x, y].isStaticObstacle = false;
+            cells[x, y].isWalkable = true;
         }
 
         private void BlockStaticWall(int x, int y)

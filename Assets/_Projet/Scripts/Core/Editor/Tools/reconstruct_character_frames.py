@@ -20,13 +20,33 @@ PROJECT = Path(__file__).resolve().parents[6]
 FRIENDS = PROJECT / "Assets/_Projet/Art/Characters/Friends"
 DATASET = PROJECT / "Assets/_Drop/personajes/dataset_frames_individuales"
 GENERATED = PROJECT / "Assets/_Projet/Generated/CharacterSprites"
-REPORT_DIR = PROJECT / "Assets/_Projet/Documentation/QA/Characters/Codex/20261024"
+REPORT_DIR = PROJECT / "Assets/_Projet/Documentation/QA/Characters/Codex/20261025"
 
 CELL = 128
 ROWS = 16
 COLS = 4
-BODY_HEIGHT = 118
-BOTTOM_MARGIN = 4
+FLOOR_EXCLUSIVE = 122
+BOTTOM_MARGIN = CELL - FLOOR_EXCLUSIVE  # 6 px
+SAFE_MARGIN = 4
+
+CANONICAL_HEIGHTS = (
+    (102, 102, 102, 102),  # Idle Down
+    (102, 102, 102, 102),  # Walk Down
+    (106, 106, 106, 106),  # Idle Up
+    (102, 102, 102, 102),  # Walk Up
+    (106, 106, 106, 106),  # Idle Left
+    (106, 106, 104, 104),  # Walk Left
+    (110, 108, 108, 110),  # Idle Right
+    (104, 106, 106, 108),  # Walk Right
+    (106, 106, 106, 106),  # Cook Down
+    (106, 106, 106, 106),  # Cook Up
+    (106, 106, 106, 106),  # Cook Left
+    (114, 114, 114, 114),  # Cook Right
+    (110, 110, 112, 108),  # Think
+    (96, 84, 84, 102),     # Pickup
+    (114, 114, 112, 114),  # Carry / Serve
+    (118, 118, 118, 118),  # Celebrate
+)
 
 OUTFITS = {
     "rnormal": "ropa_normal",
@@ -61,6 +81,7 @@ SEGMENTED_LAYOUTS = {
     ("erin", "rnchef"),
     ("jorge", "rbchef"),
     ("juan", "rbchef"),
+    ("mauricio", "rnormal"),
     ("mauricio", "rnchef"),
     ("mauricio", "rbchef"),
 }
@@ -95,9 +116,12 @@ LEGACY_BAND_CLEANUP = {
 # kept intact while only the garment palette/details are transferred.
 DERIVED_CHEF_OUTFITS = {
     **{
-        (character_id, outfit): ("rnormal", style)
+        (character_id, "rnchef"): ("rnormal", "black")
         for character_id in ("camilo", "millaray", "nico", "nikol", "rafa", "seba", "sebas", "tori")
-        for outfit, style in (("rnchef", "black"), ("rbchef", "white"))
+    },
+    **{
+        (character_id, "rbchef"): ("rnormal", "white")
+        for character_id in ("camilo", "millaray", "nico", "nikol", "rafa", "seba", "sebas", "tori")
     },
     ("diego_serena", "rbchef"): ("rnchef", "white"),
     ("mario", "rnchef"): ("rnormal", "black"),
@@ -110,7 +134,16 @@ DERIVED_CHEF_OUTFITS = {
 # those eight source states and transfer only the absent actions from his real
 # black-chef sheet; chef-to-chef conversion preserves sleeve/coat anatomy.
 DERIVED_ACTION_STATES = {
+    # The packed black atlas splits heads and torsos across neighbouring cells
+    # in its locomotion rows. Rebuild only those eight states from Erin's own
+    # complete normal atlas, preserving identity and motion while transferring
+    # the black chef uniform.
+    ("erin", "rnchef"): ("rnormal", "black", tuple(range(0, 8))),
     ("erin", "rbchef"): ("rnchef", "white", tuple(range(8, 16))),
+    # The packed legacy white sheet mixes neighbouring heads into its last
+    # rows. Jorge's reviewed black-chef actions are complete and keep his
+    # exact identity, anatomy and timing; only the coat palette is transferred.
+    ("jorge", "rbchef"): ("rnchef", "white", tuple(range(12, 16))),
 }
 
 # Source rows that are semantically wrong or incomplete are replaced only for
@@ -119,7 +152,10 @@ DERIVED_ACTION_STATES = {
 SEMANTIC_STATE_REPAIRS = {
     # The black atlas repeats a second thinking row where pickup should be.
     # The same identity's normal sheet has the complete crouch and box pose.
-    ("juan", "rnchef"): {13: ("rnormal", "black")},
+    ("juan", "rnchef"): {13: ("rnormal", "black"), 15: ("rnormal", "black")},
+    ("duvan", "rbchef"): {14: ("rnchef", "white")},
+    ("erin", "rnchef"): {14: ("rnormal", "black")},
+    ("erin", "rbchef"): {14: ("rnormal", "white")},
     ("andres_arica", "rbchef"): {
         9: ("rnchef", "white"),
         10: ("rnchef", "white"),
@@ -819,35 +855,42 @@ def retain_primary_band(image: Image.Image) -> Image.Image:
     return result
 
 
-def normalize_full(image: Image.Image):
-    body = resize_trimmed(image, BODY_HEIGHT, CELL - 8)
+def normalize_full(image: Image.Image, target_height: int = 102):
+    body = resize_trimmed(image, target_height, CELL - 12)
     canvas = empty_frame()
     x = (CELL - body.width) // 2
-    y = CELL - BOTTOM_MARGIN - body.height
+    x = max(SAFE_MARGIN, min(CELL - SAFE_MARGIN - body.width, x))
+    y = FLOOR_EXCLUSIVE - body.height
     canvas.alpha_composite(body, (x, y))
     return canvas
 
 
-def recompose_partial(image: Image.Image, idle: Image.Image):
+def recompose_partial(image: Image.Image, idle: Image.Image, target_height: int = 106):
     # Keep only the source character's lower anatomy, then place the active
     # upper-body pose at the original upright head height.
     canvas = empty_frame()
-    idle_norm = normalize_full(idle)
-    hip_y = 72
+    idle_norm = normalize_full(idle, target_height=102)
+    top = FLOOR_EXCLUSIVE - target_height
+    hip_y = top + round(target_height * 0.58)
     lower = idle_norm.crop((0, hip_y, CELL, CELL))
     canvas.alpha_composite(lower, (0, hip_y))
-    upper = resize_trimmed(image, 82, CELL - 8)
+    upper_max_height = max(10, round(target_height * 0.70))
+    upper = resize_trimmed(image, upper_max_height, CELL - 12)
     x = (CELL - upper.width) // 2
-    canvas.alpha_composite(upper, (x, 4))
+    x = max(SAFE_MARGIN, min(CELL - SAFE_MARGIN - upper.width, x))
+    canvas.alpha_composite(upper, (x, top))
     return canvas
 
 
 def recompose_legacy_outfit(frames, lower_frames):
     """Keep a legacy atlas' real upper art and restore only same-pose legs."""
     result = []
-    for source, lower in zip(frames, lower_frames):
+    for index, (source, lower) in enumerate(zip(frames, lower_frames)):
+        state = index // 4
+        offset = index % 4
+        target_height = CANONICAL_HEIGHTS[state][offset]
         clean_upper = retain_primary_band(remove_edge_background(source))
-        result.append(recompose_partial(clean_upper, lower))
+        result.append(recompose_partial(clean_upper, lower, target_height))
     return result
 
 
@@ -867,13 +910,15 @@ def normalize_frames(frames, character_id: str, outfit: str, allow_recompose: bo
     idle_by_direction = [frames[0], frames[8], frames[16], frames[24]]
     for index, frame in enumerate(frames):
         state = index // 4
+        offset = index % 4
+        target_height = CANONICAL_HEIGHTS[state][offset]
         forced = state in FORCE_RECOMPOSE_STATES.get((character_id, outfit), set())
         if allow_recompose and state >= 8 and (forced or has_flat_cut(frame)):
             direction = state - 8 if state < 12 else 0
-            normalized.append(recompose_partial(frame, idle_by_direction[min(direction, 3)]))
+            normalized.append(recompose_partial(frame, idle_by_direction[min(direction, 3)], target_height))
             partial_indices.append(index)
         else:
-            normalized.append(normalize_full(frame))
+            normalized.append(normalize_full(frame, target_height))
 
     if (character_id, outfit) == ("mauricio", "rnchef"):
         # Mirror only the already-clean normalized cycles.  Mirroring the raw
@@ -881,6 +926,7 @@ def normalize_frames(frames, character_id: str, outfit: str, allow_recompose: bo
         # the new pose (seen as detached heads below the floor line).
         normalized[7 * 4:8 * 4] = [mirror(frame) for frame in reversed(normalized[5 * 4:6 * 4])]
         normalized[11 * 4:12 * 4] = [mirror(frame) for frame in reversed(normalized[10 * 4:11 * 4])]
+        normalized[6 * 4:7 * 4] = [mirror(frame) for frame in normalized[4 * 4:5 * 4]]
         normalized[9 * 4 + 3] = normalized[9 * 4 + 2].copy()
     if (character_id, outfit) == ("mauricio", "rnormal"):
         # The last two carry/celebrate cells contain fragments from the next
@@ -901,13 +947,23 @@ def normalize_frames(frames, character_id: str, outfit: str, allow_recompose: bo
         normalized[11 * 4:12 * 4] = [mirror(frame) for frame in reversed(normalized[10 * 4:11 * 4])]
     if character_id == "alex":
         # The source's opposite lateral block mixes pickup boxes into cooking.
-        # Derive west from the intact east cooking cycle instead.
-        normalized[10 * 4:11 * 4] = [mirror(frame) for frame in reversed(normalized[11 * 4:12 * 4])]
+        # Derive west from the intact east cooking cycle instead, normalized to expected Cook Left height.
+        mirrored = [mirror(frame) for frame in reversed(normalized[11 * 4:12 * 4])]
+        normalized[10 * 4:11 * 4] = [
+            normalize_full(frame, target_height=CANONICAL_HEIGHTS[10][offset])
+            for offset, frame in enumerate(mirrored)
+        ]
     if (character_id, outfit) == ("duvan", "rnchef"):
         normalized[14 * 4 + 2] = normalized[14 * 4 + 1].copy()
     if (character_id, outfit) == ("duvan", "rbchef"):
         normalized[14 * 4 + 3] = normalized[14 * 4 + 1].copy()
+        normalized[14 * 4 + 2] = normalize_full(
+            normalized[14 * 4 + 2], target_height=CANONICAL_HEIGHTS[14][2]
+        )
     if (character_id, outfit) == ("nico", "rnormal"):
+        # The fourth Think cell is a mislabeled serving pose in the source.
+        # A 0-1-2-1 cadence keeps the intended contemplative loop intact.
+        normalized[12 * 4 + 3] = normalized[12 * 4 + 1].copy()
         normalized[14 * 4 + 2] = normalized[14 * 4 + 1].copy()
     return normalized, partial_indices
 
@@ -1032,6 +1088,7 @@ def derive_uniform(frames, style: str):
             continue
         fx0, fy0, fx1, fy1 = frame_bbox
         fw, fh = fx1 - fx0, fy1 - fy0
+        protected_head = head_region(source)
         pixels = target.load()
         changed = bytearray(target.width * target.height)
         default_top = fy0 + round(fh * 0.34)
@@ -1055,6 +1112,12 @@ def derive_uniform(frames, style: str):
         right = fx0 + round(fw * 0.92)
         for y in range(max(0, top), min(target.height, bottom)):
             for x in range(max(0, left), min(target.width, right)):
+                if (
+                    protected_head is not None
+                    and protected_head[0] <= x < protected_head[2]
+                    and protected_head[1] <= y < protected_head[3]
+                ):
+                    continue
                 red, green, blue, alpha = pixels[x, y]
                 if alpha < 32 or is_skin((red, green, blue)):
                     continue
@@ -1090,6 +1153,12 @@ def derive_uniform(frames, style: str):
                 for x in range(max(1, left), min(target.width - 1, right)):
                     offset = y * target.width + x
                     if changed[offset]:
+                        continue
+                    if (
+                        protected_head is not None
+                        and protected_head[0] <= x < protected_head[2]
+                        and protected_head[1] <= y < protected_head[3]
+                    ):
                         continue
                     red, green, blue, alpha = pixels[x, y]
                     if alpha < 32 or is_skin((red, green, blue)):
@@ -1150,7 +1219,9 @@ def apply_semantic_state_repairs(character_id: str, outfit: str, frames):
     if (character_id, outfit) == ("juan", "rnchef"):
         # The first pickup key is the anticipation pose. Keep Juan's genuine
         # black-chef idle instead of importing the gray casual shirt.
-        frames[13 * 4] = frames[0].copy()
+        frames[13 * 4] = normalize_full(
+            frames[0], target_height=CANONICAL_HEIGHTS[13][0]
+        )
     return frames
 
 
@@ -1176,69 +1247,100 @@ def apply_template_state_repairs(character_id: str, outfit: str, frames):
             body = template[state * 4 + offset]
             head_state = head_state_by_action.get(state, (0, 0, 0, 0))[offset]
             head = identity_frames[head_state * 4 + offset]
-            repaired.append(transplant_identity_head(body, head))
+            target_frame = transplant_identity_head(body, head)
+            exp_h = CANONICAL_HEIGHTS[state][offset]
+            repaired.append(normalize_full(target_frame, target_height=exp_h))
         frames[state * 4:(state + 1) * 4] = repaired
     return frames
 
 
-def head_region(frame: Image.Image):
+def face_anchor(frame: Image.Image, bbox):
+    """Find the head mass, excluding hands and carried props."""
+    x0, y0, x1, y1 = bbox
+    height = y1 - y0
+    scan_bottom = min(y1, y0 + round(height * 0.48))
+    alpha = frame.getchannel("A")
+    upper_alpha = set()
+    for y in range(y0, scan_bottom):
+        for x in range(x0, x1):
+            if alpha.getpixel((x, y)) >= 32:
+                upper_alpha.add((x, y))
+
+    components = []
+    remaining = set(upper_alpha)
+    while remaining:
+        seed = remaining.pop()
+        component = [seed]
+        for x, y in component:
+            for neighbour in (
+                (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1),
+                (x - 1, y - 1), (x + 1, y - 1),
+                (x - 1, y + 1), (x + 1, y + 1),
+            ):
+                if neighbour in remaining:
+                    remaining.remove(neighbour)
+                    component.append(neighbour)
+        if len(component) >= 3:
+            components.append(component)
+
+    if not components:
+        return ((x0 + x1) / 2, y0 + height * 0.36)
+
+    center_x = (x0 + x1) / 2
+    # Hair plus face form the dominant upper component. Raised hands are
+    # smaller islands, even when they sit above the hair during celebration.
+    head = max(
+        components,
+        key=lambda component: (
+            len(component),
+            -abs(sum(x for x, _ in component) / len(component) - center_x),
+            -sum(y for _, y in component) / len(component),
+        ),
+    )
+    return (
+        sum(x for x, _ in head) / len(head),
+        sum(y for _, y in head) / len(head),
+    )
+
+
+def head_geometry(frame: Image.Image):
     bbox = alpha_bbox(frame)
     if bbox is None:
         return None
     x0, y0, x1, y1 = bbox
-    width, height = x1 - x0, y1 - y0
-    scan_bottom = y0 + round(height * 0.54)
-    skin = []
-    pixels = frame.load()
-    for y in range(y0, min(frame.height, scan_bottom)):
-        for x in range(x0 + round(width * 0.18), x0 + round(width * 0.82)):
-            red, green, blue, alpha = pixels[x, y]
-            if alpha >= 32 and is_skin((red, green, blue)):
-                skin.append((x, y))
-    if not skin:
-        return (x0, y0, x1, scan_bottom)
-    face_x = sum(x for x, _ in skin) / len(skin)
-    bottom = min(y1, max(y for _, y in skin) + max(4, round(height * 0.05)))
-    top = y0
-    head_pixels = []
-    alpha = frame.getchannel("A")
-    for y in range(top, bottom):
-        for x in range(x0, x1):
-            if alpha.getpixel((x, y)) >= 12:
-                head_pixels.append((x, y))
-    if not head_pixels:
-        return (x0, top, x1, bottom)
-    half_width = max(
-        abs(min(x for x, _ in head_pixels) - face_x),
-        abs(max(x for x, _ in head_pixels) - face_x),
-    )
-    return (
+    height = y1 - y0
+    face_x, face_y = face_anchor(frame, bbox)
+    half_width = max(10, round(height * 0.32))
+    region = (
         max(0, round(face_x - half_width)),
-        top,
+        y0,
         min(frame.width, round(face_x + half_width) + 1),
-        bottom,
+        min(y1, y0 + max(12, round(height * 0.52))),
     )
+    return region, (face_x, face_y)
+
+
+def head_region(frame: Image.Image):
+    geometry = head_geometry(frame)
+    return geometry[0] if geometry is not None else None
 
 
 def transplant_identity_head(body: Image.Image, identity: Image.Image):
-    body_region = head_region(body)
-    identity_region = head_region(identity)
-    if body_region is None or identity_region is None:
+    body_geometry = head_geometry(body)
+    identity_geometry = head_geometry(identity)
+    if body_geometry is None or identity_geometry is None:
         return body.copy()
+    body_region, body_face = body_geometry
+    identity_region, identity_face = identity_geometry
     bx0, by0, bx1, by1 = body_region
     ix0, iy0, ix1, iy1 = identity_region
-    target_width, target_height = bx1 - bx0, by1 - by0
     source = identity.crop(identity_region)
-    if source.size != (target_width, target_height):
-        source = source.resize((target_width, target_height), Image.Resampling.LANCZOS)
     result = body.copy()
-    result_pixels = result.load()
-    # Remove only the central head rectangle; raised celebration hands remain
-    # outside it and therefore keep the action silhouette intact.
-    for y in range(by0, by1):
-        for x in range(bx0, bx1):
-            result_pixels[x, y] = (0, 0, 0, 0)
-    result.alpha_composite(source, (bx0, by0))
+    # Zack's hair is larger than the donor head and fully covers it. Keeping
+    # the donor pixels underneath avoids erasing raised arms that cross the
+    # head window during celebration.
+    paste_x = round(body_face[0] - (identity_face[0] - ix0))
+    result.alpha_composite(source, (paste_x, by0))
     return result
 
 
@@ -1397,7 +1499,8 @@ def qa_font(size: int):
 
 
 def write_clean_qa_strip(character_id: str, outfits: list[dict]):
-    width, height = 1740, 1430
+    row_height = 138
+    width, height = 1740, 70 + ROWS * row_height + 24
     canvas = Image.new("RGB", (width, height), (37, 47, 49))
     draw = ImageDraw.Draw(canvas)
     title_font = qa_font(28)
@@ -1409,6 +1512,12 @@ def write_clean_qa_strip(character_id: str, outfits: list[dict]):
     outfit_specs = (("rnormal", "Normal"), ("rnchef", "ChefBlack"), ("rbchef", "ChefWhite"))
     states = (
         (0, "Reposo sur"),
+        (1, "Caminar sur"),
+        (2, "Reposo norte"),
+        (3, "Caminar norte"),
+        (4, "Reposo oeste"),
+        (5, "Caminar oeste"),
+        (6, "Reposo este"),
         (7, "Caminar este"),
         (8, "Cocina sur"),
         (9, "Cocina norte"),
@@ -1425,31 +1534,93 @@ def write_clean_qa_strip(character_id: str, outfits: list[dict]):
         draw.text((x + 170, 22), label, fill=(255, 255, 255), font=label_font)
 
     for row, (state, label) in enumerate(states):
-        y = 70 + row * 135
+        y = 70 + row * row_height
         draw.text((16, y + 42), label, fill=(238, 238, 232), font=small_font)
         for outfit_index, (suffix, _) in enumerate(outfit_specs):
             x = 180 + outfit_index * 520
-            floor_y = y + 112
-            draw.line((x, floor_y, x + 482, floor_y), fill=(232, 55, 48), width=2)
             entry = outfit_map.get(suffix)
             if entry is None:
                 draw.text((x + 172, y + 43), "Sin hoja propia", fill=(170, 178, 178), font=small_font)
                 continue
-            sheet = Image.open(PROJECT / entry["output"]).convert("RGBA")
-            for frame_index in range(4):
-                canonical_index = state * 4 + frame_index
-                col, visual_row = canonical_index % 4, canonical_index // 4
-                frame = sheet.crop((col * CELL, visual_row * CELL, (col + 1) * CELL, (visual_row + 1) * CELL))
-                frame = frame.resize((110, 110), Image.Resampling.LANCZOS)
-                canvas.paste(frame, (x + frame_index * 120, y), frame)
+            with Image.open(PROJECT / entry["output"]) as source:
+                sheet = source.convert("RGBA")
+                for frame_index in range(4):
+                    canonical_index = state * 4 + frame_index
+                    col, visual_row = canonical_index % 4, canonical_index // 4
+                    frame = sheet.crop((col * CELL, visual_row * CELL, (col + 1) * CELL, (visual_row + 1) * CELL))
+                    frame_x = x + frame_index * CELL
+                    draw.rectangle(
+                        (frame_x, y, frame_x + CELL - 1, y + CELL - 1),
+                        outline=(69, 82, 84),
+                    )
+                    canvas.paste(frame, (frame_x, y), frame)
+                    # Cyan: four-pixel lateral/top safety area. Red: the exact
+                    # floor immediately after the final permitted foot pixel.
+                    draw.rectangle(
+                        (frame_x + SAFE_MARGIN, y + SAFE_MARGIN,
+                         frame_x + CELL - SAFE_MARGIN - 1, y + FLOOR_EXCLUSIVE - 1),
+                        outline=(42, 105, 111),
+                    )
+                    draw.line(
+                        (frame_x, y + FLOOR_EXCLUSIVE,
+                         frame_x + CELL - 1, y + FLOOR_EXCLUSIVE),
+                        fill=(232, 55, 48),
+                        width=2,
+                    )
 
     qa_dir = PROJECT / "Temp/QA_V2" / character_id
     log_dir = PROJECT / "Logs/CharacterAnimationQA"
+    persistent_dir = REPORT_DIR / "visual_strips"
     qa_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
+    persistent_dir.mkdir(parents=True, exist_ok=True)
     filename = f"qa_strip_{character_id}.png"
     canvas.save(qa_dir / filename, optimize=True)
     canvas.save(log_dir / filename, optimize=True)
+    canvas.save(persistent_dir / filename, optimize=True)
+
+
+HEIGHT_TOLERANCE = 10
+
+
+def enforce_canonical_envelopes(frames):
+    """Apply the mannequin's pose scale only after all surgical repairs."""
+    return [
+        normalize_full(frame, target_height=CANONICAL_HEIGHTS[index // 4][index % 4])
+        for index, frame in enumerate(frames)
+    ]
+
+
+def harmonize_character_outfits(character_id: str):
+    """Ensure cross-outfit height spread on each frame is <= 8 px."""
+    outfit_sheets = {}
+    for outfit in OUTFITS:
+        path = GENERATED / character_id / f"movimientos_{outfit}_reconstructed.png"
+        if path.exists():
+            outfit_sheets[outfit] = load_canonical_sheet(path)
+    if len(outfit_sheets) != 3:
+        return
+    modified = {outfit: False for outfit in OUTFITS}
+    for idx in range(64):
+        state, offset = divmod(idx, 4)
+        exp_h = CANONICAL_HEIGHTS[state][offset]
+        frame_heights = {}
+        for outfit, frames in outfit_sheets.items():
+            bbox = alpha_bbox(frames[idx])
+            h = (bbox[3] - bbox[1]) if bbox else exp_h
+            frame_heights[outfit] = h
+        vals = list(frame_heights.values())
+        if max(vals) - min(vals) > 8:
+            median_h = sorted(vals)[1]
+            target_h = median_h if abs(median_h - exp_h) <= HEIGHT_TOLERANCE else exp_h
+            for outfit, h in frame_heights.items():
+                if abs(h - target_h) > 4:
+                    outfit_sheets[outfit][idx] = normalize_full(outfit_sheets[outfit][idx], target_height=target_h)
+                    modified[outfit] = True
+    for outfit, was_mod in modified.items():
+        if was_mod:
+            dest = GENERATED / character_id / f"movimientos_{outfit}_reconstructed.png"
+            write_sheet(outfit_sheets[outfit], dest)
 
 
 def main():
@@ -1504,6 +1675,8 @@ def main():
             normalized = apply_food_overlay_repairs(character_id, outfit, normalized)
             if (character_id, outfit) in FOOD_OVERLAY_REPAIRS:
                 notes.append("food_pixels_restored_on_existing_plate")
+            normalized = enforce_canonical_envelopes(normalized)
+            notes.append("master_mannequin_pose_scale_and_four_edge_safe_area")
             destination = GENERATED / character_id / f"movimientos_{outfit}_reconstructed.png"
             write_sheet(normalized, destination)
             entry["outfits"].append({
@@ -1524,6 +1697,7 @@ def main():
             report["characters"].append(entry)
 
     for entry in report["characters"]:
+        harmonize_character_outfits(entry["character"])
         write_clean_qa_strip(entry["character"], entry["outfits"])
 
     report["totals"] = {

@@ -8,7 +8,8 @@ namespace VillaDelChef.UI
 {
     /// <summary>
     /// Panel de Maestría Culinaria que muestra el catálogo de recetas conocidas,
-    /// sus estrellas de dominio (0 a 5), servicios exitosos y bonificaciones activas.
+    /// sus estrellas de dominio (0 a 5★), servicios exitosos y bonificaciones activas.
+    /// Diseñado con Viewport y RectMask2D para contener el scroll dentro de la ventana modal.
     /// </summary>
     public class RecipeMasteryUI : MonoBehaviour
     {
@@ -30,12 +31,21 @@ namespace VillaDelChef.UI
             private set => _instance = value;
         }
 
+        public enum MasteryTab
+        {
+            PlatosAprendidos = 0,
+            PistasDescubrimiento = 1
+        }
+
         [Header("UI Roots")]
         public GameObject panelRoot;
         public Button closeButton;
         public Transform listContainer;
         public Text totalStarsText;
         public Text masteredCountText;
+        public Button tabLearnedButton;
+        public Button tabCluesButton;
+        private MasteryTab currentTab = MasteryTab.PlatosAprendidos;
 
         private void Awake()
         {
@@ -117,13 +127,35 @@ namespace VillaDelChef.UI
                 }
             }
 
-            // Acción para acceder al laboratorio desde el recetario/maestría existente.
-            // Usa recursos y botones ya implementados en KitchenReferenceLayout.
-            if (root.Find("OpenExperimentationButton") == null)
+            // Quitar botón «Experimentar» de Maestría según directiva del usuario.
+            // La experimentación es estrictamente física en estaciones de cocina (CookStationUI).
+            Transform rogueExpBtn = root.Find("OpenExperimentationButton");
+            if (rogueExpBtn != null)
             {
-                KitchenReferenceLayout.Button(root, "OpenExperimentationButton", 90f, 43f, 160f, 43f,
-                    "Experimentar", () => VillaDelChef.Discovery.RecipeExperimentUI.Open(),
-                    KitchenReferenceLayout.Gold, KitchenReferenceLayout.Gold);
+                Destroy(rogueExpBtn.gameObject);
+            }
+
+            // Asegurar que listContainer cuente con ScrollRect y RectMask2D si proviene de prefab existente
+            if (listContainer != null)
+            {
+                Transform parent = listContainer.parent;
+                if (parent != null && parent.GetComponent<RectMask2D>() == null && parent.GetComponent<Mask>() == null)
+                {
+                    parent.gameObject.AddComponent<RectMask2D>();
+                }
+                var vlg = listContainer.GetComponent<VerticalLayoutGroup>();
+                if (vlg != null)
+                {
+                    vlg.childForceExpandWidth = true;
+                    vlg.childForceExpandHeight = false;
+                    vlg.childControlWidth = true;
+                    vlg.childControlHeight = false;
+                }
+                var csf = listContainer.GetComponent<ContentSizeFitter>();
+                if (csf != null)
+                {
+                    csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                }
             }
         }
 
@@ -154,6 +186,12 @@ namespace VillaDelChef.UI
             else gameObject.SetActive(false);
         }
 
+        public void SwitchTab(MasteryTab tab)
+        {
+            currentTab = tab;
+            RefreshUI();
+        }
+
         public void RefreshUI()
         {
             if (RecipeMasteryManager.Instance == null || RecipeManager.Instance == null) return;
@@ -182,20 +220,67 @@ namespace VillaDelChef.UI
                 var recipes = RecipeManager.Instance.allRecipes;
                 if (recipes != null)
                 {
+                    int renderedCount = 0;
                     foreach (var r in recipes)
                     {
-                        if (r != null)
+                        if (r == null) continue;
+
+                        // Solo procesar recetas de platos finales para servir al comensal (no insumos intermedios)
+                        if (r.outputIngredient != null) continue;
+
+                        bool isUnlocked = RecipeManager.Instance.IsRecipeUnlocked(r.recipeID);
+
+                        if (currentTab == MasteryTab.PlatosAprendidos)
                         {
-                            CreateRecipeMasteryCard(r);
+                            if (isUnlocked)
+                            {
+                                CreateRecipeMasteryCard(r, true);
+                                renderedCount++;
+                            }
                         }
+                        else // MasteryTab.PistasDescubrimiento
+                        {
+                            if (!isUnlocked)
+                            {
+                                CreateRecipeClueCard(r);
+                                renderedCount++;
+                            }
+                        }
+                    }
+
+                    if (renderedCount == 0)
+                    {
+                        CreateEmptyStateCard(currentTab == MasteryTab.PlatosAprendidos
+                            ? "Aún no has dominado ningún platillo final.\n¡Aprende recetas y sírvelas a tus clientes para ganar estrellas!"
+                            : "¡Felicitaciones! Has descubierto todas las recetas secretas de la villa.");
                     }
                 }
             }
         }
 
-        private void CreateRecipeMasteryCard(RecipeSO recipe)
+        private void CreateEmptyStateCard(string message)
         {
-            bool isUnlocked = RecipeManager.Instance != null && RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
+            GameObject emptyCard = new GameObject("EmptyStateCard");
+            emptyCard.transform.SetParent(listContainer, false);
+            RectTransform rt = emptyCard.AddComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(620, 80);
+            Image bg = emptyCard.AddComponent<Image>();
+            bg.color = new Color(0.15f, 0.14f, 0.20f, 0.85f);
+
+            GameObject textGO = new GameObject("EmptyText");
+            textGO.transform.SetParent(emptyCard.transform, false);
+            RectTransform trt = textGO.AddComponent<RectTransform>();
+            trt.sizeDelta = new Vector2(580, 60);
+            trt.anchoredPosition = Vector2.zero;
+            Text txt = textGO.AddComponent<Text>();
+            txt.text = message;
+            UIFontHelper.ApplyCozyStyle(txt, 14, new Color(0.85f, 0.82f, 0.75f), true);
+            txt.alignment = TextAnchor.MiddleCenter;
+            txt.raycastTarget = false;
+        }
+
+        private void CreateRecipeMasteryCard(RecipeSO recipe, bool isUnlocked)
+        {
             int stars = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetStars(recipe.recipeID) : 0;
             int servings = RecipeMasteryManager.Instance != null ? RecipeMasteryManager.Instance.GetServings(recipe.recipeID) : 0;
             int nextThreshold = RecipeMasteryManager.GetRequiredServingsForNextStar(stars);
@@ -227,33 +312,95 @@ namespace VillaDelChef.UI
             titleRt.anchoredPosition = new Vector2(-15f, 24f);
             Text titleText = titleGO.AddComponent<Text>();
             string starString = new string('★', stars) + new string('☆', 5 - stars);
-            string lockTag = isUnlocked ? "" : " <color=#FF6666>[Bloqueado]</color>";
-            titleText.text = $"<b>{recipe.recipeName}</b>{lockTag}  <color=#FFD700>{starString}</color>";
+            titleText.text = $"<b>{recipe.recipeName}</b>  <color=#FFD700>{starString}</color>";
             UIFontHelper.ApplyCozyStyle(titleText, 16, Color.white, true);
             titleText.alignment = TextAnchor.MiddleLeft;
             titleText.raycastTarget = false;
 
-            // Barra de progreso y servicios
+            // Barra de progreso, tandas técnicas y servicios
             GameObject detailGO = new GameObject("Detail");
             detailGO.transform.SetParent(card.transform, false);
             RectTransform detailRt = detailGO.AddComponent<RectTransform>();
-            detailRt.sizeDelta = new Vector2(400, 38);
+            detailRt.sizeDelta = new Vector2(400, 44);
             detailRt.anchoredPosition = new Vector2(-15f, -12f);
             Text detailText = detailGO.AddComponent<Text>();
+            int kitchenBatches = RecipeManager.Instance != null ? RecipeManager.Instance.GetCompletedBatches(recipe.recipeID) : 0;
             string progressInfo = stars >= 5 
-                ? "<color=#55FF55>★ Nivel Máximo Alcanzado (40+ servidos)</color>" 
-                : $"Servicios: <color=#88CCFF>{servings}</color> / {nextThreshold} para la próxima estrella";
+                ? "<color=#55FF55>★ Nivel Máximo de Servicio (40+ servidos)</color>" 
+                : $"Servicios a Clientes: <color=#88CCFF>{servings}</color> / {nextThreshold} para la próxima estrella";
 
             string rankTitle = RecipeMasteryManager.GetRankTitle(stars);
-            detailText.text = $"{progressInfo}\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
-            UIFontHelper.ApplyCozyStyle(detailText, 12, new Color(0.85f, 0.85f, 0.85f), true);
+            detailText.text = $"{progressInfo}  <color=#CCCCCC>| Cocinado en estación: {kitchenBatches} tandas</color>\nBono Activo: <color=#FFDD44>{rankTitle}</color>";
+            UIFontHelper.ApplyCozyStyle(detailText, 11, new Color(0.85f, 0.85f, 0.85f), true);
             detailText.alignment = TextAnchor.MiddleLeft;
             detailText.supportRichText = true;
             detailText.raycastTarget = false;
         }
 
+        private void CreateRecipeClueCard(RecipeSO recipe)
+        {
+            GameObject card = new GameObject($"ClueCard_{recipe.recipeID}");
+            card.transform.SetParent(listContainer, false);
+
+            RectTransform rt = card.AddComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(620, 86);
+
+            Image bg = card.AddComponent<Image>();
+            bg.color = new Color(0.14f, 0.13f, 0.17f, 0.90f);
+
+            // Icono silueta
+            GameObject iconGO = new GameObject("Icon");
+            iconGO.transform.SetParent(card.transform, false);
+            RectTransform iconRt = iconGO.AddComponent<RectTransform>();
+            iconRt.sizeDelta = new Vector2(48, 48);
+            iconRt.anchoredPosition = new Vector2(-260f, 0f);
+            Image img = iconGO.AddComponent<Image>();
+            if (recipe.icon != null) img.sprite = recipe.icon;
+            img.color = new Color(0.35f, 0.35f, 0.40f, 0.65f);
+
+            // Título
+            GameObject titleGO = new GameObject("Title");
+            titleGO.transform.SetParent(card.transform, false);
+            RectTransform titleRt = titleGO.AddComponent<RectTransform>();
+            titleRt.sizeDelta = new Vector2(400, 24);
+            titleRt.anchoredPosition = new Vector2(-15f, 18f);
+            Text titleText = titleGO.AddComponent<Text>();
+            titleText.text = $"<color=#AAAAAA>🔒 {recipe.recipeName}</color> <color=#FF7777>[Bloqueado]</color>";
+            UIFontHelper.ApplyCozyStyle(titleText, 15, Color.white, true);
+            titleText.alignment = TextAnchor.MiddleLeft;
+            titleText.raycastTarget = false;
+
+            // Pista de desbloqueo
+            GameObject clueGO = new GameObject("Clue");
+            clueGO.transform.SetParent(card.transform, false);
+            RectTransform clueRt = clueGO.AddComponent<RectTransform>();
+            clueRt.sizeDelta = new Vector2(420, 34);
+            clueRt.anchoredPosition = new Vector2(-15f, -12f);
+            Text clueText = clueGO.AddComponent<Text>();
+
+            string hint = "Se desbloquea explorando la villa y conversando con los habitantes.";
+            if (recipe.discoveryMode == RecipeDiscoveryMode.Experimentacion)
+            {
+                hint = $"🧪 Se descubre experimentando en {recipe.requiredStation} (Técnica: {recipe.experimentMethod}).";
+            }
+            else if (recipe.discoveryMode == RecipeDiscoveryMode.Fragmentos || recipe.discoveryMode == RecipeDiscoveryMode.ExperimentoOFragmentos)
+            {
+                hint = $"📜 Requiere encontrar {recipe.requiredDiscoveryFragments} fragmentos de recetas ocultos en el valle.";
+            }
+            else if (recipe.unlockLevel > 1)
+            {
+                hint = $"⭐ Requiere alcanzar el Nivel {recipe.unlockLevel} de restaurante.";
+            }
+
+            clueText.text = $"<i>{hint}</i>";
+            UIFontHelper.ApplyCozyStyle(clueText, 12, new Color(0.75f, 0.72f, 0.65f), true);
+            clueText.alignment = TextAnchor.MiddleLeft;
+            clueText.raycastTarget = false;
+        }
+
         /// <summary>
-        /// Crea una ventana modal procedural de respaldo si la escena no tiene un GameObject prefijado en Canvas.
+        /// Crea una ventana modal procedural de respaldo con Viewport y RectMask2D,
+        /// asegurando que el contenido quede 100% confinado dentro de la ventana.
         /// </summary>
         public static RecipeMasteryUI CreateFallbackModal()
         {
@@ -267,7 +414,7 @@ namespace VillaDelChef.UI
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(700, 480);
+            rt.sizeDelta = new Vector2(720, 520);
 
             Image bg = modalGO.AddComponent<Image>();
             bg.color = new Color(0.10f, 0.12f, 0.18f, 0.98f);
@@ -282,8 +429,8 @@ namespace VillaDelChef.UI
             hRt.anchorMin = new Vector2(0.5f, 1f);
             hRt.anchorMax = new Vector2(0.5f, 1f);
             hRt.pivot = new Vector2(0.5f, 1f);
-            hRt.sizeDelta = new Vector2(500, 40);
-            hRt.anchoredPosition = new Vector2(0, -15);
+            hRt.sizeDelta = new Vector2(500, 36);
+            hRt.anchoredPosition = new Vector2(0, -14);
             Text hText = headerGO.AddComponent<Text>();
             hText.text = "⭐ MAESTRÍA CULINARIA DE LA VILLA";
             UIFontHelper.ApplyCozyStyle(hText, 20, new Color(1f, 0.88f, 0.2f), true);
@@ -296,31 +443,87 @@ namespace VillaDelChef.UI
             sRt.anchorMin = new Vector2(0.5f, 1f);
             sRt.anchorMax = new Vector2(0.5f, 1f);
             sRt.pivot = new Vector2(0.5f, 1f);
-            sRt.sizeDelta = new Vector2(600, 26);
-            sRt.anchoredPosition = new Vector2(0, -56);
+            sRt.sizeDelta = new Vector2(600, 24);
+            sRt.anchoredPosition = new Vector2(0, -50);
             Text sText = summaryGO.AddComponent<Text>();
             sText.text = "";
-            UIFontHelper.ApplyCozyStyle(sText, 14, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(sText, 13, Color.white, true);
             sText.alignment = TextAnchor.MiddleCenter;
             sText.supportRichText = true;
             ui.totalStarsText = sText;
 
-            // Scroll View & Content Container
+            // Barra de pestañas fijas: Platos Dominados vs Pistas
+            GameObject tabsGO = new GameObject("TabsBar");
+            tabsGO.transform.SetParent(modalGO.transform, false);
+            RectTransform tabRt = tabsGO.AddComponent<RectTransform>();
+            tabRt.anchorMin = new Vector2(0.5f, 1f);
+            tabRt.anchorMax = new Vector2(0.5f, 1f);
+            tabRt.pivot = new Vector2(0.5f, 1f);
+            tabRt.sizeDelta = new Vector2(640, 34);
+            tabRt.anchoredPosition = new Vector2(0, -78);
+
+            // Botón Tab 1
+            GameObject b1GO = new GameObject("TabLearned", typeof(RectTransform), typeof(Image), typeof(Button));
+            b1GO.transform.SetParent(tabsGO.transform, false);
+            RectTransform b1Rt = b1GO.GetComponent<RectTransform>();
+            b1Rt.anchoredPosition = new Vector2(-150, 0);
+            b1Rt.sizeDelta = new Vector2(240, 30);
+            b1GO.GetComponent<Image>().color = new Color(0.24f, 0.35f, 0.28f, 0.95f);
+            ui.tabLearnedButton = b1GO.GetComponent<Button>();
+            ui.tabLearnedButton.onClick.AddListener(() => ui.SwitchTab(MasteryTab.PlatosAprendidos));
+
+            GameObject b1T = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            b1T.transform.SetParent(b1GO.transform, false);
+            Text t1 = b1T.GetComponent<Text>();
+            t1.text = "⭐ Platos Dominados";
+            UIFontHelper.ApplyCozyStyle(t1, 13, Color.white, true);
+            t1.alignment = TextAnchor.MiddleCenter;
+
+            // Botón Tab 2
+            GameObject b2GO = new GameObject("TabClues", typeof(RectTransform), typeof(Image), typeof(Button));
+            b2GO.transform.SetParent(tabsGO.transform, false);
+            RectTransform b2Rt = b2GO.GetComponent<RectTransform>();
+            b2Rt.anchoredPosition = new Vector2(150, 0);
+            b2Rt.sizeDelta = new Vector2(240, 30);
+            b2GO.GetComponent<Image>().color = new Color(0.28f, 0.24f, 0.35f, 0.95f);
+            ui.tabCluesButton = b2GO.GetComponent<Button>();
+            ui.tabCluesButton.onClick.AddListener(() => ui.SwitchTab(MasteryTab.PistasDescubrimiento));
+
+            GameObject b2T = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            b2T.transform.SetParent(b2GO.transform, false);
+            Text t2 = b2T.GetComponent<Text>();
+            t2.text = "📜 Pistas y Secretos";
+            UIFontHelper.ApplyCozyStyle(t2, 13, Color.white, true);
+            t2.alignment = TextAnchor.MiddleCenter;
+
+            // Scroll View & Content Container con VIEWPORT y RECTMASK2D
             GameObject scrollGO = new GameObject("ScrollContainer");
             scrollGO.transform.SetParent(modalGO.transform, false);
             RectTransform scRt = scrollGO.AddComponent<RectTransform>();
-            scRt.anchorMin = new Vector2(0.5f, 0.5f);
-            scRt.anchorMax = new Vector2(0.5f, 0.5f);
+            scRt.anchorMin = new Vector2(0.5f, 0f);
+            scRt.anchorMax = new Vector2(0.5f, 1f);
             scRt.pivot = new Vector2(0.5f, 0.5f);
-            scRt.sizeDelta = new Vector2(640, 360);
-            scRt.anchoredPosition = new Vector2(0, -30);
+            scRt.sizeDelta = new Vector2(660, 0);
+            scRt.offsetMin = new Vector2(-330, 20);
+            scRt.offsetMax = new Vector2(330, -120);
 
             ScrollRect sr = scrollGO.AddComponent<ScrollRect>();
             sr.horizontal = false;
             sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+
+            // Viewport con RectMask2D
+            GameObject viewportGO = new GameObject("Viewport");
+            viewportGO.transform.SetParent(scrollGO.transform, false);
+            RectTransform vpRt = viewportGO.AddComponent<RectTransform>();
+            vpRt.anchorMin = Vector2.zero;
+            vpRt.anchorMax = Vector2.one;
+            vpRt.sizeDelta = Vector2.zero;
+            vpRt.pivot = new Vector2(0.5f, 0.5f);
+            viewportGO.AddComponent<RectMask2D>();
 
             GameObject contentGO = new GameObject("Content");
-            contentGO.transform.SetParent(scrollGO.transform, false);
+            contentGO.transform.SetParent(viewportGO.transform, false);
             RectTransform cRt = contentGO.AddComponent<RectTransform>();
             cRt.anchorMin = new Vector2(0f, 1f);
             cRt.anchorMax = new Vector2(1f, 1f);
@@ -329,6 +532,7 @@ namespace VillaDelChef.UI
 
             VerticalLayoutGroup vlg = contentGO.AddComponent<VerticalLayoutGroup>();
             vlg.spacing = 8;
+            vlg.padding = new RectOffset(4, 4, 4, 4);
             vlg.childForceExpandHeight = false;
             vlg.childForceExpandWidth = true;
             vlg.childControlHeight = false;
@@ -337,6 +541,7 @@ namespace VillaDelChef.UI
             ContentSizeFitter csf = contentGO.AddComponent<ContentSizeFitter>();
             csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+            sr.viewport = vpRt;
             sr.content = cRt;
             ui.listContainer = contentGO.transform;
 

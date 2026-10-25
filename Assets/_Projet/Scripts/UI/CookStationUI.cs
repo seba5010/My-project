@@ -46,7 +46,7 @@ namespace VillaDelChef.UI
         private RectTransform mobileRoot, mobileViewport, mobileContent;
         private ScrollRect mobileScroll;
         private Text mobileStationTitle, mobileActorStatus, mobileStartLabel;
-        private Button mobileClose, mobileChef, mobileHelper, mobileStart;
+        private Button mobileClose, mobileChef, mobileHelper, mobileStart, mobileExperiment;
         private Sprite mobilePanelSprite, mobileCardSprite, mobileButtonSprite, mobileSuccessSprite;
         private float mobileWidth, mobileHeight;
         private string mobileRecipeID;
@@ -154,6 +154,10 @@ namespace VillaDelChef.UI
                 K.Shape(artboard, "StartLightRim", 730, 512, 286, 58, KitchenGlyph.Rounded, new Color(0.93f, 1, 0.57f)).radius = 16;
                 start = K.Button(artboard, "StartRecipe", 730, 514, 276, 52, "", BeginSelected, new Color(0.77f, 0.94f, 0.4f), new Color(0.52f, 0.76f, 0.25f));
                 startLabel = K.Text(start.transform, "StartLabel", 138, 26, 260, 48, "¡Comenzar!", 30, new Color(0.25f, 0.39f, 0.1f), false);
+
+                // Botón físico de Experimentar en la estación
+                var expBtn = K.Button(artboard, "ExperimentButton", 1040, 514, 180, 52, "🧪 Experimentar", OpenStationExperiment, new Color(0.22f, 0.55f, 0.75f), new Color(0.12f, 0.35f, 0.50f));
+                UIFontHelper.SetupButton(expBtn);
                 
                 K.Button(artboard, "ChooseChef", 610, 583, 175, 33, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
                 K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
@@ -433,6 +437,13 @@ namespace VillaDelChef.UI
         }
         private void BeginSelected(){if(selectedRecipe==null)return;if(targetAppliance!=null){if(operations.TryGetValue(selectedRecipe,out var op)&&targetAppliance.RequestStart(op))Close();}else if(targetStation!=null&&targetStation.StartCooking(selectedRecipe))Close();}
 
+        private void OpenStationExperiment()
+        {
+            Component stationComp = (Component)targetStation ?? (Component)targetAppliance;
+            VillaDelChef.Discovery.RecipeExperimentUI.OpenForStation(stationComp);
+            Close();
+        }
+
         private void BuildMobileView()
         {
             mobilePanelSprite=Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
@@ -450,6 +461,9 @@ namespace VillaDelChef.UI
             mobileActorStatus=MobileText(mobileRoot,"ActorStatus",14);
             mobileChef=MobileButton(mobileRoot,"ChooseChef","Chef",()=>SelectActor(false),mobileButtonSprite);
             mobileHelper=MobileButton(mobileRoot,"ChooseHelper","Ayudante",()=>SelectActor(true),mobileButtonSprite);
+            mobileExperiment=MobileButton(mobileRoot,"OpenExperiment","🧪",OpenStationExperiment,mobileButtonSprite);
+            var expTxt=mobileExperiment.GetComponentInChildren<Text>();
+            if(expTxt!=null){expTxt.text="🧪";expTxt.fontSize=20;}
             mobileStart=MobileButton(mobileRoot,"StartCooking","¡Comenzar!",BeginSelected,mobileSuccessSprite);
             mobileStartLabel=mobileStart.GetComponentInChildren<Text>();
             mobileViewport=MobileRect(mobileRoot,"BodyViewport",0,0,1,1);
@@ -479,7 +493,8 @@ namespace VillaDelChef.UI
             float actorWidth=(mobileWidth-40)/2;
             MobilePlace(mobileChef.transform as RectTransform,16,mobileHeight-124,actorWidth,48);
             MobilePlace(mobileHelper.transform as RectTransform,24+actorWidth,mobileHeight-124,actorWidth,48);
-            MobilePlace(mobileStart.transform as RectTransform,16,mobileHeight-68,mobileWidth-32,52);
+            MobilePlace(mobileExperiment.transform as RectTransform,16,mobileHeight-68,56,52);
+            MobilePlace(mobileStart.transform as RectTransform,80,mobileHeight-68,mobileWidth-96,52);
         }
 
         private void RefreshMobileContent()

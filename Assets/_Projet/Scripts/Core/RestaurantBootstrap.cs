@@ -2014,9 +2014,6 @@ namespace VillaDelChef.Core
 
         private void SpawnInitialExpansionSigns()
         {
-            Sprite signSprite = GetOrFallbackSprite("Environment/sign_cartel_casero_standing.png",
-                                GetOrFallbackSprite("Construction/sign_wood.png",
-                                GetOrFallbackSprite("Environment/sign_for_sale.png", CreatePixelSprite(56, 48, new Color(0.75f, 0.55f, 0.25f), false))));
             var expansions = Resources.LoadAll<ExpansionSO>("Expansions");
 
             foreach (var exp in expansions)
@@ -2031,6 +2028,11 @@ namespace VillaDelChef.Core
                 string signName = $"ExpansionSign_{exp.expansionID}";
                 if (GameObject.Find(signName) == null)
                 {
+                    string signId = exp.expansionID.Replace("exp_", "");
+                    Sprite signSprite = GetOrFallbackSprite($"Construction/sign_expansion_{signId}.png",
+                                        GetOrFallbackSprite($"Construction/sign_expansion_{exp.expansionID}.png",
+                                        GetOrFallbackSprite("Environment/sign_cartel_casero_standing.png",
+                                        GetOrFallbackSprite("Construction/sign_wood.png", CreatePixelSprite(56, 48, new Color(0.75f, 0.55f, 0.25f), false)))));
                     SpawnExpansionSign(exp, signSprite);
                 }
             }
@@ -2051,6 +2053,7 @@ namespace VillaDelChef.Core
 
             ExpansionSign sign = signGO.AddComponent<ExpansionSign>();
             sign.expansionData = exp;
+            sign.dedicatedSignSprite = signSprite;
             sign.signRenderer = sr;
 
             // Add subtle floating gold star

@@ -149,7 +149,7 @@ namespace VillaDelChef.Managers
                 case TutorialStep.ExplainMarketAndFarming:
                     return "¡El cliente pagó con monedas y propina! Si te quedas sin ingredientes, cómpralos en el MERCADO o cultiva en tu huerto.";
                 case TutorialStep.ExplainQuestsAndFinish:
-                    return "¡Cumple MISIONES para ganar recompensas y subir de nivel! El restaurante es todo tuyo, ¡buena suerte chef!";
+                    return "¡Experimenta en tus equipos (horno, parrilla, cocina) con el botón 🧪 para descubrir recetas secretas y ganar Maestría Culinaria! Cumple misiones y conversa con el Chef Matías en la plaza. ¡Buena suerte, chef!";
                 default:
                     return "";
             }

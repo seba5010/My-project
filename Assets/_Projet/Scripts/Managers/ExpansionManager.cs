@@ -148,7 +148,15 @@ namespace VillaDelChef.Managers
             // Unlock grid zone
             if (GridManager.Instance != null)
             {
-                GridManager.Instance.UnlockZoneArea(exp.gridBounds, exp.targetZone);
+                    if (exp.targetZone == ZoneType.Kitchen)
+                    {
+                        GridManager.Instance.ExpandKitchenArea(exp.gridBounds);
+                        SpawnKitchenExpansionVisuals(exp);
+                    }
+                    else
+                    {
+                        GridManager.Instance.UnlockZoneArea(exp.gridBounds, exp.targetZone);
+                    }
             }
 
             unlockedIDs.Add(exp.expansionID);
@@ -214,5 +222,44 @@ namespace VillaDelChef.Managers
         }
 
         public List<ExpansionSO> GetAllExpansions() => allExpansions;
+
+        public void SpawnKitchenExpansionVisuals(ExpansionSO exp)
+        {
+            if (exp == null) return;
+            string floorGOName = $"Floor_Kitchen_Expansion_{exp.expansionID}";
+            if (GameObject.Find(floorGOName) != null) return;
+
+            GameObject structureRoot = GameObject.Find("--- RESTAURANT STRUCTURE & FLOORS ---");
+            if (structureRoot == null) structureRoot = new GameObject("--- RESTAURANT STRUCTURE & FLOORS ---");
+
+            Sprite checkerSprite = Resources.Load<Sprite>("Environment/Tiles/floor_kitchen_checker")
+                                ?? Resources.Load<Sprite>("Art/Environment/Tiles/floor_kitchen_checker");
+
+            Vector3 center = GridManager.Instance != null
+                ? GridManager.Instance.GridToWorld(new Vector2Int(exp.gridBounds.xMin, exp.gridBounds.yMin), exp.gridBounds.width, exp.gridBounds.height)
+                : new Vector3(-11.5f, -8.5f, 0f);
+
+            GameObject floorGO = new GameObject(floorGOName);
+            floorGO.transform.SetParent(structureRoot.transform);
+            floorGO.transform.position = center;
+
+            SpriteRenderer sr = floorGO.AddComponent<SpriteRenderer>();
+            sr.sprite = checkerSprite;
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.size = new Vector2(exp.gridBounds.width, exp.gridBounds.height);
+            sr.sortingOrder = -50;
+
+            // Remove or disable any interior wall object between the original kitchen and the expansion
+            var allRenderers = Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude);
+            foreach (var r in allRenderers)
+            {
+                if (r == null || r.gameObject == null) continue;
+                string goName = r.gameObject.name.ToLower();
+                if (goName.Contains("wall_kitchen_west") || goName.Contains("wall_west_kitchen") || goName.Contains("dividing_wall_kitchen"))
+                {
+                    r.gameObject.SetActive(false);
+                }
+            }
+        }
     }
 }

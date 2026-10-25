@@ -20,7 +20,7 @@ namespace VillaDelChef.Core.Editor
         private const string GeneratedRoot = "Assets/_Projet/Generated/CharacterSprites";
         private const string CharacterRoot = "Assets/_Projet/Resources/Characters";
         private const string AnimationRoot = "Assets/_Projet/Art/Animations/Characters";
-        private const string QaRoot = "Assets/_Projet/Documentation/QA/Characters/Codex/20261024";
+        private const string QaRoot = "Assets/_Projet/Documentation/QA/Characters/Codex/20261025";
         private static readonly string MarkerPath = Path.Combine(
             Directory.GetParent(Application.dataPath).FullName,
             "Logs", "CharacterReconstruction", "run_character_reconstruction.marker");

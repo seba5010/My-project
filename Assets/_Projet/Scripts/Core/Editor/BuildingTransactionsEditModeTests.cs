@@ -153,6 +153,31 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(initialStored + 1, BuildManager.GetPendingCount(furniture.furnitureID), "El contador de pendientes en almacén debe incrementar en 1");
         }
 
+        [Test]
+        public void T9_KitchenExpansion_ExpandsKitchenBoundsAndAllowsPlacement()
+        {
+            var exp = Resources.Load<ExpansionSO>("Expansions/exp_kitchen");
+            Assert.IsNotNull(exp, "exp_kitchen debe existir en Resources/Expansions");
+            Assert.AreEqual(ZoneType.Kitchen, exp.targetZone, "targetZone debe ser Kitchen");
+
+            // Estado inicial: Casilla (5, 3) está fuera de la cocina inicial (x: 8..23)
+            Assert.IsFalse(grid.IsInsideKitchen(5, 3), "x=5 debe estar fuera de la cocina antes de expandir");
+
+            // Ejecutamos la expansión de la cocina
+            grid.ExpandKitchenArea(exp.gridBounds);
+
+            // Verificamos que la cocina se expandió hacia x=2..23
+            Assert.IsTrue(grid.IsInsideKitchen(5, 3), "x=5 debe ser reconocida dentro de la cocina tras expandir");
+            Assert.AreEqual(ZoneType.Kitchen, grid.GetZoneAt(5, 3), "La zona en x=5 debe ser ZoneType.Kitchen");
+            Assert.IsTrue(grid.kitchenBounds.xMin <= 2, "El límite mínimo de la cocina debe ser 2 o menor");
+
+            // Verificamos que un mueble de cocina puede ser colocado en la nueva zona
+            var kitchenAppliance = CreateFurniture("kitchen_stove_test", 2, 1, FurnitureCategory.Cocina);
+            kitchenAppliance.allowedZones = new List<ZoneType> { ZoneType.Kitchen };
+            bool canPlace = grid.IsAreaInAllowedZones(5, 3, 2, 1, kitchenAppliance.allowedZones);
+            Assert.IsTrue(canPlace, "Un electrodoméstico de cocina debe poder colocarse en la zona expandida");
+        }
+
         private FurnitureSO CreateFurniture(string id, int width, int height, FurnitureCategory category)
         {
             FurnitureSO data = Track(ScriptableObject.CreateInstance<FurnitureSO>());

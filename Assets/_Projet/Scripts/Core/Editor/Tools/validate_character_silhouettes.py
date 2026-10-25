@@ -21,27 +21,29 @@ CELL = 128
 FLOOR_EXCLUSIVE = 122
 SAFE_MARGIN = 4
 HEIGHT_TOLERANCE = 2
+SPLIT_COMPONENT_MIN_PIXELS = 80
+SPLIT_COMPONENT_RATIO = 0.18
 
 # Two-times the reviewed master mannequin rects, reordered to the runtime's
 # canonical states: Idle/Walk for D,U,L,R, Cook D/U/L/R, Think, Pickup,
 # Carry/Serve and Celebrate. Celebrate has no mannequin row, so it receives
 # the same safe 118 px envelope as the tallest reviewed action.
 CANONICAL_HEIGHTS = (
-    (106, 106, 106, 106),  # Idle Down
-    (106, 106, 106, 106),  # Walk Down
-    (110, 110, 110, 110),  # Idle Up
-    (106, 106, 106, 106),  # Walk Up
-    (110, 110, 110, 110),  # Idle Left
-    (110, 110, 108, 108),  # Walk Left
-    (114, 112, 112, 114),  # Idle Right
-    (108, 110, 110, 112),  # Walk Right
-    (110, 110, 110, 110),  # Cook Down
-    (110, 110, 110, 110),  # Cook Up
-    (110, 110, 110, 110),  # Cook Left
-    (118, 118, 118, 118),  # Cook Right
-    (114, 114, 116, 112),  # Think
-    (100, 88, 88, 106),    # Pickup
-    (118, 118, 116, 118),  # Carry / Serve
+    (102, 102, 102, 102),  # Idle Down
+    (102, 102, 102, 102),  # Walk Down
+    (106, 106, 106, 106),  # Idle Up
+    (102, 102, 102, 102),  # Walk Up
+    (106, 106, 106, 106),  # Idle Left
+    (106, 106, 104, 104),  # Walk Left
+    (110, 108, 108, 110),  # Idle Right
+    (104, 106, 106, 108),  # Walk Right
+    (106, 106, 106, 106),  # Cook Down
+    (106, 106, 106, 106),  # Cook Up
+    (106, 106, 106, 106),  # Cook Left
+    (114, 114, 114, 114),  # Cook Right
+    (110, 110, 112, 108),  # Think
+    (96, 84, 84, 102),     # Pickup
+    (114, 114, 112, 114),  # Carry / Serve
     (118, 118, 118, 118),  # Celebrate
 )
 
@@ -50,6 +52,34 @@ def frame_bbox(sheet: Image.Image, index: int):
     x = index % 4 * CELL
     y = index // 4 * CELL
     return sheet.crop((x, y, x + CELL, y + CELL)).getchannel("A").getbbox()
+
+
+def component_sizes(sheet: Image.Image, index: int) -> list[int]:
+    """Return 8-connected alpha component sizes for one canonical cell."""
+    x = index % 4 * CELL
+    y = index // 4 * CELL
+    alpha = sheet.crop((x, y, x + CELL, y + CELL)).getchannel("A").tobytes()
+    visited = bytearray(CELL * CELL)
+    sizes: list[int] = []
+    for seed, value in enumerate(alpha):
+        if value < 32 or visited[seed]:
+            continue
+        visited[seed] = 1
+        stack = [seed]
+        size = 0
+        while stack:
+            current = stack.pop()
+            size += 1
+            cx, cy = current % CELL, current // CELL
+            for ny in range(max(0, cy - 1), min(CELL, cy + 2)):
+                row = ny * CELL
+                for nx in range(max(0, cx - 1), min(CELL, cx + 2)):
+                    neighbour = row + nx
+                    if not visited[neighbour] and alpha[neighbour] >= 32:
+                        visited[neighbour] = 1
+                        stack.append(neighbour)
+        sizes.append(size)
+    return sorted(sizes, reverse=True)
 
 
 def main() -> int:
@@ -103,6 +133,27 @@ def main() -> int:
                             "bbox": list(bbox),
                         })
                         reasons[reason] += 1
+
+                # Locomotion has no detached trays, bowls or celebration hands.
+                # A second large alpha island therefore indicates the exact
+                # packed-sheet failure that split Erin's head from the torso.
+                if state < 8:
+                    components = component_sizes(sheet, index)
+                    if (
+                        len(components) > 1
+                        and components[1] >= SPLIT_COMPONENT_MIN_PIXELS
+                        and components[1] / components[0] >= SPLIT_COMPONENT_RATIO
+                    ):
+                        failures.append({
+                            "character": character,
+                            "outfit": outfit,
+                            "frame": index,
+                            "state": state,
+                            "sample": offset,
+                            "reason": "split_locomotion",
+                            "actual": components[:4],
+                        })
+                        reasons["split_locomotion"] += 1
 
     for (character, index), values in outfit_heights.items():
         heights = [height for _, height in values]

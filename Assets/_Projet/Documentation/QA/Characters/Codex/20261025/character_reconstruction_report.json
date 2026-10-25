@@ -1,0 +1,1524 @@
+{
+  "contract": "canonical_4x16_128px",
+  "characters": [
+    {
+      "character": "alex",
+      "sourceFolder": "alex",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ALEX/alex_ropa_normal",
+          "sourceGeometry": "8x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/alex/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_8x12_reviewed",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ALEX/alex_ropa_negra_chef",
+          "sourceGeometry": "8x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/alex/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_8x12_reviewed",
+            "food_pixels_restored_on_existing_plate",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ALEX/alex_ropa_blanca_chef",
+          "sourceGeometry": "8x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/alex/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_alex_rbchef_paired_direction_rows",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "amaro",
+      "sourceFolder": "amaro",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/AMARO/amaro_ropa_negra_chef",
+          "sourceGeometry": "8x11",
+          "output": "Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            41,
+            46
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_amaro_8col_semantic_review",
+            "food_pixels_restored_on_existing_plate",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/AMARO/amaro_ropa_blanca_chef",
+          "sourceGeometry": "8x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_amaro_8col_semantic_review",
+            "food_pixels_restored_on_existing_plate",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "andrea",
+      "sourceFolder": "andrea",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/andrea/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ANDREA/andrea_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/andrea/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            49,
+            50
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ANDREA/andrea_ropa_blanca_chef",
+          "sourceGeometry": "4x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/andrea/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x12_compact_reviewed",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "andres_arica",
+      "sourceFolder": "andres_arica",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ANDRES_ARICA/andres_arica_ropa_normal",
+          "sourceGeometry": "4x10",
+          "output": "Assets/_Projet/Generated/CharacterSprites/andres_arica/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_andres_rnormal_4x10_reviewed",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ANDRES_ARICA/andres_arica_ropa_negra_chef",
+          "sourceGeometry": "4x13",
+          "output": "Assets/_Projet/Generated/CharacterSprites/andres_arica/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            33,
+            34,
+            35,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            49,
+            52
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x13_compact_reviewed",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ANDRES_ARICA/andres_arica_ropa_blanca_chef",
+          "sourceGeometry": "4x11",
+          "output": "Assets/_Projet/Generated/CharacterSprites/andres_arica/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52
+          ],
+          "sameIdentityFallbackStates": [
+            9,
+            10,
+            11
+          ],
+          "notes": [
+            "layout_4x11_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "bastian",
+      "sourceFolder": "bastian",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/bastian/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/BASTIAN/bastian_ropa_negra_chef",
+          "sourceGeometry": "4x13",
+          "output": "Assets/_Projet/Generated/CharacterSprites/bastian/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            33
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x13_compact_reviewed",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/BASTIAN/bastian_ropa_blanca_chef",
+          "sourceGeometry": "4x13",
+          "output": "Assets/_Projet/Generated/CharacterSprites/bastian/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            49,
+            50,
+            51,
+            52
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x13_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "belial",
+      "sourceFolder": "belial",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/belial/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/BELIAL/belial_ropa_negra_chef",
+          "sourceGeometry": "4x13",
+          "output": "Assets/_Projet/Generated/CharacterSprites/belial/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x13_compact_reviewed",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/BELIAL/belial_ropa_blanca_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/belial/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            54
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "benja_bacaba",
+      "sourceFolder": "benja bacaba",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/benja_bacaba/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/BENJA BACABA/benja bacaba_ropa_negra_chef",
+          "sourceGeometry": "8x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/benja_bacaba/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_benja_8col_semantic_review",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/BENJA BACABA/benja bacaba_ropa_blanca_chef",
+          "sourceGeometry": "8x11",
+          "output": "Assets/_Projet/Generated/CharacterSprites/benja_bacaba/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_benja_8col_semantic_review",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "camilo",
+      "sourceFolder": "camilo",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "carlos",
+      "sourceFolder": "carlos",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/CARLOS/carlos_ropa_normal",
+          "sourceGeometry": "4x15",
+          "output": "Assets/_Projet/Generated/CharacterSprites/carlos/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            48,
+            49,
+            56,
+            57,
+            59,
+            60
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_carlos_rnormal_4x15_semantic_review",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/CARLOS/carlos_ropa_negra_chef",
+          "sourceGeometry": "4x14",
+          "output": "Assets/_Projet/Generated/CharacterSprites/carlos/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_carlos_rnchef_4x14_semantic_review",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/CARLOS/carlos_ropa_blanca_chef",
+          "sourceGeometry": "4x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/carlos/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_carlos_rbchef_4x12_semantic_review",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "conny",
+      "sourceFolder": "conny",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/conny/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/CONNY/conny_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/conny/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/CONNY/conny_ropa_blanca_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/conny/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "dafne",
+      "sourceFolder": "dafne",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/dafne/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DAFNE/dafne_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/dafne/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            52,
+            53
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_dafne_rnchef_split_think_pickup",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DAFNE/dafne_ropa_blanca_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/dafne/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            53
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "idle_right_mirrored",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "dana",
+      "sourceFolder": "dana",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/dana/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DANA/dana_ropa_negra_chef",
+          "sourceGeometry": "4x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/dana/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            50
+          ],
+          "sameIdentityFallbackStates": [
+            9
+          ],
+          "notes": [
+            "layout_4x12_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DANA/dana_ropa_blanca_chef",
+          "sourceGeometry": "4x12",
+          "output": "Assets/_Projet/Generated/CharacterSprites/dana/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [
+            9
+          ],
+          "notes": [
+            "layout_4x12_compact_reviewed",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "diego_serena",
+      "sourceFolder": "diego serena",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/diego_serena/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DIEGO SERENA/diego serena_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/diego_serena/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            53
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/diego serena/movimientos_rbchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/diego_serena/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnchef",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "diego_vallenar",
+      "sourceFolder": "diego_vallenar",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/diego_vallenar/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DIEGO_VALLENAR/diego_vallenar_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/diego_vallenar/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            49
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DIEGO_VALLENAR/diego_vallenar_ropa_blanca_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/diego_vallenar/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            33,
+            34,
+            35,
+            40,
+            43,
+            46,
+            48,
+            49,
+            52,
+            55,
+            56
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "duvan",
+      "sourceFolder": "duvan",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/duvan/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DUVAN/duvan_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/duvan/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            41,
+            49,
+            52,
+            57
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/DUVAN/duvan_ropa_blanca_chef",
+          "sourceGeometry": "4x15",
+          "output": "Assets/_Projet/Generated/CharacterSprites/duvan/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_duvan_rbchef_4x15_semantic_review",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "erin",
+      "sourceFolder": "erin",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/erin/movimientos_rnchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_action_states_from_rnormal",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ERIN/erin_ropa_blanca_chef",
+          "sourceGeometry": "4x8",
+          "output": "Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "notes": [
+            "layout_4x8_locomotion_only",
+            "same_identity_action_states_from_rnchef",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "jorge",
+      "sourceFolder": "jorge",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/jorge/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/JORGE/jorge_ropa_negra_chef",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/jorge/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/jorge/movimientos_rbchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/jorge/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_action_states_from_rnchef",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "juan",
+      "sourceFolder": "juan",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/juan/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/juan/movimientos_rnchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/juan/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_juan_rnchef_pickup_gap_reviewed",
+            "same_identity_semantic_state_repairs",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/juan/movimientos_rbchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/juan/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "mario",
+      "sourceFolder": "mario",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/mario/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/mario/movimientos_rnchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/mario/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/mario/movimientos_rbchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/mario/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnchef",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "maty_hermano",
+      "sourceFolder": "maty hermano",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/maty_hermano/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/maty hermano/movimientos_rnchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/maty_hermano/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/maty hermano/movimientos_rbchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/maty_hermano/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnchef",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "mauricio",
+      "sourceFolder": "mauricio",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Projet/Art/Characters/Friends/mauricio/movimientos_rnormal.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/mauricio/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/mauricio/movimientos_rnchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/mauricio/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            47,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "walk_and_cook_right_rebuilt_from_intact_left",
+            "cook_up_zoom_outlier_replaced",
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Projet/Art/Characters/Friends/mauricio/movimientos_rbchef.png",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/mauricio/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "millaray",
+      "sourceFolder": "millaray",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/millaray/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/millaray/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/millaray/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "nico",
+      "sourceFolder": "nico",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/NICO/nico_ropa_normal",
+          "sourceGeometry": "4x15",
+          "output": "Assets/_Projet/Generated/CharacterSprites/nico/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            53
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_nico_rnormal_semantic_review",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/nico/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/nico/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "nikol",
+      "sourceFolder": "nikol",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/nikol/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/nikol/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/nikol/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "rafa",
+      "sourceFolder": "rafa",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/rafa/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/rafa/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/rafa/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "seba",
+      "sourceFolder": "seba",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/seba/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/seba/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/seba/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "sebas",
+      "sourceFolder": "sebas",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "generated_normalized_reviewed",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/sebas/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/sebas/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/sebas/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "tori",
+      "sourceFolder": "tori",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/TORI/tori_ropa_normal",
+          "sourceGeometry": "4x15",
+          "output": "Assets/_Projet/Generated/CharacterSprites/tori/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [
+            32,
+            34,
+            52,
+            55
+          ],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_tori_rnormal_4x15_semantic_review",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/tori/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "derived_same_identity:rnormal",
+          "sourceGeometry": "4x16",
+          "output": "Assets/_Projet/Generated/CharacterSprites/tori/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_4x16_canonical",
+            "same_identity_uniform_transfer_from_rnormal",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "zack",
+      "sourceFolder": "zack",
+      "outfits": [
+        {
+          "outfit": "rnormal",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ZACK/zack_ropa_normal",
+          "sourceGeometry": "8x9",
+          "output": "Assets/_Projet/Generated/CharacterSprites/zack/movimientos_rnormal_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_zack_8x9_same_identity_action_recovery",
+            "missing_action_states_from_nearest_reviewed_body_template",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rnchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ZACK/zack_ropa_negra_chef",
+          "sourceGeometry": "8x9",
+          "output": "Assets/_Projet/Generated/CharacterSprites/zack/movimientos_rnchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_zack_8x9_same_identity_action_recovery",
+            "missing_action_states_from_nearest_reviewed_body_template",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        },
+        {
+          "outfit": "rbchef",
+          "source": "Assets/_Drop/personajes/dataset_frames_individuales/ZACK/zack_ropa_blanca_chef",
+          "sourceGeometry": "8x9",
+          "output": "Assets/_Projet/Generated/CharacterSprites/zack/movimientos_rbchef_reconstructed.png",
+          "frames": 64,
+          "recomposedPartialFrames": [],
+          "sameIdentityFallbackStates": [],
+          "notes": [
+            "layout_zack_8x9_same_identity_action_recovery",
+            "missing_action_states_from_nearest_reviewed_body_template",
+            "master_mannequin_pose_scale_and_four_edge_safe_area"
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "characters": 29,
+    "outfits": 87,
+    "frames": 5568,
+    "recomposedPartialFrames": 126,
+    "sameIdentityFallbackStates": 13
+  }
+}

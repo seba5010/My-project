@@ -764,7 +764,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_duvan_rbchef_4x15_semantic_review"
+            "layout_duvan_rbchef_4x15_semantic_review",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
@@ -794,7 +795,8 @@
           "recomposedPartialFrames": [],
           "sameIdentityFallbackStates": [],
           "notes": [
-            "layout_4x16_canonical"
+            "layout_4x16_canonical",
+            "same_identity_semantic_state_repairs"
           ]
         },
         {
@@ -816,7 +818,8 @@
           ],
           "notes": [
             "layout_4x8_locomotion_only",
-            "same_identity_action_states_from_rnchef"
+            "same_identity_action_states_from_rnchef",
+            "same_identity_semantic_state_repairs"
           ]
         }
       ]
