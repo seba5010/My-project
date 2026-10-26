@@ -485,9 +485,10 @@ namespace VillaDelChef.EditorTools
                 "Assets/_Projet/Art/Kitchen/BasicPack/stand_mixer.png",
                 new Vector3(1.45f, -5.88f, 0f), BasicPackCountertopScale, 5);
 
-            EnsureSpriteProp(scene, stationsRoot, "Prop_PantryShelf",
-                "Assets/_Projet/Art/Furniture/Kitchen/Lote04/shelf_pantry_wood_front.png",
-                new Vector3(5.5f, -6.15f, 0f), PantryPresentationScale, 2);
+            // La estantería duplicaba exactamente la celda del molino y aglomeraba la
+            // zona norte. El almacenamiento funcional queda representado por sus módulos.
+            GameObject obsoletePantry = FindInScene(scene, "Prop_PantryShelf");
+            if (obsoletePantry != null) Object.DestroyImmediate(obsoletePantry);
             EnsureSpriteProp(scene, stationsRoot, "Prop_Plant_Wash",
                 "Assets/_Projet/Art/Furniture/Plants/plant_potted.png",
                 new Vector3(-7.5f, -6.35f, 0f), 1f, 4);
@@ -503,7 +504,7 @@ namespace VillaDelChef.EditorTools
                 GridToWorldEditor(new Vector2Int(12, 5), 1, 1), WasteBinPresentationScale, 4);
             EnsureSpriteProp(scene, stationsRoot, "Prop_CartService",
                 "Assets/_Projet/Art/Furniture/Kitchen/Lote04/cart_service_wood_front.png",
-                GridToWorldEditor(new Vector2Int(22, 1), 1, 1), ServiceCartPresentationScale, 4);
+                new Vector3(6.85f, -10.25f, 0f), ServiceCartPresentationScale * 0.82f, 4);
         }
 
         [MenuItem("Tools/Villa del Chef/Repair 02_Restaurant Scene Stations", false, 2)]
@@ -981,7 +982,8 @@ namespace VillaDelChef.EditorTools
             // en los puestos de la villa o desde la tienda del teléfono; no hay
             // botón genérico "TIENDA" en la barra de acciones.
             hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 90f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, 0f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.storageButton = CreateButton(sideBarGO, "StorageBtn", "ALMACÉN", new Vector2(0f, 30f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, -30f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
             hud.questButton = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -90f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
 
 
@@ -2342,7 +2344,7 @@ namespace VillaDelChef.EditorTools
             Sprite facadeComercio = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Exterior/Facades/facade_comercio_vicuna_right.png");
 
             // Hilera continua de fachadas coloniales de adobe elquino detrás de los puestos de Gabriela Mistral (worldY = 12.5f)
-            float facadesY = 12.5f;
+            float facadesY = 19.0f;
 
             if (facadeTerral != null)
             {
@@ -2400,8 +2402,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_marina", 
                     name = "Pescadería Costa & Río de Lucas y Marina", 
                     npcId = "npc_marina", 
-                    worldPos = new Vector3(-13.5f, 7.5f, 0f),
-                    gridPos = new Vector2Int(1, 19), 
+                    worldPos = new Vector3(-12.5f, 10.5f, 0f),
+                    gridPos = new Vector2Int(2, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_pescaderia_lucas.png",
                     minLevel = 2 
                 },
@@ -2409,8 +2411,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_elena", 
                     name = "La Huertina del Elqui de Elena", 
                     npcId = "npc_elena", 
-                    worldPos = new Vector3(-9.0f, 7.5f, 0f),
-                    gridPos = new Vector2Int(5, 19), 
+                    worldPos = new Vector3(1.5f, 10.5f, 0f),
+                    gridPos = new Vector2Int(16, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png",
                     minLevel = 1 
                 },
@@ -2418,8 +2420,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_bruno", 
                     name = "Carnicería San Martín de Bruno", 
                     npcId = "npc_bruno", 
-                    worldPos = new Vector3(-4.5f, 7.5f, 0f),
-                    gridPos = new Vector2Int(9, 19), 
+                    worldPos = new Vector3(-5.5f, 10.5f, 0f),
+                    gridPos = new Vector2Int(9, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_carniceria_bruno.png",
                     minLevel = 1 
                 },
@@ -2431,8 +2433,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_condimentos", 
                     name = "Especias y Condimentos del Valle", 
                     npcId = "npc_condimentos", 
-                    worldPos = new Vector3(4.5f, 7.5f, 0f),
-                    gridPos = new Vector2Int(17, 19), 
+                    worldPos = new Vector3(-10.5f, 15.5f, 0f),
+                    gridPos = new Vector2Int(4, 22),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png",
                     minLevel = 1 
                 },
@@ -2440,8 +2442,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_tomas", 
                     name = "Panadería La Espiga de Tomás", 
                     npcId = "npc_tomas", 
-                    worldPos = new Vector3(9.0f, 7.5f, 0f),
-                    gridPos = new Vector2Int(21, 19), 
+                    worldPos = new Vector3(8.5f, 10.5f, 0f),
+                    gridPos = new Vector2Int(23, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_panaderia_tomas.png",
                     minLevel = 1 
                 },
@@ -2449,8 +2451,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_sofia", 
                     name = "Quesería Cordillerana de Sofía", 
                     npcId = "npc_sofia", 
-                    worldPos = new Vector3(13.5f, 7.5f, 0f),
-                    gridPos = new Vector2Int(25, 19), 
+                    worldPos = new Vector3(7.5f, 15.5f, 0f),
+                    gridPos = new Vector2Int(22, 22),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png",
                     minLevel = 2 
                 },
@@ -2458,8 +2460,8 @@ namespace VillaDelChef.EditorTools
                     id = "shop_amelia", 
                     name = "Bazar Gastronómico de Amelia", 
                     npcId = "npc_amelia", 
-                    worldPos = new Vector3(18.0f, 7.5f, 0f),
-                    gridPos = new Vector2Int(29, 19), 
+                    worldPos = new Vector3(-1.5f, 15.5f, 0f),
+                    gridPos = new Vector2Int(13, 22),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_bazar_amelia.png",
                     minLevel = 3 
                 }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Core;
 using VillaDelChef.Characters;
+using VillaDelChef.Save;
 
 namespace VillaDelChef.URBAN
 {
@@ -53,7 +54,8 @@ namespace VillaDelChef.URBAN
             {
                 foreach (CharacterSO character in characters)
                 {
-                    if (character != null && character.HasValidWalkAndIdle())
+                    if (character != null && character.canAppearAsCustomer && !character.isMerchant &&
+                        character.HasValidWalkAndIdle())
                         _availableCharacters.Add(character);
                 }
             }
@@ -171,10 +173,10 @@ namespace VillaDelChef.URBAN
                     behaviorType = PedestrianWalker.PedestrianBehaviorType.ToRestaurant;
                     break;
                 default:
-                    if (plazaBenchSpots.Count == 0) return;
-                    var benchSpot = plazaBenchSpots[Random.Range(0, plazaBenchSpots.Count)];
-                    route = new List<Vector3> { benchSpot };
-                    behaviorType = PedestrianWalker.PedestrianBehaviorType.SitOnBench;
+                    // No simular una pose sentada con un sprite de pie: mientras no
+                    // exista animacion sentada canonica, esta ronda sigue caminando.
+                    route = new List<Vector3>(plazaWaypoints);
+                    behaviorType = PedestrianWalker.PedestrianBehaviorType.PlazaCircular;
                     break;
             }
 
@@ -190,13 +192,41 @@ namespace VillaDelChef.URBAN
             Shader unlitShader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
             if (unlitShader != null) sr.sharedMaterial = new Material(unlitShader);
             
-            CharacterSO character = _availableCharacters[Random.Range(0, _availableCharacters.Count)];
+            List<CharacterSO> candidates = GetUnreservedCharacters();
+            if (candidates.Count == 0)
+            {
+                Destroy(ped);
+                return;
+            }
+            CharacterSO character = candidates[Random.Range(0, candidates.Count)];
             PedestrianWalker walker = ped.AddComponent<PedestrianWalker>();
             walker.Configure(character, route, behaviorType, this);
             walker.speed = walkSpeed + Random.Range(-0.3f, 0.3f);
             walker.maxLifetime = maxPedestrianLifetime;
             
             _activePedestrians.Add(ped);
+        }
+
+        private List<CharacterSO> GetUnreservedCharacters()
+        {
+            string playerID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
+                ? SaveManager.Instance.SaveData.selectedPlayerCharacterID : string.Empty;
+            string helperID = SaveManager.Instance != null && SaveManager.Instance.SaveData != null
+                ? SaveManager.Instance.SaveData.selectedHelperCharacterID : string.Empty;
+
+            var reserved = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            if (!string.IsNullOrEmpty(playerID)) reserved.Add(playerID);
+            if (!string.IsNullOrEmpty(helperID)) reserved.Add(helperID);
+            foreach (CharacterAppearanceController appearance in
+                Object.FindObjectsByType<CharacterAppearanceController>(FindObjectsInactive.Exclude))
+            {
+                CharacterSO activeCharacter = appearance != null ? appearance.CurrentCharacter : null;
+                if (activeCharacter != null && !string.IsNullOrEmpty(activeCharacter.characterID))
+                    reserved.Add(activeCharacter.characterID);
+            }
+
+            return _availableCharacters.FindAll(character =>
+                character != null && !reserved.Contains(character.characterID));
         }
         
         public Vector3 GetRandomBenchSpot()
@@ -486,23 +516,7 @@ namespace VillaDelChef.URBAN
                     _direction = (CharacterDirection)Random.Range(0, 4);
                 }
                 
-                // Chance de sentarse en banco si está en plaza y cerca de uno
-                if ((_behaviorType == PedestrianBehaviorType.PlazaCircular || _behaviorType == PedestrianBehaviorType.StreetWalker) 
-                    && Random.value < 0.1f)
-                {
-                    var spawner = UnityEngine.Object.FindAnyObjectByType<VicunaPedestrianSpawner>();
-                    if (spawner != null && spawner.plazaBenchSpots.Count > 0)
-                    {
-                        Vector3 benchPos = spawner.GetRandomBenchSpot();
-                        if (Vector3.Distance(transform.position, benchPos) < 3f)
-                        {
-                            _isSitting = true;
-                            _sitTimer = Random.Range(5f, 12f);
-                            // Orientar hacia la plaza
-                            _direction = CharacterDirection.Down;
-                        }
-                    }
-                }
+                // No se fuerza una pose sentada usando fotogramas Idle de pie.
             }
         }
         

@@ -70,19 +70,22 @@ namespace VillaDelChef.URBAN
 
         public static bool EnsureCollider(GameObject go, bool fullSprite)
         {
-            if (go == null || go.GetComponent<Collider2D>() != null) return false;
+            if (go == null) return false;
+            Collider2D existing = go.GetComponent<Collider2D>();
+            if (existing != null && !(existing is BoxCollider2D)) return false;
 
             SpriteRenderer renderer = go.GetComponent<SpriteRenderer>();
             if (renderer == null || renderer.sprite == null) return false;
 
-            BoxCollider2D box = go.AddComponent<BoxCollider2D>();
+            BoxCollider2D box = existing as BoxCollider2D;
+            bool added = box == null;
+            if (added) box = go.AddComponent<BoxCollider2D>();
             if (fullSprite)
             {
-                // localBounds está en unidades locales del sprite, por lo que respeta
-                // el PPU, el pivote y la escala del Transform.
                 Bounds local = renderer.localBounds;
-                box.size = local.size;
-                box.offset = local.center;
+                float height = Mathf.Clamp(local.size.y * 0.24f, 0.32f, 0.8f);
+                box.size = new Vector2(local.size.x * 0.78f, height);
+                box.offset = new Vector2(local.center.x, local.min.y + height * 0.5f + 0.04f);
             }
             else
             {
@@ -92,7 +95,7 @@ namespace VillaDelChef.URBAN
             }
 
             box.isTrigger = false;
-            return true;
+            return added;
         }
     }
 }

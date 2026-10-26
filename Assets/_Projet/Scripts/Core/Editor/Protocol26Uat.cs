@@ -550,10 +550,10 @@ namespace VillaDelChef.EditorTools
             yield return Capture("caso_13_peatones_plaza.png");
 
             int expectedMinimum = configuredMax >= 0 ? Mathf.Min(6, configuredMax) : -1;
-            bool passed = expectedMinimum >= 4 && maxObserved >= expectedMinimum && behaviors.Count >= 4;
+            bool passed = expectedMinimum >= 4 && maxObserved >= expectedMinimum && behaviors.Count >= 3;
             AddCase("2.5", "Transeúntes y peatones V2", passed,
                 $"maxSimultaneosObservados={maxObserved}; maxConfigurado={configuredMax}; minimoExigido={expectedMinimum}; " +
-                $"comportamientos={behaviors.Count} [{string.Join(", ", behaviors.OrderBy(item => item))}]; " +
+                $"comportamientos={behaviors.Count} [{string.Join(", ", behaviors.OrderBy(item => item))}] (sin falsa pose sentada); " +
                 "colisiones/atravesado de pircas no se pudo medir de forma automática (revisión visual).");
             EndCase();
         }

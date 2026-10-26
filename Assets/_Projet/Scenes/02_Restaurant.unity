@@ -45884,7 +45884,7 @@ Transform:
   m_GameObject: {fileID: 748095998}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: 4.5, z: 0}
+  m_LocalPosition: {x: -13, y: 7.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -71223,7 +71223,7 @@ GameObject:
   - component: {fileID: 1204976567}
   - component: {fileID: 1204976566}
   m_Layer: 0
-  m_Name: CropPlot_3_11
+  m_Name: CropPlot_8_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71238,7 +71238,7 @@ Transform:
   m_GameObject: {fileID: 1204976564}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12, y: 0, z: 0}
+  m_LocalPosition: {x: -7, y: 6, z: 0}
   m_LocalScale: {x: 0.85, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -71258,7 +71258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Farming.CropPlot
   furnitureData: {fileID: 11400000, guid: f0a1e2b3c4d5e6f7a8b9c0d1e2f3a4ba, type: 2}
-  gridPosition: {x: 3, y: 11}
+  gridPosition: {x: 8, y: 17}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -79422,7 +79422,7 @@ GameObject:
   - component: {fileID: 1357739097}
   - component: {fileID: 1357739096}
   m_Layer: 0
-  m_Name: CropPlot_3_8
+  m_Name: CropPlot_18_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -79437,7 +79437,7 @@ Transform:
   m_GameObject: {fileID: 1357739094}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12, y: -3, z: 0}
+  m_LocalPosition: {x: 3, y: 6, z: 0}
   m_LocalScale: {x: 0.85, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -79457,7 +79457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Farming.CropPlot
   furnitureData: {fileID: 11400000, guid: f0a1e2b3c4d5e6f7a8b9c0d1e2f3a4ba, type: 2}
-  gridPosition: {x: 3, y: 8}
+  gridPosition: {x: 18, y: 17}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -81625,7 +81625,7 @@ GameObject:
   - component: {fileID: 1391748817}
   - component: {fileID: 1391748816}
   m_Layer: 0
-  m_Name: CropPlot_3_14
+  m_Name: CropPlot_13_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81640,7 +81640,7 @@ Transform:
   m_GameObject: {fileID: 1391748814}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.16, z: 0}
+  m_LocalPosition: {x: -2, y: 6, z: 0}
   m_LocalScale: {x: 0.85, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -81660,7 +81660,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Farming.CropPlot
   furnitureData: {fileID: 11400000, guid: f0a1e2b3c4d5e6f7a8b9c0d1e2f3a4ba, type: 2}
-  gridPosition: {x: 3, y: 14}
+  gridPosition: {x: 13, y: 17}
   rotationDegrees: 0
   instanceID: 
   blocksWalkability: 1
@@ -92596,7 +92596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1568612256
 Transform:
   m_ObjectHideFlags: 0
@@ -114844,8 +114844,8 @@ Transform:
   m_GameObject: {fileID: 1932278174}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.5, y: -10.5, z: 0}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalPosition: {x: 6.85, y: -10.25, z: 0}
+  m_LocalScale: {x: 0.1476, y: 0.1476, z: 0.1476}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 682508662}

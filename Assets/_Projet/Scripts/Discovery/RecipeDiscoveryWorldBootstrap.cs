@@ -41,7 +41,7 @@ namespace VillaDelChef.Discovery
                 "RecipeDiscovery/Clues/clue_01_caja_pastel",
                 "RecipeDiscovery/World/obj_caja_recetas",
                 "rec_pastel_choclo_abuela", "pastel_abue_01",
-                "Caja de recetas", "Busca una caja de papeles en el restaurante.", "Primera hoja recuperada.");
+                "Caja de recetas", "Busca una caja de papeles en el restaurante.", "Primera hoja recuperada.", "quest_elena_01");
 
             // 2. Atril del mercado en la plaza (vereda este de la plaza de Vicuña)
             CreateSpot(container.transform, "Spot_Atril_Mercado",
@@ -49,7 +49,7 @@ namespace VillaDelChef.Discovery
                 "RecipeDiscovery/Clues/clue_02_atril_elena",
                 "RecipeDiscovery/World/obj_atril_recetas",
                 "rec_pastel_choclo_abuela", "pastel_abue_02",
-                "Atril del mercado", "Consulta el atril cercano al puesto de Elena.", "Segunda hoja recuperada.");
+                "Atril del mercado", "Consulta el atril cercano al puesto de Elena.", "Segunda hoja recuperada.", null);
 
             // 3. Tarro de recetas cerca del puesto comercial de Elena
             CreateSpot(container.transform, "Spot_Tarro_Elena",
@@ -57,14 +57,15 @@ namespace VillaDelChef.Discovery
                 "RecipeDiscovery/Clues/clue_03_tarro_elena",
                 "RecipeDiscovery/World/obj_tarro_recetas",
                 "rec_pastel_choclo_abuela", "pastel_abue_03",
-                "Tarro de recetas", "Un tarro del mercado guarda notas de cocina elquina.", "Tercera hoja recuperada.");
+                "Tarro de recetas", "Un tarro del mercado guarda notas de cocina elquina.", "Tercera hoja recuperada.", null);
 
             Debug.Log("[RecipeDiscoveryWorldBootstrap] 3 escondites de recetas del Valle instalados en zonas accesibles de Vicuña.");
         }
 
         private static void CreateSpot(Transform parent, string name, Vector3 pos,
             string clueResourcePath, string spriteResourcePath,
-            string recipeID, string fragmentID, string displayName, string hint, string discoveredText)
+            string recipeID, string fragmentID, string displayName, string hint, string discoveredText,
+            string activationQuestID)
         {
             GameObject spot = new GameObject(name);
             spot.transform.SetParent(parent, false);
@@ -93,6 +94,7 @@ namespace VillaDelChef.Discovery
             }
             cache.clue = clue;
             cache.interactionRadius = 2.2f;
+            cache.activationQuestID = activationQuestID;
         }
     }
 }

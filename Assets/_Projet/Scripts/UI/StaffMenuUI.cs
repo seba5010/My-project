@@ -45,6 +45,7 @@ namespace VillaDelChef.UI
         private CharacterSO pendingSelectedFriend;
         private CharacterOutfit pendingSelectedOutfit = CharacterOutfit.ChefWhite;
         private List<CharacterSO> availableFriends = new List<CharacterSO>();
+        private bool buttonsHooked;
 
         private void Awake()
         {
@@ -68,6 +69,7 @@ namespace VillaDelChef.UI
 
         private void HookButtons()
         {
+            if (buttonsHooked) return;
             if (closeBtn != null) closeBtn.onClick.AddListener(Close);
             if (changeHelperBtn != null) changeHelperBtn.onClick.AddListener(OpenSelectionPanel);
             if (dismissHelperBtn != null) dismissHelperBtn.onClick.AddListener(OnDismissHelperClicked);
@@ -78,6 +80,7 @@ namespace VillaDelChef.UI
             if (selectOutfitWhiteBtn != null) selectOutfitWhiteBtn.onClick.AddListener(() => SetPendingOutfit(CharacterOutfit.ChefWhite));
             if (confirmSelectionBtn != null) confirmSelectionBtn.onClick.AddListener(OnConfirmSelectionClicked);
             if (cancelSelectionBtn != null) cancelSelectionBtn.onClick.AddListener(OpenOverviewPanel);
+            buttonsHooked = true;
         }
 
         public static void CreateFallbackModal()
@@ -116,11 +119,15 @@ namespace VillaDelChef.UI
             if (menuRoot == null)
             {
                 CreateFallbackMenuUI();
-                return;
             }
 
+            if (menuRoot == null) return;
+
             menuRoot.SetActive(true);
-            OpenOverviewPanel();
+            // Sin ayudante contratado, mostrar inmediatamente los personajes elegibles.
+            // Evita abrir una ficha vacía que parece un panel roto.
+            if (ResolveCurrentHelper() == null) OpenSelectionPanel();
+            else OpenOverviewPanel();
         }
 
         public void Close()
@@ -170,16 +177,21 @@ namespace VillaDelChef.UI
 
         private void RefreshOverviewDisplay()
         {
-            string helperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
             CharacterOutfit outfit = SaveManager.Instance?.SaveData?.helperChefOutfit ?? CharacterOutfit.ChefWhite;
-
-            CharacterSO helperSO = !string.IsNullOrEmpty(helperID) ? Resources.Load<CharacterSO>($"Characters/{helperID}") : null;
+            CharacterSO helperSO = ResolveCurrentHelper();
 
             if (helperSO != null)
             {
                 if (currentHelperNameText != null) currentHelperNameText.text = helperSO.displayName;
                 if (currentHelperStatusText != null) currentHelperStatusText.text = "<b>Rol:</b> Ayudante de Cocina Activo";
-                if (currentHelperPreview != null) currentHelperPreview.sprite = helperSO.GetPreviewSprite(outfit, allowCrossOutfitFallback: false);
+                if (currentHelperPreview != null)
+                {
+                    // Fallback solo de presentación: no cambia el uniforme guardado ni habilita
+                    // acciones para un outfit incompleto.
+                    currentHelperPreview.sprite = helperSO.GetPreviewSprite(outfit, allowCrossOutfitFallback: false)
+                        ?? helperSO.normalPreview
+                        ?? helperSO.portrait;
+                }
 
                 if (changeOutfitBlackBtn != null)
                 {
@@ -214,6 +226,27 @@ namespace VillaDelChef.UI
                 }
             }
             if (currentHelperPreview != null) currentHelperPreview.enabled = currentHelperPreview.sprite != null;
+        }
+
+        private CharacterSO ResolveCurrentHelper()
+        {
+            string helperID = SaveManager.Instance?.SaveData?.selectedHelperCharacterID ?? "";
+            if (string.IsNullOrWhiteSpace(helperID)) return null;
+
+            string normalizedID = helperID.Trim();
+            CharacterSO direct = Resources.Load<CharacterSO>($"Characters/{normalizedID}");
+            if (direct != null) return direct;
+
+            // Recupera partidas antiguas con diferencias de mayúsculas o con el nombre
+            // del asset en vez del characterID canónico.
+            foreach (CharacterSO candidate in Resources.LoadAll<CharacterSO>("Characters"))
+            {
+                if (candidate == null) continue;
+                if (string.Equals(candidate.characterID, normalizedID, System.StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(candidate.name, normalizedID, System.StringComparison.OrdinalIgnoreCase))
+                    return candidate;
+            }
+            return null;
         }
 
         private void SetCurrentHelperOutfit(CharacterOutfit outfit)
@@ -356,7 +389,9 @@ namespace VillaDelChef.UI
 
                 if (selectionPreviewImage != null)
                 {
-                    selectionPreviewImage.sprite = pendingSelectedFriend.GetPreviewSprite(pendingSelectedOutfit, allowCrossOutfitFallback: false);
+                    selectionPreviewImage.sprite = pendingSelectedFriend.GetPreviewSprite(pendingSelectedOutfit, allowCrossOutfitFallback: false)
+                        ?? pendingSelectedFriend.normalPreview
+                        ?? pendingSelectedFriend.portrait;
                 }
 
                 if (confirmSelectionBtn != null)

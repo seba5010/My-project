@@ -75,6 +75,10 @@ namespace VillaDelChef.Phone
             if (radioSource == null) radioSource = gameObject.AddComponent<AudioSource>();
             radioSource.playOnAwake = false;
             radioSource.loop = false;
+            radioSource.spatialBlend = 0f;
+            radioSource.mute = false;
+            radioSource.ignoreListenerPause = true;
+            radioSource.priority = 0;
             radioSource.volume = radioVolume;
 
             InitDirectory();
@@ -265,6 +269,8 @@ namespace VillaDelChef.Phone
             using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
             {
                 activeWebRequest = uwr;
+                if (uwr.downloadHandler is DownloadHandlerAudioClip audioHandler)
+                    audioHandler.streamAudio = true;
                 uwr.timeout = 30;
                 yield return uwr.SendWebRequest();
                 activeWebRequest = null;
@@ -278,11 +284,20 @@ namespace VillaDelChef.Phone
                         loadedClip = clip;
                         radioSource.clip = clip;
                         radioSource.time = 0;
+                        radioSource.volume = Mathf.Max(0.05f, radioVolume);
                         radioSource.Play();
                         startedClip = radioSource.isPlaying;
-                        PauseGameBGM();
-                        OnTrackChanged?.Invoke(track.title);
-                        OnPlayStateChanged?.Invoke(true);
+                        if (startedClip)
+                        {
+                            PauseGameBGM();
+                            OnTrackChanged?.Invoke(track.title);
+                            OnPlayStateChanged?.Invoke(true);
+                        }
+                        else
+                        {
+                            ResumeGameBGM();
+                            OnPlaybackError?.Invoke("El dispositivo no pudo iniciar la salida de audio");
+                        }
                     }
                     else { ResumeGameBGM(); OnPlaybackError?.Invoke("Audio devuelto no es compatible con Unity"); }
                 }

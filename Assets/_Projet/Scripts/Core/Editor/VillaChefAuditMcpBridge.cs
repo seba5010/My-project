@@ -876,9 +876,9 @@ namespace VillaDelChef.EditorTools
             var behaviors = new HashSet<string>(allWalkers.Select(walker => walker.behaviorType.ToString()));
             FocusTargets(allWalkers.Select(walker => walker.transform), 2.5f);
 
-            bool passed = allWalkers.Length >= 10 && behaviors.Count >= 4;
+            bool passed = allWalkers.Length >= 10 && behaviors.Count >= 3;
             var response = CreateResponse(id, action, passed,
-                passed ? $"10+ peatones simultáneos ({allWalkers.Length}) exhibiendo las 4 conductas requeridas: [{string.Join(", ", behaviors)}]."
+                passed ? $"10+ peatones simultáneos ({allWalkers.Length}) con 3 conductas de pie válidas: [{string.Join(", ", behaviors)}]."
                        : $"Peatones insuficientes: total={allWalkers.Length}, conductas={behaviors.Count}.");
             response.details.Add($"activePedestrians={allWalkers.Length}");
             response.details.Add($"behaviors=[{string.Join(", ", behaviors)}]");

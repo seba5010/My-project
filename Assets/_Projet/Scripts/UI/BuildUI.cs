@@ -172,13 +172,10 @@ namespace VillaDelChef.UI
 
         public void OpenStorageTab()
         {
+            if (panelRoot != null && !panelRoot.activeSelf) panelRoot.SetActive(true);
             currentFilter = BuildFilter.Almacen;
             RefreshTabsVisuals();
             PopulateCatalog();
-            if (panelRoot != null && !panelRoot.activeSelf)
-            {
-                panelRoot.SetActive(true);
-            }
         }
 
         private void CreateFallbackStorageButton()

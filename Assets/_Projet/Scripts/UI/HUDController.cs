@@ -33,6 +33,9 @@ namespace VillaDelChef.UI
         public GameObject questPanel;
         public GameObject marketPanel;
 
+        private Managers.RestaurantOperatingManager boundOperatingManager;
+        private bool _operatingManagerBound;
+
         private void Awake()
         {
             if (Instance == null)
@@ -121,10 +124,11 @@ namespace VillaDelChef.UI
                 CreateFallbackMasteryButton();
             }
 
-            if (Managers.RestaurantOperatingManager.Instance != null)
+            var opMgr = ResolveOperatingManager(createIfMissing: false);
+            if (opMgr != null)
             {
-                Managers.RestaurantOperatingManager.Instance.OnOperatingPhaseChanged += UpdateOperatingStateDisplay;
-                UpdateOperatingStateDisplay(Managers.RestaurantOperatingManager.Instance.State);
+                BindOperatingManager(opMgr);
+                _operatingManagerBound = true;
             }
 
             // Sync initial states if managers are already up
@@ -208,6 +212,22 @@ namespace VillaDelChef.UI
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
         }
 
+        private void Update()
+        {
+            // Sondeo diferido: si el RestaurantOperatingManager todavia no estaba
+            // disponible en Start(), intentar enlazarse en cuanto aparezca.
+            if (!_operatingManagerBound)
+            {
+                var mgr = ResolveOperatingManager(createIfMissing: false);
+                if (mgr != null)
+                {
+                    BindOperatingManager(mgr);
+                    _operatingManagerBound = true;
+                    UpdateOperatingStateDisplay(mgr.State);
+                }
+            }
+        }
+
         private void OnDestroy()
         {
             GameEvents.OnCoinsChanged -= UpdateCoins;
@@ -215,15 +235,52 @@ namespace VillaDelChef.UI
             GameEvents.OnExperienceChanged -= UpdateXP;
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
 
-            if (Managers.RestaurantOperatingManager.Instance != null)
-            {
-                Managers.RestaurantOperatingManager.Instance.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
-            }
+            if (boundOperatingManager != null)
+                boundOperatingManager.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
         }
 
         private void OnOpenCloseClicked()
         {
-            Managers.RestaurantOperatingManager.Instance?.ToggleOperatingState();
+            Managers.RestaurantOperatingManager manager = ResolveOperatingManager(createIfMissing: true);
+            if (manager == null)
+            {
+                Debug.LogError("[HUDController] No fue posible crear o localizar RestaurantOperatingManager.");
+                return;
+            }
+
+            BindOperatingManager(manager);
+            _operatingManagerBound = true;
+            manager.ToggleOperatingState();
+            // El evento mantiene el HUD sincronizado; esta actualización inmediata también
+            // cubre administradores recuperados en el mismo clic.
+            UpdateOperatingStateDisplay(manager.State);
+        }
+
+        private Managers.RestaurantOperatingManager ResolveOperatingManager(bool createIfMissing)
+        {
+            Managers.RestaurantOperatingManager manager = Managers.RestaurantOperatingManager.Instance;
+            if (manager == null)
+                manager = Object.FindAnyObjectByType<Managers.RestaurantOperatingManager>(FindObjectsInactive.Include);
+            if (manager == null && createIfMissing)
+            {
+                GameObject managerObject = new GameObject("RestaurantOperatingManager_RuntimeRecovery");
+                manager = managerObject.AddComponent<Managers.RestaurantOperatingManager>();
+                Debug.LogWarning("[HUDController] RestaurantOperatingManager faltaba; se instaló una instancia de recuperación.");
+            }
+            return manager;
+        }
+
+        private void BindOperatingManager(Managers.RestaurantOperatingManager manager)
+        {
+            if (boundOperatingManager == manager) return;
+            if (boundOperatingManager != null)
+                boundOperatingManager.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
+            boundOperatingManager = manager;
+            if (boundOperatingManager != null)
+            {
+                boundOperatingManager.OnOperatingPhaseChanged += UpdateOperatingStateDisplay;
+                UpdateOperatingStateDisplay(boundOperatingManager.State);
+            }
         }
 
         private void UpdateOperatingStateDisplay(Managers.RestaurantOperatingState phase)
@@ -394,17 +451,16 @@ namespace VillaDelChef.UI
 
         public void OnStorageButtonClicked()
         {
-            if (BuildManager.Instance != null)
+            BuildManager manager = BuildManager.Instance
+                ?? Object.FindAnyObjectByType<BuildManager>(FindObjectsInactive.Include);
+            BuildUI buildUI = BuildUI.Instance;
+            if (buildUI == null && buildPanel != null) buildUI = buildPanel.GetComponent<BuildUI>();
+            if (manager != null)
             {
-                if (!BuildManager.Instance.isBuildMode)
-                {
-                    BuildManager.Instance.SetBuildMode(true);
-                }
-                if (BuildUI.Instance != null)
-                {
-                    BuildUI.Instance.OpenStorageTab();
-                }
+                if (!manager.isBuildMode) manager.SetBuildMode(true);
             }
+            if (buildPanel != null) buildPanel.SetActive(true);
+            buildUI?.OpenStorageTab();
         }
 
         private void CreateFallbackStorageButton()
@@ -475,10 +531,14 @@ namespace VillaDelChef.UI
 
         private void OnBuildButtonClicked()
         {
-            if (BuildManager.Instance != null)
+            BuildManager manager = BuildManager.Instance
+                ?? Object.FindAnyObjectByType<BuildManager>(FindObjectsInactive.Include);
+            if (manager != null)
             {
-                BuildManager.Instance.ToggleBuildMode();
+                manager.ToggleBuildMode();
+                if (buildPanel != null) buildPanel.SetActive(manager.isBuildMode);
             }
+            else if (buildPanel != null) buildPanel.SetActive(true);
         }
 
         private void HandleBuildModeToggled(bool isBuildMode)

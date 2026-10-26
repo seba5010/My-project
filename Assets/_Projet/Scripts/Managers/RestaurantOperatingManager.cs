@@ -100,7 +100,9 @@ namespace VillaDelChef.Managers
 
         public void ToggleOperatingState()
         {
-            if (isOpen)
+            // State es la fuente autoritativa durante Opening/Closing. Usar solo isOpen
+            // podía interpretar Closing como Closed y dejar el botón fuera de sincronía.
+            if (State == RestaurantOperatingState.Open || State == RestaurantOperatingState.Opening)
             {
                 CloseRestaurant();
             }

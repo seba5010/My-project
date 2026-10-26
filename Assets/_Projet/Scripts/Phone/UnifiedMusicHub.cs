@@ -233,9 +233,10 @@ namespace VillaDelChef.Phone
         private IEnumerator SearchAudius(string term, int token)
         {
             searching = true;
-            info = "Buscando en Audius...";
+            info = "Conectando con Audius...";
             Notify();
-            string url = "https://api.audius.co/v1/tracks/search?query=" + UnityWebRequest.EscapeURL(term) + "&limit=20";
+            string url = "https://api.audius.co/v1/tracks/search?query=" +
+                UnityWebRequest.EscapeURL(term) + "&limit=35&sort_method=relevant";
             using (var request = UnityWebRequest.Get(url))
             {
                 request.timeout = 15;
@@ -245,20 +246,25 @@ namespace VillaDelChef.Phone
                 results.Clear();
                 if (request.result != UnityWebRequest.Result.Success)
                 {
-                    info = "Error de busqueda: revisa internet o la API de Audius.";
-                    Debug.LogWarning("[RadioElqui] Audius: " + request.error);
+                    info = request.responseCode == 429 ? "Audius está limitando las consultas. Intenta más tarde." :
+                        "No se pudo conectar con Audius (HTTP " + request.responseCode + ").";
+                    Debug.LogWarning("[RadioElqui] Busqueda Audius: " + request.error + " HTTP " + request.responseCode);
                 }
                 else
                 {
                     AudiusSearchResponse found = null;
                     try { found = JsonUtility.FromJson<AudiusSearchResponse>(request.downloadHandler.text); }
-                    catch (Exception e) { Debug.LogWarning("[RadioElqui] JSON invalido: " + e.Message); }
+                    catch (Exception ex) { Debug.LogWarning("[RadioElqui] Respuesta inesperada de Audius: " + ex.Message); }
+                    var ranked = new List<VillaMusicTrack>();
+                    var scores = new List<int>();
+                    int received = found != null && found.data != null ? found.data.Length : 0;
                     if (found != null && found.data != null)
                     {
                         foreach (var track in found.data)
                         {
-                            if (track == null || string.IsNullOrEmpty(track.id)) continue;
-                            // Nunca eludir restricciones del proveedor. Pistas no habilitadas fallaran con mensaje.
+                            if (track == null || string.IsNullOrEmpty(track.id) || !track.is_streamable) continue;
+                            int score = MusicRelevance(term, track);
+                            if (score <= 0) continue; // No mostrar canciones ajenas a la consulta.
                             string pageUrl = "https://audius.co";
                             if (!string.IsNullOrEmpty(track.permalink))
                             {
@@ -267,23 +273,100 @@ namespace VillaDelChef.Phone
                                 else if (track.permalink.StartsWith("/", StringComparison.Ordinal))
                                     pageUrl += track.permalink;
                             }
-                            results.Add(new VillaMusicTrack
+                            var song = new VillaMusicTrack
                             {
                                 id = track.id,
-                                title = string.IsNullOrEmpty(track.title) ? "Sin titulo" : track.title,
-                                artist = track.user != null ? track.user.name : "Artista",
+                                title = string.IsNullOrEmpty(track.title) ? "Sin título" : track.title,
+                                artist = track.user != null ? track.user.name : "Artista sin identificar",
                                 genre = string.IsNullOrEmpty(track.genre) ? "Desconocido" : track.genre,
                                 provider = "audius",
                                 creditUrl = pageUrl
-                            });
+                            };
+                            int pos = 0;
+                            while (pos < scores.Count && scores[pos] >= score) pos++;
+                            ranked.Insert(pos, song);
+                            scores.Insert(pos, score);
                         }
                     }
-                    info = results.Count > 0 ? results.Count + " pistas encontradas" : "No se encontraron pistas.";
+                    results.AddRange(ranked);
+                    if (found == null || found.data == null)
+                        info = "Audius respondió, pero los datos no se pudieron interpretar.";
+                    else if (results.Count > 0)
+                        info = "Audius conectado: " + results.Count + " coincidencias para «" + term + "».";
+                    else
+                        info = "Audius conectado (" + received + " resultados), pero ninguno coincide " +
+                            "claramente con «" + term + "». Revisa la escritura o prueba otro artista.";
+                    Debug.Log("[RadioElqui] Consulta '" + term + "': HTTP " + request.responseCode +
+                              ", recibidos=" + received + ", relevantes=" + results.Count);
                 }
                 searching = false;
                 searchRoutine = null;
                 Notify();
             }
+        }
+
+        // RadioElquiMobilePatch_v1: coincidencia por titulo/artista/genero, con tolerancia a errores leves.
+        private static int MusicRelevance(string term, AudiusSearchTrack track)
+        {
+            return RadioElquiRelevance(term, track.title,
+                track.user != null ? track.user.name : "", track.genre);
+        }
+
+        public static int RadioElquiRelevance(string term, string trackTitle, string artistName, string trackGenre)
+        {
+            string q = MusicNormalize(term);
+            string title = MusicNormalize(trackTitle);
+            string artist = MusicNormalize(artistName);
+            string genre = MusicNormalize(trackGenre);
+            if (string.IsNullOrEmpty(q)) return 0;
+            if (artist == q || title == q) return 120;
+            if (artist.StartsWith(q) || title.StartsWith(q)) return 100;
+            if (artist.Contains(q) || title.Contains(q)) return 85;
+            if (genre == q) return 65;
+            var terms = term.Split(new[] { ' ', '-', ',' }, StringSplitOptions.RemoveEmptyEntries);
+            if (terms.Length > 1)
+            {
+                string combined = title + artist;
+                bool all = true;
+                foreach (string raw in terms)
+                    if (!combined.Contains(MusicNormalize(raw))) { all = false; break; }
+                if (all) return 75;
+            }
+            if (q.Length >= 7 && artist.Length >= 7 && artist.Length <= 80 &&
+                MusicEditDistance(q, artist) <= 2) return 60;
+            return 0;
+        }
+
+        private static string MusicNormalize(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return "";
+            var text = value.Normalize(System.Text.NormalizationForm.FormD).ToLowerInvariant();
+            var builder = new System.Text.StringBuilder(text.Length);
+            foreach (char c in text)
+            {
+                if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) ==
+                    System.Globalization.UnicodeCategory.NonSpacingMark) continue;
+                if (char.IsLetterOrDigit(c)) builder.Append(c);
+            }
+            return builder.ToString();
+        }
+
+        private static int MusicEditDistance(string a, string b)
+        {
+            int[] previous = new int[b.Length + 1];
+            int[] current = new int[b.Length + 1];
+            for (int j = 0; j <= b.Length; j++) previous[j] = j;
+            for (int i = 1; i <= a.Length; i++)
+            {
+                current[0] = i;
+                for (int j = 1; j <= b.Length; j++)
+                    current[j] = Math.Min(Math.Min(current[j - 1] + 1, previous[j] + 1),
+                        previous[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+                var temp = previous;
+                previous = current;
+                current = temp;
+            }
+            return previous[b.Length];
         }
 
         public void ShowLocalLibrary()
@@ -382,9 +465,15 @@ namespace VillaDelChef.Phone
 
         public void TogglePlayback()
         {
-            if (radio == null) return;
+            if (radio == null) { info = "Reproductor no disponible"; Notify(); return; }
             if (radio.IsLoading) return;
             if (!started && library.queue.Count > 0) { PlayIndex(library.currentIndex < 0 ? 0 : library.currentIndex); return; }
+            if (!started && library.queue.Count == 0)
+            {
+                info = "Elige una pista de Resultados o abre tus archivos locales.";
+                Notify();
+                return;
+            }
             radio.TogglePlayPause();
             Notify();
         }

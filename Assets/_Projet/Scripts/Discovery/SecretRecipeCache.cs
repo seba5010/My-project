@@ -4,6 +4,7 @@ using VillaDelChef.Characters;
 using VillaDelChef.Interaction;
 using VillaDelChef.Managers;
 using VillaDelChef.Save;
+using VillaDelChef.Core;
 
 namespace VillaDelChef.Discovery
 {
@@ -14,12 +15,15 @@ namespace VillaDelChef.Discovery
         public SecretRecipeClueSO clue;
         [Min(0.5f)] public float interactionRadius = 2f;
         public bool hideAfterFinding = false;
+        [Tooltip("Si se define, el objeto permanece oculto hasta que la misión haya sido aceptada.")]
+        public string activationQuestID;
         private Collider2D collider2D;
         private SpriteRenderer spriteRenderer;
+        private bool questWasActivatedThisSession;
 
         public string InteractionPrompt => clue == null ? "Examinar objeto" : "Investigar: " + clue.displayName;
         // Incluso bloqueado se puede inspeccionar para conocer la pista y el requisito.
-        public bool CanInteract => isActiveAndEnabled && clue != null && !clue.AlreadyCollected();
+        public bool CanInteract => isActiveAndEnabled && IsQuestVisible() && clue != null && !clue.AlreadyCollected();
 
         private void Awake()
         {
@@ -28,12 +32,36 @@ namespace VillaDelChef.Discovery
             if (spriteRenderer != null && spriteRenderer.sprite == null && clue != null && clue.worldSprite != null)
                 spriteRenderer.sprite = clue.worldSprite;
         }
+        private void OnEnable() { GameEvents.OnMerchantMissionStarted += HandleMissionStarted; }
+        private void OnDisable() { GameEvents.OnMerchantMissionStarted -= HandleMissionStarted; }
+        private void HandleMissionStarted(string merchantID, string missionID)
+        {
+            if (!string.IsNullOrEmpty(activationQuestID) && missionID == activationQuestID)
+            {
+                questWasActivatedThisSession = true;
+                ApplyVisibilityState();
+            }
+        }
         private IEnumerator Start()
         {
+            ApplyVisibilityState();
             // El estado persistente puede cargar después del objeto de escena.
             while (SaveManager.Instance == null || SaveManager.Instance.CurrentSave == null)
                 yield return null;
             ApplyCollectedState();
+            ApplyVisibilityState();
+        }
+        private bool IsQuestVisible()
+        {
+            if (string.IsNullOrEmpty(activationQuestID) || questWasActivatedThisSession) return true;
+            return QuestManager.Instance != null && QuestManager.Instance.IsArcQuestAccepted(activationQuestID);
+        }
+        private void ApplyVisibilityState()
+        {
+            bool collected = clue != null && clue.AlreadyCollected();
+            bool visible = IsQuestVisible() && (!collected || !hideAfterFinding);
+            if (spriteRenderer != null) spriteRenderer.enabled = visible;
+            if (collider2D != null) collider2D.enabled = visible && !collected;
         }
         private void ApplyCollectedState()
         {

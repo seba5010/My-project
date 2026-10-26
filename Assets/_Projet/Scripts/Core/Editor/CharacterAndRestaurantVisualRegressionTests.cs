@@ -252,7 +252,9 @@ namespace VillaDelChef.Core.Editor
                 AssertSpritePath(FindInScene(scene, "Prop_Prep_IngredientContainers"), IngredientContainersPath);
                 AssertSpritePath(FindInScene(scene, "Prop_Prep_StandMixer"), StandMixerPath);
                 AssertSpritePath(FindInScene(scene, "Prop_CookingPot"), LiddedPotPath);
-                AssertSpritePath(FindInScene(scene, "Prop_PantryShelf"), PantryShelfPath);
+                GameObject pantry = FindInScene(scene, "Prop_PantryShelf");
+                Assert.That(pantry == null || !pantry.activeInHierarchy,
+                    "La estantería duplicada debe estar ausente o desactivada para no tapar el molino.");
 
                 Assert.That(FindInScene(scene, "Prop_SpiceShelf_Low"), Is.Not.Null);
                 Assert.That(FindInScene(scene, "Prop_DishCounterBase"), Is.Not.Null);

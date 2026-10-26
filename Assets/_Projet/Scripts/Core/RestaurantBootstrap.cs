@@ -978,8 +978,81 @@ namespace VillaDelChef.Core
             vb.enabled = false;
         }
 
+        /// <summary>
+        /// Normaliza objetos serializados por versiones antiguas antes de registrarlos.
+        /// Es idempotente y evita que una escena ya creada conserve el trazado defectuoso.
+        /// </summary>
+        private void RepairCanonicalSceneLayoutAtRuntime()
+        {
+            var marketLayout = new Dictionary<string, Vector2Int>(System.StringComparer.OrdinalIgnoreCase)
+            {
+                { "shop_marina", new Vector2Int(2, 20) },
+                { "shop_bruno", new Vector2Int(9, 20) },
+                { "shop_elena", new Vector2Int(16, 20) },
+                { "shop_tomas", new Vector2Int(23, 20) },
+                { "shop_condimentos", new Vector2Int(4, 25) },
+                { "shop_amelia", new Vector2Int(10, 25) },
+                { "shop_lucas", new Vector2Int(16, 25) },
+                { "shop_sofia", new Vector2Int(22, 25) }
+            };
+
+            foreach (VendorBuilding vendor in FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include))
+            {
+                if (vendor == null || string.IsNullOrWhiteSpace(vendor.shopID) ||
+                    !marketLayout.TryGetValue(vendor.shopID, out Vector2Int target)) continue;
+
+                vendor.gridPosition = target;
+                if (GridManager.Instance != null)
+                    vendor.transform.position = GridManager.Instance.GridToWorld(target, vendor.sizeX, vendor.sizeY);
+            }
+
+            CropPlot[] plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include)
+                .Where(plot => plot != null)
+                .OrderBy(plot => plot.transform.position.x)
+                .Take(3)
+                .ToArray();
+            Vector2Int[] cropTargets =
+            {
+                new Vector2Int(8, 17),
+                new Vector2Int(13, 17),
+                new Vector2Int(18, 17)
+            };
+            for (int i = 0; i < plots.Length; i++)
+            {
+                plots[i].gridPosition = cropTargets[i];
+                plots[i].name = $"CropPlot_{cropTargets[i].x}_{cropTargets[i].y}";
+                plots[i].UpdateWorldPosition();
+            }
+
+            foreach (ExpansionSign sign in FindObjectsByType<ExpansionSign>(FindObjectsInactive.Include))
+            {
+                if (sign == null || sign.expansionData == null || sign.expansionData.expansionID != "exp_crops") continue;
+                sign.transform.position = new Vector3(-13f, 7.5f, sign.transform.position.z);
+            }
+
+            foreach (Transform roadTile in FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            {
+                if (roadTile == null) continue;
+                bool horizontalRoad = roadTile.name == "GabrielaMistral_Road" ||
+                    roadTile.name == "Chacabuco_Road" ||
+                    roadTile.name.StartsWith("Infante_Road", System.StringComparison.Ordinal);
+                if (horizontalRoad) roadTile.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            }
+
+            GameObject obsoletePantry = GameObject.Find("Prop_PantryShelf");
+            if (obsoletePantry != null) obsoletePantry.SetActive(false);
+
+            GameObject serviceCart = GameObject.Find("Prop_CartService");
+            if (serviceCart != null)
+            {
+                serviceCart.transform.position = new Vector3(6.85f, -10.25f, serviceCart.transform.position.z);
+                serviceCart.transform.localScale = new Vector3(0.1476f, 0.1476f, 0.1476f);
+            }
+        }
+
         private void RegisterExistingSceneObjects()
         {
+            RepairCanonicalSceneLayoutAtRuntime();
             // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
             var stations = FindObjectsByType<CookingStation>();
             foreach (var st in stations)
@@ -994,6 +1067,7 @@ namespace VillaDelChef.Core
                     {
                         st.name = "Mesa de Preparacion";
                     }
+                    KitchenFurniturePresentation.Ensure(st);
                     st.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(st))
                     {
@@ -1012,6 +1086,7 @@ namespace VillaDelChef.Core
                     {
                         cs.furnitureData = BuildManager.ResolveMissingFurnitureData(cs);
                     }
+                    KitchenFurniturePresentation.Ensure(cs);
                     cs.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(cs))
                     {
@@ -1030,6 +1105,7 @@ namespace VillaDelChef.Core
                     {
                         ws.furnitureData = BuildManager.ResolveMissingFurnitureData(ws);
                     }
+                    KitchenFurniturePresentation.Ensure(ws);
                     ws.RegisterWithGrid();
                     if (BuildManager.Instance != null && !BuildManager.Instance.activeFurniture.Contains(ws))
                     {
@@ -1722,13 +1798,13 @@ namespace VillaDelChef.Core
 
             var shops = new[]
             {
-                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(1, 20), minLevel = 2 },
-                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(5, 20), minLevel = 1 },
-                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(9, 20), minLevel = 1 },
-                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(13, 20), minLevel = 1 },
-                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(17, 20), minLevel = 3 },
-                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(21, 20), minLevel = 2 },
-                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(25, 20), minLevel = 2 }
+                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(2, 20), visualLift = 1.5f, minLevel = 2 },
+                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(9, 20), visualLift = 1.5f, minLevel = 1 },
+                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(16, 20), visualLift = 1.5f, minLevel = 1 },
+                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(23, 20), visualLift = 1.5f, minLevel = 1 },
+                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(4, 22), visualLift = 4.5f, minLevel = 3 },
+                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(13, 22), visualLift = 4.5f, minLevel = 2 },
+                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(22, 22), visualLift = 4.5f, minLevel = 2 }
             };
 
             foreach (var s in shops)
@@ -1748,6 +1824,7 @@ namespace VillaDelChef.Core
 
                 VendorBuilding vb = shopGO.AddComponent<VendorBuilding>();
                 vb.Setup(s.id, s.name, npc, s.pos, stallSprite, s.minLevel);
+                shopGO.transform.position = worldPos + Vector3.up * s.visualLift;
             }
         }
 

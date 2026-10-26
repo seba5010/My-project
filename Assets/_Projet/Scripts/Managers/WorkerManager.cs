@@ -72,9 +72,13 @@ namespace VillaDelChef.Managers
             }
             else
             {
-                wObj = new GameObject("Worker_" + workerData.workerName);
+                // Nombre canónico para que RestaurantBootstrap y QA puedan localizarlo.
+                wObj = new GameObject("Worker_Helper");
                 SpriteRenderer sr = wObj.AddComponent<SpriteRenderer>();
+                sr.sortingLayerName = "Default";
                 sr.sortingOrder = 5;
+                // El Animator es requerido por CharacterAppearanceController para animar
+                wObj.AddComponent<Animator>();
             }
 
             WorkerController controller = wObj.GetComponent<WorkerController>();

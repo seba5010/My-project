@@ -103,7 +103,8 @@ namespace VillaDelChef.UI
             }
 
             // REGLA CRÍTICA: Los comensales/amigos siempre se muestran en preview con ropa normal sin fallback a chef
-            previewImage.sprite = character.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false);
+            previewImage.sprite = character.GetPreviewSprite(CharacterOutfit.Normal, allowCrossOutfitFallback: false)
+                ?? character.portrait;
             previewImage.enabled = previewImage.sprite != null;
             previewImage.preserveAspect = true;
             previewImage.color = isUnavailable ? new Color(0.6f, 0.6f, 0.6f, 0.7f) : Color.white;

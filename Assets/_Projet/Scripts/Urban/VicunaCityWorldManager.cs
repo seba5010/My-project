@@ -262,7 +262,7 @@ namespace VillaDelChef.URBAN
         /// </summary>
         private void BuildPerimeterStreets()
         {
-            Sprite road = LoadSprite("Floor/road_asphalt") ?? LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_cobblestone_elqui");
+            Sprite road = LoadSprite("Floor/road_asphalt_vicuna") ?? LoadSprite("Floor/road_asphalt") ?? LoadSprite("Floor/road_cobblestone_elqui");
             Sprite vereda = LoadSprite("Floor/floor_cement_vicuna") ?? LoadSprite("Floor/floor_vereda_vicuna");
             Sprite solera = LoadSprite("Floor/floor_solera_vicuna");
 
@@ -285,7 +285,7 @@ namespace VillaDelChef.URBAN
             // 3. Calle Gabriela Mistral (Eje Norte: X: 18 a 74, Y: 28 a 34)
             for (int x = 18; x <= 74; x += 2)
             {
-                CreateTile("GabrielaMistral_Road", road, new Vector3(x, 31f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("GabrielaMistral_Road", road, new Vector3(x, 31f, 0f), 2f, 4f, -6, streetsRoot, 90f);
                 CreateTile("GabrielaMistral_Sidewalk_North", vereda, new Vector3(x, 36f, 0f), 2f, 6f, -5, streetsRoot);
                 CreateTile("GabrielaMistral_Sidewalk_South", vereda, new Vector3(x, 28f, 0f), 2f, 2f, -5, streetsRoot);
             }
@@ -293,7 +293,7 @@ namespace VillaDelChef.URBAN
             // 4. Calle Chacabuco (Eje Sur Plaza: X: 18 a 74, Y: -6 a 0 - NO invadir restaurante X < 18)
             for (int x = 18; x <= 74; x += 2)
             {
-                CreateTile("Chacabuco_Road", road, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("Chacabuco_Road", road, new Vector3(x, -3f, 0f), 2f, 4f, -6, streetsRoot, 90f);
                 CreateTile("Chacabuco_Sidewalk_South", vereda, new Vector3(x, -7.5f, 0f), 2f, 5f, -5, streetsRoot);
                 CreateTile("Chacabuco_Sidewalk_North", vereda, new Vector3(x, 0f, 0f), 2f, 2f, -5, streetsRoot);
             }
@@ -301,7 +301,7 @@ namespace VillaDelChef.URBAN
             // 5. Calle Infante (Eje Sur Paralelo Canónico de Vicuña: X: 18 a 74, Y: -22 a -14)
             for (int x = 18; x <= 74; x += 2)
             {
-                CreateTile("Infante_Road", road, new Vector3(x, -18f, 0f), 2f, 4f, -6, streetsRoot);
+                CreateTile("Infante_Road", road, new Vector3(x, -18f, 0f), 2f, 4f, -6, streetsRoot, 90f);
                 CreateTile("Infante_Sidewalk_North", vereda, new Vector3(x, -15f, 0f), 2f, 2f, -5, streetsRoot);
                 CreateTile("Infante_Sidewalk_South", vereda, new Vector3(x, -21f, 0f), 2f, 2f, -5, streetsRoot);
             }
@@ -570,7 +570,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = escenarioPlazaOverride;
                 sr.sortingOrder = 8;
                 BoxCollider2D col = escenario.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5.5f, 2.5f);
+                col.size = new Vector2(4.6f, 0.85f);
                 col.offset = new Vector2(0f, -0.8f);
             }
 
@@ -587,7 +587,7 @@ namespace VillaDelChef.URBAN
                 sr.sortingOrder = 7;
 
                 BoxCollider2D col = cart.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(1.8f, 1.4f);
+                col.size = new Vector2(1.45f, 0.55f);
                 col.offset = new Vector2(0f, -0.2f);
             }
 
@@ -661,7 +661,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = bauer;
                 sr.sortingOrder = 14;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(3f, 2.5f);
+                col.size = new Vector2(2.5f, 0.8f);
                 col.offset = new Vector2(0f, -1.5f);
             }
 
@@ -677,7 +677,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = iglesia;
                 sr.sortingOrder = 15;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5.5f, 3f);
+                col.size = new Vector2(4.7f, 0.9f);
                 col.offset = new Vector2(0f, -1.8f);
             }
 
@@ -693,7 +693,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = pueblito;
                 sr.sortingOrder = 13;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5.5f, 2.5f);
+                col.size = new Vector2(4.7f, 0.85f);
                 col.offset = new Vector2(0f, -1.2f);
             }
 
@@ -709,7 +709,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = mun;
                 sr.sortingOrder = 12;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5f, 2.5f);
+                col.size = new Vector2(4.2f, 0.85f);
                 col.offset = new Vector2(0f, -1.2f);
             }
 
@@ -725,7 +725,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = cultura;
                 sr.sortingOrder = 12;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5.5f, 2.5f);
+                col.size = new Vector2(4.7f, 0.85f);
                 col.offset = new Vector2(0f, -1.2f);
             }
 
@@ -755,7 +755,7 @@ namespace VillaDelChef.URBAN
                     sr.sortingOrder = 10;
 
                     BoxCollider2D col = store.AddComponent<BoxCollider2D>();
-                    col.size = new Vector2(3.5f, 2.0f);
+                    col.size = new Vector2(2.9f, 0.75f);
                     col.offset = new Vector2(0f, -0.6f);
                 }
             }
@@ -772,7 +772,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = hotel;
                 sr.sortingOrder = 12;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5.5f, 3.5f);
+                col.size = new Vector2(4.7f, 0.95f);
                 col.offset = new Vector2(0f, -1.5f);
             }
 
@@ -799,7 +799,7 @@ namespace VillaDelChef.URBAN
                     sr.sprite = (i % 2 == 1 && casonaBlanca != null) ? casonaBlanca : (casona != null ? casona : casonaBlanca);
                     sr.sortingOrder = 11;
                     BoxCollider2D col = c.AddComponent<BoxCollider2D>();
-                    col.size = new Vector2(5.5f, 2.5f);
+                    col.size = new Vector2(4.7f, 0.85f);
                     col.offset = new Vector2(0f, -1.2f);
                 }
             }
@@ -815,7 +815,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = teatroMunicipalOverride;
                 sr.sortingOrder = 13;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5f, 2.5f);
+                col.size = new Vector2(4.2f, 0.85f);
                 col.offset = new Vector2(0f, -1.2f);
             }
 
@@ -830,7 +830,7 @@ namespace VillaDelChef.URBAN
                 sr.sprite = museoArteSacroOverride;
                 sr.sortingOrder = 13;
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(5f, 2.5f);
+                col.size = new Vector2(4.2f, 0.85f);
                 col.offset = new Vector2(0f, -1.2f);
             }
 
@@ -846,7 +846,7 @@ namespace VillaDelChef.URBAN
                 srB.sprite = comercioRight;
                 srB.sortingOrder = 12;
                 BoxCollider2D colB = bilbaina.AddComponent<BoxCollider2D>();
-                colB.size = new Vector2(4.5f, 2.5f);
+                colB.size = new Vector2(3.8f, 0.85f);
                 colB.offset = new Vector2(0f, -1.2f);
 
                 // 12. Comercio y Servicios de Calle Chacabuco (Farmacia Cruz Verde, BancoEstado)
@@ -858,7 +858,7 @@ namespace VillaDelChef.URBAN
                 srC.sprite = comercioRight;
                 srC.sortingOrder = 12;
                 BoxCollider2D colC = cruzVerde.AddComponent<BoxCollider2D>();
-                colC.size = new Vector2(4.5f, 2.5f);
+                colC.size = new Vector2(3.8f, 0.85f);
                 colC.offset = new Vector2(0f, -1.2f);
             }
         }
@@ -1315,7 +1315,7 @@ namespace VillaDelChef.URBAN
             }
         }
 
-        private void CreateTile(string tileName, Sprite sprite, Vector3 pos, float width, float height, int sortingOrder, Transform parent)
+        private void CreateTile(string tileName, Sprite sprite, Vector3 pos, float width, float height, int sortingOrder, Transform parent, float rotationZ = 0f)
         {
             if (sprite == null) return;
             Vector2 naturalSize = sprite.bounds.size;
@@ -1336,6 +1336,7 @@ namespace VillaDelChef.URBAN
                     float pieceHeight = Mathf.Min(naturalSize.y, totalHeight - y * naturalSize.y);
                     GameObject go = new GameObject(tileName);
                     go.transform.SetParent(parent, false);
+                    go.transform.localRotation = Quaternion.Euler(0f, 0f, rotationZ);
                     go.transform.localScale = new Vector3(pieceWidth / naturalSize.x,
                         pieceHeight / naturalSize.y, 1f) * EffectiveGridUnit;
                     Vector3 offset = new Vector3(-totalWidth * 0.5f + x * naturalSize.x + pieceWidth * 0.5f,

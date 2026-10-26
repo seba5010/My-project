@@ -216,7 +216,13 @@ namespace VillaDelChef.Workers
             }
 
             if (animator == null) animator = GetComponent<Animator>();
-            idleGridPos = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : Vector2Int.zero;
+            // Sólo sincronizar idleGridPos con la posición actual si no fue asignado
+            // previamente por WorkerManager.SpawnWorker (valor válido en rango cocina 8..23, 1..6).
+            bool idleIsUnset = idleGridPos.x < 8 || idleGridPos.x > 23 || idleGridPos.y < 1 || idleGridPos.y > 6;
+            if (idleIsUnset)
+            {
+                idleGridPos = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : new Vector2Int(16, 4);
+            }
             StartCoroutine(WorkerThinkRoutine());
         }
 

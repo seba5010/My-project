@@ -160,8 +160,14 @@ namespace VillaDelChef.NPC
             {
                 col = gameObject.AddComponent<BoxCollider2D>();
             }
-            col.size = new Vector2(sizeX, sizeY + 0.5f);
-            col.offset = new Vector2(0f, 0.25f);
+            Bounds visualBounds = stallRenderer != null && stallRenderer.sprite != null
+                ? stallRenderer.sprite.bounds
+                : new Bounds(Vector3.zero, new Vector3(sizeX, sizeY, 0f));
+            float colliderWidth = Mathf.Min(sizeX * 0.78f, visualBounds.size.x * 0.82f);
+            float colliderHeight = Mathf.Min(0.72f, visualBounds.size.y * 0.22f);
+            col.size = new Vector2(Mathf.Max(0.8f, colliderWidth), Mathf.Max(0.35f, colliderHeight));
+            col.offset = new Vector2(visualBounds.center.x,
+                visualBounds.min.y + col.size.y * 0.5f + 0.06f);
 
             // Register occupancy in GridManager using a static GridObject so furniture cannot be placed on top and footprint unregisters cleanly
             GridObject gridObj = GetComponent<GridObject>();
