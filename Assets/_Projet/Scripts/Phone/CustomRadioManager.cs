@@ -5,6 +5,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
 using VillaDelChef.Managers;
+using VillaDelChef.Phone.MusicProviders;
 
 namespace VillaDelChef.Phone
 {
@@ -41,12 +42,60 @@ namespace VillaDelChef.Phone
         private AudioClip loadedClip;
         private string musicDirectoryPath;
         private float radioVolume = 0.85f;
+        private int playbackGeneration;
 
         public bool IsPlaying => radioSource != null && radioSource.isPlaying;
         public bool IsLoading => isLoading;
         public int TrackCount => playlist.Count;
         public int CurrentIndex => currentTrackIndex;
         public float Volume => radioVolume;
+
+        /// <summary>Duracion de la pista cargada, en segundos.</summary>
+        public float PlaybackDuration
+        {
+            get
+            {
+                float seconds = radioSource != null && radioSource.clip != null ? radioSource.clip.length : 0f;
+                return float.IsNaN(seconds) || float.IsInfinity(seconds) ? 0f : Mathf.Max(0f, seconds);
+            }
+        }
+
+        /// <summary>Posicion incluso cuando esta pausada (time se pone en 0 en ciertos estados).</summary>
+        public float PlaybackPosition
+        {
+            get
+            {
+                if (radioSource == null || radioSource.clip == null || PlaybackDuration <= 0f) return 0f;
+                try
+                {
+                    float seconds = (float)radioSource.timeSamples / Mathf.Max(1, radioSource.clip.frequency);
+                    return Mathf.Clamp(seconds, 0f, PlaybackDuration);
+                }
+                catch (Exception) { return 0f; }
+            }
+        }
+
+        public bool CanSeek => !isLoading && radioSource != null && radioSource.clip != null &&
+            PlaybackDuration > 0.1f && (radioSource.isPlaying || isPaused);
+
+        /// <summary>Solicita seek. En MP3 comprimidos puede tener precision de paquete (varios segundos).</summary>
+        public bool SeekToSeconds(float seconds)
+        {
+            if (!CanSeek || float.IsNaN(seconds) || float.IsInfinity(seconds)) return false;
+            float target = Mathf.Clamp(seconds, 0f, Mathf.Max(0f, PlaybackDuration - 0.15f));
+            try
+            {
+                radioSource.time = target;
+                endedNotified = false;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[RadioElqui] No se pudo desplazar la pista: " + ex.Message);
+                return false;
+            }
+        }
+
         public string MusicDirectory => musicDirectoryPath;
 
         public string CurrentTrackTitle
@@ -206,6 +255,11 @@ namespace VillaDelChef.Phone
         public void PlayUnifiedTrack(VillaMusicTrack music)
         {
             if (music == null) return;
+            if (!MusicRightsPolicy.CanPlay(music))
+            {
+                OnPlaybackError?.Invoke("La fuente no autoriza audio reproducible para esta pista");
+                return;
+            }
             AudioType type = AudioType.UNKNOWN;
             string path = music.localPath;
             string audiusId = null;
@@ -237,6 +291,7 @@ namespace VillaDelChef.Phone
 
         private void StartLoad(LocalTrack track)
         {
+            int generation = ++playbackGeneration;
             if (activeWebRequest != null && !activeWebRequest.isDone)
             {
                 try { activeWebRequest.Abort(); } catch { }
@@ -250,65 +305,135 @@ namespace VillaDelChef.Phone
             isPaused = false;
             endedNotified = false;
             startedClip = false;
-            activeLoadRoutine = StartCoroutine(LoadAndPlayRoutine(track));
+            activeLoadRoutine = StartCoroutine(LoadAndPlayRoutine(track, generation));
         }
 
-        private IEnumerator LoadAndPlayRoutine(LocalTrack track)
+        private IEnumerator LoadAndPlayRoutine(LocalTrack track, int generation)
         {
             string url;
-            if (!string.IsNullOrEmpty(track.audiusId))
+            bool isAudius = !string.IsNullOrEmpty(track.audiusId);
+            if (isAudius)
                 url = "https://api.audius.co/v1/tracks/" + UnityWebRequest.EscapeURL(track.audiusId) + "/stream";
             else if (!string.IsNullOrEmpty(track.filePath) && File.Exists(track.filePath))
                 url = new UriBuilder(Uri.UriSchemeFile, "", -1, Path.GetFullPath(track.filePath)).Uri.AbsoluteUri;
             else
             {
                 isLoading = false;
+                ResumeGameBGM();
                 OnPlaybackError?.Invoke("Archivo musical no encontrado");
                 yield break;
             }
-            using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
+
+            AudioClip clip = null;
+            string loadError = null;
+            string temporaryAudiusFile = null;
+
+            if (isAudius)
             {
-                activeWebRequest = uwr;
-                if (uwr.downloadHandler is DownloadHandlerAudioClip audioHandler)
-                    audioHandler.streamAudio = true;
-                uwr.timeout = 30;
-                yield return uwr.SendWebRequest();
-                activeWebRequest = null;
-                isLoading = false;
-                if (uwr.result == UnityWebRequest.Result.Success)
+                // Algunos creator nodes entregan audio/mpeg por chunks y sin Content-Length.
+                // GetAudioClip puede quedar pendiente en ese caso; primero terminamos una
+                // descarga binaria a cache y luego decodificamos el archivo local.
+                temporaryAudiusFile = Path.Combine(Application.temporaryCachePath,
+                    "radio_elqui_" + generation + "_" + Guid.NewGuid().ToString("N") + ".mp3");
+                using (UnityWebRequest download = UnityWebRequest.Get(url))
                 {
-                    AudioClip clip = DownloadHandlerAudioClip.GetContent(uwr);
-                    if (clip != null)
+                    download.downloadHandler = new DownloadHandlerFile(temporaryAudiusFile)
                     {
-                        clip.name = track.title;
-                        loadedClip = clip;
-                        radioSource.clip = clip;
-                        radioSource.time = 0;
-                        radioSource.volume = Mathf.Max(0.05f, radioVolume);
-                        radioSource.Play();
-                        startedClip = radioSource.isPlaying;
-                        if (startedClip)
-                        {
-                            PauseGameBGM();
-                            OnTrackChanged?.Invoke(track.title);
-                            OnPlayStateChanged?.Invoke(true);
-                        }
-                        else
-                        {
-                            ResumeGameBGM();
-                            OnPlaybackError?.Invoke("El dispositivo no pudo iniciar la salida de audio");
-                        }
+                        removeFileOnAbort = true
+                    };
+                    activeWebRequest = download;
+                    download.timeout = 30;
+                    yield return download.SendWebRequest();
+                    if (generation != playbackGeneration)
+                    {
+                        DeleteTemporaryAudio(temporaryAudiusFile);
+                        yield break;
                     }
-                    else { ResumeGameBGM(); OnPlaybackError?.Invoke("Audio devuelto no es compatible con Unity"); }
+                    if (download.result != UnityWebRequest.Result.Success)
+                        loadError = download.error;
+                }
+
+                if (loadError == null)
+                {
+                    string localUrl = new UriBuilder(Uri.UriSchemeFile, "", -1,
+                        Path.GetFullPath(temporaryAudiusFile)).Uri.AbsoluteUri;
+                    using (UnityWebRequest decode = UnityWebRequestMultimedia.GetAudioClip(localUrl, AudioType.MPEG))
+                    {
+                        activeWebRequest = decode;
+                        if (decode.downloadHandler is DownloadHandlerAudioClip handler)
+                            handler.streamAudio = false;
+                        decode.timeout = 30;
+                        yield return decode.SendWebRequest();
+                        if (generation != playbackGeneration)
+                        {
+                            DeleteTemporaryAudio(temporaryAudiusFile);
+                            yield break;
+                        }
+                        if (decode.result == UnityWebRequest.Result.Success)
+                            clip = DownloadHandlerAudioClip.GetContent(decode);
+                        else
+                            loadError = decode.error;
+                    }
+                }
+                DeleteTemporaryAudio(temporaryAudiusFile);
+            }
+            else
+            {
+                using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(url, track.audioType))
+                {
+                    activeWebRequest = uwr;
+                    if (uwr.downloadHandler is DownloadHandlerAudioClip audioHandler)
+                        audioHandler.streamAudio = true;
+                    uwr.timeout = 30;
+                    yield return uwr.SendWebRequest();
+                    if (generation != playbackGeneration) yield break;
+                    if (uwr.result == UnityWebRequest.Result.Success)
+                        clip = DownloadHandlerAudioClip.GetContent(uwr);
+                    else
+                        loadError = uwr.error;
+                }
+            }
+
+            activeWebRequest = null;
+            isLoading = false;
+            if (clip != null)
+            {
+                clip.name = track.title;
+                loadedClip = clip;
+                radioSource.clip = clip;
+                radioSource.time = 0;
+                radioSource.volume = Mathf.Max(0.05f, radioVolume);
+                radioSource.Play();
+                startedClip = radioSource.isPlaying;
+                if (startedClip)
+                {
+                    PauseGameBGM();
+                    OnTrackChanged?.Invoke(track.title);
+                    OnPlayStateChanged?.Invoke(true);
                 }
                 else
                 {
-                    Debug.LogWarning("[RadioElqui] No se pudo cargar: " + track.title + " | " + uwr.error);
                     ResumeGameBGM();
-                    OnPlaybackError?.Invoke("Pista no disponible o formato no compatible");
+                    OnPlaybackError?.Invoke("El dispositivo no pudo iniciar la salida de audio");
                 }
             }
+            else
+            {
+                if (!string.IsNullOrEmpty(loadError))
+                    Debug.LogWarning("[RadioElqui] No se pudo cargar: " + track.title + " | " + loadError);
+                ResumeGameBGM();
+                OnPlaybackError?.Invoke(string.IsNullOrEmpty(loadError)
+                    ? "Audio devuelto no es compatible con Unity"
+                    : "Pista no disponible o formato no compatible");
+            }
             activeLoadRoutine = null;
+        }
+
+        private static void DeleteTemporaryAudio(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return;
+            try { if (File.Exists(path)) File.Delete(path); }
+            catch (Exception ex) { Debug.LogWarning("[RadioElqui] No se pudo limpiar cache temporal: " + ex.Message); }
         }
 
         public void TogglePlayPause()
@@ -348,6 +473,7 @@ namespace VillaDelChef.Phone
 
         public void StopRadio()
         {
+            playbackGeneration++;
             if (activeWebRequest != null && !activeWebRequest.isDone)
             {
                 try { activeWebRequest.Abort(); } catch { }

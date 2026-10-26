@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using VillaDelChef.Phone;
+using VillaDelChef.Phone.MusicProviders;
 
 namespace VillaDelChef.UI
 {
@@ -83,8 +84,8 @@ namespace VillaDelChef.UI
                 if (musicPage == MusicPage.Buscar)
                 {
                     RenderMusicSearch();
-                    RenderMusicSearchResults();
                     RenderMusicPlayer();
+                    RenderMusicSearchResults();
                 }
                 else
                 {
@@ -161,31 +162,115 @@ namespace VillaDelChef.UI
             label.raycastTarget = false;
         }
 
+        private void MusicDisabledButton(Transform parent, string title, float width)
+        {
+            var btn = NewUIObject("MusicDisabled_" + title, parent).GetComponent<RectTransform>();
+            var layout = btn.gameObject.AddComponent<LayoutElement>();
+            layout.preferredWidth = layout.minWidth = width;
+            layout.preferredHeight = layout.minHeight = MusicControlHeight();
+            var image = btn.gameObject.AddComponent<Image>();
+            image.sprite = null;
+            image.color = new Color(0.45f, 0.49f, 0.50f, 1f);
+            var label = AddFullText(btn, title, MusicReadableFont(18), TextAnchor.MiddleCenter, Color.white, true);
+            label.raycastTarget = false;
+        }
+
         private void RenderMusicPlayer()
         {
             float controlHeight = MusicControlHeight();
-            RectTransform hero = AddCard("MusicPlayer", 255f + controlHeight * 2f, MusicInk);
-            MusicVertical(hero, 12, 6);
-            AddLabel(hero, "REPRODUCTOR  ·  Radio Elqui", 21, TextAnchor.MiddleLeft,
-                new Color(0.68f, 0.96f, 0.81f), true, 30);
-            var current = musicHub.Current;
-            AddLabel(hero, current != null ? current.title : "Sin canción", 25,
-                TextAnchor.MiddleLeft, Color.white, true, 34);
-            AddLabel(hero, current != null ? current.artist + " · " + current.genre : "Elige una pista para comenzar", 20,
-                TextAnchor.MiddleLeft, new Color(0.86f, 0.93f, 0.94f), false, 28);
-            var ctrl = MusicRow(hero, "PlayerControls", controlHeight + 4f);
-            MusicHorizontal(ctrl, 0, 6);
-            MusicButton(ctrl, "Anterior", 100, () => musicHub.Previous(), MusicSecondary);
-            MusicButton(ctrl, musicHub.IsPlaying ? "Pausar" : (musicHub.IsLoading ? "Cargando" : "Play"),
-                96, () => musicHub.TogglePlayback(), MusicAccent);
-            MusicButton(ctrl, "Siguiente", 100, () => musicHub.Next(), MusicSecondary);
-            var repeat = MusicRow(hero, "RepeatControls", controlHeight + 4f);
+            RectTransform hero = AddCard("MusicPlayer", 318f + controlHeight * 2f, MusicInk);
+            MusicVertical(hero, 12, 8);
+            AddLabel(hero, "RADIO ELQUI  •  AHORA SUENA", 21, TextAnchor.MiddleLeft,
+                new Color(0.67f, 0.96f, 0.81f), true, 30);
+            VillaMusicTrack current = musicHub.Current;
+            AddLabel(hero, current != null ? current.title : "Selecciona una canción", 25,
+                TextAnchor.MiddleLeft, Color.white, true, 36);
+            AddLabel(hero, current != null ? current.artist + "  •  " + current.genre : "Tu música, a tu ritmo", 20,
+                TextAnchor.MiddleLeft, new Color(0.83f, 0.92f, 0.93f), false, 31);
+
+            RenderMusicSeekBar(hero);
+
+            RectTransform buttons = MusicRow(hero, "TransportControls", controlHeight + 4f);
+            MusicHorizontal(buttons, 0, 6);
+            MusicButton(buttons, "<<", 50, () => musicHub.Previous(), MusicSecondary);
+            MusicButton(buttons, "-10s", 52, () => musicHub.SkipSeconds(-10f), MusicSecondary);
+            MusicButton(buttons, musicHub.IsPlaying ? "Pausar" : (musicHub.IsLoading ? "Cargando" : "Play"),
+                86, () => musicHub.TogglePlayback(), MusicAccent);
+            MusicButton(buttons, "+10s", 52, () => musicHub.SkipSeconds(10f), MusicSecondary);
+            MusicButton(buttons, ">>", 50, () => musicHub.Next(), MusicSecondary);
+
+            RectTransform repeat = MusicRow(hero, "RepeatControls", controlHeight + 4f);
             MusicHorizontal(repeat, 0, 4);
             MusicButton(repeat, musicHub.RepeatMode == 0 ? "Bucle: apagado" :
                 musicHub.RepeatMode == 1 ? "Bucle: toda la cola" : "Bucle: una pista",
                 304, () => musicHub.CycleRepeat(), musicHub.RepeatMode == 0 ? MusicSecondary : MusicAccent);
             AddLabel(hero, musicHub.Info, 18, TextAnchor.MiddleLeft,
-                new Color(0.82f, 0.98f, 0.90f), false, 31);
+                new Color(0.82f, 0.98f, 0.90f), false, 38);
+        }
+
+        private void RenderMusicSeekBar(RectTransform hero)
+        {
+            // Contenedor con barra de progreso y tiempos; no reconstruirlo en Update.
+            RectTransform barRow = MusicRow(hero, "RadioElquiSeekRow", 58f);
+            MusicVertical(barRow, 0, 3);
+            RectTransform touchRow = MusicRow(barRow, "SeekTouchArea", 29f);
+            RectTransform root = NewUIObject("SeekSlider", touchRow).GetComponent<RectTransform>();
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.offsetMin = Vector2.zero;
+            root.offsetMax = Vector2.zero;
+
+            Image touch = root.gameObject.AddComponent<Image>();
+            touch.color = new Color(1f, 1f, 1f, 0.015f); // Captura toques en toda la linea.
+
+            RectTransform track = NewUIObject("SeekTrack", root).GetComponent<RectTransform>();
+            track.anchorMin = new Vector2(0f, 0.5f);
+            track.anchorMax = new Vector2(1f, 0.5f);
+            track.offsetMin = new Vector2(14f, -5f);
+            track.offsetMax = new Vector2(-14f, 5f);
+            Image trackImage = track.gameObject.AddComponent<Image>();
+            trackImage.color = new Color(0.34f, 0.46f, 0.46f, 1f);
+            trackImage.raycastTarget = false;
+
+            RectTransform fill = NewUIObject("SeekFill", track).GetComponent<RectTransform>();
+            fill.anchorMin = Vector2.zero;
+            fill.anchorMax = Vector2.one;
+            fill.offsetMin = Vector2.zero;
+            fill.offsetMax = Vector2.zero;
+            Image fillImage = fill.gameObject.AddComponent<Image>();
+            fillImage.color = new Color(0.43f, 0.91f, 0.67f, 1f);
+            fillImage.raycastTarget = false;
+
+            RectTransform knobArea = NewUIObject("SeekHandleArea", root).GetComponent<RectTransform>();
+            knobArea.anchorMin = Vector2.zero;
+            knobArea.anchorMax = Vector2.one;
+            knobArea.offsetMin = new Vector2(14f, 0f);
+            knobArea.offsetMax = new Vector2(-14f, 0f);
+            RectTransform knob = NewUIObject("SeekHandle", knobArea).GetComponent<RectTransform>();
+            knob.anchorMin = new Vector2(0f, 0.5f);
+            knob.anchorMax = new Vector2(0f, 0.5f);
+            knob.sizeDelta = new Vector2(23f, 23f);
+            Image knobImage = knob.gameObject.AddComponent<Image>();
+            knobImage.color = Color.white;
+            knobImage.raycastTarget = false;
+
+            Slider slider = root.gameObject.AddComponent<Slider>();
+            slider.targetGraphic = touch;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.wholeNumbers = false;
+            slider.fillRect = fill;
+            slider.handleRect = knob;
+            slider.SetValueWithoutNotify(0f);
+
+            RectTransform timings = MusicRow(barRow, "SeekTimes", 25f);
+            MusicHorizontal(timings, 0, 2);
+            Text elapsed = AddLabel(timings, "0:00", 18, TextAnchor.MiddleLeft, Color.white, true, 24f);
+            elapsed.GetComponent<LayoutElement>().flexibleWidth = 1;
+            Text duration = AddLabel(timings, "--:--", 18, TextAnchor.MiddleRight, Color.white, true, 24f);
+            duration.GetComponent<LayoutElement>().flexibleWidth = 1;
+            root.gameObject.AddComponent<RadioElquiTimelineView>().Initialize(slider, elapsed, duration, musicHub);
         }
 
         private void RenderMusicNavigation()
@@ -200,7 +285,7 @@ namespace VillaDelChef.UI
             MusicTabButton(first, MusicPage.Cola, "Cola");
             RectTransform second = MusicRow(tabs, "MusicTabsBottom", controlHeight + 4f);
             MusicHorizontal(second, 1, 8);
-            MusicTabButton(second, MusicPage.Listas, "Listas");
+            MusicTabButton(second, MusicPage.Listas, "Playlists");
             MusicTabButton(second, MusicPage.Historial, "Historial");
         }
 
@@ -231,6 +316,8 @@ namespace VillaDelChef.UI
             field.textComponent = entry;
             field.placeholder = placeholder;
             field.characterLimit = 100;
+            field.shouldHideMobileInput = false;
+            field.keyboardType = TouchScreenKeyboardType.Default;
             field.text = original;
             field.onValueChanged.AddListener(value => onChanged(value));
             return field;
@@ -246,22 +333,26 @@ namespace VillaDelChef.UI
                 text => musicSearchText = text);
             var searchRow = MusicRow(card, "MusicSearchAction", controlHeight + 4f);
             MusicHorizontal(searchRow, 0, 4);
-            MusicButton(searchRow, musicHub.IsSearching ? "Buscando..." : "BUSCAR EN AUDIUS", 300,
+            MusicButton(searchRow, musicHub.IsSearching ? "Buscando..." : "BUSCAR", 300,
                 () => musicHub.SearchOnline(musicSearchText), MusicAccent);
 
-            RectTransform actions = AddCard("RadioElquiLocalAction", controlHeight + 22f, MusicSoft);
-            MusicHorizontal(actions, 9, 8);
-            MusicButton(actions, "Archivos locales", 176,
+            RectTransform actions = AddCard("RadioElquiLocalAction", controlHeight * 2f + 30f, MusicSoft);
+            MusicVertical(actions, 9, 6);
+            RectTransform localTop = MusicRow(actions, "LocalImportAction", controlHeight + 4f);
+            MusicHorizontal(localTop, 0, 8);
+            MusicButton(localTop, "Elegir archivo personal", 305,
+                () => musicHub.SelectLocalAudio(), MusicAccent);
+            RectTransform localBottom = MusicRow(actions, "LocalLibraryAction", controlHeight + 4f);
+            MusicHorizontal(localBottom, 0, 8);
+            MusicButton(localBottom, "Ver biblioteca local", 305,
                 () => musicHub.ShowLocalLibrary(), MusicSecondary);
-            MusicButton(actions, "Actualizar", 129,
-                () => musicHub.SearchOnline(musicSearchText), MusicAccent);
         }
 
         private void RenderMusicSearchResults()
         {
             MusicTrackList("Resultados", musicHub.Results, false, false, false);
-            AddInfoText("Catálogo Audius. No incluye necesariamente la música de Spotify o YouTube. " +
-                "Un resultado no garantiza que la pista pueda reproducirse.", 110);
+            AddInfoText("Búsqueda unificada en fuentes autorizadas y archivos personales. " +
+                "Audiomack permanece desactivado hasta verificar credenciales y derechos comerciales.", 110);
         }
 
         private void RenderMusicQueue()
@@ -358,7 +449,7 @@ namespace VillaDelChef.UI
             bool queueMode, bool playlistMode, bool historyMode)
         {
             float controlHeight = MusicControlHeight();
-            float trackHeight = 101f + controlHeight;
+            float trackHeight = 123f + controlHeight;
             float visible = Mathf.Min(4, Mathf.Max(1, tracks.Count));
             float panelHeight = 70f + visible * (trackHeight + 7f);
             RectTransform card = AddCard("MusicList_" + title, panelHeight, CardBgLight);
@@ -409,20 +500,24 @@ namespace VillaDelChef.UI
                 var titleText = AddLabel(row, song.title, MusicReadableFont(22), TextAnchor.MiddleLeft,
                     MusicInk, true, 37);
                 titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
-                var subtitle = AddLabel(row, song.artist + " · " +
-                    (song.provider == "import" ? "Sin audio disponible" : song.genre),
-                    MusicReadableFont(19), TextAnchor.MiddleLeft, MutedText, false, 32);
+                string source = string.IsNullOrWhiteSpace(song.sourceLabel) ? song.provider : song.sourceLabel;
+                var subtitle = AddLabel(row, song.artist + "  ·  " + source + "  ·  " +
+                    MusicRightsPolicy.AvailabilityLabel(song) + "  ·  " + song.genre,
+                    MusicReadableFont(18), TextAnchor.MiddleLeft, MutedText, false, 54);
                 subtitle.horizontalOverflow = HorizontalWrapMode.Wrap;
                 var buttons = MusicRow(row, "PistaAcciones", controlHeight + 4f);
                 MusicHorizontal(buttons, 0, 5);
                 if (queueMode)
                 {
-                    MusicButton(buttons, "Reproducir", 135, () => musicHub.PlayIndex(at));
+                    if (MusicRightsPolicy.CanPlay(song))
+                        MusicButton(buttons, "Reproducir", 135, () => musicHub.PlayIndex(at));
+                    else
+                        MusicDisabledButton(buttons, "No disponible", 135);
                     MusicButton(buttons, "Quitar", 110, () => musicHub.RemoveFromQueue(at), MusicSecondary);
                 }
                 else if (playlistMode)
                 {
-                    if (song.provider == "import")
+                    if (!MusicRightsPolicy.CanPlay(song))
                         MusicButton(buttons, "Buscar", 118, () =>
                         { musicSearchText = song.title + " " + song.artist;
                           musicPage = MusicPage.Buscar;
@@ -433,8 +528,12 @@ namespace VillaDelChef.UI
                 }
                 else
                 {
-                    MusicButton(buttons, "Play", 62, () => musicHub.PlayNow(song));
-                    MusicButton(buttons, "Cola", 65, () => musicHub.AddToQueue(song), MusicSecondary);
+                    if (MusicRightsPolicy.CanPlay(song))
+                    {
+                        MusicButton(buttons, "Play", 62, () => musicHub.PlayNow(song));
+                        MusicButton(buttons, "Cola", 65, () => musicHub.AddToQueue(song), MusicSecondary);
+                    }
+                    else MusicDisabledButton(buttons, "Sin audio", 132);
                     MusicButton(buttons, "Guardar", 99, () => musicHub.AddToSelectedPlaylist(song), MusicAccent);
                     if (song.provider == "audius")
                         MusicButton(buttons, "Info", 63, () => OpenMusicCredits(song.creditUrl), MusicSecondary);

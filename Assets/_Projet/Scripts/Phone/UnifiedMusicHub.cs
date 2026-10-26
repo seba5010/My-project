@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
+using VillaDelChef.Phone.MusicProviders;
 
 namespace VillaDelChef.Phone
 {
@@ -15,8 +16,10 @@ namespace VillaDelChef.Phone
         public string artist;
         public string genre;
         public string provider; // "audius" o "local"
+        public string sourceLabel;
         public string localPath;
         public string creditUrl;
+        public MusicAvailability availability;
     }
 
     [Serializable]
@@ -29,36 +32,13 @@ namespace VillaDelChef.Phone
     [Serializable]
     internal class VillaMusicLibraryData
     {
-        public int version = 1;
+        public int version = 3;
         public int repeatMode; // 0: off, 1: toda la cola, 2: una cancion
         public int currentIndex = -1;
         public int selectedPlaylist;
         public List<VillaMusicTrack> queue = new List<VillaMusicTrack>();
         public List<VillaMusicTrack> history = new List<VillaMusicTrack>();
         public List<VillaMusicPlaylist> playlists = new List<VillaMusicPlaylist>();
-    }
-
-    [Serializable]
-    internal class AudiusSearchResponse
-    {
-        public AudiusSearchTrack[] data;
-    }
-
-    [Serializable]
-    internal class AudiusSearchTrack
-    {
-        public string id;
-        public string title;
-        public string genre;
-        public string permalink;
-        public bool is_streamable;
-        public AudiusArtist user;
-    }
-
-    [Serializable]
-    internal class AudiusArtist
-    {
-        public string name;
     }
 
     /// <summary>
@@ -86,6 +66,9 @@ namespace VillaDelChef.Phone
         private bool searching;
         private string info = "Busca una cancion o explora tu biblioteca local.";
         private string query = "";
+        private MusicSearchCoordinator searchCoordinator;
+        private LocalMusicProvider localProvider;
+        private LocalMusicImportService localImport;
 
         public IReadOnlyList<VillaMusicTrack> Queue => library.queue;
         public IReadOnlyList<VillaMusicTrack> History => library.history;
@@ -97,6 +80,23 @@ namespace VillaDelChef.Phone
         public bool IsSearching => searching;
         public bool IsPlaying => radio != null && radio.IsPlaying;
         public bool IsLoading => radio != null && radio.IsLoading;
+
+        public float PlaybackPosition => radio != null ? radio.PlaybackPosition : 0f;
+        public float PlaybackDuration => radio != null ? radio.PlaybackDuration : 0f;
+        public bool CanSeek => radio != null && radio.CanSeek;
+
+        public bool SeekNormalized(float fraction)
+        {
+            if (!CanSeek || float.IsNaN(fraction) || float.IsInfinity(fraction)) return false;
+            return radio.SeekToSeconds(Mathf.Clamp01(fraction) * PlaybackDuration);
+        }
+
+        public bool SkipSeconds(float offset)
+        {
+            if (!CanSeek) return false;
+            return radio.SeekToSeconds(PlaybackPosition + offset);
+        }
+
         public string Info => info;
         public string Query => query;
         public bool ResolvingImports => resolvingImports;
@@ -113,6 +113,17 @@ namespace VillaDelChef.Phone
             Instance = this;
             radio = radio != null ? radio : GetComponent<CustomRadioManager>();
             if (radio == null) radio = gameObject.AddComponent<CustomRadioManager>();
+            localProvider = new LocalMusicProvider(radio);
+            searchCoordinator = new MusicSearchCoordinator(this, new IMusicProvider[]
+            {
+                new AudiusProvider(() => audiusApiKey),
+                localProvider,
+                new AudiomackProvider()
+            });
+            localImport = GetComponent<LocalMusicImportService>();
+            if (localImport == null) localImport = gameObject.AddComponent<LocalMusicImportService>();
+            localImport.OnImportCompleted += OnLocalImportCompleted;
+            localImport.OnImportError += OnLocalImportError;
             ReadLibrary();
         }
 
@@ -134,6 +145,10 @@ namespace VillaDelChef.Phone
 
         private void OnDisable()
         {
+            searchToken++;
+            if (searchRoutine != null) StopCoroutine(searchRoutine);
+            searchRoutine = null;
+            searching = false;
             if (importMatchRoutine != null) StopCoroutine(importMatchRoutine);
             resolvingImports = false;
             if (radio != null)
@@ -148,6 +163,11 @@ namespace VillaDelChef.Phone
 
         private void OnDestroy()
         {
+            if (localImport != null)
+            {
+                localImport.OnImportCompleted -= OnLocalImportCompleted;
+                localImport.OnImportError -= OnLocalImportError;
+            }
             if (Instance == this) Instance = null;
         }
 
@@ -194,8 +214,22 @@ namespace VillaDelChef.Phone
             if (library.history == null) library.history = new List<VillaMusicTrack>();
             if (library.playlists == null) library.playlists = new List<VillaMusicPlaylist>();
             if (library.playlists.Count == 0) library.playlists.Add(new VillaMusicPlaylist { name = "Mis favoritas" });
+            MigrateTracks(library.queue);
+            MigrateTracks(library.history);
+            foreach (VillaMusicPlaylist playlist in library.playlists)
+            {
+                if (playlist.tracks == null) playlist.tracks = new List<VillaMusicTrack>();
+                MigrateTracks(playlist.tracks);
+            }
+            library.version = 3;
             library.selectedPlaylist = Mathf.Clamp(library.selectedPlaylist, 0, library.playlists.Count - 1);
             library.currentIndex = -1; // Nunca auto-reproducir al abrir el juego
+        }
+
+        private static void MigrateTracks(List<VillaMusicTrack> tracks)
+        {
+            if (tracks == null) return;
+            foreach (VillaMusicTrack track in tracks) MusicRightsPolicy.MigrateLegacy(track);
         }
 
         private void Persist()
@@ -205,8 +239,21 @@ namespace VillaDelChef.Phone
                 Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
                 string temp = SavePath + ".tmp";
                 File.WriteAllText(temp, JsonUtility.ToJson(library, true));
-                if (File.Exists(SavePath)) File.Delete(SavePath);
-                File.Move(temp, SavePath);
+                if (!File.Exists(SavePath)) File.Move(temp, SavePath);
+                else
+                {
+                    string backup = SavePath + ".previous";
+                    try
+                    {
+                        File.Replace(temp, SavePath, backup, true);
+                        if (File.Exists(backup)) File.Delete(backup);
+                    }
+                    catch (PlatformNotSupportedException)
+                    {
+                        File.Copy(temp, SavePath, true);
+                        File.Delete(temp);
+                    }
+                }
             }
             catch (Exception e)
             {
@@ -227,7 +274,27 @@ namespace VillaDelChef.Phone
                 Notify();
                 return;
             }
-            searchRoutine = StartCoroutine(SearchAudius(query, searchToken));
+            searchRoutine = StartCoroutine(SearchProviders(query, searchToken));
+        }
+
+        private IEnumerator SearchProviders(string term, int token)
+        {
+            searching = true;
+            info = "Buscando en fuentes autorizadas y biblioteca local...";
+            Notify();
+            List<VillaMusicTrack> found = null;
+            string summary = string.Empty;
+            yield return searchCoordinator.Search(term, () => token != searchToken,
+                (tracks, message) => { found = tracks; summary = message; });
+            if (token != searchToken) yield break;
+            results.Clear();
+            if (found != null) results.AddRange(found);
+            info = results.Count > 0
+                ? results.Count + " coincidencias para «" + term + "». " + summary
+                : "No hay coincidencias claras para «" + term + "». " + summary;
+            searching = false;
+            searchRoutine = null;
+            Notify();
         }
 
         private IEnumerator SearchAudius(string term, int token)
@@ -314,27 +381,7 @@ namespace VillaDelChef.Phone
 
         public static int RadioElquiRelevance(string term, string trackTitle, string artistName, string trackGenre)
         {
-            string q = MusicNormalize(term);
-            string title = MusicNormalize(trackTitle);
-            string artist = MusicNormalize(artistName);
-            string genre = MusicNormalize(trackGenre);
-            if (string.IsNullOrEmpty(q)) return 0;
-            if (artist == q || title == q) return 120;
-            if (artist.StartsWith(q) || title.StartsWith(q)) return 100;
-            if (artist.Contains(q) || title.Contains(q)) return 85;
-            if (genre == q) return 65;
-            var terms = term.Split(new[] { ' ', '-', ',' }, StringSplitOptions.RemoveEmptyEntries);
-            if (terms.Length > 1)
-            {
-                string combined = title + artist;
-                bool all = true;
-                foreach (string raw in terms)
-                    if (!combined.Contains(MusicNormalize(raw))) { all = false; break; }
-                if (all) return 75;
-            }
-            if (q.Length >= 7 && artist.Length >= 7 && artist.Length <= 80 &&
-                MusicEditDistance(q, artist) <= 2) return 60;
-            return 0;
+            return MusicTrackMatcher.Score(term, trackTitle, artistName, trackGenre);
         }
 
         private static string MusicNormalize(string value)
@@ -382,10 +429,12 @@ namespace VillaDelChef.Phone
                 {
                     id = "local:" + file.filePath,
                     provider = "local",
+                    sourceLabel = "Biblioteca local",
                     localPath = file.filePath,
-                    title = file.title,
+                    title = LocalMusicImportService.DisplayTitle(file.filePath),
                     artist = "Archivo personal",
-                    genre = "Desconocido"
+                    genre = "Desconocido",
+                    availability = File.Exists(file.filePath) ? MusicAvailability.LocalFile : MusicAvailability.Unavailable
                 });
             }
             query = "";
@@ -393,11 +442,31 @@ namespace VillaDelChef.Phone
             Notify();
         }
 
+        public void SelectLocalAudio()
+        {
+            if (localImport == null) { info = "Selector local no disponible."; Notify(); return; }
+            info = "Abriendo selector de archivos personales...";
+            Notify();
+            localImport.PickAudioFile();
+        }
+
+        private void OnLocalImportCompleted(string path)
+        {
+            info = "Archivo local importado: " + LocalMusicImportService.DisplayTitle(path);
+            ShowLocalLibrary();
+        }
+
+        private void OnLocalImportError(string message)
+        {
+            info = "No se importo el archivo: " + message;
+            Notify();
+        }
+
         public void AddToQueue(VillaMusicTrack track)
         {
-            if (track == null || track.provider == "import" || library.queue.Count >= 200)
+            if (track == null || !MusicRightsPolicy.CanPlay(track) || library.queue.Count >= 200)
             {
-                if (track != null && track.provider == "import") { info = "Busca una coincidencia autorizada primero."; Notify(); }
+                if (track != null && !MusicRightsPolicy.CanPlay(track)) { info = "La pista no tiene audio autorizado."; Notify(); }
                 return;
             }
             library.queue.Add(Clone(track));
@@ -408,7 +477,7 @@ namespace VillaDelChef.Phone
 
         public void PlayNow(VillaMusicTrack track)
         {
-            if (track == null || track.provider == "import")
+            if (track == null || !MusicRightsPolicy.CanPlay(track))
             {
                 info = "Esa canción todavía no tiene audio autorizado."; Notify(); return;
             }
@@ -420,6 +489,12 @@ namespace VillaDelChef.Phone
         public void PlayIndex(int index)
         {
             if (index < 0 || index >= library.queue.Count) return;
+            if (!MusicRightsPolicy.CanPlay(library.queue[index]))
+            {
+                info = "Pista no disponible. Se conserva en la lista, pero no puede reproducirse.";
+                Notify();
+                return;
+            }
             library.currentIndex = index;
             var track = library.queue[index];
             started = true;
@@ -432,35 +507,55 @@ namespace VillaDelChef.Phone
 
         private void OnTrackEnded()
         {
-            if (library.repeatMode == 2 && Current != null)
+            if (library.repeatMode == 2 && MusicRightsPolicy.CanPlay(Current))
                 PlayIndex(library.currentIndex);
-            else if (library.currentIndex + 1 < library.queue.Count)
-                PlayIndex(library.currentIndex + 1);
-            else if (library.repeatMode == 1 && library.queue.Count > 0)
-                PlayIndex(0);
             else
             {
-                started = false;
-                radio?.StopRadio();
-                OnGenreChanged?.Invoke(null);
-                info = "Cola finalizada";
-                Persist();
-                Notify();
+                int next = FindPlayableIndex(library.currentIndex + 1, 1, library.repeatMode == 1);
+                if (next >= 0) PlayIndex(next);
+                else FinishQueue();
             }
+        }
+
+        private void FinishQueue()
+        {
+            started = false;
+            radio?.StopRadio();
+            OnGenreChanged?.Invoke(null);
+            info = "Cola finalizada";
+            Persist();
+            Notify();
+        }
+
+        private int FindPlayableIndex(int start, int direction, bool wrap)
+        {
+            if (library.queue.Count == 0) return -1;
+            int index = start;
+            for (int checkedCount = 0; checkedCount < library.queue.Count; checkedCount++)
+            {
+                if (index < 0 || index >= library.queue.Count)
+                {
+                    if (!wrap) return -1;
+                    index = direction > 0 ? 0 : library.queue.Count - 1;
+                }
+                if (MusicRightsPolicy.CanPlay(library.queue[index])) return index;
+                index += direction;
+            }
+            return -1;
         }
 
         public void Next()
         {
             if (library.queue.Count == 0) return;
-            int next = library.currentIndex + 1;
-            if (next >= library.queue.Count) next = 0;
-            PlayIndex(next);
+            int next = FindPlayableIndex(library.currentIndex + 1, 1, true);
+            if (next >= 0) PlayIndex(next);
         }
 
         public void Previous()
         {
             if (library.queue.Count == 0) return;
-            PlayIndex(Mathf.Max(0, library.currentIndex - 1));
+            int previous = FindPlayableIndex(library.currentIndex - 1, -1, true);
+            if (previous >= 0) PlayIndex(previous);
         }
 
         public void TogglePlayback()
@@ -542,7 +637,9 @@ namespace VillaDelChef.Phone
                     // ID único por posición: no descartar canciones repetidas ni alterar el orden.
                     id = "import:" + Guid.NewGuid().ToString("N"),
                     title = entry.title, artist = entry.artist, genre = "Desconocido",
-                    provider = "import"
+                    provider = "import",
+                    sourceLabel = "Lista importada",
+                    availability = MusicAvailability.Unavailable
                 });
             }
             library.playlists.Add(list);
@@ -633,6 +730,9 @@ namespace VillaDelChef.Phone
                                 if (!PlaylistImportParser.ExactMatch(item.title, item.artist, candidate.title, candidate.user.name)) continue;
                                 item.id = candidate.id;
                                 item.provider = "audius";
+                                item.sourceLabel = "Audius";
+                                item.availability = candidate.is_streamable
+                                    ? MusicAvailability.Streamable : MusicAvailability.Unavailable;
                                 item.genre = string.IsNullOrEmpty(candidate.genre) ? "Desconocido" : candidate.genre;
                                 if (!string.IsNullOrEmpty(candidate.permalink))
                                 {
@@ -701,7 +801,7 @@ namespace VillaDelChef.Phone
             int pending = 0;
             foreach (var track in list)
             {
-                if (track == null || track.provider == "import") { pending++; continue; }
+                if (!MusicRightsPolicy.CanPlay(track)) { pending++; continue; }
                 library.queue.Add(Clone(track));
             }
             library.currentIndex = -1;
@@ -730,8 +830,10 @@ namespace VillaDelChef.Phone
                 artist = src.artist,
                 genre = src.genre,
                 provider = src.provider,
+                sourceLabel = src.sourceLabel,
                 localPath = src.localPath,
-                creditUrl = src.creditUrl
+                creditUrl = src.creditUrl,
+                availability = src.availability
             };
         }
     }
