@@ -24,6 +24,7 @@ namespace VillaDelChef.Phone
             public string title;
             public string filePath;
             public string audiusId;
+            public string sourceUrl; // URL remota para ccmixter/openverse
             public AudioType audioType;
         }
 

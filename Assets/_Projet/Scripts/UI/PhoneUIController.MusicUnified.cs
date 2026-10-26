@@ -12,6 +12,7 @@ namespace VillaDelChef.UI
     public sealed partial class PhoneUIController
     {
         private enum MusicPage { Buscar, Cola, Listas, Historial }
+        public bool RadioElquiV5IsVisible => opened && currentView == View.Musica && isActiveAndEnabled;
         private bool musicImportOpen;
         private bool musicImportArtistFirst = true;
         private string musicImportText = "";
@@ -352,7 +353,7 @@ namespace VillaDelChef.UI
         {
             MusicTrackList("Resultados", musicHub.Results, false, false, false);
             AddInfoText("Búsqueda unificada en fuentes autorizadas y archivos personales. " +
-                "Audiomack permanece desactivado hasta verificar credenciales y derechos comerciales.", 110);
+                "Audius + ccMixter + Openverse. Resultados únicos. Las pistas caídas se ocultan temporalmente; se reintentan después. Respetar atribución y licencias individuales.", 110);
         }
 
         private void RenderMusicQueue()
@@ -395,7 +396,7 @@ namespace VillaDelChef.UI
             var selected = musicHub.Playlists.Count > 0 ? musicHub.Playlists[musicHub.SelectedPlaylistIndex] : null;
             AddInfoText(selected == null ? "Sin playlist" : "Seleccionada: " + selected.name, 55);
             CreateButton(musicHub.ResolvingImports ? "Buscando coincidencias..." :
-                "Encontrar canciones disponibles (Audius)", MusicSecondary,
+                "Buscar canciones disponibles (Audius)", MusicSecondary,
                 () => musicHub.ResolveSelectedPlaylist(), 44);
             CreateButton("▶ Reproducir playlist", MusicAccent, () => musicHub.PlaySelectedPlaylist(), 45);
             if (selected != null) MusicTrackList("Canciones guardadas", selected.tracks, false, true, false);
@@ -535,7 +536,7 @@ namespace VillaDelChef.UI
                     }
                     else MusicDisabledButton(buttons, "Sin audio", 132);
                     MusicButton(buttons, "Guardar", 99, () => musicHub.AddToSelectedPlaylist(song), MusicAccent);
-                    if (song.provider == "audius")
+                    if (song.provider == "audius" || song.provider == "ccmixter" || song.provider == "openverse")
                         MusicButton(buttons, "Info", 63, () => OpenMusicCredits(song.creditUrl), MusicSecondary);
                 }
             }
@@ -548,14 +549,9 @@ namespace VillaDelChef.UI
             Uri uri;
             if (Uri.TryCreate(url, UriKind.Absolute, out uri) &&
                 uri.Scheme == Uri.UriSchemeHttps &&
-                (uri.Host == "audius.co" || uri.Host.EndsWith(".audius.co", StringComparison.OrdinalIgnoreCase)))
-                Application.OpenURL(url);
-        }
-
-        private void MusicRowText(Transform parent, string caption)
-        {
-            var row = MusicRow(parent, "EmptyListMessage", 48);
-            var label = AddLabel(row, caption, 15, TextAnchor.MiddleCenter, MutedText, false, 48);
+            (uri.Host == "audius.co" || uri.Host.EndsWith(".audius.co", StringComparison.OrdinalIgnoreCase) ||
+             uri.Host == "ccmixter.com" || uri.Host.EndsWith(".ccmixter.com", StringComparison.OrdinalIgnoreCase) ||
+             uri.Host == "openverse.org" || uri.Host.EndsWith(".openverse.org", StringComparison.OrdinalIgnoreCase)))
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
         }

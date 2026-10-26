@@ -15,10 +15,15 @@ namespace VillaDelChef.Phone
         public string title;
         public string artist;
         public string genre;
-        public string provider; // "audius" o "local"
+        public string provider; // "audius", "ccmixter", "openverse" o "local"
         public string sourceLabel;
         public string localPath;
         public string creditUrl;
+        public string streamUrl; // URL autorizada, HTTPS y validada, nunca usar en canciones importadas
+        public string mediaType; // audio/mpeg, audio/ogg o audio/wav
+        public string licenseUrl;
+        public string licenseCode;
+        public string attribution;
         public MusicAvailability availability;
     }
 
@@ -57,6 +62,7 @@ namespace VillaDelChef.Phone
         private VillaMusicLibraryData library = new VillaMusicLibraryData();
         private readonly List<VillaMusicTrack> results = new List<VillaMusicTrack>();
         private Coroutine searchRoutine;
+        private readonly List<Coroutine> providerRoutines = new List<Coroutine>();
         private Coroutine importMatchRoutine;
         private bool resolvingImports;
         private int importedMatched;
