@@ -177,7 +177,7 @@ namespace VillaDelChef.EditorTests
 
             Assert.AreEqual(540, clock.CurrentMinutesOfDay, "Una partida antigua sin reloj debe iniciar a las 09:00.");
             Assert.AreEqual(540, save.gameTimeMinutes);
-            Assert.AreEqual(337.5f, save.dayTimeSeconds, 0.01f);
+            Assert.AreEqual(450f, save.dayTimeSeconds, 0.01f);
             Assert.IsTrue(save.worldClockInitialized);
         }
 

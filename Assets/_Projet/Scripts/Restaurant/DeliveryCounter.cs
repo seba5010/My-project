@@ -57,6 +57,32 @@ namespace VillaDelChef.Restaurant
             return count > 0;
         }
 
+        /// <summary>
+        /// Conserva los platos ya cocinados de una receta cuyo comensal abandonó
+        /// la mesa. Los platos reservados por un ayudante se dejan intactos: ese
+        /// flujo los conserva al detectar que la orden dejó de ser válida.
+        /// </summary>
+        public int StoreUnclaimedDishesForRecipe(RecipeSO recipe, bool asFrozen = false)
+        {
+            if (recipe == null || readyDishes.Count == 0 || Managers.PreservationManager.Instance == null)
+                return 0;
+
+            var dishesToStore = new List<DishInstance>();
+            foreach (DishInstance dish in readyDishes)
+            {
+                if (dish == null || dish.isReserved || dish.recipeData == null) continue;
+                if (dish.recipeData.recipeID == recipe.recipeID) dishesToStore.Add(dish);
+            }
+
+            int stored = 0;
+            foreach (DishInstance dish in dishesToStore)
+            {
+                if (Managers.PreservationManager.Instance.StorePreparedDish(dish, asFrozen)) stored++;
+            }
+            if (stored > 0) RealignDishes();
+            return stored;
+        }
+
         [Header("Counter Settings")]
         [Range(1, 3)]
         public int counterLevel = 2; // Level 1 = 2, Level 2 = 4, Level 3 = 6

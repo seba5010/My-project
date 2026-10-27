@@ -906,6 +906,13 @@ namespace VillaDelChef.Customers
                     {
                         assignedTable.RemoveDinerOrder(this);
                     }
+                    // R07: el plato ya cocinado no se pierde cuando la comanda
+                    // caduca. Se conserva en frío y puede entregarse a otro
+                    // comensal que pida la misma receta.
+                    if (orderedDish != null && DeliveryCounter.Instance != null)
+                    {
+                        DeliveryCounter.Instance.StoreUnclaimedDishesForRecipe(orderedDish, false);
+                    }
                     if (orderBubble != null) orderBubble.SetActive(false);
                     if (patienceBar != null) patienceBar.SetActive(false);
                     if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);

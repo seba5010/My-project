@@ -14,7 +14,7 @@ namespace VillaDelChef.Phone
     /// </summary>
     public static class RadioElquiFederatedProviders
     {
-        public const int MaxResults = 60;
+        public const int MaxResults = 55;
         public const float DefaultFailedTrackCooldownSeconds = 300f;
         public const float DefaultApiBackoffSeconds = 120f;
 
@@ -274,6 +274,9 @@ namespace VillaDelChef.Phone
                 foreach (VillaMusicTrack item in all)
                 {
                     if (!Visible(item)) continue;
+                    // El contrato V5 no debe presentar respuestas sin relación textual
+                    // con la consulta, aunque una API externa las haya devuelto.
+                    if (Score(query, item) <= 0) continue;
                     string key = Normalize(item.title) + "|" + Normalize(item.artist);
                     if (key == "|" || key.StartsWith("|", StringComparison.Ordinal) ||
                         key.EndsWith("|", StringComparison.Ordinal)) continue;

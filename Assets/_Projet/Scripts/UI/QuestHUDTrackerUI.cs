@@ -27,6 +27,8 @@ namespace VillaDelChef.UI
 
         private float topOffset = 98f;
 
+        public bool IsVisible => trackerCard != null && trackerCard.gameObject.activeSelf;
+
         private void Awake()
         {
             if (Instance == null)
@@ -114,6 +116,7 @@ namespace VillaDelChef.UI
             trackerCard.pivot = new Vector2(0f, 1f);
             trackerCard.sizeDelta = new Vector2(280, 112);
             trackerCard.anchoredPosition = new Vector2(16, -this.topOffset);
+            trackerCard.gameObject.SetActive(false);
 
             var bg = cardGO.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
@@ -286,23 +289,23 @@ namespace VillaDelChef.UI
 
             if (QuestManager.Instance == null)
             {
-                if (trackerCard != null) trackerCard.gameObject.SetActive(false);
+                SetTrackerVisible(false);
                 return;
             }
 
             ActiveQuest primaryQuest = GetPrimaryActiveQuest();
             if (primaryQuest == null || primaryQuest.questData == null)
             {
-                if (trackerCard != null) trackerCard.gameObject.SetActive(false);
+                SetTrackerVisible(false);
                 return;
             }
 
-            if (trackerCard != null) trackerCard.gameObject.SetActive(true);
+            SetTrackerVisible(true);
 
             var qData = primaryQuest.questData;
             if (titleText != null)
             {
-                titleText.text = qData.title;
+                titleText.text = string.IsNullOrEmpty(qData.title) ? "Misión en curso" : qData.title;
             }
 
             int current = primaryQuest.currentProgress;
@@ -312,7 +315,10 @@ namespace VillaDelChef.UI
 
             if (headerText != null)
             {
-                headerText.text = readyToClaim ? "¡RECOMPENSA LISTA!" : (primaryQuest.isPartOfArc ? "HISTORIA LOCAL" : "MISIÓN ACTIVA");
+                string context = primaryQuest.isPartOfArc
+                    ? "MISIÓN DE HISTORIA"
+                    : (!string.IsNullOrEmpty(primaryQuest.merchantID) ? "ENCARGO" : "MISIÓN ACTIVA");
+                headerText.text = readyToClaim ? "¡RECOMPENSA LISTA!" : context;
                 headerText.color = readyToClaim
                     ? new Color(0.85f, 0.55f, 0.08f)
                     : new Color(0.78f, 0.48f, 0.10f);
@@ -320,9 +326,20 @@ namespace VillaDelChef.UI
 
             if (progressText != null)
             {
-                progressText.text = readyToClaim
-                    ? "¡Objetivo cumplido! Toca para reclamar."
-                    : $"{qData.description}  <b><color=#1B5E20>({current}/{required})</color></b>";
+                if (readyToClaim)
+                {
+                    progressText.text = "¡Objetivo cumplido! Abre MISIONES para reclamar.";
+                }
+                else
+                {
+                    string description = string.IsNullOrEmpty(qData.description)
+                        ? "Completa el objetivo"
+                        : qData.description;
+                    string target = ResolveTargetLabel(qData);
+                    if (!string.IsNullOrEmpty(target) && description.IndexOf(target) < 0)
+                        description += " · " + target;
+                    progressText.text = $"{description}  <b><color=#1B5E20>({current}/{required})</color></b>";
+                }
             }
 
             if (progressBar != null)
@@ -335,6 +352,37 @@ namespace VillaDelChef.UI
                 progressFill.color = (readyToClaim || ratio >= 1f)
                     ? new Color(0.96f, 0.74f, 0.18f) // Dorado completo
                     : new Color(0.22f, 0.68f, 0.32f); // Verde progreso
+            }
+        }
+
+        private void SetTrackerVisible(bool visible)
+        {
+            if (trackerCard == null) return;
+            bool changed = trackerCard.gameObject.activeSelf != visible;
+            trackerCard.gameObject.SetActive(visible);
+            if (changed) HUDController.Instance?.RefreshResponsiveLayout();
+        }
+
+        private static string ResolveTargetLabel(QuestSO quest)
+        {
+            if (quest == null || string.IsNullOrEmpty(quest.targetID)) return "";
+
+            switch (quest.questType)
+            {
+                case QuestType.CookDishes:
+                case QuestType.ServeCustomers:
+                case QuestType.MasterRecipe:
+                case QuestType.ReachRecipeStars:
+                    RecipeSO recipe = Resources.Load<RecipeSO>("Recipes/" + quest.targetID);
+                    return recipe != null ? recipe.recipeName : "";
+
+                case QuestType.HarvestCrops:
+                case QuestType.CollectIngredients:
+                    IngredientSO ingredient = Resources.Load<IngredientSO>("Ingredients/" + quest.targetID);
+                    return ingredient != null ? ingredient.ingredientName : "";
+
+                default:
+                    return "";
             }
         }
 

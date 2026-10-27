@@ -301,7 +301,9 @@ namespace VillaDelChef.Managers
             Vector3 spawnPos = GridManager.Instance != null ? GridManager.Instance.GridToWorld(entranceGridPos) : (Vector3)(Vector2)entranceGridPos;
             GameObject cObj = null;
 
-            if (ObjectPoolManager.Instance != null)
+            // No consultar un pool sin plantilla: esa ruta emite una advertencia por
+            // cada llegada y nunca puede producir una instancia valida.
+            if (ObjectPoolManager.Instance != null && customerPrefab != null)
             {
                 cObj = ObjectPoolManager.Instance.Spawn("Customers", spawnPos, Quaternion.identity, customerPrefab);
             }

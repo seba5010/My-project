@@ -87,14 +87,12 @@ namespace VillaDelChef.Narrative.Chapters
                 }
             }
 
-            // Si aún no hay contrato, crear uno por defecto
+            // Produccion requiere un asset estable: un contrato volatil perderia
+            // identidad y progreso al recargar dominio/escena.
             if (campaignContract == null)
             {
-                Debug.LogWarning("[ChaptersInitializer] No se encontró CampaignContract en Resources. Creando uno por defecto...");
-                campaignContract = ScriptableObject.CreateInstance<CampaignContract>();
-                campaignContract.contractID = "VDC_Campaign_Default";
-                campaignContract.campaignName = "Historia de la Villa";
-                campaignContract.InitializeDefaultContract();
+                Debug.LogError("[ChaptersInitializer] Falta Resources/CampaignContracts/Default.asset. La campaña no se inicializará con un contrato volátil.");
+                return;
             }
 
             // Asegurar que el contrato tiene los capítulos inicializados
@@ -241,7 +239,7 @@ namespace VillaDelChef.Narrative.Chapters
             campaignContract.SetCurrentState(CampaignContract.CampaignState.NotStarted);
 
             isInitialized = true;
-            Debug.Log($"[ChaptersInitializer] ✅ {chapterComponents.Count} capítulos inicializados correctamente (CH01-CH12)");
+            Debug.Log($"[ChaptersInitializer] ✅ Contrato central: {campaignContract.chapters.Count} capítulos (CH01-CH12); componentes narrativos auxiliares: {chapterComponents.Count}.");
             Debug.Log($"[ChaptersInitializer] Contrato activo: {campaignContract.campaignName} ({campaignContract.contractID})");
         }
 

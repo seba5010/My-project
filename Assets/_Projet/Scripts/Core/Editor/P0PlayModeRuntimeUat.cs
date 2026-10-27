@@ -10,12 +10,19 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using VillaDelChef.Building;
 using VillaDelChef.Core;
+using VillaDelChef.Cooking;
+using VillaDelChef.Customers;
 using VillaDelChef.Economy;
 using VillaDelChef.Managers;
+using VillaDelChef.Narrative;
+using VillaDelChef.Restaurant;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
+using VillaDelChef.Utilities;
+using VillaDelChef.Workers;
 
 namespace VillaDelChef.EditorTools
 {
@@ -221,6 +228,11 @@ namespace VillaDelChef.EditorTools
             }
 
             yield return CasePhoneQuestClaimAndReload();
+            yield return CasePhoneMessagesReopen();
+            yield return CaseCampaignContractIntegrity();
+            yield return CasePreserveUnclaimedDishAndReload();
+            yield return CaseCustomerFallbackPoolStress();
+            yield return CaseWorkerReplanAvoidsObstacle();
             yield return CaseMidnightRolloverAndReload();
             yield return CasePhoneAppNavigation();
 
@@ -274,6 +286,32 @@ namespace VillaDelChef.EditorTools
                 $"progreso={active.currentProgress}; completada={active.isCompleted}; " +
                 $"oro={economy.Coins}/{baselineCoins}; eventosLista={readyEvents}");
 
+            // R14: con una misión visible, el tracker contextual es el único
+            // acceso; el botón MISIONES del dock no debe duplicarlo.
+            yield return null;
+            HUDController hud = HUDController.Instance;
+            QuestHUDTrackerUI tracker = QuestHUDTrackerUI.Instance;
+            bool trackerVisible = tracker != null && tracker.IsVisible;
+            bool questButtonHidden = hud != null && hud.questButton != null &&
+                                     !hud.questButton.gameObject.activeSelf;
+            Add("P0_R14_QUEST_SINGLE_ACCESS", trackerVisible && questButtonHidden,
+                $"trackerVisible={trackerVisible}; botonMisionesOculto={questButtonHidden}; " +
+                $"hud={hud != null}; boton={hud?.questButton != null}");
+
+            // R31: el tracker debe explicar el siguiente paso sin prometer un
+            // cobro directo que en realidad ocurre en la pantalla de Misiones.
+            string trackerCta = tracker != null && tracker.progressText != null
+                ? tracker.progressText.text
+                : "";
+            string trackerHeader = tracker != null && tracker.headerText != null
+                ? tracker.headerText.text
+                : "";
+            bool trackerContext = trackerVisible &&
+                                  trackerCta.IndexOf("Abre MISIONES", System.StringComparison.OrdinalIgnoreCase) >= 0 &&
+                                  trackerHeader.IndexOf("RECOMPENSA", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            Add("P0_R31_TRACKER_CONTEXT", trackerContext,
+                $"header={trackerHeader}; cta={trackerCta}");
+
             bool phoneClaimed = false;
             string phoneObservation = "PhoneUIController no disponible";
             if (phone != null)
@@ -303,11 +341,20 @@ namespace VillaDelChef.EditorTools
 
                 if (claimButton != null)
                 {
+                    RectTransform phoneRect = phoneSearchRoot as RectTransform;
+                    if (phoneRect != null) LayoutRebuilder.ForceRebuildLayoutImmediate(phoneRect);
+                    Canvas.ForceUpdateCanvases();
+                    float claimHeight = claimButton.GetComponent<RectTransform>() != null
+                        ? claimButton.GetComponent<RectTransform>().rect.height
+                        : 0f;
+
                     claimButton.onClick.Invoke();
                     yield return null;
-                    phoneClaimed = active.isCompleted && economy.Coins == baselineCoins + quest.rewardCoins;
+                    phoneClaimed = active.isCompleted && economy.Coins == baselineCoins + quest.rewardCoins &&
+                                   claimHeight >= 44f;
                     phoneObservation = $"botonReclamar=True; completada={active.isCompleted}; " +
                                        $"oro={economy.Coins}; esperado={baselineCoins + quest.rewardCoins}; " +
+                                       $"altoBoton={claimHeight:0.#}; " +
                                        $"botones={phoneButtons.Length}; lista={quests.IsReadyToClaim(active)}";
                 }
                 else
@@ -377,6 +424,314 @@ namespace VillaDelChef.EditorTools
             UnityEngine.Object.Destroy(quest);
         }
 
+        private IEnumerator CasePhoneMessagesReopen()
+        {
+            PhoneUIController phone = PhoneUIController.Instance ??
+                                      UnityEngine.Object.FindAnyObjectByType<PhoneUIController>(FindObjectsInactive.Include);
+            if (phone == null)
+            {
+                Add("P0_PHONE_MESSAGES_REOPEN", false, "PhoneUIController no disponible.");
+                yield break;
+            }
+
+            phone.EnsureUIBuilt();
+            Exception exception = null;
+            PhoneMessageUI first = null;
+            PhoneMessageUI second = null;
+
+            try { phone.OpenToView(PhoneUIController.View.Mensajes); }
+            catch (Exception ex) { exception = ex; }
+            yield return null;
+
+            first = PhoneMessageUI.Instance;
+            bool firstBuilt = first != null && first.EnsureInitialized();
+
+            try { phone.ShowHome(); }
+            catch (Exception ex) { exception = exception ?? ex; }
+            yield return null;
+
+            bool firstDestroyed = first == null;
+            try { phone.OpenToView(PhoneUIController.View.Mensajes); }
+            catch (Exception ex) { exception = exception ?? ex; }
+            yield return null;
+
+            second = PhoneMessageUI.Instance;
+            bool secondBuilt = second != null && second.EnsureInitialized();
+            bool noDuplicate = exception == null && firstBuilt && secondBuilt &&
+                               (first == null || first == second);
+
+            Add("P0_PHONE_MESSAGES_REOPEN", noDuplicate,
+                $"primera={firstBuilt}; destruida={firstDestroyed}; segunda={secondBuilt}; " +
+                $"misma={first == second}; error={exception?.GetType().Name ?? "none"}");
+
+            if (phone != null) phone.ShowHome();
+        }
+
+        private IEnumerator CaseCampaignContractIntegrity()
+        {
+            CampaignContractManager manager = CampaignContractManager.Instance ??
+                UnityEngine.Object.FindAnyObjectByType<CampaignContractManager>(FindObjectsInactive.Include);
+            CampaignContract contract = manager != null && manager.activeContract != null
+                ? manager.activeContract
+                : Resources.Load<CampaignContract>("CampaignContracts/Default");
+            CampaignContract reloaded = Resources.Load<CampaignContract>("CampaignContracts/Default");
+
+            int count = contract != null && contract.chapters != null ? contract.chapters.Count : 0;
+            int unique = contract != null && contract.chapters != null
+                ? contract.chapters.Where(c => c != null && !string.IsNullOrEmpty(c.chapterID))
+                    .Select(c => c.chapterID).Distinct().Count()
+                : 0;
+            bool stableResource = reloaded != null && contract == reloaded;
+            bool passed = contract != null && count == 12 && unique == 12 && stableResource;
+
+            Add("P0_CAMPAIGN_CONTRACT_12_CHAPTERS", passed,
+                $"manager={(manager != null)}; capitulos={count}; idsUnicos={unique}; " +
+                $"recursoEstable={stableResource}");
+            yield break;
+        }
+
+        private IEnumerator CasePreserveUnclaimedDishAndReload()
+        {
+            DeliveryCounter counter = DeliveryCounter.Instance;
+            PreservationManager preservation = PreservationManager.Instance;
+            SaveManager saves = SaveManager.Instance;
+            if (counter == null || preservation == null || saves == null)
+            {
+                Add("P0_R07_PRESERVE_UNCLAIMED_DISH", false,
+                    $"counter={counter != null}; preservation={preservation != null}; saves={saves != null}");
+                yield break;
+            }
+
+            RecipeSO recipe = Resources.LoadAll<RecipeSO>("Recipes")
+                .FirstOrDefault(r => r != null && !string.IsNullOrEmpty(r.recipeID));
+            if (recipe == null)
+            {
+                Add("P0_R07_PRESERVE_UNCLAIMED_DISH", false, "No hay RecipeSO en Resources/Recipes.");
+                yield break;
+            }
+
+            int before = preservation.GetStoredDishes().Count(e => e.recipeID == recipe.recipeID);
+            GameObject dishObject = new GameObject("P0_R07_Dish");
+            DishInstance dish = dishObject.AddComponent<DishInstance>();
+            dish.Setup(recipe);
+            counter.ForceAddOverflowDish(dish);
+            bool onCounter = counter.readyDishes.Contains(dish);
+
+            int stored = counter.StoreUnclaimedDishesForRecipe(recipe, false);
+            bool removed = !counter.readyDishes.Contains(dish);
+            int after = preservation.GetStoredDishes().Count(e => e.recipeID == recipe.recipeID);
+            bool inMemory = after == before + 1;
+
+            bool saved = saves.SaveGame();
+            bool inFile = false;
+            if (saved && File.Exists(P0PlayModeRuntimeUat.TempSavePath))
+            {
+                SaveData disk = JsonUtility.FromJson<SaveData>(
+                    File.ReadAllText(P0PlayModeRuntimeUat.TempSavePath));
+                inFile = disk != null && disk.storedPreparedDishes != null &&
+                         disk.storedPreparedDishes.Any(e => e.recipeID == recipe.recipeID);
+            }
+
+            saves.LoadOrCreateData();
+            InvokePrivate(preservation, "LoadColdStorageFromSave");
+            bool reloaded = preservation.GetStoredDishes().Any(e => e.recipeID == recipe.recipeID);
+
+            Add("P0_R07_PRESERVE_UNCLAIMED_DISH",
+                onCounter && stored > 0 && removed && inMemory && inFile && reloaded,
+                $"receta={recipe.recipeID}; enMostrador={onCounter}; guardados={stored}; " +
+                $"retirado={removed}; memoria={inMemory}; archivo={inFile}; recargado={reloaded}");
+        }
+
+        private IEnumerator CaseCustomerFallbackPoolStress()
+        {
+            CustomerManager manager = CustomerManager.Instance;
+            if (manager == null)
+            {
+                Add("P0_CUSTOMER_FALLBACK_50_SPAWNS", false, "CustomerManager no disponible.");
+                yield break;
+            }
+
+            CustomerSO type = manager.availableCustomerTypes.FirstOrDefault();
+            if (type == null)
+                type = Resources.LoadAll<CustomerSO>("Customers").FirstOrDefault();
+            if (type == null)
+            {
+                Add("P0_CUSTOMER_FALLBACK_50_SPAWNS", false, "No hay CustomerSO disponible.");
+                yield break;
+            }
+
+            GameObject originalPrefab = manager.customerPrefab;
+            manager.customerPrefab = null;
+            int created = 0;
+            int failed = 0;
+            string firstError = null;
+
+            for (int i = 0; i < 50; i++)
+            {
+                try
+                {
+                    CustomerController customer = (CustomerController)InvokePrivate(
+                        manager, "InstantiateCustomer", type, null, false);
+                    if (customer == null)
+                    {
+                        failed++;
+                    }
+                    else
+                    {
+                        created++;
+                        customer.StopAllCoroutines();
+                        manager.activeCustomers.Remove(customer);
+                        UnityEngine.Object.Destroy(customer.gameObject);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    if (firstError == null) firstError = ex.GetType().Name + ": " + ex.Message;
+                }
+
+                if (i % 5 == 0) yield return null;
+            }
+
+            manager.customerPrefab = originalPrefab;
+            Add("P0_CUSTOMER_FALLBACK_50_SPAWNS", created == 50 && failed == 0,
+                $"creados={created}; fallidos={failed}; prefabNulo=True; error={firstError ?? "none"}");
+        }
+
+        private IEnumerator CaseWorkerReplanAvoidsObstacle()
+        {
+            GridManager grid = GridManager.Instance;
+            WorkerManager manager = WorkerManager.Instance;
+            if (grid == null || manager == null)
+            {
+                Add("P0_R06_WORKER_REPLAN", false,
+                    $"grid={grid != null}; workerManager={manager != null}");
+                yield break;
+            }
+
+            WorkerSO workerData = Resources.LoadAll<WorkerSO>("Workers").FirstOrDefault();
+            if (workerData == null)
+            {
+                Add("P0_R06_WORKER_REPLAN", false, "No hay WorkerSO en Resources/Workers.");
+                yield break;
+            }
+
+            Vector2Int start = default;
+            Vector2Int target = default;
+            List<Vector2Int> initialPath = null;
+            for (int y = 1; y <= 6 && initialPath == null; y++)
+            {
+                for (int x = 8; x <= 23 && initialPath == null; x++)
+                {
+                    if (!grid.IsWalkable(x, y)) continue;
+                    for (int ty = 1; ty < grid.gridHeight && initialPath == null; ty++)
+                    {
+                        for (int tx = 8; tx < grid.gridWidth; tx++)
+                        {
+                            if (Mathf.Abs(tx - x) + Mathf.Abs(ty - y) < 3) continue;
+                            if (!grid.IsWalkable(tx, ty)) continue;
+
+                            List<Vector2Int> candidate = GridPathfinding.FindPath(
+                                new Vector2Int(x, y), new Vector2Int(tx, ty));
+                            if (candidate != null && candidate.Count >= 4)
+                            {
+                                start = new Vector2Int(x, y);
+                                target = new Vector2Int(tx, ty);
+                                initialPath = candidate;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (initialPath == null)
+            {
+                Add("P0_R06_WORKER_REPLAN", false, "No se encontró una ruta transitable de prueba.");
+                yield break;
+            }
+
+            int beforeWorkers = manager.activeWorkers.Count;
+            manager.SpawnWorker(workerData, start);
+            yield return null;
+
+            WorkerController worker = manager.activeWorkers.Count > beforeWorkers
+                ? manager.activeWorkers[manager.activeWorkers.Count - 1]
+                : null;
+            if (worker == null)
+            {
+                Add("P0_R06_WORKER_REPLAN", false, "WorkerManager no creó el trabajador de prueba.");
+                yield break;
+            }
+
+            worker.StopAllCoroutines();
+            Animator animator = worker.GetComponent<Animator>();
+            if (animator != null) animator.enabled = false;
+            FieldInfo speedField = typeof(WorkerController).GetField(
+                "moveSpeed", BindingFlags.Instance | BindingFlags.NonPublic);
+            speedField?.SetValue(worker, 6f);
+            worker.transform.position = grid.GridToWorld(start);
+            worker.currentState = WorkerState.Idle;
+
+            MethodInfo walkMethod = typeof(WorkerController).GetMethod(
+                "WalkToRoutine", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (walkMethod == null)
+            {
+                manager.DespawnWorker(worker);
+                Add("P0_R06_WORKER_REPLAN", false, "WalkToRoutine no encontrado.");
+                yield break;
+            }
+
+            bool callbackInvoked = false;
+            bool completed = false;
+            Action<bool> callback = result =>
+            {
+                completed = result;
+                callbackInvoked = true;
+            };
+            IEnumerator routine = (IEnumerator)walkMethod.Invoke(
+                worker, new object[] { target, callback });
+            worker.StartCoroutine(routine);
+
+            float started = Time.realtimeSinceStartup;
+            while (!callbackInvoked &&
+                   Time.realtimeSinceStartup - started < 2f &&
+                   grid.WorldToGrid(worker.transform.position) != initialPath[0])
+            {
+                yield return null;
+            }
+
+            bool blockedInTime = !callbackInvoked;
+            Vector2Int blocked = initialPath[1];
+            GridCell blockedCell = grid.GetCell(blocked.x, blocked.y);
+            bool wasWalkable = blockedCell != null && blockedCell.isWalkable;
+            if (blockedCell != null) blockedCell.isWalkable = false;
+
+            Vector3 lastPosition = worker.transform.position;
+            float maxStep = 0f;
+            bool enteredBlocked = false;
+            float deadline = Time.realtimeSinceStartup + 6f;
+            while (!callbackInvoked && Time.realtimeSinceStartup < deadline)
+            {
+                Vector3 position = worker.transform.position;
+                maxStep = Mathf.Max(maxStep, Vector3.Distance(position, lastPosition));
+                lastPosition = position;
+                if (grid.WorldToGrid(position) == blocked) enteredBlocked = true;
+                yield return null;
+            }
+
+            if (blockedCell != null) blockedCell.isWalkable = wasWalkable;
+            worker.StopAllCoroutines();
+            manager.DespawnWorker(worker);
+
+            bool noTeleport = maxStep < 1.0f;
+            bool passed = wasWalkable && blockedInTime && callbackInvoked && !enteredBlocked && noTeleport;
+            Add("P0_R06_WORKER_REPLAN", passed,
+                $"ruta={initialPath.Count}; bloqueada={blocked}; completado={completed}; " +
+                $"callback={callbackInvoked}; bloqueoATiempo={blockedInTime}; " +
+                $"entroBloqueada={enteredBlocked}; saltoMax={maxStep:0.###}; sinTeleport={noTeleport}");
+        }
+
         private IEnumerator CaseMidnightRolloverAndReload()
         {
             SaveManager saves = SaveManager.Instance;
@@ -437,6 +792,7 @@ namespace VillaDelChef.EditorTools
                 PhoneUIController.View.Tienda,
                 PhoneUIController.View.Paquetes,
                 PhoneUIController.View.Musica,
+                PhoneUIController.View.Mensajes,
                 PhoneUIController.View.Chat,
                 PhoneUIController.View.Perfil,
                 PhoneUIController.View.Carta,
@@ -483,7 +839,7 @@ namespace VillaDelChef.EditorTools
 
             Add("P0_PHONE_APPS_NAVIGATE", failures.Count == 0,
                 failures.Count == 0
-                    ? "8 vistas abiertas/cerradas sin excepciones."
+                    ? $"{views.Length} vistas abiertas/cerradas sin excepciones."
                     : string.Join(" | ", failures));
         }
 

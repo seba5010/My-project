@@ -1,5 +1,16 @@
 # Radio Elqui V5 — Integración final y QA
 
+## Revisión contra `RadioElqui_V5_Unificada.zip` — 2026-10-27
+
+- Estado revisado: `HEAD bb08a0acac0396021afa482e974d2dbd60b8f2a1`; árbol limpio antes de esta revisión.
+- El instalador V5 se ejecutó en `--dry-run` contra el estado actual y se negó de forma segura con `Radio Elqui V5 ya fue integrado, no repetir`. No se volvió a aplicar ni se sobrescribieron archivos.
+- Se detectó y corrigió una divergencia con el contrato V5-06: el merge conservaba respuestas sin relación textual con título/artista. `MergeForResults` vuelve a exigir `Score(query, item) > 0`, el test vuelve a comprobar el descarte y el máximo canónico queda en 55 resultados.
+- Unity recompiló los cambios mediante la instancia ya abierta: backend de scripts `ExitCode: 0`, sin errores `CS` observados. El intento de automatizar el Test Runner de esa instancia quedó bloqueado porque el canal nativo de control de Windows no estaba disponible; por tanto, las 11 pruebas federadas que constan más abajo son evidencia anterior al ajuste de relevancia y deben reejecutarse.
+- Sonda de red real del 2026-10-27: Audius y Openverse devolvieron audio MP3 válido. ccMixter devolvió 403 sin `Referer`; esto coincide con la limitación ya documentada y con la prueba funcional previa aprobada usando el encabezado requerido por ccMixter.
+- Android continúa **NO EJECUTADO/BLOQUEADO**: `adb devices -l` no devolvió dispositivos conectados.
+- El paquete descomprimido sigue dentro de `Assets/_Drop/RadioElqui_V5_Unificada_extracted` (26 archivos, 60.451 bytes) y está excluido de compilación mediante `RadioElquiV5PackageDisabled.asmdef`. Funciona como referencia, pero no cumple literalmente la instrucción de extraer fuera de `Assets`; no se eliminó porque ya forma parte de los commits del usuario.
+- Esta revisión no creó commits ni hizo push. Los commits `7eeb9a44`, `d984ac71` y `bb08a0ac` ya existían al retomarse el trabajo.
+
 Fecha de cierre: 2026-10-26  
 Proyecto: `D:\escritorio\My project`  
 Unity: `6000.6.2f1`  
@@ -48,7 +59,7 @@ Quedan como **NO EJECUTADOS** los controles que requieren dispositivo o una prue
 | No borrar por fallos temporales | APROBADO (código/EditMode) | El fallo solo oculta de resultados; la pista permanece en cola, listas e historial. |
 | No ejecutar el instalador V5 original | APROBADO | Se adaptó el código al HEAD; el paquete extraído se conserva fuera de la compilación. |
 | No tocar personajes ni sistemas ajenos | APROBADO | Solo se modificaron archivos de música/UI/documentación. |
-| No commit/push sin autorización | APROBADO | Sin commits ni pushes. |
+| No commit/push sin autorización | APROBADO para esta revisión | Esta revisión no creó commits ni hizo push; el estado recibido ya incluía commits posteriores. |
 
 ## Compilación y conflicto del paquete V5
 
@@ -184,4 +195,4 @@ Nuevos:
 
 ## Conclusión
 
-La integración V5 está **APROBADA para el alcance ejecutado**: compilación, 37/37 pruebas EditMode de música y 4/4 pruebas funcionales con reproducción real de MP3 desde Audius, ccMixter y Openverse, además de MP3 local. No se declara cobertura total de Android, UI móvil visual, WAV/OGG ni controles remotos no ejecutados. No hay commits ni pushes.
+La integración V5 está **APROBADA para el alcance ejecutado antes de la revisión del 2026-10-27**: compilación, 37/37 pruebas EditMode de música y 4/4 pruebas funcionales con reproducción real de MP3 desde Audius, ccMixter y Openverse, además de MP3 local. La corrección posterior de relevancia compila, pero su test federado queda pendiente de reejecución. No se declara cobertura total de Android, UI móvil visual, WAV/OGG ni controles remotos no ejecutados. Esta revisión no hizo commits ni pushes.

@@ -716,7 +716,7 @@ namespace VillaDelChef.EditorTools
             WorldClockManager clock = WorldClockManager.Instance;
             bool wasPaused = clock != null && clock.isClockPaused;
             SetClock(18 * 60 + 45);
-            // El reloj avanza un minuto cada 0.625 s. Pausarlo durante la
+            // El reloj avanza un minuto cada 0.8333 s (20 minutos por día). Pausarlo durante la
             // aserción elimina la carrera entre Update, captura y lectura.
             if (clock != null) clock.isClockPaused = true;
             phone.EnsureUIBuilt();

@@ -6,6 +6,7 @@ using VillaDelChef.Progression;
 using VillaDelChef.Managers;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Inventory;
+using VillaDelChef.Core;
 
 namespace VillaDelChef.Narrative
 {
@@ -40,6 +41,8 @@ namespace VillaDelChef.Narrative
 
         [Tooltip("Configuración: Stock mínimo por ingrediente para recetas básicas")]
         public int stockMinimoPorIngrediente = 5;
+        private bool eventsSubscribed;
+        private InventoryManager canonicalInventory;
 
         /// <summary>
         /// Inicializa el capítulo 9.
@@ -55,22 +58,16 @@ namespace VillaDelChef.Narrative
                 ch09Unlocked = save.ch09Unlocked;
                 ingredientesCriticos = save.ingredientesCriticos ?? new List<string>();
                 
-                // Restaurar diccionario de stock
-                ingredientStockLevels = new Dictionary<string, int>();
-                foreach (var item in save.ingredientStockDictionary ?? new Dictionary<string, int>())
-                {
-                    ingredientStockLevels[item.Key] = item.Value;
-                }
-            }
-            else
-            {
-                // Inicializar con ingredientes básicos
-                InitializeStockInicial();
             }
 
-            // Registrar eventos
-            ChapterGameEvents.OnIngredientPurchased += OnIngredientPurchased;
-            ChapterGameEvents.OnRecipeStarted += OnRecipeStarted;
+            RecalculateFromCanonicalInventory();
+
+            if (!eventsSubscribed)
+            {
+                GameEvents.OnInventoryUpdated += OnInventoryUpdated;
+                ChapterGameEvents.OnRecipeStarted += OnRecipeStarted;
+                eventsSubscribed = true;
+            }
 
             Debug.Log("[Chapter09_InventoryIngredientes] Capítulo 9 inicializado");
         }
@@ -95,35 +92,62 @@ namespace VillaDelChef.Narrative
         /// </summary>
         /// <param name="ingredientID">ID del ingrediente comprado</param>
         /// <param name="amount">Cantidad comprada</param>
-        private void OnIngredientPurchased(string ingredientID, int amount)
+        private void OnInventoryUpdated(string ingredientID, int currentAmount)
         {
-            if (!ingredientStockLevels.ContainsKey(ingredientID))
-            {
-                ingredientStockLevels.Add(ingredientID, 0);
-            }
-
-            ingredientStockLevels[ingredientID] += amount;
-            stockTotalAcumulado += amount;
-
-            // Verificar si se añadió un nuevo ingrediente crítico
-            if (!ingredientesCriticos.Contains(ingredientID) && IsIngredienteCritico(ingredientID))
-            {
-                ingredientesCriticos.Add(ingredientID);
-            }
-
-            // Actualizar save
-            var save = SaveManager.Instance?.CurrentSave;
-            if (save != null)
-            {
-                save.totalIngredientesDiferentes = totalIngredientesDiferentes;
-                save.stockTotalAcumulado = stockTotalAcumulado;
-                save.ch09Unlocked = ch09Unlocked;
-                save.ingredientesCriticos = ingredientesCriticos;
-                // Note: ingredientStockDictionary would need serializable wrapper
-            }
-
-            // Verificar condición de desbloqueo CH09
+            RecalculateFromCanonicalInventory();
             CheckCH09Progress();
+        }
+
+        public void RecalculateFromCanonicalInventory(InventoryManager inventoryOverride = null)
+        {
+            ingredientStockLevels.Clear();
+            canonicalInventory = inventoryOverride != null ? inventoryOverride : InventoryManager.Instance;
+            var inventory = canonicalInventory;
+            if (inventory != null)
+            {
+                foreach (var item in inventory.GetAllItems())
+                {
+                    if (item.Value > 0) ingredientStockLevels[item.Key] = item.Value;
+                }
+            }
+            else
+            {
+                var saveItems = SaveManager.Instance?.CurrentSave?.inventory;
+                if (saveItems != null)
+                {
+                    foreach (var item in saveItems)
+                    {
+                        if (item != null && !string.IsNullOrEmpty(item.itemID) && item.amount > 0)
+                            ingredientStockLevels[item.itemID] = item.amount;
+                    }
+                }
+            }
+
+            totalIngredientesDiferentes = 0;
+            stockTotalAcumulado = 0;
+            var normalizedIDs = new HashSet<string>();
+            ingredientesCriticos.Clear();
+            foreach (var item in ingredientStockLevels)
+            {
+                string normalized = InventoryManager.NormalizeItemID(item.Key);
+                if (normalizedIDs.Add(normalized)) totalIngredientesDiferentes++;
+                stockTotalAcumulado += Mathf.Max(0, item.Value);
+                if (IsIngredienteCritico(normalized) && !ingredientesCriticos.Contains(normalized))
+                    ingredientesCriticos.Add(normalized);
+            }
+
+            SyncProgressToSave();
+        }
+
+        private void SyncProgressToSave()
+        {
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save == null) return;
+            save.totalIngredientesDiferentes = totalIngredientesDiferentes;
+            save.stockTotalAcumulado = stockTotalAcumulado;
+            save.ch09Unlocked = ch09Unlocked;
+            save.ingredientesCriticos = new List<string>(ingredientesCriticos);
+            SaveManager.Instance.MarkDirty();
         }
 
         /// <summary>
@@ -169,13 +193,13 @@ namespace VillaDelChef.Narrative
 
             foreach (var req in requiredIngredients)
             {
-                if (req.ingredient == null || !ingredientStockLevels.ContainsKey(req.ingredient.ingredientID))
+                if (req == null || req.ingredient == null)
                 {
-                    Debug.LogWarning($"[Chapter09_InventoryIngredientes] Ingrediente no trackeado: {(req.ingredient != null ? req.ingredient.ingredientID : "null")}");
                     return false;
                 }
 
-                if (ingredientStockLevels[req.ingredient.ingredientID] < req.amount)
+                int available = GetStockLevel(req.ingredient.ingredientID);
+                if (available < req.amount)
                 {
                     return false; // Stock insuficiente
                 }
@@ -188,9 +212,6 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void CheckCH09Progress()
         {
-            // Contar ingredientes diferentes en stock
-            totalIngredientesDiferentes = ingredientStockLevels.Count;
-
             // Condición: Tener 5 ingredientes diferentes en stock
             if (totalIngredientesDiferentes >= 5 && !ch09Unlocked)
             {
@@ -219,11 +240,17 @@ namespace VillaDelChef.Narrative
         /// <returns>Nivel de stock</returns>
         public int GetStockLevel(string ingredientID)
         {
-            if (ingredientStockLevels.ContainsKey(ingredientID))
+            InventoryManager inventory = canonicalInventory != null ? canonicalInventory : InventoryManager.Instance;
+            if (inventory != null)
             {
-                return ingredientStockLevels[ingredientID];
+                return inventory.GetItemCountNormalized(ingredientID);
             }
-            return 0;
+
+            string normalized = InventoryManager.NormalizeItemID(ingredientID);
+            int total = 0;
+            foreach (var pair in ingredientStockLevels)
+                if (InventoryManager.NormalizeItemID(pair.Key) == normalized) total += pair.Value;
+            return total;
         }
 
         /// <summary>
@@ -251,8 +278,12 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void OnDestroy()
         {
-            ChapterGameEvents.OnIngredientPurchased -= OnIngredientPurchased;
-            ChapterGameEvents.OnRecipeStarted -= OnRecipeStarted;
+            if (eventsSubscribed)
+            {
+                GameEvents.OnInventoryUpdated -= OnInventoryUpdated;
+                ChapterGameEvents.OnRecipeStarted -= OnRecipeStarted;
+                eventsSubscribed = false;
+            }
         }
     }
 

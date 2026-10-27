@@ -6066,4 +6066,35 @@ reconstrucción visual detallada.
 - Tag `audit-ok-2026-10-24` actualizado al nuevo commit.
 - No se incluyeron los cambios concurrentes de `Generated/CharacterSprites` ni los frames sin trackear.
 - No se hizo push.
+### VDC-UAT-CROSS-20261027-W1 | CODEX | RESERVA | 2026-10-27T00:00:00-03:00
+Objetivo: corregir los bloqueantes de la auditoria cruzada R01-R32 comenzando por la ola critica de mensajes, fuentes de verdad, servicio y campana, sin alterar arte protegido ni los cambios concurrentes de Radio Elqui.
+Baseline: rama actual en `bb08a0acac0396021afa482e974d2dbd60b8f2a1`; worktree previo con cambios en `RADIO_ELQUI_V5_INTEGRACION_FINAL.md`, `RadioElquiFederatedTests.cs` y `RadioElquiFederatedProviders.cs`, que se preservan.
+Fuentes: `AGENTS.md`, `DIRECCION_PROYECTO_ACTUAL.md`, `COORDINACION_ACTUAL.md`, `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md`, ultimas entradas de esta bitacora y auditoria cruzada del propietario con R01-R32.
+Reserva: `Assets/_Projet/Scripts/UI/PhoneMessageUI.cs`; `Assets/_Projet/Scripts/UI/PhoneUIController.cs`; `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs`; `Assets/_Projet/Scripts/Narrative/Chapters/Chapter05_MemoriaServicios.cs`; `Assets/_Projet/Scripts/Narrative/Chapters/Chapter09_InventoryIngredientes.cs`; `Assets/_Projet/Scripts/Managers/CustomerManager.cs`; `Assets/_Projet/Scripts/Core/ObjectPoolManager.cs`; `Assets/_Projet/Scripts/Workers/WorkerController.cs`; `Assets/_Projet/Scripts/Managers/PreservationManager.cs`; `Assets/_Projet/Scripts/Narrative/CampaignContract.cs`; `Assets/_Projet/Scripts/Narrative/Chapters/ChaptersInitializer.cs`; nuevos tests focales bajo `Assets/_Projet/Scripts/Core/Editor/`; esta bitacora solo por append.
+Preservar: sprites y `.meta` patrimoniales, escenas, GUID, saves existentes, sistema canonico actual de 5 estrellas hasta decision expresa de direccion, APIs de `RecipeMasteryManager`, `InventoryManager`, `QuestManager`, `CustomRadioManager` y cambios locales previos de Radio Elqui.
+Pruebas previstas: diff/checks estaticos, compilacion runtime/editor, EditMode focal de verdad/lifecycle/campana, regresion vecina y PlayMode cuando el turno Unity disponible lo permita; visual 20:9 y Android se registran `NOT_RUN` si no existe evidencia real o dispositivo.
+Dependencias/bloqueos: R03 requiere decision de producto 3 vs 5 estrellas; se conserva 5 estrellas para no ejecutar una migracion destructiva sin autorizacion. Unity ya esta abierto sobre este clon, por lo que no se iniciara un segundo proceso batch.
+Commit/push: NO AUTORIZADO.
+
+### VDC-UAT-CROSS-20261027-W1 | CODEX | AMPLIACION_DE_RESERVA | 2026-10-27T00:01:00-03:00
+Justificacion: R04 exige que `InventoryManager` sea la unica fuente de verdad y que la normalizacion de IDs viva en el propietario del inventario, no en el capitulo narrativo.
+Reserva adicional: `Assets/_Projet/Scripts/Inventory/InventoryManager.cs`.
+Preservar: formato de `SaveData.inventory`, IDs existentes y eventos `GameEvents.OnInventoryUpdated`.
+
+### VDC-UAT-CROSS-20261027-W1 | CODEX | AMPLIACION_DE_RESERVA_R29 | 2026-10-27T01:27:00-03:00
+Justificacion: el asset estable requerido por R29 existe con longitud cero; el generador actual no puede sobreescribir ese archivo corrupto sin una ruta de reparacion que preserve su `.meta`.
+Reserva adicional: `Assets/_Projet/Scripts/Core/Editor/CreateCampaignContractAsset.cs`; `Assets/_Projet/Resources/CampaignContracts/Default.asset` (contenido serializado, preservando `Default.asset.meta`).
+Prueba prevista: carga real por `Resources.Load<CampaignContract>("CampaignContracts/Default")`, 12 capitulos y GUID meta sin cambios.
+
+### VDC-UAT-CROSS-20261027-W2 | CODEX | RESERVA | 2026-10-27T01:29:00-03:00
+Objetivo: corregir R08, R11, R19 y R30 con cambios pequenos reutilizables despues de la compilacion verde de la ola critica.
+Reserva: `Assets/_Projet/Scripts/Managers/WorldClockManager.cs`; nuevo `Assets/_Projet/Scripts/UI/UIInputFocusGuard.cs`; `Assets/_Projet/Scripts/Characters/PlayerController.cs`; `Assets/_Projet/Scripts/UI/PhoneUIController.cs`; `Assets/_Projet/Scripts/UI/PauseMenuUI.cs`; `Assets/_Projet/Scripts/Phone/CustomRadioManager.cs`; tests focales relacionados bajo `Assets/_Projet/Scripts/Core/Editor/`.
+Preservar: controles tactiles, pausa activa, estado del telefono, compatibilidad de saves legacy de 15 minutos y reproduccion autorizada Audius/local; no se agregan headers para evadir controles de proveedores.
+Pruebas previstas: compilacion Unity, tests estaticos/focales; Play y visual 20:9 solo con evidencia real.
+Commit/push: NO AUTORIZADO.
+
+### VDC-UAT-CROSS-20261027-W1 | CODEX | AMPLIACION_HARNESS | 2026-10-27T01:33:00-03:00
+Justificacion: el Editor permanece abierto y el protocolo impide lanzar otro Unity; se agrega una accion focal al puente local existente para ejecutar el fixture sin cerrar el proceso ajeno.
+Reserva adicional: `Assets/_Projet/Scripts/Core/Editor/VillaChefAuditMcpBridge.cs`.
+Limite: la accion solo orquesta pruebas dentro del Editor y deja evidencia persistente; no cambia gameplay.
 

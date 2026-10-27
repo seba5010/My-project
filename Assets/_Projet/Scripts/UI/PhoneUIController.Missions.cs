@@ -234,13 +234,13 @@ namespace VillaDelChef.UI
             // Botón de Reclamar cuando el objetivo está cumplido
             if (canClaim)
             {
-                CreateButton("✨ ¡Reclamar Recompensa!", EmeraldGreen, () =>
+                CreateSmallPillButton(card, "✨ ¡Reclamar Recompensa!", () =>
                 {
                     QuestManager.Instance?.CompleteQuest(data);
                     AudioManager.Instance?.PlayCoin();
                     FloatingTextManager.Instance?.ShowGold(data.rewardCoins, Vector3.zero);
                     ShowMissions();
-                }, 34);
+                }, EmeraldGreen, 48f);
             }
         }
     }
