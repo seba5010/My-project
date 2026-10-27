@@ -80,14 +80,20 @@ namespace VillaDelChef.UI
             _canvas = GetComponentInParent<Canvas>();
             if (_canvas != null) _canvasScaler = _canvas.GetComponent<CanvasScaler>();
 
-            LoadResources();
-            BuildUIIfNeeded();
+            EnsureInitialized();
             RefreshMessageList();
         }
 
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
+        }
+
+        private void EnsureInitialized()
+        {
+            if (_uiFont == null) LoadResources();
+            if (messageListContainer == null || detailPanel == null || emptyStatePanel == null)
+                BuildUIIfNeeded();
         }
 
         private void LoadResources()
@@ -159,7 +165,7 @@ namespace VillaDelChef.UI
             headerLayout.padding = new RectOffset(8, 8, 4, 4);
 
             AddFullText(listHeader, "MENSAJES", 20, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
-            var unreadBadge = AddFullText(listHeader, "0", 14, TextAnchor.MiddleCenter, Color.white, true);
+            var unreadBadge = AddFullText(listHeader, "0", 14, TextAnchor.MiddleCenter, DarkText, true);
             unreadBadge.name = "UnreadBadge";
             var badgeBg = unreadBadge.transform.parent.gameObject.AddComponent<Image>();
             ApplySprite(badgeBg, _pillActiveSprite, EmeraldGreen);
@@ -358,16 +364,18 @@ namespace VillaDelChef.UI
             btn.onClick.AddListener(onClick);
             var juice = btnObj.gameObject.AddComponent<JuicyButton>();
             juice.Configure(1.04f, 0.95f, true);
-            var txt = AddFullText(btnObj, label, 15, TextAnchor.MiddleCenter, Color.white, true, font: _uiFont);
+            var txt = AddFullText(btnObj, label, 15, TextAnchor.MiddleCenter, DarkText, true, font: _uiFont);
             return btn;
         }
 
         private void RefreshMessageList()
         {
+            EnsureInitialized();
+            if (messageListContainer == null || detailPanel == null || emptyStatePanel == null) return;
             if (_messageService == null) _messageService = VillageMessageService.Instance;
             if (_messageService == null) return;
 
-            _currentMessages = _messageService.GetMessagesForPhone();
+            _currentMessages = _messageService.GetMessagesForPhone() ?? new List<VillageMessage>();
 
             // Limpiar lista actual
             for (int i = messageListContainer.childCount - 1; i >= 0; i--)
