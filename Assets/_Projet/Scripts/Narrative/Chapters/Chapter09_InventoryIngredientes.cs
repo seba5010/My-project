@@ -158,7 +158,7 @@ namespace VillaDelChef.Narrative
         private bool IsIngredienteCritico(string ingredientID)
         {
             // Ingredientes críticos son los necesarios para recetas básicas
-            foreach (string critico in new string[] { "choclo", "viena", "palta", "tomate", "pan" })
+            foreach (string critico in new string[] { "choclo", "vienesa", "palta", "tomate", "bread" })
             {
                 if (ingredientID.Contains(critico)) return true;
             }

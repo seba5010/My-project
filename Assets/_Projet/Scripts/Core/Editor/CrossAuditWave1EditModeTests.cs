@@ -12,6 +12,7 @@ using VillaDelChef.Inventory;
 using VillaDelChef.Managers;
 using VillaDelChef.Narrative;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.Save;
 using VillaDelChef.UI;
 using UObject = UnityEngine.Object;
 
@@ -48,8 +49,10 @@ namespace VillaDelChef.Core.Editor.Tests
             Execute("PhoneMessages_DisableReleasesSingletonForReopen", t => t.PhoneMessages_DisableReleasesSingletonForReopen(), results, ref passed, ref failed);
             Execute("PhoneMessages_CompactLayoutStartsOnList", t => t.PhoneMessages_CompactLayoutStartsOnList(), results, ref passed, ref failed);
             Execute("RecipeMastery_RepeatedRecipeCountsOnceOnlyWhenActuallyMastered", t => t.RecipeMastery_RepeatedRecipeCountsOnceOnlyWhenActuallyMastered(), results, ref passed, ref failed);
+            Execute("RecipeMastery_DuplicateSaveRowsCollapseConservatively", t => t.RecipeMastery_DuplicateSaveRowsCollapseConservatively(), results, ref passed, ref failed);
             Execute("InventoryTruth_ChapterReadsPurchaseAndConsumptionFromCanonicalInventory", t => t.InventoryTruth_ChapterReadsPurchaseAndConsumptionFromCanonicalInventory(), results, ref passed, ref failed);
             Execute("InventoryTruth_NormalizedAliasesShareOneStockAndConsumeAtomically", t => t.InventoryTruth_NormalizedAliasesShareOneStockAndConsumeAtomically(), results, ref passed, ref failed);
+            Execute("InventoryTruth_LegacyAliasesResolveCanonicalStock", t => t.InventoryTruth_LegacyAliasesResolveCanonicalStock(), results, ref passed, ref failed);
             string[,] validStories = { { "vdc_story_001", "I" }, { "vdc_story_005", "I" }, { "vdc_story_006", "II" }, { "vdc_story_010", "II" }, { "vdc_story_015", "III" }, { "vdc_story_027", "VI" }, { "vdc_story_040", "VIII" } };
             for (int i = 0; i < validStories.GetLength(0); i++)
             {
@@ -133,23 +136,31 @@ namespace VillaDelChef.Core.Editor.Tests
         {
             var firstRoot = new GameObject("PhoneMessageFirst", typeof(RectTransform));
             var first = firstRoot.AddComponent<PhoneMessageUI>();
-            first.SendMessage("Awake");
-            first.SendMessage("OnEnable");
+            InvokeLifecycle(first, "Awake");
+            InvokeLifecycle(first, "OnEnable");
             Assert.AreSame(first, PhoneMessageUI.Instance);
 
             // EditMode no siempre dispara OnDisable al desactivar un objeto creado
             // por un test; se invoca explícitamente el mismo mensaje de Unity
             // mientras el objeto sigue activo.
-            first.SendMessage("OnDisable");
+            InvokeLifecycle(first, "OnDisable");
             first.gameObject.SetActive(false);
             Assert.IsNull(PhoneMessageUI.Instance);
 
             var secondRoot = new GameObject("PhoneMessageSecond", typeof(RectTransform));
             var second = secondRoot.AddComponent<PhoneMessageUI>();
-            second.SendMessage("Awake");
-            second.SendMessage("OnEnable");
+            InvokeLifecycle(second, "Awake");
+            InvokeLifecycle(second, "OnEnable");
             Assert.AreSame(second, PhoneMessageUI.Instance);
             Assert.IsTrue(second.EnsureInitialized());
+        }
+
+        private static void InvokeLifecycle(object target, string methodName)
+        {
+            MethodInfo method = target.GetType().GetMethod(methodName,
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(method, $"No se encontró {methodName} en {target.GetType().Name}.");
+            method.Invoke(target, null);
         }
 
         [Test]
@@ -183,6 +194,28 @@ namespace VillaDelChef.Core.Editor.Tests
             for (int i = 10; i < 40; i++) mastery.RecordSuccessfulServing("rec_test", "order_" + i);
             chapter.RefreshMasteryCountFromCanonical(false);
             Assert.AreEqual(1, chapter.recetasMaestria5Estrellas);
+        }
+
+        [Test]
+        public void RecipeMastery_DuplicateSaveRowsCollapseConservatively()
+        {
+            var mastery = new GameObject("MasteryDuplicateSave").AddComponent<RecipeMasteryManager>();
+            var save = new SaveData
+            {
+                recipeMastery = new List<RecipeMasteryEntry>
+                {
+                    new RecipeMasteryEntry { recipeID = "rec_test", successfulServings = 40, masteryStars = 5 },
+                    new RecipeMasteryEntry { recipeID = "rec_test", successfulServings = 1, masteryStars = 1 },
+                    new RecipeMasteryEntry { recipeID = "rec_other", successfulServings = 8, masteryStars = 2 }
+                }
+            };
+
+            mastery.LoadFromSaveData(save);
+
+            Assert.AreEqual(2, mastery.GetAllRecords().Count, "Una receta debe ocupar una sola fila canónica.");
+            Assert.AreEqual(40, mastery.GetServings("rec_test"), "No se debe perder el mayor progreso válido.");
+            Assert.AreEqual(5, mastery.GetStars("rec_test"));
+            Assert.AreEqual(1, mastery.GetMasteredRecipesCount());
         }
 
         [Test]
@@ -232,6 +265,25 @@ namespace VillaDelChef.Core.Editor.Tests
             {
                 UObject.DestroyImmediate(ingredient);
             }
+        }
+
+        [Test]
+        public void InventoryTruth_LegacyAliasesResolveCanonicalStock()
+        {
+            var inventory = new GameObject("InventoryLegacyAliases").AddComponent<InventoryManager>();
+
+            Assert.IsTrue(inventory.AddItem("ing_meat", 2));
+            Assert.IsTrue(inventory.AddItem("ing_carne_vacuno", 3));
+            Assert.AreEqual(5, inventory.GetItemCountNormalized("ing_meat"));
+            Assert.AreEqual(5, inventory.GetItemCountNormalized("ing_carne_vacuno"));
+            Assert.AreEqual(1, inventory.GetAllItems().Count, "Meat/vacuno no deben crear stocks paralelos.");
+
+            Assert.IsTrue(inventory.AddItem("ing_bread", 2));
+            Assert.AreEqual(2, inventory.GetItemCountNormalized("ing_pan"));
+            Assert.IsTrue(inventory.AddItem("ing_potato", 4));
+            Assert.AreEqual(4, inventory.GetItemCountNormalized("ing_papa"));
+            Assert.IsTrue(inventory.AddItem("ing_vienesa", 6));
+            Assert.AreEqual(6, inventory.GetItemCountNormalized("viena"));
         }
 
         [TestCase("vdc_story_001", "I")]

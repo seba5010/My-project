@@ -7,8 +7,8 @@ Base: testeo manual de 18 páginas, log Unity adjunto y auditoría de main en co
 - [x] WorldClockManager: duración predeterminada día 20 minutos reales (5/6 s por minuto de juego). Mantener migración legacy existente; revisar otros consumidores de día de 900s.
 - [x] Arreglar verdaderamente el pipeline de mensajes, no sólo evitar NRE: mensajes generados, persistidos, visibles y clicables.
 - [ ] Character pooling: ObjectPoolManager avisa que no existe prefab Customers. Registrar prefab/prewarm o deshabilitar intento hasta prefab real.
-- [ ] Chapter09 inventario: IDs ing_carne_vacuno, ing_potato, ing_vienesa, ing_bread, ing_meat, etc. Verificar centralización de IDs y consumir sólo al confirmar.
-- [ ] Chapter05_MemoriaServicios: CheckMaestria5Estrella incrementa por CADA plato, no cuando se llega a 5 estrellas; vincular a RecipeMasteryManager.GetStars y evento de upgrade, deduplicando recipeID. Auditar save previo antes de corregir contadores.
+- [x] Chapter09 inventario: IDs ing_carne_vacuno, ing_potato, ing_vienesa, ing_bread, ing_meat, etc. Verificar centralización de IDs y consumir sólo al confirmar.
+- [x] Chapter05_MemoriaServicios: CheckMaestria5Estrella incrementa por CADA plato, no cuando se llega a 5 estrellas; vincular a RecipeMasteryManager.GetStars y evento de upgrade, deduplicando recipeID. Auditar save previo antes de corregir contadores.
 - [ ] Verificar error de cleanup al cerrar escena: SaveManager residual.
 
 ## P1 — Interfaz y UX obligatoria
@@ -72,3 +72,15 @@ No se ha ejecutado Unity dentro de esta auditoría: commits en esta rama requier
 - Resultado: **6/6 PASS**, incluyendo medianoche, persistencia, campos legacy y duración exacta.
 - Evidencia: `.gravitas/sessions/qa-integral-20261027/clock-p0-final.log`.
 - Commit relacionado: commit del módulo `test(clock)` en esta rama.
+
+### QA-P0-MASTERY-INV-001 — Maestría e inventario canónicos
+
+- Estado final: **CORREGIDO**.
+- Archivos: `RecipeMasteryManager.cs`, `InventoryManager.cs`, `Chapter09_InventoryIngredientes.cs`, `CrossAuditWave1EditModeTests.cs`.
+- Causa: las filas duplicadas de maestría en saves antiguos dependían del orden de carga; además, IDs equivalentes (`ing_meat`/`ing_carne_vacuno`, `ing_bread`/`ing_pan`, `ing_potato`/`ing_papa`) podían mantener stocks paralelos. El capítulo 09 tampoco reconocía `bread` como ingrediente crítico.
+- Solución: deduplicación conservadora por receta usando el mayor progreso real observado; estrellas siempre recalculadas desde servicios; claves normalizadas para transacciones sin reescribir IDs persistidos; conjunto crítico alineado con las claves canónicas.
+- Compatibilidad: no cambia `SaveData`, no renombra assets ni claves guardadas y no suma filas duplicadas que pudieran otorgar progreso indebido.
+- Prueba: Unity 6000.6.2f1, suite EditMode `CrossAuditWave1EditModeTests`.
+- Resultado: **25/25 PASS**, 0 fallos, 0 omitidos; sin errores C#, `NullReferenceException`, `MissingReferenceException` ni assertions del motor.
+- Evidencia: `.gravitas/sessions/qa-integral-20261027/mastery-inventory-final.xml` y `mastery-inventory-final.log`.
+- Commit relacionado: commit del módulo `fix(progression)` en esta rama.

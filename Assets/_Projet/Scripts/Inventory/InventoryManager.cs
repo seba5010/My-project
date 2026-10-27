@@ -90,8 +90,24 @@ namespace VillaDelChef.Inventory
             else if (normalized.StartsWith("ingredient_")) normalized = normalized.Substring(11);
             else if (normalized.StartsWith("ing_")) normalized = normalized.Substring(4);
 
-            // Alias legado utilizado por los capitulos iniciales.
-            if (normalized == "viena") normalized = "vienesa";
+            // Alias legacy/cross-system. The returned value is a comparison key,
+            // never a persisted identifier, so old save IDs remain intact.
+            switch (normalized)
+            {
+                case "viena":
+                    normalized = "vienesa";
+                    break;
+                case "pan":
+                    normalized = "bread";
+                    break;
+                case "papa":
+                    normalized = "potato";
+                    break;
+                case "carne_vacuno":
+                case "vacuno":
+                    normalized = "meat";
+                    break;
+            }
             return normalized;
         }
 
