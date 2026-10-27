@@ -191,7 +191,7 @@ def write_hq_readme(entries: list[dict], generated_at: str) -> None:
         "",
         "## Contenido",
         "",
-        f"- **{len(entries)} personajes**.",
+        f"- **{len(entries)} personajes** (elenco + comerciantes).",
         "- **1024 / 512 px** por icono.",
         "- `square/`: PNG cuadrado con fondo transparente.",
         "- `circle/`: PNG circular con esquinas transparentes.",
@@ -210,6 +210,7 @@ def write_hq_readme(entries: list[dict], generated_at: str) -> None:
         "## Metodo",
         "",
         "- Recorte de cabeza + hombros identico al pack principal.",
+        f"- Fuente elenco: `{base.relative(base.FRAMES_ROOT)}`; comerciantes: `{base.relative(base.NPC_SOURCE_ROOT)}`.",
         "- Escalado Lanczos con alpha premultiplicado para evitar halos oscuros.",
         "- Unsharp mask sutil sobre el master 1024: radio 1.5, 150%, umbral 1.",
         "- El 512 se deriva del master 1024 con Lanczos.",
@@ -257,13 +258,9 @@ def main() -> int:
     if not base.FRAMES_ROOT.exists():
         raise SystemExit(f"No existe la carpeta de frames: {base.FRAMES_ROOT}")
 
-    characters = sorted(
-        path.name
-        for path in base.FRAMES_ROOT.iterdir()
-        if path.is_dir() and any(path.glob("*.png"))
-    )
-    if not characters:
-        raise SystemExit("No se encontraron personajes con frames PNG.")
+    sources = list(base.iter_character_sources())
+    if not sources:
+        raise SystemExit("No se encontraron personajes con frames PNG ni comerciantes.")
 
     for shape in HQ_SHAPES:
         for size in HQ_SIZES:
@@ -274,9 +271,7 @@ def main() -> int:
     entries: list[dict] = []
     errors: list[str] = []
 
-    for character_id in characters:
-        frame_name = base.FRAME_OVERRIDES.get(character_id, "000")
-        frame_path = base.FRAMES_ROOT / character_id / f"{frame_name}.png"
+    for character_id, frame_name, frame_path in sources:
         if not frame_path.exists():
             errors.append(f"{character_id}: falta {base.relative(frame_path)}")
             continue
@@ -322,6 +317,7 @@ def main() -> int:
         "generated_at": generated_at,
         "generator": "Tools/CharacterIcons/generate_character_icons_hq.py",
         "source_root": base.relative(base.FRAMES_ROOT),
+        "extra_source_root": base.relative(base.NPC_SOURCE_ROOT),
         "output_root": base.relative(HQ_ROOT),
         "character_count": len(entries),
         "sizes": list(HQ_SIZES),

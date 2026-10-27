@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-10-27T19:46:43+00:00",
+  "generated_at": "2026-10-27T21:42:53+00:00",
   "generator": "Tools/CharacterIcons/generate_character_icons_hq.py",
   "source_root": "Assets/_Projet/Generated/CharacterFramesV2",
+  "extra_source_root": "Assets/_Projet/Art/Characters/NPC",
   "output_root": "Assets/_Projet/Generated/CharacterIcons/hq",
-  "character_count": 29,
+  "character_count": 36,
   "sizes": [
     1024,
     512
@@ -1279,6 +1280,307 @@
         "circle_bg": {
           "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/zack.png",
           "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/zack.png"
+        }
+      }
+    },
+    {
+      "id": "amelia",
+      "display_name": "Amelia",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_amelia.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          28,
+          14,
+          88,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/amelia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/amelia.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/amelia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/amelia.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/amelia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/amelia.png"
+        }
+      }
+    },
+    {
+      "id": "bruno",
+      "display_name": "Bruno",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_bruno.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          28,
+          14,
+          87,
+          132
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          21,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/bruno.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/bruno.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/bruno.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/bruno.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/bruno.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/bruno.png"
+        }
+      }
+    },
+    {
+      "id": "elena",
+      "display_name": "Elena",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_elena.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          19,
+          14,
+          96,
+          132
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          19,
+          14,
+          77,
+          77
+        ],
+        "padding_px": 6,
+        "canvas_side": 89,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/elena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/elena.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/elena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/elena.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/elena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/elena.png"
+        }
+      }
+    },
+    {
+      "id": "lucas",
+      "display_name": "Lucas",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_lucas.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          35,
+          14,
+          81,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/lucas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/lucas.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/lucas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/lucas.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/lucas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/lucas.png"
+        }
+      }
+    },
+    {
+      "id": "marina",
+      "display_name": "Marina",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_marina.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          28,
+          14,
+          88,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/marina.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/marina.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/marina.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/marina.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/marina.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/marina.png"
+        }
+      }
+    },
+    {
+      "id": "sofia",
+      "display_name": "\"Sofía\"",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_sofia.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          25,
+          14,
+          91,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/sofia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/sofia.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/sofia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/sofia.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/sofia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/sofia.png"
+        }
+      }
+    },
+    {
+      "id": "tomas",
+      "display_name": "\"Tomás\"",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_tomas.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          34,
+          14,
+          82,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/tomas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/tomas.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/tomas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/tomas.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/tomas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/tomas.png"
         }
       }
     }

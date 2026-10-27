@@ -1,12 +1,12 @@
 # Iconos de personajes para chat - version HQ
 
-Generado: `2026-10-27T19:46:43+00:00`
+Generado: `2026-10-27T21:42:53+00:00`
 
 Version de alta resolucion y suavizada de los iconos. Parte del mismo recorte nativo que el pack principal, sin modificar ningun PNG, `.meta`, `CharacterSO` ni `NPCSO` original.
 
 ## Contenido
 
-- **29 personajes**.
+- **36 personajes** (elenco + comerciantes).
 - **1024 / 512 px** por icono.
 - `square/`: PNG cuadrado con fondo transparente.
 - `circle/`: PNG circular con esquinas transparentes.
@@ -25,6 +25,7 @@ Version de alta resolucion y suavizada de los iconos. Parte del mismo recorte na
 ## Metodo
 
 - Recorte de cabeza + hombros identico al pack principal.
+- Fuente elenco: `Assets/_Projet/Generated/CharacterFramesV2`; comerciantes: `Assets/_Projet/Art/Characters/NPC`.
 - Escalado Lanczos con alpha premultiplicado para evitar halos oscuros.
 - Unsharp mask sutil sobre el master 1024: radio 1.5, 150%, umbral 1.
 - El 512 se deriva del master 1024 con Lanczos.
@@ -74,3 +75,10 @@ python Tools/CharacterIcons/generate_character_icons_hq.py
 | Sebas | `sebas` | `000.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/sebas.png` |
 | Tori | `tori` | `000.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/tori.png` |
 | Zack | `zack` | `024.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/zack.png` |
+| Amelia | `amelia` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/amelia.png` |
+| Bruno | `bruno` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/bruno.png` |
+| Elena | `elena` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/elena.png` |
+| Lucas | `lucas` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/lucas.png` |
+| Marina | `marina` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/marina.png` |
+| "Sofía" | `sofia` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/sofia.png` |
+| "Tomás" | `tomas` | `npc.png` | `Assets/_Projet/Generated/CharacterIcons/hq/square/1024/tomas.png` |

@@ -27,12 +27,18 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 FRAMES_ROOT = PROJECT_ROOT / "Assets/_Projet/Generated/CharacterFramesV2"
 CHARACTERS_ROOT = PROJECT_ROOT / "Assets/_Projet/Resources/Characters"
+NPC_SOURCE_ROOT = PROJECT_ROOT / "Assets/_Projet/Art/Characters/NPC"
 OUTPUT_ROOT = PROJECT_ROOT / "Assets/_Projet/Generated/CharacterIcons"
 
 # Zack no mira al frente en el frame 000; 024 es su idle frontal neutral.
 FRAME_OVERRIDES = {
     "zack": "024",
 }
+
+# Los comerciantes no tienen frames en CharacterFramesV2. Se recortan desde
+# su sprite de mundo (mismo lienzo 116x140) para que el telefono y los
+# dialogos usen el mismo lenguaje visual que el elenco.
+EXTRA_CHARACTER_IDS = ("amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas")
 
 SIZES = (512, 256, 128)
 BUST_FRACTION = 0.62          # parte superior del cuerpo que entra en el icono
@@ -59,9 +65,32 @@ def read_display_name(character_id: str) -> str:
         match = re.search(r"^  displayName: (.*)$", text, re.MULTILINE)
         if match:
             value = match.group(1).strip()
+            # Unity/YAML serializa algunos acentos como \xED, \xE1, etc.
+            value = re.sub(
+                r"\\x([0-9A-Fa-f]{2})",
+                lambda m: chr(int(m.group(1), 16)),
+                value,
+            )
             if value:
                 return value
     return character_id.replace("_", " ").title()
+
+
+def iter_character_sources():
+    """Itera elenco (frames) y comerciantes (sprites de mundo)."""
+    seen: set[str] = set()
+    for path in sorted(FRAMES_ROOT.iterdir()):
+        if not path.is_dir() or not any(path.glob("*.png")):
+            continue
+        character_id = path.name
+        frame_name = FRAME_OVERRIDES.get(character_id, "000")
+        seen.add(character_id)
+        yield character_id, frame_name, path / f"{frame_name}.png"
+
+    for character_id in EXTRA_CHARACTER_IDS:
+        if character_id in seen:
+            continue
+        yield character_id, "npc", NPC_SOURCE_ROOT / f"npc_{character_id}.png"
 
 
 def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -213,7 +242,7 @@ def write_readme(entries: list[dict], generated_at: str) -> None:
         "",
         "## Contenido",
         "",
-        f"- **{len(entries)} personajes**.",
+        f"- **{len(entries)} personajes** (elenco + comerciantes).",
         "- **512 / 256 / 128 px** por icono.",
         "- `square/`: PNG cuadrado con fondo transparente.",
         "- `circle/`: PNG circular con esquinas transparentes.",
@@ -232,7 +261,8 @@ def write_readme(entries: list[dict], generated_at: str) -> None:
         "",
         "## Notas técnicas",
         "",
-        f"- Fuente: `{relative(FRAMES_ROOT)}/<id>/<frame>.png`.",
+        f"- Fuente elenco: `{relative(FRAMES_ROOT)}/<id>/<frame>.png`.",
+        f"- Fuente comerciantes: `{relative(NPC_SOURCE_ROOT)}/npc_<id>.png`.",
         f"- Recorte: parte superior del cuerpo (`{BUST_FRACTION:.0%}`) con "
         f"`{PADDING_FRACTION:.0%}` de margen transparente.",
         "- Centrado horizontal sobre la cabeza, no sobre el cuerpo completo.",
@@ -282,13 +312,9 @@ def main() -> int:
     if not FRAMES_ROOT.exists():
         raise SystemExit(f"No existe la carpeta de frames: {FRAMES_ROOT}")
 
-    characters = sorted(
-        path.name
-        for path in FRAMES_ROOT.iterdir()
-        if path.is_dir() and any(path.glob("*.png"))
-    )
-    if not characters:
-        raise SystemExit("No se encontraron personajes con frames PNG.")
+    sources = list(iter_character_sources())
+    if not sources:
+        raise SystemExit("No se encontraron personajes con frames PNG ni comerciantes.")
 
     for shape in SHAPES:
         for size in SIZES:
@@ -298,9 +324,7 @@ def main() -> int:
     entries: list[dict] = []
     errors: list[str] = []
 
-    for character_id in characters:
-        frame_name = FRAME_OVERRIDES.get(character_id, "000")
-        frame_path = FRAMES_ROOT / character_id / f"{frame_name}.png"
+    for character_id, frame_name, frame_path in sources:
         if not frame_path.exists():
             errors.append(f"{character_id}: falta {relative(frame_path)}")
             continue
@@ -350,6 +374,7 @@ def main() -> int:
         "generated_at": generated_at,
         "generator": "Tools/CharacterIcons/generate_character_icons.py",
         "source_root": relative(FRAMES_ROOT),
+        "extra_source_root": relative(NPC_SOURCE_ROOT),
         "output_root": relative(OUTPUT_ROOT),
         "character_count": len(entries),
         "sizes": list(SIZES),
