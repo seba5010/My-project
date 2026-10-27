@@ -29,11 +29,15 @@ namespace VillaDelChef.Managers
 
         private void Awake()
         {
-            if (Instance == null)
+            // Usar el campo privado: el getter de Instance hace FindAnyObjectByType
+            // y puede asignar este mismo componente antes de que Awake se ejecute.
+            // Eso hacía que el manager se considerara duplicado y destruyera
+            // el GameObject compartido "--- GAME SYSTEMS ---".
+            if (_instance == null)
             {
-                Instance = this;
+                _instance = this;
             }
-            else
+            else if (_instance != this)
             {
                 Destroy(gameObject);
             }
@@ -52,7 +56,7 @@ namespace VillaDelChef.Managers
         private void OnDestroy()
         {
             GameEvents.OnLevelUp -= OnPlayerLevelUp;
-            if (Instance == this) Instance = null;
+            if (_instance == this) _instance = null;
         }
 
         private void LoadUnlockedRecipes()

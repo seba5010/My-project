@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
+using VillaDelChef.Phone;
 
 namespace VillaDelChef.Phone.MusicProviders
 {
@@ -40,90 +41,87 @@ namespace VillaDelChef.Phone.MusicProviders
         };
 
         public bool CanPlay(VillaMusicTrack track) => track != null && track.provider == Id &&
-            track.availability == MusicAvailability.Streamable && !string.IsNullOrWhiteSpace(track.id);
+            MusicRightsPolicy.CanPlay(track);
 
         public string GetAttributionUrl(VillaMusicTrack track) => track != null ? track.creditUrl : string.Empty;
 
         public IEnumerator Search(MusicSearchRequest request, Action<MusicProviderResult> completed)
         {
             var output = new MusicProviderResult();
+            if (!RadioElquiFederatedProviders.CanQueryApi(Id))
+            {
+                output.message = "Audius: " + RadioElquiFederatedProviders.ApiStatusLabel(Id);
+                completed(output);
+                yield break;
+            }
+
             string url = "https://api.audius.co/v1/tracks/search?query=" +
                          UnityWebRequest.EscapeURL(request.query) + "&limit=35&sort_method=relevant";
-            const int attempts = 2;
-            for (int attempt = 0; attempt < attempts; attempt++)
+            using (var web = UnityWebRequest.Get(url))
             {
-                if (request.IsCancelled) yield break;
-                using (var web = UnityWebRequest.Get(url))
+                web.timeout = 15;
+                string key = apiKey != null ? apiKey() : string.Empty;
+                if (!string.IsNullOrWhiteSpace(key)) web.SetRequestHeader("x-api-key", key);
+
+                UnityWebRequestAsyncOperation operation = web.SendWebRequest();
+                while (!operation.isDone)
                 {
-                    web.timeout = 15;
-                    string key = apiKey != null ? apiKey() : string.Empty;
-                    if (!string.IsNullOrWhiteSpace(key)) web.SetRequestHeader("x-api-key", key);
-                    UnityWebRequestAsyncOperation operation = web.SendWebRequest();
-                    while (!operation.isDone)
-                    {
-                        if (request.IsCancelled) { web.Abort(); yield break; }
-                        yield return null;
-                    }
-
-                    if (web.result == UnityWebRequest.Result.Success)
-                    {
-                        AudiusSearchResponse parsed = null;
-                        try { parsed = JsonUtility.FromJson<AudiusSearchResponse>(web.downloadHandler.text); }
-                        catch (Exception exception)
-                        {
-                            Debug.LogWarning("[RadioElqui] Respuesta Audius invalida: " + exception.Message);
-                        }
-
-                        int received = parsed != null && parsed.data != null ? parsed.data.Length : 0;
-                        if (parsed != null && parsed.data != null)
-                        {
-                            foreach (AudiusSearchTrack item in parsed.data)
-                            {
-                                if (item == null || string.IsNullOrWhiteSpace(item.id)) continue;
-                                int score = MusicTrackMatcher.Score(request.query, item.title,
-                                    item.user != null ? item.user.name : string.Empty, item.genre);
-                                if (score <= 0) continue;
-                                string credit = AudiusCredit(item.permalink);
-                                output.tracks.Add(new VillaMusicTrack
-                                {
-                                    id = item.id,
-                                    title = string.IsNullOrWhiteSpace(item.title) ? "Sin titulo" : item.title,
-                                    artist = item.user != null && !string.IsNullOrWhiteSpace(item.user.name)
-                                        ? item.user.name : "Artista sin identificar",
-                                    genre = string.IsNullOrWhiteSpace(item.genre) ? "Desconocido" : item.genre,
-                                    provider = Id,
-                                    sourceLabel = DisplayName,
-                                    creditUrl = credit,
-                                    availability = item.is_streamable ? MusicAvailability.Streamable : MusicAvailability.Unavailable
-                                });
-                            }
-                        }
-
-                        output.succeeded = true;
-                        output.message = output.tracks.Count > 0
-                            ? "Audius: " + output.tracks.Count + " coincidencias relevantes."
-                            : "Audius no encontro una coincidencia clara (" + received + " resultados revisados).";
-                        completed(output);
-                        yield break;
-                    }
-
-                    bool transient = web.responseCode == 0 || web.responseCode == 429 || web.responseCode >= 500;
-                    if (!transient || attempt + 1 >= attempts)
-                    {
-                        output.message = web.responseCode == 429
-                            ? "Audius limita temporalmente las consultas."
-                            : "Audius no respondio (HTTP " + web.responseCode + ").";
-                        completed(output);
-                        yield break;
-                    }
-                }
-
-                float until = Time.realtimeSinceStartup + 0.6f * (attempt + 1);
-                while (Time.realtimeSinceStartup < until)
-                {
-                    if (request.IsCancelled) yield break;
+                    if (request.IsCancelled) { web.Abort(); yield break; }
                     yield return null;
                 }
+                if (request.IsCancelled) yield break;
+
+                if (web.result != UnityWebRequest.Result.Success || web.responseCode >= 400)
+                {
+                    RadioElquiFederatedProviders.HideFailedApi(Id, web.responseCode);
+                    output.message = web.responseCode == 429
+                        ? "Audius: límite temporal de consultas."
+                        : "Audius: no disponible (HTTP " + web.responseCode + ").";
+                    Debug.LogWarning("[RadioElquiV5] Audius HTTP " + web.responseCode + ": " + web.error);
+                    completed(output);
+                    yield break;
+                }
+
+                AudiusSearchResponse parsed = null;
+                try { parsed = JsonUtility.FromJson<AudiusSearchResponse>(web.downloadHandler.text); }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning("[RadioElquiV5] Audius JSON: " + exception.Message);
+                }
+                if (parsed == null || parsed.data == null)
+                {
+                    RadioElquiFederatedProviders.HideFailedApi(Id, 0);
+                    output.message = "Audius: respuesta no válida.";
+                    completed(output);
+                    yield break;
+                }
+
+                int received = parsed.data.Length;
+                foreach (AudiusSearchTrack item in parsed.data)
+                {
+                    if (item == null || string.IsNullOrWhiteSpace(item.id) || !item.is_streamable) continue;
+                    // La busqueda de Audius ya ordena por relevancia; se conservan sus resultados
+                    // aunque la palabra buscada aparezca en genero o etiquetas y no en el titulo.
+                    output.tracks.Add(new VillaMusicTrack
+                    {
+                        id = item.id,
+                        title = string.IsNullOrWhiteSpace(item.title) ? "Sin título" : item.title,
+                        artist = item.user != null && !string.IsNullOrWhiteSpace(item.user.name)
+                            ? item.user.name : "Artista sin identificar",
+                        genre = string.IsNullOrWhiteSpace(item.genre) ? "Desconocido" : item.genre,
+                        provider = Id,
+                        sourceLabel = DisplayName,
+                        creditUrl = AudiusCredit(item.permalink),
+                        availability = MusicAvailability.Streamable
+                    });
+                }
+
+                RadioElquiFederatedProviders.MarkApiSuccess(Id);
+                output.succeeded = true;
+                output.message = output.tracks.Count > 0
+                    ? "Audius: " + output.tracks.Count + " coincidencias relevantes."
+                    : "Audius: sin coincidencias claras (" + received + " revisadas).";
+                completed(output);
             }
         }
 

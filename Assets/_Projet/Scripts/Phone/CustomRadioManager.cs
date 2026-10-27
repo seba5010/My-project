@@ -252,7 +252,7 @@ namespace VillaDelChef.Phone
             StartLoad(playlist[index]);
         }
 
-        /// <summary>Entrada unica de la Radio Elqui para archivos locales y Audius.</summary>
+        /// <summary>Entrada unica de la Radio Elqui para archivos locales, Audius, ccMixter y Openverse.</summary>
         public void PlayUnifiedTrack(VillaMusicTrack music)
         {
             if (music == null) return;
@@ -261,14 +261,34 @@ namespace VillaDelChef.Phone
                 OnPlaybackError?.Invoke("La fuente no autoriza audio reproducible para esta pista");
                 return;
             }
+            if (RadioElquiFederatedProviders.IsTrackHidden(music))
+            {
+                OnPlaybackError?.Invoke("La pista esta oculta temporalmente por un fallo anterior");
+                return;
+            }
+
             AudioType type = AudioType.UNKNOWN;
             string path = music.localPath;
             string audiusId = null;
+            string sourceUrl = null;
             if (music.provider == "audius")
             {
                 if (string.IsNullOrEmpty(music.id)) return;
                 type = AudioType.MPEG;
                 audiusId = music.id;
+            }
+            else if (music.provider == "ccmixter" || music.provider == "openverse")
+            {
+                if (!RadioElquiFederatedProviders.HasValidStream(music))
+                {
+                    OnPlaybackError?.Invoke("La fuente remota no tiene un audio HTTPS autorizado");
+                    return;
+                }
+                string mime = RadioElquiFederatedProviders.GetSupportedAudioType(music.mediaType, music.streamUrl);
+                type = mime == "audio/mpeg" ? AudioType.MPEG :
+                       mime == "audio/ogg" ? AudioType.OGGVORBIS :
+                       mime == "audio/wav" ? AudioType.WAV : AudioType.UNKNOWN;
+                sourceUrl = music.streamUrl;
             }
             else if (music.provider == "local" && !string.IsNullOrEmpty(path))
             {
@@ -287,7 +307,14 @@ namespace VillaDelChef.Phone
             unifiedPlayback = true;
             unifiedTitle = music.title;
             currentTrackIndex = -1;
-            StartLoad(new LocalTrack { title = music.title, filePath = path, audiusId = audiusId, audioType = type });
+            StartLoad(new LocalTrack
+            {
+                title = music.title,
+                filePath = path,
+                audiusId = audiusId,
+                sourceUrl = sourceUrl,
+                audioType = type
+            });
         }
 
         private void StartLoad(LocalTrack track)
@@ -311,10 +338,14 @@ namespace VillaDelChef.Phone
 
         private IEnumerator LoadAndPlayRoutine(LocalTrack track, int generation)
         {
-            string url;
             bool isAudius = !string.IsNullOrEmpty(track.audiusId);
+            bool isRemoteFile = !string.IsNullOrEmpty(track.sourceUrl) &&
+                                track.sourceUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+            string url;
             if (isAudius)
                 url = "https://api.audius.co/v1/tracks/" + UnityWebRequest.EscapeURL(track.audiusId) + "/stream";
+            else if (isRemoteFile)
+                url = track.sourceUrl;
             else if (!string.IsNullOrEmpty(track.filePath) && File.Exists(track.filePath))
                 url = new UriBuilder(Uri.UriSchemeFile, "", -1, Path.GetFullPath(track.filePath)).Uri.AbsoluteUri;
             else
@@ -327,56 +358,100 @@ namespace VillaDelChef.Phone
 
             AudioClip clip = null;
             string loadError = null;
-            string temporaryAudiusFile = null;
+            bool remote = isAudius || isRemoteFile;
+            string temporaryFile = null;
 
-            if (isAudius)
+            if (remote)
             {
-                // Algunos creator nodes entregan audio/mpeg por chunks y sin Content-Length.
-                // GetAudioClip puede quedar pendiente en ese caso; primero terminamos una
-                // descarga binaria a cache y luego decodificamos el archivo local.
-                temporaryAudiusFile = Path.Combine(Application.temporaryCachePath,
-                    "radio_elqui_" + generation + "_" + Guid.NewGuid().ToString("N") + ".mp3");
+                // Se descarga a memoria y se escribe un archivo temporal. DownloadHandlerFile
+                // y DownloadHandlerAudioClip fallaron al escribir el stream de Audius en este
+                // entorno; el buffer permite validar la firma antes de decodificar.
+                string extension = isAudius ? ".mp3" : AudioExtension(track.audioType);
+                temporaryFile = Path.Combine(Application.temporaryCachePath,
+                    "radio_elqui_" + generation + "_" + Guid.NewGuid().ToString("N") + extension);
                 using (UnityWebRequest download = UnityWebRequest.Get(url))
                 {
-                    download.downloadHandler = new DownloadHandlerFile(temporaryAudiusFile)
-                    {
-                        removeFileOnAbort = true
-                    };
                     activeWebRequest = download;
                     download.timeout = 30;
-                    yield return download.SendWebRequest();
+                    // ccMixter bloquea descargas directas sin Referer de su propio sitio.
+                    if (isRemoteFile && RadioElquiFederatedProviders.IsCcMixterHost(track.sourceUrl))
+                        download.SetRequestHeader("Referer", "https://ccmixter.org/");
+                    UnityWebRequestAsyncOperation downloadOperation = download.SendWebRequest();
+                    float downloadDeadline = Time.realtimeSinceStartup + 30f;
+                    while (!downloadOperation.isDone && Time.realtimeSinceStartup < downloadDeadline)
+                        yield return null;
+                    if (!downloadOperation.isDone)
+                    {
+                        download.Abort();
+                        loadError = "Tiempo de espera agotado";
+                    }
                     if (generation != playbackGeneration)
                     {
-                        DeleteTemporaryAudio(temporaryAudiusFile);
+                        activeWebRequest = null;
+                        DeleteTemporaryAudio(temporaryFile);
                         yield break;
                     }
-                    if (download.result != UnityWebRequest.Result.Success)
-                        loadError = download.error;
+
+                    if (download.result != UnityWebRequest.Result.Success || download.responseCode >= 400)
+                    {
+                        if (loadError == null)
+                            loadError = string.IsNullOrEmpty(download.error)
+                                ? "HTTP " + download.responseCode : download.error;
+                    }
+                    else
+                    {
+                        string contentType = download.GetResponseHeader("Content-Type") ?? string.Empty;
+                        byte[] payload = download.downloadHandler != null ? download.downloadHandler.data : null;
+                        if (contentType.IndexOf("html", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            contentType.StartsWith("text/", StringComparison.OrdinalIgnoreCase))
+                            loadError = "La respuesta no es un archivo de audio";
+                        else if (payload == null || payload.Length <= 0)
+                            loadError = "El archivo de audio llego vacio";
+                        else if (!RadioElquiFederatedProviders.HasAudioSignature(payload, AudioMime(track.audioType)))
+                            loadError = "La respuesta no tiene una firma de audio compatible";
+                        else
+                        {
+                            try { File.WriteAllBytes(temporaryFile, payload); }
+                            catch (Exception exception)
+                            {
+                                loadError = "No se pudo guardar el audio temporal: " + exception.Message;
+                            }
+                        }
+                    }
                 }
 
                 if (loadError == null)
                 {
                     string localUrl = new UriBuilder(Uri.UriSchemeFile, "", -1,
-                        Path.GetFullPath(temporaryAudiusFile)).Uri.AbsoluteUri;
-                    using (UnityWebRequest decode = UnityWebRequestMultimedia.GetAudioClip(localUrl, AudioType.MPEG))
+                        Path.GetFullPath(temporaryFile)).Uri.AbsoluteUri;
+                    using (UnityWebRequest decode = UnityWebRequestMultimedia.GetAudioClip(localUrl, track.audioType))
                     {
                         activeWebRequest = decode;
                         if (decode.downloadHandler is DownloadHandlerAudioClip handler)
                             handler.streamAudio = false;
                         decode.timeout = 30;
-                        yield return decode.SendWebRequest();
+                        UnityWebRequestAsyncOperation decodeOperation = decode.SendWebRequest();
+                        float decodeDeadline = Time.realtimeSinceStartup + 30f;
+                        while (!decodeOperation.isDone && Time.realtimeSinceStartup < decodeDeadline)
+                            yield return null;
+                        if (!decodeOperation.isDone)
+                        {
+                            decode.Abort();
+                            loadError = "Tiempo de espera agotado";
+                        }
                         if (generation != playbackGeneration)
                         {
-                            DeleteTemporaryAudio(temporaryAudiusFile);
+                            activeWebRequest = null;
+                            DeleteTemporaryAudio(temporaryFile);
                             yield break;
                         }
                         if (decode.result == UnityWebRequest.Result.Success)
                             clip = DownloadHandlerAudioClip.GetContent(decode);
-                        else
+                        else if (loadError == null)
                             loadError = decode.error;
                     }
                 }
-                DeleteTemporaryAudio(temporaryAudiusFile);
+                DeleteTemporaryAudio(temporaryFile);
             }
             else
             {
@@ -387,7 +462,11 @@ namespace VillaDelChef.Phone
                         audioHandler.streamAudio = true;
                     uwr.timeout = 30;
                     yield return uwr.SendWebRequest();
-                    if (generation != playbackGeneration) yield break;
+                    if (generation != playbackGeneration)
+                    {
+                        activeWebRequest = null;
+                        yield break;
+                    }
                     if (uwr.result == UnityWebRequest.Result.Success)
                         clip = DownloadHandlerAudioClip.GetContent(uwr);
                     else
@@ -428,6 +507,22 @@ namespace VillaDelChef.Phone
                     : "Pista no disponible o formato no compatible");
             }
             activeLoadRoutine = null;
+        }
+
+        private static string AudioExtension(AudioType type)
+        {
+            if (type == AudioType.MPEG) return ".mp3";
+            if (type == AudioType.OGGVORBIS) return ".ogg";
+            if (type == AudioType.WAV) return ".wav";
+            return ".audio";
+        }
+
+        private static string AudioMime(AudioType type)
+        {
+            if (type == AudioType.MPEG) return "audio/mpeg";
+            if (type == AudioType.OGGVORBIS) return "audio/ogg";
+            if (type == AudioType.WAV) return "audio/wav";
+            return string.Empty;
         }
 
         private static void DeleteTemporaryAudio(string path)

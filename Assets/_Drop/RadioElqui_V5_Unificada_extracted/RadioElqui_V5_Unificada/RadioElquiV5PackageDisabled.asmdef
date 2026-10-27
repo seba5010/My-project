@@ -1,0 +1,16 @@
+{
+    "name": "RadioElqui.V5.PackageDisabled",
+    "rootNamespace": "",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "RADIO_ELQUI_V5_PACKAGE_DISABLED"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

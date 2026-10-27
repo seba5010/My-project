@@ -286,7 +286,7 @@ namespace VillaDelChef.UI
             MusicTabButton(first, MusicPage.Cola, "Cola");
             RectTransform second = MusicRow(tabs, "MusicTabsBottom", controlHeight + 4f);
             MusicHorizontal(second, 1, 8);
-            MusicTabButton(second, MusicPage.Listas, "Playlists");
+            MusicTabButton(second, MusicPage.Listas, "Listas");
             MusicTabButton(second, MusicPage.Historial, "Historial");
         }
 
@@ -396,7 +396,7 @@ namespace VillaDelChef.UI
             var selected = musicHub.Playlists.Count > 0 ? musicHub.Playlists[musicHub.SelectedPlaylistIndex] : null;
             AddInfoText(selected == null ? "Sin playlist" : "Seleccionada: " + selected.name, 55);
             CreateButton(musicHub.ResolvingImports ? "Buscando coincidencias..." :
-                "Buscar canciones disponibles (Audius)", MusicSecondary,
+                "Buscar en Audius + ccMixter + Openverse", MusicSecondary,
                 () => musicHub.ResolveSelectedPlaylist(), 44);
             CreateButton("▶ Reproducir playlist", MusicAccent, () => musicHub.PlaySelectedPlaylist(), 45);
             if (selected != null) MusicTrackList("Canciones guardadas", selected.tracks, false, true, false);
@@ -450,8 +450,8 @@ namespace VillaDelChef.UI
             bool queueMode, bool playlistMode, bool historyMode)
         {
             float controlHeight = MusicControlHeight();
-            float trackHeight = 123f + controlHeight;
-            float visible = Mathf.Min(4, Mathf.Max(1, tracks.Count));
+            float trackHeight = 176f + controlHeight;
+            float visible = Mathf.Min(3, Mathf.Max(1, tracks.Count));
             float panelHeight = 70f + visible * (trackHeight + 7f);
             RectTransform card = AddCard("MusicList_" + title, panelHeight, CardBgLight);
             MusicVertical(card, 10, 6);
@@ -487,7 +487,8 @@ namespace VillaDelChef.UI
 
             if (tracks.Count == 0)
             {
-                MusicRowText(content, "Todavía no hay canciones. Busca otra vez.");
+                AddLabel(content, "Todavía no hay canciones. Busca otra vez.",
+                    MusicReadableFont(18), TextAnchor.MiddleCenter, MutedText, false, 48);
                 return;
             }
             for (int i = 0; i < tracks.Count; i++)
@@ -502,23 +503,38 @@ namespace VillaDelChef.UI
                     MusicInk, true, 37);
                 titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
                 string source = string.IsNullOrWhiteSpace(song.sourceLabel) ? song.provider : song.sourceLabel;
+                string availability = RadioElquiFederatedProviders.IsTrackHidden(song)
+                    ? "OCULTA TEMPORALMENTE" : MusicRightsPolicy.AvailabilityLabel(song);
+                string genre = string.IsNullOrWhiteSpace(song.genre) ? "Género no indicado" : song.genre;
                 var subtitle = AddLabel(row, song.artist + "  ·  " + source + "  ·  " +
-                    MusicRightsPolicy.AvailabilityLabel(song) + "  ·  " + song.genre,
+                    availability + "  ·  " + genre,
                     MusicReadableFont(18), TextAnchor.MiddleLeft, MutedText, false, 54);
                 subtitle.horizontalOverflow = HorizontalWrapMode.Wrap;
+
+                string license = string.IsNullOrWhiteSpace(song.licenseCode)
+                    ? "Licencia no indicada" : "Licencia " + song.licenseCode;
+                string attribution = string.IsNullOrWhiteSpace(song.attribution)
+                    ? string.Empty : "  ·  " + song.attribution;
+                var licenseLabel = AddLabel(row, license + attribution, MusicReadableFont(15),
+                    TextAnchor.MiddleLeft, MutedText, false, 54);
+                licenseLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
+                licenseLabel.verticalOverflow = VerticalWrapMode.Truncate;
+
                 var buttons = MusicRow(row, "PistaAcciones", controlHeight + 4f);
                 MusicHorizontal(buttons, 0, 5);
                 if (queueMode)
                 {
-                    if (MusicRightsPolicy.CanPlay(song))
+                    if (MusicRightsPolicy.CanPlayNow(song))
                         MusicButton(buttons, "Reproducir", 135, () => musicHub.PlayIndex(at));
+                    else if (RadioElquiFederatedProviders.IsTrackHidden(song))
+                        MusicDisabledButton(buttons, "Oculta 5 min", 135);
                     else
                         MusicDisabledButton(buttons, "No disponible", 135);
                     MusicButton(buttons, "Quitar", 110, () => musicHub.RemoveFromQueue(at), MusicSecondary);
                 }
                 else if (playlistMode)
                 {
-                    if (!MusicRightsPolicy.CanPlay(song))
+                    if (!MusicRightsPolicy.CanPlayNow(song))
                         MusicButton(buttons, "Buscar", 118, () =>
                         { musicSearchText = song.title + " " + song.artist;
                           musicPage = MusicPage.Buscar;
@@ -529,13 +545,15 @@ namespace VillaDelChef.UI
                 }
                 else
                 {
-                    if (MusicRightsPolicy.CanPlay(song))
+                    if (MusicRightsPolicy.CanPlayNow(song))
                     {
                         MusicButton(buttons, "Play", 62, () => musicHub.PlayNow(song));
                         MusicButton(buttons, "Cola", 65, () => musicHub.AddToQueue(song), MusicSecondary);
                     }
+                    else if (RadioElquiFederatedProviders.IsTrackHidden(song))
+                        MusicDisabledButton(buttons, "Oculta", 132);
                     else MusicDisabledButton(buttons, "Sin audio", 132);
-                    MusicButton(buttons, "Guardar", 99, () => musicHub.AddToSelectedPlaylist(song), MusicAccent);
+                    MusicButton(buttons, "Favoritos", 99, () => musicHub.AddToSelectedPlaylist(song), MusicAccent);
                     if (song.provider == "audius" || song.provider == "ccmixter" || song.provider == "openverse")
                         MusicButton(buttons, "Info", 63, () => OpenMusicCredits(song.creditUrl), MusicSecondary);
                 }
@@ -545,15 +563,22 @@ namespace VillaDelChef.UI
         private static void OpenMusicCredits(string url)
         {
             if (string.IsNullOrEmpty(url)) return;
-            // No abrir URLs externas arbitrarias recibidas en JSON.
+            // Solo se abren fichas de credito conocidas; nunca URLs arbitrarias del JSON.
             Uri uri;
-            if (Uri.TryCreate(url, UriKind.Absolute, out uri) &&
-                uri.Scheme == Uri.UriSchemeHttps &&
-            (uri.Host == "audius.co" || uri.Host.EndsWith(".audius.co", StringComparison.OrdinalIgnoreCase) ||
-             uri.Host == "ccmixter.com" || uri.Host.EndsWith(".ccmixter.com", StringComparison.OrdinalIgnoreCase) ||
-             uri.Host == "openverse.org" || uri.Host.EndsWith(".openverse.org", StringComparison.OrdinalIgnoreCase)))
-            label.rectTransform.anchorMin = Vector2.zero;
-            label.rectTransform.anchorMax = Vector2.one;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out uri) ||
+                uri.Scheme != Uri.UriSchemeHttps || uri.IsLoopback) return;
+
+            bool allowed = uri.Host.Equals("audius.co", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.EndsWith(".audius.co", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.Equals("ccmixter.org", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.EndsWith(".ccmixter.org", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.Equals("ccmixter.com", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.EndsWith(".ccmixter.com", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.Equals("openverse.org", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.EndsWith(".openverse.org", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.Equals("creativecommons.org", StringComparison.OrdinalIgnoreCase) ||
+                           uri.Host.EndsWith(".creativecommons.org", StringComparison.OrdinalIgnoreCase);
+            if (allowed) Application.OpenURL(uri.AbsoluteUri);
         }
     }
 }

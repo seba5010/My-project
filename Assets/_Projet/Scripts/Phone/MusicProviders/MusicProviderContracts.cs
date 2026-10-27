@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using VillaDelChef.Phone;
 
 namespace VillaDelChef.Phone.MusicProviders
 {
@@ -54,9 +55,20 @@ namespace VillaDelChef.Phone.MusicProviders
             if (track == null) return false;
             if (track.availability == MusicAvailability.LocalFile)
                 return !string.IsNullOrWhiteSpace(track.localPath) && File.Exists(track.localPath);
-            return track.availability == MusicAvailability.Streamable &&
-                   string.Equals(track.provider, "audius", StringComparison.OrdinalIgnoreCase) &&
-                   !string.IsNullOrWhiteSpace(track.id);
+            if (track.availability != MusicAvailability.Streamable) return false;
+
+            if (string.Equals(track.provider, "audius", StringComparison.OrdinalIgnoreCase))
+                return !string.IsNullOrWhiteSpace(track.id);
+            if (string.Equals(track.provider, "ccmixter", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(track.provider, "openverse", StringComparison.OrdinalIgnoreCase))
+                return RadioElquiFederatedProviders.HasValidStream(track);
+            return false;
+        }
+
+        /// <summary>Comprueba derechos y ademas que la pista no este en cuarentena por un fallo reciente.</summary>
+        public static bool CanPlayNow(VillaMusicTrack track)
+        {
+            return CanPlay(track) && !RadioElquiFederatedProviders.IsTrackHidden(track);
         }
 
         public static string AvailabilityLabel(VillaMusicTrack track)
@@ -78,6 +90,8 @@ namespace VillaDelChef.Phone.MusicProviders
                 if (track.provider == "audius") track.sourceLabel = "Audius";
                 else if (track.provider == "local") track.sourceLabel = "Biblioteca local";
                 else if (track.provider == "audiomack") track.sourceLabel = "Audiomack";
+                else if (track.provider == "ccmixter") track.sourceLabel = "ccMixter";
+                else if (track.provider == "openverse") track.sourceLabel = "Openverse";
                 else track.sourceLabel = "Lista importada";
             }
 
@@ -87,6 +101,9 @@ namespace VillaDelChef.Phone.MusicProviders
                 if (track.provider == "local" && !string.IsNullOrWhiteSpace(track.localPath))
                     track.availability = MusicAvailability.LocalFile;
                 else if (track.provider == "audius" && !string.IsNullOrWhiteSpace(track.id))
+                    track.availability = MusicAvailability.Streamable;
+                else if ((track.provider == "ccmixter" || track.provider == "openverse") &&
+                         RadioElquiFederatedProviders.HasValidStream(track))
                     track.availability = MusicAvailability.Streamable;
             }
         }
