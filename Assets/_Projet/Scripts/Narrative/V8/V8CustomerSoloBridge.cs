@@ -35,7 +35,7 @@ namespace VillaDelChef.Narrative.V8
                 EventKey = eventKey,
                 Location = "restaurant",
                 PartySize = 1,
-                RelationshipLevel = 0,
+                RelationshipLevel = V8SocialMemory.GetFamiliarity(characterId),
                 OwningSystemValidatedEvent = true,
                 AllSpeakersShareParty = false,
                 SpeakersAreNearAndVisible = true,
