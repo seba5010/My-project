@@ -303,7 +303,8 @@ namespace VillaDelChef.Managers
 
             // No consultar un pool sin plantilla: esa ruta emite una advertencia por
             // cada llegada y nunca puede producir una instancia valida.
-            if (ObjectPoolManager.Instance != null && customerPrefab != null)
+            if (ObjectPoolManager.Instance != null &&
+                ObjectPoolManager.Instance.CanSpawn("Customers", customerPrefab))
             {
                 cObj = ObjectPoolManager.Instance.Spawn("Customers", spawnPos, Quaternion.identity, customerPrefab);
             }

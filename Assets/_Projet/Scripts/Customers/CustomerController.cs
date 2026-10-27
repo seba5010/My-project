@@ -515,6 +515,7 @@ namespace VillaDelChef.Customers
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
+            orderTaken = false;
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -558,6 +559,7 @@ namespace VillaDelChef.Customers
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
+            orderTaken = false;
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
 

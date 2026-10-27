@@ -16,6 +16,7 @@ namespace VillaDelChef.Core
         private readonly Dictionary<string, GameObject> prefabTemplates = new Dictionary<string, GameObject>();
         private readonly Dictionary<string, Transform> poolContainers = new Dictionary<string, Transform>();
         private readonly Dictionary<GameObject, string> instanceToPoolKey = new Dictionary<GameObject, string>();
+        private readonly HashSet<GameObject> pooledInstances = new HashSet<GameObject>();
 
         private void Awake()
         {
@@ -28,6 +29,11 @@ namespace VillaDelChef.Core
             {
                 Destroy(gameObject);
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         /// <summary>
@@ -45,14 +51,32 @@ namespace VillaDelChef.Core
             Queue<GameObject> queue = GetOrCreateQueue(poolKey);
             Transform container = GetOrCreateContainer(poolKey);
 
-            for (int i = 0; i < initialCount; i++)
+            int missing = Mathf.Max(0, initialCount - GetAvailableCount(poolKey));
+            for (int i = 0; i < missing; i++)
             {
                 GameObject obj = Instantiate(prefab, container);
-                obj.name = $"{prefab.name}_Pooled_{i}";
+                obj.name = $"{prefab.name}_Pooled_{queue.Count + i}";
                 obj.SetActive(false);
                 instanceToPoolKey[obj] = poolKey;
+                pooledInstances.Add(obj);
                 queue.Enqueue(obj);
             }
+        }
+
+        public bool CanSpawn(string poolKey, GameObject fallbackPrefab = null)
+        {
+            if (string.IsNullOrEmpty(poolKey)) return false;
+            return GetAvailableCount(poolKey) > 0 || prefabTemplates.ContainsKey(poolKey) || fallbackPrefab != null;
+        }
+
+        public int GetAvailableCount(string poolKey)
+        {
+            if (string.IsNullOrEmpty(poolKey) || !pools.TryGetValue(poolKey, out Queue<GameObject> queue)) return 0;
+            while (queue.Count > 0 && queue.Peek() == null)
+            {
+                pooledInstances.Remove(queue.Dequeue());
+            }
+            return queue.Count;
         }
 
         /// <summary>
@@ -68,6 +92,7 @@ namespace VillaDelChef.Core
             while (queue.Count > 0)
             {
                 obj = queue.Dequeue();
+                pooledInstances.Remove(obj);
                 if (obj != null) break;
             }
 
@@ -121,6 +146,25 @@ namespace VillaDelChef.Core
         public void Despawn(string poolKey, GameObject instance)
         {
             if (instance == null) return;
+
+            if (instanceToPoolKey.TryGetValue(instance, out string registeredKey))
+            {
+                poolKey = registeredKey;
+            }
+            else if (!string.IsNullOrEmpty(poolKey))
+            {
+                instanceToPoolKey[instance] = poolKey;
+            }
+
+            if (string.IsNullOrEmpty(poolKey))
+            {
+                instance.SetActive(false);
+                return;
+            }
+
+            // A double return must not enqueue the same GameObject twice. Otherwise
+            // two customers can receive the very same instance on consecutive spawns.
+            if (!pooledInstances.Add(instance)) return;
 
             // Notificar retorno a componentes IPoolable
             IPoolable[] poolables = instance.GetComponentsInChildren<IPoolable>(true);

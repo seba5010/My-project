@@ -6,7 +6,7 @@ Base: testeo manual de 18 páginas, log Unity adjunto y auditoría de main en co
 - [x] PhoneMessageUI: preparar estructura antes de refrescar pestaña; NRE observado en RefreshMessageList:373 al ejecutar PhoneUIController.ShowMessages.
 - [x] WorldClockManager: duración predeterminada día 20 minutos reales (5/6 s por minuto de juego). Mantener migración legacy existente; revisar otros consumidores de día de 900s.
 - [x] Arreglar verdaderamente el pipeline de mensajes, no sólo evitar NRE: mensajes generados, persistidos, visibles y clicables.
-- [ ] Character pooling: ObjectPoolManager avisa que no existe prefab Customers. Registrar prefab/prewarm o deshabilitar intento hasta prefab real.
+- [x] Character pooling: ObjectPoolManager avisa que no existe prefab Customers. Registrar prefab/prewarm o deshabilitar intento hasta prefab real.
 - [x] Chapter09 inventario: IDs ing_carne_vacuno, ing_potato, ing_vienesa, ing_bread, ing_meat, etc. Verificar centralización de IDs y consumir sólo al confirmar.
 - [x] Chapter05_MemoriaServicios: CheckMaestria5Estrella incrementa por CADA plato, no cuando se llega a 5 estrellas; vincular a RecipeMasteryManager.GetStars y evento de upgrade, deduplicando recipeID. Auditar save previo antes de corregir contadores.
 - [ ] Verificar error de cleanup al cerrar escena: SaveManager residual.
@@ -84,3 +84,14 @@ No se ha ejecutado Unity dentro de esta auditoría: commits en esta rama requier
 - Resultado: **25/25 PASS**, 0 fallos, 0 omitidos; sin errores C#, `NullReferenceException`, `MissingReferenceException` ni assertions del motor.
 - Evidencia: `.gravitas/sessions/qa-integral-20261027/mastery-inventory-final.xml` y `mastery-inventory-final.log`.
 - Commit relacionado: commit del módulo `fix(progression)` en esta rama.
+
+### QA-P0-POOL-001 — Pool de clientes idempotente
+
+- Estado final: **CORREGIDO**.
+- Archivos: `ObjectPoolManager.cs`, `CustomerManager.cs`, `CustomerController.cs`, `OrderLifecycleEditModeTests.cs`.
+- Causa: el gestor intentaba consultar `Customers` aun sin plantilla registrada, el precalentamiento repetido inflaba la cola y un retorno duplicado podía entregar la misma instancia a dos solicitudes. `orderTaken` tampoco se reiniciaba explícitamente al reciclar un cliente.
+- Solución: consulta previa `CanSpawn`, precalentamiento por capacidad faltante, registro de instancias ya en cola y reinicio simétrico de pedido, mesa, plato, estado y token de sesión.
+- Prueba: Unity 6000.6.2f1, suite EditMode `OrderLifecycleEditModeTests`.
+- Resultado: **11/11 PASS**, 0 fallos; sin `NullReferenceException`, `MissingReferenceException` ni advertencia de prefab `Customers`.
+- Evidencia: `.gravitas/sessions/qa-integral-20261027/customer-pool-editmode-pass.xml` y `customer-pool-editmode-pass.log`.
+- Commit relacionado: commit del módulo `fix(customers)` en esta rama.

@@ -223,6 +223,56 @@ namespace VillaDelChef.EditorTests
             Assert.AreSame(correctDish, order.deliveredDish);
         }
 
+        [Test]
+        public void T10_PoolReuse_ResetsPrivateOrderAndIdentityState()
+        {
+            CustomerController customer = CreateWaitingCustomer("Customer_PrivateReset", recipeA);
+            string previousSession = customer.CustomerSessionId;
+            SetPrivateField(customer, "orderTaken", true);
+
+            customer.OnReturnToPool();
+
+            Assert.IsFalse(GetPrivateField<bool>(customer, "orderTaken"));
+            Assert.IsNull(customer.assignedTable);
+            Assert.IsNull(customer.orderedDish);
+
+            customer.OnSpawnFromPool();
+
+            Assert.AreEqual(CustomerState.Entering, customer.currentState);
+            Assert.IsFalse(GetPrivateField<bool>(customer, "orderTaken"));
+            Assert.AreNotEqual(previousSession, customer.CustomerSessionId,
+                "Cada aparición debe usar un token transaccional nuevo.");
+        }
+
+        [Test]
+        public void T11_ObjectPool_PrewarmAndDoubleReturnAreIdempotent()
+        {
+            var poolObject = Track(new GameObject("ObjectPool_Test"));
+            var pool = poolObject.AddComponent<ObjectPoolManager>();
+            var prefab = Track(new GameObject("CustomerPoolPrefab"));
+            prefab.AddComponent<CustomerController>();
+
+            pool.Prewarm("Customers", prefab, 2);
+            pool.Prewarm("Customers", prefab, 2);
+            Assert.AreEqual(2, pool.GetAvailableCount("Customers"),
+                "Prewarm repetido no debe inflar el pool.");
+
+            GameObject first = pool.Spawn("Customers", Vector3.zero, Quaternion.identity, prefab);
+            Assert.IsNotNull(first);
+            Assert.AreEqual(1, pool.GetAvailableCount("Customers"));
+
+            pool.Despawn("Customers", first);
+            pool.Despawn("Customers", first);
+            Assert.AreEqual(2, pool.GetAvailableCount("Customers"),
+                "Un retorno duplicado no puede encolar dos veces la misma instancia.");
+
+            GameObject reusedA = pool.Spawn("Customers", Vector3.zero, Quaternion.identity, prefab);
+            GameObject reusedB = pool.Spawn("Customers", Vector3.one, Quaternion.identity, prefab);
+            Assert.AreNotSame(reusedA, reusedB);
+            pool.Despawn("Customers", reusedA);
+            pool.Despawn("Customers", reusedB);
+        }
+
         private CustomerController CreateCustomer(string name)
         {
             return Track(new GameObject(name)).AddComponent<CustomerController>();
@@ -267,6 +317,20 @@ namespace VillaDelChef.EditorTests
             MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.IsNotNull(method, "No se encontro el metodo interno " + methodName + ".");
             method.Invoke(target, null);
+        }
+
+        private static void SetPrivateField(object target, string fieldName, object value)
+        {
+            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, "No se encontró el campo interno " + fieldName + ".");
+            field.SetValue(target, value);
+        }
+
+        private static T GetPrivateField<T>(object target, string fieldName)
+        {
+            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, "No se encontró el campo interno " + fieldName + ".");
+            return (T)field.GetValue(target);
         }
     }
 }
