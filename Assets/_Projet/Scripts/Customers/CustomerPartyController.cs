@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Building;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.Narrative.V8;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 
@@ -40,8 +42,28 @@ namespace VillaDelChef.Customers
         public bool hasFinishedEating = false;
         private bool isDisbanding;
         private readonly HashSet<CustomerController> servedMembers = new HashSet<CustomerController>();
+        private readonly HashSet<CustomerController> seatedMembers = new HashSet<CustomerController>();
+
+        /// <summary>Identidad efímera de esta partida; nunca un nombre de persona.</summary>
+        public string PartySessionId { get; private set; }
 
         public int PartySize => members.Count;
+
+        public bool IsMemberSeated(CustomerController member)
+        {
+            return member != null && seatedMembers.Contains(member);
+        }
+
+        /// <summary>
+        /// Llamar desde CustomerController cuando el miembro llegó físicamente a
+        /// su silla. isSeated sólo se vuelve true cuando están todos sentados.
+        /// </summary>
+        public void NotifyMemberSeated(CustomerController member)
+        {
+            if (member == null || !members.Contains(member)) return;
+            seatedMembers.Add(member);
+            if (seatedMembers.Count >= members.Count) isSeated = true;
+        }
 
         public void Setup(PartyType type, List<CustomerController> partyMembers)
         {
@@ -53,7 +75,9 @@ namespace VillaDelChef.Customers
             hasFinishedEating = false;
             isDisbanding = false;
             servedMembers.Clear();
+            seatedMembers.Clear();
             finishedMembers.Clear();
+            PartySessionId = Guid.NewGuid().ToString("N");
 
             foreach (var m in members)
             {
@@ -65,6 +89,7 @@ namespace VillaDelChef.Customers
                 }
             }
 
+            V8PartyConversationBridge.Attach(this);
             StartCoroutine(PartyLifecycleRoutine());
         }
 

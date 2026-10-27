@@ -1,0 +1,810 @@
+{
+  "character_id": "bastian",
+  "display_name": "Bastián",
+  "dialogues": [
+    {
+      "dialogue_id": "v8_bastian_solo_arrival_01",
+      "event": "arrival",
+      "text": "Señor, ¿hay mesa para uno? Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerController.Arrival with partyId empty and no queued NPC dialogue"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_arrival",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_solo_order_01",
+      "event": "order",
+      "text": "Voy a pedir algo rico, señor, usted sorpréndame con el menú.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order accepted and individual orderId exists"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_order",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_solo_wait_01",
+      "event": "waiting_60",
+      "text": "Señor, ¿cómo va lo mío? Jaja, pregunto nomás.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_wait",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_solo_served_01",
+      "event": "served",
+      "text": "¡Señor, qué bueno quedó! Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order actually delivered successfully; never awards rewards via speech"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_served",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_solo_farewell_01",
+      "event": "farewell",
+      "text": "Me retiro, señor. Muchas gracias, jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer leaving/interaction closed; no confirmed death or personal relationship"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_farewell",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_solo_idle_01",
+      "event": "idle",
+      "text": "Señor, está animado este lugar hoy, ¿ah?",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer seated or waiting, cooldown available; no open modal"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_idle",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_seat_opening_01",
+      "event": "party_seated",
+      "text": "¿Cuál mesa elegimos? Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_seat_response_01",
+      "event": "party_seated",
+      "text": "Yo digo la que está al ladito, ¿qué opinan?",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_seat_closing_01",
+      "event": "party_seated",
+      "text": "Perfecto, entonces acá nos quedamos, jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_menu_opening_01",
+      "event": "party_menu_discussion",
+      "text": "¿Qué van a pedir? Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_menu_response_01",
+      "event": "party_menu_discussion",
+      "text": "Yo vi algo que se veía buenísimo, pero no me acuerdo del nombre.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_menu_closing_01",
+      "event": "party_menu_discussion",
+      "text": "Preguntemos bien antes de pedir cualquier cosa, jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_wait_opening_01",
+      "event": "party_waiting",
+      "text": "¿Será que nos olvidaron? Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_wait_response_01",
+      "event": "party_waiting",
+      "text": "Nah, deben estar terminando, se ve movimiento.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_wait_closing_01",
+      "event": "party_waiting",
+      "text": "Esperemos tranquilos, no hay apuro, jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_served_opening_01",
+      "event": "party_served",
+      "text": "¡Llegó el banquete! Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_served_response_01",
+      "event": "party_served",
+      "text": "Qué buena pinta tiene, no sé por dónde empezar.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_served_closing_01",
+      "event": "party_served",
+      "text": "A comer antes de que se enfríe, jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_plaza_opening_01",
+      "event": "npc_plaza_encounter",
+      "text": "¿Vieron cómo está la plaza hoy? Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_plaza_response_01",
+      "event": "npc_plaza_encounter",
+      "text": "Jajaja, sí, hay gente para todos lados.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_plaza_closing_01",
+      "event": "npc_plaza_encounter",
+      "text": "Demos una vuelta, que se ve entretenido, jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_festival_opening_01",
+      "event": "npc_festival",
+      "text": "¡Parece que hay fiesta! Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_festival_response_01",
+      "event": "npc_festival",
+      "text": "Mire esos adornos, se pasaron.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_festival_closing_01",
+      "event": "npc_festival",
+      "text": "Demos una vuelta primero, que quiero mirar, jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_ambient_opening_01",
+      "event": "npc_world_chatter",
+      "text": "¿Ustedes también sintieron olor a comida? Jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_ambient_response_01",
+      "event": "npc_world_chatter",
+      "text": "Yo lo seguí desde la otra esquina, no le miento.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_ambient_closing_01",
+      "event": "npc_world_chatter",
+      "text": "Jajaja, ya sabemos dónde terminar la tarde.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_group_opening_01",
+      "event": "party_arrival",
+      "text": "¿Llegaron todos? Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_group_response_01",
+      "event": "party_arrival",
+      "text": "¡Sí, estamos completos! Jajaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_bastian_group_closing_01",
+      "event": "party_arrival",
+      "text": "Ya, vamos juntos antes que se llene, jaja.",
+      "min_relationship": 0,
+      "character_id": "bastian",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    }
+  ]
+}

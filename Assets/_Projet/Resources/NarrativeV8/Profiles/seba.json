@@ -1,0 +1,810 @@
+{
+  "character_id": "seba",
+  "display_name": "Seba",
+  "dialogues": [
+    {
+      "dialogue_id": "v8_seba_solo_arrival_01",
+      "event": "arrival",
+      "text": "Olle, ¿hay mesa para uno en esta parte?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerController.Arrival with partyId empty and no queued NPC dialogue"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_arrival",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_order_01",
+      "event": "order",
+      "text": "Voy a mirar qué receta hay para probar.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order accepted and individual orderId exists"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_order",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_wait_01",
+      "event": "waiting_60",
+      "text": "¿Cómo va el pedido? Puedo esperar un rato.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_wait",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_served_01",
+      "event": "served",
+      "text": "Buena, quedó rica la comida, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order actually delivered successfully; never awards rewards via speech"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_served",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_farewell_01",
+      "event": "farewell",
+      "text": "Dale, me doy una vuelta por la plaza.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer leaving/interaction closed; no confirmed death or personal relationship"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_farewell",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_idle_01",
+      "event": "idle",
+      "text": "Olle, está movido el restaurante hoy.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer seated or waiting, cooldown available; no open modal"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_idle",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_seat_opening_01",
+      "event": "party_seated",
+      "text": "Olle, ¿nos sentamos allá?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_seat_response_01",
+      "event": "party_seated",
+      "text": "La mesa de al lado parece mejor, ¿qué opinan?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_seat_closing_01",
+      "event": "party_seated",
+      "text": "Dale, veamos si alcanza para todos.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_menu_opening_01",
+      "event": "party_menu_discussion",
+      "text": "¿Y si probamos algo distinto?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_menu_response_01",
+      "event": "party_menu_discussion",
+      "text": "Yo ando mirando las recetas nuevas, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_menu_closing_01",
+      "event": "party_menu_discussion",
+      "text": "Ya, preguntemos qué está disponible.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_wait_opening_01",
+      "event": "party_waiting",
+      "text": "Olle, ¿cómo van los platos?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_wait_response_01",
+      "event": "party_waiting",
+      "text": "Debe estar lleno de pedidos ahora.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_wait_closing_01",
+      "event": "party_waiting",
+      "text": "Dale, conversemos mientras esperamos.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_served_opening_01",
+      "event": "party_served",
+      "text": "Ohh, llegaron los platos, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_served_response_01",
+      "event": "party_served",
+      "text": "Se ven buenos, valió la espera.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_served_closing_01",
+      "event": "party_served",
+      "text": "Dale, probemos a ver qué tal.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_plaza_opening_01",
+      "event": "npc_plaza_encounter",
+      "text": "Olle, ¿vieron qué cambiaron en la plaza?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_plaza_response_01",
+      "event": "npc_plaza_encounter",
+      "text": "Parece que pusieron cosas nuevas por allá.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_plaza_closing_01",
+      "event": "npc_plaza_encounter",
+      "text": "Vamos a mirar, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_festival_opening_01",
+      "event": "npc_festival",
+      "text": "Olle, ¿qué van a hacer para el evento?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_festival_response_01",
+      "event": "npc_festival",
+      "text": "Podemos revisar los puestos primero.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_festival_closing_01",
+      "event": "npc_festival",
+      "text": "Dale, recorramos y decidimos.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_ambient_opening_01",
+      "event": "npc_world_chatter",
+      "text": "Olle, ¿están cocinando algo por acá?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_ambient_response_01",
+      "event": "npc_world_chatter",
+      "text": "Se siente el olor desde la entrada.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_ambient_closing_01",
+      "event": "npc_world_chatter",
+      "text": "Ya, después miramos el menú.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_group_opening_01",
+      "event": "party_arrival",
+      "text": "¿Llegaron todos o falta alguien?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_group_response_01",
+      "event": "party_arrival",
+      "text": "Sí, llegó toda la gente, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_group_closing_01",
+      "event": "party_arrival",
+      "text": "Ya po, entremos juntos a la mesa.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    }
+  ]
+}

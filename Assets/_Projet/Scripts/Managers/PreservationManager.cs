@@ -14,6 +14,13 @@ namespace VillaDelChef.Managers
     {
         public static PreservationManager Instance { get; private set; }
 
+        public const long FreshServingWindowSeconds = 15 * 60;
+        public const long ChilledLifetimeSeconds = 48 * 60 * 60;
+        public const long FrozenLifetimeSeconds = 7 * 24 * 60 * 60;
+        public const long ThawingDurationSeconds = 60;
+        public const long ReheatedServingWindowSeconds = 15 * 60;
+        public const int MaxReheatCount = 1;
+
         [Header("Configuración de Caducidad & Descomposición")]
         public bool enableSpoilage = true;
         [Tooltip("Intervalo en segundos para evaluar el deterioro a temperatura ambiente")]
@@ -83,6 +90,11 @@ namespace VillaDelChef.Managers
                 if (save.storedPreparedDishes != null)
                 {
                     storedDishes.AddRange(save.storedPreparedDishes);
+                    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                    foreach (StoredPreparedDishEntry entry in storedDishes)
+                    {
+                        EvaluatePreparedDishState(entry, now);
+                    }
                 }
 
                 if (save.perishableTrackers != null)
@@ -394,8 +406,99 @@ namespace VillaDelChef.Managers
 
         public IReadOnlyList<StoredPreparedDishEntry> GetStoredDishes()
         {
-            foreach(var e in storedDishes)if(string.IsNullOrEmpty(e.storageID))e.storageID=Guid.NewGuid().ToString("N");
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            foreach (StoredPreparedDishEntry entry in storedDishes)
+            {
+                if (string.IsNullOrEmpty(entry.storageID)) entry.storageID = Guid.NewGuid().ToString("N");
+                EvaluatePreparedDishState(entry, now);
+            }
             return storedDishes;
+        }
+
+        public static PreparedDishState EvaluatePreparedDishState(StoredPreparedDishEntry entry, long nowUtcSeconds)
+        {
+            if (entry == null) return PreparedDishState.Expired;
+            long now = Math.Max(1, nowUtcSeconds);
+            long storedAt = entry.storedTimestampSeconds > 0 ? entry.storedTimestampSeconds : now;
+
+            if (entry.preservationState == PreparedDishState.Legacy)
+            {
+                entry.preservationState = entry.isFrozen ? PreparedDishState.Frozen : PreparedDishState.Chilled;
+                entry.stateChangedTimestampSeconds = storedAt;
+            }
+            if (entry.stateChangedTimestampSeconds <= 0) entry.stateChangedTimestampSeconds = storedAt;
+
+            if (entry.preservationState == PreparedDishState.Thawing &&
+                now - entry.stateChangedTimestampSeconds >= ThawingDurationSeconds)
+            {
+                entry.preservationState = PreparedDishState.Chilled;
+                entry.isFrozen = false;
+                entry.heatLevel = 0.2f;
+                entry.stateChangedTimestampSeconds += ThawingDurationSeconds;
+                entry.expiresAtTimestampSeconds = entry.stateChangedTimestampSeconds + ChilledLifetimeSeconds;
+            }
+
+            if (entry.expiresAtTimestampSeconds <= 0)
+            {
+                long lifetime = LifetimeFor(entry.preservationState);
+                entry.expiresAtTimestampSeconds = lifetime > 0 ? entry.stateChangedTimestampSeconds + lifetime : now;
+            }
+
+            if (entry.preservationState != PreparedDishState.Expired && now >= entry.expiresAtTimestampSeconds)
+            {
+                entry.preservationState = PreparedDishState.Expired;
+                entry.isFrozen = false;
+                entry.heatLevel = 0f;
+            }
+            return entry.preservationState;
+        }
+
+        public static bool CanReheatPreparedDish(StoredPreparedDishEntry entry, long nowUtcSeconds)
+        {
+            PreparedDishState state = EvaluatePreparedDishState(entry, nowUtcSeconds);
+            return entry != null && entry.reheatCount < MaxReheatCount &&
+                   (state == PreparedDishState.Chilled || state == PreparedDishState.Frozen ||
+                    state == PreparedDishState.Thawing);
+        }
+
+        public bool BeginThawPreparedDish(StoredPreparedDishEntry entry, long nowUtcSeconds = 0)
+        {
+            long now = nowUtcSeconds > 0 ? nowUtcSeconds : DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (entry == null || !storedDishes.Contains(entry) ||
+                EvaluatePreparedDishState(entry, now) != PreparedDishState.Frozen) return false;
+            entry.preservationState = PreparedDishState.Thawing;
+            entry.isFrozen = false;
+            entry.heatLevel = 0.05f;
+            entry.stateChangedTimestampSeconds = now;
+            entry.expiresAtTimestampSeconds = now + ThawingDurationSeconds + ChilledLifetimeSeconds;
+            SyncToSave();
+            return true;
+        }
+
+        public int DiscardExpiredPreparedDishes(long nowUtcSeconds = 0)
+        {
+            long now = nowUtcSeconds > 0 ? nowUtcSeconds : DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            int removed = storedDishes.RemoveAll(entry =>
+                EvaluatePreparedDishState(entry, now) == PreparedDishState.Expired);
+            if (removed > 0)
+            {
+                SyncToSave();
+                GameEvents.TriggerColdStorageUpdated();
+            }
+            return removed;
+        }
+
+        private static long LifetimeFor(PreparedDishState state)
+        {
+            switch (state)
+            {
+                case PreparedDishState.Fresh: return FreshServingWindowSeconds;
+                case PreparedDishState.Chilled: return ChilledLifetimeSeconds;
+                case PreparedDishState.Frozen: return FrozenLifetimeSeconds;
+                case PreparedDishState.Thawing: return ThawingDurationSeconds + ChilledLifetimeSeconds;
+                case PreparedDishState.Reheated: return ReheatedServingWindowSeconds;
+                default: return 0;
+            }
         }
 
         // ====================================================================
@@ -404,7 +507,8 @@ namespace VillaDelChef.Managers
 
         public bool StorePreparedDish(Cooking.DishInstance dish, bool asFrozen = false)
         {
-            if (dish == null || dish.recipeData == null) return false;
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (dish == null || dish.recipeData == null || !dish.CanBeStored(now)) return false;
 
             // Retirar del mostrador de entrega si se encuentra en él
             if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null)
@@ -420,7 +524,11 @@ namespace VillaDelChef.Managers
                 dressingTipBonus = dish.dressingTipBonus,
                 isFrozen = asFrozen,
                 heatLevel = asFrozen ? 0.0f : 0.2f,
-                storedTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+                storedTimestampSeconds = now,
+                preservationState = asFrozen ? PreparedDishState.Frozen : PreparedDishState.Chilled,
+                stateChangedTimestampSeconds = now,
+                expiresAtTimestampSeconds = now + (asFrozen ? FrozenLifetimeSeconds : ChilledLifetimeSeconds),
+                reheatCount = dish.reheatCount
             };
 
             storedDishes.Add(entry);
@@ -439,6 +547,17 @@ namespace VillaDelChef.Managers
         public Cooking.DishInstance ReheatStoredDish(StoredPreparedDishEntry entry, Transform spawnPoint = null)
         {
             if (entry == null || !storedDishes.Contains(entry)) return null;
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            if (!CanReheatPreparedDish(entry, now))
+            {
+                if (entry.preservationState == PreparedDishState.Expired)
+                {
+                    storedDishes.Remove(entry);
+                    SyncToSave();
+                    GameEvents.TriggerColdStorageUpdated();
+                }
+                return null;
+            }
 
             // F21: Verificar que el mostrador de entrega tenga espacio ANTES de remover el plato del frío
             if (VillaDelChef.Restaurant.DeliveryCounter.Instance != null && !VillaDelChef.Restaurant.DeliveryCounter.Instance.HasSpace())
@@ -465,6 +584,7 @@ namespace VillaDelChef.Managers
 
             var newDish = dishGO.AddComponent<Cooking.DishInstance>();
             newDish.Setup(recipe);
+            newDish.reheatCount = entry.reheatCount;
 
             if (!string.IsNullOrEmpty(entry.appliedDressingID))
             {
@@ -526,10 +646,11 @@ namespace VillaDelChef.Managers
             return false;
         }
 
-        public bool HasStoredDish(string id){foreach(var e in GetStoredDishes())if(e.storageID==id)return true;return false;}
+        public bool HasStoredDish(string id){foreach(var e in GetStoredDishes())if(e.storageID==id&&e.preservationState!=PreparedDishState.Expired)return true;return false;}
         public bool TryTakeStoredDishForProduction(string id,out StoredPreparedDishEntry entry)
         {
-            GetStoredDishes();entry=storedDishes.Find(e=>e.storageID==id);if(entry==null)return false;
+            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();GetStoredDishes();entry=storedDishes.Find(e=>e.storageID==id);if(!CanReheatPreparedDish(entry,now)){entry=null;return false;}
+            if(entry.preservationState==PreparedDishState.Frozen){entry.preservationState=PreparedDishState.Thawing;entry.stateChangedTimestampSeconds=now;}
             storedDishes.Remove(entry);SyncToSave();SaveManager.Instance?.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
         }
         public bool HasColdItem(string id,bool frozen,int amount)=>coldStorage.Exists(e=>e.itemID==id&&e.isFrozen==frozen&&e.amount>=amount);

@@ -276,6 +276,9 @@ namespace VillaDelChef.URBAN
         [SerializeField] private LayerMask obstacleMask = ~0;
         public float avoidanceRadius = 0.6f;
         public float sideStepDistance = 0.5f;
+
+        /// <summary>Identidad real del peatón; sólo lectura para V8.</summary>
+        public CharacterSO Character { get; private set; }
         
         private List<Vector3> _waypoints;
         private SpriteRenderer _sr;
@@ -297,6 +300,7 @@ namespace VillaDelChef.URBAN
         
         public void Configure(CharacterSO character, List<Vector3> waypoints, PedestrianBehaviorType behavior, VicunaPedestrianSpawner spawner)
         {
+            Character = character;
             _waypoints = waypoints;
             _behaviorType = behavior;
             behaviorType = behavior;

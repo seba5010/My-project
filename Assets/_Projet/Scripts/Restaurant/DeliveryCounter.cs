@@ -262,7 +262,8 @@ namespace VillaDelChef.Restaurant
 
             for (int i = 0; i < readyDishes.Count; i++)
             {
-                if (readyDishes[i] != null && !readyDishes[i].isReserved && readyDishes[i].recipeData != null && readyDishes[i].recipeData.recipeID == recipe.recipeID)
+                if (readyDishes[i] != null && !readyDishes[i].isReserved && readyDishes[i].IsSafeToServe() &&
+                    readyDishes[i].recipeData != null && readyDishes[i].recipeData.recipeID == recipe.recipeID)
                 {
                     return readyDishes[i];
                 }
@@ -286,7 +287,7 @@ namespace VillaDelChef.Restaurant
 
             for (int i = 0; i < readyDishes.Count; i++)
             {
-                if (readyDishes[i] != null && !readyDishes[i].isReserved)
+                if (readyDishes[i] != null && !readyDishes[i].isReserved && readyDishes[i].IsSafeToServe())
                 {
                     DishInstance dish = readyDishes[i];
                     readyDishes.RemoveAt(i);
