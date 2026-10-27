@@ -5,7 +5,7 @@ Base: testeo manual de 18 páginas, log Unity adjunto y auditoría de main en co
 ## P0 — Fallos verificables
 - [x] PhoneMessageUI: preparar estructura antes de refrescar pestaña; NRE observado en RefreshMessageList:373 al ejecutar PhoneUIController.ShowMessages.
 - [x] WorldClockManager: duración predeterminada día 20 minutos reales (5/6 s por minuto de juego). Mantener migración legacy existente; revisar otros consumidores de día de 900s.
-- [ ] Arreglar verdaderamente el pipeline de mensajes, no sólo evitar NRE: mensajes generados, persistidos, visibles y clicables.
+- [x] Arreglar verdaderamente el pipeline de mensajes, no sólo evitar NRE: mensajes generados, persistidos, visibles y clicables.
 - [ ] Character pooling: ObjectPoolManager avisa que no existe prefab Customers. Registrar prefab/prewarm o deshabilitar intento hasta prefab real.
 - [ ] Chapter09 inventario: IDs ing_carne_vacuno, ing_potato, ing_vienesa, ing_bread, ing_meat, etc. Verificar centralización de IDs y consumir sólo al confirmar.
 - [ ] Chapter05_MemoriaServicios: CheckMaestria5Estrella incrementa por CADA plato, no cuando se llega a 5 estrellas; vincular a RecipeMasteryManager.GetStars y evento de upgrade, deduplicando recipeID. Auditar save previo antes de corregir contadores.
@@ -41,3 +41,23 @@ Base: testeo manual de 18 páginas, log Unity adjunto y auditoría de main en co
 6. Cada corrección debe adjuntar evidencia antes/después, test reproducible, nombre de commit, estado de la bitácora, sin afirmar PASS sin Unity batch/PlayMode real.
 
 No se ha ejecutado Unity dentro de esta auditoría: commits en esta rama requieren validación de Unity Editor y aprobación antes de merge.
+
+## Bitácora de correcciones Gravitas — 27-10-2026
+
+### QA-P0-MSG-001 — Pipeline de mensajes del teléfono
+
+- Estado final: **CORREGIDO**.
+- Archivos: `PhoneMessageUI.cs`, `VillageMessageService.cs`, `VillageMessageServiceEditModeTests.cs`.
+- Causa: `PhoneMessageUI` contenía dos métodos `EnsureInitialized()` con igual firma, lo que bloqueaba la compilación; además, `VillageMessageService` declaraba callbacks de guardado pero nunca se suscribía a `SaveManager`, aceptaba IDs repetidos y no persistía que un encargo ya había sido aceptado.
+- Solución: inicialización única y previa al refresco, enlace explícito al ciclo load/save, deduplicación por `messageId`, aceptación de encargo idempotente y color oscuro para el feedback del teléfono.
+- Prueba: Unity 6000.6.2f1, suite EditMode `VillageMessageServiceEditModeTests`.
+- Resultado: **19/19 PASS**, 0 fallos, 0 omitidos; escaneo del log sin `NullReferenceException`, `MissingReferenceException` ni errores C#.
+- Evidencia: `.gravitas/sessions/qa-integral-20261027/message-suite-final.xml` y `message-suite-final.log`.
+- Commit relacionado: commit del módulo `fix(messages)` en esta rama.
+
+### Norma visual QA-UI-COLOR-001 — Contraste textual
+
+- Estado final: **PENDIENTE DE VALIDACIÓN VISUAL INTEGRAL**.
+- Regla registrada: queda prohibido utilizar texto blanco o demasiado claro en teléfono, misiones, recompensas, comercio, Radio Elqui, recetario, inventario, laboratorio, chat, perfil y modales. La paleta debe usar texto oscuro cozy, contraste WCAG AA cuando corresponda, Safe Area y tamaños táctiles móviles adecuados.
+- Primera aplicación: el feedback emergente de Mensajes dejó de usar `Color.white` y usa el tono oscuro canónico de la pantalla.
+- Validación pendiente: capturas reales en 16:9, 19.5:9, 20:9 y PC durante la Fase 7.

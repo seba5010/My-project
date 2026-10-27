@@ -208,13 +208,6 @@ namespace VillaDelChef.UI
             if (Instance == this) Instance = null;
         }
 
-        private void EnsureInitialized()
-        {
-            if (_uiFont == null) LoadResources();
-            if (messageListContainer == null || detailPanel == null || emptyStatePanel == null)
-                BuildUIIfNeeded();
-        }
-
         private void LoadResources()
         {
             _uiFont = UIFontHelper.GetModernFont();
@@ -720,13 +713,17 @@ namespace VillaDelChef.UI
                 var questSO = Resources.Load<QuestSO>("Quests/" + msg.linkedQuestId);
                 if (questSO != null)
                 {
-                    QuestManager.Instance.AcceptArcQuest(questSO);
-                    ShowToast($"Encargo aceptado: {questSO.title}");
-
-                    // Marcar recompensa como reclamada en el mensaje
-                    // No hay API directa para actualizar un mensaje, así que recargamos.
-                    _messageService.MarkAsRead(msg.messageId); // Al aceptarlo, se marca leído
-                    RefreshMessageList();
+                    if (QuestManager.Instance.AcceptArcQuest(questSO))
+                    {
+                        ShowToast($"Encargo aceptado: {questSO.title}");
+                        _messageService.MarkQuestAccepted(msg.messageId);
+                        RefreshMessageList();
+                    }
+                    else
+                    {
+                        QuestManager.Instance.CanAcceptArcQuest(questSO, out string reason);
+                        ShowToast(string.IsNullOrEmpty(reason) ? "El encargo no se puede aceptar todavía." : reason);
+                    }
                 }
                 else
                 {
@@ -738,7 +735,7 @@ namespace VillaDelChef.UI
         private void ShowToast(string text)
         {
             // Usamos FloatingTextManager para mostrar toast
-            VillaDelChef.UI.FloatingTextManager.Instance?.Show(text, Vector3.up * 2f, Color.white);
+            VillaDelChef.UI.FloatingTextManager.Instance?.Show(text, Vector3.up * 2f, DarkText);
         }
 
         /// <summary>

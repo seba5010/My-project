@@ -10,6 +10,8 @@ using VillaDelChef.Customers;
 using VillaDelChef.StoryEpisodes;
 using VillaDelChef.Core;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
+using UnityEngine.UI;
 
 namespace VillaDelChef.Core.Editor.Tests
 {
@@ -611,6 +613,91 @@ namespace VillaDelChef.Core.Editor.Tests
         #endregion
 
         #region MarkAsRead y Delete
+
+        [Test]
+        public void VillageMessageService_QueueSameIdTwice_DoesNotDuplicate()
+        {
+            var service = new GameObject("TestService").AddComponent<VillageMessageService>();
+            service.OnLoadGame(CreateCleanSaveData());
+            var msg = CreateTestMessage();
+
+            service.QueueMessage(msg);
+            service.QueueMessage(msg);
+
+            Assert.AreEqual(1, service.GetMessagesForPhone().Count,
+                "Reprocesar el mismo evento no debe duplicar el mensaje.");
+            Object.DestroyImmediate(service.gameObject);
+        }
+
+        [Test]
+        public void VillageMessageService_QuestAccepted_PersistsOnce()
+        {
+            var service = new GameObject("TestService").AddComponent<VillageMessageService>();
+            service.OnLoadGame(CreateCleanSaveData());
+            var msg = CreateTestMessage(linkedQuestId: "quest_test");
+            service.QueueMessage(msg);
+
+            Assert.IsTrue(service.MarkQuestAccepted(msg.messageId));
+            Assert.IsFalse(service.MarkQuestAccepted(msg.messageId),
+                "Aceptar de nuevo debe ser una operación idempotente.");
+
+            var saved = CreateCleanSaveData();
+            service.OnSaveGame(saved);
+            Assert.AreEqual(1, saved.villageMessages.Count);
+            Assert.IsTrue(saved.villageMessages[0].isRead);
+            Assert.IsTrue(saved.villageMessages[0].rewardClaimed);
+            Object.DestroyImmediate(service.gameObject);
+        }
+
+        [Test]
+        public void PhoneMessageUI_Initializes_SelectsAndMarksMessageRead()
+        {
+            ResetSingleton(typeof(VillageMessageService), "Instance");
+            ResetSingleton(typeof(PhoneMessageUI), "Instance");
+            var service = new GameObject("TestService").AddComponent<VillageMessageService>();
+            InvokeLifecycle(service, "Awake");
+            Assert.AreSame(service, VillageMessageService.Instance,
+                "La UI debe resolver el mismo servicio creado por la prueba.");
+            service.OnLoadGame(CreateCleanSaveData());
+            var msg = CreateTestMessage(isRead: false);
+            service.QueueMessage(msg);
+
+            var phoneObject = new GameObject("PhoneMessageUI", typeof(RectTransform));
+            var phone = phoneObject.AddComponent<PhoneMessageUI>();
+            Assert.IsTrue(phone.EnsureInitialized(), "La jerarquía debe existir antes del primer refresh.");
+            phone.OnTabSelected();
+
+            Transform container = phoneObject.transform.Find("MessageSplitView/MessageListPanel/MessageScrollView/Viewport/MessageContainer");
+            Assert.IsNotNull(container);
+            Assert.AreEqual(1, container.childCount);
+            container.GetChild(0).GetComponent<Button>().onClick.Invoke();
+
+            Transform markRead = phoneObject.transform.Find("MessageSplitView/MessageDetailPanel/ActionButtons/MarkReadButton");
+            Assert.IsNotNull(markRead);
+            markRead.GetComponent<Button>().onClick.Invoke();
+            Assert.IsTrue(service.GetMessagesForPhone()[0].isRead);
+
+            Object.DestroyImmediate(phoneObject);
+            Object.DestroyImmediate(service.gameObject);
+        }
+
+        private static void ResetSingleton(System.Type type, string propertyName)
+        {
+            var property = type.GetProperty(propertyName,
+                System.Reflection.BindingFlags.Static |
+                System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic);
+            property?.SetValue(null, null);
+        }
+
+        private static void InvokeLifecycle(object target, string methodName)
+        {
+            var method = target.GetType().GetMethod(methodName,
+                System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(method, $"No se encontró {methodName} en {target.GetType().Name}.");
+            method.Invoke(target, null);
+        }
 
         [Test]
         public void VillageMessageService_MarkAsRead_UpdatesMessageState()
