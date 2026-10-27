@@ -61,3 +61,14 @@ No se ha ejecutado Unity dentro de esta auditoría: commits en esta rama requier
 - Regla registrada: queda prohibido utilizar texto blanco o demasiado claro en teléfono, misiones, recompensas, comercio, Radio Elqui, recetario, inventario, laboratorio, chat, perfil y modales. La paleta debe usar texto oscuro cozy, contraste WCAG AA cuando corresponda, Safe Area y tamaños táctiles móviles adecuados.
 - Primera aplicación: el feedback emergente de Mensajes dejó de usar `Color.white` y usa el tono oscuro canónico de la pantalla.
 - Validación pendiente: capturas reales en 16:9, 19.5:9, 20:9 y PC durante la Fase 7.
+
+### QA-P0-CLOCK-001 — Día de 20 minutos y migración legacy
+
+- Estado final: **CORREGIDO**.
+- Archivos: `WorldClockManager.cs`, `P0QuestClaimAndClockEditModeTests.cs`, `DayNightClockUI.cs`.
+- Causa: el valor predeterminado ya había sido cambiado a 1200 segundos, pero faltaba una prueba ejecutable que impidiera volver accidentalmente al ciclo de 900 segundos y un comentario de UI aún documentaba 15 minutos.
+- Solución: se conserva `900f` exclusivamente en `DeriveLegacyMinutes` para interpretar partidas antiguas; el tiempo nuevo se sincroniza con `RealSecondsPerFullDay = 1200f`. Se añadió una prueba de duración exacta y se corrigió la documentación de UI.
+- Prueba: Unity 6000.6.2f1, `P0QuestClaimAndClockEditModeTests.RunP0TestsBatch`.
+- Resultado: **6/6 PASS**, incluyendo medianoche, persistencia, campos legacy y duración exacta.
+- Evidencia: `.gravitas/sessions/qa-integral-20261027/clock-p0-final.log`.
+- Commit relacionado: commit del módulo `test(clock)` en esta rama.

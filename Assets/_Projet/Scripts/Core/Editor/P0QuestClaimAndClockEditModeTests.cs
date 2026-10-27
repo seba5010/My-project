@@ -42,7 +42,10 @@ namespace VillaDelChef.EditorTests
                 suite.Clock_SyncToSave_WritesCanonicalAndLegacyFields();
                 suite.TearDown();
 
-                Debug.Log("<color=green>[P0 TESTS PASS] All 5 P0 claim and clock tests PASSED successfully!</color>");
+                suite.Clock_FullDayDuration_IsExactlyTwentyRealMinutes();
+                suite.TearDown();
+
+                Debug.Log("<color=green>[P0 TESTS PASS] All 6 P0 claim and clock tests PASSED successfully!</color>");
             }
             finally
             {
@@ -229,6 +232,20 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(4, save.currentDay);
             Assert.AreEqual(0f, save.dayTimeSeconds, 0.01f);
             Assert.IsTrue(save.worldClockInitialized);
+        }
+
+        [Test]
+        public void Clock_FullDayDuration_IsExactlyTwentyRealMinutes()
+        {
+            var clock = CreateClock();
+
+            Assert.AreEqual(1200f, WorldClockManager.RealSecondsPerFullDay, 0.0001f,
+                "Un día completo debe durar exactamente 20 minutos reales.");
+            Assert.AreEqual(1200f / 1440f, WorldClockManager.RealSecondsPerGameMinuteDefault, 0.0001f);
+            Assert.AreEqual(WorldClockManager.RealSecondsPerGameMinuteDefault,
+                clock.realSecondsPerGameMinute, 0.0001f,
+                "Una instancia nueva no debe conservar el ritmo legacy de 15 minutos.");
+            Assert.AreEqual(1200f, clock.realSecondsPerGameMinute * 1440f, 0.01f);
         }
 
         private SaveData CreateClockSave()
