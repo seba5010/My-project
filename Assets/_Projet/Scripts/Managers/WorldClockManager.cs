@@ -24,8 +24,8 @@ namespace VillaDelChef.Managers
         public static WorldClockManager Instance { get; private set; }
 
         [Header("Configuración Temporal")]
-        [Tooltip("Segundos reales por minuto de juego (0.625s = exactamente 15 minutos reales por día completo)")]
-        public float realSecondsPerGameMinute = 0.625f; // 15 min * 60s / 1440 min = 0.625s por minuto
+        [Tooltip("Segundos reales por minuto de juego (0.833333s = exactamente 20 minutos reales por día completo)")]
+        public float realSecondsPerGameMinute = 5f / 6f; // 20 min reales / día de juego
 
         [Tooltip("Pausa el reloj del mundo (útil durante tutoriales o modales bloqueantes)")]
         public bool isClockPaused = false;
