@@ -260,7 +260,7 @@ namespace VillaDelChef.UI
                     AudioManager.Instance?.PlayCoin();
                     FloatingTextManager.Instance?.ShowGold(data.rewardCoins, Vector3.zero);
                     QuestHUDTrackerUI.Instance?.RefreshDisplay();
-                    ShowMissions();
+                    ShowMissionRewardSummary(data, quest);
                 }, SageLight, 48f);
             }
         }
