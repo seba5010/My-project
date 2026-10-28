@@ -276,6 +276,7 @@ namespace VillaDelChef.Save
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
+                    MigrateChileanEconomyIfNeeded(currentSaveData);
                     ApplySessionLoadPolicy(currentSaveData);
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
@@ -303,6 +304,7 @@ namespace VillaDelChef.Save
 
                     // Centralized migration for older saves (e.g. v1 -> v2 -> v3)
                     MigrateSaveIfNeeded(currentSaveData);
+                    MigrateChileanEconomyIfNeeded(currentSaveData);
                     ApplySessionLoadPolicy(currentSaveData);
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
@@ -319,6 +321,19 @@ namespace VillaDelChef.Save
 
             RestoredFromBackup = false;
             CreateDefaultSave();
+        }
+
+        /// <summary>
+        /// Migration one-time from the former coin-scale economy to CLP.
+        /// Preserves prosperous accounts and never scales spending/quest progress.
+        /// Both primary and backup loads pass here. New games already use version 1.
+        /// </summary>
+        public static bool MigrateChileanEconomyIfNeeded(SaveData data)
+        {
+            if (data == null || data.economyPriceVersion >= 1) return false;
+            data.coins = Math.Max(Math.Max(0, data.coins), VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital);
+            data.economyPriceVersion = 1;
+            return true;
         }
 
         private static void ApplySessionLoadPolicy(SaveData data)
@@ -954,7 +969,8 @@ namespace VillaDelChef.Save
             currentSaveData = new SaveData
             {
                 saveVersion = CURRENT_SAVE_VERSION,
-                coins = 200,
+                coins = VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital,
+                economyPriceVersion = 1,
                 experience = 0,
                 level = 1,
                 reputation = 10,
