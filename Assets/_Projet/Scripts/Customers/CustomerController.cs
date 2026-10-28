@@ -112,7 +112,7 @@ namespace VillaDelChef.Customers
         private const float OrderBubbleHeadPadding = 0.12f;
 
         public string InteractionPrompt => (currentState == CustomerState.WaitingForOrderTaking)
-            ? "Tomar Pedido (toca para anotar)"
+            ? "📝 Tomar Pedido (+Propina)"
             : ((orderedDish != null) ? $"Pedido: {orderedDish.recipeName}" : "Comensal");
         public bool CanInteract => currentState == CustomerState.WaitingForFood || currentState == CustomerState.WaitingForOrderTaking;
 
@@ -442,7 +442,9 @@ namespace VillaDelChef.Customers
             }
             if (recipeNameText != null)
             {
-                recipeNameText.text = orderedDish != null ? orderedDish.recipeName : string.Empty;
+                recipeNameText.text = (currentState == CustomerState.WaitingForOrderTaking)
+                    ? "¡Tomar Pedido!"
+                    : (orderedDish != null ? orderedDish.recipeName : string.Empty);
             }
         }
 
@@ -520,6 +522,7 @@ namespace VillaDelChef.Customers
             orderEventPublished = false;
             paymentCommitted = false;
             orderTaken = false;
+            manualOrderBonus = false;
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -564,6 +567,7 @@ namespace VillaDelChef.Customers
             orderEventPublished = false;
             paymentCommitted = false;
             orderTaken = false;
+            manualOrderBonus = false;
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
 
@@ -879,10 +883,10 @@ namespace VillaDelChef.Customers
                 yield return null;
             }
 
-            // Si expiró el tiempo sin tomarse la comanda, auto-confirmar para no trabar el flujo
+            // Si expiró el tiempo sin tomarse la comanda, auto-confirmar como respaldo de accesibilidad (G10)
             if (!orderTaken && currentState == CustomerState.WaitingForOrderTaking)
             {
-                ConfirmOrderTaken(null);
+                ConfirmOrderTaken(null, isAutoTimeout: true);
             }
 
             if (assignedTable != null)
@@ -1031,6 +1035,14 @@ namespace VillaDelChef.Customers
             if (isParty && tip > 0)
             {
                 tip += Mathf.RoundToInt(payAmount * 0.02f); // Bonus social opcional, no 25% de cargo obligatorio.
+            }
+
+            // G10: Bono por comanda tomada a mano por el jugador (+10% de propina)
+            if (manualOrderBonus)
+            {
+                int manualTip = Mathf.RoundToInt(payAmount * 0.10f);
+                tip += manualTip;
+                FloatingTextManager.Instance?.ShowSuccess($"+{ChileanCurrency.Format(manualTip)} Bono atención personalizada", transform.position + Vector3.up * 1.4f);
             }
 
             // Bono de satisfacción por Aderezo Artesanal / Mayonesa Casera
@@ -1582,8 +1594,9 @@ namespace VillaDelChef.Customers
         }
 
         private bool orderTaken = false;
+        private bool manualOrderBonus = false;
 
-        public bool ConfirmOrderTaken(VillaDelChef.Workers.WorkerController worker = null)
+        public bool ConfirmOrderTaken(VillaDelChef.Workers.WorkerController worker = null, bool isAutoTimeout = false)
         {
             if (currentState != CustomerState.WaitingForOrderTaking && currentState != CustomerState.DecidingOrder)
                 return false;
@@ -1591,13 +1604,22 @@ namespace VillaDelChef.Customers
             orderTaken = true;
             currentState = CustomerState.WaitingForFood;
 
-            if (worker != null)
+            if (isAutoTimeout)
             {
-                FloatingTextManager.Instance?.ShowSuccess($"📝 Comanda tomada: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f);
+                manualOrderBonus = false;
+                FloatingTextManager.Instance?.Show($"📝 Comanda auto-confirmada: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f, Color.white);
+            }
+            else if (worker != null)
+            {
+                manualOrderBonus = false;
+                string wName = (worker.workerData != null && !string.IsNullOrEmpty(worker.workerData.workerName)) ? worker.workerData.workerName : "Ayudante";
+                FloatingTextManager.Instance?.ShowSuccess($"📝 Comanda tomada por {wName}: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f);
             }
             else
             {
-                FloatingTextManager.Instance?.ShowSuccess($"📝 ¡Anotado!: {orderedDish?.recipeName}", transform.position + Vector3.up * 1.0f);
+                // G10: Jugador tomó la comanda a mano -> Bono de propina
+                manualOrderBonus = true;
+                FloatingTextManager.Instance?.ShowSuccess($"📝 ¡Comanda tomada a mano!: {orderedDish?.recipeName} (+10% propina bonus)", transform.position + Vector3.up * 1.0f);
             }
 
             VillaDelChef.Managers.AudioManager.Instance?.PlayCoin();

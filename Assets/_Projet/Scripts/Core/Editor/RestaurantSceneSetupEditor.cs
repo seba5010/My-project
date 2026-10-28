@@ -2311,7 +2311,8 @@ namespace VillaDelChef.EditorTools
 
             if (initialCrop != null)
             {
-                plot.Plant(initialCrop);
+                // G09: Parcela inicial prehorneada lista para cosechar en tutorial
+                plot.RestoreState(initialCrop, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() - (long)initialCrop.totalGrowthTimeSeconds - 10);
             }
         }
 

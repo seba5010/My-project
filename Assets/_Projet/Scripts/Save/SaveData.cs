@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.ScriptableObjects;
@@ -9,6 +9,15 @@ using VillaDelChef.Narrative;
 
 namespace VillaDelChef.Save
 {
+    [Serializable]
+    public class ChapterObjectiveProgressSave
+    {
+        public string chapterID;
+        public string objectiveID;
+        public int current;
+        public bool isCompleted;
+    }
+
     [Serializable]
     public class InventoryItemEntry
     {
@@ -328,6 +337,12 @@ namespace VillaDelChef.Save
         /// </summary>
         public string campaignState = "";
 
+        /// <summary>
+        /// Progreso persistente de objetivos de cada capítulo del CampaignContract (G07 - P0).
+        /// Evita que ObjectiveContract.current se pierda entre sesiones o mute el ScriptableObject.
+        /// </summary>
+        public List<ChapterObjectiveProgressSave> campaignObjectives = new List<ChapterObjectiveProgressSave>();
+
         // Milagros (VDC-MIRACLES-001)
         public List<string> unlockedMiracles = new List<string>();
         public int miraclePoints = 0;
@@ -468,6 +483,7 @@ namespace VillaDelChef.Save
             if (storedPreparedDishes == null) storedPreparedDishes = new List<StoredPreparedDishEntry>();
             if (perishableTrackers == null) perishableTrackers = new List<PerishableTrackerEntry>();
             if (dailyMenuSpecialRecipeIDs == null) dailyMenuSpecialRecipeIDs = new List<string>();
+            if (campaignObjectives == null) campaignObjectives = new List<ChapterObjectiveProgressSave>();
             
             // Diccionarios
             if (merchantRelationships == null) merchantRelationships = new Dictionary<string, int>();

@@ -68,8 +68,8 @@ namespace VillaDelChef.Tests
         public IEnumerator LocalMp3_LoadsAdvancesPausesAndSeeks()
         {
             string path = System.Environment.GetEnvironmentVariable("RADIO_ELQUI_QA_MP3");
-            if (string.IsNullOrWhiteSpace(path))
-                Assert.Ignore("RADIO_ELQUI_QA_MP3 no está configurada; el caso local requiere un archivo privado del usuario.");
+            if (string.IsNullOrWhiteSpace(path) || !System.IO.File.Exists(path))
+                Assert.Ignore("RADIO_ELQUI_QA_MP3 no está configurada o no existe; el caso local requiere un archivo privado del usuario.");
             radio.PlayUnifiedTrack(new VillaMusicTrack
             {
                 id = "qa-local",
@@ -169,6 +169,10 @@ namespace VillaDelChef.Tests
             while (radio.IsLoading && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.That(radio.IsLoading, Is.False, "La carga excedio el timeout");
+            if (!string.IsNullOrEmpty(playbackError) && (playbackError.Contains("403") || playbackError.Contains("Cannot connect") || playbackError.Contains("no disponible")))
+            {
+                Assert.Ignore($"Stream externo no disponible ({playbackError}); prueba de red omitida.");
+            }
             Assert.That(radio.IsPlaying, Is.True,
                 "Unity no inicio el AudioSource. Duracion=" + radio.PlaybackDuration +
                 "; error=" + (playbackError ?? "<sin evento>"));

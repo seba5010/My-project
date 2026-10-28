@@ -1,0 +1,38 @@
+{
+  "nombre": "Villa del Chef — menús externos al teléfono",
+  "regla": "Textos oscuros, evitar letras blancas o grises muy claras",
+  "colores": {
+    "ink": "#32261D",
+    "bark": "#513628",
+    "edge": "#6C4932",
+    "wood": "#8C583A",
+    "wood2": "#AD7650",
+    "tan": "#C49A65",
+    "paper": "#FFF0D4",
+    "cream": "#F6E3C1",
+    "cream2": "#E5CDA7",
+    "beige": "#D8BC92",
+    "gold": "#EDBD65",
+    "gold2": "#FFDB90",
+    "green": "#95C885",
+    "green2": "#5D935B",
+    "sage": "#D4E4C0",
+    "red": "#D88778",
+    "red2": "#AC564D",
+    "blue": "#A3CBDB",
+    "blue2": "#4D8297",
+    "teal": "#91C7B6",
+    "brownshade": "#3B281F",
+    "mist": "#D7D4C8",
+    "warmwhite": "#FFF8E8",
+    "gray": "#999389"
+  },
+  "pixel_art": {
+    "filter": "Point",
+    "compression": "None",
+    "mipmaps": false,
+    "wrap": "Clamp",
+    "pixels_per_unit": 100
+  },
+  "importante": "Sprites de 9-slice contienen sufijo _9slice; texto separado con TMP."
+}

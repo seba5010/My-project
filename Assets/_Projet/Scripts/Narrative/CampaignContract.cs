@@ -354,6 +354,23 @@ namespace VillaDelChef.Narrative
             return true;
         }
 
+        /// <summary>
+        /// Reinicia el progreso en memoria del contrato para una nueva partida (G07 - P0).
+        /// </summary>
+        public void ResetProgress()
+        {
+            currentState = CampaignState.NotStarted;
+            foreach (var chapter in chapters)
+            {
+                if (chapter == null || chapter.objectives == null) continue;
+                foreach (var obj in chapter.objectives)
+                {
+                    if (obj != null) obj.current = 0;
+                }
+            }
+            Debug.Log("[CampaignContract] Progreso de contrato reiniciado a 0 para nueva partida.");
+        }
+
         [Serializable]
         public class ChapterContract
         {
@@ -494,7 +511,8 @@ namespace VillaDelChef.Narrative
             /// </summary>
             public virtual void OnProgressUpdated()
             {
-                // Eventos o llamadas a UI pueden suscribirse aquí
+                // G07: Persistir inmediatamente al actualizar el progreso de cualquier objetivo
+                CampaignContractManager.Instance?.PersistCampaignObjectives();
             }
         }
     }
@@ -540,18 +558,37 @@ namespace VillaDelChef.Narrative
             }
         }
 
+        private void OnEnable()
+        {
+            if (SaveManager.Instance == null) return;
+            SaveManager.Instance.OnSaveGame += HandleSaveGame;
+            SaveManager.Instance.OnLoadGame += HandleLoadGame;
+        }
+
+        private void OnDisable()
+        {
+            if (SaveManager.Instance == null) return;
+            SaveManager.Instance.OnSaveGame -= HandleSaveGame;
+            SaveManager.Instance.OnLoadGame -= HandleLoadGame;
+        }
+
+        private void HandleSaveGame(SaveData save)
+        {
+            PersistCampaignObjectives(save);
+        }
+
+        private void HandleLoadGame(SaveData save)
+        {
+            LoadCampaignObjectivesFromSave(save);
+        }
+
         private void Start()
         {
             if (activeContract != null)
             {
-                // Cargar estado persistente desde SaveManager si existe
-                if (SaveManager.Instance?.CurrentSave != null && !string.IsNullOrEmpty(SaveManager.Instance.CurrentSave.campaignState))
-                {
-                    if (Enum.TryParse<CampaignContract.CampaignState>(SaveManager.Instance.CurrentSave.campaignState, out var savedState))
-                    {
-                        activeContract.SetCurrentState(savedState);
-                    }
-                }
+                // Cargar estado persistente y objetivos desde SaveManager si existe
+                LoadCampaignObjectivesFromSave(SaveManager.Instance?.CurrentSave);
+
                 Debug.Log($"[CampaignContractManager] Contrato activo: {activeContract.campaignName} (Estado: {activeContract.currentState})");
                 Debug.Log($"[CampaignContractManager] Capítulos: {activeContract.chapters.Count}");
             }
@@ -578,13 +615,75 @@ namespace VillaDelChef.Narrative
             }
         }
 
-        public void PersistCampaignState()
+        /// <summary>
+        /// Persiste el estado de la campaña y el progreso de cada objetivo (G07 - P0).
+        /// </summary>
+        public void PersistCampaignObjectives(SaveData targetSave = null)
         {
             if (activeContract == null) return;
-            var save = SaveManager.Instance?.CurrentSave;
+            var save = targetSave ?? SaveManager.Instance?.CurrentSave;
             if (save == null) return;
+
             save.campaignState = activeContract.currentState.ToString();
-            SaveManager.Instance.MarkDirty();
+            if (save.campaignObjectives == null) save.campaignObjectives = new List<ChapterObjectiveProgressSave>();
+            save.campaignObjectives.Clear();
+
+            foreach (var chapter in activeContract.chapters)
+            {
+                if (chapter == null || chapter.objectives == null) continue;
+                foreach (var obj in chapter.objectives)
+                {
+                    if (obj == null) continue;
+                    save.campaignObjectives.Add(new ChapterObjectiveProgressSave
+                    {
+                        chapterID = chapter.chapterID,
+                        objectiveID = obj.objectiveID,
+                        current = obj.current,
+                        isCompleted = obj.IsCompleted
+                    });
+                }
+            }
+
+            if (targetSave == null) SaveManager.Instance?.MarkDirty();
+        }
+
+        /// <summary>
+        /// Hidrata el estado de la campaña y los contadores de cada objetivo desde SaveData (G07 - P0).
+        /// </summary>
+        public void LoadCampaignObjectivesFromSave(SaveData sourceSave = null)
+        {
+            if (activeContract == null) return;
+            var save = sourceSave ?? SaveManager.Instance?.CurrentSave;
+            if (save == null) return;
+
+            if (!string.IsNullOrEmpty(save.campaignState))
+            {
+                if (Enum.TryParse<CampaignContract.CampaignState>(save.campaignState, out var savedState))
+                {
+                    activeContract.SetCurrentState(savedState);
+                }
+            }
+
+            if (save.campaignObjectives != null && save.campaignObjectives.Count > 0)
+            {
+                foreach (var savedObj in save.campaignObjectives)
+                {
+                    if (string.IsNullOrEmpty(savedObj.chapterID) || string.IsNullOrEmpty(savedObj.objectiveID)) continue;
+                    var chapter = activeContract.chapters.Find(c => c.chapterID == savedObj.chapterID);
+                    if (chapter == null || chapter.objectives == null) continue;
+                    var obj = chapter.objectives.Find(o => o.objectiveID == savedObj.objectiveID);
+                    if (obj != null)
+                    {
+                        obj.current = savedObj.current;
+                    }
+                }
+                Debug.Log($"[CampaignContractManager] Objetivos de campaña restaurados ({save.campaignObjectives.Count} entradas).");
+            }
+        }
+
+        public void PersistCampaignState()
+        {
+            PersistCampaignObjectives();
         }
 
         /// <summary>
@@ -640,6 +739,7 @@ namespace VillaDelChef.Narrative
                     break;
                 }
             }
+            PersistCampaignObjectives();
         }
 
         /// <summary>

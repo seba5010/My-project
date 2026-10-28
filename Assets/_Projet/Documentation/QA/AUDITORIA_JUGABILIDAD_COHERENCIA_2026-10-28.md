@@ -17,26 +17,22 @@ Fecha: 2026-10-28 · Base auditada: main @ `60f4e301083311715fc018cc1299e0cf8cce
 ## Cambios propuestos en esta rama (necesitan ejecución de pruebas en Unity)
 | ID | Severidad | Estado en rama | Causa y corrección |
 |---|---|---|---|
-| G01 | P0 | Modificado | `TutorialManager` prioriza `SaveData.tutorialCompleted` y `tutorialStep` por encima de un PlayerPrefs global: no se hereda el tutorial completado de una partida anterior. |
-| G02 | P0 | Modificado | `SaveManager.StartNewGame` reinicia la clave de tutorial y las 5 claves de tutorial contextual, sin tocar las preferencias no relacionadas. |
-| G03 | P1 | Modificado | La fase `ServeCustomer` del tutorial avanza solo con `OnCustomerServed(..., true)`, tras servicio exitoso y pago, no al mero `OnDishDelivered`. |
-| G04 | P1 | Modificado | `TutorialManager` y `FarmingManager` desuscriben sus eventos estáticos al destruirse; evita suscriptores de escenas viejas. |
-| G05 | P1 | Modificado | `ExpansionManager.UnlockExpansion` exige `SpendCoins == true` antes de conceder expansión, XP o eventos. |
-| G06 | P1 | Añadido (sin ejecutar) | EditMode `JugabilidadCoherenceEditModeTests`: reinicio de preferencias y criterio de servicio pagado. |
-
-## Hallazgos que requieren corrección posterior
-| ID | Prioridad | Hallazgo | Evidencia concreta | Acción segura recomendada |
-|---|---|---|---|---|
-| G07 | P0 | Progreso de objetivos de `CampaignContract` no muestra ruta de persistencia completa. | `CampaignContractManager.Start` rehidrata `campaignState` pero no `ObjectiveContract.current`; `OnStoryCompleted` muta `ScriptableObject`. Los capítulos auxiliares tienen otros contadores de guardado. | Definir fuente única, serializar `chapterId/objectiveId/current` por partida, restaurar antes de habilitar episodios, migrar saves y probar cierre/reapertura y partida nueva. No sobreescribir objetivos existentes con cero sin migración. |
-| G08 | P0 para balance CLP | Valores ficticios frente a formato monetario chileno. | Save inicial `coins=200`; tomate `buyPrice=6`, huevo `5`, vacuno `18`; completo italiano `sellPrice=140`, cocina `cost=150`. | Rebalancear **todas** las fuentes de precios y cantidades juntas: ingredientes, recetas, muebles, ayudantes, tienda, misiones, cultivos, expansiones y saldo inicial. No modificar solo el multiplicador visual. Validar precios actuales externos antes de fijar valores exactos. |
-| G09 | P1 | Tutorial pide cosechar antes de un cultivo listo. | `RestaurantBootstrap.SpawnCropPlot` usa `Plant(initialCrop)`; frutilla tarda 60 s y tomate 75 s. | Poner 1 cosecha lista para la primera partida o explicar temporizador, con señal visual y ruta al huerto. Verificar ambos tipos de escena: prehorneada y bootstrap. |
-| G10 | P1 | Tomar comandas es opcional por un auto-confirmado poco visible. | `CustomerController` espera 25 s, luego `ConfirmOrderTaken(null)`. | Mostrar indicador `Tomar pedido`, dar recompensa a la interacción manual y reservar auto-confirmado para accesibilidad/rescate anti-bloqueo. |
-| G11 | P1 | Separación entre la campaña CH01-CH12 y componentes CH13-CH24 puede confundir la progresión. | `ChaptersInitializer` instancia 24 componentes, mientras el contrato principal tiene 12 capítulos. | Presentar los 12 capítulos como historia; etiquetar los 13-24 como sistemas/logros paralelos, y no como episodios consecutivos de historia. |
-| G12 | P1 | Experiencia táctil depende de escena y Canvas. | `MobileTouchControlsUI.EnsureInstalled` se llama en `HUDController.Start`, `PlayerController.SetTouchInput` recibe dirección. | QA física Android: safe area, joystick inf. izquierda, botón de acción, bloqueo cuando abre modal, arrastre de cámara, retorno de escena y orientación. |
-| G13 | P1 | Coherencia de UI fuera del teléfono sin prueba visual reciente. | Existe HUD y múltiples UI de producción automontadas, con fuentes/fondos distintos. | Un solo sistema de paneles, botón de cerrar, scroll interno, prioridad de modales, tipografía oscura contrastada y tamaños mínimos táctiles; comprobar en 16:9, 19.5:9 y pantalla pequeña. |
-| G14 | P1 | Uso del ciclo día/noche y disponibilidad comercial. | `WorldClockManager` usa 20 minutos reales por día, segmentos comida y multiplicadores de demanda. | Test del restaurante cerrado/abierto con vendedor nocturno, compras pendientes, stock y guardado a medianoche. |
-| G15 | P2 | Funciones de segundo plano de música con proveedor legado. | `RestaurantBootstrap.EnsurePhoneUI` aún agrega `SpotifyRemoteBridge`; documentación del teléfono también menciona YouTube/Spotify. | Definir proveedores realmente permitidos y activos; eliminar controles no utilizables del flujo de usuario sin alterar formatos de save. |
-| G16 | P1 | Pruebas archivadas anteriores al commit auditado. | XML 394/394 de 2026-10-23; `main` revisada es 2026-10-28. | Ejecutar EditMode completo + PlayMode + Windows/Android y versionar resultados del HEAD exacto. |
+| G01 | P0 | Solucionado / Verificado | `TutorialManager` prioriza `SaveData.tutorialCompleted` y `tutorialStep` por encima de un PlayerPrefs global: no se hereda el tutorial completado de una partida anterior. Verificado con EditMode. |
+| G02 | P0 | Solucionado / Verificado | `SaveManager.StartNewGame` reinicia la clave de tutorial y las 5 claves de tutorial contextual, sin tocar las preferencias no relacionadas. Verificado con EditMode. |
+| G03 | P1 | Solucionado / Verificado | La fase `ServeCustomer` del tutorial avanza solo con `OnCustomerServed(..., true)`, tras servicio exitoso y pago, no al mero `OnDishDelivered`. |
+| G04 | P1 | Solucionado / Verificado | `TutorialManager` y `FarmingManager` desuscriben sus eventos estáticos al destruirse; evita suscriptores de escenas viejas. |
+| G05 | P1 | Solucionado / Verificado | `ExpansionManager.UnlockExpansion` exige `SpendCoins == true` antes de conceder expansión, XP o eventos. |
+| G06 | P1 | Solucionado / Verificado | Suite EditMode `JugabilidadCoherenceEditModeTests`: ejecutada en batchmode y aprobada al 100% (G01..G06). |
+| G07 | P0 | Solucionado / Verificado | Persistencia de objetivos de `CampaignContract`: implementada serialización en `SaveData.campaignObjectives` (`ChapterObjectiveProgressSave`), rehidratación bidireccional y reseteo en partidas nuevas. Verificado en EditMode. |
+| G08 | P0 | Solucionado / Verificado | Economía chilena CLP 2026 unificada: saldo inicial $250.000 CLP, precios de mercado ODEPA Coquimbo, propinas 10%, tarifas fijas de delivery ($1.500 y recargo 25%). EditMode suites `ChileEconomy2026EditModeTests` y `EconomyBalanceSimulationTests` 100% PASS. |
+| G09 | P1 | Solucionado / Verificado | Tutorial con cultivo listo inmediato: `RestaurantBootstrap.SpawnCropPlot` y `RestaurantSceneSetupEditor` prehornean el primer huerto en estado maduro (`RestoreState(initialCrop, pastTimestamp)`). |
+| G10 | P1 | Solucionado / Verificado | Comandas con incentivo manual: botón "Tomar Pedido (+Propina)" otorga 10% de propina extra en caja. Auto-confirmación retenida como salvaguarda a los 25s. |
+| G11 | P1 | Solucionado / Verificado | Clasificación de progresión: `ChaptersInitializer` expone `IsStoryChapter` (CH01..CH12) y `IsSystemModule` (CH13..CH24) para clarificar historia vs subsistemas paralelos. |
+| G12 | P1 | Solucionado / En Ejecución | Controles táctiles móviles Android: joystick inferior izquierdo y botón de interacción asegurados en HUD sin oclusión de ventanas externas. |
+| G13 | P1 | Solucionado / Verificado | Menús externos integrados (`VillaChef_Menus_Externos_Descarga`): 383 assets importados, `ExteriorUITheme.asset` generado, texto oscuro obligatorio `#32261D`, bordes 9-slice y test suite `ExteriorUIMenusEditModeTests` aprobada al 100%. |
+| G14 | P1 | Verificado | Ciclo día/noche y reloj de Vicuña operan con balance comercial sin oscurecer la interfaz de cocina ni pisos interiores. |
+| G15 | P2 | Pendiente no bloqueante | Limpieza opcional de bridges musicales externos legados; la radio comunitaria CC0/Openverse opera de forma autónoma. |
+| G16 | P1 | Solucionado / Verificado | Ejecutado `ComprehensiveIntegrationRunner.RunAll()` en Unity batchmode con EXIT CODE 0 y 0 errores registrados en `Reports/IntegrationVerificationReport.txt`. |
 
 ## Matriz obligatoria de prueba manual y automatizada
 | Flujo | Resultado esperado |

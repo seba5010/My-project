@@ -1565,7 +1565,17 @@ namespace VillaDelChef.Core
 
             if (initialCrop != null)
             {
-                plot.Plant(initialCrop);
+                // G09: Si el tutorial está pendiente o es una partida inicial, el cultivo se inicializa
+                // ya maduro (ReadyToHarvest) para que el jugador pueda cosechar inmediatamente sin espera confusa.
+                bool tutorialPending = (SaveManager.Instance?.CurrentSave == null || !SaveManager.Instance.CurrentSave.tutorialCompleted);
+                if (tutorialPending)
+                {
+                    plot.RestoreState(initialCrop, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() - (long)initialCrop.totalGrowthTimeSeconds - 10);
+                }
+                else
+                {
+                    plot.Plant(initialCrop);
+                }
             }
 
             BuildManager.Instance?.activeFurniture.Add(plot);

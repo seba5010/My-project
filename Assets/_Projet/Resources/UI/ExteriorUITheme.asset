@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2bcfde25079174d813ccf65f5cb616, type: 3}
+  m_Name: ExteriorUITheme
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.UI.ExteriorUITheme
+  hudPanel: {fileID: 21300000, guid: 375fb48543908b44c8dbdfa0da888b9f, type: 3}
+  levelBar: {fileID: 21300000, guid: 15751083c96d1d7449832d90c99bce77, type: 3}
+  moneyBar: {fileID: 21300000, guid: 8d7fc785cde09de48afe9de468d22d7c, type: 3}
+  clockBar: {fileID: 21300000, guid: 6c5f655c0bacbea4494eaed6fa882df3, type: 3}
+  orderListPanel: {fileID: 21300000, guid: 66c6f2f76b0e11944b3fd51df32247fc, type: 3}
+  orderNormal: {fileID: 21300000, guid: f0dcc96dbf22be643b9ad43d5471f783, type: 3}
+  orderUrgent: {fileID: 21300000, guid: d34d88b242329244f96e11c9e6455b19, type: 3}
+  orderCompleted: {fileID: 21300000, guid: f2c6203e92ab13440a1b0491fc655d67, type: 3}
+  orderCancelled: {fileID: 21300000, guid: e776e3ee211a4dd49a9fda3c24b965a6, type: 3}
+  patienceTrack: {fileID: 21300000, guid: 5a7b61d9c5aa6cb41aa61bfd35520cda, type: 3}
+  patienceFill: {fileID: 21300000, guid: 463253ff0bd72a44c8ac8fdf2dee5d37, type: 3}
+  pinnedMission: {fileID: 21300000, guid: 5cacf6a541806d646a3a83e396a011da, type: 3}
+  woodButton:
+    normal: {fileID: 21300000, guid: ebd8767ee6f5ce44991d3993a0e9ca5d, type: 3}
+    highlighted: {fileID: 21300000, guid: 96fcfeb82d33ff24c8f5dda7b43a2d4d, type: 3}
+    pressed: {fileID: 21300000, guid: 47bdabd4b3e1fce46a647e5b34cb850f, type: 3}
+    disabled: {fileID: 21300000, guid: 29d15cbe9fe881a4581834b1ffff49e2, type: 3}
+  actionButton:
+    normal: {fileID: 21300000, guid: c6a096ebef3333348b2ef22e869f8c3b, type: 3}
+    highlighted: {fileID: 21300000, guid: 35e488fbfd417d1458ef7169ed8dd404, type: 3}
+    pressed: {fileID: 21300000, guid: d8583abd12bc36a46a9ab0485aa1e741, type: 3}
+    disabled: {fileID: 21300000, guid: b7420d1f5fa914842b333f79ac206805, type: 3}
+  successButton:
+    normal: {fileID: 21300000, guid: c1361900f581f284cb88a8c6286cea3d, type: 3}
+    highlighted: {fileID: 21300000, guid: c063c8389c0fac74b962c1b54e27fdbc, type: 3}
+    pressed: {fileID: 21300000, guid: f897fc8fa797e7647acfb86560f78628, type: 3}
+    disabled: {fileID: 21300000, guid: 531dde3aad430be46b0e679a1cbd5581, type: 3}
+  dangerButton:
+    normal: {fileID: 21300000, guid: 6fd05e7abde21e14f8c1a2042d25826f, type: 3}
+    highlighted: {fileID: 21300000, guid: 6a1dc8962fb84654faacb8ee790c3cf6, type: 3}
+    pressed: {fileID: 21300000, guid: fa121628e83599440bd1694b0be4752f, type: 3}
+    disabled: {fileID: 21300000, guid: f7bb90b5512534647934bf0ae6d5a27a, type: 3}
+  parchmentButton:
+    normal: {fileID: 21300000, guid: c777a383c0c28d84588dca055912bc0b, type: 3}
+    highlighted: {fileID: 21300000, guid: fb781f511dc7a9a418c67f522521dc9d, type: 3}
+    pressed: {fileID: 21300000, guid: 0616ec9b1831b724bad4aec7d69e45fc, type: 3}
+    disabled: {fileID: 21300000, guid: dee6ec39c96452e498c8952a10b48f27, type: 3}
+  kitchenWindow: {fileID: 21300000, guid: e33aafff0a68a504ebfefe9823ddfb04, type: 3}
+  experimentWindow: {fileID: 21300000, guid: 6d65198f0c18c1049bf5425c1cfd7ef8, type: 3}
+  ingredientsPanel: {fileID: 21300000, guid: 5dd7cc9fdb069aa4bb51a1d980159d06, type: 3}
+  recipeCard: {fileID: 21300000, guid: 165b96caf4e9ec14ca8947e0181bad8f, type: 3}
+  ingredientSlotNormal: {fileID: 21300000, guid: 92a1bd1602208a64b8f2f76b643b4c26, type: 3}
+  ingredientSlotSelected: {fileID: 21300000, guid: e4ed55118416b224593209c797651be0, type: 3}
+  ingredientSlotLocked: {fileID: 21300000, guid: 9ae152a8e4f7eec4295907554cde6b3a, type: 3}
+  ingredientSlotIncompatible: {fileID: 21300000, guid: 997254ce30cc6e240804c30779dad089, type: 3}
+  stationHeaders:
+  - key: parrilla
+    sprite: {fileID: 21300000, guid: 7200cbc44910545489b73dc1441298ea, type: 3}
+  - key: horno
+    sprite: {fileID: 21300000, guid: 54ecd4be3f2ac514dbbf387711f34b81, type: 3}
+  - key: batidora
+    sprite: {fileID: 21300000, guid: 24b7f083699d99f449597f3d9a4282e4, type: 3}
+  - key: juguera
+    sprite: {fileID: 21300000, guid: dc86f50267e86b6499aba1f855ee162b, type: 3}
+  - key: microondas
+    sprite: {fileID: 21300000, guid: d0bd79a889617d84f9f9fd52fbb43431, type: 3}
+  - key: tostadora
+    sprite: {fileID: 21300000, guid: 2cfa7387eb379b4409df83bd1b092a28, type: 3}
+  - key: cafetera
+    sprite: {fileID: 21300000, guid: 0773e431f5643c14888a3235c0c70b42, type: 3}
+  - key: marmita
+    sprite: {fileID: 21300000, guid: 0845dacb2212d7e46b94d2a49e619f4b, type: 3}
+  - key: procesador
+    sprite: {fileID: 21300000, guid: 3d9595a4d73eb584a87dfd7becaae542, type: 3}
+  - key: prensa
+    sprite: {fileID: 21300000, guid: 0dbc25e2493e8d64a9a7f82ff805d972, type: 3}
+  - key: cocina
+    sprite: {fileID: 21300000, guid: f62cdf6987f46784cb42d55760d4f1d8, type: 3}
+  - key: congelador
+    sprite: {fileID: 21300000, guid: 825d0a8f4e19eaf4295241d158f176c1, type: 3}
+  - key: freidora
+    sprite: {fileID: 21300000, guid: 11d08ef9d2c047f4192b32a05b59f812, type: 3}
+  - key: refrigerador
+    sprite: {fileID: 21300000, guid: a71fb17c3dc55ee49ad5b79b2c327f40, type: 3}
+  coinIcon: {fileID: 21300000, guid: 15c4b0e783719b94eb07d8a1f7991364, type: 3}
+  clockIcon: {fileID: 21300000, guid: f51455e39cdc8a3489608ee681101636, type: 3}
+  buildIcon: {fileID: 21300000, guid: ec218b5f3ad69f34dbb5e9cfa11d9072, type: 3}
+  inventoryIcon: {fileID: 21300000, guid: e458f493143f0f447a539993d814cd99, type: 3}
+  missionsIcon: {fileID: 21300000, guid: 1ae4df6cdb70db64a983115838af62d0, type: 3}
+  experimentIcon: {fileID: 21300000, guid: 8557af4e66b78f246ac877a089c65114, type: 3}
+  closeIcon: {fileID: 21300000, guid: 9dca721621b3f8b4692e47cac5e9bc98, type: 3}

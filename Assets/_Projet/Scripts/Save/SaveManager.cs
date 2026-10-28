@@ -993,6 +993,10 @@ namespace VillaDelChef.Save
             // Una nueva partida debe actualizar tambien el manager que sobrevivio a la escena anterior.
             if (currentSaveData != null && VillaDelChef.Economy.EconomyManager.Instance != null)
                 VillaDelChef.Economy.EconomyManager.Instance.RestoreCoinsSnapshot(currentSaveData.coins);
+            if (VillaDelChef.Narrative.CampaignContractManager.Instance?.activeContract != null)
+            {
+                VillaDelChef.Narrative.CampaignContractManager.Instance.activeContract.ResetProgress();
+            }
             if (currentSaveData != null)
             {
                 currentSaveData.hasStartedGame = true;
@@ -1018,6 +1022,8 @@ namespace VillaDelChef.Save
                 restaurantOpen = false,
                 starterLayoutInitialized = false,
                 starterLayoutVersion = 0,
+                campaignState = "",
+                campaignObjectives = new List<ChapterObjectiveProgressSave>(),
                 lastSaveTimestampSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             RestoredFromBackup = false;

@@ -62,6 +62,95 @@ namespace VillaDelChef.Core.Editor
             Assert.AreEqual(expected,
                 TutorialManager.ShouldAdvanceAfterPaidService(step, active, satisfied));
         }
+
+        [Test]
+        public void G07_CampaignContract_PersistsAndRestoresObjectiveProgress()
+        {
+            var contract = ScriptableObject.CreateInstance<VillaDelChef.Narrative.CampaignContract>();
+            contract.InitializeDefaultContract();
+            Assert.AreEqual(12, contract.chapters.Count);
+
+            // Simular avance
+            contract.chapters[0].objectives[0].Current = 1;
+            contract.chapters[0].objectives[1].Current = 35;
+            contract.SetCurrentState(VillaDelChef.Narrative.CampaignContract.CampaignState.InProgress);
+
+            // Serializar en SaveData
+            var saveData = new SaveData();
+            saveData.campaignState = contract.currentState.ToString();
+            saveData.campaignObjectives.Clear();
+            foreach (var ch in contract.chapters)
+            {
+                foreach (var obj in ch.objectives)
+                {
+                    saveData.campaignObjectives.Add(new ChapterObjectiveProgressSave
+                    {
+                        chapterID = ch.chapterID,
+                        objectiveID = obj.objectiveID,
+                        current = obj.current,
+                        isCompleted = obj.IsCompleted
+                    });
+                }
+            }
+
+            // Crear nuevo contrato y restaurar
+            var restoredContract = ScriptableObject.CreateInstance<VillaDelChef.Narrative.CampaignContract>();
+            restoredContract.InitializeDefaultContract();
+
+            foreach (var savedObj in saveData.campaignObjectives)
+            {
+                var ch = restoredContract.chapters.Find(c => c.chapterID == savedObj.chapterID);
+                var obj = ch?.objectives.Find(o => o.objectiveID == savedObj.objectiveID);
+                if (obj != null) obj.current = savedObj.current;
+            }
+
+            Assert.AreEqual(1, restoredContract.chapters[0].objectives[0].current);
+            Assert.AreEqual(35, restoredContract.chapters[0].objectives[1].current);
+            Assert.IsTrue(restoredContract.chapters[0].objectives[0].IsCompleted);
+            Assert.IsFalse(restoredContract.chapters[0].objectives[1].IsCompleted);
+
+            Object.DestroyImmediate(contract);
+            Object.DestroyImmediate(restoredContract);
+        }
+
+        [Test]
+        public void G07_CampaignContract_ResetProgressClearsAllObjectives()
+        {
+            var contract = ScriptableObject.CreateInstance<VillaDelChef.Narrative.CampaignContract>();
+            contract.InitializeDefaultContract();
+            contract.chapters[0].objectives[0].Current = 1;
+            contract.chapters[1].objectives[0].Current = 1;
+            contract.SetCurrentState(VillaDelChef.Narrative.CampaignContract.CampaignState.InProgress);
+
+            contract.ResetProgress();
+
+            Assert.AreEqual(VillaDelChef.Narrative.CampaignContract.CampaignState.NotStarted, contract.currentState);
+            foreach (var ch in contract.chapters)
+            {
+                foreach (var obj in ch.objectives)
+                {
+                    Assert.AreEqual(0, obj.current, $"Objetivo {obj.objectiveID} no se reinició.");
+                }
+            }
+
+            Object.DestroyImmediate(contract);
+        }
+
+        [Test]
+        public void G11_ChapterClassification_DifferentiatesStoryFromSystem()
+        {
+            Assert.IsTrue(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH01"));
+            Assert.IsTrue(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH06"));
+            Assert.IsTrue(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH12"));
+            Assert.IsFalse(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH13"));
+            Assert.IsFalse(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH24"));
+
+            Assert.IsTrue(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH13"));
+            Assert.IsTrue(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH20"));
+            Assert.IsTrue(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH24"));
+            Assert.IsFalse(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH01"));
+            Assert.IsFalse(VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH12"));
+        }
     }
 }
 #endif

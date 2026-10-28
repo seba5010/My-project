@@ -23,8 +23,12 @@ namespace VillaDelChef.UI
         private Image levelIcon;
         private Image coinIcon;
         private Image reputationIcon;
+        private ExteriorUITheme exteriorTheme;
         private Sprite wood;
         private Sprite pill;
+        private Sprite levelSkin;
+        private Sprite moneySkin;
+        private Sprite clockSkin;
         private Sprite buttonWood;
         private Sprite buttonSuccess;
         private Sprite buttonDanger;
@@ -45,9 +49,15 @@ namespace VillaDelChef.UI
             if (canvas == null) canvas = GetComponent<Canvas>();
             if (hud == null || root == null || canvas == null || canvas.renderMode == RenderMode.WorldSpace) return;
 
-            wood = Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque");
+            exteriorTheme = ExteriorUITheme.Current;
+            wood = exteriorTheme != null && exteriorTheme.hudPanel != null
+                ? exteriorTheme.hudPanel
+                : Resources.Load<Sprite>("UI/HUD/ui_topbar_wood_plaque");
             pill = Resources.Load<Sprite>("UI/HUD/ui_badge_pill_wood")
                 ?? Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            levelSkin = exteriorTheme != null && exteriorTheme.levelBar != null ? exteriorTheme.levelBar : pill;
+            moneySkin = exteriorTheme != null && exteriorTheme.moneyBar != null ? exteriorTheme.moneyBar : pill;
+            clockSkin = exteriorTheme != null && exteriorTheme.clockBar != null ? exteriorTheme.clockBar : pill;
             buttonWood = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
             buttonSuccess = Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
             buttonDanger = Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice");
@@ -65,6 +75,7 @@ namespace VillaDelChef.UI
             if (hud.xpText != null) hud.xpText.transform.SetParent(levelPanel, false);
             levelIcon = NewIcon("LevelIcon", levelPanel, "UI/Icons/ui_icon_star_3d");
             coinIcon = NewIcon("PesoIcon", moneyPanel, "UI/Icons/ui_icon_coin_3d");
+            if (exteriorTheme != null && exteriorTheme.coinIcon != null) coinIcon.sprite = exteriorTheme.coinIcon;
             reputationIcon = NewIcon("ReputationIcon", moneyPanel, "UI/Icons/ui_icon_heart_3d");
             reputationCaption = NewText("ReputationCaption", moneyPanel, "Reputación");
 
@@ -72,7 +83,7 @@ namespace VillaDelChef.UI
             ReparentButton(hud.staffButton, topBar);
             ReparentButton(hud.masteryButton, topBar);
             ReparentButton(hud.buildModeButton, actionDock);
-            if (hud.storageButton != null) ReparentButton(hud.storageButton, actionDock);
+            if (hud.storageButton != null) hud.storageButton.gameObject.SetActive(false);
             ReparentButton(hud.inventoryButton, actionDock);
             ReparentButton(hud.questButton, actionDock);
             if (hud.marketButton != null)
@@ -138,8 +149,8 @@ namespace VillaDelChef.UI
                 : 205f;
             Place(levelPanel, margin, 8, levelWidth, 64);
             Place(moneyPanel, margin + levelWidth + gap, 8, moneyWidth, 64);
-            Skin(levelPanel, pill, Color.white);
-            Skin(moneyPanel, pill, Color.white);
+            Skin(levelPanel, levelSkin, Color.white);
+            Skin(moneyPanel, moneySkin, Color.white);
             LayoutCounters(levelWidth, moneyWidth);
 
             float statusWidth = stacked ? (width - margin * 2 - gap * 2) / 3f : 150f;
@@ -168,7 +179,6 @@ namespace VillaDelChef.UI
             // sin misión activa, MISIONES sigue disponible en el dock.
             var actionList = new List<Button>();
             if (hud.buildModeButton != null) actionList.Add(hud.buildModeButton);
-            if (hud.storageButton != null) actionList.Add(hud.storageButton);
             if (hud.inventoryButton != null) actionList.Add(hud.inventoryButton);
 
             QuestHUDTrackerUI tracker = QuestHUDTrackerUI.Instance;
@@ -234,7 +244,7 @@ namespace VillaDelChef.UI
         private void LayoutCounters(float levelWidth, float moneyWidth)
         {
             Place(levelIcon.rectTransform, 10, 7, 22, 22);
-            Style(hud.levelText, 16, UIDesignTheme.ColorTextLight, true, TextAnchor.MiddleLeft);
+            Style(hud.levelText, 16, ExteriorUITheme.Ink, true, TextAnchor.MiddleLeft);
             PlaceText(hud.levelText, 38, 5, levelWidth - 48, 26);
             if (hud.xpSlider != null)
             {
@@ -247,16 +257,16 @@ namespace VillaDelChef.UI
                     if (fill != null) SetSkin(fill, Resources.Load<Sprite>("UI/HUD/ui_xp_bar_fill"), Color.white);
                 }
             }
-            Style(hud.xpText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(hud.xpText, 14, ExteriorUITheme.Ink, false, TextAnchor.MiddleLeft);
             PlaceText(hud.xpText, 10, 44, levelWidth - 20, 19);
 
             Place(coinIcon.rectTransform, 10, 6, 24, 24);
-            Style(hud.coinsText, 16, new Color(1f, 0.91f, 0.51f), false, TextAnchor.MiddleLeft);
+            Style(hud.coinsText, 16, ExteriorUITheme.Ink, false, TextAnchor.MiddleLeft);
             PlaceText(hud.coinsText, 40, 5, moneyWidth - 50, 26);
             Place(reputationIcon.rectTransform, 12, 37, 18, 18);
-            Style(reputationCaption, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(reputationCaption, 14, ExteriorUITheme.Ink, false, TextAnchor.MiddleLeft);
             PlaceText(reputationCaption, 36, 34, moneyWidth - 78, 24);
-            Style(hud.reputationText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleRight);
+            Style(hud.reputationText, 14, ExteriorUITheme.Ink, false, TextAnchor.MiddleRight);
             PlaceText(hud.reputationText, moneyWidth - 39, 34, 29, 24);
         }
 
@@ -275,12 +285,12 @@ namespace VillaDelChef.UI
                 clockRT.sizeDelta = new Vector2(width, 44f) * unitsPerPixel;
                 clockRT.localScale = Vector3.one;
             }
-            clock.clockBadgeBg = Skin(clockRT, pill, Color.white);
-            Style(clock.iconText, 18, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleCenter);
+            clock.clockBadgeBg = Skin(clockRT, clockSkin, Color.white);
+            Style(clock.iconText, 18, ExteriorUITheme.Ink, false, TextAnchor.MiddleCenter);
             PlaceText(clock.iconText, 8, 7, 24, 26);
-            Style(clock.timeText, 17, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(clock.timeText, 17, ExteriorUITheme.Ink, false, TextAnchor.MiddleLeft);
             PlaceText(clock.timeText, 38, 5, Mathf.Max(0f, width - 48f), 28);
-            Style(clock.dayText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(clock.dayText, 14, ExteriorUITheme.Ink, false, TextAnchor.MiddleLeft);
             PlaceText(clock.dayText, 10, 34, Mathf.Max(0f, width - 20f), 24);
         }
 
@@ -289,20 +299,22 @@ namespace VillaDelChef.UI
             if (!IsConfigured || hud.openCloseButton == null) return;
             bool transitioning = phase == RestaurantOperatingState.Closing || phase == RestaurantOperatingState.Opening;
             Sprite skin = phase == RestaurantOperatingState.Open ? buttonSuccess : transitioning ? buttonPrimary : buttonDanger;
-            ApplyButtonSkin(hud.openCloseButton, skin,
-                transitioning ? UIDesignTheme.ColorTextDark : UIDesignTheme.ColorTextLight);
+            ExteriorUIButtonStyle style = phase == RestaurantOperatingState.Open
+                ? ExteriorUIButtonStyle.Success
+                : transitioning ? ExteriorUIButtonStyle.Action : ExteriorUIButtonStyle.Danger;
+            ApplyButtonSkin(hud.openCloseButton, skin, ExteriorUITheme.Ink, style);
         }
 
         private void LayoutButton(Button button, float x, float y, float width, float height, int textPixels)
         {
             if (button == null) return;
             Place(button.transform as RectTransform, x, y, width, height);
-            ApplyButtonSkin(button, buttonWood, UIDesignTheme.ColorTextLight);
+            ApplyButtonSkin(button, buttonWood, ExteriorUITheme.Ink, ExteriorUIButtonStyle.Wood);
             foreach (Text label in button.GetComponentsInChildren<Text>(true))
             {
                 if (button == hud.staffButton) label.text = "PERSONAL";
                 if (button == hud.masteryButton) label.text = "MAESTRÍA";
-                Style(label, textPixels, UIDesignTheme.ColorTextLight, true, TextAnchor.MiddleCenter);
+                Style(label, textPixels, ExteriorUITheme.Ink, true, TextAnchor.MiddleCenter);
                 RectTransform rect = label.rectTransform;
                 rect.anchorMin = Vector2.zero;
                 rect.anchorMax = Vector2.one;
@@ -311,8 +323,14 @@ namespace VillaDelChef.UI
             }
         }
 
-        private void ApplyButtonSkin(Button button, Sprite sprite, Color textColor)
+        private void ApplyButtonSkin(Button button, Sprite sprite, Color textColor, ExteriorUIButtonStyle style)
         {
+            if (exteriorTheme != null && exteriorTheme.GetButtonSkin(style)?.normal != null)
+            {
+                exteriorTheme.ApplyButton(button, style);
+                sprite = exteriorTheme.GetButtonSkin(style).normal;
+                textColor = ExteriorUITheme.Ink;
+            }
             Image image = button.GetComponent<Image>();
             if (image != null)
             {

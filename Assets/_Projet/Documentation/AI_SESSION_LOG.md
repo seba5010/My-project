@@ -6,6 +6,45 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 060 — Auditoría Integral de Jugabilidad, Economía Chilena CLP 2026 y Menús Externos (Villa del Chef 1.0)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+- Resolver de manera integral los hallazgos de jugabilidad y coherencia de AUDITORIA_JUGABILIDAD_COHERENCIA_2026-10-28.md (G01..G16).
+- Integrar y balancear la economía chilena a pesos chilenos (CLP 2026), precios ODEPA Región de Coquimbo, capital inicial $250.000 CLP, propinas 10%, sin exploits ni saldos negativos.
+- Integrar el paquete VillaChef_Menus_Externos_Descarga (383 PNGs) para todas las interfaces fuera del teléfono con estética pixel art, textos oscuros (#32261D) y adaptación móvil/desktop.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Importación e Integración de Menús Externos (383 Assets)**:
+   - Extraídos e importados los 383 assets PNG a `Assets/_Projet/Art/UI/MenusExternos/` con PPU 16, FilterMode Point y compresión None.
+   - Creado `ExteriorUITheme.cs` y su builder automatizado `ExteriorUIThemeBuilder.cs`.
+   - Generado `ExteriorUITheme.asset` en `Assets/_Projet/Resources/UI/`.
+   - Actualizadas interfaces clave (`CookStationUI`, `RecipeExperimentUI`, `OrderCardUI`, `OrderBoardUI`, `HUDController`, `RestaurantHUDPresentation`).
+   - Garantizado cumplimiento de texto oscuro `#32261D` (`ExteriorUITheme.Ink`) y prohibición de texto blanco sobre fondos claros.
+2. **Persistencia de Objetivos de Campaña (G07 - P0)**:
+   - En `SaveData.cs`: Añadida clase serializable `ChapterObjectiveProgressSave` y lista `campaignObjectives`.
+   - En `CampaignContract.cs`: Implementada rehidratación bidireccional (`PersistCampaignObjectives`, `LoadCampaignObjectivesFromSave`), reseteo en partidas nuevas y persistencia automática en `OnProgressUpdated` y `OnStoryCompleted`.
+   - En `SaveManager.cs`: `StartNewGame` reinicia el contrato activo y `CreateDefaultSave` inicializa la lista de objetivos.
+3. **Economía Chilena CLP 2026 Integrada (G08 - P0)**:
+   - Capital inicial de $250.000 CLP verificado y protegido contra duplicación o sobrescritura de saves antiguos.
+   - Tarifas fijas de delivery telefónico: $1.500 CLP envío por paquete y +25% recargo de entrega directa.
+   - Sueldos, precios de mercado ODEPA, márgenes de ganancia de recetas y compras telefónicas integradas.
+   - Pruebas EditMode de simulación (10, 30, 60 min y 100 servicios) aprobadas al 100%.
+4. **Tutorial y Comandas (G09, G10 - P1)**:
+   - `RestaurantBootstrap.cs` y `RestaurantSceneSetupEditor.cs`: El primer cultivo del huerto se inicializa en estado maduro (`plot.RestoreState(initialCrop, pastTimestamp)`) para cosecha inmediata durante el tutorial.
+   - `CustomerController.cs`: Comanda manual con botón visible "Tomar Pedido (+Propina)" que otorga 10% de propina extra en caja. Auto-confirmación a los 25s conservada como mecanismo de rescate anti-bloqueo.
+5. **Clasificación Narrativa vs Sistemas (G11 - P1)**:
+   - `ChaptersInitializer.cs`: Expuestos helpers `IsStoryChapter(string id)` (CH01..CH12) e `IsSystemModule(string id)` (CH13..CH24) para clarificar historia lineal vs subsistemas paralelos.
+6. **Cámara 20:9 y Almacén en BuildManager**:
+   - `CameraController2D.cs`: `minBounds.x` ajustado a `-25.0f` para soportar móviles ultra-panorámicos 20:9.
+   - `BuildManager.cs`: `StoreObject` y consultas de muebles pendientes usan `ResolvePendingList()`.
+7. **Pruebas y Verificación Automatizada**:
+   - `ComprehensiveIntegrationRunner.RunAll()`: Ejecutado en Unity batchmode con **EXIT CODE 0** y `TOTAL ERRORES: 0` (reporte en `Reports/IntegrationVerificationReport.txt`).
+   - Suites unitarias EditMode: `JugabilidadCoherenceEditModeTests` (100% PASS), `ExteriorUIMenusEditModeTests` (100% PASS), `ChileEconomy2026EditModeTests` (100% PASS), `EconomyBalanceSimulationTests` (100% PASS).
+
+============================================================
 AI SESSION 059 — Protocolo Maestro de Integración Total y Estabilización V2 (143 Tests PASS, 0 Errores, V8 Portraits Runtime, Dark Text Global & Touch Guard)
 
 Fecha:
@@ -6227,3 +6266,24 @@ Repetición de QA no móvil solicitada por el propietario. No se ejecutó APK An
 - PlayMode UAT burbuja/cola: **4/4 PASS**, `2026-10-27T18:53:35Z`, JSON `C:\Users\seba5\AppData\Local\Temp\opencode\v8_playmode_uat_rerun.json`; guardado aislado.
 - Guardado real sin cambios: mtime `2026-10-27 01:34:32`, tamaño `116390`.
 - Sin commit ni push.
+
+### VDC-MENUS-EXTERNOS-20261028-E1 | CODEX | IMPLEMENTACION | 2026-10-28
+Objetivo: comenzar la integración real de `VillaChef_Menus_Externos_Descarga.zip` exclusivamente en interfaces externas al teléfono, iniciando por HUD, comandas, cocina y experimentación.
+Fuente: `Assets/_Drop/VillaChef_Menus_Externos_Descarga.zip`; 399 entradas analizadas (383 PNG modulares, 10 previews, 5 documentos y 1 importador de referencia).
+
+#### Alcance implementado
+- Se importaron 383 PNG modulares a `Assets/_Projet/Art/UI/MenusExternos/` y los cinco documentos del paquete a `Assets/_Projet/Documentation/UI/MenusExternos/`.
+- Se agregó un importador dedicado con `Sprite/Single`, PPU 16, `Point`, sin compresión, sin mipmaps, `Clamp`, `FullRect` y bordes 9-slice por familia. Se descartó el PPU 100 del importador de referencia porque contradice el contrato PPU 16 del proyecto.
+- Se agregó `ExteriorUITheme` y su generador editor para enlazar los PNG originales sin duplicarlos en `Resources`.
+- HUD: paneles/barras/botones del paquete, tinta oscura y dock canónico de tres accesos (`CONSTRUIR`, `INVENTARIO`, `MISIONES`); `ALMACÉN` deja de ocupar el dock sin eliminar su sistema.
+- Comandas: panel, tarjetas normal/urgente/completada/cancelada, barra real de paciencia y botones temáticos, conservando `ScrollRect`, `RectMask2D`, área segura y callbacks.
+- Cocina: ventana, paneles, tarjeta de receta, slots, encabezado por estación y estados de botones; se eliminó la dependencia visual de tarjetas del teléfono en la vista vertical.
+- Experimentación: ventana/paneles/slots/botones del paquete, escala por orientación y `SafeAreaFitter`, conservando selección de ingredientes, validación por estación y consumo/resultados existentes.
+- Se agregaron pruebas focales `ExteriorUIMenusEditModeTests` para inventario de assets, importación, catálogo, callbacks/tinta oscura y aislamiento del arte del teléfono.
+- Se documentó el avance y las próximas etapas en `Documentation/UI/MENUS_EXTERNOS_INTEGRATION_STATUS.md`.
+
+#### Integridad
+- No se modificaron aplicaciones, controladores ni arte del teléfono.
+- No se tocaron sprites gastronómicos, personajes, mundo ni escenas.
+- No se hizo commit ni push; queda pendiente la autorización visual humana exigida por `AGENTS.md`.
+- La compilación, QA focal y capturas posteriores a la integración se registrarán en una entrada de cierre separada.

@@ -291,6 +291,32 @@ namespace VillaDelChef.Narrative.Chapters
         }
 
         /// <summary>
+        /// Determina si un ID de capítulo corresponde a la historia principal canónica (CH01-CH12).
+        /// </summary>
+        public static bool IsStoryChapter(string chapterID)
+        {
+            if (string.IsNullOrEmpty(chapterID)) return false;
+            if (chapterID.StartsWith("CH") && int.TryParse(chapterID.Substring(2), out int num))
+            {
+                return num >= 1 && num <= 12;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Determina si un ID corresponde a módulos de sistema/logros paralelos (CH13-CH24).
+        /// </summary>
+        public static bool IsSystemModule(string chapterID)
+        {
+            if (string.IsNullOrEmpty(chapterID)) return false;
+            if (chapterID.StartsWith("CH") && int.TryParse(chapterID.Substring(2), out int num))
+            {
+                return num >= 13 && num <= 24;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// Obtiene el progreso global de la campaña (0-100).
         /// </summary>
         public int GetGlobalCampaignProgress()

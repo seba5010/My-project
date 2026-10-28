@@ -163,6 +163,7 @@ namespace VillaDelChef.EditorTests
             SaveData legacy = new SaveData
             {
                 saveVersion = 1,
+                economyPriceVersion = 1,
                 coins = 500,
                 level = 3,
                 experience = 120,
@@ -256,12 +257,12 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(manager.RestoredFromBackup);
             Assert.IsNotNull(manager.CurrentSave);
             Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
-            Assert.AreEqual(200, manager.CurrentSave.coins, "La partida por defecto usa 200 monedas.");
+            Assert.AreEqual(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital, manager.CurrentSave.coins, "La partida por defecto usa 250000 CLP.");
             Assert.IsFalse(manager.CurrentSave.hasStartedGame);
 
             SaveData onDisk = ReadSave();
             Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, onDisk.saveVersion);
-            Assert.AreEqual(200, onDisk.coins);
+            Assert.AreEqual(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital, onDisk.coins);
         }
 
         // ------------------------------------------------------------------
@@ -278,7 +279,7 @@ namespace VillaDelChef.EditorTests
             manager.LoadOrCreateData();
 
             Assert.IsFalse(manager.RestoredFromBackup);
-            Assert.AreEqual(200, manager.CurrentSave.coins);
+            Assert.AreEqual(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital, manager.CurrentSave.coins);
             Assert.AreEqual(SaveManager.CURRENT_SAVE_VERSION, manager.CurrentSave.saveVersion);
         }
 
@@ -288,8 +289,8 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void T7_SaveGame_RotatesBackup_AndLeavesNoTempFile()
         {
-            manager.LoadOrCreateData(); // Sin archivos: partida por defecto (200).
-            Assert.AreEqual(200, manager.CurrentSave.coins);
+            manager.LoadOrCreateData(); // Sin archivos: partida por defecto (250000 CLP).
+            Assert.AreEqual(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital, manager.CurrentSave.coins);
             Assert.IsTrue(File.Exists(savePath));
             Assert.IsFalse(File.Exists(backupPath), "El primer guardado no tiene un 'anterior' que respaldar.");
 
@@ -297,7 +298,7 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(manager.SaveGame());
             Assert.AreEqual(999, ReadSave().coins);
             Assert.IsTrue(File.Exists(backupPath), "El segundo guardado debe crear el backup con el estado anterior.");
-            Assert.AreEqual(200, ReadSave(backupPath).coins);
+            Assert.AreEqual(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital, ReadSave(backupPath).coins);
 
             manager.CurrentSave.coins = 1000;
             Assert.IsTrue(manager.SaveGame());
@@ -369,7 +370,7 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void T9_MinimalJsonWithoutLists_LoadsWithNormalizedCollections()
         {
-            File.WriteAllText(savePath, "{\"saveVersion\":7,\"coins\":321,\"level\":2}");
+            File.WriteAllText(savePath, "{\"saveVersion\":7,\"economyPriceVersion\":1,\"coins\":321,\"level\":2}");
 
             manager.LoadOrCreateData();
             SaveData loaded = manager.CurrentSave;
@@ -656,6 +657,7 @@ namespace VillaDelChef.EditorTests
             SaveData data = new SaveData
             {
                 saveVersion = version,
+                economyPriceVersion = 1,
                 coins = coins,
                 experience = 130,
                 level = 6,

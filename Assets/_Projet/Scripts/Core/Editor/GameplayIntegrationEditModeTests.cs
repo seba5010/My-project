@@ -189,7 +189,7 @@ namespace VillaDelChef.Tests.Editor
             var economyObj = new GameObject("EconomyManagerObj");
             economyObj.transform.SetParent(testRoot.transform);
             var economy = economyObj.AddComponent<Economy.EconomyManager>();
-            economy.AddCoins(1000);
+            economy.AddCoins(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital);
 
             var recipeManagerObj = new GameObject("RecipeManagerObj");
             recipeManagerObj.transform.SetParent(testRoot.transform);

@@ -32,6 +32,7 @@ namespace VillaDelChef.UI
         private Text clock;
         private Text selectionText;
         private Image stationImage;
+        private Image stationHeaderImage;
         private Image dishImage;
         private Image portrait;
         private Transform portraitFallback;
@@ -48,6 +49,7 @@ namespace VillaDelChef.UI
         private Text mobileStationTitle, mobileActorStatus, mobileStartLabel;
         private Button mobileClose, mobileChef, mobileHelper, mobileStart, mobileExperiment;
         private Sprite mobilePanelSprite, mobileCardSprite, mobileButtonSprite, mobileSuccessSprite;
+        private ExteriorUITheme exteriorTheme;
         private float mobileWidth, mobileHeight;
         private string mobileRecipeID;
 
@@ -110,6 +112,7 @@ namespace VillaDelChef.UI
         private void BuildReferenceView()
         {
             var legacy = panelRoot;
+            exteriorTheme = ExteriorUITheme.Current;
             try
             {
                 // The new Canvas is independent so a hidden old dialog cannot disable it through a CanvasGroup.
@@ -122,14 +125,18 @@ namespace VillaDelChef.UI
                 artboard = K.Rect(view.transform, "ReferenceComposition", 0, 0, 1350, 727); artboard.anchorMin = artboard.anchorMax = new Vector2(0.5f, 0.5f); artboard.anchoredPosition = Vector2.zero;
                 // Fondo opaco y paneles de lectura: la composición original quedaba
                 // directamente sobre el mundo y mezclaba recetas, piso y HUD.
-                K.Shape(artboard, "CookbookBackground", 675, 363.5f, 1350, 727, KitchenGlyph.Rounded,
-                    new Color(0.16f, 0.20f, 0.20f, 1f), new Color(0.08f, 0.11f, 0.12f, 1f)).radius = 0;
-                K.Shape(artboard, "IngredientsPanel", 225, 365, 430, 500, KitchenGlyph.Rounded,
-                    new Color(0.25f, 0.31f, 0.30f, 1f), new Color(0.13f, 0.18f, 0.18f, 1f)).radius = 18;
-                K.Shape(artboard, "DishPanel", 675, 365, 430, 500, KitchenGlyph.Rounded,
-                    new Color(0.25f, 0.34f, 0.31f, 1f), new Color(0.12f, 0.20f, 0.18f, 1f)).radius = 18;
-                K.Shape(artboard, "MasteryPanel", 1125, 365, 430, 500, KitchenGlyph.Rounded,
-                    new Color(0.34f, 0.25f, 0.20f, 1f), new Color(0.18f, 0.12f, 0.10f, 1f)).radius = 18;
+                BuildThemePanel(artboard, "CookbookBackground", 675, 363.5f, 1350, 727,
+                    exteriorTheme != null ? exteriorTheme.kitchenWindow : null,
+                    new Color(0.16f, 0.20f, 0.20f, 1f), new Color(0.08f, 0.11f, 0.12f, 1f), 0f);
+                BuildThemePanel(artboard, "IngredientsPanel", 225, 365, 430, 500,
+                    exteriorTheme != null ? exteriorTheme.ingredientsPanel : null,
+                    new Color(0.25f, 0.31f, 0.30f, 1f), new Color(0.13f, 0.18f, 0.18f, 1f), 18f);
+                BuildThemePanel(artboard, "DishPanel", 675, 365, 430, 500,
+                    exteriorTheme != null ? exteriorTheme.recipeCard : null,
+                    new Color(0.25f, 0.34f, 0.31f, 1f), new Color(0.12f, 0.20f, 0.18f, 1f), 18f);
+                BuildThemePanel(artboard, "MasteryPanel", 1125, 365, 430, 500,
+                    exteriorTheme != null ? exteriorTheme.recipeCard : null,
+                    new Color(0.34f, 0.25f, 0.20f, 1f), new Color(0.18f, 0.12f, 0.10f, 1f), 18f);
                 BuildHeader(); BuildGuide();
                 ingredients = K.Rect(artboard, "IngredientsLeft", 675, 363.5f, 1350, 727);
                 // The existing station sprite is shown behind the large finished dish, as in the capture.
@@ -147,21 +154,25 @@ namespace VillaDelChef.UI
                 K.Shape(artboard, "ClockFace", 525, 514, 50, 50, KitchenGlyph.Disc, new Color(0.23f, 0.52f, 0.68f), new Color(0.03f, 0.17f, 0.31f));
                 var hand = K.Shape(artboard, "ClockHand1", 525, 506, 3, 18, KitchenGlyph.Rounded, Color.white); hand.radius = 0;
                 K.Shape(artboard, "ClockHand2", 531, 514, 14, 3, KitchenGlyph.Rounded, Color.white).radius = 0;
-                clock = K.Text(artboard, "CookDuration", 525, 556, 110, 26, "", 18, new Color(0.76f, 0.92f, 1));
+                clock = K.Text(artboard, "CookDuration", 525, 556, 110, 26, "", 18, ExteriorUITheme.Ink);
                 
                 // Botón comenzar armonizado sin solapamientos
                 K.Shape(artboard, "StartGoldRim", 730, 514, 296, 68, KitchenGlyph.Rounded, K.Gold, new Color(0.92f, 0.65f, 0.12f)).radius = 20;
                 K.Shape(artboard, "StartLightRim", 730, 512, 286, 58, KitchenGlyph.Rounded, new Color(0.93f, 1, 0.57f)).radius = 16;
                 start = K.Button(artboard, "StartRecipe", 730, 514, 276, 52, "", BeginSelected, new Color(0.77f, 0.94f, 0.4f), new Color(0.52f, 0.76f, 0.25f));
+                exteriorTheme?.ApplyButton(start, ExteriorUIButtonStyle.Success);
                 startLabel = K.Text(start.transform, "StartLabel", 138, 26, 260, 48, "¡Comenzar!", 30, new Color(0.25f, 0.39f, 0.1f), false);
 
                 // Botón físico de Experimentar en la estación
                 var expBtn = K.Button(artboard, "ExperimentButton", 1040, 514, 180, 52, "🧪 Experimentar", OpenStationExperiment, new Color(0.22f, 0.55f, 0.75f), new Color(0.12f, 0.35f, 0.50f));
+                exteriorTheme?.ApplyButton(expBtn, ExteriorUIButtonStyle.Action);
                 UIFontHelper.SetupButton(expBtn);
                 
-                K.Button(artboard, "ChooseChef", 610, 583, 175, 33, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
-                K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
-                selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, K.Cream);
+                var chefButton = K.Button(artboard, "ChooseChef", 610, 583, 175, 33, "Chef", () => SelectActor(false), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
+                var helperButton = K.Button(artboard, "ChooseHelper", 802, 583, 175, 33, "Ayudante", () => SelectActor(true), new Color(0.96f, 0.94f, 0.8f), new Color(0.73f, 0.72f, 0.59f));
+                exteriorTheme?.ApplyButton(chefButton, ExteriorUIButtonStyle.Parchment);
+                exteriorTheme?.ApplyButton(helperButton, ExteriorUIButtonStyle.Parchment);
+                selectionText = K.Text(artboard, "ActorSelection", 710, 611, 470, 25, "", 15, ExteriorUITheme.Ink);
                 BuildRecipeStrip();
                 BuildMobileView();
                 VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Install(view, artboard);
@@ -193,7 +204,11 @@ namespace VillaDelChef.UI
             K.Shape(artboard,"CopperHeaderFrame",650,57,740,103,KitchenGlyph.Rounded,new Color(0.8f,0.59f,0.43f),new Color(0.36f,0.23f,0.17f)).radius=7;
             K.Shape(artboard,"DarkGrillInterior",650,57,708,78,KitchenGlyph.Rounded,new Color(0.19f,0.18f,0.17f),new Color(0.36f,0.33f,0.29f)).radius=0;
             for(int i=0;i<14;i++)K.Shape(artboard,"GrillBar_"+i,312+i*51,57,18,81,KitchenGlyph.Rounded,new Color(0.7f,0.71f,0.66f),new Color(0.25f,0.26f,0.25f)).radius=0;
-            stationTitleText=K.Text(artboard,"StationName",650,61,600,70,"",44,K.Cream);
+            stationHeaderImage = K.Image(artboard, "ExteriorStationHeader", 650, 57, 740, 103, null);
+            stationHeaderImage.type = Image.Type.Sliced;
+            stationHeaderImage.raycastTarget = false;
+            stationHeaderImage.enabled = false;
+            stationTitleText=K.Text(artboard,"StationName",650,61,600,70,"",44,ExteriorUITheme.Ink);
             
             // Botón de cierre 'X' integrado limpiamente en la esquina superior derecha del marco de la cocina
             var closeGO = new GameObject("CloseBtn", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -212,12 +227,31 @@ namespace VillaDelChef.UI
             closeButton = closeGO.GetComponent<Button>();
             closeButton.targetGraphic = closeImg;
             closeButton.onClick.AddListener(Close);
+            exteriorTheme?.ApplyButton(closeButton, ExteriorUIButtonStyle.Danger);
             UIFontHelper.SetupButton(closeButton, 1.10f, 0.90f);
             
-            var closeTxt = K.Text(closeGO.transform, "Cross", 23, 23, 46, 46, "✕", 24, Color.white, true);
+            var closeTxt = K.Text(closeGO.transform, "Cross", 23, 23, 46, 46, "✕", 24, ExteriorUITheme.Ink, true);
             closeTxt.raycastTarget = false;
             closeGO.transform.SetAsLastSibling();
         }
+
+        private static void BuildThemePanel(Transform parent, string name, float x, float y,
+            float width, float height, Sprite sprite, Color fallback, Color fallbackBorder, float radius)
+        {
+            if (sprite != null)
+            {
+                Image image = K.Image(parent, name, x, y, width, height, sprite);
+                image.type = Image.Type.Sliced;
+                image.color = Color.white;
+                image.raycastTarget = false;
+                return;
+            }
+
+            KitchenReferenceGraphic shape = K.Shape(parent, name, x, y, width, height,
+                KitchenGlyph.Rounded, fallback, fallbackBorder);
+            shape.radius = radius;
+        }
+
         private void BuildGuide()
         {
             guide=K.Rect(artboard,"Guide",675,363.5f,1350,727);
@@ -230,7 +264,7 @@ namespace VillaDelChef.UI
             if (disc.gameObject.GetComponent<CanvasRenderer>() == null) disc.gameObject.AddComponent<CanvasRenderer>();
             var mask=disc.gameObject.AddComponent<Mask>();mask.showMaskGraphic=true;
             portrait=K.Image(disc.transform,"Portrait",51,51,102,102,null);
-            portraitFallback=K.Text(disc.transform,"PortraitFallback",51,51,96,72,"Chef",22,K.Cream).transform;
+            portraitFallback=K.Text(disc.transform,"PortraitFallback",51,51,96,72,"Chef",22,ExteriorUITheme.Ink).transform;
         }
         private void BuildRecipeStrip()
         {
@@ -243,8 +277,10 @@ namespace VillaDelChef.UI
             strip=viewport.gameObject.AddComponent<ScrollRect>();strip.horizontal=true;strip.vertical=false;strip.movementType=ScrollRect.MovementType.Clamped;
             var content=K.Rect(viewport,"Content",0,0,1190,112);content.anchorMin=content.anchorMax=new Vector2(0,1);content.pivot=new Vector2(0,1);content.anchoredPosition=Vector2.zero;
             strip.content=content;strip.viewport=viewport;stripContent=content;recipeListContainer=content;
-            K.Button(artboard,"PreviousRecipes",35,672,50,64,"‹",()=>Page(-1),new Color(0.33f,0.34f,0.3f,0.75f),new Color(0.15f,0.17f,0.17f,0.75f),Color.white);
-            K.Button(artboard,"NextRecipes",1315,672,50,64,"›",()=>Page(1),new Color(0.33f,0.34f,0.3f,0.75f),new Color(0.15f,0.17f,0.17f,0.75f),Color.white);
+            var previous = K.Button(artboard,"PreviousRecipes",35,672,50,64,"‹",()=>Page(-1),new Color(0.33f,0.34f,0.3f,0.75f),new Color(0.15f,0.17f,0.17f,0.75f),ExteriorUITheme.Ink);
+            var next = K.Button(artboard,"NextRecipes",1315,672,50,64,"›",()=>Page(1),new Color(0.33f,0.34f,0.3f,0.75f),new Color(0.15f,0.17f,0.17f,0.75f),ExteriorUITheme.Ink);
+            exteriorTheme?.ApplyButton(previous, ExteriorUIButtonStyle.Parchment);
+            exteriorTheme?.ApplyButton(next, ExteriorUIButtonStyle.Parchment);
         }
         private void Page(int direction){if(strip!=null)strip.horizontalNormalizedPosition=Mathf.Clamp01(strip.horizontalNormalizedPosition+direction*0.35f);}
         public void OpenForStation(CookingStation station)
@@ -252,6 +288,7 @@ namespace VillaDelChef.UI
             if(station==null||station.currentState!=StationState.Idle)return;
             gameObject.SetActive(true);EnsureLayoutIntegrity();targetStation=station;targetAppliance=null;operations.Clear();
             stationTitleText.text=station.stationData!=null?station.stationData.stationName:station.stationType.ToString();
+            ApplyStationHeader(stationTitleText.text);
             Sprite appliance=station.stationData!=null?(station.stationData.spriteFront!=null?station.stationData.spriteFront:station.stationData.icon):null;
             if(appliance==null){var renderer=station.GetComponent<SpriteRenderer>();if(renderer!=null)appliance=renderer.sprite;}
             stationImage.sprite=appliance;stationImage.enabled=appliance!=null;
@@ -265,10 +302,21 @@ namespace VillaDelChef.UI
             if(appliance==null||appliance.State!=StationState.Idle)return;
             gameObject.SetActive(true);EnsureLayoutIntegrity();targetStation=null;targetAppliance=appliance;operations.Clear();recipes.Clear();
             stationTitleText.text=appliance.Title;stationImage.sprite=appliance.ApplianceSprite;stationImage.enabled=stationImage.sprite!=null;
+            ApplyStationHeader(stationTitleText.text);
             // The adapter catalog is already filtered by exact backend, station type and transformation direction.
             foreach(var op in appliance.Operations()){var recipe=appliance.Preview(op);operations[recipe]=op;recipes.Add(recipe);}
             selectedIndex=recipes.FindIndex(Unlocked);if(selectedIndex<0)selectedIndex=0;selectedRecipe=recipes.Count>0?recipes[selectedIndex]:null;
             BuildStripItems(appliance.ApplianceSprite);RenderSelectedRecipe();view.SetActive(true);VillaDelChef.UIEnhancement.KitchenVisualOverlayAddon.Show(view, VillaDelChef.ScriptableObjects.StationType.None, appliance.Title);FitToSafeArea();UpdatePortrait();
+        }
+        private void ApplyStationHeader(string stationName)
+        {
+            if (stationHeaderImage == null) return;
+            Sprite header = exteriorTheme != null ? exteriorTheme.GetStationHeader(stationName) : null;
+            stationHeaderImage.sprite = header;
+            stationHeaderImage.enabled = header != null;
+            if (header != null) stationHeaderImage.transform.SetSiblingIndex(stationTitleText.transform.GetSiblingIndex());
+            stationTitleText.transform.SetAsLastSibling();
+            if (closeButton != null) closeButton.transform.SetAsLastSibling();
         }
         private bool Unlocked(RecipeSO recipe)=>targetAppliance!=null&&operations.TryGetValue(recipe,out var op)?targetAppliance.Unlocked(op):RecipeManager.Instance!=null&&RecipeManager.Instance.IsRecipeUnlocked(recipe.recipeID);
         private int Stars(RecipeSO recipe)=>targetAppliance!=null&&operations.TryGetValue(recipe,out var op)?targetAppliance.Stars(op):RecipeManager.Instance!=null?RecipeManager.Instance.GetMasteryStars(recipe.recipeID):0;
@@ -358,14 +406,17 @@ namespace VillaDelChef.UI
                 bool unlocked=Unlocked(recipe);
                 Image dishCard=K.Image(tile,"Dish",90,44,138,85,recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon);
                 if(!unlocked)dishCard.color=new Color(0.62f,0.62f,0.60f,0.88f);
-                var hit=tile.gameObject.AddComponent<Image>();hit.color=unlocked?Color.clear:new Color(0.42f,0.42f,0.42f,0.30f);
+                var hit=tile.gameObject.AddComponent<Image>();
+                hit.sprite = exteriorTheme != null ? (unlocked ? exteriorTheme.recipeCard : exteriorTheme.ingredientSlotLocked) : null;
+                hit.type = hit.sprite != null && hit.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                hit.color=hit.sprite!=null?Color.white:(unlocked?Color.clear:new Color(0.42f,0.42f,0.42f,0.30f));
                 var button=tile.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.onClick.AddListener(()=>{selectedIndex=index;selectedRecipe=recipes[index];RenderSelectedRecipe();});
                 if(!unlocked)
                 {
                     var desaturation=K.Shape(tile,"LockedDesaturation",90,44,142,88,KitchenGlyph.Rounded,new Color(0.31f,0.33f,0.32f,0.52f));
                     desaturation.radius=12;desaturation.raycastTarget=false;
                     K.Shape(tile,"LockedOverlay",90,52,160,96,KitchenGlyph.Rounded,new Color(0.08f,0.09f,0.09f,0.78f)).radius=12;
-                    K.Text(tile,"LockedLabel",90,48,150,34,"BLOQUEADA",17,new Color(1f,0.78f,0.35f),true);
+                    K.Text(tile,"LockedLabel",90,48,150,34,"BLOQUEADA",17,ExteriorUITheme.Ink,true);
                     var tooltip=tile.gameObject.AddComponent<RecipeLockTooltip>();
                     tooltip.Configure($"Receta bloqueada. Sube al nivel {recipe.unlockLevel} para prepararla.");
                 }
@@ -373,7 +424,7 @@ namespace VillaDelChef.UI
                 K.Shape(tile,"TinyClock",29,96,18,18,KitchenGlyph.Disc,new Color(0.7f,0.88f,0.96f));
                 K.Shape(tile,"TinyClockFace",29,96,13,13,KitchenGlyph.Disc,new Color(0.08f,0.27f,0.4f));
                 K.Shape(tile,"TinyClockHand",29,93,1.6f,7,KitchenGlyph.Rounded,Color.white).radius=0;
-                K.Text(tile,"Duration",102,96,146,26,unlocked?duration:$"Nivel {recipe.unlockLevel}",19,new Color(0.75f,0.91f,0.98f));
+                K.Text(tile,"Duration",102,96,146,26,unlocked?duration:$"Nivel {recipe.unlockLevel}",19,ExteriorUITheme.Ink);
             }
             strip.horizontalNormalizedPosition=0;
         }
@@ -397,13 +448,13 @@ namespace VillaDelChef.UI
                 var circle=K.CircleButton(content,"Ingredient_"+i,117,y,140,()=>ShowIngredient(req),enough?new Color(0.48f,0.76f,0.18f):new Color(0.85f,0.32f,0.24f));circle.transition=Selectable.Transition.None;
                 K.Image(circle.transform,"IngredientIcon",70,70,112,112,req.ingredient.icon);
                 K.Text(content,"Quantity_"+i,248,y+49,112,45,$"{stock}/{req.amount}",32,enough?new Color(0.59f,0.9f,0.26f):new Color(1,0.58f,0.42f));
-                K.Text(content,"IngredientName_"+i,117,y+80,220,26,req.ingredient.ingredientName,16,K.Cream);
+                K.Text(content,"IngredientName_"+i,117,y+80,220,26,req.ingredient.ingredientName,16,ExteriorUITheme.Ink);
                 if(enough)K.Shape(content,"Check_"+i,188,y+35,51,51,KitchenGlyph.Check,new Color(0.5f,0.85f,0.17f));
                 var arrow=K.Shape(content,"IngredientArrow_"+i,320,y+4,160,47,KitchenGlyph.Arrow,new Color(0.67f,0.84f,0.92f),new Color(0.34f,0.56f,0.68f));
                 arrow.rectTransform.localRotation=Quaternion.Euler(0,0,count<=2?(i==0?-22:12):0);
             }
-            if(count>2)K.Text(ingredients,"MoreIngredients",220,506,350,27,$"{count} ingredientes · Desliza para ver todos",15,K.Cream);
-            K.Text(recipeDetail,"RecipeName",1100,268,350,60,recipe.recipeName,30,K.Cream);
+            if(count>2)K.Text(ingredients,"MoreIngredients",220,506,350,27,$"{count} ingredientes · Desliza para ver todos",15,ExteriorUITheme.Ink);
+            K.Text(recipeDetail,"RecipeName",1100,268,350,60,recipe.recipeName,30,ExteriorUITheme.Ink);
             int stars=Stars(recipe);
             ApplianceOperation selectedOperation=null;if(targetAppliance!=null)operations.TryGetValue(recipe,out selectedOperation);
             bool hasMastery=selectedOperation==null||selectedOperation.kind==ApplianceOperationKind.Craft;
@@ -414,12 +465,12 @@ namespace VillaDelChef.UI
             }
             int batches=hasMastery&&RecipeManager.Instance!=null?RecipeManager.Instance.GetCompletedBatches(recipe.recipeID):0;
             string mastery=!hasMastery?ProductionProfiles.Verb(selectedOperation.action):stars>=3?"¡Receta dominada!":$"{(targetAppliance!=null?"Elabora y recoge":"Cocina y entrega")} {Mathf.Max(0,CookingRules.NextMasteryGoal(batches)-batches)} veces más para la próxima estrella";
-            K.Text(recipeDetail,"MasteryProgress",1100,374,330,70,mastery,21,new Color(1,0.88f,0.48f));
+            K.Text(recipeDetail,"MasteryProgress",1100,374,330,70,mastery,21,ExteriorUITheme.Ink);
             K.Shape(recipeDetail,"ServingsPlate",991,435,37,15,KitchenGlyph.Disc,Color.white);
-            K.Text(recipeDetail,"Servings",1117,435,250,35,selectedOperation!=null?$"{selectedOperation.amount} · {selectedOperation.Destination}":recipe.outputIngredient!=null?$"{recipe.outputAmount} · Inventario de insumos":"1 plato por tanda",selectedOperation!=null?17:22,K.Cream);
+            K.Text(recipeDetail,"Servings",1117,435,250,35,selectedOperation!=null?$"{selectedOperation.amount} · {selectedOperation.Destination}":recipe.outputIngredient!=null?$"{recipe.outputAmount} · Inventario de insumos":"1 plato por tanda",selectedOperation!=null?17:22,ExteriorUITheme.Ink);
             K.Shape(recipeDetail,"Coin",990,475,28,28,KitchenGlyph.Disc,K.Gold,new Color(0.85f,0.55f,0.12f));
-            K.Text(recipeDetail,"SaleReward",1117,475,250,35,selectedOperation!=null?(selectedOperation.craft!=null?$"+{selectedOperation.craft.experienceReward} XP":"Transferencia sin energía"):recipe.outputIngredient!=null?$"+{recipe.experienceReward} XP":$"${recipe.sellPrice:N0}",selectedOperation!=null?18:24,new Color(1,0.88f,0.47f));
-            K.Text(recipeDetail,"Efficiency",1100,517,305,30,hasMastery?$"Maestría: elaboración −{stars*5}%":"Conservación / almacenamiento",17,K.Cream);
+            K.Text(recipeDetail,"SaleReward",1117,475,250,35,selectedOperation!=null?(selectedOperation.craft!=null?$"+{selectedOperation.craft.experienceReward} XP":"Transferencia sin energía"):recipe.outputIngredient!=null?$"+{recipe.experienceReward} XP":$"${recipe.sellPrice:N0}",selectedOperation!=null?18:24,ExteriorUITheme.Ink);
+            K.Text(recipeDetail,"Efficiency",1100,517,305,30,hasMastery?$"Maestría: elaboración −{stars*5}%":"Conservación / almacenamiento",17,ExteriorUITheme.Ink);
             clock.text=recipe.cookTimeSeconds<=0?"Acción directa":K.Duration(TimeFor(recipe));
             string reason="Sin operación disponible";
             bool canCook=targetAppliance!=null?selectedOperation!=null&&targetAppliance.Check(selectedOperation,out reason):targetStation!=null&&targetStation.CanCook(recipe,out reason);start.interactable=canCook;
@@ -446,25 +497,34 @@ namespace VillaDelChef.UI
 
         private void BuildMobileView()
         {
-            mobilePanelSprite=Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
-            mobileCardSprite=Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
-            mobileButtonSprite=Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice");
-            mobileSuccessSprite=Resources.Load<Sprite>("UI/Buttons/ui_button_success_9slice");
+            mobilePanelSprite=exteriorTheme != null && exteriorTheme.kitchenWindow != null
+                ? exteriorTheme.kitchenWindow
+                : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            mobileCardSprite=exteriorTheme != null && exteriorTheme.recipeCard != null
+                ? exteriorTheme.recipeCard
+                : Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice");
+            mobileButtonSprite=exteriorTheme != null ? exteriorTheme.parchmentButton.normal : null;
+            mobileSuccessSprite=exteriorTheme != null ? exteriorTheme.successButton.normal : null;
             mobileRoot=MobileRect(view.transform,"PortraitCooking",0,0,1,1);
             mobileRoot.anchorMin=mobileRoot.anchorMax=mobileRoot.pivot=new Vector2(0.5f,0.5f);
             MobileSkin(mobileRoot,mobilePanelSprite,true);
             mobileStationTitle=MobileText(mobileRoot,"Station",20,true);
-            mobileClose=MobileButton(mobileRoot,"CloseCooking","✕",Close,Resources.Load<Sprite>("UI/Buttons/ui_button_danger_9slice"));
+            mobileClose=MobileButton(mobileRoot,"CloseCooking","✕",Close,exteriorTheme != null ? exteriorTheme.dangerButton.normal : null);
+            exteriorTheme?.ApplyButton(mobileClose, ExteriorUIButtonStyle.Danger);
             var closeTxt=mobileClose.GetComponentInChildren<Text>();
-            if(closeTxt!=null){closeTxt.text="✕";closeTxt.fontSize=24;closeTxt.fontStyle=FontStyle.Bold;closeTxt.color=Color.white;}
+            if(closeTxt!=null){closeTxt.text="✕";closeTxt.fontSize=24;closeTxt.fontStyle=FontStyle.Bold;closeTxt.color=ExteriorUITheme.Ink;}
             if(mobileClose!=null)mobileClose.transform.SetAsLastSibling();
             mobileActorStatus=MobileText(mobileRoot,"ActorStatus",14);
             mobileChef=MobileButton(mobileRoot,"ChooseChef","Chef",()=>SelectActor(false),mobileButtonSprite);
             mobileHelper=MobileButton(mobileRoot,"ChooseHelper","Ayudante",()=>SelectActor(true),mobileButtonSprite);
-            mobileExperiment=MobileButton(mobileRoot,"OpenExperiment","🧪",OpenStationExperiment,mobileButtonSprite);
+            exteriorTheme?.ApplyButton(mobileChef, ExteriorUIButtonStyle.Parchment);
+            exteriorTheme?.ApplyButton(mobileHelper, ExteriorUIButtonStyle.Parchment);
+            mobileExperiment=MobileButton(mobileRoot,"OpenExperiment","🧪",OpenStationExperiment,exteriorTheme != null ? exteriorTheme.actionButton.normal : mobileButtonSprite);
+            exteriorTheme?.ApplyButton(mobileExperiment, ExteriorUIButtonStyle.Action);
             var expTxt=mobileExperiment.GetComponentInChildren<Text>();
             if(expTxt!=null){expTxt.text="🧪";expTxt.fontSize=20;}
             mobileStart=MobileButton(mobileRoot,"StartCooking","¡Comenzar!",BeginSelected,mobileSuccessSprite);
+            exteriorTheme?.ApplyButton(mobileStart, ExteriorUIButtonStyle.Success);
             mobileStartLabel=mobileStart.GetComponentInChildren<Text>();
             mobileViewport=MobileRect(mobileRoot,"BodyViewport",0,0,1,1);
             var hit=mobileViewport.gameObject.AddComponent<Image>();hit.color=new Color(1,1,1,0.001f);
@@ -575,7 +635,10 @@ namespace VillaDelChef.UI
             {
                 int index=i;var recipe=recipes[i];
                 var tile=MobileRect(content,"Recipe_"+recipe.recipeID,i*156,0,148,158);
-                MobileSkin(tile,i==selectedIndex?Resources.Load<Sprite>("UI/Buttons/ui_button_primary_9slice"):mobileCardSprite,true);
+                Sprite tileSprite = exteriorTheme != null
+                    ? (i == selectedIndex ? exteriorTheme.ingredientSlotSelected : exteriorTheme.ingredientSlotNormal)
+                    : mobileCardSprite;
+                MobileSkin(tile,tileSprite,true);
                 MobileImage(tile,"Dish",30,8,88,76,recipe.finishedDishSprite!=null?recipe.finishedDishSprite:recipe.icon);
                 var name=MobileText(tile,"Name",14,true);name.text=recipe.recipeName;
                 MobilePlace(name.rectTransform,8,88,132,44);name.alignment=TextAnchor.MiddleCenter;
@@ -611,7 +674,7 @@ namespace VillaDelChef.UI
         {
             var rect=MobileRect(parent,name,0,0,100,48);var image=MobileSkin(rect,sprite,true);
             var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
-            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=UIDesignTheme.ColorTextLight;text.alignment=TextAnchor.MiddleCenter;
+            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=ExteriorUITheme.Ink;text.alignment=TextAnchor.MiddleCenter;
             text.rectTransform.anchorMin=Vector2.zero;text.rectTransform.anchorMax=Vector2.one;
             text.rectTransform.offsetMin=new Vector2(10,6);text.rectTransform.offsetMax=new Vector2(-10,-6);
             UIFontHelper.SetupButton(button);return button;
@@ -635,7 +698,8 @@ namespace VillaDelChef.UI
         }
         private static Image MobileSkin(RectTransform rect,Sprite sprite,bool hit)
         {
-            var image=rect.gameObject.AddComponent<Image>();image.sprite=sprite;image.type=Image.Type.Sliced;image.raycastTarget=hit;
+            var image=rect.gameObject.AddComponent<Image>();image.sprite=sprite;
+            image.type=sprite!=null&&sprite.border.sqrMagnitude>0f?Image.Type.Sliced:Image.Type.Simple;image.raycastTarget=hit;
             if(sprite!=null)image.pixelsPerUnitMultiplier=100f/Mathf.Max(1,sprite.pixelsPerUnit);return image;
         }
         private static void MobileImage(Transform parent,string name,float x,float y,float width,float height,Sprite sprite)

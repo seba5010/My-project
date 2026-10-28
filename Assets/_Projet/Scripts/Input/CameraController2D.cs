@@ -27,7 +27,7 @@ namespace VillaDelChef.PlayerInput
         public float panDamping = 8f;
 
         [Header("World Limits")]
-        public Vector2 minBounds = new Vector2(-15.0f, -23.0f);
+        public Vector2 minBounds = new Vector2(-25.0f, -23.0f);
         public Vector2 maxBounds = new Vector2(75.0f, 43.0f);
 
         private Vector3 targetPosition;

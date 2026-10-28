@@ -177,11 +177,24 @@ namespace VillaDelChef.Building
             CreateOrUpdateGhost();
         }
 
+        private static readonly List<string> testPendingFurniture = new List<string>();
+
+        private static List<string> ResolvePendingList()
+        {
+            var save = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
+            if (save != null)
+            {
+                if (save.pendingFurnitureToPlace == null) save.pendingFurnitureToPlace = new List<string>();
+                return save.pendingFurnitureToPlace;
+            }
+            return testPendingFurniture;
+        }
+
         public static bool HasPendingFurniture(string furnitureID)
         {
             if (string.IsNullOrEmpty(furnitureID)) return false;
-            if (Save.SaveManager.Instance?.CurrentSave?.pendingFurnitureToPlace == null) return false;
-            var list = Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace;
+            var list = ResolvePendingList();
+            if (list == null) return false;
             if (list.Contains(furnitureID)) return true;
             string alias = GetFurnitureAlias(furnitureID);
             return !string.IsNullOrEmpty(alias) && list.Contains(alias);
@@ -190,8 +203,8 @@ namespace VillaDelChef.Building
         public static int GetPendingCount(string furnitureID)
         {
             if (string.IsNullOrEmpty(furnitureID)) return 0;
-            if (Save.SaveManager.Instance?.CurrentSave?.pendingFurnitureToPlace == null) return 0;
-            var list = Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace;
+            var list = ResolvePendingList();
+            if (list == null) return 0;
             int count = 0;
             string alias = GetFurnitureAlias(furnitureID);
             foreach (var id in list)
@@ -204,17 +217,17 @@ namespace VillaDelChef.Building
         public static bool ConsumePendingFurniture(string furnitureID)
         {
             if (string.IsNullOrEmpty(furnitureID)) return false;
-            if (Save.SaveManager.Instance?.CurrentSave?.pendingFurnitureToPlace == null) return false;
-            var list = Save.SaveManager.Instance.CurrentSave.pendingFurnitureToPlace;
+            var list = ResolvePendingList();
+            if (list == null) return false;
             if (list.Remove(furnitureID))
             {
-                Save.SaveManager.Instance.MarkDirty();
+                Save.SaveManager.Instance?.MarkDirty();
                 return true;
             }
             string alias = GetFurnitureAlias(furnitureID);
             if (!string.IsNullOrEmpty(alias) && list.Remove(alias))
             {
-                Save.SaveManager.Instance.MarkDirty();
+                Save.SaveManager.Instance?.MarkDirty();
                 return true;
             }
             return false;
@@ -553,15 +566,11 @@ namespace VillaDelChef.Building
             obj.UnregisterFromGrid();
 
             // Guardar en el almacén persistente (pendingFurnitureToPlace)
-            var save = Save.SaveManager.Instance != null ? Save.SaveManager.Instance.CurrentSave : null;
-            if (save != null)
+            var list = ResolvePendingList();
+            if (list != null)
             {
-                if (save.pendingFurnitureToPlace == null)
-                {
-                    save.pendingFurnitureToPlace = new List<string>();
-                }
-                save.pendingFurnitureToPlace.Add(furnID);
-                Save.SaveManager.Instance.MarkDirty();
+                list.Add(furnID);
+                Save.SaveManager.Instance?.MarkDirty();
             }
 
             Vector3 worldPos = obj.transform.position;
