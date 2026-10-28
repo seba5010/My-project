@@ -92,9 +92,14 @@ namespace VillaDelChef.Managers
                 AdvanceStep(TutorialStep.ServeCustomer);
         }
 
+        public static bool ShouldAdvanceAfterPaidService(TutorialStep step, bool active, bool satisfied)
+        {
+            return active && satisfied && step == TutorialStep.ServeCustomer;
+        }
+
         private void HandleCustomerServed(object customer, bool satisfied)
         {
-            if (satisfied && isTutorialActive && currentStep == TutorialStep.ServeCustomer)
+            if (ShouldAdvanceAfterPaidService(currentStep, isTutorialActive, satisfied))
                 AdvanceStep(TutorialStep.ExplainMarketAndFarming);
         }
 
