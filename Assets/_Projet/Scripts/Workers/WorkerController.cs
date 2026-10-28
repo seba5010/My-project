@@ -63,6 +63,7 @@ namespace VillaDelChef.Workers
         private Coroutine activeTaskRoutine;
         private DishInstance currentlyReservedDish;
         private Table currentlyReservedTable;
+        private Table.DinerOrderInfo currentlyReservedDinerOrder;
         private bool kitchenControlled;
         private float nextAutonomousProductionTime;
         public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
@@ -171,6 +172,11 @@ namespace VillaDelChef.Workers
             {
                 currentlyReservedDish.isReserved = false;
                 currentlyReservedDish = null;
+            }
+            if (currentlyReservedDinerOrder != null)
+            {
+                currentlyReservedDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
             }
             if (currentlyReservedTable != null)
             {
@@ -332,6 +338,7 @@ namespace VillaDelChef.Workers
                             if (matchingDiner != null)
                             {
                                 matchingDiner.isDeliveryReserved = true;
+                                currentlyReservedDinerOrder = matchingDiner;
                             }
                             if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
                             activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
@@ -936,6 +943,7 @@ namespace VillaDelChef.Workers
                 if (targetDish != null) targetDish.isReserved = false;
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
+                currentlyReservedDinerOrder = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -950,6 +958,7 @@ namespace VillaDelChef.Workers
                 if (targetDish != null) targetDish.isReserved = false;
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
+                currentlyReservedDinerOrder = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -972,6 +981,7 @@ namespace VillaDelChef.Workers
             if (!IsDeliveryOrderStillValid(targetTable, targetDinerOrder))
             {
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 if (!TryPreserveCarriedDish())
                     yield return StartCoroutine(ReturnDishRoutine());
                 else
@@ -988,6 +998,7 @@ namespace VillaDelChef.Workers
             {
                 Debug.LogWarning($"[WorkerController] No pudo alcanzar la mesa en {targetTable.gridPosition}. Devolviendo plato al mostrador.");
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 yield return StartCoroutine(ReturnDishRoutine());
                 yield break;
             }
@@ -1028,6 +1039,8 @@ namespace VillaDelChef.Workers
                     if (matchingDinerOrder != null)
                     {
                         targetTable.FulfillDinerOrder(matchingDinerOrder, carryingDish);
+                        if (currentlyReservedDinerOrder == matchingDinerOrder)
+                            currentlyReservedDinerOrder = null;
                     }
 
                     if (animator != null && animator.enabled)
@@ -1045,6 +1058,7 @@ namespace VillaDelChef.Workers
                 // Customer despawned, table empty, wrong order, or rejected:
                 // Safely return to counter / wait for counter space
                 if (matchingDinerOrder != null) matchingDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido. Liberando reserva y conservando el plato preparado.");
                 if (!TryPreserveCarriedDish())
                     yield return StartCoroutine(ReturnDishRoutine());

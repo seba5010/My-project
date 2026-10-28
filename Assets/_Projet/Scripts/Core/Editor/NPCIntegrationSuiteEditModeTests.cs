@@ -204,6 +204,27 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void WorkerController_ReleaseReservations_ClearsDeliveryReserved()
+        {
+            GameObject workerGO = new GameObject("TestWorkerDeliveryRes", typeof(VillaDelChef.Workers.WorkerController));
+            var worker = workerGO.GetComponent<VillaDelChef.Workers.WorkerController>();
+
+            var dinerOrder = new VillaDelChef.Restaurant.Table.DinerOrderInfo();
+            dinerOrder.isDeliveryReserved = true;
+
+            var dinerField = typeof(VillaDelChef.Workers.WorkerController).GetField("currentlyReservedDinerOrder",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            dinerField.SetValue(worker, dinerOrder);
+
+            worker.ReleaseReservations();
+
+            Assert.IsFalse(dinerOrder.isDeliveryReserved, "isDeliveryReserved debe liberarse limpiamente al cancelar o liberar");
+            Assert.IsNull(dinerField.GetValue(worker), "currentlyReservedDinerOrder debe quedar nulo tras ReleaseReservations");
+
+            Object.DestroyImmediate(workerGO);
+        }
+
+        [Test]
         public void WorkerController_ReportBlockReason_DetectsRealChangesWithoutFalsePositives()
         {
             GameObject workerGO = new GameObject("TestWorkerBlock", typeof(VillaDelChef.Workers.WorkerController));

@@ -42,6 +42,21 @@ CHAIR_ROW_OVERRIDE_MAP = {
     "duvan": ((0, 1),),
     "mauricio": ((0, 3), (2, 0), (2, 1)),
 }
+PHASE_MAJOR_JUMP = {"juan", "mario", "maty_hermano", "mauricio", "nico"}
+PHASE_MAJOR_TALK = {"juan", "mario", "maty_hermano", "mauricio", "millaray", "nico"}
+
+# (action, source direction, repaired target direction).  These sources contain
+# a valid profile in only one direction; a horizontal reflection preserves the
+# exact identity and animation phase while restoring semantic facing.
+MIRRORED_DIRECTION_REPAIRS = {
+    "bastian": ((1, 3, 2),),
+    "duvan": ((0, 3, 2), (1, 3, 2), (2, 3, 2), (3, 3, 2)),
+    "millaray": ((3, 3, 2),),
+    "nikol": ((1, 3, 2),),
+    "rafa": ((1, 2, 3),),
+    "seba": ((1, 2, 3),),
+    "tori": ((1, 2, 3),),
+}
 
 
 def project_root() -> Path:
@@ -243,7 +258,8 @@ def normalize_frame(cell: Image.Image, height: int, floor: int):
 
 def split_source(source: Image.Image, action_offset: int, idle_heights,
                  allow_grid_fallback=False, source_rows=SOURCE_ROWS,
-                 action_map=None, row_map=None):
+                 action_map=None, row_map=None, phase_major_groups=(),
+                 force_per_column=False):
     if row_map is None and source_rows % 4 != 0:
         raise ValueError(f"source rows must be grouped in four directions: {source_rows}")
     action_groups = source_rows // 4 if source_rows % 4 == 0 else 0
@@ -298,6 +314,7 @@ def split_source(source: Image.Image, action_offset: int, idle_heights,
     # columns touch through anti-aliasing, isolate one complete column at a
     # time so raised heads/feet are still preserved without horizontal merges.
     global_ok = (
+        not force_per_column and
         len(mains) == COLS * source_rows and
         extract_logical(source, components, mains) and
         len(logical) == COLS * source_rows
@@ -330,22 +347,50 @@ def split_source(source: Image.Image, action_offset: int, idle_heights,
     if missing:
         raise ValueError(f"missing logical poses: {missing}")
 
-    frames = []
+    frames = [None] * (source_rows * COLS)
     for source_row in range(source_rows):
         if row_map is not None:
             action, direction = row_map[source_row]
+            phase_major = False
         else:
             action_group = source_row // 4
             action = action_map[action_group] if action_map is not None else action_offset + action_group
             direction = source_row % 4
+            phase_major = action_group in phase_major_groups
         for column in range(COLS):
             cell = logical[(source_row, column)]
-            frames.append(normalize_frame(
+            if phase_major:
+                direction = column
+                phase = source_row % 4
+                output_index = (source_row // 4) * 16 + direction * COLS + phase
+            else:
+                phase = column
+                output_index = source_row * COLS + column
+            frames[output_index] = normalize_frame(
                 cell,
-                target_height(action, direction, column, idle_heights),
-                target_floor(action, column),
-            ))
+                target_height(action, direction, phase, idle_heights),
+                target_floor(action, phase),
+            )
+    if any(item is None for item in frames):
+        raise ValueError("logical source mapping left empty output frames")
     return frames
+
+
+def mirrored_row(frames, source_direction: int):
+    start = source_direction * COLS
+    return [
+        frames[start + phase].transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        for phase in range(COLS)
+    ]
+
+
+def repair_direction_by_mirroring(frames, action: int,
+                                  source_direction: int, target_direction: int):
+    source_start = (action * 4 + source_direction) * COLS
+    target_start = (action * 4 + target_direction) * COLS
+    for phase in range(COLS):
+        frames[target_start + phase] = frames[source_start + phase].transpose(
+            Image.Transpose.FLIP_LEFT_RIGHT)
 
 
 def frame_hash(frame: Image.Image):
@@ -402,6 +447,34 @@ def write_sheet(frames, destination: Path):
         sheet.alpha_composite(frame, ((index % COLS) * CELL, (index // COLS) * CELL))
     destination.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(destination, optimize=True)
+
+
+def repair_duvan_canonical_directions(root: Path, source_dir: Path):
+    """Repair only Duvan's duplicated Left rows, preserving all other pixels."""
+    path = (root / "Assets/_Projet/Generated/CharacterSprites/duvan/"
+            "movimientos_rnormal_reconstructed.png")
+    backup = source_dir / "duvan_movimientos_rnormal_before_direction_fix.png"
+    with Image.open(path) as source:
+        sheet = source.convert("RGBA")
+    if sheet.size != (512, 2048):
+        raise ValueError(f"Duvan canonical sheet must be 512x2048: {sheet.size}")
+    if not backup.exists():
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(backup, optimize=True)
+    for target_row, source_row in ((4, 6), (5, 7), (10, 11)):
+        for column in range(COLS):
+            source_frame = sheet.crop((
+                column * CELL, source_row * CELL,
+                (column + 1) * CELL, (source_row + 1) * CELL,
+            )).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            target_box = (
+                column * CELL, target_row * CELL,
+                (column + 1) * CELL, (target_row + 1) * CELL,
+            )
+            sheet.paste((0, 0, 0, 0), target_box)
+            sheet.paste(source_frame, (column * CELL, target_row * CELL), source_frame)
+    sheet.save(path, optimize=True)
+    print("Repaired Duvan canonical Left rows: Idle, Walk, Cook")
 
 
 def qa_font(size: int):
@@ -488,10 +561,13 @@ def main():
     parser.add_argument("--project-root", type=Path, default=project_root())
     parser.add_argument("--ids", nargs="*", choices=CHARACTERS)
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--repair-canonical-directions", action="store_true")
     args = parser.parse_args()
 
     root = args.project_root.resolve()
     characters = tuple(args.ids) if args.ids else CHARACTERS
+    if args.repair_canonical_directions and not args.check_only:
+        repair_duvan_canonical_directions(root, args.source_dir.resolve())
     qa_root = root / "Assets/_Projet/Documentation/QA/Characters/Extended/20261028"
     chair_paths = (
         root / "Assets/_Projet/Art/Furniture/Chairs/chair_wood.png",
@@ -505,8 +581,16 @@ def main():
         eat_talk = args.source_dir / f"{character}_eat_talk_raw.png"
         jump_only = args.source_dir / f"{character}_jump_raw.png"
         chair_sit_eat = args.source_dir / f"{character}_chair_sit_eat_raw.png"
+        chair_sit_eat_clean = args.source_dir / f"{character}_chair_sit_eat_clean_raw.png"
         chair_eat_right = args.source_dir / f"{character}_chair_eat_right_raw.png"
         chair_row_overrides = args.source_dir / f"{character}_chair_row_overrides_raw.png"
+        jump_fixed = args.source_dir / f"{character}_jump_fixed_raw.png"
+        talk_override = args.source_dir / f"{character}_talk_override_raw.png"
+        talk_down_override = args.source_dir / f"{character}_talk_down_override_raw.png"
+        if chair_sit_eat_clean.exists():
+            chair_sit_eat = chair_sit_eat_clean
+        if jump_fixed.exists():
+            jump_only = jump_fixed
         reference = root / "Assets/_Projet/Generated/CharacterSprites" / character / "movimientos_rnormal_reconstructed.png"
         for path in (eat_talk, reference):
             if not path.exists():
@@ -520,20 +604,55 @@ def main():
             first = []
             if sit_jump.exists():
                 with Image.open(sit_jump) as source:
-                    first = split_source(source, 0, idle_heights, allow_grid_fallback=True)
+                    first = split_source(
+                        source, 0, idle_heights, allow_grid_fallback=True,
+                        phase_major_groups=(1,) if character in PHASE_MAJOR_JUMP else (),
+                        force_per_column=character in PHASE_MAJOR_JUMP,
+                    )
             with Image.open(eat_talk) as source:
                 second = split_source(
                     source, 2, idle_heights,
                     allow_grid_fallback=True,
+                    phase_major_groups=(1,) if character in PHASE_MAJOR_TALK else (),
                 )
             if jump_only.exists():
                 with Image.open(jump_only) as source:
-                    jump_frames = split_source(
-                        source, 0, idle_heights, source_rows=4, action_map=(1,),
-                        allow_grid_fallback=True,
-                    )
+                    if character == "nikol" and not jump_fixed.exists():
+                        partial_jump = split_source(
+                            source, 0, idle_heights, source_rows=3,
+                            row_map=((1, 0), (1, 1), (1, 3)),
+                            allow_grid_fallback=True, force_per_column=True,
+                        )
+                        jump_frames = (
+                            partial_jump[0:8] + mirrored_row(partial_jump[8:12], 0) +
+                            partial_jump[8:12]
+                        )
+                    else:
+                        jump_frames = split_source(
+                            source, 0, idle_heights, source_rows=4, action_map=(1,),
+                            allow_grid_fallback=True, force_per_column=True,
+                        )
             else:
                 jump_frames = first[16:32]
+
+            if character == "diego_vallenar":
+                redirected = args.source_dir / "duvan_eat_talk_raw.png"
+                with Image.open(redirected) as source:
+                    redirected_frames = split_source(
+                        source, 2, idle_heights, allow_grid_fallback=True)
+                second[16:32] = redirected_frames[16:32]
+            if talk_override.exists():
+                with Image.open(talk_override) as source:
+                    second[16:32] = split_source(
+                        source, 0, idle_heights, source_rows=4, action_map=(3,),
+                        allow_grid_fallback=True, force_per_column=True,
+                    )
+            if talk_down_override.exists():
+                with Image.open(talk_down_override) as source:
+                    second[16:20] = split_source(
+                        source, 0, idle_heights, source_rows=1,
+                        row_map=((3, 0),), allow_grid_fallback=True,
+                    )
 
             if chair_sit_eat.exists():
                 with Image.open(chair_sit_eat) as source:
@@ -579,6 +698,10 @@ def main():
         except Exception as error:
             raise RuntimeError(f"{character}: source processing failed: {error}") from error
         frames = sit_frames + jump_frames + eat_frames + second[16:32]
+        for action, source_direction, target_direction in MIRRORED_DIRECTION_REPAIRS.get(
+                character, ()):
+            repair_direction_by_mirroring(
+                frames, action, source_direction, target_direction)
         result = validate_frames(character, frames)
         report["characters"].append(result)
         if result["status"] != "PASS":

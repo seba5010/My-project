@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Core;
 using VillaDelChef.Managers;
+using VillaDelChef.Save;
 using VillaDelChef.UI;
 
 namespace VillaDelChef.Tests
@@ -14,6 +15,9 @@ namespace VillaDelChef.Tests
         private GameObject testRoot;
         private FrenzyManager frenzyManager;
         private RestaurantOperatingManager operatingManager;
+        private FieldInfo saveDataField;
+        private object originalSaveData;
+        private bool saveDataSuppressed;
 
         [SetUp]
         public void SetUp()
@@ -34,11 +38,17 @@ namespace VillaDelChef.Tests
             InvokeLifecycle(operatingManager, "Start");
             InvokeLifecycle(frenzyManager, "Awake");
             InvokeLifecycle(frenzyManager, "Start");
+
+            // Otros tests pueden dejar un SaveManager sin ruta válida; PersistState
+            // intentaría guardar y el runner fallaría por el log de error.
+            SuppressSavePersistence();
+            operatingManager.CloseRestaurant();
         }
 
         [TearDown]
         public void TearDown()
         {
+            RestoreSavePersistence();
             if (frenzyManager != null) InvokeLifecycle(frenzyManager, "OnDestroy");
             if (operatingManager != null) InvokeLifecycle(operatingManager, "OnDestroy");
             if (testRoot != null)
@@ -127,6 +137,26 @@ namespace VillaDelChef.Tests
             Assert.IsTrue(btn.interactable, "El botón debe estar interactuable.");
             Assert.IsFalse(txt.raycastTarget, "El texto hijo debe tener raycastTarget en false para no bloquear el clic al botón.");
             Assert.IsFalse(iconImg.raycastTarget, "El icono hijo debe tener raycastTarget en false para no bloquear el clic al botón.");
+        }
+
+        private void SuppressSavePersistence()
+        {
+            if (SaveManager.Instance == null) return;
+            saveDataField = typeof(SaveManager).GetField(
+                "currentSaveData",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            if (saveDataField == null) return;
+
+            originalSaveData = saveDataField.GetValue(SaveManager.Instance);
+            saveDataField.SetValue(SaveManager.Instance, null);
+            saveDataSuppressed = true;
+        }
+
+        private void RestoreSavePersistence()
+        {
+            if (!saveDataSuppressed || saveDataField == null || SaveManager.Instance == null) return;
+            saveDataField.SetValue(SaveManager.Instance, originalSaveData);
+            saveDataSuppressed = false;
         }
 
         private static void InvokeLifecycle(object target, string methodName)

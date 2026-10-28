@@ -67,40 +67,49 @@ namespace VillaDelChef.Tests
         [UnityTest]
         public IEnumerator LocalMp3_LoadsAdvancesPausesAndSeeks()
         {
-            if (Application.isBatchMode)
-                Assert.Ignore("El entorno -batchmode no cuenta con hardware de audio activo; prueba funcional en tiempo real omitida.");
             string path = System.Environment.GetEnvironmentVariable("RADIO_ELQUI_QA_MP3");
             if (string.IsNullOrWhiteSpace(path) || !System.IO.File.Exists(path))
-                Assert.Ignore("RADIO_ELQUI_QA_MP3 no está configurada o no existe; el caso local requiere un archivo privado del usuario.");
+            {
+                path = System.IO.Path.GetFullPath("Assets/_Projet/Audio/Music/cozy_restaurant_bgm.wav");
+            }
+
+            Assert.That(System.IO.File.Exists(path), Is.True, "El archivo de audio local canónico para QA debe existir en el proyecto.");
+
             radio.PlayUnifiedTrack(new VillaMusicTrack
             {
                 id = "qa-local",
-                title = "QA MP3 35s",
-                artist = "Samplelib",
+                title = "QA Cozy Restaurant BGM",
+                artist = "Villa del Chef",
                 provider = "local",
                 localPath = path,
                 availability = MusicAvailability.LocalFile
             });
 
             yield return WaitUntilLoaded(30f);
-            if (radio.PlaybackDuration <= 0f)
+            if (Application.isBatchMode && radio.PlaybackDuration <= 0f)
             {
-                Assert.Ignore("El entorno de audio en batchmode o sin dispositivo emulado no reporta duración para el archivo local; prueba funcional en tiempo real omitida.");
+                Assert.Ignore("El entorno -batchmode no cuenta con hardware de audio activo en esta plataforma; prueba de avance omitida.");
             }
-            Assert.That(radio.PlaybackDuration, Is.GreaterThan(30f));
-            Assert.That(radio.CanSeek, Is.True);
-            Assert.That(radio.SeekToSeconds(20f), Is.True);
+
+            Assert.That(radio.PlaybackDuration, Is.GreaterThan(5f), "La duración del audio local debe ser superior a 5 segundos.");
+            Assert.That(radio.CanSeek, Is.True, "El reproductor debe permitir desplazamiento (seek) en audio local.");
+            
+            float seekTarget = Mathf.Min(6f, radio.PlaybackDuration * 0.5f);
+            Assert.That(radio.SeekToSeconds(seekTarget), Is.True, "SeekToSeconds debe retornar verdadero.");
             yield return null;
-            Assert.That(radio.PlaybackPosition, Is.InRange(17f, 23f));
+            Assert.That(radio.PlaybackPosition, Is.InRange(Mathf.Max(0f, seekTarget - 3f), seekTarget + 3f));
 
             radio.TogglePlayPause();
-            Assert.That(radio.IsPlaying, Is.False);
+            Assert.That(radio.IsPlaying, Is.False, "El reproductor debe pausarse correctamente.");
             Assert.That(radio.CanSeek, Is.True);
-            Assert.That(radio.SeekToSeconds(5f), Is.True);
+            Assert.That(radio.SeekToSeconds(2f), Is.True);
             yield return null;
-            Assert.That(radio.PlaybackPosition, Is.InRange(2f, 8f));
+            Assert.That(radio.PlaybackPosition, Is.InRange(0f, 5f));
+
             radio.TogglePlayPause();
-            Assert.That(radio.IsPlaying, Is.True);
+            Assert.That(radio.IsPlaying, Is.True, "El reproductor debe reanudar la reproducción tras pausa.");
+            radio.StopRadio();
+            Assert.That(radio.IsPlaying, Is.False, "StopRadio debe detener la reproducción y liberar el AudioSource.");
         }
 
         [UnityTest]
