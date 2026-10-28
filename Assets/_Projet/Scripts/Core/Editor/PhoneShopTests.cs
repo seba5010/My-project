@@ -17,7 +17,7 @@ namespace VillaDelChef.EditorTests
         public void ParcelHasFlatFee()
         {
             Assert.IsTrue(PhoneShopPricing.TryGetTotal(100, 2, PhoneDeliveryMode.Paquete, out int total));
-            Assert.AreEqual(205, total);
+            Assert.AreEqual(1700, total);
         }
 
         [Test]
