@@ -16,6 +16,7 @@ namespace VillaDelChef.Economy
     {
         public const int InitialWorkingCapital = 250000;
         public const int CatalogYear = 2026;
+        public const int SuggestedTipPercent = 10; // Propina sugerida en restaurantes chilenos; voluntaria.
 
         private static readonly Dictionary<string, int> IngredientUnitPrices = Map(@"
 agua_potable:80;agua_hervida:80;aji_chileno:180;aji_color:100;albahaca:120
