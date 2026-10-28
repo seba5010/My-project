@@ -224,7 +224,7 @@ namespace VillaDelChef.UI
             var btnText = btn.GetComponentInChildren<Text>();
             if (btnText != null)
             {
-                btnText.color = UIDesignTheme.ColorTextLight;
+                btnText.color = UIDesignTheme.ColorTextDark;
             }
 
             var rt = btn.GetComponent<RectTransform>();

@@ -611,7 +611,7 @@ namespace VillaDelChef.UI
         {
             var rect=MobileRect(parent,name,0,0,100,48);var image=MobileSkin(rect,sprite,true);
             var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
-            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=UIDesignTheme.ColorTextLight;text.alignment=TextAnchor.MiddleCenter;
+            var text=MobileText(rect,"Label",16,true);text.text=caption;text.color=UIDesignTheme.ColorTextDark;text.alignment=TextAnchor.MiddleCenter;
             text.rectTransform.anchorMin=Vector2.zero;text.rectTransform.anchorMax=Vector2.one;
             text.rectTransform.offsetMin=new Vector2(10,6);text.rectTransform.offsetMax=new Vector2(-10,-6);
             UIFontHelper.SetupButton(button);return button;

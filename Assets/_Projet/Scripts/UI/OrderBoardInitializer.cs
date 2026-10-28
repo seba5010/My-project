@@ -224,8 +224,8 @@ namespace VillaDelChef.UI
             closeIconText.fontSize = 20;
             closeIconText.fontStyle = FontStyle.Bold;
             closeIconText.alignment = TextAnchor.MiddleCenter;
-            closeIconText.color = Color.white;
-            UIFontHelper.ApplyCozyStyle(closeIconText, 20, Color.white, true);
+            closeIconText.color = UIDesignTheme.ColorTextDark;
+            UIFontHelper.ApplyCozyStyle(closeIconText, 20, UIDesignTheme.ColorTextDark, true);
             var closeIconRect = closeIconGO.GetComponent<RectTransform>();
             closeIconRect.sizeDelta = new Vector2(44, 44);
 
@@ -511,8 +511,8 @@ namespace VillaDelChef.UI
             btnText.fontSize = 14;
             btnText.fontStyle = FontStyle.Bold;
             btnText.alignment = TextAnchor.MiddleCenter;
-            btnText.color = Color.white;
-            UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
+            btnText.color = UIDesignTheme.ColorTextDark;
+            UIFontHelper.ApplyCozyStyle(btnText, 14, UIDesignTheme.ColorTextDark, true);
             var btnTextRect = btnTextGO.GetComponent<RectTransform>();
             btnTextRect.sizeDelta = new Vector2(120, 44);
 

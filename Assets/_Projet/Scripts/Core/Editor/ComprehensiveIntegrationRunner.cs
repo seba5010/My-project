@@ -23,36 +23,19 @@ namespace VillaDelChef.EditorTools
                 writer.WriteLine($"VERIFICACIÓN INTEGRAL DE SISTEMAS — {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
                 writer.WriteLine(new string('-', 60));
 
-                // 1. Reconstruir catálogo de tema exterior (383 PNGs)
-                Debug.Log("[ComprehensiveIntegration] Construyendo catálogo ExteriorUITheme...");
-                try
-                {
-                    ExteriorUIThemeBuilder.BuildTheme();
-                    var theme = VillaDelChef.UI.ExteriorUITheme.Current;
-                    bool themeValid = theme != null && theme.hudPanel != null && theme.kitchenWindow != null;
-                    writer.WriteLine($"1. ExteriorUITheme Builder: {(themeValid ? "PASS" : "FAIL")}");
-                    if (!themeValid) totalErrors++;
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogError($"[ComprehensiveIntegration] Error al construir tema: {ex}");
-                    writer.WriteLine($"1. ExteriorUITheme Builder: FAIL ({ex.Message})");
-                    totalErrors++;
-                }
-
-                // 2. Game Data Validation
+                // 1. Game Data Validation
                 Debug.Log("[ComprehensiveIntegration] Ejecutando GameDataValidatorEditor...");
                 bool dataValid = GameDataValidatorEditor.ValidateAllGameData();
-                writer.WriteLine($"2. GameDataValidator: {(dataValid ? "PASS" : "FAIL / WITH ISSUES")}");
+                writer.WriteLine($"1. GameDataValidator: {(dataValid ? "PASS" : "FAIL / WITH ISSUES")}");
                 if (!dataValid) totalErrors++;
 
-                // 3. Interfaces & UI Layout Verification
+                // 2. Interfaces & UI Layout Verification
                 Debug.Log("[ComprehensiveIntegration] Ejecutando AllInterfacesVerificationTest...");
                 bool interfacesValid = AllInterfacesVerificationTest.RunVerification();
-                writer.WriteLine($"3. AllInterfacesVerification: {(interfacesValid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"2. AllInterfacesVerification: {(interfacesValid ? "PASS" : "FAIL")}");
                 if (!interfacesValid) totalErrors++;
 
-                // 4. Verificación de Persistencia de Campaña (G07 - P0)
+                // 3. Verificación de Persistencia de Campaña (G07 - P0)
                 Debug.Log("[ComprehensiveIntegration] Verificando persistencia de campaña G07...");
                 bool g07Valid = false;
                 try
@@ -102,18 +85,18 @@ namespace VillaDelChef.EditorTools
                 {
                     Debug.LogError($"[ComprehensiveIntegration] Error en test G07: {ex}");
                 }
-                writer.WriteLine($"4. CampaignObjectivePersistence (G07): {(g07Valid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"3. CampaignObjectivePersistence (G07): {(g07Valid ? "PASS" : "FAIL")}");
                 if (!g07Valid) totalErrors++;
 
-                // 5. Verificación de Economía Chilena CLP 2026 (G08)
+                // 4. Verificación de Economía Chilena CLP 2026 (G08)
                 Debug.Log("[ComprehensiveIntegration] Verificando economía CLP 2026...");
                 bool clpValid = (VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital == 250000) &&
                                 (VillaDelChef.Phone.PhoneShopPricing.ParcelFlatFee == 1500) &&
                                 (VillaDelChef.Phone.PhoneShopPricing.DirectSurchargePercent == 25);
-                writer.WriteLine($"5. ChileEconomyPrices 2026 (G08): {(clpValid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"4. ChileEconomyPrices 2026 (G08): {(clpValid ? "PASS" : "FAIL")}");
                 if (!clpValid) totalErrors++;
 
-                // 6. Verificación de Capítulos Narrativa vs Sistema (G11)
+                // 5. Verificación de Capítulos Narrativa vs Sistema (G11)
                 Debug.Log("[ComprehensiveIntegration] Verificando clasificación de capítulos G11...");
                 bool g11Valid = VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH01") &&
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH12") &&
@@ -121,7 +104,7 @@ namespace VillaDelChef.EditorTools
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH13") &&
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH24") &&
                                 !VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH01");
-                writer.WriteLine($"6. ChapterClassification (G11): {(g11Valid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"5. ChapterClassification (G11): {(g11Valid ? "PASS" : "FAIL")}");
                 if (!g11Valid) totalErrors++;
 
                 writer.WriteLine(new string('-', 60));

@@ -54,7 +54,7 @@ namespace VillaDelChef.UI
                 var btnText = viewTableButton.GetComponentInChildren<Text>();
                 if (btnText != null) 
                 {
-                    UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
+                    UIFontHelper.ApplyCozyStyle(btnText, 14, textColorNormal, true);
                     btnText.text = "Ver mesa";
                 }
                 

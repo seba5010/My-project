@@ -208,7 +208,7 @@ namespace VillaDelChef.UI
                 closeButton.transform.SetAsLastSibling();
                 UIFontHelper.SetupButton(closeButton);
                 var btnText = closeButton.GetComponentInChildren<Text>();
-                if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, Color.white, true);
+                if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, UIDesignTheme.ColorTextDark, true);
             }
         }
 
@@ -641,7 +641,7 @@ public class WorkerCardUI : MonoBehaviour
             var btnText = viewWorkerButton.GetComponentInChildren<Text>();
             if (btnText != null) 
             {
-                UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
+                UIFontHelper.ApplyCozyStyle(btnText, 14, textColorNormal, true);
                 btnText.text = "Ver ayudante";
             }
             

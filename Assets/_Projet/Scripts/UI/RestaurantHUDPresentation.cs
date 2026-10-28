@@ -234,7 +234,7 @@ namespace VillaDelChef.UI
         private void LayoutCounters(float levelWidth, float moneyWidth)
         {
             Place(levelIcon.rectTransform, 10, 7, 22, 22);
-            Style(hud.levelText, 16, UIDesignTheme.ColorTextLight, true, TextAnchor.MiddleLeft);
+            Style(hud.levelText, 16, UIDesignTheme.ColorTextDark, true, TextAnchor.MiddleLeft);
             PlaceText(hud.levelText, 38, 5, levelWidth - 48, 26);
             if (hud.xpSlider != null)
             {
@@ -247,16 +247,16 @@ namespace VillaDelChef.UI
                     if (fill != null) SetSkin(fill, Resources.Load<Sprite>("UI/HUD/ui_xp_bar_fill"), Color.white);
                 }
             }
-            Style(hud.xpText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(hud.xpText, 14, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleLeft);
             PlaceText(hud.xpText, 10, 44, levelWidth - 20, 19);
 
             Place(coinIcon.rectTransform, 10, 6, 24, 24);
-            Style(hud.coinsText, 16, new Color(1f, 0.91f, 0.51f), false, TextAnchor.MiddleLeft);
+            Style(hud.coinsText, 16, new Color(0.35f, 0.20f, 0.04f), false, TextAnchor.MiddleLeft);
             PlaceText(hud.coinsText, 40, 5, moneyWidth - 50, 26);
             Place(reputationIcon.rectTransform, 12, 37, 18, 18);
-            Style(reputationCaption, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(reputationCaption, 14, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleLeft);
             PlaceText(reputationCaption, 36, 34, moneyWidth - 78, 24);
-            Style(hud.reputationText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleRight);
+            Style(hud.reputationText, 14, new Color(0.18f, 0.35f, 0.12f), false, TextAnchor.MiddleRight);
             PlaceText(hud.reputationText, moneyWidth - 39, 34, 29, 24);
         }
 
@@ -276,11 +276,11 @@ namespace VillaDelChef.UI
                 clockRT.localScale = Vector3.one;
             }
             clock.clockBadgeBg = Skin(clockRT, pill, Color.white);
-            Style(clock.iconText, 18, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleCenter);
+            Style(clock.iconText, 18, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleCenter);
             PlaceText(clock.iconText, 8, 7, 24, 26);
-            Style(clock.timeText, 17, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(clock.timeText, 17, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleLeft);
             PlaceText(clock.timeText, 38, 5, Mathf.Max(0f, width - 48f), 28);
-            Style(clock.dayText, 14, UIDesignTheme.ColorTextLight, false, TextAnchor.MiddleLeft);
+            Style(clock.dayText, 14, UIDesignTheme.ColorTextDark, false, TextAnchor.MiddleLeft);
             PlaceText(clock.dayText, 10, 34, Mathf.Max(0f, width - 20f), 24);
         }
 
@@ -289,20 +289,19 @@ namespace VillaDelChef.UI
             if (!IsConfigured || hud.openCloseButton == null) return;
             bool transitioning = phase == RestaurantOperatingState.Closing || phase == RestaurantOperatingState.Opening;
             Sprite skin = phase == RestaurantOperatingState.Open ? buttonSuccess : transitioning ? buttonPrimary : buttonDanger;
-            ApplyButtonSkin(hud.openCloseButton, skin,
-                transitioning ? UIDesignTheme.ColorTextDark : UIDesignTheme.ColorTextLight);
+            ApplyButtonSkin(hud.openCloseButton, skin, UIDesignTheme.ColorTextDark);
         }
 
         private void LayoutButton(Button button, float x, float y, float width, float height, int textPixels)
         {
             if (button == null) return;
             Place(button.transform as RectTransform, x, y, width, height);
-            ApplyButtonSkin(button, buttonWood, UIDesignTheme.ColorTextLight);
+            ApplyButtonSkin(button, buttonWood, UIDesignTheme.ColorTextDark);
             foreach (Text label in button.GetComponentsInChildren<Text>(true))
             {
                 if (button == hud.staffButton) label.text = "PERSONAL";
                 if (button == hud.masteryButton) label.text = "MAESTRÍA";
-                Style(label, textPixels, UIDesignTheme.ColorTextLight, true, TextAnchor.MiddleCenter);
+                Style(label, textPixels, UIDesignTheme.ColorTextDark, true, TextAnchor.MiddleCenter);
                 RectTransform rect = label.rectTransform;
                 rect.anchorMin = Vector2.zero;
                 rect.anchorMax = Vector2.one;
@@ -336,10 +335,14 @@ namespace VillaDelChef.UI
             if (text == null) return;
             float fontMultiplier = MobileTouchControlsUI.IsMobilePlatform() ? 1.25f : 1.0f;
             int size = Mathf.RoundToInt(pixels * fontMultiplier);
-            if (cozy) UIFontHelper.ApplyCozyStyle(text, size, color, true);
-            else UIFontHelper.ApplyModernStyle(text, size, color, true);
+            if (cozy) UIFontHelper.ApplyCozyStyle(text, size, color, false);
+            else UIFontHelper.ApplyModernStyle(text, size, color, false);
             Shadow shadow = text.GetComponent<Shadow>();
-            if (shadow != null) shadow.effectDistance = new Vector2(0.75f, -0.75f) * unitsPerPixel;
+            if (shadow != null)
+            {
+                shadow.effectColor = new Color(0.95f, 0.90f, 0.82f, 0.6f);
+                shadow.effectDistance = new Vector2(0.75f, -0.75f) * unitsPerPixel;
+            }
             text.resizeTextForBestFit = false;
             text.alignment = alignment;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
