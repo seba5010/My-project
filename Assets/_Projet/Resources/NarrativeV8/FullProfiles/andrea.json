@@ -1,0 +1,5791 @@
+{
+  "character_id": "andrea",
+  "display_name": "Andrea",
+  "source_chat_label": "Andrea Nnn",
+  "source_message_count_approx": 880,
+  "evidence_confidence": "alta",
+  "voice_design": "franca, bromista y cercana; los apodos cariñosamente provocadores surgen cuando existe confianza, pero sabe ir directo al asunto.",
+  "fictional_role": "Amiga bromista que anima o reta al chef",
+  "quest_seed": "Reto de atender una mesa sin equivocarse; reacciona distinto según la confianza.",
+  "signature_terms": [
+    "rata",
+    "oye",
+    "jajaja"
+  ],
+  "avoid": "No atribuirle automáticamente las muletillas de Seba; no abusar de «poooo»/«oyeee». «Rata» es una talla entre amigos, no un insulto para desconocidos.",
+  "creative_design_sliders_0_10": {
+    "humor": 7,
+    "slang": 8,
+    "directness": 8,
+    "warmth": 5
+  },
+  "friendship_rule": "Con más confianza aumentan las tallas y apelativos que esta persona realmente utiliza, no los modismos de Seba ni un acento prefabricado.",
+  "dialogues": [
+    {
+      "dialogue_id": "voice_andrea_arrival_01",
+      "event": "arrival",
+      "text": "Oye, ¿abriste al final? Ya, voy a mirar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_02",
+      "event": "arrival",
+      "text": "¿Al final abriste? Ya, voy a mirar qué hay.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "v7_solo_modismos_propios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_03",
+      "event": "arrival",
+      "text": "Ya, la cocina está abierta? Me dieron ganas de pasar, sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_04",
+      "event": "arrival",
+      "text": "Parece que el turno partió con harta gente.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_05",
+      "event": "arrival",
+      "text": "A ver, vengo con tiempo; prefiero mirar el menú primero.",
+      "min_relationship": 3,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_06",
+      "event": "arrival",
+      "text": "Ojalá quede un rincón tranquilo para sentarse, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_07",
+      "event": "arrival",
+      "text": "Oyeee, el olor me trajo directo desde la esquina.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_08",
+      "event": "arrival",
+      "text": "Hay buena música hoy, ¿Cambiaron la radio?",
+      "min_relationship": 3,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_09",
+      "event": "arrival",
+      "text": "La gente de acá no se queda callada. así que aproveché de entrar, po.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_arrival_10",
+      "event": "arrival",
+      "text": "La gente de acá no se queda callada. lo venía pensando desde la plaza.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_01",
+      "event": "order",
+      "text": "Sorpréndeme con algo rico; después te digo si aprobaste.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_02",
+      "event": "order",
+      "text": "¿Qué me recomendai si tengo hambre de verdad?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_03",
+      "event": "order",
+      "text": "Ya po, ¿hay una porción más pequeña para la once?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_04",
+      "event": "order",
+      "text": "Yaaa, me tinca algo con harto sabor, pero sin apuro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_05",
+      "event": "order",
+      "text": "Oyeee, ¿cuál es la especialidad que están preparando?",
+      "min_relationship": 3,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_06",
+      "event": "order",
+      "text": "Si queda sopa calentita, esa me salva.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_07",
+      "event": "order",
+      "text": "Oye, yo prefiero una receta sencilla y bien hecha.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_08",
+      "event": "order",
+      "text": "Ojo, me voy por el menú del día; sorpréndeme.",
+      "min_relationship": 3,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_09",
+      "event": "order",
+      "text": "Un plato rico se merece una buena talla. Con eso en mente, elegiré mi plato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_order_10",
+      "event": "order",
+      "text": "Un plato rico se merece una buena talla. A ver si la carta tiene algo que combine.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant",
+        "menu"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_01",
+      "event": "waiting_60",
+      "text": "Bueno, te espero, pero no te durmai.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_02",
+      "event": "waiting_60",
+      "text": "A ver, me quedo conversando mientras sale la comida.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_03",
+      "event": "waiting_60",
+      "text": "Todavía hay tiempo; atiende a la otra mesa primero.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_04",
+      "event": "waiting_60",
+      "text": "Puedo esperar un poquito, huele bien desde aquí.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_05",
+      "event": "waiting_60",
+      "text": "Parece que el horno está ocupado, ¿Cierto?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_06",
+      "event": "waiting_60",
+      "text": "Ya tomaron mi pedido; con eso estoy tranquilo, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_07",
+      "event": "waiting_60",
+      "text": "Me entretiene ver cómo organizan las estaciones, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_08",
+      "event": "waiting_60",
+      "text": "Avísame cuando esté listo y paso a buscarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_09",
+      "event": "waiting_60",
+      "text": "No voy a dejar que me gane el hambre. Mientras tanto, me quedo en la mesa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_60_10",
+      "event": "waiting_60",
+      "text": "Ojo, no voy a dejar que me gane el hambre. Con eso me entretengo mientras espero.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_60"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_01",
+      "event": "waiting_30",
+      "text": "Que el hambre no espera todo el día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_02",
+      "event": "waiting_30",
+      "text": "A ver, ¿mi comanda sigue en la lista de pendientes?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_03",
+      "event": "waiting_30",
+      "text": "No estoy reclamando, solo quiero saber cuánto falta, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_04",
+      "event": "waiting_30",
+      "text": "Se juntaron varios platos en el mostrador, parece.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_05",
+      "event": "waiting_30",
+      "text": "¿Se atrasó el horno o el ayudante está ocupado?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_06",
+      "event": "waiting_30",
+      "text": "Me avisas si conviene cambiar el pedido, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_07",
+      "event": "waiting_30",
+      "text": "Ya me está dando hambre; igual espero un poco más, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_08",
+      "event": "waiting_30",
+      "text": "¿Podrías revisar la mesa cuando tengas un segundo?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_09",
+      "event": "waiting_30",
+      "text": "No voy a dejar que me gane el hambre. ¿Podrías revisar mi número de pedido?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_30_10",
+      "event": "waiting_30",
+      "text": "Ojo, no voy a dejar que me gane el hambre. Ojalá no se nos pase el tiempo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_30"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_01",
+      "event": "waiting_10",
+      "text": "Que tengo hambreee. ¡Apura ese plato!",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_02",
+      "event": "waiting_10",
+      "text": "A ver, porfa revisa esa comanda, estoy justo de tiempo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_03",
+      "event": "waiting_10",
+      "text": "Creo que el plato se quedó esperando en el mesón, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_04",
+      "event": "waiting_10",
+      "text": "¿Alcanzamos a sacar esto antes de que me retire?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_05",
+      "event": "waiting_10",
+      "text": "No quiero irme con hambre, pero tengo que seguir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_06",
+      "event": "waiting_10",
+      "text": "Si todavía falta cocinarlo, me dices al tiro, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_07",
+      "event": "waiting_10",
+      "text": "Esta mesa lleva harta espera; ¿Qué pasó?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_08",
+      "event": "waiting_10",
+      "text": "Quedan segundos, ¿Lo tiene alguien para entregar?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_09",
+      "event": "waiting_10",
+      "text": "No voy a dejar que me gane el hambre. Estoy a punto de irme, así que avísame.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_waiting_10_10",
+      "event": "waiting_10",
+      "text": "Ojo, no voy a dejar que me gane el hambre. Quedan pocos segundos para decidir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "patience_10"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_01",
+      "event": "served",
+      "text": "Ya, esta vez sí te quedó bueno. No te agrandís, jaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_02",
+      "event": "served",
+      "text": "Te quedó rico. No te agrandís tampoco, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "v7_solo_modismos_propios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_03",
+      "event": "served",
+      "text": "Yaaa, la espera valió la pena, quedó rico de verdad.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_04",
+      "event": "served",
+      "text": "Buen punto de cocción y buena atención, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_05",
+      "event": "served",
+      "text": "Justo lo que quería después de caminar por la plaza.",
+      "min_relationship": 3,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_06",
+      "event": "served",
+      "text": "A ver, con una comida así, dan ganas de volver.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_07",
+      "event": "served",
+      "text": "La próxima traigo a alguien para que lo pruebe, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_08",
+      "event": "served",
+      "text": "Oyeee, el aroma ya me había convencido antes del primer bocado.",
+      "min_relationship": 3,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_09",
+      "event": "served",
+      "text": "Yaaa, me acordé de algo: Un plato rico se merece una buena talla. Con este plato quedé contento.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_served_10",
+      "event": "served",
+      "text": "Un plato rico se merece una buena talla. La próxima pediré algo parecido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "satisfied"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_01",
+      "event": "failed",
+      "text": "Chef, ¿qué le pasó a este plato? A ver, lo arreglamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_02",
+      "event": "failed",
+      "text": "¿Qué pasó con ese pedido? Avísame y lo arreglamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "v7_solo_modismos_propios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_03",
+      "event": "failed",
+      "text": "Si avisan a tiempo, se evitan estos enredos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_04",
+      "event": "failed",
+      "text": "Este plato no era el que pedí, ¿Lo podemos cambiar?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_05",
+      "event": "failed",
+      "text": "La comida estaba fría; quizás faltó coordinar la entrega.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_06",
+      "event": "failed",
+      "text": "Oye, yo prefiero que se tome nota del error para la próxima.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_07",
+      "event": "failed",
+      "text": "No pasa nada por equivocarse, pero hay que corregirlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_08",
+      "event": "failed",
+      "text": "Oye, creo que mi mesa quedó sin atender.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_09",
+      "event": "failed",
+      "text": "Me acordé de algo: Una comanda confundida da para una historia. Revisemos qué faltó antes de repetirlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_failed_10",
+      "event": "failed",
+      "text": "Una comanda confundida da para una historia. No quiero que pase otra vez.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order",
+        "failed"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_01",
+      "event": "idle",
+      "text": "¿Y ahora qué estás inventando ahí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_02",
+      "event": "idle",
+      "text": "Qué bonita quedó esa decoración junto a las ventanas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_03",
+      "event": "idle",
+      "text": "Siempre hay algo nuevo que mirar en esta cuadra.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_04",
+      "event": "idle",
+      "text": "A ver, no sé si sentarme o ir a pasear a la feria.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_05",
+      "event": "idle",
+      "text": "El olor a pan recién hecho se siente hasta afuera.",
+      "min_relationship": 3,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_06",
+      "event": "idle",
+      "text": "Parece que alguien anda probando una receta nueva, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_07",
+      "event": "idle",
+      "text": "Me quedaría un rato más, la conversación está entretenida.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_08",
+      "event": "idle",
+      "text": "A ver, una buena cocina necesita tiempo para ordenar las cosas.",
+      "min_relationship": 3,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_09",
+      "event": "idle",
+      "text": "La gente de acá no se queda callada. Me quedaría conversando un rato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_idle_10",
+      "event": "idle",
+      "text": "La gente de acá no se queda callada. Eso me acordé al mirar por la ventana.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_01",
+      "event": "friendship_3",
+      "text": "Ya te puedo molestar con confianza.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_02",
+      "event": "friendship_3",
+      "text": "Ya, rata, ¿Me vas a guardar una mesa o no?",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_03",
+      "event": "friendship_3",
+      "text": "La última vez la pasé bien por aquí.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_04",
+      "event": "friendship_3",
+      "text": "Te noto más suelto atendiendo las mesas, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_05",
+      "event": "friendship_3",
+      "text": "Yaaa, cuando alguien pregunta dónde comer, los mando para acá.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_06",
+      "event": "friendship_3",
+      "text": "Hasta me sé el horario del local, ¿Viste?",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_07",
+      "event": "friendship_3",
+      "text": "Con el tiempo uno le agarra cariño a este lugar.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_08",
+      "event": "friendship_3",
+      "text": "A ver, si veo un ingrediente bueno en la feria, te aviso.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_09",
+      "event": "friendship_3",
+      "text": "Una buena amiga molesta con cariño.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_3_10",
+      "event": "friendship_3",
+      "text": "Una buena amiga molesta con cariño. por eso te lo cuento.",
+      "min_relationship": 3,
+      "context_tags": [
+        "relationship_3"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_01",
+      "event": "friendship_5",
+      "text": "Fuera de talla, se nota que te has esforzado harto.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_02",
+      "event": "friendship_5",
+      "text": "Oye, rata, en serio te quedó bonito el local.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "v7_solo_modismos_propios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_03",
+      "event": "friendship_5",
+      "text": "A estas alturas, ya se puede bromear sin malentendidos.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_04",
+      "event": "friendship_5",
+      "text": "Confío en que me avisarás si surge algún problema, ¿sí?",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_05",
+      "event": "friendship_5",
+      "text": "Yaaa, ahora no vengo solo a comer; también paso a verte.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_06",
+      "event": "friendship_5",
+      "text": "Me alegra ver lo que ha crecido el restaurante.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_07",
+      "event": "friendship_5",
+      "text": "Cuando haya festival, cuenta conmigo para organizarlo.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_08",
+      "event": "friendship_5",
+      "text": "A ver, tengo una idea medio loca para mejorar la cocina.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_09",
+      "event": "friendship_5",
+      "text": "Una buena amiga molesta con cariño. Ya hay confianza para ayudarte con eso.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_friendship_5_10",
+      "event": "friendship_5",
+      "text": "Una buena amiga molesta con cariño. Cuando necesites compañía, avísame.",
+      "min_relationship": 5,
+      "context_tags": [
+        "relationship_5"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_01",
+      "event": "quest_offer",
+      "text": "Te hago un trato: me preparas algo nuevo y yo lo pruebo.",
+      "min_relationship": 1,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_02",
+      "event": "quest_offer",
+      "text": "Tengo una idea para la feria. ¿Te animai o no?",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_03",
+      "event": "quest_offer",
+      "text": "Esto requiere tiempo y algunos ingredientes de la feria.",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_04",
+      "event": "quest_offer",
+      "text": "Antes de partir, revisa el objetivo en el teléfono.",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_05",
+      "event": "quest_offer",
+      "text": "Si hoy estás ocupado, dejamos la propuesta pendiente, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_06",
+      "event": "quest_offer",
+      "text": "No hay premio gratis: primero hay que cumplir el desafío.",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_07",
+      "event": "quest_offer",
+      "text": "Este recado tiene una historia; prefiero contártela con calma.",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_08",
+      "event": "quest_offer",
+      "text": "La misión recién empieza cuando confirmes que sí.",
+      "min_relationship": 3,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_09",
+      "event": "quest_offer",
+      "text": "Un reto es más divertido si cuesta un poquito. Pero la decisión de empezar es tuya.",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_quest_offer_10",
+      "event": "quest_offer",
+      "text": "Un reto es más divertido si cuesta un poquito. Léelo bien antes de aceptar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "quest",
+        "optional"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_01",
+      "event": "night",
+      "text": "¿A esta hora cocinando? Ya, chef nocturno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_02",
+      "event": "night",
+      "text": "Los puestos ya están cerrando, conviene comprar temprano.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_03",
+      "event": "night",
+      "text": "A ver, con las farolas encendidas, la calle parece otra, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_04",
+      "event": "night",
+      "text": "El restaurante se ve acogedor cuando cae la noche.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_05",
+      "event": "night",
+      "text": "Está más tranquilo afuera; adentro se escucha la música, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_06",
+      "event": "night",
+      "text": "Ojalá funcionen bien las luces del camino.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_07",
+      "event": "night",
+      "text": "A ver, la feria tendrá mejores precios mañana, acuérdate.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_08",
+      "event": "night",
+      "text": "Ojo, de noche me dan ganas de pedir algo calentito, jajaja.",
+      "min_relationship": 3,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_09",
+      "event": "night",
+      "text": "La plaza de noche da para conversar. Es distinto al movimiento del día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_night_10",
+      "event": "night",
+      "text": "La plaza de noche da para conversar. Me gusta mirar la plaza a esta hora.",
+      "min_relationship": 0,
+      "context_tags": [
+        "night"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_01",
+      "event": "phone",
+      "text": "Vi tu menú nuevo. No hagai alguna cosa rara.",
+      "min_relationship": 3,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_02",
+      "event": "phone",
+      "text": "¿Encontraste el botón de mensajes del teléfono?",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_03",
+      "event": "phone",
+      "text": "A ver, la radio puede cambiar de proveedor si una canción falla.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_04",
+      "event": "phone",
+      "text": "Revisa la cola de reproducción, quedó algo pendiente.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_05",
+      "event": "phone",
+      "text": "Si una tienda no está abierta, prueba la compra desde la app, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_06",
+      "event": "phone",
+      "text": "Vi que agregaste una receta al recetario digital.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_07",
+      "event": "phone",
+      "text": "A ver, ojo con las notificaciones; no todas son misiones.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_08",
+      "event": "phone",
+      "text": "Ojo, cuando puedas, mira la foto que le puse al perfil del juego.",
+      "min_relationship": 3,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_09",
+      "event": "phone",
+      "text": "El teléfono necesita botones que se vean. Por eso abrí la aplicación otra vez.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_10",
+      "event": "phone",
+      "text": "El teléfono necesita botones que se vean. Si cambia algo, te escribo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_01",
+      "event": "birthday",
+      "text": "Feliz cumple. Hoy acepto torta extra.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_02",
+      "event": "birthday",
+      "text": "¿Habrá once especial para celebrar?",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_03",
+      "event": "birthday",
+      "text": "Le pondría una velita extra por todas las recetas aprendidas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_04",
+      "event": "birthday",
+      "text": "A ver, po, que el cumpleaños no te pille lavando platos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_05",
+      "event": "birthday",
+      "text": "Una foto con la torta quedaría bonita para el recuerdo, jajaja.",
+      "min_relationship": 3,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_06",
+      "event": "birthday",
+      "text": "Espero que hoy no falten amigos ni comida rica.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_07",
+      "event": "birthday",
+      "text": "La celebración puede ser sencilla y pasarla igual de bien.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_08",
+      "event": "birthday",
+      "text": "Voy a guardar un lugar para el brindis sin alcohol, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_09",
+      "event": "birthday",
+      "text": "Una buena amiga molesta con cariño. Es un buen día para compartir algo rico.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_birthday_10",
+      "event": "birthday",
+      "text": "Una buena amiga molesta con cariño. Después nos tomamos una foto del festejo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "birthday"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_01",
+      "event": "frenzy",
+      "text": "Qué manera de correr. ¿Eso era el frenesí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_02",
+      "event": "frenzy",
+      "text": "A ver, mira cómo se mueve esa cocina, está a toda velocidad!",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_03",
+      "event": "frenzy",
+      "text": "Que no se pierdan los pedidos con este ritmo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_04",
+      "event": "frenzy",
+      "text": "Dale prioridad a la entrega antes de que se llene el mesón, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_05",
+      "event": "frenzy",
+      "text": "La animación está buenísima, pero ojo con el reloj.",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_06",
+      "event": "frenzy",
+      "text": "Oye, cuando termine el impulso, toca recuperar el ritmo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_07",
+      "event": "frenzy",
+      "text": "Si aparece el efecto, aprovecha bien estos segundos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_08",
+      "event": "frenzy",
+      "text": "¡La bandeja va de una mesa a otra sin parar!",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_09",
+      "event": "frenzy",
+      "text": "Justo pensaba esto: Una comanda confundida da para una historia. Ahora hay que coordinarse rápido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_frenzy_10",
+      "event": "frenzy",
+      "text": "Una comanda confundida da para una historia. Dura poco, así que úsalo bien.",
+      "min_relationship": 0,
+      "context_tags": [
+        "frenzy"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_01",
+      "event": "opening",
+      "text": "A ver, buen día, ¿quién prende primero las luces del local?",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_02",
+      "event": "opening",
+      "text": "Antes de abrir revisaría las mesas y la puerta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_03",
+      "event": "opening",
+      "text": "¿Está todo listo para recibir al primer cliente?",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_04",
+      "event": "opening",
+      "text": "El horno necesita un momento para tomar temperatura.",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_05",
+      "event": "opening",
+      "text": "A ver, la carta del día debería estar visible desde la entrada.",
+      "min_relationship": 3,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_06",
+      "event": "opening",
+      "text": "Si hay ingredientes escasos, mejor anotarlos ahora.",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_07",
+      "event": "opening",
+      "text": "Veo la plaza despertando mientras montan las sillas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_08",
+      "event": "opening",
+      "text": "La radio suave queda bien para empezar el turno, ¿Sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_09",
+      "event": "opening",
+      "text": "Una comanda confundida da para una historia. Podemos revisar eso antes del primer pedido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_opening_10",
+      "event": "opening",
+      "text": "Una comanda confundida da para una historia. Mejor dejarlo listo temprano.",
+      "min_relationship": 0,
+      "context_tags": [
+        "opening"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_01",
+      "event": "closing",
+      "text": "A ver, ya cerraron las últimas comandas, ¿verdad?",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_02",
+      "event": "closing",
+      "text": "Antes de irnos hay que dejar todo limpio.",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_03",
+      "event": "closing",
+      "text": "Ya, que no quede ningún plato sin registrar, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_04",
+      "event": "closing",
+      "text": "¿Guardaste la caja y el inventario del día?",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_05",
+      "event": "closing",
+      "text": "A ver, apaga los equipos que ya no necesitamos.",
+      "min_relationship": 3,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_06",
+      "event": "closing",
+      "text": "Las luces de la plaza nos van acompañando de vuelta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_07",
+      "event": "closing",
+      "text": "Mañana seguimos con lo que hoy quedó pendiente.",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_08",
+      "event": "closing",
+      "text": "La cocina trabajó harto; se merece un descanso, ¿Sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_09",
+      "event": "closing",
+      "text": "Una comanda confundida da para una historia. Mañana podemos continuar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_closing_10",
+      "event": "closing",
+      "text": "Una comanda confundida da para una historia. Ahora sí podemos apagar las luces.",
+      "min_relationship": 0,
+      "context_tags": [
+        "closing"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_01",
+      "event": "ingredient_missing",
+      "text": "Parece que falta un ingrediente para esa receta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_02",
+      "event": "ingredient_missing",
+      "text": "A ver, po, la despensa muestra menos unidades de las necesarias.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_03",
+      "event": "ingredient_missing",
+      "text": "¿Podemos conseguir el producto en la feria?",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_04",
+      "event": "ingredient_missing",
+      "text": "Mejor revisar el inventario antes de empezar, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_05",
+      "event": "ingredient_missing",
+      "text": "Si está agotado, habrá que elegir otra preparación.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_06",
+      "event": "ingredient_missing",
+      "text": "A ver, no quiero que el pedido avance con ingredientes fantasma.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_07",
+      "event": "ingredient_missing",
+      "text": "La lista de compras debería marcar lo que falta, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_08",
+      "event": "ingredient_missing",
+      "text": "Quizás queda una porción guardada, revisemos, ¿Sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_09",
+      "event": "ingredient_missing",
+      "text": "Un plato rico se merece una buena talla. Hay que confirmarlo en el inventario real.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_ingredient_missing_10",
+      "event": "ingredient_missing",
+      "text": "Un plato rico se merece una buena talla. Avisemos antes de empezar la receta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "inventory",
+        "missing_ingredient"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_01",
+      "event": "recipe_discovered",
+      "text": "¿Esa receta estaba escondida? Qué buena.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_02",
+      "event": "recipe_discovered",
+      "text": "Ese papel parece tener una parte de la preparación, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_03",
+      "event": "recipe_discovered",
+      "text": "A ver, puede que falte otro fragmento antes de cocinarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_04",
+      "event": "recipe_discovered",
+      "text": "Acuérdate dónde viste la pista por primera vez.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_05",
+      "event": "recipe_discovered",
+      "text": "La receta recién se aprende cuando cumples sus pasos, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_06",
+      "event": "recipe_discovered",
+      "text": "Esa combinación merece una entrada en el libro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_07",
+      "event": "recipe_discovered",
+      "text": "A ver, ¿viste el dibujo del ingrediente que aparece ahí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_08",
+      "event": "recipe_discovered",
+      "text": "No reveles el plato entero; vamos descubriéndolo.",
+      "min_relationship": 3,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_09",
+      "event": "recipe_discovered",
+      "text": "Te digo una cosa: Un reto es más divertido si cuesta un poquito. Quizás el recetario tenga una pista más.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_recipe_discovered_10",
+      "event": "recipe_discovered",
+      "text": "Un reto es más divertido si cuesta un poquito. Lo sabremos cuando completemos el descubrimiento.",
+      "min_relationship": 0,
+      "context_tags": [
+        "recipe",
+        "discovery"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_01",
+      "event": "experiment_success",
+      "text": "Esa combinación sí tenía sentido; mira el resultado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_02",
+      "event": "experiment_success",
+      "text": "Ya po, salió una preparación nueva y no se quemó nada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_03",
+      "event": "experiment_success",
+      "text": "Ahora sabemos qué ingredientes pueden ir juntos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_04",
+      "event": "experiment_success",
+      "text": "Anota la fórmula para no depender de la memoria, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_05",
+      "event": "experiment_success",
+      "text": "El horno respondió bien a la mezcla, qué alivio.",
+      "min_relationship": 3,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_06",
+      "event": "experiment_success",
+      "text": "A ver, no todas las pruebas funcionan, pero esta quedó buena.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_07",
+      "event": "experiment_success",
+      "text": "El plato merece un nombre antes de salir a la carta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_08",
+      "event": "experiment_success",
+      "text": "A lo mejor encontramos una variante de la receta, ¿Sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_09",
+      "event": "experiment_success",
+      "text": "Un plato rico se merece una buena talla. Anotemos el resultado de esta prueba.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_success_10",
+      "event": "experiment_success",
+      "text": "Un plato rico se merece una buena talla. Podemos probar una variante más adelante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "success"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_01",
+      "event": "experiment_failure",
+      "text": "Ya, prueba con otra cosa; esa mezcla no prendió.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_02",
+      "event": "experiment_failure",
+      "text": "A ver, el resultado no salió como esperábamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_03",
+      "event": "experiment_failure",
+      "text": "Quizás elegimos la estación equivocada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_04",
+      "event": "experiment_failure",
+      "text": "Mejor revisar los ingredientes antes del segundo intento, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_05",
+      "event": "experiment_failure",
+      "text": "Si una pieza no combina, el laboratorio debería explicarlo.",
+      "min_relationship": 3,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_06",
+      "event": "experiment_failure",
+      "text": "A ver, falló la prueba, pero aprendimos una restricción.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_07",
+      "event": "experiment_failure",
+      "text": "No gastemos más material hasta entender el error.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_08",
+      "event": "experiment_failure",
+      "text": "Puede que falte desbloquear un utensilio, ¿Sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_09",
+      "event": "experiment_failure",
+      "text": "Un plato rico se merece una buena talla. Hay que entender por qué no combinaba.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_experiment_failure_10",
+      "event": "experiment_failure",
+      "text": "Un plato rico se merece una buena talla. Probemos algo diferente la próxima vez.",
+      "min_relationship": 0,
+      "context_tags": [
+        "experiment",
+        "failure"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_01",
+      "event": "preservation",
+      "text": "¿Esto va al refrigerador o al congelador?",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_02",
+      "event": "preservation",
+      "text": "Si dejamos el plato afuera, el tiempo corre.",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_03",
+      "event": "preservation",
+      "text": "Hay que etiquetar lo que guardamos para no confundirlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_04",
+      "event": "preservation",
+      "text": "La comida caliente debe enfriarse de forma segura antes de guardarla, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_05",
+      "event": "preservation",
+      "text": "Anota cuándo se preparó esta porción.",
+      "min_relationship": 3,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_06",
+      "event": "preservation",
+      "text": "Revisa el espacio disponible antes de guardar otra bandeja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_07",
+      "event": "preservation",
+      "text": "No es lo mismo refrigerar que congelar, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_08",
+      "event": "preservation",
+      "text": "A ver, si se acerca el vencimiento, mejor avisarlo.",
+      "min_relationship": 3,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_09",
+      "event": "preservation",
+      "text": "Un plato rico se merece una buena talla. Revisemos cuánto tiempo puede mantenerse.",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_preservation_10",
+      "event": "preservation",
+      "text": "Un plato rico se merece una buena talla. mejor anotamos cuánto rato lleva guardado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "preservation"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_01",
+      "event": "dish_reheated",
+      "text": "¿Ese plato viene del congelador? Entonces toca descongelar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_02",
+      "event": "dish_reheated",
+      "text": "Que el microondas no lo marque como recién cocinado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_03",
+      "event": "dish_reheated",
+      "text": "Hay que verificar que la porción siga siendo segura, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_04",
+      "event": "dish_reheated",
+      "text": "No lo entregues si el pedido ya se canceló, ¿Sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_05",
+      "event": "dish_reheated",
+      "text": "Confirma primero la temperatura y luego la mesa.",
+      "min_relationship": 3,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_06",
+      "event": "dish_reheated",
+      "text": "Si queda frío al centro, hay que calentarlo mejor.",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_07",
+      "event": "dish_reheated",
+      "text": "Ya po, no nos vayamos a equivocar de plato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_08",
+      "event": "dish_reheated",
+      "text": "Una porción recuperada no puede contarse dos veces.",
+      "min_relationship": 3,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_09",
+      "event": "dish_reheated",
+      "text": "Un plato rico se merece una buena talla. Que nadie lo entregue sin revisar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_dish_reheated_10",
+      "event": "dish_reheated",
+      "text": "Un plato rico se merece una buena talla. Confirmemos primero si el pedido sigue activo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "reheated"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_01",
+      "event": "delivery_cancelled",
+      "text": "Parece que el cliente se fue antes de recibirlo, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_02",
+      "event": "delivery_cancelled",
+      "text": "A ver, mejor detener la entrega antes de llegar a la mesa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_03",
+      "event": "delivery_cancelled",
+      "text": "La comanda se canceló; no gastemos el plato de nuevo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_04",
+      "event": "delivery_cancelled",
+      "text": "Preguntemos si esa porción todavía se puede guardar, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_05",
+      "event": "delivery_cancelled",
+      "text": "No conviene dejar al ayudante esperando frente a una silla vacía.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_06",
+      "event": "delivery_cancelled",
+      "text": "A ver, que la bandeja vuelva al mostrador de forma segura.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_07",
+      "event": "delivery_cancelled",
+      "text": "Antes de reasignarlo, revisa qué receta es y cuándo se hizo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_08",
+      "event": "delivery_cancelled",
+      "text": "La mesa quedó libre; el pedido antiguo ya no cuenta, ¿Sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_09",
+      "event": "delivery_cancelled",
+      "text": "Una comanda confundida da para una historia. No deberíamos perder la porción sin revisar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_delivery_cancelled_10",
+      "event": "delivery_cancelled",
+      "text": "Una comanda confundida da para una historia. Ahora toca liberar la mesa correctamente.",
+      "min_relationship": 0,
+      "context_tags": [
+        "order_cancelled"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_01",
+      "event": "weather_hot",
+      "text": "A ver, con este calor del valle, se agradece una bebida fría.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_02",
+      "event": "weather_hot",
+      "text": "Ojo, hoy pega fuerte el sol afuera de la plaza.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_03",
+      "event": "weather_hot",
+      "text": "Hay que cuidar más los alimentos cuando hace calor.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_04",
+      "event": "weather_hot",
+      "text": "Mejor buscar sombra cerca de la ventana.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_05",
+      "event": "weather_hot",
+      "text": "Las bebidas frías van a salir harto hoy, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_06",
+      "event": "weather_hot",
+      "text": "El turno de almuerzo se siente más pesado con esta temperatura.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_07",
+      "event": "weather_hot",
+      "text": "Los comerciantes también deben estar buscando sombra.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_08",
+      "event": "weather_hot",
+      "text": "Ojo con dejar ingredientes frescos al sol.",
+      "min_relationship": 3,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_09",
+      "event": "weather_hot",
+      "text": "La plaza de noche da para conversar. Hoy se nota más que otros días.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_weather_hot_10",
+      "event": "weather_hot",
+      "text": "La plaza de noche da para conversar. Algo fresco vendría perfecto.",
+      "min_relationship": 0,
+      "context_tags": [
+        "weather_hot"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_01",
+      "event": "festival",
+      "text": "Parece que se viene una celebración en la villa, po.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_02",
+      "event": "festival",
+      "text": "¿Preparaste un menú especial para el evento?",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_03",
+      "event": "festival",
+      "text": "La plaza se llenará; revisa las existencias antes de abrir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_04",
+      "event": "festival",
+      "text": "A ver, sería entretenido decorar las mesas para la ocasión.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_05",
+      "event": "festival",
+      "text": "No olvides dejar una ruta despejada para servir.",
+      "min_relationship": 3,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_06",
+      "event": "festival",
+      "text": "Hagamos una receta del valle que sea fácil de compartir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_07",
+      "event": "festival",
+      "text": "Puede que llegue gente nueva a probar el restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_08",
+      "event": "festival",
+      "text": "La música del evento debería sonar sin tapar las voces, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_09",
+      "event": "festival",
+      "text": "La gente de acá no se queda callada. Sería una buena oportunidad para juntarnos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_festival_10",
+      "event": "festival",
+      "text": "La gente de acá no se queda callada. Hay que organizar las mesas temprano.",
+      "min_relationship": 0,
+      "context_tags": [
+        "event",
+        "festival"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_01",
+      "event": "market",
+      "text": "¿Vamos a mirar la feria o te quedai cocinando?",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_02",
+      "event": "market",
+      "text": "Oye, conviene comparar precios antes de llenar la canasta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_03",
+      "event": "market",
+      "text": "Algunos puestos cierran temprano; que no te pille la noche.",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_04",
+      "event": "market",
+      "text": "Hoy vi verduras frescas junto al costado de la plaza, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_05",
+      "event": "market",
+      "text": "Quizás encuentres ese ingrediente que faltaba.",
+      "min_relationship": 3,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_06",
+      "event": "market",
+      "text": "A ver, me gustan los puestos donde explican de dónde viene todo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_07",
+      "event": "market",
+      "text": "Si compras demasiado, acuérdate de almacenarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_08",
+      "event": "market",
+      "text": "La lista de compras del teléfono vendría bien ahora.",
+      "min_relationship": 3,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_09",
+      "event": "market",
+      "text": "Hay algo que noté: La plaza de noche da para conversar. Aprovechemos antes de que cierren.",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_market_10",
+      "event": "market",
+      "text": "La plaza de noche da para conversar. Vale la pena comparar lo que queda.",
+      "min_relationship": 0,
+      "context_tags": [
+        "market"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_01",
+      "event": "phone_chat_reply",
+      "text": "Vi tu mensaje recién; ¿Necesitabas algo del local?",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_02",
+      "event": "phone_chat_reply",
+      "text": "Oye, ¿Qué necesitabas? Recién vi el mensaje.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_03",
+      "event": "phone_chat_reply",
+      "text": "Si es por la misión, reviso en qué parte quedamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_04",
+      "event": "phone_chat_reply",
+      "text": "A ver, te respondo ahora, antes de que empiece mi turno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_05",
+      "event": "phone_chat_reply",
+      "text": "Buena, entendí el pedido. ¿Confirmo entonces?",
+      "min_relationship": 3,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_06",
+      "event": "phone_chat_reply",
+      "text": "Perdón la demora; andaba entre la feria y el restaurante, ¿Sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_07",
+      "event": "phone_chat_reply",
+      "text": "¿Te refieres a la receta o a la mesa reservada?",
+      "min_relationship": 0,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_08",
+      "event": "phone_chat_reply",
+      "text": "A ver, po, te mando el detalle cuando termine de revisar.",
+      "min_relationship": 3,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_09",
+      "event": "phone_chat_reply",
+      "text": "El teléfono necesita botones que se vean. Te respondo en cuanto revise el detalle.",
+      "min_relationship": 5,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_phone_chat_reply_10",
+      "event": "phone_chat_reply",
+      "text": "El teléfono necesita botones que se vean. Así queda claro por mensaje.",
+      "min_relationship": 5,
+      "context_tags": [
+        "phone",
+        "chat",
+        "reply"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_01",
+      "event": "gossip",
+      "text": "Dicen que un vecino anda practicando recetas nuevas, jajaja.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_02",
+      "event": "gossip",
+      "text": "A ver, vi a dos personas discutiendo cuál empanada es mejor.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_03",
+      "event": "gossip",
+      "text": "El puesto de la esquina cambió su decoración.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_04",
+      "event": "gossip",
+      "text": "Parece que habrá una actividad cerca de la plaza, ¿sí?",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_05",
+      "event": "gossip",
+      "text": "Alguien escuchó música saliendo de la cocina anoche.",
+      "min_relationship": 3,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_06",
+      "event": "gossip",
+      "text": "Ya po, la feria anda comentando el nuevo menú del restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_07",
+      "event": "gossip",
+      "text": "Vi una mesa que terminó el plato en tiempo récord.",
+      "min_relationship": 0,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_08",
+      "event": "gossip",
+      "text": "Hay rumores de una receta escondida, pero nada confirmado.",
+      "min_relationship": 3,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_09",
+      "event": "gossip",
+      "text": "Me acordé de algo: La gente de acá no se queda callada. Capaz que mañana se sepa algo más.",
+      "min_relationship": 5,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_gossip_10",
+      "event": "gossip",
+      "text": "La gente de acá no se queda callada. Por ahora, no pasa de comentario de plaza.",
+      "min_relationship": 5,
+      "context_tags": [
+        "ambient",
+        "group_chat"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_01",
+      "event": "farewell",
+      "text": "Ya po, nos vemos; no cierres tan tarde.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_02",
+      "event": "farewell",
+      "text": "Ya, me voy. Después me contai cómo te fue.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_reescritura_contextual_original",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "v7_solo_modismos_propios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_03",
+      "event": "farewell",
+      "text": "Que te quede buena la próxima tanda de pedidos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_04",
+      "event": "farewell",
+      "text": "A ver, cuida las mesas, que mañana vuelvo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_05",
+      "event": "farewell",
+      "text": "Saluda al equipo de cocina de mi parte.",
+      "min_relationship": 3,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_06",
+      "event": "farewell",
+      "text": "Ojalá alcances a descansar después del turno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_07",
+      "event": "farewell",
+      "text": "Nos cruzamos en la plaza si salís un rato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "v7_revision_remitente_chat",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "voice_revision": "v7_solo_modismos_propios"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_08",
+      "event": "farewell",
+      "text": "La próxima pruebo otra cosa de la carta, ¿sí?",
+      "min_relationship": 3,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_09",
+      "event": "farewell",
+      "text": "Una buena amiga molesta con cariño. Seguimos conversando en otro momento.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_andrea_farewell_10",
+      "event": "farewell",
+      "text": "Una buena amiga molesta con cariño. Bueno, me voy; cuida el restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "leaving"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "v8_andrea_solo_arrival_01",
+      "event": "arrival",
+      "text": "¿Al final hay lugar para una persona?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerController.Arrival with partyId empty and no queued NPC dialogue"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_arrival",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_solo_order_01",
+      "event": "order",
+      "text": "Ya, voy a pedir algo sencillo.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order accepted and individual orderId exists"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_order",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_solo_wait_01",
+      "event": "waiting_60",
+      "text": "¿Todavía falta mucho? Pregunto para organizarme.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_wait",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_solo_served_01",
+      "event": "served",
+      "text": "Está rico, no te voy a mentir.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order actually delivered successfully; never awards rewards via speech"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_served",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_solo_farewell_01",
+      "event": "farewell",
+      "text": "Me voy antes de que me dé por pedir otro plato.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer leaving/interaction closed; no confirmed death or personal relationship"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_farewell",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_solo_idle_01",
+      "event": "idle",
+      "text": "Hoy hay más movimiento que ayer, ¿o no?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer seated or waiting, cooldown available; no open modal"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_idle",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_seat_opening_01",
+      "event": "party_seated",
+      "text": "¿Nos sentamos allá o esperamos?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_seat_response_01",
+      "event": "party_seated",
+      "text": "Esa mesa está bien, mientras no quede en medio del paso.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_seat_closing_01",
+      "event": "party_seated",
+      "text": "Ya, si cabemos, quedémonos aquí.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_menu_opening_01",
+      "event": "party_menu_discussion",
+      "text": "¿Qué se te antoja comer?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_menu_response_01",
+      "event": "party_menu_discussion",
+      "text": "Yo miraría primero lo que sale rápido.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_menu_closing_01",
+      "event": "party_menu_discussion",
+      "text": "Bueno, preguntémosle al chef qué tiene.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_wait_opening_01",
+      "event": "party_waiting",
+      "text": "¿El pedido nuestro va en camino?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_wait_response_01",
+      "event": "party_waiting",
+      "text": "Debe estar lleno atrás, se ve harta gente.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_wait_closing_01",
+      "event": "party_waiting",
+      "text": "Esperemos un poquito, tampoco es para armar show.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_served_opening_01",
+      "event": "party_served",
+      "text": "Mira, llegó la comida.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_served_response_01",
+      "event": "party_served",
+      "text": "Te dije que olía bien, jajaja.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_served_closing_01",
+      "event": "party_served",
+      "text": "Ya, probemos antes de opinar tanto.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_plaza_opening_01",
+      "event": "npc_plaza_encounter",
+      "text": "¿Viste que la plaza está más movida?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_plaza_response_01",
+      "event": "npc_plaza_encounter",
+      "text": "Sí, parece que todos salieron a pasear.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_plaza_closing_01",
+      "event": "npc_plaza_encounter",
+      "text": "Después miramos si hay algo en el restaurante.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_festival_opening_01",
+      "event": "npc_festival",
+      "text": "Oye, ¿viste los adornos nuevos?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_festival_response_01",
+      "event": "npc_festival",
+      "text": "Sí, están bonitos, se nota que se prepararon.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_festival_closing_01",
+      "event": "npc_festival",
+      "text": "Ya, demos una vuelta antes de que se llene.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_ambient_opening_01",
+      "event": "npc_world_chatter",
+      "text": "¿De dónde viene ese olor a comida?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_ambient_response_01",
+      "event": "npc_world_chatter",
+      "text": "Del local de la esquina, parece.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_ambient_closing_01",
+      "event": "npc_world_chatter",
+      "text": "Ya, capaz que pasemos más rato.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_group_opening_01",
+      "event": "party_arrival",
+      "text": "¿Estamos todos o falta alguien?",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_group_response_01",
+      "event": "party_arrival",
+      "text": "Sí, llegamos todos, ya podemos buscar un lugar.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_andrea_group_closing_01",
+      "event": "party_arrival",
+      "text": "A esa mesa le veo espacio, vamos.",
+      "min_relationship": 0,
+      "character_id": "andrea",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    }
+  ],
+  "editorial_note": "V7: cada personalidad se revisó frente al remitente real del chat, no frente a los mensajes de Seba. Todos los diálogos del juego son ficción original (revisión narrativa final pendiente).",
+  "voice_profile_v6": {
+    "locale": "es-CL",
+    "cultural_background_note": "chileno, habla cotidiana individual",
+    "speech_pattern": "franca, bromista y cercana; los apodos cariñosamente provocadores surgen cuando existe confianza, pero sabe ir directo al asunto.",
+    "observable_terms": [
+      "rata",
+      "oye",
+      "jajaja"
+    ],
+    "behavior_in_game": "preguntas rápidas, tallas puntuales y respuestas directas",
+    "tone_rule_by_friendship": {
+      "0_2": "Interacciones sencillas; conservar el modo real de hablar, sin confianza inventada.",
+      "3_4": "Puede usar las bromas y maneras de tratar a Seba que aparezcan en el chat del contacto.",
+      "5_plus": "Más confianza y bromas personales, manteniendo la personalidad auténtica sin modismos ajenos."
+    },
+    "avoid": "No atribuirle automáticamente las muletillas de Seba; no abusar de «poooo»/«oyeee». «Rata» es una talla entre amigos, no un insulto para desconocidos.",
+    "observable_evidence": {
+      "source_zip_name": "chat de whatsApp Andrea Nnn.zip",
+      "analyzed_contact_texts": 740,
+      "median_words_per_WhatsApp_message": 2.0,
+      "questions_pct": 2.2,
+      "laughter_pct": 10.1,
+      "source_terms_counted": {
+        "jajaja": 28,
+        "po": 9,
+        "wn": 8
+      }
+    },
+    "evidence_limits": "Los mensajes son sólo una muestra escrita de conversación con Seba, no una medida de identidad ni un diagnóstico. El juego usa ficción original, sin reproducir privados.",
+    "editorial_status": "V7: comparación remitente por remitente; resta validación narrativa humana y pruebas Unity.",
+    "editorial_policy": "No copiar modismos de Seba. Los recuentos orientan la revisión, NO son cuotas absolutas. Mantener expresiones identitarias auténticas y evitar rellenos mecánicos.",
+    "personal_signature": {
+      "written_voice": "franca, bromista y cercana; los apodos cariñosamente provocadores surgen cuando existe confianza, pero sabe ir directo al asunto.",
+      "distinctive_quirk": "preguntas rápidas, tallas puntuales y respuestas directas",
+      "rhythm": "preguntas rápidas, tallas puntuales y respuestas directas",
+      "laughter_style": "ocasional, según escena",
+      "signature_openers": [
+        "Hola,",
+        "Ya,",
+        "Mira,"
+      ],
+      "example_terms": [
+        "rata",
+        "oye",
+        "jajaja"
+      ],
+      "contextual_reaction_options": [
+        "rata",
+        "oye"
+      ]
+    },
+    "source_message_count_for_style_analysis": 807,
+    "source_laughter_pct_approx": 10.1,
+    "source_question_pct_approx": 2.2,
+    "source_data_limit": "Metadatos agregados; el paquete no contiene textos completos de chats privados.",
+    "owner_attribution_v7": {
+      "source_contact_sender": "Andrea Nnn",
+      "source_chat_archive": "chat de whatsApp Andrea Nnn.zip",
+      "usable_messages_by_contact": 807,
+      "usable_messages_by_seba_same_chat": 1641,
+      "measurement": "contadores de mensajes escritos (no porcentajes que deban forzarse por escena)",
+      "evidence_terms": {
+        "rata": {
+          "contact": 33,
+          "seba": 2,
+          "v6": 0
+        },
+        "oye": {
+          "contact": 17,
+          "seba": 0,
+          "v6": 7
+        },
+        "yaaa": {
+          "contact": 13,
+          "seba": 0,
+          "v6": 37
+        }
+      },
+      "critical_rule": "Atribuir a cada NPC sólo sus propios mensajes; Seba es el interlocutor, no fuente de muletillas del NPC."
+    }
+  },
+  "voice_profile_v7": {
+    "locale": "es-CL",
+    "cultural_background_note": "chileno, habla cotidiana individual",
+    "speech_pattern": "franca, bromista y cercana; los apodos cariñosamente provocadores surgen cuando existe confianza, pero sabe ir directo al asunto.",
+    "observable_terms": [
+      "rata",
+      "oye",
+      "jajaja"
+    ],
+    "behavior_in_game": "preguntas rápidas, tallas puntuales y respuestas directas",
+    "tone_rule_by_friendship": {
+      "0_2": "Interacciones sencillas; conservar el modo real de hablar, sin confianza inventada.",
+      "3_4": "Puede usar las bromas y maneras de tratar a Seba que aparezcan en el chat del contacto.",
+      "5_plus": "Más confianza y bromas personales, manteniendo la personalidad auténtica sin modismos ajenos."
+    },
+    "avoid": "No atribuirle automáticamente las muletillas de Seba; no abusar de «poooo»/«oyeee». «Rata» es una talla entre amigos, no un insulto para desconocidos.",
+    "observable_evidence": {
+      "source_zip_name": "chat de whatsApp Andrea Nnn.zip",
+      "analyzed_contact_texts": 740,
+      "median_words_per_WhatsApp_message": 2.0,
+      "questions_pct": 2.2,
+      "laughter_pct": 10.1,
+      "source_terms_counted": {
+        "jajaja": 28,
+        "po": 9,
+        "wn": 8
+      }
+    },
+    "evidence_limits": "Los mensajes son sólo una muestra escrita de conversación con Seba, no una medida de identidad ni un diagnóstico. El juego usa ficción original, sin reproducir privados.",
+    "editorial_status": "V7: comparación remitente por remitente; resta validación narrativa humana y pruebas Unity.",
+    "editorial_policy": "No copiar modismos de Seba. Los recuentos orientan la revisión, NO son cuotas absolutas. Mantener expresiones identitarias auténticas y evitar rellenos mecánicos.",
+    "personal_signature": {
+      "written_voice": "franca, bromista y cercana; los apodos cariñosamente provocadores surgen cuando existe confianza, pero sabe ir directo al asunto.",
+      "distinctive_quirk": "preguntas rápidas, tallas puntuales y respuestas directas",
+      "rhythm": "preguntas rápidas, tallas puntuales y respuestas directas",
+      "laughter_style": "ocasional, según escena",
+      "signature_openers": [
+        "Hola,",
+        "Ya,",
+        "Mira,"
+      ],
+      "example_terms": [
+        "rata",
+        "oye",
+        "jajaja"
+      ],
+      "contextual_reaction_options": [
+        "rata",
+        "oye"
+      ]
+    },
+    "source_message_count_for_style_analysis": 807,
+    "source_laughter_pct_approx": 10.1,
+    "source_question_pct_approx": 2.2,
+    "source_data_limit": "Metadatos agregados; el paquete no contiene textos completos de chats privados.",
+    "owner_attribution_v7": {
+      "source_contact_sender": "Andrea Nnn",
+      "source_chat_archive": "chat de whatsApp Andrea Nnn.zip",
+      "usable_messages_by_contact": 807,
+      "usable_messages_by_seba_same_chat": 1641,
+      "measurement": "contadores de mensajes escritos (no porcentajes que deban forzarse por escena)",
+      "evidence_terms": {
+        "rata": {
+          "contact": 33,
+          "seba": 2,
+          "v6": 0
+        },
+        "oye": {
+          "contact": 17,
+          "seba": 0,
+          "v6": 7
+        },
+        "yaaa": {
+          "contact": 13,
+          "seba": 0,
+          "v6": 37
+        }
+      },
+      "critical_rule": "Atribuir a cada NPC sólo sus propios mensajes; Seba es el interlocutor, no fuente de muletillas del NPC."
+    },
+    "revision": "7.0.0-separacion-por-remitente"
+  },
+  "conversation_v8": {
+    "schema_version": 8,
+    "source_reference": "V7 remitente 2026-10-27; escenas ficticias originales, sin citas del chat",
+    "voice_integrity": "No transferir muletillas de seba a otros personajes; conservar la voz V7",
+    "evidence_confidence": "alta",
+    "solo_behavior": "Autónomo: puede reaccionar a su pedido y retirarse, sin interlocutor NPC ficticio.",
+    "paired_behavior": "Alterna turno con otro comensal de partyId común; no asumir que son amigos reales.",
+    "group_behavior": "Turnos breves, máximo tres participantes activos por escena; cuarto comensal puede permanecer en silencio.",
+    "ambient_behavior": "Intercambios cortos cerca de la plaza; no afirmar que la misión se completó.",
+    "when_player_controlled": "No ejecutar sus líneas automáticamente si este character_id coincide con selectedPlayerCharacterID.",
+    "when_helper_active": "No generar como cliente simultáneo al ayudante; prevalecen reglas existentes de CustomerManager.",
+    "consent_publication": "Revisar consentimiento antes de publicar NPC reconocibles inspirados en personas reales.",
+    "relationship_policy": "Las relaciones entre distintos NPC no se infieren de los chats uno-a-uno con Seba."
+  }
+}

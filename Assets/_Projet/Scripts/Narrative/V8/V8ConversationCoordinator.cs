@@ -64,6 +64,7 @@ namespace VillaDelChef.Narrative.V8
         }
 
         private readonly V8ConversationBank _bank = new V8ConversationBank();
+        private readonly V8LegacyDialogueBank _legacy = new V8LegacyDialogueBank();
         private readonly List<Request> _queue = new List<Request>();
         private readonly HashSet<string> _pendingTokens = new HashSet<string>(StringComparer.Ordinal);
         private readonly HashSet<string> _completedTokens = new HashSet<string>(StringComparer.Ordinal);
@@ -124,7 +125,14 @@ namespace VillaDelChef.Narrative.V8
             if (IsOnCooldown(characterId, soloKey)) return false;
             if (HasOwnerRequest(owner)) return false;
 
-            if (!_bank.TryResolveSolo(characterId, soloKey, ctx, out turn)) return false;
+            // Conservar el selector V8 para eventos/autorización y alternar con la
+            // voz V7 corregida. Cada sesión obtiene una variante estable.
+            bool hasV8 = _bank.TryResolveSolo(characterId, soloKey, ctx, out turn);
+            if (_legacy.TryResolveSolo(characterId, soloKey, ctx, out var legacyTurn) &&
+                (!hasV8 || V8LegacyDialogueBank.PositiveHash(
+                    ctx.EventSessionId + "|" + characterId + "|" + soloKey) % 4 != 0))
+                turn = legacyTurn;
+            if (turn == null) return false;
             string token = V8ConversationBank.BuildEventToken(ctx, soloKey, new[] { characterId });
             if (!CanUseToken(token)) { turn = null; return false; }
 
@@ -205,7 +213,7 @@ namespace VillaDelChef.Narrative.V8
                 EventKey = eventKey,
                 Location = "restaurant",
                 PartySize = party.PartySize,
-                RelationshipLevel = 0,
+                RelationshipLevel = GetLowestFamiliarity(ids),
                 OwningSystemValidatedEvent = true,
                 AllSpeakersShareParty = true,
                 SpeakersAreNearAndVisible = false,
@@ -251,7 +259,7 @@ namespace VillaDelChef.Narrative.V8
                 EventKey = eventKey,
                 Location = "plaza",
                 PartySize = ids.Count,
-                RelationshipLevel = 0,
+                RelationshipLevel = GetLowestFamiliarity(ids),
                 OwningSystemValidatedEvent = true,
                 AllSpeakersShareParty = false,
                 SpeakersAreNearAndVisible = true,
@@ -263,6 +271,15 @@ namespace VillaDelChef.Narrative.V8
 
             Func<bool> validity = () => IsAmbientOwnerValid(validWalkers);
             return TryRequestCompose(topic, ids, ctx, null, priority, validity, out turns, null);
+        }
+
+        private static int GetLowestFamiliarity(IList<string> characterIds)
+        {
+            if (characterIds == null || characterIds.Count == 0) return 0;
+            int minimum = 10;
+            foreach (string id in characterIds)
+                minimum = Mathf.Min(minimum, V8SocialMemory.GetFamiliarity(id));
+            return minimum;
         }
 
         public bool TryRequestCompose(string topic, IList<string> participants, V8DialogueContext ctx,
@@ -358,6 +375,7 @@ namespace VillaDelChef.Narrative.V8
             _ambientPairCooldown.Clear();
             _ambientDay = -1;
             _bank.ClearTemporaryCache();
+            _legacy.ClearCache();
         }
 
         // ── Internals ───────────────────────────────────────────────────────
@@ -424,6 +442,7 @@ namespace VillaDelChef.Narrative.V8
                     _bank.TryMarkEmitted(finished.Context, finished.Topic, finished.Actors);
                     RegisterCooldown(finished.CooldownKey, finished.Topic, finished.CooldownSeconds);
                     if (finished.IsAmbient) RegisterAmbientCooldown(finished.Actors);
+                    V8SocialMemory.RecordCompleted(finished.Actors, finished.Topic);
                 }
             }
             _pump = null;
