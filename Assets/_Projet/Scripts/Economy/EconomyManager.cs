@@ -18,7 +18,7 @@ namespace VillaDelChef.Economy
         }
 
         [Header("Currencies")]
-        [SerializeField] private int coins = 200;
+        [SerializeField] private int coins = ChileEconomyPrices.InitialWorkingCapital;
         [SerializeField] private int reputation = 10;
 
         public int Coins => coins;
