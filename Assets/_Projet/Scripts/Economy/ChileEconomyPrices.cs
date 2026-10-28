@@ -129,7 +129,7 @@ exp_market:890000;exp_terrace:490000
             }
 
             // Resto de productos comprables: estimacion por unidad para evitar monedas ficticias.
-            return RoundTo50(Mathf.Max(150, currentPrice * 45));
+            return 650; // Regla fija para IDs no catalogados: evita inflacion por doble inicializacion.
         }
 
         private static int RoundTo50(int value) => ((Mathf.Max(0, value) + 49) / 50) * 50;
@@ -158,7 +158,8 @@ exp_market:890000;exp_terrace:490000
         public static int GetDishPrice(RecipeSO recipe)
         {
             if (recipe == null) return 0;
-            if (recipe.outputIngredient != null) return recipe.sellPrice; // No son platos de cliente.
+            if (recipe.outputIngredient != null || (recipe.recipeID ?? string.Empty).StartsWith("prep_", StringComparison.OrdinalIgnoreCase))
+                return recipe.sellPrice; // No son platos de cliente.
             string id = recipe.recipeID ?? string.Empty;
             if (id.StartsWith("rec_", StringComparison.OrdinalIgnoreCase)) id = id.Substring(4);
             if (!DishMenuPrices.TryGetValue(id, out int target))
