@@ -80,6 +80,21 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void FrozenDish_CannotSkipThawingBeforeReheat()
+        {
+            var entry = Entry("rec_thaw_gate", true, 50_000);
+            Assert.IsFalse(PreservationManager.CanReheatPreparedDish(entry, 50_001),
+                "No se puede recalentar un plato congelado directamente.");
+            entry.preservationState = PreparedDishState.Thawing;
+            entry.stateChangedTimestampSeconds = 50_020;
+            entry.expiresAtTimestampSeconds = 50_020 + PreservationManager.ThawingDurationSeconds + PreservationManager.ChilledLifetimeSeconds;
+            Assert.IsFalse(PreservationManager.CanReheatPreparedDish(entry,
+                50_020 + PreservationManager.ThawingDurationSeconds - 1));
+            Assert.IsTrue(PreservationManager.CanReheatPreparedDish(entry,
+                50_020 + PreservationManager.ThawingDurationSeconds));
+        }
+
+        [Test]
         public void ReheatedDish_CannotBeStoredOrReheatedIndefinitely()
         {
             var recipe = Track(ScriptableObject.CreateInstance<RecipeSO>());
