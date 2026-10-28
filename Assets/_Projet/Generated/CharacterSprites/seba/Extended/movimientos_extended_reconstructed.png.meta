@@ -1,0 +1,2118 @@
+fileFormatVersion: 2
+guid: 3736db6f1636dee4d96ce96853931157
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1411305556317684969
+    second: movimientos_extended_reconstructed_0
+  - first:
+      213: 3893475503641578362
+    second: movimientos_extended_reconstructed_1
+  - first:
+      213: -929760108597857431
+    second: movimientos_extended_reconstructed_2
+  - first:
+      213: 3742940138116876564
+    second: movimientos_extended_reconstructed_3
+  - first:
+      213: -6115210614002606775
+    second: movimientos_extended_reconstructed_4
+  - first:
+      213: 3357264506937014433
+    second: movimientos_extended_reconstructed_5
+  - first:
+      213: -6247441789304382967
+    second: movimientos_extended_reconstructed_6
+  - first:
+      213: -1014134314568800211
+    second: movimientos_extended_reconstructed_7
+  - first:
+      213: -8568130875476141853
+    second: movimientos_extended_reconstructed_8
+  - first:
+      213: 7976506433244238491
+    second: movimientos_extended_reconstructed_9
+  - first:
+      213: 5639401687691783890
+    second: movimientos_extended_reconstructed_10
+  - first:
+      213: 3668742498414604116
+    second: movimientos_extended_reconstructed_11
+  - first:
+      213: -6823335904795193717
+    second: movimientos_extended_reconstructed_12
+  - first:
+      213: 8716587245365941879
+    second: movimientos_extended_reconstructed_13
+  - first:
+      213: 5313531733778442172
+    second: movimientos_extended_reconstructed_14
+  - first:
+      213: -5814653287953135623
+    second: movimientos_extended_reconstructed_15
+  - first:
+      213: -6895193585078598933
+    second: movimientos_extended_reconstructed_16
+  - first:
+      213: -6373993886790004817
+    second: movimientos_extended_reconstructed_17
+  - first:
+      213: 2720134212232748557
+    second: movimientos_extended_reconstructed_18
+  - first:
+      213: 2078005340886451235
+    second: movimientos_extended_reconstructed_19
+  - first:
+      213: 4028038544432265185
+    second: movimientos_extended_reconstructed_20
+  - first:
+      213: 1189549662315502106
+    second: movimientos_extended_reconstructed_21
+  - first:
+      213: -8801448821201078454
+    second: movimientos_extended_reconstructed_22
+  - first:
+      213: 4143780124894500243
+    second: movimientos_extended_reconstructed_23
+  - first:
+      213: 4713192010906111981
+    second: movimientos_extended_reconstructed_24
+  - first:
+      213: -8039190737439266594
+    second: movimientos_extended_reconstructed_25
+  - first:
+      213: -8202741772376055320
+    second: movimientos_extended_reconstructed_26
+  - first:
+      213: 4804204762262363892
+    second: movimientos_extended_reconstructed_27
+  - first:
+      213: 2257231470435920392
+    second: movimientos_extended_reconstructed_28
+  - first:
+      213: 4882717773375918366
+    second: movimientos_extended_reconstructed_29
+  - first:
+      213: -1464275235766524553
+    second: movimientos_extended_reconstructed_30
+  - first:
+      213: -5108013618614989350
+    second: movimientos_extended_reconstructed_31
+  - first:
+      213: -4544034841699221780
+    second: movimientos_extended_reconstructed_32
+  - first:
+      213: -4568119308424632379
+    second: movimientos_extended_reconstructed_33
+  - first:
+      213: 2069732852448167864
+    second: movimientos_extended_reconstructed_34
+  - first:
+      213: 4428026315011777412
+    second: movimientos_extended_reconstructed_35
+  - first:
+      213: -4595388992367724420
+    second: movimientos_extended_reconstructed_36
+  - first:
+      213: 6715844068467248715
+    second: movimientos_extended_reconstructed_37
+  - first:
+      213: -7952666395015358312
+    second: movimientos_extended_reconstructed_38
+  - first:
+      213: 1660626441537687775
+    second: movimientos_extended_reconstructed_39
+  - first:
+      213: 1145597802022130881
+    second: movimientos_extended_reconstructed_40
+  - first:
+      213: 6419178625416698547
+    second: movimientos_extended_reconstructed_41
+  - first:
+      213: 7771364098138997202
+    second: movimientos_extended_reconstructed_42
+  - first:
+      213: 1417289135667714216
+    second: movimientos_extended_reconstructed_43
+  - first:
+      213: -4037095008663339524
+    second: movimientos_extended_reconstructed_44
+  - first:
+      213: -1127567878570537742
+    second: movimientos_extended_reconstructed_45
+  - first:
+      213: 5277597422102348677
+    second: movimientos_extended_reconstructed_46
+  - first:
+      213: 3330301323314381606
+    second: movimientos_extended_reconstructed_47
+  - first:
+      213: 2306090789879084498
+    second: movimientos_extended_reconstructed_48
+  - first:
+      213: -7864206313956600609
+    second: movimientos_extended_reconstructed_49
+  - first:
+      213: 3789164185977626059
+    second: movimientos_extended_reconstructed_50
+  - first:
+      213: 3518977361108385910
+    second: movimientos_extended_reconstructed_51
+  - first:
+      213: -5865692046288954398
+    second: movimientos_extended_reconstructed_52
+  - first:
+      213: 7922234597417275752
+    second: movimientos_extended_reconstructed_53
+  - first:
+      213: 8124175056199632482
+    second: movimientos_extended_reconstructed_54
+  - first:
+      213: -8270803212425364484
+    second: movimientos_extended_reconstructed_55
+  - first:
+      213: -4971405615594508052
+    second: movimientos_extended_reconstructed_56
+  - first:
+      213: -6028619163993897535
+    second: movimientos_extended_reconstructed_57
+  - first:
+      213: 4329830839021451317
+    second: movimientos_extended_reconstructed_58
+  - first:
+      213: -4497727717429077510
+    second: movimientos_extended_reconstructed_59
+  - first:
+      213: -7747816958682883269
+    second: movimientos_extended_reconstructed_60
+  - first:
+      213: -3278352315118624243
+    second: movimientos_extended_reconstructed_61
+  - first:
+      213: 9013061836856962333
+    second: movimientos_extended_reconstructed_62
+  - first:
+      213: 1770266787665751064
+    second: movimientos_extended_reconstructed_63
+  - first:
+      213: 3730449321998570017
+    second: movimientos_extended_reconstructed_00
+  - first:
+      213: -211353012811874044
+    second: movimientos_extended_reconstructed_01
+  - first:
+      213: -7852856776958307458
+    second: movimientos_extended_reconstructed_02
+  - first:
+      213: -3334005415406420937
+    second: movimientos_extended_reconstructed_03
+  - first:
+      213: 3730795811899019418
+    second: movimientos_extended_reconstructed_04
+  - first:
+      213: -6709376230502668147
+    second: movimientos_extended_reconstructed_05
+  - first:
+      213: 6232924083088570950
+    second: movimientos_extended_reconstructed_06
+  - first:
+      213: 8083832950885266683
+    second: movimientos_extended_reconstructed_07
+  - first:
+      213: -1185288458888414505
+    second: movimientos_extended_reconstructed_08
+  - first:
+      213: 6062242513010860682
+    second: movimientos_extended_reconstructed_09
+  - first:
+      213: -7747460567425135622
+    second: seba_sit_down_00
+  - first:
+      213: -311105879047327249
+    second: seba_sit_down_01
+  - first:
+      213: 6505877085506142150
+    second: seba_sit_down_02
+  - first:
+      213: 2566065167318777776
+    second: seba_sit_down_03
+  - first:
+      213: 7910104095245785150
+    second: seba_sit_up_00
+  - first:
+      213: 9157109767650793928
+    second: seba_sit_up_01
+  - first:
+      213: -3628112971887697458
+    second: seba_sit_up_02
+  - first:
+      213: 1278785848889452542
+    second: seba_sit_up_03
+  - first:
+      213: 4578665917690534253
+    second: seba_sit_left_00
+  - first:
+      213: -1134478287012208356
+    second: seba_sit_left_01
+  - first:
+      213: -9039228954897476387
+    second: seba_sit_left_02
+  - first:
+      213: 1292745042117015704
+    second: seba_sit_left_03
+  - first:
+      213: -2782665264646021311
+    second: seba_sit_right_00
+  - first:
+      213: -765356713256442590
+    second: seba_sit_right_01
+  - first:
+      213: 5906700127818645872
+    second: seba_sit_right_02
+  - first:
+      213: -2802883091730102241
+    second: seba_sit_right_03
+  - first:
+      213: -2158954851881006571
+    second: seba_jump_down_00
+  - first:
+      213: 1013425424328160048
+    second: seba_jump_down_01
+  - first:
+      213: -5152623800648521111
+    second: seba_jump_down_02
+  - first:
+      213: 7117173347106743343
+    second: seba_jump_down_03
+  - first:
+      213: 3322553583506213465
+    second: seba_jump_up_00
+  - first:
+      213: 6522556955283413999
+    second: seba_jump_up_01
+  - first:
+      213: 8360421826596832969
+    second: seba_jump_up_02
+  - first:
+      213: -959061379254982158
+    second: seba_jump_up_03
+  - first:
+      213: -8889944974603129755
+    second: seba_jump_left_00
+  - first:
+      213: -5847739636210106831
+    second: seba_jump_left_01
+  - first:
+      213: 5936784436623558430
+    second: seba_jump_left_02
+  - first:
+      213: -1710756610019378936
+    second: seba_jump_left_03
+  - first:
+      213: -943960442089179409
+    second: seba_jump_right_00
+  - first:
+      213: 4368579743726638536
+    second: seba_jump_right_01
+  - first:
+      213: 6878738007153960838
+    second: seba_jump_right_02
+  - first:
+      213: -462564370305886702
+    second: seba_jump_right_03
+  - first:
+      213: -824905015618222542
+    second: seba_eat_down_00
+  - first:
+      213: -1356826626965818009
+    second: seba_eat_down_01
+  - first:
+      213: 477317918039778698
+    second: seba_eat_down_02
+  - first:
+      213: 74299133864579676
+    second: seba_eat_down_03
+  - first:
+      213: 2633829433792940994
+    second: seba_eat_up_00
+  - first:
+      213: 6790854360805541525
+    second: seba_eat_up_01
+  - first:
+      213: 3658372177984848445
+    second: seba_eat_up_02
+  - first:
+      213: 7268352426196890682
+    second: seba_eat_up_03
+  - first:
+      213: -1921067183716384298
+    second: seba_eat_left_00
+  - first:
+      213: 4970590821196951595
+    second: seba_eat_left_01
+  - first:
+      213: 3761581637232465882
+    second: seba_eat_left_02
+  - first:
+      213: 3224574238396832874
+    second: seba_eat_left_03
+  - first:
+      213: 2975694520775223959
+    second: seba_eat_right_00
+  - first:
+      213: 5379560401917048504
+    second: seba_eat_right_01
+  - first:
+      213: -7151869095491759459
+    second: seba_eat_right_02
+  - first:
+      213: -6246298594992556507
+    second: seba_eat_right_03
+  - first:
+      213: 3622926777166429323
+    second: seba_talk_down_00
+  - first:
+      213: -740273705237767086
+    second: seba_talk_down_01
+  - first:
+      213: -2089952615893864164
+    second: seba_talk_down_02
+  - first:
+      213: -6521973245616209760
+    second: seba_talk_down_03
+  - first:
+      213: 4593397435907540480
+    second: seba_talk_up_00
+  - first:
+      213: -3072880729913987822
+    second: seba_talk_up_01
+  - first:
+      213: -6356272598049469995
+    second: seba_talk_up_02
+  - first:
+      213: 6992265267439108944
+    second: seba_talk_up_03
+  - first:
+      213: -9139789394186663415
+    second: seba_talk_left_00
+  - first:
+      213: -9139705897471703388
+    second: seba_talk_left_01
+  - first:
+      213: 8412042708893944811
+    second: seba_talk_left_02
+  - first:
+      213: 5732001966810262316
+    second: seba_talk_left_03
+  - first:
+      213: 4705192642645609710
+    second: seba_talk_right_00
+  - first:
+      213: 8039228242926807464
+    second: seba_talk_right_01
+  - first:
+      213: -6404971252325259874
+    second: seba_talk_right_02
+  - first:
+      213: -1320849776231599152
+    second: seba_talk_right_03
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: seba_sit_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb474769ad7b7490800000000000000
+      internalID: -7747460567425135622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe139dfe9dabeabf0800000000000000
+      internalID: -311105879047327249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf72f95db4894a50800000000000000
+      internalID: 6505877085506142150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bff9809cae7c9320800000000000000
+      internalID: 2566065167318777776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38dc7dd3c556cd60800000000000000
+      internalID: 7910104095245785150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9d51631d6941f70800000000000000
+      internalID: 9157109767650793928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1a5a1897a56adc0800000000000000
+      internalID: -3628112971887697458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef72ada44f82fb110800000000000000
+      internalID: 1278785848889452542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69d121b460ba8f30800000000000000
+      internalID: 4578665917690534253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c116e3932068140f0800000000000000
+      internalID: -1134478287012208356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd419eb48253e8280800000000000000
+      internalID: -9039228954897476387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898388c34c0c0f110800000000000000
+      internalID: 1292745042117015704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f94fb5facf169d0800000000000000
+      internalID: -2782665264646021311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225a3e3df18e065f0800000000000000
+      internalID: -765356713256442590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0718261a870d8f150800000000000000
+      internalID: 5906700127818645872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_sit_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f188a7aada82a19d0800000000000000
+      internalID: -2802883091730102241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ac687300ad902e0800000000000000
+      internalID: -2158954851881006571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033fd67dd09601e00800000000000000
+      internalID: 1013425424328160048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a2f1df3f33e78b0800000000000000
+      internalID: -5152623800648521111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24ec27637745c260800000000000000
+      internalID: 7117173347106743343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ac61c61e41c1e20800000000000000
+      internalID: 3322553583506213465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febdbea2ef6c48a50800000000000000
+      internalID: 6522556955283413999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c60aba1b5f260470800000000000000
+      internalID: 8360421826596832969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9e5b3c1cab0b2f0800000000000000
+      internalID: -959061379254982158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ce204852290a480800000000000000
+      internalID: -8889944974603129755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e79b498c7a8dea0800000000000000
+      internalID: -5847739636210106831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17c30d9df1b36250800000000000000
+      internalID: 5936784436623558430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809b4aa5deb2248e0800000000000000
+      internalID: -1710756610019378936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6f04faaf066e2f0800000000000000
+      internalID: -943960442089179409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c51bc5912050ac30800000000000000
+      internalID: 4368579743726638536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687e36bb5cf267f50800000000000000
+      internalID: 6878738007153960838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_jump_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2165a2ee724a499f0800000000000000
+      internalID: -462564370305886702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23643a242495d84f0800000000000000
+      internalID: -824905015618222542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76539ed1f559b2de0800000000000000
+      internalID: -1356826626965818009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85a0b51e16cf9600800000000000000
+      internalID: 477317918039778698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c521e192ba6f70100800000000000000
+      internalID: 74299133864579676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb42385aed3d8420800000000000000
+      internalID: 2633829433792940994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5960a39cf06fd3e50800000000000000
+      internalID: 6790854360805541525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3285fcec1625c230800000000000000
+      internalID: 3658372177984848445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3470d1b5006ed460800000000000000
+      internalID: 7268352426196890682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1ccec139ff655e0800000000000000
+      internalID: -1921067183716384298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20f24d34061bf440800000000000000
+      internalID: 4970590821196951595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad79fd0c192d33430800000000000000
+      internalID: 3761581637232465882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cd48f6f2dffbc20800000000000000
+      internalID: 3224574238396832874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a22e6966acb4920800000000000000
+      internalID: 2975694520775223959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6f504fea908aa40800000000000000
+      internalID: 5379560401917048504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d929e1b23f47fbc90800000000000000
+      internalID: -7151869095491759459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_eat_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526727ca580b059a0800000000000000
+      internalID: -6246298594992556507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c714075b8374230800000000000000
+      internalID: 3622926777166429323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c9dbabcf40ab5f0800000000000000
+      internalID: -740273705237767086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c117f3c3b2ffef2e0800000000000000
+      internalID: -2089952615893864164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0c17453eb4d75a0800000000000000
+      internalID: -6521973245616209760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006857f81a60fbf30800000000000000
+      internalID: 4593397435907540480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d6558c14fea55d0800000000000000
+      internalID: -3072880729913987822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d946b1cfbbf9c7a0800000000000000
+      internalID: -6356272598049469995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0538201d634890160800000000000000
+      internalID: 6992265267439108944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a0f9d78f1f82180800000000000000
+      internalID: -9139789394186663415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a608a519ed392180800000000000000
+      internalID: -9139705897471703388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bebc90b56449db470800000000000000
+      internalID: 8412042708893944811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2be09b5b692c8f40800000000000000
+      internalID: 5732001966810262316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec4ca087c33c4140800000000000000
+      internalID: 4705192642645609710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9a0f74e73119f60800000000000000
+      internalID: 8039228242926807464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95609cb498fc17a0800000000000000
+      internalID: -6404971252325259874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seba_talk_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3bf0e60266bade0800000000000000
+      internalID: -1320849776231599152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_extended_reconstructed_0: 1411305556317684969
+      movimientos_extended_reconstructed_00: 3730449321998570017
+      movimientos_extended_reconstructed_01: -211353012811874044
+      movimientos_extended_reconstructed_02: -7852856776958307458
+      movimientos_extended_reconstructed_03: -3334005415406420937
+      movimientos_extended_reconstructed_04: 3730795811899019418
+      movimientos_extended_reconstructed_05: -6709376230502668147
+      movimientos_extended_reconstructed_06: 6232924083088570950
+      movimientos_extended_reconstructed_07: 8083832950885266683
+      movimientos_extended_reconstructed_08: -1185288458888414505
+      movimientos_extended_reconstructed_09: 6062242513010860682
+      movimientos_extended_reconstructed_1: 3893475503641578362
+      movimientos_extended_reconstructed_10: 5639401687691783890
+      movimientos_extended_reconstructed_11: 3668742498414604116
+      movimientos_extended_reconstructed_12: -6823335904795193717
+      movimientos_extended_reconstructed_13: 8716587245365941879
+      movimientos_extended_reconstructed_14: 5313531733778442172
+      movimientos_extended_reconstructed_15: -5814653287953135623
+      movimientos_extended_reconstructed_16: -6895193585078598933
+      movimientos_extended_reconstructed_17: -6373993886790004817
+      movimientos_extended_reconstructed_18: 2720134212232748557
+      movimientos_extended_reconstructed_19: 2078005340886451235
+      movimientos_extended_reconstructed_2: -929760108597857431
+      movimientos_extended_reconstructed_20: 4028038544432265185
+      movimientos_extended_reconstructed_21: 1189549662315502106
+      movimientos_extended_reconstructed_22: -8801448821201078454
+      movimientos_extended_reconstructed_23: 4143780124894500243
+      movimientos_extended_reconstructed_24: 4713192010906111981
+      movimientos_extended_reconstructed_25: -8039190737439266594
+      movimientos_extended_reconstructed_26: -8202741772376055320
+      movimientos_extended_reconstructed_27: 4804204762262363892
+      movimientos_extended_reconstructed_28: 2257231470435920392
+      movimientos_extended_reconstructed_29: 4882717773375918366
+      movimientos_extended_reconstructed_3: 3742940138116876564
+      movimientos_extended_reconstructed_30: -1464275235766524553
+      movimientos_extended_reconstructed_31: -5108013618614989350
+      movimientos_extended_reconstructed_32: -4544034841699221780
+      movimientos_extended_reconstructed_33: -4568119308424632379
+      movimientos_extended_reconstructed_34: 2069732852448167864
+      movimientos_extended_reconstructed_35: 4428026315011777412
+      movimientos_extended_reconstructed_36: -4595388992367724420
+      movimientos_extended_reconstructed_37: 6715844068467248715
+      movimientos_extended_reconstructed_38: -7952666395015358312
+      movimientos_extended_reconstructed_39: 1660626441537687775
+      movimientos_extended_reconstructed_4: -6115210614002606775
+      movimientos_extended_reconstructed_40: 1145597802022130881
+      movimientos_extended_reconstructed_41: 6419178625416698547
+      movimientos_extended_reconstructed_42: 7771364098138997202
+      movimientos_extended_reconstructed_43: 1417289135667714216
+      movimientos_extended_reconstructed_44: -4037095008663339524
+      movimientos_extended_reconstructed_45: -1127567878570537742
+      movimientos_extended_reconstructed_46: 5277597422102348677
+      movimientos_extended_reconstructed_47: 3330301323314381606
+      movimientos_extended_reconstructed_48: 2306090789879084498
+      movimientos_extended_reconstructed_49: -7864206313956600609
+      movimientos_extended_reconstructed_5: 3357264506937014433
+      movimientos_extended_reconstructed_50: 3789164185977626059
+      movimientos_extended_reconstructed_51: 3518977361108385910
+      movimientos_extended_reconstructed_52: -5865692046288954398
+      movimientos_extended_reconstructed_53: 7922234597417275752
+      movimientos_extended_reconstructed_54: 8124175056199632482
+      movimientos_extended_reconstructed_55: -8270803212425364484
+      movimientos_extended_reconstructed_56: -4971405615594508052
+      movimientos_extended_reconstructed_57: -6028619163993897535
+      movimientos_extended_reconstructed_58: 4329830839021451317
+      movimientos_extended_reconstructed_59: -4497727717429077510
+      movimientos_extended_reconstructed_6: -6247441789304382967
+      movimientos_extended_reconstructed_60: -7747816958682883269
+      movimientos_extended_reconstructed_61: -3278352315118624243
+      movimientos_extended_reconstructed_62: 9013061836856962333
+      movimientos_extended_reconstructed_63: 1770266787665751064
+      movimientos_extended_reconstructed_7: -1014134314568800211
+      movimientos_extended_reconstructed_8: -8568130875476141853
+      movimientos_extended_reconstructed_9: 7976506433244238491
+      seba_eat_down_00: -824905015618222542
+      seba_eat_down_01: -1356826626965818009
+      seba_eat_down_02: 477317918039778698
+      seba_eat_down_03: 74299133864579676
+      seba_eat_left_00: -1921067183716384298
+      seba_eat_left_01: 4970590821196951595
+      seba_eat_left_02: 3761581637232465882
+      seba_eat_left_03: 3224574238396832874
+      seba_eat_right_00: 2975694520775223959
+      seba_eat_right_01: 5379560401917048504
+      seba_eat_right_02: -7151869095491759459
+      seba_eat_right_03: -6246298594992556507
+      seba_eat_up_00: 2633829433792940994
+      seba_eat_up_01: 6790854360805541525
+      seba_eat_up_02: 3658372177984848445
+      seba_eat_up_03: 7268352426196890682
+      seba_jump_down_00: -2158954851881006571
+      seba_jump_down_01: 1013425424328160048
+      seba_jump_down_02: -5152623800648521111
+      seba_jump_down_03: 7117173347106743343
+      seba_jump_left_00: -8889944974603129755
+      seba_jump_left_01: -5847739636210106831
+      seba_jump_left_02: 5936784436623558430
+      seba_jump_left_03: -1710756610019378936
+      seba_jump_right_00: -943960442089179409
+      seba_jump_right_01: 4368579743726638536
+      seba_jump_right_02: 6878738007153960838
+      seba_jump_right_03: -462564370305886702
+      seba_jump_up_00: 3322553583506213465
+      seba_jump_up_01: 6522556955283413999
+      seba_jump_up_02: 8360421826596832969
+      seba_jump_up_03: -959061379254982158
+      seba_sit_down_00: -7747460567425135622
+      seba_sit_down_01: -311105879047327249
+      seba_sit_down_02: 6505877085506142150
+      seba_sit_down_03: 2566065167318777776
+      seba_sit_left_00: 4578665917690534253
+      seba_sit_left_01: -1134478287012208356
+      seba_sit_left_02: -9039228954897476387
+      seba_sit_left_03: 1292745042117015704
+      seba_sit_right_00: -2782665264646021311
+      seba_sit_right_01: -765356713256442590
+      seba_sit_right_02: 5906700127818645872
+      seba_sit_right_03: -2802883091730102241
+      seba_sit_up_00: 7910104095245785150
+      seba_sit_up_01: 9157109767650793928
+      seba_sit_up_02: -3628112971887697458
+      seba_sit_up_03: 1278785848889452542
+      seba_talk_down_00: 3622926777166429323
+      seba_talk_down_01: -740273705237767086
+      seba_talk_down_02: -2089952615893864164
+      seba_talk_down_03: -6521973245616209760
+      seba_talk_left_00: -9139789394186663415
+      seba_talk_left_01: -9139705897471703388
+      seba_talk_left_02: 8412042708893944811
+      seba_talk_left_03: 5732001966810262316
+      seba_talk_right_00: 4705192642645609710
+      seba_talk_right_01: 8039228242926807464
+      seba_talk_right_02: -6404971252325259874
+      seba_talk_right_03: -1320849776231599152
+      seba_talk_up_00: 4593397435907540480
+      seba_talk_up_01: -3072880729913987822
+      seba_talk_up_02: -6356272598049469995
+      seba_talk_up_03: 6992265267439108944
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

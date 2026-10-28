@@ -105,6 +105,19 @@ namespace VillaDelChef.EditorTools
                 Debug.Log($"[QaSmoke] FrenzyManager={frenzy != null}, FrenzyUI={frenzyUi != null}.");
                 if (frenzy != null)
                 {
+                    // Con el restaurante cerrado no debe activarse
+                    if (RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen)
+                    {
+                        RestaurantOperatingManager.Instance.CloseRestaurant();
+                    }
+                    frenzy.TriggerFrenzy(5f);
+                    bool blockedWhileClosed = !FrenzyManager.IsFrenzyActive;
+
+                    // Con el restaurante abierto debe activarse correctamente
+                    if (RestaurantOperatingManager.Instance != null)
+                    {
+                        RestaurantOperatingManager.Instance.OpenRestaurant();
+                    }
                     frenzy.TriggerFrenzy(5f);
                     bool activated = FrenzyManager.IsFrenzyActive;
                     frenzy.EndFrenzy();
@@ -112,7 +125,7 @@ namespace VillaDelChef.EditorTools
                     FieldInfo bannerField = typeof(FrenzyUI).GetField("bannerRoot", BindingFlags.Instance | BindingFlags.NonPublic);
                     GameObject banner = bannerField?.GetValue(frenzyUi) as GameObject;
                     bool bannerHidden = banner == null || !banner.activeSelf;
-                    Debug.Log($"[QaSmoke] Frenzy activated={activated}, ended={ended}, bannerHidden={bannerHidden}.");
+                    Debug.Log($"[QaSmoke] Frenzy blockedWhileClosed={blockedWhileClosed}, activated={activated}, ended={ended}, bannerHidden={bannerHidden}.");
                 }
 
                 if (pause is Component pauseComponent)

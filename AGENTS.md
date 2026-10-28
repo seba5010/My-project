@@ -33,6 +33,7 @@
    - Para animaciones de medio cuerpo (cocina, bandejas), **NUNCA** anclar la cintura al suelo; se debe realizar recomposición anatómica con las piernas de reposo manteniendo la altura erguida de la cabeza.
    - En hojas con columnas desalineadas (ej. Diego Serena), usar segmentación per-columna.
    - Generar e inspeccionar siempre la tira de QA visual (`Temp/QA_V2/{nombre}/qa_strip_{nombre}.png`) con línea guía roja en el piso antes de autorizar cualquier cambio.
+   - **Contrato Canónico de Hojas Extendidas (Sit, Jump, Eat, Talk)**: Las hojas de acciones aditivas bajo `Assets/_Projet/Generated/CharacterSprites/{character}/Extended/movimientos_extended_reconstructed.png` se estructuran en cuadrícula uniforme de 4 columnas x 16 filas (512x2048 px) con celdas de 128x128 px. Al importarse en Unity, su `.meta` debe mantener estrictamente: `TextureType = Sprite (2D and UI)`, `SpriteMode = Multiple`, `Pixels Per Unit (PPU) = 16`, `Filter Mode = Point (no filter)`, `Compression = None`, `alphaIsTransparency = 1` y los 64 sprites segmentados con `rect: (col * 128, (15 - row) * 128, 128, 128)` y `pivot: {x: 0.5, y: 0}` (`BottomCenter`), garantizando paridad dimensional absoluta con el jugador y los NPCs.
    - **PROHIBIDO** hacer commit o push a Git sin revisión visual y autorización expresa del usuario.
 5. **Prohibición Estricta de Modificaciones Visuales Masivas No Solicitadas (Regla de Oro de Arte)**:
    - **NUNCA** reemplazar, alterar o rediseñar masivamente sprites existentes (ingredientes base, platillos preparados, fases de cocción o elementos del mundo) por iniciativa propia ni mediante scripts automáticos en lote.
@@ -195,6 +196,54 @@
 26. **Salvaguarda Táctil de Cámara en Dispositivos Móviles (`TouchInputManager`) [R32] (DIRECTIVA EXPRESA)**:
     - **DIRECTIVA TÉCNICA OBLIGATORIA**: En `TouchInputManager`, cada toque en fase inicial (`TouchPhase.Began` o `InputActionPhase.Started`) debe auditar si se originó sobre un elemento interactivo del Canvas (`EventSystem.current.IsPointerOverGameObject(touchId)`).
     - Mientras un toque haya iniciado sobre la interfaz de usuario, queda **estrictamente prohibido** transferir su desplazamiento o delta de movimiento a la cámara ortográfica del mundo, garantizando que el uso de joysticks virtuales, scrolls o botones no desplace accidentalmente la vista del restaurante o la villa.
+27. **Estándar Canónico de Variantes Horarias en Arquitectura (Muros, Puertas y Edificios en 4 Fases) [R33] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA DEL USUARIO**: Al generar variantes horarias para muros, puertas y edificios (estados de día, mañana, tarde y noche), queda **TERMINANTEMENTE PROHIBIDO alterar, redibujar o deformar la geometría, silueta o detalles del pixel art base original**.
+    - **Regla de Gradación Cromática Pura**:
+      1. *Mañana (`_dawn`, 05:00 - 08:30)*: Atmósfera fresca matutina del valle; sombras sutiles con tono lavanda/azulino suave y realces suaves en melocotón/oro pálido desde el este.
+      2. *Día (Base, 08:30 - 18:00)*: Sprite original diurno sagrado e intacto.
+      3. *Tarde (`_sunset`, 18:00 - 20:30)*: Puesta de sol dorada del Elqui; tonos cálidos ámbar, terracota y ocre, sombras crepusculares cálidas.
+      4. *Noche (`_night`, `_night_lit`, `_night_unlit`, 20:30 - 05:00)*: Tinte nocturno índigo/pizarra con reflejo lunar superior. Ventanas iluminadas con resplandor cálido (2400K) en `_night_lit` y penumbra en `_night_unlit`. Prohibición absoluta de parches negros planos.
+    - **Sincronización Dual**: Todo activo debe existir tanto en `Art/` como en `Resources/` con sus respectivos `.meta` (PPU = 16, Point Filter, No Compression).
+18. **Estándar de Sincronización entre Generadores de Escena, Metadatos de Personajes y Suites de Regresión [R18] (DIRECTIVA EXPRESA)**:
+    - **Invariante Escena-Test**: Todo ajuste a generadores procedurales (`RestaurantSceneSetupEditor.cs`, `BuildManager.cs`, etc.) en rutas de sprites de puertas (`door_kitchen_closed.png`), mobiliario o utilería (`Prop_CartService`, escala canónica 0.18, posición `(6.5, -10.5, 0)`) debe mantener paridad total y actualizar sincrónicamente las expectativas en `CharacterAndRestaurantVisualRegressionTests.cs` y viceversa.
+    - **Invariante de Atuendos de Personajes**: Cuando un personaje recibe controladores de animación de chef (`ChefBlack`/`ChefWhite`) y atuendos completos (como Millaray), debe actualizarse su estatus y retirarse de las listas de exclusión de ropa de calle única (`StreetClothesOnlyIds` en `StreetClothesPlayerSelectionTests.cs`) para reflejar su nueva capacidad culinaria.
+    - **Ejecución en Modo Batch sin Audio**: Las pruebas que dependen de flujos de reproducción de audio en tiempo real (`RadioElquiTimelineFunctionalQaTests`) deben verificar `Application.isBatchMode` o ausencia de hardware de audio para omitir gracefully con `Assert.Ignore`, previniendo fallos espurios en entornos de integración continua (CI) y compilación batch.
+19. **Contratos Canónicos de Persistencia Polimórfica y Rutinas de IA [R19] (DIRECTIVA EXPRESA)**:
+    - **Persistencia en Mocks (`SaveManager`)**: Las propiedades clave de `SaveManager` (`CurrentSave`, `SaveData`, `MarkDirty`) son estrictamente `virtual`. Cualquier mock de prueba debe extender `SaveManager`, sobreescribir con `override` y registrarse en el GameObject de prueba, garantizando que llamadas a través del singleton `SaveManager.Instance` escriban en el mock sin corromper archivos reales.
+    - **Transiciones de Horario Comercial (`VendorScheduleController`)**: El estado `_tradingOpen` es la fuente de verdad persistida. Los eventos de reloj (`ClockTick`) comparan `shouldOpen` contra `_tradingOpen`, actualizan sprites visuales (abierto/cerrado) y ejecutan desplazamientos verificados (`onComplete`) antes de transicionar estados.
+    - **Liberación Atómica de Reservas de Ayudantes (`WorkerController`)**: En `ReleaseReservations()`, es obligatorio limpiar tanto `isCleaningReserved` como `isOrderTakingReserved` en la mesa asignada, y llamar a `GetComponent<KitchenActor>()?.CancelTask()` para desocupar estaciones y electrodomésticos, previniendo estados huérfanos o mesas permanentemente bloqueadas.
+20. **Estándar Canónico de Huerto Lateral, Bulevar Norte y Escena Interior de Tiendas [R20] (DIRECTIVA EXPRESA)**:
+    - **Zonificación del Huerto Oeste y Delimitación Rústica**:
+      - Los cultivos agrícolas (`CropPlot`) residen exclusivamente en el huerto lateral oeste ($X: -18 \dots -10$, $Y: -4 \dots 0$) estructurados en cuadrícula limpia 3×2 con índices únicos de parcela (0 a 5).
+      - El perímetro del huerto está delimitado por cercado rústico (`fence_rustic.png`, PPU 16) con colisionadores físicos, manteniendo un acceso libre y despejado en $X = -22, Y = 2$ junto al cartel de expansión (`ExpansionSign_exp_crops`).
+      - **Queda estrictamente prohibido** colocar parcelas de tierra en la vereda frontal o frente a las puertas y ventanales del restaurante ($Y = 6.0$).
+    - **Bulevar Comercial Norte y Pavimentación Continua**:
+      - Los puestos comerciales y sus fachadas coloniales se sitúan en el bulevar norte en $Y = 21.0$ con separación horizontal de 6 unidades entre puestos ($X = -18, -12, -6, 0, 6, 12, 18$), proporcionando amplitud y respiración respecto a la pared trasera del restaurante.
+      - Todo el bulevar norte cuenta con base continua de baldosas de cemento gris (`floor_cement_vicuna.png`, PPU 16, `sortingOrder = -60`), extendida desde $X = -20$ hasta la red vial este.
+    - **Arquitectura Canónica de Tiendas Interiores (`04_ShopInterior`)**:
+      - Cada local comercial exterior (`VendorBuilding`) permite el ingreso a su espacio interior en la escena dedicada `04_ShopInterior.unity` vía `ShopTransitionManager.EnterShop(...)`.
+      - Toda tienda interior se construye con piso de madera noble ($16\times 12$ unidades), muros perimetrales, **mostrador principal de madera** (`Mostrador_Principal`), comerciante especializado detrás del mostrador con prompt táctil (`[Tocar para Comprar]`), estanterías temáticas organizadas por rubro culinario (Lotes 01 a 08 de alimentos canónicos), puerta de salida hacia la villa con restauración de posición del jugador (`RestaurantBootstrap.RestorePlayerExteriorPosition`) y banner HUD con botón de salida.
+    - **Higiene de Raycasts en UI y Mentor Don Mateo**:
+      - En pancartas de tutorial (`TutorialUI`), los fondos de pergamino (`innerParchment`), retratos y bloques de texto deben tener estrictamente `raycastTarget = false` para garantizar que los clics del usuario lleguen con total fluidez a los botones `NextBtn` y `SkipBtn`.
+      - El avatar del Chef Mentor Don Mateo se representa como un chef humano mayor, cálido y venerable en retrato circular con marco de madera colonial (72×72 px, PPU 16), prohibiéndose representaciones geométricas o placeholders simplistas.
+21. **Estándar Canónico de Fachadas Comerciales, Colisionadores 4×5 y Ciclo Horario Dinámico [R21] (DIRECTIVA EXPRESA)**:
+    - **Geometría y Colisionadores Físicos Completos**:
+      - Toda fachada de edificio comercial o tienda (tamaño 4×5 tiles / 64×80 px) DEBE poseer un `BoxCollider2D` sólido (`isTrigger = false`) con `size: (4.0, 5.0)` y `offset: (0.0, 2.5)` (con pivot `BottomCenter`).
+      - Está terminantemente prohibido usar colisionadores de media altura o dejar el tejado/ventanal superior sin colisión que permita al jugador atravesar la estructura.
+    - **Zonificación en Bulevar Norte (Calle Gabriela Mistral)**:
+      - Las 7 tiendas del bulevar norte (`Tienda_Pescaderia_Lucas`, `Tienda_Carniceria_Bruno`, `Tienda_Verduleria_Elena`, `Tienda_Panaderia_Tomas`, `Tienda_Especias_Condimentos`, `Tienda_Bazar_Amelia`, `Tienda_Queseria_Sofia`) se ubican a $Y = 21.0$ en coordenadas $X: -18, -12, -6, 0, 6, 12, 18$.
+      - Sus techos alcanzan $Y = 26.0$, dejando 1 unidad de margen antes de la vereda sur de Gabriela Mistral ($Y = 27.0$) y liberando 15 unidades de bulevar transitable continuo con baldosas de cemento gris hacia el restaurante.
+    - **Higiene Visual de Puestos Coexistentes**:
+      - Cuando un objeto comercial en `PuestosMercado` aloje a un NPC vendedor, su `SpriteRenderer` de puesto de feria genérico (`shop_market_stall.png`) debe estar deshabilitado (`m_Enabled = 0`) para evitar solapamientos de toldos anaranjados sobre la fachada del edificio.
+      - El NPC vendedor debe situarse en posición local `(-0.6, -0.5, 0)` para quedar visible en el umbral/mostrador.
+    - **Ciclo Horario Comercial de 5 Estados**:
+      - `StallVisualStateController` coordina las transiciones visuales mediante las 5 variantes PNG canónicas:
+        1. *Mañana (05:00 - 08:30)*: `_dawn` (vitrina abierta, sol naciente).
+        2. *Día (08:30 - 17:00)*: Sprite base diurno abierto.
+        3. *Tarde (17:00 - 20:30)*: `_sunset` (vitrina abierta, calidez crepuscular).
+        4. *Noche con luz (20:30 - 23:30)*: `_night` o `_closed_lit` (cerrado a la venta, luz cálida 2400K tras el cristal).
+        5. *Madrugada (23:30 - 05:00)*: `_closed` (postigos de madera bajados en penumbra).
+      - `VendorScheduleController`: Horario de atención comercial oficial de 06:00 a 20:30 (`openAtMinute = 360`, `closeAtMinute = 1230`).
 
 ---
 

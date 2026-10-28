@@ -79,6 +79,28 @@ namespace VillaDelChef.Core.Editor
             RebuildAndValidate(MerchantIds);
         }
 
+        [MenuItem("Tools/Villa del Chef/Characters/Calibrate Extended Character Sheets", priority = 26)]
+        public static void CalibrateExtendedSheets()
+        {
+            if (!Directory.Exists(GeneratedRoot)) return;
+            string[] charDirs = Directory.GetDirectories(GeneratedRoot);
+            int calibrated = 0;
+            foreach (string charDir in charDirs.OrderBy(d => Path.GetFileName(d), StringComparer.Ordinal))
+            {
+                string id = Path.GetFileName(charDir);
+                string path = $"{GeneratedRoot}/{id}/Extended/movimientos_extended_reconstructed.png";
+                if (File.Exists(path))
+                {
+                    ConfigureCanonicalSheet(path);
+                    Debug.Log($"[UniversalCharacterReconstructionEditor] Hoja extendida calibrada canónicamente: {path}");
+                    calibrated++;
+                }
+            }
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            Debug.Log($"<color=green><b>=== CALIBRACIÓN EXTENDIDA FINALIZADA: {calibrated} HOJAS CANÓNICAS CONFIGURADAS ===</b></color>");
+        }
+
         private static void RebuildAndValidate(IReadOnlyCollection<string> requestedIds)
         {
             bool merchantOnly = requestedIds != null;

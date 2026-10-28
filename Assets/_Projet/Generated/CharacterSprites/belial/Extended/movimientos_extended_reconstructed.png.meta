@@ -1,0 +1,2118 @@
+fileFormatVersion: 2
+guid: 71f0f41e98ad81144ac2107b7a154410
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1411305556317684969
+    second: movimientos_extended_reconstructed_0
+  - first:
+      213: 3893475503641578362
+    second: movimientos_extended_reconstructed_1
+  - first:
+      213: -929760108597857431
+    second: movimientos_extended_reconstructed_2
+  - first:
+      213: 3742940138116876564
+    second: movimientos_extended_reconstructed_3
+  - first:
+      213: -6115210614002606775
+    second: movimientos_extended_reconstructed_4
+  - first:
+      213: 3357264506937014433
+    second: movimientos_extended_reconstructed_5
+  - first:
+      213: -6247441789304382967
+    second: movimientos_extended_reconstructed_6
+  - first:
+      213: -1014134314568800211
+    second: movimientos_extended_reconstructed_7
+  - first:
+      213: -8568130875476141853
+    second: movimientos_extended_reconstructed_8
+  - first:
+      213: 7976506433244238491
+    second: movimientos_extended_reconstructed_9
+  - first:
+      213: 5639401687691783890
+    second: movimientos_extended_reconstructed_10
+  - first:
+      213: 3668742498414604116
+    second: movimientos_extended_reconstructed_11
+  - first:
+      213: -6823335904795193717
+    second: movimientos_extended_reconstructed_12
+  - first:
+      213: 8716587245365941879
+    second: movimientos_extended_reconstructed_13
+  - first:
+      213: 5313531733778442172
+    second: movimientos_extended_reconstructed_14
+  - first:
+      213: -5814653287953135623
+    second: movimientos_extended_reconstructed_15
+  - first:
+      213: -6895193585078598933
+    second: movimientos_extended_reconstructed_16
+  - first:
+      213: -6373993886790004817
+    second: movimientos_extended_reconstructed_17
+  - first:
+      213: 2720134212232748557
+    second: movimientos_extended_reconstructed_18
+  - first:
+      213: 2078005340886451235
+    second: movimientos_extended_reconstructed_19
+  - first:
+      213: 4028038544432265185
+    second: movimientos_extended_reconstructed_20
+  - first:
+      213: 1189549662315502106
+    second: movimientos_extended_reconstructed_21
+  - first:
+      213: -8801448821201078454
+    second: movimientos_extended_reconstructed_22
+  - first:
+      213: 4143780124894500243
+    second: movimientos_extended_reconstructed_23
+  - first:
+      213: 4713192010906111981
+    second: movimientos_extended_reconstructed_24
+  - first:
+      213: -8039190737439266594
+    second: movimientos_extended_reconstructed_25
+  - first:
+      213: -8202741772376055320
+    second: movimientos_extended_reconstructed_26
+  - first:
+      213: 4804204762262363892
+    second: movimientos_extended_reconstructed_27
+  - first:
+      213: 2257231470435920392
+    second: movimientos_extended_reconstructed_28
+  - first:
+      213: 4882717773375918366
+    second: movimientos_extended_reconstructed_29
+  - first:
+      213: -1464275235766524553
+    second: movimientos_extended_reconstructed_30
+  - first:
+      213: -5108013618614989350
+    second: movimientos_extended_reconstructed_31
+  - first:
+      213: -4544034841699221780
+    second: movimientos_extended_reconstructed_32
+  - first:
+      213: -4568119308424632379
+    second: movimientos_extended_reconstructed_33
+  - first:
+      213: 2069732852448167864
+    second: movimientos_extended_reconstructed_34
+  - first:
+      213: 4428026315011777412
+    second: movimientos_extended_reconstructed_35
+  - first:
+      213: -4595388992367724420
+    second: movimientos_extended_reconstructed_36
+  - first:
+      213: 6715844068467248715
+    second: movimientos_extended_reconstructed_37
+  - first:
+      213: -7952666395015358312
+    second: movimientos_extended_reconstructed_38
+  - first:
+      213: 1660626441537687775
+    second: movimientos_extended_reconstructed_39
+  - first:
+      213: 1145597802022130881
+    second: movimientos_extended_reconstructed_40
+  - first:
+      213: 6419178625416698547
+    second: movimientos_extended_reconstructed_41
+  - first:
+      213: 7771364098138997202
+    second: movimientos_extended_reconstructed_42
+  - first:
+      213: 1417289135667714216
+    second: movimientos_extended_reconstructed_43
+  - first:
+      213: -4037095008663339524
+    second: movimientos_extended_reconstructed_44
+  - first:
+      213: -1127567878570537742
+    second: movimientos_extended_reconstructed_45
+  - first:
+      213: 5277597422102348677
+    second: movimientos_extended_reconstructed_46
+  - first:
+      213: 3330301323314381606
+    second: movimientos_extended_reconstructed_47
+  - first:
+      213: 2306090789879084498
+    second: movimientos_extended_reconstructed_48
+  - first:
+      213: -7864206313956600609
+    second: movimientos_extended_reconstructed_49
+  - first:
+      213: 3789164185977626059
+    second: movimientos_extended_reconstructed_50
+  - first:
+      213: 3518977361108385910
+    second: movimientos_extended_reconstructed_51
+  - first:
+      213: -5865692046288954398
+    second: movimientos_extended_reconstructed_52
+  - first:
+      213: 7922234597417275752
+    second: movimientos_extended_reconstructed_53
+  - first:
+      213: 8124175056199632482
+    second: movimientos_extended_reconstructed_54
+  - first:
+      213: -8270803212425364484
+    second: movimientos_extended_reconstructed_55
+  - first:
+      213: -4971405615594508052
+    second: movimientos_extended_reconstructed_56
+  - first:
+      213: -6028619163993897535
+    second: movimientos_extended_reconstructed_57
+  - first:
+      213: 4329830839021451317
+    second: movimientos_extended_reconstructed_58
+  - first:
+      213: -4497727717429077510
+    second: movimientos_extended_reconstructed_59
+  - first:
+      213: -7747816958682883269
+    second: movimientos_extended_reconstructed_60
+  - first:
+      213: -3278352315118624243
+    second: movimientos_extended_reconstructed_61
+  - first:
+      213: 9013061836856962333
+    second: movimientos_extended_reconstructed_62
+  - first:
+      213: 1770266787665751064
+    second: movimientos_extended_reconstructed_63
+  - first:
+      213: 3730449321998570017
+    second: movimientos_extended_reconstructed_00
+  - first:
+      213: -211353012811874044
+    second: movimientos_extended_reconstructed_01
+  - first:
+      213: -7852856776958307458
+    second: movimientos_extended_reconstructed_02
+  - first:
+      213: -3334005415406420937
+    second: movimientos_extended_reconstructed_03
+  - first:
+      213: 3730795811899019418
+    second: movimientos_extended_reconstructed_04
+  - first:
+      213: -6709376230502668147
+    second: movimientos_extended_reconstructed_05
+  - first:
+      213: 6232924083088570950
+    second: movimientos_extended_reconstructed_06
+  - first:
+      213: 8083832950885266683
+    second: movimientos_extended_reconstructed_07
+  - first:
+      213: -1185288458888414505
+    second: movimientos_extended_reconstructed_08
+  - first:
+      213: 6062242513010860682
+    second: movimientos_extended_reconstructed_09
+  - first:
+      213: 3943447571699068177
+    second: belial_sit_down_00
+  - first:
+      213: 917308896343684152
+    second: belial_sit_down_01
+  - first:
+      213: -5435727670590842585
+    second: belial_sit_down_02
+  - first:
+      213: -5052927541450930743
+    second: belial_sit_down_03
+  - first:
+      213: -8676175397036327811
+    second: belial_sit_up_00
+  - first:
+      213: -7875483289319206421
+    second: belial_sit_up_01
+  - first:
+      213: 8000444383218467224
+    second: belial_sit_up_02
+  - first:
+      213: 2603156813921479997
+    second: belial_sit_up_03
+  - first:
+      213: -6227743635677708922
+    second: belial_sit_left_00
+  - first:
+      213: 5685561943292838693
+    second: belial_sit_left_01
+  - first:
+      213: 2901760371351648777
+    second: belial_sit_left_02
+  - first:
+      213: 5696399806699418714
+    second: belial_sit_left_03
+  - first:
+      213: -7415362030881338647
+    second: belial_sit_right_00
+  - first:
+      213: -7105387143720156456
+    second: belial_sit_right_01
+  - first:
+      213: 6009285048110465046
+    second: belial_sit_right_02
+  - first:
+      213: -5582059529315672423
+    second: belial_sit_right_03
+  - first:
+      213: -3556151769374490180
+    second: belial_jump_down_00
+  - first:
+      213: -1577297992250375117
+    second: belial_jump_down_01
+  - first:
+      213: 3677105508305137386
+    second: belial_jump_down_02
+  - first:
+      213: 3531989048157168738
+    second: belial_jump_down_03
+  - first:
+      213: -3819004274504281282
+    second: belial_jump_up_00
+  - first:
+      213: -2148737309954212960
+    second: belial_jump_up_01
+  - first:
+      213: -6946144821152303124
+    second: belial_jump_up_02
+  - first:
+      213: 6164668054308939904
+    second: belial_jump_up_03
+  - first:
+      213: -5962452646993863751
+    second: belial_jump_left_00
+  - first:
+      213: 2712857615735616010
+    second: belial_jump_left_01
+  - first:
+      213: -3815716853356664848
+    second: belial_jump_left_02
+  - first:
+      213: -4263366519858355148
+    second: belial_jump_left_03
+  - first:
+      213: 8805825544319922059
+    second: belial_jump_right_00
+  - first:
+      213: 6034909405026833248
+    second: belial_jump_right_01
+  - first:
+      213: -243464438556988051
+    second: belial_jump_right_02
+  - first:
+      213: 3692288579576142054
+    second: belial_jump_right_03
+  - first:
+      213: -5270191357039109425
+    second: belial_eat_down_00
+  - first:
+      213: 3328424931995055805
+    second: belial_eat_down_01
+  - first:
+      213: 5420458477050144718
+    second: belial_eat_down_02
+  - first:
+      213: -3807894439654993433
+    second: belial_eat_down_03
+  - first:
+      213: 1123869857830904585
+    second: belial_eat_up_00
+  - first:
+      213: 235638028669929134
+    second: belial_eat_up_01
+  - first:
+      213: -87935946307968814
+    second: belial_eat_up_02
+  - first:
+      213: -1072672245893854260
+    second: belial_eat_up_03
+  - first:
+      213: -8072159421112811078
+    second: belial_eat_left_00
+  - first:
+      213: -6934191611713762835
+    second: belial_eat_left_01
+  - first:
+      213: 7709681469250005044
+    second: belial_eat_left_02
+  - first:
+      213: 7386079599637885921
+    second: belial_eat_left_03
+  - first:
+      213: -7329956638396093508
+    second: belial_eat_right_00
+  - first:
+      213: -5932904179035233863
+    second: belial_eat_right_01
+  - first:
+      213: -8230491951066978639
+    second: belial_eat_right_02
+  - first:
+      213: -7276299695489063797
+    second: belial_eat_right_03
+  - first:
+      213: 6751938849802659471
+    second: belial_talk_down_00
+  - first:
+      213: 1148267997539900465
+    second: belial_talk_down_01
+  - first:
+      213: 1668830741249973292
+    second: belial_talk_down_02
+  - first:
+      213: -3827186001129674531
+    second: belial_talk_down_03
+  - first:
+      213: 8548926331457194472
+    second: belial_talk_up_00
+  - first:
+      213: -4516264849118703825
+    second: belial_talk_up_01
+  - first:
+      213: 1716247320343049875
+    second: belial_talk_up_02
+  - first:
+      213: 6331177187512956278
+    second: belial_talk_up_03
+  - first:
+      213: 6413334408921844960
+    second: belial_talk_left_00
+  - first:
+      213: 1990181998965413667
+    second: belial_talk_left_01
+  - first:
+      213: 5457582212983505176
+    second: belial_talk_left_02
+  - first:
+      213: -7605855605288697612
+    second: belial_talk_left_03
+  - first:
+      213: 4912730364277152840
+    second: belial_talk_right_00
+  - first:
+      213: -6431640666708150854
+    second: belial_talk_right_01
+  - first:
+      213: -6297184154645795131
+    second: belial_talk_right_02
+  - first:
+      213: -5582122247973276992
+    second: belial_talk_right_03
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: belial_sit_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11def755ca0f9b630800000000000000
+      internalID: 3943447571699068177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834fed3c49feabc00800000000000000
+      internalID: 917308896343684152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729dbaabb7a6094b0800000000000000
+      internalID: -5435727670590842585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c587003c2560e9b0800000000000000
+      internalID: -5052927541450930743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c7aaad178089780800000000000000
+      internalID: -8676175397036327811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be19a99aca9a4b290800000000000000
+      internalID: -7875483289319206421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891810347c9470f60800000000000000
+      internalID: 8000444383218467224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d6d648455402420800000000000000
+      internalID: 2603156813921479997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68dfa3bc82c9299a0800000000000000
+      internalID: -6227743635677708922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523037ac67c27ee40800000000000000
+      internalID: 5685561943292838693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a78bdfeaf154820800000000000000
+      internalID: 2901760371351648777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a543ce0817dad0f40800000000000000
+      internalID: 5696399806699418714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea066c6587571990800000000000000
+      internalID: -7415362030881338647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2ceeae908946d90800000000000000
+      internalID: -7105387143720156456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610c0b6a9e4456350800000000000000
+      internalID: 6009285048110465046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_sit_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e1e00ee6a8882b0800000000000000
+      internalID: -5582059529315672423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb18e0b9ec206aec0800000000000000
+      internalID: -3556151769374490180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334cafa35df4c1ae0800000000000000
+      internalID: -1577297992250375117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeee8284af3b70330800000000000000
+      internalID: 3677105508305137386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2646af57355240130800000000000000
+      internalID: 3531989048157168738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e335976a8db200bc0800000000000000
+      internalID: -3819004274504281282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abfc841dc62e22e0800000000000000
+      internalID: -2148737309954212960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce73cc066165a9f90800000000000000
+      internalID: -6946144821152303124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088684ffeec4d8550800000000000000
+      internalID: 6164668054308939904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbd7d178ec114da0800000000000000
+      internalID: -5962452646993863751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a027220d0a106a520800000000000000
+      internalID: 2712857615735616010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f764380db9db0bc0800000000000000
+      internalID: -3815716853356664848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434ac8c0dba75d4c0800000000000000
+      internalID: -4263366519858355148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8fef336da3943a70800000000000000
+      internalID: 8805825544319922059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063d94a212e40c350800000000000000
+      internalID: 6034909405026833248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6dee50126a0f9cf0800000000000000
+      internalID: -243464438556988051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_jump_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e81ed986e4ad3330800000000000000
+      internalID: 3692288579576142054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca995922e48cd6b0800000000000000
+      internalID: -5270191357039109425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db67e1547d0f03e20800000000000000
+      internalID: 3328424931995055805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7245c1446593b40800000000000000
+      internalID: 5420458477050144718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1dd26ae24a72bc0800000000000000
+      internalID: -3807894439654993433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903a7c16ea9c89f00800000000000000
+      internalID: 1123869857830904585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6c172e987254300800000000000000
+      internalID: 235638028669929134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0635509b697cef0800000000000000
+      internalID: -87935946307968814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb831f864a1d11f0800000000000000
+      internalID: -1072672245893854260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab18f3e46cde9ff80800000000000000
+      internalID: -8072159421112811078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9ce43d77dc4cf90800000000000000
+      internalID: -6934191611713762835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438ee0ad27a4efa60800000000000000
+      internalID: 7709681469250005044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3fc234340a08660800000000000000
+      internalID: 7386079599637885921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb626de543c64a90800000000000000
+      internalID: -7329956638396093508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1ac2245171aada0800000000000000
+      internalID: -5932904179035233863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6e0f17d2b67cd80800000000000000
+      internalID: -8230491951066978639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_eat_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84671b7af3650b90800000000000000
+      internalID: -7276299695489063797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86a5af4c94b3bd50800000000000000
+      internalID: 6751938849802659471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c9054f8a77fef00800000000000000
+      internalID: 1148267997539900465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2cd472a7b0e82710800000000000000
+      internalID: 1668830741249973292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd86159fb9a13eac0800000000000000
+      internalID: -3827186001129674531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e94d7d4433e3a670800000000000000
+      internalID: 8548926331457194472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f42b44c010351c0800000000000000
+      internalID: -4516264849118703825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39673c348d551d710800000000000000
+      internalID: 1716247320343049875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67534c7ab1cdcd750800000000000000
+      internalID: 6331177187512956278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec83956aadb00950800000000000000
+      internalID: 6413334408921844960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327d5becbfb8e9b10800000000000000
+      internalID: 1990181998965413667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8114f517b1a3dbb40800000000000000
+      internalID: 5457582212983505176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f08ad1ef92927690800000000000000
+      internalID: -7605855605288697612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84cd300dc368d2440800000000000000
+      internalID: 4912730364277152840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab577e1d3e83eb6a0800000000000000
+      internalID: -6431640666708150854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce6e111068eb98a0800000000000000
+      internalID: -6297184154645795131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: belial_talk_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c27fbc04615882b0800000000000000
+      internalID: -5582122247973276992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      belial_eat_down_00: -5270191357039109425
+      belial_eat_down_01: 3328424931995055805
+      belial_eat_down_02: 5420458477050144718
+      belial_eat_down_03: -3807894439654993433
+      belial_eat_left_00: -8072159421112811078
+      belial_eat_left_01: -6934191611713762835
+      belial_eat_left_02: 7709681469250005044
+      belial_eat_left_03: 7386079599637885921
+      belial_eat_right_00: -7329956638396093508
+      belial_eat_right_01: -5932904179035233863
+      belial_eat_right_02: -8230491951066978639
+      belial_eat_right_03: -7276299695489063797
+      belial_eat_up_00: 1123869857830904585
+      belial_eat_up_01: 235638028669929134
+      belial_eat_up_02: -87935946307968814
+      belial_eat_up_03: -1072672245893854260
+      belial_jump_down_00: -3556151769374490180
+      belial_jump_down_01: -1577297992250375117
+      belial_jump_down_02: 3677105508305137386
+      belial_jump_down_03: 3531989048157168738
+      belial_jump_left_00: -5962452646993863751
+      belial_jump_left_01: 2712857615735616010
+      belial_jump_left_02: -3815716853356664848
+      belial_jump_left_03: -4263366519858355148
+      belial_jump_right_00: 8805825544319922059
+      belial_jump_right_01: 6034909405026833248
+      belial_jump_right_02: -243464438556988051
+      belial_jump_right_03: 3692288579576142054
+      belial_jump_up_00: -3819004274504281282
+      belial_jump_up_01: -2148737309954212960
+      belial_jump_up_02: -6946144821152303124
+      belial_jump_up_03: 6164668054308939904
+      belial_sit_down_00: 3943447571699068177
+      belial_sit_down_01: 917308896343684152
+      belial_sit_down_02: -5435727670590842585
+      belial_sit_down_03: -5052927541450930743
+      belial_sit_left_00: -6227743635677708922
+      belial_sit_left_01: 5685561943292838693
+      belial_sit_left_02: 2901760371351648777
+      belial_sit_left_03: 5696399806699418714
+      belial_sit_right_00: -7415362030881338647
+      belial_sit_right_01: -7105387143720156456
+      belial_sit_right_02: 6009285048110465046
+      belial_sit_right_03: -5582059529315672423
+      belial_sit_up_00: -8676175397036327811
+      belial_sit_up_01: -7875483289319206421
+      belial_sit_up_02: 8000444383218467224
+      belial_sit_up_03: 2603156813921479997
+      belial_talk_down_00: 6751938849802659471
+      belial_talk_down_01: 1148267997539900465
+      belial_talk_down_02: 1668830741249973292
+      belial_talk_down_03: -3827186001129674531
+      belial_talk_left_00: 6413334408921844960
+      belial_talk_left_01: 1990181998965413667
+      belial_talk_left_02: 5457582212983505176
+      belial_talk_left_03: -7605855605288697612
+      belial_talk_right_00: 4912730364277152840
+      belial_talk_right_01: -6431640666708150854
+      belial_talk_right_02: -6297184154645795131
+      belial_talk_right_03: -5582122247973276992
+      belial_talk_up_00: 8548926331457194472
+      belial_talk_up_01: -4516264849118703825
+      belial_talk_up_02: 1716247320343049875
+      belial_talk_up_03: 6331177187512956278
+      movimientos_extended_reconstructed_0: 1411305556317684969
+      movimientos_extended_reconstructed_00: 3730449321998570017
+      movimientos_extended_reconstructed_01: -211353012811874044
+      movimientos_extended_reconstructed_02: -7852856776958307458
+      movimientos_extended_reconstructed_03: -3334005415406420937
+      movimientos_extended_reconstructed_04: 3730795811899019418
+      movimientos_extended_reconstructed_05: -6709376230502668147
+      movimientos_extended_reconstructed_06: 6232924083088570950
+      movimientos_extended_reconstructed_07: 8083832950885266683
+      movimientos_extended_reconstructed_08: -1185288458888414505
+      movimientos_extended_reconstructed_09: 6062242513010860682
+      movimientos_extended_reconstructed_1: 3893475503641578362
+      movimientos_extended_reconstructed_10: 5639401687691783890
+      movimientos_extended_reconstructed_11: 3668742498414604116
+      movimientos_extended_reconstructed_12: -6823335904795193717
+      movimientos_extended_reconstructed_13: 8716587245365941879
+      movimientos_extended_reconstructed_14: 5313531733778442172
+      movimientos_extended_reconstructed_15: -5814653287953135623
+      movimientos_extended_reconstructed_16: -6895193585078598933
+      movimientos_extended_reconstructed_17: -6373993886790004817
+      movimientos_extended_reconstructed_18: 2720134212232748557
+      movimientos_extended_reconstructed_19: 2078005340886451235
+      movimientos_extended_reconstructed_2: -929760108597857431
+      movimientos_extended_reconstructed_20: 4028038544432265185
+      movimientos_extended_reconstructed_21: 1189549662315502106
+      movimientos_extended_reconstructed_22: -8801448821201078454
+      movimientos_extended_reconstructed_23: 4143780124894500243
+      movimientos_extended_reconstructed_24: 4713192010906111981
+      movimientos_extended_reconstructed_25: -8039190737439266594
+      movimientos_extended_reconstructed_26: -8202741772376055320
+      movimientos_extended_reconstructed_27: 4804204762262363892
+      movimientos_extended_reconstructed_28: 2257231470435920392
+      movimientos_extended_reconstructed_29: 4882717773375918366
+      movimientos_extended_reconstructed_3: 3742940138116876564
+      movimientos_extended_reconstructed_30: -1464275235766524553
+      movimientos_extended_reconstructed_31: -5108013618614989350
+      movimientos_extended_reconstructed_32: -4544034841699221780
+      movimientos_extended_reconstructed_33: -4568119308424632379
+      movimientos_extended_reconstructed_34: 2069732852448167864
+      movimientos_extended_reconstructed_35: 4428026315011777412
+      movimientos_extended_reconstructed_36: -4595388992367724420
+      movimientos_extended_reconstructed_37: 6715844068467248715
+      movimientos_extended_reconstructed_38: -7952666395015358312
+      movimientos_extended_reconstructed_39: 1660626441537687775
+      movimientos_extended_reconstructed_4: -6115210614002606775
+      movimientos_extended_reconstructed_40: 1145597802022130881
+      movimientos_extended_reconstructed_41: 6419178625416698547
+      movimientos_extended_reconstructed_42: 7771364098138997202
+      movimientos_extended_reconstructed_43: 1417289135667714216
+      movimientos_extended_reconstructed_44: -4037095008663339524
+      movimientos_extended_reconstructed_45: -1127567878570537742
+      movimientos_extended_reconstructed_46: 5277597422102348677
+      movimientos_extended_reconstructed_47: 3330301323314381606
+      movimientos_extended_reconstructed_48: 2306090789879084498
+      movimientos_extended_reconstructed_49: -7864206313956600609
+      movimientos_extended_reconstructed_5: 3357264506937014433
+      movimientos_extended_reconstructed_50: 3789164185977626059
+      movimientos_extended_reconstructed_51: 3518977361108385910
+      movimientos_extended_reconstructed_52: -5865692046288954398
+      movimientos_extended_reconstructed_53: 7922234597417275752
+      movimientos_extended_reconstructed_54: 8124175056199632482
+      movimientos_extended_reconstructed_55: -8270803212425364484
+      movimientos_extended_reconstructed_56: -4971405615594508052
+      movimientos_extended_reconstructed_57: -6028619163993897535
+      movimientos_extended_reconstructed_58: 4329830839021451317
+      movimientos_extended_reconstructed_59: -4497727717429077510
+      movimientos_extended_reconstructed_6: -6247441789304382967
+      movimientos_extended_reconstructed_60: -7747816958682883269
+      movimientos_extended_reconstructed_61: -3278352315118624243
+      movimientos_extended_reconstructed_62: 9013061836856962333
+      movimientos_extended_reconstructed_63: 1770266787665751064
+      movimientos_extended_reconstructed_7: -1014134314568800211
+      movimientos_extended_reconstructed_8: -8568130875476141853
+      movimientos_extended_reconstructed_9: 7976506433244238491
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2118 @@
+fileFormatVersion: 2
+guid: b997a22a8f22708409cdbc75953a1fa0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1411305556317684969
+    second: movimientos_extended_reconstructed_0
+  - first:
+      213: 3893475503641578362
+    second: movimientos_extended_reconstructed_1
+  - first:
+      213: -929760108597857431
+    second: movimientos_extended_reconstructed_2
+  - first:
+      213: 3742940138116876564
+    second: movimientos_extended_reconstructed_3
+  - first:
+      213: -6115210614002606775
+    second: movimientos_extended_reconstructed_4
+  - first:
+      213: 3357264506937014433
+    second: movimientos_extended_reconstructed_5
+  - first:
+      213: -6247441789304382967
+    second: movimientos_extended_reconstructed_6
+  - first:
+      213: -1014134314568800211
+    second: movimientos_extended_reconstructed_7
+  - first:
+      213: -8568130875476141853
+    second: movimientos_extended_reconstructed_8
+  - first:
+      213: 7976506433244238491
+    second: movimientos_extended_reconstructed_9
+  - first:
+      213: 5639401687691783890
+    second: movimientos_extended_reconstructed_10
+  - first:
+      213: 3668742498414604116
+    second: movimientos_extended_reconstructed_11
+  - first:
+      213: -6823335904795193717
+    second: movimientos_extended_reconstructed_12
+  - first:
+      213: 8716587245365941879
+    second: movimientos_extended_reconstructed_13
+  - first:
+      213: 5313531733778442172
+    second: movimientos_extended_reconstructed_14
+  - first:
+      213: -5814653287953135623
+    second: movimientos_extended_reconstructed_15
+  - first:
+      213: -6895193585078598933
+    second: movimientos_extended_reconstructed_16
+  - first:
+      213: -6373993886790004817
+    second: movimientos_extended_reconstructed_17
+  - first:
+      213: 2720134212232748557
+    second: movimientos_extended_reconstructed_18
+  - first:
+      213: 2078005340886451235
+    second: movimientos_extended_reconstructed_19
+  - first:
+      213: 4028038544432265185
+    second: movimientos_extended_reconstructed_20
+  - first:
+      213: 1189549662315502106
+    second: movimientos_extended_reconstructed_21
+  - first:
+      213: -8801448821201078454
+    second: movimientos_extended_reconstructed_22
+  - first:
+      213: 4143780124894500243
+    second: movimientos_extended_reconstructed_23
+  - first:
+      213: 4713192010906111981
+    second: movimientos_extended_reconstructed_24
+  - first:
+      213: -8039190737439266594
+    second: movimientos_extended_reconstructed_25
+  - first:
+      213: -8202741772376055320
+    second: movimientos_extended_reconstructed_26
+  - first:
+      213: 4804204762262363892
+    second: movimientos_extended_reconstructed_27
+  - first:
+      213: 2257231470435920392
+    second: movimientos_extended_reconstructed_28
+  - first:
+      213: 4882717773375918366
+    second: movimientos_extended_reconstructed_29
+  - first:
+      213: -1464275235766524553
+    second: movimientos_extended_reconstructed_30
+  - first:
+      213: -5108013618614989350
+    second: movimientos_extended_reconstructed_31
+  - first:
+      213: -4544034841699221780
+    second: movimientos_extended_reconstructed_32
+  - first:
+      213: -4568119308424632379
+    second: movimientos_extended_reconstructed_33
+  - first:
+      213: 2069732852448167864
+    second: movimientos_extended_reconstructed_34
+  - first:
+      213: 4428026315011777412
+    second: movimientos_extended_reconstructed_35
+  - first:
+      213: -4595388992367724420
+    second: movimientos_extended_reconstructed_36
+  - first:
+      213: 6715844068467248715
+    second: movimientos_extended_reconstructed_37
+  - first:
+      213: -7952666395015358312
+    second: movimientos_extended_reconstructed_38
+  - first:
+      213: 1660626441537687775
+    second: movimientos_extended_reconstructed_39
+  - first:
+      213: 1145597802022130881
+    second: movimientos_extended_reconstructed_40
+  - first:
+      213: 6419178625416698547
+    second: movimientos_extended_reconstructed_41
+  - first:
+      213: 7771364098138997202
+    second: movimientos_extended_reconstructed_42
+  - first:
+      213: 1417289135667714216
+    second: movimientos_extended_reconstructed_43
+  - first:
+      213: -4037095008663339524
+    second: movimientos_extended_reconstructed_44
+  - first:
+      213: -1127567878570537742
+    second: movimientos_extended_reconstructed_45
+  - first:
+      213: 5277597422102348677
+    second: movimientos_extended_reconstructed_46
+  - first:
+      213: 3330301323314381606
+    second: movimientos_extended_reconstructed_47
+  - first:
+      213: 2306090789879084498
+    second: movimientos_extended_reconstructed_48
+  - first:
+      213: -7864206313956600609
+    second: movimientos_extended_reconstructed_49
+  - first:
+      213: 3789164185977626059
+    second: movimientos_extended_reconstructed_50
+  - first:
+      213: 3518977361108385910
+    second: movimientos_extended_reconstructed_51
+  - first:
+      213: -5865692046288954398
+    second: movimientos_extended_reconstructed_52
+  - first:
+      213: 7922234597417275752
+    second: movimientos_extended_reconstructed_53
+  - first:
+      213: 8124175056199632482
+    second: movimientos_extended_reconstructed_54
+  - first:
+      213: -8270803212425364484
+    second: movimientos_extended_reconstructed_55
+  - first:
+      213: -4971405615594508052
+    second: movimientos_extended_reconstructed_56
+  - first:
+      213: -6028619163993897535
+    second: movimientos_extended_reconstructed_57
+  - first:
+      213: 4329830839021451317
+    second: movimientos_extended_reconstructed_58
+  - first:
+      213: -4497727717429077510
+    second: movimientos_extended_reconstructed_59
+  - first:
+      213: -7747816958682883269
+    second: movimientos_extended_reconstructed_60
+  - first:
+      213: -3278352315118624243
+    second: movimientos_extended_reconstructed_61
+  - first:
+      213: 9013061836856962333
+    second: movimientos_extended_reconstructed_62
+  - first:
+      213: 1770266787665751064
+    second: movimientos_extended_reconstructed_63
+  - first:
+      213: 3730449321998570017
+    second: movimientos_extended_reconstructed_00
+  - first:
+      213: -211353012811874044
+    second: movimientos_extended_reconstructed_01
+  - first:
+      213: -7852856776958307458
+    second: movimientos_extended_reconstructed_02
+  - first:
+      213: -3334005415406420937
+    second: movimientos_extended_reconstructed_03
+  - first:
+      213: 3730795811899019418
+    second: movimientos_extended_reconstructed_04
+  - first:
+      213: -6709376230502668147
+    second: movimientos_extended_reconstructed_05
+  - first:
+      213: 6232924083088570950
+    second: movimientos_extended_reconstructed_06
+  - first:
+      213: 8083832950885266683
+    second: movimientos_extended_reconstructed_07
+  - first:
+      213: -1185288458888414505
+    second: movimientos_extended_reconstructed_08
+  - first:
+      213: 6062242513010860682
+    second: movimientos_extended_reconstructed_09
+  - first:
+      213: 1519031591788493099
+    second: dana_sit_down_00
+  - first:
+      213: -9158510589102762740
+    second: dana_sit_down_01
+  - first:
+      213: -8914162003426737093
+    second: dana_sit_down_02
+  - first:
+      213: 5666045413737331920
+    second: dana_sit_down_03
+  - first:
+      213: 3695274533512322622
+    second: dana_sit_up_00
+  - first:
+      213: -7698740177546226272
+    second: dana_sit_up_01
+  - first:
+      213: 5753300334521141046
+    second: dana_sit_up_02
+  - first:
+      213: 3360063276180080183
+    second: dana_sit_up_03
+  - first:
+      213: -5757846665133774980
+    second: dana_sit_left_00
+  - first:
+      213: -8540241402643427990
+    second: dana_sit_left_01
+  - first:
+      213: 5273827010532267489
+    second: dana_sit_left_02
+  - first:
+      213: -4827431905304609750
+    second: dana_sit_left_03
+  - first:
+      213: -4257894121330709227
+    second: dana_sit_right_00
+  - first:
+      213: -862685963930279273
+    second: dana_sit_right_01
+  - first:
+      213: 7421475600144267886
+    second: dana_sit_right_02
+  - first:
+      213: -5814688198017790604
+    second: dana_sit_right_03
+  - first:
+      213: 2672642256325445138
+    second: dana_jump_down_00
+  - first:
+      213: 8266079341925109809
+    second: dana_jump_down_01
+  - first:
+      213: -4458023123258120804
+    second: dana_jump_down_02
+  - first:
+      213: 8463678886344903381
+    second: dana_jump_down_03
+  - first:
+      213: -3250332069861632156
+    second: dana_jump_up_00
+  - first:
+      213: -1014315955171887241
+    second: dana_jump_up_01
+  - first:
+      213: -2587014070292468775
+    second: dana_jump_up_02
+  - first:
+      213: 8145894665767052331
+    second: dana_jump_up_03
+  - first:
+      213: 4052189982490677513
+    second: dana_jump_left_00
+  - first:
+      213: -4241378498601102736
+    second: dana_jump_left_01
+  - first:
+      213: 8497808054261295252
+    second: dana_jump_left_02
+  - first:
+      213: 7317438952952460350
+    second: dana_jump_left_03
+  - first:
+      213: 2151796560451546870
+    second: dana_jump_right_00
+  - first:
+      213: -7587369778815215517
+    second: dana_jump_right_01
+  - first:
+      213: -9219115168178930987
+    second: dana_jump_right_02
+  - first:
+      213: -6606544046804567410
+    second: dana_jump_right_03
+  - first:
+      213: 762322319454495295
+    second: dana_eat_down_00
+  - first:
+      213: 6272507000654752786
+    second: dana_eat_down_01
+  - first:
+      213: -268687107680264793
+    second: dana_eat_down_02
+  - first:
+      213: 4975546173848711732
+    second: dana_eat_down_03
+  - first:
+      213: 5673614660889549196
+    second: dana_eat_up_00
+  - first:
+      213: -7690754446583983952
+    second: dana_eat_up_01
+  - first:
+      213: 9207541508340224370
+    second: dana_eat_up_02
+  - first:
+      213: -126953045109908167
+    second: dana_eat_up_03
+  - first:
+      213: 5877926605884552657
+    second: dana_eat_left_00
+  - first:
+      213: 8934331142020305058
+    second: dana_eat_left_01
+  - first:
+      213: -613622158356490133
+    second: dana_eat_left_02
+  - first:
+      213: 5632480729992833313
+    second: dana_eat_left_03
+  - first:
+      213: 8069240866126628278
+    second: dana_eat_right_00
+  - first:
+      213: -8041643158948242388
+    second: dana_eat_right_01
+  - first:
+      213: -5856653465783647462
+    second: dana_eat_right_02
+  - first:
+      213: 8091600025492769676
+    second: dana_eat_right_03
+  - first:
+      213: -8722859176369380767
+    second: dana_talk_down_00
+  - first:
+      213: -8635388178536140594
+    second: dana_talk_down_01
+  - first:
+      213: 1569181404653032047
+    second: dana_talk_down_02
+  - first:
+      213: -7499256394129355097
+    second: dana_talk_down_03
+  - first:
+      213: 247217840963442711
+    second: dana_talk_up_00
+  - first:
+      213: 8007724680653934570
+    second: dana_talk_up_01
+  - first:
+      213: 3636088015821194101
+    second: dana_talk_up_02
+  - first:
+      213: 1393938935126713631
+    second: dana_talk_up_03
+  - first:
+      213: -3776578623170515561
+    second: dana_talk_left_00
+  - first:
+      213: 7299724033555297830
+    second: dana_talk_left_01
+  - first:
+      213: 234571806460875767
+    second: dana_talk_left_02
+  - first:
+      213: -6041621601934765211
+    second: dana_talk_left_03
+  - first:
+      213: 6503643302712955485
+    second: dana_talk_right_00
+  - first:
+      213: 7160146775737647034
+    second: dana_talk_right_01
+  - first:
+      213: -4867969249032706164
+    second: dana_talk_right_02
+  - first:
+      213: 7950633159072825220
+    second: dana_talk_right_03
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dana_sit_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29362f3f2fa41510800000000000000
+      internalID: 1519031591788493099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0550e0a42f66e080800000000000000
+      internalID: -9158510589102762740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34077b13e88a4480800000000000000
+      internalID: -8914162003426737093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc7b07a846d1ae40800000000000000
+      internalID: 5666045413737331920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e9c8d1c90484330800000000000000
+      internalID: 3695274533512322622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a554532994982590800000000000000
+      internalID: -7698740177546226272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637c4450c24d7df40800000000000000
+      internalID: 5753300334521141046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7368c8f4fb751ae20800000000000000
+      internalID: 3360063276180080183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c77a885e6f40810b0800000000000000
+      internalID: -5757846665133774980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6dca5341b7fa7980800000000000000
+      internalID: -8540241402643427990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5d2a169b5603940800000000000000
+      internalID: 5273827010532267489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c7eea4244810db0800000000000000
+      internalID: -4827431905304609750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51debde1bdbe8e4c0800000000000000
+      internalID: -4257894121330709227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792683fbfaf1704f0800000000000000
+      internalID: -862685963930279273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6af3d7dcb06ef660800000000000000
+      internalID: 7421475600144267886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_sit_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d4e7534e31e4fa0800000000000000
+      internalID: -5814688198017790604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2160afbc8f1271520800000000000000
+      internalID: 2672642256325445138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13014acad5307b270800000000000000
+      internalID: 8266079341925109809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95e8b9c69be122c0800000000000000
+      internalID: -4458023123258120804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dacf89ca17057570800000000000000
+      internalID: 8463678886344903381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46756d5143084e2d0800000000000000
+      internalID: -3250332069861632156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777f7f9430d6ce1f0800000000000000
+      internalID: -1014315955171887241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dba74fd864191cd0800000000000000
+      internalID: -2587014070292468775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b246bca2a080c0170800000000000000
+      internalID: 8145894665767052331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901d0c4d1554c3830800000000000000
+      internalID: 4052189982490677513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072d6e03ab89325c0800000000000000
+      internalID: -4241378498601102736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498a2bbe6674ee570800000000000000
+      internalID: 8497808054261295252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34765055f3cc8560800000000000000
+      internalID: 7317438952952460350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe2f9e2297bcdd10800000000000000
+      internalID: 2151796560451546870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3685f22c26f34b690800000000000000
+      internalID: -7587369778815215517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da7749799f1f0080800000000000000
+      internalID: -9219115168178930987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_jump_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8afd314137d054a0800000000000000
+      internalID: -6606544046804567410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32ef6f4c10549a00800000000000000
+      internalID: 762322319454495295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c6d2942eb6c0750800000000000000
+      internalID: 6272507000654752786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad9df6cf7e654cf0800000000000000
+      internalID: -268687107680264793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4327ecf22e0bc0540800000000000000
+      internalID: 4975546173848711732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8915c6597abcbe40800000000000000
+      internalID: 5673614660889549196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b01b940493f44590800000000000000
+      internalID: -7690754446583983952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271984bd732c7cf70800000000000000
+      internalID: 9207541508340224370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93dd11bc0e8fc3ef0800000000000000
+      internalID: -126953045109908167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5f09ffa17929150800000000000000
+      internalID: 5877926605884552657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a094d966de1dfb70800000000000000
+      internalID: 8934331142020305058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b685ad8e5e9fb77f0800000000000000
+      internalID: -613622158356490133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 129a47bb1679a2e40800000000000000
+      internalID: 5632480729992833313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b50b88a0d3bbff60800000000000000
+      internalID: 8069240866126628278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c90744728566090800000000000000
+      internalID: -8041643158948242388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13c767e3bcf8bea0800000000000000
+      internalID: -5856653465783647462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_eat_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bc9002a532b4070800000000000000
+      internalID: 8091600025492769676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1622fb67bcd22f680800000000000000
+      internalID: -8722859176369380767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0feb03430f82880800000000000000
+      internalID: -8635388178536140594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f621e747c2ad6c510800000000000000
+      internalID: 1569181404653032047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aec754da0a4de790800000000000000
+      internalID: -7499256394129355097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718d3c8015b4e6300800000000000000
+      internalID: 247217840963442711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef81899b27212f60800000000000000
+      internalID: 8007724680653934570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573c31b19caf57230800000000000000
+      internalID: 3636088015821194101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1560da7314485310800000000000000
+      internalID: 1393938935126713631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d669b50c5e69bc0800000000000000
+      internalID: -3776578623170515561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626f17a3554dd4560800000000000000
+      internalID: 7299724033555297830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f31c6ea0dd514300800000000000000
+      internalID: 234571806460875767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5631a55b929d72ca0800000000000000
+      internalID: -6041621601934765211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52dd044025914a50800000000000000
+      internalID: 6503643302712955485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf30837e83fd5360800000000000000
+      internalID: 7160146775737647034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8761e572cf717cb0800000000000000
+      internalID: -4867969249032706164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dana_talk_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f3af1ebb2565e60800000000000000
+      internalID: 7950633159072825220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dana_eat_down_00: 762322319454495295
+      dana_eat_down_01: 6272507000654752786
+      dana_eat_down_02: -268687107680264793
+      dana_eat_down_03: 4975546173848711732
+      dana_eat_left_00: 5877926605884552657
+      dana_eat_left_01: 8934331142020305058
+      dana_eat_left_02: -613622158356490133
+      dana_eat_left_03: 5632480729992833313
+      dana_eat_right_00: 8069240866126628278
+      dana_eat_right_01: -8041643158948242388
+      dana_eat_right_02: -5856653465783647462
+      dana_eat_right_03: 8091600025492769676
+      dana_eat_up_00: 5673614660889549196
+      dana_eat_up_01: -7690754446583983952
+      dana_eat_up_02: 9207541508340224370
+      dana_eat_up_03: -126953045109908167
+      dana_jump_down_00: 2672642256325445138
+      dana_jump_down_01: 8266079341925109809
+      dana_jump_down_02: -4458023123258120804
+      dana_jump_down_03: 8463678886344903381
+      dana_jump_left_00: 4052189982490677513
+      dana_jump_left_01: -4241378498601102736
+      dana_jump_left_02: 8497808054261295252
+      dana_jump_left_03: 7317438952952460350
+      dana_jump_right_00: 2151796560451546870
+      dana_jump_right_01: -7587369778815215517
+      dana_jump_right_02: -9219115168178930987
+      dana_jump_right_03: -6606544046804567410
+      dana_jump_up_00: -3250332069861632156
+      dana_jump_up_01: -1014315955171887241
+      dana_jump_up_02: -2587014070292468775
+      dana_jump_up_03: 8145894665767052331
+      dana_sit_down_00: 1519031591788493099
+      dana_sit_down_01: -9158510589102762740
+      dana_sit_down_02: -8914162003426737093
+      dana_sit_down_03: 5666045413737331920
+      dana_sit_left_00: -5757846665133774980
+      dana_sit_left_01: -8540241402643427990
+      dana_sit_left_02: 5273827010532267489
+      dana_sit_left_03: -4827431905304609750
+      dana_sit_right_00: -4257894121330709227
+      dana_sit_right_01: -862685963930279273
+      dana_sit_right_02: 7421475600144267886
+      dana_sit_right_03: -5814688198017790604
+      dana_sit_up_00: 3695274533512322622
+      dana_sit_up_01: -7698740177546226272
+      dana_sit_up_02: 5753300334521141046
+      dana_sit_up_03: 3360063276180080183
+      dana_talk_down_00: -8722859176369380767
+      dana_talk_down_01: -8635388178536140594
+      dana_talk_down_02: 1569181404653032047
+      dana_talk_down_03: -7499256394129355097
+      dana_talk_left_00: -3776578623170515561
+      dana_talk_left_01: 7299724033555297830
+      dana_talk_left_02: 234571806460875767
+      dana_talk_left_03: -6041621601934765211
+      dana_talk_right_00: 6503643302712955485
+      dana_talk_right_01: 7160146775737647034
+      dana_talk_right_02: -4867969249032706164
+      dana_talk_right_03: 7950633159072825220
+      dana_talk_up_00: 247217840963442711
+      dana_talk_up_01: 8007724680653934570
+      dana_talk_up_02: 3636088015821194101
+      dana_talk_up_03: 1393938935126713631
+      movimientos_extended_reconstructed_0: 1411305556317684969
+      movimientos_extended_reconstructed_00: 3730449321998570017
+      movimientos_extended_reconstructed_01: -211353012811874044
+      movimientos_extended_reconstructed_02: -7852856776958307458
+      movimientos_extended_reconstructed_03: -3334005415406420937
+      movimientos_extended_reconstructed_04: 3730795811899019418
+      movimientos_extended_reconstructed_05: -6709376230502668147
+      movimientos_extended_reconstructed_06: 6232924083088570950
+      movimientos_extended_reconstructed_07: 8083832950885266683
+      movimientos_extended_reconstructed_08: -1185288458888414505
+      movimientos_extended_reconstructed_09: 6062242513010860682
+      movimientos_extended_reconstructed_1: 3893475503641578362
+      movimientos_extended_reconstructed_10: 5639401687691783890
+      movimientos_extended_reconstructed_11: 3668742498414604116
+      movimientos_extended_reconstructed_12: -6823335904795193717
+      movimientos_extended_reconstructed_13: 8716587245365941879
+      movimientos_extended_reconstructed_14: 5313531733778442172
+      movimientos_extended_reconstructed_15: -5814653287953135623
+      movimientos_extended_reconstructed_16: -6895193585078598933
+      movimientos_extended_reconstructed_17: -6373993886790004817
+      movimientos_extended_reconstructed_18: 2720134212232748557
+      movimientos_extended_reconstructed_19: 2078005340886451235
+      movimientos_extended_reconstructed_2: -929760108597857431
+      movimientos_extended_reconstructed_20: 4028038544432265185
+      movimientos_extended_reconstructed_21: 1189549662315502106
+      movimientos_extended_reconstructed_22: -8801448821201078454
+      movimientos_extended_reconstructed_23: 4143780124894500243
+      movimientos_extended_reconstructed_24: 4713192010906111981
+      movimientos_extended_reconstructed_25: -8039190737439266594
+      movimientos_extended_reconstructed_26: -8202741772376055320
+      movimientos_extended_reconstructed_27: 4804204762262363892
+      movimientos_extended_reconstructed_28: 2257231470435920392
+      movimientos_extended_reconstructed_29: 4882717773375918366
+      movimientos_extended_reconstructed_3: 3742940138116876564
+      movimientos_extended_reconstructed_30: -1464275235766524553
+      movimientos_extended_reconstructed_31: -5108013618614989350
+      movimientos_extended_reconstructed_32: -4544034841699221780
+      movimientos_extended_reconstructed_33: -4568119308424632379
+      movimientos_extended_reconstructed_34: 2069732852448167864
+      movimientos_extended_reconstructed_35: 4428026315011777412
+      movimientos_extended_reconstructed_36: -4595388992367724420
+      movimientos_extended_reconstructed_37: 6715844068467248715
+      movimientos_extended_reconstructed_38: -7952666395015358312
+      movimientos_extended_reconstructed_39: 1660626441537687775
+      movimientos_extended_reconstructed_4: -6115210614002606775
+      movimientos_extended_reconstructed_40: 1145597802022130881
+      movimientos_extended_reconstructed_41: 6419178625416698547
+      movimientos_extended_reconstructed_42: 7771364098138997202
+      movimientos_extended_reconstructed_43: 1417289135667714216
+      movimientos_extended_reconstructed_44: -4037095008663339524
+      movimientos_extended_reconstructed_45: -1127567878570537742
+      movimientos_extended_reconstructed_46: 5277597422102348677
+      movimientos_extended_reconstructed_47: 3330301323314381606
+      movimientos_extended_reconstructed_48: 2306090789879084498
+      movimientos_extended_reconstructed_49: -7864206313956600609
+      movimientos_extended_reconstructed_5: 3357264506937014433
+      movimientos_extended_reconstructed_50: 3789164185977626059
+      movimientos_extended_reconstructed_51: 3518977361108385910
+      movimientos_extended_reconstructed_52: -5865692046288954398
+      movimientos_extended_reconstructed_53: 7922234597417275752
+      movimientos_extended_reconstructed_54: 8124175056199632482
+      movimientos_extended_reconstructed_55: -8270803212425364484
+      movimientos_extended_reconstructed_56: -4971405615594508052
+      movimientos_extended_reconstructed_57: -6028619163993897535
+      movimientos_extended_reconstructed_58: 4329830839021451317
+      movimientos_extended_reconstructed_59: -4497727717429077510
+      movimientos_extended_reconstructed_6: -6247441789304382967
+      movimientos_extended_reconstructed_60: -7747816958682883269
+      movimientos_extended_reconstructed_61: -3278352315118624243
+      movimientos_extended_reconstructed_62: 9013061836856962333
+      movimientos_extended_reconstructed_63: 1770266787665751064
+      movimientos_extended_reconstructed_7: -1014134314568800211
+      movimientos_extended_reconstructed_8: -8568130875476141853
+      movimientos_extended_reconstructed_9: 7976506433244238491
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

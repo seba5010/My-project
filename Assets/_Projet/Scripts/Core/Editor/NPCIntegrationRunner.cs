@@ -24,7 +24,11 @@ namespace VillaDelChef.Core.Editor
                 Debug.Log("[NPCIntegrationRunner] Paso 2: Vinculando identidades NPCSO y horarios de vendedores...");
                 VendorNPCAssetBinder.Bind();
 
-                // 3. Auditoría de resultados
+                // 3. Calibrar hojas extendidas de acciones aditivas
+                Debug.Log("[NPCIntegrationRunner] Paso 3: Calibrando hojas extendidas (Sit, Jump, Eat, Talk)...");
+                UniversalCharacterReconstructionEditor.CalibrateExtendedSheets();
+
+                // 4. Auditoría de resultados de comerciantes
                 string[] merchantIDs = { "amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas" };
                 int passCount = 0;
                 foreach (string id in merchantIDs)
@@ -48,13 +52,47 @@ namespace VillaDelChef.Core.Editor
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
-                Debug.Log($"<color=green><b>=== PIPELINE DE COMERCIANTES FINALIZADO: {passCount} / 7 COMERCIANTES VERIFICADOS CON ÉXITO ===</b></color>");
+                Debug.Log($"<color=green><b>=== PIPELINE DE COMERCIANTES Y EXTENDIDOS FINALIZADO: {passCount} / 7 COMERCIANTES VERIFICADOS CON ÉXITO ===</b></color>");
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[NPCIntegrationRunner] Error crítico en pipeline: {ex}");
                 throw;
             }
+        }
+
+        [MenuItem("Tools/Villa del Chef/NPC/Ejecutar Tests de Integracion de NPC Batch")]
+        public static void RunNPCIntegrationTestsBatch()
+        {
+            Debug.Log("<color=green><b>=== INICIANDO BATCH EDITMODE DE INTEGRACIÓN NPC ===</b></color>");
+            var suite = new VillaDelChef.EditorTests.NPCIntegrationSuiteEditModeTests();
+            int passed = 0;
+
+            Action[] tests =
+            {
+                suite.VendorSchedule_BusinessHoursEvaluation,
+                suite.VendorBuilding_ClosedBlocksInteraction,
+                suite.Customer_PhysicsNavigationComponents,
+                suite.MerchantAssetIntegrity_SevenCanonicalSheetsExist,
+                suite.MusicTasteTip_PreservesCanonicalRules
+            };
+
+            for (int i = 0; i < tests.Length; i++)
+            {
+                try
+                {
+                    tests[i]();
+                    passed++;
+                    Debug.Log($"<color=green>[PASS] {tests[i].Method.Name}</color>");
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"<color=red>[FAIL] {tests[i].Method.Name}: {ex.Message}</color>");
+                    throw;
+                }
+            }
+
+            Debug.Log($"<color=green><b>=== TODOS LOS {passed} TESTS DE INTEGRACIÓN NPC APROBADOS CON ÉXITO ===</b></color>");
         }
     }
 }

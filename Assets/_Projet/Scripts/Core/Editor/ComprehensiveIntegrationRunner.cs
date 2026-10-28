@@ -135,6 +135,22 @@ namespace VillaDelChef.EditorTools
                 writer.WriteLine($"7. MusicTips & PedestrianPersonality: {(musicValid ? "PASS" : "FAIL")}");
                 if (!musicValid) totalErrors++;
 
+                // 8. Verificación de Variantes Horarias en Arquitectura (Muros, Puertas y Edificios en 4 Fases)
+                Debug.Log("[ComprehensiveIntegration] Verificando variantes horarias de arquitectura...");
+                var s1 = Resources.Load<Sprite>("Construction/wall_wood_rustic_dawn");
+                var s2 = Resources.Load<Sprite>("Construction/wall_wood_rustic_sunset");
+                var s3 = Resources.Load<Sprite>("Construction/wall_wood_rustic_night");
+                var s4 = Resources.Load<Sprite>("Decorations/door_restaurant_double_dawn");
+                var s5 = Resources.Load<Sprite>("Decorations/door_restaurant_double_sunset");
+                var s6 = Resources.Load<Sprite>("Decorations/door_restaurant_double_night");
+                var s7 = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_dawn");
+                var s8 = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_sunset");
+                var s9 = Resources.Load<Sprite>("Exterior/facade_casona_colonial_vicuna_dawn");
+                Debug.Log($"[ComprehensiveIntegration] ArchVariants breakdown: s1={s1 != null}, s2={s2 != null}, s3={s3 != null}, s4={s4 != null}, s5={s5 != null}, s6={s6 != null}, s7={s7 != null}, s8={s8 != null}, s9={s9 != null}");
+                bool archValid = (s1 != null && s2 != null && s3 != null && s4 != null && s5 != null && s6 != null && s7 != null && s8 != null && s9 != null);
+                writer.WriteLine($"8. ArchitectureTimeVariants (Muros, Puertas, Edificios 4 Fases): {(archValid ? "PASS" : "FAIL")}");
+                if (!archValid) totalErrors++;
+
                 writer.WriteLine(new string('-', 60));
                 writer.WriteLine($"TOTAL ERRORES: {totalErrors}");
                 writer.WriteLine($"ESTADO GENERAL: {(totalErrors == 0 ? "PASSED (100% OK)" : "COMPLETED WITH WARNINGS/ERRORS")}");

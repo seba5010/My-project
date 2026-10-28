@@ -479,6 +479,10 @@ namespace VillaDelChef.EditorTools
         {
             FrenzyManager frenzy = FindAnyObjectByType<FrenzyManager>();
             FrenzyUI ui = FindAnyObjectByType<FrenzyUI>();
+            if (VillaDelChef.Managers.RestaurantOperatingManager.Instance != null && !VillaDelChef.Managers.RestaurantOperatingManager.Instance.IsOpen)
+            {
+                VillaDelChef.Managers.RestaurantOperatingManager.Instance.OpenRestaurant();
+            }
             if (frenzy != null) frenzy.TriggerFrenzy(10f);
             yield return new WaitForSecondsRealtime(0.5f);
             GameObject banner = ReadPrivate<GameObject>(ui, "bannerRoot");

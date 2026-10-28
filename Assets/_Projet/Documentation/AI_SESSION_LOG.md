@@ -6,6 +6,84 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 065 — Relevo de compilación verde y verificación del arte extendido para Antigravity
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"apoya a las IA con sus progreso porfavor a antigravity"
+
+Estado de compilación (OpenCode):
+1. `TutorialManager.cs`: restaurada la declaración `public class TutorialManager : MonoBehaviour`, que faltaba y producía CS1022 al final del archivo.
+2. `ShopInteriorController.cs`: corregidos `NPCSO.displayName` → `npcName`, `ChefOutfitType.StandardWhite` → `CharacterOutfit.ChefWhite` y `VendorUI.OpenVendor(npcData)` → `VendorUI.OpenForNPC(merchantNpc)`, con referencia cacheada del comerciante.
+3. Verificación: `dotnet build Assembly-CSharp.csproj -v:q -nologo` → **0 errores**; quedan 35 advertencias preexistentes (CS0649/CS0414), ninguna bloqueante.
+4. No se hizo commit ni push.
+
+Progreso de arte extendido (Antigravity) verificado:
+1. 29/29 Friends con `Assets/_Projet/Generated/CharacterSprites/{id}/Extended/movimientos_extended_reconstructed.png` de 512x2048, 64 frames RGBA de 128x128 y 16 clips de 4 frames.
+2. 29/29 `CharacterExtendedAnimationSetSO` en `Assets/_Projet/Resources/CharacterExtendedAnimations/`.
+3. Validación determinista: `Documentation/QA/Characters/Extended/20261028/extended_animation_validation.json` → `status: PASS`, 29 personajes, 1.856 frames, mínimo 64 frames únicos por personaje y 0 fallos.
+4. Prueba EditMode: `Documentation/QA/Characters/Extended/20261028/unity_extended_test_results.xml` → **4/4 PASS**, 0 fallos (`2026-10-28 18:39:34Z`).
+5. Integración runtime: `CustomerController` reproduce `Sit` al sentarse y `Eat` al comer. `Jump` y `Talk` están importados y probados, pero aún no tienen hook de gameplay.
+
+Pendientes para Antigravity:
+- Revisar visualmente las tiras QA (`Documentation/QA/Characters/Extended/20261028/visual_strips/` y `chair_fit_strips/`) con línea de piso antes de aprobar arte.
+- No regenerar ni sobrescribir las hojas: preservar los 29 PNG, sus `.meta` y los `CharacterSO` existentes.
+- Si se autoriza usar `Jump`/`Talk` en juego, abrir tarjeta/reserva sobre `CustomerController` u otro consumidor y registrar evidencia; no modificar gameplay por iniciativa propia.
+- Mantener PPU 16, FilterMode Point, sin compresión y pivot BottomCenter (AGENTS.md, regla 2.4).
+- Toda nueva entrega debe registrarse aquí con archivos, prueba y evidencia; sin commit/push sin autorización.
+
+Lectura recomendada: `AGENTS.md` (reglas 2.4 y 4.7), `INSTRUCCIONES_ANTIGRAVITY.md`, `Assets/_Projet/Documentation/QA/Characters/Extended/20261028/` y `Assets/_Projet/Documentation/QA/Characters/Merchants/20261028/`.
+
+============================================================
+AI SESSION 064 — Auditoría, Calibración Canónica y Certificación Integral de Spritesheets de NPC (7 Comerciantes y 11 Hojas Extendidas)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"mejore la calidad de los npc de los spreent sheets para que verifiques que esten realmente integrados dentro del plan anterior que hize porfavor /gravitas /goal /plan /learn"
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Auditoría Exhaustiva de los 7 Comerciantes Canónicos de Vicuña**:
+   - Verificados los 7 comerciantes de la plaza: Amelia (Bazar), Bruno (Carnicería), Elena (Verdulería), Lucas (Pescadería), Marina (Especias), Sofia (Quesería) y Tomas (Panadería).
+   - Hojas canónicas de 512x2048 px con 64 frames únicos cada una, celdas regulares de 128x128 px, pivot BottomCenter ({x: 0.5, y: 0}).
+   - 16 animaciones canónicas por comerciante (Idle, Walk, Cook, Think, Pickup, Carry/Serve, Celebrate).
+   - Vinculación verificada de CharacterSO (`Resources/Characters/{m}.asset`), NPCSO (`Resources/NPC/npc_{m}.asset`) y horarios en `VendorScheduleController` (06:10 - 20:00).
+2. **Calibración Canónica de las 11 Hojas de Acciones Extendidas (`movimientos_extended_reconstructed.png`)**:
+   - Detectadas y subsanadas desviaciones en los metadatos de las hojas aditivas para 11 personajes: alex, amaro, andrea, andres_arica, bastian, belial, benja_bacaba, camilo, carlos, conny, dafne.
+   - Implementado y ejecutado `UniversalCharacterReconstructionEditor.CalibrateExtendedSheets()`: PPU = 16, FilterMode = Point, Compression = None, 64 celdas regulares 128x128 con pivot BottomCenter.
+3. **Actualización de Reglas de Desarrollo (`AGENTS.md`)**:
+   - Regla 2.4: Formalizado el Contrato Canónico de Hojas Extendidas (cuadrícula 4x16 de 128x128 px con BottomCenter).
+4. **Verificación Automatizada Completa**:
+   - `NPCTestSuite.cs`: 357/357 PASS (0 fallos).
+   - `ComprehensiveIntegrationRunner.cs`: 8/8 suites PASS (0 errores).
+   - `BuildWindows.BuildReleaseFromBatch`: Exit code 0 (compilación limpia de producción para Windows).
+
+============================================================
+AI SESSION 063 — Simulación Horaria de Arquitectura: Muros, Puertas, Fachadas y Edificios en 4 Fases (Dawn, Day, Sunset, Night Lit / Unlit)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"quiero que me ayudes a generar los assets de los muros , puertas  ,edificos los estados del dia , tarde y noche  para simular bien el dia, mañana , tarde y noche actualemnte tengo las ventaanas y la iluminacion lisat quiero que los assets actuales le generes estados sin alaterar el diseño solo cambia el color para hacer la simulacion o generar sombras en si porfavor /gravitas /learn /plan  /goal"
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Generación No Destructiva de Variantes Horarias en Arquitectura**:
+   - Generados más de 100 sprites para las 4 fases horarias de Villa del Chef: Mañana (_dawn, 05:00-08:30), Día pleno (base diurna intacta, 08:30-18:00), Tarde (_sunset, 18:00-20:30) y Noche (_night, _night_lit, _night_unlit, 20:30-05:00).
+   - Cobertura total: Edificios patrimoniales (Hotel Terral, Casona Colonial, Torre Bauer, etc.), tiendas comerciales (store_*), muros rústicos/cocina (wall_*) y puertas (door_*).
+   - Prohibición estricta de parches negros (Regla 2.9).
+2. **Integración en C# y Auto-Descubrimiento en Unity**:
+   - `WindowLightController.cs`: Incorporado `dawnFacade` y conmutación automática de 4 fases horarias.
+   - `NightVariantController.cs`: Incorporado `dawnSprite` y conmutación reactiva.
+   - `DayNightVisualController.cs`: `DiscoverFacades()` y nuevo `DiscoverWallsAndDoors()` para auto-vincular variantes horarias en tiempo real y modo construcción.
+3. **Pruebas Automatizadas y Certificación**:
+   - `DayNightLightingEditModeTests.cs`: 28/28 PASS (100% éxito).
+   - `ComprehensiveIntegrationRunner.cs`: Paso 8 añadido, 8/8 PASS.
+
+============================================================
 AI SESSION 062 — Centrado, Alineación y Orden Visual Integral de Textos en Toda la Interfaz (HUD, Pizarra de Comandas, Botones y Badges)
 
 Fecha:

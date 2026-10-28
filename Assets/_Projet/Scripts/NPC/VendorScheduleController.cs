@@ -14,11 +14,20 @@ namespace VillaDelChef.NPC
     [RequireComponent(typeof(VendorBuilding))]
     public sealed class VendorScheduleController : MonoBehaviour
     {
-        public enum ScheduleState { Opening, Working, Closing, WalkingHome, AtHome, ReturningToWork }
+        public enum ScheduleState
+        {
+            AtHome,
+            Opening,
+            ReturningToWork,
+            Working,
+            Closing,
+            WalkingHome,
+            RouteBlockedRecovery
+        }
 
         [Header("Business hours (game clock)")]
-        [Range(0, 1439)] public int openAtMinute = 370;  // 06:10
-        [Range(0, 1439)] public int closeAtMinute = 1200; // 20:00
+        [Range(0, 1439)] public int openAtMinute = 360;  // 06:00
+        [Range(0, 1439)] public int closeAtMinute = 1230; // 20:30
         [Header("Walkway endpoints (scene references)")]
         public Transform shopEntrance;
         public Transform homeEntrance;
@@ -28,13 +37,18 @@ namespace VillaDelChef.NPC
         [Range(0.5f, 5f)] public float travelSpeed = 2.2f;
 
         public ScheduleState State { get; private set; } = ScheduleState.Working;
-        private bool _tradingOpen = true;
+        [SerializeField] private bool _tradingOpen = true;
+
         public bool IsTradingOpen
         {
-            get => (WorldClockManager.Instance != null) ? IsWithinHours(WorldClockManager.Instance.CurrentMinutesOfDay) : _tradingOpen;
+            get => _tradingOpen && State == ScheduleState.Working;
             set => SetTrading(value);
         }
+
+        public bool IsPhysicallyAtStall => State == ScheduleState.Working && (vendor == null || vendor.gameObject.activeInHierarchy);
+        public bool IsTraveling => State == ScheduleState.ReturningToWork || State == ScheduleState.WalkingHome;
         public bool HasHomeRoute => homeEntrance != null && shopEntrance != null;
+        public int RouteRetryCount { get; private set; } = 0;
 
         private VendorBuilding building;
         private NPCController vendor;
@@ -65,13 +79,18 @@ namespace VillaDelChef.NPC
             var clock = WorldClockManager.Instance;
             bool shouldOpen = IsWithinHours(clock.CurrentMinutesOfDay);
             initialized = true;
-            SetTrading(shouldOpen);
-            State = shouldOpen ? ScheduleState.Working : ScheduleState.AtHome;
-            if (vendor != null && !shouldOpen)
+
+            if (shouldOpen)
             {
-                // Restoring a nighttime save: the actor is already at home (not shown
-                // teleporting through the map). A configured waypoint is used at dawn.
-                vendor.gameObject.SetActive(false);
+                State = ScheduleState.Working;
+                SetTrading(true);
+                if (vendor != null) vendor.gameObject.SetActive(true);
+            }
+            else
+            {
+                State = ScheduleState.AtHome;
+                SetTrading(false);
+                if (vendor != null) vendor.gameObject.SetActive(false);
             }
         }
 
@@ -87,23 +106,56 @@ namespace VillaDelChef.NPC
         {
             if (!initialized) return;
             bool shouldOpen = IsWithinHours(hour * 60 + minute);
-            if (shouldOpen != IsTradingOpen)
+
+            if (shouldOpen)
             {
+                // Debe estar trabajando
+                if (State == ScheduleState.Working) return; // ya está trabajando
+                if (State == ScheduleState.Opening || State == ScheduleState.ReturningToWork) return; // ya en tránsito al puesto
+
                 if (travel != null) { StopCoroutine(travel); travel = null; }
-                SetTrading(shouldOpen);
-                travel = StartCoroutine(shouldOpen ? ReturnToWork() : GoHome());
+                travel = StartCoroutine(ReturnToWork());
+            }
+            else
+            {
+                // Debe estar en casa
+                if (State == ScheduleState.AtHome) return; // ya en casa
+                if (State == ScheduleState.WalkingHome) return; // ya en tránsito a casa
+
+                if (travel != null) { StopCoroutine(travel); travel = null; }
+                travel = StartCoroutine(GoHome());
             }
         }
 
         public void SetTrading(bool open)
         {
             _tradingOpen = open;
+            if (open && State != ScheduleState.Working)
+            {
+                if (State != ScheduleState.ReturningToWork && State != ScheduleState.WalkingHome)
+                {
+                    State = ScheduleState.Working;
+                }
+            }
+            else if (!open && State == ScheduleState.Working)
+            {
+                State = ScheduleState.Closing;
+            }
+
             if (building == null) building = GetComponent<VendorBuilding>();
             if (building == null) return;
             if (building.stallRenderer != null)
             {
-                Sprite sprite = open ? openStallSprite : closedStallSprite;
-                if (sprite != null) building.stallRenderer.sprite = sprite;
+                var visualCtrl = building.stallRenderer.GetComponent<VillaDelChef.URBAN.StallVisualStateController>();
+                if (visualCtrl != null)
+                {
+                    visualCtrl.UpdateStallState();
+                }
+                else
+                {
+                    Sprite sprite = open ? openStallSprite : closedStallSprite;
+                    if (sprite != null) building.stallRenderer.sprite = sprite;
+                }
             }
             building.RefreshUnlockState();
         }
@@ -111,69 +163,266 @@ namespace VillaDelChef.NPC
         private IEnumerator GoHome()
         {
             State = ScheduleState.Closing;
+            SetTrading(false); // Cierre inmediato de la atención comercial
+            RouteRetryCount = 0;
+
             vendor = building != null ? building.associatedNPC : null;
-            if (vendor == null) { State = ScheduleState.AtHome; yield break; }
+            if (vendor == null)
+            {
+                State = ScheduleState.AtHome;
+                travel = null;
+                yield break;
+            }
+
+            if (!Application.isPlaying)
+            {
+                vendor.gameObject.SetActive(false);
+                State = ScheduleState.AtHome;
+                travel = null;
+                yield break;
+            }
+
             if (!HasHomeRoute)
             {
                 if (!missingHomeLogged)
                 {
-                    Debug.LogWarning("[VendorSchedule] Missing home/shop entrance markers for " + building.shopID +
-                                     ". Vendor hidden at closing; assign real entrances to enable walking.");
+                    Debug.LogWarning("[VendorSchedule] Falta ruta de casona/puesto para " + (building != null ? building.shopID : "unknown") + ". Ocultando vendedor en horario nocturno.");
                     missingHomeLogged = true;
                 }
                 vendor.gameObject.SetActive(false);
                 State = ScheduleState.AtHome;
+                travel = null;
                 yield break;
             }
+
+            GridManager grid = GridManager.Instance;
+            bool canPath = false;
+            if (grid != null)
+            {
+                Vector2Int start = grid.WorldToGrid(shopEntrance.position);
+                Vector2Int end = grid.WorldToGrid(homeEntrance.position);
+                canPath = grid.IsInsideGrid(start.x, start.y) && grid.IsInsideGrid(end.x, end.y);
+            }
+
+            if (!canPath)
+            {
+                if (!missingHomeLogged)
+                {
+                    Debug.LogWarning($"[VendorSchedule] {building?.shopID}: Ruta de regreso a casona fuera de cuadrícula. Ocultando actor en casona en cierre comercial.");
+                    missingHomeLogged = true;
+                }
+                vendor.gameObject.SetActive(false);
+                State = ScheduleState.AtHome;
+                travel = null;
+                yield break;
+            }
+
             State = ScheduleState.WalkingHome;
-            // Existing vendors are children of their shop: preserve world position.
-            yield return WalkTo(homeEntrance.position);
-            vendor.gameObject.SetActive(false);
-            State = ScheduleState.AtHome;
+            bool reached = false;
+            yield return WalkTo(homeEntrance.position, success => reached = success);
+
+            if (reached)
+            {
+                vendor.gameObject.SetActive(false);
+                State = ScheduleState.AtHome;
+                RouteRetryCount = 0;
+            }
+            else
+            {
+                Debug.LogWarning($"[VendorSchedule] {building?.shopID} no pudo llegar a casa (recorrido fallido). Permaneciendo en recuperación controlada.");
+                State = ScheduleState.RouteBlockedRecovery;
+                travel = StartCoroutine(RecoverAndRetryRoute(false));
+                yield break;
+            }
+
             travel = null;
         }
 
         private IEnumerator ReturnToWork()
         {
             State = ScheduleState.Opening;
+            SetTrading(false); // CERRADO hasta que llegue físicamente al puesto
+            RouteRetryCount = 0;
+
             vendor = building != null ? building.associatedNPC : null;
-            if (vendor == null) { State = ScheduleState.Working; yield break; }
+            if (vendor == null)
+            {
+                State = ScheduleState.Working;
+                SetTrading(true);
+                travel = null;
+                yield break;
+            }
+
+            if (!Application.isPlaying)
+            {
+                vendor.gameObject.SetActive(true);
+                State = ScheduleState.Working;
+                SetTrading(true);
+                travel = null;
+                yield break;
+            }
+
             if (HasHomeRoute)
             {
+                GridManager grid = GridManager.Instance;
+                bool canPath = false;
+                if (grid != null)
+                {
+                    Vector2Int start = grid.WorldToGrid(homeEntrance.position);
+                    Vector2Int end = grid.WorldToGrid(shopEntrance.position);
+                    canPath = grid.IsInsideGrid(start.x, start.y) && grid.IsInsideGrid(end.x, end.y);
+                }
+
+                if (!canPath)
+                {
+                    if (!missingHomeLogged)
+                    {
+                        Debug.LogWarning($"[VendorSchedule] {building?.shopID}: Ruta residencial a {homeEntrance.position} fuera de cuadrícula navegable o pendiente de diseño. Operando en puesto sin simulación falsa.");
+                        missingHomeLogged = true;
+                    }
+                    vendor.gameObject.SetActive(true);
+                    State = ScheduleState.Working;
+                    SetTrading(true);
+                    travel = null;
+                    yield break;
+                }
+
                 vendor.transform.position = homeEntrance.position;
                 vendor.gameObject.SetActive(true);
                 State = ScheduleState.ReturningToWork;
-                yield return WalkTo(shopEntrance.position);
+
+                bool reached = false;
+                yield return WalkTo(shopEntrance.position, success => reached = success);
+
+                if (reached)
+                {
+                    State = ScheduleState.Working;
+                    SetTrading(true); // ¡AQUÍ Y SOLO AQUÍ SE HABILITA EL COMERCIO!
+                    RouteRetryCount = 0;
+                }
+                else
+                {
+                    Debug.LogWarning($"[VendorSchedule] {building?.shopID} no pudo llegar al puesto (recorrido fallido). Iniciando recuperación controlada sin abrir comercio.");
+                    State = ScheduleState.RouteBlockedRecovery;
+                    SetTrading(false);
+                    travel = StartCoroutine(RecoverAndRetryRoute(true));
+                    yield break;
+                }
             }
             else
             {
                 vendor.gameObject.SetActive(true);
+                State = ScheduleState.Working;
+                SetTrading(true);
             }
-            State = ScheduleState.Working;
+
             travel = null;
         }
 
-        private IEnumerator WalkTo(Vector3 worldPosition)
+        private IEnumerator RecoverAndRetryRoute(bool returningToWork)
+        {
+            const int maxRetries = 3;
+            while (RouteRetryCount < maxRetries)
+            {
+                RouteRetryCount++;
+                Debug.Log($"[VendorSchedule] {building?.shopID} reintento de ruta {RouteRetryCount}/{maxRetries} en 5 segundos...");
+                yield return new WaitForSeconds(5f);
+
+                if (WorldClockManager.Instance != null)
+                {
+                    bool stillShouldOpen = IsWithinHours(WorldClockManager.Instance.CurrentMinutesOfDay);
+                    if (stillShouldOpen != returningToWork)
+                    {
+                        travel = StartCoroutine(stillShouldOpen ? ReturnToWork() : GoHome());
+                        yield break;
+                    }
+                }
+
+                Transform target = returningToWork ? shopEntrance : homeEntrance;
+                if (target == null) yield break;
+
+                bool reached = false;
+                yield return WalkTo(target.position, success => reached = success);
+                if (reached)
+                {
+                    if (returningToWork)
+                    {
+                        State = ScheduleState.Working;
+                        SetTrading(true);
+                    }
+                    else
+                    {
+                        if (vendor != null) vendor.gameObject.SetActive(false);
+                        State = ScheduleState.AtHome;
+                    }
+                    RouteRetryCount = 0;
+                    travel = null;
+                    yield break;
+                }
+            }
+
+            Debug.LogWarning($"[VendorSchedule] {building?.shopID}: Límite de reintentos ({maxRetries}) agotado. Permaneciendo cerrado en estado seguro.");
+            State = returningToWork ? ScheduleState.RouteBlockedRecovery : ScheduleState.AtHome;
+            SetTrading(false);
+            travel = null;
+        }
+
+        private IEnumerator WalkTo(Vector3 worldPosition, System.Action<bool> onComplete = null)
         {
             GridManager grid = GridManager.Instance;
-            if (vendor == null || grid == null) yield break;
+            if (vendor == null || grid == null)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
             Vector2Int start = grid.WorldToGrid(vendor.transform.position);
             Vector2Int end = grid.WorldToGrid(worldPosition);
             List<Vector2Int> path = GridPathfinding.FindPath(start, end);
             if (path == null)
             {
-                Debug.LogWarning("[VendorSchedule] No valid pedestrian path to " + end + " for " + building.shopID);
+                Debug.LogWarning("[VendorSchedule] No valid pedestrian path to " + end + " for " + (building != null ? building.shopID : "unknown"));
+                onComplete?.Invoke(false);
                 yield break;
             }
             Animator animator = vendor.GetComponent<Animator>();
-            foreach (Vector2Int cell in path)
+            bool reachedAll = true;
+
+            for (int i = 0; i < path.Count; i++)
             {
-                if (!grid.IsWalkable(cell.x, cell.y)) yield break;
+                Vector2Int cell = path[i];
+                if (!grid.IsWalkable(cell.x, cell.y))
+                {
+                    float waitTimer = 0f;
+                    while (waitTimer < 1.0f && !grid.IsWalkable(cell.x, cell.y))
+                    {
+                        waitTimer += Time.deltaTime;
+                        yield return null;
+                    }
+
+                    if (!grid.IsWalkable(cell.x, cell.y))
+                    {
+                        Vector2Int currentGrid = grid.WorldToGrid(vendor.transform.position);
+                        List<Vector2Int> newPath = GridPathfinding.FindPath(currentGrid, end);
+                        if (newPath != null && newPath.Count > 0)
+                        {
+                            path = newPath;
+                            i = -1;
+                            continue;
+                        }
+                        reachedAll = false;
+                        break;
+                    }
+                }
+
                 Vector3 destination = grid.GridToWorld(cell);
                 float timeout = 0f;
-                while (vendor != null && Vector2.Distance(vendor.transform.position, destination) > 0.06f)
+                while (vendor != null && Vector2.Distance(vendor.transform.position, destination) > 0.08f)
                 {
-                    if (!grid.IsWalkable(cell.x, cell.y) || timeout >= 8f) yield break;
+                    if (!grid.IsWalkable(cell.x, cell.y) || timeout >= 8f)
+                    {
+                        reachedAll = false;
+                        break;
+                    }
                     Vector3 direction = (destination - vendor.transform.position).normalized;
                     if (animator != null && animator.runtimeAnimatorController != null)
                     {
@@ -187,9 +436,14 @@ namespace VillaDelChef.NPC
                     timeout += Time.deltaTime;
                     yield return null;
                 }
+
+                if (!reachedAll) break;
             }
             if (animator != null && HasFloat(animator, "Speed"))
                 animator.SetFloat("Speed", 0f);
+
+            bool reachedFinal = reachedAll && vendor != null && Vector2.Distance(vendor.transform.position, worldPosition) <= 0.35f;
+            onComplete?.Invoke(reachedFinal);
         }
 
         private static bool HasFloat(Animator animator, string name)

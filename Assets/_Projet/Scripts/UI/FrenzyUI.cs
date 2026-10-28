@@ -118,6 +118,8 @@ namespace VillaDelChef.UI
                 rt.sizeDelta = new Vector2(540f, 64f);
 
                 canvasGroup = bannerRoot.GetComponent<CanvasGroup>();
+                canvasGroup.blocksRaycasts = false;
+                canvasGroup.interactable = false;
 
                 // Fondo madera/fuego del banner
                 var bgObj = new GameObject("BannerBackground", typeof(RectTransform), typeof(Image));
@@ -130,6 +132,7 @@ namespace VillaDelChef.UI
 
                 var bgImg = bgObj.GetComponent<Image>();
                 bgImg.color = new Color(0.85f, 0.32f, 0.08f, 0.95f); // Naranja llama ardiente
+                bgImg.raycastTarget = false;
 
                 // Marco decorativo dorado interior
                 var frameObj = new GameObject("InnerFrame", typeof(RectTransform), typeof(Image));
@@ -141,6 +144,7 @@ namespace VillaDelChef.UI
                 fRt.offsetMax = new Vector2(-3f, -3f);
                 var fImg = frameObj.GetComponent<Image>();
                 fImg.color = new Color(0.24f, 0.10f, 0.04f, 0.90f);
+                fImg.raycastTarget = false;
 
                 // Texto de título
                 var txtObj = new GameObject("TitleText", typeof(RectTransform), typeof(Text));
@@ -158,6 +162,7 @@ namespace VillaDelChef.UI
                 titleText.alignment = TextAnchor.MiddleCenter;
                 titleText.text = "🔥 ¡MODO FRENESÍ! (x2 ORO — VELOCIDAD 2X) 🔥";
                 titleText.color = new Color(1.0f, 0.90f, 0.45f); // Dorado brillante
+                titleText.raycastTarget = false;
 
                 var shadow = txtObj.AddComponent<Shadow>();
                 shadow.effectColor = new Color(0.12f, 0.04f, 0.02f, 0.90f);
@@ -174,6 +179,7 @@ namespace VillaDelChef.UI
 
                 var bImg = barBgObj.GetComponent<Image>();
                 bImg.color = new Color(0.12f, 0.06f, 0.03f, 0.85f);
+                bImg.raycastTarget = false;
 
                 var barFillObj = new GameObject("ProgressBar_Fill", typeof(RectTransform), typeof(Image));
                 barFillObj.transform.SetParent(barBgObj.transform, false);
@@ -189,6 +195,7 @@ namespace VillaDelChef.UI
                 progressBarFill.fillMethod = Image.FillMethod.Horizontal;
                 progressBarFill.fillOrigin = (int)Image.OriginHorizontal.Left;
                 progressBarFill.fillAmount = 1.0f;
+                progressBarFill.raycastTarget = false;
             }
 
             // 2. Alerta central de pantalla completa (Aviso de Horda -> Llegó el Frenesí)
@@ -205,6 +212,8 @@ namespace VillaDelChef.UI
                 cRt.sizeDelta = new Vector2(720f, 210f);
 
                 centerAlertCanvasGroup = centerAlertRoot.GetComponent<CanvasGroup>();
+                centerAlertCanvasGroup.blocksRaycasts = false;
+                centerAlertCanvasGroup.interactable = false;
 
                 // Fondo decorativo de la placa central
                 var alertBgObj = new GameObject("AlertPlaque_Bg", typeof(RectTransform), typeof(Image));
@@ -217,6 +226,7 @@ namespace VillaDelChef.UI
 
                 centerAlertBg = alertBgObj.GetComponent<Image>();
                 centerAlertBg.color = new Color(0.72f, 0.12f, 0.08f, 0.95f); // Rojo alerta inicial
+                centerAlertBg.raycastTarget = false;
 
                 // Marco dorado interior
                 var innerObj = new GameObject("AlertPlaque_Inner", typeof(RectTransform), typeof(Image));
@@ -229,6 +239,7 @@ namespace VillaDelChef.UI
 
                 centerAlertInner = innerObj.GetComponent<Image>();
                 centerAlertInner.color = new Color(0.18f, 0.06f, 0.03f, 0.92f);
+                centerAlertInner.raycastTarget = false;
 
                 // Titular gigante (Headline)
                 var headObj = new GameObject("HeadlineText", typeof(RectTransform), typeof(Text));
@@ -245,6 +256,7 @@ namespace VillaDelChef.UI
                 centerAlertHeadline.fontStyle = FontStyle.Bold;
                 centerAlertHeadline.alignment = TextAnchor.MiddleCenter;
                 centerAlertHeadline.color = new Color(1.0f, 0.92f, 0.35f);
+                centerAlertHeadline.raycastTarget = false;
 
                 var headShadow = headObj.AddComponent<Shadow>();
                 headShadow.effectColor = new Color(0f, 0f, 0f, 0.95f);
@@ -265,6 +277,7 @@ namespace VillaDelChef.UI
                 centerAlertSubtitle.fontStyle = FontStyle.Bold;
                 centerAlertSubtitle.alignment = TextAnchor.MiddleCenter;
                 centerAlertSubtitle.color = new Color(1.0f, 0.80f, 0.40f);
+                centerAlertSubtitle.raycastTarget = false;
 
                 var subShadow = subObj.AddComponent<Shadow>();
                 subShadow.effectColor = new Color(0f, 0f, 0f, 0.90f);

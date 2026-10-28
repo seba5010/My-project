@@ -16,6 +16,8 @@ namespace VillaDelChef.URBAN
     {
         [Header("Variantes de Fachada")]
         public Sprite dayFacade;
+        [Tooltip("Variante matutina/amanecer (05:00 - 08:30). Opcional.")]
+        public Sprite dawnFacade;
         [Tooltip("Variante crepuscular/atardecer (18:00 - 19:30). Opcional.")]
         public Sprite sunsetFacade;
         public Sprite nightLitFacade;
@@ -44,7 +46,15 @@ namespace VillaDelChef.URBAN
 
             if (_renderer != null && _renderer.sprite != null)
             {
-                string baseName = _renderer.sprite.name.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "");
+                string baseName = _renderer.sprite.name.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "").Replace("_dawn", "");
+                if (dawnFacade == null)
+                {
+                    dawnFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Construction/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn");
+                }
                 if (sunsetFacade == null)
                 {
                     sunsetFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset")
@@ -130,12 +140,17 @@ namespace VillaDelChef.URBAN
             if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
             _lastEvaluatedHour = hour;
 
+            bool isDawn = hour >= 5.0f && hour < 8.5f;
             bool isSunset = hour >= 18.0f && hour < litHourStart;
             bool isNightWindow = NightVariantController.IsHourInRange(hour, litHourStart, 6.5f);
             bool isBeforeBedTime = forceLit || NightVariantController.IsHourInRange(hour, litHourStart, _personalizedEndHour);
 
             Sprite target;
-            if (isSunset && sunsetFacade != null)
+            if (isDawn && dawnFacade != null)
+            {
+                target = dawnFacade;
+            }
+            else if (isSunset && sunsetFacade != null)
             {
                 target = sunsetFacade;
             }

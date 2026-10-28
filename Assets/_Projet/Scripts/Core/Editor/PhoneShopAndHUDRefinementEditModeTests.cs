@@ -59,18 +59,19 @@ namespace VillaDelChef.EditorTests
             hud.questButton = questBtn;
             hud.marketButton = marketBtn;
 
-            // 1. Verify HUDController.Start deactivates market button
+            // 1. Verify HUDController.Start deactivates market and quest buttons
             var startMethod = typeof(HUDController).GetMethod("Start",
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             startMethod?.Invoke(hud, null);
             Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in HUDController.Start().");
+            Assert.IsFalse(questBtn.gameObject.activeSelf, "Quest button must be deactivated in HUDController.Start().");
 
             // 2. Verify RestaurantHUDPresentation.Configure preserves deactivation
             presentation.Configure(hud, null);
             Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must remain deactivated in RestaurantHUDPresentation.");
             Assert.IsTrue(buildBtn.gameObject.activeSelf, "Build button must be active.");
             Assert.IsTrue(invBtn.gameObject.activeSelf, "Inventory button must be active.");
-            Assert.IsTrue(questBtn.gameObject.activeSelf, "Quest button must be active.");
+            Assert.IsFalse(questBtn.gameObject.activeSelf, "Quest button must be deactivated in RestaurantHUDPresentation.");
 
             // 3. Exercise the real responsive layout path. Antes este bloque
             // buscaba métodos inexistentes y se saltaba en silencio.
@@ -82,21 +83,19 @@ namespace VillaDelChef.EditorTests
             var actionDock = hudGo.transform.Find("RestaurantActionDock") as RectTransform;
             Assert.IsNotNull(actionDock, "La presentación debe crear el dock de acciones.");
 
-            // Móvil vertical: una sola fila CONSTRUIR -> INVENTARIO -> MISIONES.
+            // Móvil vertical: una sola fila compacta CONSTRUIR -> INVENTARIO (sin TIENDA ni MISIONES).
             layoutMethod.Invoke(presentation, new object[] { 1080f, 1920f });
             Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in stacked mobile layout.");
             Assert.IsTrue(buildBtn.gameObject.activeSelf, "Build button must remain active in mobile layout.");
             Assert.IsTrue(invBtn.gameObject.activeSelf, "Inventory button must remain active in mobile layout.");
-            Assert.IsTrue(questBtn.gameObject.activeSelf, "Quest button must remain active in mobile layout.");
+            Assert.IsFalse(questBtn.gameObject.activeSelf, "Quest button must remain deactivated in mobile layout.");
             Assert.AreSame(actionDock, buildBtn.transform.parent, "Build button must live in the action dock.");
             Assert.AreSame(actionDock, invBtn.transform.parent, "Inventory button must live in the action dock.");
-            Assert.AreSame(actionDock, questBtn.transform.parent, "Quest button must live in the action dock.");
+            Assert.AreNotEqual(actionDock, questBtn.transform.parent, "Quest button must not live in the action dock.");
 
             float buildX = ((RectTransform)buildBtn.transform).anchoredPosition.x;
             float inventoryX = ((RectTransform)invBtn.transform).anchoredPosition.x;
-            float questX = ((RectTransform)questBtn.transform).anchoredPosition.x;
             Assert.Less(buildX, inventoryX, "CONSTRUIR debe quedar antes de INVENTARIO.");
-            Assert.Less(inventoryX, questX, "INVENTARIO debe quedar antes de MISIONES.");
 
             Canvas canvas = hudGo.GetComponent<Canvas>();
             float dockRight = actionDock.anchoredPosition.x + actionDock.rect.width * canvas.scaleFactor;
@@ -122,14 +121,13 @@ namespace VillaDelChef.EditorTests
                 "En pantallas angostas el dock no debe invadir la pestaña del teléfono.");
             Assert.Greater(actionDock.rect.width, 0f, "El dock debe conservar un ancho útil.");
 
-            // Escritorio: acciones verticales a la derecha, sin botón TIENDA.
+            // Escritorio: acciones verticales a la derecha, sin botón TIENDA ni MISIONES.
             layoutMethod.Invoke(presentation, new object[] { 1920f, 1080f });
             Assert.IsFalse(marketBtn.gameObject.activeSelf, "Market button must be deactivated in desktop layout.");
+            Assert.IsFalse(questBtn.gameObject.activeSelf, "Quest button must remain deactivated in desktop layout.");
             float buildY = ((RectTransform)buildBtn.transform).anchoredPosition.y;
             float inventoryY = ((RectTransform)invBtn.transform).anchoredPosition.y;
-            float questY = ((RectTransform)questBtn.transform).anchoredPosition.y;
             Assert.Greater(buildY, inventoryY, "En escritorio CONSTRUIR debe quedar arriba de INVENTARIO.");
-            Assert.Greater(inventoryY, questY, "En escritorio INVENTARIO debe quedar arriba de MISIONES.");
             Assert.LessOrEqual(actionDock.anchoredPosition.x + actionDock.rect.width * canvas.scaleFactor, 1920f - 12f,
                 "El dock de escritorio debe quedar dentro del margen derecho.");
         }

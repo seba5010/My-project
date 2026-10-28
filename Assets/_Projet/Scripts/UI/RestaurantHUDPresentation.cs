@@ -74,7 +74,10 @@ namespace VillaDelChef.UI
             ReparentButton(hud.buildModeButton, actionDock);
             if (hud.storageButton != null) ReparentButton(hud.storageButton, actionDock);
             ReparentButton(hud.inventoryButton, actionDock);
-            ReparentButton(hud.questButton, actionDock);
+            if (hud.questButton != null)
+            {
+                hud.questButton.gameObject.SetActive(false);
+            }
             if (hud.marketButton != null)
             {
                 hud.marketButton.gameObject.SetActive(false);
@@ -163,23 +166,15 @@ namespace VillaDelChef.UI
 
             // El botón 'TIENDA' en el HUD es redundante con los puestos de la villa y el smartphone
             if (hud.marketButton != null) hud.marketButton.gameObject.SetActive(false);
-            // R14: el tracker contextual y el botón MISIONES no deben competir.
-            // Con una misión visible, el tracker es el acceso y el botón se oculta;
-            // sin misión activa, MISIONES sigue disponible en el dock.
+            // El botón 'MISIONES' en el dock de acciones se desactiva permanentemente:
+            // las misiones se gestionan exclusivamente desde la app Misiones en el smartphone
+            // y mediante el widget de seguimiento flotante de la esquina superior.
+            if (hud.questButton != null) hud.questButton.gameObject.SetActive(false);
+
             var actionList = new List<Button>();
             if (hud.buildModeButton != null) actionList.Add(hud.buildModeButton);
             if (hud.storageButton != null) actionList.Add(hud.storageButton);
             if (hud.inventoryButton != null) actionList.Add(hud.inventoryButton);
-
-            QuestHUDTrackerUI tracker = QuestHUDTrackerUI.Instance;
-            if (tracker == null)
-                tracker = UnityEngine.Object.FindAnyObjectByType<QuestHUDTrackerUI>(FindObjectsInactive.Include);
-            bool trackerVisible = tracker != null && tracker.IsVisible;
-            if (hud.questButton != null)
-            {
-                hud.questButton.gameObject.SetActive(!trackerVisible);
-                if (!trackerVisible) actionList.Add(hud.questButton);
-            }
 
             Button[] actions = actionList.ToArray();
             bool isMobile = MobileTouchControlsUI.IsMobilePlatform();

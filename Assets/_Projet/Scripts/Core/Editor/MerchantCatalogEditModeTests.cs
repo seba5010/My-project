@@ -37,7 +37,7 @@ namespace VillaDelChef.EditorTests
             InvokeLifecycle(inventory, "Awake");
 
             // Mock SaveManager
-            saveManagerMock = new SaveManagerMock();
+            saveManagerMock = Track(new GameObject("VendorTest_SaveManager")).AddComponent<SaveManagerMock>();
             saveManagerMock.Initialize(new SaveData { coins = 10000, hasStartedGame = true });
 
             // Create VendorController
@@ -269,6 +269,33 @@ namespace VillaDelChef.EditorTests
             Assert.IsTrue(vendor.IsCatalogEntryPurchasable(furnitureEntry), "Mueble con precio debe ser comprable");
         }
 
+        [Test]
+        public void T15_CheckRestock_PersistsRestockedStockToSaveDataAndAdvancesTimer()
+        {
+            SetVendorSO("Vendors/vendor_elena");
+            vendor.InitializeStockIfNeeded();
+            string itemId = vendorSO.catalog[0].itemID;
+
+            // Reduce stock
+            vendor.TryPurchaseItem(vendorSO.catalog[0], 1);
+            int stockBeforeRestock = vendor.GetStock(itemId);
+
+            // Force restock time to past
+            vendor.nextRestockTimestampSeconds = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 10;
+            vendor.CheckRestock();
+
+            int stockAfterRestock = vendor.GetStock(itemId);
+            Assert.AreEqual(vendorSO.catalog[0].maxStock, stockAfterRestock, "CheckRestock debe restaurar el stock al máximo");
+            Assert.Greater(vendor.nextRestockTimestampSeconds, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds(), "nextRestockTimestampSeconds debe avanzar al futuro");
+
+            // Verify in mock save
+            var entry = saveManagerMock.CurrentSave.vendors.Find(v => v.vendorID == vendorSO.vendorID);
+            Assert.IsNotNull(entry, "El save debe contener la entrada del vendedor");
+            var itemEntry = entry.stock.Find(s => s.itemID == itemId);
+            Assert.IsNotNull(itemEntry, "El save debe contener el stock del ítem");
+            Assert.AreEqual(vendorSO.catalog[0].maxStock, itemEntry.currentStock, "El stock en SaveData debe coincidir con el restock");
+        }
+
         // VDC-DOOR-SHOP-001: Lucas and Amelia catalogs offer kitchen doors that resolve cleanly
         [Test]
         public void T15_VendorLucas_SellsKitchenDoors_AndResolvesPlaceableFurniture()
@@ -316,15 +343,16 @@ namespace VillaDelChef.EditorTests
         public void Initialize(SaveData data)
         {
             mockSaveData = data;
+            typeof(SaveManager).GetField("currentSaveData", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(this, data);
             var instanceField = typeof(SaveManager).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
             instanceField?.SetValue(null, this);
         }
 
-        public new SaveData CurrentSave => mockSaveData;
-        public new SaveData SaveData => mockSaveData;
+        public override SaveData CurrentSave => mockSaveData;
+        public override SaveData SaveData => mockSaveData;
 
         public new bool HasSaveFile() => false;
-        public new void MarkDirty() { }
+        public override void MarkDirty() { }
         public new bool SaveGame() => true;
     }
 }

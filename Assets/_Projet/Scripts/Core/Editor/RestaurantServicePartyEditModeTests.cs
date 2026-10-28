@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using VillaDelChef.Cooking;
 using VillaDelChef.Customers;
+using VillaDelChef.Economy;
 using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 
@@ -226,6 +227,57 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(TableState.Available, table.tableState, $"Limpieza ciclo {cycle}");
                 Assert.AreEqual(0, table.pendingDinerOrders.Count, $"Tickets post-limpieza ciclo {cycle}");
             }
+        }
+
+        [Test]
+        public void T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments()
+        {
+            EconomyManager economy = Track(new GameObject("OneHundredService_Economy")).AddComponent<EconomyManager>();
+            typeof(EconomyManager).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)?.Invoke(economy, null);
+            AddChairs(2);
+            int initialCoins = economy.Coins;
+            int successfulServices = 0;
+
+            for (int cycle = 0; cycle < 100; cycle++)
+            {
+                CustomerController customer = CreateCustomer($"OneHundredService_Cust_{cycle}");
+                customer.assignedTable = table;
+                customer.orderedDish = recipe;
+                customer.currentState = CustomerState.WaitingForFood;
+                table.RegisterDinerOrder(customer, recipe);
+
+                DishInstance dish = Track(new GameObject($"OneHundredService_Dish_{cycle}")).AddComponent<DishInstance>();
+                dish.recipeData = recipe;
+                dish.isCooked = true;
+
+                // Entrega
+                bool delivered = customer.ReceiveDish(dish);
+                Assert.IsTrue(delivered, $"Entrega debe ser exitosa en ciclo {cycle}");
+
+                // Cobro
+                bool paid = InvokePaymentCommit(customer);
+                Assert.IsTrue(paid, $"Pago debe ser exitoso en ciclo {cycle}");
+                bool duplicatePaid = InvokePaymentCommit(customer);
+                Assert.IsFalse(duplicatePaid, $"Pago duplicado debe ser rechazado en ciclo {cycle}");
+                economy.RecordServiceIncome(recipe.sellPrice, 0, 0, 0, customer.name);
+                successfulServices++;
+
+                // Transición a mesa sucia y limpieza completa
+                table.MarkDirty();
+                Assert.IsTrue(table.tableState == TableState.Dirty || table.needsCleaning, $"Mesa debe estar sucia tras comer en ciclo {cycle}");
+                table.StartCleaning();
+                table.FinishCleaning();
+
+                // Verificaciones post-servicio
+                Assert.AreEqual(TableState.Available, table.tableState, $"Mesa debe quedar disponible tras ciclo {cycle}");
+                Assert.IsFalse(table.isCleaningReserved, $"isCleaningReserved no debe quedar retenida en ciclo {cycle}");
+                Assert.IsFalse(table.isOrderTakingReserved, $"isOrderTakingReserved no debe quedar retenida en ciclo {cycle}");
+                Assert.AreEqual(0, table.pendingDinerOrders.Count, $"No deben quedar órdenes huérfanas en ciclo {cycle}");
+            }
+
+            Assert.AreEqual(100, successfulServices, "Deben completarse exactamente 100 servicios consecutivos");
+            Assert.AreEqual(initialCoins + (100 * recipe.sellPrice), economy.Coins, "El balance final debe reflejar exactamente 100 cobros sin duplicación");
+            typeof(EconomyManager).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, null);
         }
 
         private List<CustomerController> CreateCustomers(int count)

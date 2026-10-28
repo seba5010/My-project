@@ -63,6 +63,7 @@ namespace VillaDelChef.Workers
         private Coroutine activeTaskRoutine;
         private DishInstance currentlyReservedDish;
         private Table currentlyReservedTable;
+        private Table.DinerOrderInfo currentlyReservedDinerOrder;
         private bool kitchenControlled;
         private float nextAutonomousProductionTime;
         public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
@@ -93,15 +94,16 @@ namespace VillaDelChef.Workers
         /// </summary>
         public void ReportBlockReason(BlockReason reason, string context = "")
         {
+            bool hasChanged = _lastBlockSnapshot.reason != reason || _lastBlockSnapshot.context != context;
             currentBlockReason = reason;
             currentBlockContext = context;
-            _lastBlockSnapshot = new WorkerBlockSnapshot(reason, context);
             
             // Log solo si es crítico o cambió
-            if (reason != BlockReason.None && (reason.IsCritical() || _lastBlockSnapshot.reason != reason))
+            if (reason != BlockReason.None && (reason.IsCritical() || hasChanged))
             {
-                Debug.Log($"[WorkerController] {workerData?.workerID} bloqueado: {reason.GetDetailedText(context)}");
+                Debug.Log($"[WorkerController] {workerData?.workerID} en estado {currentState} bloqueado: {reason.GetDetailedText(context)} | Destino: {context} | Acción: Espera / Recálculo de ruta");
             }
+            _lastBlockSnapshot = new WorkerBlockSnapshot(reason, context);
         }
 
         /// <summary>
@@ -134,6 +136,24 @@ namespace VillaDelChef.Workers
             if (animator == null) animator = GetComponent<Animator>();
             VillaDelChef.Characters.CharacterContactShadow.Ensure(gameObject, characterRenderer);
             if (GetComponent<KitchenActor>() == null) gameObject.AddComponent<KitchenActor>();
+            EnsureNavigationPhysics();
+        }
+
+        private void EnsureNavigationPhysics()
+        {
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            if (rb == null) rb = gameObject.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.gravityScale = 0f;
+            rb.freezeRotation = true;
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            CircleCollider2D feet = GetComponent<CircleCollider2D>();
+            if (feet == null) feet = gameObject.AddComponent<CircleCollider2D>();
+            float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
+            feet.radius = 0.24f / scale;
+            feet.offset = new Vector2(0f, -0.16f / scale);
+            feet.isTrigger = false;
         }
 
         private void OnDisable()
@@ -153,10 +173,21 @@ namespace VillaDelChef.Workers
                 currentlyReservedDish.isReserved = false;
                 currentlyReservedDish = null;
             }
+            if (currentlyReservedDinerOrder != null)
+            {
+                currentlyReservedDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
+            }
             if (currentlyReservedTable != null)
             {
                 currentlyReservedTable.isCleaningReserved = false;
+                currentlyReservedTable.isOrderTakingReserved = false;
                 currentlyReservedTable = null;
+            }
+            var kitchenActor = GetComponent<KitchenActor>();
+            if (kitchenActor != null && kitchenActor.IsBusy)
+            {
+                kitchenActor.CancelTask();
             }
             if (carryingDish != null)
             {
@@ -307,6 +338,7 @@ namespace VillaDelChef.Workers
                             if (matchingDiner != null)
                             {
                                 matchingDiner.isDeliveryReserved = true;
+                                currentlyReservedDinerOrder = matchingDiner;
                             }
                             if (activeTaskRoutine != null) StopCoroutine(activeTaskRoutine);
                             activeTaskRoutine = StartCoroutine(DeliveryTaskRoutine(waitingTable, matchingDish, matchingDiner));
@@ -911,6 +943,7 @@ namespace VillaDelChef.Workers
                 if (targetDish != null) targetDish.isReserved = false;
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
+                currentlyReservedDinerOrder = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -925,6 +958,7 @@ namespace VillaDelChef.Workers
                 if (targetDish != null) targetDish.isReserved = false;
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
                 currentlyReservedDish = null;
+                currentlyReservedDinerOrder = null;
                 currentState = WorkerState.Idle;
                 activeTaskRoutine = null;
                 yield break;
@@ -947,6 +981,7 @@ namespace VillaDelChef.Workers
             if (!IsDeliveryOrderStillValid(targetTable, targetDinerOrder))
             {
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 if (!TryPreserveCarriedDish())
                     yield return StartCoroutine(ReturnDishRoutine());
                 else
@@ -963,6 +998,7 @@ namespace VillaDelChef.Workers
             {
                 Debug.LogWarning($"[WorkerController] No pudo alcanzar la mesa en {targetTable.gridPosition}. Devolviendo plato al mostrador.");
                 if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 yield return StartCoroutine(ReturnDishRoutine());
                 yield break;
             }
@@ -1003,6 +1039,8 @@ namespace VillaDelChef.Workers
                     if (matchingDinerOrder != null)
                     {
                         targetTable.FulfillDinerOrder(matchingDinerOrder, carryingDish);
+                        if (currentlyReservedDinerOrder == matchingDinerOrder)
+                            currentlyReservedDinerOrder = null;
                     }
 
                     if (animator != null && animator.enabled)
@@ -1020,6 +1058,7 @@ namespace VillaDelChef.Workers
                 // Customer despawned, table empty, wrong order, or rejected:
                 // Safely return to counter / wait for counter space
                 if (matchingDinerOrder != null) matchingDinerOrder.isDeliveryReserved = false;
+                currentlyReservedDinerOrder = null;
                 Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido. Liberando reserva y conservando el plato preparado.");
                 if (!TryPreserveCarriedDish())
                     yield return StartCoroutine(ReturnDishRoutine());
@@ -1224,11 +1263,22 @@ namespace VillaDelChef.Workers
 
         private IEnumerator WalkToRoutine(Vector2Int targetGrid, System.Action<bool> onComplete)
         {
+            if (GridManager.Instance == null)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
+
+            EnsureNavigationPhysics();
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            if (rb != null) rb.simulated = true;
+
             const int maxReplans = 3;
             for (int replan = 0; replan <= maxReplans; replan++)
             {
                 if (GridManager.Instance == null)
                 {
+                    ReleaseReservations();
                     onComplete?.Invoke(false);
                     yield break;
                 }
@@ -1238,6 +1288,8 @@ namespace VillaDelChef.Workers
                 if (path == null)
                 {
                     Debug.LogWarning($"[WorkerController] No se encontró ruta transitable desde {startGrid} hasta {targetGrid}. Tarea cancelada sin teletransporte.");
+                    ReportBlockReason(BlockReason.PathBlocked, targetGrid.ToString());
+                    ReleaseReservations();
                     onComplete?.Invoke(false);
                     yield break;
                 }
@@ -1258,7 +1310,10 @@ namespace VillaDelChef.Workers
                     }
 
                     Vector3 targetWorld = GridManager.Instance.GridToWorld(step);
-                    while (Vector3.Distance(transform.position, targetWorld) > 0.05f)
+                    float stalledFor = 0f;
+                    Vector2 prevPos = rb != null ? rb.position : (Vector2)transform.position;
+
+                    while ((rb != null ? Vector2.Distance(rb.position, targetWorld) : Vector3.Distance(transform.position, targetWorld)) > 0.08f)
                     {
                         if (!GridManager.Instance.IsWalkable(step.x, step.y))
                         {
@@ -1266,9 +1321,34 @@ namespace VillaDelChef.Workers
                             break;
                         }
 
-                        Vector3 moveDir = (targetWorld - transform.position).normalized;
+                        Vector2 currentPos = rb != null ? rb.position : (Vector2)transform.position;
+                        Vector3 moveDir = ((Vector3)targetWorld - (Vector3)currentPos).normalized;
                         float actualSpeed = moveSpeed * VillaDelChef.Managers.FrenzyManager.WorkerSpeedMultiplier;
-                        transform.position = Vector3.MoveTowards(transform.position, targetWorld, actualSpeed * Time.deltaTime);
+
+                        if (rb != null)
+                        {
+                            Vector2 next = Vector2.MoveTowards(rb.position, targetWorld, actualSpeed * Time.fixedDeltaTime);
+                            rb.MovePosition(next);
+                            yield return new WaitForFixedUpdate();
+
+                            if (Vector2.Distance(prevPos, rb.position) < 0.003f)
+                                stalledFor += Time.fixedDeltaTime;
+                            else
+                                stalledFor = 0f;
+                            prevPos = rb.position;
+
+                            if (stalledFor >= 0.8f)
+                            {
+                                ReportBlockReason(BlockReason.PathBlocked, $"Obstáculo en casilla {step}");
+                                layoutChanged = true;
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            transform.position = Vector3.MoveTowards(transform.position, targetWorld, actualSpeed * Time.deltaTime);
+                            yield return null;
+                        }
 
                         if (animator != null && animator.enabled)
                         {
@@ -1289,7 +1369,6 @@ namespace VillaDelChef.Workers
                         {
                             characterRenderer.flipX = (targetWorld.x - transform.position.x) < 0;
                         }
-                        yield return null;
                     }
 
                     if (layoutChanged) break;
@@ -1305,9 +1384,14 @@ namespace VillaDelChef.Workers
                     onComplete?.Invoke(true);
                     yield break;
                 }
+
+                // Espera temporal para que obstáculos dinámicos (clientes/ayudantes) despejen el paso
+                yield return new WaitForSeconds(0.3f);
             }
 
-            Debug.LogWarning($"[WorkerController] El layout cambió repetidamente durante la ruta a {targetGrid}; tarea cancelada sin atravesar obstáculos.");
+            Debug.LogWarning($"[WorkerController] Ruta bloqueada permanentemente hasta {targetGrid}; tarea cancelada de forma segura sin teletransporte.");
+            ReportBlockReason(BlockReason.PathBlocked, targetGrid.ToString());
+            ReleaseReservations();
             onComplete?.Invoke(false);
         }
     }

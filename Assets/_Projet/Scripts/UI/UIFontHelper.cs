@@ -61,6 +61,7 @@ namespace VillaDelChef.UI
             if (fontSize > 0) text.fontSize = fontSize;
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
+            text.raycastTarget = false;
 
             if (addShadow)
             {
@@ -86,6 +87,7 @@ namespace VillaDelChef.UI
             if (fontSize > 0) text.fontSize = fontSize;
             if (color.HasValue) text.color = color.Value;
             text.fontStyle = FontStyle.Normal;
+            text.raycastTarget = false;
 
             if (addShadow)
             {
@@ -126,27 +128,50 @@ namespace VillaDelChef.UI
         }
 
         /// <summary>
-        /// Configura un botón con feedback táctil (JuicyButton), transiciones cromáticas suaves
-        /// y desactiva el raycastTarget en elementos hijos para evitar el bloqueo accidental de clics.
+        /// Configura un botón con feedback táctil (JuicyButton), transiciones cromáticas suaves,
+        /// asegura su targetGraphic y desactiva el raycastTarget en elementos hijos para evitar el bloqueo accidental de clics.
         /// </summary>
         public static void SetupButton(Button button, float hoverScale = 1.05f, float pressScale = 0.95f, bool playSound = true)
         {
             if (button == null) return;
 
+            // Asegurar que el botón tenga asignado su targetGraphic y sea el único receptor de raycasts
+            if (button.targetGraphic == null)
+            {
+                button.targetGraphic = button.GetComponent<Graphic>() ?? button.GetComponentInChildren<Graphic>(true);
+            }
+            if (button.targetGraphic != null)
+            {
+                button.targetGraphic.raycastTarget = true;
+            }
+
+            button.interactable = true;
             ApplyButtonColors(button);
 
             JuicyButton jb = button.GetComponent<JuicyButton>();
             if (jb == null) jb = button.gameObject.AddComponent<JuicyButton>();
             jb.Configure(hoverScale, pressScale, playSound);
 
-            // Desactivar raycastTarget en textos e imágenes hijas para que no intercepten el clic del botón
+            // Desactivar raycastTarget en todos los textos e imágenes hijas para que NINGÚN hijo intercepte el clic del botón
             Graphic mainGraphic = button.targetGraphic;
             foreach (var g in button.GetComponentsInChildren<Graphic>(true))
             {
-                if (g != mainGraphic && g.transform != button.transform)
+                if (g != mainGraphic)
                 {
                     g.raycastTarget = false;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Sanea y asegura la interactividad de todos los botones dentro de una jerarquía de UI.
+        /// </summary>
+        public static void SanitizeButtonHierarchy(Transform root)
+        {
+            if (root == null) return;
+            foreach (Button b in root.GetComponentsInChildren<Button>(true))
+            {
+                SetupButton(b);
             }
         }
     }

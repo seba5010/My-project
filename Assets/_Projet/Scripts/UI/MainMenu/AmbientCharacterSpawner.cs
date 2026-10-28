@@ -15,6 +15,8 @@ namespace VillaDelChef.UI.MainMenu
     public class AmbientCharacterSpawner : MonoBehaviour
     {
         [Header("Spawn Settings")]
+        [Tooltip("Directiva expresa del usuario: los NPC no deben aparecer en la vista del menú.")]
+        public bool enableAmbientSpawning = false;
         [Range(3, 5)] public int initialAmbientCharacters = 4;
         [Range(3, 6)] public int maxAmbientCharacters = 5;
         public float spawnIntervalMin = 6.0f;
@@ -65,6 +67,13 @@ namespace VillaDelChef.UI.MainMenu
 
         private void Start()
         {
+            if (!enableAmbientSpawning)
+            {
+                // Directiva expresa del usuario: los NPC no deben aparecer en la vista del menú.
+                if (ambientContainer != null) ambientContainer.gameObject.SetActive(false);
+                return;
+            }
+
             InitializeSpawner();
             SpawnInitialCharactersImmediately();
 

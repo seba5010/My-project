@@ -557,6 +557,118 @@ namespace VillaDelChef.EditorTests
             }
         }
 
+        [Test]
+        public void WindowLightController_SwapsAcrossAllFourPhases()
+        {
+            GameObject windowGO = new GameObject("Test_Window_4Phases", typeof(SpriteRenderer));
+            try
+            {
+                var sr = windowGO.GetComponent<SpriteRenderer>();
+                Sprite daySp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite dawnSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite sunsetSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite litSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+
+                sr.sprite = daySp;
+                var controller = windowGO.AddComponent<WindowLightController>();
+                controller.dayFacade = daySp;
+                controller.dawnFacade = dawnSp;
+                controller.sunsetFacade = sunsetSp;
+                controller.nightLitFacade = litSp;
+                controller.forceLit = true;
+
+                // 1. Mañana (06:30)
+                controller.UpdateFacadeState(6.5f);
+                Assert.AreEqual(dawnSp, sr.sprite, "A las 06:30 debe mostrar dawnFacade.");
+
+                // 2. Día pleno (12:00)
+                controller.UpdateFacadeState(12.0f);
+                Assert.AreEqual(daySp, sr.sprite, "A las 12:00 debe mostrar dayFacade.");
+
+                // 3. Tarde / Atardecer (18:30)
+                controller.UpdateFacadeState(18.5f);
+                Assert.AreEqual(sunsetSp, sr.sprite, "A las 18:30 debe mostrar sunsetFacade.");
+
+                // 4. Noche (21:00)
+                controller.UpdateFacadeState(21.0f);
+                Assert.AreEqual(litSp, sr.sprite, "A las 21:00 debe mostrar nightLitFacade.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(windowGO);
+            }
+        }
+
+        [Test]
+        public void NightVariantController_SwapsAcrossAllFourPhases()
+        {
+            GameObject go = new GameObject("Test_Wall_4Phases", typeof(SpriteRenderer));
+            try
+            {
+                var sr = go.GetComponent<SpriteRenderer>();
+                Sprite daySp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite dawnSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite sunsetSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+                Sprite nightSp = Sprite.Create(new Texture2D(2, 2), new Rect(0, 0, 2, 2), Vector2.zero);
+
+                sr.sprite = daySp;
+                var controller = go.AddComponent<NightVariantController>();
+                controller.daySprite = daySp;
+                controller.dawnSprite = dawnSp;
+                controller.sunsetSprite = sunsetSp;
+                controller.nightSprite = nightSp;
+
+                // 1. Mañana (06:30)
+                controller.UpdateVisuals(6.5f);
+                Assert.AreEqual(dawnSp, sr.sprite, "A las 06:30 el muro debe mostrar dawnSprite.");
+
+                // 2. Día pleno (12:00)
+                controller.UpdateVisuals(12.0f);
+                Assert.AreEqual(daySp, sr.sprite, "A las 12:00 el muro debe mostrar daySprite.");
+
+                // 3. Tarde / Atardecer (18:30)
+                controller.UpdateVisuals(18.5f);
+                Assert.AreEqual(sunsetSp, sr.sprite, "A las 18:30 el muro debe mostrar sunsetSprite.");
+
+                // 4. Noche (21:00)
+                controller.UpdateVisuals(21.0f);
+                Assert.AreEqual(nightSp, sr.sprite, "A las 21:00 el muro debe mostrar nightSprite.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void ArchitectureAssets_HaveAllRequiredTimeVariants()
+        {
+            // Verificación de existencia de variantes en Resources
+            Sprite wallDawn = Resources.Load<Sprite>("Construction/wall_wood_rustic_dawn");
+            Sprite wallSunset = Resources.Load<Sprite>("Construction/wall_wood_rustic_sunset");
+            Sprite wallNight = Resources.Load<Sprite>("Construction/wall_wood_rustic_night");
+
+            Assert.IsNotNull(wallDawn, "wall_wood_rustic_dawn debe existir en Resources/Construction.");
+            Assert.IsNotNull(wallSunset, "wall_wood_rustic_sunset debe existir en Resources/Construction.");
+            Assert.IsNotNull(wallNight, "wall_wood_rustic_night debe existir en Resources/Construction.");
+
+            Sprite doorDawn = Resources.Load<Sprite>("Decorations/door_restaurant_double_dawn");
+            Sprite doorSunset = Resources.Load<Sprite>("Decorations/door_restaurant_double_sunset");
+            Sprite doorNight = Resources.Load<Sprite>("Decorations/door_restaurant_double_night");
+
+            Assert.IsNotNull(doorDawn, "door_restaurant_double_dawn debe existir en Resources/Decorations.");
+            Assert.IsNotNull(doorSunset, "door_restaurant_double_sunset debe existir en Resources/Decorations.");
+            Assert.IsNotNull(doorNight, "door_restaurant_double_night debe existir en Resources/Decorations.");
+
+            Sprite facadeDawn = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_dawn");
+            Sprite facadeSunset = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_sunset");
+            Sprite facadeLit = Resources.Load<Sprite>("Exterior/facade_hotel_terral_left_night_lit");
+
+            Assert.IsNotNull(facadeDawn, "facade_hotel_terral_left_dawn debe existir en Resources/Exterior.");
+            Assert.IsNotNull(facadeSunset, "facade_hotel_terral_left_sunset debe existir en Resources/Exterior.");
+            Assert.IsNotNull(facadeLit, "facade_hotel_terral_left_night_lit debe existir en Resources/Exterior.");
+        }
+
         [MenuItem("Tools/Villa del Chef/QA/Run Day Night Lighting Tests Batch", priority = 28)]
         public static void RunDayNightLightingTestsBatch()
         {
@@ -592,7 +704,10 @@ namespace VillaDelChef.EditorTests
                 suite.ProtectedGameplayRenderer_ProtectsRestaurantWindows_FromBlackout,
                 suite.RestaurantWindows_HaveCanonicalNightLitAndUnlitVariants,
                 suite.RusticGlassWindows_HaveAllFourPhases,
-                suite.WindowLightController_SwapsToWarmLitAtNight_AndDayAtNoon
+                suite.WindowLightController_SwapsToWarmLitAtNight_AndDayAtNoon,
+                suite.WindowLightController_SwapsAcrossAllFourPhases,
+                suite.NightVariantController_SwapsAcrossAllFourPhases,
+                suite.ArchitectureAssets_HaveAllRequiredTimeVariants
             };
 
             for (int i = 0; i < tests.Length; i++)

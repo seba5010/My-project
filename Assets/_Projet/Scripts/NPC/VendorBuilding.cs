@@ -33,7 +33,7 @@ namespace VillaDelChef.NPC
         public GameObject floatingSign;
         public TextMesh signTextMesh;
 
-        public string InteractionPrompt => IsTradingOpen ? $"🏪 {shopName}\n[Tocar para Comprar]" : $"🏪 {shopName}\n[Cerrado por horario]";
+        public string InteractionPrompt => IsTradingOpen ? $"🏪 {shopName}\n[Tocar para Entrar]" : $"🏪 {shopName}\n[Cerrado por horario]";
         public bool IsLevelUnlocked => VillaDelChef.Progression.ProgressionManager.Instance == null ||
             VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel >= unlockLevelRequirement;
         public bool IsTradingOpen => GetComponent<VendorScheduleController>() == null ||
@@ -120,6 +120,19 @@ namespace VillaDelChef.NPC
                 return;
             }
 
+            // Permite ingresar a la tienda interior en 04_ShopInterior
+            EnterShopInterior();
+        }
+
+        public void EnterShopInterior()
+        {
+            string npcId = associatedNPC?.npcData?.npcID ?? (npcData != null ? npcData.npcID : "npc_elena");
+            Vector3 exteriorPos = transform.position + new Vector3(0f, -1.2f, 0f);
+            ShopTransitionManager.EnterShop(shopID, shopName, npcId, exteriorPos);
+        }
+
+        public void OpenQuickTrade()
+        {
             if (associatedNPC != null && associatedNPC.npcData != null)
             {
                 associatedNPC.OpenVendorInterface();
@@ -168,11 +181,23 @@ namespace VillaDelChef.NPC
             Bounds visualBounds = stallRenderer != null && stallRenderer.sprite != null
                 ? stallRenderer.sprite.bounds
                 : new Bounds(Vector3.zero, new Vector3(sizeX, sizeY, 0f));
-            float colliderWidth = Mathf.Min(sizeX * 0.78f, visualBounds.size.x * 0.82f);
-            float colliderHeight = Mathf.Min(0.72f, visualBounds.size.y * 0.22f);
-            col.size = new Vector2(Mathf.Max(0.8f, colliderWidth), Mathf.Max(0.35f, colliderHeight));
-            col.offset = new Vector2(visualBounds.center.x,
-                visualBounds.min.y + col.size.y * 0.5f + 0.06f);
+
+            if (visualBounds.size.y >= 3.0f)
+            {
+                // Edificio / local comercial completo: el colisionador cubre la fachada sólida
+                // para impedir que el jugador o NPCs atraviesen la estructura física.
+                col.size = new Vector2(visualBounds.size.x, visualBounds.size.y);
+                col.offset = new Vector2(visualBounds.center.x, visualBounds.center.y);
+            }
+            else
+            {
+                // Puesto de feria o carrito bajo: colisionador en la base del mostrador
+                float colliderWidth = Mathf.Min(sizeX * 0.78f, visualBounds.size.x * 0.82f);
+                float colliderHeight = Mathf.Min(0.72f, visualBounds.size.y * 0.22f);
+                col.size = new Vector2(Mathf.Max(0.8f, colliderWidth), Mathf.Max(0.35f, colliderHeight));
+                col.offset = new Vector2(visualBounds.center.x,
+                    visualBounds.min.y + col.size.y * 0.5f + 0.06f);
+            }
 
             // Register occupancy in GridManager using a static GridObject so furniture cannot be placed on top and footprint unregisters cleanly
             GridObject gridObj = GetComponent<GridObject>();

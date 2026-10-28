@@ -38,6 +38,7 @@ namespace VillaDelChef.Managers
         private float periodicTimer = 0f;
 
         public static bool IsFrenzyActive => Instance != null && Instance.isFrenzyActive;
+        public static bool CanTriggerFrenzy => RestaurantOperatingManager.Instance != null && RestaurantOperatingManager.Instance.IsOpen;
         public static float CookingSpeedMultiplier => (Instance != null && Instance.isFrenzyActive) ? Instance.cookingSpeedMultiplier : 1.0f;
         public static float WorkerSpeedMultiplier => (Instance != null && Instance.isFrenzyActive) ? Instance.workerSpeedMultiplier : 1.0f;
         public static float CustomerSpawnIntervalMultiplier => (Instance != null && Instance.isFrenzyActive) ? Instance.customerSpawnIntervalMultiplier : 1.0f;
@@ -62,22 +63,40 @@ namespace VillaDelChef.Managers
         private void Start()
         {
             GameEvents.OnCustomerServed += HandleCustomerServed;
+            if (RestaurantOperatingManager.Instance != null)
+            {
+                RestaurantOperatingManager.Instance.OnOperatingStateChanged += HandleOperatingStateChanged;
+            }
         }
 
         private void OnDestroy()
         {
             GameEvents.OnCustomerServed -= HandleCustomerServed;
+            if (RestaurantOperatingManager.Instance != null)
+            {
+                RestaurantOperatingManager.Instance.OnOperatingStateChanged -= HandleOperatingStateChanged;
+            }
+        }
+
+        private void HandleOperatingStateChanged(bool isOpen)
+        {
+            if (!isOpen)
+            {
+                if (isFrenzyActive) EndFrenzy();
+                currentFervor = 0f;
+                periodicTimer = 0f;
+            }
         }
 
         private void Update()
         {
-            // Solo avanzar temporizadores si el restaurante está operando.
-            // Si el local se cierra con el frenesí activo, hay que terminarlo antes de
-            // salir: de lo contrario el timer queda congelado y el banner nunca se oculta.
-            bool isOpen = RestaurantOperatingManager.Instance == null || RestaurantOperatingManager.Instance.IsOpen;
-            if (!isOpen)
+            // Solo avanzar temporizadores si el restaurante está estrictamente abierto.
+            // Si el local se cierra con el frenesí activo, se finaliza inmediatamente.
+            if (!CanTriggerFrenzy)
             {
                 if (isFrenzyActive) EndFrenzy();
+                currentFervor = 0f;
+                periodicTimer = 0f;
                 return;
             }
 
@@ -102,7 +121,7 @@ namespace VillaDelChef.Managers
 
         private void HandleCustomerServed(object customer, bool satisfied)
         {
-            if (satisfied && !isFrenzyActive)
+            if (satisfied && !isFrenzyActive && CanTriggerFrenzy)
             {
                 AddFervor(fervorPerCustomerServed);
             }
@@ -110,7 +129,7 @@ namespace VillaDelChef.Managers
 
         public void AddFervor(float amount)
         {
-            if (isFrenzyActive) return;
+            if (isFrenzyActive || !CanTriggerFrenzy) return;
 
             currentFervor += amount;
             if (currentFervor >= maxFervor)
@@ -122,6 +141,13 @@ namespace VillaDelChef.Managers
 
         public void TriggerFrenzy(float duration = 35f)
         {
+            if (!CanTriggerFrenzy)
+            {
+                Debug.LogWarning("[FrenzyManager] No se puede activar el Modo Frenesí: El restaurante debe estar ABIERTO.");
+                VillaDelChef.UI.FloatingTextManager.Instance?.Show("¡El restaurante debe estar ABIERTO para el Modo Frenesí!", Vector3.zero, new Color(1.0f, 0.85f, 0.25f));
+                return;
+            }
+
             isFrenzyActive = true;
             currentDuration = duration;
             frenzyTimer = duration;

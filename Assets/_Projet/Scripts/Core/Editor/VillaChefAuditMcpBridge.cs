@@ -266,6 +266,10 @@ namespace VillaDelChef.EditorTools
                     WriteResponse(CreateResponse(request.id, action, true, "Modo construccion alternado."));
                     break;
                 case "trigger_frenzy":
+                    if (Managers.RestaurantOperatingManager.Instance != null && !Managers.RestaurantOperatingManager.Instance.IsOpen)
+                    {
+                        Managers.RestaurantOperatingManager.Instance.OpenRestaurant();
+                    }
                     Require<FrenzyManager>().TriggerFrenzy(request.value > 0f ? request.value : 30f);
                     WriteResponse(CreateResponse(request.id, action, true, "Frenesi activado."));
                     break;

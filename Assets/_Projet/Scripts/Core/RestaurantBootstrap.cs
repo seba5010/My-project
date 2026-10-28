@@ -46,6 +46,65 @@ namespace VillaDelChef.Core
             EnsureCampaignSystem();
             CreateDefaultDataAndObjects();
             EnsurePlayerAvatarAndHelper();
+            SanitizeAllButtons();
+        }
+
+        /// <summary>
+        /// Sanea y asegura la interactividad y listeners de todos los botones de la interfaz del restaurante.
+        /// Garantiza que targetGraphic esté asignado con raycastTarget = true, que los textos hijos
+        /// tengan raycastTarget = false, y que los botones de cierre tengan sus listeners funcionales.
+        /// </summary>
+        public static void SanitizeAllButtons()
+        {
+            Button[] buttons = Object.FindObjectsByType<Button>(FindObjectsInactive.Include);
+            foreach (Button b in buttons)
+            {
+                if (b == null) continue;
+
+                // 1. Asegurar targetGraphic y raycastTarget
+                if (b.targetGraphic == null)
+                {
+                    b.targetGraphic = b.GetComponent<Graphic>() ?? b.GetComponentInChildren<Graphic>(true);
+                }
+                if (b.targetGraphic != null)
+                {
+                    b.targetGraphic.raycastTarget = true;
+                }
+                b.interactable = true;
+
+                // 2. Apagar raycasts en textos e iconos hijos que interceptan clics
+                Graphic mainGraphic = b.targetGraphic;
+                foreach (Graphic g in b.GetComponentsInChildren<Graphic>(true))
+                {
+                    if (g != mainGraphic)
+                    {
+                        g.raycastTarget = false;
+                    }
+                }
+
+                // 3. Si es un botón de cerrar (CloseBtn) sin listeners, asegurar listener de cierre en su panel contenedor
+                if (b.name == "CloseBtn")
+                {
+                    Transform modalParent = b.transform.parent;
+                    while (modalParent != null && !modalParent.name.EndsWith("Modal") && !modalParent.name.EndsWith("Panel") && !modalParent.name.EndsWith("Root"))
+                    {
+                        modalParent = modalParent.parent;
+                    }
+                    if (modalParent != null && modalParent.gameObject != null)
+                    {
+                        GameObject targetToClose = modalParent.gameObject;
+                        b.onClick.AddListener(() => targetToClose.SetActive(false));
+                    }
+                }
+            }
+
+            // Desactivar raycastTarget en el fondo TopBar para no bloquear botones
+            GameObject topBar = GameObject.Find("TopBar");
+            if (topBar != null)
+            {
+                Image tbImg = topBar.GetComponent<Image>();
+                if (tbImg != null) tbImg.raycastTarget = false;
+            }
         }
 
         /// <summary>
@@ -202,6 +261,10 @@ namespace VillaDelChef.Core
             {
                 var qmObj = new GameObject("QuestManager");
                 qmObj.AddComponent<QuestManager>();
+            }
+            if (UnityEngine.EventSystems.EventSystem.current == null && FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
+            {
+                new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.EventSystems.StandaloneInputModule));
             }
             if (FindAnyObjectByType<TouchInputManager>() == null)
             {
@@ -524,6 +587,12 @@ namespace VillaDelChef.Core
             if (playerController == null)
             {
                 playerController = playerObj.AddComponent<Characters.PlayerController>();
+            }
+
+            if (VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition)
+            {
+                playerObj.transform.position = VillaDelChef.NPC.ShopTransitionManager.ReturnPosition;
+                VillaDelChef.NPC.ShopTransitionManager.HasReturnPosition = false;
             }
 
             if (CameraController2D.Instance != null)
@@ -928,10 +997,10 @@ namespace VillaDelChef.Core
             SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(10, 12), tableSprite, chairSprite);
             SpawnTableWithChairs(tableSO, chairSO, new Vector2Int(18, 12), tableSprite, chairSprite);
 
-            // Exterior Garden Area: 3 Crop Plots in garden
-            SpawnCropPlot(plotSO, new Vector2Int(8, 17), cropPlotSprite, initialPlotCrop1);
-            SpawnCropPlot(plotSO, new Vector2Int(10, 17), cropPlotSprite, initialPlotCrop2);
-            SpawnCropPlot(plotSO, new Vector2Int(18, 17), cropPlotSprite, null);
+            // Exterior Garden Area: 3 Crop Plots in West Garden (Huerto)
+            SpawnCropPlot(plotSO, new Vector2Int(1, 10), cropPlotSprite, initialPlotCrop1);
+            SpawnCropPlot(plotSO, new Vector2Int(3, 10), cropPlotSprite, initialPlotCrop2);
+            SpawnCropPlot(plotSO, new Vector2Int(5, 10), cropPlotSprite, null);
 
             // Physical Specialist Vendor Buildings in garden exterior / market boulevard (y = 20)
             SpawnSpecialistVendorBuildings(shopStallSprite);
@@ -1808,13 +1877,13 @@ namespace VillaDelChef.Core
 
             var shops = new[]
             {
-                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(2, 20), visualLift = 1.5f, minLevel = 2 },
-                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(9, 20), visualLift = 1.5f, minLevel = 1 },
-                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(16, 20), visualLift = 1.5f, minLevel = 1 },
-                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(23, 20), visualLift = 1.5f, minLevel = 1 },
-                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(4, 22), visualLift = 4.5f, minLevel = 3 },
-                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(13, 22), visualLift = 4.5f, minLevel = 2 },
-                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(22, 22), visualLift = 4.5f, minLevel = 2 }
+                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(2, 20), visualLift = 8.5f, minLevel = 2 },
+                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(6, 20), visualLift = 8.5f, minLevel = 1 },
+                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(10, 20), visualLift = 8.5f, minLevel = 1 },
+                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(16, 20), visualLift = 8.5f, minLevel = 1 },
+                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(20, 20), visualLift = 8.5f, minLevel = 3 },
+                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(24, 20), visualLift = 8.5f, minLevel = 2 },
+                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(28, 20), visualLift = 8.5f, minLevel = 2 }
             };
 
             foreach (var s in shops)

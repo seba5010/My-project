@@ -58,7 +58,7 @@ namespace VillaDelChef.Core.Editor.Tests
         {
             return new VillageMessage
             {
-                messageId = $"msg_test_{System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()}_{UnityEngine.Random.Range(1000, 9999)}",
+                messageId = $"msg_test_{System.Guid.NewGuid():N}",
                 senderFictionalName = senderName,
                 senderRole = role,
                 text = text,

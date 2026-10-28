@@ -19,7 +19,19 @@ namespace VillaDelChef.Managers
 
     public class TutorialManager : MonoBehaviour
     {
-        public static TutorialManager Instance { get; private set; }
+        private static TutorialManager _instance;
+        public static TutorialManager Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = UnityEngine.Object.FindAnyObjectByType<TutorialManager>(FindObjectsInactive.Include);
+                }
+                return _instance;
+            }
+            private set => _instance = value;
+        }
 
         public TutorialStep currentStep = TutorialStep.HarvestFirstCrop;
         public bool isTutorialActive = true;
@@ -29,16 +41,15 @@ namespace VillaDelChef.Managers
 
         private void Awake()
         {
-            if (Instance == null)
+            if (_instance == null)
             {
-                Instance = this;
+                _instance = this;
             }
-            else
+            else if (_instance != this)
             {
                 Destroy(gameObject);
                 return;
             }
-
         }
 
         private void Start()
@@ -119,7 +130,8 @@ namespace VillaDelChef.Managers
 
         public void AdvanceStep(TutorialStep nextStep)
         {
-            if (!isTutorialActive || nextStep <= currentStep) return;
+            if (nextStep <= currentStep) return;
+            isTutorialActive = true;
             currentStep = nextStep;
             SaveProgress();
 
@@ -135,15 +147,20 @@ namespace VillaDelChef.Managers
 
         public void NextStepFromButton()
         {
+            if (!isTutorialActive) isTutorialActive = true;
             if (currentStep < TutorialStep.Completed)
             {
                 AdvanceStep(currentStep + 1);
+            }
+            else
+            {
+                CompleteTutorial();
             }
         }
 
         public void SkipTutorial()
         {
-            AdvanceStep(TutorialStep.Completed);
+            CompleteTutorial();
         }
 
         public void TriggerCurrentStepMessage()
