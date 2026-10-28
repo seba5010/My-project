@@ -150,6 +150,23 @@ namespace VillaDelChef.Save
             UnregisterEventHooks();
         }
 
+        private void OnDestroy()
+        {
+            // Evitar referencias residuales al cerrar escenas o detener PlayMode.
+            // No guardar desde OnDestroy: la ruta de cierre ya llama SaveGame en
+            // OnApplicationQuit y los tests usan rutas de guardado aisladas.
+            UnregisterEventHooks();
+            if (_instance != this) return;
+            if (autosaveCoroutine != null)
+            {
+                StopCoroutine(autosaveCoroutine);
+                autosaveCoroutine = null;
+            }
+            OnSaveGame = null;
+            OnLoadGame = null;
+            _instance = null;
+        }
+
         private void RegisterEventHooks()
         {
             GameEvents.OnCoinsChanged += OnPersistentChange;

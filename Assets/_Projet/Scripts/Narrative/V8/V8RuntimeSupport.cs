@@ -90,7 +90,13 @@ namespace VillaDelChef.Narrative.V8
 
         public static Sprite GetPortrait(string id)
         {
-            CharacterSO character = GetCharacter(id);
+            string normalized = NormalizeId(id);
+            if (string.IsNullOrEmpty(normalized)) return null;
+            // Retratos aprobados del elenco y de comerciantes, incluidos en Resources
+            // para que funcionen en Android (AssetDatabase no existe en runtime).
+            Sprite portrait = Resources.Load<Sprite>("NarrativeV8/Portraits/" + normalized);
+            if (portrait != null) return portrait;
+            CharacterSO character = GetCharacter(normalized);
             return character != null ? character.GetPreviewSprite(CharacterOutfit.Normal, false) : null;
         }
 

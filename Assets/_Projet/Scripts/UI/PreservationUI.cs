@@ -102,7 +102,7 @@ namespace VillaDelChef.UI
 
                 case PreservationTab.Congelador:
                     titleText.text = "❄️ Conservación en Frío: Carnes & Verduras";
-                    subtitleText.text = "Ultracongela vacuno, cerdo, pollo y verduras para detener su deterioro al 100% y conservarlos indefinidamente.";
+                    subtitleText.text = "Ultracongela ingredientes y platos; la conservación tiene límites y debe respetar sus fechas de caducidad.";
                     PopulateColdStorageTab();
                     break;
 
@@ -193,19 +193,36 @@ namespace VillaDelChef.UI
                 {
                     var entry = stored[i];
                     RecipeSO rec = Resources.Load<RecipeSO>($"Recipes/{entry.recipeID}");
-                    if (rec != null)
-                    {
-                        foundAny = true;
-                        string stateDesc = entry.isFrozen ? "🧊 Ultracongelado" : "❄️ Refrigerado (Frío)";
-                        CreateActionCard(
-                            rec.finishedDishSprite != null ? rec.finishedDishSprite : rec.icon,
-                            $"🍲 {rec.recipeName} ({stateDesc})",
-                            "Listo para recalentar al vapor en el Microondas y servir sin desperdicio.",
-                            "♨️ Microondas",
-                            new Color(0.95f, 0.55f, 0.15f),
-                            () => PreservationManager.Instance?.ReheatStoredDish(entry)
-                        );
-                    }
+                    if (rec == null) continue;
+                    foundAny = true;
+                    var state = PreservationManager.EvaluatePreparedDishState(entry,
+                        System.DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                    string stateDesc = state == VillaDelChef.Save.PreparedDishState.Frozen ? "🧊 Congelado" :
+                        state == VillaDelChef.Save.PreparedDishState.Thawing ? "⏳ Descongelando" :
+                        state == VillaDelChef.Save.PreparedDishState.Expired ? "⚠️ Caducado" : "❄️ Refrigerado";
+                    string action = state == VillaDelChef.Save.PreparedDishState.Frozen ? "Descongelar" :
+                        state == VillaDelChef.Save.PreparedDishState.Thawing ? "En proceso" :
+                        state == VillaDelChef.Save.PreparedDishState.Expired ? "Descartar" : "♨️ Recalentar";
+                    System.Action onClick = state == VillaDelChef.Save.PreparedDishState.Frozen
+                        ? (System.Action)(() => PreservationManager.Instance?.BeginThawPreparedDish(entry))
+                        : state == VillaDelChef.Save.PreparedDishState.Expired
+                        ? (System.Action)(() => PreservationManager.Instance?.DiscardExpiredPreparedDishes())
+                        : state == VillaDelChef.Save.PreparedDishState.Chilled &&
+                          PreservationManager.CanReheatPreparedDish(entry, System.DateTimeOffset.UtcNow.ToUnixTimeSeconds())
+                        ? (System.Action)(() => PreservationManager.Instance?.ReheatStoredDish(entry))
+                        : null;
+                    CreateActionCard(
+                        rec.finishedDishSprite != null ? rec.finishedDishSprite : rec.icon,
+                        $"🍲 {rec.recipeName} ({stateDesc})",
+                        state == VillaDelChef.Save.PreparedDishState.Frozen
+                            ? "Descongela este plato antes de calentarlo en el microondas."
+                            : state == VillaDelChef.Save.PreparedDishState.Thawing
+                            ? "Espera a que termine la descongelación para recalentarlo."
+                            : state == VillaDelChef.Save.PreparedDishState.Expired
+                            ? "Este plato ya no se puede servir."
+                            : "Disponible para un único recalentamiento si conserva su calidad.",
+                        action,
+                        new Color(0.70f, 0.84f, 0.68f), onClick);
                 }
             }
 
@@ -314,7 +331,7 @@ namespace VillaDelChef.UI
             cardRT.sizeDelta = new Vector2(500, 68);
 
             var cardImg = card.GetComponent<Image>();
-            cardImg.color = new Color(0.18f, 0.14f, 0.11f, 0.85f);
+            cardImg.color = new Color(0.98f, 0.95f, 0.88f, 0.98f);
 
             // Icon
             if (icon != null)
@@ -347,7 +364,7 @@ namespace VillaDelChef.UI
             titleT.font = font;
             titleT.fontSize = 15;
             titleT.fontStyle = FontStyle.Bold;
-            titleT.color = new Color(1f, 0.95f, 0.85f);
+            titleT.color = new Color(0.18f, 0.12f, 0.08f);
             titleT.text = title;
             titleObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 12);
             titleObj.GetComponent<RectTransform>().sizeDelta = new Vector2(250, 24);
@@ -357,7 +374,7 @@ namespace VillaDelChef.UI
             var detailT = detailObj.GetComponent<Text>();
             detailT.font = font;
             detailT.fontSize = 11;
-            detailT.color = new Color(0.85f, 0.8f, 0.7f);
+            detailT.color = new Color(0.32f, 0.26f, 0.20f);
             detailT.text = detail;
             detailObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -12);
             detailObj.GetComponent<RectTransform>().sizeDelta = new Vector2(250, 22);
@@ -374,10 +391,10 @@ namespace VillaDelChef.UI
                 btnRT.sizeDelta = new Vector2(140, 42);
 
                 var btnImage = btnObj.GetComponent<Image>();
-                btnImage.color = btnColor;
+                btnImage.color = Color.Lerp(btnColor, Color.white, 0.78f);
 
                 var btn = btnObj.GetComponent<Button>();
-                btn.onClick.AddListener(() => onClick.Invoke());
+                btn.onClick.AddListener(() => { onClick.Invoke(); RefreshCurrentTab(); });
 
                 GameObject btnTxtObj = new GameObject("Text", typeof(RectTransform), typeof(Text));
                 btnTxtObj.transform.SetParent(btnObj.transform, false);
@@ -386,7 +403,7 @@ namespace VillaDelChef.UI
                 btnTxt.fontSize = 12;
                 btnTxt.fontStyle = FontStyle.Bold;
                 btnTxt.alignment = TextAnchor.MiddleCenter;
-                btnTxt.color = Color.white;
+                btnTxt.color = new Color(0.16f, 0.12f, 0.09f);
                 btnTxt.text = btnLabel;
                 btnTxtObj.GetComponent<RectTransform>().sizeDelta = new Vector2(130, 38);
             }

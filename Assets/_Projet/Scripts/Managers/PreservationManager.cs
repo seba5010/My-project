@@ -456,9 +456,9 @@ namespace VillaDelChef.Managers
         public static bool CanReheatPreparedDish(StoredPreparedDishEntry entry, long nowUtcSeconds)
         {
             PreparedDishState state = EvaluatePreparedDishState(entry, nowUtcSeconds);
-            return entry != null && entry.reheatCount < MaxReheatCount &&
-                   (state == PreparedDishState.Chilled || state == PreparedDishState.Frozen ||
-                    state == PreparedDishState.Thawing);
+            // El plato congelado debe descongelarse ANTES de recalentarlo.
+            // La etapa Thawing tampoco cuenta como lista hasta que transcurran los 60 s.
+            return entry != null && entry.reheatCount < MaxReheatCount && state == PreparedDishState.Chilled;
         }
 
         public bool BeginThawPreparedDish(StoredPreparedDishEntry entry, long nowUtcSeconds = 0)
@@ -650,7 +650,7 @@ namespace VillaDelChef.Managers
         public bool TryTakeStoredDishForProduction(string id,out StoredPreparedDishEntry entry)
         {
             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();GetStoredDishes();entry=storedDishes.Find(e=>e.storageID==id);if(!CanReheatPreparedDish(entry,now)){entry=null;return false;}
-            if(entry.preservationState==PreparedDishState.Frozen){entry.preservationState=PreparedDishState.Thawing;entry.stateChangedTimestampSeconds=now;}
+            // CanReheatPreparedDish rechaza congelados y descongelación incompleta.
             storedDishes.Remove(entry);SyncToSave();SaveManager.Instance?.MarkDirty();GameEvents.TriggerColdStorageUpdated();return true;
         }
         public bool HasColdItem(string id,bool frozen,int amount)=>coldStorage.Exists(e=>e.itemID==id&&e.isFrozen==frozen&&e.amount>=amount);

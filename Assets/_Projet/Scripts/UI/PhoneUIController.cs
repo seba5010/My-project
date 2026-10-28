@@ -519,9 +519,9 @@ namespace VillaDelChef.UI
             bRt.anchoredPosition = new Vector2(8f, 8f);
             bRt.sizeDelta = new Vector2(26, 26);
             Image bImg = phoneTabBadgeObj.AddComponent<Image>();
-            bImg.color = new Color(0.92f, 0.18f, 0.18f, 1f);
+            bImg.color = new Color(0.99f, 0.84f, 0.76f, 1f);
             bImg.raycastTarget = false;
-            phoneTabBadgeText = AddFullText(bRt, "0", 14, TextAnchor.MiddleCenter, Color.white, true);
+            phoneTabBadgeText = AddFullText(bRt, "0", 14, TextAnchor.MiddleCenter, DarkText, true);
             phoneTabBadgeText.raycastTarget = false;
             phoneTabBadgeObj.SetActive(false);
 
@@ -2909,14 +2909,16 @@ namespace VillaDelChef.UI
             caption = (caption ?? "").Trim();
             RectTransform btnCard = AddCard("ActionBtn_" + caption, height);
             Image img = btnCard.GetComponent<Image>();
-            ApplySprite(img, pillActiveSprite, color);
+            // Regla QA: botones claros con rotulación oscura, incluso para acciones primarias.
+            Color readableBg = Color.Lerp(color, ScreenCreamColor, 0.76f);
+            ApplySprite(img, pillActiveSprite, readableBg);
             Button b = btnCard.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             ApplyButtonColors(b);
             b.onClick.AddListener(click);
             JuicyButton jb = btnCard.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.04f, 0.96f, true);
-            Text bTxt = AddFullText(btnCard, caption, 17, TextAnchor.MiddleCenter, Color.white, true);
+            Text bTxt = AddFullText(btnCard, caption, 17, TextAnchor.MiddleCenter, DarkText, true);
             bTxt.raycastTarget = false;
             AddTextShadow(bTxt, new Color(0.08f, 0.16f, 0.08f, 0.65f), new Vector2(1.2f, -1.2f));
         }
@@ -2930,14 +2932,15 @@ namespace VillaDelChef.UI
             le.preferredHeight = height;
 
             Image img = pill.gameObject.AddComponent<Image>();
-            ApplySprite(img, pillActiveSprite, color);
+            Color readableBg = Color.Lerp(color, ScreenCreamColor, 0.76f);
+            ApplySprite(img, pillActiveSprite, readableBg);
             Button b = pill.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             ApplyButtonColors(b);
             b.onClick.AddListener(action);
             JuicyButton jb = pill.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.05f, 0.94f, true);
-            Text pTxt = AddFullText(pill, label, 15, TextAnchor.MiddleCenter, color.grayscale > 0.7f ? DarkText : Color.white, true);
+            Text pTxt = AddFullText(pill, label, 15, TextAnchor.MiddleCenter, DarkText, true);
             pTxt.raycastTarget = false;
             AddTextShadow(pTxt, new Color(0.08f, 0.16f, 0.08f, 0.65f), new Vector2(1f, -1f));
         }
