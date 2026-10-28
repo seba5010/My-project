@@ -25,6 +25,7 @@ CHARACTERS = (
 )
 ACTIONS = ("Sit", "Jump", "Eat", "Talk")
 DIRECTIONS = ("Down / Frente", "Up / Espalda", "Left / Izquierda", "Right / Derecha")
+CONFIRMED_ASYMMETRIC_PAIRS = {("seba", "Talk")}
 CELL = 128
 PREVIEW = 64
 FRAMES_PER_ROW = 4
@@ -99,7 +100,8 @@ def write_action_atlas(root: Path, action_index: int, sheets: dict[str, Image.Im
 
 
 def write_locomotion_atlas(state_name: str, row_offset: int,
-                            sheets: dict[str, Image.Image], destination: Path):
+                            sheets: dict[str, Image.Image], destination: Path,
+                            row_indices=None):
     """Write the canonical Idle or Walk rows in Down/Up/Left/Right order."""
     width = LABEL_WIDTH + len(DIRECTIONS) * FRAMES_PER_ROW * PREVIEW
     height = HEADER_HEIGHT + len(CHARACTERS) * ROW_HEIGHT
@@ -117,7 +119,8 @@ def write_locomotion_atlas(state_name: str, row_offset: int,
         draw.text((8, y + 23), character, fill=(242, 238, 222), font=font(13))
         sheet = sheets[character]
         for direction_index in range(len(DIRECTIONS)):
-            row = direction_index * 2 + row_offset
+            row = (row_indices[direction_index] if row_indices is not None
+                   else direction_index * 2 + row_offset)
             for column in range(FRAMES_PER_ROW):
                 preview = frame(sheet, row, column).resize(
                     (PREVIEW, PREVIEW), Image.Resampling.NEAREST)
@@ -131,6 +134,7 @@ def write_locomotion_atlas(state_name: str, row_offset: int,
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-root", type=Path, default=project_root())
+    parser.add_argument("--confirm-visual-review", action="store_true")
     args = parser.parse_args()
     root = args.project_root.resolve()
     qa_root = root / "Assets/_Projet/Documentation/QA/Characters/Extended/20261028"
@@ -138,6 +142,7 @@ def main():
     sheets = {}
     locomotion_sheets = {}
     report = {"characters": {}, "atlasFiles": [], "orientationSuspicions": [],
+              "reviewedAsymmetries": [],
               "status": "REQUIRES_VISUAL_REVIEW"}
 
     try:
@@ -171,8 +176,13 @@ def main():
                 mirror_mean = sum(mirror_scores) / len(mirror_scores)
                 direct_mean = sum(direct_scores) / len(direct_scores)
                 if direct_mean > mirror_mean + 0.05:
-                    report["orientationSuspicions"].append(
-                        f"Extended {character} {action}: direct={direct_mean:.3f} mirror={mirror_mean:.3f}")
+                    message = (f"Extended {character} {action}: "
+                               f"direct={direct_mean:.3f} mirror={mirror_mean:.3f}")
+                    if (character, action) in CONFIRMED_ASYMMETRIC_PAIRS:
+                        report["reviewedAsymmetries"].append(
+                            message + "; atlas visual confirma perfiles correctos")
+                    else:
+                        report["orientationSuspicions"].append(message)
 
             locomotion_pairs = {}
             for state_name, row_offset in (("Idle", 0), ("Walk", 1)):
@@ -194,6 +204,21 @@ def main():
                 if direct_mean > mirror_mean + 0.05:
                     report["orientationSuspicions"].append(
                         f"Locomotion {character} {state_name}: direct={direct_mean:.3f} mirror={mirror_mean:.3f}")
+            cook_mirror = [
+                alpha_iou(frame(locomotion, 10, column), frame(locomotion, 11, column), True)
+                for column in range(FRAMES_PER_ROW)
+            ]
+            cook_direct = [
+                alpha_iou(frame(locomotion, 10, column), frame(locomotion, 11, column), False)
+                for column in range(FRAMES_PER_ROW)
+            ]
+            locomotion_pairs["Cook"] = {"mirror": cook_mirror, "direct": cook_direct}
+            cook_mirror_mean = sum(cook_mirror) / len(cook_mirror)
+            cook_direct_mean = sum(cook_direct) / len(cook_direct)
+            if cook_direct_mean > cook_mirror_mean + 0.05:
+                report["orientationSuspicions"].append(
+                    f"Canonical {character} Cook: direct={cook_direct_mean:.3f} "
+                    f"mirror={cook_mirror_mean:.3f}")
             report["characters"][character] = {
                 "extendedLeftRightAlphaIoU": pairs,
                 "locomotionLeftRightAlphaIoU": locomotion_pairs,
@@ -207,12 +232,18 @@ def main():
             path = destination / f"direction_audit_locomotion_{state_name.lower()}.png"
             write_locomotion_atlas(state_name, row_offset, locomotion_sheets, path)
             report["atlasFiles"].append(str(path.relative_to(root)).replace("\\", "/"))
+        cook_path = destination / "direction_audit_cook.png"
+        write_locomotion_atlas(
+            "Cook", 0, locomotion_sheets, cook_path, row_indices=(8, 9, 10, 11))
+        report["atlasFiles"].append(str(cook_path.relative_to(root)).replace("\\", "/"))
     finally:
         for image in sheets.values():
             image.close()
         for image in locomotion_sheets.values():
             image.close()
 
+    if args.confirm_visual_review and not report["orientationSuspicions"]:
+        report["status"] = "PASS"
     report_path = destination / "direction_audit_manifest.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {len(report['atlasFiles'])} atlases for {len(report['characters'])} characters")
