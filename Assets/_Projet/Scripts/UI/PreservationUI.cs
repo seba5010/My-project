@@ -102,7 +102,7 @@ namespace VillaDelChef.UI
 
                 case PreservationTab.Congelador:
                     titleText.text = "❄️ Conservación en Frío: Carnes & Verduras";
-                    subtitleText.text = "Ultracongela vacuno, cerdo, pollo y verduras para detener su deterioro al 100% y conservarlos indefinidamente.";
+                    subtitleText.text = "Ultracongela ingredientes y platos; la conservación tiene límites y debe respetar sus fechas de caducidad.";
                     PopulateColdStorageTab();
                     break;
 
