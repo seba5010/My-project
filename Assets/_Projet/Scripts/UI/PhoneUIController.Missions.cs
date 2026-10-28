@@ -128,11 +128,42 @@ namespace VillaDelChef.UI
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
         }
 
+        /// <summary>Resumen visible solo después del cobro idempotente en QuestManager.</summary>
+        private void ShowMissionRewardSummary(QuestSO questData, ActiveQuest completed)
+        {
+            if (questData == null || completed == null || !completed.isCompleted) return;
+            BeginScreen(View.Misiones, "¡MISIÓN COMPLETADA!");
+            RectTransform card = AddCard("QuestRewardSummary", 210, ScreenCreamColor);
+            VerticalLayoutGroup layout = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(16, 16, 16, 16);
+            layout.spacing = 7;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            AddLabel(card, "✓ " + questData.title, 19, TextAnchor.MiddleCenter, DarkText, true, 40);
+            AddLabel(card, $"🪙 {Economy.ChileanCurrency.Format(questData.rewardCoins)}  ·  ⭐ {questData.rewardXP} XP",
+                17, TextAnchor.MiddleCenter, DarkText, true, 34);
+            if (questData.rewardReputation > 0)
+                AddLabel(card, "Reputación +" + questData.rewardReputation, 15,
+                    TextAnchor.MiddleCenter, DarkText, false, 28);
+            if (completed.relationshipChange != 0)
+                AddLabel(card, "Relación con comerciante +" + completed.relationshipChange, 15,
+                    TextAnchor.MiddleCenter, DarkText, false, 28);
+            if (questData.unlockedRecipeReward != null)
+                AddLabel(card, "🍲 Receta desbloqueada: " + questData.unlockedRecipeReward.recipeName,
+                    15, TextAnchor.MiddleCenter, DarkText, true, 28);
+            CreateButton("Volver a Misiones", SageLight, ShowMissions, 48);
+            CreateButton("Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
         private void CreateMissionFilterPill(RectTransform parent, MissionTab tab, string label)
         {
             bool isActive = currentMissionTab == tab;
-            Color bg = isActive ? EmeraldGreen : SageLight;
-            Color textCol = isActive ? Color.white : DarkText;
+            // Norma visual: texto oscuro siempre sobre superficies claras.
+            Color bg = isActive ? SageLight : ScreenCreamColor;
+            Color textCol = DarkText;
 
             RectTransform pill = NewUIObject("Pill_" + tab, parent).GetComponent<RectTransform>();
             Image img = pill.gameObject.AddComponent<Image>();
@@ -156,7 +187,8 @@ namespace VillaDelChef.UI
         {
             QuestSO data = quest.questData;
             bool canClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(quest);
-            int cardHeight = canClaim ? 144 : 124;
+            // Reservar espacio para fijación y cobro sin recortar botones en móviles.
+            int cardHeight = quest.isCompleted ? 124 : (canClaim ? 216 : 176);
 
             RectTransform card = AddCard("QuestCard_" + data.questID, cardHeight, ScreenCreamColor);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -231,16 +263,35 @@ namespace VillaDelChef.UI
             }
             AddLabel(card, rewardStr, 13, TextAnchor.MiddleLeft, new Color(0.40f, 0.28f, 0.15f), false, 18);
 
-            // Botón de Reclamar cuando el objetivo está cumplido
+            // El jugador decide qué misión mostrar en el HUD; no hay autoselección.
+            if (!quest.isCompleted)
+            {
+                bool isPinned = QuestManager.Instance != null && QuestManager.Instance.PinnedQuestID == data.questID;
+                CreateSmallPillButton(card, isPinned ? "✓ Quitar seguimiento" : "📌 Fijar misión en pantalla", () =>
+                {
+                    QuestManager manager = QuestManager.Instance;
+                    if (manager == null) return;
+                    string targetID = manager.PinnedQuestID == data.questID ? "" : data.questID;
+                    if (!manager.SetPinnedQuest(targetID)) return;
+                    QuestHUDTrackerUI.Instance?.RefreshDisplay();
+                    ShowMissions();
+                }, SageLight, 44f);
+            }
+
+            // Entrega idempotente: no reproducir animaciones si ya se cobró.
             if (canClaim)
             {
                 CreateSmallPillButton(card, "✨ ¡Reclamar Recompensa!", () =>
                 {
-                    QuestManager.Instance?.CompleteQuest(data);
+                    QuestManager manager = QuestManager.Instance;
+                    if (manager == null || !manager.IsReadyToClaim(quest)) return;
+                    manager.CompleteQuest(quest);
+                    if (!quest.isCompleted) return;
                     AudioManager.Instance?.PlayCoin();
                     FloatingTextManager.Instance?.ShowGold(data.rewardCoins, Vector3.zero);
-                    ShowMissions();
-                }, EmeraldGreen, 48f);
+                    QuestHUDTrackerUI.Instance?.RefreshDisplay();
+                    ShowMissionRewardSummary(data, quest);
+                }, SageLight, 48f);
             }
         }
     }

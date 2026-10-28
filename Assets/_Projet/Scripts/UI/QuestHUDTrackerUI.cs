@@ -388,33 +388,8 @@ namespace VillaDelChef.UI
 
         private ActiveQuest GetPrimaryActiveQuest()
         {
-            if (QuestManager.Instance == null || QuestManager.Instance.activeQuests == null) return null;
-
-            // Prioridad absoluta: una recompensa pendiente de cobro.
-            foreach (var q in QuestManager.Instance.activeQuests)
-            {
-                if (QuestManager.Instance.IsReadyToClaim(q)) return q;
-            }
-
-            // Luego, misiones de arco aceptadas y en curso
-            foreach (var q in QuestManager.Instance.activeQuests)
-            {
-                if (q != null && !q.isCompleted && q.isPartOfArc && q.isAccepted)
-                {
-                    return q;
-                }
-            }
-
-            // O cualquier misión activa no completada
-            foreach (var q in QuestManager.Instance.activeQuests)
-            {
-                if (q != null && !q.isCompleted)
-                {
-                    return q;
-                }
-            }
-
-            return null;
+            // El panel sólo aparece para la misión escogida por el jugador.
+            return QuestManager.Instance != null ? QuestManager.Instance.GetPinnedQuest() : null;
         }
 
         private void HandleQuestProgress(QuestType type, string target, int amount)

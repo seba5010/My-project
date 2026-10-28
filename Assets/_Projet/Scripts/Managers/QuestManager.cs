@@ -73,6 +73,33 @@ namespace VillaDelChef.Managers
         /// </summary>
         public NarrativeAttitude playerAttitude = NarrativeAttitude.Pragmatico;
 
+        /// <summary>Solo hay seguimiento cuando el usuario fija una misión expresamente.</summary>
+        public string PinnedQuestID => SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null
+            ? SaveManager.Instance.CurrentSave.pinnedQuestID ?? "" : "";
+
+        public ActiveQuest GetPinnedQuest()
+        {
+            string id = PinnedQuestID;
+            if (string.IsNullOrEmpty(id) || activeQuests == null) return null;
+            return activeQuests.Find(q => q != null && q.questData != null &&
+                q.questData.questID == id && q.isAccepted && !q.isCompleted);
+        }
+
+        /// <summary>Una ID vacía elimina el seguimiento; nunca elige otra misión por su cuenta.</summary>
+        public bool SetPinnedQuest(string questID)
+        {
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save == null) return false;
+            string id = questID ?? "";
+            if (!string.IsNullOrEmpty(id) &&
+                (activeQuests == null || !activeQuests.Exists(q => q != null && q.questData != null &&
+                    q.questData.questID == id && q.isAccepted && !q.isCompleted))) return false;
+            if (save.pinnedQuestID == id) return true;
+            save.pinnedQuestID = id;
+            SaveManager.Instance.MarkDirty();
+            return true;
+        }
+
         private void Awake()
         {
             if (Instance == null)
@@ -100,6 +127,7 @@ namespace VillaDelChef.Managers
         private void OnDestroy()
         {
             GameEvents.OnQuestProgressMade -= HandleQuestProgress;
+            if (Instance == this) Instance = null;
         }
 
         public void StartMerchantMission(string merchantID, string missionID)
@@ -524,6 +552,8 @@ namespace VillaDelChef.Managers
 
             q.isCompleted = true;
             q.currentProgress = Mathf.Max(1, q.questData.requiredAmount);
+            // Al cobrar la misión fijada, ocultar el HUD sin elegir una sustituta.
+            if (PinnedQuestID == q.questData.questID) SetPinnedQuest("");
 
             // Apply merchant relationship changes (saturado 0-10, con evento para UI)
             if (!string.IsNullOrEmpty(q.merchantID) && q.relationshipChange != 0)
@@ -626,6 +656,7 @@ namespace VillaDelChef.Managers
                 SaveManager.Instance.CurrentSave.merchantRelationships = new Dictionary<string, int>(merchantRelationships);
                 SaveManager.Instance.CurrentSave.merchantStoryChapters = new Dictionary<string, int>(merchantStoryChapters);
                 SaveManager.Instance.CurrentSave.playerAttitude = playerAttitude;
+                SaveManager.Instance.MarkDirty();
             }
         }
     }

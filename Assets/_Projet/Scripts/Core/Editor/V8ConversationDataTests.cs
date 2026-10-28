@@ -20,6 +20,32 @@ namespace VillaDelChef.EditorTools
         };
 
         [Test]
+        public void PortraitsForCharactersAndMerchantsAreAvailableInRuntimeResources()
+        {
+            string[] ids = {
+                "alex", "amaro", "amelia", "andrea", "andres_arica", "bastian",
+                "belial", "benja_bacaba", "bruno", "camilo", "carlos", "conny",
+                "dafne", "dana", "diego_serena", "diego_vallenar", "duvan", "elena",
+                "erin", "jorge", "juan", "lucas", "marina", "mario",
+                "maty_hermano", "mauricio", "millaray", "nico", "nikol", "rafa",
+                "seba", "sebas", "sofia", "tomas", "tori", "zack"
+            };
+            foreach (string id in ids)
+            {
+                Sprite portrait = Resources.Load<Sprite>("NarrativeV8/Portraits/" + id);
+                Assert.IsNotNull(portrait, "No importó el retrato Android del personaje: " + id);
+                Assert.AreSame(portrait, V8IdentityResolver.GetPortrait(id),
+                    "El diálogo V8 debe utilizar el retrato empaquetado, no un sprite genérico: " + id);
+            }
+            Assert.AreSame(V8IdentityResolver.GetPortrait("diego_serena"),
+                V8IdentityResolver.GetPortrait("diego_rojas"));
+            Assert.AreSame(V8IdentityResolver.GetPortrait("benja_bacaba"),
+                V8IdentityResolver.GetPortrait("benja_inacap_t"));
+            Assert.AreNotSame(V8IdentityResolver.GetPortrait("seba"),
+                V8IdentityResolver.GetPortrait("sebas"));
+        }
+
+        [Test]
         public void AllTwentyThreeReducedProfilesAreImported()
         {
             int totalLines = 0;
