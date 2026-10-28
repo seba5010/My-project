@@ -255,6 +255,9 @@ namespace VillaDelChef.Phone
                     message = "Cantidad o precio no valido en «" + requested.ingredientName + "».";
                     return false;
                 }
+                // El envío de paquete se cobra solo en la primera línea del pedido.
+                if (mode == PhoneDeliveryMode.Paquete && specs.Count > 0)
+                    cost -= PhoneShopPricing.ParcelFlatFee;
                 total += cost;
                 if (total > int.MaxValue)
                 {
