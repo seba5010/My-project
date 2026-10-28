@@ -174,7 +174,8 @@ namespace VillaDelChef.Customers
 
         private void Update()
         {
-            TrackMusicEnjoyment(Time.deltaTime);
+            // Segundos reales; el juego pausado no genera escucha ni propinas.
+            TrackMusicEnjoyment(Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f);
             if (orderBubble != null && orderBubble.activeSelf)
             {
                 // Suave balanceo vertical (bobbing)
