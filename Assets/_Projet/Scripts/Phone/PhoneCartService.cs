@@ -161,6 +161,9 @@ namespace VillaDelChef.Phone
                     reason = "Cantidad no valida en «" + item.ingredientName + "».";
                     return false;
                 }
+                // Un solo costo fijo de envío por carrito, no uno por producto.
+                if (mode == PhoneDeliveryMode.Paquete && sum > 0)
+                    lineTotal -= PhoneShopPricing.ParcelFlatFee;
                 sum += lineTotal;
                 if (sum > int.MaxValue)
                 {
