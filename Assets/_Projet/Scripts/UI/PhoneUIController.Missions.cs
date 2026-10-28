@@ -128,6 +128,36 @@ namespace VillaDelChef.UI
             CreateButton("Volver al Inicio del Teléfono", SageLight, ShowHome, 44);
         }
 
+        /// <summary>Resumen visible solo después del cobro idempotente en QuestManager.</summary>
+        private void ShowMissionRewardSummary(QuestSO questData, ActiveQuest completed)
+        {
+            if (questData == null || completed == null || !completed.isCompleted) return;
+            BeginScreen(View.Misiones, "¡MISIÓN COMPLETADA!");
+            RectTransform card = AddCard("QuestRewardSummary", 210, ScreenCreamColor);
+            VerticalLayoutGroup layout = card.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(16, 16, 16, 16);
+            layout.spacing = 7;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            AddLabel(card, "✓ " + questData.title, 19, TextAnchor.MiddleCenter, DarkText, true, 40);
+            AddLabel(card, $"🪙 {Economy.ChileanCurrency.Format(questData.rewardCoins)}  ·  ⭐ {questData.rewardXP} XP",
+                17, TextAnchor.MiddleCenter, DarkText, true, 34);
+            if (questData.rewardReputation > 0)
+                AddLabel(card, "Reputación +" + questData.rewardReputation, 15,
+                    TextAnchor.MiddleCenter, DarkText, false, 28);
+            if (completed.relationshipChange != 0)
+                AddLabel(card, "Relación con comerciante +" + completed.relationshipChange, 15,
+                    TextAnchor.MiddleCenter, DarkText, false, 28);
+            if (questData.unlockedRecipeReward != null)
+                AddLabel(card, "🍲 Receta desbloqueada: " + questData.unlockedRecipeReward.recipeName,
+                    15, TextAnchor.MiddleCenter, DarkText, true, 28);
+            CreateButton("Volver a Misiones", SageLight, ShowMissions, 48);
+            CreateButton("Inicio del Teléfono", SageLight, ShowHome, 44);
+        }
+
         private void CreateMissionFilterPill(RectTransform parent, MissionTab tab, string label)
         {
             bool isActive = currentMissionTab == tab;
