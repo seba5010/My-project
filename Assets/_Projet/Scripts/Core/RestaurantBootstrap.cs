@@ -46,8 +46,47 @@ namespace VillaDelChef.Core
             EnsureCampaignSystem();
             CreateDefaultDataAndObjects();
             EnsurePlayerAvatarAndHelper();
+            EnsureRestaurantCashRegister();
             SanitizeAllButtons();
         }
+
+        /// <summary>
+        /// Asegura la presencia física de la Caja Registradora oficial en el mostrador del restaurante
+        /// (Regla R22), garantizando el equipamiento completo de cobranza en el servicio gastronómico.
+        /// </summary>
+        public static void EnsureRestaurantCashRegister()
+        {
+            DeliveryCounter counter = Object.FindAnyObjectByType<DeliveryCounter>();
+            if (counter == null)
+            {
+                GameObject counterGO = GameObject.Find("DeliveryCounter");
+                if (counterGO != null) counter = counterGO.GetComponent<DeliveryCounter>();
+            }
+
+            if (counter != null)
+            {
+                Transform existingReg = counter.transform.Find("Caja_Registradora_Restaurante");
+                if (existingReg == null)
+                {
+                    GameObject regGO = new GameObject("Caja_Registradora_Restaurante");
+                    regGO.transform.SetParent(counter.transform, false);
+                    regGO.transform.localPosition = new Vector3(1.1f, 0.45f, 0f);
+                    regGO.transform.localScale = new Vector3(1.1f, 1.1f, 1f);
+
+                    SpriteRenderer sr = regGO.AddComponent<SpriteRenderer>();
+                    Sprite regSprite = Resources.Load<Sprite>("Furniture/prop_caja_registradora");
+#if UNITY_EDITOR
+                    if (regSprite == null)
+                    {
+                        regSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Furniture/Decorations/prop_caja_registradora.png");
+                    }
+#endif
+                    sr.sprite = regSprite;
+                    sr.sortingOrder = 8;
+                }
+            }
+        }
+
 
         /// <summary>
         /// Sanea y asegura la interactividad y listeners de todos los botones de la interfaz del restaurante.
@@ -1879,7 +1918,7 @@ namespace VillaDelChef.Core
             {
                 new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(2, 20), visualLift = 8.5f, minLevel = 2 },
                 new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(6, 20), visualLift = 8.5f, minLevel = 1 },
-                new { id = "shop_elena", name = "Puesto Agrícola de Elena", npcId = "npc_elena", pos = new Vector2Int(10, 20), visualLift = 8.5f, minLevel = 1 },
+                new { id = "shop_elena", name = "Verdulería de Elena", npcId = "npc_elena", pos = new Vector2Int(10, 20), visualLift = 8.5f, minLevel = 1 },
                 new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(16, 20), visualLift = 8.5f, minLevel = 1 },
                 new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(20, 20), visualLift = 8.5f, minLevel = 3 },
                 new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(24, 20), visualLift = 8.5f, minLevel = 2 },

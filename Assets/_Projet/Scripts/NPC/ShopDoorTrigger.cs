@@ -11,7 +11,7 @@ namespace VillaDelChef.NPC
     {
         [Header("Shop Identity")]
         public string shopID = "shop_elena";
-        public string shopName = "Puesto Agrícola de Elena";
+        public string shopName = "Verdulería de Elena";
         public string npcID = "npc_elena";
 
         [Header("Interaction Settings")]

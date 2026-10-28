@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0,5238993">
-  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="632" result="Passed" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0.523899" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0,890136">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="636" result="Passed" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0.890136" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1724" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="632" result="Passed" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0.505789" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1729" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="636" result="Passed" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0.864607" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="21324" />
+        <property name="_PID" value="8476" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1725" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="632" result="Passed" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0.493880" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1730" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="636" result="Passed" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0.828885" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1732" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="374" result="Passed" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0.470970" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1737" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="375" result="Passed" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0.805894" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1573" name="RestaurantServicePartyEditModeTests" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0.459448" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1578" name="RestaurantServicePartyEditModeTests" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0.768821" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties>
               <property name="Category" value="VDC_SERVICE_PARTY_001" />
             </properties>
-            <test-case id="1574" name="T1_InsufficientChairs_RejectsReservationWithoutPartialMutation" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T1_InsufficientChairs_RejectsReservationWithoutPartialMutation" methodname="T1_InsufficientChairs_RejectsReservationWithoutPartialMutation" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="391600520" result="Passed" start-time="2026-10-28 22:06:44Z" end-time="2026-10-28 22:06:45Z" duration="0.177413" asserts="0">
+            <test-case id="1579" name="T1_InsufficientChairs_RejectsReservationWithoutPartialMutation" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T1_InsufficientChairs_RejectsReservationWithoutPartialMutation" methodname="T1_InsufficientChairs_RejectsReservationWithoutPartialMutation" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1908248657" result="Passed" start-time="2026-10-28 23:18:28Z" end-time="2026-10-28 23:18:29Z" duration="0.355330" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1583" name="T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce" methodname="T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1058207395" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.050899" asserts="0">
+            <test-case id="1588" name="T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce" methodname="T10_TenServiceTransactions_DeliverPayDirtyAndCleanExactlyOnce" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="328378748" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.059829" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
@@ -52,55 +52,55 @@
 [CustomerController] Cliente no está esperando comida (Estado actual: Eating).
 ]]></output>
             </test-case>
-            <test-case id="1584" name="T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments" methodname="T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1751602323" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.089757" asserts="0">
+            <test-case id="1589" name="T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments" methodname="T11_OneHundredConsecutiveServiceCycles_FullFlowLeavesNoOrphanReservationsOrDuplicatePayments" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1546508076" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.112743" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1575" name="T2_ValidReservation_ClaimsExactlyRequestedChairs" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T2_ValidReservation_ClaimsExactlyRequestedChairs" methodname="T2_ValidReservation_ClaimsExactlyRequestedChairs" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1422360314" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.003041" asserts="0">
+            <test-case id="1580" name="T2_ValidReservation_ClaimsExactlyRequestedChairs" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T2_ValidReservation_ClaimsExactlyRequestedChairs" methodname="T2_ValidReservation_ClaimsExactlyRequestedChairs" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="226507647" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.006296" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1576" name="T3_DuplicateServedNotification_CountsEachMemberOnce" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T3_DuplicateServedNotification_CountsEachMemberOnce" methodname="T3_DuplicateServedNotification_CountsEachMemberOnce" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1217305121" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.001794" asserts="0">
+            <test-case id="1581" name="T3_DuplicateServedNotification_CountsEachMemberOnce" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T3_DuplicateServedNotification_CountsEachMemberOnce" methodname="T3_DuplicateServedNotification_CountsEachMemberOnce" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="164123081" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.003797" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1577" name="T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets" methodname="T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="79077308" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.003788" asserts="0">
+            <test-case id="1582" name="T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets" methodname="T4_CancelPartyReservation_ReleasesChairsAndRemovesAllPartyTickets" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="644948256" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.005433" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1578" name="T5_CancellingReservation_NeverReopensDirtyTable" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T5_CancellingReservation_NeverReopensDirtyTable" methodname="T5_CancellingReservation_NeverReopensDirtyTable" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1965843358" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.006478" asserts="0">
+            <test-case id="1583" name="T5_CancellingReservation_NeverReopensDirtyTable" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T5_CancellingReservation_NeverReopensDirtyTable" methodname="T5_CancellingReservation_NeverReopensDirtyTable" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1472409474" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.002854" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1579" name="T6_AllMembersFinished_MarksTableDirtyExactlyOnce" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T6_AllMembersFinished_MarksTableDirtyExactlyOnce" methodname="T6_AllMembersFinished_MarksTableDirtyExactlyOnce" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="123889948" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.002071" asserts="0">
+            <test-case id="1584" name="T6_AllMembersFinished_MarksTableDirtyExactlyOnce" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T6_AllMembersFinished_MarksTableDirtyExactlyOnce" methodname="T6_AllMembersFinished_MarksTableDirtyExactlyOnce" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1363341631" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.002903" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1580" name="T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable" methodname="T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="537358464" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.000539" asserts="0">
+            <test-case id="1585" name="T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable" methodname="T7_CleaningCycle_TransitionsDirtyToCleaningToAvailable" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="986694119" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.000965" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1581" name="T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" methodname="T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1381075774" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.000776" asserts="0">
+            <test-case id="1586" name="T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" methodname="T8_PaymentCommit_AllowsOneCommitPerPoolAppearance" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1735475841" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.001732" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1582" name="T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets" methodname="T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="1395510327" result="Passed" start-time="2026-10-28 22:06:45Z" end-time="2026-10-28 22:06:45Z" duration="0.096741" asserts="0">
+            <test-case id="1587" name="T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets" fullname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests.T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets" methodname="T9_OneHundredPartyCycles_SizesOneToFourLeaveNoReservationsOrTickets" classname="VillaDelChef.EditorTests.RestaurantServicePartyEditModeTests" runstate="Runnable" seed="2141463046" result="Passed" start-time="2026-10-28 23:18:29Z" end-time="2026-10-28 23:18:29Z" duration="0.189403" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />

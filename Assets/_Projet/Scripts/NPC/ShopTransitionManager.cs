@@ -10,7 +10,7 @@ namespace VillaDelChef.NPC
     public static class ShopTransitionManager
     {
         public static string CurrentShopID = "shop_elena";
-        public static string CurrentShopName = "Puesto Agrícola de Elena";
+        public static string CurrentShopName = "Verdulería de Elena";
         public static string CurrentNPCID = "npc_elena";
         public static Vector3 ReturnPosition = new Vector3(-6f, 14.5f, 0f);
         public static bool HasReturnPosition = false;

@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0,5186982">
-  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="632" result="Passed" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0.518698" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5,822262">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="636" result="Passed" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5.822262" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1724" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="632" result="Passed" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0.504434" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1729" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="636" result="Passed" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5.799877" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="19068" />
+        <property name="_PID" value="848" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1725" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="632" result="Passed" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0.495125" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1730" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="636" result="Passed" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5.767161" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1732" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="374" result="Passed" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0.482681" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1737" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="375" result="Passed" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5.755696" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1296" name="CharacterExtendedAnimationEditModeTests" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0.474641" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1300" name="CharacterExtendedAnimationEditModeTests" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5.742345" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1300" name="AllExtendedSets_Expose64FramesAnd16FourFrameClips" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSets_Expose64FramesAnd16FourFrameClips" methodname="AllExtendedSets_Expose64FramesAnd16FourFrameClips" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="87547474" result="Passed" start-time="2026-10-28 22:05:57Z" end-time="2026-10-28 22:05:58Z" duration="0.444762" asserts="0">
+            <test-case id="1304" name="AllExtendedSets_Expose64FramesAnd16FourFrameClips" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSets_Expose64FramesAnd16FourFrameClips" methodname="AllExtendedSets_Expose64FramesAnd16FourFrameClips" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="164944605" result="Passed" start-time="2026-10-28 23:17:15Z" end-time="2026-10-28 23:17:21Z" duration="5.693894" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1299" name="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" methodname="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1890404682" result="Passed" start-time="2026-10-28 22:05:58Z" end-time="2026-10-28 22:05:58Z" duration="0.010993" asserts="0">
+            <test-case id="1303" name="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" methodname="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1780318093" result="Passed" start-time="2026-10-28 23:17:21Z" end-time="2026-10-28 23:17:21Z" duration="0.019791" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1298" name="ChairRotations_MapToVisibleCharacterDirections" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.ChairRotations_MapToVisibleCharacterDirections" methodname="ChairRotations_MapToVisibleCharacterDirections" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="524047035" result="Passed" start-time="2026-10-28 22:05:58Z" end-time="2026-10-28 22:05:58Z" duration="0.000537" asserts="0">
+            <test-case id="1302" name="ChairRotations_MapToVisibleCharacterDirections" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.ChairRotations_MapToVisibleCharacterDirections" methodname="ChairRotations_MapToVisibleCharacterDirections" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1578787260" result="Passed" start-time="2026-10-28 23:17:21Z" end-time="2026-10-28 23:17:21Z" duration="0.000690" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1297" name="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.Resolver_MapsFourActionsAndDirectionsToCanonicalRows" methodname="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="378456813" result="Passed" start-time="2026-10-28 22:05:58Z" end-time="2026-10-28 22:05:58Z" duration="0.000544" asserts="0">
+            <test-case id="1301" name="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.Resolver_MapsFourActionsAndDirectionsToCanonicalRows" methodname="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1892240447" result="Passed" start-time="2026-10-28 23:17:21Z" end-time="2026-10-28 23:17:21Z" duration="0.000545" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1301" name="SitAndJumpAreOneShot_EatAndTalkLoop" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.SitAndJumpAreOneShot_EatAndTalkLoop" methodname="SitAndJumpAreOneShot_EatAndTalkLoop" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1123449125" result="Passed" start-time="2026-10-28 22:05:58Z" end-time="2026-10-28 22:05:58Z" duration="0.001190" asserts="0">
+            <test-case id="1305" name="SitAndJumpAreOneShot_EatAndTalkLoop" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.SitAndJumpAreOneShot_EatAndTalkLoop" methodname="SitAndJumpAreOneShot_EatAndTalkLoop" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="408491700" result="Passed" start-time="2026-10-28 23:17:21Z" end-time="2026-10-28 23:17:21Z" duration="0.001810" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />

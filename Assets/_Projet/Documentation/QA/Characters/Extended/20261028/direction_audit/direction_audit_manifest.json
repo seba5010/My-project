@@ -402,16 +402,16 @@
         },
         "Cook": {
           "mirror": [
-            0.8317,
-            0.7459,
-            0.792,
-            0.7965
+            0.8962,
+            0.8814,
+            0.891,
+            0.8649
           ],
           "direct": [
-            0.8572,
-            0.844,
-            0.8404,
-            0.8407
+            0.6797,
+            0.774,
+            0.6675,
+            0.675
           ]
         }
       }
@@ -3026,11 +3026,9 @@
     "Assets/_Projet/Documentation/QA/Characters/Extended/20261028/direction_audit/direction_audit_locomotion_walk.png",
     "Assets/_Projet/Documentation/QA/Characters/Extended/20261028/direction_audit/direction_audit_cook.png"
   ],
-  "orientationSuspicions": [
-    "Canonical andres_arica Cook: direct=0.846 mirror=0.792"
-  ],
+  "orientationSuspicions": [],
   "reviewedAsymmetries": [
     "Extended seba Talk: direct=0.780 mirror=0.727; atlas visual confirma perfiles correctos"
   ],
-  "status": "REQUIRES_VISUAL_REVIEW"
+  "status": "PASS"
 }

@@ -477,6 +477,41 @@ def repair_duvan_canonical_directions(root: Path, source_dir: Path):
     print("Repaired Duvan canonical Left rows: Idle, Walk, Cook")
 
 
+def repair_andres_arica_cook_directions(root: Path, source_dir: Path):
+    """Replace the two missing canonical lateral Cook rows for Andres Arica."""
+    path = (root / "Assets/_Projet/Generated/CharacterSprites/andres_arica/"
+            "movimientos_rnormal_reconstructed.png")
+    override = source_dir / "andres_arica_cook_sides_override_raw.png"
+    if not override.exists():
+        raise FileNotFoundError(override)
+    backup = source_dir / "andres_arica_movimientos_rnormal_before_cook_fix.png"
+    with Image.open(path) as source:
+        sheet = source.convert("RGBA")
+    if sheet.size != (512, 2048):
+        raise ValueError(f"Andres Arica canonical sheet must be 512x2048: {sheet.size}")
+    if not backup.exists():
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(backup, optimize=True)
+    idle_heights = canonical_idle_heights(path)
+    with Image.open(override) as source:
+        repaired = split_source(
+            source, 0, idle_heights, source_rows=2,
+            row_map=((3, 2), (3, 3)), allow_grid_fallback=True,
+            force_per_column=True,
+        )
+    for local_row, target_row in enumerate((10, 11)):
+        for column in range(COLS):
+            target_box = (
+                column * CELL, target_row * CELL,
+                (column + 1) * CELL, (target_row + 1) * CELL,
+            )
+            sheet.paste((0, 0, 0, 0), target_box)
+            replacement = repaired[local_row * COLS + column]
+            sheet.paste(replacement, (column * CELL, target_row * CELL), replacement)
+    sheet.save(path, optimize=True)
+    print("Repaired Andres Arica canonical Cook Left/Right rows")
+
+
 def qa_font(size: int):
     for path in (Path("C:/Windows/Fonts/segoeui.ttf"), Path("C:/Windows/Fonts/arial.ttf")):
         if path.exists():
@@ -568,6 +603,7 @@ def main():
     characters = tuple(args.ids) if args.ids else CHARACTERS
     if args.repair_canonical_directions and not args.check_only:
         repair_duvan_canonical_directions(root, args.source_dir.resolve())
+        repair_andres_arica_cook_directions(root, args.source_dir.resolve())
     qa_root = root / "Assets/_Projet/Documentation/QA/Characters/Extended/20261028"
     chair_paths = (
         root / "Assets/_Projet/Art/Furniture/Chairs/chair_wood.png",

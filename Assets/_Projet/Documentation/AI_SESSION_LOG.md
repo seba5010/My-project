@@ -25,12 +25,23 @@ Progreso de arte extendido (Antigravity) verificado:
 2. 29/29 `CharacterExtendedAnimationSetSO` en `Assets/_Projet/Resources/CharacterExtendedAnimations/`.
 3. Validación determinista: `Documentation/QA/Characters/Extended/20261028/extended_animation_validation.json` → `status: PASS`, 29 personajes, 1.856 frames, mínimo 64 frames únicos por personaje y 0 fallos.
 4. Prueba EditMode: `Documentation/QA/Characters/Extended/20261028/unity_extended_test_results.xml` → **4/4 PASS**, 0 fallos (`2026-10-28 18:39:34Z`).
-5. Integración runtime: `CustomerController` reproduce `Sit` al sentarse y `Eat` al comer. `Jump` y `Talk` están importados y probados, pero aún no tienen hook de gameplay.
+5. Integración runtime completada en `CustomerController`:
+   - `Talk` en bucle al estar sentado: decisión, espera de comida, pago y despedida.
+   - `Eat` conserva prioridad durante el consumo; al terminar vuelve a `Talk`.
+   - `Jump` se reproduce una vez antes de salir solo si `satisfactionRatio > 0.6`; usa los frames de cuerpo completo y no se mezcla con la pose sentada.
+   - `LeaveRestaurantRoutine` y `DespawnCustomer` restauran el Animator y detienen los bucles.
+
+Validación final (OpenCode):
+1. `dotnet build Assembly-CSharp.csproj` → **0 errores**.
+2. `dotnet build Assembly-CSharp-Editor.csproj` → **0 errores**.
+3. Suite EditMode completa: **636 pruebas, 633 PASS, 0 FAIL, 3 SKIPPED**, exit code **0** (`2026-10-28 23:01:59Z`). Evidencia: `Reports/EditModeTestResults_OpenCode_20261028.xml`.
+4. Soporte QA a pruebas nuevas de otros agentes: Storefront ahora busca objetos inactivos (Amelia está `m_IsActive: 0`); Frenzy invoca `Awake/Start` en EditMode y aísla `SaveManager`; VillageMessage FIFO usa IDs GUID para evitar colisiones aleatorias.
+5. Los 3 skipped corresponden a pruebas opcionales/de entorno; no hay fallos pendientes en EditMode.
 
 Pendientes para Antigravity:
 - Revisar visualmente las tiras QA (`Documentation/QA/Characters/Extended/20261028/visual_strips/` y `chair_fit_strips/`) con línea de piso antes de aprobar arte.
 - No regenerar ni sobrescribir las hojas: preservar los 29 PNG, sus `.meta` y los `CharacterSO` existentes.
-- Si se autoriza usar `Jump`/`Talk` en juego, abrir tarjeta/reserva sobre `CustomerController` u otro consumidor y registrar evidencia; no modificar gameplay por iniciativa propia.
+- Revisar en Play Mode el resultado de `Talk` sentado y `Jump` de despedida; si el timing no convence, ajustar solo los hooks de `CustomerController` sin tocar las hojas.
 - Mantener PPU 16, FilterMode Point, sin compresión y pivot BottomCenter (AGENTS.md, regla 2.4).
 - Toda nueva entrega debe registrarse aquí con archivos, prueba y evidencia; sin commit/push sin autorización.
 

@@ -7842,7 +7842,7 @@ GameObject:
   - component: {fileID: 157506449}
   - component: {fileID: 157506448}
   m_Layer: 0
-  m_Name: "Puesto Agr\xEDcola de Elena"
+  m_Name: Tienda_Edificio_Elena
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
