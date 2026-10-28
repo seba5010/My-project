@@ -33,21 +33,19 @@ namespace VillaDelChef.NPC
         public GameObject floatingSign;
         public TextMesh signTextMesh;
 
-        public string InteractionPrompt => $"🏪 {shopName}\n[Tocar para Comprar]";
-        public bool CanInteract
-        {
-            get
-            {
-                if (VillaDelChef.Progression.ProgressionManager.Instance != null)
-                {
-                    return VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel >= unlockLevelRequirement;
-                }
-                return true;
-            }
-        }
+        public string InteractionPrompt => IsTradingOpen ? $"🏪 {shopName}\n[Tocar para Comprar]" : $"🏪 {shopName}\n[Cerrado por horario]";
+        public bool IsLevelUnlocked => VillaDelChef.Progression.ProgressionManager.Instance == null ||
+            VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel >= unlockLevelRequirement;
+        public bool IsTradingOpen => GetComponent<VendorScheduleController>() == null ||
+            GetComponent<VendorScheduleController>().IsTradingOpen;
+        public bool CanInteract => IsLevelUnlocked && IsTradingOpen;
+
 
         private void OnEnable()
         {
+            // Existing scene objects receive the schedule without requiring a scene rewrite.
+            if (Application.isPlaying && GetComponent<VendorScheduleController>() == null)
+                gameObject.AddComponent<VendorScheduleController>();
             RefreshUnlockState();
             GameEvents.OnLevelUp += HandleLevelUp;
         }
@@ -62,6 +60,12 @@ namespace VillaDelChef.NPC
             RefreshUnlockState();
         }
 
+        public void ShowClosedFeedback()
+        {
+            FloatingTextManager.Instance?.Show($"🏪 {shopName}: cerrado por horario", transform.position + Vector3.up * 1.5f,
+                new Color(0.2f, 0.3f, 0.35f));
+        }
+
         public void ShowLockedFeedback()
         {
             int req = unlockLevelRequirement;
@@ -71,7 +75,7 @@ namespace VillaDelChef.NPC
 
         public void RefreshUnlockState()
         {
-            bool unlocked = CanInteract;
+            bool unlocked = IsLevelUnlocked;
             Color tint = unlocked ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.95f);
             if (stallRenderer != null) stallRenderer.color = tint;
             if (associatedNPC != null && associatedNPC.characterRenderer != null)
@@ -109,7 +113,8 @@ namespace VillaDelChef.NPC
 
         public void Interact()
         {
-            if (!CanInteract)
+            if (!IsTradingOpen) { ShowClosedFeedback(); return; }
+            if (!IsLevelUnlocked)
             {
                 ShowLockedFeedback();
                 return;
