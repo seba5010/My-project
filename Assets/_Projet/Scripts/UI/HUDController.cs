@@ -201,10 +201,10 @@ namespace VillaDelChef.UI
 
         private void ApplyCozyHUDStyle()
         {
-            if (coinsText != null) UIFontHelper.ApplyCozyStyle(coinsText, 17, ExteriorUITheme.Ink, true);
-            if (levelText != null) UIFontHelper.ApplyCozyStyle(levelText, 15, ExteriorUITheme.Ink, true);
-            if (reputationText != null) UIFontHelper.ApplyCozyStyle(reputationText, 16, ExteriorUITheme.Ink, true);
-            if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 13, ExteriorUITheme.Ink, true);
+            if (coinsText != null) UIFontHelper.ApplyCozyStyle(coinsText, 17, new Color(1f, 0.90f, 0.40f), true);
+            if (levelText != null) UIFontHelper.ApplyCozyStyle(levelText, 15, Color.white, true);
+            if (reputationText != null) UIFontHelper.ApplyCozyStyle(reputationText, 16, new Color(1f, 0.85f, 0.50f), true);
+            if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 13, new Color(0.92f, 0.94f, 0.96f), true);
 
             UIFontHelper.SetupButton(buildModeButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(inventoryButton, 1.06f, 0.94f);
@@ -306,7 +306,7 @@ namespace VillaDelChef.UI
                     case Managers.RestaurantOperatingState.Closing: openCloseText.text = "CERRANDO"; break;
                     default: openCloseText.text = "CERRADO"; break;
                 }
-                openCloseText.color = ExteriorUITheme.Ink;
+                openCloseText.color = Color.white;
             }
 
             RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
@@ -366,8 +366,8 @@ namespace VillaDelChef.UI
             openCloseText.fontSize = 17;
             openCloseText.fontStyle = FontStyle.Bold;
             openCloseText.alignment = TextAnchor.MiddleCenter;
-            openCloseText.color = ExteriorUITheme.Ink;
-            UIFontHelper.ApplyCozyStyle(openCloseText, 17, ExteriorUITheme.Ink, true);
+            openCloseText.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(openCloseText, 17, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
@@ -412,8 +412,8 @@ namespace VillaDelChef.UI
             t.fontSize = 16;
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = ExteriorUITheme.Ink;
-            UIFontHelper.ApplyCozyStyle(t, 16, ExteriorUITheme.Ink, true);
+            t.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(t, 16, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
@@ -453,8 +453,8 @@ namespace VillaDelChef.UI
             t.fontSize = 15;
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = ExteriorUITheme.Ink;
-            UIFontHelper.ApplyCozyStyle(t, 15, ExteriorUITheme.Ink, true);
+            t.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(t, 15, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
@@ -503,7 +503,7 @@ namespace VillaDelChef.UI
             trt.offsetMax = Vector2.zero;
             Text t = textGO.AddComponent<Text>();
             t.text = "ALMACÉN";
-            UIFontHelper.ApplyCozyStyle(t, 14, ExteriorUITheme.Ink, true);
+            UIFontHelper.ApplyCozyStyle(t, 14, Color.white, true);
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
 

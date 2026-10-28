@@ -115,10 +115,7 @@ namespace VillaDelChef.UI
             var boardImage = boardPanel.AddComponent<Image>();
             boardImage.color = new Color(0.98f, 0.95f, 0.88f, 0.98f); // Pergamino
             boardImage.type = Image.Type.Sliced;
-            var theme = ExteriorUITheme.Current;
-            var boardSprite = theme != null && theme.orderListPanel != null
-                ? theme.orderListPanel
-                : null;
+            var boardSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
             if (boardSprite != null) boardImage.sprite = boardSprite;
 
             // CanvasGroup para animaciones
@@ -212,15 +209,11 @@ namespace VillaDelChef.UI
 
             var closeImg = closeBtnGO.AddComponent<Image>();
             closeImg.color = UIDesignTheme.ColorWoodBase;
-            var theme = ExteriorUITheme.Current;
-            var closeSprite = theme != null && theme.dangerButton.normal != null
-                ? theme.dangerButton.normal
-                : null;
+            var closeSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
             if (closeSprite != null) closeImg.sprite = closeSprite;
 
             var closeBtn = closeBtnGO.AddComponent<Button>();
             closeBtn.targetGraphic = closeImg;
-            theme?.ApplyButton(closeBtn, ExteriorUIButtonStyle.Danger);
             UIFontHelper.SetupButton(closeBtn, 1.05f, 0.95f);
 
             GameObject closeIconGO = new GameObject("Icon");
@@ -231,8 +224,8 @@ namespace VillaDelChef.UI
             closeIconText.fontSize = 20;
             closeIconText.fontStyle = FontStyle.Bold;
             closeIconText.alignment = TextAnchor.MiddleCenter;
-            closeIconText.color = ExteriorUITheme.Ink;
-            UIFontHelper.ApplyCozyStyle(closeIconText, 20, ExteriorUITheme.Ink, true);
+            closeIconText.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(closeIconText, 20, Color.white, true);
             var closeIconRect = closeIconGO.GetComponent<RectTransform>();
             closeIconRect.sizeDelta = new Vector2(44, 44);
 
@@ -337,12 +330,9 @@ namespace VillaDelChef.UI
             cardRect.sizeDelta = new Vector2(480, 120);
 
             var cardImage = cardGO.AddComponent<Image>();
-            cardImage.color = new Color(0.96f, 0.89f, 0.73f, 1f);
+            cardImage.color = Color.white;
             cardImage.type = Image.Type.Sliced;
-            var theme = ExteriorUITheme.Current;
-            var cardSprite = theme != null && theme.orderNormal != null
-                ? theme.orderNormal
-                : null;
+            var cardSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
             if (cardSprite != null) cardImage.sprite = cardSprite;
 
             var cardLayout = cardGO.AddComponent<LayoutElement>();
@@ -489,36 +479,6 @@ namespace VillaDelChef.UI
             timerText.color = UIDesignTheme.ColorWarning;
             UIFontHelper.ApplyCozyStyle(timerText, 16, UIDesignTheme.ColorWarning, true);
 
-            // Barra de paciencia real: mantiene el fillAmount que ya actualiza OrderCardUI.
-            GameObject patienceBarGO = new GameObject("PatienceBar");
-            patienceBarGO.transform.SetParent(rightCol.transform, false);
-            var patienceRect = patienceBarGO.AddComponent<RectTransform>();
-            patienceRect.sizeDelta = new Vector2(120, 12);
-            var patienceBackground = patienceBarGO.AddComponent<Image>();
-            ExteriorUITheme.ApplySliced(patienceBackground, theme != null ? theme.patienceTrack : null);
-            patienceBackground.enabled = patienceBackground.sprite != null;
-            var patienceLayout = patienceBarGO.AddComponent<LayoutElement>();
-            patienceLayout.minWidth = 120;
-            patienceLayout.preferredWidth = 120;
-            patienceLayout.minHeight = 12;
-            patienceLayout.preferredHeight = 12;
-
-            GameObject patienceFillGO = new GameObject("Fill");
-            patienceFillGO.transform.SetParent(patienceBarGO.transform, false);
-            var patienceFillRect = patienceFillGO.AddComponent<RectTransform>();
-            patienceFillRect.anchorMin = Vector2.zero;
-            patienceFillRect.anchorMax = Vector2.one;
-            patienceFillRect.offsetMin = new Vector2(3, 3);
-            patienceFillRect.offsetMax = new Vector2(-3, -3);
-            var patienceFill = patienceFillGO.AddComponent<Image>();
-            patienceFill.sprite = theme != null ? theme.patienceFill : null;
-            patienceFill.type = Image.Type.Filled;
-            patienceFill.fillMethod = Image.FillMethod.Horizontal;
-            patienceFill.fillOrigin = 0;
-            patienceFill.fillAmount = 1f;
-            patienceFill.raycastTarget = false;
-            patienceFill.enabled = patienceFill.sprite != null;
-
             // Prioridad (opcional, pequeño)
             GameObject priorityGO = new GameObject("PriorityText");
             priorityGO.transform.SetParent(rightCol.transform, false);
@@ -536,14 +496,11 @@ namespace VillaDelChef.UI
             var btnRect = btnGO.AddComponent<RectTransform>();
             btnRect.sizeDelta = new Vector2(120, 44);
             var btnImg = btnGO.AddComponent<Image>();
-            btnImg.color = Color.white;
-            var btnSprite = theme != null && theme.actionButton.normal != null
-                ? theme.actionButton.normal
-                : null;
+            btnImg.color = UIDesignTheme.ColorAccentWarm;
+            var btnSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
             if (btnSprite != null) btnImg.sprite = btnSprite;
             var btn = btnGO.AddComponent<Button>();
             btn.targetGraphic = btnImg;
-            theme?.ApplyButton(btn, ExteriorUIButtonStyle.Action);
             UIFontHelper.SetupButton(btn, 1.05f, 0.95f);
 
             GameObject btnTextGO = new GameObject("Label");
@@ -554,8 +511,8 @@ namespace VillaDelChef.UI
             btnText.fontSize = 14;
             btnText.fontStyle = FontStyle.Bold;
             btnText.alignment = TextAnchor.MiddleCenter;
-            btnText.color = ExteriorUITheme.Ink;
-            UIFontHelper.ApplyCozyStyle(btnText, 14, ExteriorUITheme.Ink, true);
+            btnText.color = Color.white;
+            UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
             var btnTextRect = btnTextGO.GetComponent<RectTransform>();
             btnTextRect.sizeDelta = new Vector2(120, 44);
 
@@ -567,7 +524,6 @@ namespace VillaDelChef.UI
             cardUI.recipeNameText = recipeText;
             cardUI.stateText = stateText;
             cardUI.patienceTimeText = timerText;
-            cardUI.patienceFillImage = patienceFill;
             cardUI.stateColorIndicator = stateIndImage;
             cardUI.priorityText = priorityText;
             cardUI.viewTableButton = btn;

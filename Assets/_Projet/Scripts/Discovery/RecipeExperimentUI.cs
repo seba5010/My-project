@@ -33,8 +33,6 @@ namespace VillaDelChef.Discovery
         private Text stationTitleText;
         private Image stationIcon;
         private Component targetStationComponent;
-        private CanvasScaler canvasScaler;
-        private ExteriorUITheme exteriorTheme;
 
         public static void Open()
         {
@@ -56,17 +54,14 @@ namespace VillaDelChef.Discovery
             var scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1350,727);
-            scaler.matchWidthOrHeight = Screen.height > Screen.width ? 0f : .5f;
-            go.AddComponent<SafeAreaFitter>();
+            scaler.matchWidthOrHeight = .5f;
             var comp = go.AddComponent<RecipeExperimentUI>();
-            comp.canvasScaler = scaler;
             comp.InitStation(station);
         }
 
         public void InitStation(Component station)
         {
             targetStationComponent = station;
-            ConfigureResponsiveScale();
             RefreshStationHeader();
             Refresh();
         }
@@ -74,15 +69,13 @@ namespace VillaDelChef.Discovery
         private void Awake()
         {
             instance = this;
-            exteriorTheme = ExteriorUITheme.Current;
-            if (canvasScaler == null) canvasScaler = GetComponent<CanvasScaler>();
             foreach (var ingredient in Resources.LoadAll<IngredientSO>("Ingredients"))
                 if (ingredient != null && !string.IsNullOrEmpty(ingredient.ingredientID) && !allIngredients.ContainsKey(ingredient.ingredientID))
                     allIngredients.Add(ingredient.ingredientID, ingredient);
             Build();
         }
 
-        private void OnEnable() { ConfigureResponsiveScale(); Refresh(); }
+        private void OnEnable() { Refresh(); }
         private void OnDestroy() { if (instance == this) instance = null; }
 
         private void Build()
@@ -95,23 +88,10 @@ namespace VillaDelChef.Discovery
             veil.GetComponent<Image>().color=new Color(.05f,.04f,.05f,.80f);
             veil.GetComponent<Image>().raycastTarget=true;
 
-            Transform panel;
-            if (exteriorTheme != null && exteriorTheme.experimentWindow != null)
-            {
-                Image panelImage = K.Image(transform,"ExperimentBook",675,363,1120,645,exteriorTheme.experimentWindow);
-                panelImage.preserveAspect = false;
-                panelImage.type = Image.Type.Sliced;
-                panelImage.raycastTarget = true;
-                panel = panelImage.transform;
-            }
-            else
-            {
-                panel = K.Shape(transform,"ExperimentBook",675,363,1120,645,KitchenGlyph.Rounded,
-                    new Color(.95f,.86f,.65f),new Color(.75f,.56f,.35f)).transform;
-            }
+            var panel = K.Shape(transform,"ExperimentBook",675,363,1120,645,KitchenGlyph.Rounded,
+                new Color(.95f,.86f,.65f),new Color(.75f,.56f,.35f)).transform;
             K.Text(panel,"Title",560,35,740,38,"Cuaderno de experimentos culinarios",28,K.Ink,false);
-            Button close = K.CloseButton(panel,"Close",1060,38,41,() => Destroy(gameObject));
-            exteriorTheme?.ApplyButton(close, ExteriorUIButtonStyle.Danger);
+            K.CloseButton(panel,"Close",1060,38,41,() => Destroy(gameObject));
 
             // Encabezado de la estación activa
             stationIcon = K.Image(panel,"StationHeaderIcon",140,78,38,38,null);
@@ -121,57 +101,21 @@ namespace VillaDelChef.Discovery
             K.Text(panel,"Help",560,110,950,26,
                 "Toca ingredientes para añadir unidades. Experimenta con las técnicas permitidas en este equipo.",15,K.Ink,false);
 
-            AddThemePanel(panel,"LeftPaper",350,336,620,410,exteriorTheme != null ? exteriorTheme.ingredientsPanel : null);
+            K.Shape(panel,"LeftPaper",350,336,620,410,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
             K.Text(panel,"IngredientsTitle",345,148,570,32,"Ingredientes disponibles",22,K.Ink,false);
             ingredientGrid = K.Rect(panel,"IngredientsGrid",50,178,596,320);
-            Button previous = K.Button(panel,"Prev",138,550,142,38,"Anterior",()=>{page=Math.Max(0,page-1); Refresh();},K.Gold,K.Gold,ExteriorUITheme.Ink);
-            Button next = K.Button(panel,"Next",552,550,142,38,"Siguiente",()=>{page++; Refresh();},K.Gold,K.Gold,ExteriorUITheme.Ink);
-            Button clear = K.Button(panel,"Clear",335,550,190,38,"Limpiar mezcla",()=>{selected.Clear();Refresh();},new Color(.88f,.7f,.5f),new Color(.88f,.7f,.5f),ExteriorUITheme.Ink);
-            exteriorTheme?.ApplyButton(previous, ExteriorUIButtonStyle.Parchment);
-            exteriorTheme?.ApplyButton(next, ExteriorUIButtonStyle.Parchment);
-            exteriorTheme?.ApplyButton(clear, ExteriorUIButtonStyle.Wood);
+            K.Button(panel,"Prev",138,550,142,38,"Anterior",()=>{page=Math.Max(0,page-1); Refresh();},K.Gold,K.Gold);
+            K.Button(panel,"Next",552,550,142,38,"Siguiente",()=>{page++; Refresh();},K.Gold,K.Gold);
+            K.Button(panel,"Clear",335,550,190,38,"Limpiar mezcla",()=>{selected.Clear();Refresh();},new Color(.88f,.7f,.5f),new Color(.88f,.7f,.5f));
 
-            AddThemePanel(panel,"RightPaper",851,336,337,410,exteriorTheme != null ? exteriorTheme.recipeCard : null);
+            K.Shape(panel,"RightPaper",851,336,337,410,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
             K.Text(panel,"TechniquesTitle",855,145,320,32,"Técnica del equipo",22,K.Ink,false);
             techniqueGroup=K.Rect(panel,"TechniqueButtons",686,176,330,180);
             resultIcon = K.Image(panel,"ResultImage",851,445,130,130,null);
             selectionText=K.Text(panel,"Selection",847,358,302,44,"Ingredientes: ninguno",16,K.Ink,false);
             feedbackText=K.Text(panel,"Feedback",850,540,325,48,"Prepara tu primera mezcla.",15,K.Ink,false);
-            Button attempt = K.Button(panel,"Try",852,596,300,54,"EXPERIMENTAR",Attempt,K.Green,K.Green,ExteriorUITheme.Ink);
-            exteriorTheme?.ApplyButton(attempt, ExteriorUIButtonStyle.Success);
+            K.Button(panel,"Try",852,596,300,54,"EXPERIMENTAR",Attempt,K.Green,K.Green);
             Refresh();
-        }
-
-        private void ConfigureResponsiveScale()
-        {
-            if (canvasScaler == null) canvasScaler = GetComponent<CanvasScaler>();
-            if (canvasScaler != null) canvasScaler.matchWidthOrHeight = Screen.height > Screen.width ? 0f : .5f;
-        }
-
-        private static void AddThemePanel(Transform parent, string name, float x, float y, float width, float height, Sprite sprite)
-        {
-            if (sprite == null)
-            {
-                K.Shape(parent,name,x,y,width,height,KitchenGlyph.Rounded,new Color(1f,.97f,.84f));
-                return;
-            }
-            Image image = K.Image(parent,name,x,y,width,height,sprite);
-            image.preserveAspect = false;
-            image.type = Image.Type.Sliced;
-        }
-
-        private static void ApplySlot(Button button, Sprite sprite)
-        {
-            if (button == null || sprite == null) return;
-            Image image = button.GetComponent<Image>();
-            if (image == null) image = button.gameObject.AddComponent<Image>();
-            foreach (Graphic graphic in button.GetComponents<Graphic>())
-                if (graphic != image) graphic.enabled = false;
-            image.sprite = sprite;
-            image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
-            image.color = Color.white;
-            image.raycastTarget = true;
-            button.targetGraphic = image;
         }
 
         private void RefreshStationHeader()
@@ -227,7 +171,6 @@ namespace VillaDelChef.Discovery
                 int count=selected.TryGetValue(ingredient.ingredientID,out int num)?num:0;
                 var button=K.Button(ingredientGrid,"Ingredient_"+idx,x,y,132,101,"",()=>Add(ingredient),
                     count>0?new Color(.75f,.88f,.52f):new Color(.86f,.75f,.55f),brown);
-                ApplySlot(button, exteriorTheme != null ? (count > 0 ? exteriorTheme.ingredientSlotSelected : exteriorTheme.ingredientSlotNormal) : null);
                 K.Image(button.transform,"Icon",66,31,45,43,ingredient.icon);
                 K.Text(button.transform,"Name",66,67,120,31,ingredient.ingredientName,12,K.Ink,false);
                 K.Text(button.transform,"Count",108,21,45,23,count+"/"+stocked,13,K.Ink,false);
@@ -270,14 +213,6 @@ namespace VillaDelChef.Discovery
                         }
                     },
                     btnBg, btnBorder);
-
-                if (exteriorTheme != null)
-                {
-                    ExteriorUIButtonStyle style = !isAllowed
-                        ? ExteriorUIButtonStyle.Danger
-                        : selectedMethod == method ? ExteriorUIButtonStyle.Success : ExteriorUIButtonStyle.Parchment;
-                    exteriorTheme.ApplyButton(btn, style);
-                }
 
                 if (!isAllowed)
                 {

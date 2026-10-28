@@ -208,7 +208,7 @@ namespace VillaDelChef.UI
                 closeButton.transform.SetAsLastSibling();
                 UIFontHelper.SetupButton(closeButton);
                 var btnText = closeButton.GetComponentInChildren<Text>();
-                if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, ExteriorUITheme.Ink, true);
+                if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, Color.white, true);
             }
         }
 
@@ -283,7 +283,7 @@ namespace VillaDelChef.UI
             }
 
             // Accesibilidad: anunciar apertura
-            FloatingTextManager.Instance?.Show("Pizarra de Comandas", transform.position + Vector3.up, ExteriorUITheme.Ink);
+            FloatingTextManager.Instance?.Show("Pizarra de Comandas", transform.position + Vector3.up, Color.white);
         }
 
         /// <summary>
@@ -641,7 +641,7 @@ public class WorkerCardUI : MonoBehaviour
             var btnText = viewWorkerButton.GetComponentInChildren<Text>();
             if (btnText != null) 
             {
-                UIFontHelper.ApplyCozyStyle(btnText, 14, ExteriorUITheme.Ink, true);
+                UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
                 btnText.text = "Ver ayudante";
             }
             

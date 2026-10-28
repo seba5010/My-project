@@ -31,7 +31,6 @@ namespace VillaDelChef.UI
 
         private OrderBoardService.ActiveOrderInfo _orderInfo;
         private OrderBoardUI _boardUI;
-        private Image _cardBackground;
 
         public OrderBoardService.ActiveOrderInfo OrderInfo => _orderInfo;
 
@@ -39,7 +38,6 @@ namespace VillaDelChef.UI
         {
             _orderInfo = orderInfo;
             _boardUI = boardUI;
-            _cardBackground = GetComponent<Image>();
 
             SetupButton();
             RefreshDisplay();
@@ -51,13 +49,12 @@ namespace VillaDelChef.UI
             {
                 viewTableButton.onClick.RemoveAllListeners();
                 viewTableButton.onClick.AddListener(OnViewTableClicked);
-                ExteriorUITheme.Current?.ApplyButton(viewTableButton, ExteriorUIButtonStyle.Action);
                 UIFontHelper.SetupButton(viewTableButton, 1.05f, 0.95f);
                 
                 var btnText = viewTableButton.GetComponentInChildren<Text>();
                 if (btnText != null) 
                 {
-                    UIFontHelper.ApplyCozyStyle(btnText, 14, ExteriorUITheme.Ink, true);
+                    UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
                     btnText.text = "Ver mesa";
                 }
                 
@@ -144,17 +141,6 @@ namespace VillaDelChef.UI
             if (stateColorIndicator != null && _boardUI != null)
             {
                 stateColorIndicator.color = _boardUI.GetStateColor(_orderInfo.state);
-            }
-
-            ExteriorUITheme theme = ExteriorUITheme.Current;
-            if (_cardBackground != null && theme != null)
-            {
-                Sprite stateSprite = _orderInfo.state == OrderBoardService.OrderState.Delivered
-                    ? theme.orderCompleted
-                    : _orderInfo.state == OrderBoardService.OrderState.Cancelled
-                        ? theme.orderCancelled
-                        : _orderInfo.PatienceRatio <= 0.30f ? theme.orderUrgent : theme.orderNormal;
-                ExteriorUITheme.ApplySliced(_cardBackground, stateSprite, true);
             }
         }
 
