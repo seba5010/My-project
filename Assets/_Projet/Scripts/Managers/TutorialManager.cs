@@ -48,8 +48,10 @@ namespace VillaDelChef.Managers
             var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
             if (save != null)
             {
-                currentStep = (TutorialStep)Mathf.Clamp(save.tutorialStep, 0, (int)TutorialStep.Completed);
-                isTutorialActive = !save.tutorialCompleted && currentStep != TutorialStep.Completed;
+                currentStep = save.tutorialCompleted
+                    ? TutorialStep.Completed
+                    : (TutorialStep)Mathf.Clamp(save.tutorialStep, 0, (int)TutorialStep.Completed);
+                isTutorialActive = currentStep != TutorialStep.Completed;
                 int expectedFlag = isTutorialActive ? 0 : 1;
                 if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) != expectedFlag)
                 {
@@ -80,13 +82,13 @@ namespace VillaDelChef.Managers
             eventsRegistered = true;
         }
 
-        private void HandleCropHarvested(object plot, ScriptableObjects.CropSO crop, int amount)
+        private void HandleCropHarvested(object plot, VillaDelChef.ScriptableObjects.CropSO crop, int amount)
         {
             if (isTutorialActive && currentStep == TutorialStep.HarvestFirstCrop)
                 AdvanceStep(TutorialStep.CookFirstDish);
         }
 
-        private void HandleCookingStarted(object station, ScriptableObjects.RecipeSO recipe)
+        private void HandleCookingStarted(object station, VillaDelChef.ScriptableObjects.RecipeSO recipe)
         {
             if (isTutorialActive && currentStep == TutorialStep.CookFirstDish)
                 AdvanceStep(TutorialStep.ServeCustomer);
@@ -163,7 +165,7 @@ namespace VillaDelChef.Managers
                 case TutorialStep.ServeCustomer:
                     return "¡En cocción! Cuando esté listo, retira el plato y sírvelo en la mesa. El tutorial avanzará cuando el cliente pague.";
                 case TutorialStep.ExplainMarketAndFarming:
-                    return "¡El cliente pagó con monedas y propina! Si te quedas sin ingredientes, cómpralos en el MERCADO o cultiva en tu huerto.";
+                    return "¡Cliente atendido y pago recibido! Si te faltan ingredientes, visita los puestos de la villa, usa la Tienda del teléfono o cosecha en tu huerto.";
                 case TutorialStep.ExplainQuestsAndFinish:
                     return "¡Experimenta en tus equipos (horno, parrilla, cocina) con el botón 🧪 para descubrir recetas secretas y ganar Maestría Culinaria! Cumple misiones y conversa con el Chef Matías en la plaza. ¡Buena suerte, chef!";
                 default:
