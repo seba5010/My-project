@@ -45,7 +45,10 @@ namespace VillaDelChef.EditorTests
                 suite.Clock_FullDayDuration_IsExactlyTwentyRealMinutes();
                 suite.TearDown();
 
-                Debug.Log("<color=green>[P0 TESTS PASS] All 6 P0 claim and clock tests PASSED successfully!</color>");
+                suite.QuestPinning_OnlyExplicitSelectionPersistsAndClaimUnpins();
+                suite.TearDown();
+
+                Debug.Log("<color=green>[P0 TESTS PASS] All 7 P0 claim, pinning and clock tests PASSED successfully!</color>");
             }
             finally
             {
@@ -246,6 +249,55 @@ namespace VillaDelChef.EditorTests
                 clock.realSecondsPerGameMinute, 0.0001f,
                 "Una instancia nueva no debe conservar el ritmo legacy de 15 minutos.");
             Assert.AreEqual(1200f, clock.realSecondsPerGameMinute * 1440f, 0.01f);
+        }
+
+        [Test]
+        public void QuestPinning_OnlyExplicitSelectionPersistsAndClaimUnpins()
+        {
+            SaveData save = CreateClockSave();
+            InstallSave(save);
+            questObject = new GameObject("P0_QuestPinning");
+            QuestManager manager = questObject.AddComponent<QuestManager>();
+            QuestSO first = ScriptableObject.CreateInstance<QuestSO>();
+            QuestSO second = ScriptableObject.CreateInstance<QuestSO>();
+            try
+            {
+                first.questID = "pin_first";
+                first.questType = QuestType.ServeCustomers;
+                first.requiredAmount = 1;
+                second.questID = "pin_second";
+                second.questType = QuestType.ServeCustomers;
+                second.requiredAmount = 1;
+                ActiveQuest q1 = new ActiveQuest { questData = first, isAccepted = true, currentProgress = 0 };
+                ActiveQuest q2 = new ActiveQuest { questData = second, isAccepted = true, currentProgress = 0 };
+                manager.activeQuests.Clear();
+                manager.activeQuests.Add(q1);
+                manager.activeQuests.Add(q2);
+
+                Assert.IsNull(manager.GetPinnedQuest(), "La partida comienza sin misión fijada.");
+                Assert.IsFalse(manager.SetPinnedQuest("quest_missing"), "No se puede fijar una misión inexistente.");
+                Assert.IsTrue(manager.SetPinnedQuest(first.questID));
+                Assert.AreSame(q1, manager.GetPinnedQuest());
+                Assert.AreEqual(first.questID, save.pinnedQuestID);
+                var serialized = JsonUtility.ToJson(save);
+                Assert.AreEqual(first.questID, JsonUtility.FromJson<SaveData>(serialized).pinnedQuestID,
+                    "La misión fijada debe sobrevivir al guardado.");
+                Assert.IsTrue(manager.SetPinnedQuest(""), "Se puede quitar seguimiento voluntariamente.");
+                Assert.IsNull(manager.GetPinnedQuest(), "No se debe seleccionar otra misión automáticamente.");
+
+                Assert.IsTrue(manager.SetPinnedQuest(first.questID));
+                q1.currentProgress = 1;
+                manager.CompleteQuest(q1);
+                Assert.IsTrue(q1.isCompleted);
+                Assert.AreEqual("", save.pinnedQuestID, "Cobrar debe quitar el pin de la misión completada.");
+                Assert.IsNull(manager.GetPinnedQuest(), "La segunda misión no se fija automáticamente.");
+                Assert.IsFalse(q2.isCompleted);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(first);
+                UnityEngine.Object.DestroyImmediate(second);
+            }
         }
 
         private SaveData CreateClockSave()
