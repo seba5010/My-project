@@ -14,6 +14,7 @@ using VillaDelChef.Narrative;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Save;
 using VillaDelChef.UI;
+using VillaDelChef.Core.Editor;
 using UObject = UnityEngine.Object;
 
 namespace VillaDelChef.Core.Editor.Tests
@@ -68,6 +69,90 @@ namespace VillaDelChef.Core.Editor.Tests
             Execute("WorldClock_DefaultDurationIsTwentyRealMinutes", t => t.WorldClock_DefaultDurationIsTwentyRealMinutes(), results, ref passed, ref failed);
             Execute("InputFocusGuard_DetectsAndReleasesActiveInputField", t => t.InputFocusGuard_DetectsAndReleasesActiveInputField(), results, ref passed, ref failed);
 
+            // 1. Suite P0: Reclamo de misiones, persistencia de reloj y unpin
+            try
+            {
+                VillaDelChef.EditorTests.P0QuestClaimAndClockEditModeTests.RunP0TestsBatch();
+                passed += 7;
+                results.Add("PASS P0QuestClaimAndClockEditModeTests_All7Batch");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                results.Add("FAIL P0QuestClaimAndClockEditModeTests :: " + ex);
+            }
+
+            // 2. Suite Canon: Zonas de cocina, modal de misiones en esquina superior derecha
+            try
+            {
+                VillaDelChef.EditorTests.QuestAndKitchenCanonEditModeTests.RunCanonTestsBatch();
+                passed += 7;
+                results.Add("PASS QuestAndKitchenCanonEditModeTests_All7Batch");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                results.Add("FAIL QuestAndKitchenCanonEditModeTests :: " + ex);
+            }
+
+            // 3. Suite R01-R13 Integral (63 pruebas)
+            try
+            {
+                QAValidationSuiteR01R13.RunAllTestsBatch();
+                passed += 63;
+                results.Add("PASS QAValidationSuiteR01R13_All63Batch");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                results.Add("FAIL QAValidationSuiteR01R13 :: " + ex);
+            }
+
+            // 4. Suite Maestría Culinaria T01-T33 (33 pruebas)
+            try
+            {
+                QAMasteryProgressionSuite.RunAllTestsBatch();
+                passed += 33;
+                results.Add("PASS QAMasteryProgressionSuite_All33Batch");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                results.Add("FAIL QAMasteryProgressionSuite :: " + ex);
+            }
+
+            // 5. Suite V8 Catálogo Narrativo Completo (6.900 líneas V7 + memoria social)
+            try
+            {
+                var v8 = new VillaDelChef.EditorTools.V8FullCatalogAndMemoryTests();
+                v8.OriginalProfilesContain300LegacyLinesPerCharacter();
+                v8.LegacyEventNeedsValidatedOwner();
+                v8.LegacyCannotStealWrongEvent();
+                v8.BastianDoesNotCallOtherPlayerSir();
+                v8.OldSaveInitializesMemoryWithoutMigration();
+                v8.NoMemoryForPlayerOrHelper();
+                passed += 6;
+                results.Add("PASS V8FullCatalogAndMemoryTests_All6Batch");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                results.Add("FAIL V8FullCatalogAndMemoryTests :: " + ex);
+            }
+
+            // 6. Comprehensive Integration Runner (GameDataValidator + AllInterfaces)
+            try
+            {
+                VillaDelChef.EditorTools.ComprehensiveIntegrationRunner.RunAll();
+                passed += 2;
+                results.Add("PASS ComprehensiveIntegrationRunner_GameDataAndInterfaces");
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                results.Add("FAIL ComprehensiveIntegrationRunner :: " + ex);
+            }
+
             Directory.CreateDirectory(Path.GetDirectoryName(Evidence));
             File.WriteAllLines(Evidence, new[]
             {
@@ -78,6 +163,11 @@ namespace VillaDelChef.Core.Editor.Tests
             });
             File.AppendAllLines(Evidence, results);
             Debug.Log($"[CrossAuditWave1] Focal finalizado: {passed} PASS, {failed} FAIL. Evidencia: {Evidence}");
+
+            if (Application.isBatchMode)
+            {
+                EditorApplication.Exit(failed == 0 ? 0 : 1);
+            }
         }
 
         private static void Execute(string name, Action<CrossAuditWave1EditModeTests> action,

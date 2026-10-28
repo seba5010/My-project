@@ -27,6 +27,7 @@ namespace VillaDelChef.PlayerInput
         private bool isLongPressTriggered = false;
         private bool wasPinching = false;
         private float prevNewInputPinchDistance = -1f;
+        private bool touchStartedOnUI = false;
 
         // PC Right/Middle mouse pan state
         private Vector2 mousePanStartPos;
@@ -119,8 +120,16 @@ namespace VillaDelChef.PlayerInput
 
                 if (t0.press.wasPressedThisFrame)
                 {
-                    if (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject())
+                    if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
                     {
+                        touchStartedOnUI = true;
+                        isDragging = false;
+                        isLongPressTriggered = false;
+                        return;
+                    }
+                    else
+                    {
+                        touchStartedOnUI = false;
                         touchStartPos = pos;
                         touchStartTime = Time.time;
                         isDragging = false;
@@ -129,6 +138,11 @@ namespace VillaDelChef.PlayerInput
                 }
                 else if (t0.press.isPressed)
                 {
+                    if (touchStartedOnUI || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+                    {
+                        return;
+                    }
+
                     if (!isDragging)
                     {
                         float dist = Vector2.Distance(pos, touchStartPos);
@@ -162,6 +176,16 @@ namespace VillaDelChef.PlayerInput
                 }
                 else if (t0.press.wasReleasedThisFrame)
                 {
+                    if (touchStartedOnUI)
+                    {
+                        touchStartedOnUI = false;
+                        isDragging = false;
+                        isLongPressTriggered = false;
+                        wasPinching = false;
+                        prevNewInputPinchDistance = -1f;
+                        return;
+                    }
+
                     if (BuildManager.Instance != null && BuildManager.Instance.isBuildMode && BuildManager.Instance.selectedFurniture != null)
                     {
                         Vector3 worldPos = mainCamera.ScreenToWorldPoint(pos);
@@ -302,6 +326,25 @@ namespace VillaDelChef.PlayerInput
                 if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
                 {
                     wasPinching = false;
+                }
+                return;
+            }
+
+            if (touch.phase == TouchPhase.Began)
+            {
+                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId))
+                {
+                    touchStartedOnUI = true;
+                    return;
+                }
+                touchStartedOnUI = false;
+            }
+
+            if (touchStartedOnUI)
+            {
+                if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+                {
+                    touchStartedOnUI = false;
                 }
                 return;
             }

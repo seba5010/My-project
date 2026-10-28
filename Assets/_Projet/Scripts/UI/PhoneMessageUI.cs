@@ -64,6 +64,7 @@ namespace VillaDelChef.UI
         private GameObject _unreadBadgeRoot;
         private RectTransform _listPanel;
         private Button _backToListButton;
+        private Image _detailRoleIconImg;
         private bool _compactDetail;
         private bool _lastCompact;
         private bool _initialized;
@@ -386,12 +387,12 @@ namespace VillaDelChef.UI
             senderLayout.childForceExpandHeight = true;
             senderLayout.spacing = 8;
 
-            // Icono de rol
+            // Icono / Retrato de rol
             var roleIcon = NewUIObject("RoleIcon", senderRow).GetComponent<RectTransform>();
-            roleIcon.sizeDelta = new Vector2(28, 28);
-            var roleIconImg = roleIcon.gameObject.AddComponent<Image>();
-            roleIconImg.color = EmeraldGreen;
-            roleIconImg.raycastTarget = false;
+            roleIcon.sizeDelta = new Vector2(32, 32);
+            _detailRoleIconImg = roleIcon.gameObject.AddComponent<Image>();
+            _detailRoleIconImg.color = EmeraldGreen;
+            _detailRoleIconImg.raycastTarget = false;
             roleIcon.name = "RoleIcon";
 
             detailSenderText = AddFullText(senderRow, "Selecciona un mensaje", 18, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
@@ -583,6 +584,26 @@ namespace VillaDelChef.UI
             dotLe.minWidth = dotLe.preferredWidth = 12;
             dotLe.minHeight = dotLe.preferredHeight = 12;
 
+            // Retrato del remitente (resolución canónica V8)
+            var avObj = NewUIObject("SenderAvatar", itemObj).GetComponent<RectTransform>();
+            avObj.sizeDelta = new Vector2(36, 36);
+            var avImg = avObj.gameObject.AddComponent<Image>();
+            Sprite senderPortrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(msg.senderFictionalName);
+            if (senderPortrait != null)
+            {
+                avImg.sprite = senderPortrait;
+                avImg.color = Color.white;
+                avImg.preserveAspect = true;
+            }
+            else
+            {
+                avImg.color = EmeraldGreen;
+            }
+            avImg.raycastTarget = false;
+            var avLe = avObj.gameObject.AddComponent<LayoutElement>();
+            avLe.minWidth = avLe.preferredWidth = 36;
+            avLe.minHeight = avLe.preferredHeight = 36;
+
             // Contenido del mensaje
             var contentCol = NewUIObject("Content", itemObj).GetComponent<RectTransform>();
             var contentLayout = contentCol.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -643,6 +664,21 @@ namespace VillaDelChef.UI
             // Actualizar panel de detalle
             if (detailSenderText != null)
                 detailSenderText.text = GetRoleIcon(msg.senderRole) + " " + msg.senderFictionalName;
+            if (_detailRoleIconImg != null)
+            {
+                Sprite portrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(msg.senderFictionalName);
+                if (portrait != null)
+                {
+                    _detailRoleIconImg.sprite = portrait;
+                    _detailRoleIconImg.color = Color.white;
+                    _detailRoleIconImg.preserveAspect = true;
+                }
+                else
+                {
+                    _detailRoleIconImg.sprite = null;
+                    _detailRoleIconImg.color = EmeraldGreen;
+                }
+            }
             if (detailDayText != null)
             {
                 detailDayText.text = "Día " + msg.dayGenerated + (msg.isRead ? "  •  Leído" : "  •  No leído");

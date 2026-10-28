@@ -418,7 +418,16 @@ namespace VillaDelChef.UI
                 }
                 else
                 {
-                    npcPortraitImage.gameObject.SetActive(false);
+                    Sprite vPortrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(data.npcID ?? data.npcName);
+                    if (vPortrait != null)
+                    {
+                        npcPortraitImage.gameObject.SetActive(true);
+                        npcPortraitImage.sprite = vPortrait;
+                    }
+                    else
+                    {
+                        npcPortraitImage.gameObject.SetActive(false);
+                    }
                 }
             }
         }

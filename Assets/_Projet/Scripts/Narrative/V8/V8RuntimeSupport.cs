@@ -34,6 +34,7 @@ namespace VillaDelChef.Narrative.V8
         {
             if (string.IsNullOrWhiteSpace(id)) return string.Empty;
             string value = id.Trim().ToLowerInvariant();
+            if (value.StartsWith("npc_")) value = value.Substring(4);
             switch (value)
             {
                 case "diego rojas":
@@ -45,6 +46,9 @@ namespace VillaDelChef.Narrative.V8
                 case "benja-inacap-t":
                 case "benja_inacap":
                     return "benja_bacaba";
+                case "don mateo":
+                case "don_mateo":
+                    return "lucas";
                 default:
                     return value;
             }
@@ -96,8 +100,22 @@ namespace VillaDelChef.Narrative.V8
             // para que funcionen en Android (AssetDatabase no existe en runtime).
             Sprite portrait = Resources.Load<Sprite>("NarrativeV8/Portraits/" + normalized);
             if (portrait != null) return portrait;
+
             CharacterSO character = GetCharacter(normalized);
-            return character != null ? character.GetPreviewSprite(CharacterOutfit.Normal, false) : null;
+            if (character != null)
+            {
+                Sprite charSprite = character.GetPreviewSprite(CharacterOutfit.Normal, false);
+                if (charSprite != null) return charSprite;
+            }
+
+            NPCSO npc = Resources.Load<NPCSO>("NPC/npc_" + normalized) ?? Resources.Load<NPCSO>("NPC/" + normalized);
+            if (npc != null)
+            {
+                Sprite npcSprite = npc.GetPortrait();
+                if (npcSprite != null) return npcSprite;
+            }
+
+            return null;
         }
 
         public static bool AreDistinct(string first, string second)

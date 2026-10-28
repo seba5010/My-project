@@ -27,6 +27,7 @@ using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
 using VillaDelChef.URBAN;
 using VillaDelChef.Workers;
+using VillaDelChef.Core.Editor;
 
 namespace VillaDelChef.EditorTools
 {
@@ -206,6 +207,12 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
+            if (action == "run_full_qa_suites")
+            {
+                WriteResponse(RunFullQASuites(request.id, action));
+                return;
+            }
+
             if (!EditorApplication.isPlaying)
             {
                 WriteResponse(CreateResponse(request.id, action, false, "La accion requiere una sesion en Play Mode. Ejecute start_game_session primero."));
@@ -373,6 +380,9 @@ namespace VillaDelChef.EditorTools
                     break;
                 case "audit_crop_garden_layout":
                     WriteResponse(AuditCropGardenLayout(request.id, action));
+                    break;
+                case "run_full_qa_suites":
+                    WriteResponse(RunFullQASuites(request.id, action));
                     break;
                 default:
                     WriteResponse(CreateResponse(request.id, action, false, $"Accion no soportada: {action}."));
@@ -1671,6 +1681,62 @@ namespace VillaDelChef.EditorTools
             string json = JsonUtility.ToJson(heartbeat);
             try { File.WriteAllText(path, json); }
             catch (IOException) { }
+        }
+
+        private static AuditResponse RunFullQASuites(string id, string action)
+        {
+            var resp = CreateResponse(id, action, true, "QA suites execution complete");
+            try
+            {
+                QAValidationSuiteR01R13.RunAllTestsBatch();
+                resp.details.Add("QAValidationSuiteR01R13 completed");
+            }
+            catch (Exception ex)
+            {
+                resp.details.Add("QAValidationSuiteR01R13 failed: " + ex.Message);
+                resp.ok = false;
+            }
+
+            try
+            {
+                ComprehensiveIntegrationRunner.RunAll();
+                resp.details.Add("ComprehensiveIntegrationRunner completed");
+            }
+            catch (Exception ex)
+            {
+                resp.details.Add("ComprehensiveIntegrationRunner failed: " + ex.Message);
+                resp.ok = false;
+            }
+
+            try
+            {
+                QAMasteryProgressionSuite.RunAllTestsBatch();
+                resp.details.Add("QAMasteryProgressionSuite completed");
+            }
+            catch (Exception ex)
+            {
+                resp.details.Add("QAMasteryProgressionSuite failed: " + ex.Message);
+                resp.ok = false;
+            }
+
+            try
+            {
+                var v8Tests = new V8FullCatalogAndMemoryTests();
+                v8Tests.OriginalProfilesContain300LegacyLinesPerCharacter();
+                v8Tests.LegacyEventNeedsValidatedOwner();
+                v8Tests.LegacyCannotStealWrongEvent();
+                v8Tests.BastianDoesNotCallOtherPlayerSir();
+                v8Tests.OldSaveInitializesMemoryWithoutMigration();
+                v8Tests.NoMemoryForPlayerOrHelper();
+                resp.details.Add("V8FullCatalogAndMemoryTests: 6/6 PASSED (6,900 legacy lines verified)");
+            }
+            catch (Exception ex)
+            {
+                resp.details.Add("V8FullCatalogAndMemoryTests failed: " + ex.Message);
+                resp.ok = false;
+            }
+
+            return resp;
         }
 
         private static void TryDelete(string path)

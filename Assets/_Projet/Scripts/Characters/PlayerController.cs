@@ -213,7 +213,8 @@ namespace VillaDelChef.Characters
 
         private void Update()
         {
-            if (VillaDelChef.UI.UIInputFocusGuard.IsTextInputFocused)
+            if (VillaDelChef.UI.UIInputFocusGuard.IsTextInputFocused ||
+                (VillaDelChef.UI.PhoneUIController.Instance != null && VillaDelChef.UI.PhoneUIController.Instance.BlocksWorldInput))
             {
                 moveInput = Vector2.zero;
                 isMoving = false;

@@ -16,7 +16,9 @@ namespace VillaDelChef.UI
                 EventSystem eventSystem = EventSystem.current;
                 if (eventSystem == null || eventSystem.currentSelectedGameObject == null) return false;
                 InputField field = eventSystem.currentSelectedGameObject.GetComponentInParent<InputField>();
-                return field != null && field.isActiveAndEnabled && field.interactable;
+                if (field != null && field.isActiveAndEnabled && field.interactable) return true;
+                TMPro.TMP_InputField tmp = eventSystem.currentSelectedGameObject.GetComponentInParent<TMPro.TMP_InputField>();
+                return tmp != null && tmp.isActiveAndEnabled && tmp.interactable;
             }
         }
 
@@ -25,11 +27,20 @@ namespace VillaDelChef.UI
             EventSystem eventSystem = EventSystem.current;
             if (eventSystem == null || eventSystem.currentSelectedGameObject == null) return false;
             InputField field = eventSystem.currentSelectedGameObject.GetComponentInParent<InputField>();
-            if (field == null || !field.isActiveAndEnabled) return false;
-
-            field.DeactivateInputField();
-            eventSystem.SetSelectedGameObject(null);
-            return true;
+            if (field != null && field.isActiveAndEnabled)
+            {
+                field.DeactivateInputField();
+                eventSystem.SetSelectedGameObject(null);
+                return true;
+            }
+            TMPro.TMP_InputField tmp = eventSystem.currentSelectedGameObject.GetComponentInParent<TMPro.TMP_InputField>();
+            if (tmp != null && tmp.isActiveAndEnabled)
+            {
+                tmp.DeactivateInputField();
+                eventSystem.SetSelectedGameObject(null);
+                return true;
+            }
+            return false;
         }
 
         /// <summary>

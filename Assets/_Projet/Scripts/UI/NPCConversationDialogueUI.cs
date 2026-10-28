@@ -287,7 +287,12 @@ namespace VillaDelChef.UI
             if (nameText != null) nameText.text = data.npcName;
             if (portraitImage != null)
             {
-                portraitImage.sprite = data.portrait != null ? data.portrait : data.worldSprite;
+                Sprite p = data.portrait != null ? data.portrait : data.worldSprite;
+                if (p == null)
+                {
+                    p = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(data.npcID ?? data.npcName);
+                }
+                portraitImage.sprite = p;
                 portraitImage.enabled = portraitImage.sprite != null;
             }
 
