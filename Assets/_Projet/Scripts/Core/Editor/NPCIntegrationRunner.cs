@@ -18,7 +18,7 @@ namespace VillaDelChef.Core.Editor
             {
                 // 1. Reconstruir hojas canónicas, slices y animadores
                 Debug.Log("[NPCIntegrationRunner] Paso 1: Reconstruyendo hojas canónicas y animadores...");
-                UniversalCharacterReconstructionEditor.RebuildAndValidate();
+                UniversalCharacterReconstructionEditor.RebuildMerchantsAndValidate();
 
                 // 2. Vincular identidades en NPCSO y locales comerciales
                 Debug.Log("[NPCIntegrationRunner] Paso 2: Vinculando identidades NPCSO y horarios de vendedores...");

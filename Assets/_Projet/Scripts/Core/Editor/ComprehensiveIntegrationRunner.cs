@@ -125,6 +125,16 @@ namespace VillaDelChef.EditorTools
                 writer.WriteLine($"6. NPC, Ayudantes & Merchants Integration: {(npcValid ? "PASS" : "FAIL")}");
                 if (!npcValid) totalErrors++;
 
+                // 7. Verificación de Propinas Musicales, Personalidades y Peatones
+                Debug.Log("[ComprehensiveIntegration] Verificando propinas musicales y peatones...");
+                bool musicValid = (VillaDelChef.Economy.MusicTasteTipPolicy.NormalizeGenre("Hip Hop") == "urbano") &&
+                                  (VillaDelChef.Economy.MusicTasteTipPolicy.NormalizeGenre("EDM") == "electronica") &&
+                                  (VillaDelChef.Economy.MusicTasteTipPolicy.CalculatePedestrianBonus("alex") >= 100) &&
+                                  (VillaDelChef.Economy.MusicTasteTipPolicy.CalculatePedestrianBonus("alex") <= 300) &&
+                                  !string.IsNullOrEmpty(VillaDelChef.URBAN.PedestrianMusicDialogueCatalog.GetReactionDialogue(null));
+                writer.WriteLine($"7. MusicTips & PedestrianPersonality: {(musicValid ? "PASS" : "FAIL")}");
+                if (!musicValid) totalErrors++;
+
                 writer.WriteLine(new string('-', 60));
                 writer.WriteLine($"TOTAL ERRORES: {totalErrors}");
                 writer.WriteLine($"ESTADO GENERAL: {(totalErrors == 0 ? "PASSED (100% OK)" : "COMPLETED WITH WARNINGS/ERRORS")}");

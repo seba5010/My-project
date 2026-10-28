@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEditor;
@@ -94,16 +95,43 @@ namespace VillaDelChef.EditorTests
             string[] merchants = { "amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas" };
             foreach (string m in merchants)
             {
-                string path = $"Assets/_Projet/Generated/CharacterSprites/{m}/movimientos_{m}_rnormal_reconstructed.png";
+                string runtimePath = $"Assets/_Projet/Generated/CharacterSprites/{m}/movimientos_rnormal_reconstructed.png";
+                string aliasPath = $"Assets/_Projet/Generated/CharacterSprites/{m}/movimientos_{m}_rnormal_reconstructed.png";
+                foreach (string path in new[] { runtimePath, aliasPath })
+                {
                 Assert.IsTrue(File.Exists(path), $"Spritesheet canónica debe existir: {path}");
 
                 var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
                 Assert.IsNotNull(tex, $"Texture2D debe cargar en Unity: {path}");
                 Assert.AreEqual(512, tex.width, $"Ancho de {m} debe ser 512");
                 Assert.AreEqual(2048, tex.height, $"Alto de {m} debe ser 2048");
+                    Assert.AreEqual(64, AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count(),
+                        $"{path} debe importar exactamente 64 sprites");
+
+                    var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                    Assert.IsNotNull(importer, $"TextureImporter debe existir: {path}");
+                    Assert.AreEqual(SpriteImportMode.Multiple, importer.spriteImportMode);
+                    Assert.AreEqual(16f, importer.spritePixelsPerUnit);
+                    Assert.AreEqual(FilterMode.Point, importer.filterMode);
+                    Assert.AreEqual(TextureImporterCompression.Uncompressed, importer.textureCompression);
+                }
 
                 CharacterSO charSO = AssetDatabase.LoadAssetAtPath<CharacterSO>($"Assets/_Projet/Resources/Characters/{m}.asset");
                 Assert.IsNotNull(charSO, $"CharacterSO debe existir: Resources/Characters/{m}.asset");
+
+                Assert.IsNotNull(charSO.normalAnimator, $"Animator normal debe existir para {m}");
+                Assert.AreEqual(64, charSO.normalMovementSprites.Length, $"CharacterSO de {m} debe enlazar 64 sprites");
+                Assert.AreEqual(16, charSO.normalAnimator.animationClips.Select(clip => clip.name).Distinct().Count(),
+                    $"Animator de {m} debe exponer los 16 estados canonicos");
+                foreach (AnimationClip clip in charSO.normalAnimator.animationClips)
+                {
+                    var binding = AnimationUtility.GetObjectReferenceCurveBindings(clip)
+                        .FirstOrDefault(item => item.propertyName == "m_Sprite");
+                    var keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
+                    Assert.AreEqual(4, keys?.Length ?? 0, $"Clip {clip.name} de {m} debe tener cuatro fotogramas");
+                    Assert.IsTrue(keys.All(key => AssetDatabase.GetAssetPath(key.value) == runtimePath),
+                        $"Clip {clip.name} de {m} debe apuntar a la hoja reparada");
+                }
 
                 NPCSO npcSO = AssetDatabase.LoadAssetAtPath<NPCSO>($"Assets/_Projet/Resources/NPC/npc_{m}.asset");
                 Assert.IsNotNull(npcSO, $"NPCSO debe existir: Resources/NPC/npc_{m}.asset");

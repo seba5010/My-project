@@ -4,39 +4,74 @@ using System.Globalization;
 using System.Text;
 using UnityEngine;
 using VillaDelChef.Narrative.V8;
+using VillaDelChef.Phone;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Economy
 {
     /// <summary>
-    /// Bonificacion opcional por musica realmente escuchada durante la visita.
-    /// Prioridad: gustos de CharacterSO > perfil narrativo V8 > arquetipo de comensal.
-    /// Los gustos de arquetipo son reglas de diseno FICTICIAS, nunca inferencias
-    /// sobre gustos personales de las personas que inspiran a los personajes.
-    /// No se consultan cuentas, preferencias privadas ni historial musical.
+    /// Bonificación opcional por música realmente escuchada durante la visita o el paseo urbano.
+    /// Prioridad:
+    /// 1. CharacterSO.preferredMusicGenres (Inspector)
+    /// 2. NarrativeV8/Profiles/<id>.json: preferred_music_genres
+    /// 3. CustomerSO.preferredMusicGenres (Inspector del arquetipo)
+    /// 4. MusicTasteTipPolicy.DefaultGenres (Canon de respaldo automático por CustomerArchetype)
+    /// 
+    /// Los gustos son reglas de diseño FICTICIAS de la obra, nunca inferencias sobre personas reales.
     /// </summary>
     public static class MusicTasteTipPolicy
     {
+        // Parámetros para comensales en restaurante
         public const float RequiredListeningSeconds = 8f;
         public const float MinimumSatisfactionRatio = 0.50f;
         public const float BonusPercent = 0.05f;
         public const int MaximumBonusClp = 1500;
 
+        // Parámetros para peatones en la vía pública (Fase 5)
+        public const float PedestrianListeningSecondsThreshold = 3f;
+        public const float PedestrianHearingRadius = 16f;
+        public const float PedestrianCooldownSeconds = 120f;
+        public const int MinPedestrianBonusClp = 100;
+        public const int MaxPedestrianBonusClp = 300;
+        public const int MaxDailyPedestrianTipsPerCharacter = 2;
+
         private static readonly Dictionary<string, string[]> CachedV8Genres =
             new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
-        /// Cada personaje puede definir generos propios en el Inspector o en el JSON V8.
-        /// El arquetipo aporta compatibilidad por defecto hasta que se autoricen gustos
-        /// particulares de ficcion. Un perfil vacio nunca inventa datos de un chat.
+        /// Comprueba si Radio Elqui está efectivamente reproduciendo audio audible y entrega su género.
+        /// Devuelve false si el juego está en pausa, la radio está cargando, detenida o con pista sin género.
+        /// </summary>
+        public static bool IsRadioPlaybackEffective(out string currentGenre)
+        {
+            currentGenre = null;
+            if (Time.timeScale <= 0f) return false;
+
+            var hub = UnifiedMusicHub.Instance;
+            if (hub == null || !hub.IsPlaying || hub.IsLoading) return false;
+
+            var currentTrack = hub.Current;
+            if (currentTrack == null || string.IsNullOrWhiteSpace(currentTrack.genre)) return false;
+
+            currentGenre = currentTrack.genre;
+            return true;
+        }
+
+        /// <summary>
+        /// Resuelve las preferencias musicales con la jerarquía canónica de 4 niveles:
+        /// CharacterSO > V8 JSON > CustomerSO > Archetype Default.
         /// </summary>
         public static string[] ResolveGenres(CharacterSO character, CustomerSO customer)
         {
+            // Nivel 1: CharacterSO explícito en Inspector
+            if (character != null && character.preferredMusicGenres != null && character.preferredMusicGenres.Count > 0)
+            {
+                return character.preferredMusicGenres.ToArray();
+            }
+
+            // Nivel 2: Perfil JSON V8 opcional
             if (character != null)
             {
-                if (character.preferredMusicGenres != null && character.preferredMusicGenres.Count > 0)
-                    return character.preferredMusicGenres.ToArray();
-
                 string characterId = V8IdentityResolver.NormalizeId(character.characterID);
                 if (!string.IsNullOrEmpty(characterId))
                 {
@@ -59,19 +94,27 @@ namespace VillaDelChef.Economy
                             }
                             catch (Exception ex)
                             {
-                                Debug.LogWarning("[MusicTasteTipPolicy] Perfil musical V8 invalido: " +
+                                Debug.LogWarning("[MusicTasteTipPolicy] Perfil musical V8 inválido: " +
                                                  characterId + " (" + ex.Message + ")");
                             }
                         }
                         CachedV8Genres[characterId] = genres;
                     }
-                    if (genres.Length > 0) return genres;
+                    if (genres != null && genres.Length > 0) return genres;
                 }
             }
+
+            // Nivel 3: Respaldo de jugabilidad configurado en CustomerSO
+            if (customer != null && customer.preferredMusicGenres != null && customer.preferredMusicGenres.Count > 0)
+            {
+                return customer.preferredMusicGenres.ToArray();
+            }
+
+            // Nivel 4: Valores por defecto del arquetipo
             return DefaultGenres(customer != null ? customer.archetype : CustomerArchetype.Normal);
         }
 
-        private static string[] DefaultGenres(CustomerArchetype archetype)
+        public static string[] DefaultGenres(CustomerArchetype archetype)
         {
             switch (archetype)
             {
@@ -99,16 +142,18 @@ namespace VillaDelChef.Economy
             {
                 string genre = NormalizeGenre(part);
                 if (string.IsNullOrEmpty(genre) || genre == "desconocido" || genre == "unknown" ||
-                    genre == "other" || genre == "otros")
+                    genre == "other" || genre == "otros" || genre == "none" || genre == "ninguno")
                     continue;
 
                 foreach (string preference in preferences)
                 {
                     string favorite = NormalizeGenre(preference);
-                    if (string.IsNullOrEmpty(favorite) || favorite == "desconocido" || favorite == "unknown")
+                    if (string.IsNullOrEmpty(favorite) || favorite == "desconocido" || favorite == "unknown" ||
+                        favorite == "other" || favorite == "otros" || favorite == "none" || favorite == "ninguno")
                         continue;
-                    // Evitar coincidencias parciales: 'rap' no debe coincidir con 'trap'
-                    // por accidente. Las familias equivalentes se unifican en NormalizeGenre.
+
+                    // Comparación estricta de tokens normalizados:
+                    // 'rap' no debe coincidir con 'trap' por coincidencia parcial de texto.
                     if (string.Equals(genre, favorite, StringComparison.Ordinal))
                         return true;
                 }
@@ -116,7 +161,7 @@ namespace VillaDelChef.Economy
             return false;
         }
 
-        private static string NormalizeGenre(string value)
+        public static string NormalizeGenre(string value)
         {
             if (string.IsNullOrWhiteSpace(value)) return string.Empty;
             var builder = new StringBuilder();
@@ -128,26 +173,87 @@ namespace VillaDelChef.Economy
             }
             string normalized = string.Join(" ", builder.ToString().Split(
                 new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
+
             switch (normalized)
             {
+                // Urbana / Rap / Trap / Hip-Hop
                 case "hip hop": case "hiphop": case "rap": case "trap":
-                case "urbana": case "urban": case "musica urbana": return "urbano";
-                case "regueton": case "reggaeton": return "reggaeton";
-                case "latin": case "latin music": case "musica latina": return "latino";
-                case "electronic": case "edm": case "electronica": return "electronica";
-                case "folk": case "folklore": case "folclor": return "folclore";
-                case "classical": case "clasica": return "clasica";
-                case "acoustic": case "acustico": case "acustica": return "acustica";
-                case "lo fi": case "lofi": return "lofi";
-                case "r b": case "rnb": return "rnb";
-                default: return normalized;
+                case "urbana": case "urban": case "musica urbana":
+                    return "urbano";
+
+                // Reguetón / Dembow
+                case "regueton": case "reggaeton": case "regeton": case "dembow":
+                    return "reggaeton";
+
+                // Pop y derivados
+                case "pop": case "synthpop": case "electropop": case "dance pop":
+                    return "pop";
+
+                // Rock
+                case "rock": case "hard rock": case "classic rock": case "rock and roll":
+                case "rock n roll": case "rock n roll ": case "punk": case "grunge":
+                    return "rock";
+
+                // Indie y Alternativo
+                case "indie": case "indie pop": case "indie rock":
+                    return "indie";
+                case "alternativo": case "alternative": case "musica alternativa": case "alt rock":
+                    return "alternativo";
+
+                // Cumbia
+                case "cumbia": case "cumbia villera": case "nueva cumbia": case "cumbia chilena":
+                    return "cumbia";
+
+                // Ritmos Latinos
+                case "latin": case "latin music": case "musica latina": case "latino": case "ritmo latino":
+                    return "latino";
+                case "salsa":
+                    return "salsa";
+                case "bachata":
+                    return "bachata";
+
+                // Electrónica y EDM
+                case "electronic": case "edm": case "electronica": case "techno": case "house":
+                case "electro": case "trance": case "dance":
+                    return "electronica";
+
+                // Jazz
+                case "jazz": case "smooth jazz": case "bossa nova":
+                    return "jazz";
+
+                // Clásica
+                case "classical": case "clasica": case "musica clasica": case "sinfonica": case "orquestal":
+                    return "clasica";
+
+                // Acústica
+                case "acoustic": case "acustico": case "acustica": case "unplugged": case "instrumental":
+                    return "acustica";
+
+                // Folclore chileno / Radio Elqui
+                case "folk": case "folklore": case "folclor": case "folclore": case "cueca":
+                case "musica chilena": case "folclore chileno": case "tonada": case "andina": case "tradicional":
+                    return "folclore";
+
+                // Lo-Fi & R&B
+                case "lo fi": case "lofi": case "chillhop":
+                    return "lofi";
+                case "r b": case "rnb": case "r and b":
+                    return "rnb";
+
+                // Desconocidos / Sin bonus
+                case "desconocido": case "unknown": case "other": case "otros":
+                case "none": case "ninguno": case "sin genero":
+                    return string.Empty;
+
+                default:
+                    return normalized;
             }
         }
 
         /// <summary>
-        /// Avanza solo con audio realmente reproduciendose, cliente en mesa y
-        /// genero compatible; el tiempo no avanza con pausa, buffering o error.
-        /// La escucha acumulada es de una unica visita, nunca entre clientes.
+        /// Avanza solo con audio realmente reproduciéndose, cliente en mesa y
+        /// género compatible; el tiempo no avanza con pausa, buffering o error.
+        /// La escucha acumulada es de una única visita, nunca entre clientes.
         /// </summary>
         public static float CountListeningSeconds(float previousSeconds, float deltaTime,
             bool seated, bool audioPlaying, string genre, IList<string> preferences)
@@ -160,9 +266,9 @@ namespace VillaDelChef.Economy
         }
 
         /// <summary>
-        /// Propina musical del 5% sobre el plato, maximo $1.500 por cliente y
-        /// una sola vez en su cobro real. No requiere ganar la loteria de propina
-        /// habitual; debe haber escuchado musica compatible al menos 8 segundos.
+        /// Propina musical del 5% sobre el plato, máximo $1.500 por comensal y
+        /// una sola vez en su cobro real. No requiere ganar la lotería de propina
+        /// habitual; debe haber escuchado música compatible al menos 8 segundos.
         /// </summary>
         public static int CalculateBonus(int dishPrice, float patienceRatio, float listeningSeconds)
         {
@@ -171,6 +277,31 @@ namespace VillaDelChef.Economy
                 listeningSeconds < RequiredListeningSeconds)
                 return 0;
             return Mathf.Clamp(Mathf.RoundToInt(dishPrice * BonusPercent), 0, MaximumBonusClp);
+        }
+
+        /// <summary>
+        /// Acumula tiempo de escucha para peatones en la vía pública dentro del radio de alcance acústico.
+        /// </summary>
+        public static float CountPedestrianListeningSeconds(float previousSeconds, float deltaTime,
+            bool withinRange, bool audioPlaying, string genre, IList<string> preferences)
+        {
+            float elapsed = Mathf.Clamp(previousSeconds, 0f, PedestrianListeningSecondsThreshold);
+            if (!withinRange || !audioPlaying || deltaTime <= 0f || elapsed >= PedestrianListeningSecondsThreshold ||
+                !IsGenreCompatible(genre, preferences))
+                return elapsed;
+            return Mathf.Min(PedestrianListeningSecondsThreshold, elapsed + deltaTime);
+        }
+
+        /// <summary>
+        /// Calcula una pequeña propina de peatón ($100 a $300 CLP), menor que una propina de mesa,
+        /// calibrada de forma consistente por personaje.
+        /// </summary>
+        public static int CalculatePedestrianBonus(string characterId)
+        {
+            int seed = !string.IsNullOrEmpty(characterId) ? characterId.GetHashCode() : 42;
+            int step = Mathf.Abs(seed % 5); // 0, 1, 2, 3, 4
+            int bonus = MinPedestrianBonusClp + (step * 50); // $100, $150, $200, $250, $300 CLP
+            return Mathf.Clamp(bonus, MinPedestrianBonusClp, MaxPedestrianBonusClp);
         }
     }
 }

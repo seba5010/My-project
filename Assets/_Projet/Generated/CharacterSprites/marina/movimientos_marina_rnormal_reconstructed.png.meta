@@ -218,6 +218,36 @@ TextureImporter:
   - first:
       213: -4145512662480208687
     second: movimientos_marina_rnormal_reconstructed_71
+  - first:
+      213: 2990751002575408204
+    second: movimientos_marina_rnormal_reconstructed_00
+  - first:
+      213: 1658987817849446806
+    second: movimientos_marina_rnormal_reconstructed_01
+  - first:
+      213: 6504082691000766558
+    second: movimientos_marina_rnormal_reconstructed_02
+  - first:
+      213: -5754646784586648304
+    second: movimientos_marina_rnormal_reconstructed_03
+  - first:
+      213: -4364308575388155919
+    second: movimientos_marina_rnormal_reconstructed_04
+  - first:
+      213: 6475539984542389078
+    second: movimientos_marina_rnormal_reconstructed_05
+  - first:
+      213: -317948864827177328
+    second: movimientos_marina_rnormal_reconstructed_06
+  - first:
+      213: -7561126749656131245
+    second: movimientos_marina_rnormal_reconstructed_07
+  - first:
+      213: 2380804083078027555
+    second: movimientos_marina_rnormal_reconstructed_08
+  - first:
+      213: -2299598564142069767
+    second: movimientos_marina_rnormal_reconstructed_09
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -250,7 +280,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -264,7 +294,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -290,7 +320,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -354,221 +384,221 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_0
+      name: movimientos_marina_rnormal_reconstructed_00
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1925
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a522bca4082d1c70800000000000000
-      internalID: 8943348435570009506
+      spriteID: c4c8620f038418920800000000000000
+      internalID: 2990751002575408204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_1
+      name: movimientos_marina_rnormal_reconstructed_01
       rect:
         serializedVersion: 2
-        x: 164
-        y: 1926
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 02028b93cb0688910800000000000000
-      internalID: 1839826809319333920
+      spriteID: 691ed9171a8e50710800000000000000
+      internalID: 1658987817849446806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_2
+      name: movimientos_marina_rnormal_reconstructed_02
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1927
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d2127b55ddd8164b0800000000000000
-      internalID: -5448918092376235731
+      spriteID: e501ed25fb4234a50800000000000000
+      internalID: 6504082691000766558
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_3
+      name: movimientos_marina_rnormal_reconstructed_03
       rect:
         serializedVersion: 2
-        x: 420
-        y: 1926
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8c3bb757e2e857b80800000000000000
-      internalID: -8397649599971740728
+      spriteID: 0157ed42d336320b0800000000000000
+      internalID: -5754646784586648304
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_4
+      name: movimientos_marina_rnormal_reconstructed_04
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1798
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 551bfa416c45fa4c0800000000000000
-      internalID: -4274104311623995051
+      spriteID: 1ff3cc9497cde63c0800000000000000
+      internalID: -4364308575388155919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_5
+      name: movimientos_marina_rnormal_reconstructed_05
       rect:
         serializedVersion: 2
-        x: 163
-        y: 1799
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 093156dabe3923c00800000000000000
-      internalID: 878927517726348176
+      spriteID: 653dc7b9e4dbdd950800000000000000
+      internalID: 6475539984542389078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_6
+      name: movimientos_marina_rnormal_reconstructed_06
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1798
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3f7b9ace5fab0fa30800000000000000
-      internalID: 4247100014010677235
+      spriteID: 096cc37213b669bf0800000000000000
+      internalID: -317948864827177328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_7
+      name: movimientos_marina_rnormal_reconstructed_07
       rect:
         serializedVersion: 2
-        x: 421
-        y: 1797
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5b4a5efd38f23a000800000000000000
-      internalID: 45932664647427253
+      spriteID: 359da01284b711790800000000000000
+      internalID: -7561126749656131245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_8
+      name: movimientos_marina_rnormal_reconstructed_08
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1669
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c3026f0ddcade4e0800000000000000
-      internalID: -1950712998135725117
+      spriteID: 3295aa313b05a0120800000000000000
+      internalID: 2380804083078027555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_9
+      name: movimientos_marina_rnormal_reconstructed_09
       rect:
         serializedVersion: 2
-        x: 164
-        y: 1670
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7064b2377fec8eae0800000000000000
-      internalID: -1519737312053082617
+      spriteID: 9f7405a2a4f2610e0800000000000000
+      internalID: -2299598564142069767
       vertices: []
       indices: 
       edges: []
@@ -577,12 +607,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_10
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1671
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -599,12 +629,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_11
       rect:
         serializedVersion: 2
-        x: 420
-        y: 1670
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -621,12 +651,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_12
       rect:
         serializedVersion: 2
-        x: 36
-        y: 1542
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -643,12 +673,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_13
       rect:
         serializedVersion: 2
-        x: 165
-        y: 1543
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -665,12 +695,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_14
       rect:
         serializedVersion: 2
-        x: 292
-        y: 1542
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -687,12 +717,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_15
       rect:
         serializedVersion: 2
-        x: 419
-        y: 1541
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -709,12 +739,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_16
       rect:
         serializedVersion: 2
-        x: 43
-        y: 1413
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -731,12 +761,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_17
       rect:
         serializedVersion: 2
-        x: 171
-        y: 1414
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -753,12 +783,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_18
       rect:
         serializedVersion: 2
-        x: 299
-        y: 1415
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -775,12 +805,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_19
       rect:
         serializedVersion: 2
-        x: 427
-        y: 1414
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -797,12 +827,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_20
       rect:
         serializedVersion: 2
-        x: 46
-        y: 1286
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -819,12 +849,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_21
       rect:
         serializedVersion: 2
-        x: 171
-        y: 1287
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -841,12 +871,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_22
       rect:
         serializedVersion: 2
-        x: 296
-        y: 1286
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -863,12 +893,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_23
       rect:
         serializedVersion: 2
-        x: 427
-        y: 1285
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -885,12 +915,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_24
       rect:
         serializedVersion: 2
-        x: 43
-        y: 1157
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -907,12 +937,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_25
       rect:
         serializedVersion: 2
-        x: 171
-        y: 1158
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -929,12 +959,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_26
       rect:
         serializedVersion: 2
-        x: 299
-        y: 1159
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -951,12 +981,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_27
       rect:
         serializedVersion: 2
-        x: 427
-        y: 1158
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -973,12 +1003,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_28
       rect:
         serializedVersion: 2
-        x: 40
-        y: 1030
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -995,12 +1025,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_29
       rect:
         serializedVersion: 2
-        x: 171
-        y: 1031
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1017,12 +1047,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_30
       rect:
         serializedVersion: 2
-        x: 302
-        y: 1030
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1039,12 +1069,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_31
       rect:
         serializedVersion: 2
-        x: 427
-        y: 1029
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1061,12 +1091,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_32
       rect:
         serializedVersion: 2
-        x: 36
-        y: 901
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1083,12 +1113,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_33
       rect:
         serializedVersion: 2
-        x: 164
-        y: 902
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1105,12 +1135,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_34
       rect:
         serializedVersion: 2
-        x: 292
-        y: 901
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1127,12 +1157,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_35
       rect:
         serializedVersion: 2
-        x: 420
-        y: 902
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1149,12 +1179,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_36
       rect:
         serializedVersion: 2
-        x: 36
-        y: 773
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1171,12 +1201,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_37
       rect:
         serializedVersion: 2
-        x: 164
-        y: 774
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1193,12 +1223,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_38
       rect:
         serializedVersion: 2
-        x: 292
-        y: 773
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1215,12 +1245,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_39
       rect:
         serializedVersion: 2
-        x: 420
-        y: 774
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1237,12 +1267,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_40
       rect:
         serializedVersion: 2
-        x: 43
-        y: 645
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1259,12 +1289,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_41
       rect:
         serializedVersion: 2
-        x: 171
-        y: 646
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1281,12 +1311,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_42
       rect:
         serializedVersion: 2
-        x: 299
-        y: 645
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1303,12 +1333,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_43
       rect:
         serializedVersion: 2
-        x: 427
-        y: 646
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1325,12 +1355,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_44
       rect:
         serializedVersion: 2
-        x: 43
-        y: 517
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1347,12 +1377,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_45
       rect:
         serializedVersion: 2
-        x: 171
-        y: 518
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1369,12 +1399,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_46
       rect:
         serializedVersion: 2
-        x: 299
-        y: 517
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1391,12 +1421,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_47
       rect:
         serializedVersion: 2
-        x: 427
-        y: 518
-        width: 42
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1413,12 +1443,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_48
       rect:
         serializedVersion: 2
-        x: 36
-        y: 390
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1435,12 +1465,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_49
       rect:
         serializedVersion: 2
-        x: 164
-        y: 390
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1457,12 +1487,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_50
       rect:
         serializedVersion: 2
-        x: 292
-        y: 390
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1479,12 +1509,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_51
       rect:
         serializedVersion: 2
-        x: 420
-        y: 390
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1501,12 +1531,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_52
       rect:
         serializedVersion: 2
-        x: 36
-        y: 255
-        width: 55
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1523,12 +1553,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_53
       rect:
         serializedVersion: 2
-        x: 164
-        y: 255
-        width: 55
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1545,12 +1575,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_54
       rect:
         serializedVersion: 2
-        x: 292
-        y: 255
-        width: 55
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1567,12 +1597,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_55
       rect:
         serializedVersion: 2
-        x: 420
-        y: 255
-        width: 55
-        height: 104
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1589,12 +1619,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_56
       rect:
         serializedVersion: 2
-        x: 36
-        y: 134
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1611,12 +1641,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_57
       rect:
         serializedVersion: 2
-        x: 164
-        y: 133
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1633,12 +1663,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_58
       rect:
         serializedVersion: 2
-        x: 292
-        y: 134
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1655,12 +1685,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_59
       rect:
         serializedVersion: 2
-        x: 420
-        y: 133
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1677,12 +1707,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_60
       rect:
         serializedVersion: 2
-        x: 33
-        y: 86
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1699,12 +1729,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_61
       rect:
         serializedVersion: 2
-        x: 36
-        y: 7
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1721,12 +1751,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_62
       rect:
         serializedVersion: 2
-        x: 90
-        y: 86
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1743,12 +1773,12 @@ TextureImporter:
       name: movimientos_marina_rnormal_reconstructed_63
       rect:
         serializedVersion: 2
-        x: 161
-        y: 88
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1757,182 +1787,6 @@ TextureImporter:
       bones: []
       spriteID: 034a96fd2cbb39bf0800000000000000
       internalID: -318704702966881232
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_64
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 9
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6d4cc959f8f9c5f10800000000000000
-      internalID: 2259856552072365270
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_65
-      rect:
-        serializedVersion: 2
-        x: 218
-        y: 88
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2a97797ac3096dc50800000000000000
-      internalID: 6689692886689610146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_66
-      rect:
-        serializedVersion: 2
-        x: 289
-        y: 88
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f9f7a241c702bd1b0800000000000000
-      internalID: -5630871191810310241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_67
-      rect:
-        serializedVersion: 2
-        x: 292
-        y: 9
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0b716c052fb588ae0800000000000000
-      internalID: -1546885375706392656
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_68
-      rect:
-        serializedVersion: 2
-        x: 346
-        y: 88
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 334714e8630341e50800000000000000
-      internalID: 6779096349972460595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_69
-      rect:
-        serializedVersion: 2
-        x: 417
-        y: 86
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4e2a93a2adb6d7e00800000000000000
-      internalID: 1044109273375285988
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_70
-      rect:
-        serializedVersion: 2
-        x: 420
-        y: 7
-        width: 55
-        height: 106
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: edc3945a8b9687cf0800000000000000
-      internalID: -254337137178493730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: movimientos_marina_rnormal_reconstructed_71
-      rect:
-        serializedVersion: 2
-        x: 474
-        y: 86
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1dcbbf4823e2876c0800000000000000
-      internalID: -4145512662480208687
       vertices: []
       indices: 
       edges: []
@@ -1952,6 +1806,16 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       movimientos_marina_rnormal_reconstructed_0: 8943348435570009506
+      movimientos_marina_rnormal_reconstructed_00: 2990751002575408204
+      movimientos_marina_rnormal_reconstructed_01: 1658987817849446806
+      movimientos_marina_rnormal_reconstructed_02: 6504082691000766558
+      movimientos_marina_rnormal_reconstructed_03: -5754646784586648304
+      movimientos_marina_rnormal_reconstructed_04: -4364308575388155919
+      movimientos_marina_rnormal_reconstructed_05: 6475539984542389078
+      movimientos_marina_rnormal_reconstructed_06: -317948864827177328
+      movimientos_marina_rnormal_reconstructed_07: -7561126749656131245
+      movimientos_marina_rnormal_reconstructed_08: 2380804083078027555
+      movimientos_marina_rnormal_reconstructed_09: -2299598564142069767
       movimientos_marina_rnormal_reconstructed_1: 1839826809319333920
       movimientos_marina_rnormal_reconstructed_10: -6593040366961721132
       movimientos_marina_rnormal_reconstructed_11: -8613877783347503086

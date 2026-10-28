@@ -1,0 +1,15 @@
+character,outfit,sheet,spriteCount,clipCount,keyframeCount,status
+amelia,Normal,Assets/_Projet/Generated/CharacterSprites/amelia/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+amelia,NormalAlias,Assets/_Projet/Generated/CharacterSprites/amelia/movimientos_amelia_rnormal_reconstructed.png,64,0,0,PASS
+bruno,Normal,Assets/_Projet/Generated/CharacterSprites/bruno/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+bruno,NormalAlias,Assets/_Projet/Generated/CharacterSprites/bruno/movimientos_bruno_rnormal_reconstructed.png,64,0,0,PASS
+elena,Normal,Assets/_Projet/Generated/CharacterSprites/elena/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+elena,NormalAlias,Assets/_Projet/Generated/CharacterSprites/elena/movimientos_elena_rnormal_reconstructed.png,64,0,0,PASS
+lucas,Normal,Assets/_Projet/Generated/CharacterSprites/lucas/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+lucas,NormalAlias,Assets/_Projet/Generated/CharacterSprites/lucas/movimientos_lucas_rnormal_reconstructed.png,64,0,0,PASS
+marina,Normal,Assets/_Projet/Generated/CharacterSprites/marina/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+marina,NormalAlias,Assets/_Projet/Generated/CharacterSprites/marina/movimientos_marina_rnormal_reconstructed.png,64,0,0,PASS
+sofia,Normal,Assets/_Projet/Generated/CharacterSprites/sofia/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+sofia,NormalAlias,Assets/_Projet/Generated/CharacterSprites/sofia/movimientos_sofia_rnormal_reconstructed.png,64,0,0,PASS
+tomas,Normal,Assets/_Projet/Generated/CharacterSprites/tomas/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+tomas,NormalAlias,Assets/_Projet/Generated/CharacterSprites/tomas/movimientos_tomas_rnormal_reconstructed.png,64,0,0,PASS

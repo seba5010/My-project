@@ -1,10 +1,16 @@
-using UnityEngine;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
+using Random = UnityEngine.Random;
+using Object = UnityEngine.Object;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Core;
 using VillaDelChef.Characters;
 using VillaDelChef.Save;
+using VillaDelChef.Economy;
+using VillaDelChef.UI;
+using VillaDelChef.Phone;
 
 namespace VillaDelChef.URBAN
 {
@@ -280,6 +286,21 @@ namespace VillaDelChef.URBAN
         /// <summary>Identidad real del peatón; sólo lectura para V8.</summary>
         public CharacterSO Character { get; private set; }
         
+        // Cooldowns y controles estáticos para prevenir duplicaciones y exploits
+        private static readonly Dictionary<string, float> LastRewardTimeByCharacter =
+            new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, int> DailyRewardsCountByCharacter =
+            new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Reinicia los tiempos de espera y contadores diarios de propinas de peatones (para pruebas unitarias y reinicio de día).
+        /// </summary>
+        public static void ResetPedestrianMusicCooldowns()
+        {
+            LastRewardTimeByCharacter.Clear();
+            DailyRewardsCountByCharacter.Clear();
+        }
+
         private List<Vector3> _waypoints;
         private SpriteRenderer _sr;
         private readonly Dictionary<CharacterDirection, Sprite[]> _walkFrames = new Dictionary<CharacterDirection, Sprite[]>();
@@ -297,6 +318,11 @@ namespace VillaDelChef.URBAN
         private int _stuckCounter = 0;
         private VicunaPedestrianSpawner _spawner;
         private PedestrianBehaviorType _behaviorType;
+
+        // Estado de escucha acústica de Radio Elqui
+        private string[] _preferredMusicGenres = new string[0];
+        private float _pedestrianListeningSeconds = 0f;
+        private bool _hasGivenMusicTip = false;
         
         public void Configure(CharacterSO character, List<Vector3> waypoints, PedestrianBehaviorType behavior, VicunaPedestrianSpawner spawner)
         {
@@ -306,6 +332,13 @@ namespace VillaDelChef.URBAN
             behaviorType = behavior;
             _spawner = spawner;
             _lastPosition = transform.position;
+
+            _preferredMusicGenres = character != null
+                ? MusicTasteTipPolicy.ResolveGenres(character, null)
+                : new string[0];
+            _pedestrianListeningSeconds = 0f;
+            _hasGivenMusicTip = false;
+
             // Los peatones asignados a un banco nacen en modo sentado. Sin este
             // valor inicial, HandleSitting restaba a 0 y los eliminaba en el
             // primer frame, dejando la plaza sin la conducta SitOnBench.
@@ -407,6 +440,9 @@ namespace VillaDelChef.URBAN
             }
             _lastPosition = transform.position;
             
+            // Escucha acústica de Radio Elqui al pasar cerca del restaurante
+            UpdateMusicListening(Time.timeScale > 0f ? Time.deltaTime : 0f);
+
             // Comportamiento según tipo
             switch (_behaviorType)
             {
@@ -420,6 +456,91 @@ namespace VillaDelChef.URBAN
                 case PedestrianBehaviorType.StreetWalker:
                     HandleWalking();
                     break;
+            }
+        }
+
+        private void UpdateMusicListening(float dt)
+        {
+            if (_hasGivenMusicTip || dt <= 0f) return;
+            if (_preferredMusicGenres == null || _preferredMusicGenres.Length == 0) return;
+
+            Vector3 restaurantCenter = (_spawner != null && _spawner.plazaToRestaurantPath != null && _spawner.plazaToRestaurantPath.Count > 0)
+                ? _spawner.plazaToRestaurantPath[_spawner.plazaToRestaurantPath.Count - 1]
+                : new Vector3(40f, 0f, 0f);
+
+            float dist = Vector3.Distance(transform.position, restaurantCenter);
+            bool inRange = dist <= MusicTasteTipPolicy.PedestrianHearingRadius;
+
+            bool isEffective = MusicTasteTipPolicy.IsRadioPlaybackEffective(out string currentGenre);
+            ProcessMusicListeningFrame(dt, inRange, isEffective, currentGenre);
+        }
+
+        /// <summary>
+        /// Procesa un frame de escucha acústica. Permite verificación determinista en tests sin depender de audio real en streaming.
+        /// </summary>
+        public void ProcessMusicListeningFrame(float dt, bool withinRange, bool isEffective, string genre, float forcedProbabilityRoll = -1f)
+        {
+            if (_hasGivenMusicTip || dt <= 0f) return;
+            if (_preferredMusicGenres == null || _preferredMusicGenres.Length == 0) return;
+
+            _pedestrianListeningSeconds = MusicTasteTipPolicy.CountPedestrianListeningSeconds(
+                _pedestrianListeningSeconds, dt, withinRange, isEffective, genre, _preferredMusicGenres);
+
+            if (_pedestrianListeningSeconds >= MusicTasteTipPolicy.PedestrianListeningSecondsThreshold)
+            {
+                TryTriggerPedestrianMusicReaction(forcedProbabilityRoll);
+            }
+        }
+
+        public float PedestrianListeningSeconds => _pedestrianListeningSeconds;
+        public bool HasGivenMusicTip => _hasGivenMusicTip;
+
+        private void TryTriggerPedestrianMusicReaction(float forcedProbabilityRoll = -1f)
+        {
+            if (_hasGivenMusicTip) return;
+
+            string charId = Character != null ? Character.characterID : "peaton_anonimo";
+
+            // Control de Cooldown (120s)
+            if (LastRewardTimeByCharacter.TryGetValue(charId, out float lastTime))
+            {
+                if (Time.time - lastTime < MusicTasteTipPolicy.PedestrianCooldownSeconds)
+                {
+                    _pedestrianListeningSeconds = 0f;
+                    return;
+                }
+            }
+
+            // Control de límite diario (máximo 2 por día)
+            int dailyCount = 0;
+            if (DailyRewardsCountByCharacter.TryGetValue(charId, out dailyCount))
+            {
+                if (dailyCount >= MusicTasteTipPolicy.MaxDailyPedestrianTipsPerCharacter)
+                {
+                    _pedestrianListeningSeconds = 0f;
+                    return;
+                }
+            }
+
+            _hasGivenMusicTip = true;
+            LastRewardTimeByCharacter[charId] = Time.time;
+            DailyRewardsCountByCharacter[charId] = dailyCount + 1;
+
+            float roll = forcedProbabilityRoll >= 0f ? forcedProbabilityRoll : UnityEngine.Random.value;
+            // 60% de los peatones compatibles que escuchan dejan propina
+            if (roll <= 0.60f)
+            {
+                _isPaused = true;
+                _pauseTimer = UnityEngine.Random.Range(1.8f, 2.8f);
+                ApplyFrame(_direction, true);
+
+                string phrase = PedestrianMusicDialogueCatalog.GetReactionDialogue(Character);
+                int tip = MusicTasteTipPolicy.CalculatePedestrianBonus(charId);
+
+                EconomyManager.Instance?.RecordServiceIncome(0, 0, tip, 0, charId);
+
+                FloatingTextManager.Instance?.Show(phrase, transform.position + Vector3.up * 1.8f, new Color(0.165f, 0.086f, 0.039f));
+                FloatingTextManager.Instance?.ShowSuccess("♫ ¡Le gustó la música! +" + ChileanCurrency.Format(tip), transform.position + Vector3.up * 2.3f);
             }
         }
         

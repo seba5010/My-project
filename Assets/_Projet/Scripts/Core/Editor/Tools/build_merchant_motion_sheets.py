@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Normalize reviewed merchant animation sources into Unity's 4x16 contract.
 
-The reviewed input is a transparent 4-column by 16-row contact sheet.  Cells
-may be rectangular and may use different source resolutions.  This tool crops
-each logical cell, removes isolated alpha noise, normalizes the painted pose to
-a 128x128 cell, anchors every pose on the canonical floor and writes both the
-runtime sheet and the legacy named alias without touching their Unity metas.
+Each merchant supplies two transparent 4-column by 8-row review sheets:
+directional locomotion and semantic actions.  Cells may be rectangular and may
+use different source resolutions.  This tool crops each logical cell, removes
+isolated alpha noise, normalizes the painted pose to a 128x128 cell, anchors
+every pose on the canonical floor and writes both the runtime sheet and the
+legacy named alias without touching their Unity metas.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ MERCHANTS = ("amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas")
 CELL = 128
 COLS = 4
 ROWS = 16
+ACTION_ROWS = 8
 FLOOR_EXCLUSIVE = 122
 SAFE_MARGIN = 4
 ALPHA_THRESHOLD = 12
@@ -124,21 +126,22 @@ def clean_cell(cell: Image.Image) -> Image.Image:
     center_x = cell.width / 2
     center_y = cell.height / 2
 
-    def main_score(component):
-        area, box, _ = component
-        component_x = (box[0] + box[2]) / 2
-        component_y = (box[1] + box[3]) / 2
-        centrality_penalty = 4.0 * abs(component_y - center_y) + 1.5 * abs(component_x - center_x)
-        return area - centrality_penalty
-
-    main = max(components, key=main_score)
+    # The character's connected silhouette is always the dominant component.
+    # Choosing by proximity to the cell centre can accidentally promote a boot
+    # fragment leaking from the preceding row when source row spacing is uneven.
+    main = max(components, key=lambda component: component[0])
     keep = []
     for component in components:
         area, box, _ = component
         component_x = (box[0] + box[2]) / 2
         component_y = (box[1] + box[3]) / 2
         distance = ((component_x - center_x) ** 2 + (component_y - center_y) ** 2) ** 0.5
-        if component is main or (area >= 3 and _box_gap(box, main[1]) <= 18 and distance <= max(cell.width, cell.height) * 0.62):
+        main_box = main[1]
+        vertically_owned = box[1] >= main_box[1] - 2 and ((box[1] + box[3]) / 2) <= main_box[3] + 14
+        if component is main or (
+            area >= 3 and vertically_owned and _box_gap(box, main_box) <= 14
+            and distance <= max(cell.width, cell.height) * 0.54
+        ):
             keep.append(component)
 
     result = Image.new("RGBA", cell.size, (0, 0, 0, 0))
@@ -180,6 +183,61 @@ def normalize_frame(cell: Image.Image, target_height: int) -> Image.Image:
     return result
 
 
+def remove_locomotion_row_bleed(frame: Image.Image) -> Image.Image:
+    """Drop detached pixels inherited from an adjacent locomotion row.
+
+    Generated review sheets occasionally let the previous row's boot shadow
+    cross the mathematical row boundary.  Resampling separates that fragment
+    from the actual character.  Locomotion has no airborne props, so a detached
+    component wholly above the dominant body cannot be intentional artwork.
+    """
+    components = _component_boxes(frame)
+    result = frame.copy()
+    if components:
+        main = max(components, key=lambda component: component[0])
+        main_top = main[1][1]
+        main_bottom = main[1][3]
+        for component in components:
+            _, box, _ = component
+            if component is not main and (box[3] <= main_top or box[1] >= main_bottom):
+                pixels = result.load()
+                for y in range(max(0, box[1] - 1), min(CELL, box[3] + 1)):
+                    for x in range(max(0, box[0] - 1), min(CELL, box[2] + 1)):
+                        pixels[x, y] = (0, 0, 0, 0)
+
+    # A one-pixel antialias bridge can keep a leaked boot sole connected to the
+    # head.  Detect only the very specific signature: a short, wide cap at the
+    # top, a narrow neck within 16 rows, then a second wide mass (the body).
+    alpha = result.getchannel("A")
+    counts = [sum(alpha.getpixel((x, y)) >= ALPHA_THRESHOLD for x in range(CELL)) for y in range(CELL)]
+    occupied = [y for y, count in enumerate(counts) if count]
+    if occupied:
+        start = occupied[0]
+        search_end = min(CELL - 2, start + 16)
+        for valley in range(start + 3, search_end + 1):
+            before_peak = max(counts[start:valley], default=0)
+            after_peak = max(counts[valley + 1:min(CELL, valley + 13)], default=0)
+            if before_peak >= 24 and counts[valley] <= 8 and after_peak >= 20:
+                cut = valley
+                while cut + 1 < CELL and counts[cut + 1] <= 8:
+                    cut += 1
+                pixels = result.load()
+                for y in range(0, cut + 1):
+                    for x in range(CELL):
+                        pixels[x, y] = (0, 0, 0, 0)
+                break
+
+    # Removing a leaked sole can expose the true foot line a few pixels above
+    # the contract.  Re-anchor without resizing so anatomy stays unchanged.
+    bbox = alpha_bbox(result)
+    if bbox is None:
+        raise ValueError("locomotion cleanup removed the complete frame")
+    painted = result.crop(bbox)
+    anchored = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    anchored.alpha_composite(painted, ((CELL - painted.width) // 2, FLOOR_EXCLUSIVE - painted.height))
+    return anchored
+
+
 def _zero_runs(values, minimum_length=2):
     runs = []
     start = None
@@ -219,16 +277,28 @@ def column_bounds(source: Image.Image):
     return [0] + [round((run[0] + run[1]) / 2) for run in selected] + [source.width]
 
 
-def split_and_normalize(source: Image.Image):
+def split_eight_row_source(source: Image.Image, canonical_state_offset: int):
     source = source.convert("RGBA")
     x_bounds = column_bounds(source)
-    y_bounds = [round(index * source.height / ROWS) for index in range(ROWS + 1)]
+    y_bounds = [round(index * source.height / ACTION_ROWS) for index in range(ACTION_ROWS + 1)]
     frames = []
-    for row in range(ROWS):
+    for source_row in range(ACTION_ROWS):
+        canonical_state = source_row + canonical_state_offset
         for column in range(COLS):
-            cell = source.crop((x_bounds[column], y_bounds[row], x_bounds[column + 1], y_bounds[row + 1]))
-            frames.append(normalize_frame(cell, CANONICAL_HEIGHTS[row][column]))
+            cell = source.crop((x_bounds[column], y_bounds[source_row], x_bounds[column + 1], y_bounds[source_row + 1]))
+            frame = normalize_frame(cell, CANONICAL_HEIGHTS[canonical_state][column])
+            if canonical_state_offset == 0:
+                frame = remove_locomotion_row_bleed(frame)
+            frames.append(frame)
     return frames
+
+
+def split_locomotion(source: Image.Image):
+    return split_eight_row_source(source, 0)
+
+
+def split_actions(source: Image.Image):
+    return split_eight_row_source(source, 8)
 
 
 def frame_hash(frame: Image.Image) -> str:
@@ -327,11 +397,17 @@ def main():
     report = {"contract": "merchant_canonical_4x16_128px", "merchants": []}
 
     for merchant in MERCHANTS:
-        source_path = args.source_dir / f"{merchant}_imagegen_raw.png"
-        if not source_path.exists():
-            raise FileNotFoundError(source_path)
-        with Image.open(source_path) as source:
-            frames = split_and_normalize(source)
+        locomotion_path = args.source_dir / f"{merchant}_locomotion_raw.png"
+        action_path = args.source_dir / f"{merchant}_actions_raw.png"
+        if not locomotion_path.exists():
+            raise FileNotFoundError(locomotion_path)
+        if not action_path.exists():
+            raise FileNotFoundError(action_path)
+        with Image.open(locomotion_path) as source:
+            locomotion = split_locomotion(source)
+        with Image.open(action_path) as source:
+            actions = split_actions(source)
+        frames = locomotion + actions
         result = validate_frames(merchant, frames)
         report["merchants"].append(result)
         if result["status"] != "PASS":

@@ -24,6 +24,35 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
+        public void Genres_AllCanonicalFamiliesNormalizeCorrectly()
+        {
+            Assert.AreEqual("urbano", MusicTasteTipPolicy.NormalizeGenre("Hip Hop"));
+            Assert.AreEqual("urbano", MusicTasteTipPolicy.NormalizeGenre("Trap"));
+            Assert.AreEqual("urbano", MusicTasteTipPolicy.NormalizeGenre("Música Urbana"));
+            Assert.AreEqual("reggaeton", MusicTasteTipPolicy.NormalizeGenre("Reguetón"));
+            Assert.AreEqual("reggaeton", MusicTasteTipPolicy.NormalizeGenre("Dembow"));
+            Assert.AreEqual("pop", MusicTasteTipPolicy.NormalizeGenre("Synthpop"));
+            Assert.AreEqual("rock", MusicTasteTipPolicy.NormalizeGenre("Hard Rock"));
+            Assert.AreEqual("indie", MusicTasteTipPolicy.NormalizeGenre("Indie Rock"));
+            Assert.AreEqual("alternativo", MusicTasteTipPolicy.NormalizeGenre("Alternative"));
+            Assert.AreEqual("cumbia", MusicTasteTipPolicy.NormalizeGenre("Nueva Cumbia"));
+            Assert.AreEqual("latino", MusicTasteTipPolicy.NormalizeGenre("Latin Music"));
+            Assert.AreEqual("salsa", MusicTasteTipPolicy.NormalizeGenre("Salsa"));
+            Assert.AreEqual("bachata", MusicTasteTipPolicy.NormalizeGenre("Bachata"));
+            Assert.AreEqual("electronica", MusicTasteTipPolicy.NormalizeGenre("EDM"));
+            Assert.AreEqual("electronica", MusicTasteTipPolicy.NormalizeGenre("Techno"));
+            Assert.AreEqual("jazz", MusicTasteTipPolicy.NormalizeGenre("Smooth Jazz"));
+            Assert.AreEqual("clasica", MusicTasteTipPolicy.NormalizeGenre("Música Clásica"));
+            Assert.AreEqual("acustica", MusicTasteTipPolicy.NormalizeGenre("Acústico"));
+            Assert.AreEqual("folclore", MusicTasteTipPolicy.NormalizeGenre("Cueca"));
+            Assert.AreEqual("folclore", MusicTasteTipPolicy.NormalizeGenre("Música Chilena"));
+            Assert.AreEqual("lofi", MusicTasteTipPolicy.NormalizeGenre("Lo-Fi"));
+            Assert.AreEqual("rnb", MusicTasteTipPolicy.NormalizeGenre("R&B"));
+            Assert.AreEqual("", MusicTasteTipPolicy.NormalizeGenre("Desconocido"));
+            Assert.AreEqual("", MusicTasteTipPolicy.NormalizeGenre("Unknown"));
+        }
+
+        [Test]
         public void MatchingAudio_MustReallyPlayForEightSeconds()
         {
             var preferred = new[] { "cumbia" };
@@ -50,16 +79,28 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void NamedCharacter_PreferencesOverrideGenericArchetype()
+        public void FourTierHierarchy_ResolvesCorrectlyAcrossAllLevels()
         {
             var character = ScriptableObject.CreateInstance<CharacterSO>();
             var customer = ScriptableObject.CreateInstance<CustomerSO>();
             try
             {
-                character.characterID = "personaje_demo_test";
+                // Nivel 1: CharacterSO con gustos explícitos
+                character.characterID = "test_char";
                 character.preferredMusicGenres = new List<string> { "salsa" };
+                customer.preferredMusicGenres = new List<string> { "rock" };
                 customer.archetype = CustomerArchetype.Impaciente;
                 CollectionAssert.AreEqual(new[] { "salsa" },
+                    MusicTasteTipPolicy.ResolveGenres(character, customer));
+
+                // Nivel 3: CharacterSO vacío -> cae a CustomerSO
+                character.preferredMusicGenres.Clear();
+                CollectionAssert.AreEqual(new[] { "rock" },
+                    MusicTasteTipPolicy.ResolveGenres(character, customer));
+
+                // Nivel 4: CustomerSO vacío -> cae al arquetipo por defecto
+                customer.preferredMusicGenres.Clear();
+                CollectionAssert.AreEqual(new[] { "rock", "electronica" },
                     MusicTasteTipPolicy.ResolveGenres(character, customer));
             }
             finally
@@ -67,6 +108,47 @@ namespace VillaDelChef.EditorTests
                 Object.DestroyImmediate(character);
                 Object.DestroyImmediate(customer);
             }
+        }
+
+        [Test]
+        public void Pedestrian_ListeningRequiresThreeSecondsWithinRange()
+        {
+            var preferred = new[] { "folclore" };
+            float listened = MusicTasteTipPolicy.CountPedestrianListeningSeconds(0f, 1.5f, true, true, "Cueca", preferred);
+            Assert.AreEqual(1.5f, listened);
+
+            // Fuera de rango acústico no acumula
+            listened = MusicTasteTipPolicy.CountPedestrianListeningSeconds(listened, 2f, false, true, "Cueca", preferred);
+            Assert.AreEqual(1.5f, listened);
+
+            // Audio pausado no acumula
+            listened = MusicTasteTipPolicy.CountPedestrianListeningSeconds(listened, 2f, true, false, "Cueca", preferred);
+            Assert.AreEqual(1.5f, listened);
+
+            // Género incompatible no acumula
+            listened = MusicTasteTipPolicy.CountPedestrianListeningSeconds(listened, 2f, true, true, "Techno", preferred);
+            Assert.AreEqual(1.5f, listened);
+
+            // Completa 3 segundos y se topeá
+            listened = MusicTasteTipPolicy.CountPedestrianListeningSeconds(listened, 2.5f, true, true, "Cueca", preferred);
+            Assert.AreEqual(3f, listened);
+        }
+
+        [Test]
+        public void Pedestrian_BonusIsBoundedBetween100And300CLP()
+        {
+            int bonusAlex = MusicTasteTipPolicy.CalculatePedestrianBonus("alex");
+            int bonusConny = MusicTasteTipPolicy.CalculatePedestrianBonus("conny");
+            int bonusDiego = MusicTasteTipPolicy.CalculatePedestrianBonus("diego_serena");
+
+            Assert.GreaterOrEqual(bonusAlex, MusicTasteTipPolicy.MinPedestrianBonusClp);
+            Assert.LessOrEqual(bonusAlex, MusicTasteTipPolicy.MaxPedestrianBonusClp);
+
+            Assert.GreaterOrEqual(bonusConny, MusicTasteTipPolicy.MinPedestrianBonusClp);
+            Assert.LessOrEqual(bonusConny, MusicTasteTipPolicy.MaxPedestrianBonusClp);
+
+            Assert.GreaterOrEqual(bonusDiego, MusicTasteTipPolicy.MinPedestrianBonusClp);
+            Assert.LessOrEqual(bonusDiego, MusicTasteTipPolicy.MaxPedestrianBonusClp);
         }
 
         [Test]

@@ -212,10 +212,10 @@ namespace VillaDelChef.Customers
             if (musicListeningSeconds >= MusicTasteTipPolicy.RequiredListeningSeconds) return;
             bool atTable = assignedTable != null && (currentState == CustomerState.WaitingForOrderTaking ||
                 currentState == CustomerState.WaitingForFood || currentState == CustomerState.Eating);
-            var hub = VillaDelChef.Phone.UnifiedMusicHub.Instance;
+            bool isEffective = MusicTasteTipPolicy.IsRadioPlaybackEffective(out string currentGenre);
             musicListeningSeconds = MusicTasteTipPolicy.CountListeningSeconds(
-                musicListeningSeconds, elapsedSeconds, atTable, hub != null && hub.IsPlaying,
-                hub != null && hub.Current != null ? hub.Current.genre : null, preferredMusicGenres);
+                musicListeningSeconds, elapsedSeconds, atTable, isEffective,
+                currentGenre, preferredMusicGenres);
         }
 
         public void EnsureOrderBubbleVisual()
@@ -1103,7 +1103,7 @@ namespace VillaDelChef.Customers
 
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
             {
-                animator.SetTrigger("Celebrate");
+                TriggerCelebrateSafe();
             }
 
             // Propina de ambiente: +5% con maximo de $1.500 por visitante.
@@ -1114,9 +1114,9 @@ namespace VillaDelChef.Customers
             if (musicTip > 0)
             {
                 tip += musicTip;
-                if (animator != null && animator.enabled) animator.SetTrigger("Celebrate");
+                TriggerCelebrateSafe();
                 FloatingTextManager.Instance?.ShowSuccess(
-                    "♫ ¡Le gusto la musica! +" + ChileanCurrency.Format(musicTip),
+                    "♫ ¡Le gustó la música! +" + ChileanCurrency.Format(musicTip),
                     transform.position + Vector3.up * 1.8f);
             }
 
@@ -1170,7 +1170,14 @@ namespace VillaDelChef.Customers
 
             if (EconomyManager.Instance != null)
             {
-                EconomyManager.Instance.AddCoins(totalGold);
+                // Desglose contable para balance y auditoría
+                int baseDish = payAmount;
+                int regularTip = tip - musicTip;
+                int musTip = musicTip;
+                int otherBonus = totalGold - (baseDish + regularTip + musTip);
+                string sourceId = characterAppearance != null ? characterAppearance.characterID : (customerData != null ? customerData.customerID : "");
+
+                EconomyManager.Instance.RecordServiceIncome(baseDish, regularTip, musTip, otherBonus, sourceId);
                 if (orderedDish != null)
                 {
                     EconomyManager.Instance.AddExperience(orderedDish.experienceReward + masteryXPBonus);
@@ -1212,6 +1219,19 @@ namespace VillaDelChef.Customers
                 partyController.NotifyMemberFinishedEating(this);
             }
             yield return StartCoroutine(LeaveRestaurantRoutine());
+        }
+
+        private void TriggerCelebrateSafe()
+        {
+            if (animator == null || !animator.enabled) return;
+            for (int i = 0; i < animator.parameterCount; i++)
+            {
+                if (animator.parameters[i].name == "Celebrate")
+                {
+                    animator.SetTrigger("Celebrate");
+                    return;
+                }
+            }
         }
 
         public bool AdvancePatience(float scaledDeltaTime)
