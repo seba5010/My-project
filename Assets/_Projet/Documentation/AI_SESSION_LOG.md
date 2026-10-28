@@ -43,6 +43,9 @@ Trabajo Realizado y Soluciones Aplicadas:
 7. **Pruebas y Verificación Automatizada**:
    - `ComprehensiveIntegrationRunner.RunAll()`: Ejecutado en Unity batchmode con **EXIT CODE 0** y `TOTAL ERRORES: 0` (reporte en `Reports/IntegrationVerificationReport.txt`).
    - Suites unitarias EditMode: `JugabilidadCoherenceEditModeTests` (100% PASS), `ExteriorUIMenusEditModeTests` (100% PASS), `ChileEconomy2026EditModeTests` (100% PASS), `EconomyBalanceSimulationTests` (100% PASS).
+8. **Restauración de la Interfaz Visual Original (Directiva Expresa del Usuario)**:
+   - Ante el feedback expreso del usuario respecto a la estética de la vista del restaurante, se restauraron al 100% los scripts visuales originales (`RestaurantHUDPresentation.cs`, `HUDController.cs`, `OrderBoardUI.cs`, `OrderCardUI.cs`, `OrderBoardInitializer.cs`, `CookStationUI.cs` y `RecipeExperimentUI.cs`).
+   - El juego recupera exactamente su presentación visual previa limpia y acogedora, manteniendo intactos todos los sistemas y soluciones funcionales (persistencia de campaña G07, economía chilena G08, tutorial con huerto maduro G09, comandas con bonificación manual G10 y soporte 20:9).
 
 ============================================================
 AI SESSION 059 — Protocolo Maestro de Integración Total y Estabilización V2 (143 Tests PASS, 0 Errores, V8 Portraits Runtime, Dark Text Global & Touch Guard)
