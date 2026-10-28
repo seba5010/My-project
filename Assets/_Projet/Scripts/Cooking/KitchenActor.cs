@@ -148,7 +148,7 @@ namespace VillaDelChef.Cooking
                     if(station.CollectPreparedIngredient(this))
                     {
                         ShowIngredientCarry(recipe.outputIngredient.icon);
-                        Trigger("Pickup");FloatingTextManager.Instance?.ShowSuccess($"+{recipe.outputAmount} {recipe.outputIngredient.ingredientName} · Inventario",transform.position+Vector3.up);
+                        Trigger("Pickup");if(worker==null)FloatingTextManager.Instance?.ShowSuccess($"+{recipe.outputAmount} {recipe.outputIngredient.ingredientName} · Inventario",transform.position+Vector3.up);
                         yield return new WaitForSeconds(0.35f);
                     }
                     yield break;
@@ -332,7 +332,7 @@ namespace VillaDelChef.Cooking
                 else if(appliance.CollectIngredient(this))
                 {
                     ShowIngredientCarry(op.Icon);
-                    FloatingTextManager.Instance?.ShowSuccess($"+{op.amount} {op.name} · Inventario",transform.position+Vector3.up);
+                    if(worker==null)FloatingTextManager.Instance?.ShowSuccess($"+{op.amount} {op.name} · Inventario",transform.position+Vector3.up);
                     yield return new WaitForSeconds(0.35f);
                 }
             }
@@ -541,7 +541,13 @@ namespace VillaDelChef.Cooking
         private void SetBool(string name, bool value) { if (HasParameter(name, AnimatorControllerParameterType.Bool)) animator.SetBool(name, value); }
         private void SetFloat(string name, float value) { if (HasParameter(name, AnimatorControllerParameterType.Float)) animator.SetFloat(name, value); }
         private void Trigger(string name) { if (HasParameter(name, AnimatorControllerParameterType.Trigger)) animator.SetTrigger(name); }
-        private void Warn(string message) => FloatingTextManager.Instance?.ShowWarning(message, transform.position + Vector3.up);
+        // AI failures are machine-readable Status, never player-facing prompts.
+        private void Warn(string message)
+        {
+            Status = message;
+            if (worker == null) FloatingTextManager.Instance?.ShowWarning(message, transform.position + Vector3.up);
+            else Debug.LogWarning("[KitchenActor/Worker] " + message, this);
+        }
 
         public static void PopulateCarrySaveData(SaveData data)
         {
