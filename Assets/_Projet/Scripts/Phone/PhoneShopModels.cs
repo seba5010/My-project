@@ -57,7 +57,7 @@ namespace VillaDelChef.Phone
     public static class PhoneShopPricing
     {
         public const int DirectSurchargePercent = 25;
-        public const int ParcelFlatFee = 5;
+        public const int ParcelFlatFee = 1500;
         public const int DeliverySeconds = 120;
         public const int MaxQuantity = 20;
 
