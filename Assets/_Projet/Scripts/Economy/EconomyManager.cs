@@ -67,7 +67,8 @@ namespace VillaDelChef.Economy
         public void AddCoins(int amount)
         {
             if (amount <= 0) return;
-            coins += amount;
+            // El CLP utiliza valores grandes: nunca desbordar int y crear saldo negativo.
+            coins = amount > int.MaxValue - coins ? int.MaxValue : coins + amount;
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 SaveManager.Instance.CurrentSave.coins = coins;
