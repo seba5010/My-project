@@ -28,12 +28,14 @@ namespace VillaDelChef.EditorTests
             // Setup EconomyManager
             var ecoGO = new GameObject("EconomyManager");
             economy = ecoGO.AddComponent<EconomyManager>();
-            typeof(EconomyManager).GetField("coins", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.SetValue(economy, 500);
+            typeof(EconomyManager).GetField("coins", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.SetValue(economy, ChileEconomyPrices.InitialWorkingCapital);
 
             // Setup InventoryManager
             var invGO = new GameObject("InventoryManager");
             inventory = invGO.AddComponent<InventoryManager>();
 
+            // Apply the CLP pricing table; EditMode does not always run RuntimeInitializeOnLoadMethod.
+            ChileEconomyPrices.ApplyToLoadedResources();
             // Load data
             recipes = Resources.LoadAll<RecipeSO>("Recipes").ToList();
             ingredients = Resources.LoadAll<IngredientSO>("Ingredients").ToList();
@@ -67,6 +69,7 @@ namespace VillaDelChef.EditorTests
                 {
                     new IngredientRequirement { ingredient = CreateMockIngredient($"ing_{i}"), amount = UnityEngine.Random.Range(1, 3) }
                 };
+                recipe.sellPrice = ChileEconomyPrices.GetDishPrice(recipe);
                 recipes.Add(recipe);
             }
         }
@@ -93,7 +96,7 @@ namespace VillaDelChef.EditorTests
         public void Simulate_30Minutes_PositiveBalance()
         {
             var result = RunSimulation(30);
-            Assert.Greater(result.finalCoins, 500, "Balance debe ser positivo a 30 min");
+            Assert.Greater(result.finalCoins, ChileEconomyPrices.InitialWorkingCapital, "Balance debe ser positivo a 30 min");
             Assert.Greater(result.totalXP, 0, "Debe ganar XP");
         }
 
