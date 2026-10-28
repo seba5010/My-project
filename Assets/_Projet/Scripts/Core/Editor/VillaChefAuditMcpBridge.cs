@@ -173,6 +173,19 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
+            if (action == "run_crossaudit_wave1")
+            {
+                VillaDelChef.Core.Editor.Tests.CrossAuditWave1FocalLauncher.RunNow();
+                string evidence = Path.Combine(Directory.GetParent(Application.dataPath).FullName,
+                    "Logs", "crossaudit_wave1_focal_after_fixes.txt");
+                bool ok = File.Exists(evidence) && File.ReadAllText(evidence).Contains("failed=0");
+                AuditResponse response = CreateResponse(request.id, action, ok,
+                    ok ? "Focal cross-audit finalizado sin fallos." : "Focal cross-audit finalizado con fallos.");
+                response.details.Add("evidence=" + evidence);
+                WriteResponse(response);
+                return;
+            }
+
             if (action == "start_session")
             {
                 StartSession(request);

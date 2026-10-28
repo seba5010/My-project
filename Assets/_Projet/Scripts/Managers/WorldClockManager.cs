@@ -24,8 +24,11 @@ namespace VillaDelChef.Managers
         public static WorldClockManager Instance { get; private set; }
 
         [Header("Configuración Temporal")]
-        [Tooltip("Segundos reales por minuto de juego (0.833333s = exactamente 20 minutos reales por día completo)")]
-        public float realSecondsPerGameMinute = 5f / 6f; // 20 min reales / día de juego
+        public const float RealSecondsPerFullDay = 1200f;
+        public const float RealSecondsPerGameMinuteDefault = RealSecondsPerFullDay / 1440f;
+
+        [Tooltip("Segundos reales por minuto de juego (0.8333s = exactamente 20 minutos reales por día completo)")]
+        public float realSecondsPerGameMinute = RealSecondsPerGameMinuteDefault;
 
         [Tooltip("Pausa el reloj del mundo (útil durante tutoriales o modales bloqueantes)")]
         public bool isClockPaused = false;
@@ -324,7 +327,7 @@ namespace VillaDelChef.Managers
                 // Mantener los campos legacy sincronizados para temporadas, narrativa
                 // y cualquier sistema que todavía lea currentDay/dayTimeSeconds.
                 save.currentDay = currentDay;
-                save.dayTimeSeconds = (currentMinutesOfDay / 1440f) * 900f;
+                save.dayTimeSeconds = (currentMinutesOfDay / 1440f) * RealSecondsPerFullDay;
                 save.worldClockInitialized = true;
                 save.dailyMenuSpecialRecipeIDs = new List<string>(dailyMenuSpecials);
                 SaveManager.Instance.MarkDirty();

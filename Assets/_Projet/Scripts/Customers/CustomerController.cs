@@ -9,6 +9,7 @@ using VillaDelChef.Restaurant;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.Utilities;
 using VillaDelChef.Managers;
+using VillaDelChef.Narrative.V8;
 using VillaDelChef.UI;
 using VillaDelChef.StoryEpisodes;
 
@@ -102,6 +103,9 @@ namespace VillaDelChef.Customers
         private bool patienceTimeoutHandled;
         private bool orderEventPublished;
         private bool paymentCommitted;
+        private bool idleDialogueConsidered;
+        private float idleDialogueTimer;
+        private const float IdleDialogueDelaySeconds = 8f;
 
         private const float OrderBubbleWorldScale = 0.48f;
         private const float OrderIconWorldSize = 0.46f;
@@ -515,6 +519,7 @@ namespace VillaDelChef.Customers
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
+            orderTaken = false;
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -558,6 +563,7 @@ namespace VillaDelChef.Customers
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
+            orderTaken = false;
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
 
@@ -667,6 +673,8 @@ namespace VillaDelChef.Customers
             patienceTimeoutHandled = false;
             orderEventPublished = false;
             paymentCommitted = false;
+            idleDialogueConsidered = false;
+            idleDialogueTimer = 0f;
             eatingDuration = 6f;
 
             transform.position = GridManager.Instance != null ? GridManager.Instance.GridToWorld(spawnGrid) : (Vector3)(Vector2)spawnGrid;
@@ -772,6 +780,7 @@ namespace VillaDelChef.Customers
             {
                 transform.position = assignedChair.GetSitPosition();
             }
+            if (partyController != null) partyController.NotifyMemberSeated(this);
 
             yield return StartCoroutine(OrderAndEatRoutine(isParty: true));
         }
@@ -791,7 +800,10 @@ namespace VillaDelChef.Customers
 
             if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Arrival, null, out string arrivalDialogue))
             {
-                yield return StartCoroutine(ShowNarrativeDialogue(arrivalDialogue, 3.0f));
+                // V8 devuelve texto vacío cuando su cola tomó el control. Hay que
+                // esperar ese turno antes de cambiar a WaitingForOrderTaking; de
+                // lo contrario la validación de estado cancelaría la llegada.
+                yield return StartCoroutine(ShowNarrativeOrWaitForV8(arrivalDialogue, 3.0f));
             }
 
             string pendingStoryOrderDialogue = null;
@@ -892,9 +904,11 @@ namespace VillaDelChef.Customers
             if (patienceBar != null) patienceBar.SetActive(true);
             if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Order, pendingStoryOrderDialogue, out string orderDialogue))
             {
-                yield return StartCoroutine(ShowNarrativeDialogue(orderDialogue, 3.5f));
+                yield return StartCoroutine(ShowNarrativeOrWaitForV8(orderDialogue, 3.5f));
             }
             PublishOrderEventOnce();
+            idleDialogueTimer = 0f;
+            idleDialogueConsidered = false;
 
             float previousPatienceRatio = 1f;
             
@@ -905,6 +919,13 @@ namespace VillaDelChef.Customers
                     if (assignedTable != null)
                     {
                         assignedTable.RemoveDinerOrder(this);
+                    }
+                    // R07: el plato ya cocinado no se pierde cuando la comanda
+                    // caduca. Se conserva en frío y puede entregarse a otro
+                    // comensal que pida la misma receta.
+                    if (orderedDish != null && DeliveryCounter.Instance != null)
+                    {
+                        DeliveryCounter.Instance.StoreUnclaimedDishesForRecipe(orderedDish, false);
                     }
                     if (orderBubble != null) orderBubble.SetActive(false);
                     if (patienceBar != null) patienceBar.SetActive(false);
@@ -936,6 +957,28 @@ namespace VillaDelChef.Customers
                         StartCoroutine(ShowNarrativeDialogue(patienceDialogue, 2.5f));
                     }
                 }
+
+                if (!isParty && !idleDialogueConsidered)
+                {
+                    idleDialogueTimer += Time.deltaTime;
+                    if (idleDialogueTimer >= IdleDialogueDelaySeconds)
+                    {
+                        idleDialogueConsidered = true;
+                        V8ConversationCoordinator coordinator = V8ConversationCoordinator.EnsureInstance();
+                        // No iniciar charla idle sobre otra conversación activa:
+                        // se evita una segunda burbuja y se conserva el turno.
+                        if (coordinator == null || !coordinator.IsBusy)
+                        {
+                            if (TryPresentContextualDialogue(CustomerDialogueEvent.Idle, null,
+                                    out string idleDialogue) &&
+                                !string.IsNullOrWhiteSpace(idleDialogue))
+                            {
+                                StartCoroutine(ShowNarrativeDialogue(idleDialogue, 2.5f));
+                            }
+                        }
+                    }
+                }
+
                 previousPatienceRatio = patienceRatio;
 
                 yield return null;
@@ -1105,6 +1148,15 @@ namespace VillaDelChef.Customers
             GameEvents.TriggerQuestProgressMade(QuestType.ServeCustomers, "", 1);
 
             // 7. Leaving
+            // Despedida V8 sólo para cliente solo y sólo después del pago real.
+            // Si la burbuja ya tomó el control, esperar a que termine antes de
+            // iniciar la salida; si no hay perfil, cae al presentador anterior.
+            if (!isParty && TryPresentContextualDialogue(CustomerDialogueEvent.Farewell, null,
+                    out string farewellDialogue))
+            {
+                yield return StartCoroutine(ShowNarrativeOrWaitForV8(farewellDialogue, 2.5f));
+            }
+
             // LeaveRestaurantRoutine must observe Paying before changing state to mark the table dirty.
             if (isParty && partyController != null)
             {
@@ -1150,9 +1202,51 @@ namespace VillaDelChef.Customers
             out string dialogue)
         {
             EnsureCustomerSessionId();
+            dialogue = string.Empty;
+
+            // La historia/misión conserva prioridad absoluta. Si hay texto
+            // autoral, V8 no interviene y el presentador existente decide.
             CustomerArchetype archetype = customerData != null
                 ? customerData.archetype
                 : CustomerArchetype.Normal;
+            if (!string.IsNullOrWhiteSpace(authoredStoryText))
+            {
+                // La historia tiene prioridad: retirar una burbuja V8 del mismo
+                // cliente antes de mostrar el texto autoral.
+                V8ConversationCoordinator.GetExistingInstance()?.CancelForOwner(this);
+                return CustomerOrderDialoguePresenter.Shared.TryPresent(
+                    CustomerSessionId,
+                    dialogueEvent,
+                    archetype,
+                    orderedDish != null ? orderedDish.recipeName : string.Empty,
+                    orderedDish != null ? orderedDish.recipeID : string.Empty,
+                    currentEpisodeStoryId,
+                    authoredStoryText,
+                    Time.time,
+                    GetStableDialogueSeed(),
+                    out dialogue);
+            }
+
+            // V8 sólo habla de eventos reales del cliente solo. Si no hay
+            // perfil/línea/UI, devuelve false y cae al sistema anterior.
+            bool v8Supported = !isParty &&
+                               V8CustomerSoloBridge.TryMap(dialogueEvent, out _, out _, out _);
+            if (v8Supported)
+            {
+                V8ConversationCoordinator coordinator = V8ConversationCoordinator.EnsureInstance();
+                if (coordinator != null && coordinator.IsOwnerBusy(this))
+                {
+                    // Ya hay una conversación de este cliente: no duplicar con
+                    // una burbuja del presentador anterior.
+                    return false;
+                }
+                if (V8CustomerSoloBridge.TryRequest(this, dialogueEvent, out _))
+                {
+                    dialogue = string.Empty;
+                    return true;
+                }
+            }
+
             return CustomerOrderDialoguePresenter.Shared.TryPresent(
                 CustomerSessionId,
                 dialogueEvent,
@@ -1164,6 +1258,21 @@ namespace VillaDelChef.Customers
                 Time.time,
                 GetStableDialogueSeed(),
                 out dialogue);
+        }
+
+        /// <summary>
+        /// Mantiene el ritmo anterior cuando el presentador antiguo devuelve
+        /// texto, y espera el turno de la cola V8 cuando ésta tomó el control.
+        /// </summary>
+        private IEnumerator ShowNarrativeOrWaitForV8(string dialogueText, float duration)
+        {
+            if (!string.IsNullOrWhiteSpace(dialogueText))
+            {
+                yield return StartCoroutine(ShowNarrativeDialogue(dialogueText, duration));
+                yield break;
+            }
+            V8ConversationCoordinator coordinator = V8ConversationCoordinator.GetExistingInstance();
+            if (coordinator != null) yield return coordinator.WaitForOwner(this);
         }
 
         private string GetStoryDialogue(CustomerDialogueEvent dialogueEvent)
@@ -1342,6 +1451,9 @@ namespace VillaDelChef.Customers
         /// </summary>
         private IEnumerator ShowNarrativeDialogue(string dialogueText, float duration)
         {
+            // V8 devuelve true con texto vacío cuando su UI ya tomó el control.
+            // Nunca abrir una burbuja en blanco ni duplicar la conversación.
+            if (string.IsNullOrWhiteSpace(dialogueText)) yield break;
             if (orderBubble == null) yield break;
 
             // Usar el TextMesh de nombre del cliente o crear uno temporal para el diálogo narrativo
@@ -1407,6 +1519,12 @@ namespace VillaDelChef.Customers
             if (dish == null || dish.recipeData == null || orderedDish == null)
             {
                 Debug.LogWarning("[CustomerController] Intento de entrega con plato o receta nula.");
+                return false;
+            }
+
+            if (!dish.IsSafeToServe())
+            {
+                Debug.LogWarning("[CustomerController] Se rechazó un plato frío, vencido o recalentado más de una vez.");
                 return false;
             }
 

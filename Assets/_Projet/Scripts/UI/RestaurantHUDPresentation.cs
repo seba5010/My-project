@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Managers;
@@ -88,6 +89,11 @@ namespace VillaDelChef.UI
             ApplyLayout();
         }
 
+        public void RefreshLayout()
+        {
+            if (IsConfigured) ApplyLayout();
+        }
+
         private void LateUpdate()
         {
             if (!IsConfigured) return;
@@ -157,16 +163,34 @@ namespace VillaDelChef.UI
 
             // El botón 'TIENDA' en el HUD es redundante con los puestos de la villa y el smartphone
             if (hud.marketButton != null) hud.marketButton.gameObject.SetActive(false);
-            Button[] actions = hud.storageButton != null
-                ? new Button[] { hud.buildModeButton, hud.storageButton, hud.inventoryButton, hud.questButton }
-                : new Button[] { hud.buildModeButton, hud.inventoryButton, hud.questButton };
+            // R14: el tracker contextual y el botón MISIONES no deben competir.
+            // Con una misión visible, el tracker es el acceso y el botón se oculta;
+            // sin misión activa, MISIONES sigue disponible en el dock.
+            var actionList = new List<Button>();
+            if (hud.buildModeButton != null) actionList.Add(hud.buildModeButton);
+            if (hud.storageButton != null) actionList.Add(hud.storageButton);
+            if (hud.inventoryButton != null) actionList.Add(hud.inventoryButton);
+
+            QuestHUDTrackerUI tracker = QuestHUDTrackerUI.Instance;
+            if (tracker == null)
+                tracker = UnityEngine.Object.FindAnyObjectByType<QuestHUDTrackerUI>(FindObjectsInactive.Include);
+            bool trackerVisible = tracker != null && tracker.IsVisible;
+            if (hud.questButton != null)
+            {
+                hud.questButton.gameObject.SetActive(!trackerVisible);
+                if (!trackerVisible) actionList.Add(hud.questButton);
+            }
+
+            Button[] actions = actionList.ToArray();
             bool isMobile = MobileTouchControlsUI.IsMobilePlatform();
             if (stacked || (isMobile && width < 1400f))
             {
                 // En móvil / pantalla apilada: Dock horizontal en la base con ancho controlado
                 // para dejar libre el joystick a la izquierda y el botón de acción / teléfono a la derecha.
                 float dockWidth = Mathf.Min(460f, Mathf.Max(0f, width - margin * 2 - phoneTabReserve));
-                float buttonWidth = Mathf.Max(0f, (dockWidth - gap * (actions.Length - 1)) / (float)actions.Length);
+                float buttonWidth = actions.Length > 0
+                    ? Mathf.Max(0f, (dockWidth - gap * (actions.Length - 1)) / (float)actions.Length)
+                    : dockWidth;
                 float dockX = isMobile && width >= 1100f
                     ? (width - dockWidth) * 0.5f
                     : margin;

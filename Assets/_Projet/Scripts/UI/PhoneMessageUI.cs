@@ -46,6 +46,7 @@ namespace VillaDelChef.UI
         private static readonly Color EmeraldGreen = new Color(0.08f, 0.43f, 0.24f, 1f);
         private static readonly Color EmeraldGreenHover = new Color(0.11f, 0.51f, 0.29f, 1f);
         private static readonly Color SageLight = new Color(0.86f, 0.96f, 0.88f, 1f);
+        private static readonly Color SelectedCardBg = new Color(0.72f, 0.89f, 0.76f, 1f);
         private static readonly Color WarmAmber = new Color(0.92f, 0.62f, 0.18f, 1f);
         private static readonly Color GoldenTitle = new Color(0.48f, 0.28f, 0.09f, 1f);
         private static readonly Color DarkText = new Color(0.16f, 0.14f, 0.13f, 1f);
@@ -59,6 +60,13 @@ namespace VillaDelChef.UI
         private Sprite _cardSprite;
         private Sprite _pillActiveSprite;
         private Sprite _pillInactiveSprite;
+        private Text _unreadBadgeText;
+        private GameObject _unreadBadgeRoot;
+        private RectTransform _listPanel;
+        private Button _backToListButton;
+        private bool _compactDetail;
+        private bool _lastCompact;
+        private bool _initialized;
 
         private void Awake()
         {
@@ -74,26 +82,130 @@ namespace VillaDelChef.UI
             }
         }
 
+        private void OnEnable()
+        {
+            if (Instance == null) Instance = this;
+        }
+
+        private void OnDisable()
+        {
+            // El telefono destruye el contenido con Destroy() diferido al cambiar
+            // de pestana. Liberar la referencia aqui evita que la nueva instancia
+            // se autodestruya por creer que aun existe otra.
+            if (Instance == this) Instance = null;
+        }
+
         private void Start()
         {
+            EnsureInitialized();
+            RefreshMessageList();
+        }
+
+        public bool EnsureInitialized()
+        {
+            if (_initialized && messageListContainer != null && detailPanel != null) return true;
+
             _messageService = VillageMessageService.Instance;
             _canvas = GetComponentInParent<Canvas>();
             if (_canvas != null) _canvasScaler = _canvas.GetComponent<CanvasScaler>();
+            LoadResources();
+            BuildUIIfNeeded();
+            BindUnreadBadgeIfNeeded();
+            BindPanelsIfNeeded();
+            _lastCompact = IsCompactLayout();
+            ApplyResponsiveVisibility();
 
-            EnsureInitialized();
-            RefreshMessageList();
+
+            _initialized = messageListContainer != null && detailPanel != null && emptyStatePanel != null;
+            return _initialized;
+        }
+
+        private void BindUnreadBadgeIfNeeded()
+        {
+            if (_unreadBadgeText != null) return;
+            foreach (Text text in GetComponentsInChildren<Text>(true))
+            {
+                if (text.name != "UnreadBadge") continue;
+                _unreadBadgeText = text;
+                _unreadBadgeRoot = text.gameObject;
+                return;
+            }
+        }
+
+        private void BindPanelsIfNeeded()
+        {
+            if (_listPanel == null)
+            {
+                Transform list = transform.Find("MessageSplitView/MessageListPanel");
+                if (list != null) _listPanel = list as RectTransform;
+            }
+            if (detailPanel == null)
+            {
+                Transform detail = transform.Find("MessageSplitView/MessageDetailPanel");
+                if (detail != null) detailPanel = detail as RectTransform;
+            }
+            if (_backToListButton == null && detailPanel != null)
+            {
+                Transform back = detailPanel.Find("BackToListButton");
+                if (back != null) _backToListButton = back.GetComponent<Button>();
+            }
+        }
+
+        private bool IsCompactLayout()
+        {
+            RectTransform root = transform as RectTransform;
+            float width = root != null ? root.rect.width : 0f;
+            float height = root != null ? root.rect.height : 0f;
+            if (width <= 1f || height <= 1f)
+            {
+                width = Screen.width;
+                height = Screen.height;
+            }
+            // 16:9 y 20:9 apaisados no tienen altura para lista + detalle.
+            return width <= 0f || height <= width * 0.7f;
+        }
+
+        private void ApplyResponsiveVisibility()
+        {
+            if (!_initialized && (messageListContainer == null || detailPanel == null)) return;
+
+            bool compact = IsCompactLayout();
+            if (emptyStatePanel != null && emptyStatePanel.gameObject.activeSelf)
+            {
+                if (_listPanel != null) _listPanel.gameObject.SetActive(true);
+                if (detailPanel != null) detailPanel.gameObject.SetActive(false);
+                if (_backToListButton != null) _backToListButton.gameObject.SetActive(false);
+                return;
+            }
+
+            if (_backToListButton != null)
+                _backToListButton.gameObject.SetActive(compact && _compactDetail);
+            if (_listPanel != null)
+                _listPanel.gameObject.SetActive(!compact || !_compactDetail);
+            if (detailPanel != null)
+                detailPanel.gameObject.SetActive(!compact || _compactDetail);
+        }
+
+        private void ShowMessageList()
+        {
+            _compactDetail = false;
+            ApplyResponsiveVisibility();
+        }
+
+        private void OnRectTransformDimensionsChange()
+        {
+            if (!_initialized) return;
+            bool compact = IsCompactLayout();
+            if (compact == _lastCompact) return;
+            _lastCompact = compact;
+            if (!compact) _compactDetail = false;
+            ApplyResponsiveVisibility();
+
         }
 
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
-        }
-
-        private void EnsureInitialized()
-        {
-            if (_uiFont == null) LoadResources();
-            if (messageListContainer == null || detailPanel == null || emptyStatePanel == null)
-                BuildUIIfNeeded();
         }
 
         private void LoadResources()
@@ -117,7 +229,7 @@ namespace VillaDelChef.UI
             // Limpiar hijos previos
             for (int i = root.childCount - 1; i >= 0; i--)
             {
-                DestroyImmediate(root.GetChild(i).gameObject);
+                DestroyUiObject(root.GetChild(i).gameObject);
             }
 
             // --- CONTENEDOR PRINCIPAL (Split View: Lista | Detalle) ---
@@ -127,17 +239,18 @@ namespace VillaDelChef.UI
             mainSplit.offsetMin = Vector2.zero;
             mainSplit.offsetMax = Vector2.zero;
 
-            var splitHlg = mainSplit.gameObject.AddComponent<HorizontalLayoutGroup>();
-            splitHlg.childAlignment = TextAnchor.UpperLeft;
-            splitHlg.childControlWidth = true;
-            splitHlg.childControlHeight = true;
-            splitHlg.childForceExpandWidth = true;
-            splitHlg.childForceExpandHeight = true;
-            splitHlg.spacing = 8;
-            splitHlg.padding = new RectOffset(8, 8, 8, 8);
+            var splitVlg = mainSplit.gameObject.AddComponent<VerticalLayoutGroup>();
+            splitVlg.childAlignment = TextAnchor.UpperLeft;
+            splitVlg.childControlWidth = true;
+            splitVlg.childControlHeight = true;
+            splitVlg.childForceExpandWidth = true;
+            splitVlg.childForceExpandHeight = false;
+            splitVlg.spacing = 8;
+            splitVlg.padding = new RectOffset(8, 8, 8, 8);
 
             // ===== PANEL IZQUIERDO: LISTA DE MENSAJES (60% ancho) =====
             var listPanel = CreateCard("MessageListPanel", mainSplit);
+            _listPanel = listPanel;
             var listLayout = listPanel.gameObject.AddComponent<VerticalLayoutGroup>();
             listLayout.childAlignment = TextAnchor.UpperCenter;
             listLayout.childControlWidth = true;
@@ -148,9 +261,9 @@ namespace VillaDelChef.UI
             listLayout.padding = new RectOffset(6, 6, 6, 6);
 
             LayoutElement listSize = listPanel.gameObject.AddComponent<LayoutElement>();
-            listSize.flexibleWidth = 60;
-            listSize.minWidth = 240;
-            listSize.preferredWidth = 300;
+            listSize.flexibleWidth = 1;
+            listSize.flexibleHeight = 1;
+            listSize.minHeight = 180;
 
             // Header de la lista
             var listHeader = NewUIObject("ListHeader", listPanel).GetComponent<RectTransform>();
@@ -167,6 +280,8 @@ namespace VillaDelChef.UI
             AddFullText(listHeader, "MENSAJES", 20, TextAnchor.MiddleLeft, DarkText, true, font: _titleFont);
             var unreadBadge = AddFullText(listHeader, "0", 14, TextAnchor.MiddleCenter, DarkText, true);
             unreadBadge.name = "UnreadBadge";
+            _unreadBadgeText = unreadBadge;
+            _unreadBadgeRoot = unreadBadge.gameObject;
             var badgeBg = unreadBadge.transform.parent.gameObject.AddComponent<Image>();
             ApplySprite(badgeBg, _pillActiveSprite, EmeraldGreen);
             badgeBg.type = Image.Type.Sliced;
@@ -184,6 +299,9 @@ namespace VillaDelChef.UI
             messageListScroll.vertical = true;
             messageListScroll.movementType = ScrollRect.MovementType.Clamped;
             messageListScroll.scrollSensitivity = 40f;
+            var scrollSize = scrollView.gameObject.AddComponent<LayoutElement>();
+            scrollSize.flexibleHeight = 1f;
+            scrollSize.minHeight = 120f;
 
             var scrollViewport = NewUIObject("Viewport", scrollView).GetComponent<RectTransform>();
             scrollViewport.anchorMin = Vector2.zero;
@@ -243,9 +361,19 @@ namespace VillaDelChef.UI
             detailLayout.padding = new RectOffset(12, 12, 12, 12);
 
             LayoutElement detailSize = detailPanel.gameObject.AddComponent<LayoutElement>();
-            detailSize.flexibleWidth = 40;
-            detailSize.minWidth = 180;
-            detailSize.preferredWidth = 220;
+            detailSize.flexibleWidth = 1;
+            detailSize.flexibleHeight = 1;
+            detailSize.minHeight = 220;
+
+            // En 16:9/20:9 la lista y el detalle se muestran como vistas
+            // secuenciales; este botón devuelve a la lista sin cerrar el teléfono.
+            _backToListButton = CreateActionButton(detailPanel, "← Mensajes",
+                new Color(0.38f, 0.34f, 0.30f, 1f), ShowMessageList);
+            _backToListButton.name = "BackToListButton";
+            LayoutElement backSize = _backToListButton.gameObject.AddComponent<LayoutElement>();
+            backSize.minHeight = 40f;
+            backSize.preferredHeight = 40f;
+            _backToListButton.gameObject.SetActive(false);
 
             // Remitente
             var senderRow = NewUIObject("SenderRow", detailPanel).GetComponent<RectTransform>();
@@ -370,8 +498,8 @@ namespace VillaDelChef.UI
 
         private void RefreshMessageList()
         {
-            EnsureInitialized();
-            if (messageListContainer == null || detailPanel == null || emptyStatePanel == null) return;
+            if (!EnsureInitialized()) return;
+
             if (_messageService == null) _messageService = VillageMessageService.Instance;
             if (_messageService == null) return;
 
@@ -380,14 +508,16 @@ namespace VillaDelChef.UI
             // Limpiar lista actual
             for (int i = messageListContainer.childCount - 1; i >= 0; i--)
             {
-                DestroyImmediate(messageListContainer.GetChild(i).gameObject);
+                DestroyUiObject(messageListContainer.GetChild(i).gameObject);
             }
 
             if (_currentMessages.Count == 0)
             {
+                _compactDetail = false;
                 emptyStatePanel.gameObject.SetActive(true);
                 detailPanel.gameObject.SetActive(false);
                 UpdateUnreadBadge(0);
+                ApplyResponsiveVisibility();
                 return;
             }
 
@@ -403,13 +533,20 @@ namespace VillaDelChef.UI
 
             UpdateUnreadBadge(unreadCount);
 
-            // Auto-seleccionar el primer no leído, o el primero
-            VillageMessage? firstUnread = null;
-            foreach (var msg in _currentMessages)
+            // En formato compacto se empieza por la lista; el detalle se abre
+            // al tocar una fila. En formato ancho se conserva la auto-selección.
+            bool compact = IsCompactLayout();
+            _compactDetail = false;
+            if (!compact)
             {
-                if (!msg.isRead) { firstUnread = msg; break; }
+                VillageMessage? firstUnread = null;
+                foreach (var msg in _currentMessages)
+                {
+                    if (!msg.isRead) { firstUnread = msg; break; }
+                }
+                SelectMessage(firstUnread ?? _currentMessages[0]);
             }
-            SelectMessage(firstUnread ?? _currentMessages[0]);
+            ApplyResponsiveVisibility();
         }
 
         private void CreateMessageListItem(VillageMessage msg)
@@ -487,32 +624,46 @@ namespace VillaDelChef.UI
         private void SelectMessage(VillageMessage msg)
         {
             _selectedMessage = msg;
+            _compactDetail = IsCompactLayout();
 
-            // Actualizar visual de items en lista
-            foreach (Transform child in messageListContainer)
+            // Actualizar visual de items en lista. Cada fila conserva su propio
+            // estado leido/no leido; el seleccionado recibe un verde mas profundo.
+            foreach (var message in _currentMessages)
             {
-                bool isSelected = child.name == "MsgItem_" + msg.messageId;
+                Transform child = messageListContainer.Find("MsgItem_" + message.messageId);
+                if (child == null) continue;
+                bool isSelected = message.messageId == msg.messageId;
                 var img = child.GetComponent<Image>();
                 if (img != null)
                 {
-                    ApplySprite(img, _cardSprite, isSelected ? SageLight : (msg.isRead ? CardBgLight : SageLight));
+                    ApplySprite(img, _cardSprite, isSelected ? SelectedCardBg : (message.isRead ? CardBgLight : SageLight));
                 }
             }
 
             // Actualizar panel de detalle
-            detailSenderText.text = GetRoleIcon(msg.senderRole) + " " + msg.senderFictionalName;
-            detailDayText.text = "Día " + msg.dayGenerated + (msg.isRead ? "  •  Leído" : "  •  No leído");
-            detailDayText.color = msg.isRead ? MutedText : UnreadAccent;
-            detailFullText.text = msg.text;
+            if (detailSenderText != null)
+                detailSenderText.text = GetRoleIcon(msg.senderRole) + " " + msg.senderFictionalName;
+            if (detailDayText != null)
+            {
+                detailDayText.text = "Día " + msg.dayGenerated + (msg.isRead ? "  •  Leído" : "  •  No leído");
+                detailDayText.color = msg.isRead ? MutedText : UnreadAccent;
+            }
+            if (detailFullText != null) detailFullText.text = msg.text;
 
             // Mostrar/ocultar botón de encargo
             bool hasQuest = !string.IsNullOrEmpty(msg.linkedQuestId);
-            acceptQuestButton.gameObject.SetActive(hasQuest && !msg.rewardClaimed);
+            if (acceptQuestButton != null)
+                acceptQuestButton.gameObject.SetActive(hasQuest && !msg.rewardClaimed);
 
             // Actualizar textos de botones
-            markReadButton.GetComponentInChildren<Text>().text = msg.isRead ? "Ya leído" : "Marcar leído";
-            markReadButton.interactable = !msg.isRead;
-            deleteButton.interactable = true;
+            if (markReadButton != null)
+            {
+                Text label = markReadButton.GetComponentInChildren<Text>();
+                if (label != null) label.text = msg.isRead ? "Ya leído" : "Marcar leído";
+                markReadButton.interactable = !msg.isRead;
+            }
+            if (deleteButton != null) deleteButton.interactable = true;
+            ApplyResponsiveVisibility();
         }
 
         private string GetRoleIcon(SenderRole role)
@@ -528,34 +679,22 @@ namespace VillaDelChef.UI
 
         private void UpdateUnreadBadge(int count)
         {
-            // Buscar el badge en el header
-            Transform header = messageListContainer.parent.Find("ListHeader");
-            if (header != null)
-            {
-                Transform badgeObj = header.Find("UnreadBadge");
-                if (badgeObj != null)
-                {
-                    var badgeText = badgeObj.GetComponent<Text>();
-                    var badgeParent = badgeObj.parent;
-                    if (badgeText != null)
-                    {
-                        badgeText.text = count.ToString();
-                        badgeParent.gameObject.SetActive(count > 0);
-                    }
-                }
-            }
+            BindUnreadBadgeIfNeeded();
+            if (_unreadBadgeText == null) return;
+            _unreadBadgeText.text = count.ToString();
+            if (_unreadBadgeRoot != null) _unreadBadgeRoot.SetActive(count > 0);
         }
 
         private void OnMarkReadClicked()
         {
-            if (!_selectedMessage.HasValue) return;
+            if (!_selectedMessage.HasValue || _messageService == null) return;
             _messageService.MarkAsRead(_selectedMessage.Value.messageId);
             RefreshMessageList();
         }
 
         private void OnDeleteClicked()
         {
-            if (!_selectedMessage.HasValue) return;
+            if (!_selectedMessage.HasValue || _messageService == null) return;
             _messageService.DeleteMessage(_selectedMessage.Value.messageId);
             _selectedMessage = null;
             RefreshMessageList();
@@ -563,7 +702,7 @@ namespace VillaDelChef.UI
 
         private void OnAcceptQuestClicked()
         {
-            if (!_selectedMessage.HasValue) return;
+            if (!_selectedMessage.HasValue || _messageService == null) return;
 
             var msg = _selectedMessage.Value;
             if (string.IsNullOrEmpty(msg.linkedQuestId)) return;
@@ -574,13 +713,17 @@ namespace VillaDelChef.UI
                 var questSO = Resources.Load<QuestSO>("Quests/" + msg.linkedQuestId);
                 if (questSO != null)
                 {
-                    QuestManager.Instance.AcceptArcQuest(questSO);
-                    ShowToast($"Encargo aceptado: {questSO.title}");
-
-                    // Marcar recompensa como reclamada en el mensaje
-                    // No hay API directa para actualizar un mensaje, así que recargamos.
-                    _messageService.MarkAsRead(msg.messageId); // Al aceptarlo, se marca leído
-                    RefreshMessageList();
+                    if (QuestManager.Instance.AcceptArcQuest(questSO))
+                    {
+                        ShowToast($"Encargo aceptado: {questSO.title}");
+                        _messageService.MarkQuestAccepted(msg.messageId);
+                        RefreshMessageList();
+                    }
+                    else
+                    {
+                        QuestManager.Instance.CanAcceptArcQuest(questSO, out string reason);
+                        ShowToast(string.IsNullOrEmpty(reason) ? "El encargo no se puede aceptar todavía." : reason);
+                    }
                 }
                 else
                 {
@@ -592,7 +735,7 @@ namespace VillaDelChef.UI
         private void ShowToast(string text)
         {
             // Usamos FloatingTextManager para mostrar toast
-            VillaDelChef.UI.FloatingTextManager.Instance?.Show(text, Vector3.up * 2f, Color.white);
+            VillaDelChef.UI.FloatingTextManager.Instance?.Show(text, Vector3.up * 2f, DarkText);
         }
 
         /// <summary>
@@ -600,7 +743,16 @@ namespace VillaDelChef.UI
         /// </summary>
         public void OnTabSelected()
         {
+            if (!EnsureInitialized()) return;
             RefreshMessageList();
+        }
+
+        private static void DestroyUiObject(GameObject target)
+        {
+            if (target == null) return;
+            target.SetActive(false);
+            if (Application.isPlaying) Destroy(target);
+            else DestroyImmediate(target);
         }
 
         // ===== HELPERS UI (duplicados de PhoneUIController para independencia) =====

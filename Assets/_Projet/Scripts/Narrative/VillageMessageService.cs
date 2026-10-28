@@ -53,6 +53,7 @@ namespace VillaDelChef.Narrative
         private List<VillageMessage> _messages = new List<VillageMessage>();
         private int _messagesGeneratedToday = 0;
         private long _currentDayTracked = -1;
+        private SaveManager _boundSaveManager;
 
         // Plantillas de mensajes por tipo de remitente y condición
         private readonly Dictionary<string, List<string>> _merchantTemplates = new Dictionary<string, List<string>>();
@@ -78,13 +79,42 @@ namespace VillaDelChef.Narrative
         {
             InitializeTemplates();
             SubscribeToEvents();
-            HydrateFromSave();
+            BindSaveLifecycle();
         }
 
         private void OnDestroy()
         {
             UnsubscribeFromEvents();
+            UnbindSaveLifecycle();
             if (Instance == this) Instance = null;
+        }
+
+        private void BindSaveLifecycle()
+        {
+            SaveManager manager = SaveManager.Instance;
+            if (_boundSaveManager == manager)
+            {
+                if (manager != null && manager.CurrentSave != null && _messages.Count == 0)
+                    OnLoadGame(manager.CurrentSave);
+                return;
+            }
+
+            UnbindSaveLifecycle();
+            _boundSaveManager = manager;
+            if (_boundSaveManager == null) return;
+
+            _boundSaveManager.OnSaveGame += OnSaveGame;
+            _boundSaveManager.OnLoadGame += OnLoadGame;
+            if (_boundSaveManager.CurrentSave != null)
+                OnLoadGame(_boundSaveManager.CurrentSave);
+        }
+
+        private void UnbindSaveLifecycle()
+        {
+            if (_boundSaveManager == null) return;
+            _boundSaveManager.OnSaveGame -= OnSaveGame;
+            _boundSaveManager.OnLoadGame -= OnLoadGame;
+            _boundSaveManager = null;
         }
 
         private void InitializeTemplates()
@@ -195,22 +225,6 @@ namespace VillaDelChef.Narrative
             }
         }
 
-        private void HydrateFromSave()
-        {
-            var save = SaveManager.Instance?.CurrentSave;
-            if (save == null) return;
-
-            // Migración v11: inicializar villageMessages si no existe
-            if (save.saveVersion < 11)
-            {
-                // El campo se inicializará vacío en NormalizeCollections de SaveData
-                Debug.Log("[VillageMessageService] Migración v11: villageMessages inicializado.");
-            }
-
-            // NOTA: SaveData.villageMessages se cargará via SaveManager.OnLoadGame callback
-            // Este servicio se hidrata cuando SaveManager llama a OnLoadGame
-        }
-
         // ==================== PUBLIC API ====================
 
         /// <summary>
@@ -223,6 +237,12 @@ namespace VillaDelChef.Narrative
                 message.messageId = GenerateMessageId(message.senderRole);
             }
 
+            if (_messages.Exists(existing => existing.messageId == message.messageId))
+            {
+                Debug.LogWarning($"[VillageMessageService] Mensaje duplicado ignorado: {message.messageId}");
+                return;
+            }
+
             _messages.Insert(0, message); // Más recientes al principio
 
             // FIFO: mantener solo los últimos MAX_MESSAGES
@@ -232,7 +252,8 @@ namespace VillaDelChef.Narrative
             }
 
             SaveManager.Instance?.MarkDirty();
-            Debug.Log($"[VillageMessageService] Nuevo mensaje de {message.senderFictionalName}: {message.text.Substring(0, Mathf.Min(40, message.text.Length))}...");
+            string preview = message.text ?? string.Empty;
+            Debug.Log($"[VillageMessageService] Nuevo mensaje de {message.senderFictionalName}: {preview.Substring(0, Mathf.Min(40, preview.Length))}...");
         }
 
         /// <summary>
@@ -284,6 +305,29 @@ namespace VillaDelChef.Narrative
                 SaveManager.Instance?.MarkDirty();
                 Debug.Log($"[VillageMessageService] Mensaje {messageId} eliminado.");
             }
+        }
+
+        /// <summary>
+        /// Registra de forma idempotente que el encargo asociado fue aceptado.
+        /// El nombre legacy rewardClaimed se conserva para no romper partidas v12+.
+        /// </summary>
+        public bool MarkQuestAccepted(string messageId)
+        {
+            for (int i = 0; i < _messages.Count; i++)
+            {
+                if (_messages[i].messageId != messageId) continue;
+
+                var msg = _messages[i];
+                if (msg.rewardClaimed && msg.isRead) return false;
+                msg.rewardClaimed = true;
+                msg.isRead = true;
+                _messages[i] = msg;
+                SaveManager.Instance?.MarkDirty();
+                return true;
+            }
+
+            Debug.LogWarning($"[VillageMessageService] MarkQuestAccepted: mensaje no encontrado: {messageId}");
+            return false;
         }
 
         /// <summary>
@@ -773,9 +817,19 @@ namespace VillaDelChef.Narrative
                 }
             }
 
+            _messages.Clear();
             if (data.villageMessages != null)
             {
-                _messages = new List<VillageMessage>(data.villageMessages);
+                var knownIds = new HashSet<string>();
+                foreach (VillageMessage loaded in data.villageMessages)
+                {
+                    VillageMessage message = loaded;
+                    if (string.IsNullOrEmpty(message.messageId))
+                        message.messageId = GenerateMessageId(message.senderRole);
+                    if (!knownIds.Add(message.messageId)) continue;
+                    _messages.Add(message);
+                    if (_messages.Count >= MAX_MESSAGES) break;
+                }
             }
 
             long currentDay = WorldClockManager.Instance != null ? WorldClockManager.Instance.DayOfPlaythrough : 1;

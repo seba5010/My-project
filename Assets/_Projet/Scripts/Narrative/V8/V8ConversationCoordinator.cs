@@ -1,0 +1,726 @@
+﻿// Villa del Chef V8 — coordinador de conversaciones vivas.
+// Cola priorizada, una sola burbuja activa, 0.5-1 s entre turnos, cancelación
+// por desaparición/pausa/menú/teléfono/build/misión y fallback silencioso.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using VillaDelChef.Customers;
+using VillaDelChef.Managers;
+using VillaDelChef.Save;
+using VillaDelChef.URBAN;
+
+namespace VillaDelChef.Narrative.V8
+{
+    public sealed class V8ConversationCoordinator : MonoBehaviour
+    {
+        private const float MinTurnInterval = 0.5f;
+        private const float MaxTurnInterval = 1.0f;
+        private const float SoloCooldownSeconds = 45f;
+        private const float PartyCooldownSeconds = 45f;
+        private const float AmbientSpeakerCooldownSeconds = 90f;
+        private const float AmbientPairCooldownSeconds = 150f;
+        private const int MaxQueueDepth = 12;
+        private const int MaxCompletedTokens = 256;
+
+        private static V8ConversationCoordinator _instance;
+        private static int _ambientSequence;
+
+        public static V8ConversationCoordinator Instance => EnsureInstance();
+
+        /// <summary>
+        /// Devuelve una instancia ya existente sin crear coordinadores durante
+        /// el desmontaje de escena o el cierre de la aplicación.
+        /// </summary>
+        public static V8ConversationCoordinator GetExistingInstance()
+        {
+            if (_instance != null) return _instance;
+            var existing = UnityEngine.Object.FindAnyObjectByType<V8ConversationCoordinator>(
+                FindObjectsInactive.Include);
+            if (existing != null) _instance = existing;
+            return existing;
+        }
+
+        public static V8ConversationCoordinator EnsureInstance()
+        {
+            V8ConversationCoordinator existing = GetExistingInstance();
+            if (existing != null) return existing;
+            if (!Application.isPlaying) return null;
+            var go = new GameObject("[V8ConversationCoordinator]");
+            _instance = go.AddComponent<V8ConversationCoordinator>();
+            return _instance;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void BootstrapScene()
+        {
+            if (!Application.isPlaying) return;
+            if (UnityEngine.Object.FindAnyObjectByType<CustomerManager>() == null &&
+                UnityEngine.Object.FindAnyObjectByType<VicunaPedestrianSpawner>() == null &&
+                !string.Equals(SceneManager.GetActiveScene().name, "02_Restaurant",
+                    StringComparison.Ordinal)) return;
+            EnsureInstance();
+        }
+
+        private readonly V8ConversationBank _bank = new V8ConversationBank();
+        private readonly List<Request> _queue = new List<Request>();
+        private readonly HashSet<string> _pendingTokens = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> _completedTokens = new HashSet<string>(StringComparer.Ordinal);
+        private readonly Queue<string> _completedOrder = new Queue<string>();
+        private readonly Dictionary<string, float> _cooldownMap =
+            new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, float> _ambientSpeakerCooldown =
+            new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, float> _ambientPairCooldown =
+            new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+
+        private V8ConversationBubbleUI _ui;
+        private Coroutine _pump;
+        private Request _active;
+        private bool _activeCompleted;
+        private int _requestSequence;
+        private int _ambientDay = -1;
+
+        public bool IsBusy => _active != null || _queue.Count > 0;
+        public int PendingCount => _queue.Count + (_active != null ? 1 : 0);
+        public V8ConversationBubbleUI BubbleUI => _ui;
+
+        public bool IsOwnerBusy(Component owner) => HasOwnerRequest(owner);
+
+        private void Awake()
+        {
+            if (_instance != null && _instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            _instance = this;
+            _ui = V8ConversationBubbleUI.EnsureInstalled(transform);
+            StartCoroutine(AmbientLoop());
+        }
+
+        private void OnDestroy()
+        {
+            if (_instance == this) _instance = null;
+            if (_pump != null) StopCoroutine(_pump);
+            _pump = null;
+            _queue.Clear();
+            _pendingTokens.Clear();
+            _active = null;
+            if (_ui != null) _ui.Hide();
+        }
+
+        // ── API de cliente solo ─────────────────────────────────────────────
+
+        public bool TryRequestSolo(string characterId, string soloKey, V8DialogueContext ctx,
+            Component owner, int priority, out V8SpokenTurn turn, Action<string> onLine = null)
+        {
+            turn = null;
+            if (!CanAccept(ctx)) return false;
+            if (string.IsNullOrWhiteSpace(characterId) || string.IsNullOrWhiteSpace(soloKey)) return false;
+            if (V8GameplayState.IsBlocked) return false;
+            if (onLine == null && EnsureUi() == null) return false;
+            if (IsOnCooldown(characterId, soloKey)) return false;
+            if (HasOwnerRequest(owner)) return false;
+
+            if (!_bank.TryResolveSolo(characterId, soloKey, ctx, out turn)) return false;
+            string token = V8ConversationBank.BuildEventToken(ctx, soloKey, new[] { characterId });
+            if (!CanUseToken(token)) { turn = null; return false; }
+
+            var request = new Request
+            {
+                Kind = ConversationKind.Solo,
+                CharacterId = characterId,
+                Topic = soloKey,
+                Context = ctx,
+                Turns = new[] { turn },
+                Owner = owner,
+                Priority = priority,
+                Token = token,
+                Actors = new List<string> { characterId },
+                CooldownKey = characterId,
+                CooldownSeconds = SoloCooldownSeconds,
+                OnTurn = onLine == null ? null : (speaker, text) => onLine(text),
+                Validity = owner is CustomerController customer
+                    ? (Func<bool>)(() => IsSoloOwnerValid(customer, soloKey))
+                    : null
+            };
+            if (!Enqueue(request))
+            {
+                turn = null;
+                return false;
+            }
+            return true;
+        }
+
+        public void RequestSolo(string characterId, string soloKey, V8DialogueContext ctx,
+            Action<string> onLine)
+        {
+            TryRequestSolo(characterId, soloKey, ctx, null, 50, out _, onLine);
+        }
+
+        // ── API de grupo / plaza ────────────────────────────────────────────
+
+        public bool TryRequestParty(CustomerPartyController party, string topic, string eventKey,
+            IList<CustomerController> speakers, int priority, out V8SpokenTurn[] turns)
+        {
+            turns = null;
+            if (party == null || !party.gameObject.activeInHierarchy || V8GameplayState.IsBlocked) return false;
+            if (party.members == null || party.members.Count < 2) return false;
+            if (party.targetTable == null || party.targetTable.currentParty != party) return false;
+            if (topic != "group" && !party.isSeated) return false;
+            if (topic == "served" && party.dishesServedCount < party.PartySize) return false;
+            if (topic == "menu" && HasPendingOrders(party)) return false;
+            if (topic == "wait" && !HasPendingOrders(party)) return false;
+
+            var ids = new List<string>();
+            var validSpeakers = new List<CustomerController>();
+            if (speakers != null)
+            {
+                foreach (var speaker in speakers)
+                {
+                    if (speaker == null || !party.members.Contains(speaker)) continue;
+                    if (!speaker.gameObject.activeInHierarchy) continue;
+                    if (speaker.currentState == CustomerState.Leaving) continue;
+                    if (speaker.characterAppearance == null) continue;
+                    string id = V8IdentityResolver.NormalizeId(speaker.characterAppearance.characterID);
+                    if (string.IsNullOrEmpty(id)) continue;
+                    if (V8IdentityResolver.IsPlayerOrHelper(id)) continue;
+                    if (ids.Contains(id)) continue;
+                    ids.Add(id);
+                    validSpeakers.Add(speaker);
+                    if (ids.Count >= 3) break;
+                }
+            }
+            if (ids.Count < 2) return false;
+            if (topic == "group" && ids.Count < 3) return false;
+
+            string sessionId = string.IsNullOrWhiteSpace(party.PartySessionId)
+                ? "party_" + party.GetEntityId()
+                : party.PartySessionId;
+            var ctx = new V8DialogueContext
+            {
+                Topic = topic,
+                EventKey = eventKey,
+                Location = "restaurant",
+                PartySize = party.PartySize,
+                RelationshipLevel = 0,
+                OwningSystemValidatedEvent = true,
+                AllSpeakersShareParty = true,
+                SpeakersAreNearAndVisible = false,
+                IsGameplayBlocked = V8GameplayState.IsBlocked,
+                EventSessionId = sessionId,
+                PlayerCharacterId = V8IdentityResolver.PlayerCharacterId,
+                HelperCharacterId = V8IdentityResolver.HelperCharacterId
+            };
+
+            Func<bool> validity = () => IsPartyOwnerValid(party, validSpeakers, topic);
+            return TryRequestCompose(topic, ids, ctx, party, priority, validity, out turns, null);
+        }
+
+        public bool TryRequestAmbient(IList<PedestrianWalker> walkers, string topic, string eventKey,
+            int priority, out V8SpokenTurn[] turns)
+        {
+            turns = null;
+            if (walkers == null || walkers.Count < 2 || walkers.Count > 3) return false;
+            if (V8GameplayState.IsBlocked) return false;
+            if (string.Equals(topic, "festival", StringComparison.Ordinal) && !IsFestivalActive())
+                return false;
+
+            var ids = new List<string>();
+            var validWalkers = new List<PedestrianWalker>();
+            foreach (var walker in walkers)
+            {
+                if (walker == null || !walker.gameObject.activeInHierarchy || walker.Character == null) continue;
+                string id = V8IdentityResolver.NormalizeId(walker.Character.characterID);
+                if (string.IsNullOrEmpty(id) || ids.Contains(id)) continue;
+                if (V8IdentityResolver.IsPlayerOrHelper(id)) continue;
+                if (!V8PlazaNPCBridge.IsVisibleFromCamera(walker.transform.position)) continue;
+                ids.Add(id);
+                validWalkers.Add(walker);
+            }
+            if (ids.Count < 2) return false;
+            if (IsAmbientOnCooldown(ids)) return false;
+
+            int day = V8IdentityResolver.CurrentDay();
+            string sessionId = "plaza_" + day + "_" + (++_ambientSequence);
+            var ctx = new V8DialogueContext
+            {
+                Topic = topic,
+                EventKey = eventKey,
+                Location = "plaza",
+                PartySize = ids.Count,
+                RelationshipLevel = 0,
+                OwningSystemValidatedEvent = true,
+                AllSpeakersShareParty = false,
+                SpeakersAreNearAndVisible = true,
+                IsGameplayBlocked = V8GameplayState.IsBlocked,
+                EventSessionId = sessionId,
+                PlayerCharacterId = V8IdentityResolver.PlayerCharacterId,
+                HelperCharacterId = V8IdentityResolver.HelperCharacterId
+            };
+
+            Func<bool> validity = () => IsAmbientOwnerValid(validWalkers);
+            return TryRequestCompose(topic, ids, ctx, null, priority, validity, out turns, null);
+        }
+
+        public bool TryRequestCompose(string topic, IList<string> participants, V8DialogueContext ctx,
+            Component owner, int priority, Func<bool> validity, out V8SpokenTurn[] turns,
+            Action<string, string> onTurn)
+        {
+            turns = null;
+            if (!CanAccept(ctx) || participants == null) return false;
+            if (participants.Count < 2 || participants.Count > 4) return false;
+            if (V8GameplayState.IsBlocked) return false;
+            if (onTurn == null && EnsureUi() == null) return false;
+            if (HasOwnerRequest(owner)) return false;
+            if (IsOnCooldown(string.Join(",", participants), topic)) return false;
+
+            if (!_bank.TryCompose(topic, participants, ctx, out turns)) return false;
+            string token = V8ConversationBank.BuildEventToken(ctx, topic, participants);
+            if (!CanUseToken(token)) { turns = null; return false; }
+
+            bool ambient = string.Equals(topic, "plaza", StringComparison.Ordinal) ||
+                           string.Equals(topic, "festival", StringComparison.Ordinal) ||
+                           string.Equals(topic, "ambient", StringComparison.Ordinal);
+            var request = new Request
+            {
+                Kind = ConversationKind.Compose,
+                Topic = topic,
+                Context = ctx,
+                Participants = new List<string>(participants),
+                Turns = turns,
+                Owner = owner,
+                Priority = priority,
+                Token = token,
+                Actors = new List<string>(participants),
+                CooldownKey = string.Join(",", participants),
+                CooldownSeconds = ambient ? AmbientPairCooldownSeconds : PartyCooldownSeconds,
+                IsAmbient = ambient,
+                OnTurn = onTurn,
+                Validity = validity
+            };
+            if (!Enqueue(request))
+            {
+                turns = null;
+                return false;
+            }
+            return true;
+        }
+
+        public void RequestCompose(string topic, IList<string> participants, V8DialogueContext ctx,
+            Action<string, string> onTurn)
+        {
+            TryRequestCompose(topic, participants, ctx, null, 50, null, out _, onTurn);
+        }
+
+        // ── Cancelación / espera ────────────────────────────────────────────
+
+        public void CancelCurrent()
+        {
+            if (_active != null) _active.Cancelled = true;
+            if (_ui != null) _ui.Hide();
+        }
+
+        public void CancelForOwner(Component owner)
+        {
+            if (owner == null) return;
+            if (_active != null && _active.Owner == owner)
+            {
+                _active.Cancelled = true;
+                if (_ui != null) _ui.Hide();
+            }
+            for (int i = _queue.Count - 1; i >= 0; i--)
+            {
+                if (_queue[i].Owner != owner) continue;
+                _pendingTokens.Remove(_queue[i].Token);
+                _queue.RemoveAt(i);
+            }
+        }
+
+        public IEnumerator WaitForOwner(Component owner)
+        {
+            if (owner == null) yield break;
+            while (this != null && HasOwnerRequest(owner))
+                yield return null;
+        }
+
+        public void ClearTemporary()
+        {
+            CancelCurrent();
+            _queue.Clear();
+            _pendingTokens.Clear();
+            _completedTokens.Clear();
+            _completedOrder.Clear();
+            _cooldownMap.Clear();
+            _ambientSpeakerCooldown.Clear();
+            _ambientPairCooldown.Clear();
+            _ambientDay = -1;
+            _bank.ClearTemporaryCache();
+        }
+
+        // ── Internals ───────────────────────────────────────────────────────
+
+        private V8ConversationBubbleUI EnsureUi()
+        {
+            if (!Application.isPlaying) return null;
+            if (_ui != null) return _ui;
+            _ui = V8ConversationBubbleUI.EnsureInstalled(transform);
+            return _ui;
+        }
+
+        private static bool CanAccept(V8DialogueContext ctx)
+        {
+            return ctx != null && ctx.OwningSystemValidatedEvent &&
+                   !ctx.IsGameplayBlocked && !string.IsNullOrWhiteSpace(ctx.EventSessionId);
+        }
+
+        private bool CanUseToken(string token)
+        {
+            return !string.IsNullOrEmpty(token) &&
+                   !_pendingTokens.Contains(token) &&
+                   !_completedTokens.Contains(token);
+        }
+
+        private bool Enqueue(Request request)
+        {
+            if (request == null) return false;
+            int occupied = _queue.Count + (_active != null ? 1 : 0);
+            if (occupied >= MaxQueueDepth) return false;
+            request.Sequence = ++_requestSequence;
+            _queue.Add(request);
+            _pendingTokens.Add(request.Token);
+            if (_pump == null) _pump = StartCoroutine(PumpQueue());
+            return true;
+        }
+
+        private IEnumerator PumpQueue()
+        {
+            while (_queue.Count > 0)
+            {
+                int best = 0;
+                for (int i = 1; i < _queue.Count; i++)
+                {
+                    if (_queue[i].Priority > _queue[best].Priority ||
+                        (_queue[i].Priority == _queue[best].Priority &&
+                         _queue[i].Sequence < _queue[best].Sequence))
+                        best = i;
+                }
+
+                _active = _queue[best];
+                _queue.RemoveAt(best);
+                _activeCompleted = false;
+                yield return RunConversation(_active);
+
+                Request finished = _active;
+                bool completed = _activeCompleted;
+                _active = null;
+                _pendingTokens.Remove(finished.Token);
+
+                if (completed)
+                {
+                    RememberCompleted(finished.Token);
+                    _bank.TryMarkEmitted(finished.Context, finished.Topic, finished.Actors);
+                    RegisterCooldown(finished.CooldownKey, finished.Topic, finished.CooldownSeconds);
+                    if (finished.IsAmbient) RegisterAmbientCooldown(finished.Actors);
+                }
+            }
+            _pump = null;
+        }
+
+        private IEnumerator RunConversation(Request request)
+        {
+            if (request == null || request.Turns == null || request.Turns.Length == 0) yield break;
+
+            V8ConversationBubbleUI ui = null;
+            if (request.OnTurn == null)
+            {
+                ui = EnsureUi();
+                if (ui == null) yield break;
+                ui.BeginSequence();
+            }
+
+            for (int i = 0; i < request.Turns.Length; i++)
+            {
+                if (!CanContinue(request))
+                {
+                    if (ui != null) ui.Hide();
+                    yield break;
+                }
+
+                V8SpokenTurn turn = request.Turns[i];
+                if (request.OnTurn != null)
+                {
+                    request.OnTurn(turn.SpeakerId, turn.Text);
+                    float callbackWait = 0f;
+                    while (callbackWait < 2.2f)
+                    {
+                        if (!CanContinue(request)) yield break;
+                        callbackWait += Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+                }
+                else
+                {
+                    if (ui == null) yield break;
+                    ui.ShowLine(V8IdentityResolver.GetDisplayName(turn.SpeakerId), turn.Text,
+                        V8IdentityResolver.GetPortrait(turn.SpeakerId), i + 1, request.Turns.Length);
+
+                    float duration = ComputeLineDuration(turn.Text);
+                    float elapsed = 0f;
+                    while (elapsed < duration && !ui.AdvanceRequested && !ui.CancelRequested)
+                    {
+                        if (!CanContinue(request))
+                        {
+                            ui.Hide();
+                            yield break;
+                        }
+                        elapsed += Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+
+                    bool cancelledByUser = ui.CancelRequested;
+                    ui.Hide();
+                    if (cancelledByUser)
+                    {
+                        request.Cancelled = true;
+                        yield break;
+                    }
+                }
+
+                if (i < request.Turns.Length - 1)
+                {
+                    float gap = UnityEngine.Random.Range(MinTurnInterval, MaxTurnInterval);
+                    float waited = 0f;
+                    while (waited < gap)
+                    {
+                        if (!CanContinue(request)) yield break;
+                        waited += Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+                }
+            }
+
+            if (CanContinue(request)) _activeCompleted = true;
+        }
+
+        private static bool CanContinue(Request request)
+        {
+            if (request == null || request.Cancelled) return false;
+            if (request.Validity != null && !request.Validity()) return false;
+            return !V8GameplayState.IsBlocked;
+        }
+
+        private static float ComputeLineDuration(string text)
+        {
+            int length = text != null ? text.Length : 0;
+            return Mathf.Clamp(2.2f + length * 0.035f, 2.8f, 6.5f);
+        }
+
+        private static bool IsSoloOwnerValid(CustomerController customer, string scenario)
+        {
+            if (customer == null || !customer.gameObject.activeInHierarchy) return false;
+            // La conversación en cola sólo puede mostrarse si el estado real que
+            // la originó sigue vigente. Si el cliente avanzó, se cancela y el
+            // sistema propietario conserva su flujo normal.
+            switch (scenario)
+            {
+                case "solo_arrival":
+                    return customer.currentState == CustomerState.DecidingOrder;
+                case "solo_order":
+                    return customer.currentState == CustomerState.WaitingForFood &&
+                           customer.orderedDish != null;
+                case "solo_wait":
+                    return customer.currentState == CustomerState.WaitingForFood &&
+                           customer.maxPatience > 0.0001f;
+                case "solo_served":
+                    return customer.currentState == CustomerState.Eating ||
+                           customer.currentState == CustomerState.Paying;
+                case "solo_farewell":
+                    return customer.currentState == CustomerState.Paying ||
+                           customer.currentState == CustomerState.Leaving;
+                case "solo_idle":
+                    return customer.currentState == CustomerState.WaitingForFood;
+                default:
+                    return false;
+            }
+        }
+
+        private static bool IsPartyOwnerValid(CustomerPartyController party,
+            IList<CustomerController> speakers, string topic)
+        {
+            if (party == null || !party.gameObject.activeInHierarchy || party.hasFinishedEating)
+                return false;
+            if (party.targetTable == null || party.targetTable.currentParty != party) return false;
+            if (party.members == null || party.members.Count < 2) return false;
+            if (topic != "group" && !party.isSeated) return false;
+            if (topic == "served" && party.dishesServedCount < party.PartySize) return false;
+            if (topic == "menu" && HasPendingOrders(party)) return false;
+            if (topic == "wait" && !HasPendingOrders(party)) return false;
+            foreach (var member in party.members)
+            {
+                if (member == null || !member.gameObject.activeInHierarchy) return false;
+                if (member.currentState == CustomerState.Leaving) return false;
+            }
+            if (speakers != null)
+            {
+                foreach (var speaker in speakers)
+                    if (speaker == null || !party.members.Contains(speaker)) return false;
+            }
+            return true;
+        }
+
+        private static bool IsAmbientOwnerValid(IList<PedestrianWalker> walkers)
+        {
+            if (walkers == null || walkers.Count < 2) return false;
+            Vector3 first = Vector3.zero;
+            for (int i = 0; i < walkers.Count; i++)
+            {
+                var walker = walkers[i];
+                if (walker == null || !walker.gameObject.activeInHierarchy || walker.Character == null)
+                    return false;
+                if (!V8PlazaNPCBridge.IsVisibleFromCamera(walker.transform.position)) return false;
+                if (i == 0) first = walker.transform.position;
+                else if (Vector3.Distance(first, walker.transform.position) > 6f) return false;
+            }
+            return true;
+        }
+
+        private static bool HasPendingOrders(CustomerPartyController party)
+        {
+            return party != null && party.targetTable != null &&
+                   party.targetTable.pendingDinerOrders != null &&
+                   party.targetTable.pendingDinerOrders.Count > 0;
+        }
+
+        private bool HasOwnerRequest(Component owner)
+        {
+            if (owner == null) return false;
+            if (_active != null && _active.Owner == owner && !_active.Cancelled) return true;
+            foreach (var request in _queue)
+                if (request.Owner == owner) return true;
+            return false;
+        }
+
+        private bool IsOnCooldown(string key, string topic)
+        {
+            if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(topic)) return false;
+            string token = key + ":" + topic;
+            return _cooldownMap.TryGetValue(token, out float until) &&
+                   Time.realtimeSinceStartup < until;
+        }
+
+        private void RegisterCooldown(string key, string topic, float seconds)
+        {
+            if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(topic)) return;
+            _cooldownMap[key + ":" + topic] = Time.realtimeSinceStartup + seconds;
+        }
+
+        private void ResetAmbientCooldownIfNeeded()
+        {
+            int day = V8IdentityResolver.CurrentDay();
+            if (day == _ambientDay) return;
+            _ambientDay = day;
+            _ambientSpeakerCooldown.Clear();
+            _ambientPairCooldown.Clear();
+        }
+
+        private bool IsAmbientOnCooldown(IList<string> ids)
+        {
+            ResetAmbientCooldownIfNeeded();
+            float now = Time.realtimeSinceStartup;
+            foreach (string id in ids)
+                if (_ambientSpeakerCooldown.TryGetValue(id, out float until) && now < until)
+                    return true;
+            string pair = AmbientPairKey(ids);
+            return _ambientPairCooldown.TryGetValue(pair, out float pairUntil) && now < pairUntil;
+        }
+
+        private void RegisterAmbientCooldown(IList<string> ids)
+        {
+            ResetAmbientCooldownIfNeeded();
+            float now = Time.realtimeSinceStartup;
+            foreach (string id in ids)
+                _ambientSpeakerCooldown[id] = now + AmbientSpeakerCooldownSeconds;
+            _ambientPairCooldown[AmbientPairKey(ids)] = now + AmbientPairCooldownSeconds;
+        }
+
+        private static string AmbientPairKey(IList<string> ids)
+        {
+            var sorted = new List<string>(ids);
+            sorted.Sort(StringComparer.OrdinalIgnoreCase);
+            return string.Join(",", sorted);
+        }
+
+        private void RememberCompleted(string token)
+        {
+            if (string.IsNullOrEmpty(token) || !_completedTokens.Add(token)) return;
+            _completedOrder.Enqueue(token);
+            while (_completedOrder.Count > MaxCompletedTokens)
+                _completedTokens.Remove(_completedOrder.Dequeue());
+        }
+
+        private static bool IsFestivalActive()
+        {
+            SeasonManager seasons = SeasonManager.Instance;
+            return seasons != null && seasons.ActiveEvents != null && seasons.ActiveEvents.Count > 0;
+        }
+
+        private IEnumerator AmbientLoop()
+        {
+            yield return new WaitForSecondsRealtime(12f);
+            while (true)
+            {
+                yield return new WaitForSecondsRealtime(UnityEngine.Random.Range(18f, 28f));
+                if (!Application.isPlaying) yield break;
+                if (V8GameplayState.IsBlocked || IsBusy) continue;
+                if (UnityEngine.Object.FindAnyObjectByType<VicunaPedestrianSpawner>() == null) continue;
+                TryStartAmbientConversation();
+            }
+        }
+
+        private void TryStartAmbientConversation()
+        {
+            PedestrianWalker[] walkers = UnityEngine.Object.FindObjectsByType<PedestrianWalker>(
+                FindObjectsInactive.Exclude);
+            if (walkers == null || walkers.Length < 2) return;
+
+            bool festival = IsFestivalActive();
+            for (int attempt = 0; attempt < 10; attempt++)
+            {
+                if (!V8PlazaNPCBridge.TryFindGroup(walkers, out var group)) return;
+                string topic = festival
+                    ? "festival"
+                    : (group.Count >= 3 && UnityEngine.Random.value < 0.5f ? "ambient" : "plaza");
+                string eventKey = topic == "festival"
+                    ? "npc_festival"
+                    : (topic == "ambient" ? "npc_world_chatter" : "npc_plaza_encounter");
+                if (TryRequestAmbient(group, topic, eventKey, 20, out _)) return;
+            }
+        }
+
+        private enum ConversationKind { Solo, Compose }
+
+        private sealed class Request
+        {
+            public ConversationKind Kind;
+            public string CharacterId;
+            public string Topic;
+            public V8DialogueContext Context;
+            public IList<string> Participants;
+            public V8SpokenTurn[] Turns;
+            public Component Owner;
+            public Func<bool> Validity;
+            public Action<string, string> OnTurn;
+            public string Token;
+            public IList<string> Actors;
+            public string CooldownKey;
+            public float CooldownSeconds;
+            public int Priority;
+            public int Sequence;
+            public bool IsAmbient;
+            public bool Cancelled;
+        }
+    }
+}

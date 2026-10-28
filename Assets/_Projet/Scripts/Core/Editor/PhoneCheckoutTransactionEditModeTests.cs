@@ -332,7 +332,12 @@ namespace VillaDelChef.EditorTests
 
         private static void SetAutoPropertySingleton(Type type, object value)
         {
-            SetStaticField(type, "<Instance>k__BackingField", value);
+            FieldInfo field = type.GetField("<Instance>k__BackingField",
+                BindingFlags.Static | BindingFlags.NonPublic)
+                ?? type.GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(field,
+                "No se encontró un campo singleton compatible en " + type.Name + ".");
+            field.SetValue(null, value);
         }
 
         private static void ResetSingletons()

@@ -213,6 +213,14 @@ namespace VillaDelChef.Characters
 
         private void Update()
         {
+            if (VillaDelChef.UI.UIInputFocusGuard.IsTextInputFocused)
+            {
+                moveInput = Vector2.zero;
+                isMoving = false;
+                UpdateAnimation(moveInput);
+                return;
+            }
+
             ReadMovementInput();
             UpdateAnimation(moveInput);
 
@@ -552,4 +560,3 @@ namespace VillaDelChef.Characters
         }
     }
 }
-

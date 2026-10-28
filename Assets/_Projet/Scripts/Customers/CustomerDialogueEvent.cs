@@ -51,6 +51,12 @@ namespace VillaDelChef.Customers
         AmbienceComment,
         
         /// <summary>Cliente solicita recomendación</summary>
-        RecommendationRequest
+        RecommendationRequest,
+
+        /// <summary>Cliente se despide al retirarse (V8)</summary>
+        Farewell,
+
+        /// <summary>Cliente espera sin evento urgente; oportunidad de charla breve (V8)</summary>
+        Idle
     }
 }

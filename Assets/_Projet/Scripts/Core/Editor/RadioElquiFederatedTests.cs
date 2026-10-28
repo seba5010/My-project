@@ -129,7 +129,7 @@ namespace VillaDelChef.Tests
         }
 
         [Test]
-        public void Merge_ConservaResultadosDelBuscadorAunqueNoCoincidanEnTitulo()
+        public void Merge_DescartaResultadosQueNoCoincidenConLaConsulta()
         {
             var merged = RadioElquiFederatedProviders.EditorMergeForTests(new List<VillaMusicTrack>
             {
@@ -137,8 +137,7 @@ namespace VillaDelChef.Tests
                 Make("Rock Elqui", "Banda", "ccmixter", "y")
             }, "Elqui");
 
-            // La API ya aplica la busqueda; el merge no debe borrar grabaciones distintas.
-            Assert.AreEqual(2, merged.Count);
+            Assert.AreEqual(1, merged.Count);
             Assert.AreEqual("Rock Elqui", merged[0].title);
         }
 

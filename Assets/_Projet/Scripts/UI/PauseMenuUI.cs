@@ -86,6 +86,16 @@ namespace VillaDelChef.UI
 
         private void Update()
         {
+            bool phoneOpen = PhoneUIController.Instance != null && PhoneUIController.Instance.BlocksWorldInput;
+            if (pauseButton != null && !isPaused)
+                pauseButton.SetActive(!phoneOpen);
+
+            if (UIInputFocusGuard.HandleEscapeForTextFocus()) return;
+            if (UIInputFocusGuard.IsTextInputFocused) return;
+
+            // El teléfono posee Escape mientras está abierto y bloquea el mundo.
+            if (phoneOpen) return;
+
             // Atajo de escritorio para recuperar la ventana incluso si la pausa está cerrada.
             if ((Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) &&
                 (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
@@ -622,7 +632,8 @@ namespace VillaDelChef.UI
             Time.timeScale = 1f;
             if (modalRoot != null) modalRoot.SetActive(false);
             if (touchSettingsModalRoot != null) touchSettingsModalRoot.SetActive(false);
-            if (pauseButton != null) pauseButton.SetActive(true);
+            if (pauseButton != null)
+                pauseButton.SetActive(PhoneUIController.Instance == null || !PhoneUIController.Instance.BlocksWorldInput);
         }
 
         private void SaveAndReturnToMenu()

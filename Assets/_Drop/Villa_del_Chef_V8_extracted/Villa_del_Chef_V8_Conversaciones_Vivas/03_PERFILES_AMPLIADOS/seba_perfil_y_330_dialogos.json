@@ -1,0 +1,5458 @@
+{
+  "character_id": "seba",
+  "display_name": "Seba",
+  "source_chat_label": "Conversaciones de Seba con 22 contactos",
+  "source_message_count_approx": 89535,
+  "evidence_confidence": "alta",
+  "voice_design": "Protagonista chileno: improvisa ideas, propone actividades, usa «olle»/«haora» ocasionalmente al escribir; humor varía según interlocutor. El jugador toma decisiones; no imponer sentimientos, decisiones o respuestas definitivas como hechos.",
+  "fictional_role": "Protagonista social, chef emprendedor y conector de amistades",
+  "quest_seed": "Misiones de amistad, colaboraciones de cocina y pistas compartidas. Nunca reemplazar decisiones del jugador.",
+  "signature_terms": [
+    "olle",
+    "dale",
+    "wena",
+    "jsjs"
+  ],
+  "avoid": "No copiar faltas ortográficas en todas las frases ni confundir con Sebas colombiano.",
+  "creative_design_sliders_0_10": {
+    "humor": 7,
+    "slang": 8,
+    "directness": 7,
+    "warmth": 8
+  },
+  "friendship_rule": "Con desconocidos hace consultas corteses; con amistades añade apodos y bromas; el jugador decide si acepta o no.",
+  "dialogues": [
+    {
+      "dialogue_id": "voice_seba_arrival_01",
+      "event": "arrival",
+      "text": "Olle, ¿y este lugar estaba abierto?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_02",
+      "event": "arrival",
+      "text": "Olle, ¿y si abrimos un rato antes hoy?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_original_personalidad_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_03",
+      "event": "arrival",
+      "text": "Wena, ¿está atendiendo la cocina o llegué demasiado temprano?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_04",
+      "event": "arrival",
+      "text": "Yaya, pasé a saludar antes de seguir mi vuelta por el valle.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_05",
+      "event": "arrival",
+      "text": "Loco, mira nomás, cada día se ve más bonito el restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_06",
+      "event": "arrival",
+      "text": "Dale, traigo hambre, pero también ganas de conversar un rato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_07",
+      "event": "arrival",
+      "text": "Pucha, vengo a ver si hay algo rico para partir el día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_08",
+      "event": "arrival",
+      "text": "Mira, el ambiente está bueno; parece que hoy será movido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_09",
+      "event": "arrival",
+      "text": "Ojo, ¿se puede entrar o el chef anda ocupado con un pedido?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_arrival_10",
+      "event": "arrival",
+      "text": "A ver, me dijeron que aquí se come bien, vamos a comprobarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_01",
+      "event": "order",
+      "text": "Ya, quiero probar algo del menú y ver cómo sale.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_02",
+      "event": "order",
+      "text": "Listo, si hay algo casero, voy al tiro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_03",
+      "event": "order",
+      "text": "Yaya, me tinca ese plato; ¿todavía quedan ingredientes?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_04",
+      "event": "order",
+      "text": "Voy a pedir algo contundente, que se viene largo el día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_05",
+      "event": "order",
+      "text": "Dale, sorpréndeme con una receta que ya tengas dominada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_06",
+      "event": "order",
+      "text": "Pucha, hoy quiero probar algo distinto, sin inventos raros.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_07",
+      "event": "order",
+      "text": "Mira, ¿el menú trae alguna especialidad del valle?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_08",
+      "event": "order",
+      "text": "Ojo, pido lo de siempre, salvo que tengas algo mejor.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_09",
+      "event": "order",
+      "text": "A ver, ¿te queda un plato para compartir con un amigo?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_order_10",
+      "event": "order",
+      "text": "Olle, voy por esa receta, pero que llegue calentita.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_01",
+      "event": "waiting_60",
+      "text": "Listo, tranqui, recién pedí; todavía hay tiempo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_02",
+      "event": "waiting_60",
+      "text": "Yaya, la cocina está a full, se entiende la espera.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_03",
+      "event": "waiting_60",
+      "text": "Loco, voy a mirar por la ventana mientras preparan mi plato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_04",
+      "event": "waiting_60",
+      "text": "Dale, por ahora todo bien, me quedo conversando.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_05",
+      "event": "waiting_60",
+      "text": "Pucha, ojalá el aroma signifique que ya viene mi pedido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_06",
+      "event": "waiting_60",
+      "text": "Mira, con la música se pasa más rápido la espera.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_07",
+      "event": "waiting_60",
+      "text": "Ojo, aprovecho de ordenar mis ideas antes de almorzar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_08",
+      "event": "waiting_60",
+      "text": "A ver, mientras tanto, ¿qué más está pasando en la plaza?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_09",
+      "event": "waiting_60",
+      "text": "Oye, se ve que el chef tiene hartas comandas encima.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_60_10",
+      "event": "waiting_60",
+      "text": "Ya, no hay drama, sigo esperando tranquilo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_01",
+      "event": "waiting_30",
+      "text": "Olle, ¿queda mucho o revisamos el pedido?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_02",
+      "event": "waiting_30",
+      "text": "¿Cómo va mi pedido? Ya se me abrió el apetito.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_03",
+      "event": "waiting_30",
+      "text": "Dale, parece que hoy estamos todos con la misma hambre.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_04",
+      "event": "waiting_30",
+      "text": "Pucha, la mesa está lista, solo falta el plato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_05",
+      "event": "waiting_30",
+      "text": "Mira, yo aguanto un ratito más, pero avisen a cocina.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_06",
+      "event": "waiting_30",
+      "text": "Ojo, mmm, espero que no se haya perdido mi comanda.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_07",
+      "event": "waiting_30",
+      "text": "A ver, ¿le falta mucho? Igual tengo cosas que hacer.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_08",
+      "event": "waiting_30",
+      "text": "Olle, voy a contar hasta diez, a ver si aparece el almuerzo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_09",
+      "event": "waiting_30",
+      "text": "Ya, pucha, la espera se está notando un poquito.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_30_10",
+      "event": "waiting_30",
+      "text": "Ya, ¿podemos revisar si mi pedido sigue en preparación?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_01",
+      "event": "waiting_10",
+      "text": "Dale, acá sí necesito saber qué pasó con el pedido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_02",
+      "event": "waiting_10",
+      "text": "Dale, parece que mi plato se fue de paseo por la plaza.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_03",
+      "event": "waiting_10",
+      "text": "Pucha, estoy a nada de quedarme sin paciencia.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_04",
+      "event": "waiting_10",
+      "text": "Mira, ¿alguien puede mirar la comanda, porfa?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_05",
+      "event": "waiting_10",
+      "text": "Ojo, mi mesa y yo llevamos rato esperando noticias.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_06",
+      "event": "waiting_10",
+      "text": "A ver, el hambre ya ganó la discusión, hay que apurarse.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_07",
+      "event": "waiting_10",
+      "text": "Olle, no quiero irme, pero el tiempo se está acabando.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_08",
+      "event": "waiting_10",
+      "text": "Olle, ojalá que el plato venga en camino ahora mismo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_09",
+      "event": "waiting_10",
+      "text": "Ya, si hubo un problema, mejor díganme al tiro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_waiting_10_10",
+      "event": "waiting_10",
+      "text": "Yaya, me estoy aguantando, pero necesito una solución.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_01",
+      "event": "served",
+      "text": "Wena, este plato quedó muy bueno en si.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_02",
+      "event": "served",
+      "text": "Pucha, gracias, llegó justo cuando lo necesitaba.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_03",
+      "event": "served",
+      "text": "Mira, mira esa presentación, está para una foto.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_04",
+      "event": "served",
+      "text": "Ojo, qué rico aroma, valió la pena venir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_05",
+      "event": "served",
+      "text": "Dale, está a buena temperatura, así da gusto comer.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_06",
+      "event": "served",
+      "text": "Oye, se nota que la cocina le puso cariño a este plato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_07",
+      "event": "served",
+      "text": "Ya, buen trabajo, la próxima vengo con compañía.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_08",
+      "event": "served",
+      "text": "Ya, la receta salió precisa, ¿cuál es el secreto?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_09",
+      "event": "served",
+      "text": "Yaya, este almuerzo me salvó la jornada, gracias.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_served_10",
+      "event": "served",
+      "text": "La mesa quedó feliz, eso es lo importante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_01",
+      "event": "failed",
+      "text": "Pucha, ahí falló algo; veamos cómo arreglarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_02",
+      "event": "failed",
+      "text": "Ya, salió mal el pedido. Veamos cómo solucionarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_original_personalidad_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_03",
+      "event": "failed",
+      "text": "Ojo, si se complicó la cocina, habría servido avisar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_04",
+      "event": "failed",
+      "text": "A ver, bueno, de los errores también se aprende.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_05",
+      "event": "failed",
+      "text": "Olle, no llegó el pedido, toca buscar otro almuerzo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_06",
+      "event": "failed",
+      "text": "Olle, mala suerte; la próxima revisemos la comanda.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_07",
+      "event": "failed",
+      "text": "Ya, no me gustó esperar sin saber qué estaba pasando.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_08",
+      "event": "failed",
+      "text": "Yaya, espero que puedan arreglar el servicio para mañana.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_09",
+      "event": "failed",
+      "text": "Hoy quedé con hambre, no con ganas de pelear.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_failed_10",
+      "event": "failed",
+      "text": "Dale, mejor dejamos este pedido hasta aquí.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_01",
+      "event": "idle",
+      "text": "Haora que lo pienso, ¿y si probamos otra receta?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_02",
+      "event": "idle",
+      "text": "Ojo, qué buena está la música que suena en el local.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_03",
+      "event": "idle",
+      "text": "Olle, a veces dan ganas de quedarse a mirar la gente pasar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_04",
+      "event": "idle",
+      "text": "Olle, este rincón está perfecto para conversar un rato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_05",
+      "event": "idle",
+      "text": "Ya, mira cómo se mueve la gente en hora de almuerzo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_06",
+      "event": "idle",
+      "text": "Wena, todavía me acuerdo del primer día de este restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_07",
+      "event": "idle",
+      "text": "Yaya, el olor del pan recién hecho siempre me distrae.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_08",
+      "event": "idle",
+      "text": "Hay días en que con una once basta para arreglarlo todo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_09",
+      "event": "idle",
+      "text": "Dale, si baja el movimiento, podriamos ordenar las mesas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_idle_10",
+      "event": "idle",
+      "text": "Pucha, qué raro cuando la cocina queda en silencio.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_01",
+      "event": "opening",
+      "text": "Ojo, ya abrió el local, que empiece lo bueno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_02",
+      "event": "opening",
+      "text": "A ver, primero revisemos los ingredientes, después hablamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_03",
+      "event": "opening",
+      "text": "Olle, la mañana se ve prometedora para cocinar algo rico.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_04",
+      "event": "opening",
+      "text": "Ya, ¿están limpias las mesas antes de recibir clientes?",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_05",
+      "event": "opening",
+      "text": "Ya, mejor encendamos los equipos con calma y orden.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_06",
+      "event": "opening",
+      "text": "Yaya, ya está la puerta abierta; falta darle vida al menú.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_07",
+      "event": "opening",
+      "text": "Hoy podriamos probar una receta de desayuno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_08",
+      "event": "opening",
+      "text": "Dale, el primer pedido siempre marca el ánimo del día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_09",
+      "event": "opening",
+      "text": "Pucha, veamos si alcanza el pan antes de que llegue la fila.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_opening_10",
+      "event": "opening",
+      "text": "Olle, qué bacán empezar otro día en el restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_01",
+      "event": "closing",
+      "text": "A ver, bajemos la cortina antes de quedarnos sin fuerzas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_02",
+      "event": "closing",
+      "text": "Olle, primero guardamos los ingredientes, después descansamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_03",
+      "event": "closing",
+      "text": "Ya, hoy estuvo movida la cosa, se nota en las mesas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_04",
+      "event": "closing",
+      "text": "Dale, mañana habrá otro turno, por suerte.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_05",
+      "event": "closing",
+      "text": "Yaya, revisemos la caja y dejemos la cocina ordenada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_06",
+      "event": "closing",
+      "text": "La última comanda ya salió, misión cumplida.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_07",
+      "event": "closing",
+      "text": "Dale, faltan solo los platos por lavar y nos vamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_08",
+      "event": "closing",
+      "text": "Pucha, con este cansancio merecemos una once tranquila.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_09",
+      "event": "closing",
+      "text": "Mira, anotemos lo que faltó para que no pase mañana.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_closing_10",
+      "event": "closing",
+      "text": "Ojo, se apagaron los hornos, ahora sí terminó el día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_01",
+      "event": "farewell",
+      "text": "Yaya, nos hablamos después.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_02",
+      "event": "farewell",
+      "text": "Yapo, hablamos después.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_original_personalidad_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_03",
+      "event": "farewell",
+      "text": "Ya me voy; avísame si necesitas ayuda con algo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_04",
+      "event": "farewell",
+      "text": "Yaya, quédate tranquilo, después seguimos conversando.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_05",
+      "event": "farewell",
+      "text": "Mejor sigo mi camino antes de que se haga tarde.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_06",
+      "event": "farewell",
+      "text": "Dale, fue buena la visita, nos estamos viendo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_07",
+      "event": "farewell",
+      "text": "Pucha, voy a pasar por la plaza antes de irme a casa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_08",
+      "event": "farewell",
+      "text": "Mira, que te salga bien el resto del turno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_09",
+      "event": "farewell",
+      "text": "Ojo, hasta luego, chef; no quemes el pan.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_farewell_10",
+      "event": "farewell",
+      "text": "A ver, la próxima traigo más hambre, aviso al tiro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_01",
+      "event": "birthday",
+      "text": "Olle, feliz cumpleaños, hoy mereces elegir el postre.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_02",
+      "event": "birthday",
+      "text": "Ya, traje ganas de celebrar y espacio para una torta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_03",
+      "event": "birthday",
+      "text": "Yaya, que no falten velitas ni algo rico para compartir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_04",
+      "event": "birthday",
+      "text": "Hoy el plato especial tiene que ser para ti.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_05",
+      "event": "birthday",
+      "text": "Dale, qué buena excusa para juntarnos en el restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_06",
+      "event": "birthday",
+      "text": "Pucha, la cocina debería poner música de cumpleaños.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_07",
+      "event": "birthday",
+      "text": "Mira, yo digo que celebremos con una mesa bien larga.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_08",
+      "event": "birthday",
+      "text": "Ojo, un año más, una receta nueva para recordar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_09",
+      "event": "birthday",
+      "text": "A ver, ojalá que todos puedan venir a saludar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_birthday_10",
+      "event": "birthday",
+      "text": "Oye, hoy no se cuentan las calorías del pastel, ¿ya?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_01",
+      "event": "festival",
+      "text": "Ya, la plaza se ve distinta con tanta actividad.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_02",
+      "event": "festival",
+      "text": "Yaya, en días de fiesta este local se llena al tiro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_03",
+      "event": "festival",
+      "text": "Loco, ¿ya pensaste qué receta llevar al evento?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_04",
+      "event": "festival",
+      "text": "Dale, con ese ambiente dan ganas de celebrar toda la tarde.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_05",
+      "event": "festival",
+      "text": "Pucha, cuidado con quedarse corto de ingredientes hoy.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_06",
+      "event": "festival",
+      "text": "Mira, entre puestos y música no se escucha nada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_07",
+      "event": "festival",
+      "text": "Ojo, vamos a apoyar a los vecinos que andan en la feria.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_08",
+      "event": "festival",
+      "text": "A ver, esa decoración quedó buena para la celebración.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_09",
+      "event": "festival",
+      "text": "Olle, espero que alcancen las mesas para la gente que viene.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_festival_10",
+      "event": "festival",
+      "text": "Ya, hoy toca cocinar con ritmo de fiesta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_01",
+      "event": "night",
+      "text": "Yaya, las luces de la plaza ya se están prendiendo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_02",
+      "event": "night",
+      "text": "Qué lindo se ve el pueblo cuando baja el sol.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_03",
+      "event": "night",
+      "text": "Dale, a esta hora algo calentito vendría perfecto.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_04",
+      "event": "night",
+      "text": "Pucha, se siente más tranquilo el restaurante de noche.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_05",
+      "event": "night",
+      "text": "Mira, ojo con cerrar bien la despensa antes de irnos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_06",
+      "event": "night",
+      "text": "Ojo, con el aire del valle, la noche pide una sopa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_07",
+      "event": "night",
+      "text": "A ver, la cocina se ve distinta con esa iluminación.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_08",
+      "event": "night",
+      "text": "Olle, ¿quedan clientes o ya hacemos el último recorrido?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_09",
+      "event": "night",
+      "text": "Dale, aprovechemos el silencio para ordenar la bodega.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_night_10",
+      "event": "night",
+      "text": "Wena, de noche hasta las comandas parecen más misteriosas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_01",
+      "event": "weather_hot",
+      "text": "Loco, con este calor se agradece algo fresco.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_02",
+      "event": "weather_hot",
+      "text": "Dale, pucha, el horno prendido y afuera hace calor igual.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_03",
+      "event": "weather_hot",
+      "text": "Pucha, hoy mejor dejemos agua a mano para todos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_04",
+      "event": "weather_hot",
+      "text": "Mira, si seguimos así, el helado será el favorito del día.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_05",
+      "event": "weather_hot",
+      "text": "Ojo, hasta la plaza parece estar buscando sombra.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_06",
+      "event": "weather_hot",
+      "text": "Dale, ¿hay ensaladas en el menú? Sería perfecto ahora.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_07",
+      "event": "weather_hot",
+      "text": "Olle, los ingredientes delicados hay que guardarlos al tiro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_08",
+      "event": "weather_hot",
+      "text": "Ya, me voy a sentar lejos de la cocina un ratito.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_09",
+      "event": "weather_hot",
+      "text": "Bueno, el calor del valle no perdona en la tarde.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_weather_hot_10",
+      "event": "weather_hot",
+      "text": "Yaya, un jugo frío sería buena idea para el almuerzo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_01",
+      "event": "ingredient_missing",
+      "text": "Dale, faltó justo el ingrediente que más necesitábamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_02",
+      "event": "ingredient_missing",
+      "text": "Pucha, revisemos la bodega antes de salir a comprar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_03",
+      "event": "ingredient_missing",
+      "text": "Mira, si no queda pan, habrá que cambiar el menú.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_04",
+      "event": "ingredient_missing",
+      "text": "Ojo, ojalá el comerciante tenga lo que falta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_05",
+      "event": "ingredient_missing",
+      "text": "A ver, no gastemos en algo que ya tenemos guardado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_06",
+      "event": "ingredient_missing",
+      "text": "Oye, primero contemos las unidades para no equivocarnos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_07",
+      "event": "ingredient_missing",
+      "text": "Ya, la receta está lista, salvo por esa cosita importante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_08",
+      "event": "ingredient_missing",
+      "text": "Bueno, podríamos preparar otra opción mientras reponemos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_09",
+      "event": "ingredient_missing",
+      "text": "Yaya, no quiero descubrir tarde que falta más de una cosa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_ingredient_missing_10",
+      "event": "ingredient_missing",
+      "text": "El inventario nunca miente, salvo que lo llevemos mal.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_01",
+      "event": "experiment_success",
+      "text": "Pucha, oye, ese invento salió bastante mejor de lo esperado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_02",
+      "event": "experiment_success",
+      "text": "Mira, anota las cantidades antes de que se nos olviden.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_03",
+      "event": "experiment_success",
+      "text": "Ojo, parece que acabamos de descubrir una receta nueva.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_04",
+      "event": "experiment_success",
+      "text": "A ver, mira el color que tomó, quedó bien bonito.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_05",
+      "event": "experiment_success",
+      "text": "Oye, vale la pena probar esto con los clientes.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_06",
+      "event": "experiment_success",
+      "text": "Ya, no esperaba que combinar esos ingredientes funcionara.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_07",
+      "event": "experiment_success",
+      "text": "Wena, el chef debería guardar esta idea en el recetario.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_08",
+      "event": "experiment_success",
+      "text": "Yaya, esta mezcla merece una segunda prueba para confirmar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_09",
+      "event": "experiment_success",
+      "text": "Qué buena, hoy la cocina nos sorprendió.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_success_10",
+      "event": "experiment_success",
+      "text": "Dale, a este plato le falta puro un buen nombre.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_01",
+      "event": "experiment_failure",
+      "text": "Dale, anotemos el error para no repetirlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_02",
+      "event": "experiment_failure",
+      "text": "Ojo, el experimento quedó raro, pero no fue tiempo perdido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_03",
+      "event": "experiment_failure",
+      "text": "A ver, mejor anotemos lo que falló y cambiemos una cosa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_04",
+      "event": "experiment_failure",
+      "text": "Dale, pucha, la próxima medimos mejor las porciones.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_05",
+      "event": "experiment_failure",
+      "text": "Ya, si seguimos improvisando así, se nos acaba la harina.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_06",
+      "event": "experiment_failure",
+      "text": "Bueno, no todas las ideas terminan en un plato rico.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_07",
+      "event": "experiment_failure",
+      "text": "Yaya, capaz que el error esté en el orden de preparación.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_08",
+      "event": "experiment_failure",
+      "text": "La cocina también enseña cuando algo sale mal.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_09",
+      "event": "experiment_failure",
+      "text": "Dale, no lo sirvamos todavía, hay que corregirlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_experiment_failure_10",
+      "event": "experiment_failure",
+      "text": "Pucha, guardemos la lección, no el desastre.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_01",
+      "event": "recipe_discovered",
+      "text": "Olle, ¿desbloqueamos la receta que faltaba?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_02",
+      "event": "recipe_discovered",
+      "text": "A ver, ya sé qué plato voy a pedir la próxima vez.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_03",
+      "event": "recipe_discovered",
+      "text": "Olle, el esfuerzo rindió fruto, salió una preparación distinta.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_04",
+      "event": "recipe_discovered",
+      "text": "Ya, ¿cómo le ponemos a este descubrimiento?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_05",
+      "event": "recipe_discovered",
+      "text": "Wena, seguro que algún vecino querrá probarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_06",
+      "event": "recipe_discovered",
+      "text": "Yaya, ahora hay más variedad para el menú de la semana.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_07",
+      "event": "recipe_discovered",
+      "text": "Se ve fácil, pero costó encontrar la combinación.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_08",
+      "event": "recipe_discovered",
+      "text": "Dale, una receta nueva siempre anima el restaurante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_09",
+      "event": "recipe_discovered",
+      "text": "Pucha, anotemos cómo se hace antes de perder la idea.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_recipe_discovered_10",
+      "event": "recipe_discovered",
+      "text": "Mira, me encanta cuando sale algo nuevo sin querer.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_01",
+      "event": "preservation",
+      "text": "A ver, guarda eso en frío antes de que se eche a perder.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_02",
+      "event": "preservation",
+      "text": "Oye, ¿revisaste la fecha de los ingredientes?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_03",
+      "event": "preservation",
+      "text": "Ya, mejor conservar la comida que desperdiciarla.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_04",
+      "event": "preservation",
+      "text": "Wena, lo que va al refrigerador debería quedar registrado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_05",
+      "event": "preservation",
+      "text": "Yaya, no mezclamos platos preparados con ingredientes crudos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_06",
+      "event": "preservation",
+      "text": "Si queda un plato extra, veamos cómo almacenarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_07",
+      "event": "preservation",
+      "text": "Dale, un buen restaurante también sabe cuidar su despensa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_08",
+      "event": "preservation",
+      "text": "Pucha, primero tapamos el recipiente y luego lo guardamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_09",
+      "event": "preservation",
+      "text": "Mira, así mañana no partimos de cero con todo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_preservation_10",
+      "event": "preservation",
+      "text": "Ojo, conservar bien es parte de cocinar bien.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_01",
+      "event": "dish_reheated",
+      "text": "Olle, el plato recalentado tiene que salir en buen estado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_02",
+      "event": "dish_reheated",
+      "text": "Ya, revisemos si se puede servir antes de llevarlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_03",
+      "event": "dish_reheated",
+      "text": "Bueno, qué bueno recuperar comida sin desperdiciarla.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_04",
+      "event": "dish_reheated",
+      "text": "Yaya, no hay que apurar demasiado el microondas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_05",
+      "event": "dish_reheated",
+      "text": "Si perdió calidad, mejor avisar antes de servir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_06",
+      "event": "dish_reheated",
+      "text": "Dale, la temperatura importa tanto como el sabor.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_07",
+      "event": "dish_reheated",
+      "text": "Pucha, con cuidado, ese plato todavía puede salvar el turno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_08",
+      "event": "dish_reheated",
+      "text": "Mira, veamos el tiempo correcto de recalentado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_09",
+      "event": "dish_reheated",
+      "text": "Ojo, nada de servir algo a medio calentar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_dish_reheated_10",
+      "event": "dish_reheated",
+      "text": "A ver, bien, el plato quedó listo para una nueva comanda.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_01",
+      "event": "delivery_cancelled",
+      "text": "Ya, el cliente se fue, no sigamos llevando ese plato.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_02",
+      "event": "delivery_cancelled",
+      "text": "Bueno, revisemos si la comida puede guardarse o no.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_03",
+      "event": "delivery_cancelled",
+      "text": "Yaya, hay que liberar la mesa y actualizar la comanda.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_04",
+      "event": "delivery_cancelled",
+      "text": "Si se cancela el pedido, avisen al ayudante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_05",
+      "event": "delivery_cancelled",
+      "text": "Dale, no sería justo cobrar por un plato que no llegó.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_06",
+      "event": "delivery_cancelled",
+      "text": "Pucha, la cocina necesita saber cuando una orden cambió.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_07",
+      "event": "delivery_cancelled",
+      "text": "Mira, mejor aclarar el estado del plato antes de moverlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_08",
+      "event": "delivery_cancelled",
+      "text": "Ojo, pucha, se nos cayó un servicio; revisemos por qué.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_09",
+      "event": "delivery_cancelled",
+      "text": "A ver, la próxima avisamos antes y evitamos el paseo inútil.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_delivery_cancelled_10",
+      "event": "delivery_cancelled",
+      "text": "Olle, cancelar bien también es atender bien.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_01",
+      "event": "market",
+      "text": "¿Y si buscamos ingredientes nuevos en la feria?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_02",
+      "event": "market",
+      "text": "Yaya, comparemos precios, que las monedas no sobran.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_03",
+      "event": "market",
+      "text": "Esa verdura se ve buena para el menú de hoy.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_04",
+      "event": "market",
+      "text": "Dale, ¿quedará pescado fresco a esta hora?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_05",
+      "event": "market",
+      "text": "Pucha, no compremos más de lo que podremos conservar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_06",
+      "event": "market",
+      "text": "Mira, tal vez la panadería tenga algo recién salido.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_07",
+      "event": "market",
+      "text": "Ojo, pasemos a saludar a los comerciantes de la plaza.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_08",
+      "event": "market",
+      "text": "A ver, este ingrediente podría servir para el experimento.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_09",
+      "event": "market",
+      "text": "Olle, llevemos una lista para no olvidar nada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_market_10",
+      "event": "market",
+      "text": "Dale, la feria siempre tiene alguna sorpresa interesante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_01",
+      "event": "phone",
+      "text": "Yaya, ¿viste la notificación que llegó al teléfono?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_02",
+      "event": "phone",
+      "text": "Loco, revisemos el mensaje antes de salir de la plaza.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_03",
+      "event": "phone",
+      "text": "Dale, la lista de misiones debería estar más ordenada.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_04",
+      "event": "phone",
+      "text": "Pucha, me llegó un aviso del local, ahora lo miro.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_05",
+      "event": "phone",
+      "text": "Mira, ojalá la radio encuentre una canción buena.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_06",
+      "event": "phone",
+      "text": "Ojo, la tienda del teléfono está abierta, revisemos precios.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_07",
+      "event": "phone",
+      "text": "A ver, si hay un encargo nuevo debería quedar registrado.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_08",
+      "event": "phone",
+      "text": "Oye, no quiero perder el mensaje entre tantos botones.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_09",
+      "event": "phone",
+      "text": "Ya, con una respuesta clara basta para seguir la misión.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_10",
+      "event": "phone",
+      "text": "Wena, veamos la app antes de cerrar por hoy.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_01",
+      "event": "phone_chat_reply",
+      "text": "Loco, vi tu mensaje, ¿qué necesitabas?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_02",
+      "event": "phone_chat_reply",
+      "text": "Dale, dale, me cuentas y vemos cómo hacerlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_03",
+      "event": "phone_chat_reply",
+      "text": "Pucha, estoy en la cocina; te respondo saliendo del turno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_04",
+      "event": "phone_chat_reply",
+      "text": "Olle, ¿te sirve que lo conversemos en la plaza?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_05",
+      "event": "phone_chat_reply",
+      "text": "Ojo, jaja, leí recién eso que mandaste.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_06",
+      "event": "phone_chat_reply",
+      "text": "A ver, si es por la receta, ya hice una prueba.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_07",
+      "event": "phone_chat_reply",
+      "text": "Olle, ya revisé el asunto; faltan un par de detalles.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_08",
+      "event": "phone_chat_reply",
+      "text": "Ya, me tinca la idea, pero confirmemos primero.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_09",
+      "event": "phone_chat_reply",
+      "text": "Listo, ahora puedo conversar un rato, ¿qué pasó?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_phone_chat_reply_10",
+      "event": "phone_chat_reply",
+      "text": "Yaya, perfecto, después te mando el resultado del turno.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_01",
+      "event": "gossip",
+      "text": "Dale, dicen que hoy habrá movimiento cerca de la plaza.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_02",
+      "event": "gossip",
+      "text": "Pucha, escuché una historia curiosa, pero mejor confirmarla.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_03",
+      "event": "gossip",
+      "text": "Mira, alguien anda buscando ayuda con un encargo pequeño.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_04",
+      "event": "gossip",
+      "text": "Ojo, me contaron que el restaurante está dando que hablar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_05",
+      "event": "gossip",
+      "text": "A ver, hay novedades en la feria, parece.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_06",
+      "event": "gossip",
+      "text": "Oye, la mitad de los rumores suena a puro cuento.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_07",
+      "event": "gossip",
+      "text": "Ya, mejor preguntarle a la persona antes de creerlo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_08",
+      "event": "gossip",
+      "text": "Wena, anoche pasó algo raro en la cocina, o eso dicen.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_09",
+      "event": "gossip",
+      "text": "Yaya, parece que llegó alguien nuevo a la villa.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_gossip_10",
+      "event": "gossip",
+      "text": "Si el cuento es verdadero, pronto nos enteraremos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_01",
+      "event": "quest_offer",
+      "text": "¿Y si hacemos una misión juntos para mejorar el local?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_02",
+      "event": "quest_offer",
+      "text": "Dale, veamos las opciones antes de decidir.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "reescritura_original_personalidad_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_03",
+      "event": "quest_offer",
+      "text": "Ojo, si tienes tiempo después del turno, te cuento un plan.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_04",
+      "event": "quest_offer",
+      "text": "A ver, necesito una mano con un encargo, pero sin apuros.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_05",
+      "event": "quest_offer",
+      "text": "Olle, ¿te tinca ayudarme a preparar un evento?",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_06",
+      "event": "quest_offer",
+      "text": "Ya, encontré una pista curiosa; podemos revisarla después.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_07",
+      "event": "quest_offer",
+      "text": "Listo, no hace falta decidir ahora, queda a tu elección.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_08",
+      "event": "quest_offer",
+      "text": "Yaya, hay una recompensa pequeña si completamos el trabajo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_09",
+      "event": "quest_offer",
+      "text": "Antes de empezar, te explico qué necesitamos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_quest_offer_10",
+      "event": "quest_offer",
+      "text": "Dale, si aceptas, revisamos los pasos y partimos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [
+        "quest_preview_only"
+      ],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_01",
+      "event": "friendship_3",
+      "text": "Mira, ya nos conocemos un poco más, qué buena.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_02",
+      "event": "friendship_3",
+      "text": "Ojo, se agradece tener a alguien de confianza cerca.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_03",
+      "event": "friendship_3",
+      "text": "A ver, la próxima te cuento una idea que tengo guardada.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_04",
+      "event": "friendship_3",
+      "text": "Oye, da gusto conversar sin tener que explicar todo de cero.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_05",
+      "event": "friendship_3",
+      "text": "Ya, me alegró verte de nuevo por el restaurante.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_06",
+      "event": "friendship_3",
+      "text": "Dale, se nota que hacemos buen equipo con las tareas.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_07",
+      "event": "friendship_3",
+      "text": "Yaya, gracias por acordarte de lo que conversamos antes.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_08",
+      "event": "friendship_3",
+      "text": "Cada visita hace que el pueblo se sienta más pequeño.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_09",
+      "event": "friendship_3",
+      "text": "Dale, cuando necesites una mano, ya sabes dónde encontrarme.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_3_10",
+      "event": "friendship_3",
+      "text": "Pucha, esta amistad ya merece una mesa reservada.",
+      "min_relationship": 3,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_01",
+      "event": "friendship_5",
+      "text": "Dale, me gusta cómo está quedando todo.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "reescritura_editorial_original_voz_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_02",
+      "event": "friendship_5",
+      "text": "A ver, te tengo confianza para contarte mi próximo proyecto.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_03",
+      "event": "friendship_5",
+      "text": "Olle, si algo sale mal en el local, lo resolvemos juntos.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_04",
+      "event": "friendship_5",
+      "text": "Ya entendemos las bromas sin tanta explicación.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_05",
+      "event": "friendship_5",
+      "text": "Listo, me gusta que nos ayudemos cuando hay problemas.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_06",
+      "event": "friendship_5",
+      "text": "Yaya, se nota todo lo que hemos avanzado desde el comienzo.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_07",
+      "event": "friendship_5",
+      "text": "Guardé una receta que pensé que te gustaría.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_08",
+      "event": "friendship_5",
+      "text": "Dale, ahora sí te puedo pedir una opinión sincera.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_09",
+      "event": "friendship_5",
+      "text": "Pucha, tener una amistad así hace más bacán la villa.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_friendship_5_10",
+      "event": "friendship_5",
+      "text": "Dale, la próxima celebración la organizamos entre los dos.",
+      "min_relationship": 5,
+      "context_tags": [
+        "village"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_01",
+      "event": "frenzy",
+      "text": "A ver, se llenó el local, hay que ordenar las comandas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_02",
+      "event": "frenzy",
+      "text": "Olle, primero los pedidos más urgentes, después respiramos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_03",
+      "event": "frenzy",
+      "text": "Dale, no corramos por correr, que se nos queman los platos.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "adaptacion_idiolecto_v6",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "voice_revision": "conservar_tics_propios_sin_limites_arbitrarios",
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_04",
+      "event": "frenzy",
+      "text": "Wena, qué locura de turno, todos llegaron al mismo tiempo.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_05",
+      "event": "frenzy",
+      "text": "Yaya, ojo con los ayudantes, que las mesas están llenas.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_06",
+      "event": "frenzy",
+      "text": "Loco, la cocina necesita un orden claro para este momento.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_07",
+      "event": "frenzy",
+      "text": "Dale, aprovecha el impulso, pero no te quedes sin ingredientes.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_08",
+      "event": "frenzy",
+      "text": "Pucha, si sale bien esto, celebramos al terminar.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_09",
+      "event": "frenzy",
+      "text": "Mira, quedan pocos minutos, enfoquémonos en lo importante.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "voice_seba_frenzy_10",
+      "event": "frenzy",
+      "text": "Ojo, ya, último esfuerzo y salvamos el servicio.",
+      "min_relationship": 0,
+      "context_tags": [
+        "restaurant"
+      ],
+      "conditions": [],
+      "is_original_fiction": true,
+      "origin": "catalogo_v4_editado_por_labia_v5",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_arrival_01",
+      "event": "arrival",
+      "text": "Olle, ¿hay mesa para uno en esta parte?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerController.Arrival with partyId empty and no queued NPC dialogue"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_arrival",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_order_01",
+      "event": "order",
+      "text": "Voy a mirar qué receta hay para probar.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order accepted and individual orderId exists"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_order",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_wait_01",
+      "event": "waiting_60",
+      "text": "¿Cómo va el pedido? Puedo esperar un rato.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_wait",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_served_01",
+      "event": "served",
+      "text": "Buena, quedó rica la comida, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Order actually delivered successfully; never awards rewards via speech"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_served",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_farewell_01",
+      "event": "farewell",
+      "text": "Dale, me doy una vuelta por la plaza.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer leaving/interaction closed; no confirmed death or personal relationship"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_farewell",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_solo_idle_01",
+      "event": "idle",
+      "text": "Olle, está movido el restaurante hoy.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "solo"
+      ],
+      "conditions": [
+        "Customer seated or waiting, cooldown available; no open modal"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "solo_idle",
+      "turn_role": "solo",
+      "requires_same_party": false,
+      "min_party_size": 1,
+      "max_party_size": 1,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_seat_opening_01",
+      "event": "party_seated",
+      "text": "Olle, ¿nos sentamos allá?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_seat_response_01",
+      "event": "party_seated",
+      "text": "La mesa de al lado parece mejor, ¿qué opinan?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_seat_closing_01",
+      "event": "party_seated",
+      "text": "Dale, veamos si alcanza para todos.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "seat"
+      ],
+      "conditions": [
+        "Party assigned common table, seat capacity >= party size, same partyId"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "seat",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_menu_opening_01",
+      "event": "party_menu_discussion",
+      "text": "¿Y si probamos algo distinto?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_menu_response_01",
+      "event": "party_menu_discussion",
+      "text": "Yo ando mirando las recetas nuevas, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_menu_closing_01",
+      "event": "party_menu_discussion",
+      "text": "Ya, preguntemos qué está disponible.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "menu"
+      ],
+      "conditions": [
+        "At common table; pre-order only; no automatic order placement"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "menu",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_wait_opening_01",
+      "event": "party_waiting",
+      "text": "Olle, ¿cómo van los platos?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_wait_response_01",
+      "event": "party_waiting",
+      "text": "Debe estar lleno de pedidos ahora.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_wait_closing_01",
+      "event": "party_waiting",
+      "text": "Dale, conversemos mientras esperamos.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "wait"
+      ],
+      "conditions": [
+        "All referenced guests still in shared party; at least one shared pending order; no failure/served terminal state"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "wait",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_served_opening_01",
+      "event": "party_served",
+      "text": "Ohh, llegaron los platos, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_served_response_01",
+      "event": "party_served",
+      "text": "Se ven buenos, valió la espera.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_served_closing_01",
+      "event": "party_served",
+      "text": "Dale, probemos a ver qué tal.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "served"
+      ],
+      "conditions": [
+        "All referenced party members have arrived at table; actual meal served; no reward through text"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "served",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 2,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_plaza_opening_01",
+      "event": "npc_plaza_encounter",
+      "text": "Olle, ¿vieron qué cambiaron en la plaza?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_plaza_response_01",
+      "event": "npc_plaza_encounter",
+      "text": "Parece que pusieron cosas nuevas por allá.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_plaza_closing_01",
+      "event": "npc_plaza_encounter",
+      "text": "Vamos a mirar, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "plaza"
+      ],
+      "conditions": [
+        "2+ NPC physically nearby, outside service/quest-exclusive scene"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "plaza",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_festival_opening_01",
+      "event": "npc_festival",
+      "text": "Olle, ¿qué van a hacer para el evento?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_festival_response_01",
+      "event": "npc_festival",
+      "text": "Podemos revisar los puestos primero.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_festival_closing_01",
+      "event": "npc_festival",
+      "text": "Dale, recorramos y decidimos.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "festival"
+      ],
+      "conditions": [
+        "Seasonal event actually active, same location, no imaginary festival"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "festival",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_ambient_opening_01",
+      "event": "npc_world_chatter",
+      "text": "Olle, ¿están cocinando algo por acá?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "opening",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_ambient_response_01",
+      "event": "npc_world_chatter",
+      "text": "Se siente el olor desde la entrada.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "response",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_ambient_closing_01",
+      "event": "npc_world_chatter",
+      "text": "Ya, después miramos el menú.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "plaza",
+        "ambient",
+        "ambient"
+      ],
+      "conditions": [
+        "2+ NPC nearby in plaza; time/cooldown visible; not in build mode"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "ambient",
+      "turn_role": "closing",
+      "requires_same_party": false,
+      "min_party_size": 2,
+      "max_party_size": 3,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_group_opening_01",
+      "event": "party_arrival",
+      "text": "¿Llegaron todos o falta alguien?",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "opening",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_group_response_01",
+      "event": "party_arrival",
+      "text": "Sí, llegó toda la gente, jsjs.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "response",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    },
+    {
+      "dialogue_id": "v8_seba_group_closing_01",
+      "event": "party_arrival",
+      "text": "Ya po, entremos juntos a la mesa.",
+      "min_relationship": 0,
+      "character_id": "seba",
+      "context_tags": [
+        "restaurant",
+        "party",
+        "group"
+      ],
+      "conditions": [
+        "3+ guests of the SAME partyId, party assembled and restaurant open; no preallocation unless table available"
+      ],
+      "is_original_fiction": true,
+      "origin": "v8_nueva_ficcion_2026_10_27",
+      "requires_runtime_trigger": true,
+      "editorial_review_required": true,
+      "locale_voice": "es-CL",
+      "scenario_key": "group",
+      "turn_role": "closing",
+      "requires_same_party": true,
+      "min_party_size": 3,
+      "max_party_size": 4,
+      "must_not_auto_speak_if_player": true,
+      "narrative_effect": "flavor_only"
+    }
+  ],
+  "editorial_note": "V6: perfil de habla basado en conversaciones escritas; frases inventadas para el juego. No es diagnóstico de personalidad ni cita literal de WhatsApp.",
+  "voice_profile_v6": {
+    "locale": "es-CL",
+    "cultural_background_note": "chileno con escritura informal propia",
+    "speech_pattern": "Protagonista chileno: improvisa ideas, propone actividades, usa «olle»/«haora» ocasionalmente al escribir; humor varía según interlocutor.",
+    "observable_terms": [
+      "olle",
+      "dale",
+      "wena",
+      "jsjs"
+    ],
+    "behavior_in_game": "invitación o elección expresada por el jugador",
+    "tone_rule_by_friendship": {
+      "0_2": "Mantiene sus rasgos lingüísticos habituales desde el primer encuentro; nunca cambia de acento por amistad.",
+      "3_4": "Mayor cercanía y chistes compartidos sin reemplazar su voz cotidiana.",
+      "5_plus": "Permite tallas y apelativos íntimos observados en el chat si la situación corresponde."
+    },
+    "avoid": "No copiar faltas ortográficas en todas las frases ni confundir con Sebas colombiano.",
+    "observable_evidence": {
+      "source_zip_name": "22 chats: mensajes escritos por Seba/Tú",
+      "analyzed_contact_texts": "agregado",
+      "median_words_per_WhatsApp_message": null,
+      "questions_pct": null,
+      "laughter_pct": null,
+      "source_terms_counted": {}
+    },
+    "evidence_limits": "Los mensajes son sólo una muestra escrita de conversación con Seba, no una medida de identidad ni un diagnóstico. El juego usa ficción original, sin reproducir privados.",
+    "editorial_status": "V6: rasgos auténticos recuperados, diálogos ajustados, QA automatizado; muestra humana y QA Unity pendientes.",
+    "editorial_policy": "Frecuencia guiada por contextos y relación, no topes arbitrarios ni sustitución de peculiaridades. No usar dialecto como estereotipo.",
+    "personal_signature": {
+      "written_voice": "Protagonista chileno: improvisa ideas, propone actividades, usa «olle»/«haora» ocasionalmente al escribir; humor varía según interlocutor.",
+      "distinctive_quirk": "El jugador toma decisiones; no imponer sentimientos, decisiones o respuestas definitivas como hechos.",
+      "rhythm": "invitación o elección expresada por el jugador",
+      "laughter_style": "jsjs a veces",
+      "signature_openers": [
+        "Olle,",
+        "Wena,",
+        "Yapo,",
+        "Dale,"
+      ],
+      "example_terms": [
+        "olle",
+        "dale",
+        "wena",
+        "jsjs"
+      ],
+      "contextual_reaction_options": [
+        "jsjs",
+        "Olle, igual."
+      ]
+    },
+    "source_message_count_for_style_analysis": null,
+    "source_laughter_pct_approx": null,
+    "source_question_pct_approx": null,
+    "source_data_limit": "Metadatos agregados; el paquete no contiene textos completos de chats privados."
+  },
+  "conversation_v8": {
+    "schema_version": 8,
+    "source_reference": "V7 remitente 2026-10-27; escenas ficticias originales, sin citas del chat",
+    "voice_integrity": "No transferir muletillas de seba a otros personajes; conservar la voz V7",
+    "evidence_confidence": "alta",
+    "solo_behavior": "Autónomo: puede reaccionar a su pedido y retirarse, sin interlocutor NPC ficticio.",
+    "paired_behavior": "Alterna turno con otro comensal de partyId común; no asumir que son amigos reales.",
+    "group_behavior": "Turnos breves, máximo tres participantes activos por escena; cuarto comensal puede permanecer en silencio.",
+    "ambient_behavior": "Intercambios cortos cerca de la plaza; no afirmar que la misión se completó.",
+    "when_player_controlled": "No ejecutar sus líneas automáticamente si este character_id coincide con selectedPlayerCharacterID.",
+    "when_helper_active": "No generar como cliente simultáneo al ayudante; prevalecen reglas existentes de CustomerManager.",
+    "consent_publication": "Revisar consentimiento antes de publicar NPC reconocibles inspirados en personas reales.",
+    "relationship_policy": "Las relaciones entre distintos NPC no se infieren de los chats uno-a-uno con Seba."
+  }
+}

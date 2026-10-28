@@ -1,0 +1,1588 @@
+{
+  "generated_at": "2026-10-27T21:42:53+00:00",
+  "generator": "Tools/CharacterIcons/generate_character_icons_hq.py",
+  "source_root": "Assets/_Projet/Generated/CharacterFramesV2",
+  "extra_source_root": "Assets/_Projet/Art/Characters/NPC",
+  "output_root": "Assets/_Projet/Generated/CharacterIcons/hq",
+  "character_count": 36,
+  "sizes": [
+    1024,
+    512
+  ],
+  "shapes": [
+    "square",
+    "circle",
+    "circle_bg"
+  ],
+  "frame_overrides": {
+    "zack": "024"
+  },
+  "circle_background": "#F4EBDE",
+  "method": {
+    "resampling": "Lanczos",
+    "alpha": "premultiplied",
+    "master_size": 1024,
+    "unsharp": {
+      "radius": 1.5,
+      "percent": 150,
+      "threshold": 1
+    },
+    "downscale_512": "Lanczos from 1024 master",
+    "ai_upscaler": "discarded: Real-ESRGAN x4plus altered fine details"
+  },
+  "crop": {
+    "bust_fraction": 0.62,
+    "padding_fraction": 0.08,
+    "head_region_fraction": 0.45
+  },
+  "characters": [
+    {
+      "id": "alex",
+      "display_name": "Alex",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/alex/000.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          23,
+          16,
+          92,
+          132
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          22,
+          16,
+          72,
+          72
+        ],
+        "padding_px": 6,
+        "canvas_side": 84,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/alex.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/alex.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/alex.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/alex.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/alex.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/alex.png"
+        }
+      }
+    },
+    {
+      "id": "amaro",
+      "display_name": "Amaro",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/amaro/000.png",
+      "crop": {
+        "source_frame_size": [
+          132,
+          152
+        ],
+        "content_bounds": [
+          36,
+          11,
+          96,
+          144
+        ],
+        "head_center_x": 66.0,
+        "crop_rect": [
+          25,
+          11,
+          82,
+          82
+        ],
+        "padding_px": 7,
+        "canvas_side": 96,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/amaro.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/amaro.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/amaro.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/amaro.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/amaro.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/amaro.png"
+        }
+      }
+    },
+    {
+      "id": "andrea",
+      "display_name": "Andrea",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/andrea/000.png",
+      "crop": {
+        "source_frame_size": [
+          120,
+          164
+        ],
+        "content_bounds": [
+          24,
+          38,
+          95,
+          156
+        ],
+        "head_center_x": 59.5,
+        "crop_rect": [
+          23,
+          38,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/andrea.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/andrea.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/andrea.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/andrea.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/andrea.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/andrea.png"
+        }
+      }
+    },
+    {
+      "id": "andres_arica",
+      "display_name": "Andres Arica",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/andres_arica/000.png",
+      "crop": {
+        "source_frame_size": [
+          152,
+          192
+        ],
+        "content_bounds": [
+          39,
+          49,
+          112,
+          184
+        ],
+        "head_center_x": 75.5,
+        "crop_rect": [
+          34,
+          49,
+          84,
+          84
+        ],
+        "padding_px": 7,
+        "canvas_side": 98,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/andres_arica.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/andres_arica.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/andres_arica.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/andres_arica.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/andres_arica.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/andres_arica.png"
+        }
+      }
+    },
+    {
+      "id": "bastian",
+      "display_name": "Bastian",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/bastian/000.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          152
+        ],
+        "content_bounds": [
+          24,
+          25,
+          91,
+          144
+        ],
+        "head_center_x": 59.0,
+        "crop_rect": [
+          22,
+          25,
+          74,
+          74
+        ],
+        "padding_px": 6,
+        "canvas_side": 86,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/bastian.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/bastian.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/bastian.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/bastian.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/bastian.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/bastian.png"
+        }
+      }
+    },
+    {
+      "id": "belial",
+      "display_name": "Belial",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/belial/000.png",
+      "crop": {
+        "source_frame_size": [
+          124,
+          152
+        ],
+        "content_bounds": [
+          26,
+          14,
+          97,
+          144
+        ],
+        "head_center_x": 61.5,
+        "crop_rect": [
+          21,
+          14,
+          81,
+          81
+        ],
+        "padding_px": 6,
+        "canvas_side": 93,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/belial.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/belial.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/belial.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/belial.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/belial.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/belial.png"
+        }
+      }
+    },
+    {
+      "id": "benja_bacaba",
+      "display_name": "Benja Bacaba",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/benja_bacaba/000.png",
+      "crop": {
+        "source_frame_size": [
+          132,
+          152
+        ],
+        "content_bounds": [
+          28,
+          15,
+          104,
+          144
+        ],
+        "head_center_x": 66.0,
+        "crop_rect": [
+          26,
+          15,
+          80,
+          80
+        ],
+        "padding_px": 6,
+        "canvas_side": 92,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/benja_bacaba.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/benja_bacaba.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/benja_bacaba.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/benja_bacaba.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/benja_bacaba.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/benja_bacaba.png"
+        }
+      }
+    },
+    {
+      "id": "camilo",
+      "display_name": "Camilo",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/camilo/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          36,
+          16,
+          92,
+          120
+        ],
+        "head_center_x": 64.0,
+        "crop_rect": [
+          32,
+          16,
+          64,
+          64
+        ],
+        "padding_px": 5,
+        "canvas_side": 74,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/camilo.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/camilo.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/camilo.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/camilo.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/camilo.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/camilo.png"
+        }
+      }
+    },
+    {
+      "id": "carlos",
+      "display_name": "Carlos",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/carlos/000.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          152
+        ],
+        "content_bounds": [
+          30,
+          44,
+          86,
+          144
+        ],
+        "head_center_x": 57.0,
+        "crop_rect": [
+          26,
+          44,
+          62,
+          62
+        ],
+        "padding_px": 5,
+        "canvas_side": 72,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/carlos.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/carlos.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/carlos.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/carlos.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/carlos.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/carlos.png"
+        }
+      }
+    },
+    {
+      "id": "conny",
+      "display_name": "Conny",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/conny/000.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          160
+        ],
+        "content_bounds": [
+          22,
+          24,
+          93,
+          152
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          18,
+          24,
+          79,
+          79
+        ],
+        "padding_px": 6,
+        "canvas_side": 91,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/conny.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/conny.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/conny.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/conny.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/conny.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/conny.png"
+        }
+      }
+    },
+    {
+      "id": "dafne",
+      "display_name": "Dafne",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/dafne/000.png",
+      "crop": {
+        "source_frame_size": [
+          120,
+          152
+        ],
+        "content_bounds": [
+          24,
+          11,
+          96,
+          144
+        ],
+        "head_center_x": 60.0,
+        "crop_rect": [
+          19,
+          11,
+          82,
+          82
+        ],
+        "padding_px": 7,
+        "canvas_side": 96,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/dafne.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/dafne.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/dafne.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/dafne.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/dafne.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/dafne.png"
+        }
+      }
+    },
+    {
+      "id": "dana",
+      "display_name": "Dana",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/dana/000.png",
+      "crop": {
+        "source_frame_size": [
+          112,
+          156
+        ],
+        "content_bounds": [
+          25,
+          14,
+          87,
+          148
+        ],
+        "head_center_x": 56.0,
+        "crop_rect": [
+          14,
+          14,
+          83,
+          83
+        ],
+        "padding_px": 7,
+        "canvas_side": 97,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/dana.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/dana.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/dana.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/dana.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/dana.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/dana.png"
+        }
+      }
+    },
+    {
+      "id": "diego_serena",
+      "display_name": "Diego Serena",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/diego_serena/000.png",
+      "crop": {
+        "source_frame_size": [
+          104,
+          126
+        ],
+        "content_bounds": [
+          24,
+          12,
+          81,
+          118
+        ],
+        "head_center_x": 52.5,
+        "crop_rect": [
+          20,
+          12,
+          66,
+          66
+        ],
+        "padding_px": 5,
+        "canvas_side": 76,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/diego_serena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/diego_serena.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/diego_serena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/diego_serena.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/diego_serena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/diego_serena.png"
+        }
+      }
+    },
+    {
+      "id": "diego_vallenar",
+      "display_name": "Diego Vallenar",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/diego_vallenar/000.png",
+      "crop": {
+        "source_frame_size": [
+          112,
+          158
+        ],
+        "content_bounds": [
+          25,
+          33,
+          87,
+          150
+        ],
+        "head_center_x": 55.5,
+        "crop_rect": [
+          19,
+          33,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/diego_vallenar.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/diego_vallenar.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/diego_vallenar.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/diego_vallenar.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/diego_vallenar.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/diego_vallenar.png"
+        }
+      }
+    },
+    {
+      "id": "duvan",
+      "display_name": "Duvan",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/duvan/000.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          156
+        ],
+        "content_bounds": [
+          29,
+          11,
+          87,
+          148
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          16,
+          11,
+          85,
+          85
+        ],
+        "padding_px": 7,
+        "canvas_side": 99,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/duvan.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/duvan.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/duvan.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/duvan.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/duvan.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/duvan.png"
+        }
+      }
+    },
+    {
+      "id": "erin",
+      "display_name": "Erin",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/erin/000.png",
+      "crop": {
+        "source_frame_size": [
+          120,
+          152
+        ],
+        "content_bounds": [
+          27,
+          17,
+          92,
+          144
+        ],
+        "head_center_x": 59.5,
+        "crop_rect": [
+          20,
+          17,
+          79,
+          79
+        ],
+        "padding_px": 6,
+        "canvas_side": 91,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/erin.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/erin.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/erin.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/erin.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/erin.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/erin.png"
+        }
+      }
+    },
+    {
+      "id": "jorge",
+      "display_name": "Jorge",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/jorge/000.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          152
+        ],
+        "content_bounds": [
+          28,
+          16,
+          88,
+          144
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          18,
+          16,
+          79,
+          79
+        ],
+        "padding_px": 6,
+        "canvas_side": 91,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/jorge.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/jorge.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/jorge.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/jorge.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/jorge.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/jorge.png"
+        }
+      }
+    },
+    {
+      "id": "juan",
+      "display_name": "Juan",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/juan/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          33,
+          7,
+          93,
+          122
+        ],
+        "head_center_x": 63.0,
+        "crop_rect": [
+          28,
+          7,
+          71,
+          71
+        ],
+        "padding_px": 6,
+        "canvas_side": 83,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/juan.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/juan.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/juan.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/juan.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/juan.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/juan.png"
+        }
+      }
+    },
+    {
+      "id": "mario",
+      "display_name": "Mario",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/mario/000.png",
+      "crop": {
+        "source_frame_size": [
+          112,
+          130
+        ],
+        "content_bounds": [
+          28,
+          12,
+          84,
+          122
+        ],
+        "head_center_x": 56.0,
+        "crop_rect": [
+          22,
+          12,
+          68,
+          68
+        ],
+        "padding_px": 5,
+        "canvas_side": 78,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/mario.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/mario.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/mario.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/mario.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/mario.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/mario.png"
+        }
+      }
+    },
+    {
+      "id": "maty_hermano",
+      "display_name": "Maty Hermano",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/maty_hermano/000.png",
+      "crop": {
+        "source_frame_size": [
+          108,
+          132
+        ],
+        "content_bounds": [
+          26,
+          16,
+          82,
+          124
+        ],
+        "head_center_x": 54.0,
+        "crop_rect": [
+          20,
+          16,
+          67,
+          67
+        ],
+        "padding_px": 5,
+        "canvas_side": 77,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/maty_hermano.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/maty_hermano.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/maty_hermano.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/maty_hermano.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/maty_hermano.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/maty_hermano.png"
+        }
+      }
+    },
+    {
+      "id": "mauricio",
+      "display_name": "Mauricio",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/mauricio/000.png",
+      "crop": {
+        "source_frame_size": [
+          180,
+          160
+        ],
+        "content_bounds": [
+          59,
+          17,
+          121,
+          152
+        ],
+        "head_center_x": 90.5,
+        "crop_rect": [
+          48,
+          17,
+          84,
+          84
+        ],
+        "padding_px": 7,
+        "canvas_side": 98,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/mauricio.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/mauricio.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/mauricio.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/mauricio.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/mauricio.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/mauricio.png"
+        }
+      }
+    },
+    {
+      "id": "millaray",
+      "display_name": "Millaray",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/millaray/000.png",
+      "crop": {
+        "source_frame_size": [
+          160,
+          128
+        ],
+        "content_bounds": [
+          47,
+          10,
+          113,
+          120
+        ],
+        "head_center_x": 80.0,
+        "crop_rect": [
+          46,
+          10,
+          68,
+          68
+        ],
+        "padding_px": 5,
+        "canvas_side": 78,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/millaray.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/millaray.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/millaray.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/millaray.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/millaray.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/millaray.png"
+        }
+      }
+    },
+    {
+      "id": "nico",
+      "display_name": "Nico",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/nico/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          33,
+          8,
+          93,
+          121
+        ],
+        "head_center_x": 63.0,
+        "crop_rect": [
+          28,
+          8,
+          70,
+          70
+        ],
+        "padding_px": 6,
+        "canvas_side": 82,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/nico.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/nico.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/nico.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/nico.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/nico.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/nico.png"
+        }
+      }
+    },
+    {
+      "id": "nikol",
+      "display_name": "Nikol",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/nikol/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          30,
+          8,
+          98,
+          122
+        ],
+        "head_center_x": 64.0,
+        "crop_rect": [
+          28,
+          8,
+          71,
+          71
+        ],
+        "padding_px": 6,
+        "canvas_side": 83,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/nikol.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/nikol.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/nikol.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/nikol.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/nikol.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/nikol.png"
+        }
+      }
+    },
+    {
+      "id": "rafa",
+      "display_name": "Rafa",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/rafa/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          35,
+          7,
+          93,
+          121
+        ],
+        "head_center_x": 63.0,
+        "crop_rect": [
+          28,
+          7,
+          71,
+          71
+        ],
+        "padding_px": 6,
+        "canvas_side": 83,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/rafa.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/rafa.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/rafa.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/rafa.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/rafa.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/rafa.png"
+        }
+      }
+    },
+    {
+      "id": "seba",
+      "display_name": "Seba",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/seba/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          29,
+          7,
+          97,
+          121
+        ],
+        "head_center_x": 64.0,
+        "crop_rect": [
+          28,
+          7,
+          71,
+          71
+        ],
+        "padding_px": 6,
+        "canvas_side": 83,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/seba.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/seba.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/seba.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/seba.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/seba.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/seba.png"
+        }
+      }
+    },
+    {
+      "id": "sebas",
+      "display_name": "Sebas",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/sebas/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          30,
+          8,
+          96,
+          121
+        ],
+        "head_center_x": 63.0,
+        "crop_rect": [
+          28,
+          8,
+          70,
+          70
+        ],
+        "padding_px": 6,
+        "canvas_side": 82,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/sebas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/sebas.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/sebas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/sebas.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/sebas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/sebas.png"
+        }
+      }
+    },
+    {
+      "id": "tori",
+      "display_name": "Tori",
+      "source_frame": "000",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/tori/000.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          32,
+          8,
+          97,
+          120
+        ],
+        "head_center_x": 61.5,
+        "crop_rect": [
+          27,
+          8,
+          69,
+          69
+        ],
+        "padding_px": 6,
+        "canvas_side": 81,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/tori.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/tori.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/tori.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/tori.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/tori.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/tori.png"
+        }
+      }
+    },
+    {
+      "id": "zack",
+      "display_name": "Zack",
+      "source_frame": "024",
+      "source_path": "Assets/_Projet/Generated/CharacterFramesV2/zack/024.png",
+      "crop": {
+        "source_frame_size": [
+          128,
+          128
+        ],
+        "content_bounds": [
+          30,
+          8,
+          99,
+          121
+        ],
+        "head_center_x": 64.5,
+        "crop_rect": [
+          30,
+          8,
+          70,
+          70
+        ],
+        "padding_px": 6,
+        "canvas_side": 82,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/zack.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/zack.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/zack.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/zack.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/zack.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/zack.png"
+        }
+      }
+    },
+    {
+      "id": "amelia",
+      "display_name": "Amelia",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_amelia.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          28,
+          14,
+          88,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/amelia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/amelia.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/amelia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/amelia.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/amelia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/amelia.png"
+        }
+      }
+    },
+    {
+      "id": "bruno",
+      "display_name": "Bruno",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_bruno.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          28,
+          14,
+          87,
+          132
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          21,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/bruno.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/bruno.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/bruno.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/bruno.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/bruno.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/bruno.png"
+        }
+      }
+    },
+    {
+      "id": "elena",
+      "display_name": "Elena",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_elena.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          19,
+          14,
+          96,
+          132
+        ],
+        "head_center_x": 57.5,
+        "crop_rect": [
+          19,
+          14,
+          77,
+          77
+        ],
+        "padding_px": 6,
+        "canvas_side": 89,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/elena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/elena.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/elena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/elena.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/elena.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/elena.png"
+        }
+      }
+    },
+    {
+      "id": "lucas",
+      "display_name": "Lucas",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_lucas.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          35,
+          14,
+          81,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/lucas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/lucas.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/lucas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/lucas.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/lucas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/lucas.png"
+        }
+      }
+    },
+    {
+      "id": "marina",
+      "display_name": "Marina",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_marina.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          28,
+          14,
+          88,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/marina.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/marina.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/marina.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/marina.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/marina.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/marina.png"
+        }
+      }
+    },
+    {
+      "id": "sofia",
+      "display_name": "\"Sofía\"",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_sofia.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          25,
+          14,
+          91,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/sofia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/sofia.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/sofia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/sofia.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/sofia.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/sofia.png"
+        }
+      }
+    },
+    {
+      "id": "tomas",
+      "display_name": "\"Tomás\"",
+      "source_frame": "npc",
+      "source_path": "Assets/_Projet/Art/Characters/NPC/npc_tomas.png",
+      "crop": {
+        "source_frame_size": [
+          116,
+          140
+        ],
+        "content_bounds": [
+          34,
+          14,
+          82,
+          132
+        ],
+        "head_center_x": 58.0,
+        "crop_rect": [
+          22,
+          14,
+          73,
+          73
+        ],
+        "padding_px": 6,
+        "canvas_side": 85,
+        "bust_fraction": 0.62,
+        "padding_fraction": 0.08
+      },
+      "outputs": {
+        "square": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/square/1024/tomas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/square/512/tomas.png"
+        },
+        "circle": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle/1024/tomas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle/512/tomas.png"
+        },
+        "circle_bg": {
+          "1024": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/1024/tomas.png",
+          "512": "Assets/_Projet/Generated/CharacterIcons/hq/circle_bg/512/tomas.png"
+        }
+      }
+    }
+  ]
+}

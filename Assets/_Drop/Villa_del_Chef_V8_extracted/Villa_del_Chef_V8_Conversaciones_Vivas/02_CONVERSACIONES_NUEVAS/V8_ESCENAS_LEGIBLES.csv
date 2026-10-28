@@ -1,0 +1,283 @@
+﻿scene_id,event,location,party_size,turn_index,speaker_id,dialogue_id,text,required_runtime_gate,sample_only
+v8_scene_seat_2p_01,party_seated,restaurant,2,0,andrea,v8_andrea_seat_opening_01,¿Nos sentamos allá o esperamos?,allMembersSeated,True
+v8_scene_seat_2p_01,party_seated,restaurant,2,1,benja_bacaba,v8_benja_bacaba_seat_response_01,Esa de allá tiene buen espacio.,allMembersSeated,True
+v8_scene_seat_2p_01,party_seated,restaurant,2,2,andrea,v8_andrea_seat_closing_01,"Ya, si cabemos, quedémonos aquí.",allMembersSeated,True
+v8_scene_seat_2p_02,party_seated,restaurant,2,0,dana,v8_dana_seat_opening_01,¿Buscamos una mesa más tranquila?,allMembersSeated,True
+v8_scene_seat_2p_02,party_seated,restaurant,2,1,jorge,v8_jorge_seat_response_01,Esa mesa está linda y podemos conversar.,allMembersSeated,True
+v8_scene_seat_2p_02,party_seated,restaurant,2,2,dana,v8_dana_seat_closing_01,"Si les parece, nos acomodamos ahí.",allMembersSeated,True
+v8_scene_seat_2p_03,party_seated,restaurant,2,0,maty_hermano,v8_maty_hermano_seat_opening_01,"Oye, ¿dónde cabemos?",allMembersSeated,True
+v8_scene_seat_2p_03,party_seated,restaurant,2,1,nikol,v8_nikol_seat_response_01,La de allá está bien para conversar.,allMembersSeated,True
+v8_scene_seat_2p_03,party_seated,restaurant,2,2,maty_hermano,v8_maty_hermano_seat_closing_01,"Ya, sentémonos ahí.",allMembersSeated,True
+v8_scene_seat_3p_01,party_seated,restaurant,3,0,benja_bacaba,v8_benja_bacaba_seat_opening_01,¿Elegimos mesa o hacemos estrategia? xd,allMembersSeated,True
+v8_scene_seat_3p_01,party_seated,restaurant,3,1,conny,v8_conny_seat_response_01,¿La que está cerca de la entrada?,allMembersSeated,True
+v8_scene_seat_3p_01,party_seated,restaurant,3,2,diego_vallenar,v8_diego_vallenar_seat_closing_01,Vamos.,allMembersSeated,True
+v8_scene_seat_3p_02,party_seated,restaurant,3,0,erin,v8_erin_seat_opening_01,¿Qué mesa nos sirve mejor?,allMembersSeated,True
+v8_scene_seat_3p_02,party_seated,restaurant,3,1,maty_hermano,v8_maty_hermano_seat_response_01,Esa mesa alcanza para todos.,allMembersSeated,True
+v8_scene_seat_3p_02,party_seated,restaurant,3,2,rafa,v8_rafa_seat_closing_01,"Dale, reservemos esa si está libre.",allMembersSeated,True
+v8_scene_seat_3p_03,party_seated,restaurant,3,0,nikol,v8_nikol_seat_opening_01,¿En cuál mesa nos sentamos?,allMembersSeated,True
+v8_scene_seat_3p_03,party_seated,restaurant,3,1,tori,v8_tori_seat_response_01,La de la derecha parece adecuada.,allMembersSeated,True
+v8_scene_seat_3p_03,party_seated,restaurant,3,2,bastian,v8_bastian_seat_closing_01,"Perfecto, entonces acá nos quedamos, jaja.",allMembersSeated,True
+v8_scene_menu_2p_01,party_menu_discussion,restaurant,2,0,conny,v8_conny_menu_opening_01,¿Ustedes ya saben qué van a pedir?,sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_01,party_menu_discussion,restaurant,2,1,diego_vallenar,v8_diego_vallenar_menu_response_01,Yo todavía no.,sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_01,party_menu_discussion,restaurant,2,2,conny,v8_conny_menu_closing_01,"Ya, preguntemos antes de decidir.",sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_02,party_menu_discussion,restaurant,2,0,mario,v8_mario_menu_opening_01,¿Qué van a pedir ustedes?,sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_02,party_menu_discussion,restaurant,2,1,nikol,v8_nikol_menu_response_01,Yo estoy entre dos opciones.,sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_02,party_menu_discussion,restaurant,2,2,mario,v8_mario_menu_closing_01,"Preguntemos el menú y listo, jajaja.",sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_03,party_menu_discussion,restaurant,2,0,tori,v8_tori_menu_opening_01,¿Ya revisaron qué hay disponible?,sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_03,party_menu_discussion,restaurant,2,1,bastian,v8_bastian_menu_response_01,"Yo vi algo que se veía buenísimo, pero no me acuerdo del nombre.",sharedTableAndNoOrderYet,True
+v8_scene_menu_2p_03,party_menu_discussion,restaurant,2,2,tori,v8_tori_menu_closing_01,Preguntemos antes de pedir.,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_01,party_menu_discussion,restaurant,3,0,diego_vallenar,v8_diego_vallenar_menu_opening_01,¿Ya eligieron?,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_01,party_menu_discussion,restaurant,3,1,juan,v8_juan_menu_response_01,Yo elegiría pensando en cuánto demora cada plato.,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_01,party_menu_discussion,restaurant,3,2,millaray,v8_millaray_menu_closing_01,"Preguntemos qué prepararon, rey.",sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_02,party_menu_discussion,restaurant,3,0,nico,v8_nico_menu_opening_01,¿Qué van a pedir sin saber cómo lo hacen?,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_02,party_menu_discussion,restaurant,3,1,tori,v8_tori_menu_response_01,Me interesa saber cómo preparan ese plato.,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_02,party_menu_discussion,restaurant,3,2,belial,v8_belial_menu_closing_01,Consultemos primero qué queda.,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_03,party_menu_discussion,restaurant,3,0,bastian,v8_bastian_menu_opening_01,¿Qué van a pedir? Jajaja.,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_03,party_menu_discussion,restaurant,3,1,camilo,v8_camilo_menu_response_01,Yo todavía estoy mirando las opciones.,sharedTableAndNoOrderYet,True
+v8_scene_menu_3p_03,party_menu_discussion,restaurant,3,2,dana,v8_dana_menu_closing_01,"Bueno, consultemos el menú y ahí vemos.",sharedTableAndNoOrderYet,True
+v8_scene_wait_2p_01,party_waiting,restaurant,2,0,juan,v8_juan_wait_opening_01,¿Cuánto lleva nuestro pedido desde que entró?,sharedPendingOrder,True
+v8_scene_wait_2p_01,party_waiting,restaurant,2,1,millaray,v8_millaray_wait_response_01,Deben estar a full con tanta gente.,sharedPendingOrder,True
+v8_scene_wait_2p_01,party_waiting,restaurant,2,2,juan,v8_juan_wait_closing_01,"Esperemos, pero conviene consultar si se retrasa más.",sharedPendingOrder,True
+v8_scene_wait_2p_02,party_waiting,restaurant,2,0,sebas,v8_sebas_wait_opening_01,"¿Y lo de nosotros, wn?",sharedPendingOrder,True
+v8_scene_wait_2p_02,party_waiting,restaurant,2,1,bastian,v8_bastian_wait_response_01,"Nah, deben estar terminando, se ve movimiento.",sharedPendingOrder,True
+v8_scene_wait_2p_02,party_waiting,restaurant,2,2,sebas,v8_sebas_wait_closing_01,"Ya, esperemos otro rato.",sharedPendingOrder,True
+v8_scene_wait_2p_03,party_waiting,restaurant,2,0,camilo,v8_camilo_wait_opening_01,¿Creen que falte mucho?,sharedPendingOrder,True
+v8_scene_wait_2p_03,party_waiting,restaurant,2,1,dana,v8_dana_wait_response_01,Igual entiendo que hay muchos pedidos hoy.,sharedPendingOrder,True
+v8_scene_wait_2p_03,party_waiting,restaurant,2,2,camilo,v8_camilo_wait_closing_01,"Ya, conversemos mientras tanto.",sharedPendingOrder,True
+v8_scene_wait_3p_01,party_waiting,restaurant,3,0,millaray,v8_millaray_wait_opening_01,"Oye, ¿y nuestro pedido?",sharedPendingOrder,True
+v8_scene_wait_3p_01,party_waiting,restaurant,3,1,rafa,v8_rafa_wait_response_01,"Hay bastante gente, seguramente están ocupados.",sharedPendingOrder,True
+v8_scene_wait_3p_01,party_waiting,restaurant,3,2,zack,v8_zack_wait_closing_01,"Ya po, demos unos minutos más.",sharedPendingOrder,True
+v8_scene_wait_3p_02,party_waiting,restaurant,3,0,andrea,v8_andrea_wait_opening_01,¿El pedido nuestro va en camino?,sharedPendingOrder,True
+v8_scene_wait_3p_02,party_waiting,restaurant,3,1,camilo,v8_camilo_wait_response_01,"Hay varios pedidos, supongo que demorará un poco.",sharedPendingOrder,True
+v8_scene_wait_3p_02,party_waiting,restaurant,3,2,diego_serena,v8_diego_serena_wait_closing_01,"Conversemos mientras sale, no más.",sharedPendingOrder,True
+v8_scene_wait_3p_03,party_waiting,restaurant,3,0,dana,v8_dana_wait_opening_01,¿Les preocupa la demora o estamos bien de tiempo?,sharedPendingOrder,True
+v8_scene_wait_3p_03,party_waiting,restaurant,3,1,erin,v8_erin_wait_response_01,Deben estar coordinando varias estaciones.,sharedPendingOrder,True
+v8_scene_wait_3p_03,party_waiting,restaurant,3,2,mario,v8_mario_wait_closing_01,"Dale, esperemos conversando un rato.",sharedPendingOrder,True
+v8_scene_served_2p_01,party_served,restaurant,2,0,rafa,v8_rafa_served_opening_01,"Dale, ya llegaron los platos.",mealServedForSpeaker,True
+v8_scene_served_2p_01,party_served,restaurant,2,1,zack,v8_zack_served_response_01,"Mira, andaba con hambre y esto se ve buenísimo.",mealServedForSpeaker,True
+v8_scene_served_2p_01,party_served,restaurant,2,2,rafa,v8_rafa_served_closing_01,Comamos y después seguimos con el plan.,mealServedForSpeaker,True
+v8_scene_served_2p_02,party_served,restaurant,2,0,benja_bacaba,v8_benja_bacaba_served_opening_01,"Llegó, completamos la misión, xd.",mealServedForSpeaker,True
+v8_scene_served_2p_02,party_served,restaurant,2,1,dana,v8_dana_served_response_01,"Además se ven cuidados, eso siempre suma.",mealServedForSpeaker,True
+v8_scene_served_2p_02,party_served,restaurant,2,2,benja_bacaba,v8_benja_bacaba_served_closing_01,"Ya, a probar si estaba bien la elección.",mealServedForSpeaker,True
+v8_scene_served_2p_03,party_served,restaurant,2,0,erin,v8_erin_served_opening_01,"Ahora sí, llegó el resultado.",mealServedForSpeaker,True
+v8_scene_served_2p_03,party_served,restaurant,2,1,mario,v8_mario_served_response_01,"Se ve espectacular, no esperaba menos.",mealServedForSpeaker,True
+v8_scene_served_2p_03,party_served,restaurant,2,2,erin,v8_erin_served_closing_01,Vamos a probar antes de sacar conclusiones.,mealServedForSpeaker,True
+v8_scene_served_3p_01,party_served,restaurant,3,0,zack,v8_zack_served_opening_01,"¡Amigo, llegaron los platos!",mealServedForSpeaker,True
+v8_scene_served_3p_01,party_served,restaurant,3,1,belial,v8_belial_served_response_01,"Se ve bien, no voy a mentir.",mealServedForSpeaker,True
+v8_scene_served_3p_01,party_served,restaurant,3,2,carlos,v8_carlos_served_closing_01,"Ya, menos hablar y más comer.",mealServedForSpeaker,True
+v8_scene_served_3p_02,party_served,restaurant,3,0,conny,v8_conny_served_opening_01,"Llegaron los platos, avisen si falta algo.",mealServedForSpeaker,True
+v8_scene_served_3p_02,party_served,restaurant,3,1,erin,v8_erin_served_response_01,Igual se nota que hubo trabajo detrás.,mealServedForSpeaker,True
+v8_scene_served_3p_02,party_served,restaurant,3,2,maty_hermano,v8_maty_hermano_served_closing_01,Vamos a comer.,mealServedForSpeaker,True
+v8_scene_served_3p_03,party_served,restaurant,3,0,mario,v8_mario_served_opening_01,"¡Jajaja, apareció la comida!",mealServedForSpeaker,True
+v8_scene_served_3p_03,party_served,restaurant,3,1,nico,v8_nico_served_response_01,La presentación está bastante bien.,mealServedForSpeaker,True
+v8_scene_served_3p_03,party_served,restaurant,3,2,sebas,v8_sebas_served_closing_01,"Ya, a comer entonces.",mealServedForSpeaker,True
+v8_scene_plaza_2p_01,npc_plaza_encounter,plaza,2,0,belial,v8_belial_plaza_opening_01,Hay harta gente en la plaza.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_01,npc_plaza_encounter,plaza,2,1,carlos,v8_carlos_plaza_response_01,Debe haber algo para mirar.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_01,npc_plaza_encounter,plaza,2,2,belial,v8_belial_plaza_closing_01,Demos una vuelta y listo.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_02,npc_plaza_encounter,plaza,2,0,diego_vallenar,v8_diego_vallenar_plaza_opening_01,Hay gente hoy.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_02,npc_plaza_encounter,plaza,2,1,mario,v8_mario_plaza_response_01,Está entretenido para dar una vuelta.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_02,npc_plaza_encounter,plaza,2,2,diego_vallenar,v8_diego_vallenar_plaza_closing_01,Vamos a mirar.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_03,npc_plaza_encounter,plaza,2,0,nico,v8_nico_plaza_opening_01,¿Notaron algo raro en la plaza hoy?,actorsCloseAndVisible,True
+v8_scene_plaza_2p_03,npc_plaza_encounter,plaza,2,1,sebas,v8_sebas_plaza_response_01,Parece que hay algo nuevo al lado.,actorsCloseAndVisible,True
+v8_scene_plaza_2p_03,npc_plaza_encounter,plaza,2,2,nico,v8_nico_plaza_closing_01,"Weno, sigamos mirando.",actorsCloseAndVisible,True
+v8_scene_plaza_3p_01,npc_plaza_encounter,plaza,3,0,carlos,v8_carlos_plaza_opening_01,¿Por qué está tan llena la plaza?,actorsCloseAndVisible,True
+v8_scene_plaza_3p_01,npc_plaza_encounter,plaza,3,1,diego_serena,v8_diego_serena_plaza_response_01,"Ahora cambió harto, llegó gente de todos lados.",actorsCloseAndVisible,True
+v8_scene_plaza_3p_01,npc_plaza_encounter,plaza,3,2,jorge,v8_jorge_plaza_closing_01,Vamos a pasear un poquito.,actorsCloseAndVisible,True
+v8_scene_plaza_3p_02,npc_plaza_encounter,plaza,3,0,juan,v8_juan_plaza_opening_01,¿Te fijaste cómo ordenaron el tránsito por acá?,actorsCloseAndVisible,True
+v8_scene_plaza_3p_02,npc_plaza_encounter,plaza,3,1,nico,v8_nico_plaza_response_01,"Hay más movimiento, pero nada fuera de lo normal.",actorsCloseAndVisible,True
+v8_scene_plaza_3p_02,npc_plaza_encounter,plaza,3,2,tori,v8_tori_plaza_closing_01,Podemos mirar más allá.,actorsCloseAndVisible,True
+v8_scene_plaza_3p_03,npc_plaza_encounter,plaza,3,0,sebas,v8_sebas_plaza_opening_01,"¿Qué hicieron acá, wn? Hay más gente.",actorsCloseAndVisible,True
+v8_scene_plaza_3p_03,npc_plaza_encounter,plaza,3,1,andrea,v8_andrea_plaza_response_01,"Sí, parece que todos salieron a pasear.",actorsCloseAndVisible,True
+v8_scene_plaza_3p_03,npc_plaza_encounter,plaza,3,2,benja_bacaba,v8_benja_bacaba_plaza_closing_01,"Vamos a explorar un rato, xd.",actorsCloseAndVisible,True
+v8_scene_festival_2p_01,npc_festival,plaza,2,0,diego_serena,v8_diego_serena_festival_opening_01,¿Viste que armaron algo en la plaza?,seasonalEventActive,True
+v8_scene_festival_2p_01,npc_festival,plaza,2,1,jorge,v8_jorge_festival_response_01,Se siente como una celebración de verdad.,seasonalEventActive,True
+v8_scene_festival_2p_01,npc_festival,plaza,2,2,diego_serena,v8_diego_serena_festival_closing_01,"Vamos a mirar cómo quedó, jajaja.",seasonalEventActive,True
+v8_scene_festival_2p_02,npc_festival,plaza,2,0,millaray,v8_millaray_festival_opening_01,"¡Wena, qué lindos los adornos!",seasonalEventActive,True
+v8_scene_festival_2p_02,npc_festival,plaza,2,1,sebas,v8_sebas_festival_response_01,Se ve rebonito el evento.,seasonalEventActive,True
+v8_scene_festival_2p_02,npc_festival,plaza,2,2,millaray,v8_millaray_festival_closing_01,"Ya, recorramos todo, rey.",seasonalEventActive,True
+v8_scene_festival_2p_03,npc_festival,plaza,2,0,andrea,v8_andrea_festival_opening_01,"Oye, ¿viste los adornos nuevos?",seasonalEventActive,True
+v8_scene_festival_2p_03,npc_festival,plaza,2,1,benja_bacaba,v8_benja_bacaba_festival_response_01,"Sí, hay decoración distinta.",seasonalEventActive,True
+v8_scene_festival_2p_03,npc_festival,plaza,2,2,andrea,v8_andrea_festival_closing_01,"Ya, demos una vuelta antes de que se llene.",seasonalEventActive,True
+v8_scene_festival_3p_01,npc_festival,plaza,3,0,jorge,v8_jorge_festival_opening_01,¡Miren esa decoración tan bonita!,seasonalEventActive,True
+v8_scene_festival_3p_01,npc_festival,plaza,3,1,maty_hermano,v8_maty_hermano_festival_response_01,Parece un evento de la villa.,seasonalEventActive,True
+v8_scene_festival_3p_01,npc_festival,plaza,3,2,nikol,v8_nikol_festival_closing_01,"Ya, recorramos mientras tanto.",seasonalEventActive,True
+v8_scene_festival_3p_02,npc_festival,plaza,3,0,rafa,v8_rafa_festival_opening_01,¿Ya sabemos el horario del evento?,seasonalEventActive,True
+v8_scene_festival_3p_02,npc_festival,plaza,3,1,andrea,v8_andrea_festival_response_01,"Sí, están bonitos, se nota que se prepararon.",seasonalEventActive,True
+v8_scene_festival_3p_02,npc_festival,plaza,3,2,camilo,v8_camilo_festival_closing_01,Pasemos a ver el resto.,seasonalEventActive,True
+v8_scene_festival_3p_03,npc_festival,plaza,3,0,benja_bacaba,v8_benja_bacaba_festival_opening_01,"Parece evento nuevo, ¿o no?",seasonalEventActive,True
+v8_scene_festival_3p_03,npc_festival,plaza,3,1,conny,v8_conny_festival_response_01,Todavía hay gente preparando cosas.,seasonalEventActive,True
+v8_scene_festival_3p_03,npc_festival,plaza,3,2,diego_vallenar,v8_diego_vallenar_festival_closing_01,Veamos.,seasonalEventActive,True
+v8_scene_ambient_2p_01,npc_world_chatter,plaza,2,0,maty_hermano,v8_maty_hermano_ambient_opening_01,"Oye, se siente olor a comida.",actorsCloseAndVisible,True
+v8_scene_ambient_2p_01,npc_world_chatter,plaza,2,1,nikol,v8_nikol_ambient_response_01,"Sii, parece que están atendiendo.",actorsCloseAndVisible,True
+v8_scene_ambient_2p_01,npc_world_chatter,plaza,2,2,maty_hermano,v8_maty_hermano_ambient_closing_01,Después entramos.,actorsCloseAndVisible,True
+v8_scene_ambient_2p_02,npc_world_chatter,plaza,2,0,zack,v8_zack_ambient_opening_01,"Amigo, ¿sientes el olor de la cocina?",actorsCloseAndVisible,True
+v8_scene_ambient_2p_02,npc_world_chatter,plaza,2,1,benja_bacaba,v8_benja_bacaba_ambient_response_01,"Puede ser, tienen la cocina a full.",actorsCloseAndVisible,True
+v8_scene_ambient_2p_02,npc_world_chatter,plaza,2,2,zack,v8_zack_ambient_closing_01,Después nos acercamos a mirar el menú.,actorsCloseAndVisible,True
+v8_scene_ambient_2p_03,npc_world_chatter,plaza,2,0,conny,v8_conny_ambient_opening_01,¿Ya abrieron el restaurante?,actorsCloseAndVisible,True
+v8_scene_ambient_2p_03,npc_world_chatter,plaza,2,1,diego_vallenar,v8_diego_vallenar_ambient_response_01,Es el restaurante.,actorsCloseAndVisible,True
+v8_scene_ambient_2p_03,npc_world_chatter,plaza,2,2,conny,v8_conny_ambient_closing_01,"Ya, luego pasamos a mirar.",actorsCloseAndVisible,True
+v8_scene_ambient_3p_01,npc_world_chatter,plaza,3,0,nikol,v8_nikol_ambient_opening_01,¿Ya abrieron la cocina?,actorsCloseAndVisible,True
+v8_scene_ambient_3p_01,npc_world_chatter,plaza,3,1,tori,v8_tori_ambient_response_01,Probablemente lo usan cuando hay pedidos.,actorsCloseAndVisible,True
+v8_scene_ambient_3p_01,npc_world_chatter,plaza,3,2,bastian,v8_bastian_ambient_closing_01,"Jajaja, ya sabemos dónde terminar la tarde.",actorsCloseAndVisible,True
+v8_scene_ambient_3p_02,npc_world_chatter,plaza,3,0,belial,v8_belial_ambient_opening_01,"Ese olor viene del restaurante, ¿no?",actorsCloseAndVisible,True
+v8_scene_ambient_3p_02,npc_world_chatter,plaza,3,1,conny,v8_conny_ambient_response_01,"Parece que sí, hay gente entrando.",actorsCloseAndVisible,True
+v8_scene_ambient_3p_02,npc_world_chatter,plaza,3,2,erin,v8_erin_ambient_closing_01,"Podríamos preguntar después, xd.",actorsCloseAndVisible,True
+v8_scene_ambient_3p_03,npc_world_chatter,plaza,3,0,diego_vallenar,v8_diego_vallenar_ambient_opening_01,Huele bien por acá.,actorsCloseAndVisible,True
+v8_scene_ambient_3p_03,npc_world_chatter,plaza,3,1,juan,v8_juan_ambient_response_01,"Claro, con más clientes cambian los tiempos de cocina.",actorsCloseAndVisible,True
+v8_scene_ambient_3p_03,npc_world_chatter,plaza,3,2,millaray,v8_millaray_ambient_closing_01,"Ya, después vamos, rey.",actorsCloseAndVisible,True
+v8_scene_group_3p_01,party_arrival,restaurant,3,0,tori,v8_tori_group_opening_01,¿La cantidad de personas está confirmada?,allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_01,party_arrival,restaurant,3,1,bastian,v8_bastian_group_response_01,"¡Sí, estamos completos! Jajaja.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_01,party_arrival,restaurant,3,2,camilo,v8_camilo_group_closing_01,"Bueno, vamos a buscar una mesa.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_02,party_arrival,restaurant,3,0,carlos,v8_carlos_group_opening_01,¿Está completa la tropa?,allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_02,party_arrival,restaurant,3,1,diego_vallenar,v8_diego_vallenar_group_response_01,"Sí, estamos completos.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_02,party_arrival,restaurant,3,2,mario,v8_mario_group_closing_01,"Dale, vamos a sentarnos.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_03,party_arrival,restaurant,3,0,juan,v8_juan_group_opening_01,"Primero contemos cuántos venimos, así pedimos mesa.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_03,party_arrival,restaurant,3,1,millaray,v8_millaray_group_response_01,"Ahora sí llegó toda la gente, rey.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_3p_03,party_arrival,restaurant,3,2,rafa,v8_rafa_group_closing_01,"Dale, busquemos una mesa para todos.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_01,party_arrival,restaurant,4,0,bastian,v8_bastian_group_opening_01,¿Llegaron todos? Jajaja.,allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_01,party_arrival,restaurant,4,1,camilo,v8_camilo_group_response_01,"Sí, ya estamos todos acá.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_01,party_arrival,restaurant,4,2,dana,v8_dana_group_closing_01,Entonces entremos tranquilos.,allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_02,party_arrival,restaurant,4,0,diego_serena,v8_diego_serena_group_opening_01,¿Ya llegaron todos?,allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_02,party_arrival,restaurant,4,1,juan,v8_juan_group_response_01,Ya conté y coincidimos con la cantidad de sillas.,allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_02,party_arrival,restaurant,4,2,nico,v8_nico_group_closing_01,"Weno, vamos pa dentro.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_03,party_arrival,restaurant,4,0,millaray,v8_millaray_group_opening_01,"¿Estamos todos, loco?",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_03,party_arrival,restaurant,4,1,rafa,v8_rafa_group_response_01,"Sí, estamos completos, ya podemos entrar.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_group_4p_03,party_arrival,restaurant,4,2,zack,v8_zack_group_closing_01,"Ya po, vamos a sentarnos.",allMembersArrivedAndSeatsAvailable,True
+v8_scene_solo_andrea_solo_arrival,arrival,restaurant,1,0,andrea,v8_andrea_solo_arrival_01,¿Al final hay lugar para una persona?,CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_andrea_solo_order,order,restaurant,1,0,andrea,v8_andrea_solo_order_01,"Ya, voy a pedir algo sencillo.",Order accepted and individual orderId exists,True
+v8_scene_solo_andrea_solo_wait,waiting_60,restaurant,1,0,andrea,v8_andrea_solo_wait_01,¿Todavía falta mucho? Pregunto para organizarme.,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_andrea_solo_served,served,restaurant,1,0,andrea,v8_andrea_solo_served_01,"Está rico, no te voy a mentir.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_andrea_solo_farewell,farewell,restaurant,1,0,andrea,v8_andrea_solo_farewell_01,Me voy antes de que me dé por pedir otro plato.,Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_andrea_solo_idle,idle,restaurant,1,0,andrea,v8_andrea_solo_idle_01,"Hoy hay más movimiento que ayer, ¿o no?","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_bastian_solo_arrival,arrival,restaurant,1,0,bastian,v8_bastian_solo_arrival_01,"Señor, ¿hay mesa para uno? Jajaja.",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_bastian_solo_order,order,restaurant,1,0,bastian,v8_bastian_solo_order_01,"Voy a pedir algo rico, señor, usted sorpréndame con el menú.",Order accepted and individual orderId exists,True
+v8_scene_solo_bastian_solo_wait,waiting_60,restaurant,1,0,bastian,v8_bastian_solo_wait_01,"Señor, ¿cómo va lo mío? Jaja, pregunto nomás.","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_bastian_solo_served,served,restaurant,1,0,bastian,v8_bastian_solo_served_01,"¡Señor, qué bueno quedó! Jajaja.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_bastian_solo_farewell,farewell,restaurant,1,0,bastian,v8_bastian_solo_farewell_01,"Me retiro, señor. Muchas gracias, jaja.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_bastian_solo_idle,idle,restaurant,1,0,bastian,v8_bastian_solo_idle_01,"Señor, está animado este lugar hoy, ¿ah?","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_belial_solo_arrival,arrival,restaurant,1,0,belial,v8_belial_solo_arrival_01,Wena. ¿Mesa para uno?,CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_belial_solo_order,order,restaurant,1,0,belial,v8_belial_solo_order_01,"Voy por lo que salga primero, mano.",Order accepted and individual orderId exists,True
+v8_scene_solo_belial_solo_wait,waiting_60,restaurant,1,0,belial,v8_belial_solo_wait_01,¿Cuánto le falta al pedido?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_belial_solo_served,served,restaurant,1,0,belial,v8_belial_solo_served_01,"Quedó bueno, vale.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_belial_solo_farewell,farewell,restaurant,1,0,belial,v8_belial_solo_farewell_01,"Ya, me voy. Nos vemos, mano.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_belial_solo_idle,idle,restaurant,1,0,belial,v8_belial_solo_idle_01,"Hoy está prendido el local, xd.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_benja_bacaba_solo_arrival,arrival,restaurant,1,0,benja_bacaba,v8_benja_bacaba_solo_arrival_01,"Wena, ¿queda mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_benja_bacaba_solo_order,order,restaurant,1,0,benja_bacaba,v8_benja_bacaba_solo_order_01,"Voy a revisar bien el menú, xd.",Order accepted and individual orderId exists,True
+v8_scene_solo_benja_bacaba_solo_wait,waiting_60,restaurant,1,0,benja_bacaba,v8_benja_bacaba_solo_wait_01,¿Todavía está en proceso el pedido?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_benja_bacaba_solo_served,served,restaurant,1,0,benja_bacaba,v8_benja_bacaba_solo_served_01,"Buena, salió mejor de lo que esperaba, xd.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_benja_bacaba_solo_farewell,farewell,restaurant,1,0,benja_bacaba,v8_benja_bacaba_solo_farewell_01,"Ya, vuelvo otro día.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_benja_bacaba_solo_idle,idle,restaurant,1,0,benja_bacaba,v8_benja_bacaba_solo_idle_01,"Hoy el local está en modo difícil, parece.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_camilo_solo_arrival,arrival,restaurant,1,0,camilo,v8_camilo_solo_arrival_01,"Hola, ¿hay mesa disponible para mí?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_camilo_solo_order,order,restaurant,1,0,camilo,v8_camilo_solo_order_01,Creo que voy a probar algo distinto hoy.,Order accepted and individual orderId exists,True
+v8_scene_solo_camilo_solo_wait,waiting_60,restaurant,1,0,camilo,v8_camilo_solo_wait_01,¿Cómo va mi pedido?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_camilo_solo_served,served,restaurant,1,0,camilo,v8_camilo_solo_served_01,"Estuvo bueno, gracias.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_camilo_solo_farewell,farewell,restaurant,1,0,camilo,v8_camilo_solo_farewell_01,"Bueno, me voy. Nos vemos.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_camilo_solo_idle,idle,restaurant,1,0,camilo,v8_camilo_solo_idle_01,Se ve agradable el local hoy.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_carlos_solo_arrival,arrival,restaurant,1,0,carlos,v8_carlos_solo_arrival_01,¿Mesa para uno o me toca hacer fila?,CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_carlos_solo_order,order,restaurant,1,0,carlos,v8_carlos_solo_order_01,Voy a pedir algo que no demore un siglo.,Order accepted and individual orderId exists,True
+v8_scene_solo_carlos_solo_wait,waiting_60,restaurant,1,0,carlos,v8_carlos_solo_wait_01,¿El pedido sigue vivo? xd.,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_carlos_solo_served,served,restaurant,1,0,carlos,v8_carlos_solo_served_01,"Mira, quedó bueno. Sorpresa agradable.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_carlos_solo_farewell,farewell,restaurant,1,0,carlos,v8_carlos_solo_farewell_01,"Ya, cumplí con comer. Nos vemos.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_carlos_solo_idle,idle,restaurant,1,0,carlos,v8_carlos_solo_idle_01,"Se llenó rápido esto, qué eficiencia, xd.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_conny_solo_arrival,arrival,restaurant,1,0,conny,v8_conny_solo_arrival_01,"Holaa, ¿puedo sentarme sola?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_conny_solo_order,order,restaurant,1,0,conny,v8_conny_solo_order_01,Voy a mirar el menú y te aviso.,Order accepted and individual orderId exists,True
+v8_scene_solo_conny_solo_wait,waiting_60,restaurant,1,0,conny,v8_conny_solo_wait_01,¿Me confirmas si falta mucho?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_conny_solo_served,served,restaurant,1,0,conny,v8_conny_solo_served_01,"Ya, muchas gracias, estaba rico.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_conny_solo_farewell,farewell,restaurant,1,0,conny,v8_conny_solo_farewell_01,"Yap, me voy. Que estén bien.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_conny_solo_idle,idle,restaurant,1,0,conny,v8_conny_solo_idle_01,¿Están atendiendo hasta más tarde hoy?,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_dana_solo_arrival,arrival,restaurant,1,0,dana,v8_dana_solo_arrival_01,"Hola, ¿habrá una mesa tranquila para mí?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_dana_solo_order,order,restaurant,1,0,dana,v8_dana_solo_order_01,Voy a pedir algo sencillo; después tengo cosas que hacer.,Order accepted and individual orderId exists,True
+v8_scene_solo_dana_solo_wait,waiting_60,restaurant,1,0,dana,v8_dana_solo_wait_01,¿Sabes cuánto queda? Así veo si espero aquí.,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_dana_solo_served,served,restaurant,1,0,dana,v8_dana_solo_served_01,"Me gustó, sobre todo porque llegó bien preparado.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_dana_solo_farewell,farewell,restaurant,1,0,dana,v8_dana_solo_farewell_01,"Ya me voy; estuvo agradable, gracias.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_dana_solo_idle,idle,restaurant,1,0,dana,v8_dana_solo_idle_01,"Hoy el ambiente está distinto, pero para bien.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_diego_serena_solo_arrival,arrival,restaurant,1,0,diego_serena,v8_diego_serena_solo_arrival_01,¿Queda mesa para uno? Andaba cerca y pasé.,CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_diego_serena_solo_order,order,restaurant,1,0,diego_serena,v8_diego_serena_solo_order_01,Voy a pedir algo que nunca he probado acá.,Order accepted and individual orderId exists,True
+v8_scene_solo_diego_serena_solo_wait,waiting_60,restaurant,1,0,diego_serena,v8_diego_serena_solo_wait_01,"Oye, ¿sabes cuánto falta?","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_diego_serena_solo_served,served,restaurant,1,0,diego_serena,v8_diego_serena_solo_served_01,"Jajaja, buena elección al final.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_diego_serena_solo_farewell,farewell,restaurant,1,0,diego_serena,v8_diego_serena_solo_farewell_01,"Ya, me voy a dar otra vuelta por la plaza.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_diego_serena_solo_idle,idle,restaurant,1,0,diego_serena,v8_diego_serena_solo_idle_01,Hoy hay más gente que la última vez que pasé.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_diego_vallenar_solo_arrival,arrival,restaurant,1,0,diego_vallenar,v8_diego_vallenar_solo_arrival_01,"Hola, ¿hay mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_diego_vallenar_solo_order,order,restaurant,1,0,diego_vallenar,v8_diego_vallenar_solo_order_01,Voy a pedir algo simple.,Order accepted and individual orderId exists,True
+v8_scene_solo_diego_vallenar_solo_wait,waiting_60,restaurant,1,0,diego_vallenar,v8_diego_vallenar_solo_wait_01,¿Falta mucho?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_diego_vallenar_solo_served,served,restaurant,1,0,diego_vallenar,v8_diego_vallenar_solo_served_01,"Estuvo rico, gracias.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_diego_vallenar_solo_farewell,farewell,restaurant,1,0,diego_vallenar,v8_diego_vallenar_solo_farewell_01,"Ya, nos vemos.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_diego_vallenar_solo_idle,idle,restaurant,1,0,diego_vallenar,v8_diego_vallenar_solo_idle_01,Está tranquilo acá.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_erin_solo_arrival,arrival,restaurant,1,0,erin,v8_erin_solo_arrival_01,¿Hay cupo para una persona? Quiero ver cómo funciona el servicio.,CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_erin_solo_order,order,restaurant,1,0,erin,v8_erin_solo_order_01,Voy a probar una opción distinta del menú.,Order accepted and individual orderId exists,True
+v8_scene_solo_erin_solo_wait,waiting_60,restaurant,1,0,erin,v8_erin_solo_wait_01,¿En qué parte del proceso va mi pedido?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_erin_solo_served,served,restaurant,1,0,erin,v8_erin_solo_served_01,"Buena, el resultado valió la espera.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_erin_solo_farewell,farewell,restaurant,1,0,erin,v8_erin_solo_farewell_01,"Ya, después vuelvo a probar otra cosa.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_erin_solo_idle,idle,restaurant,1,0,erin,v8_erin_solo_idle_01,El flujo de gente está interesante hoy.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_jorge_solo_arrival,arrival,restaurant,1,0,jorge,v8_jorge_solo_arrival_01,"¡Holaaa! ¿Hay una mesita para mí, por favor?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_jorge_solo_order,order,restaurant,1,0,jorge,v8_jorge_solo_order_01,"Voy a mirar qué prepararon hoy, qué emoción.",Order accepted and individual orderId exists,True
+v8_scene_solo_jorge_solo_wait,waiting_60,restaurant,1,0,jorge,v8_jorge_solo_wait_01,"Disculpa, ¿sabes cómo va mi platito?","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_jorge_solo_served,served,restaurant,1,0,jorge,v8_jorge_solo_served_01,"Ay, qué delicia. Muchas gracias.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_jorge_solo_farewell,farewell,restaurant,1,0,jorge,v8_jorge_solo_farewell_01,"Bueno, me voy contento. ¡Nos vemos!",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_jorge_solo_idle,idle,restaurant,1,0,jorge,v8_jorge_solo_idle_01,Qué bonito ambiente se siente por aquí.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_juan_solo_arrival,arrival,restaurant,1,0,juan,v8_juan_solo_arrival_01,"Oye, ¿hay mesa para uno? Si no, vuelvo después.",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_juan_solo_order,order,restaurant,1,0,juan,v8_juan_solo_order_01,Antes de pedir quiero ver qué ingredientes tienen.,Order accepted and individual orderId exists,True
+v8_scene_solo_juan_solo_wait,waiting_60,restaurant,1,0,juan,v8_juan_solo_wait_01,¿Cuánto falta aproximadamente? Para organizarme.,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_juan_solo_served,served,restaurant,1,0,juan,v8_juan_solo_served_01,"Está bien preparado, y se nota en la textura.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_juan_solo_farewell,farewell,restaurant,1,0,juan,v8_juan_solo_farewell_01,"Ya, me voy; después te comento otra idea.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_juan_solo_idle,idle,restaurant,1,0,juan,v8_juan_solo_idle_01,"Hay bastante movimiento, ¿cambiaron el horario?","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_mario_solo_arrival,arrival,restaurant,1,0,mario,v8_mario_solo_arrival_01,"Buena, ¿hay espacio para uno nomás? jajaja.",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_mario_solo_order,order,restaurant,1,0,mario,v8_mario_solo_order_01,Voy a pedir algo rico y después veo qué hago.,Order accepted and individual orderId exists,True
+v8_scene_solo_mario_solo_wait,waiting_60,restaurant,1,0,mario,v8_mario_solo_wait_01,"¿Cómo va mi comida? Pregunto nomás, jajaja.","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_mario_solo_served,served,restaurant,1,0,mario,v8_mario_solo_served_01,"Jajaja, estuvo muy bueno al final.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_mario_solo_farewell,farewell,restaurant,1,0,mario,v8_mario_solo_farewell_01,"Dale, me voy. ¡Nos vemos!",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_mario_solo_idle,idle,restaurant,1,0,mario,v8_mario_solo_idle_01,"Parece que hoy se juntó medio pueblo acá, jajaja.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_maty_hermano_solo_arrival,arrival,restaurant,1,0,maty_hermano,v8_maty_hermano_solo_arrival_01,"Oye, ¿hay mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_maty_hermano_solo_order,order,restaurant,1,0,maty_hermano,v8_maty_hermano_solo_order_01,Voy a pedir lo que tengan listo.,Order accepted and individual orderId exists,True
+v8_scene_solo_maty_hermano_solo_wait,waiting_60,restaurant,1,0,maty_hermano,v8_maty_hermano_solo_wait_01,"Oye, ¿cuánto falta?","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_maty_hermano_solo_served,served,restaurant,1,0,maty_hermano,v8_maty_hermano_solo_served_01,"Quedó bueno, gracias.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_maty_hermano_solo_farewell,farewell,restaurant,1,0,maty_hermano,v8_maty_hermano_solo_farewell_01,"Ya, me voy. Cuídate.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_maty_hermano_solo_idle,idle,restaurant,1,0,maty_hermano,v8_maty_hermano_solo_idle_01,¿Están con mucho trabajo hoy?,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_millaray_solo_arrival,arrival,restaurant,1,0,millaray,v8_millaray_solo_arrival_01,"Wena, ¿queda un lugarcito para mí?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_millaray_solo_order,order,restaurant,1,0,millaray,v8_millaray_solo_order_01,"Ya, rey, quiero ver qué hay de rico hoy.",Order accepted and individual orderId exists,True
+v8_scene_solo_millaray_solo_wait,waiting_60,restaurant,1,0,millaray,v8_millaray_solo_wait_01,"Oye, ¿se demora mucho? Ando con hambre.","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_millaray_solo_served,served,restaurant,1,0,millaray,v8_millaray_solo_served_01,"Ooo, qué rico quedó esto, rey.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_millaray_solo_farewell,farewell,restaurant,1,0,millaray,v8_millaray_solo_farewell_01,"Ya, me voy, que estén bien.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_millaray_solo_idle,idle,restaurant,1,0,millaray,v8_millaray_solo_idle_01,"Wena, está lleno de gente hoy.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_nico_solo_arrival,arrival,restaurant,1,0,nico,v8_nico_solo_arrival_01,"Weno, ¿hay mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_nico_solo_order,order,restaurant,1,0,nico,v8_nico_solo_order_01,Voy a elegir algo que no se vea improvisado.,Order accepted and individual orderId exists,True
+v8_scene_solo_nico_solo_wait,waiting_60,restaurant,1,0,nico,v8_nico_solo_wait_01,¿Cuánto falta en realidad?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_nico_solo_served,served,restaurant,1,0,nico,v8_nico_solo_served_01,"Weno, estaba mejor de lo que pensaba.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_nico_solo_farewell,farewell,restaurant,1,0,nico,v8_nico_solo_farewell_01,"Ya, me voy. Después hablamos.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_nico_solo_idle,idle,restaurant,1,0,nico,v8_nico_solo_idle_01,Hoy hay más movimiento del habitual.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_nikol_solo_arrival,arrival,restaurant,1,0,nikol,v8_nikol_solo_arrival_01,"Holaa, ¿hay una mesa para mí?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_nikol_solo_order,order,restaurant,1,0,nikol,v8_nikol_solo_order_01,"Voy a revisar el menú primero, gracias.",Order accepted and individual orderId exists,True
+v8_scene_solo_nikol_solo_wait,waiting_60,restaurant,1,0,nikol,v8_nikol_solo_wait_01,"Oye, ¿sabes si falta mucho?","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_nikol_solo_served,served,restaurant,1,0,nikol,v8_nikol_solo_served_01,"Sii, estaba muy rico. Gracias.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_nikol_solo_farewell,farewell,restaurant,1,0,nikol,v8_nikol_solo_farewell_01,"Ya, me voy. Nos vemos.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_nikol_solo_idle,idle,restaurant,1,0,nikol,v8_nikol_solo_idle_01,¿Hoy van a atender hasta tarde?,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_rafa_solo_arrival,arrival,restaurant,1,0,rafa,v8_rafa_solo_arrival_01,"Dale, ¿hay mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_rafa_solo_order,order,restaurant,1,0,rafa,v8_rafa_solo_order_01,Voy a pedir algo que me deje listo para seguir el día.,Order accepted and individual orderId exists,True
+v8_scene_solo_rafa_solo_wait,waiting_60,restaurant,1,0,rafa,v8_rafa_solo_wait_01,¿Me confirmas cuánto falta?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_rafa_solo_served,served,restaurant,1,0,rafa,v8_rafa_solo_served_01,"Buena, salió bien la comida.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_rafa_solo_farewell,farewell,restaurant,1,0,rafa,v8_rafa_solo_farewell_01,"Dale, me voy. Te aviso si vuelvo.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_rafa_solo_idle,idle,restaurant,1,0,rafa,v8_rafa_solo_idle_01,"Hoy el restaurante tiene harto movimiento, jajaja.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_seba_solo_arrival,arrival,restaurant,1,0,seba,v8_seba_solo_arrival_01,"Olle, ¿hay mesa para uno en esta parte?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_seba_solo_order,order,restaurant,1,0,seba,v8_seba_solo_order_01,Voy a mirar qué receta hay para probar.,Order accepted and individual orderId exists,True
+v8_scene_solo_seba_solo_wait,waiting_60,restaurant,1,0,seba,v8_seba_solo_wait_01,¿Cómo va el pedido? Puedo esperar un rato.,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_seba_solo_served,served,restaurant,1,0,seba,v8_seba_solo_served_01,"Buena, quedó rica la comida, jsjs.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_seba_solo_farewell,farewell,restaurant,1,0,seba,v8_seba_solo_farewell_01,"Dale, me doy una vuelta por la plaza.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_seba_solo_idle,idle,restaurant,1,0,seba,v8_seba_solo_idle_01,"Olle, está movido el restaurante hoy.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_sebas_solo_arrival,arrival,restaurant,1,0,sebas,v8_sebas_solo_arrival_01,"Ey, ¿queda mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_sebas_solo_order,order,restaurant,1,0,sebas,v8_sebas_solo_order_01,"Voy a pedir algo bueno, po.",Order accepted and individual orderId exists,True
+v8_scene_solo_sebas_solo_wait,waiting_60,restaurant,1,0,sebas,v8_sebas_solo_wait_01,"¿Y cuánto se demora eso, wn?","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_sebas_solo_served,served,restaurant,1,0,sebas,v8_sebas_solo_served_01,"Salió rebueno, hermano.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_sebas_solo_farewell,farewell,restaurant,1,0,sebas,v8_sebas_solo_farewell_01,"Ya po, hablamos después.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_sebas_solo_idle,idle,restaurant,1,0,sebas,v8_sebas_solo_idle_01,"Está lleno esto, qué wea, jaja.","Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_tori_solo_arrival,arrival,restaurant,1,0,tori,v8_tori_solo_arrival_01,"Hola, ¿hay mesa libre para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_tori_solo_order,order,restaurant,1,0,tori,v8_tori_solo_order_01,Voy a revisar las opciones del menú.,Order accepted and individual orderId exists,True
+v8_scene_solo_tori_solo_wait,waiting_60,restaurant,1,0,tori,v8_tori_solo_wait_01,¿Falta mucho para que esté listo?,"CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_tori_solo_served,served,restaurant,1,0,tori,v8_tori_solo_served_01,"Está bien preparado, gracias.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_tori_solo_farewell,farewell,restaurant,1,0,tori,v8_tori_solo_farewell_01,"Ya, nos vemos.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_tori_solo_idle,idle,restaurant,1,0,tori,v8_tori_solo_idle_01,Hoy parece haber más clientes.,"Customer seated or waiting, cooldown available; no open modal",True
+v8_scene_solo_zack_solo_arrival,arrival,restaurant,1,0,zack,v8_zack_solo_arrival_01,"Amigo, ¿tendrás una mesa para uno?",CustomerController.Arrival with partyId empty and no queued NPC dialogue,True
+v8_scene_solo_zack_solo_order,order,restaurant,1,0,zack,v8_zack_solo_order_01,"Ando buscando algo bueno para almorzar, po.",Order accepted and individual orderId exists,True
+v8_scene_solo_zack_solo_wait,waiting_60,restaurant,1,0,zack,v8_zack_solo_wait_01,"Amigo, ¿cómo va mi pedido?","CustomerOrderDialoguePresenter threshold <=0.6; pending order, not served or leaving",True
+v8_scene_solo_zack_solo_served,served,restaurant,1,0,zack,v8_zack_solo_served_01,"Oye, amigo, quedó muy bueno.",Order actually delivered successfully; never awards rewards via speech,True
+v8_scene_solo_zack_solo_farewell,farewell,restaurant,1,0,zack,v8_zack_solo_farewell_01,"Ya po, me voy. Nos vemos, amigo.",Customer leaving/interaction closed; no confirmed death or personal relationship,True
+v8_scene_solo_zack_solo_idle,idle,restaurant,1,0,zack,v8_zack_solo_idle_01,"Oye, anda lleno el local hoy.","Customer seated or waiting, cooldown available; no open modal",True

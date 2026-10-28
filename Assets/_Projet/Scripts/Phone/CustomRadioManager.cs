@@ -373,9 +373,6 @@ namespace VillaDelChef.Phone
                 {
                     activeWebRequest = download;
                     download.timeout = 30;
-                    // ccMixter bloquea descargas directas sin Referer de su propio sitio.
-                    if (isRemoteFile && RadioElquiFederatedProviders.IsCcMixterHost(track.sourceUrl))
-                        download.SetRequestHeader("Referer", "https://ccmixter.org/");
                     UnityWebRequestAsyncOperation downloadOperation = download.SendWebRequest();
                     float downloadDeadline = Time.realtimeSinceStartup + 30f;
                     while (!downloadOperation.isDone && Time.realtimeSinceStartup < downloadDeadline)

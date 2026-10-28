@@ -68,7 +68,8 @@ namespace VillaDelChef.Tests
         public IEnumerator LocalMp3_LoadsAdvancesPausesAndSeeks()
         {
             string path = System.Environment.GetEnvironmentVariable("RADIO_ELQUI_QA_MP3");
-            Assert.That(path, Is.Not.Null.And.Not.Empty, "Falta RADIO_ELQUI_QA_MP3");
+            if (string.IsNullOrWhiteSpace(path))
+                Assert.Ignore("RADIO_ELQUI_QA_MP3 no está configurada; el caso local requiere un archivo privado del usuario.");
             radio.PlayUnifiedTrack(new VillaMusicTrack
             {
                 id = "qa-local",
@@ -100,7 +101,8 @@ namespace VillaDelChef.Tests
         public IEnumerator AudiusStream_LoadsAdvancesAndAcceptsSeek()
         {
             string id = System.Environment.GetEnvironmentVariable("RADIO_ELQUI_QA_AUDIUS_ID");
-            Assert.That(id, Is.Not.Null.And.Not.Empty, "Falta RADIO_ELQUI_QA_AUDIUS_ID");
+            if (string.IsNullOrWhiteSpace(id))
+                Assert.Ignore("RADIO_ELQUI_QA_AUDIUS_ID no está configurada; el stream real de Audius es una prueba online opcional.");
             radio.PlayUnifiedTrack(new VillaMusicTrack
             {
                 id = id,

@@ -942,6 +942,18 @@ namespace VillaDelChef.Workers
             carryingDish.transform.localPosition = carrySocket != null ? Vector3.zero : new Vector3(0f, 0.4f, 0f);
             carryingDish.SetMotionState(VillaDelChef.Cooking.FoodMotionState.Carried);
 
+            // El pedido puede caducar mientras el ayudante llega al mostrador. No
+            // transportar un plato que ya no tiene una reserva/cliente valido.
+            if (!IsDeliveryOrderStillValid(targetTable, targetDinerOrder))
+            {
+                if (targetDinerOrder != null) targetDinerOrder.isDeliveryReserved = false;
+                if (!TryPreserveCarriedDish())
+                    yield return StartCoroutine(ReturnDishRoutine());
+                else
+                    FinishTaskAtIdle();
+                yield break;
+            }
+
             // 3. Deliver to Table
             currentState = WorkerState.DeliveringToTable;
             bool reachedTable = false;
@@ -1008,8 +1020,11 @@ namespace VillaDelChef.Workers
                 // Customer despawned, table empty, wrong order, or rejected:
                 // Safely return to counter / wait for counter space
                 if (matchingDinerOrder != null) matchingDinerOrder.isDeliveryReserved = false;
-                Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido al llegar a la mesa. Devolviendo plato al mostrador.");
-                yield return StartCoroutine(ReturnDishRoutine());
+                Debug.LogWarning("[WorkerController] Cliente no disponible o pedido inválido. Liberando reserva y conservando el plato preparado.");
+                if (!TryPreserveCarriedDish())
+                    yield return StartCoroutine(ReturnDishRoutine());
+                else
+                    FinishTaskAtIdle();
                 yield break;
             }
 
@@ -1049,6 +1064,30 @@ namespace VillaDelChef.Workers
             // Return to Idle spot
             currentState = WorkerState.ReturningToIdle;
             yield return StartCoroutine(WalkToRoutine(idleGridPos, null));
+            currentState = WorkerState.Idle;
+            activeTaskRoutine = null;
+        }
+
+        private static bool IsDeliveryOrderStillValid(Table table, Table.DinerOrderInfo order)
+        {
+            if (table == null || order == null || order.customer == null || order.recipe == null) return false;
+            return order.customer.currentState == CustomerState.WaitingForFood;
+        }
+
+        private bool TryPreserveCarriedDish()
+        {
+            if (carryingDish == null || PreservationManager.Instance == null) return false;
+            carryingDish.isReserved = false;
+            bool stored = PreservationManager.Instance.StorePreparedDish(carryingDish, false);
+            if (!stored) return false;
+
+            carryingDish = null;
+            if (animator != null && animator.enabled) animator.SetBool("IsCarrying", false);
+            return true;
+        }
+
+        private void FinishTaskAtIdle()
+        {
             currentState = WorkerState.Idle;
             activeTaskRoutine = null;
         }
@@ -1185,62 +1224,91 @@ namespace VillaDelChef.Workers
 
         private IEnumerator WalkToRoutine(Vector2Int targetGrid, System.Action<bool> onComplete)
         {
-            Vector2Int startGrid = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : Vector2Int.zero;
-            List<Vector2Int> path = GridPathfinding.FindPath(startGrid, targetGrid);
-
-            if (path == null)
+            const int maxReplans = 3;
+            for (int replan = 0; replan <= maxReplans; replan++)
             {
-                Debug.LogWarning($"[WorkerController] No se encontró ruta transitable desde {startGrid} hasta {targetGrid}. Tarea cancelada sin teletransporte.");
-                onComplete?.Invoke(false);
-                yield break;
-            }
-
-            if (path.Count == 0)
-            {
-                // F16: Ya se encuentra en el destino o en la casilla de interacción
-                onComplete?.Invoke(true);
-                yield break;
-            }
-
-            for (int i = 0; i < path.Count; i++)
-            {
-                Vector3 targetWorld = GridManager.Instance.GridToWorld(path[i]);
-                while (Vector3.Distance(transform.position, targetWorld) > 0.05f)
+                if (GridManager.Instance == null)
                 {
-                    Vector3 moveDir = (targetWorld - transform.position).normalized;
-                    float actualSpeed = moveSpeed * VillaDelChef.Managers.FrenzyManager.WorkerSpeedMultiplier;
-                    transform.position = Vector3.MoveTowards(transform.position, targetWorld, actualSpeed * Time.deltaTime);
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
 
+                Vector2Int startGrid = GridManager.Instance.WorldToGrid(transform.position);
+                List<Vector2Int> path = GridPathfinding.FindPath(startGrid, targetGrid);
+                if (path == null)
+                {
+                    Debug.LogWarning($"[WorkerController] No se encontró ruta transitable desde {startGrid} hasta {targetGrid}. Tarea cancelada sin teletransporte.");
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                if (path.Count == 0)
+                {
+                    onComplete?.Invoke(true);
+                    yield break;
+                }
+
+                bool layoutChanged = false;
+                for (int i = 0; i < path.Count; i++)
+                {
+                    Vector2Int step = path[i];
+                    if (!GridManager.Instance.IsWalkable(step.x, step.y))
+                    {
+                        layoutChanged = true;
+                        break;
+                    }
+
+                    Vector3 targetWorld = GridManager.Instance.GridToWorld(step);
+                    while (Vector3.Distance(transform.position, targetWorld) > 0.05f)
+                    {
+                        if (!GridManager.Instance.IsWalkable(step.x, step.y))
+                        {
+                            layoutChanged = true;
+                            break;
+                        }
+
+                        Vector3 moveDir = (targetWorld - transform.position).normalized;
+                        float actualSpeed = moveSpeed * VillaDelChef.Managers.FrenzyManager.WorkerSpeedMultiplier;
+                        transform.position = Vector3.MoveTowards(transform.position, targetWorld, actualSpeed * Time.deltaTime);
+
+                        if (animator != null && animator.enabled)
+                        {
+                            if (characterRenderer != null && characterRenderer.flipX) characterRenderer.flipX = false;
+                            if (moveDir.sqrMagnitude > 0.01f)
+                            {
+                                float ax = Mathf.Abs(moveDir.x);
+                                float ay = Mathf.Abs(moveDir.y);
+                                float dirX = (ax >= ay) ? (moveDir.x > 0 ? 1f : -1f) : 0f;
+                                float dirY = (ax < ay) ? (moveDir.y > 0 ? 1f : -1f) : 0f;
+                                animator.SetFloat("MoveX", dirX);
+                                animator.SetFloat("MoveY", dirY);
+                                animator.SetFloat("Speed", 1f);
+                            }
+                            animator.SetBool("IsCarrying", carryingDish != null);
+                        }
+                        else if (characterRenderer != null && (targetWorld.x - transform.position.x) != 0)
+                        {
+                            characterRenderer.flipX = (targetWorld.x - transform.position.x) < 0;
+                        }
+                        yield return null;
+                    }
+
+                    if (layoutChanged) break;
+                }
+
+                if (!layoutChanged)
+                {
                     if (animator != null && animator.enabled)
                     {
-                        if (characterRenderer != null && characterRenderer.flipX) characterRenderer.flipX = false;
-                        if (moveDir.sqrMagnitude > 0.01f)
-                        {
-                            float ax = Mathf.Abs(moveDir.x);
-                            float ay = Mathf.Abs(moveDir.y);
-                            float dirX = (ax >= ay) ? (moveDir.x > 0 ? 1f : -1f) : 0f;
-                            float dirY = (ax < ay) ? (moveDir.y > 0 ? 1f : -1f) : 0f;
-                            animator.SetFloat("MoveX", dirX);
-                            animator.SetFloat("MoveY", dirY);
-                            animator.SetFloat("Speed", 1f);
-                        }
+                        animator.SetFloat("Speed", 0f);
                         animator.SetBool("IsCarrying", carryingDish != null);
                     }
-                    else if (characterRenderer != null && (targetWorld.x - transform.position.x) != 0)
-                    {
-                        characterRenderer.flipX = (targetWorld.x - transform.position.x) < 0;
-                    }
-                    yield return null;
+                    onComplete?.Invoke(true);
+                    yield break;
                 }
             }
 
-            if (animator != null && animator.enabled)
-            {
-                animator.SetFloat("Speed", 0f);
-                animator.SetBool("IsCarrying", carryingDish != null);
-            }
-
-            onComplete?.Invoke(true);
+            Debug.LogWarning($"[WorkerController] El layout cambió repetidamente durante la ruta a {targetGrid}; tarea cancelada sin atravesar obstáculos.");
+            onComplete?.Invoke(false);
         }
     }
 }

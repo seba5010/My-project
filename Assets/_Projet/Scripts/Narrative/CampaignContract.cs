@@ -58,7 +58,7 @@ namespace VillaDelChef.Narrative
             {
                 foreach (var chapter in chapters)
                 {
-                    if (chapter.IsActive(currentState)) return chapter;
+                    if (IsChapterUnlocked(chapter) && !chapter.IsCompleted) return chapter;
                 }
                 return chapters.Count > 0 ? chapters[0] : null;
             }
@@ -69,7 +69,7 @@ namespace VillaDelChef.Narrative
         /// </summary>
         public List<ChapterContract> UnlockedChapters
         {
-            get { return chapters.FindAll(c => c.IsUnlocked(currentState)); }
+            get { return chapters.FindAll(IsChapterUnlocked); }
         }
 
         /// <summary>
@@ -81,11 +81,30 @@ namespace VillaDelChef.Narrative
             {
                 foreach (var chapter in chapters)
                 {
-                    if (!chapter.IsUnlocked(currentState) && chapter.IsAvailable(currentState))
+                    if (!IsChapterUnlocked(chapter))
                         return chapter;
                 }
                 return null;
             }
+        }
+
+        public bool IsChapterUnlocked(ChapterContract chapter)
+        {
+            if (chapter == null) return false;
+            if (currentState == CampaignState.Completed || currentState == CampaignState.Sandbox) return true;
+
+            int index = chapters.IndexOf(chapter);
+            if (index < 0) return false;
+            if (index == 0) return true;
+
+            ChapterContract prerequisite = chapters[index - 1];
+            return prerequisite != null && prerequisite.IsCompleted;
+        }
+
+        public bool IsChapterUnlocked(string chapterID)
+        {
+            if (string.IsNullOrEmpty(chapterID)) return false;
+            return IsChapterUnlocked(chapters.Find(c => c.chapterID == chapterID));
         }
 
         /// <summary>
@@ -364,18 +383,9 @@ namespace VillaDelChef.Narrative
             /// </summary>
             public bool IsUnlocked(CampaignState state)
             {
-                // Lógica simplificada: capítulos desbloqueados progresivamente
-                int stateOrdinal = (int)state;
-                if (chapterID == "CH01") return stateOrdinal >= 0;
-                if (chapterID == "CH02") return stateOrdinal >= 1;
-                if (chapterID == "CH03") return stateOrdinal >= 2;
-                if (chapterID == "CH04") return stateOrdinal >= 3;
-                if (chapterID == "CH05" || chapterID == "CH06") return stateOrdinal >= 4;
-                if (chapterID == "CH07" || chapterID == "CH08") return stateOrdinal >= 6;
-                if (chapterID == "CH09" || chapterID == "CH10") return stateOrdinal >= 8;
-                if (chapterID == "CH11") return stateOrdinal >= 10;
-                if (chapterID == "CH12") return stateOrdinal >= 11;
-                return false;
+                // Compatibilidad para callers sin contexto de contrato. La progresion
+                // real se resuelve en CampaignContract usando el capitulo predecesor.
+                return chapterID == "CH01" || state == CampaignState.Completed || state == CampaignState.Sandbox;
             }
 
             /// <summary>
@@ -593,7 +603,7 @@ namespace VillaDelChef.Narrative
                 case "VI": return "CH09";
                 case "VII": return "CH10";
                 case "VIII": return "CH11";
-                default: return "CH01";
+                default: return null;
             }
         }
 
@@ -604,9 +614,7 @@ namespace VillaDelChef.Narrative
         public bool IsChapterUnlocked(string chapterId)
         {
             if (activeContract == null) return true;
-            var chapter = activeContract.chapters.Find(c => c.chapterID == chapterId);
-            if (chapter == null) return false;
-            return chapter.IsUnlocked(activeContract.currentState);
+            return activeContract.IsChapterUnlocked(chapterId);
         }
 
         /// <summary>
@@ -617,7 +625,9 @@ namespace VillaDelChef.Narrative
         {
             if (activeContract == null) return;
 
-            string chapterId = GetChapterIdForAct(GetActFromStoryId(storyId));
+            if (!TryGetActFromStoryId(storyId, out string act)) return;
+            string chapterId = GetChapterIdForAct(act);
+            if (string.IsNullOrEmpty(chapterId)) return;
             var chapter = activeContract.chapters.Find(c => c.chapterID == chapterId);
             if (chapter == null) return;
 
@@ -636,26 +646,18 @@ namespace VillaDelChef.Narrative
         /// Extrae el acto (I-VIII) a partir del ID de historia vdc_story_###.
         /// Distribución oficial: 5 historias por acto.
         /// </summary>
-        private static string GetActFromStoryId(string storyId)
+        public static bool TryGetActFromStoryId(string storyId, out string act)
         {
-            if (string.IsNullOrEmpty(storyId)) return "I";
-            int storyNumber = 0;
-            for (int i = 0; i < storyId.Length; i++)
-            {
-                if (char.IsDigit(storyId[i]))
-                {
-                    storyNumber = int.Parse(storyId[i].ToString());
-                    break;
-                }
-            }
-            if (storyNumber >= 1 && storyNumber <= 5) return "I";
-            if (storyNumber >= 6 && storyNumber <= 10) return "II";
-            if (storyNumber >= 11 && storyNumber <= 15) return "III";
-            if (storyNumber >= 16 && storyNumber <= 20) return "IV";
-            if (storyNumber >= 21 && storyNumber <= 25) return "V";
-            if (storyNumber >= 26 && storyNumber <= 30) return "VI";
-            if (storyNumber >= 31 && storyNumber <= 35) return "VII";
-            return "VIII";
+            act = null;
+            const string prefix = "vdc_story_";
+            if (string.IsNullOrWhiteSpace(storyId) || !storyId.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return false;
+
+            string numericPart = storyId.Substring(prefix.Length);
+            if (!int.TryParse(numericPart, out int storyNumber) || storyNumber < 1 || storyNumber > 40) return false;
+
+            string[] acts = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" };
+            act = acts[(storyNumber - 1) / 5];
+            return true;
         }
     }
 }

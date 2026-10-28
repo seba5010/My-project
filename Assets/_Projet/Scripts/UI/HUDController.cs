@@ -34,6 +34,7 @@ namespace VillaDelChef.UI
         public GameObject marketPanel;
 
         private Managers.RestaurantOperatingManager boundOperatingManager;
+        private RestaurantHUDPresentation presentation;
         private bool _operatingManagerBound;
 
         private void Awake()
@@ -168,7 +169,7 @@ namespace VillaDelChef.UI
             TableOrderNotesUI.EnsureInstalled(this);
             QuestHUDTrackerUI.EnsureInstalled(this);
 
-            RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();
+            presentation = GetComponent<RestaurantHUDPresentation>();
             if (presentation == null) presentation = gameObject.AddComponent<RestaurantHUDPresentation>();
             presentation.Configure(this, DayNightClockUI.Instance);
 
@@ -176,6 +177,16 @@ namespace VillaDelChef.UI
             MobileTouchControlsUI.EnsureInstalled(mainCanvas);
 
             NPCConversationDialogueUI.EnsureInstalled(this);
+        }
+
+        /// <summary>
+        /// Recalcula el dock cuando el tracker contextual de misiones aparece o
+        /// desaparece, para no dejar dos accesos simultáneos a Misiones.
+        /// </summary>
+        public void RefreshResponsiveLayout()
+        {
+            if (presentation == null) presentation = GetComponent<RestaurantHUDPresentation>();
+            if (presentation != null) presentation.RefreshLayout();
         }
 
         private void HideLegacyMarketButton()

@@ -6066,4 +6066,118 @@ reconstrucción visual detallada.
 - Tag `audit-ok-2026-10-24` actualizado al nuevo commit.
 - No se incluyeron los cambios concurrentes de `Generated/CharacterSprites` ni los frames sin trackear.
 - No se hizo push.
+### VDC-UAT-CROSS-20261027-W1 | CODEX | RESERVA | 2026-10-27T00:00:00-03:00
+Objetivo: corregir los bloqueantes de la auditoria cruzada R01-R32 comenzando por la ola critica de mensajes, fuentes de verdad, servicio y campana, sin alterar arte protegido ni los cambios concurrentes de Radio Elqui.
+Baseline: rama actual en `bb08a0acac0396021afa482e974d2dbd60b8f2a1`; worktree previo con cambios en `RADIO_ELQUI_V5_INTEGRACION_FINAL.md`, `RadioElquiFederatedTests.cs` y `RadioElquiFederatedProviders.cs`, que se preservan.
+Fuentes: `AGENTS.md`, `DIRECCION_PROYECTO_ACTUAL.md`, `COORDINACION_ACTUAL.md`, `BACKLOG_MAESTRO_ACTIVO.md`, `PROTOCOLO_DIRECCION_BITACORA.md`, ultimas entradas de esta bitacora y auditoria cruzada del propietario con R01-R32.
+Reserva: `Assets/_Projet/Scripts/UI/PhoneMessageUI.cs`; `Assets/_Projet/Scripts/UI/PhoneUIController.cs`; `Assets/_Projet/Scripts/UI/PhoneUIController.Missions.cs`; `Assets/_Projet/Scripts/Narrative/Chapters/Chapter05_MemoriaServicios.cs`; `Assets/_Projet/Scripts/Narrative/Chapters/Chapter09_InventoryIngredientes.cs`; `Assets/_Projet/Scripts/Managers/CustomerManager.cs`; `Assets/_Projet/Scripts/Core/ObjectPoolManager.cs`; `Assets/_Projet/Scripts/Workers/WorkerController.cs`; `Assets/_Projet/Scripts/Managers/PreservationManager.cs`; `Assets/_Projet/Scripts/Narrative/CampaignContract.cs`; `Assets/_Projet/Scripts/Narrative/Chapters/ChaptersInitializer.cs`; nuevos tests focales bajo `Assets/_Projet/Scripts/Core/Editor/`; esta bitacora solo por append.
+Preservar: sprites y `.meta` patrimoniales, escenas, GUID, saves existentes, sistema canonico actual de 5 estrellas hasta decision expresa de direccion, APIs de `RecipeMasteryManager`, `InventoryManager`, `QuestManager`, `CustomRadioManager` y cambios locales previos de Radio Elqui.
+Pruebas previstas: diff/checks estaticos, compilacion runtime/editor, EditMode focal de verdad/lifecycle/campana, regresion vecina y PlayMode cuando el turno Unity disponible lo permita; visual 20:9 y Android se registran `NOT_RUN` si no existe evidencia real o dispositivo.
+Dependencias/bloqueos: R03 requiere decision de producto 3 vs 5 estrellas; se conserva 5 estrellas para no ejecutar una migracion destructiva sin autorizacion. Unity ya esta abierto sobre este clon, por lo que no se iniciara un segundo proceso batch.
+Commit/push: NO AUTORIZADO.
 
+### VDC-UAT-CROSS-20261027-W1 | CODEX | AMPLIACION_DE_RESERVA | 2026-10-27T00:01:00-03:00
+Justificacion: R04 exige que `InventoryManager` sea la unica fuente de verdad y que la normalizacion de IDs viva en el propietario del inventario, no en el capitulo narrativo.
+Reserva adicional: `Assets/_Projet/Scripts/Inventory/InventoryManager.cs`.
+Preservar: formato de `SaveData.inventory`, IDs existentes y eventos `GameEvents.OnInventoryUpdated`.
+
+### VDC-UAT-CROSS-20261027-W1 | CODEX | AMPLIACION_DE_RESERVA_R29 | 2026-10-27T01:27:00-03:00
+Justificacion: el asset estable requerido por R29 existe con longitud cero; el generador actual no puede sobreescribir ese archivo corrupto sin una ruta de reparacion que preserve su `.meta`.
+Reserva adicional: `Assets/_Projet/Scripts/Core/Editor/CreateCampaignContractAsset.cs`; `Assets/_Projet/Resources/CampaignContracts/Default.asset` (contenido serializado, preservando `Default.asset.meta`).
+Prueba prevista: carga real por `Resources.Load<CampaignContract>("CampaignContracts/Default")`, 12 capitulos y GUID meta sin cambios.
+
+### VDC-UAT-CROSS-20261027-W2 | CODEX | RESERVA | 2026-10-27T01:29:00-03:00
+Objetivo: corregir R08, R11, R19 y R30 con cambios pequenos reutilizables despues de la compilacion verde de la ola critica.
+Reserva: `Assets/_Projet/Scripts/Managers/WorldClockManager.cs`; nuevo `Assets/_Projet/Scripts/UI/UIInputFocusGuard.cs`; `Assets/_Projet/Scripts/Characters/PlayerController.cs`; `Assets/_Projet/Scripts/UI/PhoneUIController.cs`; `Assets/_Projet/Scripts/UI/PauseMenuUI.cs`; `Assets/_Projet/Scripts/Phone/CustomRadioManager.cs`; tests focales relacionados bajo `Assets/_Projet/Scripts/Core/Editor/`.
+Preservar: controles tactiles, pausa activa, estado del telefono, compatibilidad de saves legacy de 15 minutos y reproduccion autorizada Audius/local; no se agregan headers para evadir controles de proveedores.
+Pruebas previstas: compilacion Unity, tests estaticos/focales; Play y visual 20:9 solo con evidencia real.
+Commit/push: NO AUTORIZADO.
+
+### VDC-UAT-CROSS-20261027-W1 | CODEX | AMPLIACION_HARNESS | 2026-10-27T01:33:00-03:00
+Justificacion: el Editor permanece abierto y el protocolo impide lanzar otro Unity; se agrega una accion focal al puente local existente para ejecutar el fixture sin cerrar el proceso ajeno.
+Reserva adicional: `Assets/_Projet/Scripts/Core/Editor/VillaChefAuditMcpBridge.cs`.
+Limite: la accion solo orquesta pruebas dentro del Editor y deja evidencia persistente; no cambia gameplay.
+
+### VDC-UAT-CROSS-20261027-W1 | CODEX | CIERRE_OLA_1 | 2026-10-27T03:10:00-03:00
+Estado: ola critica P0 y hallazgos R14/R31 reparados y verificados en PlayMode/EditMode. Sin push.
+Commit/push: NO AUTORIZADO por este agente. Ver nota de integridad al final.
+
+#### 1. Reparaciones incluidas
+- R01: `PhoneUIController.OpenToView(View.Mensajes)` despacha a `ShowMessages()`; primera apertura, cierre y reapertura sin singleton duplicado.
+- R04: `InventoryManager` normaliza aliases (`ing_choclo`/`choclo`) en count/add/remove/consume; `Chapter09_InventoryIngredientes` usa el stock canonico.
+- R05: fallback de clientes sin prefab cubierto con 50 spawns reales, 0 fallos.
+- R06: `WorkerController` valida `GridManager.IsWalkable` en cada paso y replanea hasta 3 veces; prueba directa bloquea una celda de la ruta y verifica replan sin teleport.
+- R07: al vencer la paciencia, el plato no reclamado se conserva en frio, se persiste y se recarga; los platos reservados por trabajador quedan para su validacion.
+- R08: dia de 20 minutos y rollover 23:59 -> 00:00 con persistencia/recarga.
+- R13: CTA de reclamo con altura 48 px y pago unico.
+- R14: con tracker contextual visible, el boton MISIONES del dock se oculta; el tracker es el unico acceso contextual.
+- R29: `CampaignContracts/Default` carga persistente con 12 capitulos e IDs unicos.
+- R31: tracker con contexto de historia/encargo y CTA veraz "Abre MISIONES para reclamar.".
+- R32: IDs de historia y desbloqueo de capitulos cubiertos por tests focales.
+- R11: guard de foco de input cubierto por test focal. R19/R30: cambios de pausa/reloj-telefono revisados y compilados; sin caso runtime dedicado en esta ola.
+
+#### 2. Evidencia real
+- PlayMode P0 extendido: 16/16 PASS, 0 errores de consola. `executedAt=2026-10-27 03:08:05 -03:00`, `Library/P0PlayModeUat/latest/p0_runtime_results.json`.
+- Casos PlayMode: R01, R05, R06, R07, R08, R13, R14, R29, R31 y flujos de reclamo/guardado/recarga.
+- R06 directo: ruta de 8 celdas, celda bloqueada (9,2), completado=True, salto maximo=0.103, entroBloqueada=False.
+- EditMode focal: 23/23 PASS, `2026-10-27T03:07:34.7502397-03:00`, `Logs/crossaudit_wave1_focal_after_fixes.txt`.
+- HUD EditMode: 4/4 PASS, `Logs/hud_editmode_results2.xml`, inicio `2026-10-27 06:04:18Z` (03:04:18 -03).
+- Save real: `C:\Users\seba5\AppData\LocalLow\Seba5010\Villa del Chef\villadelchef_save.json`, mtime `2026-10-27 01:34:32`, anterior a las corridas 02:52-03:08; no fue escrito por esta sesion. Se preserva sin modificarlo.
+
+#### 3. Pendientes y NOT_RUN
+- R03 (3 vs 5 estrellas) sigue bloqueado por decision de producto; se conserva el sistema canonico de 5 estrellas.
+- QA visual real 16:9 y 20:9: `NOT_RUN`; no hay captura/evidencia real de esta sesion. R12 esta verificado logicamente en EditMode/PlayMode, no visualmente.
+- Android fisico: `NOT_RUN`; sin dispositivo/evidencia.
+- Suite completa de 514 tests EditMode: no rerun en esta ola; se ejecutaron focal 23/23 y HUD 4/4.
+- R15-R28 no estan enumerados en un archivo del repo; no se inventaron cambios ni alcance. Quedan fuera de esta ola hasta recibir el detalle completo.
+
+#### 4. Integridad y concurrencia
+- Un proceso concurrente creo el commit `4c8a3cb8` ("actualizaciones de radio en si") a las `2026-10-27 03:09:10 -03:00`, que incluye cambios de Radio Elqui y de esta ola. Este agente no ejecuto `git commit` ni `git push`; no se hizo push.
+- No se revirtio ni se reescribio ese commit para no destruir trabajo concurrente.
+- Los archivos de Radio Elqui (`CustomRadioManager.cs`, `RadioElquiFederatedProviders.cs`, `RadioElquiFederatedTests.cs`, `RADIO_ELQUI_V5_INTEGRACION_FINAL.md`) se preservaron.
+- No se modificaron sprites, escenas ni GUIDs protegidos por esta ola. Esta entrada de cierre queda append-only y sin commit.
+
+
+### VDC-V8-20261027 | CODEX | CIERRE_TECNICO_V8 | 2026-10-27T15:25:00-03:00
+Objetivo: dejar integrado y verificado el paquete V8 "Villa del Chef 7590 Dialogos Conversaciones Vivas" sin alterar los 6.900 dialogos V7, la economia, misiones, mesas, grupos, memoria ni identidades.
+Rama: `fix/qa-integral-gravitas-2026-10-27` en `f43a7c97`; los cambios V8 siguen sin commit ni push. No se revirtieron commits ni cambios concurrentes de QA/Radio Elqui.
+
+#### 1. Alcance implementado
+- Runtime V8 en `Assets/_Projet/Scripts/Narrative/V8/`: banco, coordinador de cola prioritaria, burbuja UI, soporte de identidad/bloqueo y puentes de cliente solo, fiesta y plaza.
+- 23 perfiles reducidos en `Assets/_Projet/Resources/NarrativeV8/Profiles/`; solo se indexan las 690 lineas V8.
+- Hooks minimos en `CustomerController` (Arrival, Order, WaitingSoft por ratio de paciencia <=0.6, Served, Farewell, Idle; prioridad de historia; texto vacio), `CustomerPartyController` (PartySessionId, NotifyMemberSeated) y `PedestrianWalker.Character` de solo lectura.
+- Documento `V8_REVISION_EDITORIAL_Y_CONSENTIMIENTO.md`: revision editorial obligatoria, escenas ficticias y consentimiento previo para personajes basados en personas reales.
+- No se reemplazaron CharacterSO, NPCSO, DialogueManager, CustomerOrderDialoguePresenter ni .meta existentes.
+
+#### 2. Evidencia real
+- EditMode V8: **30/30 PASS**, inicio `2026-10-27T18:40:29Z`, XML `C:\Users\seba5\AppData\Local\Temp\opencode\v8_editmode_results7.xml`.
+- Regresiones fiesta/pedidos/QuestManager/DialogueManager/SaveManager + gate Nico: **99/99 PASS**, inicio `2026-10-27T18:42:15Z`, XML `C:\Users\seba5\AppData\Local\Temp\opencode\v8_regressions5.xml`.
+- PlayMode UAT burbuja/cola: **4/4 PASS**, `2026-10-27T18:41:22Z`, JSON `C:\Users\seba5\AppData\Local\Temp\opencode\v8_playmode_uat.json`; save aislado en `Library/V8Uat/`.
+- Validador `python 05_QA/validar_v8.py`: **OK**, 23 perfiles, 6.900 lineas V7 intactas, +690 V8, 7.590 IDs unicos, 16 plantillas y 186 ejemplos.
+- Compilacion: los runners de Unity compilaron sin errores; no se observaron errores CS en las corridas finales.
+- Gate Nico (nivel 12 + mision aceptada, codigo existente): incluido en los 99/99; XML focal `C:\Users\seba5\AppData\Local\Temp\opencode\v8_nico_gate.xml`.
+
+#### 3. Integridad del guardado
+- La primera corrida PlayMode, antes de aislar el save, escribio el save real y solo cambio `lastSaveTimestampSeconds`; se restauro desde `.bak`, se fijo el contenido y mtime original `2026-10-27 01:34:32`, y se sincronizo `.bak`.
+- Las corridas posteriores usan `SaveManager.SetSaveFilePathForTests` con un save en `Library/V8Uat/`; el save real conserva mtime `2026-10-27 01:34:32`.
+
+#### 4. Pendientes / NOT_RUN
+- R03 (3 vs 5 estrellas): bloqueado por decision de producto; se conserva 5 estrellas.
+- QA visual real 16:9 y 20:9: `NOT_RUN`.
+- APK Android Development en dispositivo: `NOT_RUN`.
+- Suite completa de 514 EditMode: no rerun; se ejecutaron 30/30 V8 y 93/93 regresiones focales.
+- R15-R28 no estan detallados en el repo; no se inventaron cambios.
+- Revision editorial linea por linea y consentimientos: pendientes.
+
+#### 5. Commit / rollback
+- Commit/push: **NO AUTORIZADO / no realizado**.
+- El arbol contiene cambios concurrentes (Cooking, Preservation, DeliveryCounter, SaveData, PhoneCheckout, Radio Elqui y otros); no se deben resetear archivos completos. Un commit V8 debe separar solo los archivos V8 y los hunks V8 de CustomerController/CustomerPartyController/CustomerDialogueEvent/VicunaPedestrianSpawner.
+- Rollback V8 seguro: retirar los archivos nuevos de `Narrative/V8`, `Resources/NarrativeV8`, tests V8, UAT y documentacion V8; revertir manualmente solo los hunks V8 de los hooks, preservando los cambios concurrentes.
+### VDC-V8-20261027-RERUN | CODEX | QA_NO_MOVIL | 2026-10-27T15:54:00-03:00
+Repetición de QA no móvil solicitada por el propietario. No se ejecutó APK Android, dispositivo ni QA visual móvil; quedan para su auditoría.
+- Validador `python 05_QA/validar_v8.py`: OK, 23 perfiles, 6.900 líneas V7 intactas, +690 V8, 7.590 IDs únicos.
+- EditMode V8: **30/30 PASS**, `2026-10-27T18:51:55Z`, XML `C:\Users\seba5\AppData\Local\Temp\opencode\v8_editmode_rerun.xml`.
+- Regresiones fiesta/pedidos/QuestManager/DialogueManager/SaveManager + gate Nico: **99/99 PASS**, `2026-10-27T18:52:42Z`, XML `C:\Users\seba5\AppData\Local\Temp\opencode\v8_regressions_rerun.xml`.
+- PlayMode UAT burbuja/cola: **4/4 PASS**, `2026-10-27T18:53:35Z`, JSON `C:\Users\seba5\AppData\Local\Temp\opencode\v8_playmode_uat_rerun.json`; guardado aislado.
+- Guardado real sin cambios: mtime `2026-10-27 01:34:32`, tamaño `116390`.
+- Sin commit ni push.

@@ -144,6 +144,17 @@ namespace VillaDelChef.Save
         public long storedTimestampSeconds;
     }
 
+    public enum PreparedDishState
+    {
+        Legacy = 0,
+        Fresh = 1,
+        Chilled = 2,
+        Frozen = 3,
+        Thawing = 4,
+        Reheated = 5,
+        Expired = 6
+    }
+
     [Serializable]
     public class StoredPreparedDishEntry
     {
@@ -154,6 +165,10 @@ namespace VillaDelChef.Save
         public bool isFrozen; // true = ultracongelado (freezer), false = refrigerado
         public float heatLevel; // 1.0 = reciÃ©n hecho caliente, 0.0 = frÃ­o
         public long storedTimestampSeconds;
+        public PreparedDishState preservationState;
+        public long stateChangedTimestampSeconds;
+        public long expiresAtTimestampSeconds;
+        public int reheatCount;
     }
 
     [Serializable]

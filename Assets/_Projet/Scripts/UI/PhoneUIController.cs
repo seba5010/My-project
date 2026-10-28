@@ -354,10 +354,11 @@ namespace VillaDelChef.UI
                 if (toastRemaining <= 0f && statusToast != null) statusToast.transform.parent.gameObject.SetActive(false);
             }
 
-            if (!IsBuildModeBlocked && Input.GetKeyDown(KeyCode.P)) TogglePhone();
+            bool textInputFocused = UIInputFocusGuard.IsTextInputFocused;
+            if (!textInputFocused && !IsBuildModeBlocked && Input.GetKeyDown(KeyCode.P)) TogglePhone();
             if (opened && Input.GetKeyDown(KeyCode.Escape))
             {
-                NavigateBack();
+                if (!UIInputFocusGuard.HandleEscapeForTextFocus()) NavigateBack();
             }
 
             // El reloj del mundo avanza un minuto de juego por segundo real. Si la
@@ -773,6 +774,7 @@ namespace VillaDelChef.UI
                 case View.Recetario: ShowRecipeBook(); break;
                 case View.Paquetes: ShowPaquetes(); break;
                 case View.Musica: ShowMusic(); break;
+                case View.Mensajes: ShowMessages(); break;
                 case View.Chat: ShowChat(); break;
                 case View.Perfil: ShowProfile(); break;
                 case View.Carta: ShowDishMenu(); break;
@@ -2699,7 +2701,10 @@ namespace VillaDelChef.UI
                 le.flexibleWidth = le.flexibleHeight = 1;
             }
 
-            messageUI.OnTabSelected();
+            if (messageUI.EnsureInitialized())
+            {
+                messageUI.OnTabSelected();
+            }
         }
 
         private RectTransform AddProgressBar(RectTransform parent, float fillNormalized, Color fillColor, float height = 12f)

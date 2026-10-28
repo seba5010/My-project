@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 
 namespace VillaDelChef.Cooking
@@ -23,6 +25,9 @@ namespace VillaDelChef.Cooking
         public bool isChilled = false;
         public bool isFrozen = false;
         public float heatLevel = 1.0f; // 1.0 = recién hecho humeante, 0.2 = refrigerado, 0.0 = congelado
+        public PreparedDishState preservationState = PreparedDishState.Fresh;
+        public long stateChangedTimestampSeconds;
+        public int reheatCount;
 
         [Header("Visuals & Animation")]
         public SpriteRenderer dishRenderer;
@@ -57,6 +62,7 @@ namespace VillaDelChef.Cooking
             this.recipeData = recipe;
             this.targetCustomer = customer;
             this.targetTable = table;
+            MarkFresh();
 
             if (dishRenderer == null)
             {
@@ -143,6 +149,8 @@ namespace VillaDelChef.Cooking
             isChilled = true;
             isFrozen = false;
             heatLevel = 0.2f;
+            preservationState = PreparedDishState.Chilled;
+            stateChangedTimestampSeconds = UtcNowSeconds();
             if (dishRenderer != null)
             {
                 dishRenderer.color = new Color(0.85f, 0.92f, 1f, 1f); // Tono frío / refrigerado
@@ -155,6 +163,8 @@ namespace VillaDelChef.Cooking
             isChilled = false;
             isFrozen = true;
             heatLevel = 0.0f;
+            preservationState = PreparedDishState.Frozen;
+            stateChangedTimestampSeconds = UtcNowSeconds();
             if (dishRenderer != null)
             {
                 dishRenderer.color = new Color(0.72f, 0.88f, 1.0f, 1f); // Tono escarchado criogénico
@@ -167,6 +177,9 @@ namespace VillaDelChef.Cooking
             isChilled = false;
             isFrozen = false;
             heatLevel = 1.0f;
+            preservationState = PreparedDishState.Reheated;
+            stateChangedTimestampSeconds = UtcNowSeconds();
+            reheatCount++;
             if (dishRenderer != null)
             {
                 dishRenderer.color = Color.white; // Color vibrante restaurado
@@ -189,6 +202,55 @@ namespace VillaDelChef.Cooking
             motionAnimator?.SetupSteam(isHotDish);
             TriggerSpawnBounce(1.3f, 0.35f);
         }
+
+        public void BeginThaw()
+        {
+            isChilled = false;
+            isFrozen = false;
+            heatLevel = 0.05f;
+            preservationState = PreparedDishState.Thawing;
+            stateChangedTimestampSeconds = UtcNowSeconds();
+            motionAnimator?.SetupSteam(false);
+        }
+
+        public void MarkExpired()
+        {
+            preservationState = PreparedDishState.Expired;
+            heatLevel = 0f;
+            isChilled = false;
+            isFrozen = false;
+            motionAnimator?.SetupSteam(false);
+        }
+
+        public bool IsSafeToServe(long nowUtcSeconds = 0)
+        {
+            long now = nowUtcSeconds > 0 ? nowUtcSeconds : UtcNowSeconds();
+            if (stateChangedTimestampSeconds <= 0) stateChangedTimestampSeconds = now;
+            long age = Math.Max(0, now - stateChangedTimestampSeconds);
+            if (preservationState == PreparedDishState.Fresh)
+                return age < Managers.PreservationManager.FreshServingWindowSeconds;
+            if (preservationState == PreparedDishState.Reheated)
+                return reheatCount <= Managers.PreservationManager.MaxReheatCount &&
+                       age < Managers.PreservationManager.ReheatedServingWindowSeconds;
+            return false;
+        }
+
+        public bool CanBeStored(long nowUtcSeconds = 0)
+        {
+            return IsSafeToServe(nowUtcSeconds) && reheatCount < Managers.PreservationManager.MaxReheatCount;
+        }
+
+        private void MarkFresh()
+        {
+            isChilled = false;
+            isFrozen = false;
+            heatLevel = 1f;
+            preservationState = PreparedDishState.Fresh;
+            stateChangedTimestampSeconds = UtcNowSeconds();
+            reheatCount = 0;
+        }
+
+        private static long UtcNowSeconds() => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
 #if UNITY_6000_6_OR_NEWER
         public new string GetEntityId() => gameObject.GetEntityId().ToString();

@@ -226,6 +226,7 @@ namespace VillaDelChef.Cooking
                 if(op.dishRecipe==null)return null;
                 var snapshot=preparedSnapshot;var go=new GameObject("Reheated_"+op.dishRecipe.recipeID);go.transform.position=transform.position+Vector3.up*0.35f;
                 dish=go.AddComponent<DishInstance>();dish.Setup(op.dishRecipe);
+                if(snapshot!=null)dish.reheatCount=snapshot.reheatCount;
                 if(snapshot!=null&&!string.IsNullOrEmpty(snapshot.appliedDressingID)){var dressing=Resources.Load<IngredientSO>("Ingredients/"+snapshot.appliedDressingID);if(dressing!=null)dish.ApplyDressing(dressing);dish.dressingTipBonus=snapshot.dressingTipBonus;}
                 dish.ReheatDish();Core.GameEvents.TriggerDishReheated(op.dishRecipe,snapshot!=null&&snapshot.isFrozen);
             }

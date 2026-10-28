@@ -51,6 +51,7 @@ namespace VillaDelChef.Narrative
 
         [Tooltip("Último día de registro")]
         public int ultimoDiaRegistro = 0;
+        private bool eventsSubscribed;
 
         /// <summary>
         /// Inicializa el capítulo 5.
@@ -69,9 +70,14 @@ namespace VillaDelChef.Narrative
                 ultimoDiaRegistro = save.ultimoDiaRegistro >= 0 ? save.ultimoDiaRegistro : 0;
             }
 
-            // Registrar eventos
-            ChapterGameEvents.OnCustomerServedWithRecipe += OnCustomerServed;
-            ChapterGameEvents.OnRecipeMasteryUpgraded += OnRecipeMasteryUpgraded;
+            RefreshMasteryCountFromCanonical(true);
+
+            if (!eventsSubscribed)
+            {
+                ChapterGameEvents.OnCustomerServedWithRecipe += OnCustomerServed;
+                ChapterGameEvents.OnRecipeMasteryUpgraded += OnRecipeMasteryUpgraded;
+                eventsSubscribed = true;
+            }
 
             Debug.Log("[Chapter05_MemoriaServicios] Capítulo 5 inicializado");
         }
@@ -87,7 +93,7 @@ namespace VillaDelChef.Narrative
 
             totalPlatosServidos++;
 
-            // Verificar si la receta alcanzó maestría 5★
+            // La maestria pertenece exclusivamente a RecipeMasteryManager.
             CheckMaestria5Estrella(recipe);
 
             // Registrar en historial
@@ -103,10 +109,8 @@ namespace VillaDelChef.Narrative
         /// <param name="recipe">Receta a verificar</param>
         private void CheckMaestria5Estrella(VillaDelChef.ScriptableObjects.RecipeSO recipe)
         {
-            // En un proyecto completo, esto se conectaría con RecipeMasteryManager
-            // Por ahora, simulamos el progreso
-            recetasMaestria5Estrellas++;
-            Debug.Log($"[Chapter05_MemoriaServicios] Progreso maestría: {recetasMaestria5Estrellas} recetas 5★");
+            if (recipe == null || string.IsNullOrEmpty(recipe.recipeID)) return;
+            RefreshMasteryCountFromCanonical(false);
         }
 
         /// <summary>
@@ -212,12 +216,30 @@ namespace VillaDelChef.Narrative
         /// <param name="recipeID">ID de la receta</param>
         public void RegisterMaestria5Estrella(string recipeID)
         {
-            if (recetasMaestria5Estrellas < 20) // Límite suave
-            {
-                recetasMaestria5Estrellas++;
-            }
-
+            if (string.IsNullOrEmpty(recipeID)) return;
+            var mastery = RecipeMasteryManager.Instance;
+            if (mastery == null || !mastery.IsRecipeMastered(recipeID)) return;
+            RefreshMasteryCountFromCanonical(false);
             CheckCH05Progress();
+        }
+
+        public void RefreshMasteryCountFromCanonical(bool loadFromSave)
+        {
+            var mastery = RecipeMasteryManager.Instance;
+            if (mastery == null) return;
+            if (loadFromSave) mastery.LoadFromSave();
+
+            int canonicalCount = mastery.GetMasteredRecipesCount();
+            if (recetasMaestria5Estrellas == canonicalCount) return;
+
+            recetasMaestria5Estrellas = canonicalCount;
+            var save = SaveManager.Instance?.CurrentSave;
+            if (save != null)
+            {
+                save.recetasMaestria5Estrellas = canonicalCount;
+                SaveManager.Instance.MarkDirty();
+            }
+            Debug.Log($"[Chapter05_MemoriaServicios] Maestria reconciliada: {canonicalCount} recetas 5★ canonicas.");
         }
 
         /// <summary>
@@ -252,7 +274,8 @@ namespace VillaDelChef.Narrative
         {
             if (newStars >= 5)
             {
-                recetasMaestria5Estrellas++;
+                RefreshMasteryCountFromCanonical(false);
+                CheckCH05Progress();
             }
         }
 
@@ -261,8 +284,12 @@ namespace VillaDelChef.Narrative
         /// </summary>
         private void OnDestroy()
         {
-            ChapterGameEvents.OnCustomerServedWithRecipe -= OnCustomerServed;
-            ChapterGameEvents.OnRecipeMasteryUpgraded -= OnRecipeMasteryUpgraded;
+            if (eventsSubscribed)
+            {
+                ChapterGameEvents.OnCustomerServedWithRecipe -= OnCustomerServed;
+                ChapterGameEvents.OnRecipeMasteryUpgraded -= OnRecipeMasteryUpgraded;
+                eventsSubscribed = false;
+            }
         }
     }
 

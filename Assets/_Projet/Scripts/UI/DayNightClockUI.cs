@@ -8,7 +8,7 @@ namespace VillaDelChef.UI
     /// <summary>
     /// Widget de Reloj de Ciclo de Vida y Día/Noche en la esquina superior derecha del HUD.
     /// Muestra la hora formateada (AM/PM), el ícono del sol/luna, el día de juego y la franja gastronómica.
-    /// Sincronizado exactamente con un ciclo de 15 minutos reales por día.
+    /// Sincronizado exactamente con un ciclo de 20 minutos reales por día.
     /// </summary>
     public class DayNightClockUI : MonoBehaviour
     {

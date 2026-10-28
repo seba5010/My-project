@@ -72,28 +72,40 @@ namespace VillaDelChef.Managers
 
         public void LoadFromSave()
         {
+            LoadFromSaveData(SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null);
+        }
+
+        /// <summary>
+        /// Rehidrata desde una fuente explícita. Filas duplicadas de partidas antiguas
+        /// se colapsan conservadoramente usando el mayor progreso observado; sumarlas
+        /// otorgaría estrellas o recompensas que el jugador no obtuvo realmente.
+        /// </summary>
+        public void LoadFromSaveData(SaveData save)
+        {
             records.Clear();
             processedTransactionTokens.Clear();
 
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            if (save != null && save.recipeMastery != null)
             {
-                var save = SaveManager.Instance.CurrentSave;
-                if (save.recipeMastery != null)
+                foreach (var entry in save.recipeMastery)
                 {
-                    foreach (var entry in save.recipeMastery)
+                    if (entry == null || string.IsNullOrEmpty(entry.recipeID)) continue;
+
+                    int servings = Mathf.Max(0,
+                        entry.successfulServings > 0 ? entry.successfulServings : entry.preparationCount);
+                    if (records.TryGetValue(entry.recipeID, out RecipeMasteryRecord existing))
                     {
-                        if (entry != null && !string.IsNullOrEmpty(entry.recipeID))
-                        {
-                            int servings = entry.successfulServings > 0 ? entry.successfulServings : entry.preparationCount;
-                            int stars = CalculateStarsFromServings(servings);
-                            records[entry.recipeID] = new RecipeMasteryRecord
-                            {
-                                recipeID = entry.recipeID,
-                                successfulServings = servings,
-                                masteryStars = stars
-                            };
-                        }
+                        existing.successfulServings = Mathf.Max(existing.successfulServings, servings);
+                        existing.masteryStars = CalculateStarsFromServings(existing.successfulServings);
+                        continue;
                     }
+
+                    records[entry.recipeID] = new RecipeMasteryRecord
+                    {
+                        recipeID = entry.recipeID,
+                        successfulServings = servings,
+                        masteryStars = CalculateStarsFromServings(servings)
+                    };
                 }
             }
         }
@@ -312,7 +324,7 @@ namespace VillaDelChef.Managers
             VillaDelChef.UI.FloatingTextManager.Instance?.Show(
                 $"⭐ ¡Dominio {starVisual}!\n{rankTitle}",
                 Vector3.up * 1.5f,
-                new Color(1f, 0.88f, 0.2f)
+                new Color(0.38f, 0.20f, 0.06f)
             );
 
             // Re-evaluar recetas dependientes que pudieran haberse desbloqueado por esta maestría

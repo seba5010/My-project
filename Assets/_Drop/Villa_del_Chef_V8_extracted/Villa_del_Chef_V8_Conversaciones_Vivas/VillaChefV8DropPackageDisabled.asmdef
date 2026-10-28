@@ -1,0 +1,16 @@
+{
+  "name": "VillaDelChef.V8.DropPackageDisabled",
+  "rootNamespace": "",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "VDC_V8_DROP_PACKAGE_DISABLED"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

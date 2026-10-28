@@ -1,0 +1,199 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c866a93dc4bf7334bb5b3b10b3fd8d10, type: 3}
+  m_Name: Default
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Narrative.CampaignContract
+  contractID: VDC_Campaign_Default
+  campaignName: Historia de la Villa
+  contractVersion: 1
+  currentState: 0
+  chapters:
+  - chapterID: CH01
+    chapterName: Primeros Pasos en la Villa
+    description: "Bienvenida al restaurante, tutorial b\xE1sico"
+    objectives:
+    - objectiveID: OBJ_01
+      description: Servir primer cliente
+      target: 1
+      current: 0
+    - objectiveID: OBJ_02
+      description: Ganar primeras 50 monedas
+      target: 50
+      current: 0
+    unlockCondition: Tutorial completado
+    reward: "Desbloqueo de cocina b\xE1sica"
+    isMandatory: 1
+  - chapterID: CH02
+    chapterName: Primer Fuego
+    description: Primer plato cocinado desde cero
+    objectives:
+    - objectiveID: OBJ_03
+      description: Cocinar primera receta
+      target: 1
+      current: 0
+    - objectiveID: OBJ_04
+      description: Servir 5 clientes
+      target: 5
+      current: 0
+    unlockCondition: CH01 completado
+    reward: Nueva receta desbloqueada
+    isMandatory: 1
+  - chapterID: CH03
+    chapterName: Ingrediente Faltante
+    description: "Gesti\xF3n de inventario y proveedores"
+    objectives:
+    - objectiveID: OBJ_05
+      description: Comprar ingredientes a 3 proveedores distintos
+      target: 3
+      current: 0
+    - objectiveID: OBJ_06
+      description: Mantener inventario completo
+      target: 1
+      current: 0
+    unlockCondition: CH02 completado
+    reward: Acceso a proveedores adicionales
+    isMandatory: 1
+  - chapterID: CH04
+    chapterName: Helper Friend
+    description: "Contrataci\xF3n y gesti\xF3n de ayudante"
+    objectives:
+    - objectiveID: OBJ_07
+      description: Contratar primer ayudante
+      target: 1
+      current: 0
+    - objectiveID: OBJ_08
+      description: Ayudante sirve 10 pedidos
+      target: 10
+      current: 0
+    unlockCondition: Nivel 3 desbloqueado
+    reward: Ayudante con habilidades especiales
+    isMandatory: 0
+  - chapterID: CH05
+    chapterName: Memoria de Servicios
+    description: Registro y memoria de servicios prestados
+    objectives:
+    - objectiveID: OBJ_09
+      description: Servir 50 platos en total
+      target: 50
+      current: 0
+    - objectiveID: OBJ_10
+      description: "Registrar 5 recetas maestr\xEDa 5\u2605"
+      target: 5
+      current: 0
+    unlockCondition: Nivel 5 desbloqueado
+    reward: Sistema de memoria de recetas
+    isMandatory: 0
+  - chapterID: CH06
+    chapterName: "Modo Frenes\xED"
+    description: "Activaci\xF3n y gesti\xF3n del modo frenes\xED culinario"
+    objectives:
+    - objectiveID: OBJ_11
+      description: "Activar modo frenes\xED"
+      target: 1
+      current: 0
+    - objectiveID: OBJ_12
+      description: "Duraci\xF3n total de frenes\xED: 35 minutos"
+      target: 35
+      current: 0
+    unlockCondition: Nivel 5 desbloqueado
+    reward: Multiplicadores x2 oro y velocidad
+    isMandatory: 0
+  - chapterID: CH07
+    chapterName: Local y Entorno
+    description: "Desarrollo del entorno de Vicu\xF1a"
+    objectives:
+    - objectiveID: OBJ_13
+      description: Construir 5 elementos de entorno
+      target: 5
+      current: 0
+    - objectiveID: OBJ_14
+      description: Colocar mobiliario en plaza
+      target: 10
+      current: 0
+    unlockCondition: Nivel 7 desbloqueado
+    reward: "Nuevas decoraciones y ambientaci\xF3n"
+    isMandatory: 0
+  - chapterID: CH08
+    chapterName: Valle del Elqui
+    description: "Elementos espec\xEDficos del valle"
+    objectives:
+    - objectiveID: OBJ_15
+      description: Recoger ingredientes del valle
+      target: 10
+      current: 0
+    - objectiveID: OBJ_16
+      description: Eventos ambientales activados
+      target: 5
+      current: 0
+    unlockCondition: CH07 completado
+    reward: "Contenido tem\xE1tico del valle"
+    isMandatory: 0
+  - chapterID: CH09
+    chapterName: Fiesta de la Villa
+    description: Eventos sociales y celebraciones
+    objectives:
+    - objectiveID: OBJ_17
+      description: Organizar 1 evento de fiesta
+      target: 1
+      current: 0
+    - objectiveID: OBJ_18
+      description: Clientes satisfechos en evento
+      target: 20
+      current: 0
+    unlockCondition: Nivel 9 desbloqueado
+    reward: Elementos de fiesta y decoraciones
+    isMandatory: 0
+  - chapterID: CH10
+    chapterName: "Maestr\xEDa Culinaria"
+    description: "Sistema de maestr\xEDa y progreso"
+    objectives:
+    - objectiveID: OBJ_19
+      description: "Alcanzar maestr\xEDa 5\u2605 en 10 recetas"
+      target: 10
+      current: 0
+    - objectiveID: OBJ_20
+      description: Desbloquear receta estrella dorada
+      target: 1
+      current: 0
+    unlockCondition: Nivel 10 desbloqueado
+    reward: Recetas exclusivas estrella dorada
+    isMandatory: 0
+  - chapterID: CH11
+    chapterName: "Elecci\xF3n de Crecimiento"
+    description: Ramas de desarrollo del restaurante
+    objectives:
+    - objectiveID: OBJ_21
+      description: "Desbloquear expansi\xF3n de construcci\xF3n"
+      target: 1
+      current: 0
+    - objectiveID: OBJ_22
+      description: Contratar segundo ayudante
+      target: 1
+      current: 0
+    unlockCondition: Nivel 11 desbloqueado
+    reward: Nuevas opciones de crecimiento
+    isMandatory: 0
+  - chapterID: CH12
+    chapterName: Final y Sandbox
+    description: "Estado final de campa\xF1a y modo sandbox"
+    objectives:
+    - objectiveID: OBJ_23
+      description: "Alcanzar nivel m\xE1ximo"
+      target: 50
+      current: 0
+    - objectiveID: OBJ_24
+      description: Activar modo sandbox
+      target: 1
+      current: 0
+    unlockCondition: Nivel 12 desbloqueado
+    reward: Acceso completo modo sandbox
+    isMandatory: 1
