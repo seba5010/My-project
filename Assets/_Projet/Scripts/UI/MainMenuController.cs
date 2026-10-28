@@ -345,7 +345,7 @@ namespace VillaDelChef.UI
             cfmTextGO.transform.SetParent(cfmGO.transform, false);
             Text cfmT = cfmTextGO.AddComponent<Text>();
             cfmT.text = "CONFIRMAR";
-            UIFontHelper.ApplyCozyStyle(cfmT, 18, UIDesignTheme.ColorTextLight, true);
+            UIFontHelper.ApplyCozyStyle(cfmT, 18, UIDesignTheme.ColorTextDark, true);
             cfmT.alignment = TextAnchor.MiddleCenter;
             StretchLabel(cfmT);
             cfmBtn.onClick.AddListener(() =>
@@ -368,7 +368,7 @@ namespace VillaDelChef.UI
             cclTextGO.transform.SetParent(cclGO.transform, false);
             Text cclT = cclTextGO.AddComponent<Text>();
             cclT.text = "CANCELAR";
-            UIFontHelper.ApplyCozyStyle(cclT, 18, UIDesignTheme.ColorTextLight, true);
+            UIFontHelper.ApplyCozyStyle(cclT, 18, UIDesignTheme.ColorTextDark, true);
             cclT.alignment = TextAnchor.MiddleCenter;
             StretchLabel(cclT);
             cclBtn.onClick.AddListener(() => Destroy(modalGO));

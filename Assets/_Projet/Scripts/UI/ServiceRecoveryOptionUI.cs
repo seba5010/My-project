@@ -27,7 +27,7 @@ namespace VillaDelChef.UI
         public Color unavailableColor = new Color(0.45f, 0.4f, 0.35f, 1f);
         public Color selectedColor = new Color(0.31f, 0.55f, 0.23f, 1f); // ColorSuccess
         public Color hoverColor = new Color(0.5f, 0.3f, 0.15f, 1f);
-        public Color textColorAvailable = new Color(1f, 0.97f, 0.93f, 1f); // ColorTextLight
+        public Color textColorAvailable = new Color(0.165f, 0.086f, 0.039f, 1.0f); // ColorTextDark
         public Color textColorUnavailable = new Color(0.7f, 0.65f, 0.6f, 1f);
         public float minButtonHeight = 48f;
 

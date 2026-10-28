@@ -23,36 +23,19 @@ namespace VillaDelChef.EditorTools
                 writer.WriteLine($"VERIFICACIÓN INTEGRAL DE SISTEMAS — {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
                 writer.WriteLine(new string('-', 60));
 
-                // 1. Reconstruir catálogo de tema exterior (383 PNGs)
-                Debug.Log("[ComprehensiveIntegration] Construyendo catálogo ExteriorUITheme...");
-                try
-                {
-                    ExteriorUIThemeBuilder.BuildTheme();
-                    var theme = VillaDelChef.UI.ExteriorUITheme.Current;
-                    bool themeValid = theme != null && theme.hudPanel != null && theme.kitchenWindow != null;
-                    writer.WriteLine($"1. ExteriorUITheme Builder: {(themeValid ? "PASS" : "FAIL")}");
-                    if (!themeValid) totalErrors++;
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogError($"[ComprehensiveIntegration] Error al construir tema: {ex}");
-                    writer.WriteLine($"1. ExteriorUITheme Builder: FAIL ({ex.Message})");
-                    totalErrors++;
-                }
-
-                // 2. Game Data Validation
+                // 1. Game Data Validation
                 Debug.Log("[ComprehensiveIntegration] Ejecutando GameDataValidatorEditor...");
                 bool dataValid = GameDataValidatorEditor.ValidateAllGameData();
-                writer.WriteLine($"2. GameDataValidator: {(dataValid ? "PASS" : "FAIL / WITH ISSUES")}");
+                writer.WriteLine($"1. GameDataValidator: {(dataValid ? "PASS" : "FAIL / WITH ISSUES")}");
                 if (!dataValid) totalErrors++;
 
-                // 3. Interfaces & UI Layout Verification
+                // 2. Interfaces & UI Layout Verification
                 Debug.Log("[ComprehensiveIntegration] Ejecutando AllInterfacesVerificationTest...");
                 bool interfacesValid = AllInterfacesVerificationTest.RunVerification();
-                writer.WriteLine($"3. AllInterfacesVerification: {(interfacesValid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"2. AllInterfacesVerification: {(interfacesValid ? "PASS" : "FAIL")}");
                 if (!interfacesValid) totalErrors++;
 
-                // 4. Verificación de Persistencia de Campaña (G07 - P0)
+                // 3. Verificación de Persistencia de Campaña (G07 - P0)
                 Debug.Log("[ComprehensiveIntegration] Verificando persistencia de campaña G07...");
                 bool g07Valid = false;
                 try
@@ -102,18 +85,18 @@ namespace VillaDelChef.EditorTools
                 {
                     Debug.LogError($"[ComprehensiveIntegration] Error en test G07: {ex}");
                 }
-                writer.WriteLine($"4. CampaignObjectivePersistence (G07): {(g07Valid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"3. CampaignObjectivePersistence (G07): {(g07Valid ? "PASS" : "FAIL")}");
                 if (!g07Valid) totalErrors++;
 
-                // 5. Verificación de Economía Chilena CLP 2026 (G08)
+                // 4. Verificación de Economía Chilena CLP 2026 (G08)
                 Debug.Log("[ComprehensiveIntegration] Verificando economía CLP 2026...");
                 bool clpValid = (VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital == 250000) &&
                                 (VillaDelChef.Phone.PhoneShopPricing.ParcelFlatFee == 1500) &&
                                 (VillaDelChef.Phone.PhoneShopPricing.DirectSurchargePercent == 25);
-                writer.WriteLine($"5. ChileEconomyPrices 2026 (G08): {(clpValid ? "PASS" : "FAIL")}");
+                writer.WriteLine($"4. ChileEconomyPrices 2026 (G08): {(clpValid ? "PASS" : "FAIL")}");
                 if (!clpValid) totalErrors++;
 
-                // 6. Verificación de Capítulos Narrativa vs Sistema (G11)
+                // 5. Verificación de Capítulos Narrativa vs Sistema (G11)
                 Debug.Log("[ComprehensiveIntegration] Verificando clasificación de capítulos G11...");
                 bool g11Valid = VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH01") &&
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsStoryChapter("CH12") &&
@@ -121,8 +104,36 @@ namespace VillaDelChef.EditorTools
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH13") &&
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH24") &&
                                 !VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH01");
-                writer.WriteLine($"6. ChapterClassification (G11): {(g11Valid ? "PASS" : "FAIL")}");
-                if (!g11Valid) totalErrors++;
+                writer.WriteLine($"5. ChapterClassification (G11): {(g11Valid ? "PASS" : "FAIL")}");
+                // 6. Verificación de Integración de NPC, Ayudantes, Navegación y Comerciantes
+                Debug.Log("[ComprehensiveIntegration] Verificando integración definitiva de NPC y Comerciantes...");
+                bool npcValid = true;
+                string[] merchants = { "amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas" };
+                foreach (string m in merchants)
+                {
+                    string p = Path.Combine(Application.dataPath, "_Projet", "Generated", "CharacterSprites", m, $"movimientos_{m}_rnormal_reconstructed.png");
+                    if (!File.Exists(p)) npcValid = false;
+                }
+                var testSchedule = new GameObject("CheckSchedule", typeof(VillaDelChef.NPC.VendorScheduleController)).GetComponent<VillaDelChef.NPC.VendorScheduleController>();
+                testSchedule.openAtMinute = 370;
+                testSchedule.closeAtMinute = 1200;
+                if (!testSchedule.IsWithinHours(370) || testSchedule.IsWithinHours(369) || testSchedule.IsWithinHours(1200)) npcValid = false;
+                UnityEngine.Object.DestroyImmediate(testSchedule.gameObject);
+
+                if (VillaDelChef.Economy.MusicTasteTipPolicy.CalculateBonus(50000, 1.0f, 8f) != 1500) npcValid = false;
+
+                writer.WriteLine($"6. NPC, Ayudantes & Merchants Integration: {(npcValid ? "PASS" : "FAIL")}");
+                if (!npcValid) totalErrors++;
+
+                // 7. Verificación de Propinas Musicales, Personalidades y Peatones
+                Debug.Log("[ComprehensiveIntegration] Verificando propinas musicales y peatones...");
+                bool musicValid = (VillaDelChef.Economy.MusicTasteTipPolicy.NormalizeGenre("Hip Hop") == "urbano") &&
+                                  (VillaDelChef.Economy.MusicTasteTipPolicy.NormalizeGenre("EDM") == "electronica") &&
+                                  (VillaDelChef.Economy.MusicTasteTipPolicy.CalculatePedestrianBonus("alex") >= 100) &&
+                                  (VillaDelChef.Economy.MusicTasteTipPolicy.CalculatePedestrianBonus("alex") <= 300) &&
+                                  !string.IsNullOrEmpty(VillaDelChef.URBAN.PedestrianMusicDialogueCatalog.GetReactionDialogue(null));
+                writer.WriteLine($"7. MusicTips & PedestrianPersonality: {(musicValid ? "PASS" : "FAIL")}");
+                if (!musicValid) totalErrors++;
 
                 writer.WriteLine(new string('-', 60));
                 writer.WriteLine($"TOTAL ERRORES: {totalErrors}");

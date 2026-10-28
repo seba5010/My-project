@@ -27,6 +27,10 @@ namespace VillaDelChef.Core.Editor
         private const int CellSize = 128;
         private const int Columns = 4;
         private const int Rows = 16;
+        private static readonly string[] MerchantIds =
+        {
+            "amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas"
+        };
 
         private static readonly string[] ExpectedClips =
         {
@@ -66,11 +70,25 @@ namespace VillaDelChef.Core.Editor
         [MenuItem("Tools/Villa del Chef/Characters/Reconstruct All Canonical Character Assets", priority = 24)]
         public static void RebuildAndValidate()
         {
-            string[] ids = Directory.GetDirectories(GeneratedRoot)
-                .Select(Path.GetFileName)
-                .Where(id => File.Exists(NormalSheet(id)))
-                .OrderBy(id => id, StringComparer.Ordinal)
-                .ToArray();
+            RebuildAndValidate(null);
+        }
+
+        [MenuItem("Tools/Villa del Chef/Characters/Reconstruct Merchant Character Assets", priority = 25)]
+        public static void RebuildMerchantsAndValidate()
+        {
+            RebuildAndValidate(MerchantIds);
+        }
+
+        private static void RebuildAndValidate(IReadOnlyCollection<string> requestedIds)
+        {
+            bool merchantOnly = requestedIds != null;
+            string[] ids = merchantOnly
+                ? requestedIds.Where(id => File.Exists(NormalSheet(id))).OrderBy(id => id, StringComparer.Ordinal).ToArray()
+                : Directory.GetDirectories(GeneratedRoot)
+                    .Select(Path.GetFileName)
+                    .Where(id => File.Exists(NormalSheet(id)))
+                    .OrderBy(id => id, StringComparer.Ordinal)
+                    .ToArray();
 
             var characters = new List<CharacterSO>();
             var validation = new List<string>
@@ -98,6 +116,14 @@ namespace VillaDelChef.Core.Editor
                     character, id, "Normal", NormalSheet(id), animationDirectory,
                     sprites => character.normalMovementSprites = sprites, validation);
 
+                string namedAlias = NamedNormalSheet(id);
+                if (File.Exists(namedAlias))
+                {
+                    ConfigureCanonicalSheet(namedAlias);
+                    Sprite[] aliasSprites = LoadCanonicalSprites(namedAlias);
+                    ValidateSheetImport(id, "NormalAlias", namedAlias, aliasSprites, validation);
+                }
+
                 string blackSheet = Sheet(id, "rnchef");
                 if (File.Exists(blackSheet))
                 {
@@ -119,14 +145,20 @@ namespace VillaDelChef.Core.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
-            foreach (CharacterSO character in characters)
+            if (!merchantOnly)
             {
-                var strip = new VillaDelChef.EditorTools.CharacterAnimationStripQA(character);
-                strip.WriteAndDispose();
+                foreach (CharacterSO character in characters)
+                {
+                    var strip = new VillaDelChef.EditorTools.CharacterAnimationStripQA(character);
+                    strip.WriteAndDispose();
+                }
             }
 
-            Directory.CreateDirectory(QaRoot);
-            string validationPath = $"{QaRoot}/unity_relink_validation.csv";
+            string qaRoot = merchantOnly
+                ? "Assets/_Projet/Documentation/QA/Characters/Merchants/20261028"
+                : QaRoot;
+            Directory.CreateDirectory(qaRoot);
+            string validationPath = $"{qaRoot}/unity_relink_validation.csv";
             File.WriteAllLines(validationPath, validation);
             bool passed = validation.Skip(1).All(line => line.EndsWith(",PASS", StringComparison.Ordinal));
 
@@ -142,6 +174,25 @@ namespace VillaDelChef.Core.Editor
             }
 
             Debug.Log($"<color=green><b>[CharacterReconstruction] PASS: {characters.Count} personajes reconstruidos y auditados.</b></color>");
+        }
+
+        private static void ValidateSheetImport(
+            string id,
+            string outfit,
+            string sheetPath,
+            Sprite[] sprites,
+            List<string> rows)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(sheetPath) as TextureImporter;
+            bool pass = sprites.Length == 64 &&
+                        importer != null &&
+                        importer.textureType == TextureImporterType.Sprite &&
+                        importer.spriteImportMode == SpriteImportMode.Multiple &&
+                        Mathf.Approximately(importer.spritePixelsPerUnit, 16f) &&
+                        importer.filterMode == FilterMode.Point &&
+                        importer.textureCompression == TextureImporterCompression.Uncompressed &&
+                        !importer.mipmapEnabled;
+            rows.Add(string.Join(",", id, outfit, sheetPath, sprites.Length, 0, 0, pass ? "PASS" : "FAIL"));
         }
 
         private static RuntimeAnimatorController ImportAndBuild(
@@ -268,6 +319,8 @@ namespace VillaDelChef.Core.Editor
         }
 
         private static string NormalSheet(string id) => Sheet(id, "rnormal");
+        private static string NamedNormalSheet(string id) =>
+            $"{GeneratedRoot}/{id}/movimientos_{id}_rnormal_reconstructed.png";
         private static string Sheet(string id, string suffix) =>
             $"{GeneratedRoot}/{id}/movimientos_{suffix}_reconstructed.png";
     }

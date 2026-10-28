@@ -54,15 +54,21 @@ namespace VillaDelChef.UI
                 var btnText = viewTableButton.GetComponentInChildren<Text>();
                 if (btnText != null) 
                 {
-                    UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
+                    btnText.alignment = TextAnchor.MiddleCenter;
+                    var rt = btnText.rectTransform;
+                    rt.anchorMin = Vector2.zero;
+                    rt.anchorMax = Vector2.one;
+                    rt.offsetMin = Vector2.zero;
+                    rt.offsetMax = Vector2.zero;
+                    UIFontHelper.ApplyCozyStyle(btnText, 13, textColorNormal, true);
                     btnText.text = "Ver mesa";
                 }
                 
-                // Accesibilidad: altura mínima 44px
+                // Accesibilidad: altura mínima 36px
                 var layoutElement = viewTableButton.GetComponent<LayoutElement>();
                 if (layoutElement == null) layoutElement = viewTableButton.gameObject.AddComponent<LayoutElement>();
-                layoutElement.minHeight = 44f;
-                layoutElement.preferredHeight = 44f;
+                layoutElement.minHeight = 36f;
+                layoutElement.preferredHeight = 36f;
             }
         }
 
@@ -92,6 +98,7 @@ namespace VillaDelChef.UI
             // Número de mesa
             if (tableNumberText != null)
             {
+                tableNumberText.alignment = TextAnchor.MiddleLeft;
                 tableNumberText.text = $"Mesa {_orderInfo.TableNumber}";
                 UIFontHelper.ApplyCozyStyle(tableNumberText, 16, textColorNormal, true);
             }
@@ -99,6 +106,7 @@ namespace VillaDelChef.UI
             // Nombre del cliente
             if (customerNameText != null)
             {
+                customerNameText.alignment = TextAnchor.MiddleLeft;
                 customerNameText.text = _orderInfo.CustomerName;
                 UIFontHelper.ApplyCozyStyle(customerNameText, 14, textColorNormal, false);
             }
@@ -118,8 +126,9 @@ namespace VillaDelChef.UI
             // Nombre de la receta
             if (recipeNameText != null)
             {
+                recipeNameText.alignment = TextAnchor.MiddleCenter;
                 recipeNameText.text = _orderInfo.RecipeName;
-                UIFontHelper.ApplyCozyStyle(recipeNameText, 15, textColorNormal, true);
+                UIFontHelper.ApplyCozyStyle(recipeNameText, 14, textColorNormal, true);
             }
 
             UpdateStateDisplay();
@@ -133,8 +142,9 @@ namespace VillaDelChef.UI
 
             if (stateText != null)
             {
+                stateText.alignment = TextAnchor.MiddleRight;
                 stateText.text = _orderInfo.StateText;
-                UIFontHelper.ApplyCozyStyle(stateText, 14, textColorNormal, true);
+                UIFontHelper.ApplyCozyStyle(stateText, 13, textColorNormal, true);
             }
 
             // Indicador de color por estado
@@ -150,11 +160,12 @@ namespace VillaDelChef.UI
 
             if (patienceTimeText != null)
             {
+                patienceTimeText.alignment = TextAnchor.MiddleRight;
                 patienceTimeText.text = _orderInfo.PatienceTimeText;
                 
                 // Cambiar color si paciencia crítica (< 30%)
                 Color patienceColor = _orderInfo.PatienceRatio < 0.3f ? textColorWarning : textColorNormal;
-                UIFontHelper.ApplyCozyStyle(patienceTimeText, 14, patienceColor, true);
+                UIFontHelper.ApplyCozyStyle(patienceTimeText, 15, patienceColor, true);
             }
 
             // Barra de paciencia (opcional)
@@ -178,8 +189,9 @@ namespace VillaDelChef.UI
         {
             if (_orderInfo == null || priorityText == null) return;
 
+            priorityText.alignment = TextAnchor.MiddleRight;
             priorityText.text = $"Pri: {_orderInfo.PriorityScore}";
-            UIFontHelper.ApplyCozyStyle(priorityText, 12, new Color(0.4f, 0.3f, 0.2f, 1f), false);
+            UIFontHelper.ApplyCozyStyle(priorityText, 11, new Color(0.4f, 0.3f, 0.2f, 1f), false);
         }
 
         private void OnDestroy()

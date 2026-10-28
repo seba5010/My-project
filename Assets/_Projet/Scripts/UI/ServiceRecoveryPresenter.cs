@@ -344,7 +344,7 @@ namespace VillaDelChef.UI
             if (titleText != null)
             {
                 titleText.text = "Rescate de Pedido";
-                UIFontHelper.ApplyCozyStyle(titleText, titleFontSize, UIDesignTheme.ColorTextLight, true);
+                UIFontHelper.ApplyCozyStyle(titleText, titleFontSize, new Color(0.96f, 0.85f, 0.60f, 1f), true);
             }
 
             if (subtitleText != null)

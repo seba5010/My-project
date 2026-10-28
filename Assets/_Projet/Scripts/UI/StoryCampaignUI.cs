@@ -832,11 +832,11 @@ namespace VillaDelChef.UI
                 rt.sizeDelta = new Vector2(100, 40);
 
                 Image bg = decorGO.AddComponent<Image>();
-                bg.color = UIDesignTheme.ColorWoodBase;
+                bg.color = UIDesignTheme.ColorParchment;
 
                 Text decorText = decorGO.AddComponent<Text>();
                 decorText.text = decorId.Replace("decor_", "").Replace("_", " ").ToUpper();
-                UIFontHelper.ApplyCozyStyle(decorText, 12, UIDesignTheme.ColorTextLight, true);
+                UIFontHelper.ApplyCozyStyle(decorText, 12, UIDesignTheme.ColorTextDark, false);
                 decorText.alignment = TextAnchor.MiddleCenter;
                 decorText.raycastTarget = false;
 

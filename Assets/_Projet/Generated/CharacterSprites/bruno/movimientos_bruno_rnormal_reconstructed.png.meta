@@ -1,0 +1,1894 @@
+fileFormatVersion: 2
+guid: 0c788c7fb57b74a41bb76e6053536e98
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3955297696376808530
+    second: movimientos_bruno_rnormal_reconstructed_0
+  - first:
+      213: -2840153640635448720
+    second: movimientos_bruno_rnormal_reconstructed_1
+  - first:
+      213: 3040106315788981639
+    second: movimientos_bruno_rnormal_reconstructed_2
+  - first:
+      213: -8535824388275875373
+    second: movimientos_bruno_rnormal_reconstructed_3
+  - first:
+      213: 3459115561435958168
+    second: movimientos_bruno_rnormal_reconstructed_4
+  - first:
+      213: -9127187871861837930
+    second: movimientos_bruno_rnormal_reconstructed_5
+  - first:
+      213: -6399456478446453373
+    second: movimientos_bruno_rnormal_reconstructed_6
+  - first:
+      213: -6367966195037785463
+    second: movimientos_bruno_rnormal_reconstructed_7
+  - first:
+      213: 5118029006168928752
+    second: movimientos_bruno_rnormal_reconstructed_8
+  - first:
+      213: 6453072762632627525
+    second: movimientos_bruno_rnormal_reconstructed_9
+  - first:
+      213: -1328736975168837972
+    second: movimientos_bruno_rnormal_reconstructed_10
+  - first:
+      213: -5215807909378888121
+    second: movimientos_bruno_rnormal_reconstructed_11
+  - first:
+      213: -2313352426821363838
+    second: movimientos_bruno_rnormal_reconstructed_12
+  - first:
+      213: -8685408107025102880
+    second: movimientos_bruno_rnormal_reconstructed_13
+  - first:
+      213: 4905036455863433485
+    second: movimientos_bruno_rnormal_reconstructed_14
+  - first:
+      213: 5288430977711918670
+    second: movimientos_bruno_rnormal_reconstructed_15
+  - first:
+      213: -7575433190966823759
+    second: movimientos_bruno_rnormal_reconstructed_16
+  - first:
+      213: 8034057490135584090
+    second: movimientos_bruno_rnormal_reconstructed_17
+  - first:
+      213: -8885104195240067851
+    second: movimientos_bruno_rnormal_reconstructed_18
+  - first:
+      213: -8867012732357890504
+    second: movimientos_bruno_rnormal_reconstructed_19
+  - first:
+      213: 1399467293536657314
+    second: movimientos_bruno_rnormal_reconstructed_20
+  - first:
+      213: 7228613366470386379
+    second: movimientos_bruno_rnormal_reconstructed_21
+  - first:
+      213: 8246120406342315096
+    second: movimientos_bruno_rnormal_reconstructed_22
+  - first:
+      213: -5075312514947834563
+    second: movimientos_bruno_rnormal_reconstructed_23
+  - first:
+      213: -2373710829034459262
+    second: movimientos_bruno_rnormal_reconstructed_24
+  - first:
+      213: -7069905987308290239
+    second: movimientos_bruno_rnormal_reconstructed_25
+  - first:
+      213: -5772794447852646706
+    second: movimientos_bruno_rnormal_reconstructed_26
+  - first:
+      213: -2976150475181993252
+    second: movimientos_bruno_rnormal_reconstructed_27
+  - first:
+      213: 5081251950172743235
+    second: movimientos_bruno_rnormal_reconstructed_28
+  - first:
+      213: -8116301151487434893
+    second: movimientos_bruno_rnormal_reconstructed_29
+  - first:
+      213: 2944775418307721616
+    second: movimientos_bruno_rnormal_reconstructed_30
+  - first:
+      213: 9173730840573891707
+    second: movimientos_bruno_rnormal_reconstructed_31
+  - first:
+      213: -8642904426317601751
+    second: movimientos_bruno_rnormal_reconstructed_32
+  - first:
+      213: 6679708518335805425
+    second: movimientos_bruno_rnormal_reconstructed_33
+  - first:
+      213: 3493522780306044069
+    second: movimientos_bruno_rnormal_reconstructed_34
+  - first:
+      213: -7331098128313428201
+    second: movimientos_bruno_rnormal_reconstructed_35
+  - first:
+      213: 6110998138376411111
+    second: movimientos_bruno_rnormal_reconstructed_36
+  - first:
+      213: -5136471727475284874
+    second: movimientos_bruno_rnormal_reconstructed_37
+  - first:
+      213: 266807014169990160
+    second: movimientos_bruno_rnormal_reconstructed_38
+  - first:
+      213: 3788970821832950906
+    second: movimientos_bruno_rnormal_reconstructed_39
+  - first:
+      213: 3191325713176190506
+    second: movimientos_bruno_rnormal_reconstructed_40
+  - first:
+      213: 6846153127131360948
+    second: movimientos_bruno_rnormal_reconstructed_41
+  - first:
+      213: 7164959061673687942
+    second: movimientos_bruno_rnormal_reconstructed_42
+  - first:
+      213: 970202476804861010
+    second: movimientos_bruno_rnormal_reconstructed_43
+  - first:
+      213: -160877528806391356
+    second: movimientos_bruno_rnormal_reconstructed_44
+  - first:
+      213: -6457761665064768676
+    second: movimientos_bruno_rnormal_reconstructed_45
+  - first:
+      213: -4000687070421255824
+    second: movimientos_bruno_rnormal_reconstructed_46
+  - first:
+      213: -7514229994783939301
+    second: movimientos_bruno_rnormal_reconstructed_47
+  - first:
+      213: -7988402523400263412
+    second: movimientos_bruno_rnormal_reconstructed_48
+  - first:
+      213: 637837146098144315
+    second: movimientos_bruno_rnormal_reconstructed_49
+  - first:
+      213: 5841251885884101110
+    second: movimientos_bruno_rnormal_reconstructed_50
+  - first:
+      213: -2601457016935082963
+    second: movimientos_bruno_rnormal_reconstructed_51
+  - first:
+      213: 8302597016493798478
+    second: movimientos_bruno_rnormal_reconstructed_52
+  - first:
+      213: -6384687612868470608
+    second: movimientos_bruno_rnormal_reconstructed_53
+  - first:
+      213: -5384885461335516641
+    second: movimientos_bruno_rnormal_reconstructed_54
+  - first:
+      213: 2361429286298319971
+    second: movimientos_bruno_rnormal_reconstructed_55
+  - first:
+      213: -8194173082899550345
+    second: movimientos_bruno_rnormal_reconstructed_56
+  - first:
+      213: -2103495623778851318
+    second: movimientos_bruno_rnormal_reconstructed_57
+  - first:
+      213: -3242779673588844872
+    second: movimientos_bruno_rnormal_reconstructed_58
+  - first:
+      213: -7895006955267606544
+    second: movimientos_bruno_rnormal_reconstructed_59
+  - first:
+      213: -1860041302270551315
+    second: movimientos_bruno_rnormal_reconstructed_60
+  - first:
+      213: -1356562262243445105
+    second: movimientos_bruno_rnormal_reconstructed_61
+  - first:
+      213: 3042198515464944668
+    second: movimientos_bruno_rnormal_reconstructed_62
+  - first:
+      213: -5925093150420368954
+    second: movimientos_bruno_rnormal_reconstructed_63
+  - first:
+      213: -29183446666820536
+    second: movimientos_bruno_rnormal_reconstructed_64
+  - first:
+      213: 2945516047864184788
+    second: movimientos_bruno_rnormal_reconstructed_65
+  - first:
+      213: -4711916388704190633
+    second: movimientos_bruno_rnormal_reconstructed_66
+  - first:
+      213: 4732808470186765130
+    second: movimientos_bruno_rnormal_reconstructed_67
+  - first:
+      213: 8442517986596651770
+    second: movimientos_bruno_rnormal_reconstructed_68
+  - first:
+      213: -1172693407386160683
+    second: movimientos_bruno_rnormal_reconstructed_69
+  - first:
+      213: 8664643463298782491
+    second: movimientos_bruno_rnormal_reconstructed_70
+  - first:
+      213: 876411755969992776
+    second: movimientos_bruno_rnormal_reconstructed_71
+  - first:
+      213: 6544153047626439417
+    second: movimientos_bruno_rnormal_reconstructed_00
+  - first:
+      213: -677648250333657177
+    second: movimientos_bruno_rnormal_reconstructed_01
+  - first:
+      213: -6525737794139836248
+    second: movimientos_bruno_rnormal_reconstructed_02
+  - first:
+      213: 7586998745441015246
+    second: movimientos_bruno_rnormal_reconstructed_03
+  - first:
+      213: 248644921108340062
+    second: movimientos_bruno_rnormal_reconstructed_04
+  - first:
+      213: 6399891629390760158
+    second: movimientos_bruno_rnormal_reconstructed_05
+  - first:
+      213: -4779240150954977092
+    second: movimientos_bruno_rnormal_reconstructed_06
+  - first:
+      213: -8430078473500121949
+    second: movimientos_bruno_rnormal_reconstructed_07
+  - first:
+      213: 1434122428901135711
+    second: movimientos_bruno_rnormal_reconstructed_08
+  - first:
+      213: 4967869155594403902
+    second: movimientos_bruno_rnormal_reconstructed_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa509f368081da50800000000000000
+      internalID: 6544153047626439417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a78234b1828896f0800000000000000
+      internalID: -677648250333657177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a034f21d0cef65a0800000000000000
+      internalID: -6525737794139836248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5985d492f6a4960800000000000000
+      internalID: 7586998745441015246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d1ed50d3d537300800000000000000
+      internalID: 248644921108340062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed805d2678bf0d850800000000000000
+      internalID: 6399891629390760158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb85b0a776abcadb0800000000000000
+      internalID: -4779240150954977092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4ab56fa48520b80800000000000000
+      internalID: -8430078473500121949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55921330c607e310800000000000000
+      internalID: 1434122428901135711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3003d51daa61f440800000000000000
+      internalID: 4967869155594403902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca66223d2c06f8de0800000000000000
+      internalID: -1328736975168837972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e6cc8475abd97b0800000000000000
+      internalID: -5215807909378888121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2875607793255efd0800000000000000
+      internalID: -2313352426821363838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7887b085b377780800000000000000
+      internalID: -8685408107025102880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09b41a2ba0321440800000000000000
+      internalID: 4905036455863433485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_15
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ec0b574f7446940800000000000000
+      internalID: 5288430977711918670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b4f7b036a7aed690800000000000000
+      internalID: -7575433190966823759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d099498b4be7f60800000000000000
+      internalID: 8034057490135584090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcf16a4fc4c1b480800000000000000
+      internalID: -8885104195240067851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e21fc36ea02f480800000000000000
+      internalID: -8867012732357890504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af970ab618eb6310800000000000000
+      internalID: 1399467293536657314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_21
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2ab17de81315460800000000000000
+      internalID: 7228613366470386379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c222bd1da107270800000000000000
+      internalID: 8246120406342315096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_23
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d9076682ed099b0800000000000000
+      internalID: -5075312514947834563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f27e3d392ee0fd0800000000000000
+      internalID: -2373710829034459262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ff41766f5a2ed90800000000000000
+      internalID: -7069905987308290239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece4566090ae2efa0800000000000000
+      internalID: -5772794447852646706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2daa049e692b6d0800000000000000
+      internalID: -2976150475181993252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346ae402abb348640800000000000000
+      internalID: 5081251950172743235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f5f7fca1b1d5f80800000000000000
+      internalID: -8116301151487434893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_30
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099b88f04a1fdd820800000000000000
+      internalID: 2944775418307721616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_31
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74d3715893af4f70800000000000000
+      internalID: 9173730840573891707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92420b1673c3e0880800000000000000
+      internalID: -8642904426317601751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f77e8eb18713bc50800000000000000
+      internalID: 6679708518335805425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a470ee857c7b7030800000000000000
+      internalID: 3493522780306044069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717d8581815b24a90800000000000000
+      internalID: -7331098128313428201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7dffced60aec450800000000000000
+      internalID: 6110998138376411111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_37
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674aff49d2697b8b0800000000000000
+      internalID: -5136471727475284874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_38
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0145f27d093e3b300800000000000000
+      internalID: 266807014169990160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_39
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a744cab33e0259430800000000000000
+      internalID: 3788970821832950906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2edf68e3ddd94c20800000000000000
+      internalID: 3191325713176190506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be28942ffb620f50800000000000000
+      internalID: 6846153127131360948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68bb6451e4c0f6360800000000000000
+      internalID: 7164959061673687942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c6826230ad67d00800000000000000
+      internalID: 970202476804861010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1072b6db274cdf0800000000000000
+      internalID: -160877528806391356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_45
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5beda5fafb6166a0800000000000000
+      internalID: -6457761665064768676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_46
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 079fa065e44ba78c0800000000000000
+      internalID: -4000687070421255824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_47
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b156150c1a718b790800000000000000
+      internalID: -7514229994783939301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09a4e5ba3e732190800000000000000
+      internalID: -7988402523400263412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b349ab5418d0ad800800000000000000
+      internalID: 637837146098144315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1d3b554ab401150800000000000000
+      internalID: 5841251885884101110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24132f40a4c5ebd0800000000000000
+      internalID: -2601457016935082963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44b4595fffb83370800000000000000
+      internalID: 8302597016493798478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_53
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b8532191780567a0800000000000000
+      internalID: -6384687612868470608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_54
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a5ee8043b0545b0800000000000000
+      internalID: -5384885461335516641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_55
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36cf30cac6b75c020800000000000000
+      internalID: 2361429286298319971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f64b5eef2784e80800000000000000
+      internalID: -8194173082899550345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_57
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06a21effd1eec2e0800000000000000
+      internalID: -2103495623778851318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_58
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b631ee51155ff2d0800000000000000
+      internalID: -3242779673588844872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_59
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f73904f00d4f6290800000000000000
+      internalID: -7895006955267606544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deadb9e5a4ecf26e0800000000000000
+      internalID: -1860041302270551315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_61
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8677435fc58c2de0800000000000000
+      internalID: -1356562262243445105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_62
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c328a7e6f083a20800000000000000
+      internalID: 3042198515464944668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_bruno_rnormal_reconstructed_63
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c108141c27d5cda0800000000000000
+      internalID: -5925093150420368954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_bruno_rnormal_reconstructed_0: -3955297696376808530
+      movimientos_bruno_rnormal_reconstructed_00: 6544153047626439417
+      movimientos_bruno_rnormal_reconstructed_01: -677648250333657177
+      movimientos_bruno_rnormal_reconstructed_02: -6525737794139836248
+      movimientos_bruno_rnormal_reconstructed_03: 7586998745441015246
+      movimientos_bruno_rnormal_reconstructed_04: 248644921108340062
+      movimientos_bruno_rnormal_reconstructed_05: 6399891629390760158
+      movimientos_bruno_rnormal_reconstructed_06: -4779240150954977092
+      movimientos_bruno_rnormal_reconstructed_07: -8430078473500121949
+      movimientos_bruno_rnormal_reconstructed_08: 1434122428901135711
+      movimientos_bruno_rnormal_reconstructed_09: 4967869155594403902
+      movimientos_bruno_rnormal_reconstructed_1: -2840153640635448720
+      movimientos_bruno_rnormal_reconstructed_10: -1328736975168837972
+      movimientos_bruno_rnormal_reconstructed_11: -5215807909378888121
+      movimientos_bruno_rnormal_reconstructed_12: -2313352426821363838
+      movimientos_bruno_rnormal_reconstructed_13: -8685408107025102880
+      movimientos_bruno_rnormal_reconstructed_14: 4905036455863433485
+      movimientos_bruno_rnormal_reconstructed_15: 5288430977711918670
+      movimientos_bruno_rnormal_reconstructed_16: -7575433190966823759
+      movimientos_bruno_rnormal_reconstructed_17: 8034057490135584090
+      movimientos_bruno_rnormal_reconstructed_18: -8885104195240067851
+      movimientos_bruno_rnormal_reconstructed_19: -8867012732357890504
+      movimientos_bruno_rnormal_reconstructed_2: 3040106315788981639
+      movimientos_bruno_rnormal_reconstructed_20: 1399467293536657314
+      movimientos_bruno_rnormal_reconstructed_21: 7228613366470386379
+      movimientos_bruno_rnormal_reconstructed_22: 8246120406342315096
+      movimientos_bruno_rnormal_reconstructed_23: -5075312514947834563
+      movimientos_bruno_rnormal_reconstructed_24: -2373710829034459262
+      movimientos_bruno_rnormal_reconstructed_25: -7069905987308290239
+      movimientos_bruno_rnormal_reconstructed_26: -5772794447852646706
+      movimientos_bruno_rnormal_reconstructed_27: -2976150475181993252
+      movimientos_bruno_rnormal_reconstructed_28: 5081251950172743235
+      movimientos_bruno_rnormal_reconstructed_29: -8116301151487434893
+      movimientos_bruno_rnormal_reconstructed_3: -8535824388275875373
+      movimientos_bruno_rnormal_reconstructed_30: 2944775418307721616
+      movimientos_bruno_rnormal_reconstructed_31: 9173730840573891707
+      movimientos_bruno_rnormal_reconstructed_32: -8642904426317601751
+      movimientos_bruno_rnormal_reconstructed_33: 6679708518335805425
+      movimientos_bruno_rnormal_reconstructed_34: 3493522780306044069
+      movimientos_bruno_rnormal_reconstructed_35: -7331098128313428201
+      movimientos_bruno_rnormal_reconstructed_36: 6110998138376411111
+      movimientos_bruno_rnormal_reconstructed_37: -5136471727475284874
+      movimientos_bruno_rnormal_reconstructed_38: 266807014169990160
+      movimientos_bruno_rnormal_reconstructed_39: 3788970821832950906
+      movimientos_bruno_rnormal_reconstructed_4: 3459115561435958168
+      movimientos_bruno_rnormal_reconstructed_40: 3191325713176190506
+      movimientos_bruno_rnormal_reconstructed_41: 6846153127131360948
+      movimientos_bruno_rnormal_reconstructed_42: 7164959061673687942
+      movimientos_bruno_rnormal_reconstructed_43: 970202476804861010
+      movimientos_bruno_rnormal_reconstructed_44: -160877528806391356
+      movimientos_bruno_rnormal_reconstructed_45: -6457761665064768676
+      movimientos_bruno_rnormal_reconstructed_46: -4000687070421255824
+      movimientos_bruno_rnormal_reconstructed_47: -7514229994783939301
+      movimientos_bruno_rnormal_reconstructed_48: -7988402523400263412
+      movimientos_bruno_rnormal_reconstructed_49: 637837146098144315
+      movimientos_bruno_rnormal_reconstructed_5: -9127187871861837930
+      movimientos_bruno_rnormal_reconstructed_50: 5841251885884101110
+      movimientos_bruno_rnormal_reconstructed_51: -2601457016935082963
+      movimientos_bruno_rnormal_reconstructed_52: 8302597016493798478
+      movimientos_bruno_rnormal_reconstructed_53: -6384687612868470608
+      movimientos_bruno_rnormal_reconstructed_54: -5384885461335516641
+      movimientos_bruno_rnormal_reconstructed_55: 2361429286298319971
+      movimientos_bruno_rnormal_reconstructed_56: -8194173082899550345
+      movimientos_bruno_rnormal_reconstructed_57: -2103495623778851318
+      movimientos_bruno_rnormal_reconstructed_58: -3242779673588844872
+      movimientos_bruno_rnormal_reconstructed_59: -7895006955267606544
+      movimientos_bruno_rnormal_reconstructed_6: -6399456478446453373
+      movimientos_bruno_rnormal_reconstructed_60: -1860041302270551315
+      movimientos_bruno_rnormal_reconstructed_61: -1356562262243445105
+      movimientos_bruno_rnormal_reconstructed_62: 3042198515464944668
+      movimientos_bruno_rnormal_reconstructed_63: -5925093150420368954
+      movimientos_bruno_rnormal_reconstructed_64: -29183446666820536
+      movimientos_bruno_rnormal_reconstructed_65: 2945516047864184788
+      movimientos_bruno_rnormal_reconstructed_66: -4711916388704190633
+      movimientos_bruno_rnormal_reconstructed_67: 4732808470186765130
+      movimientos_bruno_rnormal_reconstructed_68: 8442517986596651770
+      movimientos_bruno_rnormal_reconstructed_69: -1172693407386160683
+      movimientos_bruno_rnormal_reconstructed_7: -6367966195037785463
+      movimientos_bruno_rnormal_reconstructed_70: 8664643463298782491
+      movimientos_bruno_rnormal_reconstructed_71: 876411755969992776
+      movimientos_bruno_rnormal_reconstructed_8: 5118029006168928752
+      movimientos_bruno_rnormal_reconstructed_9: 6453072762632627525
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

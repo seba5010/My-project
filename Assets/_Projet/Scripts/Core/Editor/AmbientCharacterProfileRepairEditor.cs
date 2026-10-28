@@ -258,18 +258,12 @@ namespace VillaDelChef.EditorTools
                 AssetDatabase.CreateAsset(profile, profilePath);
             }
 
-            if (!isNewProfile && profile.frameRects != null && profile.frameRects.Length >= character.normalMovementSprites.Length)
+            if (!isNewProfile && profile.frameRects != null && profile.frameRects.Length >= character.normalMovementSprites.Length
+                && profile.normalizedCanvasWidth == canvasWidth && profile.normalizedCanvasHeight == canvasHeight)
             {
-                bool geometryChanged = profile.normalizedCanvasWidth != canvasWidth || profile.normalizedCanvasHeight != canvasHeight;
-                profile.normalizedCanvasWidth = canvasWidth;
-                profile.normalizedCanvasHeight = canvasHeight;
                 if (profile.baselineY <= 0f)
                 {
                     profile.baselineY = 1f;
-                }
-                if (geometryChanged)
-                {
-                    profile.validationStatus = ProfileValidationStatus.NeedsReview;
                 }
                 profile.ambientEligible = true;
                 EditorUtility.SetDirty(profile);

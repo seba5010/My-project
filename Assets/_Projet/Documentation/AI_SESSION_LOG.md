@@ -6,6 +6,84 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 062 — Centrado, Alineación y Orden Visual Integral de Textos en Toda la Interfaz (HUD, Pizarra de Comandas, Botones y Badges)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"tambien e notado que en la mayoria de los casos el texto no esta centrado u rdenado que se de daña la visual en si"
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Centrado y Calibración Geométrica en el HUD (`RestaurantHUDPresentation.cs`)**:
+   - **Corrección Crítica de Altura de Badges**: La píldora del reloj (`clockRT`) estaba configurada con altura de 44px mientras que `levelPanel` y `moneyPanel` tenían 64px. Esto provocaba que `dayText` ($y=34$, $h=24$, total $58\text{px}$) desbordara por 14px fuera de la cápsula. Se unificó la altura del reloj a 64px, alineando de manera impecable los tres badges del HUD superior.
+   - **Centrado de Textos en Reloj**: `iconText` centrado geométricamente ($x=10, y=8, 24\times 24$ px, `TextAnchor.MiddleCenter`), `timeText` alineado a la izquierda tras el icono ($x=38, y=6$, `TextAnchor.MiddleLeft`), y `dayText` ("Día 1 • Almuerzo") perfectamente centrado de forma horizontal en la fila inferior ($x=8, y=35$, `TextAnchor.MiddleCenter`).
+   - **Centrado y Distribución en Contadores**:
+     - `xpText`: Cambiado de `MiddleLeft` a `TextAnchor.MiddleCenter` centrado simétricamente bajo la barra de experiencia ($x=10, y=45$, ancho $levelWidth-20$).
+     - `reputationCaption` y `reputationText`: Se corrigió la asignación desproporcionada (antes `reputationText` sólo tenía 29px de ancho y se cortaba). Ahora `reputationCaption` ocupa un ancho fijo y limpio de 75px ($x=34$), y `reputationText` cuenta con todo el ancho restante hasta el margen derecho con `TextAnchor.MiddleRight`, evitando cualquier recorte o solape.
+   - **Centrado en Botones del HUD**: En `LayoutButton` y `ApplyOperatingPhase`, se asignaron anclas completas `anchorMin = Vector2.zero`, `anchorMax = Vector2.one`, padding equilibrado `(4, 2)` y `TextAnchor.MiddleCenter`.
+
+2. **Reorganización y Descompresión de la Pizarra de Comandas (`OrderBoardInitializer.cs`, `OrderCardUI.cs`, `OrderBoardUI.cs`)**:
+   - **Eliminación del Estiramiento Vertical Deformado**: `rightVlg` en `OrderCard_Prefab` tenía `childForceExpandHeight = true`, lo que forzaba a Unity a repartir la altura de la tarjeta entre 5 hijos, estirando el punto de estado de 12px a un bloque deforme y aplastando el botón a 20px. Se desactivó el forzado vertical (`childForceExpandHeight = false`, `spacing = 3`).
+   - **Fila de Estado Ordenada**: Se agrupó el indicador circular de 10px y el texto de estado en un `StatusRow` horizontal prolijo de 18px.
+   - **Centrado Total en Botón "Ver mesa"**: Se establecieron anclas `Vector2.zero` a `Vector2.one`, offset cero y `TextAnchor.MiddleCenter` en `btnText`.
+   - **Alineaciones Explícitas en Tarjetas**: `tableNumberText` (`MiddleLeft`), `customerNameText` (`MiddleLeft`), `recipeNameText` (`MiddleCenter`), `stateText` (`MiddleRight`), `patienceTimeText` (`MiddleRight`), `priorityText` (`MiddleRight`).
+   - **Alineaciones en Tarjetas de Ayudante (`WorkerCardUI`)**: Botón "Ver ayudante" con anclas completas y `TextAnchor.MiddleCenter`, nombres y estados alineados a la izquierda.
+
+3. **Optimización Tipográfica y Sombras Inteligentes (`UIFontHelper.cs`)**:
+   - Se implementó detección automática de luminancia en `ApplyCozyStyle` y `ApplyModernStyle`:
+     * Para textos oscuros sobre fondo claro (luminancia < 0.45): Se aplica un sutil halo crema cálido (`new Color(1.0f, 0.96f, 0.88f, 0.65f)`) con distancia `(1f, -1f)` en vez de una sombra negra gruesa, eliminando el efecto de borrón o mancha de tinta y otorgando una nitidez impecable.
+     * Para textos claros sobre fondo oscuro: Se mantiene la sombra tallada profunda de contraste.
+
+4. **Corrección de Textos y Botones Secundarios (`PauseMenuUI.cs`, `NPCConversationDialogueUI.cs`, `MainMenuJuiceController.cs`)**:
+   - Erradicadas las letras blancas en botones claros en `PauseMenuUI` y `NPCConversationDialogueUI`, aplicando `UIDesignTheme.ColorTextDark`.
+   - En `MainMenuJuiceController.cs`, se aplicaron anclas `(0,0)` a `(1,1)`, `TextAnchor.MiddleCenter` y contraste oscuro sobre el botón primario dorado miel con halo luminoso.
+   - En `TableOrderNotesUI.cs`, se añadió `LayoutElement` fijo de 54px para evitar que el contenedor vertical comprima las fichas de comanda.
+
+5. **Verificación Automatizada Completa**:
+   - `ComprehensiveIntegrationRunner.RunAll()` en Unity 6000.6.2f1: **EXIT CODE 0**, 100% PASS, 0 errores.
+   - `PhoneShopAndHUDRefinementEditModeTests`: 100% PASS.
+
+============================================================
+AI SESSION 061 — Eliminación Total de Menús Externos y Refinamiento de la Interfaz Original con Tipografía Oscura Cozy (Sin Letras Blancas)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"dale porque esa interfas pixeleada no me gusto elimina esos png con esas mejoras en si profavor y el zip relacionado y si es posible mejoras las interfas antigua y no coloques letras blancas porfavor"
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Eliminación Total del Paquete de Menús Externos y Archivos Relacionados**:
+   - Eliminado `Assets/_Drop/VillaChef_Menus_Externos_Descarga.zip` y su meta.
+   - Eliminados los 383 assets PNG en `Assets/_Projet/Art/UI/MenusExternos/` y todos sus metas.
+   - Eliminados `Assets/_Projet/Resources/UI/ExteriorUITheme.asset`, `ExteriorUITheme.cs`, `ExteriorUIThemeBuilder.cs`, `VillaChefExteriorUIImporter.cs`, `ExteriorUIMenusEditModeTests.cs` y su documentación asociada.
+   - Eliminado el paso de reconstrucción de tema en `ComprehensiveIntegrationRunner.cs`, reordenando los 5 pasos oficiales de validación de sistemas.
+
+2. **Refinamiento de la Interfaz Original (Sin Letras Blancas - Prohibición Estricta)**:
+   - **HUD del Restaurante (`RestaurantHUDPresentation.cs`)**:
+     - Nivel, XP, Reputación y Reloj cambiados de `ColorTextLight` (blanco deslavado) a `UIDesignTheme.ColorTextDark` (`#2A160A`), bronce tostado (`#59330A`) y verde bosque oscuro (`#2E591F`).
+     - Botones de acción (`PERSONAL`, `MAESTRÍA`, dock y estado del restaurante) actualizados a `ColorTextDark` con micro-sombra cálida de pergamino (`#F2E6D1`).
+   - **Estaciones de Cocina (`CookStationUI.cs`)**:
+     - Botones y acciones cambiados de `ColorTextLight` a `UIDesignTheme.ColorTextDark`.
+   - **Pizarra y Tarjetas de Comandas (`OrderBoardUI.cs`, `OrderCardUI.cs`, `OrderBoardInitializer.cs`)**:
+     - Botones de cierre, 'Ver mesa' y 'Ver ayudante' cambiados de `Color.white` a `UIDesignTheme.ColorTextDark` y `textColorNormal`.
+   - **Notas de Pedido (`TableOrderNotesUI.cs`)**:
+     - Badges de mesa y cabeceras modernizados con fuentes vectoriales (`UIFontHelper.GetCozyFont()`), eliminando texto blanco y adoptando tinta oscura `#331F10` sobre pergamino biselado.
+   - **Modales de Menú y Prólogo (`MainMenuController.cs`, `PrologueVisualController.cs`, `ServiceRecoveryPresenter.cs`, `StoryCampaignUI.cs`)**:
+     - Botones 'Confirmar', 'Cancelar' y etiquetas decorativas convertidos a `ColorTextDark` o tonos dorados cálidos coherentes.
+
+3. **Verificación Automatizada Completa en Unity Batchmode**:
+   - Ejecutado `ComprehensiveIntegrationRunner.RunAll()` en Unity 6000.6.2f1 batchmode con **EXIT CODE 0**.
+   - Resultados de `Reports/IntegrationVerificationReport.txt`:
+     * 1. GameDataValidator: PASS
+     * 2. AllInterfacesVerification: PASS
+     * 3. CampaignObjectivePersistence (G07): PASS
+     * 4. ChileEconomyPrices 2026 (G08): PASS
+     * 5. ChapterClassification (G11): PASS
+     * Total Errores: 0 (PASSED 100% OK).
+
+============================================================
 AI SESSION 060 — Auditoría Integral de Jugabilidad, Economía Chilena CLP 2026 y Menús Externos (Villa del Chef 1.0)
 
 Fecha:

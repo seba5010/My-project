@@ -174,7 +174,7 @@ namespace VillaDelChef.UI
             headerTitleText.raycastTarget = false;
             headerTitleText.text = "📋 COMANDAS";
             headerTitleText.alignment = TextAnchor.MiddleCenter;
-            headerTitleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            headerTitleText.font = UIFontHelper.GetCozyFont();
             headerTitleText.fontSize = 13;
             headerTitleText.fontStyle = FontStyle.Bold;
             headerTitleText.color = new Color(1f, 0.92f, 0.65f);
@@ -325,6 +325,12 @@ namespace VillaDelChef.UI
             RectTransform slipRect = slipGO.GetComponent<RectTransform>();
             slipRect.sizeDelta = new Vector2(208f, 54f);
 
+            var slipLayout = slipGO.AddComponent<LayoutElement>();
+            slipLayout.preferredWidth = 208f;
+            slipLayout.preferredHeight = 54f;
+            slipLayout.minHeight = 54f;
+            slipLayout.flexibleWidth = 1f;
+
             Image slipBg = slipGO.GetComponent<Image>();
             slipBg.raycastTarget = true; // El slip completo es clickeable para enfocar la mesa
             if (paperSlipSprite != null)
@@ -362,8 +368,8 @@ namespace VillaDelChef.UI
             Image badgeImg = tableBadgeGO.GetComponent<Image>();
             badgeImg.raycastTarget = false;
             badgeImg.color = entry.status == OrderSlipStatus.NeedsTaking
-                ? new Color(0.85f, 0.55f, 0.15f, 0.9f) // Dorado cálido si espera toma de comanda
-                : new Color(0.40f, 0.25f, 0.15f, 0.85f); // Madera rústica
+                ? new Color(0.96f, 0.85f, 0.60f, 0.95f) // Dorado pergamino si espera toma de comanda
+                : new Color(0.92f, 0.88f, 0.80f, 0.95f); // Pergamino rústico claro
 
             GameObject badgeTextGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
             badgeTextGO.transform.SetParent(tableBadgeGO.transform, false);
@@ -375,11 +381,11 @@ namespace VillaDelChef.UI
 
             Text btText = badgeTextGO.GetComponent<Text>();
             btText.raycastTarget = false;
-            btText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            btText.font = UIFontHelper.GetCozyFont();
             btText.fontSize = 12;
             btText.fontStyle = FontStyle.Bold;
             btText.alignment = TextAnchor.MiddleCenter;
-            btText.color = Color.white;
+            btText.color = new Color(0.20f, 0.12f, 0.06f);
             btText.text = $"MESA\n#{entry.tableNumber}";
 
             // 2. Icono de Comida
@@ -424,11 +430,11 @@ namespace VillaDelChef.UI
 
             Text tlText = titleLabelGO.GetComponent<Text>();
             tlText.raycastTarget = false;
-            tlText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            tlText.font = UIFontHelper.GetCozyFont();
             tlText.fontSize = 13;
             tlText.fontStyle = FontStyle.Bold;
             tlText.alignment = TextAnchor.MiddleLeft;
-            tlText.color = new Color(0.22f, 0.14f, 0.08f);
+            tlText.color = new Color(0.20f, 0.12f, 0.06f);
             tlText.text = entry.recipe != null ? entry.recipe.recipeName : "Pedido";
 
             GameObject statusLabelGO = new GameObject("StatusLabel", typeof(RectTransform), typeof(Text));
@@ -441,7 +447,7 @@ namespace VillaDelChef.UI
 
             Text slText = statusLabelGO.GetComponent<Text>();
             slText.raycastTarget = false;
-            slText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            slText.font = UIFontHelper.GetModernFont();
             slText.fontSize = 11;
             slText.alignment = TextAnchor.MiddleLeft;
 

@@ -15,10 +15,10 @@ MonoBehaviour:
   npcID: npc_amelia
   npcName: Amelia
   roleTitle: Proveedora de Cocinas & Equipamiento
-  characterReference: {fileID: 0}
+  characterReference: {fileID: 11400000, guid: dcea9ff80778b104a9de93600bca7022, type: 2}
   portrait: {fileID: 21300000, guid: fcb9be81322262a41a63e05501e01b29, type: 3}
   worldSprite: {fileID: 21300000, guid: 323a9a4b31b29e846a0e593444c27579, type: 3}
-  animatorController: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 835af8c729161bd458c49666fe43e96d, type: 2}
   greetingDialogue: "\xA1Hola colega! Te traigo la maquinaria industrial y estaciones de acero para hacer brillar tu cocina."
   vendorData: {fileID: 11400000, guid: 92645d5273d0ca04ba1c0cce2ade39b4, type: 2}
   unlockLevel: 2

@@ -208,7 +208,7 @@ namespace VillaDelChef.UI
                 closeButton.transform.SetAsLastSibling();
                 UIFontHelper.SetupButton(closeButton);
                 var btnText = closeButton.GetComponentInChildren<Text>();
-                if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, Color.white, true);
+                if (btnText != null) UIFontHelper.ApplyCozyStyle(btnText, 16, UIDesignTheme.ColorTextDark, true);
             }
         }
 
@@ -641,14 +641,20 @@ public class WorkerCardUI : MonoBehaviour
             var btnText = viewWorkerButton.GetComponentInChildren<Text>();
             if (btnText != null) 
             {
-                UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
+                btnText.alignment = TextAnchor.MiddleCenter;
+                var rt = btnText.rectTransform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                UIFontHelper.ApplyCozyStyle(btnText, 13, textColorNormal, true);
                 btnText.text = "Ver ayudante";
             }
             
             var layoutElement = viewWorkerButton.GetComponent<LayoutElement>();
             if (layoutElement == null) layoutElement = viewWorkerButton.gameObject.AddComponent<LayoutElement>();
-            layoutElement.minHeight = 44f;
-            layoutElement.preferredHeight = 44f;
+            layoutElement.minHeight = 36f;
+            layoutElement.preferredHeight = 36f;
         }
     }
 
@@ -669,25 +675,28 @@ public class WorkerCardUI : MonoBehaviour
         if (workerNameText != null)
         {
             string policyName = _worker.workerPolicy?.policyName ?? "Equilibrado";
+            workerNameText.alignment = TextAnchor.MiddleLeft;
             workerNameText.text = $"{_worker.workerData?.workerName ?? "Ayudante"} [{policyName}]";
-            UIFontHelper.ApplyCozyStyle(workerNameText, 16, textColorNormal, true);
+            UIFontHelper.ApplyCozyStyle(workerNameText, 15, textColorNormal, true);
         }
 
         // Estado actual
         if (workerStateText != null)
         {
+            workerStateText.alignment = TextAnchor.MiddleLeft;
             workerStateText.text = GetStateText(_worker.currentState);
-            UIFontHelper.ApplyCozyStyle(workerStateText, 14, textColorNormal, false);
+            UIFontHelper.ApplyCozyStyle(workerStateText, 13, textColorNormal, false);
         }
 
         // Razón de bloqueo
         if (blockReasonText != null)
         {
             string reasonText = _worker.GetBlockReasonText();
+            blockReasonText.alignment = TextAnchor.MiddleLeft;
             blockReasonText.text = reasonText;
             
             Color reasonColor = _worker.currentBlockReason == BlockReason.None ? textColorNormal : textColorWarning;
-            UIFontHelper.ApplyCozyStyle(blockReasonText, 13, reasonColor, false);
+            UIFontHelper.ApplyCozyStyle(blockReasonText, 12, reasonColor, false);
         }
 
         // Indicador de color por razón de bloqueo

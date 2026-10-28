@@ -493,12 +493,29 @@ namespace VillaDelChef.UI.MainMenu
                 }
                 txt.fontSize = fontSize;
                 txt.fontStyle = FontStyle.Bold;
-                txt.color = new Color(1.0f, 0.97f, 0.92f); // #FFF8EB
+                txt.alignment = TextAnchor.MiddleCenter;
+                var rt = txt.rectTransform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = new Vector2(8f, 2f);
+                rt.offsetMax = new Vector2(-8f, -2f);
 
-                var shadow = txt.GetComponent<Shadow>();
-                if (shadow == null) shadow = txt.gameObject.AddComponent<Shadow>();
-                shadow.effectColor = new Color(0.14f, 0.07f, 0.03f, 0.90f); // Sombra profunda tallada
-                shadow.effectDistance = new Vector2(1.5f, -1.5f);
+                if (sprite == btnPrimarySprite)
+                {
+                    txt.color = new Color(0.18f, 0.09f, 0.03f); // #2E1708 Marrón oscuro sobre dorado
+                    var shadow = txt.GetComponent<Shadow>();
+                    if (shadow == null) shadow = txt.gameObject.AddComponent<Shadow>();
+                    shadow.effectColor = new Color(1.0f, 0.90f, 0.70f, 0.85f); // Resplandor dorado claro
+                    shadow.effectDistance = new Vector2(1f, -1f);
+                }
+                else
+                {
+                    txt.color = new Color(1.0f, 0.97f, 0.92f); // Crema suave para botones oscuros (nogal/peligro)
+                    var shadow = txt.GetComponent<Shadow>();
+                    if (shadow == null) shadow = txt.gameObject.AddComponent<Shadow>();
+                    shadow.effectColor = new Color(0.14f, 0.07f, 0.03f, 0.90f); // Sombra profunda tallada
+                    shadow.effectDistance = new Vector2(1.5f, -1.5f);
+                }
             }
         }
 

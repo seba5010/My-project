@@ -44,5 +44,9 @@ namespace VillaDelChef.ScriptableObjects
         public string arrivalDialogue;
         public string satisfiedDialogue;
         public string angryDialogue;
+
+        [Header("Gustos musicales (solo ficcion del juego)")]
+        [Tooltip("Generos musicales preferidos por este arquetipo como respaldo de jugabilidad.")]
+        public List<string> preferredMusicGenres = new List<string>();
     }
 }

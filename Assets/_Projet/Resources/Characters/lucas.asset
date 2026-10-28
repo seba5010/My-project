@@ -21,12 +21,76 @@ MonoBehaviour:
   blackChefPreview: {fileID: 0}
   whiteChefPreview: {fileID: 0}
   portrait: {fileID: 21300000, guid: 01d252447feec984fb2d9351afc40312, type: 3}
-  normalMovementSprites: []
-  enableChibiMoldFallback: 1
+  normalMovementSprites:
+  - {fileID: 6660268554678667392, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 700420754253375620, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -318447063816780045, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 166926740029603588, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -5833639309932895482, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -7914753805842658870, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 1231432187729513559, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -4142884541934742323, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -8369732926021676793, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -8996189772498366516, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 287599679648985329, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 3032860653231609120, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 1295635356655983945, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 2360185616781811416, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 8235344103824182443, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -1886516443767199817, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 6657068971400932354, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -1326102790741887645, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -6886062660260306599, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 280695148352529989, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -4097046689594216652, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -3860525225209298313, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -3731488521699769605, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 721286384080084234, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 6037745657212043804, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -7246830571827078830, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 8836973353767687557, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 5361808661072113933, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -4391755414555357524, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -7922052564828584093, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -8807395357827863228, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 3492959037297534313, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 4244694664384022092, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 8909940281116664546, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 656991638971628724, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 1870338480057017025, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -1522735204854374828, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 1183391517606985974, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -2019332509626461957, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 7017936315550621433, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -643458334181874975, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 1295226597117700796, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 5565862218272814946, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 5428444492157019982, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 3404409166374582109, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 5238156678897073492, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -4226209758914151919, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -8417001462973720908, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -5577339552585041979, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 7547796050215829257, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -170394632947971567, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 8283239744968215205, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 5952655221258871315, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 9194376949102264525, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 5896888728653122517, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -6553086026573399859, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 4842537943932527522, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -9194432506341090474, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 6518886236691188479, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 2960045690335871997, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -5617626770665420282, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: -5708740997561259905, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 2895607020331348616, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  - {fileID: 136541002881889074, guid: 424c09fe7b7a670459e0251cd449a6c1, type: 3}
+  enableChibiMoldFallback: 0
   usesCustomLayout: 0
   customActionSequences: []
   extractionProfile: {fileID: 0}
-  normalAnimator: {fileID: 0}
+  normalAnimator: {fileID: 9100000, guid: d34e3f324a25ed8499e69807ced43029, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}
   description: "Quesero y carpintero. Especialista en organizaci\xF3n, orientaci\xF3n y decisiones no irrevocables."
@@ -38,6 +102,7 @@ MonoBehaviour:
   merchantType: 6
   relationshipLevel: 0
   preferredAttitude: 0
+  preferredMusicGenres: []
   relatedQuests:
   - quest_lucas_01
   - quest_lucas_02

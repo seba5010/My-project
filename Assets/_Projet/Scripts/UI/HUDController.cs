@@ -306,7 +306,7 @@ namespace VillaDelChef.UI
                     case Managers.RestaurantOperatingState.Closing: openCloseText.text = "CERRANDO"; break;
                     default: openCloseText.text = "CERRADO"; break;
                 }
-                openCloseText.color = Color.white;
+                openCloseText.color = UIDesignTheme.ColorTextDark;
             }
 
             RestaurantHUDPresentation presentation = GetComponent<RestaurantHUDPresentation>();

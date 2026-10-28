@@ -218,16 +218,20 @@ namespace VillaDelChef.UI
 
             GameObject closeIconGO = new GameObject("Icon");
             closeIconGO.transform.SetParent(closeBtnGO.transform, false);
+            var closeIconRect = closeIconGO.AddComponent<RectTransform>();
+            closeIconRect.anchorMin = Vector2.zero;
+            closeIconRect.anchorMax = Vector2.one;
+            closeIconRect.offsetMin = Vector2.zero;
+            closeIconRect.offsetMax = Vector2.zero;
+
             var closeIconText = closeIconGO.AddComponent<Text>();
             closeIconText.text = "✕";
             closeIconText.font = UIFontHelper.GetCozyFont();
             closeIconText.fontSize = 20;
             closeIconText.fontStyle = FontStyle.Bold;
             closeIconText.alignment = TextAnchor.MiddleCenter;
-            closeIconText.color = Color.white;
-            UIFontHelper.ApplyCozyStyle(closeIconText, 20, Color.white, true);
-            var closeIconRect = closeIconGO.GetComponent<RectTransform>();
-            closeIconRect.sizeDelta = new Vector2(44, 44);
+            closeIconText.color = UIDesignTheme.ColorTextDark;
+            UIFontHelper.ApplyCozyStyle(closeIconText, 20, UIDesignTheme.ColorTextDark, true);
 
             return header;
         }
@@ -430,26 +434,40 @@ namespace VillaDelChef.UI
             recipeText.resizeTextMinSize = 10;
             recipeText.resizeTextMaxSize = 14;
 
-            // Columna derecha: Estado + Timer + Botón
+            // Columna derecha: Estado + Timer + Prioridad + Botón Ver mesa
             GameObject rightCol = new GameObject("RightColumn");
             rightCol.transform.SetParent(cardGO.transform, false);
             var rightRect = rightCol.AddComponent<RectTransform>();
             var rightVlg = rightCol.AddComponent<VerticalLayoutGroup>();
-            rightVlg.childAlignment = TextAnchor.MiddleRight;
+            rightVlg.childAlignment = TextAnchor.UpperRight;
             rightVlg.childControlWidth = true;
             rightVlg.childControlHeight = true;
             rightVlg.childForceExpandWidth = false;
-            rightVlg.childForceExpandHeight = true;
-            rightVlg.spacing = 6;
+            rightVlg.childForceExpandHeight = false;
+            rightVlg.spacing = 3;
             var rightLayout = rightCol.AddComponent<LayoutElement>();
-            rightLayout.minWidth = 140;
-            rightLayout.preferredWidth = 140;
+            rightLayout.minWidth = 130;
+            rightLayout.preferredWidth = 130;
+
+            // Fila de estado: Indicador + Texto
+            GameObject statusRowGO = new GameObject("StatusRow");
+            statusRowGO.transform.SetParent(rightCol.transform, false);
+            var statusRowHlg = statusRowGO.AddComponent<HorizontalLayoutGroup>();
+            statusRowHlg.childAlignment = TextAnchor.MiddleRight;
+            statusRowHlg.childControlWidth = false;
+            statusRowHlg.childControlHeight = false;
+            statusRowHlg.childForceExpandWidth = false;
+            statusRowHlg.childForceExpandHeight = false;
+            statusRowHlg.spacing = 6;
+            var statusRowLayout = statusRowGO.AddComponent<LayoutElement>();
+            statusRowLayout.preferredHeight = 18;
+            statusRowLayout.minHeight = 18;
 
             // Indicador estado (pequeño círculo)
             GameObject stateIndicatorGO = new GameObject("StateColorIndicator");
-            stateIndicatorGO.transform.SetParent(rightCol.transform, false);
+            stateIndicatorGO.transform.SetParent(statusRowGO.transform, false);
             var stateIndRect = stateIndicatorGO.AddComponent<RectTransform>();
-            stateIndRect.sizeDelta = new Vector2(12, 12);
+            stateIndRect.sizeDelta = new Vector2(10, 10);
             var stateIndImage = stateIndicatorGO.AddComponent<Image>();
             stateIndImage.color = UIDesignTheme.ColorSuccess;
             var circleSprite = Resources.Load<Sprite>("UI/Icons/ui_circle_white");
@@ -457,31 +475,37 @@ namespace VillaDelChef.UI
 
             // Estado texto
             GameObject stateGO = new GameObject("StateText");
-            stateGO.transform.SetParent(rightCol.transform, false);
+            stateGO.transform.SetParent(statusRowGO.transform, false);
+            var stateRect = stateGO.AddComponent<RectTransform>();
+            stateRect.sizeDelta = new Vector2(90, 18);
             var stateText = stateGO.AddComponent<Text>();
             stateText.text = "Pendiente";
             stateText.font = UIFontHelper.GetCozyFont();
-            stateText.fontSize = 14;
+            stateText.fontSize = 13;
             stateText.fontStyle = FontStyle.Bold;
             stateText.alignment = TextAnchor.MiddleRight;
             stateText.color = UIDesignTheme.ColorTextDark;
-            UIFontHelper.ApplyCozyStyle(stateText, 14, UIDesignTheme.ColorTextDark, true);
+            UIFontHelper.ApplyCozyStyle(stateText, 13, UIDesignTheme.ColorTextDark, true);
 
             // Timer paciencia
             GameObject timerGO = new GameObject("PatienceTimeText");
             timerGO.transform.SetParent(rightCol.transform, false);
+            var timerRect = timerGO.AddComponent<RectTransform>();
+            timerRect.sizeDelta = new Vector2(110, 20);
             var timerText = timerGO.AddComponent<Text>();
             timerText.text = "02:30";
             timerText.font = UIFontHelper.GetModernFont();
-            timerText.fontSize = 16;
+            timerText.fontSize = 15;
             timerText.fontStyle = FontStyle.Bold;
             timerText.alignment = TextAnchor.MiddleRight;
             timerText.color = UIDesignTheme.ColorWarning;
-            UIFontHelper.ApplyCozyStyle(timerText, 16, UIDesignTheme.ColorWarning, true);
+            UIFontHelper.ApplyCozyStyle(timerText, 15, UIDesignTheme.ColorWarning, true);
 
             // Prioridad (opcional, pequeño)
             GameObject priorityGO = new GameObject("PriorityText");
             priorityGO.transform.SetParent(rightCol.transform, false);
+            var priorityRect = priorityGO.AddComponent<RectTransform>();
+            priorityRect.sizeDelta = new Vector2(110, 14);
             var priorityText = priorityGO.AddComponent<Text>();
             priorityText.text = "Pri: 850";
             priorityText.font = UIFontHelper.GetModernFont();
@@ -494,7 +518,12 @@ namespace VillaDelChef.UI
             GameObject btnGO = new GameObject("ViewTableButton");
             btnGO.transform.SetParent(rightCol.transform, false);
             var btnRect = btnGO.AddComponent<RectTransform>();
-            btnRect.sizeDelta = new Vector2(120, 44);
+            btnRect.sizeDelta = new Vector2(120, 36);
+            var btnLayout = btnGO.AddComponent<LayoutElement>();
+            btnLayout.preferredWidth = 120;
+            btnLayout.preferredHeight = 36;
+            btnLayout.minHeight = 36;
+
             var btnImg = btnGO.AddComponent<Image>();
             btnImg.color = UIDesignTheme.ColorAccentWarm;
             var btnSprite = Resources.Load<Sprite>("UI/Phone/ui_phone_card_9slice");
@@ -505,16 +534,20 @@ namespace VillaDelChef.UI
 
             GameObject btnTextGO = new GameObject("Label");
             btnTextGO.transform.SetParent(btnGO.transform, false);
+            var btnTextRect = btnTextGO.AddComponent<RectTransform>();
+            btnTextRect.anchorMin = Vector2.zero;
+            btnTextRect.anchorMax = Vector2.one;
+            btnTextRect.offsetMin = Vector2.zero;
+            btnTextRect.offsetMax = Vector2.zero;
+
             var btnText = btnTextGO.AddComponent<Text>();
             btnText.text = "Ver mesa";
             btnText.font = UIFontHelper.GetCozyFont();
-            btnText.fontSize = 14;
+            btnText.fontSize = 13;
             btnText.fontStyle = FontStyle.Bold;
             btnText.alignment = TextAnchor.MiddleCenter;
-            btnText.color = Color.white;
-            UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
-            var btnTextRect = btnTextGO.GetComponent<RectTransform>();
-            btnTextRect.sizeDelta = new Vector2(120, 44);
+            btnText.color = UIDesignTheme.ColorTextDark;
+            UIFontHelper.ApplyCozyStyle(btnText, 13, UIDesignTheme.ColorTextDark, true);
 
             // Agregar componente OrderCardUI
             var cardUI = cardGO.AddComponent<OrderCardUI>();

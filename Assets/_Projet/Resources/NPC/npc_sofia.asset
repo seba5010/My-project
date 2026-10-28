@@ -15,10 +15,10 @@ MonoBehaviour:
   npcID: npc_sofia
   npcName: "Sof\xEDa"
   roleTitle: Decoradora & Paisajista
-  characterReference: {fileID: 0}
+  characterReference: {fileID: 11400000, guid: a3c869f9277a54747987e65f8ec7fcba, type: 2}
   portrait: {fileID: 21300000, guid: ca0db3f1680a0a047abc1e8d6b2bd00c, type: 3}
   worldSprite: {fileID: 21300000, guid: c5e10b7af8f1b974f95349567abb5095, type: 3}
-  animatorController: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: d8ac0bd55167b5243bb5d0ddcabb6acf, type: 2}
   greetingDialogue: "\xA1La est\xE9tica lo es todo! Plantas ornamentales, l\xE1mparas y faroles para enamorar a los clientes."
   vendorData: {fileID: 11400000, guid: 36fc7665936685f4b8a6902260d80fe1, type: 2}
   unlockLevel: 3

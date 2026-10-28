@@ -5,6 +5,7 @@ alex,ChefWhite,Assets/_Projet/Generated/CharacterSprites/alex/movimientos_rbchef
 amaro,Normal,Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 amaro,ChefBlack,Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 amaro,ChefWhite,Assets/_Projet/Generated/CharacterSprites/amaro/movimientos_rbchef_reconstructed.png,64,16,64,PASS
+amelia,Normal,Assets/_Projet/Generated/CharacterSprites/amelia/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 andrea,Normal,Assets/_Projet/Generated/CharacterSprites/andrea/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 andrea,ChefBlack,Assets/_Projet/Generated/CharacterSprites/andrea/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 andrea,ChefWhite,Assets/_Projet/Generated/CharacterSprites/andrea/movimientos_rbchef_reconstructed.png,64,16,64,PASS
@@ -20,6 +21,7 @@ belial,ChefWhite,Assets/_Projet/Generated/CharacterSprites/belial/movimientos_rb
 benja_bacaba,Normal,Assets/_Projet/Generated/CharacterSprites/benja_bacaba/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 benja_bacaba,ChefBlack,Assets/_Projet/Generated/CharacterSprites/benja_bacaba/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 benja_bacaba,ChefWhite,Assets/_Projet/Generated/CharacterSprites/benja_bacaba/movimientos_rbchef_reconstructed.png,64,16,64,PASS
+bruno,Normal,Assets/_Projet/Generated/CharacterSprites/bruno/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 camilo,Normal,Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 camilo,ChefBlack,Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 camilo,ChefWhite,Assets/_Projet/Generated/CharacterSprites/camilo/movimientos_rbchef_reconstructed.png,64,16,64,PASS
@@ -44,6 +46,7 @@ diego_vallenar,ChefWhite,Assets/_Projet/Generated/CharacterSprites/diego_vallena
 duvan,Normal,Assets/_Projet/Generated/CharacterSprites/duvan/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 duvan,ChefBlack,Assets/_Projet/Generated/CharacterSprites/duvan/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 duvan,ChefWhite,Assets/_Projet/Generated/CharacterSprites/duvan/movimientos_rbchef_reconstructed.png,64,16,64,PASS
+elena,Normal,Assets/_Projet/Generated/CharacterSprites/elena/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 erin,Normal,Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 erin,ChefBlack,Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 erin,ChefWhite,Assets/_Projet/Generated/CharacterSprites/erin/movimientos_rbchef_reconstructed.png,64,16,64,PASS
@@ -53,6 +56,8 @@ jorge,ChefWhite,Assets/_Projet/Generated/CharacterSprites/jorge/movimientos_rbch
 juan,Normal,Assets/_Projet/Generated/CharacterSprites/juan/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 juan,ChefBlack,Assets/_Projet/Generated/CharacterSprites/juan/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 juan,ChefWhite,Assets/_Projet/Generated/CharacterSprites/juan/movimientos_rbchef_reconstructed.png,64,16,64,PASS
+lucas,Normal,Assets/_Projet/Generated/CharacterSprites/lucas/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+marina,Normal,Assets/_Projet/Generated/CharacterSprites/marina/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 mario,Normal,Assets/_Projet/Generated/CharacterSprites/mario/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 mario,ChefBlack,Assets/_Projet/Generated/CharacterSprites/mario/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 mario,ChefWhite,Assets/_Projet/Generated/CharacterSprites/mario/movimientos_rbchef_reconstructed.png,64,16,64,PASS
@@ -80,6 +85,8 @@ seba,ChefWhite,Assets/_Projet/Generated/CharacterSprites/seba/movimientos_rbchef
 sebas,Normal,Assets/_Projet/Generated/CharacterSprites/sebas/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 sebas,ChefBlack,Assets/_Projet/Generated/CharacterSprites/sebas/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 sebas,ChefWhite,Assets/_Projet/Generated/CharacterSprites/sebas/movimientos_rbchef_reconstructed.png,64,16,64,PASS
+sofia,Normal,Assets/_Projet/Generated/CharacterSprites/sofia/movimientos_rnormal_reconstructed.png,64,16,64,PASS
+tomas,Normal,Assets/_Projet/Generated/CharacterSprites/tomas/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 tori,Normal,Assets/_Projet/Generated/CharacterSprites/tori/movimientos_rnormal_reconstructed.png,64,16,64,PASS
 tori,ChefBlack,Assets/_Projet/Generated/CharacterSprites/tori/movimientos_rnchef_reconstructed.png,64,16,64,PASS
 tori,ChefWhite,Assets/_Projet/Generated/CharacterSprites/tori/movimientos_rbchef_reconstructed.png,64,16,64,PASS
