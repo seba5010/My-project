@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0,5651925">
+  <test-suite type="TestSuite" id="1000" name="Villa del Chef" fullname="Villa del Chef" runstate="Runnable" testcasecount="615" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.565193" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1705" name="Assembly-CSharp-Editor.dll" fullname="D:/escritorio/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="615" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.542800" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28652" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1706" name="VillaDelChef" fullname="VillaDelChef" runstate="Runnable" testcasecount="615" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.535121" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1713" name="EditorTests" fullname="VillaDelChef.EditorTests" runstate="Runnable" testcasecount="361" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.514594" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1291" name="CharacterExtendedAnimationEditModeTests" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.503480" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1294" name="AllExtendedSets_Expose64FramesAnd16FourFrameClips" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSets_Expose64FramesAnd16FourFrameClips" methodname="AllExtendedSets_Expose64FramesAnd16FourFrameClips" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="233638818" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.472924" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1293" name="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" methodname="AllExtendedSheets_HaveCanonicalImportSettingsAnd64Sprites" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1358720817" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.011439" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1292" name="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.Resolver_MapsFourActionsAndDirectionsToCanonicalRows" methodname="Resolver_MapsFourActionsAndDirectionsToCanonicalRows" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="209072557" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.000546" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1295" name="SitAndJumpAreOneShot_EatAndTalkLoop" fullname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests.SitAndJumpAreOneShot_EatAndTalkLoop" methodname="SitAndJumpAreOneShot_EatAndTalkLoop" classname="VillaDelChef.EditorTests.CharacterExtendedAnimationEditModeTests" runstate="Runnable" seed="1062297701" result="Passed" start-time="2026-10-28 18:39:34Z" end-time="2026-10-28 18:39:34Z" duration="0.000956" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+Saving results to: C:/Users/seba5/AppData/LocalLow/Seba5010/Villa del Chef\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

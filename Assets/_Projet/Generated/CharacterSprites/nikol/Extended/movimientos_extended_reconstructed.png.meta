@@ -1,0 +1,2118 @@
+fileFormatVersion: 2
+guid: 5efef5566d75b924bad4e221f7645200
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1411305556317684969
+    second: movimientos_extended_reconstructed_0
+  - first:
+      213: 3893475503641578362
+    second: movimientos_extended_reconstructed_1
+  - first:
+      213: -929760108597857431
+    second: movimientos_extended_reconstructed_2
+  - first:
+      213: 3742940138116876564
+    second: movimientos_extended_reconstructed_3
+  - first:
+      213: -6115210614002606775
+    second: movimientos_extended_reconstructed_4
+  - first:
+      213: 3357264506937014433
+    second: movimientos_extended_reconstructed_5
+  - first:
+      213: -6247441789304382967
+    second: movimientos_extended_reconstructed_6
+  - first:
+      213: -1014134314568800211
+    second: movimientos_extended_reconstructed_7
+  - first:
+      213: -8568130875476141853
+    second: movimientos_extended_reconstructed_8
+  - first:
+      213: 7976506433244238491
+    second: movimientos_extended_reconstructed_9
+  - first:
+      213: 5639401687691783890
+    second: movimientos_extended_reconstructed_10
+  - first:
+      213: 3668742498414604116
+    second: movimientos_extended_reconstructed_11
+  - first:
+      213: -6823335904795193717
+    second: movimientos_extended_reconstructed_12
+  - first:
+      213: 8716587245365941879
+    second: movimientos_extended_reconstructed_13
+  - first:
+      213: 5313531733778442172
+    second: movimientos_extended_reconstructed_14
+  - first:
+      213: -5814653287953135623
+    second: movimientos_extended_reconstructed_15
+  - first:
+      213: -6895193585078598933
+    second: movimientos_extended_reconstructed_16
+  - first:
+      213: -6373993886790004817
+    second: movimientos_extended_reconstructed_17
+  - first:
+      213: 2720134212232748557
+    second: movimientos_extended_reconstructed_18
+  - first:
+      213: 2078005340886451235
+    second: movimientos_extended_reconstructed_19
+  - first:
+      213: 4028038544432265185
+    second: movimientos_extended_reconstructed_20
+  - first:
+      213: 1189549662315502106
+    second: movimientos_extended_reconstructed_21
+  - first:
+      213: -8801448821201078454
+    second: movimientos_extended_reconstructed_22
+  - first:
+      213: 4143780124894500243
+    second: movimientos_extended_reconstructed_23
+  - first:
+      213: 4713192010906111981
+    second: movimientos_extended_reconstructed_24
+  - first:
+      213: -8039190737439266594
+    second: movimientos_extended_reconstructed_25
+  - first:
+      213: -8202741772376055320
+    second: movimientos_extended_reconstructed_26
+  - first:
+      213: 4804204762262363892
+    second: movimientos_extended_reconstructed_27
+  - first:
+      213: 2257231470435920392
+    second: movimientos_extended_reconstructed_28
+  - first:
+      213: 4882717773375918366
+    second: movimientos_extended_reconstructed_29
+  - first:
+      213: -1464275235766524553
+    second: movimientos_extended_reconstructed_30
+  - first:
+      213: -5108013618614989350
+    second: movimientos_extended_reconstructed_31
+  - first:
+      213: -4544034841699221780
+    second: movimientos_extended_reconstructed_32
+  - first:
+      213: -4568119308424632379
+    second: movimientos_extended_reconstructed_33
+  - first:
+      213: 2069732852448167864
+    second: movimientos_extended_reconstructed_34
+  - first:
+      213: 4428026315011777412
+    second: movimientos_extended_reconstructed_35
+  - first:
+      213: -4595388992367724420
+    second: movimientos_extended_reconstructed_36
+  - first:
+      213: 6715844068467248715
+    second: movimientos_extended_reconstructed_37
+  - first:
+      213: -7952666395015358312
+    second: movimientos_extended_reconstructed_38
+  - first:
+      213: 1660626441537687775
+    second: movimientos_extended_reconstructed_39
+  - first:
+      213: 1145597802022130881
+    second: movimientos_extended_reconstructed_40
+  - first:
+      213: 6419178625416698547
+    second: movimientos_extended_reconstructed_41
+  - first:
+      213: 7771364098138997202
+    second: movimientos_extended_reconstructed_42
+  - first:
+      213: 1417289135667714216
+    second: movimientos_extended_reconstructed_43
+  - first:
+      213: -4037095008663339524
+    second: movimientos_extended_reconstructed_44
+  - first:
+      213: -1127567878570537742
+    second: movimientos_extended_reconstructed_45
+  - first:
+      213: 5277597422102348677
+    second: movimientos_extended_reconstructed_46
+  - first:
+      213: 3330301323314381606
+    second: movimientos_extended_reconstructed_47
+  - first:
+      213: 2306090789879084498
+    second: movimientos_extended_reconstructed_48
+  - first:
+      213: -7864206313956600609
+    second: movimientos_extended_reconstructed_49
+  - first:
+      213: 3789164185977626059
+    second: movimientos_extended_reconstructed_50
+  - first:
+      213: 3518977361108385910
+    second: movimientos_extended_reconstructed_51
+  - first:
+      213: -5865692046288954398
+    second: movimientos_extended_reconstructed_52
+  - first:
+      213: 7922234597417275752
+    second: movimientos_extended_reconstructed_53
+  - first:
+      213: 8124175056199632482
+    second: movimientos_extended_reconstructed_54
+  - first:
+      213: -8270803212425364484
+    second: movimientos_extended_reconstructed_55
+  - first:
+      213: -4971405615594508052
+    second: movimientos_extended_reconstructed_56
+  - first:
+      213: -6028619163993897535
+    second: movimientos_extended_reconstructed_57
+  - first:
+      213: 4329830839021451317
+    second: movimientos_extended_reconstructed_58
+  - first:
+      213: -4497727717429077510
+    second: movimientos_extended_reconstructed_59
+  - first:
+      213: -7747816958682883269
+    second: movimientos_extended_reconstructed_60
+  - first:
+      213: -3278352315118624243
+    second: movimientos_extended_reconstructed_61
+  - first:
+      213: 9013061836856962333
+    second: movimientos_extended_reconstructed_62
+  - first:
+      213: 1770266787665751064
+    second: movimientos_extended_reconstructed_63
+  - first:
+      213: 3730449321998570017
+    second: movimientos_extended_reconstructed_00
+  - first:
+      213: -211353012811874044
+    second: movimientos_extended_reconstructed_01
+  - first:
+      213: -7852856776958307458
+    second: movimientos_extended_reconstructed_02
+  - first:
+      213: -3334005415406420937
+    second: movimientos_extended_reconstructed_03
+  - first:
+      213: 3730795811899019418
+    second: movimientos_extended_reconstructed_04
+  - first:
+      213: -6709376230502668147
+    second: movimientos_extended_reconstructed_05
+  - first:
+      213: 6232924083088570950
+    second: movimientos_extended_reconstructed_06
+  - first:
+      213: 8083832950885266683
+    second: movimientos_extended_reconstructed_07
+  - first:
+      213: -1185288458888414505
+    second: movimientos_extended_reconstructed_08
+  - first:
+      213: 6062242513010860682
+    second: movimientos_extended_reconstructed_09
+  - first:
+      213: 4200299509046014653
+    second: nikol_sit_down_00
+  - first:
+      213: 4683264540243614231
+    second: nikol_sit_down_01
+  - first:
+      213: 2647196071391719574
+    second: nikol_sit_down_02
+  - first:
+      213: 7524002861556609052
+    second: nikol_sit_down_03
+  - first:
+      213: -3217114092876434644
+    second: nikol_sit_up_00
+  - first:
+      213: 2976821027215409019
+    second: nikol_sit_up_01
+  - first:
+      213: -8657978138076607356
+    second: nikol_sit_up_02
+  - first:
+      213: -668690798786846033
+    second: nikol_sit_up_03
+  - first:
+      213: 9216829002319655007
+    second: nikol_sit_left_00
+  - first:
+      213: 6628647147155480705
+    second: nikol_sit_left_01
+  - first:
+      213: 2630964317561592681
+    second: nikol_sit_left_02
+  - first:
+      213: -1768313377387590123
+    second: nikol_sit_left_03
+  - first:
+      213: -1045243482621276973
+    second: nikol_sit_right_00
+  - first:
+      213: 8481602827211132250
+    second: nikol_sit_right_01
+  - first:
+      213: 6180083904445065642
+    second: nikol_sit_right_02
+  - first:
+      213: -7919735674949435371
+    second: nikol_sit_right_03
+  - first:
+      213: -588604776621277589
+    second: nikol_jump_down_00
+  - first:
+      213: 80889958725480603
+    second: nikol_jump_down_01
+  - first:
+      213: 3424784111493872232
+    second: nikol_jump_down_02
+  - first:
+      213: -1432632807330995877
+    second: nikol_jump_down_03
+  - first:
+      213: 370715893573376791
+    second: nikol_jump_up_00
+  - first:
+      213: 551676058254724303
+    second: nikol_jump_up_01
+  - first:
+      213: 3204832317318321589
+    second: nikol_jump_up_02
+  - first:
+      213: -547084396522692907
+    second: nikol_jump_up_03
+  - first:
+      213: -3634263115755783512
+    second: nikol_jump_left_00
+  - first:
+      213: 5895711503912241176
+    second: nikol_jump_left_01
+  - first:
+      213: 1658442916025675926
+    second: nikol_jump_left_02
+  - first:
+      213: -8315107711529653618
+    second: nikol_jump_left_03
+  - first:
+      213: -5610336317845141108
+    second: nikol_jump_right_00
+  - first:
+      213: -1129529718468540533
+    second: nikol_jump_right_01
+  - first:
+      213: 8060144107872867557
+    second: nikol_jump_right_02
+  - first:
+      213: 3989305493055840801
+    second: nikol_jump_right_03
+  - first:
+      213: 5469811268744598669
+    second: nikol_eat_down_00
+  - first:
+      213: 694647850723436820
+    second: nikol_eat_down_01
+  - first:
+      213: -7472714506739677002
+    second: nikol_eat_down_02
+  - first:
+      213: -999644609627339825
+    second: nikol_eat_down_03
+  - first:
+      213: -2322208586604768819
+    second: nikol_eat_up_00
+  - first:
+      213: -71965584382903948
+    second: nikol_eat_up_01
+  - first:
+      213: -6624431280998154744
+    second: nikol_eat_up_02
+  - first:
+      213: 606267483271011496
+    second: nikol_eat_up_03
+  - first:
+      213: 547095190335880594
+    second: nikol_eat_left_00
+  - first:
+      213: -8843687236529792377
+    second: nikol_eat_left_01
+  - first:
+      213: -3787284904293077165
+    second: nikol_eat_left_02
+  - first:
+      213: 3872944184777248910
+    second: nikol_eat_left_03
+  - first:
+      213: 2157499330688646561
+    second: nikol_eat_right_00
+  - first:
+      213: 5380744844904589619
+    second: nikol_eat_right_01
+  - first:
+      213: 3144118716758371967
+    second: nikol_eat_right_02
+  - first:
+      213: -7027527038124072163
+    second: nikol_eat_right_03
+  - first:
+      213: -5628505408442704424
+    second: nikol_talk_down_00
+  - first:
+      213: 2050371800530717763
+    second: nikol_talk_down_01
+  - first:
+      213: 7557287695085337030
+    second: nikol_talk_down_02
+  - first:
+      213: 3792161824847413468
+    second: nikol_talk_down_03
+  - first:
+      213: 4478363891572909915
+    second: nikol_talk_up_00
+  - first:
+      213: 1580750040044949894
+    second: nikol_talk_up_01
+  - first:
+      213: -3243975596362772175
+    second: nikol_talk_up_02
+  - first:
+      213: -6302733263157309833
+    second: nikol_talk_up_03
+  - first:
+      213: 3611284834100882081
+    second: nikol_talk_left_00
+  - first:
+      213: -1993532677017226917
+    second: nikol_talk_left_01
+  - first:
+      213: -1710527176850354152
+    second: nikol_talk_left_02
+  - first:
+      213: -7743618519455550271
+    second: nikol_talk_left_03
+  - first:
+      213: -5869087489884332390
+    second: nikol_talk_right_00
+  - first:
+      213: 2700172112667224875
+    second: nikol_talk_right_01
+  - first:
+      213: 7159369929136070937
+    second: nikol_talk_right_02
+  - first:
+      213: 3093852405453765453
+    second: nikol_talk_right_03
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nikol_sit_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db27fea36267a4a30800000000000000
+      internalID: 4200299509046014653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a576e494c4ef040800000000000000
+      internalID: 4683264540243614231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690fc1e2dcabcb420800000000000000
+      internalID: 2647196071391719574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10ba1c1db0aa6860800000000000000
+      internalID: 7524002861556609052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23723c07c38a53d0800000000000000
+      internalID: -3217114092876434644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f761fc3facf4920800000000000000
+      internalID: 2976821027215409019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c88de51cea8d780800000000000000
+      internalID: -8657978138076607356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2ecb9e24558b6f0800000000000000
+      internalID: -668690798786846033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50f7ce0521c8ef70800000000000000
+      internalID: 9216829002319655007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180eb93d57fadfb50800000000000000
+      internalID: 6628647147155480705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b9cfc7b10138420800000000000000
+      internalID: 2630964317561592681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ecd392a50b577e0800000000000000
+      internalID: -1768313377387590123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc019a279c8e71f0800000000000000
+      internalID: -1045243482621276973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d4ed975d4b4b570800000000000000
+      internalID: 8481602827211132250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9ae8e419114c550800000000000000
+      internalID: 6180083904445065642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_sit_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51086ab3d52771290800000000000000
+      internalID: -7919735674949435371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ef360031bd4d7f0800000000000000
+      internalID: -588604776621277589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b907ab72df06f1100800000000000000
+      internalID: 80889958725480603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a7efd0107478f20800000000000000
+      internalID: 3424784111493872232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5127795d044e1ce0800000000000000
+      internalID: -1432632807330995877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b580d142c052500800000000000000
+      internalID: 370715893573376791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc4c5bb372f7a700800000000000000
+      internalID: 551676058254724303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5537e330ad97c20800000000000000
+      internalID: 3204832317318321589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de1b13d3ad5868f0800000000000000
+      internalID: -547084396522692907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa721d83f0809dc0800000000000000
+      internalID: -3634263115755783512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8188fd04066c1d150800000000000000
+      internalID: 5895711503912241176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69039f99b09f30710800000000000000
+      internalID: 1658442916025675926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ae929779dca9c80800000000000000
+      internalID: -8315107711529653618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c890e5008d41422b0800000000000000
+      internalID: -5610336317845141108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b878f6f94ba1350f0800000000000000
+      internalID: -1129529718468540533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e458349c526bdf60800000000000000
+      internalID: 8060144107872867557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_jump_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122ab1ea53cdc5730800000000000000
+      internalID: 3989305493055840801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8453fd5e5ca8eb40800000000000000
+      internalID: 5469811268744598669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419eb523a82e3a900800000000000000
+      internalID: 694647850723436820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b88fdd8fb59b4890800000000000000
+      internalID: -7472714506739677002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3478d168c8022f0800000000000000
+      internalID: -999644609627339825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc19f05189bd5cfd0800000000000000
+      internalID: -2322208586604768819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479bdcaaea3500ff0800000000000000
+      internalID: -71965584382903948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e7e1109da4114a0800000000000000
+      internalID: -6624431280998154744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac1d3b5015e96800800000000000000
+      internalID: 606267483271011496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d7b4e4d2ca79700800000000000000
+      internalID: 547095190335880594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a5cf17059e44580800000000000000
+      internalID: -8843687236529792377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f6968027cd07bc0800000000000000
+      internalID: -3787284904293077165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80109067367fb530800000000000000
+      internalID: 3872944184777248910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1adf6d8d53af0fd10800000000000000
+      internalID: 2157499330688646561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3396d839dee3caa40800000000000000
+      internalID: 5380744844904589619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e2a0c805722ab20800000000000000
+      internalID: 3144118716758371967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_eat_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13692b6465397e90800000000000000
+      internalID: -7027527038124072163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd5861f62883e1b0800000000000000
+      internalID: -5628505408442704424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34c8c1c0a42647c10800000000000000
+      internalID: 2050371800530717763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9fdf25e11e0e860800000000000000
+      internalID: 7557287695085337030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0c3d4861770a430800000000000000
+      internalID: 3792161824847413468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57a3246b38562e30800000000000000
+      internalID: 4478363891572909915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681509749c3ffe510800000000000000
+      internalID: 1580750040044949894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131d2c6e1651bf2d0800000000000000
+      internalID: -3243975596362772175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e487f8d713888a0800000000000000
+      internalID: -6302733263157309833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aaa6575c6cdd1230800000000000000
+      internalID: 3611284834100882081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51314aa79c8554e0800000000000000
+      internalID: -1993532677017226917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810de2d689cf248e0800000000000000
+      internalID: -1710527176850354152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c437b7ebf3298490800000000000000
+      internalID: -7743618519455550271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e51c11600dc8ea0800000000000000
+      internalID: -5869087489884332390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b22f7fa30f87520800000000000000
+      internalID: 2700172112667224875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911e4c1c4013b5360800000000000000
+      internalID: 7159369929136070937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nikol_talk_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b3f8eee529fea20800000000000000
+      internalID: 3093852405453765453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_extended_reconstructed_0: 1411305556317684969
+      movimientos_extended_reconstructed_00: 3730449321998570017
+      movimientos_extended_reconstructed_01: -211353012811874044
+      movimientos_extended_reconstructed_02: -7852856776958307458
+      movimientos_extended_reconstructed_03: -3334005415406420937
+      movimientos_extended_reconstructed_04: 3730795811899019418
+      movimientos_extended_reconstructed_05: -6709376230502668147
+      movimientos_extended_reconstructed_06: 6232924083088570950
+      movimientos_extended_reconstructed_07: 8083832950885266683
+      movimientos_extended_reconstructed_08: -1185288458888414505
+      movimientos_extended_reconstructed_09: 6062242513010860682
+      movimientos_extended_reconstructed_1: 3893475503641578362
+      movimientos_extended_reconstructed_10: 5639401687691783890
+      movimientos_extended_reconstructed_11: 3668742498414604116
+      movimientos_extended_reconstructed_12: -6823335904795193717
+      movimientos_extended_reconstructed_13: 8716587245365941879
+      movimientos_extended_reconstructed_14: 5313531733778442172
+      movimientos_extended_reconstructed_15: -5814653287953135623
+      movimientos_extended_reconstructed_16: -6895193585078598933
+      movimientos_extended_reconstructed_17: -6373993886790004817
+      movimientos_extended_reconstructed_18: 2720134212232748557
+      movimientos_extended_reconstructed_19: 2078005340886451235
+      movimientos_extended_reconstructed_2: -929760108597857431
+      movimientos_extended_reconstructed_20: 4028038544432265185
+      movimientos_extended_reconstructed_21: 1189549662315502106
+      movimientos_extended_reconstructed_22: -8801448821201078454
+      movimientos_extended_reconstructed_23: 4143780124894500243
+      movimientos_extended_reconstructed_24: 4713192010906111981
+      movimientos_extended_reconstructed_25: -8039190737439266594
+      movimientos_extended_reconstructed_26: -8202741772376055320
+      movimientos_extended_reconstructed_27: 4804204762262363892
+      movimientos_extended_reconstructed_28: 2257231470435920392
+      movimientos_extended_reconstructed_29: 4882717773375918366
+      movimientos_extended_reconstructed_3: 3742940138116876564
+      movimientos_extended_reconstructed_30: -1464275235766524553
+      movimientos_extended_reconstructed_31: -5108013618614989350
+      movimientos_extended_reconstructed_32: -4544034841699221780
+      movimientos_extended_reconstructed_33: -4568119308424632379
+      movimientos_extended_reconstructed_34: 2069732852448167864
+      movimientos_extended_reconstructed_35: 4428026315011777412
+      movimientos_extended_reconstructed_36: -4595388992367724420
+      movimientos_extended_reconstructed_37: 6715844068467248715
+      movimientos_extended_reconstructed_38: -7952666395015358312
+      movimientos_extended_reconstructed_39: 1660626441537687775
+      movimientos_extended_reconstructed_4: -6115210614002606775
+      movimientos_extended_reconstructed_40: 1145597802022130881
+      movimientos_extended_reconstructed_41: 6419178625416698547
+      movimientos_extended_reconstructed_42: 7771364098138997202
+      movimientos_extended_reconstructed_43: 1417289135667714216
+      movimientos_extended_reconstructed_44: -4037095008663339524
+      movimientos_extended_reconstructed_45: -1127567878570537742
+      movimientos_extended_reconstructed_46: 5277597422102348677
+      movimientos_extended_reconstructed_47: 3330301323314381606
+      movimientos_extended_reconstructed_48: 2306090789879084498
+      movimientos_extended_reconstructed_49: -7864206313956600609
+      movimientos_extended_reconstructed_5: 3357264506937014433
+      movimientos_extended_reconstructed_50: 3789164185977626059
+      movimientos_extended_reconstructed_51: 3518977361108385910
+      movimientos_extended_reconstructed_52: -5865692046288954398
+      movimientos_extended_reconstructed_53: 7922234597417275752
+      movimientos_extended_reconstructed_54: 8124175056199632482
+      movimientos_extended_reconstructed_55: -8270803212425364484
+      movimientos_extended_reconstructed_56: -4971405615594508052
+      movimientos_extended_reconstructed_57: -6028619163993897535
+      movimientos_extended_reconstructed_58: 4329830839021451317
+      movimientos_extended_reconstructed_59: -4497727717429077510
+      movimientos_extended_reconstructed_6: -6247441789304382967
+      movimientos_extended_reconstructed_60: -7747816958682883269
+      movimientos_extended_reconstructed_61: -3278352315118624243
+      movimientos_extended_reconstructed_62: 9013061836856962333
+      movimientos_extended_reconstructed_63: 1770266787665751064
+      movimientos_extended_reconstructed_7: -1014134314568800211
+      movimientos_extended_reconstructed_8: -8568130875476141853
+      movimientos_extended_reconstructed_9: 7976506433244238491
+      nikol_eat_down_00: 5469811268744598669
+      nikol_eat_down_01: 694647850723436820
+      nikol_eat_down_02: -7472714506739677002
+      nikol_eat_down_03: -999644609627339825
+      nikol_eat_left_00: 547095190335880594
+      nikol_eat_left_01: -8843687236529792377
+      nikol_eat_left_02: -3787284904293077165
+      nikol_eat_left_03: 3872944184777248910
+      nikol_eat_right_00: 2157499330688646561
+      nikol_eat_right_01: 5380744844904589619
+      nikol_eat_right_02: 3144118716758371967
+      nikol_eat_right_03: -7027527038124072163
+      nikol_eat_up_00: -2322208586604768819
+      nikol_eat_up_01: -71965584382903948
+      nikol_eat_up_02: -6624431280998154744
+      nikol_eat_up_03: 606267483271011496
+      nikol_jump_down_00: -588604776621277589
+      nikol_jump_down_01: 80889958725480603
+      nikol_jump_down_02: 3424784111493872232
+      nikol_jump_down_03: -1432632807330995877
+      nikol_jump_left_00: -3634263115755783512
+      nikol_jump_left_01: 5895711503912241176
+      nikol_jump_left_02: 1658442916025675926
+      nikol_jump_left_03: -8315107711529653618
+      nikol_jump_right_00: -5610336317845141108
+      nikol_jump_right_01: -1129529718468540533
+      nikol_jump_right_02: 8060144107872867557
+      nikol_jump_right_03: 3989305493055840801
+      nikol_jump_up_00: 370715893573376791
+      nikol_jump_up_01: 551676058254724303
+      nikol_jump_up_02: 3204832317318321589
+      nikol_jump_up_03: -547084396522692907
+      nikol_sit_down_00: 4200299509046014653
+      nikol_sit_down_01: 4683264540243614231
+      nikol_sit_down_02: 2647196071391719574
+      nikol_sit_down_03: 7524002861556609052
+      nikol_sit_left_00: 9216829002319655007
+      nikol_sit_left_01: 6628647147155480705
+      nikol_sit_left_02: 2630964317561592681
+      nikol_sit_left_03: -1768313377387590123
+      nikol_sit_right_00: -1045243482621276973
+      nikol_sit_right_01: 8481602827211132250
+      nikol_sit_right_02: 6180083904445065642
+      nikol_sit_right_03: -7919735674949435371
+      nikol_sit_up_00: -3217114092876434644
+      nikol_sit_up_01: 2976821027215409019
+      nikol_sit_up_02: -8657978138076607356
+      nikol_sit_up_03: -668690798786846033
+      nikol_talk_down_00: -5628505408442704424
+      nikol_talk_down_01: 2050371800530717763
+      nikol_talk_down_02: 7557287695085337030
+      nikol_talk_down_03: 3792161824847413468
+      nikol_talk_left_00: 3611284834100882081
+      nikol_talk_left_01: -1993532677017226917
+      nikol_talk_left_02: -1710527176850354152
+      nikol_talk_left_03: -7743618519455550271
+      nikol_talk_right_00: -5869087489884332390
+      nikol_talk_right_01: 2700172112667224875
+      nikol_talk_right_02: 7159369929136070937
+      nikol_talk_right_03: 3093852405453765453
+      nikol_talk_up_00: 4478363891572909915
+      nikol_talk_up_01: 1580750040044949894
+      nikol_talk_up_02: -3243975596362772175
+      nikol_talk_up_03: -6302733263157309833
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2118 @@
+fileFormatVersion: 2
+guid: e876d6743eed438469ee6fbea90b4c4b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1411305556317684969
+    second: movimientos_extended_reconstructed_0
+  - first:
+      213: 3893475503641578362
+    second: movimientos_extended_reconstructed_1
+  - first:
+      213: -929760108597857431
+    second: movimientos_extended_reconstructed_2
+  - first:
+      213: 3742940138116876564
+    second: movimientos_extended_reconstructed_3
+  - first:
+      213: -6115210614002606775
+    second: movimientos_extended_reconstructed_4
+  - first:
+      213: 3357264506937014433
+    second: movimientos_extended_reconstructed_5
+  - first:
+      213: -6247441789304382967
+    second: movimientos_extended_reconstructed_6
+  - first:
+      213: -1014134314568800211
+    second: movimientos_extended_reconstructed_7
+  - first:
+      213: -8568130875476141853
+    second: movimientos_extended_reconstructed_8
+  - first:
+      213: 7976506433244238491
+    second: movimientos_extended_reconstructed_9
+  - first:
+      213: 5639401687691783890
+    second: movimientos_extended_reconstructed_10
+  - first:
+      213: 3668742498414604116
+    second: movimientos_extended_reconstructed_11
+  - first:
+      213: -6823335904795193717
+    second: movimientos_extended_reconstructed_12
+  - first:
+      213: 8716587245365941879
+    second: movimientos_extended_reconstructed_13
+  - first:
+      213: 5313531733778442172
+    second: movimientos_extended_reconstructed_14
+  - first:
+      213: -5814653287953135623
+    second: movimientos_extended_reconstructed_15
+  - first:
+      213: -6895193585078598933
+    second: movimientos_extended_reconstructed_16
+  - first:
+      213: -6373993886790004817
+    second: movimientos_extended_reconstructed_17
+  - first:
+      213: 2720134212232748557
+    second: movimientos_extended_reconstructed_18
+  - first:
+      213: 2078005340886451235
+    second: movimientos_extended_reconstructed_19
+  - first:
+      213: 4028038544432265185
+    second: movimientos_extended_reconstructed_20
+  - first:
+      213: 1189549662315502106
+    second: movimientos_extended_reconstructed_21
+  - first:
+      213: -8801448821201078454
+    second: movimientos_extended_reconstructed_22
+  - first:
+      213: 4143780124894500243
+    second: movimientos_extended_reconstructed_23
+  - first:
+      213: 4713192010906111981
+    second: movimientos_extended_reconstructed_24
+  - first:
+      213: -8039190737439266594
+    second: movimientos_extended_reconstructed_25
+  - first:
+      213: -8202741772376055320
+    second: movimientos_extended_reconstructed_26
+  - first:
+      213: 4804204762262363892
+    second: movimientos_extended_reconstructed_27
+  - first:
+      213: 2257231470435920392
+    second: movimientos_extended_reconstructed_28
+  - first:
+      213: 4882717773375918366
+    second: movimientos_extended_reconstructed_29
+  - first:
+      213: -1464275235766524553
+    second: movimientos_extended_reconstructed_30
+  - first:
+      213: -5108013618614989350
+    second: movimientos_extended_reconstructed_31
+  - first:
+      213: -4544034841699221780
+    second: movimientos_extended_reconstructed_32
+  - first:
+      213: -4568119308424632379
+    second: movimientos_extended_reconstructed_33
+  - first:
+      213: 2069732852448167864
+    second: movimientos_extended_reconstructed_34
+  - first:
+      213: 4428026315011777412
+    second: movimientos_extended_reconstructed_35
+  - first:
+      213: -4595388992367724420
+    second: movimientos_extended_reconstructed_36
+  - first:
+      213: 6715844068467248715
+    second: movimientos_extended_reconstructed_37
+  - first:
+      213: -7952666395015358312
+    second: movimientos_extended_reconstructed_38
+  - first:
+      213: 1660626441537687775
+    second: movimientos_extended_reconstructed_39
+  - first:
+      213: 1145597802022130881
+    second: movimientos_extended_reconstructed_40
+  - first:
+      213: 6419178625416698547
+    second: movimientos_extended_reconstructed_41
+  - first:
+      213: 7771364098138997202
+    second: movimientos_extended_reconstructed_42
+  - first:
+      213: 1417289135667714216
+    second: movimientos_extended_reconstructed_43
+  - first:
+      213: -4037095008663339524
+    second: movimientos_extended_reconstructed_44
+  - first:
+      213: -1127567878570537742
+    second: movimientos_extended_reconstructed_45
+  - first:
+      213: 5277597422102348677
+    second: movimientos_extended_reconstructed_46
+  - first:
+      213: 3330301323314381606
+    second: movimientos_extended_reconstructed_47
+  - first:
+      213: 2306090789879084498
+    second: movimientos_extended_reconstructed_48
+  - first:
+      213: -7864206313956600609
+    second: movimientos_extended_reconstructed_49
+  - first:
+      213: 3789164185977626059
+    second: movimientos_extended_reconstructed_50
+  - first:
+      213: 3518977361108385910
+    second: movimientos_extended_reconstructed_51
+  - first:
+      213: -5865692046288954398
+    second: movimientos_extended_reconstructed_52
+  - first:
+      213: 7922234597417275752
+    second: movimientos_extended_reconstructed_53
+  - first:
+      213: 8124175056199632482
+    second: movimientos_extended_reconstructed_54
+  - first:
+      213: -8270803212425364484
+    second: movimientos_extended_reconstructed_55
+  - first:
+      213: -4971405615594508052
+    second: movimientos_extended_reconstructed_56
+  - first:
+      213: -6028619163993897535
+    second: movimientos_extended_reconstructed_57
+  - first:
+      213: 4329830839021451317
+    second: movimientos_extended_reconstructed_58
+  - first:
+      213: -4497727717429077510
+    second: movimientos_extended_reconstructed_59
+  - first:
+      213: -7747816958682883269
+    second: movimientos_extended_reconstructed_60
+  - first:
+      213: -3278352315118624243
+    second: movimientos_extended_reconstructed_61
+  - first:
+      213: 9013061836856962333
+    second: movimientos_extended_reconstructed_62
+  - first:
+      213: 1770266787665751064
+    second: movimientos_extended_reconstructed_63
+  - first:
+      213: 3730449321998570017
+    second: movimientos_extended_reconstructed_00
+  - first:
+      213: -211353012811874044
+    second: movimientos_extended_reconstructed_01
+  - first:
+      213: -7852856776958307458
+    second: movimientos_extended_reconstructed_02
+  - first:
+      213: -3334005415406420937
+    second: movimientos_extended_reconstructed_03
+  - first:
+      213: 3730795811899019418
+    second: movimientos_extended_reconstructed_04
+  - first:
+      213: -6709376230502668147
+    second: movimientos_extended_reconstructed_05
+  - first:
+      213: 6232924083088570950
+    second: movimientos_extended_reconstructed_06
+  - first:
+      213: 8083832950885266683
+    second: movimientos_extended_reconstructed_07
+  - first:
+      213: -1185288458888414505
+    second: movimientos_extended_reconstructed_08
+  - first:
+      213: 6062242513010860682
+    second: movimientos_extended_reconstructed_09
+  - first:
+      213: -5008379125974910019
+    second: dafne_sit_down_00
+  - first:
+      213: -4118910643997983272
+    second: dafne_sit_down_01
+  - first:
+      213: 4554078252857252274
+    second: dafne_sit_down_02
+  - first:
+      213: 3094011474883734723
+    second: dafne_sit_down_03
+  - first:
+      213: -4520807280107323534
+    second: dafne_sit_up_00
+  - first:
+      213: -8119317717016890430
+    second: dafne_sit_up_01
+  - first:
+      213: 148460975468685090
+    second: dafne_sit_up_02
+  - first:
+      213: -8113808624053447153
+    second: dafne_sit_up_03
+  - first:
+      213: 8326766795545147943
+    second: dafne_sit_left_00
+  - first:
+      213: 501369332974613123
+    second: dafne_sit_left_01
+  - first:
+      213: 6375712016437200529
+    second: dafne_sit_left_02
+  - first:
+      213: -3355280504419384557
+    second: dafne_sit_left_03
+  - first:
+      213: 5787435124534201567
+    second: dafne_sit_right_00
+  - first:
+      213: -2280140057819160191
+    second: dafne_sit_right_01
+  - first:
+      213: -5204082501832303090
+    second: dafne_sit_right_02
+  - first:
+      213: -717266754298963988
+    second: dafne_sit_right_03
+  - first:
+      213: 1289502286975282789
+    second: dafne_jump_down_00
+  - first:
+      213: 6169256980629868661
+    second: dafne_jump_down_01
+  - first:
+      213: -8684687159074406738
+    second: dafne_jump_down_02
+  - first:
+      213: -4896850985217419777
+    second: dafne_jump_down_03
+  - first:
+      213: 7395703331328396704
+    second: dafne_jump_up_00
+  - first:
+      213: 7158873643014668226
+    second: dafne_jump_up_01
+  - first:
+      213: 4526053768246903719
+    second: dafne_jump_up_02
+  - first:
+      213: -444356946635167199
+    second: dafne_jump_up_03
+  - first:
+      213: 826321442910470425
+    second: dafne_jump_left_00
+  - first:
+      213: -6536613523553474202
+    second: dafne_jump_left_01
+  - first:
+      213: 5625681664344873369
+    second: dafne_jump_left_02
+  - first:
+      213: 7755637825312354335
+    second: dafne_jump_left_03
+  - first:
+      213: 7521808990888680324
+    second: dafne_jump_right_00
+  - first:
+      213: -3139774125844867072
+    second: dafne_jump_right_01
+  - first:
+      213: -6140941634477591552
+    second: dafne_jump_right_02
+  - first:
+      213: -8880709201781340813
+    second: dafne_jump_right_03
+  - first:
+      213: -4957994053916727935
+    second: dafne_eat_down_00
+  - first:
+      213: 5610803490808332884
+    second: dafne_eat_down_01
+  - first:
+      213: -6832823543358891716
+    second: dafne_eat_down_02
+  - first:
+      213: 5275983714256998119
+    second: dafne_eat_down_03
+  - first:
+      213: -2257228844575986564
+    second: dafne_eat_up_00
+  - first:
+      213: -8441470034788513257
+    second: dafne_eat_up_01
+  - first:
+      213: -7296245647806504888
+    second: dafne_eat_up_02
+  - first:
+      213: -8969088378195217781
+    second: dafne_eat_up_03
+  - first:
+      213: 8533713349365405931
+    second: dafne_eat_left_00
+  - first:
+      213: 1798804676832526974
+    second: dafne_eat_left_01
+  - first:
+      213: -1036513490880770766
+    second: dafne_eat_left_02
+  - first:
+      213: 124902658803673834
+    second: dafne_eat_left_03
+  - first:
+      213: -2638796129870964965
+    second: dafne_eat_right_00
+  - first:
+      213: 8090485077596884584
+    second: dafne_eat_right_01
+  - first:
+      213: 5434701022569696687
+    second: dafne_eat_right_02
+  - first:
+      213: -1083515588810596892
+    second: dafne_eat_right_03
+  - first:
+      213: 8043372776314797582
+    second: dafne_talk_down_00
+  - first:
+      213: -3217555753039665480
+    second: dafne_talk_down_01
+  - first:
+      213: -1106707613917409642
+    second: dafne_talk_down_02
+  - first:
+      213: 2915243040413264702
+    second: dafne_talk_down_03
+  - first:
+      213: -7765255409874964407
+    second: dafne_talk_up_00
+  - first:
+      213: -4599107830381757202
+    second: dafne_talk_up_01
+  - first:
+      213: -889697548690639486
+    second: dafne_talk_up_02
+  - first:
+      213: -1710553784355783864
+    second: dafne_talk_up_03
+  - first:
+      213: 3515711712351021058
+    second: dafne_talk_left_00
+  - first:
+      213: -6637763592457124756
+    second: dafne_talk_left_01
+  - first:
+      213: -6160792470073406044
+    second: dafne_talk_left_02
+  - first:
+      213: -519801823986250689
+    second: dafne_talk_left_03
+  - first:
+      213: -2718185117656835787
+    second: dafne_talk_right_00
+  - first:
+      213: 4540024445304362561
+    second: dafne_talk_right_01
+  - first:
+      213: -8382701063806388205
+    second: dafne_talk_right_02
+  - first:
+      213: -4159581540731156764
+    second: dafne_talk_right_03
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dafne_sit_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbbb8cf68b9ae7ab0800000000000000
+      internalID: -5008379125974910019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddbcea9790b6d6c0800000000000000
+      internalID: -4118910643997983272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b953ecda06533f30800000000000000
+      internalID: 4554078252857252274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1920
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc6d6b2b0320fa20800000000000000
+      internalID: 3094011474883734723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ff3332bbdd241c0800000000000000
+      internalID: -4520807280107323534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c33caaed83625f80800000000000000
+      internalID: -8119317717016890430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227a1d978707f0200800000000000000
+      internalID: 148460975468685090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1792
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f061bc39b06f56f80800000000000000
+      internalID: -8113808624053447153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a7cff884e9e8370800000000000000
+      internalID: 8326766795545147943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382f93180c835f600800000000000000
+      internalID: 501369332974613123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196cde98c441b7850800000000000000
+      internalID: 6375712016437200529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3130a448826af61d0800000000000000
+      internalID: -3355280504419384557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcca762599115050800000000000000
+      internalID: 5787435124534201567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181ec87b2b05b50e0800000000000000
+      internalID: -2280140057819160191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e9578798267c7b0800000000000000
+      internalID: -5204082501832303090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_sit_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1536
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce710dcefa1cb06f0800000000000000
+      internalID: -717266754298963988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e27387f7b35e110800000000000000
+      internalID: 1289502286975282789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570da8aa98a9d9550800000000000000
+      internalID: 6169256980629868661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae39f1da0bc97780800000000000000
+      internalID: -8684687159074406738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1408
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5181c39f3ea0cb0800000000000000
+      internalID: -4896850985217419777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad8008eef0d2a660800000000000000
+      internalID: 7395703331328396704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cfbbc326ad695360800000000000000
+      internalID: 7158873643014668226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3cca21ce5cfce30800000000000000
+      internalID: 4526053768246903719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a655a16b355d9f0800000000000000
+      internalID: -444356946635167199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91187fa69fea77b00800000000000000
+      internalID: 826321442910470425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669a49ef1a84945a0800000000000000
+      internalID: -6536613523553474202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99954b6eaaf621e40800000000000000
+      internalID: 5625681664344873369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f107350d28f81ab60800000000000000
+      internalID: 7755637825312354335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48b524acc65d26860800000000000000
+      internalID: 7521808990888680324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008dd0a51184d64d0800000000000000
+      internalID: -3139774125844867072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0047e8a9e1ef6caa0800000000000000
+      internalID: -6140941634477591552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_jump_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375c742780261c480800000000000000
+      internalID: -8880709201781340813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1856bc13daaa13bb0800000000000000
+      internalID: -4957994053916727935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 452072e2c049ddd40800000000000000
+      internalID: 5610803490808332884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39da2d603fec21a0800000000000000
+      internalID: -6832823543358891716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eec8091c3f083940800000000000000
+      internalID: 5275983714256998119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c684e3356bca0e0800000000000000
+      internalID: -2257228844575986564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a835a6abfd9da80800000000000000
+      internalID: -8441470034788513257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840e0809d378eba90800000000000000
+      internalID: -7296245647806504888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82f69ae3a5678380800000000000000
+      internalID: -8969088378195217781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be81fe3e317dd6670800000000000000
+      internalID: 8533713349365405931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e720ae6b253a6f810800000000000000
+      internalID: 1798804676832526974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23dc623c8709d91f0800000000000000
+      internalID: -1036513490880770766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeaae717e4ebbb100800000000000000
+      internalID: 124902658803673834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b179d5c96ec116bd0800000000000000
+      internalID: -2638796129870964965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ec2c6105d274070800000000000000
+      internalID: 8090485077596884584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad08b629cfeb6b40800000000000000
+      internalID: 5434701022569696687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_eat_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed985c005496f0f0800000000000000
+      internalID: -1083515588810596892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e7a48aceccf9f60800000000000000
+      internalID: 8043372776314797582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_down_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b66e070712f853d0800000000000000
+      internalID: -3217555753039665480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_down_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e8b3ae94f24a0f0800000000000000
+      internalID: -1106707613917409642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_down_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b23c18916057820800000000000000
+      internalID: 2915243040413264702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940f838c8554c3490800000000000000
+      internalID: -7765255409874964407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_up_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecb06e9bcfac20c0800000000000000
+      internalID: -4599107830381757202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_up_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28532c41bc827a3f0800000000000000
+      internalID: -889697548690639486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_up_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84bf5426564e248e0800000000000000
+      internalID: -1710553784355783864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208ec53ec215ac030800000000000000
+      internalID: 3515711712351021058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_left_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6482985e2de1e3a0800000000000000
+      internalID: -6637763592457124756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_left_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad8f56c3e7708aa0800000000000000
+      internalID: -6160792470073406044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_left_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c03bfbefa49c8f0800000000000000
+      internalID: -519801823986250689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5399f4c7901174ad0800000000000000
+      internalID: -2718185117656835787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_right_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146d4fdcd28610f30800000000000000
+      internalID: 4540024445304362561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_right_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318f781cbc9aaab80800000000000000
+      internalID: -8382701063806388205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dafne_talk_right_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6827a80a23646c0800000000000000
+      internalID: -4159581540731156764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dafne_eat_down_00: -4957994053916727935
+      dafne_eat_down_01: 5610803490808332884
+      dafne_eat_down_02: -6832823543358891716
+      dafne_eat_down_03: 5275983714256998119
+      dafne_eat_left_00: 8533713349365405931
+      dafne_eat_left_01: 1798804676832526974
+      dafne_eat_left_02: -1036513490880770766
+      dafne_eat_left_03: 124902658803673834
+      dafne_eat_right_00: -2638796129870964965
+      dafne_eat_right_01: 8090485077596884584
+      dafne_eat_right_02: 5434701022569696687
+      dafne_eat_right_03: -1083515588810596892
+      dafne_eat_up_00: -2257228844575986564
+      dafne_eat_up_01: -8441470034788513257
+      dafne_eat_up_02: -7296245647806504888
+      dafne_eat_up_03: -8969088378195217781
+      dafne_jump_down_00: 1289502286975282789
+      dafne_jump_down_01: 6169256980629868661
+      dafne_jump_down_02: -8684687159074406738
+      dafne_jump_down_03: -4896850985217419777
+      dafne_jump_left_00: 826321442910470425
+      dafne_jump_left_01: -6536613523553474202
+      dafne_jump_left_02: 5625681664344873369
+      dafne_jump_left_03: 7755637825312354335
+      dafne_jump_right_00: 7521808990888680324
+      dafne_jump_right_01: -3139774125844867072
+      dafne_jump_right_02: -6140941634477591552
+      dafne_jump_right_03: -8880709201781340813
+      dafne_jump_up_00: 7395703331328396704
+      dafne_jump_up_01: 7158873643014668226
+      dafne_jump_up_02: 4526053768246903719
+      dafne_jump_up_03: -444356946635167199
+      dafne_sit_down_00: -5008379125974910019
+      dafne_sit_down_01: -4118910643997983272
+      dafne_sit_down_02: 4554078252857252274
+      dafne_sit_down_03: 3094011474883734723
+      dafne_sit_left_00: 8326766795545147943
+      dafne_sit_left_01: 501369332974613123
+      dafne_sit_left_02: 6375712016437200529
+      dafne_sit_left_03: -3355280504419384557
+      dafne_sit_right_00: 5787435124534201567
+      dafne_sit_right_01: -2280140057819160191
+      dafne_sit_right_02: -5204082501832303090
+      dafne_sit_right_03: -717266754298963988
+      dafne_sit_up_00: -4520807280107323534
+      dafne_sit_up_01: -8119317717016890430
+      dafne_sit_up_02: 148460975468685090
+      dafne_sit_up_03: -8113808624053447153
+      dafne_talk_down_00: 8043372776314797582
+      dafne_talk_down_01: -3217555753039665480
+      dafne_talk_down_02: -1106707613917409642
+      dafne_talk_down_03: 2915243040413264702
+      dafne_talk_left_00: 3515711712351021058
+      dafne_talk_left_01: -6637763592457124756
+      dafne_talk_left_02: -6160792470073406044
+      dafne_talk_left_03: -519801823986250689
+      dafne_talk_right_00: -2718185117656835787
+      dafne_talk_right_01: 4540024445304362561
+      dafne_talk_right_02: -8382701063806388205
+      dafne_talk_right_03: -4159581540731156764
+      dafne_talk_up_00: -7765255409874964407
+      dafne_talk_up_01: -4599107830381757202
+      dafne_talk_up_02: -889697548690639486
+      dafne_talk_up_03: -1710553784355783864
+      movimientos_extended_reconstructed_0: 1411305556317684969
+      movimientos_extended_reconstructed_00: 3730449321998570017
+      movimientos_extended_reconstructed_01: -211353012811874044
+      movimientos_extended_reconstructed_02: -7852856776958307458
+      movimientos_extended_reconstructed_03: -3334005415406420937
+      movimientos_extended_reconstructed_04: 3730795811899019418
+      movimientos_extended_reconstructed_05: -6709376230502668147
+      movimientos_extended_reconstructed_06: 6232924083088570950
+      movimientos_extended_reconstructed_07: 8083832950885266683
+      movimientos_extended_reconstructed_08: -1185288458888414505
+      movimientos_extended_reconstructed_09: 6062242513010860682
+      movimientos_extended_reconstructed_1: 3893475503641578362
+      movimientos_extended_reconstructed_10: 5639401687691783890
+      movimientos_extended_reconstructed_11: 3668742498414604116
+      movimientos_extended_reconstructed_12: -6823335904795193717
+      movimientos_extended_reconstructed_13: 8716587245365941879
+      movimientos_extended_reconstructed_14: 5313531733778442172
+      movimientos_extended_reconstructed_15: -5814653287953135623
+      movimientos_extended_reconstructed_16: -6895193585078598933
+      movimientos_extended_reconstructed_17: -6373993886790004817
+      movimientos_extended_reconstructed_18: 2720134212232748557
+      movimientos_extended_reconstructed_19: 2078005340886451235
+      movimientos_extended_reconstructed_2: -929760108597857431
+      movimientos_extended_reconstructed_20: 4028038544432265185
+      movimientos_extended_reconstructed_21: 1189549662315502106
+      movimientos_extended_reconstructed_22: -8801448821201078454
+      movimientos_extended_reconstructed_23: 4143780124894500243
+      movimientos_extended_reconstructed_24: 4713192010906111981
+      movimientos_extended_reconstructed_25: -8039190737439266594
+      movimientos_extended_reconstructed_26: -8202741772376055320
+      movimientos_extended_reconstructed_27: 4804204762262363892
+      movimientos_extended_reconstructed_28: 2257231470435920392
+      movimientos_extended_reconstructed_29: 4882717773375918366
+      movimientos_extended_reconstructed_3: 3742940138116876564
+      movimientos_extended_reconstructed_30: -1464275235766524553
+      movimientos_extended_reconstructed_31: -5108013618614989350
+      movimientos_extended_reconstructed_32: -4544034841699221780
+      movimientos_extended_reconstructed_33: -4568119308424632379
+      movimientos_extended_reconstructed_34: 2069732852448167864
+      movimientos_extended_reconstructed_35: 4428026315011777412
+      movimientos_extended_reconstructed_36: -4595388992367724420
+      movimientos_extended_reconstructed_37: 6715844068467248715
+      movimientos_extended_reconstructed_38: -7952666395015358312
+      movimientos_extended_reconstructed_39: 1660626441537687775
+      movimientos_extended_reconstructed_4: -6115210614002606775
+      movimientos_extended_reconstructed_40: 1145597802022130881
+      movimientos_extended_reconstructed_41: 6419178625416698547
+      movimientos_extended_reconstructed_42: 7771364098138997202
+      movimientos_extended_reconstructed_43: 1417289135667714216
+      movimientos_extended_reconstructed_44: -4037095008663339524
+      movimientos_extended_reconstructed_45: -1127567878570537742
+      movimientos_extended_reconstructed_46: 5277597422102348677
+      movimientos_extended_reconstructed_47: 3330301323314381606
+      movimientos_extended_reconstructed_48: 2306090789879084498
+      movimientos_extended_reconstructed_49: -7864206313956600609
+      movimientos_extended_reconstructed_5: 3357264506937014433
+      movimientos_extended_reconstructed_50: 3789164185977626059
+      movimientos_extended_reconstructed_51: 3518977361108385910
+      movimientos_extended_reconstructed_52: -5865692046288954398
+      movimientos_extended_reconstructed_53: 7922234597417275752
+      movimientos_extended_reconstructed_54: 8124175056199632482
+      movimientos_extended_reconstructed_55: -8270803212425364484
+      movimientos_extended_reconstructed_56: -4971405615594508052
+      movimientos_extended_reconstructed_57: -6028619163993897535
+      movimientos_extended_reconstructed_58: 4329830839021451317
+      movimientos_extended_reconstructed_59: -4497727717429077510
+      movimientos_extended_reconstructed_6: -6247441789304382967
+      movimientos_extended_reconstructed_60: -7747816958682883269
+      movimientos_extended_reconstructed_61: -3278352315118624243
+      movimientos_extended_reconstructed_62: 9013061836856962333
+      movimientos_extended_reconstructed_63: 1770266787665751064
+      movimientos_extended_reconstructed_7: -1014134314568800211
+      movimientos_extended_reconstructed_8: -8568130875476141853
+      movimientos_extended_reconstructed_9: 7976506433244238491
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

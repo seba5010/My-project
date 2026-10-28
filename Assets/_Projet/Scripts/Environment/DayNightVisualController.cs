@@ -91,6 +91,7 @@ namespace VillaDelChef.Environment
             DiscoverStreetLamps();
             DiscoverStalls();
             DiscoverFacades();
+            DiscoverWallsAndDoors();
             DiscoverRestaurantNightProps();
             EnsureRestaurantAmbientLighting();
             ApplyGameplayVisibilityPolicy();
@@ -122,6 +123,7 @@ namespace VillaDelChef.Environment
             DiscoverStreetLamps();
             DiscoverStalls();
             DiscoverFacades();
+            DiscoverWallsAndDoors();
             DiscoverRestaurantNightProps();
             EnsureRestaurantAmbientLighting();
             ApplyGameplayVisibilityPolicy();
@@ -144,6 +146,7 @@ namespace VillaDelChef.Environment
         {
             ApplyGameplayVisibilityPolicy();
             DiscoverStreetLamps();
+            DiscoverWallsAndDoors();
             DiscoverRestaurantNightProps();
         }
 
@@ -315,8 +318,13 @@ namespace VillaDelChef.Environment
                 if (controller == null) controller = sr.gameObject.AddComponent<WindowLightController>();
 
                 controller.dayFacade = sr.sprite;
-                string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "");
+                string baseName = spName.Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_sunset", "").Replace("_dawn", "");
 
+                controller.dawnFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_dawn")
+                                     ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn")
+                                     ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_dawn")
+                                     ?? Resources.Load<Sprite>($"Construction/{baseName}_dawn")
+                                     ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn");
                 controller.sunsetFacade = Resources.Load<Sprite>($"Exterior/Facades/{baseName}_sunset")
                                        ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
                                        ?? Resources.Load<Sprite>($"Construction/Windows/{baseName}_sunset")
@@ -334,6 +342,28 @@ namespace VillaDelChef.Environment
                                            ?? controller.dayFacade;
 
                 controller.UpdateFacadeState();
+            }
+        }
+
+        public void DiscoverWallsAndDoors()
+        {
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include);
+            foreach (SpriteRenderer sr in renderers)
+            {
+                if (sr == null || sr.sprite == null) continue;
+                string spName = sr.sprite.name.ToLowerInvariant();
+                string objName = sr.gameObject.name.ToLowerInvariant();
+                if (!spName.StartsWith("wall_") && !spName.StartsWith("door_") && !spName.StartsWith("border_restaurant_wall") &&
+                    !objName.Contains("wall") && !objName.Contains("door") && !objName.Contains("puerta") && !objName.Contains("muro"))
+                    continue;
+
+                // Evitar ventanas, puestos o fachadas completas que poseen sus propios controladores específicos
+                if (spName.StartsWith("window_") || objName.Contains("window") || spName.StartsWith("stall_") || spName.StartsWith("store_") || spName.StartsWith("facade_"))
+                    continue;
+
+                NightVariantController controller = sr.GetComponent<NightVariantController>();
+                if (controller == null) controller = sr.gameObject.AddComponent<NightVariantController>();
+                controller.UpdateVisuals();
             }
         }
 

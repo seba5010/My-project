@@ -15,6 +15,8 @@ namespace VillaDelChef.Environment
         [Header("Variantes de Sprite")]
         [Tooltip("Sprite para horario diurno. Si está vacío, se toma el sprite inicial del SpriteRenderer.")]
         public Sprite daySprite;
+        [Tooltip("Sprite opcional para la mañana/amanecer (05:00 a 08:30).")]
+        public Sprite dawnSprite;
         [Tooltip("Sprite opcional para el atardecer (18:00 a 20:30).")]
         public Sprite sunsetSprite;
         [Tooltip("Sprite para la noche (20:30 a 05:00).")]
@@ -39,6 +41,30 @@ namespace VillaDelChef.Environment
             if (daySprite == null && _spriteRenderer != null)
             {
                 daySprite = _spriteRenderer.sprite;
+            }
+
+            if (_spriteRenderer != null && _spriteRenderer.sprite != null)
+            {
+                string spName = _spriteRenderer.sprite.name;
+                string baseName = spName.Replace("_dawn", "").Replace("_sunset", "").Replace("_night_lit", "").Replace("_night_unlit", "").Replace("_night", "");
+                if (dawnSprite == null)
+                {
+                    dawnSprite = Resources.Load<Sprite>($"Construction/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn");
+                }
+                if (sunsetSprite == null)
+                {
+                    sunsetSprite = Resources.Load<Sprite>($"Construction/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset");
+                }
+                if (nightSprite == null)
+                {
+                    nightSprite = Resources.Load<Sprite>($"Construction/{baseName}_night")
+                               ?? Resources.Load<Sprite>($"Decorations/{baseName}_night")
+                               ?? Resources.Load<Sprite>($"Exterior/{baseName}_night");
+                }
             }
         }
 
@@ -92,6 +118,7 @@ namespace VillaDelChef.Environment
             bool isNight = IsHourInRange(hour, nightStartHour, nightEndHour);
             bool isMidnight = hour >= 23f || hour < 5f;
             bool isSunset = hour >= 18f && hour < nightStartHour;
+            bool isDawn = hour >= 5f && hour < 8.5f;
 
             // Selección de sprite con cascada de fallbacks
             Sprite targetSprite = daySprite;
@@ -106,6 +133,10 @@ namespace VillaDelChef.Environment
             else if (isSunset && sunsetSprite != null)
             {
                 targetSprite = sunsetSprite;
+            }
+            else if (isDawn && dawnSprite != null)
+            {
+                targetSprite = dawnSprite;
             }
             else if (daySprite != null)
             {

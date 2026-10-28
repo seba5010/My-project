@@ -54663,6 +54663,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Economy.EconomyManager
   coins: 200
   reputation: 10
+  totalDishSales: 0
+  totalRegularTips: 0
+  totalMusicTips: 0
+  totalOtherBonuses: 0
 --- !u!114 &897401158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56479,7 +56483,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000910
@@ -56519,7 +56523,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -56642,7 +56646,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000920
@@ -56682,7 +56686,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -56805,7 +56809,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000930
@@ -56845,7 +56849,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -56968,7 +56972,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000940
@@ -57008,7 +57012,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -57131,7 +57135,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000950
@@ -57171,7 +57175,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -57294,7 +57298,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000960
@@ -57334,7 +57338,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -57457,7 +57461,7 @@ SpriteRenderer:
   m_Size: {x: 4, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!61 &920000970
@@ -57497,7 +57501,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.05}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 4, y: 5}
     newSize: {x: 4, y: 5}
     adaptiveTilingThreshold: 0.5
@@ -107876,8 +107880,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb978914a9b4464e8d6f425a77e89ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.Restaurant.DoorController
-  spriteClosed: {fileID: 21300000, guid: 17ca6d38ff864693a08cd4a8755c342a, type: 3}
-  spriteOpen: {fileID: 21300000, guid: f0dcaac4966645779e62231af8e962f2, type: 3}
+  spriteClosed: {fileID: 21300000, guid: 2614ad046dcc48f2aeb0287031f2e77b, type: 3}
+  spriteOpen: {fileID: 21300000, guid: 90da613814f74a7291dc4ac3787396cb, type: 3}
   sfxDoorOpen: {fileID: 8300000, guid: d79c1708281a4bc0bd20eb9858325212, type: 3}
   sfxDoorClose: {fileID: 8300000, guid: c288a6d8820d42deb3306b8a106fe560, type: 3}
   autoCloseDelay: 0.4
@@ -107931,7 +107935,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 17ca6d38ff864693a08cd4a8755c342a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2614ad046dcc48f2aeb0287031f2e77b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -114752,8 +114756,8 @@ Transform:
   m_GameObject: {fileID: 1932278174}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.85, y: -10.25, z: 0}
-  m_LocalScale: {x: 0.14760001, y: 0.14760001, z: 0.14760001}
+  m_LocalPosition: {x: 6.5, y: -10.5, z: 0}
+  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 682508662}

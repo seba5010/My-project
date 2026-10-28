@@ -6,6 +6,53 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 064 — Auditoría, Calibración Canónica y Certificación Integral de Spritesheets de NPC (7 Comerciantes y 11 Hojas Extendidas)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"mejore la calidad de los npc de los spreent sheets para que verifiques que esten realmente integrados dentro del plan anterior que hize porfavor /gravitas /goal /plan /learn"
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Auditoría Exhaustiva de los 7 Comerciantes Canónicos de Vicuña**:
+   - Verificados los 7 comerciantes de la plaza: Amelia (Bazar), Bruno (Carnicería), Elena (Verdulería), Lucas (Pescadería), Marina (Especias), Sofia (Quesería) y Tomas (Panadería).
+   - Hojas canónicas de 512x2048 px con 64 frames únicos cada una, celdas regulares de 128x128 px, pivot BottomCenter ({x: 0.5, y: 0}).
+   - 16 animaciones canónicas por comerciante (Idle, Walk, Cook, Think, Pickup, Carry/Serve, Celebrate).
+   - Vinculación verificada de CharacterSO (`Resources/Characters/{m}.asset`), NPCSO (`Resources/NPC/npc_{m}.asset`) y horarios en `VendorScheduleController` (06:10 - 20:00).
+2. **Calibración Canónica de las 11 Hojas de Acciones Extendidas (`movimientos_extended_reconstructed.png`)**:
+   - Detectadas y subsanadas desviaciones en los metadatos de las hojas aditivas para 11 personajes: alex, amaro, andrea, andres_arica, bastian, belial, benja_bacaba, camilo, carlos, conny, dafne.
+   - Implementado y ejecutado `UniversalCharacterReconstructionEditor.CalibrateExtendedSheets()`: PPU = 16, FilterMode = Point, Compression = None, 64 celdas regulares 128x128 con pivot BottomCenter.
+3. **Actualización de Reglas de Desarrollo (`AGENTS.md`)**:
+   - Regla 2.4: Formalizado el Contrato Canónico de Hojas Extendidas (cuadrícula 4x16 de 128x128 px con BottomCenter).
+4. **Verificación Automatizada Completa**:
+   - `NPCTestSuite.cs`: 357/357 PASS (0 fallos).
+   - `ComprehensiveIntegrationRunner.cs`: 8/8 suites PASS (0 errores).
+   - `BuildWindows.BuildReleaseFromBatch`: Exit code 0 (compilación limpia de producción para Windows).
+
+============================================================
+AI SESSION 063 — Simulación Horaria de Arquitectura: Muros, Puertas, Fachadas y Edificios en 4 Fases (Dawn, Day, Sunset, Night Lit / Unlit)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"quiero que me ayudes a generar los assets de los muros , puertas  ,edificos los estados del dia , tarde y noche  para simular bien el dia, mañana , tarde y noche actualemnte tengo las ventaanas y la iluminacion lisat quiero que los assets actuales le generes estados sin alaterar el diseño solo cambia el color para hacer la simulacion o generar sombras en si porfavor /gravitas /learn /plan  /goal"
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Generación No Destructiva de Variantes Horarias en Arquitectura**:
+   - Generados más de 100 sprites para las 4 fases horarias de Villa del Chef: Mañana (_dawn, 05:00-08:30), Día pleno (base diurna intacta, 08:30-18:00), Tarde (_sunset, 18:00-20:30) y Noche (_night, _night_lit, _night_unlit, 20:30-05:00).
+   - Cobertura total: Edificios patrimoniales (Hotel Terral, Casona Colonial, Torre Bauer, etc.), tiendas comerciales (store_*), muros rústicos/cocina (wall_*) y puertas (door_*).
+   - Prohibición estricta de parches negros (Regla 2.9).
+2. **Integración en C# y Auto-Descubrimiento en Unity**:
+   - `WindowLightController.cs`: Incorporado `dawnFacade` y conmutación automática de 4 fases horarias.
+   - `NightVariantController.cs`: Incorporado `dawnSprite` y conmutación reactiva.
+   - `DayNightVisualController.cs`: `DiscoverFacades()` y nuevo `DiscoverWallsAndDoors()` para auto-vincular variantes horarias en tiempo real y modo construcción.
+3. **Pruebas Automatizadas y Certificación**:
+   - `DayNightLightingEditModeTests.cs`: 28/28 PASS (100% éxito).
+   - `ComprehensiveIntegrationRunner.cs`: Paso 8 añadido, 8/8 PASS.
+
+============================================================
 AI SESSION 062 — Centrado, Alineación y Orden Visual Integral de Textos en Toda la Interfaz (HUD, Pizarra de Comandas, Botones y Badges)
 
 Fecha:

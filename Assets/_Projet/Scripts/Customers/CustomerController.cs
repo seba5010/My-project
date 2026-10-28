@@ -90,6 +90,8 @@ namespace VillaDelChef.Customers
         public CharacterSO characterAppearance;
         public Characters.CharacterAppearanceController appearanceController;
         private Animator animator;
+        private Characters.CharacterExtendedAnimationPlayer extendedAnimationPlayer;
+        private CharacterDirection seatedDirection = CharacterDirection.Down;
 
         [Header("Party Membership")]
         public bool isPartyMember = false;
@@ -668,6 +670,9 @@ namespace VillaDelChef.Customers
                 }
                 appearanceController.ApplyCharacter(characterAppearance, ScriptableObjects.CharacterOutfit.Normal, allowCrossOutfitFallback: false);
                 if (animator == null) animator = GetComponent<Animator>();
+                extendedAnimationPlayer = GetComponent<Characters.CharacterExtendedAnimationPlayer>()
+                    ?? gameObject.AddComponent<Characters.CharacterExtendedAnimationPlayer>();
+                extendedAnimationPlayer.Bind(characterAppearance.characterID, characterRenderer, animator);
             }
             else
             {
@@ -777,6 +782,7 @@ namespace VillaDelChef.Customers
             Rigidbody2D seatedBody = GetComponent<Rigidbody2D>();
             if (seatedBody != null) seatedBody.simulated = false;
             if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
+            yield return StartCoroutine(PlaySitAnimationForAssignedChair());
             assignedTable.CustomerSeated(this);
 
             yield return StartCoroutine(OrderAndEatRoutine(isParty: false));
@@ -806,6 +812,7 @@ namespace VillaDelChef.Customers
             Rigidbody2D partyBody = GetComponent<Rigidbody2D>();
             if (partyBody != null) partyBody.simulated = false;
             if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
+            yield return StartCoroutine(PlaySitAnimationForAssignedChair());
             if (partyController != null) partyController.NotifyMemberSeated(this);
 
             yield return StartCoroutine(OrderAndEatRoutine(isParty: true));
@@ -1013,6 +1020,7 @@ namespace VillaDelChef.Customers
             // 5. Eating
             currentState = CustomerState.Eating;
             if (animator != null && animator.enabled) animator.SetBool("IsThinking", false);
+            extendedAnimationPlayer?.PlayLoop(CharacterExtendedAction.Eat, seatedDirection);
             if (orderBubble != null) orderBubble.SetActive(false);
             if (patienceBar != null) patienceBar.SetActive(false);
             if (isParty && partyController != null) partyController.NotifyMemberServed(this);
@@ -1040,6 +1048,8 @@ namespace VillaDelChef.Customers
                 }
                 yield return null;
             }
+
+            extendedAnimationPlayer?.ShowFinalFrame(CharacterExtendedAction.Sit, seatedDirection);
 
             // 6. Paying
             currentState = CustomerState.Paying;
@@ -1691,6 +1701,7 @@ namespace VillaDelChef.Customers
                 ? GetStoryDialogue(CustomerDialogueEvent.LeavingAngry)
                 : string.Empty;
             currentState = CustomerState.Leaving;
+            extendedAnimationPlayer?.StopAndRestoreAnimator();
 
             if (abandonedOrder && !string.IsNullOrEmpty(currentEpisodeOrderId) && StoryEpisodeService.Instance != null)
             {
@@ -1759,6 +1770,7 @@ namespace VillaDelChef.Customers
 
         public void DespawnCustomer()
         {
+            extendedAnimationPlayer?.StopAndRestoreAnimator();
             StopAllCoroutines();
             if (ObjectPoolManager.Instance != null)
             {
@@ -1768,6 +1780,16 @@ namespace VillaDelChef.Customers
             {
                 Destroy(gameObject);
             }
+        }
+
+        private IEnumerator PlaySitAnimationForAssignedChair()
+        {
+            seatedDirection = Characters.CharacterExtendedAnimationPlayer.DirectionFromChairRotation(
+                assignedChair != null ? assignedChair.rotationDegrees : 0);
+            if (extendedAnimationPlayer == null || !extendedAnimationPlayer.IsAvailable)
+                yield break;
+            yield return extendedAnimationPlayer.PlayOneShot(
+                CharacterExtendedAction.Sit, seatedDirection, holdLastFrame: true);
         }
 
         private void EnsureNavigationPhysics()
