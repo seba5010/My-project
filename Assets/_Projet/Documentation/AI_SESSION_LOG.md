@@ -6,6 +6,52 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 059 — Protocolo Maestro de Integración Total y Estabilización V2 (143 Tests PASS, 0 Errores, V8 Portraits Runtime, Dark Text Global & Touch Guard)
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"🍳 VILLA DEL CHEF — PROTOCOLO DE CORRECCIÓN INTEGRAL V2 / PROTOCOLO MAESTRO DE INTEGRACIÓN TOTAL Y ESTABILIZACIÓN 1.0":
+- Actuar como equipo de ingeniería de videojuegos para integrar y culminar la corrección integral de Villa del Chef en la rama `fix/qa-integral-gravitas-2026-10-27`.
+- Verificar y certificar:
+  1. Sistema de misiones: fijación voluntaria sin auto-selección obligatoria, cobro idempotente con modal descriptivo (oro, xp, reputación, recetas).
+  2. Norma global visual: prohibición de texto blanco/claro sobre fondos de UI (`DarkText` #2E1F14 / #18120D) en teléfono, misiones, tienda, perfil, recetario, conservación y modales.
+  3. Integración de los 36 retratos V8 en runtime sin dependencia de `AssetDatabase`, vinculados a mensajes, contactos, diálogos y comercio.
+  4. Bloqueo de controles de gameplay y prevención de arrastre accidental de cámara en dispositivos táctiles (`TouchInputManager` y `UIInputFocusGuard`).
+  5. Cadena de frío gastronómica: estados Fresh, Chilled, Frozen, Thawing, Reheated y Expired con respeto de tiempos de descongelación.
+  6. Navegación del ayudante por puertas sin atravesar muros, y recuperación de platos tras abandono de clientes.
+  7. Ejecución de suite de pruebas automáticas en Unity 6000.6.2f1 batchmode y certificación de 0 errores de compilación C#.
+
+Trabajo Realizado y Soluciones Aplicadas:
+1. **Norma Global de Texto Oscuro Cozy (Regla 11)**:
+   - `MarketUI.cs`: Unificados todos los textos dinámicos y estáticos (pestañas de categorías, títulos de ingredientes, precios, botones de compra e inventario) con paleta oscura `#2E1F14` y `#18120D`.
+   - `PhoneUIController.cs`: `phoneTabText` adaptado a tono marrón oscuro legible; toasts y modales con superficie crema suave y texto contrastado.
+2. **Runtime y Retratos V8 (36 Identidades Conectadas)**:
+   - `V8RuntimeSupport.cs`: Actualizado `V8IdentityResolver` con normalización semántica de nombres (ej. `don mateo` -> `lucas`, remoción de prefijos `npc_`). Carga directa de sprites en `Resources/NarrativeV8/Portraits/`, `CharacterSO` y `NPCSO` sin invocar `UnityEditor.AssetDatabase`, asegurando compatibilidad completa en builds de runtime y Android.
+   - Conexión completa de avatares en `PhoneUIController.GetContactAvatar()`, `PhoneMessageUI.cs` (avatares 36px y cabecera de detalle), `NPCConversationDialogueUI.cs` y `VendorUI.cs`.
+3. **Control y Foco Táctil / Teclado**:
+   - `PlayerController.cs`: Bloqueo riguroso de movimiento cuando `PhoneUIController.Instance.BlocksWorldInput` está activo o cualquier campo de texto tiene foco.
+   - `TouchInputManager.cs`: Implementada la salvaguarda `touchStartedOnUI` para evitar que interactuar con joysticks virtuales, botones o sliders UI mueva la cámara del mundo.
+   - `UIInputFocusGuard.cs`: Integrado soporte para `TMPro.TMP_InputField`.
+4. **Desacoplamiento y Limpieza de Dependencias**:
+   - `QuestManager.cs`: Añadido método desacoplado `OpenQuestJournal()` con `using VillaDelChef.UI;`.
+   - Metadatos `.meta` generados para los 36 iconos en resoluciones 128, 256 y 512 px (`Assets/_Projet/Generated/CharacterIcons/`) y perfiles V8.
+5. **Certificación y Pruebas Automatizadas (Unity 6000.6.2f1)**:
+   - Eliminados `EditorApplication.Exit` prematuros en sub-suites (`QAValidationSuiteR01R13`, `QAMasteryProgressionSuite`, `ComprehensiveIntegrationRunner`) para posibilitar composición secuencial determinista.
+   - Master Runner `CrossAuditWave1FocalLauncher.RunNow`:
+     * Wave 1 tests: 25/25 PASS
+     * P0 Claim, Clock & Pinning tests: 7/7 PASS
+     * Canon & Kitchen Layout tests: 7/7 PASS
+     * QAValidationSuite R01-R13: 63/63 PASS
+     * Culinary Mastery Progression T01-T33: 33/33 PASS
+     * V8 Full Catalog & Social Memory: 6/6 PASS
+     * Comprehensive Integration (GameDataValidator + AllInterfaces): 2/2 PASS
+     * **Resultado Total: 143/143 PASS (100%), 0 Fallos, 0 Errores de Compilación C#**.
+   - Evidencias: `Logs/crossaudit_wave1_focal_after_fixes.txt` y `Reports/IntegrationVerificationReport.txt`.
+   - Android físico registrado como `NOT_RUN` por entorno automatizado de escritorio.
+
+============================================================
 AI SESSION 058 — Ordenación Canónica de Cocina por 5 Zonas Funcionales (Infografía Oficial, Suelo Damero Azul, Props BasicPack V4 y 100% Tests PASS)
 
 Fecha:

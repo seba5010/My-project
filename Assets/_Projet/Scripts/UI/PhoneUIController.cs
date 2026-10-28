@@ -505,10 +505,10 @@ namespace VillaDelChef.UI
             phoneTabText.text = "TELÉFONO";
             phoneTabText.fontSize = 20;
             phoneTabText.alignment = TextAnchor.MiddleLeft;
-            phoneTabText.color = new Color(1f, 0.94f, 0.78f, 1f);
+            phoneTabText.color = new Color(0.18f, 0.12f, 0.08f, 1f); // Texto oscuro cálido
             phoneTabText.fontStyle = FontStyle.Bold;
             phoneTabText.raycastTarget = false;
-            AddTextShadow(phoneTabText, new Color(0.12f, 0.06f, 0.02f, 0.9f), new Vector2(1.5f, -1.5f));
+            AddTextShadow(phoneTabText, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
 
             // Badge Numérico Rojo de Notificaciones en esquina superior derecha del botón HUD
             phoneTabBadgeObj = NewUIObject("BadgeContainer", phoneTab);
@@ -603,9 +603,9 @@ namespace VillaDelChef.UI
             toast.sizeDelta = new Vector2(-32, 76);
             toast.anchoredPosition = new Vector2(0, 20);
             Image toastBackground = toast.gameObject.AddComponent<Image>();
-            ApplySprite(toastBackground, cardSprite, new Color(0.09f, 0.22f, 0.16f, 0.98f));
+            ApplySprite(toastBackground, cardSprite, new Color(0.96f, 0.93f, 0.88f, 0.98f));
             toastBackground.raycastTarget = false;
-            statusToast = AddFullText(toast, "", 17, TextAnchor.MiddleCenter, Color.white);
+            statusToast = AddFullText(toast, "", 17, TextAnchor.MiddleCenter, DarkText);
             statusToast.rectTransform.offsetMin = new Vector2(12, 8);
             statusToast.rectTransform.offsetMax = new Vector2(-12, -8);
             toast.gameObject.SetActive(false);
@@ -2287,11 +2287,16 @@ namespace VillaDelChef.UI
             }
             else
             {
-                // Directorio de Amigos
-                CreateFriendDirectoryCard("Sofía", "Decoradora y Florista", "Paseo Gabriela Mistral", avatarSofia);
-                CreateFriendDirectoryCard("Diego Serena", "Crítico Gastronómico", "Avenida Las Delicias", avatarMarco);
-                CreateFriendDirectoryCard("Don Mateo", "Agricultor Patrimonial", "Huerto del Valle", avatarLucas);
-                CreateFriendDirectoryCard("Elena", "Historiadora de Vicuña", "Torre Bauer", avatarElena);
+                // Directorio de Amigos y Comerciantes de la Villa
+                CreateFriendDirectoryCard("Sofía", "Decoradora y Florista", "Paseo Gabriela Mistral", GetContactAvatar("Sofía"));
+                CreateFriendDirectoryCard("Diego Serena", "Crítico Gastronómico", "Avenida Las Delicias", GetContactAvatar("Diego Serena"));
+                CreateFriendDirectoryCard("Don Mateo", "Agricultor Patrimonial", "Huerto del Valle", GetContactAvatar("Don Mateo"));
+                CreateFriendDirectoryCard("Elena", "Historiadora de Vicuña", "Torre Bauer", GetContactAvatar("Elena"));
+                CreateFriendDirectoryCard("Amelia", "Comerciante de Bazar", "Plaza Central", GetContactAvatar("Amelia"));
+                CreateFriendDirectoryCard("Bruno", "Maestro Parrillero", "Calle Prat", GetContactAvatar("Bruno"));
+                CreateFriendDirectoryCard("Lucas", "Agricultor y Semillas", "Huerto del Valle", GetContactAvatar("Lucas"));
+                CreateFriendDirectoryCard("Marina", "Pescadora Artesanal", "Ribera Elqui", GetContactAvatar("Marina"));
+                CreateFriendDirectoryCard("Tomás", "Molinero y Panadero", "Camino a Paihuano", GetContactAvatar("Tomás"));
             }
         }
 
@@ -2311,13 +2316,15 @@ namespace VillaDelChef.UI
             });
             JuicyButton jb = pill.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.04f, 0.95f, true);
-            Text cTxt = AddFullText(pill, contact, 14, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            Text cTxt = AddFullText(pill, contact, 14, TextAnchor.MiddleCenter, DarkText, active);
             cTxt.raycastTarget = false;
-            if (active) AddTextShadow(cTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
+            if (active) AddTextShadow(cTxt, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
         }
 
         private Sprite GetContactAvatar(string contact)
         {
+            Sprite portrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(contact);
+            if (portrait != null) return portrait;
             if (contact == "Diego Serena") return avatarMarco;
             if (contact == "Elena") return avatarElena;
             if (contact == "Don Mateo") return avatarLucas;
@@ -2371,9 +2378,9 @@ namespace VillaDelChef.UI
             b.onClick.AddListener(click);
             JuicyButton jb = pill.gameObject.AddComponent<JuicyButton>();
             jb.Configure(1.04f, 0.95f, true);
-            Text sTxt = AddFullText(pill, title, 15, TextAnchor.MiddleCenter, active ? Color.white : DarkText, active);
+            Text sTxt = AddFullText(pill, title, 15, TextAnchor.MiddleCenter, DarkText, active);
             sTxt.raycastTarget = false;
-            if (active) AddTextShadow(sTxt, new Color(0.08f, 0.2f, 0.08f, 0.6f), new Vector2(1f, -1f));
+            if (active) AddTextShadow(sTxt, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
         }
 
         private void CreateFriendDirectoryCard(string name, string role, string location, Sprite avatar)
@@ -2452,7 +2459,10 @@ namespace VillaDelChef.UI
                 else if (playerSO.normalMovementSprites != null && playerSO.normalMovementSprites.Length > 0)
                     profSprite = playerSO.normalMovementSprites[0];
             }
-            if (profSprite == null) profSprite = avatarChef;
+            if (profSprite == null)
+            {
+                profSprite = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(charId) ?? avatarChef;
+            }
 
             // =========================================================================
             // TARJETA 1: HERO CARD (Identidad del Chef & Progreso de Nivel)

@@ -4,6 +4,7 @@ using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
+using VillaDelChef.UI;
 
 namespace VillaDelChef.Managers
 {
@@ -322,6 +323,22 @@ namespace VillaDelChef.Managers
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// Abre el diario de misiones en la interfaz de teléfono.
+        /// Si ya está abierto, lo cierra. Si no, lo abre en la vista de misiones.
+        /// </summary>
+        public void OpenQuestJournal()
+        {
+            if (PhoneUIController.Instance != null)
+            {
+                PhoneUIController.Instance.OpenToView(PhoneUIController.View.Misiones);
+            }
+            else if (QuestUI.Instance != null)
+            {
+                QuestUI.Instance.Toggle();
+            }
         }
 
         /// <summary>

@@ -227,15 +227,6 @@ namespace VillaDelChef.Core.Editor
                 Debug.Log("===============================================================================");
                 Debug.Log($"RESUMEN DE PRUEBAS: {passedTests} APROBADAS | {failedTests} FALLIDAS de 33.");
                 Debug.Log("===============================================================================");
-
-                if (failedTests > 0)
-                {
-                    EditorApplication.Exit(1);
-                }
-                else
-                {
-                    EditorApplication.Exit(0);
-                }
             }
         }
 

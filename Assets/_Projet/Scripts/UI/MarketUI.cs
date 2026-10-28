@@ -146,7 +146,7 @@ namespace VillaDelChef.UI
                 if (txt != null)
                 {
                     txt.text = "✕";
-                    UIFontHelper.ApplyCozyStyle(txt, 22, Color.white, true);
+                    UIFontHelper.ApplyCozyStyle(txt, 22, new Color(0.18f, 0.12f, 0.08f), true);
                     txt.alignment = TextAnchor.MiddleCenter;
                     txt.raycastTarget = false;
                 }
@@ -243,7 +243,7 @@ namespace VillaDelChef.UI
 
             Text t = textGO.GetComponent<Text>();
             t.text = label;
-            UIFontHelper.ApplyCozyStyle(t, 13, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(t, 13, new Color(0.18f, 0.12f, 0.08f), true);
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
         }
@@ -369,7 +369,7 @@ namespace VillaDelChef.UI
             nameRT.anchoredPosition = new Vector2(0f, 2f);
             Text nameText = nameGO.AddComponent<Text>();
             nameText.text = ing.ingredientName;
-            UIFontHelper.ApplyCozyStyle(nameText, 14, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(nameText, 14, new Color(0.18f, 0.12f, 0.08f), true);
             nameText.alignment = TextAnchor.MiddleCenter;
             nameText.raycastTarget = false;
 
@@ -412,7 +412,7 @@ namespace VillaDelChef.UI
             btRT.offsetMax = Vector2.zero;
             Text btnText = btnTextGO.AddComponent<Text>();
             btnText.text = $"Comprar {ChileanCurrency.FormatCompact(price)}";
-            UIFontHelper.ApplyCozyStyle(btnText, 14, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(btnText, 14, new Color(0.18f, 0.12f, 0.08f), true);
             btnText.alignment = TextAnchor.MiddleCenter;
             btnText.raycastTarget = false;
 

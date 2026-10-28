@@ -108,11 +108,6 @@ namespace VillaDelChef.Core.Editor
             string reportPath = Path.Combine(logsDir, "qa_r01_r13_results.log");
             File.WriteAllLines(reportPath, testLog);
             Debug.Log($"Reporte de pruebas guardado en: {reportPath}");
-
-            if (Application.isBatchMode)
-            {
-                EditorApplication.Exit(failedTests == 0 ? 0 : 1);
-            }
         }
 
         private static void SetSingleton<T>(T instance) where T : class

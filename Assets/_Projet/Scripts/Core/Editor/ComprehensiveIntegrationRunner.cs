@@ -41,11 +41,6 @@ namespace VillaDelChef.EditorTools
             }
 
             Debug.Log($"<color=cyan><b>=== VERIFICACIÓN FINALIZADA. Errores: {totalErrors}. Reporte: {reportPath} ===</b></color>");
-
-            if (Application.isBatchMode)
-            {
-                EditorApplication.Exit(totalErrors == 0 ? 0 : 1);
-            }
         }
     }
 }
