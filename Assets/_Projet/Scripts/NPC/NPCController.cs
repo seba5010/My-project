@@ -74,11 +74,11 @@ namespace VillaDelChef.NPC
         {
             if (npcData == null) return;
 
-            if (npcData.animatorController != null)
+            if (npcData.GetAnimator() != null)
             {
                 Animator anim = GetComponent<Animator>();
                 if (anim == null) anim = gameObject.AddComponent<Animator>();
-                anim.runtimeAnimatorController = npcData.animatorController;
+                anim.runtimeAnimatorController = npcData.GetAnimator();
                 anim.enabled = true;
             }
             else
@@ -104,7 +104,8 @@ namespace VillaDelChef.NPC
         {
             if (ParentBuilding != null && !ParentBuilding.CanInteract)
             {
-                ParentBuilding.ShowLockedFeedback();
+                if (!ParentBuilding.IsTradingOpen) ParentBuilding.ShowClosedFeedback();
+                else ParentBuilding.ShowLockedFeedback();
                 return;
             }
 
@@ -113,6 +114,12 @@ namespace VillaDelChef.NPC
 
         public void OpenVendorInterface()
         {
+            if (ParentBuilding != null && !ParentBuilding.CanInteract)
+            {
+                if (!ParentBuilding.IsTradingOpen) ParentBuilding.ShowClosedFeedback();
+                else ParentBuilding.ShowLockedFeedback();
+                return;
+            }
             if (npcData == null) return;
 
             if (NPCConversationDialogueUI.Instance != null)
