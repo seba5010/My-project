@@ -222,6 +222,10 @@ namespace VillaDelChef.NPC
 
         private bool TryPurchaseItemInternal(VendorItemEntry item, int amount)
         {
+            // A shop may close while its catalog window is still on screen.
+            // The transaction itself must reject purchases outside trading hours.
+            var shop = GetComponentInParent<VendorBuilding>();
+            if (shop != null && !shop.IsTradingOpen) return false;
             if (item == null || amount <= 0 || item.buyPrice <= 0) return false;
             if (!IsCatalogEntryPurchasable(item)) return false;
 
