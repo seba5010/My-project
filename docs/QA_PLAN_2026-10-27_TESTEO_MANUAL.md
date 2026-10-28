@@ -95,3 +95,70 @@ No se ha ejecutado Unity dentro de esta auditoría: commits en esta rama requier
 - Resultado: **11/11 PASS**, 0 fallos; sin `NullReferenceException`, `MissingReferenceException` ni advertencia de prefab `Customers`.
 - Evidencia: `.gravitas/sessions/qa-integral-20261027/customer-pool-editmode-pass.xml` y `customer-pool-editmode-pass.log`.
 - Commit relacionado: commit del módulo `fix(customers)` en esta rama.
+
+
+## Ola de correcciones QA — 27-10-2026 (rama `fix/qa-cierre-integral-20261027`)
+
+**No fusionada ni certificada para lanzamiento.** Los cambios están confirmados por Git; las
+pruebas Unity Editor/PlayMode/Android de esta ola siguen `NOT_RUN`. Los PASS anteriores
+de Gravitas pertenecen a otra revisión y NO se extrapolan a los nuevos commits.
+
+### QA-P1-QUEST-PIN — Seguimiento voluntario
+- Estado: **CÓDIGO IMPLEMENTADO / PRUEBA UNITY PENDIENTE**.
+- Se agrega `SaveData.pinnedQuestID`, vacío por defecto para saves antiguos.
+- `QuestManager.SetPinnedQuest/GetPinnedQuest` valida que exista y esté aceptada; permite quitarla.
+- El HUD solo usa la misión elegida. Cobrarla limpia el pin sin seguir otra automáticamente.
+- La app Misiones agrega botones de fijar/quitar, y una vista de cobro con monedas, XP,
+  reputación, relación y receta desbloqueada (si aplica).
+- Las acciones se marcan dirty para autosave. Prueba nueva:
+  `P0QuestClaimAndClockEditModeTests.QuestPinning_OnlyExplicitSelectionPersistsAndClaimUnpins`.
+- Riesgo por validar: panel y tarjeta en ratios 16:9, 19.5:9 y 20:9, partidas antiguas y
+  cobro con pantallas abiertas.
+
+### QA-P1-PORTRAITS — Retratos de 36 identidades
+- Estado: **RECURSOS Y RUNTIME IMPLEMENTADOS / IMPORT UNITY PENDIENTE**.
+- Se incorporan 36 PNG 256 px realmente existentes bajo
+  `Assets/_Projet/Resources/NarrativeV8/Portraits`, más `.meta` de sprite con GUID propios.
+- En `V8IdentityResolver.GetPortrait` se prioriza el sprite V8 empaquetado y
+  se conserva `CharacterSO` como fallback. Funciona en builds sin AssetDatabase.
+- Prueba nueva: `V8ConversationDataTests.PortraitsForCharactersAndMerchantsAreAvailableInRuntimeResources`.
+- No sustituir los perfiles narrativos existentes y mantener revisión editorial y
+  consentimiento antes de publicar personajes inspirados en personas reales.
+- Riesgo por validar: dimensiones/recortes/identidad de cada retrato en Unity y Android.
+
+### QA-P2-FOOD — Cadena de frío de platos preparados
+- Estado: **CÓDIGO IMPLEMENTADO / PRUEBA UNITY PENDIENTE**.
+- Los estados Frozen y Thawing NO habilitan recalentamiento hasta que el plato llegue
+  a Chilled luego de `ThawingDurationSeconds`.
+- `PreservationUI` distingue Congelado, Descongelando, Refrigerado y Caducado,
+  presenta la acción correcta y refresca tras interacción.
+- El mismo guard protege la producción del trabajador mediante
+  `TryTakeStoredDishForProduction`. Se corrigió la afirmación de
+  conservación indefinida para reflejar límites reales.
+- Se añade `FrozenDish_CannotSkipThawingBeforeReheat` a EditMode.
+- Riesgo por validar: ciclo completo Save/Load, colección tras descongelar,
+  reheatCount, estaciones y abandono de cliente.
+
+### QA-P1-VISUAL — Botones de teléfono y conservación
+- Estado: **ESTILOS COMPARTIDOS MODIFICADOS / QA VISUAL PENDIENTE**.
+- Los botones compartidos y badges del teléfono ahora usan superficies claras
+  y texto oscuro. Las tarjetas de conservación también.
+- **No declarar completo el rediseño global**: faltan otras apps, tienda,
+  carta de platos, scroll, radio y capturas reales.
+
+### QA-P0-SAVE-LIFECYCLE — Limpieza de SaveManager
+- Estado: **CÓDIGO IMPLEMENTADO / REGRESIÓN PENDIENTE**.
+- `OnDestroy` desuscribe eventos, detiene autosave y libera la referencia singleton
+  sólo cuando destruye la instancia primaria. No guarda desde OnDestroy.
+- Validar en cambio de escenas, Stop PlayMode, cierre y pruebas aisladas.
+
+### Pendientes estrictos para cerrar el proyecto
+- [ ] Compilar en Unity 6000.6.2f1 y ejecutar EditMode completo; adjuntar XML y log.
+- [ ] Ejecutar PlayMode de regresión para misiones, cocina, NPC, teléfono y narrativa.
+- [ ] Tomar y revisar capturas reales 16:9 / 19.5:9 / 20:9, incluyendo legibilidad,
+      scroll, posición de botones, carta y sprites.
+- [ ] Probar una APK Android Development en dispositivo físico.
+- [ ] Validar Textura/Sprite importación de retratos y ausencia de GUID duplicados.
+- [ ] Completar rediseño de las otras aplicaciones, laboratorio, Radio Elqui,
+      tutoriales, ciclo nocturno, audio y balanceo antes de marcar P1/P2 cerrados.
+- [ ] Mantener protección de consentimientos/editorial V8; NO publicar hasta revisión.
