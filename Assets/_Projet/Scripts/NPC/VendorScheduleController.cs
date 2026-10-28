@@ -56,8 +56,8 @@ namespace VillaDelChef.NPC
             // Setup may spawn a vendor after this component's OnEnable.
             yield return null;
             vendor = building != null ? building.associatedNPC : null;
+            while (WorldClockManager.Instance == null) yield return null;
             var clock = WorldClockManager.Instance;
-            if (clock == null) yield break;
             bool shouldOpen = IsWithinHours(clock.CurrentMinutesOfDay);
             initialized = true;
             SetTrading(shouldOpen);
@@ -172,9 +172,9 @@ namespace VillaDelChef.NPC
                     if (animator != null && animator.runtimeAnimatorController != null)
                     {
                         bool horizontal = Mathf.Abs(direction.x) > Mathf.Abs(direction.y);
-                        animator.SetFloat("MoveX", horizontal ? Mathf.Sign(direction.x) : 0f);
-                        animator.SetFloat("MoveY", horizontal ? 0f : Mathf.Sign(direction.y));
-                        animator.SetFloat("Speed", 1f);
+                        if (HasFloat(animator, "MoveX")) animator.SetFloat("MoveX", horizontal ? Mathf.Sign(direction.x) : 0f);
+                        if (HasFloat(animator, "MoveY")) animator.SetFloat("MoveY", horizontal ? 0f : Mathf.Sign(direction.y));
+                        if (HasFloat(animator, "Speed")) animator.SetFloat("Speed", 1f);
                     }
                     vendor.transform.position = Vector3.MoveTowards(vendor.transform.position, destination,
                         travelSpeed * Time.deltaTime);
@@ -182,8 +182,16 @@ namespace VillaDelChef.NPC
                     yield return null;
                 }
             }
-            if (animator != null && animator.runtimeAnimatorController != null)
+            if (animator != null && HasFloat(animator, "Speed"))
                 animator.SetFloat("Speed", 0f);
+        }
+
+        private static bool HasFloat(Animator animator, string name)
+        {
+            if (animator == null || animator.runtimeAnimatorController == null) return false;
+            foreach (AnimatorControllerParameter parameter in animator.parameters)
+                if (parameter.name == name && parameter.type == AnimatorControllerParameterType.Float) return true;
+            return false;
         }
     }
 }
