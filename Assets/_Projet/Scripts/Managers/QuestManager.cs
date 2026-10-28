@@ -656,6 +656,7 @@ namespace VillaDelChef.Managers
                 SaveManager.Instance.CurrentSave.merchantRelationships = new Dictionary<string, int>(merchantRelationships);
                 SaveManager.Instance.CurrentSave.merchantStoryChapters = new Dictionary<string, int>(merchantStoryChapters);
                 SaveManager.Instance.CurrentSave.playerAttitude = playerAttitude;
+                SaveManager.Instance.MarkDirty();
             }
         }
     }
