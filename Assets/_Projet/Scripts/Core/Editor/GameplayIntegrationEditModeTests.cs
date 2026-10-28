@@ -66,6 +66,10 @@ namespace VillaDelChef.Tests.Editor
         [TearDown]
         public void TearDown()
         {
+            var instField = typeof(Economy.EconomyManager).GetField("_instance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (instField != null) instField.SetValue(null, null);
+            var recipeField = typeof(RecipeManager).GetField("_instance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (recipeField != null) recipeField.SetValue(null, null);
             if (testRoot != null) Object.DestroyImmediate(testRoot);
         }
 
@@ -189,11 +193,15 @@ namespace VillaDelChef.Tests.Editor
             var economyObj = new GameObject("EconomyManagerObj");
             economyObj.transform.SetParent(testRoot.transform);
             var economy = economyObj.AddComponent<Economy.EconomyManager>();
+            var instField = typeof(Economy.EconomyManager).GetField("_instance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (instField != null) instField.SetValue(null, economy);
             economy.AddCoins(VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital);
 
             var recipeManagerObj = new GameObject("RecipeManagerObj");
             recipeManagerObj.transform.SetParent(testRoot.transform);
             var recipeMgr = recipeManagerObj.AddComponent<RecipeManager>();
+            var recipeInstField = typeof(RecipeManager).GetField("_instance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (recipeInstField != null) recipeInstField.SetValue(null, recipeMgr);
 
             var matiasObj = new GameObject("ChefMatiasObj");
             matiasObj.transform.SetParent(testRoot.transform);

@@ -57,8 +57,8 @@ namespace VillaDelChef.Save
         private string saveFilePath;
         private SaveData currentSaveData;
 
-        public SaveData CurrentSave => currentSaveData;
-        public SaveData SaveData => currentSaveData;
+        public virtual SaveData CurrentSave => currentSaveData;
+        public virtual SaveData SaveData => currentSaveData;
         public long OfflineSecondsElapsed { get; private set; }
         public bool RestoredFromBackup { get; private set; } = false;
 
@@ -67,7 +67,7 @@ namespace VillaDelChef.Save
         public bool isSaveDirty = false;
         private Coroutine autosaveCoroutine;
 
-        public void MarkDirty()
+        public virtual void MarkDirty()
         {
             isSaveDirty = true;
         }

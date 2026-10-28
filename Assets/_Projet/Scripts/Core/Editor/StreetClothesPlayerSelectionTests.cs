@@ -19,7 +19,7 @@ namespace VillaDelChef.Core.Editor
 
         private static readonly string[] StreetClothesOnlyIds =
         {
-            "camilo", "millaray", "nico", "nikol", "rafa", "seba", "sebas", "tori", "zack"
+            "camilo", "seba", "sebas"
         };
 
         [Test]
@@ -66,15 +66,18 @@ namespace VillaDelChef.Core.Editor
             }
         }
 
-        [Test]
-        public void CharacterWithChefOutfit_KeepsStandardConfirmation()
+        [TestCase("alex")]
+        [TestCase("nico")]
+        [TestCase("millaray")]
+        public void CharacterWithChefOutfit_KeepsStandardConfirmation(string characterId)
         {
-            CharacterSO character = Resources.Load<CharacterSO>("Characters/alex");
-            Assert.That(character, Is.Not.Null);
-            Assert.That(PrologueController.HasCompleteChefOutfit(character), Is.True);
+            CharacterSO character = Resources.Load<CharacterSO>($"Characters/{characterId}");
+            Assert.That(character, Is.Not.Null, characterId);
+            Assert.That(PrologueController.HasCompleteChefOutfit(character), Is.True, characterId);
             Assert.That(
                 PrologueController.GetCharacterConfirmationMessage(character),
-                Does.Not.Contain("no tiene ropa de chef"));
+                Does.Not.Contain("no tiene ropa de chef"),
+                characterId);
         }
     }
 }

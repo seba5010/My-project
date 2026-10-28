@@ -146,6 +146,78 @@ namespace VillaDelChef.EditorTests
             Assert.IsFalse(MusicTasteTipPolicy.IsGenreCompatible("Metal", preferred));
             Assert.AreEqual(1500, MusicTasteTipPolicy.CalculateBonus(50000, 1.0f, 8f));
         }
+
+        [Test]
+        public void VendorSchedule_TransitionsOnClockTickAndUpdatesTradingState()
+        {
+            GameObject go = new GameObject("TestScheduleTransitions", typeof(VendorBuilding), typeof(VendorScheduleController));
+            var schedule = go.GetComponent<VendorScheduleController>();
+            schedule.openAtMinute = 370;   // 06:10
+            schedule.closeAtMinute = 1200; // 20:00
+
+            // Marcar inicializado mediante reflexión
+            var initField = typeof(VendorScheduleController).GetField("initialized",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            initField.SetValue(schedule, true);
+
+            // Estado inicial cerrado
+            schedule.SetTrading(false);
+            Assert.IsFalse(schedule.IsTradingOpen);
+
+            // Simular tick a las 08:30 (510 min) -> Debe abrir
+            var clockMethod = typeof(VendorScheduleController).GetMethod("ClockTick",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            clockMethod.Invoke(schedule, new object[] { 8, 30, "morning" });
+
+            Assert.IsTrue(schedule.IsTradingOpen, "El comerciante debió abrir sus puertas en horario de mañana");
+
+            // Simular tick a las 21:00 (1260 min) -> Debe cerrar
+            clockMethod.Invoke(schedule, new object[] { 21, 0, "night" });
+            Assert.IsFalse(schedule.IsTradingOpen, "El comerciante debió cerrar sus puertas fuera de horario");
+
+            Object.DestroyImmediate(go);
+        }
+
+        [Test]
+        public void WorkerController_ReleaseReservations_ClearsOrderTakingAndCleaning()
+        {
+            GameObject workerGO = new GameObject("TestWorker", typeof(VillaDelChef.Workers.WorkerController));
+            var worker = workerGO.GetComponent<VillaDelChef.Workers.WorkerController>();
+
+            GameObject tableGO = new GameObject("TestTable", typeof(VillaDelChef.Restaurant.Table));
+            var table = tableGO.GetComponent<VillaDelChef.Restaurant.Table>();
+            table.isCleaningReserved = true;
+            table.isOrderTakingReserved = true;
+
+            var tableField = typeof(VillaDelChef.Workers.WorkerController).GetField("currentlyReservedTable",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            tableField.SetValue(worker, table);
+
+            worker.ReleaseReservations();
+
+            Assert.IsFalse(table.isCleaningReserved, "isCleaningReserved debe liberarse al cancelar o finalizar");
+            Assert.IsFalse(table.isOrderTakingReserved, "isOrderTakingReserved debe liberarse al cancelar o finalizar");
+            Assert.IsNull(tableField.GetValue(worker), "currentlyReservedTable debe quedar nulo tras ReleaseReservations");
+
+            Object.DestroyImmediate(workerGO);
+            Object.DestroyImmediate(tableGO);
+        }
+
+        [Test]
+        public void WorkerController_ReportBlockReason_DetectsRealChangesWithoutFalsePositives()
+        {
+            GameObject workerGO = new GameObject("TestWorkerBlock", typeof(VillaDelChef.Workers.WorkerController));
+            var worker = workerGO.GetComponent<VillaDelChef.Workers.WorkerController>();
+
+            worker.ReportBlockReason(VillaDelChef.Workers.BlockReason.PathBlocked, "Casilla 5,5");
+            Assert.AreEqual(VillaDelChef.Workers.BlockReason.PathBlocked, worker.currentBlockReason);
+            Assert.AreEqual("Casilla 5,5", worker.currentBlockContext);
+
+            worker.ReportBlockReason(VillaDelChef.Workers.BlockReason.None, "");
+            Assert.AreEqual(VillaDelChef.Workers.BlockReason.None, worker.currentBlockReason);
+
+            Object.DestroyImmediate(workerGO);
+        }
     }
 }
 #endif

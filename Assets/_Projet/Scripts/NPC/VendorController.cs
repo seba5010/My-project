@@ -105,6 +105,7 @@ namespace VillaDelChef.NPC
 
                 isInitialized = true;
                 SaveToCurrentSave();
+                Save.SaveManager.Instance?.MarkDirty();
             }
         }
 
@@ -125,6 +126,8 @@ namespace VillaDelChef.NPC
                     }
                 }
                 nextRestockTimestampSeconds = now + vendorData.restockIntervalSeconds;
+                SaveToCurrentSave();
+                Save.SaveManager.Instance?.MarkDirty();
                 Debug.Log($"[VendorController] Puesto {vendorData.vendorID} ha sido reabastecido por completo.");
             }
         }

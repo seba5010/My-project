@@ -28,10 +28,10 @@ namespace VillaDelChef.NPC
         [Range(0.5f, 5f)] public float travelSpeed = 2.2f;
 
         public ScheduleState State { get; private set; } = ScheduleState.Working;
-        private bool _tradingOpen = true;
+        [SerializeField] private bool _tradingOpen = true;
         public bool IsTradingOpen
         {
-            get => (WorldClockManager.Instance != null) ? IsWithinHours(WorldClockManager.Instance.CurrentMinutesOfDay) : _tradingOpen;
+            get => _tradingOpen;
             set => SetTrading(value);
         }
         public bool HasHomeRoute => homeEntrance != null && shopEntrance != null;
@@ -87,7 +87,7 @@ namespace VillaDelChef.NPC
         {
             if (!initialized) return;
             bool shouldOpen = IsWithinHours(hour * 60 + minute);
-            if (shouldOpen != IsTradingOpen)
+            if (shouldOpen != _tradingOpen)
             {
                 if (travel != null) { StopCoroutine(travel); travel = null; }
                 SetTrading(shouldOpen);
@@ -127,9 +127,18 @@ namespace VillaDelChef.NPC
             }
             State = ScheduleState.WalkingHome;
             // Existing vendors are children of their shop: preserve world position.
-            yield return WalkTo(homeEntrance.position);
-            vendor.gameObject.SetActive(false);
-            State = ScheduleState.AtHome;
+            bool reached = false;
+            yield return WalkTo(homeEntrance.position, success => reached = success);
+            if (reached)
+            {
+                vendor.gameObject.SetActive(false);
+                State = ScheduleState.AtHome;
+            }
+            else
+            {
+                Debug.LogWarning($"[VendorSchedule] {building.shopID} no pudo llegar a casa (recorrido fallido). Permaneciendo en recuperación controlada.");
+                State = ScheduleState.Closing;
+            }
             travel = null;
         }
 
@@ -143,37 +152,84 @@ namespace VillaDelChef.NPC
                 vendor.transform.position = homeEntrance.position;
                 vendor.gameObject.SetActive(true);
                 State = ScheduleState.ReturningToWork;
-                yield return WalkTo(shopEntrance.position);
+                bool reached = false;
+                yield return WalkTo(shopEntrance.position, success => reached = success);
+                if (reached)
+                {
+                    State = ScheduleState.Working;
+                }
+                else
+                {
+                    Debug.LogWarning($"[VendorSchedule] {building.shopID} no pudo llegar al puesto (recorrido fallido). Permaneciendo en recuperación controlada.");
+                    State = ScheduleState.Opening;
+                }
             }
             else
             {
                 vendor.gameObject.SetActive(true);
+                State = ScheduleState.Working;
             }
-            State = ScheduleState.Working;
             travel = null;
         }
 
-        private IEnumerator WalkTo(Vector3 worldPosition)
+        private IEnumerator WalkTo(Vector3 worldPosition, System.Action<bool> onComplete = null)
         {
             GridManager grid = GridManager.Instance;
-            if (vendor == null || grid == null) yield break;
+            if (vendor == null || grid == null)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
             Vector2Int start = grid.WorldToGrid(vendor.transform.position);
             Vector2Int end = grid.WorldToGrid(worldPosition);
             List<Vector2Int> path = GridPathfinding.FindPath(start, end);
             if (path == null)
             {
-                Debug.LogWarning("[VendorSchedule] No valid pedestrian path to " + end + " for " + building.shopID);
+                Debug.LogWarning("[VendorSchedule] No valid pedestrian path to " + end + " for " + (building != null ? building.shopID : "unknown"));
+                onComplete?.Invoke(false);
                 yield break;
             }
             Animator animator = vendor.GetComponent<Animator>();
-            foreach (Vector2Int cell in path)
+            bool reachedAll = true;
+
+            for (int i = 0; i < path.Count; i++)
             {
-                if (!grid.IsWalkable(cell.x, cell.y)) yield break;
+                Vector2Int cell = path[i];
+                if (!grid.IsWalkable(cell.x, cell.y))
+                {
+                    // Controlled recovery: wait briefly for dynamic obstruction
+                    float waitTimer = 0f;
+                    while (waitTimer < 1.0f && !grid.IsWalkable(cell.x, cell.y))
+                    {
+                        waitTimer += Time.deltaTime;
+                        yield return null;
+                    }
+
+                    if (!grid.IsWalkable(cell.x, cell.y))
+                    {
+                        // Path blocked: attempt single replan from current cell to destination
+                        Vector2Int currentGrid = grid.WorldToGrid(vendor.transform.position);
+                        List<Vector2Int> newPath = GridPathfinding.FindPath(currentGrid, end);
+                        if (newPath != null && newPath.Count > 0)
+                        {
+                            path = newPath;
+                            i = -1; // restart loop with new path
+                            continue;
+                        }
+                        reachedAll = false;
+                        break;
+                    }
+                }
+
                 Vector3 destination = grid.GridToWorld(cell);
                 float timeout = 0f;
-                while (vendor != null && Vector2.Distance(vendor.transform.position, destination) > 0.06f)
+                while (vendor != null && Vector2.Distance(vendor.transform.position, destination) > 0.08f)
                 {
-                    if (!grid.IsWalkable(cell.x, cell.y) || timeout >= 8f) yield break;
+                    if (!grid.IsWalkable(cell.x, cell.y) || timeout >= 8f)
+                    {
+                        reachedAll = false;
+                        break;
+                    }
                     Vector3 direction = (destination - vendor.transform.position).normalized;
                     if (animator != null && animator.runtimeAnimatorController != null)
                     {
@@ -187,9 +243,14 @@ namespace VillaDelChef.NPC
                     timeout += Time.deltaTime;
                     yield return null;
                 }
+
+                if (!reachedAll) break;
             }
             if (animator != null && HasFloat(animator, "Speed"))
                 animator.SetFloat("Speed", 0f);
+
+            bool reachedFinal = reachedAll && vendor != null && Vector2.Distance(vendor.transform.position, worldPosition) <= 0.35f;
+            onComplete?.Invoke(reachedFinal);
         }
 
         private static bool HasFloat(Animator animator, string name)
