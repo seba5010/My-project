@@ -978,13 +978,15 @@ namespace VillaDelChef.EditorTools
             sideBarRT.sizeDelta = new Vector2(160f, 440f);
             sideBarRT.anchoredPosition = new Vector2(-12f, 0f);
 
-            // El HUD canónico tiene exactamente 3 acciones. El comercio se realiza
-            // en los puestos de la villa o desde la tienda del teléfono; no hay
-            // botón genérico "TIENDA" en la barra de acciones.
-            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 90f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.storageButton = CreateButton(sideBarGO, "StorageBtn", "ALMACÉN", new Vector2(0f, 30f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, -30f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
-            hud.questButton = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -90f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            // El HUD canónico tiene exactamente 3 acciones: CONSTRUIR, ALMACÉN e INVENTARIO.
+            // El comercio se realiza en los puestos de la villa o desde la tienda del teléfono;
+            // y las misiones se gestionan exclusivamente desde el smartphone o el tracker flotante.
+            hud.buildModeButton = CreateButton(sideBarGO, "BuildBtn", "CONSTRUIR", new Vector2(0f, 60f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.storageButton = CreateButton(sideBarGO, "StorageBtn", "ALMACÉN", new Vector2(0f, 0f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            hud.inventoryButton = CreateButton(sideBarGO, "InvBtn", "INVENTARIO", new Vector2(0f, -60f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            var questBtn = CreateButton(sideBarGO, "QuestBtn", "MISIONES", new Vector2(0f, -120f), new Vector2(150f, 64f), Color.white, sideBtnSprite);
+            questBtn.gameObject.SetActive(false);
+            hud.questButton = questBtn;
 
 
             // Build Mode Bottom Panel

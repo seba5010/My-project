@@ -822,6 +822,9 @@ namespace VillaDelChef.Customers
         {
             // 3. Deciding Order
             currentState = CustomerState.DecidingOrder;
+            // El cliente ya está sentado: Talk mantiene la pose de espera viva
+            // durante la decisión, la toma de comanda y la espera del plato.
+            extendedAnimationPlayer?.PlayLoop(CharacterExtendedAction.Talk, seatedDirection);
             EnsureOrderBubbleVisual();
             if (orderBubble != null)
             {
@@ -1049,7 +1052,9 @@ namespace VillaDelChef.Customers
                 yield return null;
             }
 
-            extendedAnimationPlayer?.ShowFinalFrame(CharacterExtendedAction.Sit, seatedDirection);
+            // Tras comer vuelve a la pose sentada conversacional mientras paga
+            // y se despide; Eat dejó de estar activo.
+            extendedAnimationPlayer?.PlayLoop(CharacterExtendedAction.Talk, seatedDirection);
 
             // 6. Paying
             currentState = CustomerState.Paying;
@@ -1221,6 +1226,15 @@ namespace VillaDelChef.Customers
                     out string farewellDialogue))
             {
                 yield return StartCoroutine(ShowNarrativeOrWaitForV8(farewellDialogue, 2.5f));
+            }
+
+            // Celebración de pie antes de salir: Jump usa los frames de cuerpo
+            // completo y solo se reproduce si el servicio fue satisfactorio.
+            if (satisfactionRatio > 0.6f &&
+                extendedAnimationPlayer != null && extendedAnimationPlayer.IsAvailable)
+            {
+                yield return extendedAnimationPlayer.PlayOneShot(
+                    CharacterExtendedAction.Jump, seatedDirection, holdLastFrame: false);
             }
 
             // LeaveRestaurantRoutine must observe Paying before changing state to mark the table dirty.

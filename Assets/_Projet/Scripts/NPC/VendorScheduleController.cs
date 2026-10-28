@@ -17,8 +17,8 @@ namespace VillaDelChef.NPC
         public enum ScheduleState { Opening, Working, Closing, WalkingHome, AtHome, ReturningToWork }
 
         [Header("Business hours (game clock)")]
-        [Range(0, 1439)] public int openAtMinute = 370;  // 06:10
-        [Range(0, 1439)] public int closeAtMinute = 1200; // 20:00
+        [Range(0, 1439)] public int openAtMinute = 360;  // 06:00
+        [Range(0, 1439)] public int closeAtMinute = 1230; // 20:30
         [Header("Walkway endpoints (scene references)")]
         public Transform shopEntrance;
         public Transform homeEntrance;
@@ -102,8 +102,16 @@ namespace VillaDelChef.NPC
             if (building == null) return;
             if (building.stallRenderer != null)
             {
-                Sprite sprite = open ? openStallSprite : closedStallSprite;
-                if (sprite != null) building.stallRenderer.sprite = sprite;
+                var visualCtrl = building.stallRenderer.GetComponent<VillaDelChef.URBAN.StallVisualStateController>();
+                if (visualCtrl != null)
+                {
+                    visualCtrl.UpdateStallState();
+                }
+                else
+                {
+                    Sprite sprite = open ? openStallSprite : closedStallSprite;
+                    if (sprite != null) building.stallRenderer.sprite = sprite;
+                }
             }
             building.RefreshUnlockState();
         }

@@ -250,7 +250,7 @@ namespace VillaDelChef.Environment
                 // cuando el puesto ya está cerrado; de lo contrario nunca podría reabrir.
                 if (controller.spriteOpen == null)
                 {
-                    string openName = spName.Replace("_closed_lit", "").Replace("_closed", "");
+                    string openName = spName.Replace("_closed_lit", "").Replace("_closed", "").Replace("_dawn", "").Replace("_sunset", "").Replace("_night", "");
                     controller.spriteOpen = Resources.Load<Sprite>($"Exterior/Storefronts/{openName}")
                                           ?? Resources.Load<Sprite>($"Exterior/{openName}")
                                           ?? Resources.Load<Sprite>($"Decorations/{openName}")
@@ -258,14 +258,30 @@ namespace VillaDelChef.Environment
                 }
 
                 string baseName = (controller.spriteOpen != null ? controller.spriteOpen.name : spName).ToLowerInvariant();
-                baseName = baseName.Replace("_closed_lit", "").Replace("_closed", "");
+                baseName = baseName.Replace("_closed_lit", "").Replace("_closed", "").Replace("_dawn", "").Replace("_sunset", "").Replace("_night", "");
                 string closedName = baseName + "_closed";
                 string closedLitName = baseName + "_closed_lit";
+                string dawnName = baseName + "_dawn";
+                string sunsetName = baseName + "_sunset";
+                string nightName = baseName + "_night";
+
+                controller.spriteDawn = Resources.Load<Sprite>($"Exterior/Storefronts/{dawnName}")
+                                     ?? Resources.Load<Sprite>($"Exterior/{dawnName}")
+                                     ?? Resources.Load<Sprite>($"Decorations/{dawnName}");
+
+                controller.spriteSunset = Resources.Load<Sprite>($"Exterior/Storefronts/{sunsetName}")
+                                       ?? Resources.Load<Sprite>($"Exterior/{sunsetName}")
+                                       ?? Resources.Load<Sprite>($"Decorations/{sunsetName}");
+
+                controller.spriteNight = Resources.Load<Sprite>($"Exterior/Storefronts/{nightName}")
+                                      ?? Resources.Load<Sprite>($"Exterior/{nightName}")
+                                      ?? Resources.Load<Sprite>($"Decorations/{nightName}");
 
                 controller.spriteClosed = Resources.Load<Sprite>($"Exterior/Storefronts/{closedName}")
                                        ?? Resources.Load<Sprite>($"Exterior/{closedName}")
                                        ?? Resources.Load<Sprite>($"Decorations/{closedName}");
                 controller.spriteClosedLit = Resources.Load<Sprite>($"Exterior/Storefronts/{closedLitName}")
+                                          ?? controller.spriteNight
                                           ?? controller.spriteClosed;
 
                 NPCController childNPC = sr.GetComponentInChildren<NPCController>();

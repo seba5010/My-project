@@ -6,6 +6,37 @@
 Bitácora de sesiones de trabajo de IA y agentes. Cada sesión registra su entrada al cierre del trabajo.
 
 ============================================================
+AI SESSION 065 — Relevo de compilación verde y verificación del arte extendido para Antigravity
+
+Fecha:
+2026-10-28
+
+Objetivo solicitado por el usuario:
+"apoya a las IA con sus progreso porfavor a antigravity"
+
+Estado de compilación (OpenCode):
+1. `TutorialManager.cs`: restaurada la declaración `public class TutorialManager : MonoBehaviour`, que faltaba y producía CS1022 al final del archivo.
+2. `ShopInteriorController.cs`: corregidos `NPCSO.displayName` → `npcName`, `ChefOutfitType.StandardWhite` → `CharacterOutfit.ChefWhite` y `VendorUI.OpenVendor(npcData)` → `VendorUI.OpenForNPC(merchantNpc)`, con referencia cacheada del comerciante.
+3. Verificación: `dotnet build Assembly-CSharp.csproj -v:q -nologo` → **0 errores**; quedan 35 advertencias preexistentes (CS0649/CS0414), ninguna bloqueante.
+4. No se hizo commit ni push.
+
+Progreso de arte extendido (Antigravity) verificado:
+1. 29/29 Friends con `Assets/_Projet/Generated/CharacterSprites/{id}/Extended/movimientos_extended_reconstructed.png` de 512x2048, 64 frames RGBA de 128x128 y 16 clips de 4 frames.
+2. 29/29 `CharacterExtendedAnimationSetSO` en `Assets/_Projet/Resources/CharacterExtendedAnimations/`.
+3. Validación determinista: `Documentation/QA/Characters/Extended/20261028/extended_animation_validation.json` → `status: PASS`, 29 personajes, 1.856 frames, mínimo 64 frames únicos por personaje y 0 fallos.
+4. Prueba EditMode: `Documentation/QA/Characters/Extended/20261028/unity_extended_test_results.xml` → **4/4 PASS**, 0 fallos (`2026-10-28 18:39:34Z`).
+5. Integración runtime: `CustomerController` reproduce `Sit` al sentarse y `Eat` al comer. `Jump` y `Talk` están importados y probados, pero aún no tienen hook de gameplay.
+
+Pendientes para Antigravity:
+- Revisar visualmente las tiras QA (`Documentation/QA/Characters/Extended/20261028/visual_strips/` y `chair_fit_strips/`) con línea de piso antes de aprobar arte.
+- No regenerar ni sobrescribir las hojas: preservar los 29 PNG, sus `.meta` y los `CharacterSO` existentes.
+- Si se autoriza usar `Jump`/`Talk` en juego, abrir tarjeta/reserva sobre `CustomerController` u otro consumidor y registrar evidencia; no modificar gameplay por iniciativa propia.
+- Mantener PPU 16, FilterMode Point, sin compresión y pivot BottomCenter (AGENTS.md, regla 2.4).
+- Toda nueva entrega debe registrarse aquí con archivos, prueba y evidencia; sin commit/push sin autorización.
+
+Lectura recomendada: `AGENTS.md` (reglas 2.4 y 4.7), `INSTRUCCIONES_ANTIGRAVITY.md`, `Assets/_Projet/Documentation/QA/Characters/Extended/20261028/` y `Assets/_Projet/Documentation/QA/Characters/Merchants/20261028/`.
+
+============================================================
 AI SESSION 064 — Auditoría, Calibración Canónica y Certificación Integral de Spritesheets de NPC (7 Comerciantes y 11 Hojas Extendidas)
 
 Fecha:

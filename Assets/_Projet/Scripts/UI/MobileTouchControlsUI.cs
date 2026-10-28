@@ -51,11 +51,12 @@ namespace VillaDelChef.UI
         public static bool IsMobilePlatform()
         {
 #if UNITY_EDITOR
-            if (simulateMobileInEditor) return true;
+            return simulateMobileInEditor;
+#elif UNITY_STANDALONE || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_STANDALONE_LINUX
+            return false;
+#else
+            return Application.isMobilePlatform || SystemInfo.deviceType == DeviceType.Handheld;
 #endif
-            return Application.isMobilePlatform || 
-                   SystemInfo.deviceType == DeviceType.Handheld || 
-                   Input.touchSupported;
         }
 
         private void Awake()
@@ -590,6 +591,14 @@ namespace VillaDelChef.UI
 
             public void OnPointerDown(PointerEventData eventData)
             {
+                if (eventData != null && eventData.pointerCurrentRaycast.isValid)
+                {
+                    var go = eventData.pointerCurrentRaycast.gameObject;
+                    if (go != null && go != gameObject && go.GetComponentInParent<Button>() != null)
+                    {
+                        return;
+                    }
+                }
                 if (owner != null) owner.HandleFloatingPointerDown(eventData);
             }
 

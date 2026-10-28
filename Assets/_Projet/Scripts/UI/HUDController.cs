@@ -60,10 +60,12 @@ namespace VillaDelChef.UI
 
             if (buildModeButton != null)
             {
+                buildModeButton.onClick.RemoveAllListeners();
                 buildModeButton.onClick.AddListener(OnBuildButtonClicked);
             }
             if (storageButton != null)
             {
+                storageButton.onClick.RemoveAllListeners();
                 storageButton.onClick.AddListener(OnStorageButtonClicked);
             }
             else
@@ -72,10 +74,24 @@ namespace VillaDelChef.UI
             }
             if (inventoryButton != null)
             {
-                inventoryButton.onClick.AddListener(() => InventoryUI.Instance?.Toggle());
+                inventoryButton.onClick.RemoveAllListeners();
+                inventoryButton.onClick.AddListener(() =>
+                {
+                    if (InventoryUI.Instance != null)
+                    {
+                        InventoryUI.Instance.Toggle();
+                    }
+                    else if (inventoryPanel != null)
+                    {
+                        var inv = inventoryPanel.GetComponent<InventoryUI>() ?? inventoryPanel.GetComponentInChildren<InventoryUI>(true);
+                        if (inv != null) inv.Toggle();
+                        else inventoryPanel.SetActive(!inventoryPanel.activeSelf);
+                    }
+                });
             }
             if (questButton != null)
             {
+                questButton.onClick.RemoveAllListeners();
                 questButton.onClick.AddListener(() =>
                 {
                     if (PhoneUIController.Instance != null)
@@ -86,12 +102,17 @@ namespace VillaDelChef.UI
                     {
                         QuestUI.Instance.Toggle();
                     }
+                    else if (questPanel != null)
+                    {
+                        questPanel.SetActive(!questPanel.activeSelf);
+                    }
                 });
             }
             HideLegacyMarketButton();
 
             if (openCloseButton != null)
             {
+                openCloseButton.onClick.RemoveAllListeners();
                 openCloseButton.onClick.AddListener(OnOpenCloseClicked);
             }
             else
@@ -101,6 +122,7 @@ namespace VillaDelChef.UI
 
             if (staffButton != null)
             {
+                staffButton.onClick.RemoveAllListeners();
                 staffButton.onClick.AddListener(() =>
                 {
                     if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Toggle();
@@ -114,6 +136,7 @@ namespace VillaDelChef.UI
 
             if (masteryButton != null)
             {
+                masteryButton.onClick.RemoveAllListeners();
                 masteryButton.onClick.AddListener(() =>
                 {
                     if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
@@ -191,22 +214,36 @@ namespace VillaDelChef.UI
 
         private void HideLegacyMarketButton()
         {
-            // Campo conservado solo por compatibilidad con escenas serializadas antiguas.
-            // No se crea ni se muestra en el HUD canónico.
+            // Campos conservados solo por compatibilidad con escenas serializadas antiguas.
+            // Ni el botón TIENDA ni el botón MISIONES se muestran en el HUD canónico:
+            // el comercio se realiza en puestos/teléfono y las misiones se gestionan
+            // exclusivamente desde el smartphone y el tracker flotante de esquina.
             if (marketButton != null)
             {
                 marketButton.gameObject.SetActive(false);
+            }
+            if (questButton != null)
+            {
+                questButton.gameObject.SetActive(false);
             }
         }
 
         private void ApplyCozyHUDStyle()
         {
+            Transform topBar = transform.Find("TopBar");
+            if (topBar != null)
+            {
+                var tbImg = topBar.GetComponent<Image>();
+                if (tbImg != null) tbImg.raycastTarget = false;
+            }
+
             if (coinsText != null) UIFontHelper.ApplyCozyStyle(coinsText, 17, new Color(1f, 0.90f, 0.40f), true);
             if (levelText != null) UIFontHelper.ApplyCozyStyle(levelText, 15, Color.white, true);
             if (reputationText != null) UIFontHelper.ApplyCozyStyle(reputationText, 16, new Color(1f, 0.85f, 0.50f), true);
             if (xpText != null) UIFontHelper.ApplyCozyStyle(xpText, 13, new Color(0.92f, 0.94f, 0.96f), true);
 
             UIFontHelper.SetupButton(buildModeButton, 1.06f, 0.94f);
+            UIFontHelper.SetupButton(storageButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(inventoryButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(questButton, 1.06f, 0.94f);
             UIFontHelper.SetupButton(marketButton, 1.06f, 0.94f);
@@ -353,10 +390,11 @@ namespace VillaDelChef.UI
 
             Image img = btnGO.AddComponent<Image>();
             img.color = new Color(0.85f, 0.28f, 0.25f);
+            img.raycastTarget = true;
 
             openCloseButton = btnGO.AddComponent<Button>();
+            openCloseButton.targetGraphic = img;
             openCloseButton.onClick.AddListener(OnOpenCloseClicked);
-            UIFontHelper.SetupButton(openCloseButton, 1.06f, 0.94f);
 
             GameObject textGO = new GameObject("Label");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -367,10 +405,13 @@ namespace VillaDelChef.UI
             openCloseText.fontStyle = FontStyle.Bold;
             openCloseText.alignment = TextAnchor.MiddleCenter;
             openCloseText.color = Color.white;
+            openCloseText.raycastTarget = false;
             UIFontHelper.ApplyCozyStyle(openCloseText, 17, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
+
+            UIFontHelper.SetupButton(openCloseButton, 1.06f, 0.94f);
 
             if (Managers.RestaurantOperatingManager.Instance != null)
             {
@@ -395,14 +436,15 @@ namespace VillaDelChef.UI
 
             Image img = btnGO.AddComponent<Image>();
             img.color = new Color(0.24f, 0.45f, 0.72f);
+            img.raycastTarget = true;
 
             staffButton = btnGO.AddComponent<Button>();
+            staffButton.targetGraphic = img;
             staffButton.onClick.AddListener(() =>
             {
                 if (StaffMenuUI.Instance != null) StaffMenuUI.Instance.Toggle();
                 else StaffMenuUI.CreateFallbackModal();
             });
-            UIFontHelper.SetupButton(staffButton, 1.06f, 0.94f);
 
             GameObject textGO = new GameObject("Label");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -413,10 +455,13 @@ namespace VillaDelChef.UI
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = Color.white;
+            t.raycastTarget = false;
             UIFontHelper.ApplyCozyStyle(t, 16, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
+
+            UIFontHelper.SetupButton(staffButton, 1.06f, 0.94f);
         }
 
         private void CreateFallbackMasteryButton()
@@ -436,14 +481,15 @@ namespace VillaDelChef.UI
 
             Image img = btnGO.AddComponent<Image>();
             img.color = new Color(0.85f, 0.65f, 0.15f);
+            img.raycastTarget = true;
 
             masteryButton = btnGO.AddComponent<Button>();
+            masteryButton.targetGraphic = img;
             masteryButton.onClick.AddListener(() =>
             {
                 if (RecipeMasteryUI.Instance != null) RecipeMasteryUI.Instance.Toggle();
                 else RecipeMasteryUI.CreateFallbackModal();
             });
-            UIFontHelper.SetupButton(masteryButton, 1.06f, 0.94f);
 
             GameObject textGO = new GameObject("Label");
             textGO.transform.SetParent(btnGO.transform, false);
@@ -454,10 +500,13 @@ namespace VillaDelChef.UI
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = Color.white;
+            t.raycastTarget = false;
             UIFontHelper.ApplyCozyStyle(t, 15, Color.white, true);
 
             RectTransform trt = textGO.GetComponent<RectTransform>();
             trt.sizeDelta = rt.sizeDelta;
+
+            UIFontHelper.SetupButton(masteryButton, 1.06f, 0.94f);
         }
 
         public void OnStorageButtonClicked()

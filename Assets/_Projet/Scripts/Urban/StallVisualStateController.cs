@@ -24,6 +24,12 @@ namespace VillaDelChef.URBAN
     {
         [Header("Sprites de Estado")]
         public Sprite spriteOpen;
+        [Tooltip("Variante de mañana/amanecer (05:00 - 08:30) con puesto abierto y luz matutina")]
+        public Sprite spriteDawn;
+        [Tooltip("Variante de tarde/atardecer (17:00 - 20:30) con puesto abierto y luz crepuscular")]
+        public Sprite spriteSunset;
+        [Tooltip("Variante nocturna con luz cálida en vitrina (20:30 - 23:30) con local cerrado")]
+        public Sprite spriteNight;
         public Sprite spriteClosing;
         public Sprite spriteClosed;
         public Sprite spriteClosedLit;
@@ -33,8 +39,8 @@ namespace VillaDelChef.URBAN
         public GameObject vendorNPC;
 
         [Header("Horarios Comerciales de Vicuña")]
-        [Range(0f, 24f)] public float openHour = 8.0f;
-        [Range(0f, 24f)] public float closingHour = 19.5f;
+        [Range(0f, 24f)] public float openHour = 6.0f;
+        [Range(0f, 24f)] public float closingHour = 20.5f;
         [Range(0f, 24f)] public float closedWithLightHour = 20.5f;
         [Range(0f, 24f)] public float closedDarkHour = 23.5f;
 
@@ -49,6 +55,47 @@ namespace VillaDelChef.URBAN
             if (spriteOpen == null && _renderer != null)
             {
                 spriteOpen = _renderer.sprite;
+            }
+
+            if (_renderer != null && _renderer.sprite != null)
+            {
+                string baseName = _renderer.sprite.name.ToLowerInvariant()
+                    .Replace("_closed_lit", "")
+                    .Replace("_closed", "")
+                    .Replace("_dawn", "")
+                    .Replace("_sunset", "")
+                    .Replace("_night", "");
+
+                if (spriteDawn == null)
+                {
+                    spriteDawn = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Exterior/{baseName}_dawn")
+                              ?? Resources.Load<Sprite>($"Decorations/{baseName}_dawn");
+                }
+                if (spriteSunset == null)
+                {
+                    spriteSunset = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_sunset")
+                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_sunset");
+                }
+                if (spriteNight == null)
+                {
+                    spriteNight = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_night")
+                               ?? Resources.Load<Sprite>($"Exterior/{baseName}_night")
+                               ?? Resources.Load<Sprite>($"Decorations/{baseName}_night");
+                }
+                if (spriteClosed == null)
+                {
+                    spriteClosed = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_closed")
+                                ?? Resources.Load<Sprite>($"Exterior/{baseName}_closed")
+                                ?? Resources.Load<Sprite>($"Decorations/{baseName}_closed");
+                }
+                if (spriteClosedLit == null)
+                {
+                    spriteClosedLit = Resources.Load<Sprite>($"Exterior/Storefronts/{baseName}_closed_lit")
+                                   ?? spriteNight
+                                   ?? spriteClosed;
+                }
             }
         }
 
@@ -114,10 +161,16 @@ namespace VillaDelChef.URBAN
                 targetState = StallVisualState.ClosedDark;
             }
 
-            SetVisualState(targetState);
+            SetVisualState(targetState, hour);
         }
 
         public void SetVisualState(StallVisualState state)
+        {
+            float h = _lastEvaluatedHour >= 0f ? _lastEvaluatedHour : 12f;
+            SetVisualState(state, h);
+        }
+
+        public void SetVisualState(StallVisualState state, float hour)
         {
             CurrentState = state;
             if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
@@ -126,22 +179,35 @@ namespace VillaDelChef.URBAN
             switch (state)
             {
                 case StallVisualState.Open:
-                    if (spriteOpen != null) _renderer.sprite = spriteOpen;
+                    Sprite activeOpenSprite = spriteOpen;
+                    if (hour >= 5.0f && hour < 8.5f && spriteDawn != null)
+                    {
+                        activeOpenSprite = spriteDawn;
+                    }
+                    else if (hour >= 17.0f && hour < 20.5f && spriteSunset != null)
+                    {
+                        activeOpenSprite = spriteSunset;
+                    }
+
+                    if (activeOpenSprite != null && _renderer.sprite != activeOpenSprite)
+                    {
+                        _renderer.sprite = activeOpenSprite;
+                    }
                     if (vendorNPC != null && !vendorNPC.activeSelf) vendorNPC.SetActive(true);
                     if (stallLight != null) stallLight.SetLit(false);
                     break;
 
                 case StallVisualState.ClosingTransition:
-                    Sprite closingSp = (spriteClosing != null) ? spriteClosing : (spriteClosed != null ? spriteClosed : spriteOpen);
-                    if (closingSp != null) _renderer.sprite = closingSp;
+                    Sprite closingSp = (spriteClosing != null) ? spriteClosing : (spriteSunset != null ? spriteSunset : (spriteClosed != null ? spriteClosed : spriteOpen));
+                    if (closingSp != null && _renderer.sprite != closingSp) _renderer.sprite = closingSp;
                     // Vendedor aún presente terminando de recoger
                     if (vendorNPC != null && !vendorNPC.activeSelf) vendorNPC.SetActive(true);
                     if (stallLight != null) stallLight.SetLit(true);
                     break;
 
                 case StallVisualState.ClosedWithLight:
-                    Sprite closedLitSp = (spriteClosedLit != null) ? spriteClosedLit : (spriteClosed != null ? spriteClosed : spriteOpen);
-                    if (closedLitSp != null) _renderer.sprite = closedLitSp;
+                    Sprite closedLitSp = (spriteNight != null) ? spriteNight : ((spriteClosedLit != null) ? spriteClosedLit : (spriteClosed != null ? spriteClosed : spriteOpen));
+                    if (closedLitSp != null && _renderer.sprite != closedLitSp) _renderer.sprite = closedLitSp;
                     // Vendedor ya se retiró del puesto
                     if (vendorNPC != null && vendorNPC.activeSelf) vendorNPC.SetActive(false);
                     if (stallLight != null) stallLight.SetLit(true);
@@ -149,7 +215,7 @@ namespace VillaDelChef.URBAN
 
                 case StallVisualState.ClosedDark:
                     Sprite closedDarkSp = (spriteClosed != null) ? spriteClosed : spriteOpen;
-                    if (closedDarkSp != null) _renderer.sprite = closedDarkSp;
+                    if (closedDarkSp != null && _renderer.sprite != closedDarkSp) _renderer.sprite = closedDarkSp;
                     if (vendorNPC != null && vendorNPC.activeSelf) vendorNPC.SetActive(false);
                     if (stallLight != null) stallLight.SetLit(false);
                     break;

@@ -127,6 +127,7 @@ namespace VillaDelChef.UI
 #endif
             panelBackground = panelRoot.GetComponent<Image>();
             if (panelBackground == null) panelBackground = panelRoot.AddComponent<Image>();
+            panelBackground.raycastTarget = false;
 
             if (woodSprite != null)
             {
@@ -154,6 +155,7 @@ namespace VillaDelChef.UI
             parchRT.offsetMax = new Vector2(-10f, -10f);
 
             innerParchment = parchTr.GetComponent<Image>();
+            innerParchment.raycastTarget = false;
             Sprite parchSprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice") ?? Resources.Load<Sprite>("UI/ui_parchment_9slice");
 #if UNITY_EDITOR
             if (parchSprite == null) parchSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Panels/ui_parchment_9slice.png");
@@ -168,8 +170,7 @@ namespace VillaDelChef.UI
             {
                 innerParchment.color = new Color(0.96f, 0.92f, 0.84f, 0.95f);
             }
-            // El pergamino es el fondo. En escenas antiguas puede haberse creado después
-            // de los textos serializados y terminaba pintándose encima de ellos.
+            // El pergamino es el fondo
             parchTr.SetAsFirstSibling();
 
             // 3. Avatar del Chef Mentor con marco
@@ -188,6 +189,7 @@ namespace VillaDelChef.UI
             avRT.anchoredPosition = new Vector2(64f, 0f);
 
             avatarImage = avTr.GetComponent<Image>();
+            avatarImage.raycastTarget = false;
             avatarImage.preserveAspect = true;
             Sprite chefSprite = Resources.Load<Sprite>("UI/chef_mentor_portrait") ?? Resources.Load<Sprite>("Characters/Player/chef_mentor_portrait");
 #if UNITY_EDITOR
@@ -205,6 +207,7 @@ namespace VillaDelChef.UI
                 spkTr = spkGO.transform;
             }
             speakerNameText = spkTr.GetComponent<Text>();
+            speakerNameText.raycastTarget = false;
             RectTransform spkRT = spkTr.GetComponent<RectTransform>();
             spkRT.anchorMin = new Vector2(0f, 1f);
             spkRT.anchorMax = new Vector2(0f, 1f);
@@ -224,6 +227,7 @@ namespace VillaDelChef.UI
                 stepTr = stepGO.transform;
             }
             stepBadgeText = stepTr.GetComponent<Text>();
+            stepBadgeText.raycastTarget = false;
             RectTransform stepRT = stepTr.GetComponent<RectTransform>();
             stepRT.anchorMin = new Vector2(0f, 1f);
             stepRT.anchorMax = new Vector2(0f, 1f);
@@ -243,6 +247,7 @@ namespace VillaDelChef.UI
                 insTr = insGO.transform;
             }
             instructionText = insTr.GetComponent<Text>();
+            instructionText.raycastTarget = false;
             RectTransform insRT = insTr.GetComponent<RectTransform>();
             insRT.anchorMin = new Vector2(0f, 0f);
             insRT.anchorMax = new Vector2(1f, 1f);
@@ -267,6 +272,7 @@ namespace VillaDelChef.UI
             }
             nextButton = nextTr.GetComponent<Button>();
             Image btnImg = nextTr.GetComponent<Image>();
+            btnImg.raycastTarget = true;
             if (btnPrimarySprite != null)
             {
                 btnImg.sprite = btnPrimarySprite;
@@ -298,6 +304,7 @@ namespace VillaDelChef.UI
                 tRT.offsetMax = Vector2.zero;
             }
             Text nextBtnTxt = nextTxtTr.GetComponent<Text>();
+            nextBtnTxt.raycastTarget = false;
             nextBtnTxt.alignment = TextAnchor.MiddleCenter;
             nextBtnTxt.text = "Siguiente ➜";
             UIFontHelper.ApplyCozyStyle(nextBtnTxt, 15, Color.white, true);
@@ -307,7 +314,23 @@ namespace VillaDelChef.UI
             nextButton.onClick.RemoveAllListeners();
             nextButton.onClick.AddListener(() =>
             {
-                TutorialManager.Instance?.NextStepFromButton();
+                Debug.Log("[TutorialUI] Botón Siguiente presionado.");
+                var tm = TutorialManager.Instance ?? FindAnyObjectByType<TutorialManager>();
+                if (tm != null)
+                {
+                    tm.NextStepFromButton();
+                    if (tm.currentStep >= TutorialStep.Completed || !tm.isTutorialActive)
+                    {
+                        if (panelRoot != null) panelRoot.SetActive(false);
+                        if (TutorialTargetIndicator.Instance != null) TutorialTargetIndicator.Instance.Hide();
+                        gameObject.SetActive(false);
+                    }
+                }
+                else
+                {
+                    if (panelRoot != null) panelRoot.SetActive(false);
+                    gameObject.SetActive(false);
+                }
             });
 
             // 8. Botón Saltar (Skip Button)
@@ -320,6 +343,7 @@ namespace VillaDelChef.UI
             }
             skipButton = skipTr.GetComponent<Button>();
             Image skipImg = skipTr.GetComponent<Image>();
+            skipImg.raycastTarget = true;
             Sprite btnSecSprite = Resources.Load<Sprite>("UI/Buttons/ui_button_secondary_9slice") ?? Resources.Load<Sprite>("UI/ui_button_secondary_9slice");
 #if UNITY_EDITOR
             if (btnSecSprite == null) btnSecSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/UI/Buttons/ui_button_secondary_9slice.png");
@@ -355,6 +379,7 @@ namespace VillaDelChef.UI
                 tRT.offsetMax = Vector2.zero;
             }
             Text skipBtnTxt = skipTxtTr.GetComponent<Text>();
+            skipBtnTxt.raycastTarget = false;
             skipBtnTxt.alignment = TextAnchor.MiddleCenter;
             skipBtnTxt.text = "Saltar ✕";
             UIFontHelper.ApplyCozyStyle(skipBtnTxt, 12, new Color(0.92f, 0.9f, 0.85f), true);
@@ -364,7 +389,20 @@ namespace VillaDelChef.UI
             skipButton.onClick.RemoveAllListeners();
             skipButton.onClick.AddListener(() =>
             {
-                TutorialManager.Instance?.SkipTutorial();
+                Debug.Log("[TutorialUI] Botón Saltar presionado.");
+                var tm = TutorialManager.Instance ?? FindAnyObjectByType<TutorialManager>();
+                if (tm != null)
+                {
+                    tm.SkipTutorial();
+                }
+                else
+                {
+                    PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
+                    PlayerPrefs.Save();
+                }
+                if (panelRoot != null) panelRoot.SetActive(false);
+                if (TutorialTargetIndicator.Instance != null) TutorialTargetIndicator.Instance.Hide();
+                gameObject.SetActive(false);
             });
         }
 

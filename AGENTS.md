@@ -212,6 +212,38 @@
     - **Persistencia en Mocks (`SaveManager`)**: Las propiedades clave de `SaveManager` (`CurrentSave`, `SaveData`, `MarkDirty`) son estrictamente `virtual`. Cualquier mock de prueba debe extender `SaveManager`, sobreescribir con `override` y registrarse en el GameObject de prueba, garantizando que llamadas a través del singleton `SaveManager.Instance` escriban en el mock sin corromper archivos reales.
     - **Transiciones de Horario Comercial (`VendorScheduleController`)**: El estado `_tradingOpen` es la fuente de verdad persistida. Los eventos de reloj (`ClockTick`) comparan `shouldOpen` contra `_tradingOpen`, actualizan sprites visuales (abierto/cerrado) y ejecutan desplazamientos verificados (`onComplete`) antes de transicionar estados.
     - **Liberación Atómica de Reservas de Ayudantes (`WorkerController`)**: En `ReleaseReservations()`, es obligatorio limpiar tanto `isCleaningReserved` como `isOrderTakingReserved` en la mesa asignada, y llamar a `GetComponent<KitchenActor>()?.CancelTask()` para desocupar estaciones y electrodomésticos, previniendo estados huérfanos o mesas permanentemente bloqueadas.
+20. **Estándar Canónico de Huerto Lateral, Bulevar Norte y Escena Interior de Tiendas [R20] (DIRECTIVA EXPRESA)**:
+    - **Zonificación del Huerto Oeste y Delimitación Rústica**:
+      - Los cultivos agrícolas (`CropPlot`) residen exclusivamente en el huerto lateral oeste ($X: -18 \dots -10$, $Y: -4 \dots 0$) estructurados en cuadrícula limpia 3×2 con índices únicos de parcela (0 a 5).
+      - El perímetro del huerto está delimitado por cercado rústico (`fence_rustic.png`, PPU 16) con colisionadores físicos, manteniendo un acceso libre y despejado en $X = -22, Y = 2$ junto al cartel de expansión (`ExpansionSign_exp_crops`).
+      - **Queda estrictamente prohibido** colocar parcelas de tierra en la vereda frontal o frente a las puertas y ventanales del restaurante ($Y = 6.0$).
+    - **Bulevar Comercial Norte y Pavimentación Continua**:
+      - Los puestos comerciales y sus fachadas coloniales se sitúan en el bulevar norte en $Y = 21.0$ con separación horizontal de 6 unidades entre puestos ($X = -18, -12, -6, 0, 6, 12, 18$), proporcionando amplitud y respiración respecto a la pared trasera del restaurante.
+      - Todo el bulevar norte cuenta con base continua de baldosas de cemento gris (`floor_cement_vicuna.png`, PPU 16, `sortingOrder = -60`), extendida desde $X = -20$ hasta la red vial este.
+    - **Arquitectura Canónica de Tiendas Interiores (`04_ShopInterior`)**:
+      - Cada local comercial exterior (`VendorBuilding`) permite el ingreso a su espacio interior en la escena dedicada `04_ShopInterior.unity` vía `ShopTransitionManager.EnterShop(...)`.
+      - Toda tienda interior se construye con piso de madera noble ($16\times 12$ unidades), muros perimetrales, **mostrador principal de madera** (`Mostrador_Principal`), comerciante especializado detrás del mostrador con prompt táctil (`[Tocar para Comprar]`), estanterías temáticas organizadas por rubro culinario (Lotes 01 a 08 de alimentos canónicos), puerta de salida hacia la villa con restauración de posición del jugador (`RestaurantBootstrap.RestorePlayerExteriorPosition`) y banner HUD con botón de salida.
+    - **Higiene de Raycasts en UI y Mentor Don Mateo**:
+      - En pancartas de tutorial (`TutorialUI`), los fondos de pergamino (`innerParchment`), retratos y bloques de texto deben tener estrictamente `raycastTarget = false` para garantizar que los clics del usuario lleguen con total fluidez a los botones `NextBtn` y `SkipBtn`.
+      - El avatar del Chef Mentor Don Mateo se representa como un chef humano mayor, cálido y venerable en retrato circular con marco de madera colonial (72×72 px, PPU 16), prohibiéndose representaciones geométricas o placeholders simplistas.
+21. **Estándar Canónico de Fachadas Comerciales, Colisionadores 4×5 y Ciclo Horario Dinámico [R21] (DIRECTIVA EXPRESA)**:
+    - **Geometría y Colisionadores Físicos Completos**:
+      - Toda fachada de edificio comercial o tienda (tamaño 4×5 tiles / 64×80 px) DEBE poseer un `BoxCollider2D` sólido (`isTrigger = false`) con `size: (4.0, 5.0)` y `offset: (0.0, 2.5)` (con pivot `BottomCenter`).
+      - Está terminantemente prohibido usar colisionadores de media altura o dejar el tejado/ventanal superior sin colisión que permita al jugador atravesar la estructura.
+    - **Zonificación en Bulevar Norte (Calle Gabriela Mistral)**:
+      - Las 7 tiendas del bulevar norte (`Tienda_Pescaderia_Lucas`, `Tienda_Carniceria_Bruno`, `Tienda_Verduleria_Elena`, `Tienda_Panaderia_Tomas`, `Tienda_Especias_Condimentos`, `Tienda_Bazar_Amelia`, `Tienda_Queseria_Sofia`) se ubican a $Y = 21.0$ en coordenadas $X: -18, -12, -6, 0, 6, 12, 18$.
+      - Sus techos alcanzan $Y = 26.0$, dejando 1 unidad de margen antes de la vereda sur de Gabriela Mistral ($Y = 27.0$) y liberando 15 unidades de bulevar transitable continuo con baldosas de cemento gris hacia el restaurante.
+    - **Higiene Visual de Puestos Coexistentes**:
+      - Cuando un objeto comercial en `PuestosMercado` aloje a un NPC vendedor, su `SpriteRenderer` de puesto de feria genérico (`shop_market_stall.png`) debe estar deshabilitado (`m_Enabled = 0`) para evitar solapamientos de toldos anaranjados sobre la fachada del edificio.
+      - El NPC vendedor debe situarse en posición local `(-0.6, -0.5, 0)` para quedar visible en el umbral/mostrador.
+    - **Ciclo Horario Comercial de 5 Estados**:
+      - `StallVisualStateController` coordina las transiciones visuales mediante las 5 variantes PNG canónicas:
+        1. *Mañana (05:00 - 08:30)*: `_dawn` (vitrina abierta, sol naciente).
+        2. *Día (08:30 - 17:00)*: Sprite base diurno abierto.
+        3. *Tarde (17:00 - 20:30)*: `_sunset` (vitrina abierta, calidez crepuscular).
+        4. *Noche con luz (20:30 - 23:30)*: `_night` o `_closed_lit` (cerrado a la venta, luz cálida 2400K tras el cristal).
+        5. *Madrugada (23:30 - 05:00)*: `_closed` (postigos de madera bajados en penumbra).
+      - `VendorScheduleController`: Horario de atención comercial oficial de 06:00 a 20:30 (`openAtMinute = 360`, `closeAtMinute = 1230`).
 
 ---
 
