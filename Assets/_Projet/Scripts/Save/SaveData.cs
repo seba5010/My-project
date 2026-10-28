@@ -279,6 +279,8 @@ namespace VillaDelChef.Save
 
         // Quests
         public List<QuestSaveData> quests = new List<QuestSaveData>();
+        // Seguimiento opt-in. Vacío por defecto: una partida antigua no fija misiones.
+        public string pinnedQuestID = "";
 
         // Vendors (NPC shops stock and restock timestamps)
         public List<VendorSaveData> vendors = new List<VendorSaveData>();
@@ -452,6 +454,7 @@ namespace VillaDelChef.Save
             if (inventory == null) inventory = new List<InventoryItemEntry>();
             if (cropPlots == null) cropPlots = new List<CropPlotData>();
             if (quests == null) quests = new List<QuestSaveData>();
+            if (pinnedQuestID == null) pinnedQuestID = "";
             if (vendors == null) vendors = new List<VendorSaveData>();
             if (craftingStations == null) craftingStations = new List<CraftingStationSaveEntry>();
             if (unlockedExpansions == null) unlockedExpansions = new List<string>();
