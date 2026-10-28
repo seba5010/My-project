@@ -15,10 +15,10 @@ MonoBehaviour:
   npcID: npc_elena
   npcName: Elena
   roleTitle: Agricultora de la Villa
-  characterReference: {fileID: 0}
+  characterReference: {fileID: 11400000, guid: 4ca3711e935441c45b1a292c0609f1d8, type: 2}
   portrait: {fileID: 21300000, guid: 58ecb06b2db35974fabe72b0208d156f, type: 3}
   worldSprite: {fileID: 21300000, guid: 4517bbd869f13f64ca2817ce2a6bffd4, type: 3}
-  animatorController: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 3d975365911433345b8b76522711536a, type: 2}
   greetingDialogue: "\xA1Hola Chef! La tierra f\xE9rtil de la villa nos da las mejores semillas y verduras frescas."
   vendorData: {fileID: 11400000, guid: 51f2167aeebdb464cac2516e7b0bb1f4, type: 2}
   unlockLevel: 1

@@ -186,6 +186,15 @@
       2. *Fuentes Autorizadas y Privacidad*: La reproducción musical se restringe estrictamente a las APIs públicas autorizadas de Audius, ccMixter (solo CC BY) y Openverse (solo CC0/CC BY), y a los archivos locales personales del jugador (`.mp3`, `.wav`, `.ogg`). Está prohibido solicitar contraseñas, tokens, credenciales o utilizar scrapers que eludan DRM.
       3. *Aislamiento Estricto de Persistencia*: Toda persistencia de playlists, canciones en cola e historial musical debe guardarse atómicamente en `Application.persistentDataPath/RadioElqui/musica_usuario.json`. Queda terminantemente prohibido modificar `SaveData.cs` para datos de usuario de la radio, garantizando la inviolabilidad del savegame principal del restaurante.
       4. *Parser CSV/TXT Riguroso*: El desentrecomillado de metadatos importados debe realizarse de forma simétrica con `Unquote()` (verificando que inicie y termine simultáneamente con comillas) y nunca mediante llamadas directas a `Trim('"')` para evitar mutilar obras o artistas con comillas internas legítimas (ej. `Grupo "Elqui"`).
+24. **Regla de Composición de Test Runners en Unity Batchmode [R30] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TAXATIVA**: Los métodos ejecutores de suites de pruebas individuales (`RunAllTestsBatch`, `RunCanonTestsBatch`, `RunVerification`, etc.) deben retornar siempre un estado booleano o de recuento de aserciones y **NUNCA DEBEN INVOCAR `EditorApplication.Exit()` DIRECTAMENTE**.
+    - La terminación del proceso batchmode de Unity debe ser potestad exclusiva y centralizada del método de lanzamiento raíz (Master Launcher / CI Dispatcher) tras completar secuencialmente todas las suites programadas y volcar los reportes de integración a disco.
+25. **Invocación de Unity CLI en PowerShell con Rutas con Espacios [R31] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TÉCNICA OBLIGATORIA**: Al invocar el ejecutable de Unity desde PowerShell mediante `Start-Process`, el parámetro `-ArgumentList` debe pasarse como una **única cadena de texto unificada** con comillas dobles internas escapadas para evitar que PowerShell particione los argumentos en rutas con espacios como `D:\escritorio\My project`.
+    - Patrón canónico: `-ArgumentList "-projectPath `"$projectPath`" -batchmode -quit -licensingIpc LicenseClient-seba5 -executeMethod Namespace.Class.Method -logfile `"$logPath`"".`
+26. **Salvaguarda Táctil de Cámara en Dispositivos Móviles (`TouchInputManager`) [R32] (DIRECTIVA EXPRESA)**:
+    - **DIRECTIVA TÉCNICA OBLIGATORIA**: En `TouchInputManager`, cada toque en fase inicial (`TouchPhase.Began` o `InputActionPhase.Started`) debe auditar si se originó sobre un elemento interactivo del Canvas (`EventSystem.current.IsPointerOverGameObject(touchId)`).
+    - Mientras un toque haya iniciado sobre la interfaz de usuario, queda **estrictamente prohibido** transferir su desplazamiento o delta de movimiento a la cámara ortográfica del mundo, garantizando que el uso de joysticks virtuales, scrolls o botones no desplace accidentalmente la vista del restaurante o la villa.
 
 ---
 

@@ -1,0 +1,2030 @@
+fileFormatVersion: 2
+guid: 1868d84408cc95a43aa0a2c0a587e833
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8943348435570009506
+    second: movimientos_marina_rnormal_reconstructed_0
+  - first:
+      213: 1839826809319333920
+    second: movimientos_marina_rnormal_reconstructed_1
+  - first:
+      213: -5448918092376235731
+    second: movimientos_marina_rnormal_reconstructed_2
+  - first:
+      213: -8397649599971740728
+    second: movimientos_marina_rnormal_reconstructed_3
+  - first:
+      213: -4274104311623995051
+    second: movimientos_marina_rnormal_reconstructed_4
+  - first:
+      213: 878927517726348176
+    second: movimientos_marina_rnormal_reconstructed_5
+  - first:
+      213: 4247100014010677235
+    second: movimientos_marina_rnormal_reconstructed_6
+  - first:
+      213: 45932664647427253
+    second: movimientos_marina_rnormal_reconstructed_7
+  - first:
+      213: -1950712998135725117
+    second: movimientos_marina_rnormal_reconstructed_8
+  - first:
+      213: -1519737312053082617
+    second: movimientos_marina_rnormal_reconstructed_9
+  - first:
+      213: -6593040366961721132
+    second: movimientos_marina_rnormal_reconstructed_10
+  - first:
+      213: -8613877783347503086
+    second: movimientos_marina_rnormal_reconstructed_11
+  - first:
+      213: 7874741982084300342
+    second: movimientos_marina_rnormal_reconstructed_12
+  - first:
+      213: -3074205789966630955
+    second: movimientos_marina_rnormal_reconstructed_13
+  - first:
+      213: -4285188858490870384
+    second: movimientos_marina_rnormal_reconstructed_14
+  - first:
+      213: -1707859197461232688
+    second: movimientos_marina_rnormal_reconstructed_15
+  - first:
+      213: 5045746173573225646
+    second: movimientos_marina_rnormal_reconstructed_16
+  - first:
+      213: 7416527631692580227
+    second: movimientos_marina_rnormal_reconstructed_17
+  - first:
+      213: -8622262726300027385
+    second: movimientos_marina_rnormal_reconstructed_18
+  - first:
+      213: -5897747076697980650
+    second: movimientos_marina_rnormal_reconstructed_19
+  - first:
+      213: -2478435022052728972
+    second: movimientos_marina_rnormal_reconstructed_20
+  - first:
+      213: 7913450477460682256
+    second: movimientos_marina_rnormal_reconstructed_21
+  - first:
+      213: -4428079307791195155
+    second: movimientos_marina_rnormal_reconstructed_22
+  - first:
+      213: 6277882329449970726
+    second: movimientos_marina_rnormal_reconstructed_23
+  - first:
+      213: -8971524690068760125
+    second: movimientos_marina_rnormal_reconstructed_24
+  - first:
+      213: 7589916314613542051
+    second: movimientos_marina_rnormal_reconstructed_25
+  - first:
+      213: -3499634773983049270
+    second: movimientos_marina_rnormal_reconstructed_26
+  - first:
+      213: -2805606107816282911
+    second: movimientos_marina_rnormal_reconstructed_27
+  - first:
+      213: -3180423732374337397
+    second: movimientos_marina_rnormal_reconstructed_28
+  - first:
+      213: -5188500549274690531
+    second: movimientos_marina_rnormal_reconstructed_29
+  - first:
+      213: 5847899584973776750
+    second: movimientos_marina_rnormal_reconstructed_30
+  - first:
+      213: 6413132563186170489
+    second: movimientos_marina_rnormal_reconstructed_31
+  - first:
+      213: 5476484409118753499
+    second: movimientos_marina_rnormal_reconstructed_32
+  - first:
+      213: 1410544634535445434
+    second: movimientos_marina_rnormal_reconstructed_33
+  - first:
+      213: 8663637212808650087
+    second: movimientos_marina_rnormal_reconstructed_34
+  - first:
+      213: 6205458717012153684
+    second: movimientos_marina_rnormal_reconstructed_35
+  - first:
+      213: 196081206792465779
+    second: movimientos_marina_rnormal_reconstructed_36
+  - first:
+      213: 3947785197181733382
+    second: movimientos_marina_rnormal_reconstructed_37
+  - first:
+      213: 4262599924205814466
+    second: movimientos_marina_rnormal_reconstructed_38
+  - first:
+      213: 5345661373958115226
+    second: movimientos_marina_rnormal_reconstructed_39
+  - first:
+      213: -7660416758047029086
+    second: movimientos_marina_rnormal_reconstructed_40
+  - first:
+      213: -4063408400917295036
+    second: movimientos_marina_rnormal_reconstructed_41
+  - first:
+      213: 2833534065239196271
+    second: movimientos_marina_rnormal_reconstructed_42
+  - first:
+      213: -5646558702176209589
+    second: movimientos_marina_rnormal_reconstructed_43
+  - first:
+      213: 8532646816900194611
+    second: movimientos_marina_rnormal_reconstructed_44
+  - first:
+      213: 661052607129016390
+    second: movimientos_marina_rnormal_reconstructed_45
+  - first:
+      213: -9084070165357283214
+    second: movimientos_marina_rnormal_reconstructed_46
+  - first:
+      213: -1169073318302536804
+    second: movimientos_marina_rnormal_reconstructed_47
+  - first:
+      213: 1999856269364020743
+    second: movimientos_marina_rnormal_reconstructed_48
+  - first:
+      213: 5821360525258233057
+    second: movimientos_marina_rnormal_reconstructed_49
+  - first:
+      213: -1318518806091737560
+    second: movimientos_marina_rnormal_reconstructed_50
+  - first:
+      213: -6031801467263553159
+    second: movimientos_marina_rnormal_reconstructed_51
+  - first:
+      213: -4103333663572188742
+    second: movimientos_marina_rnormal_reconstructed_52
+  - first:
+      213: 24823457154107840
+    second: movimientos_marina_rnormal_reconstructed_53
+  - first:
+      213: 8177138403229098578
+    second: movimientos_marina_rnormal_reconstructed_54
+  - first:
+      213: 4912383150988190067
+    second: movimientos_marina_rnormal_reconstructed_55
+  - first:
+      213: 3950712980679367899
+    second: movimientos_marina_rnormal_reconstructed_56
+  - first:
+      213: 7254003815007023938
+    second: movimientos_marina_rnormal_reconstructed_57
+  - first:
+      213: 6742892588287063035
+    second: movimientos_marina_rnormal_reconstructed_58
+  - first:
+      213: 112484032157338402
+    second: movimientos_marina_rnormal_reconstructed_59
+  - first:
+      213: 3720417463913511770
+    second: movimientos_marina_rnormal_reconstructed_60
+  - first:
+      213: -3118243123641022238
+    second: movimientos_marina_rnormal_reconstructed_61
+  - first:
+      213: -7788894080876975099
+    second: movimientos_marina_rnormal_reconstructed_62
+  - first:
+      213: -318704702966881232
+    second: movimientos_marina_rnormal_reconstructed_63
+  - first:
+      213: 2259856552072365270
+    second: movimientos_marina_rnormal_reconstructed_64
+  - first:
+      213: 6689692886689610146
+    second: movimientos_marina_rnormal_reconstructed_65
+  - first:
+      213: -5630871191810310241
+    second: movimientos_marina_rnormal_reconstructed_66
+  - first:
+      213: -1546885375706392656
+    second: movimientos_marina_rnormal_reconstructed_67
+  - first:
+      213: 6779096349972460595
+    second: movimientos_marina_rnormal_reconstructed_68
+  - first:
+      213: 1044109273375285988
+    second: movimientos_marina_rnormal_reconstructed_69
+  - first:
+      213: -254337137178493730
+    second: movimientos_marina_rnormal_reconstructed_70
+  - first:
+      213: -4145512662480208687
+    second: movimientos_marina_rnormal_reconstructed_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1925
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a522bca4082d1c70800000000000000
+      internalID: 8943348435570009506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_1
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1926
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02028b93cb0688910800000000000000
+      internalID: 1839826809319333920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1927
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2127b55ddd8164b0800000000000000
+      internalID: -5448918092376235731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1926
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3bb757e2e857b80800000000000000
+      internalID: -8397649599971740728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_4
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1798
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551bfa416c45fa4c0800000000000000
+      internalID: -4274104311623995051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_5
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1799
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093156dabe3923c00800000000000000
+      internalID: 878927517726348176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_6
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1798
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7b9ace5fab0fa30800000000000000
+      internalID: 4247100014010677235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_7
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1797
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4a5efd38f23a000800000000000000
+      internalID: 45932664647427253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_8
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1669
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3026f0ddcade4e0800000000000000
+      internalID: -1950712998135725117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_9
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1670
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7064b2377fec8eae0800000000000000
+      internalID: -1519737312053082617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_10
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1671
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d08f69b7b0d084a0800000000000000
+      internalID: -6593040366961721132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_11
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1670
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21061f85bcb557880800000000000000
+      internalID: -8613877783347503086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_12
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1542
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e7dfb4c14b84d60800000000000000
+      internalID: 7874741982084300342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_13
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1543
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dff6923f1a3655d0800000000000000
+      internalID: -3074205789966630955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_14
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1542
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095a036ef63f784c0800000000000000
+      internalID: -4285188858490870384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_15
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1541
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d380f8cb177c48e0800000000000000
+      internalID: -1707859197461232688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_16
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1413
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac5e9e4967160640800000000000000
+      internalID: 5045746173573225646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_17
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1414
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385c7e9269ccce660800000000000000
+      internalID: 7416527631692580227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_18
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1415
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706bbceabb1975880800000000000000
+      internalID: -8622262726300027385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_19
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1414
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6118156084ef62ea0800000000000000
+      internalID: -5897747076697980650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_20
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1286
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fd8af8a74da9dd0800000000000000
+      internalID: -2478435022052728972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_21
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1287
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01670b0384932dd60800000000000000
+      internalID: 7913450477460682256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_22
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1286
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de329dd945d4c82c0800000000000000
+      internalID: -4428079307791195155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_23
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1285
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c319c87b48f1750800000000000000
+      internalID: 6277882329449970726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_24
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1157
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c91ecad3ddbe7380800000000000000
+      internalID: -8971524690068760125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_25
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1158
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac6b7fccacc45960800000000000000
+      internalID: 7589916314613542051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_26
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1159
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9c22507bcce6fc0800000000000000
+      internalID: -3499634773983049270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_27
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1158
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4b1f31c1c7019d0800000000000000
+      internalID: -2805606107816282911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_28
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1030
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b880b9c477ddcd3d0800000000000000
+      internalID: -3180423732374337397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_29
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1031
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c10938d3ebef7b0800000000000000
+      internalID: -5188500549274690531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_30
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1030
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67248460b9e72150800000000000000
+      internalID: 5847899584973776750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_31
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1029
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ab3368616000950800000000000000
+      internalID: 6413132563186170489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_32
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 901
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd20d7fed81600c40800000000000000
+      internalID: 5476484409118753499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_33
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 902
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab381592fd2439310800000000000000
+      internalID: 1410544634535445434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_34
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 901
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d9054a42c6b3870800000000000000
+      internalID: 8663637212808650087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_35
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 902
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4555cdf33d73e1650800000000000000
+      internalID: 6205458717012153684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_36
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 773
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37daef591de98b200800000000000000
+      internalID: 196081206792465779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_37
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 774
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a009778b959c630800000000000000
+      internalID: 3947785197181733382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_38
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 773
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c205edfb0cc72b30800000000000000
+      internalID: 4262599924205814466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_39
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 774
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fcc4472ba9f2a40800000000000000
+      internalID: 5345661373958115226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_40
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 645
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a848219b8bb0b590800000000000000
+      internalID: -7660416758047029086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_41
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 646
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4409cf5969fdb97c0800000000000000
+      internalID: -4063408400917295036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_42
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 645
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f620d89383cb25720800000000000000
+      internalID: 2833534065239196271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_43
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 646
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b457561f6c463a1b0800000000000000
+      internalID: -5646558702176209589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_44
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 517
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3312433721d0a6670800000000000000
+      internalID: 8532646816900194611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_45
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 518
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64855c108d78c2900800000000000000
+      internalID: 661052607129016390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_46
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 517
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278b7276056eee180800000000000000
+      internalID: -9084070165357283214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_47
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 518
+        width: 42
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ba032d20e96cfe0800000000000000
+      internalID: -1169073318302536804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_48
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 390
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706c7496eaae0cb10800000000000000
+      internalID: 1999856269364020743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_49
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 390
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e49f790e80a9c050800000000000000
+      internalID: 5821360525258233057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_50
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 390
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826da35b12ea3bde0800000000000000
+      internalID: -1318518806091737560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_51
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 390
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971731cf58cba4ca0800000000000000
+      internalID: -6031801467263553159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_52
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 255
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1a0ebf5c70e07c0800000000000000
+      internalID: -4103333663572188742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_53
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 255
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c984c18dc0385000800000000000000
+      internalID: 24823457154107840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_54
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 255
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252ecabad080b7170800000000000000
+      internalID: 8177138403229098578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_55
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 255
+        width: 55
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 371e34be27a4c2440800000000000000
+      internalID: 4912383150988190067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_56
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 134
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc1bee2680c3d630800000000000000
+      internalID: 3950712980679367899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_57
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 133
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24372d059066ba460800000000000000
+      internalID: 7254003815007023938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_58
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 134
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3f67b6511939d50800000000000000
+      internalID: 6742892588287063035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_59
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 133
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b44ab91af9f8100800000000000000
+      internalID: 112484032157338402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_60
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 86
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b79b8c8f391a330800000000000000
+      internalID: 3720417463913511770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_61
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 7
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e882147666c9b4d0800000000000000
+      internalID: -3118243123641022238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_62
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 86
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c6f2cc91a48e390800000000000000
+      internalID: -7788894080876975099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_63
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 88
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 034a96fd2cbb39bf0800000000000000
+      internalID: -318704702966881232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_64
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 9
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4cc959f8f9c5f10800000000000000
+      internalID: 2259856552072365270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_65
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 88
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a97797ac3096dc50800000000000000
+      internalID: 6689692886689610146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_66
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 88
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f7a241c702bd1b0800000000000000
+      internalID: -5630871191810310241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_67
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 9
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b716c052fb588ae0800000000000000
+      internalID: -1546885375706392656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_68
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 88
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334714e8630341e50800000000000000
+      internalID: 6779096349972460595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_69
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 86
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2a93a2adb6d7e00800000000000000
+      internalID: 1044109273375285988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_70
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 7
+        width: 55
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc3945a8b9687cf0800000000000000
+      internalID: -254337137178493730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimientos_marina_rnormal_reconstructed_71
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 86
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcbbf4823e2876c0800000000000000
+      internalID: -4145512662480208687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimientos_marina_rnormal_reconstructed_0: 8943348435570009506
+      movimientos_marina_rnormal_reconstructed_1: 1839826809319333920
+      movimientos_marina_rnormal_reconstructed_10: -6593040366961721132
+      movimientos_marina_rnormal_reconstructed_11: -8613877783347503086
+      movimientos_marina_rnormal_reconstructed_12: 7874741982084300342
+      movimientos_marina_rnormal_reconstructed_13: -3074205789966630955
+      movimientos_marina_rnormal_reconstructed_14: -4285188858490870384
+      movimientos_marina_rnormal_reconstructed_15: -1707859197461232688
+      movimientos_marina_rnormal_reconstructed_16: 5045746173573225646
+      movimientos_marina_rnormal_reconstructed_17: 7416527631692580227
+      movimientos_marina_rnormal_reconstructed_18: -8622262726300027385
+      movimientos_marina_rnormal_reconstructed_19: -5897747076697980650
+      movimientos_marina_rnormal_reconstructed_2: -5448918092376235731
+      movimientos_marina_rnormal_reconstructed_20: -2478435022052728972
+      movimientos_marina_rnormal_reconstructed_21: 7913450477460682256
+      movimientos_marina_rnormal_reconstructed_22: -4428079307791195155
+      movimientos_marina_rnormal_reconstructed_23: 6277882329449970726
+      movimientos_marina_rnormal_reconstructed_24: -8971524690068760125
+      movimientos_marina_rnormal_reconstructed_25: 7589916314613542051
+      movimientos_marina_rnormal_reconstructed_26: -3499634773983049270
+      movimientos_marina_rnormal_reconstructed_27: -2805606107816282911
+      movimientos_marina_rnormal_reconstructed_28: -3180423732374337397
+      movimientos_marina_rnormal_reconstructed_29: -5188500549274690531
+      movimientos_marina_rnormal_reconstructed_3: -8397649599971740728
+      movimientos_marina_rnormal_reconstructed_30: 5847899584973776750
+      movimientos_marina_rnormal_reconstructed_31: 6413132563186170489
+      movimientos_marina_rnormal_reconstructed_32: 5476484409118753499
+      movimientos_marina_rnormal_reconstructed_33: 1410544634535445434
+      movimientos_marina_rnormal_reconstructed_34: 8663637212808650087
+      movimientos_marina_rnormal_reconstructed_35: 6205458717012153684
+      movimientos_marina_rnormal_reconstructed_36: 196081206792465779
+      movimientos_marina_rnormal_reconstructed_37: 3947785197181733382
+      movimientos_marina_rnormal_reconstructed_38: 4262599924205814466
+      movimientos_marina_rnormal_reconstructed_39: 5345661373958115226
+      movimientos_marina_rnormal_reconstructed_4: -4274104311623995051
+      movimientos_marina_rnormal_reconstructed_40: -7660416758047029086
+      movimientos_marina_rnormal_reconstructed_41: -4063408400917295036
+      movimientos_marina_rnormal_reconstructed_42: 2833534065239196271
+      movimientos_marina_rnormal_reconstructed_43: -5646558702176209589
+      movimientos_marina_rnormal_reconstructed_44: 8532646816900194611
+      movimientos_marina_rnormal_reconstructed_45: 661052607129016390
+      movimientos_marina_rnormal_reconstructed_46: -9084070165357283214
+      movimientos_marina_rnormal_reconstructed_47: -1169073318302536804
+      movimientos_marina_rnormal_reconstructed_48: 1999856269364020743
+      movimientos_marina_rnormal_reconstructed_49: 5821360525258233057
+      movimientos_marina_rnormal_reconstructed_5: 878927517726348176
+      movimientos_marina_rnormal_reconstructed_50: -1318518806091737560
+      movimientos_marina_rnormal_reconstructed_51: -6031801467263553159
+      movimientos_marina_rnormal_reconstructed_52: -4103333663572188742
+      movimientos_marina_rnormal_reconstructed_53: 24823457154107840
+      movimientos_marina_rnormal_reconstructed_54: 8177138403229098578
+      movimientos_marina_rnormal_reconstructed_55: 4912383150988190067
+      movimientos_marina_rnormal_reconstructed_56: 3950712980679367899
+      movimientos_marina_rnormal_reconstructed_57: 7254003815007023938
+      movimientos_marina_rnormal_reconstructed_58: 6742892588287063035
+      movimientos_marina_rnormal_reconstructed_59: 112484032157338402
+      movimientos_marina_rnormal_reconstructed_6: 4247100014010677235
+      movimientos_marina_rnormal_reconstructed_60: 3720417463913511770
+      movimientos_marina_rnormal_reconstructed_61: -3118243123641022238
+      movimientos_marina_rnormal_reconstructed_62: -7788894080876975099
+      movimientos_marina_rnormal_reconstructed_63: -318704702966881232
+      movimientos_marina_rnormal_reconstructed_64: 2259856552072365270
+      movimientos_marina_rnormal_reconstructed_65: 6689692886689610146
+      movimientos_marina_rnormal_reconstructed_66: -5630871191810310241
+      movimientos_marina_rnormal_reconstructed_67: -1546885375706392656
+      movimientos_marina_rnormal_reconstructed_68: 6779096349972460595
+      movimientos_marina_rnormal_reconstructed_69: 1044109273375285988
+      movimientos_marina_rnormal_reconstructed_7: 45932664647427253
+      movimientos_marina_rnormal_reconstructed_70: -254337137178493730
+      movimientos_marina_rnormal_reconstructed_71: -4145512662480208687
+      movimientos_marina_rnormal_reconstructed_8: -1950712998135725117
+      movimientos_marina_rnormal_reconstructed_9: -1519737312053082617
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

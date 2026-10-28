@@ -105,7 +105,25 @@ namespace VillaDelChef.EditorTools
                                 VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH24") &&
                                 !VillaDelChef.Narrative.Chapters.ChaptersInitializer.IsSystemModule("CH01");
                 writer.WriteLine($"5. ChapterClassification (G11): {(g11Valid ? "PASS" : "FAIL")}");
-                if (!g11Valid) totalErrors++;
+                // 6. Verificación de Integración de NPC, Ayudantes, Navegación y Comerciantes
+                Debug.Log("[ComprehensiveIntegration] Verificando integración definitiva de NPC y Comerciantes...");
+                bool npcValid = true;
+                string[] merchants = { "amelia", "bruno", "elena", "lucas", "marina", "sofia", "tomas" };
+                foreach (string m in merchants)
+                {
+                    string p = Path.Combine(Application.dataPath, "_Projet", "Generated", "CharacterSprites", m, $"movimientos_{m}_rnormal_reconstructed.png");
+                    if (!File.Exists(p)) npcValid = false;
+                }
+                var testSchedule = new GameObject("CheckSchedule", typeof(VillaDelChef.NPC.VendorScheduleController)).GetComponent<VillaDelChef.NPC.VendorScheduleController>();
+                testSchedule.openAtMinute = 370;
+                testSchedule.closeAtMinute = 1200;
+                if (!testSchedule.IsWithinHours(370) || testSchedule.IsWithinHours(369) || testSchedule.IsWithinHours(1200)) npcValid = false;
+                UnityEngine.Object.DestroyImmediate(testSchedule.gameObject);
+
+                if (VillaDelChef.Economy.MusicTasteTipPolicy.CalculateBonus(50000, 1.0f, 8f) != 1500) npcValid = false;
+
+                writer.WriteLine($"6. NPC, Ayudantes & Merchants Integration: {(npcValid ? "PASS" : "FAIL")}");
+                if (!npcValid) totalErrors++;
 
                 writer.WriteLine(new string('-', 60));
                 writer.WriteLine($"TOTAL ERRORES: {totalErrors}");

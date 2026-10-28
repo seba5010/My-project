@@ -116,7 +116,11 @@ namespace VillaDelChef.UI
         private void LateUpdate()
         {
             if(root==null||station==null)return;
-            bool visible=station.State!=StationState.Idle&&(BuildManager.Instance==null||!BuildManager.Instance.isBuildMode);
+            // Autonomous workers never expose the player's manual ingredient buttons.
+            bool isWorkerPreparing=station.State==StationState.Preparing && station.TaskOwner!=null &&
+                station.TaskOwner.GetComponent<VillaDelChef.Workers.WorkerController>()!=null;
+            bool visible=!isWorkerPreparing && station.State!=StationState.Idle &&
+                (BuildManager.Instance==null||!BuildManager.Instance.isBuildMode);
             root.SetActive(visible);if(!visible)return;
             var camera=Camera.main;
             root.GetComponent<Canvas>().worldCamera=camera;

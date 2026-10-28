@@ -21,12 +21,76 @@ MonoBehaviour:
   blackChefPreview: {fileID: 0}
   whiteChefPreview: {fileID: 0}
   portrait: {fileID: 21300000, guid: 92061f42f94b7444cb8c4df5c691b4e9, type: 3}
-  normalMovementSprites: []
-  enableChibiMoldFallback: 1
+  normalMovementSprites:
+  - {fileID: 6660268554678667392, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 700420754253375620, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -318447063816780045, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 166926740029603588, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -5833639309932895482, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -7914753805842658870, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 1231432187729513559, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -4142884541934742323, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -8369732926021676793, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -8996189772498366516, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 287599679648985329, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 3032860653231609120, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 1295635356655983945, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 2360185616781811416, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 8235344103824182443, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -1886516443767199817, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 6657068971400932354, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -1326102790741887645, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -6886062660260306599, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 280695148352529989, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -4097046689594216652, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -3860525225209298313, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -3731488521699769605, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 721286384080084234, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 6037745657212043804, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -7246830571827078830, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 8836973353767687557, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 5361808661072113933, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -4391755414555357524, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -7922052564828584093, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -8807395357827863228, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 3492959037297534313, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 4244694664384022092, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 8909940281116664546, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 656991638971628724, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 1870338480057017025, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -1522735204854374828, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 1183391517606985974, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -2019332509626461957, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 7017936315550621433, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -643458334181874975, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 1295226597117700796, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 5565862218272814946, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 5428444492157019982, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 3404409166374582109, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 5238156678897073492, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -4226209758914151919, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -8417001462973720908, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -5577339552585041979, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 7547796050215829257, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -170394632947971567, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 8283239744968215205, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 5952655221258871315, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 9194376949102264525, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 5896888728653122517, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -6553086026573399859, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 4842537943932527522, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -9194432506341090474, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 6518886236691188479, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 2960045690335871997, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -5617626770665420282, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: -5708740997561259905, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 2895607020331348616, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  - {fileID: 136541002881889074, guid: c5c77b6de4ce2dd489c9eeb040a4da51, type: 3}
+  enableChibiMoldFallback: 0
   usesCustomLayout: 0
   customActionSequences: []
   extractionProfile: {fileID: 0}
-  normalAnimator: {fileID: 0}
+  normalAnimator: {fileID: 9100000, guid: 919390602a8a3784fa4baeb23082480d, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}
   description: "Carnicero del barrio. Especialista en higiene, cadena de fr\xEDo y cortes de carne."
@@ -38,6 +102,7 @@ MonoBehaviour:
   merchantType: 2
   relationshipLevel: 0
   preferredAttitude: 0
+  preferredMusicGenres: []
   relatedQuests:
   - quest_bruno_01
   - quest_bruno_02

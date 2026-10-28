@@ -174,6 +174,8 @@ namespace VillaDelChef.Customers
 
         private void Update()
         {
+            // Segundos reales; el juego pausado no genera escucha ni propinas.
+            TrackMusicEnjoyment(Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f);
             if (orderBubble != null && orderBubble.activeSelf)
             {
                 // Suave balanceo vertical (bobbing)
@@ -198,6 +200,22 @@ namespace VillaDelChef.Customers
                     patienceCountdownUI?.Refresh();
                 }
             }
+        }
+
+        // El jugador puede poner musica mientras llegan los clientes. Se cuenta
+        // solo una escucha real de un genero compatible estando en una mesa.
+        private string[] preferredMusicGenres = new string[0];
+        private float musicListeningSeconds;
+
+        private void TrackMusicEnjoyment(float elapsedSeconds)
+        {
+            if (musicListeningSeconds >= MusicTasteTipPolicy.RequiredListeningSeconds) return;
+            bool atTable = assignedTable != null && (currentState == CustomerState.WaitingForOrderTaking ||
+                currentState == CustomerState.WaitingForFood || currentState == CustomerState.Eating);
+            var hub = VillaDelChef.Phone.UnifiedMusicHub.Instance;
+            musicListeningSeconds = MusicTasteTipPolicy.CountListeningSeconds(
+                musicListeningSeconds, elapsedSeconds, atTable, hub != null && hub.IsPlaying,
+                hub != null && hub.Current != null ? hub.Current.genre : null, preferredMusicGenres);
         }
 
         public void EnsureOrderBubbleVisual()
@@ -523,6 +541,8 @@ namespace VillaDelChef.Customers
             paymentCommitted = false;
             orderTaken = false;
             manualOrderBonus = false;
+            musicListeningSeconds = 0f;
+            preferredMusicGenres = new string[0];
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -568,6 +588,8 @@ namespace VillaDelChef.Customers
             paymentCommitted = false;
             orderTaken = false;
             manualOrderBonus = false;
+            musicListeningSeconds = 0f;
+            preferredMusicGenres = new string[0];
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
 
@@ -628,6 +650,8 @@ namespace VillaDelChef.Customers
             EnsureCustomerSessionId();
             customerData = behaviorData;
             characterAppearance = friendAppearance;
+            preferredMusicGenres = MusicTasteTipPolicy.ResolveGenres(friendAppearance, behaviorData);
+            musicListeningSeconds = 0f;
             exitGridPos = exitGrid;
             isPartyMember = asParty;
 
@@ -749,11 +773,10 @@ namespace VillaDelChef.Customers
                 yield break;
             }
 
-            // Snap to chair position SOLO si se alcanzó la silla exitosamente
-            if (assignedChair != null)
-            {
-                transform.position = assignedChair.GetSitPosition();
-            }
+            // The seated state is non-simulated so a chair collider does not eject the diner.
+            Rigidbody2D seatedBody = GetComponent<Rigidbody2D>();
+            if (seatedBody != null) seatedBody.simulated = false;
+            if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
             assignedTable.CustomerSeated(this);
 
             yield return StartCoroutine(OrderAndEatRoutine(isParty: false));
@@ -780,10 +803,9 @@ namespace VillaDelChef.Customers
                 yield break;
             }
 
-            if (assignedChair != null)
-            {
-                transform.position = assignedChair.GetSitPosition();
-            }
+            Rigidbody2D partyBody = GetComponent<Rigidbody2D>();
+            if (partyBody != null) partyBody.simulated = false;
+            if (assignedChair != null) transform.position = assignedChair.GetSitPosition();
             if (partyController != null) partyController.NotifyMemberSeated(this);
 
             yield return StartCoroutine(OrderAndEatRoutine(isParty: true));
@@ -1082,6 +1104,20 @@ namespace VillaDelChef.Customers
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
             {
                 animator.SetTrigger("Celebrate");
+            }
+
+            // Propina de ambiente: +5% con maximo de $1.500 por visitante.
+            // Se paga solo con el plato real y tras escuchar 8 s una pista
+            // compatible durante esta visita; no al saltar o pausar canciones.
+            int musicTip = MusicTasteTipPolicy.CalculateBonus(payAmount, satisfactionRatio,
+                musicListeningSeconds);
+            if (musicTip > 0)
+            {
+                tip += musicTip;
+                if (animator != null && animator.enabled) animator.SetTrigger("Celebrate");
+                FloatingTextManager.Instance?.ShowSuccess(
+                    "♫ ¡Le gusto la musica! +" + ChileanCurrency.Format(musicTip),
+                    transform.position + Vector3.up * 1.8f);
             }
 
             // Bonificaciones de Maestría Culinaria (5 Estrellas)
@@ -1714,65 +1750,83 @@ namespace VillaDelChef.Customers
             }
         }
 
+        private void EnsureNavigationPhysics()
+        {
+            Rigidbody2D rigidbody = GetComponent<Rigidbody2D>();
+            if (rigidbody == null) rigidbody = gameObject.AddComponent<Rigidbody2D>();
+            rigidbody.bodyType = RigidbodyType2D.Dynamic;
+            rigidbody.gravityScale = 0f;
+            rigidbody.freezeRotation = true;
+            rigidbody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            rigidbody.interpolation = RigidbodyInterpolation2D.Interpolate;
+            CircleCollider2D feet = GetComponent<CircleCollider2D>();
+            if (feet == null) feet = gameObject.AddComponent<CircleCollider2D>();
+            float scale = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
+            feet.radius = 0.26f / scale;
+            feet.offset = new Vector2(0f, -0.18f / scale);
+            feet.isTrigger = false;
+        }
+
         private IEnumerator WalkToRoutine(Vector2Int targetGrid, System.Action<bool> onComplete = null)
         {
-            Vector2Int startGrid = GridManager.Instance != null ? GridManager.Instance.WorldToGrid(transform.position) : Vector2Int.zero;
-            currentPath = GridPathfinding.FindPath(startGrid, targetGrid);
-
-            if (currentPath == null)
+            GridManager grid = GridManager.Instance;
+            if (grid == null) { onComplete?.Invoke(false); yield break; }
+            EnsureNavigationPhysics();
+            Rigidbody2D rigidbody = GetComponent<Rigidbody2D>();
+            rigidbody.simulated = true;
+            int replans = 0;
+            bool succeeded = false;
+            while (replans <= 3)
             {
-                Debug.LogWarning($"[CustomerController] No se encontró ruta caminable desde {startGrid} hasta {targetGrid}. Deteniendo movimiento sin teletransporte.");
-                if (animator != null && animator.enabled) animator.SetFloat("Speed", 0f);
-                onComplete?.Invoke(false);
-                yield break;
-            }
+                Vector2Int start = grid.WorldToGrid(transform.position);
+                currentPath = GridPathfinding.FindPath(start, targetGrid);
+                if (currentPath == null) break;
+                if (currentPath.Count == 0) { succeeded = true; break; }
 
-            if (currentPath.Count == 0)
-            {
-                // F16: Ya se encuentra en el destino o en el punto de interacción alcanzable
-                if (animator != null && animator.enabled) animator.SetFloat("Speed", 0f);
-                onComplete?.Invoke(true);
-                yield break;
-            }
-
-            currentPathIndex = 0;
-            while (currentPathIndex < currentPath.Count)
-            {
-                Vector3 targetWorld = GridManager.Instance.GridToWorld(currentPath[currentPathIndex]);
-                while (Vector3.Distance(transform.position, targetWorld) > 0.05f)
+                bool blocked = false;
+                currentPathIndex = 0;
+                while (currentPathIndex < currentPath.Count)
                 {
-                    Vector3 moveDir = (targetWorld - transform.position).normalized;
-                    transform.position = Vector3.MoveTowards(transform.position, targetWorld, moveSpeed * Time.deltaTime);
-
-                    if (animator != null && animator.enabled)
+                    Vector2Int cell = currentPath[currentPathIndex];
+                    if (!grid.IsWalkable(cell.x, cell.y)) { blocked = true; break; }
+                    Vector2 destination = grid.GridToWorld(cell);
+                    float stalledFor = 0f;
+                    Vector2 previousPosition = rigidbody.position;
+                    while (Vector2.Distance(rigidbody.position, destination) > 0.10f)
                     {
-                        if (characterRenderer != null && characterRenderer.flipX) characterRenderer.flipX = false;
-                        if (moveDir.sqrMagnitude > 0.01f)
+                        if (!grid.IsWalkable(cell.x, cell.y)) { blocked = true; break; }
+                        Vector2 direction = (destination - rigidbody.position).normalized;
+                        if (animator != null && animator.enabled)
                         {
-                            float ax = Mathf.Abs(moveDir.x);
-                            float ay = Mathf.Abs(moveDir.y);
-                            float dirX = (ax >= ay) ? (moveDir.x > 0 ? 1f : -1f) : 0f;
-                            float dirY = (ax < ay) ? (moveDir.y > 0 ? 1f : -1f) : 0f;
-                            animator.SetFloat("MoveX", dirX);
-                            animator.SetFloat("MoveY", dirY);
+                            float ax = Mathf.Abs(direction.x), ay = Mathf.Abs(direction.y);
+                            animator.SetFloat("MoveX", ax >= ay ? Mathf.Sign(direction.x) : 0f);
+                            animator.SetFloat("MoveY", ax < ay ? Mathf.Sign(direction.y) : 0f);
                             animator.SetFloat("Speed", 1f);
                         }
+                        else if (characterRenderer != null && Mathf.Abs(direction.x) > 0.01f)
+                            characterRenderer.flipX = direction.x < 0f;
+                        Vector2 next = Vector2.MoveTowards(rigidbody.position, destination,
+                            Mathf.Max(0.1f, moveSpeed) * Time.fixedDeltaTime);
+                        rigidbody.MovePosition(next);
+                        yield return new WaitForFixedUpdate();
+                        if (Vector2.Distance(previousPosition, rigidbody.position) < 0.003f)
+                            stalledFor += Time.fixedDeltaTime;
+                        else stalledFor = 0f;
+                        previousPosition = rigidbody.position;
+                        if (stalledFor >= 0.8f) { blocked = true; break; }
                     }
-                    else if (characterRenderer != null && moveDir.x != 0)
-                    {
-                        characterRenderer.flipX = moveDir.x < 0;
-                    }
-                    yield return null;
+                    if (blocked) break;
+                    currentPathIndex++;
                 }
-                currentPathIndex++;
+                if (!blocked) { succeeded = true; break; }
+                replans++;
+                // Let transient characters move away; never pass through a collider.
+                yield return new WaitForSeconds(0.3f);
             }
-
-            if (animator != null && animator.enabled)
-            {
-                animator.SetFloat("Speed", 0f);
-            }
-
-            onComplete?.Invoke(true);
+            if (animator != null && animator.enabled) animator.SetFloat("Speed", 0f);
+            if (!succeeded)
+                Debug.LogWarning($"[CustomerController] Ruta física bloqueada hasta {targetGrid}; reservas serán liberadas sin teletransporte.");
+            onComplete?.Invoke(succeeded);
         }
 
         private Table FindAvailableTable()

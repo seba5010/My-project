@@ -35,6 +35,8 @@ namespace VillaDelChef.Narrative.V8
     {
         public string character_id;
         public string display_name;
+        // Opcional: gustos de ficcion validados para el bonus musical, nunca inferidos del texto.
+        public string[] preferred_music_genres;
         public V8DialogueLine[] dialogues;
     }
 
