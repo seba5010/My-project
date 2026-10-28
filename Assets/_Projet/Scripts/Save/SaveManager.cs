@@ -969,8 +969,26 @@ namespace VillaDelChef.Save
             return "02_Restaurant";
         }
 
+        // Las ayudas de primera partida usan claves globales en PlayerPrefs.
+        // Reiniciarlas al crear una partida evita heredarlas de una sesión anterior.
+        public static void ClearNewGameTutorialPreferences()
+        {
+            string[] tutorialKeys =
+            {
+                "VillaDelChef_TutorialCompleted",
+                "VillaDelChef_Tip_Experiment",
+                "VillaDelChef_Tip_Discovery",
+                "VillaDelChef_Tip_Mastery",
+                "VillaDelChef_Tip_Level",
+                "VillaDelChef_Tip_ChefMatias"
+            };
+            foreach (string key in tutorialKeys) PlayerPrefs.DeleteKey(key);
+            PlayerPrefs.Save();
+        }
+
         public void StartNewGame()
         {
+            ClearNewGameTutorialPreferences();
             ResetSaveData();
             // Una nueva partida debe actualizar tambien el manager que sobrevivio a la escena anterior.
             if (currentSaveData != null && VillaDelChef.Economy.EconomyManager.Instance != null)

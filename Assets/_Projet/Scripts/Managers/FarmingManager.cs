@@ -43,11 +43,23 @@ namespace VillaDelChef.Managers
             }
 
             LoadPlotStates();
-            GameEvents.OnCropPlanted += (plot, crop) => SavePlotStates();
-            GameEvents.OnCropHarvested += (plot, crop, amount) => SavePlotStates();
-            GameEvents.OnCropFertilized += (plot) => SavePlotStates();
+            GameEvents.OnCropPlanted += HandleCropPlanted;
+            GameEvents.OnCropHarvested += HandleCropHarvested;
+            GameEvents.OnCropFertilized += HandleCropFertilized;
 
             StartCoroutine(CentralizedFarmingTickRoutine());
+        }
+
+        private void HandleCropPlanted(object plot, CropSO crop) => SavePlotStates();
+        private void HandleCropHarvested(object plot, CropSO crop, int amount) => SavePlotStates();
+        private void HandleCropFertilized(object plot) => SavePlotStates();
+
+        private void OnDestroy()
+        {
+            GameEvents.OnCropPlanted -= HandleCropPlanted;
+            GameEvents.OnCropHarvested -= HandleCropHarvested;
+            GameEvents.OnCropFertilized -= HandleCropFertilized;
+            if (Instance == this) Instance = null;
         }
 
         private System.Collections.IEnumerator CentralizedFarmingTickRoutine()

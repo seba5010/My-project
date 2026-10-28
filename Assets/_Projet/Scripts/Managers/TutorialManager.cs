@@ -39,69 +39,87 @@ namespace VillaDelChef.Managers
                 return;
             }
 
-            // Verificación temprana en Awake con PlayerPrefs y SaveManager
-            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
-            {
-                isTutorialActive = false;
-                currentStep = TutorialStep.Completed;
-            }
         }
 
         private void Start()
         {
-            if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
+            // La partida guardada es la autoridad: PlayerPrefs pertenece al dispositivo,
+            // no a una partida. Una nueva partida nunca debe heredar el tutorial anterior.
+            var save = SaveManager.Instance != null ? SaveManager.Instance.CurrentSave : null;
+            if (save != null)
+            {
+                currentStep = save.tutorialCompleted
+                    ? TutorialStep.Completed
+                    : (TutorialStep)Mathf.Clamp(save.tutorialStep, 0, (int)TutorialStep.Completed);
+                isTutorialActive = currentStep != TutorialStep.Completed;
+                int expectedFlag = isTutorialActive ? 0 : 1;
+                if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) != expectedFlag)
+                {
+                    PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", expectedFlag);
+                    PlayerPrefs.Save();
+                }
+            }
+            else if (PlayerPrefs.GetInt("VillaDelChef_TutorialCompleted", 0) == 1)
             {
                 isTutorialActive = false;
                 currentStep = TutorialStep.Completed;
-                return;
             }
 
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
-            {
-                if (SaveManager.Instance.CurrentSave.tutorialCompleted)
-                {
-                    isTutorialActive = false;
-                    currentStep = TutorialStep.Completed;
-                    PlayerPrefs.SetInt("VillaDelChef_TutorialCompleted", 1);
-                    PlayerPrefs.Save();
-                    return;
-                }
-                currentStep = (TutorialStep)SaveManager.Instance.CurrentSave.tutorialStep;
-            }
-
+            if (!isTutorialActive) return;
             RegisterEvents();
             TriggerCurrentStepMessage();
         }
 
+        private bool eventsRegistered;
+
         private void RegisterEvents()
         {
-            GameEvents.OnCropHarvested += (plot, crop, amount) =>
-            {
-                if (isTutorialActive && currentStep == TutorialStep.HarvestFirstCrop)
-                {
-                    AdvanceStep(TutorialStep.CookFirstDish);
-                }
-            };
+            if (eventsRegistered) return;
+            GameEvents.OnCropHarvested += HandleCropHarvested;
+            GameEvents.OnCookingStarted += HandleCookingStarted;
+            // Se avanza al cobrar, no solo al entregar el plato.
+            GameEvents.OnCustomerServed += HandleCustomerServed;
+            eventsRegistered = true;
+        }
 
-            GameEvents.OnCookingStarted += (station, recipe) =>
-            {
-                if (isTutorialActive && currentStep == TutorialStep.CookFirstDish)
-                {
-                    AdvanceStep(TutorialStep.ServeCustomer);
-                }
-            };
+        private void HandleCropHarvested(object plot, VillaDelChef.ScriptableObjects.CropSO crop, int amount)
+        {
+            if (isTutorialActive && currentStep == TutorialStep.HarvestFirstCrop)
+                AdvanceStep(TutorialStep.CookFirstDish);
+        }
 
-            GameEvents.OnDishDelivered += (counter, dish) =>
+        private void HandleCookingStarted(object station, VillaDelChef.ScriptableObjects.RecipeSO recipe)
+        {
+            if (isTutorialActive && currentStep == TutorialStep.CookFirstDish)
+                AdvanceStep(TutorialStep.ServeCustomer);
+        }
+
+        public static bool ShouldAdvanceAfterPaidService(TutorialStep step, bool active, bool satisfied)
+        {
+            return active && satisfied && step == TutorialStep.ServeCustomer;
+        }
+
+        private void HandleCustomerServed(object customer, bool satisfied)
+        {
+            if (ShouldAdvanceAfterPaidService(currentStep, isTutorialActive, satisfied))
+                AdvanceStep(TutorialStep.ExplainMarketAndFarming);
+        }
+
+        private void OnDestroy()
+        {
+            if (eventsRegistered)
             {
-                if (isTutorialActive && currentStep == TutorialStep.ServeCustomer)
-                {
-                    AdvanceStep(TutorialStep.ExplainMarketAndFarming);
-                }
-            };
+                GameEvents.OnCropHarvested -= HandleCropHarvested;
+                GameEvents.OnCookingStarted -= HandleCookingStarted;
+                GameEvents.OnCustomerServed -= HandleCustomerServed;
+                eventsRegistered = false;
+            }
+            if (Instance == this) Instance = null;
         }
 
         public void AdvanceStep(TutorialStep nextStep)
         {
+            if (!isTutorialActive || nextStep <= currentStep) return;
             currentStep = nextStep;
             SaveProgress();
 
@@ -145,9 +163,9 @@ namespace VillaDelChef.Managers
                 case TutorialStep.CookFirstDish:
                     return "¡Excelente cosecha! Ahora toca la Cocina a Gas para preparar tu primer platillo.";
                 case TutorialStep.ServeCustomer:
-                    return "¡En cocción! En cuanto termine, tu ayudante llevará el platillo a la mesa del cliente.";
+                    return "¡En cocción! Cuando esté listo, retira el plato y sírvelo en la mesa. El tutorial avanzará cuando el cliente pague.";
                 case TutorialStep.ExplainMarketAndFarming:
-                    return "¡El cliente pagó en pesos chilenos y dejó propina! Si te quedas sin ingredientes, cómpralos en el MERCADO o cultiva en tu huerto.";
+                    return "¡El cliente pagó en pesos chilenos y dejó propina! Si te faltan ingredientes, visita los puestos de la villa, usa la Tienda del teléfono o cosecha en tu huerto.";
                 case TutorialStep.ExplainQuestsAndFinish:
                     return "¡Experimenta en tus equipos (horno, parrilla, cocina) con el botón 🧪 para descubrir recetas secretas y ganar Maestría Culinaria! Cumple misiones y conversa con el Chef Matías en la plaza. ¡Buena suerte, chef!";
                 default:
