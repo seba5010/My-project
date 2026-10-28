@@ -213,6 +213,8 @@ namespace VillaDelChef.EditorTests
             SetCoins(5000);
             Assert.IsTrue(PhoneCartService.Add(flour, 1, out _));
             Assert.IsTrue(PhoneCartService.Add(salt, 2, out _));
+            Assert.IsTrue(PhoneCartService.TryGetTotals(PhoneDeliveryMode.Paquete, out int previewTotal, out string previewReason), previewReason);
+            Assert.AreEqual(1680, previewTotal, "El envio fijo se cobra una sola vez por carrito.");
 
             bool checkoutSucceeded = shopService.TryCheckoutCart(PhoneDeliveryMode.Paquete, out string checkoutMessage, out List<PhoneShopOrder> orders);
             Assert.IsTrue(checkoutSucceeded, checkoutMessage);
