@@ -267,7 +267,7 @@ namespace VillaDelChef.UI
 
             var t = txtGO.GetComponent<Text>();
             t.text = label;
-            UIFontHelper.ApplyCozyStyle(t, 14, Color.white, true);
+            UIFontHelper.ApplyCozyStyle(t, 14, UIDesignTheme.ColorTextDark, true);
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
 

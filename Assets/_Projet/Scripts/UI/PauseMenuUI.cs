@@ -564,7 +564,7 @@ namespace VillaDelChef.UI
             button.onClick.AddListener(onClick);
             UIFontHelper.SetupButton(button, 1.04f, 0.96f);
 
-            var text = CreateText(go.transform, "Label", label, fontSize, TextAnchor.MiddleCenter, Color.white);
+            var text = CreateText(go.transform, "Label", label, fontSize, TextAnchor.MiddleCenter, UIDesignTheme.ColorTextDark);
             var textRect = text.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
@@ -600,7 +600,7 @@ namespace VillaDelChef.UI
             button.onClick.AddListener(onClick);
             UIFontHelper.SetupButton(button, 1.03f, 0.97f);
 
-            Text text = CreateText(go.transform, "Label", label, 19, TextAnchor.MiddleCenter, Color.white);
+            Text text = CreateText(go.transform, "Label", label, 19, TextAnchor.MiddleCenter, UIDesignTheme.ColorTextDark);
             var textRect = text.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;

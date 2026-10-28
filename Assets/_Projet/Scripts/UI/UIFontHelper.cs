@@ -64,7 +64,17 @@ namespace VillaDelChef.UI
 
             if (addShadow)
             {
-                ApplyShadow(text, new Color(0.12f, 0.06f, 0.02f, 0.85f), new Vector2(1.5f, -1.5f));
+                Color c = color ?? text.color;
+                if (c.grayscale < 0.45f)
+                {
+                    // Texto oscuro en panel claro: sutil resplandor/halo crema cálido
+                    ApplyShadow(text, new Color(1.0f, 0.96f, 0.88f, 0.65f), new Vector2(1f, -1f));
+                }
+                else
+                {
+                    // Texto claro en fondo oscuro: sombra tallada profunda
+                    ApplyShadow(text, new Color(0.12f, 0.06f, 0.02f, 0.85f), new Vector2(1.5f, -1.5f));
+                }
             }
         }
 
@@ -79,7 +89,15 @@ namespace VillaDelChef.UI
 
             if (addShadow)
             {
-                ApplyShadow(text, new Color(0.10f, 0.10f, 0.12f, 0.80f), new Vector2(1.2f, -1.2f));
+                Color c = color ?? text.color;
+                if (c.grayscale < 0.45f)
+                {
+                    ApplyShadow(text, new Color(1.0f, 0.96f, 0.88f, 0.60f), new Vector2(1f, -1f));
+                }
+                else
+                {
+                    ApplyShadow(text, new Color(0.10f, 0.10f, 0.12f, 0.80f), new Vector2(1.2f, -1.2f));
+                }
             }
         }
 

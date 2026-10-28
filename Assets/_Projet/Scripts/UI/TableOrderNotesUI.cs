@@ -325,6 +325,12 @@ namespace VillaDelChef.UI
             RectTransform slipRect = slipGO.GetComponent<RectTransform>();
             slipRect.sizeDelta = new Vector2(208f, 54f);
 
+            var slipLayout = slipGO.AddComponent<LayoutElement>();
+            slipLayout.preferredWidth = 208f;
+            slipLayout.preferredHeight = 54f;
+            slipLayout.minHeight = 54f;
+            slipLayout.flexibleWidth = 1f;
+
             Image slipBg = slipGO.GetComponent<Image>();
             slipBg.raycastTarget = true; // El slip completo es clickeable para enfocar la mesa
             if (paperSlipSprite != null)
