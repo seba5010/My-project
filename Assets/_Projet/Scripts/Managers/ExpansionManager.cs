@@ -168,10 +168,13 @@ namespace VillaDelChef.Managers
                 return false;
             }
 
-            // Spend coins
-            if (EconomyManager.Instance != null)
+            // Debitar antes de conceder expansión, XP o evento de compra.
+            // La validación previa no sustituye confirmar el resultado del cobro.
+            if (exp.costGold > 0 &&
+                (EconomyManager.Instance == null || !EconomyManager.Instance.SpendCoins(exp.costGold)))
             {
-                EconomyManager.Instance.SpendCoins(exp.costGold);
+                Debug.LogWarning($"[ExpansionManager] Cobro rechazado para '{exp.displayName}'. No se desbloqueó la expansión.");
+                return false;
             }
 
             // Add XP
