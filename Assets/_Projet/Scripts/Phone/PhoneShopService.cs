@@ -417,7 +417,7 @@ namespace VillaDelChef.Phone
             return TryClaim(order.orderID, out message);
         }
 
-        public const int ExpressAccelerationCost = 5;
+        public const int ExpressAccelerationCost = 1200;
         public const int ExpressSecondsSaved = 15;
 
         public bool TryAccelerateOrderWithFee(string orderID, out string message)
@@ -439,7 +439,7 @@ namespace VillaDelChef.Phone
             }
             if (EconomyManager.Instance == null || !EconomyManager.Instance.HasCoins(ExpressAccelerationCost))
             {
-                message = $"Necesitas {ExpressAccelerationCost} 🪙 para acelerar el envío.";
+                message = $"Necesitas {ChileanCurrency.Format(ExpressAccelerationCost)} para acelerar el envío.";
                 return false;
             }
 
@@ -448,7 +448,7 @@ namespace VillaDelChef.Phone
             RefreshParcelStates();
             SaveManager.Instance?.MarkDirty();
             SaveManager.Instance?.SaveGame();
-            message = $"¡Envío acelerado -{ExpressSecondsSaved}s! Pagado: {ExpressAccelerationCost} 🪙.";
+            message = $"¡Envío acelerado -{ExpressSecondsSaved}s! Pagado: {ChileanCurrency.Format(ExpressAccelerationCost)}.";
             return true;
         }
 
