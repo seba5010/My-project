@@ -203,7 +203,7 @@ namespace VillaDelChef.Customers
 
         // El jugador puede poner musica mientras llegan los clientes. Se cuenta
         // solo una escucha real de un genero compatible estando en una mesa.
-        private string[] preferredMusicGenres = Array.Empty<string>();
+        private string[] preferredMusicGenres = new string[0];
         private float musicListeningSeconds;
 
         private void TrackMusicEnjoyment(float elapsedSeconds)
@@ -541,7 +541,7 @@ namespace VillaDelChef.Customers
             orderTaken = false;
             manualOrderBonus = false;
             musicListeningSeconds = 0f;
-            preferredMusicGenres = Array.Empty<string>();
+            preferredMusicGenres = new string[0];
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -588,7 +588,7 @@ namespace VillaDelChef.Customers
             orderTaken = false;
             manualOrderBonus = false;
             musicListeningSeconds = 0f;
-            preferredMusicGenres = Array.Empty<string>();
+            preferredMusicGenres = new string[0];
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
 
