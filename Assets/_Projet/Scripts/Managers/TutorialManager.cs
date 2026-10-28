@@ -147,7 +147,7 @@ namespace VillaDelChef.Managers
                 case TutorialStep.ServeCustomer:
                     return "¡En cocción! En cuanto termine, tu ayudante llevará el platillo a la mesa del cliente.";
                 case TutorialStep.ExplainMarketAndFarming:
-                    return "¡El cliente pagó con monedas y propina! Si te quedas sin ingredientes, cómpralos en el MERCADO o cultiva en tu huerto.";
+                    return "¡El cliente pagó en pesos chilenos y dejó propina! Si te quedas sin ingredientes, cómpralos en el MERCADO o cultiva en tu huerto.";
                 case TutorialStep.ExplainQuestsAndFinish:
                     return "¡Experimenta en tus equipos (horno, parrilla, cocina) con el botón 🧪 para descubrir recetas secretas y ganar Maestría Culinaria! Cumple misiones y conversa con el Chef Matías en la plaza. ¡Buena suerte, chef!";
                 default:

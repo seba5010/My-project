@@ -108,7 +108,7 @@ namespace VillaDelChef.Managers
             int currentCoins = (EconomyManager.Instance != null) ? EconomyManager.Instance.Coins : 0;
             if (currentCoins < exp.costGold)
             {
-                reason = $"Monedas insuficientes. Requiere {exp.costGold} (Tienes {currentCoins}).";
+                reason = $"Saldo insuficiente. Requiere {ChileanCurrency.Format(exp.costGold)} (tienes {ChileanCurrency.Format(currentCoins)}).";
                 return false;
             }
 

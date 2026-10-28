@@ -248,9 +248,9 @@ namespace VillaDelChef.EditorTests
             int totalDirect = (int)calcMethod.Invoke(phone, new object[] { 10, 2, PhoneDeliveryMode.Directo });
             Assert.AreEqual(25, totalDirect);
 
-            // Parcel: 10 * 2 = 20 + 5 flat = 25
+            // Parcel: 10 * 2 = 20 + 1500 CLP = 1520
             int totalParcel = (int)calcMethod.Invoke(phone, new object[] { 10, 2, PhoneDeliveryMode.Paquete });
-            Assert.AreEqual(25, totalParcel);
+            Assert.AreEqual(1520, totalParcel);
         }
 
         private Button CreateTestButton(string name, Transform parent)

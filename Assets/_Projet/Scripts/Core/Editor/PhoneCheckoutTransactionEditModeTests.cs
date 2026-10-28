@@ -210,8 +210,11 @@ namespace VillaDelChef.EditorTests
         [Test]
         public void T6_ParcelCheckout_UsesOneUtcDeadlineAndNoImmediateInventory()
         {
+            SetCoins(5000);
             Assert.IsTrue(PhoneCartService.Add(flour, 1, out _));
             Assert.IsTrue(PhoneCartService.Add(salt, 2, out _));
+            Assert.IsTrue(PhoneCartService.TryGetTotals(PhoneDeliveryMode.Paquete, out int previewTotal, out string previewReason), previewReason);
+            Assert.AreEqual(1680, previewTotal, "El envio fijo se cobra una sola vez por carrito.");
 
             bool checkoutSucceeded = shopService.TryCheckoutCart(PhoneDeliveryMode.Paquete, out string checkoutMessage, out List<PhoneShopOrder> orders);
             Assert.IsTrue(checkoutSucceeded, checkoutMessage);
@@ -226,7 +229,7 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(PhoneOrderStatus.ListoParaRetirar, PhoneShopPricing.GetStatusAfterTime(order, order.availableAtUtc));
             }
             Assert.AreEqual(0, inventoryManager.GetAllItems().Count);
-            Assert.AreEqual(810, economyManager.Coins);
+            Assert.AreEqual(3320, economyManager.Coins);
         }
 
         [Test]

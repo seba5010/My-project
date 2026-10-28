@@ -1743,10 +1743,13 @@ namespace VillaDelChef.UI
             IReadOnlyList<IngredientSO> catalog = shop != null ? shop.GetCatalog() : Array.Empty<IngredientSO>();
 
             AddInfoText("Productos en el carrito: " + lines.Count + ". Ajusta cantidades o quita lo que no vayas a llevar.", 40);
+            bool firstCartLine = true;
             foreach (PhoneCartLine line in lines.ToList())
             {
                 IngredientSO item = catalog.FirstOrDefault(i => i != null && i.ingredientID == line.itemID);
-                if (item != null) CreateCartLineCard(item, line);
+                if (item == null) continue;
+                CreateCartLineCard(item, line, firstCartLine);
+                firstCartLine = false;
             }
 
             // Modalidad de entrega para TODO el carrito (misma regla de recargo por línea que la compra directa)
@@ -1775,7 +1778,7 @@ namespace VillaDelChef.UI
                 int surcharge = total - (int)subtotal;
                 string surchargeLabel = currentDeliveryMode == PhoneDeliveryMode.Directo
                     ? "Recargo entrega inmediata (25%): "
-                    : "Envío en paquete (" + PhoneShopPricing.ParcelFlatFee + " por producto): ";
+                    : "Envío en paquete (cargo único por pedido): ";
 
                 RectTransform payCard = AddCard("CartPayment", 96);
                 VerticalLayoutGroup pvlg = payCard.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -1806,7 +1809,7 @@ namespace VillaDelChef.UI
             CreateButton("Seguir comprando", new Color(0.25f, 0.45f, 0.65f, 1f), ShowShop, 48);
         }
 
-        private void CreateCartLineCard(IngredientSO item, PhoneCartLine line)
+        private void CreateCartLineCard(IngredientSO item, PhoneCartLine line, bool firstLine)
         {
             RectTransform card = AddCard("CartLine_" + item.ingredientID, 132);
             VerticalLayoutGroup vlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -1858,6 +1861,8 @@ namespace VillaDelChef.UI
             AddLabel(nameCol, ChileanCurrency.Format(item.buyPrice) + " c/u", 15, TextAnchor.MiddleLeft, MutedText, false, 16);
 
             int lineTotal = CalculateTotal(item.buyPrice, line.quantity, currentDeliveryMode);
+            if (currentDeliveryMode == PhoneDeliveryMode.Paquete && !firstLine)
+                lineTotal -= PhoneShopPricing.ParcelFlatFee;
             RectTransform lineTotalRt = NewUIObject("LineTotal", infoRow).GetComponent<RectTransform>();
             LayoutElement ltLe = lineTotalRt.gameObject.AddComponent<LayoutElement>();
             ltLe.preferredWidth = 96;
