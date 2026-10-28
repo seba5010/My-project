@@ -13,10 +13,26 @@ MonoBehaviour:
   m_Name: tori_sprite_profile
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.CharacterSpriteExtractionProfile
   characterID: tori
-  sourceTexture: {fileID: 2800000, guid: cb409277c6ed475d83618d4c3311c83b, type: 3}
+  sourceTexture: {fileID: 2800000, guid: 8edfdbad7016efb47ab5330799d60aae, type: 3}
   sourceWidth: 512
-  sourceHeight: 1920
+  sourceHeight: 2048
   frameRects:
+  - x: 0
+    y: 1920
+    width: 128
+    height: 128
+  - x: 128
+    y: 1920
+    width: 128
+    height: 128
+  - x: 256
+    y: 1920
+    width: 128
+    height: 128
+  - x: 384
+    y: 1920
+    width: 128
+    height: 128
   - x: 0
     y: 1792
     width: 128
@@ -258,247 +274,267 @@ MonoBehaviour:
     width: 128
     height: 128
   frameContentBounds:
-  - x: 32
-    y: 8
-    width: 65
-    height: 112
-  - x: 32
-    y: 7
-    width: 64
-    height: 114
-  - x: 32
-    y: 8
-    width: 64
-    height: 113
-  - x: 30
-    y: 8
-    width: 67
-    height: 113
-  - x: 31
-    y: 8
-    width: 66
-    height: 112
-  - x: 32
-    y: 6
-    width: 64
-    height: 114
-  - x: 30
-    y: 8
-    width: 68
-    height: 112
-  - x: 31
-    y: 6
-    width: 65
-    height: 114
-  - x: 30
-    y: 8
-    width: 69
-    height: 112
-  - x: 32
-    y: 8
-    width: 65
-    height: 112
-  - x: 29
-    y: 8
-    width: 69
-    height: 112
-  - x: 31
-    y: 6
-    width: 64
-    height: 114
-  - x: 29
-    y: 8
-    width: 70
-    height: 112
-  - x: 30
-    y: 8
-    width: 69
-    height: 112
-  - x: 29
-    y: 8
-    width: 69
-    height: 112
-  - x: 30
-    y: 8
-    width: 66
-    height: 112
-  - x: 32
-    y: 8
-    width: 65
-    height: 112
-  - x: 30
-    y: 7
-    width: 69
-    height: 113
-  - x: 33
-    y: 7
-    width: 63
-    height: 114
-  - x: 31
-    y: 8
-    width: 66
-    height: 112
-  - x: 31
-    y: 8
-    width: 67
-    height: 112
-  - x: 30
-    y: 8
-    width: 67
-    height: 112
-  - x: 29
-    y: 6
-    width: 70
-    height: 116
-  - x: 31
-    y: 8
-    width: 65
-    height: 112
-  - x: 34
-    y: 8
-    width: 59
-    height: 112
-  - x: 32
-    y: 8
-    width: 63
-    height: 112
-  - x: 32
-    y: 8
-    width: 63
-    height: 112
-  - x: 34
-    y: 8
-    width: 60
-    height: 112
-  - x: 32
-    y: 8
-    width: 64
-    height: 112
-  - x: 31
-    y: 8
-    width: 64
-    height: 112
-  - x: 31
-    y: 8
-    width: 64
-    height: 112
-  - x: 32
-    y: 8
-    width: 64
-    height: 112
-  - x: 28
-    y: 6
-    width: 72
-    height: 114
-  - x: 27
-    y: 6
-    width: 73
-    height: 114
-  - x: 29
-    y: 6
-    width: 71
-    height: 115
-  - x: 27
-    y: 6
-    width: 72
-    height: 116
-  - x: 28
-    y: 8
-    width: 72
-    height: 112
-  - x: 26
-    y: 8
-    width: 76
-    height: 112
-  - x: 28
-    y: 8
-    width: 73
-    height: 112
-  - x: 28
-    y: 8
-    width: 73
-    height: 112
-  - x: 33
-    y: 8
-    width: 62
-    height: 112
-  - x: 31
-    y: 8
-    width: 67
-    height: 112
-  - x: 31
-    y: 8
-    width: 66
-    height: 112
-  - x: 30
-    y: 8
-    width: 67
-    height: 113
-  - x: 33
-    y: 8
-    width: 63
-    height: 112
-  - x: 31
-    y: 8
-    width: 65
-    height: 112
-  - x: 29
-    y: 8
-    width: 70
-    height: 112
-  - x: 30
-    y: 8
-    width: 66
-    height: 112
-  - x: 30
-    y: 6
-    width: 67
-    height: 114
-  - x: 25
-    y: 8
-    width: 78
-    height: 112
-  - x: 24
-    y: 8
-    width: 80
-    height: 114
-  - x: 30
-    y: 6
-    width: 66
-    height: 114
-  - x: 35
-    y: 7
-    width: 58
-    height: 113
-  - x: 34
-    y: 6
-    width: 60
-    height: 114
-  - x: 29
-    y: 6
-    width: 70
-    height: 114
-  - x: 34
-    y: 7
-    width: 60
-    height: 113
-  - x: 24
-    y: 7
-    width: 80
-    height: 114
-  - x: 24
-    y: 6
-    width: 80
-    height: 114
-  - x: 20
-    y: 7
-    width: 87
-    height: 115
-  - x: 26
-    y: 7
-    width: 76
-    height: 114
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
+  - x: 0
+    y: 0
+    width: 128
+    height: 128
   frameOffsets:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
   - {x: 0, y: 0}
   - {x: 0, y: 0}
   - {x: 0, y: 0}
@@ -563,9 +599,9 @@ MonoBehaviour:
   normalizedCanvasHeight: 128
   rowCuts: 0000000080000000000100008001000000020000800200000003000080030000000400008004000000050000800500000006000080060000000700008007000000080000i
   columnCuts: 0000000080000000000100008001000000020000i
-  bodyReferenceHeight: 112
-  bodyReferenceWidth: 66.5
-  baselineY: 8
+  bodyReferenceHeight: 128
+  bodyReferenceWidth: 128
+  baselineY: 1
   visualScaleCorrection: 1
   globalVisualOffset: {x: 0, y: 0}
   validationStatus: 1

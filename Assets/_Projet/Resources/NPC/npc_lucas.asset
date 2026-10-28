@@ -15,10 +15,10 @@ MonoBehaviour:
   npcID: npc_lucas
   npcName: Lucas
   roleTitle: Carpintero & Constructor
-  characterReference: {fileID: 0}
+  characterReference: {fileID: 11400000, guid: e0f542b85954eaf42bbb0686938bdf36, type: 2}
   portrait: {fileID: 21300000, guid: 01d252447feec984fb2d9351afc40312, type: 3}
   worldSprite: {fileID: 21300000, guid: e7564550a73522a4e8693fce57ea0396, type: 3}
-  animatorController: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: d34e3f324a25ed8499e69807ced43029, type: 2}
   greetingDialogue: "Mesas de roble, sillas c\xF3modas y mostradores resistentes. \xA1Hagamos tu restaurante acogedor!"
   vendorData: {fileID: 11400000, guid: f87ec2dfc980f10499bafc8b7f1fbd48, type: 2}
   unlockLevel: 1

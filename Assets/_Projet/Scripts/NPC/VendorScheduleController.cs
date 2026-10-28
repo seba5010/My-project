@@ -28,7 +28,12 @@ namespace VillaDelChef.NPC
         [Range(0.5f, 5f)] public float travelSpeed = 2.2f;
 
         public ScheduleState State { get; private set; } = ScheduleState.Working;
-        public bool IsTradingOpen { get; private set; } = true;
+        private bool _tradingOpen = true;
+        public bool IsTradingOpen
+        {
+            get => (WorldClockManager.Instance != null) ? IsWithinHours(WorldClockManager.Instance.CurrentMinutesOfDay) : _tradingOpen;
+            set => SetTrading(value);
+        }
         public bool HasHomeRoute => homeEntrance != null && shopEntrance != null;
 
         private VendorBuilding building;
@@ -90,9 +95,10 @@ namespace VillaDelChef.NPC
             }
         }
 
-        private void SetTrading(bool open)
+        public void SetTrading(bool open)
         {
-            IsTradingOpen = open;
+            _tradingOpen = open;
+            if (building == null) building = GetComponent<VendorBuilding>();
             if (building == null) return;
             if (building.stallRenderer != null)
             {

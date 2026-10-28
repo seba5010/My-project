@@ -102,5 +102,6 @@ MonoBehaviour:
   merchantType: 0
   relationshipLevel: 0
   preferredAttitude: 0
+  preferredMusicGenres: []
   relatedQuests: []
   dialogueModifiers: {fileID: 0}

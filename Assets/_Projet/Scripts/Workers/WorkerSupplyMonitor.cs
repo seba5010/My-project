@@ -216,7 +216,7 @@ namespace VillaDelChef.Workers
 
             RectTransform textRect = NewRect(panel, "MessageText", new Vector2(309, 86), new Vector2(36, 0));
             label = textRect.gameObject.AddComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = VillaDelChef.UI.UIFontHelper.GetCozyFont();
             label.fontSize = 18;
             label.color = new Color(0.16f, 0.15f, 0.13f, 1f);
             label.alignment = TextAnchor.MiddleLeft;

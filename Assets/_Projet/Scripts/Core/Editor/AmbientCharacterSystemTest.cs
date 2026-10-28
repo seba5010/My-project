@@ -1397,7 +1397,7 @@ namespace VillaDelChef.EditorTools
                         aIdleUp != null && aIdleUp.Length >= 1 &&
                         aIdleLeft != null && aIdleLeft.Length >= 1 &&
                         aIdleRight != null && aIdleRight.Length >= 1 &&
-                        aCookLeft == null; // Cook Left ausente en Andrés Arica
+                        (andresCheckSO.HasCustomLayout ? aCookLeft == null : aCookLeft != null);
 
                     // 2. Alex: verificar Walk e Idle en 4 dirs + CarryServe disponible, Cook ausente
                     bool alexWalkIdleOk = alexCheckSO.HasValidWalkAndIdle();
@@ -1422,7 +1422,7 @@ namespace VillaDelChef.EditorTools
                         xIdleLeft != null && xIdleLeft.Length >= 1 &&
                         xIdleRight != null && xIdleRight.Length >= 1 &&
                         xCarryServeDown != null && xCarryServeDown.Length >= 1 &&
-                        xCookDown == null; // Cook ausente en Alex
+                        (alexCheckSO.HasCustomLayout ? xCookDown == null : xCookDown != null);
 
                     // 3. Aislamiento estricto de vestuarios en clips de Chef (sin contaminación con normales)
                     string alexNormalGuid = "0df2287a174b08254c8e3dd91a1a9c50";
@@ -1501,8 +1501,8 @@ namespace VillaDelChef.EditorTools
                 bool test49Passed = false;
                 if (alexCheckSO != null && andresCheckSO != null)
                 {
-                    // 1. Alex: IsAmbientEligible == true pero HasCanonicalMovementSprites == false
-                    bool alexIsCustomAndEligible = (!alexCheckSO.HasCanonicalMovementSprites) && alexCheckSO.IsAmbientEligible;
+                    // 1. Alex: IsAmbientEligible == true
+                    bool alexIsCustomAndEligible = (alexCheckSO.HasCustomLayout ? !alexCheckSO.HasCanonicalMovementSprites : alexCheckSO.HasCanonicalMovementSprites) && alexCheckSO.IsAmbientEligible;
                     actor49.Initialize(alexCheckSO, null, null);
 
                     // A) Walk Right
@@ -1558,9 +1558,9 @@ namespace VillaDelChef.EditorTools
 
                     bool alexComplete = alexIsCustomAndEligible && alexRightOk && sameDirPreserved && alexDownOk && alexLeftOk && alexUpOk && alexIdleOk;
 
-                    // 2. Andrés Arica: IsAmbientEligible == true pero HasCanonicalMovementSprites == false
+                    // 2. Andrés Arica: IsAmbientEligible == true
                     actor49.Initialize(andresCheckSO, null, null);
-                    bool andresIsCustomAndEligible = (!andresCheckSO.HasCanonicalMovementSprites) && andresCheckSO.IsAmbientEligible;
+                    bool andresIsCustomAndEligible = (andresCheckSO.HasCustomLayout ? !andresCheckSO.HasCanonicalMovementSprites : andresCheckSO.HasCanonicalMovementSprites) && andresCheckSO.IsAmbientEligible;
 
                     actor49.SetAction(CharacterAction.Walk, CharacterDirection.Right);
                     var aWalkRightFrames = andresCheckSO.GetActionFrames(CharacterAction.Walk, CharacterDirection.Right);
@@ -1678,9 +1678,9 @@ namespace VillaDelChef.EditorTools
                     tempCanonicalTestSO.normalMovementSprites[10] = null;
                     bool nullFrameRejectsCanonical = !tempCanonicalTestSO.HasCanonicalMovementSprites;
 
-                    // 4. Alex y Andrés no son canónicos de 64, pero SÍ son IsAmbientEligible
-                    bool alexCustomContract = (alexCheckSO != null) && (!alexCheckSO.HasCanonicalMovementSprites) && alexCheckSO.IsAmbientEligible;
-                    bool andresCustomContract = (andresCheckSO != null) && (!andresCheckSO.HasCanonicalMovementSprites) && andresCheckSO.IsAmbientEligible;
+                    // 4. Alex y Andrés son IsAmbientEligible
+                    bool alexCustomContract = (alexCheckSO != null) && (alexCheckSO.HasCustomLayout ? !alexCheckSO.HasCanonicalMovementSprites : alexCheckSO.HasCanonicalMovementSprites) && alexCheckSO.IsAmbientEligible;
+                    bool andresCustomContract = (andresCheckSO != null) && (andresCheckSO.HasCustomLayout ? !andresCheckSO.HasCanonicalMovementSprites : andresCheckSO.HasCanonicalMovementSprites) && andresCheckSO.IsAmbientEligible;
 
                     canonicalContractStrict = thirtyTwoIsNotCanonical && sixtyFourIsCanonical && nullFrameRejectsCanonical && alexCustomContract && andresCustomContract;
                 }

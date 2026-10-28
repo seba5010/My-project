@@ -21,12 +21,76 @@ MonoBehaviour:
   blackChefPreview: {fileID: 0}
   whiteChefPreview: {fileID: 0}
   portrait: {fileID: 21300000, guid: ca0db3f1680a0a047abc1e8d6b2bd00c, type: 3}
-  normalMovementSprites: []
-  enableChibiMoldFallback: 1
+  normalMovementSprites:
+  - {fileID: 6660268554678667392, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 700420754253375620, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -318447063816780045, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 166926740029603588, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -5833639309932895482, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -7914753805842658870, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 1231432187729513559, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -4142884541934742323, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -8369732926021676793, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -8996189772498366516, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 287599679648985329, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 3032860653231609120, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 1295635356655983945, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 2360185616781811416, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 8235344103824182443, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -1886516443767199817, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 6657068971400932354, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -1326102790741887645, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -6886062660260306599, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 280695148352529989, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -4097046689594216652, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -3860525225209298313, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -3731488521699769605, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 721286384080084234, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 6037745657212043804, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -7246830571827078830, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 8836973353767687557, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 5361808661072113933, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -4391755414555357524, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -7922052564828584093, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -8807395357827863228, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 3492959037297534313, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 4244694664384022092, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 8909940281116664546, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 656991638971628724, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 1870338480057017025, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -1522735204854374828, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 1183391517606985974, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -2019332509626461957, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 7017936315550621433, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -643458334181874975, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 1295226597117700796, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 5565862218272814946, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 5428444492157019982, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 3404409166374582109, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 5238156678897073492, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -4226209758914151919, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -8417001462973720908, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -5577339552585041979, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 7547796050215829257, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -170394632947971567, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 8283239744968215205, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 5952655221258871315, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 9194376949102264525, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 5896888728653122517, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -6553086026573399859, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 4842537943932527522, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -9194432506341090474, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 6518886236691188479, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 2960045690335871997, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -5617626770665420282, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: -5708740997561259905, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 2895607020331348616, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  - {fileID: 136541002881889074, guid: 82441bca4eec2c64d9be1042ffba50b9, type: 3}
+  enableChibiMoldFallback: 0
   usesCustomLayout: 0
   customActionSequences: []
   extractionProfile: {fileID: 0}
-  normalAnimator: {fileID: 0}
+  normalAnimator: {fileID: 9100000, guid: d8ac0bd55167b5243bb5d0ddcabb6acf, type: 2}
   blackChefAnimator: {fileID: 0}
   whiteChefAnimator: {fileID: 0}
   description: "Especialista en especias y condimentos. Gestiona asignaci\xF3n de pedidos, recuperaci\xF3n de errores y retroalimentaci\xF3n."
@@ -38,6 +102,7 @@ MonoBehaviour:
   merchantType: 7
   relationshipLevel: 0
   preferredAttitude: 1
+  preferredMusicGenres: []
   relatedQuests:
   - quest_sofia_01
   - quest_sofia_02

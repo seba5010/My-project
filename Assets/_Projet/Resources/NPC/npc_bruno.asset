@@ -15,10 +15,10 @@ MonoBehaviour:
   npcID: npc_bruno
   npcName: Bruno
   roleTitle: Maestro Carnicero
-  characterReference: {fileID: 0}
+  characterReference: {fileID: 11400000, guid: a0947eccdfc19ce4da345df36a99b445, type: 2}
   portrait: {fileID: 21300000, guid: 92061f42f94b7444cb8c4df5c691b4e9, type: 3}
   worldSprite: {fileID: 21300000, guid: e1d3237714174bf448bae7fb160dd95d, type: 3}
-  animatorController: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 919390602a8a3784fa4baeb23082480d, type: 2}
   greetingDialogue: "\xA1Buenas! Los mejores cortes de carne, costillas y tocino artesanal para tu cocina."
   vendorData: {fileID: 11400000, guid: cef7637cc413b9b49b2b8247e45d20ae, type: 2}
   unlockLevel: 1

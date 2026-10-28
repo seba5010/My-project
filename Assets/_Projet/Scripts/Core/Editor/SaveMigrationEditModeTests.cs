@@ -582,7 +582,7 @@ namespace VillaDelChef.EditorTests
         {
             File.WriteAllText(
                 savePath,
-                "{\"saveVersion\":15,\"coins\":654,\"level\":2}",
+                "{\"saveVersion\":15,\"economyPriceVersion\":1,\"coins\":654,\"level\":2}",
                 new System.Text.UTF8Encoding(false));
 
             manager.LoadOrCreateData();

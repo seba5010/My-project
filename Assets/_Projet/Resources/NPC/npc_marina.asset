@@ -15,10 +15,10 @@ MonoBehaviour:
   npcID: npc_marina
   npcName: Marina
   roleTitle: Pescadora del Muelle
-  characterReference: {fileID: 0}
+  characterReference: {fileID: 11400000, guid: 251cd73760442944b91cfb542abd91e4, type: 2}
   portrait: {fileID: 21300000, guid: 2c370626c2b280f4b9ded196d18496ba, type: 3}
   worldSprite: {fileID: 21300000, guid: 557f113a93c667b419ad62c78d045288, type: 3}
-  animatorController: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 36d0af6a6604e57429883fa3b68425df, type: 2}
   greetingDialogue: "\xA1Directo del agua cristalina! Salm\xF3n fresco y delicias marinas para tu men\xFA."
   vendorData: {fileID: 11400000, guid: 1fa971d8a5ecae8418db16ddfa041883, type: 2}
   unlockLevel: 2
