@@ -103,7 +103,14 @@ def _box_gap(left, right):
 
 
 def clean_cell(cell: Image.Image) -> Image.Image:
-    """Remove tiny disconnected generation flecks while retaining nearby props."""
+    """Keep the pose nearest the logical-cell centre and its nearby props.
+
+    Image generators often paint hair or boots a few pixels outside the
+    nominal row.  Those pieces enter the neighbouring crop as disconnected
+    components.  Selecting by centrality, then retaining only components near
+    the selected body, prevents a previous row's boots or a next row's head
+    from becoming part of the current frame.
+    """
     cell = cell.convert("RGBA")
     pixels = cell.load()
     for y in range(cell.height):
@@ -114,11 +121,24 @@ def clean_cell(cell: Image.Image) -> Image.Image:
     components = _component_boxes(cell)
     if not components:
         raise ValueError("empty logical cell")
-    main = max(components, key=lambda item: item[0])
+    center_x = cell.width / 2
+    center_y = cell.height / 2
+
+    def main_score(component):
+        area, box, _ = component
+        component_x = (box[0] + box[2]) / 2
+        component_y = (box[1] + box[3]) / 2
+        centrality_penalty = 4.0 * abs(component_y - center_y) + 1.5 * abs(component_x - center_x)
+        return area - centrality_penalty
+
+    main = max(components, key=main_score)
     keep = []
     for component in components:
         area, box, _ = component
-        if component is main or area >= 12 or (area >= 3 and _box_gap(box, main[1]) <= 18):
+        component_x = (box[0] + box[2]) / 2
+        component_y = (box[1] + box[3]) / 2
+        distance = ((component_x - center_x) ** 2 + (component_y - center_y) ** 2) ** 0.5
+        if component is main or (area >= 3 and _box_gap(box, main[1]) <= 18 and distance <= max(cell.width, cell.height) * 0.62):
             keep.append(component)
 
     result = Image.new("RGBA", cell.size, (0, 0, 0, 0))
@@ -160,9 +180,48 @@ def normalize_frame(cell: Image.Image, target_height: int) -> Image.Image:
     return result
 
 
+def _zero_runs(values, minimum_length=2):
+    runs = []
+    start = None
+    for index, value in enumerate(values):
+        if value == 0 and start is None:
+            start = index
+        elif value != 0 and start is not None:
+            if index - start >= minimum_length:
+                runs.append((start, index - 1))
+            start = None
+    if start is not None and len(values) - start >= minimum_length:
+        runs.append((start, len(values) - 1))
+    return runs
+
+
+def column_bounds(source: Image.Image):
+    alpha = source.getchannel("A")
+    histogram = []
+    for x in range(source.width):
+        histogram.append(sum(1 for y in range(source.height) if alpha.getpixel((x, y)) >= ALPHA_THRESHOLD))
+    runs = _zero_runs(histogram)
+    if len(runs) < 5:
+        return [round(index * source.width / COLS) for index in range(COLS + 1)]
+
+    # The artwork supplies one empty run at each outer edge and three between
+    # columns.  Choose the three interior gaps nearest the quarter positions;
+    # this also handles Amelia's deliberately asymmetric export.
+    interior = [run for run in runs if run[0] > 0 and run[1] < source.width - 1]
+    selected = []
+    available = list(interior)
+    for column in range(1, COLS):
+        expected = column * source.width / COLS
+        candidate = min(available, key=lambda run: abs(((run[0] + run[1]) / 2) - expected))
+        selected.append(candidate)
+        available.remove(candidate)
+    selected.sort()
+    return [0] + [round((run[0] + run[1]) / 2) for run in selected] + [source.width]
+
+
 def split_and_normalize(source: Image.Image):
     source = source.convert("RGBA")
-    x_bounds = [round(index * source.width / COLS) for index in range(COLS + 1)]
+    x_bounds = column_bounds(source)
     y_bounds = [round(index * source.height / ROWS) for index in range(ROWS + 1)]
     frames = []
     for row in range(ROWS):
