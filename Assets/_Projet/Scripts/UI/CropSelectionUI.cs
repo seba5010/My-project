@@ -366,7 +366,7 @@ namespace VillaDelChef.UI
                 costRT.anchoredPosition = new Vector2(0f, -138f);
 
                 Text costTxt = costObj.GetComponent<Text>();
-                costTxt.text = isUnlocked ? (crop.seedCost > 0 ? $"🪙 {crop.seedCost} Oro" : "🌱 Gratis") : $"🔒 Nivel {crop.unlockLevel}";
+                costTxt.text = isUnlocked ? (crop.seedCost > 0 ? $"{ChileanCurrency.Format(crop.seedCost)} CLP" : "🌱 Gratis") : $"🔒 Nivel {crop.unlockLevel}";
                 Color costCol = isUnlocked ? (canAfford ? new Color(1f, 0.84f, 0.2f) : Color.red) : Color.gray;
                 UIFontHelper.ApplyCozyStyle(costTxt, 11, costCol, true);
                 costTxt.alignment = TextAnchor.MiddleCenter;
@@ -439,7 +439,7 @@ namespace VillaDelChef.UI
             {
                 if (!EconomyManager.Instance.HasCoins(crop.seedCost))
                 {
-                    FloatingTextManager.Instance?.Show($"No tienes suficiente oro ({crop.seedCost} G)", targetPlot.transform.position + Vector3.up * 0.5f, Color.red);
+                    FloatingTextManager.Instance?.Show($"Saldo insuficiente ({ChileanCurrency.Format(crop.seedCost)})", targetPlot.transform.position + Vector3.up * 0.5f, Color.red);
                     return;
                 }
                 EconomyManager.Instance.SpendCoins(crop.seedCost);
