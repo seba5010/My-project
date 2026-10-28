@@ -73,7 +73,7 @@ namespace VillaDelChef.EditorTests
         public void V8Profile_CanCarryOptionalPersonalMusicTastes()
         {
             var data = JsonUtility.FromJson<V8CharacterProfile>(
-                "{\\\"character_id\\\":\\\"ejemplo\\\",\\\"preferred_music_genres\\\":[\\\"jazz\\\",\\\"pop\\\"]}");
+                @"{""character_id"":""ejemplo"",""preferred_music_genres"":[""jazz"",""pop""]}");
             CollectionAssert.AreEqual(new[] { "jazz", "pop" }, data.preferred_music_genres);
         }
     }
