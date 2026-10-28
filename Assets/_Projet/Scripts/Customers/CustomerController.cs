@@ -174,6 +174,7 @@ namespace VillaDelChef.Customers
 
         private void Update()
         {
+            TrackMusicEnjoyment(Time.deltaTime);
             if (orderBubble != null && orderBubble.activeSelf)
             {
                 // Suave balanceo vertical (bobbing)
@@ -198,6 +199,22 @@ namespace VillaDelChef.Customers
                     patienceCountdownUI?.Refresh();
                 }
             }
+        }
+
+        // El jugador puede poner musica mientras llegan los clientes. Se cuenta
+        // solo una escucha real de un genero compatible estando en una mesa.
+        private string[] preferredMusicGenres = new string[0];
+        private float musicListeningSeconds;
+
+        private void TrackMusicEnjoyment(float elapsedSeconds)
+        {
+            if (musicListeningSeconds >= MusicTasteTipPolicy.RequiredListeningSeconds) return;
+            bool atTable = assignedTable != null && (currentState == CustomerState.WaitingForOrderTaking ||
+                currentState == CustomerState.WaitingForFood || currentState == CustomerState.Eating);
+            var hub = VillaDelChef.Phone.UnifiedMusicHub.Instance;
+            musicListeningSeconds = MusicTasteTipPolicy.CountListeningSeconds(
+                musicListeningSeconds, elapsedSeconds, atTable, hub != null && hub.IsPlaying,
+                hub != null && hub.Current != null ? hub.Current.genre : null, preferredMusicGenres);
         }
 
         public void EnsureOrderBubbleVisual()
@@ -523,6 +540,8 @@ namespace VillaDelChef.Customers
             paymentCommitted = false;
             orderTaken = false;
             manualOrderBonus = false;
+            musicListeningSeconds = 0f;
+            preferredMusicGenres = new string[0];
             // F23: Limpiar estado de grupo al salir del pool
             isPartyMember = false;
             partyController = null;
@@ -568,6 +587,8 @@ namespace VillaDelChef.Customers
             paymentCommitted = false;
             orderTaken = false;
             manualOrderBonus = false;
+            musicListeningSeconds = 0f;
+            preferredMusicGenres = new string[0];
             currentEpisodeOrderId = null;
             currentEpisodeStoryId = null;
 
@@ -628,6 +649,8 @@ namespace VillaDelChef.Customers
             EnsureCustomerSessionId();
             customerData = behaviorData;
             characterAppearance = friendAppearance;
+            preferredMusicGenres = MusicTasteTipPolicy.ResolveGenres(friendAppearance, behaviorData);
+            musicListeningSeconds = 0f;
             exitGridPos = exitGrid;
             isPartyMember = asParty;
 
@@ -1082,6 +1105,20 @@ namespace VillaDelChef.Customers
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
             {
                 animator.SetTrigger("Celebrate");
+            }
+
+            // Propina de ambiente: +5% con maximo de $1.500 por visitante.
+            // Se paga solo con el plato real y tras escuchar 8 s una pista
+            // compatible durante esta visita; no al saltar o pausar canciones.
+            int musicTip = MusicTasteTipPolicy.CalculateBonus(payAmount, satisfactionRatio,
+                musicListeningSeconds);
+            if (musicTip > 0)
+            {
+                tip += musicTip;
+                if (animator != null && animator.enabled) animator.SetTrigger("Celebrate");
+                FloatingTextManager.Instance?.ShowSuccess(
+                    "♫ ¡Le gusto la musica! +" + ChileanCurrency.Format(musicTip),
+                    transform.position + Vector3.up * 1.8f);
             }
 
             // Bonificaciones de Maestría Culinaria (5 Estrellas)
