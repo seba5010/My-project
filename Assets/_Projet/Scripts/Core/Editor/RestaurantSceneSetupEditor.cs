@@ -438,12 +438,12 @@ namespace VillaDelChef.EditorTools
             rightCollider.size = new Vector2(10f, 1f);
 
             GameObject door = EnsureSpriteProp(scene, structureRoot, "Door_Kitchen",
-                "Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png",
+                "Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png",
                 GridToWorldEditor(new Vector2Int(13, 6), 1, 1) + new Vector3(0f, 0.5f, 0f), 1f, 4);
             DoorController controller = door.GetComponent<DoorController>();
             if (controller == null) controller = door.AddComponent<DoorController>();
-            controller.spriteClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png");
-            controller.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_open.png");
+            controller.spriteClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png");
+            controller.spriteOpen = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_open.png");
             controller.sfxDoorOpen = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_open.wav");
             controller.sfxDoorClose = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Projet/Audio/SFX/door_close.wav");
             BoxCollider2D doorCollider = door.GetComponent<BoxCollider2D>();
@@ -504,7 +504,7 @@ namespace VillaDelChef.EditorTools
                 GridToWorldEditor(new Vector2Int(12, 5), 1, 1), WasteBinPresentationScale, 4);
             EnsureSpriteProp(scene, stationsRoot, "Prop_CartService",
                 "Assets/_Projet/Art/Furniture/Kitchen/Lote04/cart_service_wood_front.png",
-                new Vector3(6.85f, -10.25f, 0f), ServiceCartPresentationScale * 0.82f, 4);
+                new Vector3(6.5f, -10.5f, 0f), ServiceCartPresentationScale, 4);
         }
 
         [MenuItem("Tools/Villa del Chef/Repair 02_Restaurant Scene Stations", false, 2)]
@@ -1859,8 +1859,8 @@ namespace VillaDelChef.EditorTools
 
             // 2. Kitchen Partition Walls & Swinging Door (Separating Kitchen from Dining Room)
             Sprite kitchenWallSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/wall_kitchen_partition.png");
-            Sprite kitchenDoorClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_closed.png");
-            Sprite kitchenDoorOpenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_cantina_wood_open.png");
+            Sprite kitchenDoorClosedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_closed.png");
+            Sprite kitchenDoorOpenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Construction/Doors/door_kitchen_open.png");
 
                 // Left Wall Partition (x: 8..12, y: 6 -> width 5, height 1)
                 if (kitchenWallSprite != null)
@@ -2611,6 +2611,7 @@ namespace VillaDelChef.EditorTools
             ambientWorldRT.anchorMax = Vector2.one;
             ambientWorldRT.offsetMin = Vector2.zero;
             ambientWorldRT.offsetMax = Vector2.zero;
+            ambientWorldGO.SetActive(false); // Directiva de usuario: los NPC no deben aparecer en la vista del menú
 
             GameObject backCharGO = new GameObject("BackCharacters");
             backCharGO.transform.SetParent(ambientWorldGO.transform, false);
@@ -2783,10 +2784,12 @@ namespace VillaDelChef.EditorTools
             visualController.menuButtonsPanel = mpRT;
             visualController.transitionOverlay = toImg;
 
-            // Cableado AmbientCharacterSpawner
+            // Cableado AmbientCharacterSpawner (Deshabilitado: los NPC no deben aparecer en la vista del menú)
+            spawner.enabled = false;
+            spawner.enableAmbientSpawning = false;
             spawner.ambientContainer = midCharGO.GetComponent<RectTransform>();
-            spawner.initialAmbientCharacters = 4;
-            spawner.maxAmbientCharacters = 6;
+            spawner.initialAmbientCharacters = 0;
+            spawner.maxAmbientCharacters = 0;
             spawner.spawnIntervalMin = 5.0f;
             spawner.spawnIntervalMax = 10.0f;
 
