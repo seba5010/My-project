@@ -145,6 +145,10 @@ namespace VillaDelChef.ScriptableObjects
         [Tooltip("Atitud narrativa preferida de este personaje")]
         public NarrativeAttitude preferredAttitude = NarrativeAttitude.Pragmatico;
 
+        [Header("Gustos musicales (solo ficcion del juego)")]
+        [Tooltip("Generos que agradan al NPC; tiene prioridad sobre NarrativeV8/Profiles/<id>.json. Dejar vacio para usar el perfil V8 o el arquetipo generico.")]
+        public List<string> preferredMusicGenres = new List<string>();
+
         [Tooltip("IDs de misiones relacionadas con la historia de este personaje")]
         public List<string> relatedQuests = new List<string>();
 
