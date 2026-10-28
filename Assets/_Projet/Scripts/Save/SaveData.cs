@@ -199,7 +199,9 @@ namespace VillaDelChef.Save
         public int kitchenWasteCount;
 
         // Player stats
-        public int coins = 250;
+        public int coins = VillaDelChef.Economy.ChileEconomyPrices.InitialWorkingCapital;
+        // 0: saldo de la antigua economia de monedas, 1: precios CLP 2026.
+        public int economyPriceVersion = 0;
         public int experience = 0;
         public int level = 1;
         public int reputation = 10;
