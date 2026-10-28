@@ -1024,12 +1024,13 @@ namespace VillaDelChef.Customers
             float satisfactionRatio = currentPatience / maxPatience;
             if (satisfactionRatio > 0.6f && Random.value < (customerData != null ? customerData.tipProbability : 0.5f))
             {
-                tip = Mathf.RoundToInt(payAmount * 0.25f * (customerData != null ? customerData.tipMultiplier : 1f));
+                tip = Mathf.RoundToInt(payAmount * ChileEconomyPrices.SuggestedTipPercent / 100f
+                    * (customerData != null ? customerData.tipMultiplier : 1f));
             }
 
-            if (isParty)
+            if (isParty && tip > 0)
             {
-                tip += Mathf.RoundToInt(payAmount * 0.25f); // +25% propina por mesa completa
+                tip += Mathf.RoundToInt(payAmount * 0.02f); // Bonus social opcional, no 25% de cargo obligatorio.
             }
 
             // Bono de satisfacción por Aderezo Artesanal / Mayonesa Casera
@@ -1038,7 +1039,7 @@ namespace VillaDelChef.Customers
             {
                 int dressingTip = Mathf.RoundToInt(payAmount * dishForBonus.dressingTipBonus);
                 tip += dressingTip;
-                FloatingTextManager.Instance?.Show($"+${dressingTip} ¡{dishForBonus.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
+                FloatingTextManager.Instance?.Show($"+{ChileanCurrency.Format(dressingTip)} ¡{dishForBonus.appliedDressing.ingredientName}!", transform.position + Vector3.up * 1.0f, Color.yellow);
             }
             else if (orderedDish != null && orderedDish.requiredIngredients != null)
             {
@@ -1063,7 +1064,7 @@ namespace VillaDelChef.Customers
             {
                 int roscasBonus = Mathf.RoundToInt(payAmount * 0.20f);
                 tip += roscasBonus;
-                FloatingTextManager.Instance?.Show($"+${roscasBonus} ¡Roscas Esponjosas!", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.4f));
+                FloatingTextManager.Instance?.Show($"+{ChileanCurrency.Format(roscasBonus)} ¡Roscas Esponjosas!", transform.position + Vector3.up * 1.2f, new Color(1f, 0.85f, 0.4f));
             }
 
             if (satisfactionRatio > 0.6f && animator != null && animator.enabled)
