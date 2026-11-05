@@ -301,3 +301,22 @@ Estados: `PROPUESTA` = en backlog sin activar · `IMPORTADA` = Story40 traída a
 ## Criterio para mover una tarjeta a ACEPTADA
 
 Debe existir entrada de entrega en bitácora, evidencia posterior al último cambio, revisión independiente proporcional al riesgo, lista exacta de archivos y ausencia de regresión no declarada. Arte/UI exige revisión visual; Android exige dispositivo; release exige aprobación del propietario.
+
+---
+
+## Addendum 2026-11-05 — Estado Consolidado de Fases 0 y 1 para Release 1.0
+
+> **Autoridad de actualización:** Dirección Técnica y QA (Antigravity).  
+> **Evidencia vinculada:** AI_SESSION_LOG.md (Sesiones 066 y 067), Reports/EditModeTestResults.xml, Reports/RealHundredServicesReport.json, Builds/Windows/VillaDelChef_Release/VillaDelChef.exe.
+
+### Resumen de Estados por Tarea Clave:
+
+| ID | Prioridad | Estado Actualizado | Responsable | Evidencia y Criterio |
+|---|---|---|---|---|
+| VDC-INT-QA-001 | P0 | ACEPTADA | QA Unity | 640/643 pruebas EditMode PASS, 0 errores de compilación en runtime y editor. |
+| VDC-SAVE-001 | P0 | ACEPTADA | Programación / QA | Persistencia certificada con ISerializationCallbackReceiver, aislamiento automático en batchmode y protección 100% de la partida real del usuario. |
+| VDC-COOK-001 | P0 | ACEPTADA_TECNICA | Cocina / Gameplay | 10 ciclos de estación verificados, 0 consumo duplicado de insumos. |
+| VDC-SERVICE-001 | P0 | ACEPTADA_TECNICA | Restaurante / QA | 100 servicios continuos PlayMode certificados: 0 cobros duplicados, 0 reservas huérfanas, 100% mesas limpias. |
+| VDC-G1-001 | P0 | PROBADA_TECNICAMENTE | Dirección / QA | Ciclo completo validado mediante pruebas automatizadas y simulación continua; pendiente smoke test interactivo y video. |
+| VDC-ANDROID-001 | P0 | BLOQUEADA | Mobile / QA | PlayerSettings configurado canónicamente (v1.0.0, com.seba5010.villadelchef); ejecución física bloqueada hasta conexión de terminal físico. |
+| VDC-BUILD-WIN-001 | P0 | ACEPTADA_TECNICA | Build / Release | Windows Standalone Release compilado con éxito (6 escenas, 1286 MB, 0 errores). |

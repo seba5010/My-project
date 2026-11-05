@@ -2400,95 +2400,105 @@ namespace VillaDelChef.EditorTools
         {
             var shops = new[]
             {
-                // Flanco Poniente (Oeste) del restaurante (Abastecimiento primario: Pescadería, Verdulería, Carnicería)
-                new { 
-                    id = "shop_marina", 
-                    name = "Pescadería Costa & Río de Lucas y Marina", 
-                    npcId = "npc_marina", 
-                    worldPos = new Vector3(-12.5f, 10.5f, 0f),
-                    gridPos = new Vector2Int(2, 20),
+                new {
+                    objectName = "Tienda_Pescaderia_Lucas",
+                    id = "shop_marina",
+                    name = "Pescadería de Marina",
+                    npcId = "npc_marina",
+                    worldX = -18f,
+                    gridPos = new Vector2Int(1, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_pescaderia_lucas.png",
-                    minLevel = 2 
+                    minLevel = 2
                 },
-                new { 
-                    id = "shop_elena", 
-                    name = "La Huertina del Elqui de Elena", 
-                    npcId = "npc_elena", 
-                    worldPos = new Vector3(1.5f, 10.5f, 0f),
-                    gridPos = new Vector2Int(16, 20),
-                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png",
-                    minLevel = 1 
-                },
-                new { 
-                    id = "shop_bruno", 
-                    name = "Carnicería San Martín de Bruno", 
-                    npcId = "npc_bruno", 
-                    worldPos = new Vector3(-5.5f, 10.5f, 0f),
-                    gridPos = new Vector2Int(9, 20),
+                new {
+                    objectName = "Tienda_Carniceria_Bruno",
+                    id = "shop_bruno",
+                    name = "Carnicería de Bruno",
+                    npcId = "npc_bruno",
+                    worldX = -12f,
+                    gridPos = new Vector2Int(5, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_carniceria_bruno.png",
-                    minLevel = 1 
+                    minLevel = 1
                 },
-
-                // [CENTRO: Portal de Entrada con Puertas Dobles del Restaurante en x = 0.0f, y = 7.0f]
-
-                // Flanco Oriente (Este) del restaurante (Condimentos, Panadería, Quesería, Bazar)
-                new { 
-                    id = "shop_condimentos", 
-                    name = "Especias y Condimentos del Valle", 
-                    npcId = "npc_condimentos", 
-                    worldPos = new Vector3(-10.5f, 15.5f, 0f),
-                    gridPos = new Vector2Int(4, 22),
-                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png",
-                    minLevel = 1 
+                new {
+                    objectName = "Tienda_Verduleria_Elena",
+                    id = "shop_elena",
+                    name = "Verdulería de Elena",
+                    npcId = "npc_elena",
+                    worldX = -6f,
+                    gridPos = new Vector2Int(9, 20),
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_verduleria_elena.png",
+                    minLevel = 1
                 },
-                new { 
-                    id = "shop_tomas", 
-                    name = "Panadería La Espiga de Tomás", 
-                    npcId = "npc_tomas", 
-                    worldPos = new Vector3(8.5f, 10.5f, 0f),
-                    gridPos = new Vector2Int(23, 20),
+                new {
+                    objectName = "Tienda_Panaderia_Tomas",
+                    id = "shop_tomas",
+                    name = "Panadería de Tomás",
+                    npcId = "npc_tomas",
+                    worldX = 0f,
+                    gridPos = new Vector2Int(13, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_panaderia_tomas.png",
-                    minLevel = 1 
+                    minLevel = 1
                 },
-                new { 
-                    id = "shop_sofia", 
-                    name = "Quesería Cordillerana de Sofía", 
-                    npcId = "npc_sofia", 
-                    worldPos = new Vector3(7.5f, 15.5f, 0f),
-                    gridPos = new Vector2Int(22, 22),
-                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png",
-                    minLevel = 2 
+                new {
+                    objectName = "Tienda_Especias_Condimentos",
+                    id = "shop_condimentos",
+                    name = "Especias de Don Amaro",
+                    npcId = "npc_condimentos",
+                    worldX = 6f,
+                    gridPos = new Vector2Int(17, 20),
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_especias_condimentos.png",
+                    minLevel = 1
                 },
-                new { 
-                    id = "shop_amelia", 
-                    name = "Bazar Gastronómico de Amelia", 
-                    npcId = "npc_amelia", 
-                    worldPos = new Vector3(-1.5f, 15.5f, 0f),
-                    gridPos = new Vector2Int(13, 22),
+                new {
+                    objectName = "Tienda_Bazar_Amelia",
+                    id = "shop_amelia",
+                    name = "Bazar de Amelia",
+                    npcId = "npc_amelia",
+                    worldX = 12f,
+                    gridPos = new Vector2Int(21, 20),
                     spritePath = "Assets/_Projet/Art/Exterior/Stores/store_bazar_amelia.png",
-                    minLevel = 3 
+                    minLevel = 3
+                },
+                new {
+                    objectName = "Tienda_Queseria_Sofia",
+                    id = "shop_sofia",
+                    name = "Quesería de Sofía",
+                    npcId = "npc_sofia",
+                    worldX = 18f,
+                    gridPos = new Vector2Int(25, 20),
+                    spritePath = "Assets/_Projet/Art/Exterior/Stores/store_queseria_sofia.png",
+                    minLevel = 2
                 }
             };
 
             foreach (var s in shops)
             {
-                GameObject shopGO = new GameObject(s.name);
+                Vector3 worldPos = new Vector3(s.worldX, 21f, 0f);
+                GameObject shopGO = new GameObject(s.objectName);
                 shopGO.transform.SetParent(parent.transform);
-                shopGO.transform.position = s.worldPos;
+                shopGO.transform.position = worldPos;
 
                 SpriteRenderer sr = shopGO.AddComponent<SpriteRenderer>();
                 Sprite storeSp = AssetDatabase.LoadAssetAtPath<Sprite>(s.spritePath);
                 if (storeSp != null) sr.sprite = storeSp;
-                sr.sortingOrder = 3;
+                sr.sortingOrder = 5;
 
                 BoxCollider2D col = shopGO.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(3.8f, 2.5f);
-                col.offset = new Vector2(0f, 1.25f);
+                col.size = new Vector2(4f, 5f);
+                col.offset = new Vector2(0f, 2.5f);
+                col.isTrigger = false;
 
                 NPCSO npc = Resources.Load<NPCSO>($"NPC/{s.npcId}");
                 VendorBuilding vb = shopGO.AddComponent<VendorBuilding>();
                 vb.stallRenderer = sr;
                 vb.Setup(s.id, s.name, npc, s.gridPos, storeSp, s.minLevel);
+
+                // Setup recalcula según el sprite; la fachada canónica siempre es 4x5.
+                col.size = new Vector2(4f, 5f);
+                col.offset = new Vector2(0f, 2.5f);
+                col.isTrigger = false;
+                shopGO.transform.position = worldPos;
             }
         }
 

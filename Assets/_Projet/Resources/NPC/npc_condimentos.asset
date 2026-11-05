@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: npc_condimentos
   m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.NPCSO
   npcID: npc_condimentos
-  npcName: "Don Amaro"
-  roleTitle: "Mercader de Especias del Elqui"
-  characterReference: {fileID: 0}
-  portrait: {fileID: 0}
-  worldSprite: {fileID: 0}
-  animatorController: {fileID: 0}
-  greetingDialogue: "Aromas y sabores tradicionales del Valle de Elqui: comino, oregano y aji de color para tus recetas maestras."
+  npcName: Don Amaro
+  roleTitle: Mercader de Especias del Elqui
+  characterReference: {fileID: 11400000, guid: c0f2ac47dc9d1c744aac5d986c5c4a2b, type: 2}
+  portrait: {fileID: 21300000, guid: 5737d1ea82314204383c7ac316af227d, type: 3}
+  worldSprite: {fileID: 21300000, guid: 5737d1ea82314204383c7ac316af227d, type: 3}
+  animatorController: {fileID: 9100000, guid: d036079691f1eaa4c86329840d3d83ae, type: 2}
+  greetingDialogue: 'Aromas y sabores tradicionales del Valle de Elqui: comino, oregano y aji de color para tus recetas maestras.'
   vendorData: {fileID: 11400000, guid: d11b00f08eeb4d50a56ba2911e7f48ae, type: 2}
   unlockLevel: 1

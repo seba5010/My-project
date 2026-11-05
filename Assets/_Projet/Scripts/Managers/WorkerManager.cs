@@ -43,9 +43,9 @@ namespace VillaDelChef.Managers
 
         private void OnDestroy()
         {
-            if (SaveManager.Instance != null)
+            if (SaveManager.ExistingInstance != null)
             {
-                SaveManager.Instance.OnLoadGame -= OnLoadGame;
+                SaveManager.ExistingInstance.OnLoadGame -= OnLoadGame;
             }
             if (Instance == this) Instance = null;
         }

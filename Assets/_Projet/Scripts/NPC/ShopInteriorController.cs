@@ -22,48 +22,181 @@ namespace VillaDelChef.NPC
     /// - Muros visuales con molduras superiores, zócalos, cuadros coloniales y faroles elquinos.
     /// - Mostrador principal de madera equipado con Caja Registradora clásica y Balanza de mostrador.
     /// - Vendedor especializado ubicado detrás del mostrador (Elena, Bruno, Tomás, Lucas, Sofía, Amelia, etc.).
-    /// - Mobiliario e insumos específicos por tienda (cajones de frutas/verduras, vitrina de carnes, canastos de pan, batea con hielo y pescados, hormas de queso, vajilla de greda, frascos de especias).
+    /// - Recorrido central despejado, exhibidores bajos con productos del catalogo y muestras acordes al rubro del vendedor.
     /// - Puerta y tapete de salida hacia la villa exterior.
     /// </summary>
     public class ShopInteriorController : MonoBehaviour
     {
+        private sealed class SuspendedCanvasState
+        {
+            public Canvas canvas;
+            public bool canvasEnabled;
+            public readonly List<RaycasterState> raycasters = new List<RaycasterState>();
+        }
+
+        private sealed class RaycasterState
+        {
+            public GraphicRaycaster raycaster;
+            public bool enabled;
+        }
+
+        private enum StoreMerchandisingType
+        {
+            Produce,
+            Meat,
+            Bakery,
+            Seafood,
+            Furniture,
+            Spices,
+            KitchenEquipment,
+            Decor,
+            General
+        }
+
+        private static readonly List<SuspendedCanvasState> SuspendedCanvases = new List<SuspendedCanvasState>();
+
         [Header("Runtime Info")]
         public string shopID;
         public string shopName;
         public string npcID;
 
+        [Header("Baked Authoring")]
+        [Tooltip("Si existe una habitación horneada para esta tienda, se usa en lugar de reconstruirla en runtime.")]
+        public bool preferBakedRooms = true;
+
         private GameObject playerObj;
         private Camera mainCamera;
         private NPCController merchantNpc;
+
+        public static void RestoreSuspendedCanvases()
+        {
+            foreach (SuspendedCanvasState state in SuspendedCanvases)
+            {
+                if (state == null) continue;
+                if (state.canvas != null) state.canvas.enabled = state.canvasEnabled;
+                foreach (RaycasterState raycasterState in state.raycasters)
+                {
+                    if (raycasterState != null && raycasterState.raycaster != null)
+                        raycasterState.raycaster.enabled = raycasterState.enabled;
+                }
+            }
+            SuspendedCanvases.Clear();
+        }
+
+        private static void SuspendOtherCanvases(Canvas shopCanvas)
+        {
+            Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Include);
+            foreach (Canvas canvas in canvases)
+            {
+                if (canvas == null || canvas == shopCanvas) continue;
+
+                bool alreadySaved = false;
+                foreach (SuspendedCanvasState existing in SuspendedCanvases)
+                {
+                    if (existing != null && existing.canvas == canvas)
+                    {
+                        alreadySaved = true;
+                        break;
+                    }
+                }
+                if (alreadySaved) continue;
+
+                SuspendedCanvasState state = new SuspendedCanvasState
+                {
+                    canvas = canvas,
+                    canvasEnabled = canvas.enabled
+                };
+                GraphicRaycaster[] raycasters = canvas.GetComponents<GraphicRaycaster>();
+                foreach (GraphicRaycaster raycaster in raycasters)
+                {
+                    if (raycaster == null) continue;
+                    state.raycasters.Add(new RaycasterState
+                    {
+                        raycaster = raycaster,
+                        enabled = raycaster.enabled
+                    });
+                    raycaster.enabled = false;
+                }
+                canvas.enabled = false;
+                SuspendedCanvases.Add(state);
+            }
+        }
 
         private void Awake()
         {
             shopID = ShopTransitionManager.CurrentShopID;
             shopName = ShopTransitionManager.CurrentShopName;
-            npcID = ShopTransitionManager.CurrentNPCID;
+            npcID = NormalizeNpcID(ShopTransitionManager.CurrentNPCID);
 
             if (string.IsNullOrEmpty(shopID)) shopID = "shop_elena";
             if (string.IsNullOrEmpty(shopName)) shopName = "Verdulería de Elena";
-            if (string.IsNullOrEmpty(npcID)) npcID = "elena";
 
             EnsureRequiredSystems();
         }
 
         private void Start()
         {
-            BuildShopEnvironment();
+            if (!TryActivateBakedRoom())
+            {
+                BuildShopEnvironment();
+            }
+
             SpawnPlayerAndCamera();
             EnsureUIAndBanner();
         }
 
-        private void EnsureRequiredSystems()
+        /// <summary>
+        /// Busca una habitación de tienda horneada en la escena. Las habitaciones
+        /// horneadas se guardan lado a lado para editarlas en Unity y en runtime
+        /// sólo se activa la que corresponde a la tienda actual.
+        /// </summary>
+        private bool TryActivateBakedRoom()
         {
-            if (FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
+            BakedShopRoom[] bakedRooms = FindObjectsByType<BakedShopRoom>(FindObjectsInactive.Include);
+            if (bakedRooms == null || bakedRooms.Length == 0) return false;
+
+            BakedShopRoom selectedRoom = null;
+            if (preferBakedRooms)
             {
-                new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.EventSystems.StandaloneInputModule));
+                foreach (BakedShopRoom room in bakedRooms)
+                {
+                    if (room != null && room.shopID == shopID)
+                    {
+                        selectedRoom = room;
+                        break;
+                    }
+                }
             }
 
-            if (FindAnyObjectByType<SaveManager>() == null)
+            foreach (BakedShopRoom room in bakedRooms)
+            {
+                if (room == null) continue;
+                room.gameObject.SetActive(room == selectedRoom);
+            }
+
+            if (selectedRoom == null) return false;
+
+            selectedRoom.transform.position = Vector3.zero;
+            selectedRoom.gameObject.SetActive(true);
+            merchantNpc = selectedRoom.GetComponentInChildren<NPCController>(true);
+            return true;
+        }
+
+        private void EnsureRequiredSystems()
+        {
+            Debug.Log("[ShopInteriorController][Trace] EnsureRequiredSystems start");
+            bool hasEventSystem = FindAnyObjectByType<UnityEngine.EventSystems.EventSystem>() != null;
+            Debug.Log("[ShopInteriorController][Trace] EventSystem query complete: " + hasEventSystem);
+            if (!hasEventSystem)
+            {
+                new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.EventSystems.StandaloneInputModule));
+                Debug.Log("[ShopInteriorController][Trace] EventSystem created");
+            }
+
+            Debug.Log("[ShopInteriorController][Trace] checking SaveManager");
+            bool hasSaveManager = FindAnyObjectByType<SaveManager>() != null;
+            Debug.Log("[ShopInteriorController][Trace] SaveManager query complete: " + hasSaveManager);
+            if (!hasSaveManager)
             {
                 var smGO = new GameObject("SaveManager");
                 smGO.AddComponent<SaveManager>();
@@ -94,7 +227,7 @@ namespace VillaDelChef.NPC
             }
         }
 
-        private void BuildShopEnvironment()
+        private GameObject BuildShopEnvironment()
         {
             GameObject roomRoot = new GameObject("--- SHOP ROOM STRUCTURE ---");
 
@@ -112,7 +245,24 @@ namespace VillaDelChef.NPC
 
             // 5. Puerta y tapete de salida hacia la villa
             BuildExitDoor(roomRoot);
+
+            return roomRoot;
         }
+
+#if UNITY_EDITOR
+        /// <summary>
+        /// Construye una habitación completa para hornearla desde el editor.
+        /// El mostrador queda enlazado a este mismo controlador de escena para
+        /// que la interacción siga funcionando al ejecutar el juego.
+        /// </summary>
+        public GameObject BuildShopEnvironmentForEditor(string id, string displayName, string vendorID)
+        {
+            shopID = id;
+            shopName = displayName;
+            npcID = NormalizeNpcID(vendorID);
+            return BuildShopEnvironment();
+        }
+#endif
 
         private void BuildThemedFloor(GameObject parent)
         {
@@ -131,17 +281,25 @@ namespace VillaDelChef.NPC
             {
                 floorSpritePath = "Construction/Floors/floor_parquet_fine"; // Parquet dorado de panadería
             }
-            else if (s.Contains("marina") || s.Contains("lucas") || s.Contains("pescaderia"))
+            else if (s.Contains("marina") || s.Contains("pescaderia"))
             {
                 floorSpritePath = "Construction/Floors/floor_checker_blue"; // Damero azul marino
             }
-            else if (s.Contains("sofia") || s.Contains("queseria"))
+            else if (s.Contains("lucas") || s.Contains("carpinteria") || s.Contains("muebles"))
             {
-                floorSpritePath = "Environment/Tiles/floor_wood_oak"; // Roble claro lechero
+                floorSpritePath = "Environment/Tiles/floor_wood_oak"; // Roble macizo de taller
             }
-            else if (s.Contains("amelia") || s.Contains("bazar"))
+            else if (s.Contains("sofia") || s.Contains("decor") || s.Contains("paisaj"))
             {
-                floorSpritePath = "Environment/Tiles/floor_restaurant_wood"; // Madera noble colonial
+                floorSpritePath = "Environment/Tiles/floor_wood_walnut";
+            }
+            else if (s.Contains("amelia") || s.Contains("equipo") || s.Contains("maquinaria"))
+            {
+                floorSpritePath = "Environment/Tiles/floor_kitchen_checker";
+            }
+            else if (s.Contains("condimentos") || s.Contains("especias"))
+            {
+                floorSpritePath = "Environment/Tiles/floor_terracotta"; // Greda cálida de especias
             }
             else
             {
@@ -170,7 +328,7 @@ namespace VillaDelChef.NPC
 
             if (s.Contains("elena") || s.Contains("verduleria"))
             {
-                wallPath = "Construction/wall_sage_green"; // Verde salvia fresco
+                wallPath = "Construction/wall_plaster_white";
             }
             else if (s.Contains("bruno") || s.Contains("carniceria"))
             {
@@ -180,17 +338,25 @@ namespace VillaDelChef.NPC
             {
                 wallPath = "Construction/wall_warm_terracotta"; // Terracota cálida de horno
             }
-            else if (s.Contains("marina") || s.Contains("lucas") || s.Contains("pescaderia"))
+            else if (s.Contains("marina") || s.Contains("pescaderia"))
             {
                 wallPath = "Construction/wall_navy_blue"; // Azul ultramar marino
             }
-            else if (s.Contains("sofia") || s.Contains("queseria"))
+            else if (s.Contains("lucas") || s.Contains("carpinteria") || s.Contains("muebles"))
             {
-                wallPath = "Construction/Walls/wall_adobe_rustic"; // Adobe colonial
+                wallPath = "Construction/wall_wood_rustic"; // Tablas de madera de taller
             }
-            else if (s.Contains("amelia") || s.Contains("bazar"))
+            else if (s.Contains("sofia") || s.Contains("decor") || s.Contains("paisaj"))
             {
-                wallPath = "Construction/wall_wood_rustic"; // Madera noble de artesanía
+                wallPath = "Construction/wall_sage_green";
+            }
+            else if (s.Contains("amelia") || s.Contains("equipo") || s.Contains("maquinaria"))
+            {
+                wallPath = "Construction/wall_plaster_white";
+            }
+            else if (s.Contains("condimentos") || s.Contains("especias"))
+            {
+                wallPath = "Construction/wall_warm_terracotta"; // Arcilla especiada
             }
             else
             {
@@ -233,6 +399,7 @@ namespace VillaDelChef.NPC
                 GameObject paintingGO = new GameObject("Deco_Wall_Painting");
                 paintingGO.transform.SetParent(parent.transform, false);
                 paintingGO.transform.position = new Vector3(-3.2f, 5.8f, 0f);
+                paintingGO.transform.localScale = FitSpriteScale(paintingSprite, 1.2f, 1.0f);
                 SpriteRenderer psr = paintingGO.AddComponent<SpriteRenderer>();
                 psr.sprite = paintingSprite;
                 psr.sortingOrder = -10;
@@ -247,6 +414,7 @@ namespace VillaDelChef.NPC
                     GameObject lanternGO = new GameObject($"Wall_Lantern_{lx}");
                     lanternGO.transform.SetParent(parent.transform, false);
                     lanternGO.transform.position = new Vector3(lx, 5.9f, 0f);
+                    lanternGO.transform.localScale = FitSpriteScale(lanternSprite, 0.65f, 0.85f);
                     SpriteRenderer lsr = lanternGO.AddComponent<SpriteRenderer>();
                     lsr.sprite = lanternSprite;
                     lsr.sortingOrder = -5; // Detrás de cualquier mueble según Regla 10
@@ -290,18 +458,27 @@ namespace VillaDelChef.NPC
 
         private void BuildCounterWithCashRegisterAndScale(GameObject parent)
         {
-            // 1. Mostrador principal de madera (4.5 unidades de ancho, ubicado en Y = 0.5)
+            // Mostrador al fondo: mantiene despejado el acceso y la vista desde la puerta.
             Sprite counterSprite = LoadSprite("Furniture/Counters/counter_delivery")
                                 ?? LoadSprite("Furniture/Kitchen/Stations/Lote03/counter_service_steel_v2_front")
                                 ?? LoadSprite("Furniture/Kitchen/Stations/counter_service_steel");
 
             GameObject counterGO = new GameObject("Mostrador_Principal");
             counterGO.transform.SetParent(parent.transform, false);
-            counterGO.transform.position = new Vector3(0f, 0.5f, 0f);
+            counterGO.transform.localPosition = new Vector3(0f, 2.15f, 0f);
+            counterGO.transform.localScale = Vector3.one;
 
-            SpriteRenderer csr = counterGO.AddComponent<SpriteRenderer>();
-            csr.sprite = counterSprite;
-            csr.sortingOrder = 5;
+            if (counterSprite != null)
+            {
+                GameObject visualGO = new GameObject("Visual");
+                visualGO.transform.SetParent(counterGO.transform, false);
+                visualGO.transform.localPosition = Vector3.zero;
+                visualGO.transform.localScale = FitSpriteScale(counterSprite, 4.5f, 1.5f);
+
+                SpriteRenderer csr = visualGO.AddComponent<SpriteRenderer>();
+                csr.sprite = counterSprite;
+                csr.sortingOrder = 5;
+            }
 
             var col = counterGO.AddComponent<BoxCollider2D>();
             col.size = new Vector2(4.5f, 1.2f);
@@ -317,8 +494,8 @@ namespace VillaDelChef.NPC
             {
                 GameObject registerGO = new GameObject("Caja_Registradora_Comercial");
                 registerGO.transform.SetParent(counterGO.transform, false);
-                registerGO.transform.localPosition = new Vector3(1.3f, 0.45f, 0f);
-                registerGO.transform.localScale = new Vector3(1.15f, 1.15f, 1f);
+                registerGO.transform.localPosition = new Vector3(1.3f, 0.45f, -0.05f);
+                registerGO.transform.localScale = FitSpriteScale(registerSprite, 0.85f, 0.75f, 1.05f);
 
                 SpriteRenderer rsr = registerGO.AddComponent<SpriteRenderer>();
                 rsr.sprite = registerSprite;
@@ -332,8 +509,8 @@ namespace VillaDelChef.NPC
             {
                 GameObject scaleGO = new GameObject("Balanza_Mostrador");
                 scaleGO.transform.SetParent(counterGO.transform, false);
-                scaleGO.transform.localPosition = new Vector3(-1.3f, 0.42f, 0f);
-                scaleGO.transform.localScale = new Vector3(1.1f, 1.1f, 1f);
+                scaleGO.transform.localPosition = new Vector3(-1.3f, 0.42f, -0.05f);
+                scaleGO.transform.localScale = FitSpriteScale(scaleSprite, 0.85f, 0.75f, 1.05f);
 
                 SpriteRenderer ssr = scaleGO.AddComponent<SpriteRenderer>();
                 ssr.sprite = scaleSprite;
@@ -346,38 +523,57 @@ namespace VillaDelChef.NPC
 
         private void SpawnMerchantBehindCounter(GameObject parent)
         {
+            npcID = NormalizeNpcID(npcID);
             NPCSO npcData = Resources.Load<NPCSO>($"NPC/{npcID}");
             if (npcData == null)
             {
                 var allNPCs = Resources.LoadAll<NPCSO>("NPC");
-                if (allNPCs != null && allNPCs.Length > 0)
+                if (allNPCs != null)
                 {
-                    npcData = System.Array.Find(allNPCs, n => n.npcID == npcID) ?? allNPCs[0];
+                    npcData = System.Array.Find(allNPCs,
+                        n => n != null && string.Equals(NormalizeNpcID(n.npcID), npcID,
+                            System.StringComparison.OrdinalIgnoreCase));
                 }
             }
 
-            GameObject npcGO = new GameObject($"Merchant_{npcID}");
+            if (npcData == null)
+            {
+                Debug.LogError($"[ShopInterior] No existe NPCSO para '{npcID}'. " +
+                               "No se colocará un comerciante equivocado.");
+                return;
+            }
+
+            string shortID = npcID.StartsWith("npc_", System.StringComparison.OrdinalIgnoreCase)
+                ? npcID.Substring(4)
+                : npcID;
+            GameObject npcGO = new GameObject($"Merchant_{shortID}");
             npcGO.transform.SetParent(parent.transform, false);
-            npcGO.transform.position = new Vector3(0f, 1.6f, 0f);
+            npcGO.transform.localPosition = new Vector3(0f, 3.25f, 0f);
 
             SpriteRenderer nsr = npcGO.AddComponent<SpriteRenderer>();
             nsr.sortingOrder = 4; // Detrás del mostrador (order 5)
-            if (npcData != null)
-            {
-                nsr.sprite = npcData.worldSprite ?? npcData.portrait;
-            }
+            nsr.sprite = npcData.worldSprite ?? npcData.portrait;
 
             var npcCtrl = npcGO.AddComponent<NPCController>();
             npcCtrl.npcData = npcData;
+            npcCtrl.characterRenderer = nsr;
             merchantNpc = npcCtrl;
+            npcCtrl.UpdateVisuals();
+            npcCtrl.CalibrateScale();
 
-            // Letrero indicador flotante
+            // Collider de interacción táctil, sin bloquear al jugador.
+            BoxCollider2D npcCol = npcGO.AddComponent<BoxCollider2D>();
+            npcCol.isTrigger = true;
+            npcCol.size = new Vector2(0.7f, 1.1f);
+            npcCol.offset = new Vector2(0f, 0.55f);
+
+            // Letrero indicador flotante, fuera de la escala del personaje.
             GameObject labelGO = new GameObject("Merchant_Sign");
-            labelGO.transform.SetParent(npcGO.transform, false);
-            labelGO.transform.localPosition = new Vector3(0f, 1.4f, 0f);
+            labelGO.transform.SetParent(parent.transform, false);
+            labelGO.transform.localPosition = new Vector3(0f, 4.45f, 0f);
             TextMesh tm = labelGO.AddComponent<TextMesh>();
             tm.font = UIFontHelper.GetCozyFont();
-            tm.text = npcData != null ? $"{npcData.npcName}\n[Tocar para Comprar]" : "Comerciante\n[Tocar]";
+            tm.text = $"{npcData.npcName}\n[Tocar para Comprar]";
             tm.characterSize = 0.016f;
             tm.fontSize = 24;
             tm.fontStyle = FontStyle.Bold;
@@ -394,69 +590,247 @@ namespace VillaDelChef.NPC
             GameObject furnitureRoot = new GameObject("Themed_Furniture_And_Supplies");
             furnitureRoot.transform.SetParent(parent.transform, false);
 
-            Sprite shelfSprite = LoadSprite("Furniture/Kitchen/Lote04/shelf_pantry_wood_front")
-                              ?? LoadSprite("Furniture/Decorations/deco_bookshelf_wood");
-
-            List<string> foodAssetPaths = GetThemedFoodSprites();
-
-            // 1. Estante principal izquierdo (Pared Oeste, X = -5.2, Y = 3.8)
-            CreateDisplayShelf(furnitureRoot, shelfSprite, new Vector3(-5.2f, 3.8f, 0f), "Estante_Izquierdo", foodAssetPaths, 0, 3);
-
-            // 2. Estante principal derecho (Pared Este, X = 5.2, Y = 3.8)
-            CreateDisplayShelf(furnitureRoot, shelfSprite, new Vector3(5.2f, 3.8f, 0f), "Estante_Derecho", foodAssetPaths, 3, 6);
-
-            // 3. Vitrina central de fondo (Detrás del comerciante, X = 0, Y = 4.8)
-            CreateDisplayShelf(furnitureRoot, shelfSprite, new Vector3(0f, 4.8f, 0f), "Vitrina_Fondo", foodAssetPaths, 6, 9);
-
-            // 4. Mobiliario especializado según la tienda
+            List<Sprite> catalogItems = GetThemedCatalogSprites();
+            BuildMerchandiseDisplays(furnitureRoot, catalogItems);
             BuildSpecificStoreProps(furnitureRoot);
+        }
+
+        private StoreMerchandisingType GetMerchandisingType()
+        {
+            string identity = $"{shopID} {shopName} {npcID}".ToLowerInvariant();
+            if (identity.Contains("marina") || identity.Contains("pescad")) return StoreMerchandisingType.Seafood;
+            if (identity.Contains("bruno") || identity.Contains("carnicer")) return StoreMerchandisingType.Meat;
+            if (identity.Contains("elena") || identity.Contains("verduler") || identity.Contains("agricola")) return StoreMerchandisingType.Produce;
+            if (identity.Contains("tomas") || identity.Contains("panader") || identity.Contains("molino")) return StoreMerchandisingType.Bakery;
+            if (identity.Contains("lucas") || identity.Contains("carpinter") || identity.Contains("mueble")) return StoreMerchandisingType.Furniture;
+            if (identity.Contains("condimento") || identity.Contains("especia")) return StoreMerchandisingType.Spices;
+            if (identity.Contains("amelia") || identity.Contains("equipo") || identity.Contains("maquinaria")) return StoreMerchandisingType.KitchenEquipment;
+            if (identity.Contains("sofia") || identity.Contains("decor") || identity.Contains("paisaj") || identity.Contains("queseria")) return StoreMerchandisingType.Decor;
+            return StoreMerchandisingType.General;
+        }
+
+        private void BuildMerchandiseDisplays(GameObject parent, List<Sprite> catalogItems)
+        {
+            if (catalogItems == null || catalogItems.Count == 0) return;
+
+            Vector3[] fourDisplayPositions =
+            {
+                new Vector3(-5.15f, -1.55f, 0f),
+                new Vector3( 5.15f, -1.55f, 0f),
+                new Vector3(-5.15f,  1.05f, 0f),
+                new Vector3( 5.15f,  1.05f, 0f)
+            };
+
+            int displayCount = catalogItems.Count >= 7 ? 4 : catalogItems.Count >= 4 ? 2 : 1;
+            int itemsPerDisplay = catalogItems.Count / displayCount;
+            int remainingItems = catalogItems.Count % displayCount;
+            int startIndex = 0;
+            for (int displayIndex = 0; displayIndex < displayCount; displayIndex++)
+            {
+                int itemCount = itemsPerDisplay + (displayIndex < remainingItems ? 1 : 0);
+                if (itemCount <= 0) break;
+
+                Vector3 position = displayCount == 1
+                    ? new Vector3(-5.15f, -0.2f, 0f)
+                    : displayCount == 2
+                        ? new Vector3(displayIndex == 0 ? -5.15f : 5.15f, 0.65f, 0f)
+                        : fourDisplayPositions[displayIndex];
+
+                CreateMerchandiseDisplay(parent, position, displayIndex, catalogItems, startIndex, itemCount);
+                startIndex += itemCount;
+            }
+        }
+
+        private void CreateMerchandiseDisplay(GameObject parent, Vector3 position, int displayIndex,
+            List<Sprite> catalogItems, int startIndex, int itemCount)
+        {
+            GameObject display = new GameObject($"Exhibidor_Catalogo_{displayIndex + 1}");
+            display.transform.SetParent(parent.transform, false);
+            display.transform.localPosition = position;
+
+            Sprite tableSprite = LoadSprite("Furniture/Tables/table_wood");
+            if (tableSprite != null)
+            {
+                GameObject visual = new GameObject("Mesa_Exhibicion");
+                visual.transform.SetParent(display.transform, false);
+                visual.transform.localScale = FitSpriteScale(tableSprite, 2.2f, 2.0f);
+                SpriteRenderer tableRenderer = visual.AddComponent<SpriteRenderer>();
+                tableRenderer.sprite = tableSprite;
+                tableRenderer.sortingOrder = 4;
+            }
+
+            BoxCollider2D collider = display.AddComponent<BoxCollider2D>();
+            collider.size = new Vector2(1.7f, 0.78f);
+            collider.offset = new Vector2(0f, -0.02f);
+
+            float itemSpacing = itemCount > 1 ? Mathf.Min(0.55f, 1.25f / (itemCount - 1)) : 0f;
+            for (int i = 0; i < itemCount; i++)
+            {
+                Sprite product = catalogItems[startIndex + i];
+                if (product == null) continue;
+
+                float x = (i - (itemCount - 1) * 0.5f) * itemSpacing;
+                float y = 0.43f;
+
+                GameObject productObject = new GameObject($"Producto_{product.name}");
+                productObject.transform.SetParent(display.transform, false);
+                productObject.transform.localPosition = new Vector3(x, y, -0.02f);
+                productObject.transform.localScale = FitSpriteScale(product, 0.48f, 0.48f);
+
+                SpriteRenderer productRenderer = productObject.AddComponent<SpriteRenderer>();
+                productRenderer.sprite = product;
+                productRenderer.sortingOrder = 7;
+            }
+        }
+
+        private List<Sprite> GetThemedCatalogSprites()
+        {
+            return GetVendorDisplaySprites();
+        }
+
+        private List<Sprite> GetVendorDisplaySprites()
+        {
+            List<Sprite> sprites = new List<Sprite>();
+            string normalizedNpcID = NormalizeNpcID(npcID);
+            NPCSO vendorNpc = Resources.Load<NPCSO>($"NPC/{normalizedNpcID}");
+            if (vendorNpc == null)
+            {
+                NPCSO[] allNpcs = Resources.LoadAll<NPCSO>("NPC");
+                foreach (NPCSO candidate in allNpcs)
+                {
+                    if (candidate != null && string.Equals(
+                        NormalizeNpcID(candidate.npcID), normalizedNpcID,
+                        System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        vendorNpc = candidate;
+                        break;
+                    }
+                }
+            }
+
+            VendorSO vendor = vendorNpc != null ? vendorNpc.vendorData : null;
+            if ((vendor == null || vendor.catalog == null || vendor.catalog.Count == 0) &&
+                normalizedNpcID.StartsWith("npc_", System.StringComparison.OrdinalIgnoreCase))
+            {
+                vendor = Resources.Load<VendorSO>($"Vendors/vendor_{normalizedNpcID.Substring(4)}");
+                if (vendor == null || vendor.catalog == null || vendor.catalog.Count == 0)
+                {
+                    string expectedVendorID = $"vendor_{normalizedNpcID.Substring(4)}";
+                    VendorSO[] allVendors = Resources.LoadAll<VendorSO>("Vendors");
+                    foreach (VendorSO candidate in allVendors)
+                    {
+                        if (candidate != null && string.Equals(candidate.vendorID, expectedVendorID,
+                            System.StringComparison.OrdinalIgnoreCase))
+                        {
+                            vendor = candidate;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (vendor == null || vendor.catalog == null) return sprites;
+
+            foreach (VendorItemEntry item in vendor.catalog)
+            {
+                if (item == null) continue;
+                Sprite icon = ResolveCatalogDisplaySprite(item.itemID) ?? item.icon;
+                if (icon != null) sprites.Add(icon);
+            }
+            Debug.Log($"[ShopInterior] Display catalog shop='{shopID}' npc='{normalizedNpcID}' vendor='{(vendor != null ? vendor.vendorID : "<null>")}' catalog={(vendor != null && vendor.catalog != null ? vendor.catalog.Count : 0)} displayed={sprites.Count}");
+            return sprites;
+        }
+
+        private Sprite ResolveCatalogDisplaySprite(string itemID)
+        {
+            if (string.IsNullOrWhiteSpace(itemID)) return null;
+            if (string.Equals(itemID, "crop_plot", System.StringComparison.OrdinalIgnoreCase))
+                return LoadSprite("Exterior/Crops/crop_plot");
+
+            string displayPath = null;
+            switch (itemID.ToLowerInvariant())
+            {
+                case "ing_strawberry": displayPath = "Food/InUse/Ingredients/Fruits/strawberry"; break;
+                case "ing_lemon": displayPath = "Food/InUse/Ingredients/Fruits/lemon"; break;
+                case "ing_watermelon": displayPath = "Food/InUse/Ingredients/Fruits/watermelon"; break;
+                case "ing_apple": displayPath = "Food/InUse/Ingredients/Fruits/apple_red"; break;
+                case "ing_potato": displayPath = "Food/InUse/Ingredients/Stages/ing_papa_entera"; break;
+                case "ing_banana": displayPath = "Food/InUse/Ingredients/Fruits/banana"; break;
+                case "ing_blueberry": displayPath = "Food/InUse/Ingredients/Fruits/blueberry"; break;
+                case "ing_lettuce": displayPath = "Food/InUse/Ingredients/ing_lettuce"; break;
+                case "ing_cheese": displayPath = "Food/InUse/Ingredients/ing_cheese"; break;
+            }
+            if (!string.IsNullOrEmpty(displayPath))
+            {
+                Sprite catalogSprite = LoadSprite(displayPath);
+                if (catalogSprite != null) return catalogSprite;
+            }
+
+            IngredientSO ingredient = Resources.Load<IngredientSO>($"Ingredients/{itemID}");
+            if (ingredient != null && ingredient.icon != null) return ingredient.icon;
+
+            FurnitureSO furniture = Resources.Load<FurnitureSO>($"Furniture/{itemID}");
+            if (furniture != null)
+            {
+                Sprite furnitureIcon = furniture.shopIcon ?? furniture.spriteFront;
+                if (furnitureIcon != null) return furnitureIcon;
+            }
+
+            string[] paths =
+            {
+                $"Furniture/{itemID}",
+                $"Food/InUse/Ingredients/{itemID}",
+                $"Food/InUse/PreparedDishes/{itemID}",
+                $"Food/Ingredients/{itemID}"
+            };
+            foreach (string path in paths)
+            {
+                Sprite sprite = Resources.Load<Sprite>(path) ?? LoadSprite(path);
+                if (sprite != null) return sprite;
+            }
+            return null;
         }
 
         private void BuildSpecificStoreProps(GameObject parent)
         {
-            string s = shopID.ToLower();
-
-            if (s.Contains("elena") || s.Contains("verduleria"))
+            switch (GetMerchandisingType())
             {
-                // Plantas decorativas y canasto
-                PlaceDecoration(parent, "Furniture/Plants/plant_monstera", new Vector3(-6.8f, 1.0f, 0f), 0.9f);
-                PlaceDecoration(parent, "Furniture/Plants/plant_potted", new Vector3(6.8f, 1.0f, 0f), 0.9f);
-            }
-            else if (s.Contains("bruno") || s.Contains("carniceria"))
-            {
-                // Mesa de carnicero y congelador
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_freezer", new Vector3(-6.5f, 1.5f, 0f), 1.0f);
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_prep_table_steel", new Vector3(6.5f, 1.5f, 0f), 1.0f);
-            }
-            else if (s.Contains("tomas") || s.Contains("panaderia"))
-            {
-                // Horno a la vista y mesa de amasado
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_oven_stone", new Vector3(-6.5f, 1.8f, 0f), 1.0f);
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_mesaamasado", new Vector3(6.5f, 1.5f, 0f), 1.0f);
-            }
-            else if (s.Contains("marina") || s.Contains("lucas") || s.Contains("pescaderia"))
-            {
-                // Fregadero y mesa de preparación
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_sink_double", new Vector3(-6.5f, 1.6f, 0f), 1.0f);
-                PlaceDecoration(parent, "Furniture/Plants/plant_lavanda", new Vector3(6.8f, 0.8f, 0f), 0.9f);
-            }
-            else if (s.Contains("sofia") || s.Contains("queseria"))
-            {
-                // Prensa láctea campesina
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_prensalactea", new Vector3(-6.5f, 1.5f, 0f), 1.0f);
-                PlaceDecoration(parent, "Furniture/Plants/plant_rosas_rosadas", new Vector3(6.8f, 0.8f, 0f), 0.9f);
-            }
-            else if (s.Contains("amelia") || s.Contains("bazar"))
-            {
-                // Carrito de exhibición de artesanías
-                PlaceDecoration(parent, "Furniture/Kitchen/Lote04/cart_service_wood_front", new Vector3(-6.5f, 1.2f, 0f), 1.0f);
-                PlaceDecoration(parent, "Furniture/Plants/plant_vinedo_trellis", new Vector3(6.8f, 1.2f, 0f), 0.9f);
-            }
-            else
-            {
-                // Molino de especias y estante
-                PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_molino", new Vector3(-6.5f, 1.5f, 0f), 1.0f);
-                PlaceDecoration(parent, "Furniture/Kitchen/Shelves/wall_shelf_spices", new Vector3(6.5f, 1.5f, 0f), 1.0f);
+                case StoreMerchandisingType.Seafood:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_freezer", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_sink_double", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
+                case StoreMerchandisingType.Meat:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_freezer", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_prep_table_steel", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
+                case StoreMerchandisingType.Produce:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Lote04/shelf_pantry_wood_front", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Plants/plant_potted", new Vector3(6.65f, 3.15f, 0f), 0.75f);
+                    break;
+                case StoreMerchandisingType.Bakery:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_oven_stone", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_mesaamasado", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
+                case StoreMerchandisingType.Furniture:
+                    PlaceDecoration(parent, "Furniture/Tables/table_wood", new Vector3(-6.65f, 3.15f, 0f), 0.72f);
+                    PlaceDecoration(parent, "Furniture/Chairs/chair_wood", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
+                case StoreMerchandisingType.Spices:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_molino", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/shelf_kitchen_spices", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
+                case StoreMerchandisingType.KitchenEquipment:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_stove_pro", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_refrigerator_tall", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
+                case StoreMerchandisingType.Decor:
+                    PlaceDecoration(parent, "Furniture/Plants/plant_rosas_rosadas", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Plants/plant_vinedo_trellis", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Decorations/lamp_floor", new Vector3(6.55f, -0.55f, 0f), 0.75f);
+                    break;
+                default:
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/station_molino", new Vector3(-6.65f, 3.15f, 0f), 0.78f);
+                    PlaceDecoration(parent, "Furniture/Kitchen/Stations/shelf_kitchen_spices", new Vector3(6.65f, 3.15f, 0f), 0.78f);
+                    break;
             }
         }
 
@@ -467,146 +841,32 @@ namespace VillaDelChef.NPC
             {
                 GameObject go = new GameObject($"Deco_{sp.name}");
                 go.transform.SetParent(parent.transform, false);
-                go.transform.position = pos;
-                go.transform.localScale = new Vector3(scale, scale, 1f);
+                go.transform.localPosition = pos;
+                go.transform.localScale = Vector3.one;
 
-                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                GameObject visual = new GameObject("Visual");
+                visual.transform.SetParent(go.transform, false);
+                visual.transform.localPosition = Vector3.zero;
+                visual.transform.localScale = FitSpriteScale(sp, 2.0f, 1.9f, scale);
+
+                SpriteRenderer sr = visual.AddComponent<SpriteRenderer>();
                 sr.sprite = sp;
                 sr.sortingOrder = 3;
 
                 var col = go.AddComponent<BoxCollider2D>();
-                col.size = new Vector2(sp.rect.width / sp.pixelsPerUnit * 0.8f, sp.rect.height / sp.pixelsPerUnit * 0.8f);
+                Vector2 worldSpriteSize = Vector2.Scale(sp.bounds.size, visual.transform.localScale);
+                col.size = new Vector2(Mathf.Max(0.65f, worldSpriteSize.x * 0.78f), Mathf.Max(0.45f, worldSpriteSize.y * 0.34f));
+                col.offset = new Vector2(0f, -worldSpriteSize.y * 0.22f);
             }
         }
 
-        private List<string> GetThemedFoodSprites()
+        private static Vector3 FitSpriteScale(Sprite sprite, float maxWidth, float maxHeight, float multiplier = 1f)
         {
-            var list = new List<string>();
-            string s = shopID.ToLower();
-
-            if (s.Contains("elena") || s.Contains("agricola") || s.Contains("verduleria"))
-            {
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_tomate.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_choclo.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_palta.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_cebolla.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_papa_entera.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_zapallo.png");
-                list.Add("Food/InUse/Ingredients/Fruits/strawberry.png");
-                list.Add("Food/InUse/Ingredients/Fruits/apple_red.png");
-                list.Add("Food/InUse/Ingredients/Fruits/watermelon.png");
-            }
-            else if (s.Contains("bruno") || s.Contains("carniceria"))
-            {
-                list.Add("Food/InUse/PreparedDishes/95_steak.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/10_beef.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_vienesa.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_vacuno_asado.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_pollo_desmenuzado.png");
-                list.Add("Food/InUse/PreparedDishes/96_steak_dish.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/24_cheese.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/10_beef.png");
-                list.Add("Food/InUse/PreparedDishes/95_steak.png");
-            }
-            else if (s.Contains("tomas") || s.Contains("panaderia") || s.Contains("molino"))
-            {
-                list.Add("Food/InUse/Ingredients/Purchasable/65_loafbread.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_flour_con_polvo.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_masa_amasada.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_huevo_frito.png");
-                list.Add("Food/InUse/PreparedDishes/rec_pan_amasado.png");
-                list.Add("Food/InUse/PreparedDishes/rec_hallulla.png");
-                list.Add("Food/InUse/PreparedDishes/rec_dobladitas.png");
-                list.Add("Food/InUse/PreparedDishes/rec_calzones_rotos.png");
-                list.Add("Food/InUse/PreparedDishes/rec_kuchen_de_manzana.png");
-            }
-            else if (s.Contains("marina") || s.Contains("lucas") || s.Contains("pescaderia"))
-            {
-                list.Add("Food/InUse/PreparedDishes/rec_caldillo_de_congrio.png");
-                list.Add("Food/InUse/PreparedDishes/rec_pescado_frito.png");
-                list.Add("Food/InUse/PreparedDishes/rec_machas_a_la_parmesana.png");
-                list.Add("Food/InUse/PreparedDishes/rec_chupe_de_jaiba.png");
-                list.Add("Food/InUse/PreparedDishes/97_sushi.png");
-                list.Add("Food/InUse/PreparedDishes/98_sushi_dish.png");
-                list.Add("Food/InUse/Ingredients/Fruits/lemon.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_sal.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_palta.png");
-            }
-            else if (s.Contains("sofia") || s.Contains("queseria"))
-            {
-                list.Add("Food/InUse/Ingredients/Purchasable/24_cheese.png");
-                list.Add("Food/InUse/PreparedDishes/rec_leche_asada.png");
-                list.Add("Food/InUse/PreparedDishes/rec_arroz_con_leche.png");
-                list.Add("Food/InUse/PreparedDishes/rec_dulce_papaya_elqui.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_mote.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_huesillo.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/24_cheese.png");
-                list.Add("Food/InUse/PreparedDishes/rec_leche_asada.png");
-                list.Add("Food/InUse/Ingredients/Fruits/peach.png");
-            }
-            else if (s.Contains("amelia") || s.Contains("bazar"))
-            {
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_aceite_oliva.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_sal.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_oregano.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_merken.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_chimichurri.png");
-                list.Add("Food/InUse/PreparedDishes/rec_completo_italiano.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_flour_con_polvo.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_choclo.png");
-                list.Add("Food/InUse/Ingredients/Vegetables/ing_tomate.png");
-            }
-            else
-            {
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_merken.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_oregano.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_pimienta.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_aji_chileno.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_aji_polvo.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_aceite_oliva.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_sal.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_chimichurri_frasco.png");
-                list.Add("Food/InUse/Ingredients/Purchasable/ing_salsa_tomate.png");
-            }
-
-            return list;
-        }
-
-        private void CreateDisplayShelf(GameObject parent, Sprite shelfSprite, Vector3 pos, string name, List<string> foodPaths, int startIndex, int endIndex)
-        {
-            GameObject shelfGO = new GameObject(name);
-            shelfGO.transform.SetParent(parent.transform, false);
-            shelfGO.transform.position = pos;
-
-            if (shelfSprite != null)
-            {
-                SpriteRenderer ssr = shelfGO.AddComponent<SpriteRenderer>();
-                ssr.sprite = shelfSprite;
-                ssr.sortingOrder = 2;
-            }
-
-            var col = shelfGO.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2.8f, 1.4f);
-
-            int count = endIndex - startIndex;
-            for (int i = 0; i < count && (startIndex + i) < foodPaths.Count; i++)
-            {
-                float xOffset = (count == 3) ? (-0.75f + i * 0.75f) : (i == 0 ? -0.65f : 0.65f);
-                string path = foodPaths[startIndex + i];
-                Sprite foodSprite = LoadSprite(path.Replace(".png", ""));
-
-                if (foodSprite != null)
-                {
-                    GameObject itemGO = new GameObject($"FoodItem_{startIndex + i}");
-                    itemGO.transform.SetParent(shelfGO.transform, false);
-                    itemGO.transform.localPosition = new Vector3(xOffset, 0.45f, 0f);
-                    itemGO.transform.localScale = new Vector3(0.85f, 0.85f, 1f);
-
-                    SpriteRenderer isr = itemGO.AddComponent<SpriteRenderer>();
-                    isr.sprite = foodSprite;
-                    isr.sortingOrder = 6;
-                }
-            }
+            if (sprite == null) return Vector3.one;
+            Vector2 size = sprite.bounds.size;
+            if (size.x <= 0.001f || size.y <= 0.001f) return Vector3.one * multiplier;
+            float fit = Mathf.Min(maxWidth / size.x, maxHeight / size.y) * multiplier;
+            return new Vector3(fit, fit, 1f);
         }
 
         private void BuildExitDoor(GameObject parent)
@@ -620,6 +880,7 @@ namespace VillaDelChef.NPC
             {
                 SpriteRenderer dsr = exitGO.AddComponent<SpriteRenderer>();
                 dsr.sprite = doorSprite;
+                exitGO.transform.localScale = FitSpriteScale(doorSprite, 2.4f, 3.0f);
                 dsr.sortingOrder = 1;
             }
 
@@ -649,65 +910,83 @@ namespace VillaDelChef.NPC
 
         private void SpawnPlayerAndCamera()
         {
-            playerObj = new GameObject("Player");
-            playerObj.tag = "Player";
+            playerObj = GameObject.FindWithTag("Player");
+            if (playerObj == null)
+            {
+                playerObj = new GameObject("Player");
+                playerObj.tag = "Player";
+                playerObj.AddComponent<Rigidbody2D>();
+                CapsuleCollider2D playerCollider = playerObj.AddComponent<CapsuleCollider2D>();
+                playerCollider.size = new Vector2(0.6f, 0.8f);
+                playerCollider.offset = new Vector2(0f, 0.4f);
+                CharacterAppearanceController appearance = playerObj.AddComponent<CharacterAppearanceController>();
+
+                string charId = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID;
+                CharacterSO charSO = !string.IsNullOrEmpty(charId)
+                    ? Resources.Load<CharacterSO>($"Characters/{charId}")
+                    : null;
+                if (charSO == null)
+                {
+                    CharacterSO[] allChars = Resources.LoadAll<CharacterSO>("Characters");
+                    if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+                }
+                if (charSO != null) appearance.ApplyCharacter(charSO, CharacterOutfit.ChefWhite);
+                if (playerObj.GetComponent<PlayerController>() == null)
+                    playerObj.AddComponent<PlayerController>();
+            }
+
             playerObj.transform.position = new Vector3(0f, -3.2f, 0f);
-
-            var rb = playerObj.AddComponent<Rigidbody2D>();
-            rb.gravityScale = 0f;
-            rb.freezeRotation = true;
-            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-
-            var col = playerObj.AddComponent<CapsuleCollider2D>();
-            col.size = new Vector2(0.6f, 0.8f);
-            col.offset = new Vector2(0f, 0.4f);
-
-            var sr = playerObj.AddComponent<SpriteRenderer>();
-            sr.sortingOrder = 10;
-
-            var appearance = playerObj.AddComponent<CharacterAppearanceController>();
-            string charId = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID;
-            CharacterSO charSO = null;
-            if (!string.IsNullOrEmpty(charId)) charSO = Resources.Load<CharacterSO>($"Characters/{charId}");
-            if (charSO == null)
+            Rigidbody2D rb = playerObj.GetComponent<Rigidbody2D>();
+            if (rb != null)
             {
-                var allChars = Resources.LoadAll<CharacterSO>("Characters");
-                if (allChars != null && allChars.Length > 0) charSO = allChars[0];
+                rb.gravityScale = 0f;
+                rb.freezeRotation = true;
+                rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             }
-            if (charSO != null)
+            SpriteRenderer playerRenderer = playerObj.GetComponent<SpriteRenderer>();
+            if (playerRenderer == null) playerRenderer = playerObj.AddComponent<SpriteRenderer>();
+            playerRenderer.sortingOrder = 10;
+            CharacterAppearanceController currentAppearance = playerObj.GetComponent<CharacterAppearanceController>();
+            if (currentAppearance != null) currentAppearance.CalibrateWorldScale();
+
+            CameraController2D camCtrl = CameraController2D.Instance;
+            mainCamera = camCtrl != null
+                ? (camCtrl.targetCamera != null ? camCtrl.targetCamera : camCtrl.GetComponent<Camera>())
+                : null;
+            if (mainCamera == null) mainCamera = Camera.main;
+            if (mainCamera == null)
             {
-                appearance.ApplyCharacter(charSO, CharacterOutfit.ChefWhite);
+                GameObject cameraObject = new GameObject("Main Camera");
+                cameraObject.tag = "MainCamera";
+                mainCamera = cameraObject.AddComponent<Camera>();
+                cameraObject.transform.position = new Vector3(0f, 0f, -10f);
             }
-            appearance.CalibrateWorldScale();
 
-            playerObj.AddComponent<PlayerController>();
-
-            GameObject camGO = new GameObject("Main Camera");
-            camGO.tag = "MainCamera";
-            mainCamera = camGO.AddComponent<Camera>();
             mainCamera.orthographic = true;
-            mainCamera.orthographicSize = 6.0f;
-            camGO.transform.position = new Vector3(0f, 0f, -10f);
-
-            var camCtrl = camGO.AddComponent<CameraController2D>();
-            camCtrl.targetCamera = mainCamera;
-            camCtrl.minBounds = new Vector2(-6.0f, -6.0f);
-            camCtrl.maxBounds = new Vector2(6.0f, 6.0f);
-            camCtrl.SetTarget(playerObj.transform, true);
+            mainCamera.orthographicSize = 7.2f;
+            CameraController2D shopCameraController = mainCamera.GetComponent<CameraController2D>();
+            if (shopCameraController == null) shopCameraController = CameraController2D.Instance;
+            if (shopCameraController == null) shopCameraController = mainCamera.gameObject.AddComponent<CameraController2D>();
+            shopCameraController.targetCamera = mainCamera;
+            shopCameraController.SetupInteriorCamera(new Vector2(-8.5f, -7.5f), new Vector2(8.5f, 7.5f), 7.2f);
+            shopCameraController.followOffset = new Vector2(0f, 3.5f);
+            shopCameraController.SetTarget(playerObj.transform, true);
         }
 
         private void EnsureUIAndBanner()
         {
-            Canvas canvas = FindAnyObjectByType<Canvas>();
-            if (canvas == null)
-            {
-                GameObject canvasGO = new GameObject("ShopCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-                canvas = canvasGO.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                var scaler = canvasGO.GetComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(1920, 1080);
-            }
+            GameObject canvasGO = new GameObject("ShopCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            Canvas canvas = canvasGO.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.pixelPerfect = true;
+            canvas.sortingOrder = 100;
+            CanvasScaler scaler = canvasGO.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1600f, 900f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            scaler.matchWidthOrHeight = 0.5f;
+            scaler.referencePixelsPerUnit = 100f;
+            SuspendOtherCanvases(canvas);
 
             // Banner superior de nombre de tienda
             GameObject bannerGO = new GameObject("ShopTitleBanner", typeof(RectTransform), typeof(Image));
@@ -716,7 +995,7 @@ namespace VillaDelChef.NPC
             brt.anchorMin = new Vector2(0.5f, 1f);
             brt.anchorMax = new Vector2(0.5f, 1f);
             brt.pivot = new Vector2(0.5f, 1f);
-            brt.sizeDelta = new Vector2(620f, 70f);
+            brt.sizeDelta = new Vector2(560f, 62f);
             brt.anchoredPosition = new Vector2(0f, -20f);
 
             Image bImg = bannerGO.GetComponent<Image>();
@@ -786,11 +1065,61 @@ namespace VillaDelChef.NPC
                 ShopTransitionManager.ExitShop();
             });
 
+            // Monedas del jugador en esquina superior derecha
+            GameObject coinsBadge = new GameObject("CoinsBadge", typeof(RectTransform), typeof(Image));
+            coinsBadge.transform.SetParent(canvas.transform, false);
+            RectTransform cbrt = coinsBadge.GetComponent<RectTransform>();
+            cbrt.anchorMin = new Vector2(1f, 1f);
+            cbrt.anchorMax = new Vector2(1f, 1f);
+            cbrt.pivot = new Vector2(1f, 1f);
+            cbrt.sizeDelta = new Vector2(180f, 52f);
+            cbrt.anchoredPosition = new Vector2(-25f, -25f);
+
+            Image cbImg = coinsBadge.GetComponent<Image>();
+            if (woodSprite != null)
+            {
+                cbImg.sprite = woodSprite;
+                cbImg.type = Image.Type.Sliced;
+            }
+            cbImg.color = new Color(0.18f, 0.12f, 0.08f, 0.95f);
+
+            GameObject coinsTxtGO = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            coinsTxtGO.transform.SetParent(coinsBadge.transform, false);
+            RectTransform ctr = coinsTxtGO.GetComponent<RectTransform>();
+            ctr.anchorMin = Vector2.zero;
+            ctr.anchorMax = Vector2.one;
+            ctr.offsetMin = new Vector2(10f, 0f);
+            ctr.offsetMax = new Vector2(-10f, 0f);
+
+            Text coinsTxt = coinsTxtGO.GetComponent<Text>();
+            int currentCoins = EconomyManager.Instance != null ? EconomyManager.Instance.Coins : 0;
+            coinsTxt.text = $"🪙 ${currentCoins:N0}";
+            coinsTxt.alignment = TextAnchor.MiddleCenter;
+            UIFontHelper.ApplyCozyStyle(coinsTxt, 18, new Color(1f, 0.88f, 0.4f), true);
+
             EnsureVendorUI(canvas);
         }
 
         private void EnsureVendorUI(Canvas canvas)
         {
+            if (VendorUI.Instance != null)
+            {
+                VendorUI existing = VendorUI.Instance;
+                existing.transform.SetParent(canvas.transform, false);
+                RectTransform existingRect = existing.GetComponent<RectTransform>();
+                if (existingRect != null)
+                {
+                    existingRect.anchorMin = new Vector2(0.5f, 0.5f);
+                    existingRect.anchorMax = new Vector2(0.5f, 0.5f);
+                    existingRect.anchoredPosition = Vector2.zero;
+                    existingRect.sizeDelta = new Vector2(680f, 500f);
+                }
+                existing.panelRoot = existing.panelRoot != null ? existing.panelRoot : existing.gameObject;
+                existing.EnsureLayoutIntegrity();
+                existing.gameObject.SetActive(false);
+                return;
+            }
+
             if (VendorUI.Instance == null)
             {
                 GameObject vModal = new GameObject("VendorModal_Runtime", typeof(RectTransform), typeof(Image), typeof(VendorUI));
@@ -798,10 +1127,20 @@ namespace VillaDelChef.NPC
                 RectTransform vRT = vModal.GetComponent<RectTransform>();
                 vRT.anchorMin = new Vector2(0.5f, 0.5f);
                 vRT.anchorMax = new Vector2(0.5f, 0.5f);
-                vRT.sizeDelta = new Vector2(700, 520);
+                vRT.sizeDelta = new Vector2(680f, 500f);
 
                 Image img = vModal.GetComponent<Image>();
-                img.color = new Color(0.12f, 0.1f, 0.15f, 0.96f);
+                Sprite woodPanel = LoadSprite("UI/Panels/ui_wood_panel_9slice");
+                if (woodPanel != null)
+                {
+                    img.sprite = woodPanel;
+                    img.type = Image.Type.Sliced;
+                }
+                img.color = new Color(0.18f, 0.14f, 0.12f, 0.98f);
+
+                VendorUI vendorUI = vModal.GetComponent<VendorUI>();
+                vendorUI.panelRoot = vModal;
+                vendorUI.EnsureLayoutIntegrity();
 
                 vModal.SetActive(false);
             }
@@ -809,21 +1148,32 @@ namespace VillaDelChef.NPC
 
         public void OpenTrade()
         {
+            npcID = NormalizeNpcID(npcID);
             NPCSO npcData = Resources.Load<NPCSO>($"NPC/{npcID}");
             if (npcData == null)
             {
                 var allNPCs = Resources.LoadAll<NPCSO>("NPC");
-                if (allNPCs != null && allNPCs.Length > 0)
+                if (allNPCs != null)
                 {
-                    npcData = System.Array.Find(allNPCs, n => n.npcID == npcID) ?? allNPCs[0];
+                    npcData = System.Array.Find(allNPCs,
+                        n => n != null && string.Equals(NormalizeNpcID(n.npcID), npcID,
+                            System.StringComparison.OrdinalIgnoreCase));
                 }
             }
 
-            if (VendorUI.Instance == null || npcData == null) return;
+            if (VendorUI.Instance == null || npcData == null)
+            {
+                if (npcData == null)
+                {
+                    Debug.LogError($"[ShopInterior] No existe NPCSO para '{npcID}' al abrir la tienda.");
+                }
+                return;
+            }
 
             if (merchantNpc == null || merchantNpc.npcData != npcData)
             {
-                merchantNpc = FindAnyObjectByType<NPCController>();
+                NPCController[] npcs = FindObjectsByType<NPCController>(FindObjectsInactive.Exclude);
+                merchantNpc = System.Array.Find(npcs, n => n != null && n.npcData == npcData);
             }
 
             if (merchantNpc != null)
@@ -832,15 +1182,41 @@ namespace VillaDelChef.NPC
             }
         }
 
+        private static string NormalizeNpcID(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return "npc_elena";
+            id = id.Trim();
+            return id.StartsWith("npc_", System.StringComparison.OrdinalIgnoreCase)
+                ? id
+                : "npc_" + id;
+        }
+
         private static Sprite LoadSprite(string path)
         {
             if (string.IsNullOrEmpty(path)) return null;
-            Sprite sp = Resources.Load<Sprite>(path);
+            string cleanNoExt = path.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase)
+                ? path.Substring(0, path.Length - 4)
+                : path;
+            Sprite sp = Resources.Load<Sprite>(cleanNoExt);
 #if UNITY_EDITOR
             if (sp == null)
             {
-                string fullPath = "Assets/_Projet/Art/" + path + (path.EndsWith(".png") ? "" : ".png");
+                string fullPath = path;
+                if (!fullPath.StartsWith("Assets/"))
+                {
+                    fullPath = "Assets/_Projet/Art/" + fullPath;
+                }
+                if (!fullPath.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    fullPath += ".png";
+                }
                 sp = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(fullPath);
+                if (sp == null && fullPath.Contains("/Art/"))
+                {
+                    // Fallback directo sin prefijo Art/ si ya venía incluido
+                    string altPath = fullPath.Replace("Assets/_Projet/Art/Art/", "Assets/_Projet/Art/");
+                    sp = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(altPath);
+                }
             }
 #endif
             return sp;

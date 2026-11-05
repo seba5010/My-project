@@ -39,6 +39,7 @@ namespace VillaDelChef.Characters
 
         public bool IsMoving => isMoving;
         public Vector2 FacingDirection => lastFacingDir;
+        public CharacterMiracleAura MiracleAura => GetComponent<CharacterMiracleAura>();
 
         public void SetTouchInput(Vector2 dir)
         {
@@ -67,6 +68,7 @@ namespace VillaDelChef.Characters
             if (animator == null) animator = GetComponent<Animator>();
             if (appearanceController == null) appearanceController = GetComponent<CharacterAppearanceController>();
             CharacterContactShadow.Ensure(gameObject, spriteRenderer);
+            CharacterMiracleAura.Ensure(gameObject, spriteRenderer);
 
             if (GetComponent<VillaDelChef.Cooking.KitchenActor>() == null) gameObject.AddComponent<VillaDelChef.Cooking.KitchenActor>();
 
@@ -361,6 +363,7 @@ namespace VillaDelChef.Characters
             foreach (var hit in hits)
             {
                 if (hit.gameObject == gameObject) continue;
+                if (hit.GetComponentInParent<VillaDelChef.NPC.StorefrontCollisionSegment>() != null) continue;
 
                 var interactable = hit.GetComponentInParent<IInteractable>();
                 if (interactable != null && interactable.CanInteract)

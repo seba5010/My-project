@@ -57,7 +57,7 @@ namespace VillaDelChef.ScriptableObjects
         public Sprite icon;
         public GameObject activationVFX;
         public AudioClip activationSFX;
-        public UnityEngine.Color miracleColor = UnityEngine.Color.yellow;
+        public UnityEngine.Color miracleColor = UnityEngine.Color.clear;
 
         public enum MiracleType
         {

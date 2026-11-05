@@ -507,6 +507,7 @@ namespace VillaDelChef.PlayerInput
             foreach(var hit in hits)
             {
                 if(hit==null)continue;var obj=hit.GetComponentInParent<GridObject>();
+                if(!building&&hit.GetComponentInParent<VillaDelChef.NPC.StorefrontCollisionSegment>()!=null)continue;
                 var actor=hit.GetComponentInParent<KitchenActor>();
                 if(building&&(obj==null||!obj.playerMovable))continue;
                 float priority=!building&&actor!=null?100:obj!=null&&obj.SurfaceHost!=null?90:obj is KitchenWorkSurface?10:30;

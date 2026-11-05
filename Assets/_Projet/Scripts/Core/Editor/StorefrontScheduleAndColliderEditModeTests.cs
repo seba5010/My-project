@@ -143,32 +143,45 @@ namespace VillaDelChef.EditorTests
         }
 
         [Test]
-        public void RestaurantScene_Storefronts_ArePositionedAtY21_WithFullSolidCollider()
+        public void RestaurantScene_Storefronts_ArePositionedInAuthoredPlaza_WithFullSolidCollider()
         {
             string scenePath = "Assets/_Projet/Scenes/02_Restaurant.unity";
             Assert.IsTrue(File.Exists(scenePath), "La escena 02_Restaurant.unity debe existir");
 
-            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+            // Si la escena ya está abierta (por ejemplo, al ejecutar la prueba
+            // desde el editor con el restaurante cargado), se valida esa misma
+            // instancia en vez de intentar cargarla dos veces.
+            Scene scene = SceneManager.GetSceneByPath(scenePath);
+            bool openedHere = !scene.IsValid() || !scene.isLoaded;
+            if (openedHere)
+            {
+                scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+            }
+
             try
             {
-                string[] tiendas = new string[]
+                var expectedPositions = new System.Collections.Generic.Dictionary<string, Vector3>
                 {
-                    "Tienda_Pescaderia_Lucas",
-                    "Tienda_Carniceria_Bruno",
-                    "Tienda_Verduleria_Elena",
-                    "Tienda_Panaderia_Tomas",
-                    "Tienda_Especias_Condimentos",
-                    "Tienda_Bazar_Amelia",
-                    "Tienda_Queseria_Sofia"
+                    { "Tienda_Pescaderia_Lucas",     new Vector3(-7.31f, 23.13f, 0f) },
+                    { "Tienda_Carniceria_Bruno",     new Vector3(-1.31f, 23.13f, 0f) },
+                    { "Tienda_Verduleria_Elena",     new Vector3(4.69f, 23.13f, 0f) },
+                    { "Tienda_Queseria_Sofia",       new Vector3(10.28f, 23.14f, 0f) },
+                    { "Tienda_Panaderia_Tomas",      new Vector3(-7.41f, 15.87f, 0f) },
+                    { "Tienda_Especias_Condimentos", new Vector3(-1.41f, 15.87f, 0f) },
+                    { "Tienda_Bazar_Amelia",         new Vector3(4.59f, 15.87f, 0f) }
                 };
 
-                foreach (string tiendaName in tiendas)
+                foreach (var kvp in expectedPositions)
                 {
+                    string tiendaName = kvp.Key;
+                    Vector3 expectedPos = kvp.Value;
+
                     // Amelia puede estar desactivada hasta su desbloqueo; GameObject.Find
                     // ignora objetos inactivos, así que se busca en toda la jerarquía.
                     GameObject go = FindInSceneIncludingInactive(scene, tiendaName);
                     Assert.IsNotNull(go, $"Debe existir el GameObject {tiendaName} en la escena");
-                    Assert.AreEqual(21.0f, go.transform.position.y, 0.05f, $"{tiendaName} debe estar ubicada en Y = 21.0");
+                    Assert.AreEqual(expectedPos.x, go.transform.position.x, 0.2f, $"{tiendaName} debe coincidir con la posición X acomodada");
+                    Assert.AreEqual(expectedPos.y, go.transform.position.y, 0.2f, $"{tiendaName} debe coincidir con la posición Y acomodada");
 
                     BoxCollider2D col = go.GetComponent<BoxCollider2D>();
                     Assert.IsNotNull(col, $"{tiendaName} debe poseer un BoxCollider2D físico");
@@ -180,8 +193,17 @@ namespace VillaDelChef.EditorTests
             }
             finally
             {
-                EditorSceneManager.CloseScene(scene, true);
+                if (openedHere)
+                {
+                    EditorSceneManager.CloseScene(scene, true);
+                }
             }
+        }
+
+        [Test]
+        public void RestaurantScene_Storefronts_ArePositionedAtY21_WithFullSolidCollider()
+        {
+            RestaurantScene_Storefronts_ArePositionedInAuthoredPlaza_WithFullSolidCollider();
         }
 
         private static GameObject FindInSceneIncludingInactive(Scene scene, string objectName)

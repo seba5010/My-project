@@ -36,6 +36,10 @@ namespace VillaDelChef.NPC
                 {
                     return $"🔒 Bloqueado (Nivel {ParentBuilding.unlockLevelRequirement})";
                 }
+                if (ParentBuilding != null)
+                {
+                    return (npcData != null) ? $"🏪 Entrar a tienda de {npcData.npcName}\n[Tocar]" : "🏪 Entrar a Tienda\n[Tocar]";
+                }
                 return (npcData != null) ? $"Hablar con {npcData.npcName}" : "Hablar con Comerciante";
             }
         }
@@ -106,6 +110,14 @@ namespace VillaDelChef.NPC
             {
                 if (!ParentBuilding.IsTradingOpen) ParentBuilding.ShowClosedFeedback();
                 else ParentBuilding.ShowLockedFeedback();
+                return;
+            }
+
+            // Si el NPC está ubicado en una fachada en la villa exterior,
+            // entrar físicamente a su tienda interior.
+            if (ParentBuilding != null)
+            {
+                ParentBuilding.EnterShopInterior();
                 return;
             }
 

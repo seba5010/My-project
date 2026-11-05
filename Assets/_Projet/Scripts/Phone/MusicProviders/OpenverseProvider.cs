@@ -96,6 +96,7 @@ namespace VillaDelChef.Phone.MusicProviders
             }
         }
 
+#pragma warning disable CS0649
         [Serializable]
         private sealed class OpenEnvelope
         {
@@ -115,6 +116,7 @@ namespace VillaDelChef.Phone.MusicProviders
             public string filetype;
             public string attribution;
         }
+#pragma warning restore CS0649
 
         private static bool Parse(string json, string query, List<VillaMusicTrack> songs)
         {

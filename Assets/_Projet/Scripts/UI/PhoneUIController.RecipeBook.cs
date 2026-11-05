@@ -26,7 +26,9 @@ namespace VillaDelChef.UI
         private CookingMethod bookSelectedTechnique = CookingMethod.Horneado;
         private int bookIngredientPage;
         private string bookFeedback = "Combina ingredientes de tu inventario y elige una técnica.";
+#pragma warning disable CS0649
         private string bookResultSpritePath;
+#pragma warning restore CS0649
         private const int BookPageIngredients = 8;
 
         private void LoadRecipeBookResources()

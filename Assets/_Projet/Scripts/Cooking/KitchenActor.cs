@@ -448,7 +448,7 @@ namespace VillaDelChef.Cooking
             IsBusy = false; routine = null;
             SetBool("IsCooking", false); SetBool("IsThinking", false); SetBool("IsCarrying", CarriedDish != null); SetFloat("Speed", 0f);
             Status = CarriedDish != null ? "Con plato: toca el mesón para entregarlo" : "Disponible";
-            SaveManager.Instance?.MarkDirty();
+            SaveManager.ExistingInstance?.MarkDirty();
         }
         private void AttachDish()
         {
@@ -457,7 +457,7 @@ namespace VillaDelChef.Cooking
             CarriedDish.transform.localPosition = worker != null && worker.carrySocket != null ? Vector3.zero : new Vector3(0, 0.45f / scale, 0);
             CarriedDish.RefreshPresentationScale();
             CarriedDish.motionAnimator?.RecalibrateOrigin(CarriedDish.transform.localPosition);
-            CarriedDish.SetMotionState(FoodMotionState.Carried); SetBool("IsCarrying", true); SaveManager.Instance?.MarkDirty();
+            CarriedDish.SetMotionState(FoodMotionState.Carried); SetBool("IsCarrying", true); SaveManager.ExistingInstance?.MarkDirty();
         }
         private bool CanReach(GridObject target)
         {

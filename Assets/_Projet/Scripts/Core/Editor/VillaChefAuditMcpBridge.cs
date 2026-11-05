@@ -187,6 +187,20 @@ namespace VillaDelChef.EditorTools
                 return;
             }
 
+            if (action == "run_storefront_bake_qa")
+            {
+                StorefrontBakeFocalLauncher.RunNow();
+                string evidence = Path.Combine(Directory.GetParent(Application.dataPath).FullName,
+                    "Logs", "storefront_bake_focal.txt");
+                bool ok = File.Exists(evidence) && File.ReadAllText(evidence).Contains("failed=0");
+                AuditResponse response = CreateResponse(request.id, action, ok,
+                    ok ? "QA focal de fachadas e interiores horneados sin fallos." : "QA focal de fachadas e interiores horneados con fallos.");
+                response.details.Add("evidence=" + evidence);
+                if (File.Exists(evidence)) response.details.Add(File.ReadAllText(evidence));
+                WriteResponse(response);
+                return;
+            }
+
             if (action == "start_session")
             {
                 StartSession(request);

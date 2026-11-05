@@ -24,7 +24,8 @@ namespace VillaDelChef.EditorTools
             "Assets/_Projet/Scenes/01_MainMenu.unity",
             "Assets/_Projet/Scenes/02_Restaurant.unity",
             "Assets/_Projet/Scenes/02_Restaurant_Plaza.unity",
-            "Assets/_Projet/Scenes/03_Prologue.unity"
+            "Assets/_Projet/Scenes/03_Prologue.unity",
+            "Assets/_Projet/Scenes/04_ShopInterior.unity"
         };
 
         private const string ReleaseOutputDirectory = "Builds/Windows/VillaDelChef_Release";

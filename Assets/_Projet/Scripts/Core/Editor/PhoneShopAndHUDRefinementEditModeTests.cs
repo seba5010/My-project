@@ -251,6 +251,45 @@ namespace VillaDelChef.EditorTests
             Assert.AreEqual(1520, totalParcel);
         }
 
+        [Test]
+        public void V8IdentityResolver_ResolvesAccentsAndPortraitsForRealNPCs()
+        {
+            // Verify accent and space normalization
+            Assert.AreEqual("sofia", VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId("Sofía"));
+            Assert.AreEqual("diego_serena", VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId("Diego Serena"));
+            Assert.AreEqual("tomas", VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId("Tomás"));
+            Assert.AreEqual("elena", VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId("Elena"));
+            Assert.AreEqual("lucas", VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId("Lucas"));
+
+            // Verify all real NPCs resolve to non-null portraits
+            string[] realNpcs = { "Sofía", "Diego Serena", "Elena", "Lucas", "Bruno", "Amelia", "Marina", "Tomás" };
+            foreach (string npcName in realNpcs)
+            {
+                Sprite portrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(npcName);
+                Assert.IsNotNull(portrait, $"Portrait for real NPC '{npcName}' must not be null.");
+            }
+        }
+
+        [Test]
+        public void PhoneChatAvatars_ResolveCorrectlyAndNoPlaceholderSmileys()
+        {
+            var phoneGo = new GameObject("PhoneUI_Test");
+            phoneGo.transform.SetParent(testRoot.transform);
+            var phone = phoneGo.AddComponent<PhoneUIController>();
+
+            var getAvatarMethod = typeof(PhoneUIController).GetMethod("GetContactAvatar",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(getAvatarMethod, "GetContactAvatar method must exist.");
+
+            string[] contacts = { "Sofía", "Diego Serena", "Elena", "Lucas", "Bruno", "Amelia", "Marina", "Tomás" };
+            foreach (string contact in contacts)
+            {
+                Sprite avatar = (Sprite)getAvatarMethod.Invoke(phone, new object[] { contact });
+                Assert.IsNotNull(avatar, $"Avatar for '{contact}' must not be null.");
+                Assert.IsTrue(avatar.rect.width >= 64, $"Avatar for '{contact}' should be high quality, not 16x16 placeholder.");
+            }
+        }
+
         private Button CreateTestButton(string name, Transform parent)
         {
             var go = new GameObject(name);

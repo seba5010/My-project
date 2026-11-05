@@ -11,10 +11,29 @@ namespace VillaDelChef.Save
     public class SaveManager : MonoBehaviour
     {
         private static SaveManager _instance;
+        private static bool _applicationQuitting;
+
+        /// <summary>
+        /// Acceso de solo lectura que no crea un SaveManager si todavía no existe.
+        /// Útil desde rutinas de limpieza como OnDisable/OnDestroy.
+        /// </summary>
+        public static SaveManager ExistingInstance => _applicationQuitting ? null : _instance;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            _instance = null;
+            _applicationQuitting = false;
+        }
+
         public static SaveManager Instance
         {
             get
             {
+                // Unity puede ejecutar OnDisable/OnDestroy después de OnApplicationQuit.
+                // En ese punto no debemos recrear el manager que acaba de cerrarse.
+                if (_applicationQuitting) return null;
+
                 if (_instance == null)
                 {
 #if UNITY_2023_1_OR_NEWER
@@ -88,9 +107,22 @@ namespace VillaDelChef.Save
 
         private static string ResolveSaveFilePath()
         {
-            return string.IsNullOrEmpty(saveFilePathOverride)
-                ? Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME)
-                : saveFilePathOverride;
+            if (!string.IsNullOrEmpty(saveFilePathOverride))
+            {
+                return saveFilePathOverride;
+            }
+
+            if (Application.isBatchMode)
+            {
+                string batchDir = Path.Combine(Application.temporaryCachePath, "BatchmodeIsolation");
+                if (!Directory.Exists(batchDir))
+                {
+                    try { Directory.CreateDirectory(batchDir); } catch { }
+                }
+                return Path.Combine(batchDir, SAVE_FILE_NAME);
+            }
+
+            return Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
         }
 
         public static bool HasSaveFile()
@@ -101,6 +133,7 @@ namespace VillaDelChef.Save
 
         private void Awake()
         {
+            Debug.Log("[SaveManager][Trace] Awake begin");
             if (_instance == null)
             {
                 // F01: Si este componente está adjunto a un GameObject compartido con otros managers o con un transform.parent,
@@ -131,6 +164,7 @@ namespace VillaDelChef.Save
                 _instance = this;
                 DontDestroyOnLoad(gameObject);
                 saveFilePath = ResolveSaveFilePath();
+                    Debug.Log("[SaveManager][Trace] Awake loading save");
                 LoadOrCreateData();
             }
             else if (_instance != this)
@@ -256,6 +290,7 @@ namespace VillaDelChef.Save
         private long kitchenPauseTimestamp;
         private void OnApplicationPause(bool pauseStatus)
         {
+            if (Application.isBatchMode) return;
             if (pauseStatus)
             {
                 kitchenPauseTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -272,6 +307,8 @@ namespace VillaDelChef.Save
 
         private void OnApplicationQuit()
         {
+            _applicationQuitting = true;
+            if (Application.isBatchMode) return;
             SaveGame();
         }
 
@@ -283,8 +320,10 @@ namespace VillaDelChef.Save
             {
                 try
                 {
+                    Debug.Log("[SaveManager][Trace] before JSON read");
                     string json = File.ReadAllText(saveFilePath);
                     currentSaveData = JsonUtility.FromJson<SaveData>(json);
+                    Debug.Log("[SaveManager][Trace] after JSON deserialize");
                     
                     // Calculate offline time
                     long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -295,6 +334,7 @@ namespace VillaDelChef.Save
                     MigrateSaveIfNeeded(currentSaveData);
                     if (MigrateChileanEconomyIfNeeded(currentSaveData)) MarkDirty();
                     ApplySessionLoadPolicy(currentSaveData);
+                    Debug.Log("[SaveManager][Trace] before load listeners: " + (OnLoadGame?.GetInvocationList().Length ?? 0));
 
                     // Disparar evento OnLoadGame para que otros sistemas hidraten su estado
                     NotifyLoadGame(currentSaveData);

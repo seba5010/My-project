@@ -391,3 +391,18 @@ Leyenda:
 - [ ] Modos cooperativo, visitas de restaurantes, Chef VS Chef (competencia normalizada de 3 min) e intercambio de recetas.
 
 
+
+---
+
+## Corte 2026-11-05 — Consolidación Release 1.0 (Fase 0 y Fase 1 Certificadas)
+
+> **Autoridad de registro:** Dirección Técnica y QA (Antigravity).  
+> **Evidencia:** Reports/EditModeTestResults.xml, Reports/RealHundredServicesReport.json, Builds/Windows/VillaDelChef_Release/VillaDelChef.exe.
+
+### Evidencia empírica observada:
+- **Compilación C#**: 0 errores y 0 advertencias en Assembly-CSharp.csproj y Assembly-CSharp-Editor.csproj.
+- **Suite EditMode**: 640/643 pruebas aprobadas (0 falladas, 3 skipped por hardware de audio en batchmode).
+- **Core Jugable (100 Servicios)**: 100/100 ciclos continuos aprobados (0 cobros dobles, 0 reservas huérfanas, 0 fugas de mesas).
+- **Persistencia**: Aislamiento batchmode certificado en SaveManager.cs. Cero sobreescritura de partidas reales del usuario.
+- **Milagros**: Implementados MiracleManager.cs, MiracleSO.cs y auras de personajes; pruebas focales 13/13 PASS.
+- **Empaquetado**: Windows Standalone Release 1.0 generado exitosamente con las 6 escenas canónicas habilitadas.

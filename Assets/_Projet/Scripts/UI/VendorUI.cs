@@ -159,6 +159,17 @@ namespace VillaDelChef.UI
             }
 
             // 2. Portrait top-left
+            if (npcPortraitImage == null)
+            {
+                Transform pTr = root.Find("NpcPortrait") ?? root.Find("Portrait");
+                if (pTr != null) npcPortraitImage = pTr.GetComponent<Image>();
+            }
+            if (npcPortraitImage == null)
+            {
+                GameObject pObj = new GameObject("NpcPortrait", typeof(RectTransform), typeof(Image));
+                pObj.transform.SetParent(root, false);
+                npcPortraitImage = pObj.GetComponent<Image>();
+            }
             if (npcPortraitImage != null)
             {
                 RectTransform vpRT = npcPortraitImage.rectTransform;
@@ -170,48 +181,96 @@ namespace VillaDelChef.UI
             }
 
             // 3. Name & Role (beside portrait)
+            if (npcNameText == null)
+            {
+                Transform nTr = root.Find("NpcName") ?? root.Find("NameText");
+                if (nTr != null) npcNameText = nTr.GetComponent<Text>();
+            }
+            if (npcNameText == null)
+            {
+                GameObject nObj = new GameObject("NpcName", typeof(RectTransform), typeof(Text));
+                nObj.transform.SetParent(root, false);
+                npcNameText = nObj.GetComponent<Text>();
+                UIFontHelper.ApplyCozyStyle(npcNameText, 20, new Color(1f, 0.95f, 0.8f), true);
+            }
             if (npcNameText != null)
             {
                 RectTransform nRT = npcNameText.rectTransform;
                 nRT.anchorMin = new Vector2(0f, 1f);
                 nRT.anchorMax = new Vector2(0f, 1f);
                 nRT.pivot = new Vector2(0f, 1f);
-                nRT.anchoredPosition = new Vector2(105f, -20f);
-                nRT.sizeDelta = new Vector2(260f, 32f);
+                nRT.anchoredPosition = new Vector2(105f, -18f);
+                nRT.sizeDelta = new Vector2(260f, 30f);
                 npcNameText.alignment = TextAnchor.MiddleLeft;
             }
 
+            if (npcRoleText == null)
+            {
+                Transform rTr = root.Find("NpcRole") ?? root.Find("RoleText");
+                if (rTr != null) npcRoleText = rTr.GetComponent<Text>();
+            }
+            if (npcRoleText == null)
+            {
+                GameObject rObj = new GameObject("NpcRole", typeof(RectTransform), typeof(Text));
+                rObj.transform.SetParent(root, false);
+                npcRoleText = rObj.GetComponent<Text>();
+                UIFontHelper.ApplyCozyStyle(npcRoleText, 14, new Color(0.85f, 0.85f, 0.9f), false);
+            }
             if (npcRoleText != null)
             {
                 RectTransform rRT = npcRoleText.rectTransform;
                 rRT.anchorMin = new Vector2(0f, 1f);
                 rRT.anchorMax = new Vector2(0f, 1f);
                 rRT.pivot = new Vector2(0f, 1f);
-                rRT.anchoredPosition = new Vector2(105f, -52f);
-                rRT.sizeDelta = new Vector2(260f, 24f);
+                rRT.anchoredPosition = new Vector2(105f, -48f);
+                rRT.sizeDelta = new Vector2(260f, 22f);
                 npcRoleText.alignment = TextAnchor.MiddleLeft;
             }
 
             // 4. Dialogue & Timer (middle header)
+            if (dialogueText == null)
+            {
+                Transform dTr = root.Find("DialogueText") ?? root.Find("GreetingText");
+                if (dTr != null) dialogueText = dTr.GetComponent<Text>();
+            }
+            if (dialogueText == null)
+            {
+                GameObject dObj = new GameObject("DialogueText", typeof(RectTransform), typeof(Text));
+                dObj.transform.SetParent(root, false);
+                dialogueText = dObj.GetComponent<Text>();
+                UIFontHelper.ApplyCozyStyle(dialogueText, 13, new Color(0.92f, 0.90f, 0.82f), false);
+            }
             if (dialogueText != null)
             {
                 RectTransform dRT = dialogueText.rectTransform;
                 dRT.anchorMin = new Vector2(0f, 1f);
                 dRT.anchorMax = new Vector2(0f, 1f);
                 dRT.pivot = new Vector2(0f, 1f);
-                dRT.anchoredPosition = new Vector2(380f, -20f);
+                dRT.anchoredPosition = new Vector2(380f, -18f);
                 dRT.sizeDelta = new Vector2(390f, 32f);
                 dialogueText.alignment = TextAnchor.MiddleLeft;
             }
 
+            if (restockTimerText == null)
+            {
+                Transform tTr = root.Find("RestockTimerText") ?? root.Find("TimerText");
+                if (tTr != null) restockTimerText = tTr.GetComponent<Text>();
+            }
+            if (restockTimerText == null)
+            {
+                GameObject tObj = new GameObject("RestockTimerText", typeof(RectTransform), typeof(Text));
+                tObj.transform.SetParent(root, false);
+                restockTimerText = tObj.GetComponent<Text>();
+                UIFontHelper.ApplyCozyStyle(restockTimerText, 12, new Color(0.95f, 0.80f, 0.40f), true);
+            }
             if (restockTimerText != null)
             {
                 RectTransform tRT = restockTimerText.rectTransform;
                 tRT.anchorMin = new Vector2(0f, 1f);
                 tRT.anchorMax = new Vector2(0f, 1f);
                 tRT.pivot = new Vector2(0f, 1f);
-                tRT.anchoredPosition = new Vector2(380f, -52f);
-                tRT.sizeDelta = new Vector2(390f, 24f);
+                tRT.anchoredPosition = new Vector2(380f, -48f);
+                tRT.sizeDelta = new Vector2(390f, 22f);
                 restockTimerText.alignment = TextAnchor.MiddleLeft;
             }
 
@@ -243,20 +302,61 @@ namespace VillaDelChef.UI
 
             // 5. Scroll View below header (con máscara y margen para no solapar texto)
             Transform scrollTr = root.Find("VendorScroll");
-            if (scrollTr != null)
+            if (scrollTr == null)
             {
-                RectTransform sRT = scrollTr.GetComponent<RectTransform>();
-                if (sRT != null)
+                GameObject sObj = new GameObject("VendorScroll", typeof(RectTransform), typeof(Image), typeof(ScrollRect), typeof(RectMask2D));
+                sObj.transform.SetParent(root, false);
+                scrollTr = sObj.transform;
+                Image sImg = sObj.GetComponent<Image>();
+                sImg.color = new Color(0.08f, 0.06f, 0.05f, 0.45f);
+            }
+
+            RectTransform sRT = scrollTr.GetComponent<RectTransform>();
+            if (sRT != null)
+            {
+                sRT.anchorMin = new Vector2(0.03f, 0.03f);
+                sRT.anchorMax = new Vector2(0.97f, 0.77f);
+                sRT.offsetMin = Vector2.zero;
+                sRT.offsetMax = Vector2.zero;
+            }
+
+            ScrollRect scrollRect = scrollTr.GetComponent<ScrollRect>();
+            if (scrollRect != null)
+            {
+                scrollRect.horizontal = false;
+                scrollRect.vertical = true;
+                scrollRect.movementType = ScrollRect.MovementType.Elastic;
+            }
+
+            if (itemsContainer == null)
+            {
+                Transform contentTr = scrollTr.Find("Content");
+                if (contentTr == null)
                 {
-                    sRT.anchorMin = new Vector2(0.04f, 0.04f);
-                    sRT.anchorMax = new Vector2(0.96f, 0.77f);
-                    sRT.offsetMin = Vector2.zero;
-                    sRT.offsetMax = Vector2.zero;
+                    GameObject cObj = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+                    cObj.transform.SetParent(scrollTr, false);
+                    contentTr = cObj.transform;
+
+                    VerticalLayoutGroup vlg = cObj.GetComponent<VerticalLayoutGroup>();
+                    vlg.childControlWidth = true;
+                    vlg.childControlHeight = false;
+                    vlg.childForceExpandWidth = true;
+                    vlg.childForceExpandHeight = false;
+                    vlg.spacing = 8f;
+                    vlg.padding = new RectOffset(8, 8, 8, 8);
+
+                    ContentSizeFitter csf = cObj.GetComponent<ContentSizeFitter>();
+                    csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                    csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+
+                    RectTransform cRT = cObj.GetComponent<RectTransform>();
+                    cRT.anchorMin = new Vector2(0f, 1f);
+                    cRT.anchorMax = new Vector2(1f, 1f);
+                    cRT.pivot = new Vector2(0.5f, 1f);
+                    cRT.sizeDelta = new Vector2(0f, 0f);
                 }
-                if (scrollTr.GetComponent<RectMask2D>() == null && scrollTr.GetComponent<Mask>() == null)
-                {
-                    scrollTr.gameObject.AddComponent<RectMask2D>();
-                }
+                itemsContainer = contentTr;
+                if (scrollRect != null) scrollRect.content = itemsContainer as RectTransform;
             }
         }
 

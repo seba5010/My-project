@@ -14,7 +14,8 @@ namespace VillaDelChef.URBAN
         public static VicunaCityWorldManager Instance { get; private set; }
 
         [Header("City Configuration")]
-        public bool buildOnStart = true;
+        [Tooltip("Fallback legacy. En produccion la ciudad debe quedar horneada y visible en Edit Mode.")]
+        public bool buildOnStart = false;
         public Vector2Int plazaCenterGrid = new Vector2Int(42, 14);
         public Vector2Int plazaSize = new Vector2Int(28, 28);
         [Min(0.01f)] public float gridUnit = 1f;
@@ -67,8 +68,41 @@ namespace VillaDelChef.URBAN
 
             if (Application.isPlaying && buildOnStart)
             {
-                BuildOrRebuildCity(false);
+                if (HasBakedWorldContent())
+                {
+                    Debug.LogWarning(
+                        "[VicunaCityWorldManager] Se omitio la reconstruccion runtime porque la escena ya contiene " +
+                        "urbanismo horneado. Las posiciones visibles en el Editor se conservaran.", this);
+                }
+                else
+                {
+                    BuildOrRebuildCity(false);
+                }
             }
+        }
+
+        /// <summary>
+        /// Indica si la escena ya contiene una representacion urbana editable. Impide que
+        /// Play Mode reemplace edificios acomodados manualmente en el Editor.
+        /// </summary>
+        public bool HasBakedWorldContent()
+        {
+            Transform[] authoredRoots =
+            {
+                streetsRoot,
+                plazaRoot,
+                buildingsRoot,
+                vegetationRoot,
+                streetFurnitureRoot
+            };
+
+            foreach (Transform root in authoredRoots)
+            {
+                if (root != null && root.childCount > 0)
+                    return true;
+            }
+
+            return false;
         }
 
         /// <summary>

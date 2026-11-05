@@ -6,6 +6,7 @@ using VillaDelChef.Phone;
 
 namespace VillaDelChef.Phone.MusicProviders
 {
+#pragma warning disable CS0649
     [Serializable]
     internal sealed class AudiusSearchResponse { public AudiusSearchTrack[] data; }
 
@@ -22,6 +23,7 @@ namespace VillaDelChef.Phone.MusicProviders
 
     [Serializable]
     internal sealed class AudiusArtist { public string name; }
+#pragma warning restore CS0649
 
     public sealed class AudiusProvider : IMusicProvider
     {

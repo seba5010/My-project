@@ -30,6 +30,10 @@ namespace VillaDelChef.Tests
             yield return new EnterPlayMode();
             yield return null;
 
+            // Redirigir el save a un archivo temporal para blindar los datos del usuario real
+            VillaDelChef.Save.SaveManager.SetSaveFilePathForTests(
+                System.IO.Path.Combine(Application.temporaryCachePath, "radio_qa_save.json"));
+
             // La carga de la escena de arranque puede destruir objetos creados en la
             // escena activa y cortar la corrutina remota. El host de QA se conserva
             // con DontDestroyOnLoad; si ya hay un manager activo, se reutiliza.
@@ -42,7 +46,10 @@ namespace VillaDelChef.Tests
             {
                 host = new GameObject("RadioElquiTimelineFunctionalQA");
                 UnityEngine.Object.DontDestroyOnLoad(host);
-                host.AddComponent<AudioListener>();
+                if (UnityEngine.Object.FindAnyObjectByType<AudioListener>() == null)
+                {
+                    host.AddComponent<AudioListener>();
+                }
                 radio = host.AddComponent<CustomRadioManager>();
                 createdHost = true;
             }
@@ -53,6 +60,7 @@ namespace VillaDelChef.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            VillaDelChef.Save.SaveManager.ClearSaveFilePathForTests();
             if (radio != null) radio.StopRadio();
             if (createdHost && host != null) UnityEngine.Object.Destroy(host);
             host = null;

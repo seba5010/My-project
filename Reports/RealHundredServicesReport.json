@@ -1,12 +1,12 @@
 {
-    "executedAt": "2026-10-28 19:51:04",
+    "executedAt": "2026-11-05 03:47:40",
     "unityVersion": "6000.6.2f1",
     "targetServices": 100,
     "completedServices": 100,
     "duplicatePaymentErrors": 0,
     "orphanReservationsErrors": 0,
     "totalCoinsEarned": 44975,
-    "totalDurationSeconds": 0.22110557556152344,
+    "totalDurationSeconds": 0.2077178955078125,
     "overallPassed": true,
     "services": [
         {
@@ -18,7 +18,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.04898262023925781,
+            "durationSeconds": 0.040935516357421875,
             "status": "PASS"
         },
         {
@@ -30,7 +30,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.001422882080078125,
+            "durationSeconds": 0.0014362335205078125,
             "status": "PASS"
         },
         {
@@ -42,7 +42,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0011920928955078125,
+            "durationSeconds": 0.001331329345703125,
             "status": "PASS"
         },
         {
@@ -54,7 +54,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000896453857421875,
+            "durationSeconds": 0.0009250640869140625,
             "status": "PASS"
         },
         {
@@ -66,7 +66,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008563995361328125,
+            "durationSeconds": 0.0008716583251953125,
             "status": "PASS"
         },
         {
@@ -78,7 +78,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000835418701171875,
+            "durationSeconds": 0.0008487701416015625,
             "status": "PASS"
         },
         {
@@ -90,7 +90,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000827789306640625,
+            "durationSeconds": 0.0008602142333984375,
             "status": "PASS"
         },
         {
@@ -102,7 +102,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008068084716796875,
+            "durationSeconds": 0.00087738037109375,
             "status": "PASS"
         },
         {
@@ -114,7 +114,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00090789794921875,
+            "durationSeconds": 0.0008716583251953125,
             "status": "PASS"
         },
         {
@@ -126,7 +126,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00087738037109375,
+            "durationSeconds": 0.0008563995361328125,
             "status": "PASS"
         },
         {
@@ -138,7 +138,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00182342529296875,
+            "durationSeconds": 0.0019817352294921875,
             "status": "PASS"
         },
         {
@@ -150,7 +150,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0014495849609375,
+            "durationSeconds": 0.001140594482421875,
             "status": "PASS"
         },
         {
@@ -162,7 +162,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000888824462890625,
+            "durationSeconds": 0.0008831024169921875,
             "status": "PASS"
         },
         {
@@ -174,7 +174,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008392333984375,
+            "durationSeconds": 0.0008335113525390625,
             "status": "PASS"
         },
         {
@@ -186,7 +186,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000823974609375,
+            "durationSeconds": 0.000946044921875,
             "status": "PASS"
         },
         {
@@ -198,7 +198,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00081634521484375,
+            "durationSeconds": 0.000804901123046875,
             "status": "PASS"
         },
         {
@@ -210,7 +210,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000827789306640625,
+            "durationSeconds": 0.00087738037109375,
             "status": "PASS"
         },
         {
@@ -234,7 +234,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0040454864501953125,
+            "durationSeconds": 0.0007877349853515625,
             "status": "PASS"
         },
         {
@@ -246,7 +246,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00154876708984375,
+            "durationSeconds": 0.0008144378662109375,
             "status": "PASS"
         },
         {
@@ -258,7 +258,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0011196136474609375,
+            "durationSeconds": 0.0015964508056640625,
             "status": "PASS"
         },
         {
@@ -270,7 +270,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000896453857421875,
+            "durationSeconds": 0.0013484954833984375,
             "status": "PASS"
         },
         {
@@ -282,7 +282,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0017719268798828125,
+            "durationSeconds": 0.0012531280517578125,
             "status": "PASS"
         },
         {
@@ -294,7 +294,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0023365020751953125,
+            "durationSeconds": 0.0008716583251953125,
             "status": "PASS"
         },
         {
@@ -306,7 +306,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0020236968994140625,
+            "durationSeconds": 0.000812530517578125,
             "status": "PASS"
         },
         {
@@ -318,7 +318,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0018482208251953125,
+            "durationSeconds": 0.0039844512939453125,
             "status": "PASS"
         },
         {
@@ -330,7 +330,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.008707046508789063,
+            "durationSeconds": 0.0011272430419921875,
             "status": "PASS"
         },
         {
@@ -342,7 +342,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0011749267578125,
+            "durationSeconds": 0.0009002685546875,
             "status": "PASS"
         },
         {
@@ -354,7 +354,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008563995361328125,
+            "durationSeconds": 0.0008258819580078125,
             "status": "PASS"
         },
         {
@@ -366,7 +366,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008144378662109375,
+            "durationSeconds": 0.0017414093017578125,
             "status": "PASS"
         },
         {
@@ -378,7 +378,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009975433349609375,
+            "durationSeconds": 0.0024166107177734375,
             "status": "PASS"
         },
         {
@@ -390,7 +390,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008411407470703125,
+            "durationSeconds": 0.0023097991943359375,
             "status": "PASS"
         },
         {
@@ -402,7 +402,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0019779205322265625,
+            "durationSeconds": 0.0096893310546875,
             "status": "PASS"
         },
         {
@@ -414,7 +414,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.001262664794921875,
+            "durationSeconds": 0.0013027191162109375,
             "status": "PASS"
         },
         {
@@ -426,7 +426,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0010547637939453125,
+            "durationSeconds": 0.0012378692626953125,
             "status": "PASS"
         },
         {
@@ -438,7 +438,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000896453857421875,
+            "durationSeconds": 0.0009307861328125,
             "status": "PASS"
         },
         {
@@ -450,7 +450,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00080108642578125,
+            "durationSeconds": 0.000888824462890625,
             "status": "PASS"
         },
         {
@@ -462,7 +462,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007953643798828125,
+            "durationSeconds": 0.0008392333984375,
             "status": "PASS"
         },
         {
@@ -474,7 +474,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000797271728515625,
+            "durationSeconds": 0.0008220672607421875,
             "status": "PASS"
         },
         {
@@ -486,7 +486,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007877349853515625,
+            "durationSeconds": 0.0008182525634765625,
             "status": "PASS"
         },
         {
@@ -498,7 +498,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.001003265380859375,
+            "durationSeconds": 0.0010128021240234375,
             "status": "PASS"
         },
         {
@@ -510,7 +510,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008449554443359375,
+            "durationSeconds": 0.0008754730224609375,
             "status": "PASS"
         },
         {
@@ -522,7 +522,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00078582763671875,
+            "durationSeconds": 0.0008144378662109375,
             "status": "PASS"
         },
         {
@@ -534,7 +534,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007801055908203125,
+            "durationSeconds": 0.00079345703125,
             "status": "PASS"
         },
         {
@@ -546,7 +546,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000774383544921875,
+            "durationSeconds": 0.00078582763671875,
             "status": "PASS"
         },
         {
@@ -558,7 +558,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007839202880859375,
+            "durationSeconds": 0.0008029937744140625,
             "status": "PASS"
         },
         {
@@ -570,7 +570,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007915496826171875,
+            "durationSeconds": 0.00080108642578125,
             "status": "PASS"
         },
         {
@@ -582,7 +582,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007801055908203125,
+            "durationSeconds": 0.00079345703125,
             "status": "PASS"
         },
         {
@@ -594,7 +594,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009918212890625,
+            "durationSeconds": 0.0007781982421875,
             "status": "PASS"
         },
         {
@@ -606,7 +606,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000988006591796875,
+            "durationSeconds": 0.000820159912109375,
             "status": "PASS"
         },
         {
@@ -618,7 +618,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0011615753173828125,
+            "durationSeconds": 0.00115966796875,
             "status": "PASS"
         },
         {
@@ -630,7 +630,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009937286376953125,
+            "durationSeconds": 0.000888824462890625,
             "status": "PASS"
         },
         {
@@ -642,7 +642,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009365081787109375,
+            "durationSeconds": 0.0008068084716796875,
             "status": "PASS"
         },
         {
@@ -654,7 +654,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000934600830078125,
+            "durationSeconds": 0.0007915496826171875,
             "status": "PASS"
         },
         {
@@ -666,7 +666,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008335113525390625,
+            "durationSeconds": 0.0007991790771484375,
             "status": "PASS"
         },
         {
@@ -678,7 +678,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008144378662109375,
+            "durationSeconds": 0.00080108642578125,
             "status": "PASS"
         },
         {
@@ -690,7 +690,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00078582763671875,
+            "durationSeconds": 0.0013294219970703125,
             "status": "PASS"
         },
         {
@@ -702,7 +702,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007953643798828125,
+            "durationSeconds": 0.00115966796875,
             "status": "PASS"
         },
         {
@@ -714,7 +714,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000804901123046875,
+            "durationSeconds": 0.0009860992431640625,
             "status": "PASS"
         },
         {
@@ -726,7 +726,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000782012939453125,
+            "durationSeconds": 0.00081634521484375,
             "status": "PASS"
         },
         {
@@ -738,7 +738,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0010623931884765625,
+            "durationSeconds": 0.001033782958984375,
             "status": "PASS"
         },
         {
@@ -750,7 +750,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008258819580078125,
+            "durationSeconds": 0.000843048095703125,
             "status": "PASS"
         },
         {
@@ -762,7 +762,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00086212158203125,
+            "durationSeconds": 0.000774383544921875,
             "status": "PASS"
         },
         {
@@ -774,7 +774,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008487701416015625,
+            "durationSeconds": 0.00077056884765625,
             "status": "PASS"
         },
         {
@@ -786,7 +786,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00078582763671875,
+            "durationSeconds": 0.0008220672607421875,
             "status": "PASS"
         },
         {
@@ -798,7 +798,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009403228759765625,
+            "durationSeconds": 0.0008487701416015625,
             "status": "PASS"
         },
         {
@@ -810,7 +810,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0010662078857421875,
+            "durationSeconds": 0.0010929107666015625,
             "status": "PASS"
         },
         {
@@ -822,7 +822,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0012226104736328125,
+            "durationSeconds": 0.0008068084716796875,
             "status": "PASS"
         },
         {
@@ -834,7 +834,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00103759765625,
+            "durationSeconds": 0.0007686614990234375,
             "status": "PASS"
         },
         {
@@ -846,7 +846,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000843048095703125,
+            "durationSeconds": 0.000762939453125,
             "status": "PASS"
         },
         {
@@ -858,7 +858,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.001476287841796875,
+            "durationSeconds": 0.001270294189453125,
             "status": "PASS"
         },
         {
@@ -870,7 +870,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009326934814453125,
+            "durationSeconds": 0.0009250640869140625,
             "status": "PASS"
         },
         {
@@ -882,7 +882,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008525848388671875,
+            "durationSeconds": 0.000843048095703125,
             "status": "PASS"
         },
         {
@@ -894,7 +894,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009708404541015625,
+            "durationSeconds": 0.0007915496826171875,
             "status": "PASS"
         },
         {
@@ -906,7 +906,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009441375732421875,
+            "durationSeconds": 0.0008068084716796875,
             "status": "PASS"
         },
         {
@@ -918,7 +918,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00083160400390625,
+            "durationSeconds": 0.00165557861328125,
             "status": "PASS"
         },
         {
@@ -930,7 +930,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008296966552734375,
+            "durationSeconds": 0.001308441162109375,
             "status": "PASS"
         },
         {
@@ -942,7 +942,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0007801055908203125,
+            "durationSeconds": 0.0010318756103515625,
             "status": "PASS"
         },
         {
@@ -954,7 +954,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000782012939453125,
+            "durationSeconds": 0.0009250640869140625,
             "status": "PASS"
         },
         {
@@ -966,7 +966,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000782012939453125,
+            "durationSeconds": 0.000888824462890625,
             "status": "PASS"
         },
         {
@@ -978,7 +978,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00116729736328125,
+            "durationSeconds": 0.001026153564453125,
             "status": "PASS"
         },
         {
@@ -990,7 +990,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008831024169921875,
+            "durationSeconds": 0.0008373260498046875,
             "status": "PASS"
         },
         {
@@ -1002,7 +1002,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00091552734375,
+            "durationSeconds": 0.0007953643798828125,
             "status": "PASS"
         },
         {
@@ -1014,7 +1014,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000926971435546875,
+            "durationSeconds": 0.000804901123046875,
             "status": "PASS"
         },
         {
@@ -1026,7 +1026,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008640289306640625,
+            "durationSeconds": 0.0007953643798828125,
             "status": "PASS"
         },
         {
@@ -1038,7 +1038,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008220672607421875,
+            "durationSeconds": 0.0008144378662109375,
             "status": "PASS"
         },
         {
@@ -1050,7 +1050,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008144378662109375,
+            "durationSeconds": 0.000797271728515625,
             "status": "PASS"
         },
         {
@@ -1062,7 +1062,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.001117706298828125,
+            "durationSeconds": 0.0009021759033203125,
             "status": "PASS"
         },
         {
@@ -1074,7 +1074,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000896453857421875,
+            "durationSeconds": 0.0008792877197265625,
             "status": "PASS"
         },
         {
@@ -1086,7 +1086,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008525848388671875,
+            "durationSeconds": 0.0007839202880859375,
             "status": "PASS"
         },
         {
@@ -1098,7 +1098,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009975433349609375,
+            "durationSeconds": 0.0011196136474609375,
             "status": "PASS"
         },
         {
@@ -1110,7 +1110,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0009899139404296875,
+            "durationSeconds": 0.000873565673828125,
             "status": "PASS"
         },
         {
@@ -1122,7 +1122,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000885009765625,
+            "durationSeconds": 0.0010471343994140625,
             "status": "PASS"
         },
         {
@@ -1134,7 +1134,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000835418701171875,
+            "durationSeconds": 0.00090789794921875,
             "status": "PASS"
         },
         {
@@ -1146,7 +1146,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.00084686279296875,
+            "durationSeconds": 0.000835418701171875,
             "status": "PASS"
         },
         {
@@ -1158,7 +1158,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008087158203125,
+            "durationSeconds": 0.000789642333984375,
             "status": "PASS"
         },
         {
@@ -1170,7 +1170,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000827789306640625,
+            "durationSeconds": 0.000804901123046875,
             "status": "PASS"
         },
         {
@@ -1182,7 +1182,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.000774383544921875,
+            "durationSeconds": 0.0009860992431640625,
             "status": "PASS"
         },
         {
@@ -1194,7 +1194,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.0008029937744140625,
+            "durationSeconds": 0.0009174346923828125,
             "status": "PASS"
         },
         {
@@ -1206,7 +1206,7 @@
             "deliverySuccess": true,
             "singlePaymentVerified": true,
             "tableCleaned": true,
-            "durationSeconds": 0.001155853271484375,
+            "durationSeconds": 0.000896453857421875,
             "status": "PASS"
         }
     ],

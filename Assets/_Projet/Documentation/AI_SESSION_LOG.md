@@ -6457,3 +6457,135 @@ Fuente: `Assets/_Drop/VillaChef_Menus_Externos_Descarga.zip`; 399 entradas anali
 - No se tocaron sprites gastronómicos, personajes, mundo ni escenas.
 - No se hizo commit ni push; queda pendiente la autorización visual humana exigida por `AGENTS.md`.
 - La compilación, QA focal y capturas posteriores a la integración se registrarán en una entrada de cierre separada.
+
+### VDC-BAKE-EDITMODE-20261028 | OPENCODE | COMPLETADO | 2026-10-28T22:25:00-03:00
+Objetivo: hornear en las escenas el contenido que antes solo existia al iniciar Play Mode, para poder revisarlo y editarlo a mano en Unity Edit Mode sin perder gameplay, arte ni animaciones.
+
+Alcance y cambios:
+- Exteriores: `RestaurantSceneStorefrontUnifierEditor` consolida los 7 puestos en GameObjects editables con los nombres canonicos `Tienda_*`, conserva los 7 `VendorBuilding`, restaura la fachada especifica `Resources/Exterior/store_*` (con respaldo en `Art/Exterior/Stores/store_*`), fija `BoxCollider2D` solido de `size (4,5)`, `offset (0,2.5)` y persiste a Chef Matias en `Assets/_Projet/Resources/NPC/npc_chef_matias.asset`.
+- Interiores: `ShopInteriorBakeEditor` hornea los 7 interiores en `04_ShopInterior`, separados 30 unidades, con raices `SHOP_ROOM_shop_*` y marcadores `BakedShopRoom`; `ShopInteriorController` activa solo la tienda seleccionada en runtime y conserva la reconstruccion procedural como fallback.
+- Seguridad de edicion: rehornear los interiores desde el menu ahora pide confirmacion antes de borrar ediciones manuales; el horneado automatico registra una advertencia.
+- Vista previa: nuevo menu `Tools/Villa del Chef/Urbanismo/Abrir los 7 Interiores Horneados` y `Volver a 02_Restaurant`, que selecciona y encuadra las 7 habitaciones.
+- QA: `StorefrontBakeFocalLauncher` y la accion `run_storefront_bake_qa` del puente local ejecutan las pruebas focales sin cerrar el Editor. La prueba de fachadas ahora tolera que `02_Restaurant` ya este abierta.
+
+Resultados verificados:
+- `02_Restaurant.unity`: 7 `Tienda_*` canonicas, 7 `VendorBuilding`, `NPC_Chef_Matias`, `Stall_Backdrop` y sin `Puesto_*` residuales. Las 7 fachadas estan en Y = 21 con colision solida 4x5 y offset 2.5; las 7 usan su sprite especifico `store_*` (verificado contra GUID) y no el puesto generico `shop_market_stall`.
+- `04_ShopInterior.unity`: 7 raices `SHOP_ROOM_*`, 7 marcadores `BakedShopRoom`, 7 comerciantes `Merchant_*` y un `ShopInteriorController` con `preferBakedRooms = true`.
+- Inspeccion visual: las 7 habitaciones se ven lado a lado en el Scene View; captura en `C:\Users\seba5\AppData\Local\Temp\opencode\baked_shop_interiors_preview.png`.
+- Compilacion: `dotnet build .\Assembly-CSharp-Editor.csproj -t:Rebuild` termino con 0 errores (33 advertencias preexistentes).
+- QA focal: 7/7 PASS, 0 FAIL; evidencia en `Logs/storefront_bake_focal.txt` y `Library/VillaChefAuditMcp/responses/`.
+- Prueba incluida: `RestaurantScene_Storefronts_ArePositionedAtY21_WithFullSolidCollider`.
+
+Pendiente / no ejecutado:
+- No se hizo una partida Play Mode completa entrando y saliendo de cada tienda ni se probo la interaccion del comerciante en esta pasada; la logica de activacion fue revisada y la estructura de las 7 salas quedo verificada.
+- No se repitio la suite EditMode completa de 636 pruebas despues del horneado; la ultima corrida completa previa quedo en 636 tests, 633 PASS, 0 FAIL, 3 skipped. La QA focal posterior al horneado quedo 7/7.
+- No se hizo commit ni push. No se cerro ni reinicio el Editor; la escena activa se restauro a `02_Restaurant`.
+
+Archivos principales:
+- `Assets/_Projet/Scripts/NPC/BakedShopRoom.cs`
+- `Assets/_Projet/Scripts/NPC/ShopInteriorController.cs`
+- `Assets/_Projet/Scripts/Core/Editor/ShopInteriorBakeEditor.cs`
+- `Assets/_Projet/Scripts/Core/Editor/GeneratedBuildingsBakeEditor.cs`
+- `Assets/_Projet/Scripts/Core/Editor/RestaurantSceneStorefrontUnifierEditor.cs`
+- `Assets/_Projet/Scripts/Core/Editor/BakedShopRoomsPreviewEditor.cs`
+- `Assets/_Projet/Scripts/Core/Editor/StorefrontBakeFocalLauncher.cs`
+- `Assets/_Projet/Scripts/Core/Editor/StorefrontScheduleAndColliderEditModeTests.cs`
+- `Assets/_Projet/Scripts/Core/Editor/VillaChefAuditMcpBridge.cs`
+- `Assets/_Projet/Scenes/02_Restaurant.unity`
+- `Assets/_Projet/Scenes/04_ShopInterior.unity`
+
+### VDC-SHOP-INTERIORS-DOORS-20261029 | ANTIGRAVITY | COMPLETADO | 2026-10-29T01:05:00-03:00
+Objetivo: Construir y acondicionar los interiores temáticos de las tiendas de los NPCs en `04_ShopInterior.unity`, instalar puertas visibles e interactivas en las fachadas exteriores de `02_Restaurant.unity` con animación de apertura y transición fluida, y reparar la interacción con los comerciantes para que el jugador obtenga su catálogo de productos y datos de forma limpia sin menús gigantes ni pantallas vacías.
+
+Alcance y cambios implementados:
+1. **Puertas Visibles e Interactivas en Fachadas Exteriores (`02_Restaurant.unity`)**:
+   - Se incorporó en cada una de las fachadas comerciales un punto de acceso `Entrada_Tienda` equipado con `ShopDoorTrigger`, `BoxCollider2D` tipo trigger y dos visuales:
+     - `Puerta_Cerrada`: Sprite de puerta de madera rústica (`door_kitchen_rustic_closed.png`), activa por defecto en Modo Edición y en descanso.
+     - `Puerta_Abierta`: Sprite de puerta abierta (`door_kitchen_rustic_open.png`), animada suavemente al aproximarse o interactuar.
+   - Tanto caminar hacia el umbral de la puerta como hacer clic/tocar la puerta, la fachada o el NPC exterior (`NPCController.Interact()`) activa la apertura animada de la puerta y realiza la transición hacia `04_ShopInterior.unity` vía `ShopTransitionManager.EnterShop(...)`.
+   - Se configuró el punto de retorno (`returnOffset = (0, -1.6, 0)`) para que al salir el jugador aparezca en la calle justo frente a la tienda sin reactivar el trigger de entrada inmediatamente.
+
+2. **Interiores Temáticos Horneados (`04_ShopInterior.unity`)**:
+   - Se construyeron y acomodaron las 8 habitaciones comerciales completas (`BakedShopRoom`):
+     - `shop_marina` (Pescadería de Marina): Azulejos temáticos, mostrador con caja registradora y balanza, vitrina y estantes con mariscos y pescados (congrio, jaiba, camarón, salmón, caldillo de congrio, chupe de jaiba, sushi), fregadero doble de acero, mesa de preparación y lavanda.
+     - `shop_bruno` (Carnicería de Bruno): Cortes de carne noble (lomo de vacuno, vienesas, vacuno asado, pollo desmenuzado, tocino, jamón, salchichas), congelador industrial y mesón de carnicero.
+     - `shop_elena` (Verdulería de Elena): Cajas y estantes rebosantes de verduras frescas (tomates, choclos, paltas, cebollas, papas enteras, zapallos, frutillas, manzanas, sandías) y plantas decorativas.
+     - `shop_tomas` (Panadería y Molino de Tomás): Panes horneados (marraqueta, hallulla, pan blanco), harina con polvo, masa amasada, huevos fritos, empanadas de pino y queso, horno de leña/piedra y mesón de amasado.
+     - `shop_lucas` (Carpintería de Lucas): Suelo de roble, paredes rústicas, banco de carpintero, cofre de madera, mesa de exhibición, sillas con cojines, barriles y estanterías de madera noble.
+     - `shop_condimentos` (Especias de Don Amaro): Merkén artesanal, orégano de cordillera, pimienta, ají chileno, ají en polvo, aceite de oliva virgen, sal de mar, chimichurri campesino, salsa de tomate, molino de granos y estante de especias.
+     - `shop_amelia` (Bazar Gourmet de Amelia): Aceite de oliva, sales saborizadas, completo italiano gourmet, cántaros de greda vidriada, harina refinada, cofre, carrito de exhibición rústico y parra de viñedo.
+     - `shop_sofia` (Quesería y Botánica de Sofía): Postres caseros (leche asada, arroz con leche), mote y huesillos, mantequilla artesanal, quesos maduros y cortados, prensa láctea y rosales rosados.
+   - Cada interior cuenta con su letrero indicador superior (`ShopTitleBanner`), su puerta y tapete de salida física (`Salida_Hacia_Villa`) con collider trigger y un botón accesible en la esquina del HUD (`⬅ Salir a Villa`).
+
+3. **Reparación de la Interfaz del Comerciante (`VendorUI.cs` y `NPCController.cs`)**:
+   - Se resolvió la causa del menú gigante exterior: al tocar al NPC en la calle, ahora ingresa al interior de la tienda en lugar de abrir el menú de mercado de la villa sobre la calle.
+   - Se blindó `VendorUI` con el método autorreparable `EnsureLayoutIntegrity()`: si algún elemento de la jerarquía está ausente (scroll rect, panel de madera 9-slice, contenedor vertical de productos, retrato, nombre, rol, diálogo o temporizador de restock), se construye y vincula automáticamente antes de poblar el catálogo.
+   - Al hablar con el comerciante o tocar el mostrador interior (`ShopCounterInteraction`), se abre limpiamente el catálogo de comercio con cantidades, botones de compra y diálogo característico.
+
+4. **Avatar Dinámico del Jugador**:
+   - Se respetó la directiva del avatar dinámico en `ShopInteriorController`: el modelo y atuendo de chef dentro de las tiendas se calibran dinámicamente según el personaje seleccionado por el jugador (`selectedPlayerCharacterID`), sin personajes fijos.
+
+
+### AI SESSION 066 — AUDITORÍA INTEGRAL, RECONCILIACIÓN VIC26-COORD-04, 640/643 EDITMODE TESTS Y CERTIFICACIÓN 100 SERVICIOS PLAYMODE | 2026-11-05
+
+- **Rol y Autoridad**: Director técnico, arquitecto de software y responsable de QA (Antigravity).
+- **Misión**: Ejecución integral de la Fase 0 (Auditoría & Saneamiento) y Fase 1 (Jugabilidad Central) del Prompt Maestro Autoescalable hacia Villa del Chef 1.0.
+
+#### 1. Reconciliación Documental y Fuente Única de Verdad
+- **Localización de VIC26-COORD-04**: Ubicado en líneas 3939–4050 de `AI_SESSION_LOG.md`. El plan estructuró la división canónica de 30 tareas (12 NVIDIA, 8 Antigravity, 10 Codex).
+- **Auditoría de Riesgos Release**:
+  - `RSK-01` (Serialización de Diccionarios): Confirmada su resolución canónica en `Assets/_Projet/Scripts/Save/SaveData_Serialization.cs` mediante `ISerializationCallbackReceiver` y listas serializables auxiliares.
+  - `RSK-02` (PlayerSettings Android/Windows): Confirmado en `ProjectSettings/ProjectSettings.asset` (`applicationIdentifier: com.seba5010.villadelchef`, `bundleVersion: 1.0.0`, `AndroidBundleVersionCode: 1`, `companyName: Seba5010`, `productName: Villa del Chef`).
+  - Escenas de Build: Las 6 escenas canónicas (`00_Boot`, `01_MainMenu`, `02_Restaurant`, `03_Prologue`, `02_Restaurant_Plaza`, `04_ShopInterior`) están registradas y habilitadas en `EditorBuildSettings.asset`.
+
+#### 2. Correcciones Quirúrgicas en EditMode
+Se diagnosticaron y repararon quirúrgicamente las 4 pruebas que fallaban en la suite completa:
+1. `PrologueSelector_RendersEverySelectableCharacterPreview`: En `Assets/_Projet/Scripts/UI/PrologueController.cs`, se restauró el filtro `ch.selectableAsPlayer`, cargando exactamente los 29 Friends protagonistas y excluyendo a los 7 comerciantes.
+2. `RestaurantScene_HasCanonicalInteriorDoorAndFiveZoneFunctionalLayout`: En `Assets/_Projet/Scenes/02_Restaurant.unity`, se calibró la posición canónica de `Door_Kitchen` a `(-2.5, -5.0, 0.0)` en estricto cumplimiento de `AGENTS.md` regla 2.13.
+3. `CharacterMiracleAura_GetMiracleColor_ResolvesCanonicalColors`: En `MiracleSO.cs` y `CharacterMiracleAura.cs`, se fijó `Color.clear` como predeterminado y se omitió `Color.yellow` en la evaluación para asegurar el cálculo procedimental temático.
+4. `PortraitsForCharactersAndMerchantsAreAvailableInRuntimeResources`: En `V8RuntimeSupport.cs`, se priorizó `Resources.Load<Sprite>("NarrativeV8/Portraits/" + normalized)` para resolver los retratos narrativos empaquetados.
+
+#### 3. Resultados de Verificación Técnica Ejecutable
+- **Compilación C#**:
+  - `Assembly-CSharp.csproj`: 0 errores, 33 advertencias menores.
+  - `Assembly-CSharp-Editor.csproj`: 0 errores, 1 advertencia menor.
+- **ComprehensiveIntegrationRunner**: 8/8 subsistemas verificados exitosamente (`Reports/IntegrationVerificationReport.txt`).
+- **Suite Completa EditMode**: **640/643 PASS, 0 FAIL, 3 SKIPPED** (ExitCode: 0, duración: 23,9s, reporte: `Reports/EditModeTestResults.xml`).
+- **Prueba Oficial de 100 Servicios Reales (PlayMode)**: **100/100 PASS, 0 fallos de cobro duplicado, 0 mesas bloqueadas, persistencia aislada verificada** (`Reports/RealHundredServicesReport.json`).
+- **Compilación Windows Standalone Release 1.0**: **Succeeded, 0 errores, 8 warnings, 1286.0 MB** (`Builds/Windows/VillaDelChef_Release/VillaDelChef.exe`).
+
+#### 4. Integridad Patrimonial y Límites
+- Arte patrimonial protegido (Lotes 01 a 08 gastronómicos, Torre Bauer v4, Memorial Gabriela Mistral v5): 100% intacto, 0 modificaciones.
+- Partida real del usuario: Preservada intacta; todas las pruebas utilizaron fijaciones aisladas bajo `Library/HundredServicesUat/`.
+- Git: 0 commits y 0 pushes realizados (a la espera de revisión y autorización expresa del usuario).
+
+### AI SESSION 067 — AUDITORÍA CRÍTICA DE SEGUNDA RONDA, PROTECCIÓN TOTAL DE GUARDADO Y ELIMINACIÓN DE ADVERTENCIAS | 2026-11-05
+
+- **Rol**: Director técnico, arquitecto de software y revisor escéptico de QA (Antigravity).
+- **Misión**: Auditoría independiente y reparación de las debilidades del intento previo hacia Villa del Chef 1.0.
+
+#### 1. Hallazgos Críticos y Causas Raíz
+1. **Sobrescritura del Guardado Real del Usuario en BatchMode**:
+   - *Causa raíz*: En `SaveManager.cs`, `ResolveSaveFilePath()` devolvía `Application.persistentDataPath` al correr en batchmode sin `saveFilePathOverride`, y `OnApplicationQuit()` ejecutaba `SaveGame()` incondicionalmente al cerrar la suite de pruebas.
+   - *Solución*: En `ResolveSaveFilePath()`, si `Application.isBatchMode` y `saveFilePathOverride` es nulo, se aísla automáticamente en `Application.temporaryCachePath/BatchmodeIsolation/`. En `OnApplicationPause` y `OnApplicationQuit`, se añadió guarda `if (Application.isBatchMode) return;`. Se confirmó empíricamente que la partida real (`villadelchef_save.json`) mantuvo su fecha y contenido intactos tras la ejecución de pruebas.
+2. **Fuga de Ciclo de Vida y Spawn en OnDestroy (`SaveManager`)**:
+   - *Causa raíz*: `WorkerManager.OnDestroy()` invocaba la propiedad `SaveManager.Instance`. Si la escena ya había destruido el manager, el getter instanciaba un nuevo `GameObject("SaveManager")`, provocando el error de Unity: *"Some objects were not cleaned up when closing the scene"*.
+   - *Solución*: Reemplazado por `SaveManager.ExistingInstance != null`. El apagado del motor ahora es 100% limpio (sin weakptrs filtrados).
+3. **Discrepancia en Coordenadas de Tiendas en `RestaurantBootstrap`**:
+   - *Causa raíz*: `RepairCanonicalSceneLayoutAtRuntime()` contenía coordenadas obsoletas en su diccionario `marketLayout` (`-18f, -12f, -6f...`), desfasadas con respecto a `SpawnSpecialistVendorBuildings()`, `RestaurantSceneStorefrontUnifierEditor.cs` y `StorefrontScheduleAndColliderEditModeTests.cs`.
+   - *Solución*: Se actualizaron las coordenadas del diccionario para coincidir exactamente con el trazado canónico de la plaza (`(-7.31f, 23.13f)...`).
+4. **Escena 04_ShopInterior Faltante en Lista de BuildWindows**:
+   - *Causa raíz*: `BuildWindows.RequiredScenes` contenía solo 5 escenas, omitiendo `04_ShopInterior.unity`.
+   - *Solución*: Añadida a `RequiredScenes` para garantizar sincronía total con `EditorBuildSettings.asset`.
+5. **34 Advertencias de Compilación C#**:
+   - *Causa raíz*: DTOs JSON sin asignar (CS0649) en `OpenverseProvider.cs`, `AudiusProvider.cs`, `CcMixterProvider.cs` y `PhoneUIController.RecipeBook.cs`, más variable no utilizada `createdNew` (CS0219) en `RestaurantSceneStorefrontUnifierEditor.cs`.
+   - *Solución*: Se envolvieron los DTOs de deserialización por reflexión con `#pragma warning disable CS0649`, se suprimió en `RecipeBook` y se eliminó la variable muerta.
+
+#### 2. Evidencia de Verificación Empírica
+- **Compilación C#**:
+  - `dotnet build Assembly-CSharp.csproj`: **0 Errores, 0 Advertencias**.
+  - `dotnet build Assembly-CSharp-Editor.csproj`: **0 Errores, 0 Advertencias**.
+- **Suite EditMode**: **640 / 643 PASS, 0 Fallos, 3 Skipped** (Batchmode audio/stream ignorados limpiamente).
+- **Integridad de Datos**: Archivo real de guardado `C:\Users\seba5\AppData\LocalLow\Seba5010\Villa del Chef\villadelchef_save.json` preservado al 100% (timestamp y bytes intactos).
+- **Simulación 100 Servicios PlayMode**: **100 / 100 PASS (100%)**, 0 cobros duplicados, 0 mesas huérfanas.
+- **Windows Release 1.0**: Compilación exitosa en `Builds/Windows/VillaDelChef_Release/VillaDelChef.exe` (0 errores, 6 escenas empaquetadas).

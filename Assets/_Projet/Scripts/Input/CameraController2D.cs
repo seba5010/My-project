@@ -29,6 +29,8 @@ namespace VillaDelChef.PlayerInput
         [Header("World Limits")]
         public Vector2 minBounds = new Vector2(-28.0f, -23.0f);
         public Vector2 maxBounds = new Vector2(75.0f, 43.0f);
+        [Tooltip("Mantiene estos límites para escenas con encuadre propio, como el interior de las tiendas.")]
+        public bool useCustomBounds;
 
         private Vector3 targetPosition;
         private float targetZoom;
@@ -83,7 +85,7 @@ namespace VillaDelChef.PlayerInput
             }
 
             // Asegurar que la cámara cubra toda la Plaza Gabriela Mistral y el este de Vicuña
-            if (maxBounds.x < 70f)
+            if (!useCustomBounds && maxBounds.x < 70f)
             {
                 minBounds = new Vector2(-15.0f, -23.0f);
                 maxBounds = new Vector2(75.0f, 43.0f);
@@ -251,6 +253,27 @@ namespace VillaDelChef.PlayerInput
             isFollowing = false;
             targetPosition = new Vector3(worldPos.x + followOffset.x, worldPos.y + followOffset.y, transform.position.z);
             if (zoom > 0f) targetZoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+            ClampPosition();
+        }
+
+        /// <summary>
+        /// Configura y bloquea la cámara para escenas interiores (ej. tiendas),
+        /// impidiendo que los límites exteriores de la villa descalibren el encuadre.
+        /// </summary>
+        public void SetupInteriorCamera(Vector2 min, Vector2 max, float zoom = 7.2f)
+        {
+            useCustomBounds = true;
+            minBounds = min;
+            maxBounds = max;
+            minZoom = zoom;
+            maxZoom = zoom;
+            defaultZoom = zoom;
+            targetZoom = zoom;
+            if (targetCamera != null)
+            {
+                targetCamera.orthographic = true;
+                targetCamera.orthographicSize = zoom;
+            }
             ClampPosition();
         }
 

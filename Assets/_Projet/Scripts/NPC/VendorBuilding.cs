@@ -33,6 +33,10 @@ namespace VillaDelChef.NPC
         public GameObject floatingSign;
         public TextMesh signTextMesh;
 
+        [Header("Door Entry")]
+        [Tooltip("Disparador de proximidad de la puerta. Si falta, se busca en los hijos.")]
+        public ShopDoorTrigger doorTrigger;
+
         public string InteractionPrompt => IsTradingOpen ? $"🏪 {shopName}\n[Tocar para Entrar]" : $"🏪 {shopName}\n[Cerrado por horario]";
         public bool IsLevelUnlocked => VillaDelChef.Progression.ProgressionManager.Instance == null ||
             VillaDelChef.Progression.ProgressionManager.Instance.CurrentLevel >= unlockLevelRequirement;
@@ -46,6 +50,9 @@ namespace VillaDelChef.NPC
             // Existing scene objects receive the schedule without requiring a scene rewrite.
             if (Application.isPlaying && GetComponent<VendorScheduleController>() == null)
                 gameObject.AddComponent<VendorScheduleController>();
+            if (Application.isPlaying && stallRenderer != null && stallRenderer.sprite != null &&
+                stallRenderer.sprite.bounds.size.y >= 3f)
+                ConfigureStorefrontColliders();
             RefreshUnlockState();
             GameEvents.OnLevelUp += HandleLevelUp;
         }
@@ -106,8 +113,8 @@ namespace VillaDelChef.NPC
             if (shopID.Contains("tomas")) return "Panadería";
             if (shopID.Contains("lucas")) return "Carpintería";
             if (shopID.Contains("marina")) return "Pescadería";
-            if (shopID.Contains("sofia")) return "Botánica";
-            if (shopID.Contains("amelia")) return "Equipamiento";
+            if (shopID.Contains("sofia")) return "Quesería";
+            if (shopID.Contains("amelia")) return "Bazar";
             return "Puesto";
         }
 
@@ -126,8 +133,19 @@ namespace VillaDelChef.NPC
 
         public void EnterShopInterior()
         {
+            if (doorTrigger == null)
+            {
+                doorTrigger = GetComponentInChildren<ShopDoorTrigger>(true);
+            }
+
+            if (doorTrigger != null)
+            {
+                doorTrigger.EnterFromInteraction();
+                return;
+            }
+
             string npcId = associatedNPC?.npcData?.npcID ?? (npcData != null ? npcData.npcID : "npc_elena");
-            Vector3 exteriorPos = transform.position + new Vector3(0f, -1.2f, 0f);
+            Vector3 exteriorPos = transform.position + new Vector3(0f, -1.6f, 0f);
             ShopTransitionManager.EnterShop(shopID, shopName, npcId, exteriorPos);
         }
 
@@ -184,10 +202,7 @@ namespace VillaDelChef.NPC
 
             if (visualBounds.size.y >= 3.0f)
             {
-                // Edificio / local comercial completo: el colisionador cubre la fachada sólida
-                // para impedir que el jugador o NPCs atraviesen la estructura física.
-                col.size = new Vector2(visualBounds.size.x, visualBounds.size.y);
-                col.offset = new Vector2(visualBounds.center.x, visualBounds.center.y);
+                ConfigureStorefrontColliders();
             }
             else
             {
@@ -239,6 +254,121 @@ namespace VillaDelChef.NPC
             // Setup floating 3D text / sign
             CreateFloatingSign();
             RefreshUnlockState();
+        }
+
+        /// <summary>Returns the doorway region in facade-local world units.</summary>
+        public Bounds GetDoorOpeningBounds()
+        {
+            Bounds facade = stallRenderer != null && stallRenderer.sprite != null
+                ? stallRenderer.sprite.bounds
+                : new Bounds(Vector3.zero, new Vector3(4f, 5f, 0f));
+
+            const float leftFraction = 0.625f;
+            const float rightFraction = 0.925f;
+            const float bottomFraction = 0.225f;
+            const float topFraction = 0.8125f;
+            float left = facade.min.x + facade.size.x * leftFraction;
+            float right = facade.min.x + facade.size.x * rightFraction;
+            float bottom = facade.min.y + facade.size.y * bottomFraction;
+            float top = facade.min.y + facade.size.y * topFraction;
+            return new Bounds(
+                new Vector3((left + right) * 0.5f, (bottom + top) * 0.5f, 0f),
+                new Vector3(right - left, top - bottom, 0f));
+        }
+
+        /// <summary>Blocks the facade walls while leaving the actual doorway open.</summary>
+        public void ConfigureStorefrontColliders()
+        {
+            if (stallRenderer == null) stallRenderer = GetComponent<SpriteRenderer>();
+            if (stallRenderer == null || stallRenderer.sprite == null) return;
+
+            Bounds facade = stallRenderer.sprite.bounds;
+            if (facade.size.y < 3f)
+            {
+                BoxCollider2D stallCollider = GetComponent<BoxCollider2D>();
+                if (stallCollider == null) stallCollider = gameObject.AddComponent<BoxCollider2D>();
+                float width = Mathf.Min(sizeX * 0.78f, facade.size.x * 0.82f);
+                float height = Mathf.Min(0.72f, facade.size.y * 0.22f);
+                stallCollider.enabled = true;
+                stallCollider.isTrigger = false;
+                stallCollider.size = new Vector2(Mathf.Max(0.8f, width), Mathf.Max(0.35f, height));
+                stallCollider.offset = new Vector2(facade.center.x,
+                    facade.min.y + stallCollider.size.y * 0.5f + 0.06f);
+                return;
+            }
+
+            // Desactivar siempre el colisionador monolítico raíz para no bloquear el vano de la puerta
+            BoxCollider2D facadeCollider = GetComponent<BoxCollider2D>();
+            if (facadeCollider != null)
+            {
+                facadeCollider.enabled = false;
+            }
+
+            Bounds opening = GetDoorOpeningBounds();
+            float leftEdge = facade.min.x;
+            float rightEdge = facade.max.x;
+            float openingLeft = opening.min.x;
+            float openingRight = opening.max.x;
+            float openingTop = opening.max.y;
+
+            SetFacadeBlocker("FacadeBlock_Left", (leftEdge + openingLeft) * 0.5f,
+                facade.center.y, openingLeft - leftEdge, facade.size.y);
+            SetFacadeBlocker("FacadeBlock_Right", (openingRight + rightEdge) * 0.5f,
+                facade.center.y, rightEdge - openingRight, facade.size.y);
+            SetFacadeBlocker("FacadeBlock_Lintel", opening.center.x,
+                (openingTop + facade.max.y) * 0.5f, opening.size.x, facade.max.y - openingTop);
+
+            EnsureDoorTrigger(opening);
+        }
+
+        private void SetFacadeBlocker(string objectName, float x, float y, float width, float height)
+        {
+            Transform child = transform.Find(objectName);
+            GameObject segment = child != null ? child.gameObject : new GameObject(objectName);
+            if (child == null) segment.transform.SetParent(transform, false);
+            segment.transform.localPosition = new Vector3(x, y, 0f);
+            segment.transform.localRotation = Quaternion.identity;
+            segment.transform.localScale = Vector3.one;
+
+            if (segment.GetComponent<StorefrontCollisionSegment>() == null)
+                segment.AddComponent<StorefrontCollisionSegment>();
+            BoxCollider2D collider = segment.GetComponent<BoxCollider2D>();
+            if (collider == null) collider = segment.AddComponent<BoxCollider2D>();
+            collider.enabled = width > 0.05f && height > 0.05f;
+            collider.isTrigger = false;
+            collider.offset = Vector2.zero;
+            collider.size = new Vector2(Mathf.Max(0.05f, width), Mathf.Max(0.05f, height));
+        }
+
+        private void EnsureDoorTrigger(Bounds opening)
+        {
+            if (doorTrigger == null) doorTrigger = GetComponentInChildren<ShopDoorTrigger>(true);
+            if (doorTrigger == null)
+            {
+                GameObject door = new GameObject("Entrada_Tienda");
+                door.transform.SetParent(transform, false);
+                doorTrigger = door.AddComponent<ShopDoorTrigger>();
+            }
+
+            doorTrigger.shopID = shopID;
+            doorTrigger.shopName = shopName;
+            doorTrigger.npcID = associatedNPC != null && associatedNPC.npcData != null
+                ? associatedNPC.npcData.npcID
+                : (npcData != null ? npcData.npcID : "npc_elena");
+            doorTrigger.returnOffset = new Vector3(opening.center.x, opening.min.y - 1.25f, 0f);
+            doorTrigger.transform.localPosition = new Vector3(
+                opening.center.x,
+                opening.min.y + Mathf.Min(0.55f, opening.size.y * 0.22f),
+                0f);
+            doorTrigger.transform.localRotation = Quaternion.identity;
+            doorTrigger.transform.localScale = Vector3.one;
+
+            BoxCollider2D triggerCollider = doorTrigger.GetComponent<BoxCollider2D>();
+            if (triggerCollider == null) triggerCollider = doorTrigger.gameObject.AddComponent<BoxCollider2D>();
+            triggerCollider.enabled = true;
+            triggerCollider.isTrigger = true;
+            triggerCollider.offset = new Vector2(0f, -0.2f);
+            triggerCollider.size = new Vector2(Mathf.Max(1.4f, opening.size.x), 1.6f);
         }
 
         public Sprite GetDedicatedSignSprite()

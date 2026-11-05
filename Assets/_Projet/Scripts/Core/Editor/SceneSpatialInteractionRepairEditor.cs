@@ -23,14 +23,13 @@ namespace VillaDelChef.EditorTools
         private static readonly Dictionary<string, (Vector2Int grid, Vector3 world)> VendorLayout =
             new Dictionary<string, (Vector2Int, Vector3)>(StringComparer.OrdinalIgnoreCase)
             {
-                { "shop_marina", (new Vector2Int(2, 20), new Vector3(-12.5f, 10.5f, 0f)) },
-                { "shop_bruno", (new Vector2Int(9, 20), new Vector3(-5.5f, 10.5f, 0f)) },
-                { "shop_elena", (new Vector2Int(16, 20), new Vector3(1.5f, 10.5f, 0f)) },
-                { "shop_tomas", (new Vector2Int(23, 20), new Vector3(8.5f, 10.5f, 0f)) },
-                { "shop_condimentos", (new Vector2Int(4, 25), new Vector3(-12f, 15.5f, 0f)) },
-                { "shop_amelia", (new Vector2Int(10, 25), new Vector3(-6f, 15.5f, 0f)) },
-                { "shop_lucas", (new Vector2Int(16, 25), new Vector3(0f, 15.5f, 0f)) },
-                { "shop_sofia", (new Vector2Int(22, 25), new Vector3(6f, 15.5f, 0f)) }
+                { "shop_marina", (new Vector2Int(1, 20), new Vector3(-18f, 21f, 0f)) },
+                { "shop_bruno", (new Vector2Int(5, 20), new Vector3(-12f, 21f, 0f)) },
+                { "shop_elena", (new Vector2Int(9, 20), new Vector3(-6f, 21f, 0f)) },
+                { "shop_tomas", (new Vector2Int(13, 20), new Vector3(0f, 21f, 0f)) },
+                { "shop_condimentos", (new Vector2Int(17, 20), new Vector3(6f, 21f, 0f)) },
+                { "shop_amelia", (new Vector2Int(21, 20), new Vector3(12f, 21f, 0f)) },
+                { "shop_sofia", (new Vector2Int(25, 20), new Vector3(18f, 21f, 0f)) }
             };
 
         [MenuItem("Tools/Villa del Chef/Repair/Aplicar reparación espacial e interacción", false, 6)]
@@ -84,30 +83,23 @@ namespace VillaDelChef.EditorTools
                 if (!VendorLayout.TryGetValue(vendor.shopID ?? string.Empty, out var slot)) continue;
                 vendor.gridPosition = slot.grid;
                 vendor.transform.position = slot.world;
-                ConfigureSpriteFootprint(vendor.GetComponent<BoxCollider2D>(), vendor.stallRenderer, 0.78f, 0.72f);
+
+                // La fachada completa es sólida: 4x5 con pivote inferior.
+                BoxCollider2D facade = vendor.GetComponent<BoxCollider2D>();
+                if (facade == null) facade = vendor.gameObject.AddComponent<BoxCollider2D>();
+                facade.size = new Vector2(4f, 5f);
+                facade.offset = new Vector2(0f, 2.5f);
+                facade.isTrigger = false;
+
                 EditorUtility.SetDirty(vendor);
                 EditorUtility.SetDirty(vendor.transform);
-            }
-
-            string[] legacyBuildings =
-            {
-                "Tienda_Verduleria_Elena", "Tienda_Carniceria_Bruno", "Tienda_Especias_Condimentos",
-                "Tienda_Panaderia_Tomas", "Tienda_Queseria_Sofia", "Tienda_Bazar_Amelia"
-            };
-            float[] x = { -12.5f, -7.5f, -2.5f, 2.5f, 7.5f, 12.5f };
-            for (int i = 0; i < legacyBuildings.Length; i++)
-            {
-                GameObject building = Find(scene, legacyBuildings[i]);
-                if (building == null) continue;
-                building.transform.position = new Vector3(x[i], 20f, 0f);
-                ConfigureSpriteFootprint(building.GetComponent<BoxCollider2D>(), building.GetComponent<SpriteRenderer>(), 0.84f, 0.85f);
-                EditorUtility.SetDirty(building.transform);
+                EditorUtility.SetDirty(facade);
             }
 
             foreach (Transform tr in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)))
             {
                 if (!tr.name.StartsWith("Facade_", StringComparison.Ordinal)) continue;
-                tr.position = new Vector3(tr.position.x, 20f, tr.position.z);
+                tr.position = new Vector3(tr.position.x, 21f, tr.position.z);
                 EditorUtility.SetDirty(tr);
             }
         }
@@ -176,9 +168,12 @@ namespace VillaDelChef.EditorTools
             Assert.IsTrue(hud.buildModeButton.interactable && hud.storageButton.interactable);
 
             VendorBuilding[] vendors = FindAll<VendorBuilding>(scene).Where(v => VendorLayout.ContainsKey(v.shopID ?? string.Empty)).ToArray();
-            Assert.GreaterOrEqual(vendors.Length, 7, "Deben existir siete puestos funcionales.");
-            Assert.GreaterOrEqual(vendors.Select(v => Mathf.Round(v.transform.position.y * 10f)).Distinct().Count(), 2, "La feria debe ocupar dos hileras.");
-            Assert.IsTrue(vendors.All(v => v.transform.position.y >= 10f), "La feria debe quedar más arriba del restaurante.");
+            Assert.AreEqual(7, vendors.Length, "Deben existir exactamente siete puestos funcionales.");
+            Assert.IsTrue(vendors.All(v => Mathf.Abs(v.transform.position.y - 21f) <= 0.05f),
+                "Las siete fachadas deben formar una sola fila limpia en Y = 21.");
+            int[] xs = vendors.Select(v => Mathf.RoundToInt(v.transform.position.x)).OrderBy(x => x).ToArray();
+            CollectionAssert.AreEqual(new[] { -18, -12, -6, 0, 6, 12, 18 }, xs,
+                "Las fachadas deben ocupar X = -18, -12, -6, 0, 6, 12, 18.");
 
             foreach (CropPlot plot in FindAll<CropPlot>(scene))
             {

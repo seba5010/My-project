@@ -3030,5 +3030,5 @@
   "reviewedAsymmetries": [
     "Extended seba Talk: direct=0.780 mirror=0.727; atlas visual confirma perfiles correctos"
   ],
-  "status": "PASS"
+  "status": "REQUIRES_VISUAL_REVIEW"
 }

@@ -30,23 +30,32 @@ namespace VillaDelChef.Narrative.V8
         /// seba y sebas siguen siendo dos personajes; diego_serena y
         /// diego_vallenar también.
         /// </summary>
+        private static string RemoveDiacritics(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            return text.Replace("á", "a")
+                       .Replace("é", "e")
+                       .Replace("í", "i")
+                       .Replace("ó", "o")
+                       .Replace("ú", "u")
+                       .Replace("ü", "u")
+                       .Replace("ñ", "n");
+        }
+
         public static string NormalizeId(string id)
         {
             if (string.IsNullOrWhiteSpace(id)) return string.Empty;
             string value = id.Trim().ToLowerInvariant();
             if (value.StartsWith("npc_")) value = value.Substring(4);
+            value = RemoveDiacritics(value);
+            value = value.Replace(' ', '_').Replace('-', '_');
             switch (value)
             {
-                case "diego rojas":
                 case "diego_rojas":
-                case "diego-rojas":
                     return "diego_serena";
-                case "benja inacap t":
                 case "benja_inacap_t":
-                case "benja-inacap-t":
                 case "benja_inacap":
                     return "benja_bacaba";
-                case "don mateo":
                 case "don_mateo":
                     return "lucas";
                 default:
@@ -96,23 +105,32 @@ namespace VillaDelChef.Narrative.V8
         {
             string normalized = NormalizeId(id);
             if (string.IsNullOrEmpty(normalized)) return null;
-            // Retratos aprobados del elenco y de comerciantes, incluidos en Resources
-            // para que funcionen en Android (AssetDatabase no existe en runtime).
+
+            // 1. Retratos narrativos V8 (empaquetados oficialmente para diálogos V8 en runtime)
             Sprite portrait = Resources.Load<Sprite>("NarrativeV8/Portraits/" + normalized);
             if (portrait != null) return portrait;
 
-            CharacterSO character = GetCharacter(normalized);
-            if (character != null)
-            {
-                Sprite charSprite = character.GetPreviewSprite(CharacterOutfit.Normal, false);
-                if (charSprite != null) return charSprite;
-            }
+            // 2. Avatares circulares dedicados para chat y teléfono en Resources
+            Sprite phoneAvatar = Resources.Load<Sprite>("UI/Phone/Avatars/" + normalized)
+                              ?? Resources.Load<Sprite>("UI/Phone/avatar_" + normalized);
+            if (phoneAvatar != null) return phoneAvatar;
 
+            // 3. Retrato oficial del NPCSO (portrait circular enmarcado de alta fidelidad)
             NPCSO npc = Resources.Load<NPCSO>("NPC/npc_" + normalized) ?? Resources.Load<NPCSO>("NPC/" + normalized);
             if (npc != null)
             {
+                if (npc.portrait != null) return npc.portrait;
                 Sprite npcSprite = npc.GetPortrait();
                 if (npcSprite != null) return npcSprite;
+            }
+
+            // 4. CharacterSO portrait o preview
+            CharacterSO character = GetCharacter(normalized);
+            if (character != null)
+            {
+                if (character.portrait != null) return character.portrait;
+                Sprite charSprite = character.GetPreviewSprite(CharacterOutfit.Normal, false);
+                if (charSprite != null) return charSprite;
             }
 
             return null;

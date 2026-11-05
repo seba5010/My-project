@@ -26,11 +26,16 @@ namespace VillaDelChef.ScriptableObjects
 
         public Sprite GetPortrait()
         {
+            if (portrait != null) return portrait;
+            if (characterReference != null && characterReference.portrait != null)
+            {
+                return characterReference.portrait;
+            }
             if (characterReference != null && characterReference.normalPreview != null)
             {
                 return characterReference.normalPreview;
             }
-            return portrait != null ? portrait : worldSprite;
+            return worldSprite;
         }
 
         public Sprite GetWorldSprite()

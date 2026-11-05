@@ -28,9 +28,14 @@ namespace VillaDelChef.Managers
         [SerializeField] private List<string> unlockedMiracles = new List<string>();
         [SerializeField] private MiracleSO activeMiracle = null;
         [SerializeField] private float activeMiracleEndTime = 0f;
+        [SerializeField] private string equippedMiracleID = "";
+
+        public string EquippedMiracleID => equippedMiracleID;
 
         public static event Action<MiracleSO> OnMiracleActivated;
         public static event Action<MiracleSO> OnMiracleDeactivated;
+        public static event Action<MiracleSO> OnMiracleEquipped;
+        public static event Action<MiracleSO> OnMiracleUnequipped;
         public static event Action<int> OnMiraclePointsChanged;
 
         private void Awake()
@@ -116,6 +121,7 @@ namespace VillaDelChef.Managers
                 if (save.unlockedMiracles != null)
                     unlockedMiracles = new List<string>(save.unlockedMiracles);
                 currentMiraclePoints = save.miraclePoints;
+                equippedMiracleID = save.equippedMiracleID ?? "";
             }
         }
 
@@ -126,6 +132,7 @@ namespace VillaDelChef.Managers
                 var save = SaveManager.Instance.CurrentSave;
                 save.unlockedMiracles = new List<string>(unlockedMiracles);
                 save.miraclePoints = currentMiraclePoints;
+                save.equippedMiracleID = equippedMiracleID ?? "";
             }
         }
 
@@ -276,6 +283,62 @@ namespace VillaDelChef.Managers
         public IReadOnlyList<string> GetUnlockedMiracles() => unlockedMiracles;
 
         public bool IsMiracleActive => activeMiracle != null;
+
+        /// <summary>
+        /// Equipa un milagro como amuleto/reliquia activa del chef.
+        /// </summary>
+        public bool EquipMiracle(string miracleID)
+        {
+            if (string.IsNullOrEmpty(miracleID))
+            {
+                UnequipMiracle();
+                return true;
+            }
+
+            var miracle = allMiracles.Find(m => m.miracleID == miracleID);
+            if (miracle == null)
+            {
+                Debug.LogWarning($"[MiracleManager] No se puede equipar: milagro no encontrado '{miracleID}'");
+                return false;
+            }
+
+            if (!unlockedMiracles.Contains(miracleID))
+            {
+                Debug.LogWarning($"[MiracleManager] No se puede equipar: milagro no desbloqueado '{miracleID}'");
+                return false;
+            }
+
+            equippedMiracleID = miracleID;
+            SaveMiracleData();
+            OnMiracleEquipped?.Invoke(miracle);
+            Debug.Log($"[MiracleManager] Milagro equipado: {miracle.miracleName}");
+            return true;
+        }
+
+        /// <summary>
+        /// Desequipa el milagro actualmente portado por el chef.
+        /// </summary>
+        public void UnequipMiracle()
+        {
+            if (string.IsNullOrEmpty(equippedMiracleID)) return;
+
+            var prevMiracle = allMiracles.Find(m => m.miracleID == equippedMiracleID);
+            equippedMiracleID = "";
+            SaveMiracleData();
+            if (prevMiracle != null) OnMiracleUnequipped?.Invoke(prevMiracle);
+            Debug.Log("[MiracleManager] Milagro desequipado");
+        }
+
+        public MiracleSO GetEquippedMiracle()
+        {
+            if (string.IsNullOrEmpty(equippedMiracleID)) return null;
+            return allMiracles.Find(m => m.miracleID == equippedMiracleID);
+        }
+
+        public void SetEquippedMiracleForTesting(string miracleID)
+        {
+            equippedMiracleID = miracleID ?? "";
+        }
 
         private void OnApplicationPause(bool pauseStatus)
         {

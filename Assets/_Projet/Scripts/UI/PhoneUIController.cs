@@ -96,7 +96,6 @@ namespace VillaDelChef.UI
         private int quantity = 1;
         private bool opened;
         private float refreshTimer;
-        private float localVolume = 0.7f;
 
         // Dimensiones Canónicas del Smartphone (Proporción Óptima de Pantalla Completa Móvil)
         private const float PanelWidth = 480f;
@@ -129,11 +128,16 @@ namespace VillaDelChef.UI
         private Sprite iconProfile;
         private Sprite iconMessages;
 
-        // Sprites de Avatares
+        // Sprites de Avatares Oficiales de Personajes y NPCs
         private Sprite avatarSofia;
-        private Sprite avatarMarco;
+        private Sprite avatarDiegoSerena;
+        private Sprite avatarMarco; // Alias compatible hacia Diego Serena
         private Sprite avatarElena;
         private Sprite avatarLucas;
+        private Sprite avatarBruno;
+        private Sprite avatarAmelia;
+        private Sprite avatarMarina;
+        private Sprite avatarTomas;
         private Sprite avatarChef;
 
         // Paleta Cromática Canónica (Mockup Oficial 'Villa del Chef')
@@ -296,11 +300,52 @@ namespace VillaDelChef.UI
             LoadRecipeBookResources();
             LoadMissionsResources();
 
-            avatarSofia = Resources.Load<Sprite>("UI/Phone/avatar_sofia");
-            avatarMarco = Resources.Load<Sprite>("UI/Phone/avatar_marco");
-            avatarElena = Resources.Load<Sprite>("UI/Phone/avatar_elena");
-            avatarLucas = Resources.Load<Sprite>("UI/Phone/avatar_lucas");
-            avatarChef = Resources.Load<Sprite>("UI/Phone/avatar_chef");
+            avatarSofia = Resources.Load<Sprite>("UI/Phone/avatar_sofia") ?? Resources.Load<Sprite>("UI/Phone/Avatars/sofia");
+            avatarDiegoSerena = Resources.Load<Sprite>("UI/Phone/avatar_diego_serena") ?? Resources.Load<Sprite>("UI/Phone/Avatars/diego_serena");
+            avatarMarco = avatarDiegoSerena;
+            avatarElena = Resources.Load<Sprite>("UI/Phone/avatar_elena") ?? Resources.Load<Sprite>("UI/Phone/Avatars/elena");
+            avatarLucas = Resources.Load<Sprite>("UI/Phone/avatar_lucas") ?? Resources.Load<Sprite>("UI/Phone/Avatars/lucas");
+            avatarBruno = Resources.Load<Sprite>("UI/Phone/avatar_bruno") ?? Resources.Load<Sprite>("UI/Phone/Avatars/bruno");
+            avatarAmelia = Resources.Load<Sprite>("UI/Phone/avatar_amelia") ?? Resources.Load<Sprite>("UI/Phone/Avatars/amelia");
+            avatarMarina = Resources.Load<Sprite>("UI/Phone/avatar_marina") ?? Resources.Load<Sprite>("UI/Phone/Avatars/marina");
+            avatarTomas = Resources.Load<Sprite>("UI/Phone/avatar_tomas") ?? Resources.Load<Sprite>("UI/Phone/Avatars/tomas");
+            avatarChef = GetCurrentPlayerAvatarSprite();
+        }
+
+        /// <summary>
+        /// Resuelve dinámicamente el avatar del chef según el personaje elegido por el jugador en SaveData.
+        /// El avatar del chef nunca es fijo; se adapta al protagonista seleccionado.
+        /// </summary>
+        public Sprite GetCurrentPlayerAvatarSprite()
+        {
+            string charId = SaveManager.Instance?.SaveData?.selectedPlayerCharacterID;
+            if (!string.IsNullOrEmpty(charId))
+            {
+                Sprite portrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(charId);
+                if (portrait != null) return portrait;
+
+                CharacterSO playerSO = Resources.Load<CharacterSO>("Characters/" + charId);
+                if (playerSO != null)
+                {
+                    CharacterOutfit currentOutfit = SaveManager.Instance?.SaveData?.selectedChefOutfit ?? CharacterOutfit.ChefBlack;
+                    if (currentOutfit == CharacterOutfit.ChefBlack && playerSO.blackChefPreview != null)
+                        return playerSO.blackChefPreview;
+                    if (currentOutfit == CharacterOutfit.ChefWhite && playerSO.whiteChefPreview != null)
+                        return playerSO.whiteChefPreview;
+                    if (playerSO.portrait != null)
+                        return playerSO.portrait;
+                    if (playerSO.normalPreview != null)
+                        return playerSO.normalPreview;
+                }
+
+                string norm = VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId(charId);
+                Sprite res = Resources.Load<Sprite>("UI/Phone/Avatars/" + norm)
+                          ?? Resources.Load<Sprite>("UI/Phone/avatar_" + norm);
+                if (res != null) return res;
+            }
+
+            return Resources.Load<Sprite>("UI/Phone/avatar_chef")
+                ?? Resources.Load<Sprite>("UI/Phone/Avatars/alex");
         }
 
         private void ApplySafeArea()
@@ -2151,7 +2196,11 @@ namespace VillaDelChef.UI
                 CreateContactSelectorPill(contactsRow, "Sofía");
                 CreateContactSelectorPill(contactsRow, "Diego Serena");
                 CreateContactSelectorPill(contactsRow, "Elena");
-                CreateContactSelectorPill(contactsRow, "Don Mateo");
+                CreateContactSelectorPill(contactsRow, "Lucas");
+                if (activeChatContact != "Sofía" && activeChatContact != "Diego Serena" && activeChatContact != "Elena" && activeChatContact != "Lucas")
+                {
+                    CreateContactSelectorPill(contactsRow, activeChatContact);
+                }
 
                 // Cabecera del Contacto Activo
                 RectTransform chatHeader = AddCard("ActiveChatHeader", 72);
@@ -2168,16 +2217,7 @@ namespace VillaDelChef.UI
                 Sprite contactAvatar = GetContactAvatar(activeChatContact);
                 ApplySprite(asImg, contactAvatar, Color.white);
                 asImg.preserveAspect = true;
-                asImg.type = Image.Type.Sliced;
-                // Agregar círculo decorativo alrededor del avatar
-                RectTransform avBorder = NewUIObject("AvBorder", avObj).GetComponent<RectTransform>();
-                avBorder.anchorMin = avBorder.anchorMax = new Vector2(0.5f, 0.5f);
-                avBorder.pivot = new Vector2(0.5f, 0.5f);
-                avBorder.sizeDelta = new Vector2(68, 68);
-                avBorder.anchoredPosition = Vector2.zero;
-                Image borderImg = avBorder.gameObject.AddComponent<Image>();
-                borderImg.color = new Color(0.2f, 0.5f, 0.35f, 0.4f);
-                borderImg.type = Image.Type.Sliced;
+                asImg.type = Image.Type.Simple;
 
                 RectTransform infoCol = NewUIObject("InfoCol", chatHeader).GetComponent<RectTransform>();
                 infoCol.sizeDelta = new Vector2(280, 56);
@@ -2287,16 +2327,15 @@ namespace VillaDelChef.UI
             }
             else
             {
-                // Directorio de Amigos y Comerciantes de la Villa
-                CreateFriendDirectoryCard("Sofía", "Decoradora y Florista", "Paseo Gabriela Mistral", GetContactAvatar("Sofía"));
+                // Directorio de Amigos y Comerciantes Reales de la Villa
+                CreateFriendDirectoryCard("Sofía", "Decoradora & Paisajista", "Plaza Central", GetContactAvatar("Sofía"));
                 CreateFriendDirectoryCard("Diego Serena", "Crítico Gastronómico", "Avenida Las Delicias", GetContactAvatar("Diego Serena"));
-                CreateFriendDirectoryCard("Don Mateo", "Agricultor Patrimonial", "Huerto del Valle", GetContactAvatar("Don Mateo"));
-                CreateFriendDirectoryCard("Elena", "Historiadora de Vicuña", "Torre Bauer", GetContactAvatar("Elena"));
-                CreateFriendDirectoryCard("Amelia", "Comerciante de Bazar", "Plaza Central", GetContactAvatar("Amelia"));
-                CreateFriendDirectoryCard("Bruno", "Maestro Parrillero", "Calle Prat", GetContactAvatar("Bruno"));
-                CreateFriendDirectoryCard("Lucas", "Agricultor y Semillas", "Huerto del Valle", GetContactAvatar("Lucas"));
+                CreateFriendDirectoryCard("Elena", "Agricultora de la Villa", "Puesto de Verduras", GetContactAvatar("Elena"));
+                CreateFriendDirectoryCard("Lucas", "Carpintero & Constructor", "Taller de la Villa", GetContactAvatar("Lucas"));
+                CreateFriendDirectoryCard("Bruno", "Maestro Carnicero", "Puesto de Carnes", GetContactAvatar("Bruno"));
+                CreateFriendDirectoryCard("Amelia", "Proveedora de Cocinas", "Bazar de Equipamiento", GetContactAvatar("Amelia"));
                 CreateFriendDirectoryCard("Marina", "Pescadora Artesanal", "Ribera Elqui", GetContactAvatar("Marina"));
-                CreateFriendDirectoryCard("Tomás", "Molinero y Panadero", "Camino a Paihuano", GetContactAvatar("Tomás"));
+                CreateFriendDirectoryCard("Tomás", "Panadero Artesanal", "Panadería de la Villa", GetContactAvatar("Tomás"));
             }
         }
 
@@ -2323,33 +2362,68 @@ namespace VillaDelChef.UI
 
         private Sprite GetContactAvatar(string contact)
         {
+            if (string.IsNullOrWhiteSpace(contact)) return avatarSofia;
             Sprite portrait = VillaDelChef.Narrative.V8.V8IdentityResolver.GetPortrait(contact);
             if (portrait != null) return portrait;
-            if (contact == "Diego Serena") return avatarMarco;
-            if (contact == "Elena") return avatarElena;
-            if (contact == "Don Mateo") return avatarLucas;
+
+            string norm = VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId(contact);
+            Sprite fallback = Resources.Load<Sprite>("UI/Phone/Avatars/" + norm)
+                           ?? Resources.Load<Sprite>("UI/Phone/avatar_" + norm);
+            if (fallback != null) return fallback;
+
+            if (norm == "diego_serena") return avatarDiegoSerena;
+            if (norm == "elena") return avatarElena;
+            if (norm == "lucas") return avatarLucas;
+            if (norm == "bruno") return avatarBruno;
+            if (norm == "amelia") return avatarAmelia;
+            if (norm == "marina") return avatarMarina;
+            if (norm == "tomas") return avatarTomas;
             return avatarSofia;
         }
 
         private void ShowContactDefaultGreeting(string contact)
         {
-            if (contact == "Sofía")
+            string norm = VillaDelChef.Narrative.V8.V8IdentityResolver.NormalizeId(contact);
+            if (norm == "sofia")
             {
                 CreateChatBubble("¡Hola chef! Vi cómo quedó la cocina y está bellísima.", true);
                 CreateChatBubble("Acuérdate de descongelar las carnes si las compraste por paquete.", true);
             }
-            else if (contact == "Diego Serena")
+            else if (norm == "diego_serena")
             {
                 CreateChatBubble("Saludos desde Vicuña. He probado platos por todo el Valle y los tuyos prometen.", true);
                 CreateChatBubble("Avísame cuando tengas la terraza lista para una crítica de 5 estrellas.", true);
             }
-            else if (contact == "Don Mateo")
+            else if (norm == "elena")
             {
-                CreateChatBubble("¡Buenas tardes vecino! Hoy coseché choclos y tomates tiernos en Paihuano.", true);
+                CreateChatBubble("¡Hola Chef! Hoy coseché verduras y hortalizas frescas en la huerta.", true);
+                CreateChatBubble("Los choclos y tomates tiernos le darán un toque campestre a tus platos.", true);
+            }
+            else if (norm == "lucas")
+            {
+                CreateChatBubble("¡Buenas tardes Chef! Estuve tallando muebles y mostradores de roble.", true);
+                CreateChatBubble("Cuando quieras remodelar o encargar estanterías resistentes, cuenta conmigo.", true);
+            }
+            else if (norm == "bruno")
+            {
+                CreateChatBubble("¡Saludos Chef! Los mejores cortes de vacuno y costillares ya están en el puesto.", true);
+                CreateChatBubble("Esa parrilla de Villa del Chef va a hacer historia en el valle.", true);
+            }
+            else if (norm == "amelia")
+            {
+                CreateChatBubble("¡Hola colega! Te tengo reservada maquinaria industrial y menaje de acero para la cocina.", true);
+            }
+            else if (norm == "marina")
+            {
+                CreateChatBubble("¡Hola Chef! Salmón fresco y mariscos recién llegados del Elqui para tu menú.", true);
+            }
+            else if (norm == "tomas")
+            {
+                CreateChatBubble("¡Aroma a pan caliente! Harina pura y panecillos dorados listos para tus recetas.", true);
             }
             else
             {
-                CreateChatBubble("Hola querido chef. La Plaza Gabriela Mistral se llena de vida con el aroma de tus recetas.", true);
+                CreateChatBubble("¡Hola querido chef! La Plaza Gabriela Mistral se llena de vida con el aroma de tus recetas.", true);
             }
         }
 

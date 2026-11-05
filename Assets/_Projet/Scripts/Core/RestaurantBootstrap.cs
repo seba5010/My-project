@@ -32,6 +32,10 @@ namespace VillaDelChef.Core
         [Tooltip("If TRUE, will override loaded Resources with procedural MVP test data (DEVELOPMENT ONLY). Keep FALSE in production builds.")]
         public bool useDevelopmentFallbackData = false;
 
+        [Header("Scene Authorship")]
+        [Tooltip("Mantiene en Play Mode las posiciones y la visibilidad guardadas en la escena. Desactivar solo para migrar escenas legacy.")]
+        public bool respectAuthoredWorldLayout = true;
+
         private void Start()
         {
             if (buildMVPLayoutOnStart)
@@ -1092,26 +1096,24 @@ namespace VillaDelChef.Core
         /// </summary>
         private void RepairCanonicalSceneLayoutAtRuntime()
         {
-            var marketLayout = new Dictionary<string, Vector2Int>(System.StringComparer.OrdinalIgnoreCase)
+            var marketLayout = new Dictionary<string, (Vector2Int grid, Vector3 world)>(System.StringComparer.OrdinalIgnoreCase)
             {
-                { "shop_marina", new Vector2Int(2, 20) },
-                { "shop_bruno", new Vector2Int(9, 20) },
-                { "shop_elena", new Vector2Int(16, 20) },
-                { "shop_tomas", new Vector2Int(23, 20) },
-                { "shop_condimentos", new Vector2Int(4, 25) },
-                { "shop_amelia", new Vector2Int(10, 25) },
-                { "shop_lucas", new Vector2Int(16, 25) },
-                { "shop_sofia", new Vector2Int(22, 25) }
+                { "shop_marina",      (new Vector2Int(1, 20),  new Vector3(-7.31f, 23.13f, 0f)) },
+                { "shop_bruno",       (new Vector2Int(5, 20),  new Vector3(-1.31f, 23.13f, 0f)) },
+                { "shop_elena",       (new Vector2Int(9, 20),  new Vector3(4.69f, 23.13f, 0f)) },
+                { "shop_sofia",       (new Vector2Int(25, 20), new Vector3(10.28f, 23.14f, 0f)) },
+                { "shop_tomas",       (new Vector2Int(13, 20), new Vector3(-7.41f, 15.87f, 0f)) },
+                { "shop_condimentos", (new Vector2Int(17, 20), new Vector3(-1.41f, 15.87f, 0f)) },
+                { "shop_amelia",      (new Vector2Int(21, 20), new Vector3(4.59f, 15.87f, 0f)) }
             };
 
             foreach (VendorBuilding vendor in FindObjectsByType<VendorBuilding>(FindObjectsInactive.Include))
             {
                 if (vendor == null || string.IsNullOrWhiteSpace(vendor.shopID) ||
-                    !marketLayout.TryGetValue(vendor.shopID, out Vector2Int target)) continue;
+                    !marketLayout.TryGetValue(vendor.shopID, out var target)) continue;
 
-                vendor.gridPosition = target;
-                if (GridManager.Instance != null)
-                    vendor.transform.position = GridManager.Instance.GridToWorld(target, vendor.sizeX, vendor.sizeY);
+                vendor.gridPosition = target.grid;
+                vendor.transform.position = target.world;
             }
 
             CropPlot[] plots = FindObjectsByType<CropPlot>(FindObjectsInactive.Include)
@@ -1160,7 +1162,10 @@ namespace VillaDelChef.Core
 
         private void RegisterExistingSceneObjects()
         {
-            RepairCanonicalSceneLayoutAtRuntime();
+            if (!respectAuthoredWorldLayout)
+            {
+                RepairCanonicalSceneLayoutAtRuntime();
+            }
             // 1. Cooking Stations (incluye MicrowaveStation y Mesa de Preparación)
             var stations = FindObjectsByType<CookingStation>();
             foreach (var st in stations)
@@ -1448,7 +1453,7 @@ namespace VillaDelChef.Core
                 if (vb == null || GridManager.Instance == null || !IsActiveVendor(vb)) continue;
 
                 string key = GetVendorKey(vb);
-                if (activeVendorsByShop.TryGetValue(key, out var canonical) && canonical != null && canonical != vb)
+                if (!respectAuthoredWorldLayout && activeVendorsByShop.TryGetValue(key, out var canonical) && canonical != null && canonical != vb)
                 {
                     Debug.LogWarning($"[RestaurantBootstrap] Puesto duplicado '{vb.shopName}' ({vb.shopID}) oculto; se conserva '{canonical.shopName}'.");
                     DisableVendorInteraction(vb);
@@ -1456,15 +1461,23 @@ namespace VillaDelChef.Core
                     continue;
                 }
 
-                Vector3 expectedWorldPos = GridManager.Instance.GridToWorld(vb.gridPosition, vb.sizeX, vb.sizeY);
-                if (Vector2.Distance(new Vector2(vb.transform.position.x, vb.transform.position.y),
-                                     new Vector2(expectedWorldPos.x, expectedWorldPos.y)) > 0.35f)
+                if (respectAuthoredWorldLayout)
                 {
-                    vb.transform.position = expectedWorldPos;
-                    Debug.Log($"[RestaurantBootstrap] Puesto '{vb.shopName}' alineado a su celda canónica {vb.gridPosition}.");
+                    vb.gridPosition = GridOriginFromAuthoredCenter(vb.transform.position, vb.sizeX, vb.sizeY);
+                }
+                else
+                {
+                    Vector3 expectedWorldPos = GridManager.Instance.GridToWorld(vb.gridPosition, vb.sizeX, vb.sizeY);
+                    if (Vector2.Distance(new Vector2(vb.transform.position.x, vb.transform.position.y),
+                                         new Vector2(expectedWorldPos.x, expectedWorldPos.y)) > 0.35f)
+                    {
+                        vb.transform.position = expectedWorldPos;
+                        Debug.Log($"[RestaurantBootstrap] Puesto '{vb.shopName}' alineado a su celda canónica {vb.gridPosition}.");
+                    }
                 }
 
-                GridManager.Instance.SetOccupancy(vb.gridPosition.x, vb.gridPosition.y, vb.sizeX, vb.sizeY, null, true);
+                if (GridManager.Instance.IsPlacementInsideGrid(vb.gridPosition, vb.sizeX, vb.sizeY))
+                    GridManager.Instance.SetOccupancy(vb.gridPosition.x, vb.gridPosition.y, vb.sizeX, vb.sizeY, null, true);
             }
 
             // Tercera pasada: fachadas históricas. Si existe un puesto activo del mismo
@@ -1474,6 +1487,12 @@ namespace VillaDelChef.Core
             foreach (var vb in vendorBuildings)
             {
                 if (vb == null || IsActiveVendor(vb)) continue;
+
+                if (respectAuthoredWorldLayout)
+                {
+                    DisableVendorInteraction(vb);
+                    continue;
+                }
 
                 string key = GetVendorKey(vb);
                 if (activeVendorsByShop.TryGetValue(key, out var activeVendor) && activeVendor != null && activeVendor != vb)
@@ -1497,7 +1516,7 @@ namespace VillaDelChef.Core
 
             // Corrección de Farol Torre Bauer si quedó en la cocina
             var lampBauer = GameObject.Find("Town_StreetLamp_TorreBauer");
-            if (lampBauer != null && lampBauer.transform.position.y < 0f)
+            if (!respectAuthoredWorldLayout && lampBauer != null && lampBauer.transform.position.y < 0f)
             {
                 lampBauer.transform.position = new Vector3(15.5f, 10.5f, 0f);
             }
@@ -1518,7 +1537,7 @@ namespace VillaDelChef.Core
             // Asegurar hitos patrimoniales de Vicuña (Memorial Gabriela Mistral y Pueblito de Artesanos)
             var existingMemorial = GameObject.Find("Town_Monument_MemorialMistral")
                 ?? GameObject.Find("Memorial_Plaza_Reviewed_Override");
-            if (existingMemorial == null)
+            if (existingMemorial == null && !respectAuthoredWorldLayout)
             {
                 var memorialGO = new GameObject("Town_Monument_MemorialMistral");
                 var townRootObj = GameObject.Find("[Town_Vicuna_World]") ?? GameObject.Find("Town") ?? GameObject.Find("Town_Plaza_GabrielaMistral");
@@ -1535,7 +1554,7 @@ namespace VillaDelChef.Core
             var existingPueblito = GameObject.Find("Town_Building_PueblitoArtesanal")
                 ?? GameObject.Find("Landmark_Pueblito_de_los_Artesanos")
                 ?? GameObject.Find("Facade_PueblitoArtesanos_Center");
-            if (existingPueblito == null)
+            if (existingPueblito == null && !respectAuthoredWorldLayout)
             {
                 var pueblitoGO = new GameObject("Town_Building_PueblitoArtesanal");
                 var townRootObj = GameObject.Find("[Town_Vicuna_World]") ?? GameObject.Find("Town") ?? GameObject.Find("Town_Plaza_GabrielaMistral");
@@ -1547,6 +1566,14 @@ namespace VillaDelChef.Core
                 var pCol = pueblitoGO.AddComponent<BoxCollider2D>();
                 pCol.size = new Vector2(5.5f, 2.5f);
                 pCol.offset = new Vector2(0f, -1.2f);
+            }
+
+            if (respectAuthoredWorldLayout)
+            {
+                if (existingMemorial == null)
+                    Debug.LogWarning("[RestaurantBootstrap] Falta el Memorial Mistral horneado en la escena; no se creara solo en Play Mode.");
+                if (existingPueblito == null)
+                    Debug.LogWarning("[RestaurantBootstrap] Falta el Pueblito de Artesanos horneado en la escena; no se creara solo en Play Mode.");
             }
 
             // Corrección de posición relativa de NPCs vendedores en puestos
@@ -1581,6 +1608,17 @@ namespace VillaDelChef.Core
             {
                 doorsObj.AddComponent<VillaDelChef.Restaurant.DoorController>();
             }
+        }
+
+        internal static Vector2Int GridOriginFromAuthoredCenter(Vector3 worldPosition, int sizeX, int sizeY)
+        {
+            GridManager grid = GridManager.Instance;
+            if (grid == null) return Vector2Int.zero;
+
+            float safeCellSize = Mathf.Max(0.0001f, grid.cellSize);
+            int x = Mathf.RoundToInt((worldPosition.x - grid.gridOrigin.x) / safeCellSize - sizeX * 0.5f);
+            int y = Mathf.RoundToInt((worldPosition.y - grid.gridOrigin.y) / safeCellSize - sizeY * 0.5f);
+            return new Vector2Int(x, y);
         }
 
         private void SpawnCookingStation(FurnitureSO so, StationType type, Vector2Int gridPos, Sprite sprite)
@@ -1903,6 +1941,12 @@ namespace VillaDelChef.Core
 
         private void SpawnSpecialistVendorBuildings(Sprite stallSprite)
         {
+            if (respectAuthoredWorldLayout)
+            {
+                Debug.Log("[RestaurantBootstrap] respectAuthoredWorldLayout activo: Se respetan los puestos y tiendas colocados en la escena del Editor.");
+                return;
+            }
+
             var allNPCs = Resources.LoadAll<NPCSO>("NPC");
             var npcMap = new Dictionary<string, NPCSO>();
             if (allNPCs != null)
@@ -1916,13 +1960,13 @@ namespace VillaDelChef.Core
 
             var shops = new[]
             {
-                new { id = "shop_marina", name = "Pescadería de Marina", npcId = "npc_marina", pos = new Vector2Int(2, 20), visualLift = 8.5f, minLevel = 2 },
-                new { id = "shop_bruno", name = "Carnicería Criolla de Bruno", npcId = "npc_bruno", pos = new Vector2Int(6, 20), visualLift = 8.5f, minLevel = 1 },
-                new { id = "shop_elena", name = "Verdulería de Elena", npcId = "npc_elena", pos = new Vector2Int(10, 20), visualLift = 8.5f, minLevel = 1 },
-                new { id = "shop_tomas", name = "Panadería y Molino de Tomás", npcId = "npc_tomas", pos = new Vector2Int(16, 20), visualLift = 8.5f, minLevel = 1 },
-                new { id = "shop_amelia", name = "Equipamiento Gourmet de Amelia", npcId = "npc_amelia", pos = new Vector2Int(20, 20), visualLift = 8.5f, minLevel = 3 },
-                new { id = "shop_lucas", name = "Carpintería de Lucas", npcId = "npc_lucas", pos = new Vector2Int(24, 20), visualLift = 8.5f, minLevel = 2 },
-                new { id = "shop_sofia", name = "Decoraciones y Paisajismo de Sofía", npcId = "npc_sofia", pos = new Vector2Int(28, 20), visualLift = 8.5f, minLevel = 2 }
+                new { objectName = "Tienda_Pescaderia_Lucas",     id = "shop_marina",      name = "Pescadería de Marina",       npcId = "npc_marina",      x = -7.31f, y = 23.13f, pos = new Vector2Int(1, 20),  minLevel = 2 },
+                new { objectName = "Tienda_Carniceria_Bruno",     id = "shop_bruno",       name = "Carnicería de Bruno",        npcId = "npc_bruno",       x = -1.31f, y = 23.13f, pos = new Vector2Int(5, 20),  minLevel = 1 },
+                new { objectName = "Tienda_Verduleria_Elena",     id = "shop_elena",       name = "Verdulería de Elena",        npcId = "npc_elena",       x = 4.69f,  y = 23.13f, pos = new Vector2Int(9, 20),  minLevel = 1 },
+                new { objectName = "Tienda_Queseria_Sofia",       id = "shop_sofia",       name = "Quesería de Sofía",          npcId = "npc_sofia",       x = 10.28f, y = 23.14f, pos = new Vector2Int(25, 20), minLevel = 2 },
+                new { objectName = "Tienda_Panaderia_Tomas",      id = "shop_tomas",       name = "Panadería de Tomás",         npcId = "npc_tomas",       x = -7.41f, y = 15.87f, pos = new Vector2Int(13, 20), minLevel = 1 },
+                new { objectName = "Tienda_Especias_Condimentos", id = "shop_condimentos", name = "Especias de Don Amaro",      npcId = "npc_condimentos", x = -1.41f, y = 15.87f, pos = new Vector2Int(17, 20), minLevel = 1 },
+                new { objectName = "Tienda_Bazar_Amelia",         id = "shop_amelia",      name = "Bazar de Amelia",            npcId = "npc_amelia",      x = 4.59f,  y = 15.87f, pos = new Vector2Int(21, 20), minLevel = 3 }
             };
 
             foreach (var s in shops)
@@ -1934,15 +1978,15 @@ namespace VillaDelChef.Core
                 }
 
                 npcMap.TryGetValue(s.npcId, out NPCSO npc);
-                GameObject shopGO = new GameObject(s.name);
-                Vector3 worldPos = GridManager.Instance != null 
-                    ? GridManager.Instance.GridToWorld(s.pos, 3, 2) 
-                    : new Vector3(s.pos.x, s.pos.y, 0f);
+                GameObject shopGO = new GameObject(s.objectName);
+                Vector3 worldPos = new Vector3(s.x, s.y, 0f);
                 shopGO.transform.position = worldPos;
 
                 VendorBuilding vb = shopGO.AddComponent<VendorBuilding>();
                 vb.Setup(s.id, s.name, npc, s.pos, stallSprite, s.minLevel);
-                shopGO.transform.position = worldPos + Vector3.up * s.visualLift;
+                shopGO.transform.position = worldPos;
+
+                vb.ConfigureStorefrontColliders();
             }
         }
 

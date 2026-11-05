@@ -97,6 +97,7 @@ namespace VillaDelChef.Phone.MusicProviders
             }
         }
 
+#pragma warning disable CS0649
         [Serializable]
         private sealed class CcEnvelope
         {
@@ -130,6 +131,7 @@ namespace VillaDelChef.Phone.MusicProviders
         {
             public string mime_type;
         }
+#pragma warning restore CS0649
 
         private static bool Parse(string json, string query, List<VillaMusicTrack> songs)
         {

@@ -346,6 +346,7 @@ namespace VillaDelChef.Save
         // Milagros (VDC-MIRACLES-001)
         public List<string> unlockedMiracles = new List<string>();
         public int miraclePoints = 0;
+        public string equippedMiracleID = "";
 
         // NUEVO: Clientes Habituales (Fase 7 - MecÃ¡nicas Complementarias)
         /// <summary>

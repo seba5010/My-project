@@ -42,7 +42,6 @@ namespace VillaDelChef.UI
         public bool isEditMode = false;
 
         private Canvas targetCanvas;
-        private bool isDraggingJoystick = false;
         private Vector2 editOriginalPosition = new Vector2(36f, 36f);
         private Action onEditFinishedCallback;
         private GameObject editOverlayGO;
@@ -491,7 +490,6 @@ namespace VillaDelChef.UI
         public void HandleJoystickDown(PointerEventData eventData)
         {
             if (isEditMode) return;
-            isDraggingJoystick = true;
             if (joystickCanvasGroup != null) joystickCanvasGroup.alpha = 1.0f;
             HandleJoystickDrag(eventData);
         }
@@ -534,7 +532,6 @@ namespace VillaDelChef.UI
         public void HandleJoystickUp(PointerEventData eventData)
         {
             if (isEditMode) return;
-            isDraggingJoystick = false;
             inputVector = Vector2.zero;
             if (joystickKnob != null) joystickKnob.anchoredPosition = Vector2.zero;
 
