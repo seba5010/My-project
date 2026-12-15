@@ -38,6 +38,7 @@ namespace VillaDelChef.UI
         private bool _operatingManagerBound;
 
         // Canal de notificaciones no bloqueantes en esquina superior derecha (R14 / VDC-L4-07)
+        public const string MiracleTaughtPrefKey = "VDC_MiracleTaught";
         private GameObject notificationPanel;
         private Text notificationText;
         private float notificationRemaining;
@@ -262,12 +263,25 @@ namespace VillaDelChef.UI
             UIFontHelper.SetupButton(masteryButton, 1.06f, 0.94f);
         }
 
+        private void OnEnable()
+        {
+            Managers.MiracleManager.OnMiracleUnlocked -= HandleMiracleUnlocked;
+            Managers.MiracleManager.OnMiracleUnlocked += HandleMiracleUnlocked;
+        }
+
+        private void OnDisable()
+        {
+            Managers.MiracleManager.OnMiracleUnlocked -= HandleMiracleUnlocked;
+        }
+
         private void RegisterEvents()
         {
             GameEvents.OnCoinsChanged += UpdateCoins;
             GameEvents.OnReputationChanged += UpdateReputation;
             GameEvents.OnExperienceChanged += UpdateXP;
             GameEvents.OnBuildModeToggled += HandleBuildModeToggled;
+            Managers.MiracleManager.OnMiracleUnlocked -= HandleMiracleUnlocked;
+            Managers.MiracleManager.OnMiracleUnlocked += HandleMiracleUnlocked;
         }
 
         private void Update()
@@ -301,6 +315,7 @@ namespace VillaDelChef.UI
             GameEvents.OnReputationChanged -= UpdateReputation;
             GameEvents.OnExperienceChanged -= UpdateXP;
             GameEvents.OnBuildModeToggled -= HandleBuildModeToggled;
+            Managers.MiracleManager.OnMiracleUnlocked -= HandleMiracleUnlocked;
 
             if (boundOperatingManager != null)
                 boundOperatingManager.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
@@ -336,10 +351,59 @@ namespace VillaDelChef.UI
                 notificationText.text = message;
             if (notificationPanel != null)
             {
+                RectTransform panelRect = notificationPanel.GetComponent<RectTransform>();
+                if (panelRect != null)
+                {
+                    float desiredHeight = message.Length > 95 ? 116f : 76f;
+                    panelRect.sizeDelta = new Vector2(390f, desiredHeight);
+                }
                 notificationPanel.SetActive(true);
                 notificationPanel.transform.SetAsLastSibling();
             }
             notificationRemaining = Mathf.Max(1f, duration);
+        }
+
+        /// <summary>
+        /// VDC-L3-07d: enseña los Milagros por única vez (flag PlayerPrefs VDC_MiracleTaught)
+        /// cuando se desbloquea el primer milagro, mediante un aviso de esquina de Don Mateo (R14).
+        /// </summary>
+        public static bool TryShowFirstMiracleTeaching(ScriptableObjects.MiracleSO miracle)
+        {
+            if (miracle == null) return false;
+            if (PlayerPrefs.GetInt(MiracleTaughtPrefKey, 0) != 0) return false;
+
+            PlayerPrefs.SetInt(MiracleTaughtPrefKey, 1);
+            PlayerPrefs.Save();
+
+            string message = BuildFirstMiracleTeachingMessage(miracle);
+            if (!NotifyPlayer(message, 8f) && Instance == null)
+            {
+                HUDController hud = UnityEngine.Object.FindAnyObjectByType<HUDController>(FindObjectsInactive.Include);
+                if (hud != null)
+                    hud.ShowNotification(message, 8f);
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Construye el aviso de 2 frases de Don Mateo explicando el efecto, la fatiga y la recarga.
+        /// </summary>
+        public static string BuildFirstMiracleTeachingMessage(ScriptableObjects.MiracleSO miracle)
+        {
+            string miracleName = miracle != null && !string.IsNullOrWhiteSpace(miracle.miracleName)
+                ? miracle.miracleName.Trim()
+                : (miracle != null && !string.IsNullOrWhiteSpace(miracle.miracleID) ? miracle.miracleID.Trim() : "tu primer milagro");
+
+            string effect = miracle != null && !string.IsNullOrWhiteSpace(miracle.description)
+                ? miracle.description.Trim().TrimEnd('.')
+                : "te da un impulso especial durante el servicio";
+
+            return $"Don Mateo: {miracleName} — {effect}. Al terminar deja unos segundos de fatiga y luego recarga para volver a usarlo.";
+        }
+
+        private void HandleMiracleUnlocked(ScriptableObjects.MiracleSO miracle)
+        {
+            TryShowFirstMiracleTeaching(miracle);
         }
 
         private void EnsureNotificationBanner()

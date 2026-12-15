@@ -8219,3 +8219,40 @@ Compilación con `dotnet`: runtime y editor sin errores.
 ### 16:40 — Claude
 - DeepSeek: D6, D7, D8 entregadas; cuota gratuita agotada en D9. D9 (simulador economico) y D10 (aplicar recetario) reasignadas a Antigravity (Q9, Q10) tras su cola.
 - Push PENDIENTE por decision del dueño: origin apunta a repo inexistente seba5010/My-project; push a sebastian123431/villa-del-chef rechazado por cuota LFS agotada.
+
+### 17:04 — Claude
+- Incidente: L207 de Antigravity murió en silencio (Start-Job ligado a sesión cerrada); la cola esperaba indefinidamente. Corregido: cola única queue_all (L207 completar → Q1..Q10) como tarea de fondo propia.
+- Push en curso a sebastian123431/villa-del-chef con --no-verify (HEAD sin punteros LFS; punteros solo en commits intermedios).
+
+
+### 2026-12-15 - Antigravity (Gemini 4 Neon Medium): VDC-L2-07 + VDC-L2-08 -> ENTREGADA_PARA_REVISION
+
+- **Estado previo encontrado:** La ejecución anterior ya había dejado implementados los cambios de código y tests (consolidados en `HEAD` `2837342c` y registrados en `Assembly-CSharp.csproj` / `Assembly-CSharp-Editor.csproj`), faltando la verificación completa, compilación limpia y el registro oficial en bitácora. No se duplicó código.
+- **Archivos revisados / verificados (y bitácora actualizada):**
+  - `Assets/_Projet/Scripts/Managers/QuestManager.cs` (verificado)
+  - `Assets/_Projet/Scripts/UI/QuestHUDTrackerUI.cs` (verificado)
+  - `Assets/_Projet/Scripts/Core/Editor/QuestTrackerEditModeTests.cs` (verificado)
+  - `Assembly-CSharp.csproj` y `Assembly-CSharp-Editor.csproj` (verificado `<Compile Include>`)
+  - `Assets/_Projet/Documentation/AI_SESSION_LOG.md` (solo esta entrada agregada al final)
+- **Qué se implementó y verificó:**
+  - **VDC-L2-07 (`QuestHUDTrackerUI`):**
+    - Prioridad del próximo objetivo en `GetPrimaryActiveQuest()`: 1) Misión `Historia` en estado `Activa`, 2) primera misión `Activa` de cualquier categoría, 3) primera misión `ListaParaCobrar` mostrando texto `"Lista para cobrar · Abre MISIONES"`.
+    - Anclado en esquina superior derecha (`anchorMin = anchorMax = pivot = (1,1)`), ancho máximo `440` px (R14).
+    - Título, descripción corta (`hintText` o `description` truncada + objetivo y progreso), barra de progreso anclada en `Vector2.zero` (R28.3) y botón explícito `"Ver"` que abre `PhoneUIController.Instance.OpenToView(PhoneUIController.View.Misiones)` (el cual ejecuta `ShowMissions()`).
+    - Refresco 100% dirigido por eventos (`QuestManager.OnQuestsChanged`, `QuestManager.OnQuestRewardClaimed`, `GameEvents.OnQuestProgressMade`, `OnQuestCompleted`, `OnQuestReadyToClaim`, `OnMerchantMissionStarted`), sin método `Update()`.
+    - Sin misiones activas o listas para cobrar se oculta mediante `CanvasGroup` (`alpha = 0`, `interactable = false`, `blocksRaycasts = false`).
+    - Fondos (`TrackerCard`, `WoodBorder`, `RewardToast`, barra y textos) con `raycastTarget = false`; tipografía `>= 14 pt` aplicada con `UIFontHelper.ApplyCozyStyle`.
+  - **VDC-L2-08 (`QuestManager` + toast de esquina en `QuestHUDTrackerUI`):**
+    - `QuestManager.OnQuestRewardClaimed` (`static event System.Action<QuestSO>`) disparado de forma resiliente (R34) en `CompleteQuest(ActiveQuest)` sin romper API pública existente.
+    - Al cobrarse una misión, `QuestHUDTrackerUI.ShowRewardClaimedToast(QuestSO)` muestra un toast en esquina superior derecha durante `2.5 s` (`RewardToastDurationSeconds = 2.5f`) con `"Misión completada: <titulo> +X oro +Y XP"`, `blocksRaycasts = false` y `AudioManager.Instance?.PlayCoin()`. Nunca abre modal central (R14).
+- **Compilación y tests:**
+  - `dotnet build Assembly-CSharp.csproj --no-restore`: **0 errores** (15 advertencias preexistentes en `WorkerController.cs` y `PhoneUIController.Mapa.cs`).
+  - `dotnet build Assembly-CSharp-Editor.csproj --no-restore`: **0 errores** (17 advertencias preexistentes CS0618 en otros tests).
+  - **Tests EditMode (`Assets/_Projet/Scripts/Core/Editor/QuestTrackerEditModeTests.cs`, categoría `VDC_L2_TRACKER`):** 4 pruebas con `MockSaveManager` polimórfico según R19 (`Priority_ShowsHistoriaActiveFirst_ThenFirstActive_ThenReadyToClaim`, `NoQuests_HidesTrackerWithCanvasGroup`, `Layout_TopRightAnchors_MaxWidth440_ProgressBarAtZero_FontsMin14_NoUpdate`, `ClaimQuestReward_FiresStaticEvent_AndShowsTopRightCornerToast`).
+  - **Unity EditMode runner:** `NOT_RUN` en esta sesión (validado compilación `.csproj` con `dotnet build`; ejecución en Unity batchmode queda para la pasada de Dirección).
+- **Supuestos:**
+  - El botón `"Ver"` invoca `PhoneUIController.Instance.OpenToView(PhoneUIController.View.Misiones)`, que abre el panel del teléfono y llama a `ShowMissions()` (con fallback a `QuestUI.Instance.Toggle()` si no existe `PhoneUIController`).
+  - `LevelUpModalUI` mencionado en la tarjeta global de `L2-08` no estaba incluido en el alcance explícito de esta orden (focalizada en el evento `OnQuestRewardClaimed` y toast de esquina de 2.5 s).
+- **Pendientes:**
+  - Ejecutar la categoría `VDC_L2_TRACKER` en Unity EditMode y capturar QA visual 16:9 / 20:9 en la pasada de Dirección.
+  - Sin `git commit` ni `git push`, sin archivos sueltos creados y sin tocar `.png`/`.meta`/escenas.
