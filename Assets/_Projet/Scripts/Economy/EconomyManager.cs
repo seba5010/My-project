@@ -4,6 +4,23 @@ using VillaDelChef.Save;
 
 namespace VillaDelChef.Economy
 {
+    /// <summary>
+    /// Origen de las monedas para controlar qué tipos de ingresos cuentan para las misiones EarnCoins.
+    /// </summary>
+    public enum CoinSource
+    {
+        /// <summary>Ventas normales de platos o ingredientes.</summary>
+        Venta,
+        /// <summary>Propinas dejadas por comensales satisfechos.</summary>
+        Propina,
+        /// <summary>Recompensas de misión completada.</summary>
+        Recompensa,
+        /// <summary>Cualquier otro origen (cuenta para EarnCoins, comportamiento histórico).</summary>
+        Otro,
+        /// <summary>Devolución de dinero por una compra revertida (no cuenta para EarnCoins).</summary>
+        Reembolso
+    }
+
     public class EconomyManager : MonoBehaviour
     {
         private static EconomyManager _instance;
@@ -37,6 +54,39 @@ namespace VillaDelChef.Economy
 
         public string FormattedCoins => ChileanCurrency.Format(coins);
         public string FormattedCoinsCompact => ChileanCurrency.FormatCompact(coins);
+
+        /// <summary>
+        /// VDC-L3-03-DATA: monedas efectivamente acreditadas junto a su origen (Venta, Propina, ...).
+        /// Se emite además de <see cref="GameEvents.OnCoinsChanged"/> (que solo transporta el saldo)
+        /// para que el desglose diario no tenga que inferir el origen del ingreso.
+        /// </summary>
+        public static event System.Action<int, CoinSource> OnCoinsEarned;
+
+        // RecordServiceIncome ya desglosa venta/propina/bonos; evita que AddCoins emita un
+        // segundo evento con el total consolidado y origen Otro.
+        private bool suppressEarnedBroadcast;
+
+        private static void RaiseCoinsEarned(int amount, CoinSource source)
+        {
+            if (amount <= 0) return;
+
+            System.Action<int, CoinSource> handlers = OnCoinsEarned;
+            if (handlers == null) return;
+
+            // R34: un suscriptor roto no debe interrumpir el cobro ni la cadena de eventos.
+            System.Delegate[] listeners = handlers.GetInvocationList();
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                try
+                {
+                    ((System.Action<int, CoinSource>)listeners[i])(amount, source);
+                }
+                catch (System.Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
+            }
+        }
 
         private void Awake()
         {
@@ -75,17 +125,25 @@ namespace VillaDelChef.Economy
             return coins >= amount;
         }
 
-        public void AddCoins(int amount)
+        public void AddCoins(int amount, CoinSource source = CoinSource.Otro)
         {
             if (amount <= 0) return;
             // El CLP utiliza valores grandes: nunca desbordar int y crear saldo negativo.
+            int previousCoins = coins;
             coins = amount > int.MaxValue - coins ? int.MaxValue : coins + amount;
+            int credited = coins - previousCoins;
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
                 SaveManager.Instance.CurrentSave.coins = coins;
             }
             GameEvents.TriggerCoinsChanged(coins);
-            GameEvents.TriggerQuestProgressMade(ScriptableObjects.QuestType.EarnCoins, "", amount);
+            if (!suppressEarnedBroadcast) RaiseCoinsEarned(credited, source);
+
+            // L2-03b: recompensas de misión y reembolsos no son ingresos ganados.
+            if (source != CoinSource.Recompensa && source != CoinSource.Reembolso)
+            {
+                GameEvents.TriggerQuestProgressMade(ScriptableObjects.QuestType.EarnCoins, "", amount);
+            }
         }
 
         /// <summary>
@@ -108,7 +166,21 @@ namespace VillaDelChef.Economy
             long sum = (long)dishSale + regularTip + musicTip + otherBonuses;
             int totalAmount = sum > int.MaxValue ? int.MaxValue : (int)sum;
 
-            AddCoins(totalAmount);
+            // VDC-L3-03-DATA: desglose exacto del origen para los contadores del día.
+            // Se suprime el evento consolidado de AddCoins para no duplicar el ingreso.
+            suppressEarnedBroadcast = true;
+            try
+            {
+                AddCoins(totalAmount);
+            }
+            finally
+            {
+                suppressEarnedBroadcast = false;
+            }
+
+            RaiseCoinsEarned(dishSale, CoinSource.Venta);
+            RaiseCoinsEarned(regularTip + musicTip, CoinSource.Propina);
+            RaiseCoinsEarned(otherBonuses, CoinSource.Otro);
         }
 
         /// <summary>

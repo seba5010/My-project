@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using VillaDelChef.Core;
@@ -8,26 +8,52 @@ using VillaDelChef.ScriptableObjects;
 namespace VillaDelChef.UI
 {
     /// <summary>
-    /// Widget de Seguimiento Activo de Misiones en el HUD.
-    /// Muestra en tiempo real la misión activa, su objetivo y barra de progreso.
-    /// Permite al jugador monitorear sus objetivos sin tener que abrir el menú cada vez.
+    /// Widget de Seguimiento Activo de Misiones en el HUD (VDC-L2-07 + VDC-L2-08).
+    /// Muestra siempre el próximo objetivo en la esquina superior derecha (R14),
+    /// se refresca por eventos de QuestManager sin Update por frame, y presenta un
+    /// toast de esquina de 2.5 s al cobrar recompensas sin usar modales centrales.
     /// </summary>
     public class QuestHUDTrackerUI : MonoBehaviour
     {
         public static QuestHUDTrackerUI Instance { get; private set; }
 
+        public const float MaxCardWidth = 440f;
+        public const float CardHeight = 132f;
+        public const float RewardToastDurationSeconds = 2.5f;
+        private const float ToastHeight = 64f;
+        private const float HorizontalMargin = 16f;
+        private const int MinFontSize = 14;
+
         [Header("UI References")]
         public RectTransform trackerCard;
+        public CanvasGroup trackerCanvasGroup;
         public Text headerText;
         public Text titleText;
         public Text progressText;
         public Slider progressBar;
         public Image progressFill;
         public Button cardButton;
+        public Button viewButton;
+        public Text viewButtonText;
+
+        [Header("Reward Toast (L2-08)")]
+        public RectTransform rewardToastPanel;
+        public CanvasGroup rewardToastCanvasGroup;
+        public Text rewardToastText;
 
         private float topOffset = 98f;
+        private Coroutine toastHideCoroutine;
+        private bool eventsSubscribed;
 
-        public bool IsVisible => trackerCard != null && trackerCard.gameObject.activeSelf;
+        public bool IsVisible =>
+            trackerCard != null &&
+            trackerCard.gameObject.activeInHierarchy &&
+            (trackerCanvasGroup == null || trackerCanvasGroup.alpha > 0.01f);
+
+        public bool IsRewardToastVisible =>
+            rewardToastPanel != null &&
+            rewardToastPanel.gameObject.activeInHierarchy &&
+            (rewardToastCanvasGroup == null || rewardToastCanvasGroup.alpha > 0.01f);
 
         private void Awake()
         {
@@ -44,24 +70,62 @@ namespace VillaDelChef.UI
             EnsureLayout();
         }
 
+        private void OnEnable()
+        {
+            SubscribeToEvents();
+        }
+
         private void Start()
         {
-            GameEvents.OnQuestProgressMade += HandleQuestProgress;
-            GameEvents.OnQuestCompleted += HandleQuestCompleted;
-            GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
-            GameEvents.OnMerchantMissionStarted += HandleMissionStarted;
-
+            SubscribeToEvents();
             RefreshDisplay();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromEvents();
+            StopToastCoroutine();
         }
 
         private void OnDestroy()
         {
+            UnsubscribeFromEvents();
+            StopToastCoroutine();
+            if (Instance == this) Instance = null;
+        }
+
+        private void SubscribeToEvents()
+        {
+            if (eventsSubscribed) return;
+            eventsSubscribed = true;
+
+            QuestManager.OnQuestsChanged -= HandleQuestsChanged;
+            QuestManager.OnQuestsChanged += HandleQuestsChanged;
+            QuestManager.OnQuestRewardClaimed -= HandleQuestRewardClaimed;
+            QuestManager.OnQuestRewardClaimed += HandleQuestRewardClaimed;
+
+            GameEvents.OnQuestProgressMade -= HandleQuestProgress;
+            GameEvents.OnQuestProgressMade += HandleQuestProgress;
+            GameEvents.OnQuestCompleted -= HandleQuestCompleted;
+            GameEvents.OnQuestCompleted += HandleQuestCompleted;
+            GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
+            GameEvents.OnQuestReadyToClaim += HandleQuestReadyToClaim;
+            GameEvents.OnMerchantMissionStarted -= HandleMissionStarted;
+            GameEvents.OnMerchantMissionStarted += HandleMissionStarted;
+        }
+
+        private void UnsubscribeFromEvents()
+        {
+            if (!eventsSubscribed) return;
+            eventsSubscribed = false;
+
+            QuestManager.OnQuestsChanged -= HandleQuestsChanged;
+            QuestManager.OnQuestRewardClaimed -= HandleQuestRewardClaimed;
+
             GameEvents.OnQuestProgressMade -= HandleQuestProgress;
             GameEvents.OnQuestCompleted -= HandleQuestCompleted;
             GameEvents.OnQuestReadyToClaim -= HandleQuestReadyToClaim;
             GameEvents.OnMerchantMissionStarted -= HandleMissionStarted;
-
-            if (Instance == this) Instance = null;
         }
 
         public static QuestHUDTrackerUI EnsureInstalled(HUDController hud = null)
@@ -94,9 +158,8 @@ namespace VillaDelChef.UI
 
         public void EnsureLayout()
         {
-            // El componente se instala como hijo del HUD o Canvas. Su propio RectTransform
-            // debe cubrir la pantalla completa para que la tarjeta se ancle a la
-            // esquina superior izquierda y no quede centrada.
+            // El contenedor raíz cubre el HUD completo para anclar la tarjeta y el toast
+            // en la esquina superior derecha (R14) sin quedar centrados.
             RectTransform rootRect = transform as RectTransform;
             if (rootRect != null)
             {
@@ -106,38 +169,55 @@ namespace VillaDelChef.UI
                 rootRect.offsetMax = Vector2.zero;
             }
 
-            if (trackerCard != null) return;
+            if (trackerCard == null)
+            {
+                BuildTrackerCard();
+            }
 
-            var cardGO = new GameObject("TrackerCard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            if (rewardToastPanel == null)
+            {
+                BuildRewardToast();
+            }
+
+            ApplyResponsiveLayout(topOffset);
+        }
+
+        private void BuildTrackerCard()
+        {
+            var cardGO = new GameObject("TrackerCard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(CanvasGroup));
             cardGO.transform.SetParent(transform, false);
             trackerCard = (RectTransform)cardGO.transform;
-            trackerCard.anchorMin = new Vector2(0f, 1f);
-            trackerCard.anchorMax = new Vector2(0f, 1f);
-            trackerCard.pivot = new Vector2(0f, 1f);
-            trackerCard.sizeDelta = new Vector2(280, 112);
-            trackerCard.anchoredPosition = new Vector2(16, -this.topOffset);
-            trackerCard.gameObject.SetActive(false);
+            trackerCard.anchorMin = Vector2.one;
+            trackerCard.anchorMax = Vector2.one;
+            trackerCard.pivot = Vector2.one;
+            trackerCard.sizeDelta = new Vector2(380f, CardHeight);
+            trackerCard.anchoredPosition = new Vector2(-HorizontalMargin, -this.topOffset);
+
+            trackerCanvasGroup = cardGO.GetComponent<CanvasGroup>();
+            SetCanvasGroupVisible(trackerCanvasGroup, false);
 
             var bg = cardGO.GetComponent<Image>();
             bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
                      ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice");
             if (bg.sprite != null) bg.type = Image.Type.Sliced;
             bg.color = new Color(0.98f, 0.96f, 0.92f, 0.96f);
-            bg.raycastTarget = true;
+            bg.raycastTarget = false;
 
+            // Conserva Button en TrackerCard para compatibilidad; la interacción táctil
+            // principal se canaliza por el botón explícito "Ver" (fondos raycastTarget=false).
             cardButton = cardGO.GetComponent<Button>();
             cardButton.targetGraphic = bg;
             cardButton.onClick.AddListener(OnCardClicked);
             UIFontHelper.SetupButton(cardButton, 1.02f, 0.98f);
 
-            // Borde ornamental de madera con 18px de marco perimetral
+            // Borde ornamental de madera
             var borderGO = new GameObject("WoodBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             borderGO.transform.SetParent(trackerCard, false);
             var bRt = (RectTransform)borderGO.transform;
             bRt.anchorMin = Vector2.zero;
             bRt.anchorMax = Vector2.one;
-            bRt.offsetMin = new Vector2(-2, -2);
-            bRt.offsetMax = new Vector2(2, 2);
+            bRt.offsetMin = new Vector2(-2f, -2f);
+            bRt.offsetMax = new Vector2(2f, 2f);
             var bImg = borderGO.GetComponent<Image>();
             bImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
                        ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
@@ -146,33 +226,33 @@ namespace VillaDelChef.UI
             bImg.raycastTarget = false;
             borderGO.transform.SetAsFirstSibling();
 
-            // Icono de Pergamino a la izquierda
+            // Icono de pergamino
             var iconGO = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             iconGO.transform.SetParent(trackerCard, false);
             var iconRt = (RectTransform)iconGO.transform;
-            iconRt.anchorMin = new Vector2(0, 0.5f);
-            iconRt.anchorMax = new Vector2(0, 0.5f);
-            iconRt.pivot = new Vector2(0.5f, 0.5f);
-            iconRt.sizeDelta = new Vector2(28, 28);
-            iconRt.anchoredPosition = new Vector2(24, 0);
+            iconRt.anchorMin = new Vector2(0f, 1f);
+            iconRt.anchorMax = new Vector2(0f, 1f);
+            iconRt.pivot = new Vector2(0f, 1f);
+            iconRt.sizeDelta = new Vector2(28f, 28f);
+            iconRt.anchoredPosition = new Vector2(12f, -12f);
             var iconText = iconGO.GetComponent<Text>();
             iconText.text = "📜";
-            iconText.fontSize = 20;
+            UIFontHelper.ApplyCozyStyle(iconText, 20, new Color(0.30f, 0.20f, 0.12f), false);
             iconText.alignment = TextAnchor.MiddleCenter;
             iconText.raycastTarget = false;
 
-            // Header "MISIÓN ACTIVA" / "¡RECOMPENSA LISTA!"
+            // Header "HISTORIA" / "MISIÓN ACTIVA" / "¡RECOMPENSA LISTA!"
             var headGO = new GameObject("Header", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(Shadow));
             headGO.transform.SetParent(trackerCard, false);
             var headRt = (RectTransform)headGO.transform;
-            headRt.anchorMin = new Vector2(0, 1);
-            headRt.anchorMax = new Vector2(1, 1);
-            headRt.pivot = new Vector2(0, 1);
-            headRt.offsetMin = new Vector2(44, -26);
-            headRt.offsetMax = new Vector2(-12, -8);
+            headRt.anchorMin = new Vector2(0f, 1f);
+            headRt.anchorMax = new Vector2(1f, 1f);
+            headRt.pivot = new Vector2(0f, 1f);
+            headRt.offsetMin = new Vector2(44f, -30f);
+            headRt.offsetMax = new Vector2(-12f, -8f);
             headerText = headGO.GetComponent<Text>();
             headerText.text = "MISIÓN ACTIVA";
-            UIFontHelper.ApplyCozyStyle(headerText, 12, new Color(0.78f, 0.48f, 0.10f), true);
+            UIFontHelper.ApplyCozyStyle(headerText, MinFontSize, new Color(0.72f, 0.42f, 0.08f), true);
             headerText.alignment = TextAnchor.MiddleLeft;
             headerText.raycastTarget = false;
 
@@ -180,40 +260,44 @@ namespace VillaDelChef.UI
             var titleGO = new GameObject("Title", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             titleGO.transform.SetParent(trackerCard, false);
             var titleRt = (RectTransform)titleGO.transform;
-            titleRt.anchorMin = new Vector2(0, 1);
-            titleRt.anchorMax = new Vector2(1, 1);
-            titleRt.pivot = new Vector2(0, 1);
-            titleRt.offsetMin = new Vector2(44, -50);
-            titleRt.offsetMax = new Vector2(-12, -28);
+            titleRt.anchorMin = new Vector2(0f, 1f);
+            titleRt.anchorMax = new Vector2(1f, 1f);
+            titleRt.pivot = new Vector2(0f, 1f);
+            titleRt.offsetMin = new Vector2(44f, -56f);
+            titleRt.offsetMax = new Vector2(-12f, -30f);
             titleText = titleGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(titleText, 15, new Color(0.18f, 0.12f, 0.08f), false);
+            UIFontHelper.ApplyCozyStyle(titleText, 16, new Color(0.18f, 0.12f, 0.08f), false);
             UIFontHelper.ApplyShadow(titleText, new Color(0.95f, 0.90f, 0.82f, 0.80f), new Vector2(1f, -1f));
             titleText.alignment = TextAnchor.MiddleLeft;
+            titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            titleText.verticalOverflow = VerticalWrapMode.Truncate;
             titleText.raycastTarget = false;
 
-            // Objetivo y progreso
+            // Descripción corta + progreso / "Lista para cobrar"
             var progGO = new GameObject("ProgressText", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             progGO.transform.SetParent(trackerCard, false);
             var progRt = (RectTransform)progGO.transform;
-            progRt.anchorMin = new Vector2(0, 1);
-            progRt.anchorMax = new Vector2(1, 1);
-            progRt.pivot = new Vector2(0, 1);
-            progRt.offsetMin = new Vector2(44, -72);
-            progRt.offsetMax = new Vector2(-12, -52);
+            progRt.anchorMin = new Vector2(0f, 1f);
+            progRt.anchorMax = new Vector2(1f, 1f);
+            progRt.pivot = new Vector2(0f, 1f);
+            progRt.offsetMin = new Vector2(44f, -88f);
+            progRt.offsetMax = new Vector2(-12f, -56f);
             progressText = progGO.GetComponent<Text>();
-            UIFontHelper.ApplyCozyStyle(progressText, 12, new Color(0.30f, 0.22f, 0.16f), false);
+            UIFontHelper.ApplyCozyStyle(progressText, MinFontSize, new Color(0.28f, 0.20f, 0.14f), false);
             progressText.alignment = TextAnchor.MiddleLeft;
+            progressText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            progressText.verticalOverflow = VerticalWrapMode.Truncate;
             progressText.raycastTarget = false;
 
-            // Barra de progreso elegante (14 px de altura, con separación de bordes)
+            // Barra de progreso anclada estrictamente a Vector2.zero (R28.3)
             var sliderGO = new GameObject("ProgressBar", typeof(RectTransform), typeof(Slider));
             sliderGO.transform.SetParent(trackerCard, false);
             var sRt = (RectTransform)sliderGO.transform;
-            sRt.anchorMin = new Vector2(0, 0);
-            sRt.anchorMax = new Vector2(1, 0);
-            sRt.pivot = new Vector2(0, 0);
-            sRt.offsetMin = new Vector2(44, 12);
-            sRt.offsetMax = new Vector2(-12, 26);
+            sRt.anchorMin = Vector2.zero;
+            sRt.anchorMax = Vector2.zero;
+            sRt.pivot = Vector2.zero;
+            sRt.anchoredPosition = new Vector2(44f, 16f);
+            sRt.sizeDelta = new Vector2(244f, 14f);
 
             progressBar = sliderGO.GetComponent<Slider>();
             progressBar.interactable = false;
@@ -224,6 +308,7 @@ namespace VillaDelChef.UI
             var bgRt = (RectTransform)bgBarGO.transform;
             bgRt.anchorMin = Vector2.zero;
             bgRt.anchorMax = Vector2.one;
+            bgRt.pivot = Vector2.zero;
             bgRt.offsetMin = bgRt.offsetMax = Vector2.zero;
             var bImg2 = bgBarGO.GetComponent<Image>();
             bImg2.color = new Color(0.82f, 0.78f, 0.72f);
@@ -234,6 +319,7 @@ namespace VillaDelChef.UI
             var faRt = (RectTransform)fillArea.transform;
             faRt.anchorMin = Vector2.zero;
             faRt.anchorMax = Vector2.one;
+            faRt.pivot = Vector2.zero;
             faRt.offsetMin = faRt.offsetMax = Vector2.zero;
 
             var fillGO = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -241,6 +327,7 @@ namespace VillaDelChef.UI
             var fRt = (RectTransform)fillGO.transform;
             fRt.anchorMin = Vector2.zero;
             fRt.anchorMax = Vector2.one;
+            fRt.pivot = Vector2.zero;
             fRt.offsetMin = fRt.offsetMax = Vector2.zero;
             progressFill = fillGO.GetComponent<Image>();
             progressFill.color = new Color(0.22f, 0.68f, 0.32f);
@@ -250,12 +337,96 @@ namespace VillaDelChef.UI
             progressBar.minValue = 0f;
             progressBar.maxValue = 1f;
 
-            ApplyResponsiveLayout(topOffset);
+            // Botón explícito "Ver" que abre PhoneUIController.ShowMissions
+            var viewBtnGO = new GameObject("ViewButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            viewBtnGO.transform.SetParent(trackerCard, false);
+            var viewRt = (RectTransform)viewBtnGO.transform;
+            viewRt.anchorMin = new Vector2(1f, 0f);
+            viewRt.anchorMax = new Vector2(1f, 0f);
+            viewRt.pivot = new Vector2(1f, 0f);
+            viewRt.anchoredPosition = new Vector2(-12f, 10f);
+            viewRt.sizeDelta = new Vector2(68f, 30f);
+
+            var viewImg = viewBtnGO.GetComponent<Image>();
+            viewImg.sprite = Resources.Load<Sprite>("UI/Buttons/ui_button_wood_9slice");
+            if (viewImg.sprite != null) viewImg.type = Image.Type.Sliced;
+            viewImg.color = new Color(0.24f, 0.56f, 0.28f, 0.98f);
+            viewImg.raycastTarget = true;
+
+            viewButton = viewBtnGO.GetComponent<Button>();
+            viewButton.targetGraphic = viewImg;
+            viewButton.onClick.AddListener(OnCardClicked);
+            UIFontHelper.SetupButton(viewButton, 1.04f, 0.96f);
+
+            var viewTextGO = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            viewTextGO.transform.SetParent(viewBtnGO.transform, false);
+            var viewTextRt = (RectTransform)viewTextGO.transform;
+            viewTextRt.anchorMin = Vector2.zero;
+            viewTextRt.anchorMax = Vector2.one;
+            viewTextRt.offsetMin = Vector2.zero;
+            viewTextRt.offsetMax = Vector2.zero;
+            viewButtonText = viewTextGO.GetComponent<Text>();
+            viewButtonText.text = "Ver";
+            UIFontHelper.ApplyCozyStyle(viewButtonText, MinFontSize, Color.white, true);
+            viewButtonText.alignment = TextAnchor.MiddleCenter;
+            viewButtonText.raycastTarget = false;
+        }
+
+        private void BuildRewardToast()
+        {
+            var toastGO = new GameObject("RewardToast", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+            toastGO.transform.SetParent(transform, false);
+            rewardToastPanel = (RectTransform)toastGO.transform;
+            rewardToastPanel.anchorMin = Vector2.one;
+            rewardToastPanel.anchorMax = Vector2.one;
+            rewardToastPanel.pivot = Vector2.one;
+            rewardToastPanel.sizeDelta = new Vector2(380f, ToastHeight);
+            rewardToastPanel.anchoredPosition = new Vector2(-HorizontalMargin, -(this.topOffset + CardHeight + 8f));
+
+            rewardToastCanvasGroup = toastGO.GetComponent<CanvasGroup>();
+            SetCanvasGroupVisible(rewardToastCanvasGroup, false);
+
+            var bg = toastGO.GetComponent<Image>();
+            bg.sprite = Resources.Load<Sprite>("UI/Panels/ui_parchment_9slice")
+                     ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/panel_parchment_9slice");
+            if (bg.sprite != null) bg.type = Image.Type.Sliced;
+            bg.color = new Color(1.0f, 0.95f, 0.80f, 0.97f);
+            bg.raycastTarget = false;
+
+            var borderGO = new GameObject("WoodBorder", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            borderGO.transform.SetParent(rewardToastPanel, false);
+            var bRt = (RectTransform)borderGO.transform;
+            bRt.anchorMin = Vector2.zero;
+            bRt.anchorMax = Vector2.one;
+            bRt.offsetMin = new Vector2(-2f, -2f);
+            bRt.offsetMax = new Vector2(2f, 2f);
+            var bImg = borderGO.GetComponent<Image>();
+            bImg.sprite = Resources.Load<Sprite>("UI/Panels/ui_wood_panel_9slice")
+                       ?? Resources.Load<Sprite>("VillaDelChef/UIEnhancement/Panels/frame_wood_9slice");
+            if (bImg.sprite != null) bImg.type = Image.Type.Sliced;
+            bImg.color = new Color(0.82f, 0.56f, 0.14f, 0.95f);
+            bImg.raycastTarget = false;
+            borderGO.transform.SetAsFirstSibling();
+
+            var textGO = new GameObject("RewardToastText", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            textGO.transform.SetParent(rewardToastPanel, false);
+            var textRt = (RectTransform)textGO.transform;
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
+            textRt.offsetMin = new Vector2(14f, 8f);
+            textRt.offsetMax = new Vector2(-14f, -8f);
+            rewardToastText = textGO.GetComponent<Text>();
+            rewardToastText.text = string.Empty;
+            UIFontHelper.ApplyCozyStyle(rewardToastText, MinFontSize, new Color(0.20f, 0.12f, 0.06f), false);
+            rewardToastText.alignment = TextAnchor.MiddleLeft;
+            rewardToastText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            rewardToastText.verticalOverflow = VerticalWrapMode.Truncate;
+            rewardToastText.raycastTarget = false;
         }
 
         /// <summary>
-        /// Coloca la tarjeta debajo de la barra superior. El offset se expresa
-        /// en unidades del canvas del HUD.
+        /// Coloca la tarjeta y el toast en la esquina superior derecha (R14) debajo
+        /// de la barra superior. El offset se expresa en unidades del canvas del HUD.
         /// </summary>
         public void ApplyResponsiveLayout(float topOffset)
         {
@@ -270,17 +441,42 @@ namespace VillaDelChef.UI
                 rootRect.offsetMax = Vector2.zero;
             }
 
-            if (trackerCard == null) return;
-
-            trackerCard.anchorMin = trackerCard.anchorMax = new Vector2(0f, 1f);
-            trackerCard.pivot = new Vector2(0f, 1f);
-
             float availableWidth = rootRect != null ? rootRect.rect.width : 0f;
             float cardWidth = availableWidth > 0f
-                ? Mathf.Min(280f, Mathf.Max(200f, availableWidth - 32f))
-                : 280f;
-            trackerCard.sizeDelta = new Vector2(cardWidth, 112f);
-            trackerCard.anchoredPosition = new Vector2(16f, -this.topOffset);
+                ? Mathf.Min(MaxCardWidth, Mathf.Max(260f, availableWidth - (HorizontalMargin * 2f)))
+                : 380f;
+
+            if (trackerCard != null)
+            {
+                trackerCard.anchorMin = Vector2.one;
+                trackerCard.anchorMax = Vector2.one;
+                trackerCard.pivot = Vector2.one;
+                trackerCard.sizeDelta = new Vector2(cardWidth, CardHeight);
+                trackerCard.anchoredPosition = new Vector2(-HorizontalMargin, -this.topOffset);
+            }
+
+            if (progressBar != null)
+            {
+                var sRt = progressBar.GetComponent<RectTransform>();
+                if (sRt != null)
+                {
+                    sRt.anchorMin = Vector2.zero;
+                    sRt.anchorMax = Vector2.zero;
+                    sRt.pivot = Vector2.zero;
+                    sRt.anchoredPosition = new Vector2(44f, 16f);
+                    float barWidth = Mathf.Max(80f, cardWidth - 44f - 92f);
+                    sRt.sizeDelta = new Vector2(barWidth, 14f);
+                }
+            }
+
+            if (rewardToastPanel != null)
+            {
+                rewardToastPanel.anchorMin = Vector2.one;
+                rewardToastPanel.anchorMax = Vector2.one;
+                rewardToastPanel.pivot = Vector2.one;
+                rewardToastPanel.sizeDelta = new Vector2(cardWidth, ToastHeight);
+                rewardToastPanel.anchoredPosition = new Vector2(-HorizontalMargin, -(this.topOffset + CardHeight + 8f));
+            }
         }
 
         public void RefreshDisplay()
@@ -311,33 +507,37 @@ namespace VillaDelChef.UI
             int current = primaryQuest.currentProgress;
             int required = Mathf.Max(1, qData.requiredAmount);
             float ratio = Mathf.Clamp01((float)current / required);
-            bool readyToClaim = QuestManager.Instance != null && QuestManager.Instance.IsReadyToClaim(primaryQuest);
+            bool readyToClaim = QuestManager.Instance.IsReadyToClaim(primaryQuest);
 
             if (headerText != null)
             {
-                string context = primaryQuest.isPartOfArc
+                QuestCategory category = QuestManager.GetEffectiveCategory(qData);
+                string context = category == QuestCategory.Historia
                     ? "MISIÓN DE HISTORIA"
-                    : (!string.IsNullOrEmpty(primaryQuest.merchantID) ? "ENCARGO" : "MISIÓN ACTIVA");
+                    : (category == QuestCategory.Comerciante ? "ENCARGO" : "MISIÓN ACTIVA");
                 headerText.text = readyToClaim ? "¡RECOMPENSA LISTA!" : context;
                 headerText.color = readyToClaim
                     ? new Color(0.85f, 0.55f, 0.08f)
-                    : new Color(0.78f, 0.48f, 0.10f);
+                    : new Color(0.72f, 0.42f, 0.08f);
             }
 
             if (progressText != null)
             {
                 if (readyToClaim)
                 {
-                    progressText.text = "¡Objetivo cumplido! Abre MISIONES para reclamar.";
+                    progressText.text = "Lista para cobrar · Abre MISIONES";
                 }
                 else
                 {
-                    string description = string.IsNullOrEmpty(qData.description)
-                        ? "Completa el objetivo"
-                        : qData.description;
+                    string description = !string.IsNullOrEmpty(qData.hintText)
+                        ? qData.hintText
+                        : (string.IsNullOrEmpty(qData.description) ? "Completa el objetivo" : qData.description);
                     string target = ResolveTargetLabel(qData);
-                    if (!string.IsNullOrEmpty(target) && description.IndexOf(target) < 0)
+                    if (!string.IsNullOrEmpty(target) && description.IndexOf(target, System.StringComparison.OrdinalIgnoreCase) < 0)
+                    {
                         description += " · " + target;
+                    }
+                    description = TruncateShortDescription(description, 52);
                     progressText.text = $"{description}  <b><color=#1B5E20>({current}/{required})</color></b>";
                 }
             }
@@ -355,12 +555,84 @@ namespace VillaDelChef.UI
             }
         }
 
+        /// <summary>
+        /// Muestra un toast de esquina durante 2.5 s al cobrar una misión (VDC-L2-08)
+        /// y reproduce AudioManager.Instance?.PlayCoin(). Nunca abre un modal central.
+        /// </summary>
+        public void ShowRewardClaimedToast(QuestSO quest)
+        {
+            if (quest == null) return;
+            EnsureLayout();
+
+            string questTitle = string.IsNullOrEmpty(quest.title) ? "Misión" : quest.title;
+            if (rewardToastText != null)
+            {
+                rewardToastText.text = $"Misión completada: {questTitle} +{quest.rewardCoins} oro +{quest.rewardXP} XP";
+            }
+
+            SetCanvasGroupVisible(rewardToastCanvasGroup, true, interactive: false);
+
+            AudioManager.Instance?.PlayCoin();
+
+            StopToastCoroutine();
+            if (Application.isPlaying && isActiveAndEnabled)
+            {
+                toastHideCoroutine = StartCoroutine(HideRewardToastAfterDelay(RewardToastDurationSeconds));
+            }
+        }
+
+        public void HideRewardToast()
+        {
+            StopToastCoroutine();
+            SetCanvasGroupVisible(rewardToastCanvasGroup, false, interactive: false);
+        }
+
+        private IEnumerator HideRewardToastAfterDelay(float seconds)
+        {
+            yield return new WaitForSecondsRealtime(seconds);
+            SetCanvasGroupVisible(rewardToastCanvasGroup, false, interactive: false);
+            toastHideCoroutine = null;
+        }
+
+        private void StopToastCoroutine()
+        {
+            if (toastHideCoroutine != null)
+            {
+                StopCoroutine(toastHideCoroutine);
+                toastHideCoroutine = null;
+            }
+        }
+
         private void SetTrackerVisible(bool visible)
         {
             if (trackerCard == null) return;
-            bool changed = trackerCard.gameObject.activeSelf != visible;
-            trackerCard.gameObject.SetActive(visible);
-            if (changed) HUDController.Instance?.RefreshResponsiveLayout();
+            if (trackerCanvasGroup == null)
+            {
+                trackerCanvasGroup = trackerCard.GetComponent<CanvasGroup>()
+                    ?? trackerCard.gameObject.AddComponent<CanvasGroup>();
+            }
+
+            bool wasVisible = trackerCanvasGroup.alpha > 0.01f;
+            SetCanvasGroupVisible(trackerCanvasGroup, visible, interactive: visible);
+
+            if (wasVisible != visible)
+            {
+                HUDController.Instance?.RefreshResponsiveLayout();
+            }
+        }
+
+        private static void SetCanvasGroupVisible(CanvasGroup group, bool visible, bool interactive = false)
+        {
+            if (group == null) return;
+            group.alpha = visible ? 1f : 0f;
+            group.interactable = visible && interactive;
+            group.blocksRaycasts = visible && interactive;
+        }
+
+        private static string TruncateShortDescription(string text, int maxChars)
+        {
+            if (string.IsNullOrEmpty(text) || text.Length <= maxChars) return text ?? string.Empty;
+            return text.Substring(0, maxChars - 1).TrimEnd() + "…";
         }
 
         private static string ResolveTargetLabel(QuestSO quest)
@@ -386,10 +658,59 @@ namespace VillaDelChef.UI
             }
         }
 
+        /// <summary>
+        /// Selecciona siempre el próximo objetivo con prioridad canónica (VDC-L2-07):
+        /// 1. Misión Historia Activa.
+        /// 2. Primera misión Activa de cualquier categoría.
+        /// 3. Primera misión ListaParaCobrar.
+        /// </summary>
         private ActiveQuest GetPrimaryActiveQuest()
         {
-            // El panel sólo aparece para la misión escogida por el jugador.
-            return QuestManager.Instance != null ? QuestManager.Instance.GetPinnedQuest() : null;
+            var manager = QuestManager.Instance;
+            if (manager == null || manager.activeQuests == null || manager.activeQuests.Count == 0)
+            {
+                return null;
+            }
+
+            ActiveQuest firstActive = null;
+            ActiveQuest firstReadyToClaim = null;
+
+            for (int i = 0; i < manager.activeQuests.Count; i++)
+            {
+                var aq = manager.activeQuests[i];
+                if (aq == null || aq.questData == null || !aq.isAccepted || aq.isCompleted) continue;
+
+                bool readyToClaim = manager.IsReadyToClaim(aq);
+                if (!readyToClaim)
+                {
+                    if (QuestManager.GetEffectiveCategory(aq.questData) == QuestCategory.Historia)
+                    {
+                        return aq;
+                    }
+
+                    if (firstActive == null)
+                    {
+                        firstActive = aq;
+                    }
+                }
+                else if (firstReadyToClaim == null)
+                {
+                    firstReadyToClaim = aq;
+                }
+            }
+
+            return firstActive ?? firstReadyToClaim;
+        }
+
+        private void HandleQuestsChanged()
+        {
+            RefreshDisplay();
+        }
+
+        private void HandleQuestRewardClaimed(QuestSO quest)
+        {
+            ShowRewardClaimedToast(quest);
+            RefreshDisplay();
         }
 
         private void HandleQuestProgress(QuestType type, string target, int amount)

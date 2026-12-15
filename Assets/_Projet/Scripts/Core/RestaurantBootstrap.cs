@@ -52,6 +52,8 @@ namespace VillaDelChef.Core
             EnsurePlayerAvatarAndHelper();
             EnsureRestaurantCashRegister();
             SanitizeAllButtons();
+            EnsureMiracleHUDButton();
+            DayStatsTracker.Initialize();
         }
 
         /// <summary>
@@ -319,6 +321,11 @@ namespace VillaDelChef.Core
                 var tmObj = new GameObject("TutorialManager");
                 tmObj.AddComponent<TutorialManager>();
             }
+            if (FindAnyObjectByType<VillaDelChef.Managers.MiracleManager>() == null)
+            {
+                // L3-07: el gestor de Milagros nunca se instanciaba; sin él no había efectos ni desbloqueos.
+                new GameObject("MiracleManager").AddComponent<VillaDelChef.Managers.MiracleManager>();
+            }
             if (FindAnyObjectByType<VillaDelChef.Managers.FrenzyManager>() == null)
             {
                 var fzObj = new GameObject("FrenzyManager");
@@ -454,6 +461,71 @@ namespace VillaDelChef.Core
         private void EnsurePhoneUI()
         {
             VillaDelChef.UI.PhoneUIController.EnsureInstalled();
+        }
+
+        /// <summary>
+        /// L3-07: botón compacto de Milagro abajo a la izquierda del Canvas de pantalla.
+        /// En móvil sube por encima del joystick virtual (R28). Se oculta solo si no hay milagros desbloqueados.
+        /// </summary>
+        private void EnsureMiracleHUDButton()
+        {
+            if (FindAnyObjectByType<MiracleHUDButton>(FindObjectsInactive.Include) != null) return;
+
+            Canvas canvas = GetScreenCanvas();
+            if (canvas == null)
+            {
+                Debug.LogWarning("[RestaurantBootstrap] Sin Canvas de pantalla; no se crea el botón de Milagro.");
+                return;
+            }
+
+            bool mobile = MobileTouchControlsUI.IsMobilePlatform();
+            var btnGO = new GameObject("MiracleHUDButton", typeof(RectTransform), typeof(CanvasGroup), typeof(Image), typeof(Button));
+            btnGO.transform.SetParent(canvas.transform, false);
+
+            var rt = btnGO.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.zero;
+            rt.pivot = Vector2.zero;
+            rt.anchoredPosition = mobile ? new Vector2(16f, 230f) : new Vector2(16f, 16f);
+            rt.sizeDelta = new Vector2(150f, 56f);
+
+            var bg = btnGO.GetComponent<Image>();
+            bg.color = new Color(0.98f, 0.86f, 0.45f, 1f);
+            bg.raycastTarget = true;
+
+            var iconGO = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+            iconGO.transform.SetParent(btnGO.transform, false);
+            var iconRT = iconGO.GetComponent<RectTransform>();
+            iconRT.anchorMin = new Vector2(0f, 0.5f);
+            iconRT.anchorMax = new Vector2(0f, 0.5f);
+            iconRT.pivot = new Vector2(0f, 0.5f);
+            iconRT.anchoredPosition = new Vector2(4f, 0f);
+            iconRT.sizeDelta = new Vector2(48f, 48f);
+            var icon = iconGO.GetComponent<Image>();
+            icon.raycastTarget = false;
+            icon.preserveAspect = true;
+            icon.enabled = false;
+
+            var textGO = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            textGO.transform.SetParent(btnGO.transform, false);
+            var textRT = textGO.GetComponent<RectTransform>();
+            textRT.anchorMin = Vector2.zero;
+            textRT.anchorMax = Vector2.one;
+            textRT.offsetMin = new Vector2(56f, 2f);
+            textRT.offsetMax = new Vector2(-4f, -2f);
+            var label = textGO.GetComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(label, 16, new Color(0.20f, 0.12f, 0.08f), false);
+            label.alignment = TextAnchor.MiddleLeft;
+            label.raycastTarget = false;
+
+            var hudButton = btnGO.AddComponent<MiracleHUDButton>();
+            hudButton.buttonImage = bg;
+            hudButton.iconImage = icon;
+            hudButton.buttonText = label;
+            hudButton.button = btnGO.GetComponent<Button>();
+            hudButton.button.onClick.RemoveListener(hudButton.TryActivate);
+            hudButton.button.onClick.AddListener(hudButton.TryActivate);
+            hudButton.RefreshStateFromManager();
         }
 
         public static Canvas GetScreenCanvas()

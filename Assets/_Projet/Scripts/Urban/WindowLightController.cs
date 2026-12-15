@@ -34,7 +34,6 @@ namespace VillaDelChef.URBAN
 
         private SpriteRenderer _renderer;
         private float _lastEvaluatedHour = -999f;
-        private float _personalizedEndHour;
 
         private void Awake()
         {
@@ -81,16 +80,6 @@ namespace VillaDelChef.URBAN
                 }
             }
 
-            // Variación orgánica entre 22:30 y 02:00 según la coordenada X
-            if (organicNeighborhoodVariation)
-            {
-                float hash = Mathf.Abs(Mathf.Sin(transform.position.x * 12.9898f + transform.position.y * 78.233f));
-                _personalizedEndHour = Mathf.Lerp(22.5f, 26.0f, hash); // 26.0f = 02:00 AM
-            }
-            else
-            {
-                _personalizedEndHour = litHourEnd;
-            }
         }
 
         private void OnEnable()
@@ -140,31 +129,33 @@ namespace VillaDelChef.URBAN
             if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
             _lastEvaluatedHour = hour;
 
-            bool isDawn = hour >= 5.0f && hour < 8.5f;
-            bool isSunset = hour >= 18.0f && hour < litHourStart;
-            bool isNightWindow = NightVariantController.IsHourInRange(hour, litHourStart, 6.5f);
-            bool isBeforeBedTime = forceLit || NightVariantController.IsHourInRange(hour, litHourStart, _personalizedEndHour);
-
             Sprite target;
-            if (isDawn && dawnFacade != null)
+            switch (DayPhaseSchedule.GetPhase(hour))
             {
-                target = dawnFacade;
-            }
-            else if (isSunset && sunsetFacade != null)
-            {
-                target = sunsetFacade;
-            }
-            else if (!isNightWindow)
-            {
-                target = dayFacade;
-            }
-            else if (isBeforeBedTime)
-            {
-                target = nightLitFacade != null ? nightLitFacade : dayFacade;
-            }
-            else
-            {
-                target = nightUnlitFacade != null ? nightUnlitFacade : (nightLitFacade != null ? nightLitFacade : dayFacade);
+                case DayPhase.Dawn:
+                    target = dawnFacade != null ? dawnFacade : dayFacade;
+                    break;
+                case DayPhase.Sunset:
+                    target = sunsetFacade != null ? sunsetFacade : dayFacade;
+                    break;
+                case DayPhase.Night:
+                    target = nightLitFacade != null ? nightLitFacade : dayFacade;
+                    break;
+                case DayPhase.DeepNight:
+                    if (forceLit)
+                    {
+                        target = nightLitFacade != null ? nightLitFacade : dayFacade;
+                    }
+                    else
+                    {
+                        target = nightUnlitFacade != null
+                            ? nightUnlitFacade
+                            : (nightLitFacade != null ? nightLitFacade : dayFacade);
+                    }
+                    break;
+                default:
+                    target = dayFacade;
+                    break;
             }
 
             if (target != null && _renderer.sprite != target)

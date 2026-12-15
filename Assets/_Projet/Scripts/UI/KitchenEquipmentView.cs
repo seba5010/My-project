@@ -52,7 +52,12 @@ namespace VillaDelChef.UI
             if(item==null||stock==null||economy==null)return;
             if(!economy.SpendCoins(item.buyPrice)){FloatingTextManager.Instance?.ShowWarning("Monedas insuficientes",Vector3.zero);return;}
             stock.AddItem(item.ingredientID,1);Save.SaveManager.Instance?.MarkDirty();
-            FloatingTextManager.Instance?.ShowSuccess("+1 "+item.ingredientName,KitchenActor.DefaultActor!=null?KitchenActor.DefaultActor.transform.position+Vector3.up:Vector3.zero);
+            var actor=KitchenActor.DefaultActor;
+            bool actorIsHelper=actor!=null&&actor.GetComponent<Workers.WorkerController>()!=null;
+            Vector3 feedbackPos=actor!=null&&(!actorIsHelper||Workers.WorkerController.ShowHelperBubbles)
+                ? actor.transform.position+Vector3.up
+                : (Characters.PlayerController.Instance!=null?Characters.PlayerController.Instance.transform.position+Vector3.up:Vector3.zero);
+            FloatingTextManager.Instance?.ShowSuccess("+1 "+item.ingredientName,feedbackPos);
         }
     }
 }

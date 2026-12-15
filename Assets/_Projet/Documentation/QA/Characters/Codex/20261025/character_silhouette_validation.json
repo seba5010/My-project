@@ -1,5 +1,5 @@
 {
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "contract": {
     "cellPixels": 128,
     "floorExclusiveY": 122,
@@ -9,122 +9,7 @@
   "characters": 36,
   "sheets": 101,
   "frames": 6464,
-  "failures": 7,
-  "failureReasons": {
-    "overscale": 7
-  },
-  "examples": [
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 16,
-      "state": 4,
-      "sample": 0,
-      "reason": "overscale",
-      "actual": 110,
-      "expectedHeight": 106,
-      "bbox": [
-        43,
-        12,
-        85,
-        122
-      ]
-    },
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 19,
-      "state": 4,
-      "sample": 3,
-      "reason": "overscale",
-      "actual": 110,
-      "expectedHeight": 106,
-      "bbox": [
-        43,
-        12,
-        86,
-        122
-      ]
-    },
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 23,
-      "state": 5,
-      "sample": 3,
-      "reason": "overscale",
-      "actual": 108,
-      "expectedHeight": 104,
-      "bbox": [
-        36,
-        14,
-        92,
-        122
-      ]
-    },
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 40,
-      "state": 10,
-      "sample": 0,
-      "reason": "overscale",
-      "actual": 114,
-      "expectedHeight": 106,
-      "bbox": [
-        37,
-        8,
-        92,
-        122
-      ]
-    },
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 41,
-      "state": 10,
-      "sample": 1,
-      "reason": "overscale",
-      "actual": 114,
-      "expectedHeight": 106,
-      "bbox": [
-        37,
-        8,
-        91,
-        122
-      ]
-    },
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 42,
-      "state": 10,
-      "sample": 2,
-      "reason": "overscale",
-      "actual": 114,
-      "expectedHeight": 106,
-      "bbox": [
-        37,
-        8,
-        92,
-        122
-      ]
-    },
-    {
-      "character": "duvan",
-      "outfit": "rnormal",
-      "frame": 43,
-      "state": 10,
-      "sample": 3,
-      "reason": "overscale",
-      "actual": 114,
-      "expectedHeight": 106,
-      "bbox": [
-        37,
-        8,
-        91,
-        122
-      ]
-    }
-  ]
+  "failures": 0,
+  "failureReasons": {},
+  "examples": []
 }

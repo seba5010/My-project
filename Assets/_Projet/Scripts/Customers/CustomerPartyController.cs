@@ -15,7 +15,11 @@ namespace VillaDelChef.Customers
     {
         Pareja = 2,
         Familia = 3,
-        GrupoAmigos = 4
+        GrupoAmigos = 4,
+        Grupo5 = 5,
+        Grupo6 = 6,
+        Grupo7 = 7,
+        Grupo8 = 8
     }
 
     /// <summary>
@@ -27,6 +31,9 @@ namespace VillaDelChef.Customers
     /// </summary>
     public class CustomerPartyController : MonoBehaviour
     {
+        public const int MinPartySize = 2;
+        public const int MaxPartySize = 8;
+
         [Header("Party Settings")]
         public string partyName = "Mesa Familiar";
         public PartyType partyType = PartyType.Pareja;
@@ -137,17 +144,36 @@ namespace VillaDelChef.Customers
 
         public Table FindTableForParty()
         {
-            if (BuildManager.Instance == null) return null;
+            return FindBestTableForParty(PartySize);
+        }
+
+        /// <summary>
+        /// Elige la mesa libre compatible más pequeña: la de menor Capacity que pueda
+        /// acomodar a todo el grupo. Si ninguna mesa tiene capacidad suficiente (por
+        /// ejemplo un grupo de 6 sin mesa larga disponible), devuelve null para que
+        /// el grupo espere en lugar de sentarse en una mesa demasiado pequeña.
+        /// </summary>
+        public static Table FindBestTableForParty(int partySize)
+        {
+            if (partySize < 1 || BuildManager.Instance == null) return null;
+
+            Table bestTable = null;
+            int bestCapacity = int.MaxValue;
 
             foreach (var obj in BuildManager.Instance.activeFurniture)
             {
-                Table t = obj as Table;
-                if (t != null && t.CanAccommodateParty(PartySize))
+                Table candidate = obj as Table;
+                if (candidate == null || !candidate.CanAccommodateParty(partySize)) continue;
+
+                int capacity = candidate.Capacity;
+                if (bestTable == null || capacity < bestCapacity)
                 {
-                    return t;
+                    bestTable = candidate;
+                    bestCapacity = capacity;
                 }
             }
-            return null;
+
+            return bestTable;
         }
 
         public void NotifyMemberServed(CustomerController member = null)

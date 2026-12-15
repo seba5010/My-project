@@ -31,3 +31,11 @@ MonoBehaviour:
   parentArc: 1
   parentArcID: amelia
   requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 7
+  prerequisiteQuestIDs:
+  - story_13_amelia
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

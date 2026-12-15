@@ -19,7 +19,17 @@ namespace VillaDelChef.ScriptableObjects
         StartMerchantMission,
         CompleteMerchantMission,
         UnlockMerchantRecipe,
-        ImproveMerchantRelationship
+        ImproveMerchantRelationship,
+        // L3-07f: usar un Milagro (targetID = miracleID, vacío = cualquiera). Agregado al final para no romper serialización.
+        UseMiracle
+    }
+
+    public enum QuestCategory
+    {
+        Historia,
+        Comerciante,
+        Diaria,
+        Secundaria
     }
 
     [CreateAssetMenu(fileName = "NewQuest", menuName = "VillaDelChef/Quest")]
@@ -89,5 +99,38 @@ namespace VillaDelChef.ScriptableObjects
         /// Una vez aceptada, la actitud ya no se vuelve a evaluar.
         /// </summary>
         public bool requiresSpecificAttitude = false;
+
+        [Header("Progression Column (L2)")]
+        /// <summary>
+        /// Nivel mínimo del jugador requerido para desbloquear esta misión.
+        /// </summary>
+        public int requiredLevel = 1;
+
+        /// <summary>
+        /// IDs de misiones que deben estar completadas antes de habilitar esta misión.
+        /// </summary>
+        public string[] prerequisiteQuestIDs = new string[0];
+
+        /// <summary>
+        /// Categoría en la columna de progresión (por defecto Secundaria).
+        /// Si isPartOfArc es true o merchantID no está vacío, QuestManager la trata como Comerciante.
+        /// </summary>
+        public QuestCategory category = QuestCategory.Secundaria;
+
+        /// <summary>
+        /// Capítulo de progresión para ordenar la cola de misiones disponibles.
+        /// </summary>
+        public int chapter = 0;
+
+        /// <summary>
+        /// Orden dentro del capítulo para desempate en la cola de misiones disponibles.
+        /// </summary>
+        public int sortOrder = 0;
+
+        /// <summary>
+        /// Pista corta de dónde ir o qué hacer para orientar al jugador.
+        /// </summary>
+        [TextArea(2, 3)]
+        public string hintText = string.Empty;
     }
 }

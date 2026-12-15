@@ -179,7 +179,7 @@ namespace VillaDelChef.UI
             RectTransform mapCard = AddCard("MapViewportCard", 280, new Color(0.90f, 0.87f, 0.78f, 1f));
             mapCard.gameObject.AddComponent<RectMask2D>();
 
-            GameObject roadsGo = new GameObject("VicunaRoadVector", typeof(RectTransform), typeof(VicunaRoadVectorGraphic));
+            GameObject roadsGo = new GameObject("VicunaRoadVector", typeof(RectTransform), typeof(CanvasRenderer), typeof(VicunaRoadVectorGraphic));
             roadsGo.transform.SetParent(mapCard, false);
             RectTransform roadsRt = roadsGo.GetComponent<RectTransform>();
             roadsRt.anchorMin = Vector2.zero;
@@ -265,7 +265,7 @@ namespace VillaDelChef.UI
             CreateMapZoomStrip(mapCard);
 
             // 4. Directorio interactivo de los 7 puestos del bulevar comercial
-            AddLabel(screenContent, "DIRECTORIO DE TIENDAS Y NAVEGACIÓN (Y = 21)", 14, TextAnchor.MiddleLeft, DarkText, true, 24);
+            AddLabel(screenContent != null ? screenContent : mapCard, "DIRECTORIO DE TIENDAS Y NAVEGACIÓN (Y = 21)", 14, TextAnchor.MiddleLeft, DarkText, true, 24);
             foreach (StoreDirectoryEntry store in VicunaStoreDirectory)
             {
                 AddStoreDirectoryRow(store, playerWorld, detailLbl);

@@ -663,7 +663,10 @@ public class WorkerCardUI : MonoBehaviour
         if (_worker != null && CameraController2D.Instance != null)
         {
             CameraController2D.Instance.FocusOn(_worker.transform.position);
-            FloatingTextManager.Instance?.Show($"{_worker.workerData?.workerName ?? "Ayudante"}", _worker.transform.position + Vector3.up, Color.cyan);
+            if (WorkerController.ShowHelperBubbles)
+            {
+                FloatingTextManager.Instance?.Show($"{_worker.workerData?.workerName ?? "Ayudante"}", _worker.transform.position + Vector3.up, Color.cyan);
+            }
         }
     }
 

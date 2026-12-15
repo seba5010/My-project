@@ -3056,7 +3056,10 @@ namespace VillaDelChef.UI
         // =========================================================================
         private RectTransform AddCard(string name, float height, Color? bgColor = null, Sprite customSprite = null)
         {
-            RectTransform row = NewUIObject(name, screenContent).GetComponent<RectTransform>();
+            // Sin pantalla construida (EditMode/tests) la tarjeta cuelga del propio teléfono,
+            // nunca de la raíz de la escena, para que se destruya junto con él.
+            Transform cardParent = screenContent != null ? (Transform)screenContent : transform;
+            RectTransform row = NewUIObject(name, cardParent).GetComponent<RectTransform>();
             LayoutElement le = row.gameObject.AddComponent<LayoutElement>();
             le.preferredHeight = height;
             le.minHeight = height;
@@ -3079,7 +3082,9 @@ namespace VillaDelChef.UI
                 le.layoutPriority = 0;
                 tr.sizeDelta = new Vector2(tr.sizeDelta.x, preferredHeight);
             }
-            if (parent.GetComponent<LayoutGroup>() == null)
+            // parent puede ser null si la pantalla del teléfono aún no se construyó (EditMode/tests),
+            // igual que en AddCard; en ese caso la etiqueta se ancla a pantalla completa.
+            if (parent == null || parent.GetComponent<LayoutGroup>() == null)
             {
                 tr.anchorMin = Vector2.zero;
                 tr.anchorMax = Vector2.one;

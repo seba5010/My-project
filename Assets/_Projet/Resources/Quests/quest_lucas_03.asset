@@ -32,3 +32,10 @@ MonoBehaviour:
   parentArcID: lucas
   requiredAttitude: 0
   requiresSpecificAttitude: 1
+  requiredLevel: 6
+  prerequisiteQuestIDs:
+  - quest_lucas_02
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

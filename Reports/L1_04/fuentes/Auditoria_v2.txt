@@ -1,0 +1,745 @@
+INFORME DE PRUEBA HUMANA
+Villa del ChefErrores observados y plan maestro de correcciones
+Documento operativo para OpenCode, Codex, Antigravity, NVIDIA y equipos QA de Unity
+Elaborado: 20 de octubre de 2026  •  Versión: UAT-02 / aclaraciones del propietario  •  Idioma: español (Chile)
+FUENTE PRIMARIA
+“errores del jeugo revisados con el belial.docx” · 12 páginas · 13 capturas de pantalla. Este documento transforma las notas manuscritas/digitadas del usuario en criterios técnicos sin afirmar que los errores estén ya reproducidos por el equipo de desarrollo.
+52 fichas derivadas
+12 P0 priorizadas
+13 capturas indexadas
+Incidencias y mejoras trazables
+Trabajo por evidencias y pruebas
+Sin modificar el original
+IMPORTANTE  Las prioridades, rutas de inspección y pruebas son propuestas de planificación; no reemplazan la observación del usuario ni acreditan una corrección. Los cambios destructivos, decisiones de diseño y pushes necesitan aprobación.
+01. Lectura rápida para el director técnico
+Objetivo: pasar de observaciones de una partida jugada por una persona a tareas reproducibles, corregibles y verificables. No confundir defectos observados con solicitudes de función nueva o decisiones estéticas.
+Bloqueos de experiencia inicial  Al abrir llegan demasiados comensales; su paciencia es corta; varios nacen dentro y algunos atraviesan muros. Estos problemas pueden frustrar el primer servicio.
+Riesgo económico real  El reporte observa un cobro en la tienda del teléfono sin entrega de objeto, además de productos descompuestos aparentemente comprables. Exigen prueba transaccional de extremo a extremo.
+Calidad visual insuficiente  Personajes recortados o transparentes, halos blancos, frames poco naturales, puestos de baja resolución, cocina mal escalada y menús congestionados.
+Mejoras y decisiones de diseño  Tutorial detallado, Milagros y expansión son funciones por estimar; el menú de creación saturado y los controles de salida son problemas UX ya aclarados por el propietario.
+Cómo interpretar este informe
+OBSERVACIÓN: Conducta reportada por el usuario durante la sesión; respaldada por texto original y, cuando corresponde, captura.
+RESULTADO ESPERADO: Comportamiento objetivo expresado con vocabulario claro. Cuando el texto original es ambiguo se señala como decisión por confirmar.
+PRUEBA PROPUESTA: Procedimiento sugerido para que el agente reproduzca y valide. No se ha ejecutado desde este documento.
+P0 / P1 / P2: P0: pérdida de moneda/bloqueo fuerte/controles críticos; P1: jugabilidad y legibilidad prioritarias; P2: mejora, balance complejo o función nueva.
+Regla de alcance. El origen indica 12 páginas y 13 imágenes. Las capturas muestran el estado visual en ese instante, no prueban por sí solas colisiones, transacciones, velocidades o lógica de progresión. Esos efectos se deben registrar con video, logs y pruebas de runtime.
+02. Orden sugerido de reparación
+Lote A · Evitar pérdida y desbloquear control  Aislar rueda del teléfono; evitar compra sin entrega y compra de comida descompuesta; corregir colisiones/spawn y problemas de estado que impiden jugar.
+IDs orientativos: VDC-UAT-003, 007, 016, 017, 018, 021, 030, 032, 037, 043, 049
+Lote B · Primer servicio jugable  Ajustar flujo de clientes, paciencia, tutorial, menús operativos y presentación de cocina; validar G1 real con una persona nueva.
+IDs orientativos: VDC-UAT-001, 004–006, 008, 017–020, 029, 031, 033, 035, 041, 051
+Lote C · Arte y coherencia visual  Auditoría fotograma a fotograma, paleta, estaciones y assets; pruebas visuales en resolución nativa.
+IDs orientativos: VDC-UAT-002, 010–011, 014, 019, 022–028, 030–031, 038–040, 044–047, 050
+Lote D · Diseño y expansión  Calibrar economía, catálogo, Milagros, expansión del restaurante, crafting y radio con aprobación de diseño.
+IDs orientativos: VDC-UAT-015, 034, 036, 042, 048, 052
+Nota: los IDs de este documento fueron asignados al catalogar las observaciones y no equivalen a tareas existentes del backlog. El integrador debe detectar duplicados con VDC-BUG-CUST, VDC-ORD, VDC-PHONE, VDC-CITY y VDC-CHAR antes de abrir nuevas tarjetas.
+03. Índice completo de incidencias
+Cada ID aparece desarrollado más adelante con su criterio de aceptación. “Pág.” refiere a la página del documento original, no a este informe.
+ID
+Hallazgo / solicitud
+Prior.
+Pág.
+Captura
+UAT-001
+Falta botón X visible y funcional en ventana de cocina
+P1
+1
+IMG-01
+UAT-002
+Teléfono con baja resolución y superficies poco pulidas
+P1
+1
+IMG-02
+UAT-003
+Rueda del ratón desplaza teléfono y cambia zoom del mundo
+P0
+1
+IMG-02
+UAT-004
+Elementos del menú de recetas superpuestos
+P1
+3
+IMG-03
+UAT-005
+Ocultar o diferenciar recetas aún bloqueadas
+P1
+3
+IMG-13
+UAT-006
+Rediseñar el menú interactivo de cocina
+P1
+3
+IMG-01, IMG-03
+UAT-007
+Jugador queda atrapado en pantalla completa sin volver al menú ni salir
+P0
+3
+—
+UAT-008
+Ventana contextual indebida sobre personal de cocina
+P1
+7
+—
+UAT-009
+Cuadro de Frenesí tapa el área de juego
+P1
+7
+—
+UAT-010
+HUD de color café oscuro poco atractivo
+P2
+8
+IMG-10
+UAT-011
+Productos o iconos mostrados al revés
+P1
+8
+IMG-11
+UAT-012
+Frenesí visible aun con restaurante cerrado
+P1
+9
+—
+UAT-013
+Hora del teléfono no coincide con el reloj del mundo
+P1
+10
+IMG-02
+UAT-014
+Iconos duplicados e invertidos en carta del restaurante
+P1
+10
+—
+UAT-015
+Interfaz de música y radio incompletas
+P2
+11
+IMG-12
+UAT-016
+Icono de Frenesí queda permanentemente visible
+P0
+11
+—
+UAT-017
+Oleada excesiva de clientes al abrir
+P0
+2
+—
+UAT-018
+Paciencia insuficiente para preparar los pedidos
+P0
+2
+—
+UAT-019
+Personajes aleatorios aparecen recortados al generarse
+P1
+6
+IMG-09
+UAT-020
+Los comensales nacen dentro del restaurante
+P1
+7
+—
+UAT-021
+Algunos NPC atraviesan muros
+P0
+7
+—
+UAT-022
+Assets geométricos o temporales aún visibles
+P1
+2
+—
+UAT-023
+Mayonesa casera y cebolla picada con aspecto simplificado
+P1
+3
+—
+UAT-024
+Jugador o personajes se ven transparentes
+P1
+3
+—
+UAT-025
+Contorno blanco o halo alrededor de personajes
+P1
+4
+IMG-05
+UAT-026
+Locales exteriores poco detallados al acercarse
+P1
+4
+IMG-05
+UAT-027
+Spritesheets de personajes: recorte, anclaje y secuencias según acción
+P0
+4
+IMG-05, IMG-09
+UAT-028
+Estética general de los personajes necesita pulido
+P2
+11
+IMG-12
+UAT-029
+Utensilios y electrodomésticos mal clasificados
+P1
+2
+—
+UAT-030
+Horno deja ver el piso por su interior o detrás
+P0
+4
+IMG-04
+UAT-031
+Cocina sobredimensionada y distribuida sin lógica
+P1
+5
+IMG-06
+UAT-032
+Objeto cambia de escala al entrar en selección/construcción
+P0
+5
+IMG-07
+UAT-033
+Mobiliario inicia fuera del restaurante
+P1
+6
+IMG-08
+UAT-034
+Expandir restaurante comprando piso y moviendo muros
+P2
+7
+—
+UAT-035
+Catálogo de creación aglomerado: mezcla bloqueados, disponibles y ya obtenidos
+P1
+9
+—
+UAT-036
+Eliminar tienda general del letrero; reservar comercio para teléfono, puestos y muebles
+P1
+2
+—
+UAT-037
+Faltan colisiones en objetos exteriores
+P0
+2
+—
+UAT-038
+Lámparas y zonas sin brillo acorde al horario
+P1
+3
+—
+UAT-039
+Transiciones horarias sin ambientación nocturna
+P1
+7
+—
+UAT-040
+Dos letreros de pescadería con dueños diferentes
+P1
+9
+—
+UAT-041
+Dinero inicial insuficiente para un día de operación
+P1
+7
+—
+UAT-042
+Precios de cocinas y objetos requieren escalado
+P2
+7
+—
+UAT-043
+Se puede comprar comida descompuesta
+P0
+9
+—
+UAT-044
+Lechuga, chucrut y té presentan iconos incorrectos o duplicados
+P1
+9
+—
+UAT-045
+Salchichas con recorte defectuoso y nombre no localizado
+P1
+9
+—
+UAT-046
+La tienda muestra muchos estados de un mismo vegetal o carne
+P1
+9
+—
+UAT-047
+Añadir estado de carne de vacuno fresca
+P2
+9
+—
+UAT-048
+Subida de niveles demasiado rápida
+P1
+9
+—
+UAT-049
+Compra telefónica cobra pero no entrega producto
+P0
+10
+—
+UAT-050
+Agua potable usa icono de leche y requiere definición comercial
+P1
+10
+—
+UAT-051
+Tutorial insuficiente para comprender el juego
+P1
+7
+—
+UAT-052
+Milagros documentados todavía no desarrollados
+P2
+2
+—
+04. Fichas de corrección y criterios de prueba
+Formato diseñado para agentes IA. Cada ficha separa lo que informó el jugador de lo que debe observar el equipo. No se presume causa técnica ni solución confirmada.
+4.1. Interfaz, teléfono y navegación
+VDC-UAT-001 · Falta botón X visible y funcional en ventana de cocina
+P1  /  Defecto UI  /  Fuente original pág. 1  /  Evidencia: IMG-01
+Observación reportada: CONFIRMADO POR EL JUGADOR: en la esquina donde debería aparecer el botón de cerrar hay únicamente un cuadro blanco; la persona no entendió cómo salir del diálogo de cocina. No solicitó un botón para recentrar la cámara.
+Resultado esperado: Sustituir el recuadro blanco por un icono de X nítido y contrastado, claramente pulsable; cerrar únicamente el panel y devolver el control sin borrar ingredientes, pedidos ni progreso en estación. Ofrecer Escape y, si corresponde, gesto/back en móvil.
+Prueba de aceptación propuesta: Abrir el menú de 3 estaciones; localizar y pulsar X con ratón y táctil. Confirmar que el cuadro se cierra inmediatamente, no interactúa por debajo y puede reabrirse con su estado válido. Pulsar Escape y probar en 16:9 y 20:9.
+Pista / precaución: ACLARADO: X significa CERRAR, no centrar. Revisar sprite/icono blanco sin asignar, target gráfico, área clicable, contraste, Raycast y sorting.
+VDC-UAT-002 · Teléfono con baja resolución y superficies poco pulidas
+P1  /  Defecto visual  /  Fuente original pág. 1  /  Evidencia: IMG-02
+Observación reportada: El teléfono y todas sus interfaces necesitan mejor calidad visual y resolución.
+Resultado esperado: Jerarquía visual consistente en inicio, tienda, chat, música y restantes pantallas; iconos y textos nítidos en resoluciones objetivo.
+Prueba de aceptación propuesta: Tomar capturas reales de todas las pantallas en PC y formato vertical; verificar legibilidad, bordes, escalado y áreas seguras.
+Pista / precaución: PhoneUIController y assets UI; no sustituir lógica al rehacer el diseño.
+VDC-UAT-003 · Rueda del ratón desplaza teléfono y cambia zoom del mundo
+P0  /  Defecto de entrada  /  Fuente original pág. 1  /  Evidencia: IMG-02
+Observación reportada: Al desplazar la tienda del teléfono con la rueda, la cámara aumenta o reduce el zoom del escenario.
+Resultado esperado: Con el cursor sobre contenido desplazable del teléfono, la rueda solo mueve su lista; fuera del teléfono el zoom del mundo mantiene su comportamiento previsto.
+Prueba de aceptación propuesta: Abrir tienda con cámara visible; mover rueda encima de la lista y fuera del teléfono; repetir en otros submenús y durante desplazamiento rápido.
+Pista / precaución: Aislamiento de eventos UI frente a CameraController / TouchInputManager.
+VDC-UAT-004 · Elementos del menú de recetas superpuestos
+P1  /  Defecto de legibilidad  /  Fuente original pág. 3  /  Evidencia: IMG-03
+Observación reportada: Al seleccionar utensilios/recetas, textos, botones y elementos aparecen juntos y se vuelven difíciles de leer.
+Resultado esperado: Separar título, ingredientes, botones, estados y diálogos; no deben solaparse en ningún tamaño de pantalla admitido.
+Prueba de aceptación propuesta: Abrir el procesador culinario y varias recetas con ingredientes faltantes; comparar 16:9 y 20:9 y probar escalado.
+Pista / precaución: Captura IMG-03 muestra saturación visual; revisar LayoutGroups, CanvasScaler y orden de capas.
+VDC-UAT-005 · Ocultar o diferenciar recetas aún bloqueadas
+P1  /  Decisión UX  /  Fuente original pág. 3  /  Evidencia: IMG-13
+Observación reportada: El jugador observa recetas bloqueadas por nivel mezcladas con recetas accionables dentro del menú de selección de cocina; esto contribuye a la saturación visual.
+Resultado esperado: En menús operativos de cocción mostrar inicialmente SOLO recetas desbloqueadas y realizables por nivel/estación. No mezclar tarjetas bloqueadas con acciones disponibles. Si existe un libro de progresión, permitir ver futuros desbloqueos en una sección separada e inequívocamente informativa.
+Prueba de aceptación propuesta: Desde nivel inicial abrir menú de cocina: verificar ausencia de platos bloqueados en lista operativa, verificar que no pueden iniciarse por búsqueda ni botón; subir nivel y comprobar aparición oportuna. Confirmar que recetas actuales no desaparecen por tener ingredientes insuficientes: estas muestran estado y faltantes.
+Pista / precaución: CONFIRMADO en cuanto al ruido visual: ocultar bloqueadas de la operación. Un catálogo de consulta es distinto y no debe permitir crear productos bloqueados.
+VDC-UAT-006 · Rediseñar el menú interactivo de cocina
+P1  /  Mejora UX  /  Fuente original pág. 3  /  Evidencia: IMG-01, IMG-03
+Observación reportada: Además de los solapamientos, el flujo de preparación necesita una interfaz más entendible y atractiva.
+Resultado esperado: Vista compacta por receta con ingredientes, cantidades, duración, equipo requerido, estado, acción y salida claramente diferenciados.
+Prueba de aceptación propuesta: Realizar un ciclo con ingredientes suficientes, insuficientes y una preparación en curso; medir clics y verificar mensajes claros.
+Pista / precaución: Conservar contratos de recetas y tiempos reales; no añadir un segundo temporizador.
+VDC-UAT-007 · Jugador queda atrapado en pantalla completa sin volver al menú ni salir
+P0  /  Bloqueo de navegación (PC)  /  Fuente original pág. 3
+Observación reportada: CONFIRMADO POR EL JUGADOR: la versión para PC está en pantalla completa sin controles evidentes de Windows para minimizar, maximizar/restaurar y cerrar; tampoco hay botones dentro del juego para volver al menú principal o salir. La persona quedó atrapada.
+Resultado esperado: Incluir en Pausa/Opciones los botones Volver al menú principal y Salir del juego, con confirmación pertinente y guardado seguro. Permitir modo ventana con barra de título y sus botones nativos minimizar/maximizar/cerrar, y opción de pantalla completa; no intentar dibujar ni emular la barra de Windows sobre fullscreen. Mantener una salida de emergencia mediante Esc y atajos propios del SO.
+Prueba de aceptación propuesta: Compilar versión Windows y ejecutar fuera del editor. En mitad de una partida: Esc→Opciones→Modo ventana→comprobar barra nativa minimizar/restaurar/cerrar; Volver al menú→regresar a menú sin pérdidas; Salir del juego→cerrar la app. Relanzar y recuperar partida. Probar también fullscreen→ventana y de vuelta.
+Pista / precaución: ACLARADO: se pide BARRA NATIVA DEL SISTEMA EN MODO VENTANA + navegación propia de menú y salida, no solo icono X en el HUD. No forzar cierre del proceso sin persistencia.
+VDC-UAT-008 · Ventana contextual indebida sobre personal de cocina
+P1  /  Defecto de interacción  /  Fuente original pág. 7
+Observación reportada: El menú interactivo aparece sobre NPC o ayudantes mientras trabajan; el reporte pide evitarlo salvo cuando el jugador deja una tarea a medias.
+Resultado esperado: Las interacciones del personal deben ser contextuales y no interferir con su rutina; las acciones especiales solo cuando se habiliten bajo reglas definidas.
+Prueba de aceptación propuesta: Hacer clic/tap sobre ayudante libre, trabajando y con tarea incompleta; observar apertura de interfaces y continuidad de su trabajo.
+Pista / precaución: Separar interacción con estación de interacción con ayudante.
+VDC-UAT-009 · Cuadro de Frenesí tapa el área de juego
+P1  /  Defecto HUD  /  Fuente original pág. 7
+Observación reportada: La interfaz del modo Frenesí es grande, ocupa demasiado espacio y debería situarse abajo.
+Resultado esperado: Indicador compacto no bloqueante, anclado en zona segura inferior y visible solo cuando corresponda.
+Prueba de aceptación propuesta: Activar Frenesí en distintas relaciones de aspecto; comprobar que no tape personajes, estaciones ni controles esenciales.
+Pista / precaución: HUDController / FrenzyManager; el tamaño exacto deberá calibrarse con capturas reales.
+VDC-UAT-010 · HUD de color café oscuro poco atractivo
+P2  /  Rediseño visual  /  Fuente original pág. 8  /  Evidencia: IMG-10
+Observación reportada: El jugador considera que la paleta café muy oscura no encaja con el tono de un juego de cocina y quiere una interfaz más atractiva.
+Resultado esperado: Explorar variantes gráficas con mejor contraste, calidez y jerarquía, manteniendo identidad pixel art propia.
+Prueba de aceptación propuesta: Diseñar 2 o 3 propuestas, evaluar legibilidad y aprobar una antes de reemplazar la paleta global.
+Pista / precaución: Preferencia estética: no atribuirlo como bug lógico.
+VDC-UAT-011 · Productos o iconos mostrados al revés
+P1  /  Defecto de iconografía  /  Fuente original pág. 8  /  Evidencia: IMG-11
+Observación reportada: Algunos objetos aparecen invertidos dentro de los menús y perjudican la presentación.
+Resultado esperado: Mostrar la orientación correcta de cada icono de inventario, tienda y menú; conservar variantes válidas intencionales.
+Prueba de aceptación propuesta: Comparar el Sprite de origen con su visualización en UI; verificar Image.transform y rectTransform.localScale, sprite flip e importador.
+Pista / precaución: No invertir globalmente todos los sprites para corregir casos aislados.
+VDC-UAT-012 · Frenesí visible aun con restaurante cerrado
+P1  /  Defecto HUD  /  Fuente original pág. 9
+Observación reportada: El modo Frenesí aparece cuando el restaurante está cerrado.
+Resultado esperado: Desactivar Frenesí o esconder su interfaz mientras el local esté cerrado, según regla aprobada; no se debe disparar fuera de servicio.
+Prueba de aceptación propuesta: Cerrar restaurante antes, durante y después del boost; verificar estado y HUD.
+Pista / precaución: Unificar con VDC-UAT-016 sin duplicar autoridad sobre el mismo icono.
+VDC-UAT-013 · Hora del teléfono no coincide con el reloj del mundo
+P1  /  Defecto sincronización  /  Fuente original pág. 10  /  Evidencia: IMG-02
+Observación reportada: El teléfono muestra una hora distinta del horario del juego.
+Resultado esperado: La hora del teléfono procede del reloj interno del mundo; formato coherente y actualización al cambiar franja.
+Prueba de aceptación propuesta: Avanzar mañana/tarde/noche y reabrir teléfono; confirmar la misma hora en HUD y cabecera.
+Pista / precaución: WorldClockManager como fuente única.
+VDC-UAT-014 · Iconos duplicados e invertidos en carta del restaurante
+P1  /  Defecto visual  /  Fuente original pág. 10
+Observación reportada: La carta del restaurante tiene iconos repetidos y algunos invertidos o asignados a alimentos incorrectos.
+Resultado esperado: Cada receta debe asociarse al sprite correcto y mostrarse sin duplicados visuales accidentales.
+Prueba de aceptación propuesta: Auditar receta→GUID→sprite en carta y cocina; comparar con el plato real y verificar al desbloquear.
+Pista / precaución: Distinguir recetas distintas que compartan apariencia de referencias accidentalmente iguales.
+VDC-UAT-015 · Interfaz de música y radio incompletas
+P2  /  Mejora audiovisual  /  Fuente original pág. 11  /  Evidencia: IMG-12
+Observación reportada: Se solicita mejorar la vista de música, añadir radio y animaciones cuando haya reproducción o vínculos disponibles.
+Resultado esperado: Pantalla musical clara con estado de reproducción/pausa y señales visuales; la radio debe funcionar solo con fuentes autorizadas y disponibles.
+Prueba de aceptación propuesta: Abrir música con y sin fuentes configuradas; confirmar controles, animaciones y fallback offline sin fingir conexión.
+Pista / precaución: La captura IMG-12 muestra el estilo actual del teléfono, no prueba un fallo específico de audio.
+VDC-UAT-016 · Icono de Frenesí queda permanentemente visible
+P0  /  Defecto de estado UI  /  Fuente original pág. 11
+Observación reportada: Después de abrir y cerrar el modo Frenesí, su icono permanece en pantalla y estorba el paso.
+Resultado esperado: El icono y panel deben seguir la máquina de estados real, ocultarse al finalizar/cancelar y no conservar referencias huérfanas.
+Prueba de aceptación propuesta: Activar, cerrar manualmente, dejar expirar y cerrar restaurante; confirmar limpieza visual sin recargar escena.
+Pista / precaución: Verificar desuscripción de eventos y GameObject activo tras cierre.
+4.2. Clientes, NPC y servicio del restaurante
+VDC-UAT-017 · Oleada excesiva de clientes al abrir
+P0  /  Defecto gameplay  /  Fuente original pág. 2
+Observación reportada: Al empezar la partida y abrir el restaurante aparecen muchos clientes a la vez, en vez de llegar gradualmente.
+Resultado esperado: Escalonar las llegadas según apertura, capacidad de mesas y progresión, evitando acumulación en la puerta o dentro del local.
+Prueba de aceptación propuesta: Partida nueva, local cerrado→abrir; observar los primeros minutos con capacidad baja y alta; registrar instantes y conteos de spawn.
+Pista / precaución: CustomerManager / ciclos de aparición; calibración, no fijar intervalos sin telemetría.
+VDC-UAT-018 · Paciencia insuficiente para preparar los pedidos
+P0  /  Balance de jugabilidad  /  Fuente original pág. 2
+Observación reportada: El tiempo de espera de los comensales no permite cocinar y completar recetas normales.
+Resultado esperado: Tiempo de paciencia equilibrado con receta disponible, tiempo de preparación, desplazamiento y nivel inicial; urgencia legible.
+Prueba de aceptación propuesta: En una partida nueva preparar platos iniciales sin ayudante y medir proporción de entregas posibles; contrastar recetas cortas/largas.
+Pista / precaución: No duplicar temporizador: reutilizar la paciencia real del cliente.
+VDC-UAT-019 · Personajes aleatorios aparecen recortados al generarse
+P1  /  Defecto NPC  /  Fuente original pág. 6  /  Evidencia: IMG-09
+Observación reportada: CONFIRMADO POR EL JUGADOR: los personajes aparecen recortados desde sus frames y mal posicionados en relación con la acción. Se observó especialmente al aparecer personajes aleatorios al inicio.
+Resultado esperado: Mostrar cuerpo completo y pies estables en cada estado, con recortes y secuencia propios del personaje. Usar como fuente de referencia los spritesheets originales ubicados en _Drop cuando estén disponibles, contrastando con los del proyecto activo; complementar solo poses genuinamente faltantes sin duplicarlas.
+Prueba de aceptación propuesta: Comparar originales de _Drop con sprites vinculados a CharacterSO; exportar contacto de 64 celdas y secuencias; reproducir spawn inicial, caminar, pararse, cocinar y entrar/salir del pool. Detectar corte de extremidades y saltos de anclaje por frame.
+Pista / precaución: ACLARADO: el problema es recorte y posicionamiento por acción, no solamente falta de cantidad. No regenerar identidades ni sobreescribir PNG canónicos sin respaldo y revisión.
+VDC-UAT-020 · Los comensales nacen dentro del restaurante
+P1  /  Defecto spawn  /  Fuente original pág. 7
+Observación reportada: Los NPC clientes aparecen dentro del local cuando deberían llegar caminando desde afuera.
+Resultado esperado: Punto de spawn exterior con ruta válida hasta la entrada/mesa; nunca teleport visual dentro del establecimiento.
+Prueba de aceptación propuesta: Abrir restaurante tras empezar; observar nacimiento, camino, entrada y retorno; probar entradas obstruidas.
+Pista / precaución: Spawn point, pathfinding, CustomerManager y cola en puerta.
+VDC-UAT-021 · Algunos NPC atraviesan muros
+P0  /  Colisiones / navegación  /  Fuente original pág. 7
+Observación reportada: Durante la partida se observó que algunos NPC pasan a través de las paredes.
+Resultado esperado: NPC y jugadores respetan bloqueos físicos y de grilla, rutas recalculadas y cancelación segura si no hay acceso.
+Prueba de aceptación propuesta: Poner obstáculos entre clientes y mesas, forzar apertura/cierre y seguir trayectorias; nadie atraviesa paredes ni se teletransporta.
+Pista / precaución: Colliders 2D, layers, rigidbody, pathfinding, teletransporte por fallback y escala física.
+4.3. Personajes, animaciones y arte
+VDC-UAT-022 · Assets geométricos o temporales aún visibles
+P1  /  Déficit visual  /  Fuente original pág. 2
+Observación reportada: Se ven formas geométricas que parecen recursos provisionales o poco detallados.
+Resultado esperado: Inventariar assets temporales visibles en escenas principales y sustituirlos por arte aprobado según su función.
+Prueba de aceptación propuesta: Recorrer restaurante, exterior, tiendas y cocina; etiquetar cada objeto provisional con captura y ruta del asset.
+Pista / precaución: No reemplazar geometría funcional de colisiones; se refiere a la representación visual.
+VDC-UAT-023 · Mayonesa casera y cebolla picada con aspecto simplificado
+P1  /  Déficit visual  /  Fuente original pág. 3
+Observación reportada: El jugador pide más detalle en la mayonesa casera, cebolla picada y otros alimentos geométricos.
+Resultado esperado: Sprites legibles de ingredientes/preparaciones con volumen, textura y silueta coherentes con el resto de alimentos.
+Prueba de aceptación propuesta: Comparar icono inventario, receta, estación y plato resultante en tamaños reales de juego.
+Pista / precaución: Generar variantes aprobables sin sobrescribir arte canónico.
+VDC-UAT-024 · Jugador o personajes se ven transparentes
+P1  /  Defecto visual  /  Fuente original pág. 3
+Observación reportada: En determinadas vistas el personaje se percibe transparente y desentona con el entorno.
+Resultado esperado: Personajes opacos salvo efectos narrativos explícitos; composición y sorting correctos en movimiento.
+Prueba de aceptación propuesta: Moverse por interior y exterior, pasar detrás de muebles y revisar alfa de SpriteRenderer, CanvasGroup y materiales.
+Pista / precaución: No confundir transparencia del PNG vacío con transparencia del cuerpo visible.
+VDC-UAT-025 · Contorno blanco o halo alrededor de personajes
+P1  /  Defecto arte  /  Fuente original pág. 4  /  Evidencia: IMG-05
+Observación reportada: En primeros planos los sprites se ven mal cortados y con un borde blanco alrededor.
+Resultado esperado: Pixel art sin halos indeseados; transparencia limpia y contorno intencional consistente.
+Prueba de aceptación propuesta: Inspeccionar PNG contra fondo claro/oscuro, filtro Point, compresión y Alpha Is Transparency; comparar antes/después en Game View.
+Pista / precaución: No borrar contornos blancos intencionales sin ver la fuente original.
+VDC-UAT-026 · Locales exteriores poco detallados al acercarse
+P1  /  Déficit arte  /  Fuente original pág. 4  /  Evidencia: IMG-05
+Observación reportada: Al acercar cámara, las tiendas se ven demasiado pixeladas y requieren mayor detalle.
+Resultado esperado: Redibujar o ampliar fuentes de calidad de puestos y locales, respetando estética pixel art y escala relativa.
+Prueba de aceptación propuesta: Comparar capturas en zoom habitual y máximo admitido; comprobar legibilidad de fachadas y mercaderías.
+Pista / precaución: No aplicar suavizado borroso como sustituto de arte detallado.
+VDC-UAT-027 · Spritesheets de personajes: recorte, anclaje y secuencias según acción
+P0  /  Animación esencial  /  Fuente original pág. 4  /  Evidencia: IMG-05, IMG-09
+Observación reportada: CONFIRMADO POR EL JUGADOR: varios frames están mal cortados y fuera de posición al caminar o ejecutar acciones; el movimiento se ve defectuoso incluso cuando existen assets. Solicita revisar los frames dejados en _Drop y complementar los existentes, evitando repetidos.
+Resultado esperado: Realizar auditoría individual por personaje, vestuario, acción y dirección. Recuperar frames correctos de _Drop cuando sean válidos; mantener identidad, altura y pivote, ordenar clips coherentemente y dibujar únicamente poses faltantes. No insertar el mismo frame para simular acciones diferentes.
+Prueba de aceptación propuesta: Aprobar hoja de contacto personaje × uniforme × fila, detectar celdas vacías, duplicadas, cortes y diferencias de altura; importar en Unity y reproducir Idle/Walk/Cook/Think/Pickup/Serve/Celebrate en Game View. Comparar capturas antes/después.
+Pista / precaución: REFERENCIA _Drop: verificar las rutas exactas y no asumir que todo su contenido está aprobado. Usar CharacterFrameAuditWindow y CharacterPipelineEditor; prueba artística y runtime obligatorias.
+VDC-UAT-028 · Estética general de los personajes necesita pulido
+P2  /  Mejora estética  /  Fuente original pág. 11  /  Evidencia: IMG-12
+Observación reportada: Se pide mejorar la estética del personaje. La nota no describe una deformación concreta adicional.
+Resultado esperado: Definir modelo visual aprobado por personaje (rostro, proporción, uniforme y estilo), sin alterar su identidad.
+Prueba de aceptación propuesta: Solicitar aprobación visual de un piloto y comparar personaje en menú, chat y escena jugable.
+Pista / precaución: No convertir petición estética en autorización para rediseñar a todos los personajes.
+4.4. Cocina, estaciones, construcción y expansión
+VDC-UAT-029 · Utensilios y electrodomésticos mal clasificados
+P1  /  Defecto de catálogo  /  Fuente original pág. 2
+Observación reportada: Las categorías no distinguen bien qué utensilio/electrodoméstico corresponde a cada preparación.
+Resultado esperado: Catalogar por función real (preparar, cocer, hornear, procesar, conservar, servir) y habilitar recetas compatibles con cada estación.
+Prueba de aceptación propuesta: Recorrer todos los muebles y recetas, intentar preparaciones compatibles e incompatibles y revisar mensajes explicativos.
+Pista / precaución: Vincular categorías a datos RecipeSO/StationSO, no solo a etiquetas visuales.
+VDC-UAT-030 · Horno deja ver el piso por su interior o detrás
+P0  /  Defecto visual de profundidad  /  Fuente original pág. 4  /  Evidencia: IMG-04
+Observación reportada: Cuando la cámara está cerca del horno se ve el fondo del piso donde debería existir la pieza del electrodoméstico.
+Resultado esperado: Sprite del horno opaco en las zonas correspondientes y layers adecuados; puertas, huecos y llamas conservan la lectura deseada.
+Prueba de aceptación propuesta: Acercar cámara a horno encendido/apagado y desde varios ángulos; comparar masking/transparencia y sorting.
+Pista / precaución: Revisar textura RGBA, sorting, mallas y sprite asociado al horno.
+VDC-UAT-031 · Cocina sobredimensionada y distribuida sin lógica
+P1  /  Diseño espacial  /  Fuente original pág. 5  /  Evidencia: IMG-06
+Observación reportada: La cocina y equipos se ven demasiado grandes, agrupados sin orden ni apariencia de cocina funcional.
+Resultado esperado: Distribución coherente por estaciones y flujo entrada→almacenaje→preparación→cocción→emplatado→entrega; proporciones revisadas.
+Prueba de aceptación propuesta: Confrontar footprints, PPU, caminos de jugador/ayudantes y escala de muebles con personaje; probar uso simultáneo.
+Pista / precaución: No cambiar escala mundial sin calibración individual de muebles y colisiones.
+VDC-UAT-032 · Objeto cambia de escala al entrar en selección/construcción
+P0  /  Defecto construcción  /  Fuente original pág. 5  /  Evidencia: IMG-07
+Observación reportada: Al pulsar Construir y seleccionar un objeto, su apariencia se achica de forma inesperada (captura asociada).
+Resultado esperado: Preview de construcción y objeto colocado mantienen tamaño coherente; transformaciones de UI/mundo no alteran escala base.
+Prueba de aceptación propuesta: Elegir mismo mueble en inventario, ghost, arrastre y colocación; comparar worldScale, pivote y dimensiones antes/después.
+Pista / precaución: Examinar parent scale, GridObject, BuildManager, previsualización y Sprite PPU.
+VDC-UAT-033 · Mobiliario inicia fuera del restaurante
+P1  /  Defecto de escena inicial  /  Fuente original pág. 6  /  Evidencia: IMG-08
+Observación reportada: Al comenzar la partida algunos muebles están fuera del restaurante, cuando deberían estar organizados dentro.
+Resultado esperado: Escena inicial presenta cocina y comedor básicos coherentes, con muebles dentro de zonas habilitadas, salvo puestos exteriores previstos.
+Prueba de aceptación propuesta: Crear partida nueva sin save, comparar posición de cada mueble inicial, probar cargar y comenzar de nuevo.
+Pista / precaución: No mover puestos vecinos de Vicuña que intencionalmente estén fuera.
+VDC-UAT-034 · Expandir restaurante comprando piso y moviendo muros
+P2  /  Mecánica nueva  /  Fuente original pág. 7
+Observación reportada: Se pide poder mover paredes y comprar zona adicional con coste creciente, además de animación de trabajadores y polvo durante la ampliación.
+Resultado esperado: Diseñar flujo Construir→Expandir→confirmar precio→comprar→ampliar límites→actualizar caminos/save; animación separada de transacción.
+Prueba de aceptación propuesta: Comprar expansiones sucesivas, fondos insuficientes, cancelar, guardar/cargar y verificar que no haya mesas o NPC atrapados.
+Pista / precaución: Definir economía y costos con propietario antes de implementarlo: es mecánica nueva, no bug existente.
+VDC-UAT-035 · Catálogo de creación aglomerado: mezcla bloqueados, disponibles y ya obtenidos
+P1  /  Defecto UX confirmado / alcance de menú por verificar  /  Fuente original pág. 9
+Observación reportada: CONFIRMADO POR EL JUGADOR: el menú de creación/selección de objetos se veía todo aglomerado, mezclaba cosas no desbloqueadas con objetos que el jugador ya tenía y no resultaba atractivo. La queja principal es de organización, filtrado, legibilidad y presentación; no se informó específicamente un fallo en la receta de fabricación o construcción. La pantalla exacta debe identificarse durante la reproducción (crafting, construir o ambas).
+Resultado esperado: Separar el contenido por categorías claras y mostrar inicialmente acciones DISPONIBLES PARA ESTE JUGADOR. Filtrar objetos aún bloqueados fuera de la pestaña operativa; presentar “Ya tienes/En inventario” de forma explícita en vez de mezclar silenciosamente; diferenciar “Crear”, “Comprar”, “Colocar” y “Equipado” según la acción y el tipo. Ofrecer filtros visibles como Disponibles / Mis objetos / Todos (este último, solo si aporta valor y mostrando bloqueos de forma informativa). Si hay objetos repetibles/consumibles, no ocultarlos automáticamente al tener uno: su estado y cantidad deben quedar claros. Usar tarjetas con vista previa correcta, nombre, recursos, precio, estado, desbloqueo y botones bien separados. Mantener estilo pixel art original; ChefVille solo como referencia funcional, nunca copiar gráficos o marca.
+Prueba de aceptación propuesta: Identificar primero el menú exacto observado y capturarlo. En partida nueva probar con (A) objetos bloqueados, (B) disponibles no poseídos, (C) ya poseídos y (D) repetibles con cantidad mayor que cero. Comprobar filtros, orden por categoría/estado, ausencia de mezclas, ausencia de acciones sobre bloqueados, que “ya tengo” no se trate como “no disponible” cuando puede construir más; verificar cambios tras desbloquear, adquirir, usar, vender y recargar partida. Ejecutar en 1600×900 y 540×960 con ratón y táctil; comparar capturas antes/después y pedir a una persona nueva que encuentre el objeto deseado sin ayuda.
+Pista / precaución: ACLARACIÓN DEL USUARIO: el problema es AGLOMERACIÓN de objetos bloqueados y poseídos, no necesariamente una mecánica de crafting rota. No eliminar ni desactivar objetos ni modificar inventario/SaveData; filtrar y ordenar a nivel UI según fuente de datos. Confirmar si la vista exacta es fabricar, construcción u otra antes de aplicar cambios.
+4.5. Exterior, colisiones y ciclo horario
+VDC-UAT-036 · Eliminar tienda general del letrero; reservar comercio para teléfono, puestos y muebles
+P1  /  Decisión de navegación confirmada  /  Fuente original pág. 2
+Observación reportada: CONFIRMADO POR EL JUGADOR: la tienda genérica accesible desde el letrero es redundante porque ya existen la aplicación del teléfono y los comerciantes exteriores.
+Resultado esperado: Retirar el acceso a tienda general duplicada y su UI redundante. Mantener el abastecimiento en el teléfono y comerciantes físicos. Excepción expresamente sugerida: puede mantenerse o reconvertirse el acceso del letrero si se dedica EXCLUSIVAMENTE a muebles/decoraciones, queda inequívocamente rotulado y no duplica los otros catálogos. Antes de decidir esa excepción, consultar al propietario.
+Prueba de aceptación propuesta: Inventariar puntos de compra, rutas de botón y catálogos; quitar solo el acceso redundante; verificar que todo artículo necesario aún se puede adquirir y que no se rompe el inventario, tutorial ni guardado. Si se aprueba tienda de muebles, probar catálogo sin comida/ingredientes duplicados.
+Pista / precaución: ACLARADO: retirar tienda general. La opción solo-muebles es condicional y NO está aprobada como decisión final.
+VDC-UAT-037 · Faltan colisiones en objetos exteriores
+P0  /  Colisiones entorno  /  Fuente original pág. 2
+Observación reportada: Sillas y objetos fuera del restaurante no tienen colisión adecuada.
+Resultado esperado: Asignar colisión 2D según forma y función de cada objeto, sin bloquear áreas transitables intencionales.
+Prueba de aceptación propuesta: Intentar caminar a través de cada objeto exterior; comprobar raycasts, pathfinding y NPC.
+Pista / precaución: El usuario escribe «mesh collider», pero en Unity 2D generalmente procede Collider2D/CompositeCollider2D; validar por objeto.
+VDC-UAT-038 · Lámparas y zonas sin brillo acorde al horario
+P1  /  Iluminación  /  Fuente original pág. 3
+Observación reportada: Las lámparas, linternas y luces del restaurante/exterior no se encienden al llegar la noche.
+Resultado esperado: En horarios nocturnos, luminarias activas y ambiente coherente con 2D URP; de día no deben saturar el escenario.
+Prueba de aceptación propuesta: Acelerar reloj desde mañana a medianoche, revisar lámparas exteriores e interiores; confirmar rendimiento y sorting de luz.
+Pista / precaución: Ver Renderer2D, Light2D y fuente WorldClockManager; es mejora visual.
+VDC-UAT-039 · Transiciones horarias sin ambientación nocturna
+P1  /  Ciclo día/noche  /  Fuente original pág. 7
+Observación reportada: La vista cambia poco o de forma incorrecta con la hora; se solicita oscurecer suavemente la calle de noche y preparar el ambiente al llegar medianoche.
+Resultado esperado: Transición gradual entre día, atardecer, noche y madrugada; iluminación interna coherente y reloj sincronizado.
+Prueba de aceptación propuesta: Capturas en franjas del reloj de juego, transición de luz, cierre/apertura y reanudación desde save.
+Pista / precaución: No alterar duración del día sin acuerdo; diferenciar este control global de las lámparas puntuales.
+VDC-UAT-040 · Dos letreros de pescadería con dueños diferentes
+P1  /  Duplicación ambiental  /  Fuente original pág. 9
+Observación reportada: Se observaron dos carteles de pescadería con distintos propietarios.
+Resultado esperado: Resolver identidad/rotulación por puesto y evitar duplicados contradictorios.
+Prueba de aceptación propuesta: Recorrer puestos exteriores en la escena de inicio y tras cargar; verificar nombre, inventario y NPC ligado.
+Pista / precaución: El documento no indica nombres de propietarios: identificarlos desde la escena antes de cambiar nada.
+4.6. Economía, productos, progresión y mercado
+VDC-UAT-041 · Dinero inicial insuficiente para un día de operación
+P1  /  Balance  /  Fuente original pág. 7
+Observación reportada: El jugador pide más dinero al comenzar, suficiente para cubrir un día de compras.
+Resultado esperado: Capital inicial permite comprar ingredientes para operar al menos un turno de juego con menús de inicio, sin regalar progresión ilimitada.
+Prueba de aceptación propuesta: Simular partida nueva con precios vigentes, compras necesarias, ventas y margen; documentar presupuesto inicial.
+Pista / precaución: No fijar monto sin simulación económica.
+VDC-UAT-042 · Precios de cocinas y objetos requieren escalado
+P2  /  Balance  /  Fuente original pág. 7
+Observación reportada: Se pide adecuar precios de equipos y objetos a una escala más realista.
+Resultado esperado: Crear tabla de precios consistente en moneda del juego y progresión, basados en referencias de magnitud sin copiar valores reales uno a uno.
+Prueba de aceptación propuesta: Probar compra inicial, intermedia y avanzada y detectar saltos injustificados frente a ingresos.
+Pista / precaución: Conectar con economía inicial y costos de expansión.
+VDC-UAT-043 · Se puede comprar comida descompuesta
+P0  /  Regla de negocio  /  Fuente original pág. 9
+Observación reportada: El catálogo permite o parece permitir adquirir comida en estado descompuesto.
+Resultado esperado: Los comerciantes venden producto apto según reglas; lo descompuesto no debe ser comprable como mercancía válida.
+Prueba de aceptación propuesta: Localizar ítem vencido, agregar al carrito, intentar confirmar y verificar rechazo sin cobro ni entrega.
+Pista / precaución: Diferenciar inventario deteriorado interno de stock nuevo comercializable.
+VDC-UAT-044 · Lechuga, chucrut y té presentan iconos incorrectos o duplicados
+P1  /  Asignación de iconos  /  Fuente original pág. 9
+Observación reportada: El icono de lechuga se repite como chucrut; las hojas de té también presentan asignaciones problemáticas.
+Resultado esperado: Cada ingrediente presenta su imagen adecuada en tienda, inventario y cocina.
+Prueba de aceptación propuesta: Auditar IngredientSO/RecipeSO por ID, GUID y sprites y tomar capturas comparativas de tres elementos.
+Pista / precaución: Arreglar referencias y fuente si falta; no renombrar IDs de guardado sin migración.
+VDC-UAT-045 · Salchichas con recorte defectuoso y nombre no localizado
+P1  /  Nombre e imagen  /  Fuente original pág. 9
+Observación reportada: La imagen de salchichas está cortada; el usuario prefiere «vienesa» en el español de Chile.
+Resultado esperado: Sprite completo y etiqueta visible «vienesa» en contextos chilenos, manteniendo IDs internos compatibles.
+Prueba de aceptación propuesta: Ver tiendas, inventario, recetas y carta; comprobar que la localización no rompe recetas guardadas.
+Pista / precaución: No confundir otros tipos de embutido con vienesa.
+VDC-UAT-046 · La tienda muestra muchos estados de un mismo vegetal o carne
+P1  /  Presentación de catálogo  /  Fuente original pág. 9
+Observación reportada: En mercancía de la villa aparecen varios estados de cada vegetal y carne, cuando el usuario quiere un solo producto por artículo.
+Resultado esperado: En compra mostrar entrada canónica por producto; los estados de frescura se calculan o muestran después dentro del sistema correspondiente.
+Prueba de aceptación propuesta: Revisar catálogo de mercado y teléfono, y confirmar ausencia de duplicados por estado al abrir, volver y cargar.
+Pista / precaución: No eliminar variantes de datos usadas por conservación/cocina; cambiar únicamente presentación/comercialización.
+VDC-UAT-047 · Añadir estado de carne de vacuno fresca
+P2  /  Ampliación de datos  /  Fuente original pág. 9
+Observación reportada: Se solicita incorporar carne de vacuno en estado fresco y otros estados pertinentes.
+Resultado esperado: Modelar estado de frescura del ingrediente de carne sin añadir entradas comerciales duplicadas; al degradarse se conserva trazabilidad.
+Prueba de aceptación propuesta: Comprar carne fresca, avanzar conservación, preparar antes/después de caducidad y comprobar recetas e inventario.
+Pista / precaución: Interpretar «otros» con propietario antes de ampliar catálogo; no inventar especies ni variantes.
+VDC-UAT-048 · Subida de niveles demasiado rápida
+P1  /  Balance XP  /  Fuente original pág. 9
+Observación reportada: El jugador alcanza varios niveles en pocos minutos y siente que la progresión no tiene ritmo.
+Resultado esperado: Curva de experiencia que preserve objetivos/desbloqueos a lo largo de sesiones; primeras recompensas motivadoras sin saltar niveles masivamente.
+Prueba de aceptación propuesta: Registrar XP y nivel tras 10/30/60 minutos de cocina y misiones, comparar curva objetivo antes de alterar datos.
+Pista / precaución: No confundir acelerar temporizador de prueba con ritmo de juego real.
+VDC-UAT-049 · Compra telefónica cobra pero no entrega producto
+P0  /  Transacción  /  Fuente original pág. 10
+Observación reportada: En la tienda del teléfono se ve la animación de compra, se descuenta el dinero y el objeto no aparece.
+Resultado esperado: Compra atómica: confirmación exitosa implica débito único y entrega directa o paquete rastreable según modalidad; ante fallo no debe descontarse.
+Prueba de aceptación propuesta: Comprar ítem directo y por paquete, revisar monedas/inventario/entrega antes y después; forzar fallo de save y reiniciar partida.
+Pista / precaución: Prioridad máxima por pérdida de monedas; no aceptar solo pruebas unitarias, exigir recorrido UI real.
+VDC-UAT-050 · Agua potable usa icono de leche y requiere definición comercial
+P1  /  Error catálogo  /  Fuente original pág. 10
+Observación reportada: El icono de agua potable se ve como leche; el usuario pide vender agua solo si es embotellada y con botella visible.
+Resultado esperado: Corregir sprite/etiqueta del producto; si se mantiene en venta, representar agua embotellada coherentemente.
+Prueba de aceptación propuesta: Revisar mercado del teléfono, inventario y carrito, comprando el artículo y verificando icono/nombre resultante.
+Pista / precaución: Definir si agua potable de red se excluye del catálogo o se reemplaza por agua embotellada.
+4.7. Tutorial, habilidades y experiencia de jugador
+VDC-UAT-051 · Tutorial insuficiente para comprender el juego
+P1  /  Onboarding  /  Fuente original pág. 7
+Observación reportada: El usuario pide un tutorial minucioso que explique qué hacer.
+Resultado esperado: Tutorial guiado y gradual: movimiento, uso de estación, ingredientes, preparación, comanda, entrega, cobro, limpieza, construcción y guardado.
+Prueba de aceptación propuesta: Pedir a una persona nueva terminar un servicio sin ayuda del desarrollador; anotar errores, pasos omitidos y dudas.
+Pista / precaución: No mostrar instrucciones que describan mecánicas aún no implementadas.
+VDC-UAT-052 · Milagros documentados todavía no desarrollados
+P2  /  Funcionalidad de diseño  /  Fuente original pág. 2
+Observación reportada: Se pide implementar los Milagros mencionados en documentos previos.
+Resultado esperado: Leer GDD vigente, aprobar listado/alcance, definir activación, recarga, fatiga, feedback, balance y persistencia sin duplicar Frenesí.
+Prueba de aceptación propuesta: Probar activar→efecto→terminar→fatiga→recarga→guardar/cargar sin recompensa duplicada.
+Pista / precaución: Nueva épica de diseño: no tratarla como arreglo de una función que ya esté terminada.
+05. Escenarios de regresión obligatorios
+Estas pruebas deben ejecutarse sobre una build que represente el producto real y el commit exacto bajo auditoría. Una prueba EditMode aprobada no sustituye el recorrido visual en Game View.
+ID
+Escenario
+Ejecución mínima
+Criterio verificable
+QA-01
+Nuevo jugador / economía
+Partida limpia; comprar ingredientes suficientes para un turno y validar saldo, stock e inventario.
+Pasa si puede iniciar un servicio sin softlock y la moneda solo cambia por acciones válidas.
+QA-02
+Apertura / afluencia
+Restaurante cerrado→abierto; medir la cadencia de aparición y capacidad de sillas.
+Pasa si la llegada es gradual y no desborda el local de partida.
+QA-03
+Ruta NPC y muros
+Observar nacimiento exterior, paso por puerta, ida a mesa, salida y bloqueo de rutas.
+Pasa si no hay spawn interior accidental, teleporte ni atravesar muros.
+QA-04
+Preparación y paciencia
+Pedido inicial→comprar→procesar/cocinar→servir antes de que expire paciencia.
+Pasa si existen pedidos realizables sin ayuda obligatoria y estados claros.
+QA-05
+Compras teléfono
+Compra directa y paquete; revisar débito, entrega, bloqueo ante fondos insuficientes y rollback.
+Pasa si hay operación atómica sin cobro fantasma o doble entrega.
+QA-06
+Frenesí y HUD
+Activar, cancelar, esperar vencimiento, cerrar restaurante y cambiar escena.
+Pasa si HUD aparece/desaparece correctamente sin tapar controles.
+QA-07
+Construcción y escala
+Seleccionar y colocar muebles, mover/rotar, cancelar, guardar/reiniciar.
+Pasa si no cambia escala, no se sale de límites y mantiene colisiones.
+QA-08
+Sprites y animación
+Primer spawn, caminar 4 direcciones, detener, cocinar, servir y devolver al pool.
+Pasa si no hay cortes, halos, transparencias ni frames duplicados injustificados.
+QA-09
+Catálogo/menú
+Lechuga, chucrut, té, vienesa, agua y carne: ver cada item en todas las pantallas.
+Pasa si nombre, GUID e imagen corresponden y no se compra mercancía inválida.
+QA-10
+Reloj y luces
+Ciclar horas y abrir teléfono, recorrer interior y calle nocturna.
+Pasa si el reloj es coherente y las luces/ambiente evolucionan correctamente.
+QA-11
+Personas reales prueban tutorial
+Pedir a otra persona que termine primer servicio sin instrucciones externas.
+Pasa si entiende la secuencia de acciones y puede recuperar errores comunes.
+QA-12
+Guardado / regreso
+Completar compra, pedido, construcción o progreso y reiniciar proceso.
+Pasa si persisten datos relevantes y no reaparecen errores de cobro o clientes duplicados.
+QA-13
+Catálogo de creación / construir
+Registrar qué menú es; abrir con objetos bloqueados, disponibles, poseídos y repetibles. Cambiar filtros y desbloquear/adquirir objetos.
+Pasa si no hay aglomeración, no se ejecutan bloqueados y las cantidades ya poseídas son visibles sin suprimir productos que se pueden repetir.
+QA-14
+Salida y modos de ventana en PC
+Entrar en partida; abrir pausa; regresar al menú; activar modo ventana, usar barra de Windows, cerrar y relanzar.
+Pasa si se puede minimizar/restaurar/salir desde modo ventana, y los botones propios vuelven al menú o cierran tras guardar.
+06. Instrucción de ejecución para agentes
+1. Congelar referencia  Obtener branch, HEAD y estado git; registrar versión de Unity y modo de ejecución. No confiar en bitácoras de commits anteriores para afirmar que algo está arreglado.
+2. Cruzar con backlog  Revisar BACKLOG_MAESTRO_ACTIVO.md y DIRECCION_PROYECTO_ACTUAL.md. Mapear VDC-UAT-### a tarea existente o crear tarjeta subordinada autorizada.
+3. Registrar reproducción  Para cada defecto: preparación, pasos, evidencia de consola/captura/video y resultado actual. Usar REPRODUCIDO / NO_REPRODUCIDO / PENDIENTE.
+4. Priorizar corrección mínima  Asignar propietario de archivo. Primero P0, luego el primer servicio, luego visual y P2. No confundir cambios de diseño con fallos de código.
+5. Validar con pruebas  Ejecutar EditMode pertinente, Play Mode real, capturas PC/vertical y prueba de regresión. Para economía, inspeccionar JSON y reiniciar proceso.
+6. Cerrar con evidencia  Registrar ID, ruta de código, cambio, prueba, antes/después, commit (solo si autorizado) y estado ACEPTADA / DEVUELTA / BLOQUEADA.
+Formato mínimo de entrega por incidencia
+ID · Responsable · Commit base/final · Estado previo · Pasos de reproducción · Causa confirmada/no confirmada · Rutas alteradas · Capturas antes/después · Resultado EditMode · Resultado PlayMode · Resultado Visual · Resultado dispositivo · Regresiones · Aprobación del director y propietario.
+07. Aclaraciones confirmadas y decisiones aún abiertas
+Estas aclaraciones son información posterior proporcionada directamente por el propietario. Reemplazan cualquier descripción previa que las contradiga.
+UAT-001 / botón X: CONFIRMADO: la X significa cerrar el menú. El cuadro blanco actual induce error; instalar un botón claramente reconocible.
+UAT-007 / salida en PC: CONFIRMADO: modo ventana con barra nativa de Windows; además menú principal y botón Salir del juego desde la interfaz.
+UAT-036 / tienda del letrero: CONFIRMADO: eliminar tienda general redundante. OPCIÓN A CONSULTAR: conservar solo si se convierte en venta de muebles/decoraciones claramente independiente.
+UAT-019 y UAT-027 / personajes: CONFIRMADO: frames cortados y mal ubicados en cada acción. Revisar assets fuente en _Drop, complementar faltantes y evitar duplicados.
+UAT-035 / creación de objetos: CONFIRMADO: menú aglomerado con objetos aún bloqueados y otros ya poseídos. Rediseñar categorización, filtros y estados; verificar pantalla exacta antes de intervenir.
+Decisiones que no se deben inventar
+Pantalla exacta de UAT-035: Confirmar mediante reproducción si se trata de crafting, construcción, selección de muebles o más de una. Aplicar los criterios a la vista realmente defectuosa.
+Regla de objetos ya poseídos: Por ahora mostrar cantidad/estado y filtro Mis objetos; no suprimir consumibles ni muebles repetibles automáticamente. Preguntar si se desean ocultar por defecto o solo segregarlos.
+Tienda exclusiva de muebles: No crearla ni dejar el letrero activo hasta aprobación del propietario.
+Milagros, expansión y radio: Validar alcance 1.0, costos, flujo y animaciones antes de desarrollar.
+Economía y XP: Definir presupuesto de un turno y curva de progresión a partir de simulación, no por intuición.
+08. Contrato UX del catálogo de creación / selección
+Aplica a VDC-UAT-035. Es una propuesta de diseño operativo derivada de la aclaración; debe ajustarse a los datos y la pantalla reales, sin romper lógica ni recursos guardados.
+Estado operativo por defecto: Mostrar disponibles y accionables, ordenados por categorías y propósito. Productos sin desbloquear no aparecen mezclados en esta vista.
+Mis objetos: Pestaña o filtro propio que deja claro qué tiene el jugador, cuántas unidades posee y si puede volver a producir/comprar/colocar ese objeto.
+Bloqueados: Nunca presentarlos con un botón ejecutable. Si se necesitan como incentivo, mostrarlos solo en vista opcional de progreso, con requisito visible.
+Tarjeta de contenido: Icono correcto, nombre legible, clase/categoría, precio o ingredientes, unidades poseídas, requerimientos y un único botón que indique la acción exacta: Crear / Comprar / Colocar.
+Jerarquía visual: Tabs simples, búsqueda/filtro visible, separación suficiente entre tarjetas, textos no superpuestos, estados visuales diferenciados también por palabra o icono y no solo por color.
+Actualización dinámica: Al desbloquear, fabricar, comprar, gastar, colocar, vender o recargar la partida, refrescar sin entradas duplicadas ni cambios erróneos de estado.
+Pruebas humanas: La persona que no conoce el juego debe encontrar un objeto disponible, distinguir uno poseído de uno bloqueado y ejecutar una acción correcta sin ayuda oral.
+ANEXO A · Evidencia visual del documento original
+Se reproducen sin modificaciones los 13 archivos de imagen integrados en el Word recibido. El texto de una captura puede ser difícil de leer debido al tamaño del original. Los vínculos IMG se usan en las fichas anteriores.
+IMG-01  |  Cuadro de preparación de cocina
+Original · 1422×810 px · Referencias: VDC-UAT-001, VDC-UAT-006
+IMG-02  |  Teléfono abierto sobre la escena
+Original · 1404×800 px · Referencias: VDC-UAT-002, VDC-UAT-003, VDC-UAT-013
+IMG-03  |  Procesador culinario y menú congestionado
+Original · 1443×783 px · Referencias: VDC-UAT-004, VDC-UAT-006
+IMG-04  |  Horno en vista cercana
+Original · 1465×605 px · Referencias: VDC-UAT-030
+IMG-05  |  Personajes frente a puestos exteriores
+Original · 1640×740 px · Referencias: VDC-UAT-025, VDC-UAT-026, VDC-UAT-027
+IMG-06  |  Escala y disposición de cocina
+Original · 1473×819 px · Referencias: VDC-UAT-031
+IMG-07  |  Interfaz de construcción y selección
+Original · 967×514 px · Referencias: VDC-UAT-032
+IMG-08  |  Distribución inicial de muebles
+Original · 1440×803 px · Referencias: VDC-UAT-033
+IMG-09  |  Escena general y aparición de NPC
+Original · 1488×833 px · Referencias: VDC-UAT-019, VDC-UAT-027
+IMG-10  |  Detalle de barra superior oscura
+Original · 475×112 px · Referencias: VDC-UAT-010
+IMG-11  |  Mercado e iconografía de productos
+Original · 1161×677 px · Referencias: VDC-UAT-011
+IMG-12  |  Chat social del teléfono
+Original · 314×660 px · Referencias: VDC-UAT-015, VDC-UAT-028
+IMG-13  |  Tarjeta de receta bloqueada por nivel
+Original · 306×133 px · Referencias: VDC-UAT-005
+FUENTE Y LIMITACIONES. Notas y capturas del archivo original de 12 páginas. El documento no determina automáticamente en qué commit nace cada defecto, su frecuencia ni su causa. Todas las confirmaciones corresponden a la futura ejecución QA. No incluye el archivo original como anexo editable.

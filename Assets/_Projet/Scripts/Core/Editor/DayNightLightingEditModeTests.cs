@@ -218,8 +218,10 @@ namespace VillaDelChef.EditorTests
                 controller.spriteClosed = closedSp;
                 controller.spriteClosedLit = closedLitSp;
                 controller.vendorNPC = vendor;
-                controller.openHour = 8.0f;
-                controller.closingHour = 19.5f;
+                // L6-06-DEV-B: el horario comercial lo decide DayPhaseSchedule (06:00 - 20:30).
+                // openHour/closingHour quedaron obsoletos ([System.Obsolete] + [HideInInspector]).
+                Assert.IsTrue(VillaDelChef.Environment.DayPhaseSchedule.IsShopOpen(12f));
+                Assert.IsTrue(VillaDelChef.Environment.DayPhaseSchedule.IsShopOpen(20f));
                 controller.closedWithLightHour = 20.5f;
                 controller.closedDarkHour = 23.5f;
 
@@ -228,8 +230,10 @@ namespace VillaDelChef.EditorTests
                 Assert.AreEqual(openSp, sr.sprite);
                 Assert.IsTrue(vendor.activeSelf);
 
-                controller.UpdateStallState(20f); // Transición de cierre
-                Assert.AreEqual(VillaDelChef.URBAN.StallVisualState.ClosingTransition, controller.CurrentState);
+                // L6-06-DEV-A: horario único (DayPhaseSchedule). Los puestos atienden hasta las 20:30;
+                // ya no existe una transición de cierre intermedia.
+                controller.UpdateStallState(20f);
+                Assert.AreEqual(VillaDelChef.URBAN.StallVisualState.Open, controller.CurrentState);
 
                 controller.UpdateStallState(21.5f); // Cerrado con luz
                 Assert.AreEqual(VillaDelChef.URBAN.StallVisualState.ClosedWithLight, controller.CurrentState);

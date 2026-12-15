@@ -2,7 +2,6 @@ using System;
 using System.Reflection;
 using UnityEngine;
 using VillaDelChef.Core;
-using VillaDelChef.Managers;
 
 namespace VillaDelChef.Environment
 {
@@ -80,8 +79,8 @@ namespace VillaDelChef.Environment
 
         public void UpdateLampLighting(float hourOverride = -1f)
         {
-            float hour = hourOverride >= 0f ? hourOverride : (WorldClockManager.Instance != null ? WorldClockManager.Instance.CurrentHour + WorldClockManager.Instance.CurrentMinute / 60f : 12f);
-            SetNightGlow(DayNightVisualController.IsDecorativeLightActive(hour));
+            float hour = hourOverride >= 0f ? hourOverride : DayPhaseSchedule.GetCurrentHour();
+            SetNightGlow(DayPhaseSchedule.AreLightsOn(hour));
         }
 
         public void SetNightGlow(bool active)

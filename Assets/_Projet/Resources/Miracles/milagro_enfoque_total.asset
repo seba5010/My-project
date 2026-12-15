@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9217dabd3063bdf44ab12671316124b1, type: 3}
+  m_Name: milagro_enfoque_total
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.MiracleSO
+  miracleID: milagro_enfoque_total
+  miracleName: Enfoque Total
+  description: "Concentraci\xF3n de chef: +25% velocidad de preparaci\xF3n y 15% de platos perfectos durante 20 s."
+  unlockLevel: 1
+  miraclePointsCost: 0
+  miracleType: 3
+  duration: 20
+  cooldown: 180
+  fatigueDuration: 8
+  moveSpeedMultiplierDuringFatigue: 0.85
+  cookSpeedMultiplierDuringFatigue: 0.85
+  cookSpeedMultiplier: 1.25
+  moveSpeedMultiplier: 1
+  goldMultiplier: 1
+  xpMultiplier: 1
+  reputationMultiplier: 1
+  criticalChance: 0.15
+  ingredientCostReduction: 0
+  healsStress: 0
+  revivesBurnedDish: 0
+  customerPatienceDecayMultiplier: 1
+  unlockFeat: 2
+  unlockFeatTarget: 6
+  icon: {fileID: 21300000, guid: 6ceed8ccf0a3405e8607cfe0c8a80b01, type: 3}
+  activationVFX: {fileID: 0}
+  activationSFX: {fileID: 0}
+  miracleColor: {r: 0.35, g: 0.75, b: 1, a: 1}

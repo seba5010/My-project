@@ -2,12 +2,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using VillaDelChef.Core;
 using VillaDelChef.Economy;
+using VillaDelChef.Progression;
 using VillaDelChef.Save;
 using VillaDelChef.ScriptableObjects;
 using VillaDelChef.UI;
 
 namespace VillaDelChef.Managers
 {
+    public enum QuestState
+    {
+        Bloqueada,
+        Disponible,
+        Activa,
+        ListaParaCobrar,
+        Completada
+    }
+
     [System.Serializable]
     public class ActiveQuest
     {
@@ -52,9 +62,25 @@ namespace VillaDelChef.Managers
     {
         public static QuestManager Instance { get; private set; }
 
+        /// <summary>
+        /// Evento estático disparado cuando el jugador cobra efectivamente la recompensa de una misión (VDC-L2-08).
+        /// </summary>
+        public static event System.Action<QuestSO> OnQuestRewardClaimed;
+
+        /// <summary>
+        /// Evento estático disparado cuando cambia la lista, estado o progreso de misiones gestionadas.
+        /// </summary>
+        public static event System.Action OnQuestsChanged;
+
+        public const int MaxActiveHistoriaQuests = 1;
+        public const int MaxActiveNonHistoriaQuests = 3;
+
         [Header("Quest Database")]
         public List<QuestSO> allQuests = new List<QuestSO>();
         public List<ActiveQuest> activeQuests = new List<ActiveQuest>();
+
+        // Respaldo de nivel recibido por evento si ProgressionManager no está instanciado.
+        private int cachedLevelFromEvent = 0;
 
         // Merchant relationship tracking (Phase 2+)
         /// <summary>
@@ -122,12 +148,16 @@ namespace VillaDelChef.Managers
             LoadQuests();
             LoadMerchantRelationshipsFromSave();
             InitializeMerchantRelationships();
+            GameEvents.OnQuestProgressMade -= HandleQuestProgress;
             GameEvents.OnQuestProgressMade += HandleQuestProgress;
+            GameEvents.OnLevelUp -= HandleLevelUp;
+            GameEvents.OnLevelUp += HandleLevelUp;
         }
 
         private void OnDestroy()
         {
             GameEvents.OnQuestProgressMade -= HandleQuestProgress;
+            GameEvents.OnLevelUp -= HandleLevelUp;
             if (Instance == this) Instance = null;
         }
 
@@ -374,7 +404,8 @@ namespace VillaDelChef.Managers
 
         /// <summary>
         /// Verifica si una misión de arco puede aceptarse ahora: no aceptada aún,
-        /// orden correlativo respetado y actitud del jugador si la misión la exige.
+        /// orden correlativo respetado, actitud del jugador si la misión la exige,
+        /// y nivel del jugador desbloqueado para la receta objetivo.
         /// </summary>
         public bool CanAcceptArcQuest(QuestSO quest, out string reason)
         {
@@ -410,6 +441,14 @@ namespace VillaDelChef.Managers
                 return false;
             }
 
+            // Nivel: el jugador debe alcanzar el requiredLevel de la misión.
+            int playerLevel = GetPlayerLevel();
+            if (playerLevel < quest.requiredLevel)
+            {
+                reason = $"Disponible en nivel {quest.requiredLevel}.";
+                return false;
+            }
+
             return true;
         }
 
@@ -432,8 +471,10 @@ namespace VillaDelChef.Managers
             activeQuests.Add(aq);
 
             GameEvents.TriggerMerchantMissionStarted(quest.merchantID, quest.questID);
+            GameEvents.TriggerQuestProgressMade(QuestType.StartMerchantMission, quest.questID, 1);
             SaveMerchantRelationships();
             SyncToSave();
+            RaiseQuestsChanged();
 
             Debug.Log($"[QuestManager] Misión aceptada: \"{quest.title}\" ({quest.questID}) de {quest.merchantID}");
             return true;
@@ -452,59 +493,458 @@ namespace VillaDelChef.Managers
             return true;
         }
 
+        // ------------------------------------------------------------------
+        // Columna de progresión (VDC-L2-02): estados, cupos 1+3, cola y
+        // selección del próximo objetivo.
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Resuelve la categoría efectiva de una misión: si pertenece a un arco o
+        /// tiene merchantID asignado, se trata como Comerciante.
+        /// </summary>
+        public static QuestCategory GetEffectiveCategory(QuestSO quest)
+        {
+            if (quest == null) return QuestCategory.Secundaria;
+            if (quest.isPartOfArc || !string.IsNullOrEmpty(quest.merchantID))
+            {
+                return QuestCategory.Comerciante;
+            }
+            return quest.category;
+        }
+
+        /// <summary>
+        /// Recarga las misiones de forma idempotente respetando el guardado actual.
+        /// </summary>
+        public void ReloadQuests()
+        {
+            LoadQuests();
+        }
+
+        /// <summary>
+        /// Calcula el estado actual de una misión en la columna de progresión.
+        /// Una misión ya activa, lista para cobrar o completada conserva su estado
+        /// aunque sus requisitos hayan cambiado tras una actualización.
+        /// </summary>
+        public QuestState GetQuestState(string questID)
+        {
+            if (string.IsNullOrEmpty(questID)) return QuestState.Bloqueada;
+
+            ActiveQuest aq = FindActiveQuest(questID);
+            if (aq != null)
+            {
+                if (aq.isCompleted) return QuestState.Completada;
+                if (IsReadyToClaim(aq)) return QuestState.ListaParaCobrar;
+                if (aq.isAccepted) return QuestState.Activa;
+            }
+
+            QuestSO qSO = FindQuestSO(questID);
+            if (qSO == null) return QuestState.Bloqueada;
+
+            return AreUnlockRequirementsMet(qSO, GetPlayerLevel())
+                ? QuestState.Disponible
+                : QuestState.Bloqueada;
+        }
+
+        /// <summary>
+        /// Devuelve la misión que el jugador debe mirar ahora: primero la de Historia
+        /// activa o lista para cobrar; luego la no-Historia activa con mayor progreso
+        /// relativo; null si no hay misiones activas.
+        /// </summary>
+        public QuestSO GetNextObjective()
+        {
+            if (activeQuests == null || activeQuests.Count == 0) return null;
+
+            ActiveQuest bestHistoria = null;
+            ActiveQuest bestOther = null;
+
+            for (int i = 0; i < activeQuests.Count; i++)
+            {
+                var aq = activeQuests[i];
+                if (aq == null || aq.questData == null || !aq.isAccepted || aq.isCompleted) continue;
+
+                if (GetEffectiveCategory(aq.questData) == QuestCategory.Historia)
+                {
+                    if (bestHistoria == null || IsBetterObjectiveCandidate(aq, bestHistoria))
+                    {
+                        bestHistoria = aq;
+                    }
+                }
+                else
+                {
+                    if (bestOther == null || IsBetterObjectiveCandidate(aq, bestOther))
+                    {
+                        bestOther = aq;
+                    }
+                }
+            }
+
+            if (bestHistoria != null) return bestHistoria.questData;
+            return bestOther != null ? bestOther.questData : null;
+        }
+
+        /// <summary>
+        /// Devuelve las misiones desbloqueadas en espera de cupo, ordenadas por
+        /// chapter y sortOrder. Excluye arcos de comerciante (aceptación manual).
+        /// </summary>
+        public IReadOnlyList<QuestSO> GetQueuedQuests()
+        {
+            return CollectEligibleQueuedQuests(GetPlayerLevel()).AsReadOnly();
+        }
+
+        private int GetPlayerLevel()
+        {
+            if (ProgressionManager.Instance != null)
+            {
+                // QuestManager y ProgressionManager cargan en Start() sin orden garantizado:
+                // si ProgressionManager aún no leyó el save, su nivel sigue en 1. Se toma el mayor.
+                int saveLevel = (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+                    ? SaveManager.Instance.CurrentSave.level : 1;
+                return Mathf.Max(1, Mathf.Max(ProgressionManager.Instance.CurrentLevel, saveLevel));
+            }
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            {
+                return Mathf.Max(1, Mathf.Max(SaveManager.Instance.CurrentSave.level, cachedLevelFromEvent));
+            }
+            return Mathf.Max(1, cachedLevelFromEvent);
+        }
+
+        private bool AreUnlockRequirementsMet(QuestSO quest, int playerLevel)
+        {
+            if (quest == null) return false;
+
+            int minLevel = Mathf.Max(1, quest.requiredLevel);
+            if (playerLevel < minLevel) return false;
+
+            if (quest.prerequisiteQuestIDs != null)
+            {
+                for (int i = 0; i < quest.prerequisiteQuestIDs.Length; i++)
+                {
+                    string prereqID = quest.prerequisiteQuestIDs[i];
+                    if (string.IsNullOrWhiteSpace(prereqID)) continue;
+                    if (!IsQuestCompleted(prereqID)) return false;
+                }
+            }
+
+            return true;
+        }
+
+        private ActiveQuest FindActiveQuest(string questID)
+        {
+            if (string.IsNullOrEmpty(questID) || activeQuests == null) return null;
+            for (int i = 0; i < activeQuests.Count; i++)
+            {
+                var aq = activeQuests[i];
+                if (aq != null && aq.questData != null && aq.questData.questID == questID)
+                {
+                    return aq;
+                }
+            }
+            return null;
+        }
+
+        private QuestSO FindQuestSO(string questID)
+        {
+            if (string.IsNullOrEmpty(questID) || allQuests == null) return null;
+            for (int i = 0; i < allQuests.Count; i++)
+            {
+                var qSO = allQuests[i];
+                if (qSO != null && qSO.questID == questID)
+                {
+                    return qSO;
+                }
+            }
+            return null;
+        }
+
+        private static int CompareQuestOrder(QuestSO a, QuestSO b)
+        {
+            if (ReferenceEquals(a, b)) return 0;
+            if (a == null) return 1;
+            if (b == null) return -1;
+
+            int cmp = a.chapter.CompareTo(b.chapter);
+            if (cmp != 0) return cmp;
+
+            cmp = a.sortOrder.CompareTo(b.sortOrder);
+            if (cmp != 0) return cmp;
+
+            return string.CompareOrdinal(a.questID ?? string.Empty, b.questID ?? string.Empty);
+        }
+
+        private void CountActiveManagedQuests(out int activeHistoria, out int activeNonHistoria)
+        {
+            activeHistoria = 0;
+            activeNonHistoria = 0;
+            if (activeQuests == null) return;
+
+            for (int i = 0; i < activeQuests.Count; i++)
+            {
+                var aq = activeQuests[i];
+                if (aq == null || aq.questData == null || !aq.isAccepted || aq.isCompleted) continue;
+                // Los arcos de comerciante se aceptan manualmente y no consumen cupo 1+3.
+                if (aq.questData.isPartOfArc) continue;
+
+                if (GetEffectiveCategory(aq.questData) == QuestCategory.Historia)
+                {
+                    activeHistoria++;
+                }
+                else
+                {
+                    activeNonHistoria++;
+                }
+            }
+        }
+
+        private List<QuestSO> CollectEligibleQueuedQuests(int playerLevel)
+        {
+            var queued = new List<QuestSO>();
+            if (allQuests == null) return queued;
+
+            var seenIDs = new HashSet<string>();
+            for (int i = 0; i < allQuests.Count; i++)
+            {
+                var qSO = allQuests[i];
+                if (qSO == null || qSO.isPartOfArc) continue;
+
+                string id = qSO.questID;
+                if (!string.IsNullOrEmpty(id))
+                {
+                    if (!seenIDs.Add(id)) continue;
+                    if (FindActiveQuest(id) != null) continue;
+                }
+                else if (activeQuests != null && activeQuests.Exists(aq => aq != null && aq.questData == qSO))
+                {
+                    continue;
+                }
+
+                if (!AreUnlockRequirementsMet(qSO, playerLevel)) continue;
+                queued.Add(qSO);
+            }
+
+            queued.Sort(CompareQuestOrder);
+            return queued;
+        }
+
+        private int FillAvailableQuestSlots(int playerLevel)
+        {
+            CountActiveManagedQuests(out int activeHistoria, out int activeNonHistoria);
+            if (activeHistoria >= MaxActiveHistoriaQuests && activeNonHistoria >= MaxActiveNonHistoriaQuests)
+            {
+                return 0;
+            }
+
+            var candidates = CollectEligibleQueuedQuests(playerLevel);
+            int activated = 0;
+
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                var qSO = candidates[i];
+                bool isHistoria = GetEffectiveCategory(qSO) == QuestCategory.Historia;
+
+                if (isHistoria)
+                {
+                    if (activeHistoria >= MaxActiveHistoriaQuests) continue;
+                    activeQuests.Add(CreateActiveQuest(qSO, null));
+                    activeHistoria++;
+                    activated++;
+                }
+                else
+                {
+                    if (activeNonHistoria >= MaxActiveNonHistoriaQuests) continue;
+                    activeQuests.Add(CreateActiveQuest(qSO, null));
+                    activeNonHistoria++;
+                    activated++;
+                }
+
+                if (activeHistoria >= MaxActiveHistoriaQuests && activeNonHistoria >= MaxActiveNonHistoriaQuests)
+                {
+                    break;
+                }
+            }
+
+            return activated;
+        }
+
+        private static ActiveQuest CreateActiveQuest(QuestSO qSO, QuestSaveData sData)
+        {
+            var aq = new ActiveQuest
+            {
+                questData = qSO,
+                currentProgress = 0,
+                isCompleted = false,
+                merchantID = qSO.merchantID,
+                relationshipChange = qSO.relationshipChange,
+                isAccepted = true
+            };
+
+            if (sData != null)
+            {
+                aq.currentProgress = sData.currentProgress;
+                aq.isCompleted = sData.isCompleted;
+
+                if (sData.merchantID != null)
+                    aq.merchantID = sData.merchantID;
+                if (sData.relationshipChange != 0)
+                    aq.relationshipChange = sData.relationshipChange;
+                if (sData.merchantArcProgress != 0)
+                    aq.merchantArcProgress = sData.merchantArcProgress;
+            }
+
+            return aq;
+        }
+
+        private bool IsBetterObjectiveCandidate(ActiveQuest candidate, ActiveQuest currentBest)
+        {
+            bool candidateReady = IsReadyToClaim(candidate);
+            bool bestReady = IsReadyToClaim(currentBest);
+            if (candidateReady != bestReady) return candidateReady;
+
+            float candidateRatio = GetRelativeProgress(candidate);
+            float bestRatio = GetRelativeProgress(currentBest);
+            if (!Mathf.Approximately(candidateRatio, bestRatio))
+            {
+                return candidateRatio > bestRatio;
+            }
+
+            return CompareQuestOrder(candidate.questData, currentBest.questData) < 0;
+        }
+
+        private static float GetRelativeProgress(ActiveQuest aq)
+        {
+            if (aq == null || aq.questData == null) return 0f;
+            int required = Mathf.Max(1, aq.questData.requiredAmount);
+            return Mathf.Clamp01((float)aq.currentProgress / required);
+        }
+
+        private void HandleLevelUp(int newLevel)
+        {
+            if (ProgressionManager.Instance == null && newLevel > cachedLevelFromEvent)
+            {
+                cachedLevelFromEvent = newLevel;
+            }
+
+            int effectiveLevel = Mathf.Max(GetPlayerLevel(), newLevel);
+            int activated = FillAvailableQuestSlots(effectiveLevel);
+            if (activated > 0)
+            {
+                SyncToSave();
+                RaiseQuestsChanged();
+            }
+        }
+
         private void LoadQuests()
         {
+            if (activeQuests == null) activeQuests = new List<ActiveQuest>();
             activeQuests.Clear();
+            cachedLevelFromEvent = 0;
 
-            // Check save
-            Dictionary<string, QuestSaveData> savedDict = new Dictionary<string, QuestSaveData>();
-            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
+            // Indexar entradas del guardado por questID sin perder progreso si hubiera duplicados.
+            var savedDict = new Dictionary<string, QuestSaveData>();
+            if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null && SaveManager.Instance.CurrentSave.quests != null)
             {
                 foreach (var q in SaveManager.Instance.CurrentSave.quests)
                 {
-                    savedDict[q.questID] = q;
+                    if (q == null || string.IsNullOrEmpty(q.questID)) continue;
+                    if (savedDict.TryGetValue(q.questID, out var existing))
+                    {
+                        savedDict[q.questID] = new QuestSaveData
+                        {
+                            questID = q.questID,
+                            currentProgress = Mathf.Max(existing.currentProgress, q.currentProgress),
+                            isCompleted = existing.isCompleted || q.isCompleted,
+                            isAccepted = existing.isAccepted || q.isAccepted,
+                            merchantID = !string.IsNullOrEmpty(q.merchantID) ? q.merchantID : existing.merchantID,
+                            relationshipChange = q.relationshipChange != 0 ? q.relationshipChange : existing.relationshipChange,
+                            merchantArcProgress = Mathf.Max(existing.merchantArcProgress, q.merchantArcProgress)
+                        };
+                    }
+                    else
+                    {
+                        savedDict[q.questID] = q;
+                    }
                 }
             }
 
-            foreach (var qSO in allQuests)
+            if (allQuests == null) return;
+
+            var seenIDs = new HashSet<string>();
+            var uniqueQuests = new List<QuestSO>();
+            for (int i = 0; i < allQuests.Count; i++)
             {
+                var qSO = allQuests[i];
                 if (qSO == null) continue;
+                if (!string.IsNullOrEmpty(qSO.questID) && !seenIDs.Add(qSO.questID)) continue;
+                uniqueQuests.Add(qSO);
+            }
 
-                bool hasSave = savedDict.TryGetValue(qSO.questID, out var sData);
+            // Pasada 1: restaurar arcos aceptados y toda misión guardada con progreso > 0,
+            // lista para cobrar o completada (compatibilidad de guardado aunque supere el límite).
+            var previouslyAcceptedZeroProgress = new List<QuestSO>();
+            for (int i = 0; i < uniqueQuests.Count; i++)
+            {
+                var qSO = uniqueQuests[i];
+                QuestSaveData sData = null;
+                bool hasSave = !string.IsNullOrEmpty(qSO.questID) && savedDict.TryGetValue(qSO.questID, out sData);
 
-                // Fase 3 (narrativa): las misiones de arco ya no se auto-activan.
-                // Solo entran al diario si el jugador las aceptó en el puesto del comerciante.
-                // Migración de partidas previas: una entrada guardada con progreso,
-                // completada o marcada como aceptada implica que la misión estaba activa.
-                bool wasAccepted = hasSave && (sData.isAccepted || sData.isCompleted || sData.currentProgress > 0);
-                if (qSO.isPartOfArc && !wasAccepted) continue;
-
-                ActiveQuest aq = new ActiveQuest
+                if (qSO.isPartOfArc)
                 {
-                    questData = qSO,
-                    currentProgress = 0,
-                    isCompleted = false,
-                    merchantID = qSO.merchantID,
-                    relationshipChange = qSO.relationshipChange,
-                    isAccepted = true
-                };
+                    // Las misiones de arco solo entran al diario si el jugador las aceptó
+                    // o si ya tienen progreso/cierre en una partida previa.
+                    bool wasAccepted = hasSave && (sData.isAccepted || sData.isCompleted || sData.currentProgress > 0);
+                    if (wasAccepted)
+                    {
+                        activeQuests.Add(CreateActiveQuest(qSO, sData));
+                    }
+                    continue;
+                }
 
                 if (hasSave)
                 {
-                    aq.currentProgress = sData.currentProgress;
-                    aq.isCompleted = sData.isCompleted;
-
-                    // Restore merchant fields from save
-                    if (sData.merchantID != null)
-                        aq.merchantID = sData.merchantID;
-                    if (sData.relationshipChange != 0)
-                        aq.relationshipChange = sData.relationshipChange;
-                    if (sData.merchantArcProgress != 0)
-                        aq.merchantArcProgress = sData.merchantArcProgress;
+                    bool readyFromSave = sData.currentProgress >= Mathf.Max(1, qSO.requiredAmount);
+                    if (sData.isCompleted || sData.currentProgress > 0 || readyFromSave)
+                    {
+                        activeQuests.Add(CreateActiveQuest(qSO, sData));
+                    }
+                    else if (sData.isAccepted)
+                    {
+                        previouslyAcceptedZeroProgress.Add(qSO);
+                    }
                 }
-
-                activeQuests.Add(aq);
             }
+
+            int currentLevel = GetPlayerLevel();
+
+            // Pasada 2: preservar misiones previamente aceptadas sin progreso si están
+            // desbloqueadas y caben dentro del cupo 1+3 (evita reordenar una partida al recargar).
+            if (previouslyAcceptedZeroProgress.Count > 0)
+            {
+                previouslyAcceptedZeroProgress.Sort(CompareQuestOrder);
+                CountActiveManagedQuests(out int activeHistoria, out int activeNonHistoria);
+
+                for (int i = 0; i < previouslyAcceptedZeroProgress.Count; i++)
+                {
+                    var qSO = previouslyAcceptedZeroProgress[i];
+                    if (!AreUnlockRequirementsMet(qSO, currentLevel)) continue;
+
+                    bool isHistoria = GetEffectiveCategory(qSO) == QuestCategory.Historia;
+                    if (isHistoria)
+                    {
+                        if (activeHistoria >= MaxActiveHistoriaQuests) continue;
+                        activeQuests.Add(CreateActiveQuest(qSO, savedDict[qSO.questID]));
+                        activeHistoria++;
+                    }
+                    else
+                    {
+                        if (activeNonHistoria >= MaxActiveNonHistoriaQuests) continue;
+                        activeQuests.Add(CreateActiveQuest(qSO, savedDict[qSO.questID]));
+                        activeNonHistoria++;
+                    }
+                }
+            }
+
+            // Pasada 3: llenar los cupos libres (1 Historia + 3 no-Historia) desde la cola.
+            FillAvailableQuestSlots(currentLevel);
+            RaiseQuestsChanged();
         }
 
         /// <summary>
@@ -520,9 +960,12 @@ namespace VillaDelChef.Managers
 
         private void HandleQuestProgress(QuestType type, string targetID, int amount)
         {
-            foreach (var q in activeQuests)
+            if (activeQuests == null) return;
+
+            for (int i = 0; i < activeQuests.Count; i++)
             {
-                if (q.isCompleted || q.questData == null) continue;
+                var q = activeQuests[i];
+                if (q == null || !q.isAccepted || q.isCompleted || q.questData == null) continue;
 
                 if (q.questData.questType == type)
                 {
@@ -553,6 +996,7 @@ namespace VillaDelChef.Managers
             }
             SaveMerchantRelationships();
             SyncToSave();
+            RaiseQuestsChanged();
         }
 
         public void CompleteQuest(QuestSO questSO)
@@ -621,7 +1065,8 @@ namespace VillaDelChef.Managers
 
             if (EconomyManager.Instance != null)
             {
-                EconomyManager.Instance.AddCoins(q.questData.rewardCoins);
+                // L2-03b: las recompensas de misión no cuentan para EarnCoins
+                EconomyManager.Instance.AddCoins(q.questData.rewardCoins, CoinSource.Recompensa);
                 EconomyManager.Instance.AddExperience(q.questData.rewardXP);
 
                 if (q.questData.rewardReputation > 0)
@@ -635,6 +1080,9 @@ namespace VillaDelChef.Managers
                 RecipeManager.Instance.UnlockRecipe(q.questData.unlockedRecipeReward.recipeID);
             }
 
+            // Al cerrar la misión se puede liberar cupo o desbloquear dependientes en cola.
+            FillAvailableQuestSlots(GetPlayerLevel());
+
             // Persistir el cobro antes de emitir eventos de presentación. Si un
             // listener de UI lanza una excepción, la misión ya quedó cerrada en el
             // guardado y no puede volver a cobrarse al recargar.
@@ -642,6 +1090,8 @@ namespace VillaDelChef.Managers
 
             Debug.Log($"[QuestManager] ¡Misión completada: {q.questData.title}!");
             GameEvents.TriggerQuestCompleted(q.questData);
+            RaiseQuestRewardClaimed(q.questData);
+            RaiseQuestsChanged();
 
             if (!string.IsNullOrEmpty(q.merchantID))
             {
@@ -649,25 +1099,71 @@ namespace VillaDelChef.Managers
             }
         }
 
+        private static void RaiseQuestRewardClaimed(QuestSO quest)
+        {
+            var handlers = OnQuestRewardClaimed;
+            if (handlers == null) return;
+
+            foreach (System.Delegate d in handlers.GetInvocationList())
+            {
+                if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                try
+                {
+                    ((System.Action<QuestSO>)d).Invoke(quest);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogException(ex);
+                }
+            }
+        }
+
+        private static void RaiseQuestsChanged()
+        {
+            var handlers = OnQuestsChanged;
+            if (handlers == null) return;
+
+            foreach (System.Delegate d in handlers.GetInvocationList())
+            {
+                if (d.Target is UnityEngine.Object unityObj && unityObj == null) continue;
+                try
+                {
+                    ((System.Action)d).Invoke();
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogException(ex);
+                }
+            }
+        }
+
         private void SyncToSave()
         {
             if (SaveManager.Instance != null && SaveManager.Instance.CurrentSave != null)
             {
-                SaveManager.Instance.CurrentSave.quests.Clear();
-                foreach (var q in activeQuests)
+                if (SaveManager.Instance.CurrentSave.quests == null)
                 {
-                    SaveManager.Instance.CurrentSave.quests.Add(new QuestSaveData
+                    SaveManager.Instance.CurrentSave.quests = new List<QuestSaveData>();
+                }
+                SaveManager.Instance.CurrentSave.quests.Clear();
+                if (activeQuests != null)
+                {
+                    foreach (var q in activeQuests)
                     {
-                        questID = q.questData.questID,
-                        currentProgress = q.currentProgress,
-                        isCompleted = q.isCompleted,
-                        isAccepted = q.isAccepted,
+                        if (q == null || q.questData == null) continue;
+                        SaveManager.Instance.CurrentSave.quests.Add(new QuestSaveData
+                        {
+                            questID = q.questData.questID,
+                            currentProgress = q.currentProgress,
+                            isCompleted = q.isCompleted,
+                            isAccepted = q.isAccepted,
 
-                        // Save merchant fields
-                        merchantID = q.merchantID,
-                        relationshipChange = q.relationshipChange,
-                        merchantArcProgress = q.merchantArcProgress
-                    });
+                            // Save merchant fields
+                            merchantID = q.merchantID,
+                            relationshipChange = q.relationshipChange,
+                            merchantArcProgress = q.merchantArcProgress
+                        });
+                    }
                 }
                 // Save merchant relationships and story chapters
                 SaveManager.Instance.CurrentSave.merchantRelationships = new Dictionary<string, int>(merchantRelationships);

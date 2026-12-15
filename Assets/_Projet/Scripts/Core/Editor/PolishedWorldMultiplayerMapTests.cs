@@ -130,15 +130,17 @@ namespace VillaDelChef.EditorTests
                 var all = CollectAllTransforms(scene);
 
                 // 1. 7 tiendas en 1 fila continua a Y = 21.0
+                // Nombres canónicos de la escena y de AGENTS.md R21 (la pescadería es de Marina,
+                // coherente con sus misiones quest_marina_*). Los nombres anteriores del test no existían.
                 string[] expectedStores =
                 {
-                    "Tienda_Verduleria_Sofia",
-                    "Tienda_Carniceria_Bruno",
-                    "Tienda_Fruteria_Elena",
-                    "Tienda_Carpinteria_Lucas",
-                    "Tienda_Abarrotes_Amelia",
                     "Tienda_Pescaderia_Marina",
-                    "Tienda_Condimentos_Amaro"
+                    "Tienda_Carniceria_Bruno",
+                    "Tienda_Verduleria_Elena",
+                    "Tienda_Panaderia_Tomas",
+                    "Tienda_Especias_Condimentos",
+                    "Tienda_Bazar_Amelia",
+                    "Tienda_Queseria_Sofia"
                 };
                 float[] expectedXs = { -18f, -12f, -6f, 0f, 6f, 12f, 18f };
                 for (int i = 0; i < expectedStores.Length; i++)
@@ -405,8 +407,14 @@ namespace VillaDelChef.EditorTests
             }
             finally
             {
-                Object.DestroyImmediate(root);
+                // Desactivar antes de destruir: así OnDisable de los gráficos con RectMask2D corre
+                // con su CanvasRenderer aún presente (DestroyImmediate de una jerarquía activa
+                // puede borrar el CanvasRenderer primero y lanzar MissingComponentException).
+                // El mapa vive bajo PhoneCanvas_Root (no bajo root): desactivar ambos antes de destruir.
                 var canvasRoot = GameObject.Find("PhoneCanvas_Root");
+                if (canvasRoot != null) canvasRoot.SetActive(false);
+                root.SetActive(false);
+                Object.DestroyImmediate(root);
                 if (canvasRoot != null) Object.DestroyImmediate(canvasRoot);
             }
         }

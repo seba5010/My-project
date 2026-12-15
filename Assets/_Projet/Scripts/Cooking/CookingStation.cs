@@ -162,7 +162,8 @@ namespace VillaDelChef.Cooking
             if (currentState == StationState.Cooking)
             {
                 float miracleCookSpeed = MiracleManager.Instance != null ? MiracleManager.Instance.GetActiveMultiplier("cookspeed") : 1f;
-                currentCookTimer += Time.deltaTime * FrenzyManager.CookingSpeedMultiplier * miracleCookSpeed;
+                float combinedCookSpeed = MiracleManager.ClampCombinedCookSpeed(FrenzyManager.CookingSpeedMultiplier * miracleCookSpeed);
+                currentCookTimer += Time.deltaTime * combinedCookSpeed;
 
                 // Micro-animación de fuego y calor vivo en la estación de cocina (estricto orden detrás)
                 if (cookingFX != null && cookingFX.activeSelf)

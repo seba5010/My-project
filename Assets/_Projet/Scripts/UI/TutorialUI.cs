@@ -191,6 +191,7 @@ namespace VillaDelChef.UI
             avatarImage = avTr.GetComponent<Image>();
             avatarImage.raycastTarget = false;
             avatarImage.preserveAspect = true;
+            if (avatarFrame != null) avatarFrame.raycastTarget = false;
             Sprite chefSprite = Resources.Load<Sprite>("UI/chef_mentor_portrait") ?? Resources.Load<Sprite>("Characters/Player/chef_mentor_portrait");
 #if UNITY_EDITOR
             if (chefSprite == null) chefSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Projet/Art/Characters/Player/chef_mentor_portrait.png");

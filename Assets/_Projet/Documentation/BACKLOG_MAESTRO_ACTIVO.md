@@ -1,5 +1,7 @@
 # Backlog maestro activo de Villa del Chef
 
+> **PLAN DE LANZAMIENTO VIGENTE — 15/12/2026 (Claude Code, dirección):** las nuevas tarjetas `VDC-L0..L5` (jugabilidad, columna de misiones, retención y release) están definidas en [`PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`](PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md) y tienen prioridad sobre las tarjetas `POR_TOMAR` anteriores, salvo indicación de la dirección. Los estados de este backlog se conservan sin cambios.
+
 **Corte:** 20 de octubre de 2026
 
 **Autoridad de estado:** director del proyecto

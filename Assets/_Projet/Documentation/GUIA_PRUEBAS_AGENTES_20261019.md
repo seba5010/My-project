@@ -1,6 +1,6 @@
 # Guía reproducible de pruebas para agentes
 
-**Entorno comprobado:** Windows PowerShell, Unity `6000.6.2f1`, proyecto `D:\escritorio\My project`.  
+**Entorno comprobado:** Windows PowerShell, Unity `6000.6.2f1`, proyecto `D:\escritorio\juego creado\My project`.  
 **Objetivo:** que NVIDIA, OpenCode u otro agente puedan compilar, probar y publicar evidencia sin depender del director.  
 **Autoridad operativa:** `PROTOCOLO_DIRECCION_BITACORA.md` §11; esta guía lo vuelve copiable paso a paso.
 
@@ -52,7 +52,7 @@ Sustituir `NAMESPACE.Fixture` por el fixture exacto de la tarjeta. No usar `-qui
 
 ```powershell
 $unity = 'C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe'
-$project = 'D:\escritorio\My project'
+$project = 'D:\escritorio\juego creado\My project'
 $run = Get-Date -Format 'yyyyMMdd-HHmmss'
 $results = "$project\Temp\${task}_${run}_editmode_focal.xml"
 $log = "$project\Temp\${task}_${run}_editmode_focal.log"

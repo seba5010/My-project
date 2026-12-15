@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9217dabd3063bdf44ab12671316124b1, type: 3}
+  m_Name: milagro_tiempo_lento
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.MiracleSO
+  miracleID: milagro_tiempo_lento
+  miracleName: Tiempo Lento
+  description: "El sal\xF3n respira: la paciencia de los clientes baja a la mitad de velocidad durante 12 s."
+  unlockLevel: 1
+  miraclePointsCost: 0
+  miracleType: 0
+  duration: 12
+  cooldown: 300
+  fatigueDuration: 10
+  moveSpeedMultiplierDuringFatigue: 0.85
+  cookSpeedMultiplierDuringFatigue: 0.85
+  cookSpeedMultiplier: 1
+  moveSpeedMultiplier: 1
+  goldMultiplier: 1
+  xpMultiplier: 1
+  reputationMultiplier: 1
+  criticalChance: 0
+  ingredientCostReduction: 0
+  healsStress: 0
+  revivesBurnedDish: 0
+  customerPatienceDecayMultiplier: 0.5
+  unlockFeat: 3
+  unlockFeatTarget: 8
+  icon: {fileID: 21300000, guid: 43720152aba849bfaa44b1af5012f2fa, type: 3}
+  activationVFX: {fileID: 0}
+  activationSFX: {fileID: 0}
+  miracleColor: {r: 0.55, g: 0.45, b: 0.95, a: 1}

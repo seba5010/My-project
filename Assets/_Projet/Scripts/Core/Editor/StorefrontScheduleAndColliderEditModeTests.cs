@@ -40,8 +40,10 @@ namespace VillaDelChef.EditorTests
             _controller.spriteNight = _spNight;
             _controller.spriteClosed = _spClosed;
 
-            _controller.openHour = 6.0f;
-            _controller.closingHour = 20.5f;
+            // L6-06-DEV-B: el horario comercial lo decide DayPhaseSchedule (06:00 - 20:30).
+            // Los campos heredados openHour/closingHour quedaron obsoletos y ocultos.
+            Assert.IsTrue(VillaDelChef.Environment.DayPhaseSchedule.IsShopOpen(12f),
+                "DayPhaseSchedule debe considerar abierto el mediodía");
             _controller.closedWithLightHour = 20.5f;
             _controller.closedDarkHour = 23.5f;
         }

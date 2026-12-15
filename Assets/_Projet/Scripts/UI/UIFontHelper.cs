@@ -213,7 +213,11 @@ namespace VillaDelChef.UI
             scaler.dynamicPixelsPerUnit = 16f;
             scaler.referencePixelsPerUnit = 100f;
 
-            Object.DontDestroyOnLoad(go);
+            // DontDestroyOnLoad solo existe en Play Mode; en EditMode (tests, herramientas) lanza excepción.
+            if (Application.isPlaying)
+            {
+                Object.DontDestroyOnLoad(go);
+            }
             return _modalOverlayCanvas;
         }
 

@@ -451,6 +451,8 @@ def write_sheet(frames, destination: Path):
 
 def repair_duvan_canonical_directions(root: Path, source_dir: Path):
     """Repair only Duvan's duplicated Left rows, preserving all other pixels."""
+    from reconstruct_character_frames import CANONICAL_HEIGHTS, normalize_full
+
     path = (root / "Assets/_Projet/Generated/CharacterSprites/duvan/"
             "movimientos_rnormal_reconstructed.png")
     backup = source_dir / "duvan_movimientos_rnormal_before_direction_fix.png"
@@ -471,8 +473,15 @@ def repair_duvan_canonical_directions(root: Path, source_dir: Path):
                 column * CELL, target_row * CELL,
                 (column + 1) * CELL, (target_row + 1) * CELL,
             )
-            sheet.paste((0, 0, 0, 0), target_box)
-            sheet.paste(source_frame, (column * CELL, target_row * CELL), source_frame)
+            # Mirrored right poses can exceed the left row's height budget.
+            height = CANONICAL_HEIGHTS[target_row][column]
+            bounds = source_frame.getbbox()
+            if bounds and bounds[3] - bounds[1] > height + 2:
+                source_frame = normalize_full(source_frame, target_height=height)
+                sheet.paste(source_frame, target_box)
+            else:
+                sheet.paste((0, 0, 0, 0), target_box)
+                sheet.paste(source_frame, (column * CELL, target_row * CELL), source_frame)
     sheet.save(path, optimize=True)
     print("Repaired Duvan canonical Left rows: Idle, Walk, Cook")
 

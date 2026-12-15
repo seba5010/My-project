@@ -31,3 +31,11 @@ MonoBehaviour:
   parentArc: 0
   parentArcID: bruno
   requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 3
+  prerequisiteQuestIDs:
+  - quest_bruno_01
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

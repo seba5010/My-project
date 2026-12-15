@@ -49,6 +49,30 @@ namespace VillaDelChef.EditorTools
             ApplyAllFixes();
         }
 
+        /// <summary>
+        /// L4-12: solo elimina los muros obsoletos Bulevar_Bounds_* y clones Store_store_* de 02_Restaurant,
+        /// sin ejecutar el resto de reparaciones masivas. Uso: -batchmode -quit -executeMethod.
+        /// </summary>
+        public static void RemoveObsoleteBulevarBoundsBatch()
+        {
+            Scene restaurant = EditorSceneManager.OpenScene(RestaurantScenePath, OpenSceneMode.Single);
+            if (!restaurant.IsValid())
+            {
+                Debug.LogError("[SceneRepair] No se pudo abrir 02_Restaurant.unity.");
+                return;
+            }
+            RemoveStrayStoreClonesAndBounds(restaurant);
+            RepairFencesAndGarden(restaurant); // cercas Fence_Rustic_Garden_34..40 que invadían el comedor
+            RepairFloatingCropPlotVisual(restaurant); // PlantVisual de CropPlot_18_17 desplazado al comedor
+            RepairExpansionSigns(restaurant);
+            RepairKitchenPropsAndDispatch(restaurant);   // canon R13/R18: especiero, carrito (6.5,-10.5) x0.18
+            RepairKitchenStationsAndFloor(restaurant);   // Floor_Kitchen -30, DeliveryCounter (20,1), colliders de estaciones
+            EnsureChefMatiasCollider(restaurant);
+            EditorSceneManager.MarkSceneDirty(restaurant);
+            bool saved = EditorSceneManager.SaveScene(restaurant);
+            Debug.Log($"[SceneRepair] Bulevar_Bounds obsoletos eliminados; guardado={saved}.");
+        }
+
         [MenuItem("Tools/Villa del Chef/Urbanismo/Aplicar Reparacion Espacial y Tilemap", false, 199)]
         public static void ApplyAllFixes()
         {

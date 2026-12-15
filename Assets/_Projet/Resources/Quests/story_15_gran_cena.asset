@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f6fc367763c88409678cdcc8338cf9, type: 3}
+  m_Name: story_15_gran_cena
+  m_EditorClassIdentifier: Assembly-CSharp::VillaDelChef.ScriptableObjects.QuestSO
+  questID: story_15_gran_cena
+  title: "La gran cena de Vicu\xF1a"
+  description: 'La gran cena de la villa: atiende 40 clientes en una noche.'
+  questType: 2
+  icon: {fileID: 0}
+  targetID: 
+  requiredAmount: 40
+  rewardCoins: 60000
+  rewardXP: 180
+  rewardReputation: 5
+  storySpeakerName: el mentor
+  unlockedRecipeReward: {fileID: 0}
+  unlockedFurnitureReward: {fileID: 0}
+  merchantID: 
+  relationshipChange: 0
+  isPartOfArc: 0
+  parentArc: 0
+  parentArcID: 
+  requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 9
+  prerequisiteQuestIDs:
+  - story_14_arcos
+  category: 0
+  chapter: 5
+  sortOrder: 15
+  hintText: 'La gran cena de la villa: atiende 40 clientes en una noche.'

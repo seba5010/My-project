@@ -229,13 +229,7 @@ namespace VillaDelChef.Managers
 
         public bool HasAvailableTableForParty(int minSize)
         {
-            if (BuildManager.Instance == null) return false;
-            foreach (var obj in BuildManager.Instance.activeFurniture)
-            {
-                Table t = obj as Table;
-                if (t != null && t.CanAccommodateParty(minSize)) return true;
-            }
-            return false;
+            return CustomerPartyController.FindBestTableForParty(minSize) != null;
         }
 
         public CharacterSO SelectEligibleFriendAppearance()
@@ -370,7 +364,10 @@ namespace VillaDelChef.Managers
 
         public bool TrySpawnCustomerParty(int partySize)
         {
-            if (partySize < 2 || partySize > 4 || !CanAdmitCustomers(partySize) || !EnsureCustomerTypes()) return false;
+            if (partySize < CustomerPartyController.MinPartySize ||
+                partySize > CustomerPartyController.MaxPartySize ||
+                !CanAdmitCustomers(partySize) ||
+                !EnsureCustomerTypes()) return false;
             var friends = GetEligibleFriends();
             if (friends.Count < partySize) return false;
 

@@ -38,14 +38,37 @@ namespace VillaDelChef.EditorTests
             {
                 Object.DestroyImmediate(_managerGo);
             }
+            if (_mockSaveGo != null)
+            {
+                Object.DestroyImmediate(_mockSaveGo);
+                _mockSaveGo = null;
+            }
         }
+
+        // Mock según R19: extiende SaveManager y sobreescribe las propiedades virtuales,
+        // para que SaveManager.Instance escriba en memoria y nunca en el save real.
+        private class SeasonMockSaveManager : SaveManager
+        {
+            private SaveData mockData = new SaveData();
+            public override SaveData CurrentSave { get => mockData; set => mockData = value; }
+            public override SaveData SaveData => mockData;
+            public override void MarkDirty() { }
+        }
+
+        private GameObject _mockSaveGo;
 
         private void SetMockSave(SaveData save)
         {
+            // En EditMode SaveManager.Instance es null si nadie creó uno: antes el save
+            // simulado no se inyectaba y T04 fallaba. Se crea un mock aislado cuando falta.
+            if (SaveManager.Instance == null)
+            {
+                _mockSaveGo = new GameObject("SeasonMockSaveManager_Test");
+                _mockSaveGo.AddComponent<SeasonMockSaveManager>();
+            }
             if (SaveManager.Instance != null)
             {
-                typeof(SaveManager).GetField("currentSaveData", BindingFlags.Instance | BindingFlags.NonPublic)
-                    ?.SetValue(SaveManager.Instance, save);
+                SaveManager.Instance.CurrentSave = save;
             }
         }
 

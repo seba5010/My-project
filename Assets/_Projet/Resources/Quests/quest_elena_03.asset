@@ -32,3 +32,10 @@ MonoBehaviour:
   parentArcID: elena
   requiredAttitude: 1
   requiresSpecificAttitude: 1
+  requiredLevel: 2
+  prerequisiteQuestIDs:
+  - quest_elena_02
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

@@ -25,6 +25,16 @@ namespace VillaDelChef.ScriptableObjects
         public float duration = 30f;
         public float cooldown = 300f;
 
+        [Header("Fatiga y Debuffs")]
+        [Tooltip("Duración de la fatiga en segundos después de activarse")]
+        public float fatigueDuration = 6f;
+
+        [Tooltip("Multiplicador de velocidad de movimiento durante la fatiga (1.0 = normal)")]
+        public float moveSpeedMultiplierDuringFatigue = 0.85f;
+
+        [Tooltip("Multiplicador de velocidad de cocina durante la fatiga (1.0 = normal)")]
+        public float cookSpeedMultiplierDuringFatigue = 0.85f;
+
         [Header("Efectos Especificos")]
         [Tooltip("Multiplicador de velocidad de coccion (1.0 = normal)")]
         public float cookSpeedMultiplier = 1.0f;
@@ -52,6 +62,21 @@ namespace VillaDelChef.ScriptableObjects
 
         [Tooltip("Revive plato quemado")]
         public bool revivesBurnedDish = false;
+
+        [Tooltip("Multiplicador de decremento de paciencia del cliente durante fatiga (1.0 = normal)")]
+        public float customerPatienceDecayMultiplier = 1f;
+
+        public enum MiracleFeat
+        {
+            Ninguna,
+            ClientesAtendidos,
+            RecetasDesbloqueadas,
+            NivelAlcanzado
+        }
+
+        [Header("Desbloqueo por Hazaña (Feat)")]
+        public MiracleFeat unlockFeat = MiracleFeat.Ninguna;
+        public int unlockFeatTarget = 0;
 
         [Header("Visual/Audio")]
         public Sprite icon;

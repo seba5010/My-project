@@ -77,6 +77,18 @@ namespace VillaDelChef.Cooking
         public void Select()
         {
             Selected = this;
+            if (worker != null)
+            {
+                if (WorkerController.ShowHelperBubbles)
+                {
+                    FloatingTextManager.Instance?.ShowSuccess($"{Role} seleccionado. Toca una estación o el mesón", transform.position + Vector3.up);
+                }
+                else
+                {
+                    HUDController.NotifyPlayer("Seleccionaste a tu ayudante. Toca una estación o el mesón para asignarle una tarea.");
+                }
+                return;
+            }
             FloatingTextManager.Instance?.ShowSuccess($"{Role} seleccionado. Toca una estación o el mesón", transform.position + Vector3.up);
         }
         private bool Available => isActiveAndEnabled && !IsBusy && CarriedDish == null &&

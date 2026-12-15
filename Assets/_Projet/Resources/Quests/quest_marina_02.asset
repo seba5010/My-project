@@ -31,3 +31,11 @@ MonoBehaviour:
   parentArc: 0
   parentArcID: marina
   requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 6
+  prerequisiteQuestIDs:
+  - quest_marina_01
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

@@ -37,6 +37,14 @@ namespace VillaDelChef.UI
         private RestaurantHUDPresentation presentation;
         private bool _operatingManagerBound;
 
+        // Canal de notificaciones no bloqueantes en esquina superior derecha (R14 / VDC-L4-07)
+        private GameObject notificationPanel;
+        private Text notificationText;
+        private float notificationRemaining;
+
+        public string LastNotificationMessage { get; private set; } = string.Empty;
+        public bool IsNotificationVisible => notificationPanel != null && notificationPanel.activeSelf;
+
         private void Awake()
         {
             if (Instance == null)
@@ -276,6 +284,15 @@ namespace VillaDelChef.UI
                     UpdateOperatingStateDisplay(mgr.State);
                 }
             }
+
+            if (notificationRemaining > 0f)
+            {
+                notificationRemaining -= Time.unscaledDeltaTime;
+                if (notificationRemaining <= 0f && notificationPanel != null)
+                {
+                    notificationPanel.SetActive(false);
+                }
+            }
         }
 
         private void OnDestroy()
@@ -287,6 +304,94 @@ namespace VillaDelChef.UI
 
             if (boundOperatingManager != null)
                 boundOperatingManager.OnOperatingPhaseChanged -= UpdateOperatingStateDisplay;
+
+            if (Instance == this)
+                Instance = null;
+        }
+
+        /// <summary>
+        /// Envía un aviso breve al jugador a través del canal de notificaciones del HUD.
+        /// </summary>
+        public static bool NotifyPlayer(string message, float duration = 4.5f)
+        {
+            if (string.IsNullOrWhiteSpace(message)) return false;
+            if (Instance != null)
+            {
+                Instance.ShowNotification(message, duration);
+                return true;
+            }
+            Debug.Log("[HUDController] Aviso al jugador: " + message);
+            return false;
+        }
+
+        /// <summary>
+        /// Muestra una notificación compacta y no bloqueante en la esquina superior derecha del HUD (R14).
+        /// </summary>
+        public void ShowNotification(string message, float duration = 4.5f)
+        {
+            if (string.IsNullOrWhiteSpace(message)) return;
+            EnsureNotificationBanner();
+            LastNotificationMessage = message;
+            if (notificationText != null)
+                notificationText.text = message;
+            if (notificationPanel != null)
+            {
+                notificationPanel.SetActive(true);
+                notificationPanel.transform.SetAsLastSibling();
+            }
+            notificationRemaining = Mathf.Max(1f, duration);
+        }
+
+        private void EnsureNotificationBanner()
+        {
+            if (notificationPanel != null) return;
+
+            Canvas hostCanvas = GetComponentInParent<Canvas>();
+            Transform parentTransform = hostCanvas != null ? hostCanvas.transform : null;
+            if (parentTransform == null)
+            {
+                GameObject canvasObj = new GameObject("HUDNotificationCanvas", typeof(Canvas), typeof(CanvasScaler));
+                canvasObj.transform.SetParent(transform, false);
+                Canvas canvas = canvasObj.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 950;
+                CanvasScaler scaler = canvasObj.GetComponent<CanvasScaler>();
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1280f, 720f);
+                scaler.matchWidthOrHeight = 0.5f;
+                parentTransform = canvasObj.transform;
+            }
+
+            notificationPanel = new GameObject("HUDNotificationBanner", typeof(RectTransform), typeof(Image));
+            notificationPanel.transform.SetParent(parentTransform, false);
+
+            RectTransform panelRect = notificationPanel.GetComponent<RectTransform>();
+            panelRect.anchorMin = new Vector2(1f, 1f);
+            panelRect.anchorMax = new Vector2(1f, 1f);
+            panelRect.pivot = new Vector2(1f, 1f);
+            panelRect.sizeDelta = new Vector2(390f, 76f);
+            panelRect.anchoredPosition = new Vector2(-18f, -96f);
+
+            Image bg = notificationPanel.GetComponent<Image>();
+            bg.color = new Color(0.95f, 0.91f, 0.79f, 0.96f);
+            bg.raycastTarget = false;
+
+            GameObject textObj = new GameObject("NotificationText", typeof(RectTransform), typeof(Text));
+            textObj.transform.SetParent(notificationPanel.transform, false);
+            RectTransform textRect = textObj.GetComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(14f, 8f);
+            textRect.offsetMax = new Vector2(-14f, -8f);
+
+            notificationText = textObj.GetComponent<Text>();
+            UIFontHelper.ApplyCozyStyle(notificationText, 16, new Color(0.16f, 0.14f, 0.11f, 1f), false);
+            notificationText.alignment = TextAnchor.MiddleLeft;
+            notificationText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            notificationText.verticalOverflow = VerticalWrapMode.Overflow;
+            notificationText.raycastTarget = false;
+
+            notificationPanel.SetActive(false);
         }
 
         private void OnOpenCloseClicked()

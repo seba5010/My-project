@@ -32,6 +32,12 @@ namespace VillaDelChef.Workers
 
     public class WorkerController : MonoBehaviour
     {
+        /// <summary>
+        /// Cuando es false (por defecto, UAT-008 / VDC-L4-07), el ayudante no muestra
+        /// globos ni textos flotantes sobre su cabeza; los avisos relevantes van al HUD del jugador.
+        /// </summary>
+        public static bool ShowHelperBubbles = false;
+
         [Header("Worker Profile")]
         public WorkerSO workerData;
         public WorkerState currentState = WorkerState.Idle;
@@ -69,6 +75,28 @@ namespace VillaDelChef.Workers
         private float nextAutonomousProductionTime;
         public bool IsAvailableForKitchenCommand => !kitchenControlled && currentState == WorkerState.Idle && activeTaskRoutine == null && carryingDish == null;
         public void SetKitchenControl(bool controlled) => kitchenControlled = controlled;
+
+        /// <summary>
+        /// L3-07i: el ayudante solo recibe el multiplicador de movimiento del milagro activo
+        /// cuando dicho milagro es "Servicio Impecable" (miracleID contiene "servicio_impecable").
+        /// </summary>
+        public static float GetMiracleMoveSpeedMultiplier(MiracleManager miracleManager)
+        {
+            if (miracleManager == null) return 1f;
+            MiracleSO active = miracleManager.GetActiveMiracle();
+            if (active == null || string.IsNullOrEmpty(active.miracleID)) return 1f;
+            if (active.miracleID.IndexOf("servicio_impecable", System.StringComparison.OrdinalIgnoreCase) < 0) return 1f;
+            return miracleManager.GetActiveMultiplier("movespeed");
+        }
+
+        /// <summary>Velocidad de movimiento efectiva actual del ayudante (base × Frenesí × milagro permitido).</summary>
+        public float GetEffectiveMoveSpeed()
+        {
+            float miracleMultiplier = MiracleManager.Instance != null
+                ? GetMiracleMoveSpeedMultiplier(MiracleManager.Instance)
+                : 1f;
+            return moveSpeed * VillaDelChef.Managers.FrenzyManager.WorkerSpeedMultiplier * miracleMultiplier;
+        }
 
         /// <summary>
         /// Aplica una política de comportamiento al ayudante.
@@ -1398,7 +1426,7 @@ namespace VillaDelChef.Workers
 
                         Vector2 currentPos = rb != null ? rb.position : (Vector2)transform.position;
                         Vector3 moveDir = ((Vector3)targetWorld - (Vector3)currentPos).normalized;
-                        float actualSpeed = moveSpeed * VillaDelChef.Managers.FrenzyManager.WorkerSpeedMultiplier;
+                        float actualSpeed = GetEffectiveMoveSpeed();
 
                         if (rb != null)
                         {

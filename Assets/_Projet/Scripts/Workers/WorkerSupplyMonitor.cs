@@ -149,10 +149,19 @@ namespace VillaDelChef.Workers
             alreadyReported[key] = selected.severity;
             nextAllowedMessage = Time.unscaledTime + 50f;
             string itemName = selected.ingredient.ingredientName;
-            string message = selected.severity == 2
-                ? "¡Chef! Nos falta " + itemName + " para un pedido. Hay que reabastecer."
-                : "¡Chef! Se nos está acabando " + itemName + ". ¿Compramos más suministros?";
-            Display(worker, message);
+            if (WorkerController.ShowHelperBubbles)
+            {
+                string legacyMessage = selected.severity == 2
+                    ? "¡Chef! Nos falta " + itemName + " para un pedido. Hay que reabastecer."
+                    : "¡Chef! Se nos está acabando " + itemName + ". ¿Compramos más suministros?";
+                Display(worker, legacyMessage);
+                return;
+            }
+
+            string playerMessage = selected.severity == 2
+                ? "Te falta " + itemName + " para un pedido pendiente. Reabastece tus insumos."
+                : "Te queda poco " + itemName + " en despensa. Conviene reabastecer.";
+            VillaDelChef.UI.HUDController.NotifyPlayer(playerMessage, 6f);
         }
 
         private void Display(WorkerController worker, string message)

@@ -31,3 +31,11 @@ MonoBehaviour:
   parentArc: 1
   parentArcID: elena
   requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 1
+  prerequisiteQuestIDs:
+  - story_03_elena
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

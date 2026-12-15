@@ -146,7 +146,7 @@ Test focal EditMode en Unity 6000.6.2f1. Usar rutas absolutas entre comillas, `S
 
 ```powershell
 $unity = 'C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe'
-$project = 'D:\escritorio\My project'
+$project = 'D:\escritorio\juego creado\My project'
 $results = "$project\Temp\editmode_focal.xml"
 $log = "$project\Temp\editmode_focal.log"
 $arguments = "-batchmode -nographics -projectPath `"$project`" -runTests -testPlatform EditMode -testFilter `"NAMESPACE.Fixture`" -testResults `"$results`" -logFile `"$log`""
@@ -194,3 +194,23 @@ NVIDIA puede subdelegar una tarea de diseño originalmente prevista para Antigra
 5. Dirección verifica trazabilidad y el propietario aprueba visualmente. Solo entonces se crea una tarjeta de integración con rutas exactas.
 6. Si dos delegados producen alternativas, se guardan con nombres distintos; nadie sobreescribe ni fusiona hasta decisión del propietario.
 7. Tras dos intentos fallidos, NVIDIA devuelve la tarjeta con evidencia y alternativas. No genera cambios masivos para “compensar”.
+
+## 13. Registro obligatorio de cada agente en la bitácora (directiva del propietario, 2026-12-15)
+
+Todo agente (Antigravity, Codex, Nemotron/opencode u otro) que reciba una tarjeta debe:
+
+1. **Al empezar:** leer AGENTS.md, las últimas ~300 líneas de `AI_SESSION_LOG.md` y su tarjeta en `PLAN_LANZAMIENTO_JUGABILIDAD_2026_12.md`.
+2. **Al terminar:** **agregar al final** de `AI_SESSION_LOG.md` su propia entrada. Es solo append: nunca se editan ni se borran entradas ajenas. Formato:
+   `### AAAA-MM-DD — <Agente> (<modelo>): <ID tarjeta> → ENTREGADA_PARA_REVISION`
+   La entrada debe traer:
+   - archivos tocados;
+   - qué se hizo;
+   - supuestos;
+   - qué quedó pendiente o no se pudo hacer;
+   - tests creados.
+3. **Informe veraz:** declarar como hecho algo que no se hizo es causa de rechazo inmediato.
+4. **Prohibido crear informes sueltos** (`summary.txt`, `REPORT_SUMMARY.md`, etc.) en la raíz del repo o fuera de las rutas asignadas. El informe va en la bitácora.
+5. **Ningún agente cambia por sí mismo el estado a ACEPTADA.** Dirección (Claude) revisa y registra la aceptación o el rechazo con los motivos.
+6. **Estructura del proyecto:**
+   - prohibido mover, renombrar o reorganizar carpetas, namespaces o archivos fuera del alcance de la tarjeta;
+   - prohibido borrar API pública existente.

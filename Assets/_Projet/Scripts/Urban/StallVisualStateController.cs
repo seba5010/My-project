@@ -39,7 +39,13 @@ namespace VillaDelChef.URBAN
         public GameObject vendorNPC;
 
         [Header("Horarios Comerciales de Vicuña")]
+        // L6-06-DEV-B: el horario comercial ya lo decide DayPhaseSchedule (06:00 - 20:30).
+        // Los campos se conservan porque las escenas serializadas los referencian; no se borran.
+        [HideInInspector]
+        [System.Obsolete("Usar DayPhaseSchedule")]
         [Range(0f, 24f)] public float openHour = 6.0f;
+        [HideInInspector]
+        [System.Obsolete("Usar DayPhaseSchedule")]
         [Range(0f, 24f)] public float closingHour = 20.5f;
         [Range(0f, 24f)] public float closedWithLightHour = 20.5f;
         [Range(0f, 24f)] public float closedDarkHour = 23.5f;
@@ -144,15 +150,11 @@ namespace VillaDelChef.URBAN
             _lastEvaluatedHour = hour;
 
             StallVisualState targetState;
-            if (hour >= openHour && hour < closingHour)
+            if (DayPhaseSchedule.IsShopOpen(hour))
             {
                 targetState = StallVisualState.Open;
             }
-            else if (hour >= closingHour && hour < closedWithLightHour)
-            {
-                targetState = StallVisualState.ClosingTransition;
-            }
-            else if (hour >= closedWithLightHour && hour < closedDarkHour)
+            else if (DayPhaseSchedule.GetPhase(hour) == DayPhase.Night)
             {
                 targetState = StallVisualState.ClosedWithLight;
             }
@@ -180,11 +182,12 @@ namespace VillaDelChef.URBAN
             {
                 case StallVisualState.Open:
                     Sprite activeOpenSprite = spriteOpen;
-                    if (hour >= 5.0f && hour < 8.5f && spriteDawn != null)
+                    DayPhase openPhase = DayPhaseSchedule.GetPhase(hour);
+                    if (openPhase == DayPhase.Dawn && spriteDawn != null)
                     {
                         activeOpenSprite = spriteDawn;
                     }
-                    else if (hour >= 17.0f && hour < 20.5f && spriteSunset != null)
+                    else if (openPhase == DayPhase.Sunset && spriteSunset != null)
                     {
                         activeOpenSprite = spriteSunset;
                     }
@@ -206,7 +209,7 @@ namespace VillaDelChef.URBAN
                     break;
 
                 case StallVisualState.ClosedWithLight:
-                    Sprite closedLitSp = (spriteNight != null) ? spriteNight : ((spriteClosedLit != null) ? spriteClosedLit : (spriteClosed != null ? spriteClosed : spriteOpen));
+                    Sprite closedLitSp = (spriteClosedLit != null) ? spriteClosedLit : ((spriteNight != null) ? spriteNight : (spriteClosed != null ? spriteClosed : spriteOpen));
                     if (closedLitSp != null && _renderer.sprite != closedLitSp) _renderer.sprite = closedLitSp;
                     // Vendedor ya se retiró del puesto
                     if (vendorNPC != null && vendorNPC.activeSelf) vendorNPC.SetActive(false);

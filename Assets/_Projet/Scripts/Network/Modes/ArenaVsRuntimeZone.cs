@@ -37,6 +37,8 @@ namespace VillaDelChef.Network.Modes
             if (Instance == null)
             {
                 GameObject host = new GameObject("ArenaVsRuntimeZone");
+                // El host vive en el origen aislado de la arena (no hay hijos: _arenaRoot es independiente).
+                host.transform.position = ArenaWorldOrigin;
                 Instance = host.AddComponent<ArenaVsRuntimeZone>();
             }
             Instance.EnterArena();

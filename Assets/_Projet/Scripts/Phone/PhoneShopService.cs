@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using VillaDelChef.Core;
 using VillaDelChef.Economy;
 using VillaDelChef.Inventory;
 using VillaDelChef.Save;
@@ -168,7 +169,7 @@ namespace VillaDelChef.Phone
             if (mode == PhoneDeliveryMode.Directo && !InventoryManager.Instance.AddItem(order.itemID, order.quantity))
             {
                 Data.phoneShopOrders.Remove(order);
-                EconomyManager.Instance.AddCoins(cost);
+                EconomyManager.Instance.AddCoins(cost, CoinSource.Reembolso);
                 save.MarkDirty();
                 message = "No se pudo entregar el producto. Compra revertida.";
                 return false;
@@ -180,11 +181,15 @@ namespace VillaDelChef.Phone
                 // Reversion en memoria (sin duplicar productos ni perder dinero).
                 if (mode == PhoneDeliveryMode.Directo) InventoryManager.Instance.RemoveItem(order.itemID, order.quantity);
                 Data.phoneShopOrders.Remove(order);
-                EconomyManager.Instance.AddCoins(cost);
+                EconomyManager.Instance.AddCoins(cost, CoinSource.Reembolso);
                 save.MarkDirty();
                 message = "Fallo el guardado. Se revirtio la compra en memoria; comprueba el archivo de partida.";
                 return false;
             }
+            // L2-03a: la compra quedó cobrada y guardada; recién ahora cuenta para misiones
+            // CollectIngredients, con el ID base canónico (no la variante congelada).
+            GameEvents.TriggerQuestProgressMade(QuestType.CollectIngredients, requested.ingredientID, quantity);
+
             message = mode == PhoneDeliveryMode.Directo
                 ? (arrivesFrozen
                     ? $"Compra lista: {quantity}x {deliveredName} en el inventario. ❄️ ¡Llegó congelado! Descongélalo en el microondas para cocinar."

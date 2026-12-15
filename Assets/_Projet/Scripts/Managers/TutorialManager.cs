@@ -184,7 +184,7 @@ namespace VillaDelChef.Managers
                 case TutorialStep.ExplainMarketAndFarming:
                     return "¡El cliente pagó en pesos chilenos y dejó propina! Si te faltan ingredientes, visita los puestos de la villa, usa la Tienda del teléfono o cosecha en tu huerto.";
                 case TutorialStep.ExplainQuestsAndFinish:
-                    return "¡Experimenta en tus equipos (horno, parrilla, cocina) con el botón 🧪 para descubrir recetas secretas y ganar Maestría Culinaria! Cumple misiones y conversa con el Chef Matías en la plaza. ¡Buena suerte, chef!";
+                    return "¡Experimenta en tus equipos (horno, parrilla, cocina) con el botón 🧪 para descubrir recetas secretas y ganar Maestría Culinaria! Cumple misiones y conversa con Don Mateo en la plaza. ¡Buena suerte, chef!";
                 default:
                     return "";
             }
@@ -202,6 +202,8 @@ namespace VillaDelChef.Managers
             EconomyManager.Instance?.AddCoins(50);
             ProgressionManager.Instance?.AddExperience(25);
             AudioManager.Instance?.PlayLevelUp();
+
+            QuestManager.Instance?.ReloadQuests();
 
             OnTutorialFinished?.Invoke();
             Debug.Log("[TutorialManager] ¡Tutorial completado con éxito! Recompensa otorgada y guardado permanente.");

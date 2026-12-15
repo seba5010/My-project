@@ -32,3 +32,10 @@ MonoBehaviour:
   parentArcID: amelia
   requiredAttitude: 2
   requiresSpecificAttitude: 1
+  requiredLevel: 8
+  prerequisiteQuestIDs:
+  - quest_amelia_02
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

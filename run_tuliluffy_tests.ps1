@@ -1,11 +1,11 @@
-$unityExe = "C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe"
-$projectPath = "D:\escritorio\My project"
-$testResults = "D:\escritorio\My project\Logs\tuliluffy_test_results.xml"
-$logPath = "D:\escritorio\My project\Logs\tuliluffy_tests.log"
+﻿$unityExe = "C:\Program Files\Unity\Hub\Editor\6000.6.2f1\Editor\Unity.exe"
+$projectPath = $PSScriptRoot
+$testResults = Join-Path $PSScriptRoot 'Logs\tuliluffy_test_results.xml'
+$logPath = Join-Path $PSScriptRoot 'Logs\tuliluffy_tests.log'
 
 Write-Host "Ejecutando pruebas EditMode de Tuliluffy V3 en Unity 6..." -ForegroundColor Cyan
 
-$proc = Start-Process -FilePath $unityExe -ArgumentList "-batchmode", "-projectPath", "`"$projectPath`"", "-runTests", "-testPlatform", "EditMode", "-testFilter", "VillaDelChef.EditorTools.Tests.TuliluffyIntegrationEditModeTests", "-testResults", "`"$testResults`"", "-logFile", "`"$logPath`"" -PassThru -NoNewWindow
+$proc = Start-Process -FilePath $unityExe -ArgumentList "-batchmode -projectPath `"$projectPath`" -runTests -testPlatform EditMode -testFilter VillaDelChef.EditorTools.Tests.TuliluffyIntegrationEditModeTests -testResults `"$testResults`" -logFile `"$logPath`"" -PassThru -NoNewWindow
 
 $proc.WaitForExit()
 

@@ -1485,7 +1485,13 @@ namespace VillaDelChef.Customers
             if (currentState != CustomerState.WaitingForFood || patienceTimeoutHandled) return false;
             if (scaledDeltaTime > 0f)
             {
-                currentPatience = Mathf.Max(0f, currentPatience - scaledDeltaTime);
+                // L3-07: el milagro Tiempo Lento ralentiza el desgaste de paciencia (1 = normal).
+                float miracleMult = VillaDelChef.Managers.MiracleManager.Instance != null
+                    ? VillaDelChef.Managers.MiracleManager.Instance.GetActiveMultiplier("patiencedecay")
+                    : 1f;
+                float phaseMult = VillaDelChef.Environment.DayPhaseSchedule.GetPatienceDecayMultiplier(
+                    VillaDelChef.Environment.DayPhaseSchedule.GetCurrentHour());
+                currentPatience = Mathf.Max(0f, currentPatience - scaledDeltaTime * miracleMult * phaseMult);
             }
             if (currentPatience > 0f) return false;
             patienceTimeoutHandled = true;
@@ -2268,16 +2274,7 @@ namespace VillaDelChef.Customers
 
         private Table FindAvailableTable()
         {
-            if (BuildManager.Instance == null) return null;
-            foreach (var gridObj in BuildManager.Instance.activeFurniture)
-            {
-                Table table = gridObj as Table;
-                if (table != null && table.HasAvailableChair())
-                {
-                    return table;
-                }
-            }
-            return null;
+            return CustomerPartyController.FindBestTableForParty(1);
         }
 
         private static readonly Collider2D[] _stallOverlapBuffer = new Collider2D[16];

@@ -115,33 +115,27 @@ namespace VillaDelChef.Environment
             if (Mathf.Abs(hour - _lastEvaluatedHour) < 0.02f) return;
             _lastEvaluatedHour = hour;
 
-            bool isNight = IsHourInRange(hour, nightStartHour, nightEndHour);
-            bool isMidnight = hour >= 23f || hour < 5f;
-            bool isSunset = hour >= 18f && hour < nightStartHour;
-            bool isDawn = hour >= 5f && hour < 8.5f;
+            DayPhase phase = DayPhaseSchedule.GetPhase(hour);
 
-            // Selección de sprite con cascada de fallbacks
+            // Selección de sprite según la tabla canónica de fases
             Sprite targetSprite = daySprite;
-            if (isMidnight && midnightSprite != null)
+            switch (phase)
             {
-                targetSprite = midnightSprite;
+                case DayPhase.Dawn:
+                    if (dawnSprite != null) targetSprite = dawnSprite;
+                    break;
+                case DayPhase.Sunset:
+                    if (sunsetSprite != null) targetSprite = sunsetSprite;
+                    break;
+                case DayPhase.Night:
+                    if (nightSprite != null) targetSprite = nightSprite;
+                    break;
+                case DayPhase.DeepNight:
+                    if (midnightSprite != null) targetSprite = midnightSprite;
+                    else if (nightSprite != null) targetSprite = nightSprite;
+                    break;
             }
-            else if (isNight && nightSprite != null)
-            {
-                targetSprite = nightSprite;
-            }
-            else if (isSunset && sunsetSprite != null)
-            {
-                targetSprite = sunsetSprite;
-            }
-            else if (isDawn && dawnSprite != null)
-            {
-                targetSprite = dawnSprite;
-            }
-            else if (daySprite != null)
-            {
-                targetSprite = daySprite;
-            }
+            if (targetSprite == null) targetSprite = daySprite;
 
             if (targetSprite != null && _spriteRenderer.sprite != targetSprite)
             {
@@ -151,7 +145,7 @@ namespace VillaDelChef.Environment
             // Activación del objeto glow si está asignado
             if (nightGlowChild != null)
             {
-                bool shouldBeActive = isNight;
+                bool shouldBeActive = DayPhaseSchedule.AreLightsOn(hour);
                 if (nightGlowChild.activeSelf != shouldBeActive)
                 {
                     nightGlowChild.SetActive(shouldBeActive);

@@ -31,3 +31,11 @@ MonoBehaviour:
   parentArc: 1
   parentArcID: tomas
   requiredAttitude: 0
+  requiresSpecificAttitude: 0
+  requiredLevel: 2
+  prerequisiteQuestIDs:
+  - story_05_tomas
+  category: 1
+  chapter: 0
+  sortOrder: 0
+  hintText: 

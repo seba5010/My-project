@@ -515,18 +515,19 @@ namespace VillaDelChef.Environment
 
         public static DayNightVisualState GetVisualState(float hour)
         {
-            hour = Mathf.Repeat(hour, 24f);
-            if (hour >= 8.5f && hour < 18f) return DayNightVisualState.Day;
-            if (hour >= 18f && hour < 20.5f) return DayNightVisualState.Sunset;
-            if (hour >= 20.5f && hour < 23f) return DayNightVisualState.Night;
-            if (hour >= 23f || hour < 5f) return DayNightVisualState.Midnight;
-            return DayNightVisualState.Dawn;
+            switch (DayPhaseSchedule.GetPhase(hour))
+            {
+                case DayPhase.Dawn: return DayNightVisualState.Dawn;
+                case DayPhase.Sunset: return DayNightVisualState.Sunset;
+                case DayPhase.Night: return DayNightVisualState.Night;
+                case DayPhase.DeepNight: return DayNightVisualState.Midnight;
+                default: return DayNightVisualState.Day;
+            }
         }
 
         public static bool IsDecorativeLightActive(float hour)
         {
-            hour = Mathf.Repeat(hour, 24f);
-            return hour >= 20.5f || hour < 8.5f;
+            return DayPhaseSchedule.AreLightsOn(hour);
         }
 
         public void UpdateDayNightVisuals(bool force, float hourOverride = -1f)
@@ -561,45 +562,53 @@ namespace VillaDelChef.Environment
         public void EvaluatePalette(float hour, out Color sky, out Color backgroundTint)
         {
             hour = Mathf.Repeat(hour, 24f);
-            if (hour >= 5f && hour < 7.5f)
+            switch (DayPhaseSchedule.GetPhase(hour))
             {
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(5f, 7.5f, hour));
-                sky = Color.Lerp(midnightSkyColor, dawnSkyColor, t);
-                backgroundTint = Color.Lerp(midnightBackgroundTint, dawnBackgroundTint, t);
-            }
-            else if (hour >= 7.5f && hour < 8.5f)
-            {
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(7.5f, 8.5f, hour));
-                sky = Color.Lerp(dawnSkyColor, daySkyColor, t);
-                backgroundTint = Color.Lerp(dawnBackgroundTint, dayBackgroundTint, t);
-            }
-            else if (hour >= 8.5f && hour < 18f)
-            {
-                sky = daySkyColor;
-                backgroundTint = dayBackgroundTint;
-            }
-            else if (hour >= 18f && hour < 20.5f)
-            {
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(18f, 20.5f, hour));
-                sky = Color.Lerp(daySkyColor, sunsetSkyColor, t);
-                backgroundTint = Color.Lerp(dayBackgroundTint, sunsetBackgroundTint, t);
-            }
-            else if (hour >= 20.5f && hour < 23f)
-            {
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(20.5f, 23f, hour));
-                sky = Color.Lerp(sunsetSkyColor, nightSkyColor, t);
-                backgroundTint = Color.Lerp(sunsetBackgroundTint, nightBackgroundTint, t);
-            }
-            else if (hour >= 23f)
-            {
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(23f, 24f, hour));
-                sky = Color.Lerp(nightSkyColor, midnightSkyColor, t);
-                backgroundTint = Color.Lerp(nightBackgroundTint, midnightBackgroundTint, t);
-            }
-            else
-            {
-                sky = midnightSkyColor;
-                backgroundTint = midnightBackgroundTint;
+                case DayPhase.Dawn:
+                    if (hour < 7.5f)
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.DawnStart, 7.5f, hour));
+                        sky = Color.Lerp(midnightSkyColor, dawnSkyColor, t);
+                        backgroundTint = Color.Lerp(midnightBackgroundTint, dawnBackgroundTint, t);
+                    }
+                    else
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(7.5f, DayPhaseSchedule.DayStart, hour));
+                        sky = Color.Lerp(dawnSkyColor, daySkyColor, t);
+                        backgroundTint = Color.Lerp(dawnBackgroundTint, dayBackgroundTint, t);
+                    }
+                    break;
+                case DayPhase.Day:
+                    sky = daySkyColor;
+                    backgroundTint = dayBackgroundTint;
+                    break;
+                case DayPhase.Sunset:
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.SunsetStart, DayPhaseSchedule.NightStart, hour));
+                        sky = Color.Lerp(daySkyColor, sunsetSkyColor, t);
+                        backgroundTint = Color.Lerp(dayBackgroundTint, sunsetBackgroundTint, t);
+                    }
+                    break;
+                case DayPhase.Night:
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.NightStart, DayPhaseSchedule.DeepNightStart, hour));
+                        sky = Color.Lerp(sunsetSkyColor, nightSkyColor, t);
+                        backgroundTint = Color.Lerp(sunsetBackgroundTint, nightBackgroundTint, t);
+                    }
+                    break;
+                default:
+                    if (hour >= DayPhaseSchedule.DeepNightStart)
+                    {
+                        float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(DayPhaseSchedule.DeepNightStart, 24f, hour));
+                        sky = Color.Lerp(nightSkyColor, midnightSkyColor, t);
+                        backgroundTint = Color.Lerp(nightBackgroundTint, midnightBackgroundTint, t);
+                    }
+                    else
+                    {
+                        sky = midnightSkyColor;
+                        backgroundTint = midnightBackgroundTint;
+                    }
+                    break;
             }
         }
 
@@ -666,7 +675,7 @@ namespace VillaDelChef.Environment
             else if (Mathf.Abs(hour - 12f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NoonBells"); lastAudioEventHour = hour; }
             else if (Mathf.Abs(hour - 18f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("SunsetCall"); lastAudioEventHour = hour; }
             else if (Mathf.Abs(hour - 20.5f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightFall"); lastAudioEventHour = hour; }
-            else if (Mathf.Abs(hour - 23f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightDeep"); lastAudioEventHour = hour; }
+            else if (Mathf.Abs(hour - 23.5f) < 0.25f) { AudioManager.Instance?.PlayAmbientEvent("NightDeep"); lastAudioEventHour = hour; }
         }
     }
 }

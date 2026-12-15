@@ -34,6 +34,11 @@ namespace VillaDelChef.EditorTests
             var go = new GameObject("QuestManager_NarrativeTest");
             var qm = go.AddComponent<QuestManager>();
             qm.allQuests = new List<QuestSO>(Resources.LoadAll<QuestSO>("Quests"));
+            // L2-05 agregó requiredLevel a los arcos: estos tests validan orden y actitud,
+            // no el nivel, así que el jugador simulado tiene nivel alto.
+            typeof(QuestManager)
+                .GetField("cachedLevelFromEvent", BindingFlags.NonPublic | BindingFlags.Instance)
+                ?.SetValue(qm, 50);
             return qm;
         }
 
@@ -175,8 +180,25 @@ namespace VillaDelChef.EditorTests
                 }
 
                 Assert.Greater(expectedLateral, 0, "Deben existir quests laterales en Resources/Quests");
-                Assert.AreEqual(expectedLateral, qm.activeQuests.Count,
-                    "Sin partida guardada, solo las quests laterales deben estar activas (las de arco esperan aceptación)");
+
+                // Contrato VDC-L2-02: como máximo 1 de Historia + 3 no-Historia activas a la vez;
+                // las laterales desbloqueadas que no caben esperan en cola, sin perderse.
+                int historiaActivas = 0;
+                foreach (var aq in qm.activeQuests)
+                {
+                    if (aq.questData != null && QuestManager.GetEffectiveCategory(aq.questData) == QuestCategory.Historia) historiaActivas++;
+                }
+                Assert.LessOrEqual(historiaActivas, 1, "Máximo 1 misión de Historia activa");
+                Assert.LessOrEqual(qm.activeQuests.Count - historiaActivas, 3, "Máximo 3 misiones no-Historia activas");
+                Assert.Greater(qm.activeQuests.Count, 0, "Sin partida guardada debe haber al menos una lateral activa");
+
+                int desbloqueadas = 0;
+                foreach (var q in qm.allQuests)
+                {
+                    if (q != null && !q.isPartOfArc && qm.GetQuestState(q.questID) != QuestState.Bloqueada) desbloqueadas++;
+                }
+                Assert.AreEqual(desbloqueadas, qm.activeQuests.Count + qm.GetQueuedQuests().Count,
+                    "Toda lateral desbloqueada debe estar activa o en cola (las de arco esperan aceptación)");
 
                 foreach (var aq in qm.activeQuests)
                 {
